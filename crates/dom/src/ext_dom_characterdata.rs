@@ -1708,7 +1708,7 @@ unsafe extern "C" fn dom_convert_number_unsigned(
     mut input: zend_long,
     mut output: *mut ::core::ffi::c_uint,
 ) -> bool {
-    if input < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(input) {
         if php_dom_follow_spec_intern(intern) {
             *output = input as ::core::ffi::c_uint;
         } else {
@@ -2028,7 +2028,7 @@ unsafe extern "C" fn dom_character_data_delete_data(
     node = (*((*intern).ptr as *mut php_libxml_node_ptr)).node;
     let mut cur: *const xmlChar = php_dom_get_content_or_empty(node as *const xmlNode);
     length = xmlUTF8Strlen(cur);
-    if offset < 0 as zend_long
+    if php_zend_type_core::value_is_negative(offset)
         || (offset > 2147483647 as ::core::ffi::c_int as zend_long) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         || (count_input > 2147483647 as ::core::ffi::c_int as zend_long)
@@ -2043,7 +2043,7 @@ unsafe extern "C" fn dom_character_data_delete_data(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if offset > 0 as zend_long {
+    if php_zend_type_core::value_is_positive(offset) {
         substring = xmlUTF8Strsub(
             cur,
             0 as ::core::ffi::c_int,
@@ -2125,7 +2125,7 @@ unsafe extern "C" fn dom_character_data_replace_data(
     node = (*((*intern).ptr as *mut php_libxml_node_ptr)).node;
     let mut cur: *const xmlChar = php_dom_get_content_or_empty(node as *const xmlNode);
     length = xmlUTF8Strlen(cur);
-    if offset < 0 as zend_long
+    if php_zend_type_core::value_is_negative(offset)
         || (offset > 2147483647 as ::core::ffi::c_int as zend_long) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         || (count_input > 2147483647 as ::core::ffi::c_int as zend_long)
@@ -2140,7 +2140,7 @@ unsafe extern "C" fn dom_character_data_replace_data(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if offset > 0 as zend_long {
+    if php_zend_type_core::value_is_positive(offset) {
         substring = xmlUTF8Strsub(
             cur,
             0 as ::core::ffi::c_int,

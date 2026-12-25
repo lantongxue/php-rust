@@ -349,7 +349,7 @@ unsafe extern "C" fn zend_string_finit_fast(
 ) -> *mut zend_string {
     if len > 1 as size_t {
         return zend_string_finit(str, len, 0 as ::core::ffi::c_int != 0, fallible);
-    } else if len == 0 as size_t {
+    } else if php_zend_type_core::value_is_zero(len) {
         return zend_empty_string;
     } else {
         return zend_one_char_string[*str as zend_uchar as usize];
@@ -1670,7 +1670,7 @@ unsafe extern "C" fn mb_wchar_to_iso2022jp(
                 s = 0x2172 as ::core::ffi::c_uint;
             } else if w == 0xffe2 as uint32_t {
                 s = 0x224c as ::core::ffi::c_uint;
-            } else if w != 0 as uint32_t {
+            } else if php_zend_type_core::value_is_nonzero(w) {
                 (*buf).out = out;
                 (*buf).limit = limit;
                 mb_illegal_output(
@@ -1922,7 +1922,7 @@ unsafe extern "C" fn mb_wchar_to_jis(
                 s = 0x2172 as ::core::ffi::c_uint;
             } else if w == 0xffe2 as uint32_t {
                 s = 0x224c as ::core::ffi::c_uint;
-            } else if w != 0 as uint32_t {
+            } else if php_zend_type_core::value_is_nonzero(w) {
                 (*buf).out = out;
                 (*buf).limit = limit;
                 mb_illegal_output(
@@ -3442,7 +3442,7 @@ unsafe extern "C" fn mb_wchar_to_iso2022jp_kddi(
                     i_3 += 1;
                 }
             }
-            if w == 0 as uint32_t {
+            if php_zend_type_core::value_is_zero(w) {
                 s = 0 as ::core::ffi::c_uint;
             }
         }
@@ -7593,7 +7593,7 @@ unsafe extern "C" fn lookup_wchar(mut w: uint32_t) -> ::core::ffi::c_uint {
             s = 0x2172 as ::core::ffi::c_uint;
         } else if w == 0xffe2 as uint32_t {
             s = 0x224c as ::core::ffi::c_uint;
-        } else if w == 0 as uint32_t {
+        } else if php_zend_type_core::value_is_zero(w) {
             return 0 as ::core::ffi::c_uint;
         }
     }
@@ -11709,7 +11709,7 @@ unsafe extern "C" fn mb_wchar_to_sjis(
                 s = 0x2172 as ::core::ffi::c_uint;
             } else if w == 0xffe2 as uint32_t {
                 s = 0x224c as ::core::ffi::c_uint;
-            } else if w != 0 as uint32_t {
+            } else if php_zend_type_core::value_is_nonzero(w) {
                 (*buf).out = out;
                 (*buf).limit = limit;
                 mb_illegal_output(
@@ -17752,7 +17752,7 @@ unsafe extern "C" fn mb_wchar_to_cp932(
             s1 = 0x2172 as ::core::ffi::c_uint;
         } else if w == 0xffe2 as uint32_t {
             s1 = 0x224c as ::core::ffi::c_uint;
-        } else if w == 0 as uint32_t {
+        } else if php_zend_type_core::value_is_zero(w) {
             out = mb_convert_buf_add(out, 0 as ::core::ffi::c_char);
             continue;
         }
@@ -17923,7 +17923,7 @@ unsafe extern "C" fn mb_wchar_to_sjiswin(
             s1 = 0x2172 as ::core::ffi::c_uint;
         } else if w == 0xffe2 as uint32_t {
             s1 = 0x224c as ::core::ffi::c_uint;
-        } else if w == 0 as uint32_t {
+        } else if php_zend_type_core::value_is_zero(w) {
             out = mb_convert_buf_add(out, 0 as ::core::ffi::c_char);
             continue;
         }
@@ -20163,7 +20163,7 @@ unsafe extern "C" fn mb_wchar_to_eucjp(
                 s = 0x2172 as ::core::ffi::c_uint;
             } else if w == 0xffe2 as uint32_t {
                 s = 0x224c as ::core::ffi::c_uint;
-            } else if w == 0 as uint32_t {
+            } else if php_zend_type_core::value_is_zero(w) {
                 out = mb_convert_buf_add(out, 0 as ::core::ffi::c_char);
                 continue;
             } else {
@@ -20874,7 +20874,7 @@ unsafe extern "C" fn mb_wchar_to_eucjpwin(
         in_0 = in_0.offset(1);
         let mut w: uint32_t = *fresh317;
         let mut s: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
-        if w == 0 as uint32_t {
+        if php_zend_type_core::value_is_zero(w) {
             out = mb_convert_buf_add(out, 0 as ::core::ffi::c_char);
         } else {
             if w == 0xaf as uint32_t {
@@ -21471,7 +21471,7 @@ unsafe extern "C" fn mb_wchar_to_cp51932(
         in_0 = in_0.offset(1);
         let mut w: uint32_t = *fresh354;
         let mut s: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
-        if w == 0 as uint32_t {
+        if php_zend_type_core::value_is_zero(w) {
             out = mb_convert_buf_add(out, 0 as ::core::ffi::c_char);
         } else {
             if w >= ucs_a1_jis_table_min as uint32_t && w < ucs_a1_jis_table_max as uint32_t {
@@ -22994,7 +22994,7 @@ unsafe extern "C" fn mb_wchar_to_euctw(
             s = ucs_r_cns11643_table[w.wrapping_sub(ucs_r_cns11643_table_min as uint32_t) as usize];
         }
         if php_zend_type_core::value_is_zero(s) {
-            if w == 0 as uint32_t {
+            if php_zend_type_core::value_is_zero(w) {
                 out = mb_convert_buf_add(out, 0 as ::core::ffi::c_char);
             } else {
                 (*buf).out = out;
@@ -23740,7 +23740,7 @@ unsafe extern "C" fn mb_wchar_to_uhc(
                 as ::core::ffi::c_uint;
         }
         if php_zend_type_core::value_is_zero(s) {
-            if w == 0 as uint32_t {
+            if php_zend_type_core::value_is_zero(w) {
                 out = mb_convert_buf_add(out, 0 as ::core::ffi::c_char);
             } else {
                 (*buf).out = out;
@@ -26132,7 +26132,7 @@ unsafe extern "C" fn mb_wchar_to_gb18030(
         in_0 = in_0.offset(1);
         let mut w: uint32_t = *fresh405;
         let mut s: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
-        if w == 0 as uint32_t {
+        if php_zend_type_core::value_is_zero(w) {
             out = mb_convert_buf_add(out, 0 as ::core::ffi::c_char);
         } else {
             if w >= ucs_a1_cp936_table_min as uint32_t && w < ucs_a1_cp936_table_max as uint32_t {
@@ -27018,7 +27018,7 @@ unsafe extern "C" fn mb_wchar_to_cp936(
             }
         }
         if php_zend_type_core::value_is_zero(s) {
-            if w == 0 as uint32_t {
+            if php_zend_type_core::value_is_zero(w) {
                 out = mb_convert_buf_add(out, 0 as ::core::ffi::c_char);
             } else {
                 (*buf).out = out;
@@ -27463,7 +27463,7 @@ unsafe extern "C" fn mb_wchar_to_gb18030_2022(
         in_0 = in_0.offset(1);
         let mut w: uint32_t = *fresh428;
         let mut s: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
-        if w == 0 as uint32_t {
+        if php_zend_type_core::value_is_zero(w) {
             out = mb_convert_buf_add(out, 0 as ::core::ffi::c_char);
         } else {
             if w >= ucs_a1_cp936_table_min as uint32_t && w < ucs_a1_cp936_table_max as uint32_t {
@@ -28588,7 +28588,7 @@ unsafe extern "C" fn mb_wchar_to_big5(
                 as ::core::ffi::c_uint;
         }
         if php_zend_type_core::value_is_zero(s) {
-            if w == 0 as uint32_t {
+            if php_zend_type_core::value_is_zero(w) {
                 out = mb_convert_buf_add(out, 0 as ::core::ffi::c_char);
             } else {
                 (*buf).out = out;
@@ -28933,7 +28933,7 @@ unsafe extern "C" fn mb_wchar_to_cp950(
             s = 0xa1fe as ::core::ffi::c_uint;
         }
         if php_zend_type_core::value_is_zero(s) {
-            if w == 0 as uint32_t {
+            if php_zend_type_core::value_is_zero(w) {
                 out = mb_convert_buf_add(out, 0 as ::core::ffi::c_char);
             } else {
                 (*buf).out = out;

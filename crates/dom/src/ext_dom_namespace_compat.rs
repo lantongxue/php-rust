@@ -2206,7 +2206,7 @@ unsafe extern "C" fn dom_create_owned_ns(
         ::core::mem::size_of::<xmlNs>() as size_t,
     );
     (*ns).type_0 = XML_NAMESPACE_DECL;
-    (*ns).prefix = if (*prefix).len == 0 as size_t {
+    (*ns).prefix = if php_zend_type_core::value_is_zero((*prefix).len) {
         ::core::ptr::null_mut::<xmlChar>()
     } else {
         &raw mut (*prefix).val as *mut ::core::ffi::c_char as *mut xmlChar
@@ -2226,7 +2226,7 @@ pub unsafe extern "C" fn php_dom_libxml_ns_mapper_get_ns(
     if php_zend_type_core::ptr_is_absent(prefix.is_null()) {
         prefix = zend_empty_string as *mut zend_string;
     }
-    if (*prefix).len == 0 as size_t && (*uri).len == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*prefix).len) && php_zend_type_core::value_is_zero((*uri).len) {
         return ::core::ptr::null_mut::<xmlNs>();
     }
     let mut prefix_map: *mut HashTable = php_dom_libxml_ns_mapper_ensure_prefix_map(
@@ -2257,7 +2257,7 @@ pub unsafe extern "C" fn php_dom_libxml_ns_mapper_get_ns_raw_prefix_string(
     mut uri: *mut zend_string,
 ) -> xmlNsPtr {
     let mut ns: xmlNsPtr = ::core::ptr::null_mut::<xmlNs>();
-    if prefix_len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(prefix_len) {
         ns = php_dom_libxml_ns_mapper_get_ns(
             mapper,
             zend_empty_string as *mut zend_string,
@@ -2957,7 +2957,7 @@ pub unsafe extern "C" fn dom_unlink_ns_decls(mut links: *mut HashTable) {
                 loop {
                     let fresh0 = (*data).value.lval;
                     (*data).value.lval = (*data).value.lval - 1;
-                    if !(fresh0 > 0 as zend_long) {
+                    if !(php_zend_type_core::value_is_positive(fresh0)) {
                         break;
                     }
                     let mut ns: xmlNsPtr = (*node_0).nsDef as xmlNsPtr;

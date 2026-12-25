@@ -1494,7 +1494,7 @@ unsafe extern "C" fn dom_html_collection_named_item(
         context_intern: ::core::ptr::null_mut::<dom_object>(),
         node: ::core::ptr::null_mut::<xmlNode>(),
     };
-    if (*key).len == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*key).len) {
         return ret;
     }
     let mut intern: *mut dom_object = php_dom_obj_from_obj(zobj);
@@ -1708,7 +1708,7 @@ pub unsafe extern "C" fn dom_html_collection_has_dimension(
         return (dom_html_collection_named_item(index.c2rust_unnamed.str_0, object).node
             != NULL_0 as xmlNodePtr) as ::core::ffi::c_int
     } else {
-        return (index.c2rust_unnamed.lval >= 0 as zend_long
+        return (php_zend_type_core::value_is_nonnegative(index.c2rust_unnamed.lval)
             && index.c2rust_unnamed.lval
                 < php_dom_get_nodelist_length(php_dom_obj_from_obj(object)))
             as ::core::ffi::c_int

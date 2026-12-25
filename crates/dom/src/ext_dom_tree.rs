@@ -1866,7 +1866,7 @@ pub unsafe extern "C" fn dom_zvals_to_single_node(
     let mut newNodeObj: *mut dom_object = ::core::ptr::null_mut::<dom_object>();
     documentNode = dom_doc_from_context_node(contextNode as xmlNodePtr) as *mut xmlDoc;
     let mut node: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
-    if nodesc == 1 as uint32_t {
+    if php_zend_type_core::value_is_one(nodesc) {
         if zval_get_type(nodes) as ::core::ffi::c_int == IS_OBJECT {
             return dom_object_get_node(
                 php_dom_obj_from_obj((*nodes).value.obj as *mut zend_object),

@@ -1813,9 +1813,9 @@ unsafe extern "C" fn dom_map_get_attributes_item(
 ) {
     let mut nodep: xmlNodePtr = dom_object_get_node((*map).baseobj);
     let mut itemnode: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
-    if php_zend_type_core::ptr_is_present(nodep.is_null()) && index >= 0 as zend_long {
+    if php_zend_type_core::ptr_is_present(nodep.is_null()) && php_zend_type_core::value_is_nonnegative(index) {
         itemnode = (*nodep).properties as xmlNodePtr;
-        while index > 0 as zend_long && php_zend_type_core::ptr_is_present(itemnode.is_null()) {
+        while php_zend_type_core::value_is_positive(index) && php_zend_type_core::ptr_is_present(itemnode.is_null()) {
             itemnode = (*itemnode).next as xmlNodePtr;
             index -= 1;
         }
@@ -1829,7 +1829,7 @@ unsafe extern "C" fn dom_map_get_nodes_item(
 ) {
     let mut nodep: xmlNodePtr = dom_object_get_node((*map).baseobj);
     let mut itemnode: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
-    if php_zend_type_core::ptr_is_present(nodep.is_null()) && index >= 0 as zend_long {
+    if php_zend_type_core::ptr_is_present(nodep.is_null()) && php_zend_type_core::value_is_nonnegative(index) {
         let mut start_point: dom_node_idx_pair = dom_obj_map_get_start_point(
             map,
             nodep,
@@ -1840,7 +1840,7 @@ unsafe extern "C" fn dom_map_get_nodes_item(
         } else {
             dom_nodelist_iter_start_first_child(nodep)
         };
-        while start_point.index > 0 as zend_long && php_zend_type_core::ptr_is_present(itemnode.is_null()) {
+        while php_zend_type_core::value_is_positive(start_point.index) && php_zend_type_core::ptr_is_present(itemnode.is_null()) {
             itemnode = (*itemnode).next as xmlNodePtr;
             start_point.index -= 1;
         }
@@ -1857,7 +1857,7 @@ unsafe extern "C" fn dom_map_get_elements_item(
 ) {
     let mut nodep: xmlNodePtr = dom_object_get_node((*map).baseobj);
     let mut itemnode: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
-    if php_zend_type_core::ptr_is_present(nodep.is_null()) && index >= 0 as zend_long {
+    if php_zend_type_core::ptr_is_present(nodep.is_null()) && php_zend_type_core::value_is_nonnegative(index) {
         let mut start_point: dom_node_idx_pair = dom_obj_map_get_start_point(
             map,
             nodep,
@@ -1874,7 +1874,7 @@ unsafe extern "C" fn dom_map_get_elements_item(
                 itemnode = (*itemnode).next as xmlNodePtr;
             }
         }
-        while start_point.index > 0 as zend_long && php_zend_type_core::ptr_is_present(itemnode.is_null()) {
+        while php_zend_type_core::value_is_positive(start_point.index) && php_zend_type_core::ptr_is_present(itemnode.is_null()) {
             loop {
                 itemnode = (*itemnode).next as xmlNodePtr;
                 if !(php_zend_type_core::ptr_is_present(itemnode.is_null())
@@ -1925,7 +1925,7 @@ unsafe extern "C" fn dom_map_get_by_tag_name_item(
 ) {
     let mut nodep: xmlNodePtr = dom_object_get_node((*map).baseobj);
     let mut itemnode: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
-    if php_zend_type_core::ptr_is_present(nodep.is_null()) && index >= 0 as zend_long {
+    if php_zend_type_core::ptr_is_present(nodep.is_null()) && php_zend_type_core::value_is_nonnegative(index) {
         let mut count: zend_long = 0 as zend_long;
         let mut start_point: dom_node_idx_pair = dom_obj_map_get_start_point(
             map,
@@ -1959,7 +1959,7 @@ unsafe extern "C" fn dom_map_get_by_class_name_item(
 ) {
     let mut nodep: xmlNodePtr = dom_object_get_node((*map).baseobj);
     let mut itemnode: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
-    if php_zend_type_core::ptr_is_present(nodep.is_null()) && index >= 0 as zend_long {
+    if php_zend_type_core::ptr_is_present(nodep.is_null()) && php_zend_type_core::value_is_nonnegative(index) {
         let mut start_point: dom_node_idx_pair = dom_obj_map_get_start_point(
             map,
             nodep,
@@ -1978,7 +1978,7 @@ unsafe extern "C" fn dom_map_get_by_class_name_item(
                 );
             }
         }
-        while start_point.index > 0 as zend_long && php_zend_type_core::ptr_is_present(itemnode.is_null()) {
+        while php_zend_type_core::value_is_positive(start_point.index) && php_zend_type_core::ptr_is_present(itemnode.is_null()) {
             itemnode = php_dom_next_in_tree_order(
                 itemnode as *const xmlNode,
                 nodep as *const xmlNode,
@@ -2061,7 +2061,7 @@ pub unsafe extern "C" fn php_dom_get_nodelist_length(
             &raw mut (*objmap).cache_tag,
             nodep as *const xmlNode,
         ) {
-            if (*objmap).cached_length >= 0 as zend_long {
+            if php_zend_type_core::value_is_nonnegative((*objmap).cached_length) {
                 return (*objmap).cached_length;
             }
         } else {

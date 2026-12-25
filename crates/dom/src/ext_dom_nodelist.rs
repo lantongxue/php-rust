@@ -1555,7 +1555,7 @@ pub unsafe extern "C" fn zim_DOMNodeList_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -1655,7 +1655,7 @@ pub unsafe extern "C" fn zim_DOMNodeList_getIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -1751,7 +1751,7 @@ pub unsafe extern "C" fn dom_modern_nodelist_has_dimension(
         zend_illegal_container_offset((*(*object).ce).name, member, BP_VAR_IS);
         return 0 as ::core::ffi::c_int;
     }
-    return (index.c2rust_unnamed.lval >= 0 as zend_long
+    return (php_zend_type_core::value_is_nonnegative(index.c2rust_unnamed.lval)
         && index.c2rust_unnamed.lval
             < php_dom_get_nodelist_length(php_dom_obj_from_obj(object)))
         as ::core::ffi::c_int;

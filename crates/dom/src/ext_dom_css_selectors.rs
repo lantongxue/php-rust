@@ -2115,7 +2115,7 @@ unsafe extern "C" fn dom_parse_selector(
         let mut nr_of_messages: size_t = lexbor_array_obj_length(
             &raw mut (*(*parser).log).messages,
         );
-        if nr_of_messages > 0 as size_t {
+        if php_zend_type_core::value_is_positive(nr_of_messages) {
             let mut msg: *mut lxb_css_log_message_t = lexbor_array_obj_get(
                 &raw mut (*(*parser).log).messages,
                 0 as size_t,

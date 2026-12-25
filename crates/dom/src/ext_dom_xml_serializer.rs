@@ -2671,7 +2671,7 @@ unsafe extern "C" fn dom_retrieve_a_preferred_prefix_string(
     let mut __ht: *const HashTable = list;
     let mut _idx: zend_ulong = (*__ht).nNumUsed as zend_ulong;
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked.offset(_idx as isize);
-    while _idx > 0 as zend_ulong {
+    while php_zend_type_core::value_is_positive(_idx) {
         _z = _z.offset(-1);
         _idx = _idx.wrapping_sub(1);
         if (zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
@@ -3160,7 +3160,7 @@ unsafe extern "C" fn dom_xml_serialize_comment_node(
                 return -(1 as ::core::ffi::c_int);
             }
             let mut len: size_t = strlen(ptr as *const ::core::ffi::c_char);
-            if len > 0 as size_t
+            if php_zend_type_core::value_is_positive(len)
                 && *ptr.offset(len.wrapping_sub(1 as size_t) as isize)
                     as ::core::ffi::c_int == '-' as i32
             {

@@ -2070,7 +2070,7 @@ pub unsafe extern "C" fn zim_DOMText_splitText(
         return;
     }
     node = (*((*intern).ptr as *mut php_libxml_node_ptr)).node;
-    if offset < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(offset) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8
@@ -2119,7 +2119,7 @@ pub unsafe extern "C" fn zim_DOMText_isWhitespaceInElementContent(
     let mut node: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut intern: *mut dom_object = ::core::ptr::null_mut::<dom_object>();
     id = &raw mut (*execute_data).This;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int

@@ -1302,7 +1302,7 @@ pub unsafe extern "C" fn zim_DOMEntityReference___construct(
     }
     name_valid = xmlValidateName(name as *mut xmlChar, 0 as ::core::ffi::c_int)
         as size_t;
-    if name_valid != 0 as size_t {
+    if php_zend_type_core::value_is_nonzero(name_valid) {
         php_dom_throw_error(INVALID_CHARACTER_ERR, true_0 != 0);
         return;
     }

@@ -2536,7 +2536,7 @@ pub unsafe extern "C" fn zim_DOMElement___construct(
         php_dom_throw_error(INVALID_CHARACTER_ERR, true_0 != 0);
         return;
     }
-    if uri_len > 0 as size_t {
+    if php_zend_type_core::value_is_positive(uri_len) {
         errorcode = dom_check_qname(
             name,
             &raw mut localname,
@@ -2595,7 +2595,7 @@ pub unsafe extern "C" fn zim_DOMElement___construct(
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return;
     }
-    if value_len > 0 as size_t {
+    if php_zend_type_core::value_is_positive(value_len) {
         xmlNodeSetContentLen(
             nodep,
             value as *mut xmlChar,
@@ -3005,7 +3005,7 @@ pub unsafe extern "C" fn zim_DOMElement_getAttributeNames(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -3235,7 +3235,7 @@ pub unsafe extern "C" fn zim_DOMElement_setAttribute(
         }
         return;
     }
-    if name_len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(name_len) {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
@@ -3481,7 +3481,7 @@ unsafe extern "C" fn dom_deep_ns_redef(
     let ref mut fresh1 = (*worklist.offset(0 as ::core::ffi::c_int as isize)).defined_ns;
     *fresh1 = ::core::ptr::null_mut::<xmlNs>();
     let mut worklist_size: size_t = 1 as size_t;
-    's_13: while worklist_size > 0 as size_t {
+    's_13: while php_zend_type_core::value_is_positive(worklist_size) {
         worklist_size = worklist_size.wrapping_sub(1);
         let mut current_worklist_item: *mut dom_deep_ns_redef_item = worklist
             .offset(worklist_size as isize) as *mut dom_deep_ns_redef_item;
@@ -4341,7 +4341,7 @@ unsafe extern "C" fn dom_get_attribute_ns(
     mut should_free_result: *mut bool,
 ) -> *const xmlChar {
     let mut follow_spec: bool = php_dom_follow_spec_intern(intern);
-    if follow_spec as ::core::ffi::c_int != 0 && uri_len == 0 as size_t {
+    if follow_spec as ::core::ffi::c_int != 0 && php_zend_type_core::value_is_zero(uri_len) {
         uri = ::core::ptr::null::<::core::ffi::c_char>();
     }
     let mut strattr: *mut xmlChar = xmlGetNsProp(
@@ -4453,7 +4453,7 @@ unsafe extern "C" fn dom_set_attribute_ns_legacy(
     mut name_len: size_t,
     mut value: *const ::core::ffi::c_char,
 ) {
-    if name_len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(name_len) {
         zend_argument_must_not_be_empty_error(2 as uint32_t);
         return;
     }
@@ -4478,7 +4478,7 @@ unsafe extern "C" fn dom_set_attribute_ns_legacy(
     );
     if errorcode == 0 as ::core::ffi::c_int {
         dom_mark_ids_modified((*intern).document);
-        if uri_len > 0 as size_t {
+        if php_zend_type_core::value_is_positive(uri_len) {
             nodep = xmlHasNsProp(
                 elemp as *const xmlNode,
                 localname as *mut xmlChar,
@@ -4812,7 +4812,7 @@ pub unsafe extern "C" fn zim_DOMElement_removeAttributeNS(
     }
     nodep = (*((*intern).ptr as *mut php_libxml_node_ptr)).node as *mut xmlNode;
     let mut follow_spec: bool = php_dom_follow_spec_intern(intern);
-    if follow_spec as ::core::ffi::c_int != 0 && uri_len == 0 as size_t {
+    if follow_spec as ::core::ffi::c_int != 0 && php_zend_type_core::value_is_zero(uri_len) {
         uri = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     attrp = xmlHasNsProp(nodep, name as *mut xmlChar, uri as *mut xmlChar)
@@ -4882,7 +4882,7 @@ pub unsafe extern "C" fn zim_DOMElement_getAttributeNodeNS(
     }
     elemp = (*((*intern).ptr as *mut php_libxml_node_ptr)).node;
     let mut follow_spec: bool = php_dom_follow_spec_intern(intern);
-    if follow_spec as ::core::ffi::c_int != 0 && uri_len == 0 as size_t {
+    if follow_spec as ::core::ffi::c_int != 0 && php_zend_type_core::value_is_zero(uri_len) {
         uri = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     attrp = xmlHasNsProp(
@@ -5232,7 +5232,7 @@ unsafe extern "C" fn dom_element_set_id_attribute_ns(
         return;
     }
     elemp = (*((*intern).ptr as *mut php_libxml_node_ptr)).node;
-    if modern as ::core::ffi::c_int != 0 && uri_len == 0 as size_t {
+    if modern as ::core::ffi::c_int != 0 && php_zend_type_core::value_is_zero(uri_len) {
         uri = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     attrp = xmlHasNsProp(
@@ -5336,7 +5336,7 @@ pub unsafe extern "C" fn zim_DOMElement_remove(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut dom_object = ::core::ptr::null_mut::<dom_object>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -5396,7 +5396,7 @@ pub unsafe extern "C" fn zim_DOMElement_after(
         let mut _num_varargs: uint32_t = _num_args
             .wrapping_sub(_i)
             .wrapping_sub(0 as uint32_t);
-        if (_num_varargs > 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+        if (php_zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
             args = _real_arg.offset(1 as ::core::ffi::c_int as isize);
@@ -5471,7 +5471,7 @@ pub unsafe extern "C" fn zim_DOMElement_before(
         let mut _num_varargs: uint32_t = _num_args
             .wrapping_sub(_i)
             .wrapping_sub(0 as uint32_t);
-        if (_num_varargs > 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+        if (php_zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
             args = _real_arg.offset(1 as ::core::ffi::c_int as isize);
@@ -5546,7 +5546,7 @@ pub unsafe extern "C" fn zim_DOMElement_append(
         let mut _num_varargs: uint32_t = _num_args
             .wrapping_sub(_i)
             .wrapping_sub(0 as uint32_t);
-        if (_num_varargs > 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+        if (php_zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
             args = _real_arg.offset(1 as ::core::ffi::c_int as isize);
@@ -5621,7 +5621,7 @@ pub unsafe extern "C" fn zim_DOMElement_prepend(
         let mut _num_varargs: uint32_t = _num_args
             .wrapping_sub(_i)
             .wrapping_sub(0 as uint32_t);
-        if (_num_varargs > 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+        if (php_zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
             args = _real_arg.offset(1 as ::core::ffi::c_int as isize);
@@ -5696,7 +5696,7 @@ pub unsafe extern "C" fn zim_DOMElement_replaceWith(
         let mut _num_varargs: uint32_t = _num_args
             .wrapping_sub(_i)
             .wrapping_sub(0 as uint32_t);
-        if (_num_varargs > 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+        if (php_zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
             args = _real_arg.offset(1 as ::core::ffi::c_int as isize);
@@ -5771,7 +5771,7 @@ pub unsafe extern "C" fn zim_DOMElement_replaceChildren(
         let mut _num_varargs: uint32_t = _num_args
             .wrapping_sub(_i)
             .wrapping_sub(0 as uint32_t);
-        if (_num_varargs > 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+        if (php_zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
             args = _real_arg.offset(1 as ::core::ffi::c_int as isize);
@@ -7175,7 +7175,7 @@ unsafe extern "C" fn dom_element_get_in_scope_namespace_info(
     let mut _p: *mut Bucket = (*__ht).c2rust_unnamed.arData.offset(_idx as isize);
     let mut _z: *mut zval = ::core::ptr::null_mut::<zval>();
     _idx = (*__ht).nNumUsed;
-    while _idx > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_idx) {
         _p = _p.offset(-1);
         _z = &raw mut (*_p).val as *mut zval;
         if 0 as ::core::ffi::c_int != 0
@@ -7188,7 +7188,7 @@ unsafe extern "C" fn dom_element_get_in_scope_namespace_info(
         {
             prefix_0 = (*_p).key as *mut zend_string;
             ns_0 = (*_z).value.ptr as xmlNsPtr;
-            if !((*prefix_0).len == 0 as size_t
+            if !(php_zend_type_core::value_is_zero((*prefix_0).len)
                 && (php_zend_type_core::ptr_is_absent(ns_0.is_null()) || php_zend_type_core::ptr_is_absent((*ns_0).href.is_null())
                     || *(*ns_0).href as ::core::ffi::c_int == '\0' as i32))
             {
@@ -7199,7 +7199,7 @@ unsafe extern "C" fn dom_element_get_in_scope_namespace_info(
                 };
                 object_init_ex(&raw mut zv_0, dom_namespace_info_class_entry);
                 let mut obj: *mut zend_object = zv_0.value.obj as *mut zend_object;
-                if (*prefix_0).len != 0 as size_t {
+                if php_zend_type_core::value_is_nonzero((*prefix_0).len) {
                     let mut __z: *mut zval = (&raw mut (*obj).properties_table
                         as *mut zval)
                         .offset(0 as ::core::ffi::c_int as isize) as *mut zval;
@@ -7261,7 +7261,7 @@ pub unsafe extern "C" fn zim_Dom_Element_getInScopeNamespaces(
     let mut id: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut nodep: *mut xmlNode = ::core::ptr::null_mut::<xmlNode>();
     let mut intern: *mut dom_object = ::core::ptr::null_mut::<dom_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -7307,7 +7307,7 @@ pub unsafe extern "C" fn zim_Dom_Element_getDescendantNamespaces(
     let mut id: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut nodep: *mut xmlNode = ::core::ptr::null_mut::<xmlNode>();
     let mut intern: *mut dom_object = ::core::ptr::null_mut::<dom_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();

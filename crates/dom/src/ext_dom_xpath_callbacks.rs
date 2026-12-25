@@ -3032,7 +3032,7 @@ unsafe extern "C" fn php_dom_xpath_is_callback_name_valid(
     mut name: *const zend_string,
     mut name_validation: php_dom_xpath_callback_name_validation,
 ) -> bool {
-    if (*name).len == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*name).len) {
         return false_0 != 0;
     }
     if name_validation as ::core::ffi::c_uint
@@ -3181,7 +3181,7 @@ unsafe extern "C" fn php_dom_xpath_callback_ns_update_method_handler(
             as *mut ::core::ffi::c_char)
             .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z;
             if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z = __z.offset(1);
@@ -4115,7 +4115,7 @@ unsafe extern "C" fn php_dom_xpath_callback_fetch_args(
     mut intern: *mut dom_object,
     mut proxy_factory: php_dom_xpath_callbacks_proxy_factory,
 ) -> *mut zval {
-    if param_count == 0 as uint32_t {
+    if php_zend_type_core::value_is_zero(param_count) {
         return ::core::ptr::null_mut::<zval>();
     }
     let mut params: *mut zval = _safe_emalloc(

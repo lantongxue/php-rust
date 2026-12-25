@@ -261,7 +261,7 @@ pub unsafe extern "C" fn mbfl_memory_device_init(
     mut initsz: size_t,
     mut allocsz: size_t,
 ) {
-    (*device).buffer = (if initsz > 0 as size_t {
+    (*device).buffer = (if php_zend_type_core::value_is_positive(initsz) {
         if 0 != 0 {
             if initsz <= 8 as size_t {
                 _emalloc_8()
@@ -374,7 +374,7 @@ pub unsafe extern "C" fn mbfl_memory_device_reset(mut device: *mut mbfl_memory_d
 }
 #[no_mangle]
 pub unsafe extern "C" fn mbfl_memory_device_unput(mut device: *mut mbfl_memory_device) {
-    if (*device).pos > 0 as size_t {
+    if php_zend_type_core::value_is_positive((*device).pos) {
         (*device).pos = (*device).pos.wrapping_sub(1);
     }
 }

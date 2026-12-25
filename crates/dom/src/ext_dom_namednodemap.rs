@@ -1536,7 +1536,7 @@ pub unsafe extern "C" fn zim_DOMNamedNodeMap_item(
         }
         return;
     }
-    if index < 0 as zend_long
+    if php_zend_type_core::value_is_negative(index)
         || (index > 2147483647 as ::core::ffi::c_int as zend_long) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
     {
@@ -1584,7 +1584,7 @@ pub unsafe extern "C" fn zim_DOMNamedNodeMap_getNamedItemNS(
     intern = php_dom_obj_from_obj((*execute_data).This.value.obj as *mut zend_object);
     objmap = (*intern).ptr as *mut dom_nnodemap_object;
     if php_zend_type_core::ptr_is_present(objmap.is_null()) {
-        if urilen == 0 as size_t && php_zend_type_core::ptr_is_present((*objmap).baseobj.is_null())
+        if php_zend_type_core::value_is_zero(urilen) && php_zend_type_core::ptr_is_present((*objmap).baseobj.is_null())
             && php_dom_follow_spec_intern((*objmap).baseobj) as ::core::ffi::c_int != 0
         {
             uri = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -1597,7 +1597,7 @@ pub unsafe extern "C" fn zim_DOMNamedNodeMap_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -1615,7 +1615,7 @@ pub unsafe extern "C" fn zim_DOMNamedNodeMap_getIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();

@@ -3876,7 +3876,7 @@ unsafe extern "C" fn zend_string_finit_fast(
 ) -> *mut zend_string {
     if len > 1 as size_t {
         return zend_string_finit(str, len, 0 as ::core::ffi::c_int != 0, fallible)
-    } else if len == 0 as size_t {
+    } else if php_zend_type_core::value_is_zero(len) {
         return zend_empty_string
     } else {
         return zend_one_char_string[*str as zend_uchar as usize]
@@ -12190,7 +12190,7 @@ unsafe extern "C" fn dom_nodelist_has_dimension(
     if dom_nodemap_or_nodelist_process_offset_as_named(member, &raw mut offset) {
         return 0 as ::core::ffi::c_int;
     }
-    return (offset >= 0 as zend_long
+    return (php_zend_type_core::value_is_nonnegative(offset)
         && offset < php_dom_get_nodelist_length(php_dom_obj_from_obj(object)))
         as ::core::ffi::c_int;
 }
@@ -12335,7 +12335,7 @@ unsafe extern "C" fn dom_nodemap_read_dimension(
         );
         return rv;
     }
-    if (lval < 0 as zend_long
+    if (php_zend_type_core::value_is_negative(lval)
         || (lval > 2147483647 as ::core::ffi::c_int as zend_long) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
@@ -12380,7 +12380,7 @@ unsafe extern "C" fn dom_nodemap_has_dimension(
             ::core::ptr::null::<::core::ffi::c_char>(),
         ) as ::core::ffi::c_int;
     }
-    return (offset >= 0 as zend_long
+    return (php_zend_type_core::value_is_nonnegative(offset)
         && offset < php_dom_get_namednodemap_length(php_dom_obj_from_obj(object)))
         as ::core::ffi::c_int;
 }
@@ -12485,11 +12485,11 @@ unsafe extern "C" fn dom_modern_nodemap_has_dimension(
         }
     } else if zval_get_type(member) as ::core::ffi::c_int == IS_LONG {
         let mut offset: zend_long = (*member).value.lval;
-        return (offset >= 0 as zend_long
+        return (php_zend_type_core::value_is_nonnegative(offset)
             && offset < php_dom_get_namednodemap_length(obj)) as ::core::ffi::c_int;
     } else if zval_get_type(member) as ::core::ffi::c_int == IS_DOUBLE {
         let mut offset_0: zend_long = zend_dval_to_lval_safe((*member).value.dval);
-        return (offset_0 >= 0 as zend_long
+        return (php_zend_type_core::value_is_nonnegative(offset_0)
             && offset_0 < php_dom_get_namednodemap_length(obj)) as ::core::ffi::c_int;
     } else {
         zend_illegal_container_offset((*(*object).ce).name, member, BP_VAR_IS);

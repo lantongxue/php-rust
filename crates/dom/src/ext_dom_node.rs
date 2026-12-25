@@ -5357,7 +5357,7 @@ pub unsafe extern "C" fn zim_DOMNode_hasChildNodes(
 ) {
     let mut nodep: *mut xmlNode = ::core::ptr::null_mut::<xmlNode>();
     let mut intern: *mut dom_object = ::core::ptr::null_mut::<dom_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -5495,7 +5495,7 @@ pub unsafe extern "C" fn zim_DOMNode_normalize(
     let mut nodep: *mut xmlNode = ::core::ptr::null_mut::<xmlNode>();
     let mut intern: *mut dom_object = ::core::ptr::null_mut::<dom_object>();
     id = &raw mut (*execute_data).This;
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -5548,7 +5548,7 @@ pub unsafe extern "C" fn zim_DOMNode_hasAttributes(
 ) {
     let mut nodep: *mut xmlNode = ::core::ptr::null_mut::<xmlNode>();
     let mut intern: *mut dom_object = ::core::ptr::null_mut::<dom_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -6295,7 +6295,7 @@ unsafe extern "C" fn dom_node_lookup_prefix(
         return;
     }
     nodep = (*((*intern).ptr as *mut php_libxml_node_ptr)).node;
-    if uri_len > 0 as size_t {
+    if php_zend_type_core::value_is_positive(uri_len) {
         match (*nodep).type_0 as ::core::ffi::c_uint {
             1 => {
                 lookupp = nodep;
@@ -6585,7 +6585,7 @@ pub unsafe extern "C" fn zim_DOMNode_isDefaultNamespace(
         return;
     }
     nodep = (*((*intern).ptr as *mut php_libxml_node_ptr)).node;
-    if uri_len > 0 as size_t {
+    if php_zend_type_core::value_is_positive(uri_len) {
         if (*nodep).type_0 as ::core::ffi::c_uint
             == XML_DOCUMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
             || (*nodep).type_0 as ::core::ffi::c_uint
@@ -6701,7 +6701,7 @@ pub unsafe extern "C" fn zim_Dom_Node_isDefaultNamespace(
         return;
     }
     nodep = (*((*intern).ptr as *mut php_libxml_node_ptr)).node;
-    if uri_len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(uri_len) {
         uri = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     let mut ns_uri: *const ::core::ffi::c_char = dom_locate_a_namespace(
@@ -6808,7 +6808,7 @@ pub unsafe extern "C" fn zim_DOMNode_lookupNamespaceURI(
     }
     nodep = (*((*intern).ptr as *mut php_libxml_node_ptr)).node;
     if php_dom_follow_spec_intern(intern) {
-        if php_zend_type_core::ptr_is_present(prefix.is_null()) && (*prefix).len == 0 as size_t {
+        if php_zend_type_core::ptr_is_present(prefix.is_null()) && php_zend_type_core::value_is_zero((*prefix).len) {
             prefix = ::core::ptr::null_mut::<zend_string>();
         }
         let mut ns_uri: *const ::core::ffi::c_char = dom_locate_a_namespace(
@@ -7153,7 +7153,7 @@ unsafe extern "C" fn dom_canonicalization(
                         );
                     let mut _z_0: *mut zval = (*__ht_0).c2rust_unnamed.arPacked
                         as *mut zval;
-                    while _count > 0 as uint32_t {
+                    while php_zend_type_core::value_is_positive(_count) {
                         if !((zval_get_type(_z_0) as ::core::ffi::c_int
                             == 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                             as ::core::ffi::c_long != 0)
@@ -7244,7 +7244,7 @@ unsafe extern "C" fn dom_canonicalization(
                 (*return_value).u1.type_info = IS_FALSE as uint32_t;
             } else if mode == 0 as ::core::ffi::c_int {
                 let mut size: size_t = xmlOutputBufferGetSize(buf);
-                if size > 0 as size_t {
+                if php_zend_type_core::value_is_positive(size) {
                     let mut __z: *mut zval = return_value;
                     let mut __s: *mut zend_string = zend_string_init(
                         xmlOutputBufferGetContent(buf) as *mut ::core::ffi::c_char,
@@ -7307,7 +7307,7 @@ unsafe extern "C" fn dom_node_get_node_path(
     let mut value: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -7367,7 +7367,7 @@ pub unsafe extern "C" fn zim_DOMNode_getLineNo(
     let mut id: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut nodep: *mut xmlNode = ::core::ptr::null_mut::<xmlNode>();
     let mut intern: *mut dom_object = ::core::ptr::null_mut::<dom_object>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -8047,7 +8047,7 @@ pub unsafe extern "C" fn zim_DOMNode___sleep(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -8067,7 +8067,7 @@ pub unsafe extern "C" fn zim_DOMNode___wakeup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();

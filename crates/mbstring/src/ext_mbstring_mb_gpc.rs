@@ -2412,9 +2412,9 @@ pub unsafe extern "C" fn _php_mb_encoding_handler_ex(
                     );
                 } else {
                     num = n;
-                    if (*info).num_from_encodings == 0 as size_t {
+                    if php_zend_type_core::value_is_zero((*info).num_from_encodings) {
                         from_encoding = &raw const mbfl_encoding_pass;
-                    } else if (*info).num_from_encodings == 1 as size_t {
+                    } else if php_zend_type_core::value_is_one((*info).num_from_encodings) {
                         from_encoding = *(*info)
                             .from_encodings
                             .offset(0 as ::core::ffi::c_int as isize);

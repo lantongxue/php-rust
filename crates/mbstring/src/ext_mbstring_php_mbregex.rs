@@ -3044,7 +3044,7 @@ unsafe extern "C" fn _php_mb_regex_get_option_string(
     let mut p: *mut ::core::ffi::c_char = str;
     let mut c: ::core::ffi::c_char = 0;
     if option as ::core::ffi::c_uint & ONIG_OPTION_IGNORECASE != 0 as ::core::ffi::c_uint {
-        if len_left > 0 as size_t {
+        if php_zend_type_core::value_is_positive(len_left) {
             len_left = len_left.wrapping_sub(1);
             let fresh0 = p;
             p = p.offset(1);
@@ -3053,7 +3053,7 @@ unsafe extern "C" fn _php_mb_regex_get_option_string(
         len_req = len_req.wrapping_add(1);
     }
     if option as ::core::ffi::c_uint & ONIG_OPTION_EXTEND != 0 as ::core::ffi::c_uint {
-        if len_left > 0 as size_t {
+        if php_zend_type_core::value_is_positive(len_left) {
             len_left = len_left.wrapping_sub(1);
             let fresh1 = p;
             p = p.offset(1);
@@ -3064,7 +3064,7 @@ unsafe extern "C" fn _php_mb_regex_get_option_string(
     if option as ::core::ffi::c_uint & (ONIG_OPTION_MULTILINE | ONIG_OPTION_SINGLELINE)
         == ONIG_OPTION_MULTILINE | ONIG_OPTION_SINGLELINE
     {
-        if len_left > 0 as size_t {
+        if php_zend_type_core::value_is_positive(len_left) {
             len_left = len_left.wrapping_sub(1);
             let fresh2 = p;
             p = p.offset(1);
@@ -3073,7 +3073,7 @@ unsafe extern "C" fn _php_mb_regex_get_option_string(
         len_req = len_req.wrapping_add(1);
     } else {
         if option as ::core::ffi::c_uint & ONIG_OPTION_MULTILINE != 0 as ::core::ffi::c_uint {
-            if len_left > 0 as size_t {
+            if php_zend_type_core::value_is_positive(len_left) {
                 len_left = len_left.wrapping_sub(1);
                 let fresh3 = p;
                 p = p.offset(1);
@@ -3082,7 +3082,7 @@ unsafe extern "C" fn _php_mb_regex_get_option_string(
             len_req = len_req.wrapping_add(1);
         }
         if option as ::core::ffi::c_uint & ONIG_OPTION_SINGLELINE != 0 as ::core::ffi::c_uint {
-            if len_left > 0 as size_t {
+            if php_zend_type_core::value_is_positive(len_left) {
                 len_left = len_left.wrapping_sub(1);
                 let fresh4 = p;
                 p = p.offset(1);
@@ -3092,7 +3092,7 @@ unsafe extern "C" fn _php_mb_regex_get_option_string(
         }
     }
     if option as ::core::ffi::c_uint & ONIG_OPTION_FIND_LONGEST != 0 as ::core::ffi::c_uint {
-        if len_left > 0 as size_t {
+        if php_zend_type_core::value_is_positive(len_left) {
             len_left = len_left.wrapping_sub(1);
             let fresh5 = p;
             p = p.offset(1);
@@ -3101,7 +3101,7 @@ unsafe extern "C" fn _php_mb_regex_get_option_string(
         len_req = len_req.wrapping_add(1);
     }
     if option as ::core::ffi::c_uint & ONIG_OPTION_FIND_NOT_EMPTY != 0 as ::core::ffi::c_uint {
-        if len_left > 0 as size_t {
+        if php_zend_type_core::value_is_positive(len_left) {
             len_left = len_left.wrapping_sub(1);
             let fresh6 = p;
             p = p.offset(1);
@@ -3128,7 +3128,7 @@ unsafe extern "C" fn _php_mb_regex_get_option_string(
         c = 'd' as i32 as ::core::ffi::c_char;
     }
     if c as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
-        if len_left > 0 as size_t {
+        if php_zend_type_core::value_is_positive(len_left) {
             len_left = len_left.wrapping_sub(1);
             let fresh7 = p;
             p = p.offset(1);
@@ -3136,7 +3136,7 @@ unsafe extern "C" fn _php_mb_regex_get_option_string(
         }
         len_req = len_req.wrapping_add(1);
     }
-    if len_left > 0 as size_t {
+    if php_zend_type_core::value_is_positive(len_left) {
         len_left = len_left.wrapping_sub(1);
         let fresh8 = p;
         p = p.offset(1);
@@ -3523,7 +3523,7 @@ unsafe extern "C" fn _php_mb_onig_search(
     let mut mp: *mut OnigMatchParam = onig_new_match_param();
     let mut err: ::core::ffi::c_int = 0;
     onig_initialize_match_param(mp);
-    if (mbstring_globals.regex_stack_limit < 0 as zend_long
+    if (php_zend_type_core::value_is_negative(mbstring_globals.regex_stack_limit)
         || mbstring_globals.regex_stack_limit
             > (2147483647 as ::core::ffi::c_int as ::core::ffi::c_uint)
                 .wrapping_mul(2 as ::core::ffi::c_uint)
@@ -3536,7 +3536,7 @@ unsafe extern "C" fn _php_mb_onig_search(
             mbstring_globals.regex_stack_limit as ::core::ffi::c_uint,
         );
     }
-    if (mbstring_globals.regex_retry_limit < 0 as zend_long
+    if (php_zend_type_core::value_is_negative(mbstring_globals.regex_retry_limit)
         || mbstring_globals.regex_retry_limit
             > (2147483647 as ::core::ffi::c_int as ::core::ffi::c_uint)
                 .wrapping_mul(2 as ::core::ffi::c_uint)
@@ -3583,7 +3583,7 @@ unsafe extern "C" fn _php_mb_regex_ereg_exec(
     {
         return;
     }
-    if arg_pattern_len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(arg_pattern_len) {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
@@ -4054,7 +4054,7 @@ pub unsafe extern "C" fn zif_mb_split(
     {
         return;
     }
-    if count > 0 as zend_ulong {
+    if php_zend_type_core::value_is_positive(count) {
         count = count.wrapping_sub(1);
     }
     if !php_mb_check_encoding(string, string_len, php_mb_regex_get_mbctype_encoding()) {
@@ -4087,7 +4087,7 @@ pub unsafe extern "C" fn zif_mb_split(
     chunk_pos = pos;
     err = 0 as ::core::ffi::c_int;
     regs = onig_region_new();
-    while count != 0 as zend_ulong
+    while php_zend_type_core::value_is_nonzero(count)
         && (pos.offset_from(string as *mut OnigUChar) as ::core::ffi::c_long as size_t) < string_len
     {
         let mut beg: size_t = 0;
@@ -4215,7 +4215,7 @@ pub unsafe extern "C" fn zif_mb_ereg_match(
     }
     mp = onig_new_match_param();
     onig_initialize_match_param(mp);
-    if mbstring_globals.regex_stack_limit > 0 as zend_long
+    if php_zend_type_core::value_is_positive(mbstring_globals.regex_stack_limit)
         && mbstring_globals.regex_stack_limit < UINT_MAX as zend_long
     {
         onig_set_match_stack_limit_size_of_match_param(
@@ -4223,7 +4223,7 @@ pub unsafe extern "C" fn zif_mb_ereg_match(
             mbstring_globals.regex_stack_limit as ::core::ffi::c_uint,
         );
     }
-    if mbstring_globals.regex_retry_limit > 0 as zend_long
+    if php_zend_type_core::value_is_positive(mbstring_globals.regex_retry_limit)
         && mbstring_globals.regex_retry_limit < UINT_MAX as zend_long
     {
         onig_set_retry_limit_in_match_of_match_param(
@@ -4513,7 +4513,7 @@ pub unsafe extern "C" fn zif_mb_ereg_search_init(
     {
         return;
     }
-    if php_zend_type_core::ptr_is_present(arg_pattern.is_null()) && arg_pattern_len == 0 as size_t {
+    if php_zend_type_core::ptr_is_present(arg_pattern.is_null()) && php_zend_type_core::value_is_zero(arg_pattern_len) {
         zend_argument_must_not_be_empty_error(2 as uint32_t);
         return;
     }
@@ -4582,7 +4582,7 @@ pub unsafe extern "C" fn zif_mb_ereg_search_getregs(
     let mut beg: ::core::ffi::c_int = 0;
     let mut end: ::core::ffi::c_int = 0;
     let mut str: *mut OnigUChar = ::core::ptr::null_mut::<OnigUChar>();
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4670,7 +4670,7 @@ pub unsafe extern "C" fn zif_mb_ereg_search_getpos(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4701,7 +4701,7 @@ pub unsafe extern "C" fn zif_mb_ereg_search_setpos(
     {
         return;
     }
-    if position < 0 as zend_long
+    if php_zend_type_core::value_is_negative(position)
         && !(zval_get_type(&raw mut (*mbstring_globals.mb_regex_globals).search_str)
             as ::core::ffi::c_int
             == IS_UNDEF)
@@ -4713,7 +4713,7 @@ pub unsafe extern "C" fn zif_mb_ereg_search_setpos(
             .wrapping_add((*(*mbstring_globals.mb_regex_globals).search_str.value.str_0).len)
             as zend_long as zend_long;
     }
-    if position < 0 as zend_long
+    if php_zend_type_core::value_is_negative(position)
         || !(zval_get_type(&raw mut (*mbstring_globals.mb_regex_globals).search_str)
             as ::core::ffi::c_int
             == IS_UNDEF)

@@ -1751,7 +1751,7 @@ pub unsafe extern "C" fn zim_DOMAttr___construct(
     intern = php_dom_obj_from_obj((*execute_data).This.value.obj as *mut zend_object);
     name_valid = xmlValidateName(name as *mut xmlChar, 0 as ::core::ffi::c_int)
         as size_t;
-    if name_valid != 0 as size_t {
+    if php_zend_type_core::value_is_nonzero(name_valid) {
         php_dom_throw_error(INVALID_CHARACTER_ERR, true_0 != 0);
         return;
     }
@@ -1899,7 +1899,7 @@ pub unsafe extern "C" fn zim_DOMAttr_isId(
 ) {
     let mut intern: *mut dom_object = ::core::ptr::null_mut::<dom_object>();
     let mut attrp: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();

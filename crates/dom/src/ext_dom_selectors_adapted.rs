@@ -3183,7 +3183,7 @@ unsafe extern "C" fn lxb_selectors_state_after_nth_child(
         lxb_css_selector_pseudo_t,
     >();
     current = (*selectors).current;
-    if (*current).index == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*current).index) {
         (*selectors).current = (*(*selectors).current).parent;
         lxb_selectors_switch_to_not_found(selectors, (*selectors).current);
         return (*(*selectors).current).entry;
@@ -3263,7 +3263,7 @@ unsafe extern "C" fn lxb_selectors_match(
             let mut trg: dom_lxb_str_wrapper = lxb_selectors_adapted_attr_value(
                 dom_attr,
             );
-            if trg.str_0.length == 0 as size_t {
+            if php_zend_type_core::value_is_zero(trg.str_0.length) {
                 dom_lxb_str_wrapper_release(&raw mut trg);
                 return false_0 != 0;
             }
@@ -3365,7 +3365,7 @@ unsafe extern "C" fn lxb_selectors_match_class(
         data = data.offset(1);
     }
     if end.offset_from(pos) as ::core::ffi::c_long as size_t == (*src).length
-        && (*src).length != 0 as size_t
+        && php_zend_type_core::value_is_nonzero((*src).length)
     {
         if quirks {
             is_it = lexbor_str_data_ncasecmp(pos, (*src).data, (*src).length);
@@ -3431,7 +3431,7 @@ unsafe extern "C" fn lxb_selectors_match_attribute_value(
             return false_0 != 0;
         }
         3 => {
-            if (*src).length != 0 as size_t && (*trg).length >= (*src).length {
+            if php_zend_type_core::value_is_nonzero((*src).length) && (*trg).length >= (*src).length {
                 if ins {
                     return lexbor_str_data_ncasecmp(
                         (*trg).data,
@@ -3444,7 +3444,7 @@ unsafe extern "C" fn lxb_selectors_match_attribute_value(
             return false_0 != 0;
         }
         4 => {
-            if (*src).length != 0 as size_t && (*trg).length >= (*src).length {
+            if php_zend_type_core::value_is_nonzero((*src).length) && (*trg).length >= (*src).length {
                 let mut dif: size_t = (*trg).length.wrapping_sub((*src).length);
                 if ins {
                     return lexbor_str_data_ncasecmp(
@@ -3462,7 +3462,7 @@ unsafe extern "C" fn lxb_selectors_match_attribute_value(
             return false_0 != 0;
         }
         5 => {
-            if (*src).length == 0 as size_t {
+            if php_zend_type_core::value_is_zero((*src).length) {
                 return false_0 != 0;
             }
             if ins {

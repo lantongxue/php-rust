@@ -3021,7 +3021,7 @@ unsafe extern "C" fn dom_xpath_intern_from_entry(
                     ),
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
@@ -3233,7 +3233,7 @@ unsafe extern "C" fn dom_xpath_construct(
     let mut intern: *mut dom_xpath_object = php_xpath_obj_from_obj(
         (*execute_data).This.value.obj as *mut zend_object,
     );
-    if ((*intern).evaluation_depth > 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_positive((*intern).evaluation_depth)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_throw_error(

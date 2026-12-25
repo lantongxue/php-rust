@@ -3284,13 +3284,13 @@ unsafe extern "C" fn zend_memnstr(
 ) -> *const ::core::ffi::c_char {
     let mut p: *const ::core::ffi::c_char = haystack;
     let mut off_s: size_t = 0;
-    if needle_len == 1 as size_t {
+    if php_zend_type_core::value_is_one(needle_len) {
         return memchr(
             p as *const ::core::ffi::c_void,
             *needle as ::core::ffi::c_int,
             end.offset_from(p) as ::core::ffi::c_long as size_t,
         ) as *const ::core::ffi::c_char
-    } else if (needle_len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long
+    } else if (php_zend_type_core::value_is_zero(needle_len)) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         return p
@@ -4237,7 +4237,7 @@ pub unsafe extern "C" fn zim_DOMDocument_createDocumentFragment(
     let mut docp: xmlDocPtr = ::core::ptr::null_mut::<xmlDoc>();
     let mut intern: *mut dom_object = ::core::ptr::null_mut::<dom_object>();
     id = &raw mut (*execute_data).This;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -5255,7 +5255,7 @@ pub unsafe extern "C" fn zim_DOMDocument_createAttributeNS(
                 php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
                 return;
             }
-            if php_zend_type_core::ptr_is_present(uri.is_null()) && (*uri).len > 0 as size_t {
+            if php_zend_type_core::ptr_is_present(uri.is_null()) && php_zend_type_core::value_is_positive((*uri).len) {
                 if php_dom_follow_spec_intern(intern) {
                     let mut ns_mapper: *mut php_dom_libxml_ns_mapper = php_dom_get_ns_mapper(
                         intern,
@@ -5750,7 +5750,7 @@ pub unsafe extern "C" fn zim_DOMDocument_normalizeDocument(
     let mut docp: xmlDocPtr = ::core::ptr::null_mut::<xmlDoc>();
     let mut intern: *mut dom_object = ::core::ptr::null_mut::<dom_object>();
     id = &raw mut (*execute_data).This;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -5806,7 +5806,7 @@ pub unsafe extern "C" fn zim_DOMDocument___construct(
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return;
     }
-    if encoding_len > 0 as size_t {
+    if php_zend_type_core::value_is_positive(encoding_len) {
         (*docp).encoding = xmlStrdup(encoding as *const xmlChar);
     }
     intern = php_dom_obj_from_obj((*execute_data).This.value.obj as *mut zend_object);
@@ -6106,7 +6106,7 @@ unsafe extern "C" fn php_dom_finish_loading_document(
         newdoc as xmlNodePtr,
         intern as *mut ::core::ffi::c_void,
     );
-    if old_modification_nr != 0 as size_t {
+    if php_zend_type_core::value_is_nonzero(old_modification_nr) {
         (*(*intern).document).cache_tag.modification_nr = old_modification_nr;
         php_libxml_invalidate_node_list_cache((*intern).document);
     }
@@ -6218,7 +6218,7 @@ pub unsafe extern "C" fn zim_DOMDocument_save(
     {
         return;
     }
-    if file_len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(file_len) {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
@@ -6619,7 +6619,7 @@ pub unsafe extern "C" fn zim_DOMDocument_validate(
     let mut intern: *mut dom_object = ::core::ptr::null_mut::<dom_object>();
     let mut cvp: *mut xmlValidCtxt = ::core::ptr::null_mut::<xmlValidCtxt>();
     id = &raw mut (*execute_data).This;
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         SUCCESS as ::core::ffi::c_int
@@ -7440,7 +7440,7 @@ pub unsafe extern "C" fn zim_DOMDocument_saveHTMLFile(
     {
         return;
     }
-    if file_len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(file_len) {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }

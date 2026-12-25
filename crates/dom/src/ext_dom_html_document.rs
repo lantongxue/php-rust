@@ -4317,7 +4317,7 @@ unsafe extern "C" fn dom_lexbor_libxml2_bridge_tree_error_reporter(
 ) {
     let mut application_data: *mut dom_lexbor_libxml2_bridge_application_data = application_data_voidptr
         as *mut dom_lexbor_libxml2_bridge_application_data;
-    if line == 1 as size_t
+    if php_zend_type_core::value_is_one(line)
         && (*application_data).html_no_implied as ::core::ffi::c_int != 0
         && (*error).id as ::core::ffi::c_uint
             == LXB_HTML_RULES_ERROR_UNTOININMO as ::core::ffi::c_int
@@ -4913,7 +4913,7 @@ unsafe extern "C" fn dom_parse_decode_encode_finish(
     let mut decoding_buffer_size: size_t = lxb_encoding_decode_buf_used(
         &raw mut (*decoding_encoding_ctx).decode,
     );
-    if decoding_buffer_size > 0 as size_t {
+    if php_zend_type_core::value_is_positive(decoding_buffer_size) {
         let mut codepoints_ref: *const lxb_codepoint_t = &raw mut (*decoding_encoding_ctx)
             .codepoints as *mut lxb_codepoint_t as *const lxb_codepoint_t;
         let mut codepoints_end: *const lxb_codepoint_t = codepoints_ref
@@ -5191,7 +5191,7 @@ pub unsafe extern "C" fn zim_Dom_HTMLDocument_createFromString(
         {
             parser = (*document).dom_document.parser as *mut lxb_html_parser_t;
             loop {
-                if !(source_len > 0 as size_t) {
+                if !(php_zend_type_core::value_is_positive(source_len)) {
                     current_block = 12997042908615822766;
                     break;
                 }
@@ -5536,7 +5536,7 @@ pub unsafe extern "C" fn zim_Dom_HTMLDocument_createFromFile(
                     &raw mut buf as *mut ::core::ffi::c_char,
                     ::core::mem::size_of::<[::core::ffi::c_char; 4096]>() as size_t,
                 );
-                if !(read > 0 as ssize_t) {
+                if !(php_zend_type_core::value_is_positive(read)) {
                     current_block = 12930649117290160518;
                     break;
                 }
@@ -6137,7 +6137,7 @@ pub unsafe extern "C" fn zim_Dom_HTMLDocument_saveHtmlFile(
     {
         return;
     }
-    if file_len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(file_len) {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }

@@ -2262,7 +2262,7 @@ pub unsafe extern "C" fn dom_ordered_set_all_contained(
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut still_needed: uint32_t = zend_hash_num_elements(token_set);
     value = value.offset(strspn(value, ascii_whitespace) as isize);
-    while *value as ::core::ffi::c_int != '\0' as i32 && still_needed > 0 as uint32_t {
+    while *value as ::core::ffi::c_int != '\0' as i32 && php_zend_type_core::value_is_positive(still_needed) {
         let mut start: *const ::core::ffi::c_char = value;
         value = value.offset(strcspn(value, ascii_whitespace) as isize);
         let mut length: size_t = value.offset_from(start) as ::core::ffi::c_long
@@ -2401,7 +2401,7 @@ pub unsafe extern "C" fn dom_ordered_set_all_contained(
         }
         _p = _p.offset(1);
     }
-    return still_needed == 0 as uint32_t;
+    return php_zend_type_core::value_is_zero(still_needed);
 }
 unsafe extern "C" fn dom_ordered_set_serializer(
     mut token_set: *mut HashTable,
@@ -2450,7 +2450,7 @@ unsafe extern "C" fn dom_ordered_set_serializer(
         }
         _p = _p.offset(1);
     }
-    if length == 0 as size_t {
+    if php_zend_type_core::value_is_zero(length) {
         let mut ret: *mut ::core::ffi::c_char = (if 0 != 0 {
             if 1 as ::core::ffi::c_int <= 8 as ::core::ffi::c_int {
                 _emalloc_8()
@@ -2766,7 +2766,7 @@ unsafe extern "C" fn dom_token_list_item_exists(
 ) -> bool {
     dom_token_list_ensure_set_up_to_date(token_list);
     let mut token_set: *mut HashTable = &raw mut (*token_list).token_set;
-    return index >= 0 as zend_long
+    return php_zend_type_core::value_is_nonnegative(index)
         && index < zend_hash_num_elements(token_set) as zend_long;
 }
 unsafe extern "C" fn dom_token_list_item_read(
@@ -2776,11 +2776,11 @@ unsafe extern "C" fn dom_token_list_item_read(
 ) {
     dom_token_list_ensure_set_up_to_date(token_list);
     let mut token_set: *mut HashTable = &raw mut (*token_list).token_set;
-    if index >= 0 as zend_long && index < zend_hash_num_elements(token_set) as zend_long
+    if php_zend_type_core::value_is_nonnegative(index) && index < zend_hash_num_elements(token_set) as zend_long
     {
         let mut position: HashPosition = 0;
         zend_hash_internal_pointer_reset_ex(token_set, &raw mut position);
-        while index > 0 as zend_long {
+        while php_zend_type_core::value_is_positive(index) {
             zend_hash_move_forward_ex(token_set, &raw mut position);
             index -= 1;
         }
@@ -3144,7 +3144,7 @@ pub unsafe extern "C" fn zim_Dom_TokenList_contains(
     }) as uint32_t;
 }
 unsafe extern "C" fn dom_validate_token(mut str: *const zend_string) -> bool {
-    if (*str).len == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*str).len) {
         php_dom_throw_error_with_message(
             SYNTAX_ERR,
             b"The empty string is not a valid token\0" as *const u8
@@ -3235,7 +3235,7 @@ pub unsafe extern "C" fn zim_Dom_TokenList_add(
         let mut _num_varargs: uint32_t = _num_args
             .wrapping_sub(_i)
             .wrapping_sub(0 as uint32_t);
-        if (_num_varargs > 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+        if (php_zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
             args = _real_arg.offset(1 as ::core::ffi::c_int as isize);
@@ -3316,7 +3316,7 @@ pub unsafe extern "C" fn zim_Dom_TokenList_remove(
         let mut _num_varargs: uint32_t = _num_args
             .wrapping_sub(_i)
             .wrapping_sub(0 as uint32_t);
-        if (_num_varargs > 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+        if (php_zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
             args = _real_arg.offset(1 as ::core::ffi::c_int as isize);
@@ -3730,7 +3730,7 @@ pub unsafe extern "C" fn zim_Dom_TokenList_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
@@ -3750,7 +3750,7 @@ pub unsafe extern "C" fn zim_Dom_TokenList_getIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();

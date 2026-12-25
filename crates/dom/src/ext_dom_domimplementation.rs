@@ -1429,14 +1429,14 @@ pub unsafe extern "C" fn zim_DOMImplementation_createDocumentType(
     {
         return;
     }
-    if name_len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(name_len) {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
-    if publicid_len > 0 as size_t {
+    if php_zend_type_core::value_is_positive(publicid_len) {
         pch1 = publicid as *mut xmlChar;
     }
-    if systemid_len > 0 as size_t {
+    if php_zend_type_core::value_is_positive(systemid_len) {
         pch2 = systemid as *mut xmlChar;
     }
     if !strstr(name, b"%00\0" as *const u8 as *const ::core::ffi::c_char).is_null() {
@@ -1613,7 +1613,7 @@ pub unsafe extern "C" fn zim_DOMImplementation_createDocument(
     } else {
         doctobj = ::core::ptr::null_mut::<dom_object>();
     }
-    if name_len > 0 as size_t {
+    if php_zend_type_core::value_is_positive(name_len) {
         errorcode = dom_check_qname(
             name,
             &raw mut localname,
@@ -1621,7 +1621,7 @@ pub unsafe extern "C" fn zim_DOMImplementation_createDocument(
             1 as ::core::ffi::c_int,
             name_len as ::core::ffi::c_int,
         );
-        if errorcode == 0 as ::core::ffi::c_int && uri_len > 0 as size_t
+        if errorcode == 0 as ::core::ffi::c_int && php_zend_type_core::value_is_positive(uri_len)
             && {
                 nsptr = xmlNewNs(
                     ::core::ptr::null_mut::<xmlNode>(),
@@ -1761,7 +1761,7 @@ pub unsafe extern "C" fn zim_Dom_Implementation_createDocument(
             b"UTF-8\0" as *const u8 as *const ::core::ffi::c_char as *mut xmlChar,
         );
         element = ::core::ptr::null_mut::<xmlNode>();
-        if (*qualified_name).len != 0 as size_t {
+        if php_zend_type_core::value_is_nonzero((*qualified_name).len) {
             let mut errorcode: ::core::ffi::c_int = dom_validate_and_extract(
                 uri,
                 qualified_name,
