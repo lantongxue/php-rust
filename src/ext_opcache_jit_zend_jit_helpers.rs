@@ -44,16 +44,24 @@
 //! landed IR call sites. No naked trampoline,
 //! unlike the vm_helpers module.
 //!
-//! Remaining helpers.c (1645-3498) lands in the
-//! next chunk; its jit_deferred_abort! stubs in
-//! the IR module stay loud until then.
+//! Round 603 appends helpers.c 1645-3498
+//! (assign_dim/concat/isset/fetch_global/verify
+//! slow/fetch_obj slow+dynamic families,
+//! typed-ref and typed-prop assign/inc/dec,
+//! invalid array/property helpers, array_free/
+//! dup/add_arrays, assign_obj(_op), inc/dec obj
+//! helpers, uninit_static_prop, free_trampoline,
+//! exception_in_interrupt_handler, rope_end),
+//! replacing the remaining 70 jit_deferred_abort!
+//! stubs in the IR module; zend_jit_helpers.c is
+//! then fully translated. JIT still degraded.
 
 #![allow(non_camel_case_types, non_upper_case_globals, dead_code)]
 
 use ::core::ffi::{c_char, c_int, c_void};
 
 use crate::ext_opcache_jit_zend_jit_ir::{
-    executor_globals, func_fn_flags, func_scope, func_type, CG_ARENA_OFFSET, CG_MAP_PTR_BASE_OFFSET, CE_CE_FLAGS_OFFSET, CE_CONSTRUCTOR_OFFSET, CE_NAME_OFFSET, EG_CURRENT_EXECUTE_DATA_OFFSET, EG_EXCEPTION_OFFSET, EG_FUNCTION_TABLE_OFFSET, EG_OPLINE_BEFORE_EXCEPTION_OFFSET, EG_UNINITIALIZED_ZVAL_OFFSET, EG_VM_STACK_END_OFFSET, EG_VM_STACK_TOP_OFFSET, E_WARNING, EX_FUNC_OFFSET, EX_OPLINE_OFFSET, EX_RUN_TIME_CACHE_OFFSET, EX_THIS_NUM_ARGS_OFFSET, EX_THIS_OFFSET, EX_THIS_TYPE_INFO_OFFSET, HASH_FLAG_PACKED, HASH_TABLE_U_FLAGS_OFFSET, IS_CONST, IS_CV, IS_OBJECT, IS_REFERENCE, IS_STRING, IS_TMP_VAR, IS_UNDEF, IS_UNUSED, IS_VAR, OBJECT_CE_OFFSET, OP_ARRAY_CACHE_SIZE_OFFSET, OP_ARRAY_LAST_VAR_OFFSET, OP_ARRAY_NUM_ARGS_OFFSET, OP_ARRAY_RUN_TIME_CACHE_OFFSET, OP_ARRAY_T_OFFSET, OP_ARRAY_VARS_OFFSET, ZEND_ACC_CALL_VIA_TRAMPOLINE, ZEND_ACC_TRAIT, ZEND_CALL_ALLOCATED, ZEND_CALL_FRAME_SLOT, ZEND_CALL_HAS_THIS, ZEND_CALL_NESTED_FUNCTION, ZEND_REFERENCE_VAL_OFFSET, ZEND_USER_FUNCTION, HashTable, zend_class_entry, zend_execute_data, zend_function, zend_long, zend_op, zend_op_array, zend_string, zend_ulong, znode_op, zval, z_lval_p, z_type_p, BP_VAR_IS, BP_VAR_R, BP_VAR_RW, HASH_TABLE_AR_PACKED_OFFSET, HASH_TABLE_N_NUM_USED_OFFSET, IS_DOUBLE, IS_FALSE, IS_LONG, IS_NULL, IS_RESOURCE, IS_TRUE, ZEND_ASSIGN_DIM, ZEND_HANDLE_EXCEPTION, ZEND_ISSET_ISEMPTY_DIM_OBJ, ZEND_STRING_LEN_OFFSET, ZEND_STRING_VAL_OFFSET, zend_string_release, BP_VAR_UNSET, BP_VAR_W, IS_ARRAY_EX, IS_INDIRECT, IS_STRING_EX, IS_STR_INTERNED, ZEND_FETCH_DIM_UNSET, ZEND_OP_DATA,
+    executor_globals, func_fn_flags, func_scope, func_type, CG_ARENA_OFFSET, CG_MAP_PTR_BASE_OFFSET, CE_CE_FLAGS_OFFSET, CE_CONSTRUCTOR_OFFSET, CE_NAME_OFFSET, EG_CURRENT_EXECUTE_DATA_OFFSET, EG_EXCEPTION_OFFSET, EG_FUNCTION_TABLE_OFFSET, EG_OPLINE_BEFORE_EXCEPTION_OFFSET, EG_UNINITIALIZED_ZVAL_OFFSET, EG_VM_STACK_END_OFFSET, EG_VM_STACK_TOP_OFFSET, E_WARNING, EX_FUNC_OFFSET, EX_OPLINE_OFFSET, EX_RUN_TIME_CACHE_OFFSET, EX_THIS_NUM_ARGS_OFFSET, EX_THIS_OFFSET, EX_THIS_TYPE_INFO_OFFSET, HASH_FLAG_PACKED, HASH_TABLE_U_FLAGS_OFFSET, IS_CONST, IS_CV, IS_OBJECT, IS_REFERENCE, IS_STRING, IS_TMP_VAR, IS_UNDEF, IS_UNUSED, IS_VAR, OBJECT_CE_OFFSET, OP_ARRAY_CACHE_SIZE_OFFSET, OP_ARRAY_LAST_VAR_OFFSET, OP_ARRAY_NUM_ARGS_OFFSET, OP_ARRAY_RUN_TIME_CACHE_OFFSET, OP_ARRAY_T_OFFSET, OP_ARRAY_VARS_OFFSET, ZEND_ACC_CALL_VIA_TRAMPOLINE, ZEND_ACC_TRAIT, ZEND_CALL_ALLOCATED, ZEND_CALL_FRAME_SLOT, ZEND_CALL_HAS_THIS, ZEND_CALL_NESTED_FUNCTION, ZEND_REFERENCE_VAL_OFFSET, ZEND_USER_FUNCTION, HashTable, zend_class_entry, zend_execute_data, zend_function, zend_long, zend_op, zend_op_array, zend_string, zend_ulong, znode_op, zval, z_lval_p, z_type_p, BP_VAR_IS, BP_VAR_R, BP_VAR_RW, HASH_TABLE_AR_PACKED_OFFSET, HASH_TABLE_N_NUM_USED_OFFSET, IS_DOUBLE, IS_FALSE, IS_LONG, IS_NULL, IS_RESOURCE, IS_TRUE, ZEND_ASSIGN_DIM, ZEND_HANDLE_EXCEPTION, ZEND_ISSET_ISEMPTY_DIM_OBJ, ZEND_STRING_LEN_OFFSET, ZEND_STRING_VAL_OFFSET, zend_string_release, BP_VAR_UNSET, BP_VAR_W, IS_ARRAY_EX, IS_INDIRECT, IS_STRING_EX, IS_STR_INTERNED, ZEND_FETCH_DIM_UNSET, ZEND_OP_DATA, binary_op_type, zend_property_info, zend_type, IS_REFERENCE_EX, MAY_BE_ARRAY, MAY_BE_DOUBLE, ZEND_ACC_PPP_SET_MASK, ZEND_ACC_READONLY, ZEND_ASSIGN, ZEND_FETCH_DIM_WRITE, ZEND_FETCH_OBJ_FLAGS, ZEND_FETCH_REF, FUNC_FUNCTION_NAME_OFFSET, GC_INFO_MASK, GC_NOT_COLLECTABLE, SUCCESS, ZEND_ADD_ARRAY_ELEMENT, ZEND_ADD_ARRAY_UNPACK, ZEND_LONG_MAX, ZEND_LONG_MIN, ZEND_ROPE_ADD, ZEND_ROPE_INIT, zend_arg_info, EG_SYMBOL_TABLE_OFFSET, HASH_TABLE_AR_DATA_OFFSET, BUCKET_KEY_OFFSET, BUCKET_H_OFFSET, SIZEOF_BUCKET, _ZEND_TYPE_MASK,
 };
 
 // ===== part A: zend_jit_helpers.c:1-457 =====
@@ -3650,4 +3658,4941 @@ pub unsafe extern "C" fn zend_jit_fetch_dim_obj_rw_helper(
     result: *mut zval,
 ) {
     zend_jit_fetch_dim_obj_helper(object_ptr, dim, result, BP_VAR_RW as c_int)
+}
+
+// ===== part A (R603): zend_jit_helpers.c:1645-2256 =====
+//
+// zend_jit_assign_dim_fetch_w_helper,
+// zend_jit_assign_dim_helper,
+// zend_jit_assign_dim_op_helper,
+// zend_jit_fast_assign_concat_helper,
+// zend_jit_fast_concat_helper,
+// zend_jit_fast_concat_tmp_helper,
+// zend_jit_isset_dim_helper, zend_jit_free_call_frame,
+// zend_jit_fetch_global_helper, zend_jit_verify_arg_slow,
+// zend_jit_verify_return_slow, zend_jit_fetch_obj_r_slow,
+// zend_jit_fetch_obj_r_dynamic, zend_jit_fetch_obj_is_slow,
+// zend_jit_fetch_obj_is_dynamic, zend_jit_fetch_obj_r_slow_ex,
+// zend_jit_fetch_obj_r_dynamic_ex,
+// zend_jit_fetch_obj_is_slow_ex,
+// zend_jit_fetch_obj_is_dynamic_ex (19 exported helpers).
+//
+// Spliced after the R602 parts (helpers.c:1-1644) in
+// src/ext_opcache_jit_zend_jit_helpers.rs; this fragment
+// assumes that module's header/imports and its merged
+// extern block, plus the import additions listed in
+// partA-notes.txt. Build shape: x86_64, non-ZTS,
+// ZEND_VM_KIND=HYBRID, HAVE_GCC_GLOBAL_REGS=1,
+// ZEND_DEBUG=0 (measured, see partA-notes.txt). There is
+// no conditional compilation inside 1645-2256 itself.
+//
+// ABI: ZEND_FASTCALL is empty on x86_64
+// (zend_portability.h, fastcall only on __i386__/MSVC),
+// so every helper is a plain SysV extern "C" function
+// with exactly its C signature; none takes
+// execute_data/opline from the r14/r15 GCC global
+// registers. The ones needing the current frame read
+// EG(current_execute_data) and EX(opline) from memory,
+// exactly as upstream. The landed IR call sites agree
+// (arg counts checked in partA-notes.txt); no naked
+// trampoline is needed. Each exported helper is
+// #[no_mangle] with the upstream name, replacing the
+// jit_deferred_abort! stub of the same name in the IR
+// module (18 stubs; zend_jit_fetch_obj_is_slow_ex has
+// neither a stub nor an IR call site yet).
+//
+// Same-module callees defined by the R602 parts (called
+// unqualified; exact signatures already in the module):
+//   zend_jit_fetch_dim_w_helper(ht: *mut HashTable,
+//     dim: *mut zval) -> *mut zval (helpers.c:1017)
+//   zend_jit_fetch_dim_rw_helper(ht: *mut HashTable,
+//     dim: *mut zval) -> *mut zval (helpers.c:862)
+//   zend_jit_undefined_op_helper(var: u32) -> c_int
+//     (helpers.c:429; return ignored here)
+//   zend_jit_undefined_op_helper_write(
+//     ht: *mut HashTable, var: u32) -> c_int
+//     (helpers.c:438)
+//   zend_assign_to_string_offset(str_: *mut zval,
+//     dim: *mut zval, value: *mut zval, result: *mut zval)
+//     (helpers.c:1445, static upstream, pub here)
+//   zend_check_string_offset(dim: *mut zval,
+//     type_: c_int) -> zend_long (helpers.c:1168, static
+//     upstream, pub here; return ignored here)
+// Existing module externs reused: zend_throw_error,
+// zend_false_to_array_deprecated, zend_array_destroy,
+// zend_objects_store_del, zend_hash_next_index_insert_new,
+// _zend_new_array_0, zend_array_dup, _emalloc, _efree,
+// _efree_32, zend_hash_find_known_hash,
+// zend_wrong_string_offset_error, zval_get_long_func,
+// _is_numeric_string_ex, rc_dtor_func. Existing module
+// types reused: zend_object, zend_reference (R602 part A
+// opaque views).
+//
+// Import additions the integrator must add to the
+// module header (all already pub in
+// crate::ext_opcache_jit_zend_jit_ir; values/signatures
+// and php-src basis in partA-notes.txt):
+//   binary_op_type, zend_arg_info, zend_type,
+//   _ZEND_TYPE_MASK, EG_SYMBOL_TABLE_OFFSET,
+//   HASH_TABLE_AR_DATA_OFFSET, SIZEOF_BUCKET,
+//   BUCKET_H_OFFSET, BUCKET_KEY_OFFSET,
+//   ZEND_FETCH_OBJ_FLAGS, IS_REFERENCE_EX, SUCCESS.
+// Everything else used below is already imported by the
+// R602 header (executor_globals, EG_CURRENT_EXECUTE_DATA_
+// OFFSET, EG_EXCEPTION_OFFSET, EG_OPLINE_BEFORE_EXCEPTION_
+// OFFSET, EG_UNINITIALIZED_ZVAL_OFFSET, EG_VM_STACK_TOP_
+// OFFSET, EG_VM_STACK_END_OFFSET, EX_FUNC_OFFSET,
+// EX_OPLINE_OFFSET, EX_RUN_TIME_CACHE_OFFSET,
+// EX_THIS_TYPE_INFO_OFFSET, HASH_TABLE_N_NUM_USED_OFFSET,
+// IS_UNDEF, IS_NULL, IS_FALSE, IS_LONG, IS_STRING,
+// IS_OBJECT, IS_REFERENCE, IS_INDIRECT, IS_CV,
+// IS_STRING_EX, IS_ARRAY_EX, IS_STR_INTERNED, BP_VAR_R,
+// BP_VAR_RW, BP_VAR_IS, ZEND_OP_DATA, ZEND_CALL_ALLOCATED,
+// ZEND_STRING_LEN_OFFSET, ZEND_STRING_VAL_OFFSET,
+// ZEND_REFERENCE_VAL_OFFSET, HashTable, zend_execute_data,
+// zend_function, zend_long, zend_op, zend_op_array,
+// zend_string, zend_ulong, znode_op, zval).
+
+
+
+
+
+
+// ---- new constants (measured 2026-12-25 against the
+// ---- php-src headers with a gcc offsetof/value probe;
+// ---- HELP603A_ prefix avoids collisions with sibling
+// ---- parts defining the same upstream names) ----
+
+// offsetof(zend_object_handlers, read_property /
+// read_dimension / write_dimension / has_dimension)
+// (measured; sizeof handlers 208, zend_object_handlers.h
+// struct order read_property, write_property,
+// read_dimension, write_dimension, get_property_ptr_ptr,
+// has_property, unset_property, has_dimension).
+pub const HELP603A_HANDLERS_READ_PROPERTY_OFFSET: usize = 40;
+pub const HELP603A_HANDLERS_READ_DIMENSION_OFFSET: usize = 56;
+pub const HELP603A_HANDLERS_WRITE_DIMENSION_OFFSET: usize = 64;
+pub const HELP603A_HANDLERS_HAS_DIMENSION_OFFSET: usize = 96;
+// offsetof(zend_object, handlers / properties)
+// (measured; ce is OBJECT_CE_OFFSET=16 in the IR module,
+// zend_types.h:589-597).
+pub const HELP603A_OBJ_HANDLERS_OFFSET: usize = 24;
+pub const HELP603A_OBJ_PROPERTIES_OFFSET: usize = 32;
+// offsetof(zend_executor_globals, vm_stack) (measured;
+// the R602 part A copy is EG_VM_STACK_OFFSET in this
+// module, zend_globals.h executor_globals layout).
+pub const HELP603A_EG_VM_STACK_OFFSET: usize = 496;
+// offsetof(zend_arg_info, type) (measured;
+// zend_compile.h:498-502 name/type/default_value, so
+// &arg_info->type is arg_info + 8 and its type_mask is
+// at arg_info + 16).
+pub const HELP603A_ARG_INFO_TYPE_OFFSET: usize = 8;
+// offsetof(zend_type, type_mask) (measured;
+// zend_types.h:131-138 ptr/type_mask).
+pub const HELP603A_ZEND_TYPE_TYPE_MASK_OFFSET: usize = 8;
+// offsetof(zend_reference, sources) (measured;
+// zend_types.h zend_reference gc/val/sources, val is
+// ZEND_REFERENCE_VAL_OFFSET=8, sizeof 32).
+pub const HELP603A_REF_SOURCES_OFFSET: usize = 24;
+pub const HELP603A_SIZEOF_ZEND_REFERENCE: usize = 32;
+// GC_STRING (zend_types.h:833): IS_STRING |
+// (GC_NOT_COLLECTABLE << GC_FLAGS_SHIFT), shift 0,
+// GC_NOT_COLLECTABLE=(1<<4).
+pub const HELP603A_GC_STRING: u32 = IS_STRING as u32 | (1 << 4);
+// GC_REFERENCE (zend_types.h:834): IS_REFERENCE |
+// (GC_NOT_COLLECTABLE << GC_FLAGS_SHIFT).
+pub const HELP603A_GC_REFERENCE: u32 = IS_REFERENCE as u32 | (1 << 4);
+// IS_STR_VALID_UTF8 (zend_types.h:865): (1<<9), a GC
+// flag bit; ZSTR_COPYABLE_CONCAT_PROPERTIES is exactly
+// this (zend_string.h:84).
+pub const HELP603A_IS_STR_VALID_UTF8: u32 = 1 << 9;
+// GC_FLAGS_MASK (zend_types.h:782).
+pub const HELP603A_GC_FLAGS_MASK: u32 = 0x0000_03f0;
+// ZSTR_MAX_LEN (zend_string.h:106-109):
+// SIZE_MAX - ZSTR_MAX_OVERHEAD, where the overhead is
+// ZEND_MM_ALIGNED_SIZE(_ZSTR_HEADER_SIZE + 1) =
+// aligned(24 + 1) = 32 (measured).
+pub const HELP603A_ZSTR_MAX_LEN: usize = usize::MAX - 32;
+// ZEND_DYNAMIC_PROPERTY_OFFSET (zend_object_handlers.h:35):
+// ((uintptr_t)(intptr_t)(-1)); as a stored cache word it
+// is all-ones, as an intptr_t prop_offset it is -1.
+pub const HELP603A_ZEND_DYNAMIC_PROPERTY_OFFSET: usize = usize::MAX;
+// struct _zend_vm_stack (zend_execute.h:290-294):
+// top@0, end@8, prev@16, sizeof 24 (measured).
+// ZEND_VM_STACK_HEADER_SLOTS (zend_execute.h:300-304) =
+// (24 + 16 - 1) / 16 = 2 zvals.
+pub const HELP603A_VM_STACK_TOP_OFFSET: usize = 0;
+pub const HELP603A_VM_STACK_END_OFFSET: usize = 8;
+pub const HELP603A_VM_STACK_PREV_OFFSET: usize = 16;
+pub const HELP603A_VM_STACK_HEADER_SLOTS: usize = 2;
+
+// ---- new externs (real Zend symbols; integrator
+// ---- merges into the module extern block and dedupes
+// ---- against sibling parts, e.g. zval_ptr_dtor) ----
+
+extern "C" {
+    // _erealloc (zend_alloc.h:88); perealloc(ptr, size, 0)
+    // is erealloc(ptr, size) (zend_alloc.h:217) and
+    // erealloc is _erealloc with file/line args that are
+    // empty in this build (zend_alloc.h:175).
+    fn _erealloc(ptr: *mut c_void, size: usize) -> *mut c_void;
+    // zend_hash_add_new (zend_hash.h:135).
+    fn zend_hash_add_new(
+        ht: *mut HashTable,
+        key: *mut zend_string,
+        p_data: *mut zval,
+    ) -> *mut zval;
+    // zend_string_equal_val (zend_string.h:443-446): on
+    // __GNUC__ x86_64 this is a real exported function,
+    // not the static-inline fallback at 449-452.
+    fn zend_string_equal_val(s1: *const zend_string, s2: *const zend_string) -> bool;
+    // zval_ptr_dtor (zend_variables.h:80).
+    fn zval_ptr_dtor(zval_ptr: *mut zval);
+    // zend_check_user_type_slow (zend_execute.h:111-112).
+    fn zend_check_user_type_slow(
+        type_: *const zend_type,
+        arg: *mut zval,
+        ref_: *const zend_reference,
+        is_return_type: bool,
+    ) -> bool;
+    // zend_verify_arg_error (zend_execute.h:104-105).
+    fn zend_verify_arg_error(
+        zf: *const zend_function,
+        arg_info: *const zend_arg_info,
+        arg_num: u32,
+        value: *const zval,
+    );
+    // zend_verify_return_error (zend_execute.h:106-107).
+    fn zend_verify_return_error(zf: *const zend_function, value: *const zval);
+}
+
+// ---- raw field access at measured offsets ----
+// (help603a_ prefix so nothing collides with a sibling
+// part's helper of the same shape in this module.)
+
+/// EG(field) pointer read off executor_globals.
+unsafe fn help603a_eg_ptr(offset: usize) -> *mut c_void {
+    *((&raw const executor_globals as *const u8).add(offset) as *const *mut c_void)
+}
+
+/// EG(current_execute_data).
+unsafe fn help603a_eg_current_execute_data() -> *mut zend_execute_data {
+    help603a_eg_ptr(EG_CURRENT_EXECUTE_DATA_OFFSET) as *mut zend_execute_data
+}
+
+/// EG(exception) != NULL.
+unsafe fn help603a_eg_exception() -> bool {
+    !help603a_eg_ptr(EG_EXCEPTION_OFFSET).is_null()
+}
+
+/// &EG(uninitialized_zval).
+unsafe fn help603a_eg_uninitialized_zval() -> *mut zval {
+    (&raw mut executor_globals as *mut u8).add(EG_UNINITIALIZED_ZVAL_OFFSET)
+        as *mut zval
+}
+
+/// &EG(symbol_table) (symbol_table is an embedded
+/// HashTable, not a pointer).
+unsafe fn help603a_eg_symbol_table() -> *mut HashTable {
+    (&raw mut executor_globals as *mut u8).add(EG_SYMBOL_TABLE_OFFSET) as *mut HashTable
+}
+
+/// EX(opline) read.
+unsafe fn help603a_ex_opline(execute_data: *mut zend_execute_data) -> *const zend_op {
+    *((execute_data as *const u8).add(EX_OPLINE_OFFSET) as *const *const zend_op)
+}
+
+/// EX_VAR(n) (zend_compile.h:735): (zval*)((char*)ex
+/// + n); n is a byte offset into the frame.
+unsafe fn help603a_ex_var(execute_data: *mut zend_execute_data, n: u32) -> *mut zval {
+    (execute_data as *mut u8).add(n as usize) as *mut zval
+}
+
+/// RT_CONSTANT(opline, node) (zend_compile.h:820,
+/// non-abs form): (zval*)((char*)opline +
+/// (int32_t)node.constant).
+unsafe fn help603a_rt_constant(opline: *const zend_op, node: znode_op) -> *mut zval {
+    (opline as *const u8).offset(node.constant as i32 as isize) as *mut zval
+}
+
+/// CACHE_ADDR(num) (zend_execute.h:524-525):
+/// (void**)((char*)EX(run_time_cache) + num); num is a
+/// byte offset. EX(run_time_cache) is re-read here, at
+/// the point upstream evaluates the macro.
+unsafe fn help603a_cache_addr(
+    execute_data: *mut zend_execute_data,
+    num: u32,
+) -> *mut *mut c_void {
+    let rtc = *((execute_data as *const u8).add(EX_RUN_TIME_CACHE_OFFSET)
+        as *const *mut u8);
+    rtc.add(num as usize) as *mut *mut c_void
+}
+
+/// Z_TYPE_P(zv) (zend_types.h:682,693).
+unsafe fn help603a_z_type_p(zv: *const zval) -> u8 {
+    (*zv).u1.v.type_
+}
+
+/// Z_PTR_P(zv) and friends (Z_OBJ_P / Z_STR_P / Z_ARR_P
+/// / Z_REF_P / Z_INDIRECT_P are all the value word cast,
+/// zend_types.h:1026-1094).
+unsafe fn help603a_z_ptr_p(zv: *const zval) -> *mut c_void {
+    (*zv).value.ptr
+}
+
+/// Z_REFCOUNTED_P(z): the #if 1 form, type_flags != 0
+/// (zend_types.h:965-972).
+unsafe fn help603a_z_refcounted_p(zv: *const zval) -> bool {
+    (*zv).u1.v.type_flags != 0
+}
+
+/// Z_ISREF_P(zv): Z_TYPE_P(zv) == IS_REFERENCE
+/// (zend_types.h:1008).
+unsafe fn help603a_z_isref_p(zv: *const zval) -> bool {
+    help603a_z_type_p(zv) == IS_REFERENCE
+}
+
+/// Z_REFVAL_P(zv): &Z_REF_P(zv)->val (val@8).
+unsafe fn help603a_z_refval_p(zv: *const zval) -> *mut zval {
+    (help603a_z_ptr_p(zv) as *mut u8).add(ZEND_REFERENCE_VAL_OFFSET) as *mut zval
+}
+
+/// ZVAL_DEREF(z) (zend_types.h:1518-1522): the local
+/// pointer is replaced by the reference's val; the
+/// reference itself is not touched.
+unsafe fn help603a_zval_deref(zv: *mut zval) -> *mut zval {
+    if help603a_z_isref_p(zv) {
+        help603a_z_refval_p(zv)
+    } else {
+        zv
+    }
+}
+
+/// ZSTR_LEN(s) / ZSTR_VAL(s) / ZSTR_H(s)
+/// (zend_string.h:70-72; len@16, val@24, h@8 measured).
+unsafe fn help603a_zstr_len(s: *const zend_string) -> usize {
+    *((s as *const u8).add(ZEND_STRING_LEN_OFFSET) as *const usize)
+}
+unsafe fn help603a_zstr_val(s: *const zend_string) -> *const c_char {
+    (s as *const u8).add(ZEND_STRING_VAL_OFFSET) as *const c_char
+}
+unsafe fn help603a_zstr_val_mut(s: *mut zend_string) -> *mut c_char {
+    (s as *mut u8).add(ZEND_STRING_VAL_OFFSET) as *mut c_char
+}
+unsafe fn help603a_zstr_h(s: *const zend_string) -> zend_ulong {
+    *((s as *const u8).add(8) as *const zend_ulong)
+}
+
+/// Z_STRLEN_P(zv) / Z_STRVAL_P(zv): through Z_STR_P(zv).
+unsafe fn help603a_z_strlen_p(zv: *const zval) -> usize {
+    help603a_zstr_len(help603a_z_ptr_p(zv) as *const zend_string)
+}
+unsafe fn help603a_z_strval_p(zv: *const zval) -> *const c_char {
+    help603a_zstr_val(help603a_z_ptr_p(zv) as *const zend_string)
+}
+
+/// GC_ADDREF(p) / GC_DELREF(p) / GC_REFCOUNT(p)
+/// (zend_types.h:740-743,1373-1405): refcount is the
+/// first u32 of the gc header. Wrapping arithmetic
+/// mirrors the C uint32_t; the debug_assert mirrors
+/// the upstream debug-only assert in GC_DELREF.
+unsafe fn help603a_gc_addref(p: *mut c_void) -> u32 {
+    let refcount = p as *mut u32;
+    *refcount = (*refcount).wrapping_add(1);
+    *refcount
+}
+unsafe fn help603a_gc_delref(p: *mut c_void) -> u32 {
+    let refcount = p as *mut u32;
+    debug_assert!(*refcount > 0);
+    *refcount = (*refcount).wrapping_sub(1);
+    *refcount
+}
+unsafe fn help603a_gc_refcount(p: *const c_void) -> u32 {
+    *(p as *const u32)
+}
+
+/// GC_FLAGS(p) (zend_types.h:801): type_info@4 masked
+/// with GC_FLAGS_MASK (GC_FLAGS_SHIFT == 0).
+unsafe fn help603a_gc_flags(p: *const c_void) -> u32 {
+    *((p as *const u8).add(4) as *const u32) & HELP603A_GC_FLAGS_MASK
+}
+
+/// GC_ADD_FLAGS(p, flags) (zend_types.h:804-806):
+/// GC_TYPE_INFO(p) |= flags << GC_FLAGS_SHIFT (shift 0).
+unsafe fn help603a_gc_add_flags(p: *mut c_void, flags: u32) {
+    let type_info = (p as *mut u8).add(4) as *mut u32;
+    *type_info |= flags;
+}
+
+/// ZVAL_UNDEF(z) / ZVAL_NULL(z): type_info = type, the
+/// value word is left untouched (zend_types.h:1099-1106
+/// and the ZVAL_NULL form beside it).
+unsafe fn help603a_zval_set_type_info(z: *mut zval, type_info: u32) {
+    (*z).u1.type_info = type_info;
+}
+
+/// ZVAL_NEW_STR(z, s) / ZVAL_ARR(z, a): value.ptr +
+/// type_info stores (zend_types.h:1149-1175).
+unsafe fn help603a_zval_set_ptr_type(z: *mut zval, ptr: *mut c_void, type_info: u32) {
+    (*z).value.ptr = ptr;
+    (*z).u1.type_info = type_info;
+}
+
+/// ZVAL_COPY_VALUE(z, v) (zend_types.h:1459-1470,
+/// SIZEOF_SIZE_T==8 form): value word + type_info; u2
+/// is not copied. Both words are loaded before either
+/// store, as upstream.
+unsafe fn help603a_zval_copy_value(z: *mut zval, v: *const zval) {
+    let gc = (*v).value.ptr;
+    let t = (*v).u1.type_info;
+    (*z).value.ptr = gc;
+    (*z).u1.type_info = t;
+}
+
+/// ZVAL_COPY(z, v) (zend_types.h:1468-1480): copy
+/// value, then GC_ADDREF if the copied type_info is
+/// refcounted (type_flags byte != 0).
+unsafe fn help603a_zval_copy(z: *mut zval, v: *const zval) {
+    let gc = (*v).value.ptr;
+    let t = (*v).u1.type_info;
+    (*z).value.ptr = gc;
+    (*z).u1.type_info = t;
+    if (t >> 8) as u8 != 0 {
+        help603a_gc_addref(gc);
+    }
+}
+
+/// ZVAL_COPY_DEREF(z, v) (zend_types.h:1552-1570).
+unsafe fn help603a_zval_copy_deref(z: *mut zval, v: *const zval) {
+    let mut v = v;
+    if help603a_z_refcounted_p(v) {
+        if help603a_z_isref_p(v) {
+            v = help603a_z_refval_p(v);
+            if help603a_z_refcounted_p(v) {
+                help603a_gc_addref(help603a_z_ptr_p(v));
+            }
+        } else {
+            help603a_gc_addref(help603a_z_ptr_p(v));
+        }
+    }
+    help603a_zval_copy_value(z, v);
+}
+
+/// zval_ptr_dtor_nogc (zend_variables.h:33-38).
+unsafe fn help603a_zval_ptr_dtor_nogc(zval_ptr: *mut zval) {
+    if help603a_z_refcounted_p(zval_ptr)
+        && help603a_gc_delref(help603a_z_ptr_p(zval_ptr)) == 0
+    {
+        rc_dtor_func(help603a_z_ptr_p(zval_ptr));
+    }
+}
+
+/// SEPARATE_ARRAY(zv) (zend_types.h:1580-1591):
+/// GC_TRY_DELREF is delref unless GC_IMMUTABLE
+/// (IS_STR_INTERNED bit, 1<<6) is set in GC_FLAGS.
+unsafe fn help603a_separate_array(zv: *mut zval) {
+    let arr = help603a_z_ptr_p(zv) as *mut HashTable;
+    if help603a_gc_refcount(arr as *const c_void) > 1 {
+        let dup = zend_array_dup(arr);
+        help603a_zval_set_ptr_type(zv, dup as *mut c_void, IS_ARRAY_EX);
+        if help603a_gc_flags(arr as *const c_void) & IS_STR_INTERNED == 0 {
+            help603a_gc_delref(arr as *mut c_void);
+        }
+    }
+}
+
+/// zend_string_forget_hash_val (zend_string.h:136-140),
+/// static inline: h = 0, clear IS_STR_VALID_UTF8.
+unsafe fn help603a_zend_string_forget_hash_val(s: *mut zend_string) {
+    *((s as *mut u8).add(8) as *mut zend_ulong) = 0;
+    let type_info = (s as *mut u8).add(4) as *mut u32;
+    *type_info &= !HELP603A_IS_STR_VALID_UTF8;
+}
+
+/// zend_string_alloc(len, persistent=false)
+/// (zend_string.h:166-184 via zend_string_falloc):
+/// _emalloc of ZEND_MM_ALIGNED_SIZE(_ZSTR_STRUCT_SIZE
+/// (len)) = aligned(24 + len + 1), refcount 1,
+/// GC_TYPE_INFO = GC_STRING, h = 0, len = len. The
+/// aligned size wraps exactly as the C size_t
+/// arithmetic does; callers check overflow first.
+unsafe fn help603a_zend_string_alloc(len: usize) -> *mut zend_string {
+    let size = (ZEND_STRING_VAL_OFFSET
+        .wrapping_add(len)
+        .wrapping_add(1)
+        .wrapping_add(7))
+        & !7usize;
+    let ret = _emalloc(size) as *mut zend_string;
+    *(ret as *mut u32) = 1;
+    *((ret as *mut u8).add(4) as *mut u32) = HELP603A_GC_STRING;
+    *((ret as *mut u8).add(8) as *mut zend_ulong) = 0;
+    *((ret as *mut u8).add(ZEND_STRING_LEN_OFFSET) as *mut usize) = len;
+    ret
+}
+
+/// zend_string_equal_content (zend_string.h:455-458),
+/// static inline: lengths equal first (short-circuit),
+/// then the exported zend_string_equal_val.
+unsafe fn help603a_zend_string_equal_content(
+    s1: *const zend_string,
+    s2: *const zend_string,
+) -> bool {
+    help603a_zstr_len(s1) == help603a_zstr_len(s2) && zend_string_equal_val(s1, s2)
+}
+
+/// zend_unwrap_reference(op) (zend_operators.h:1015-1022),
+/// static inline. ZVAL_UNREF (zend_types.h:1543-1550)
+/// copies the reference's val over op and frees the
+/// reference with efree_size(ref, sizeof(zend_reference)
+/// = 32), which is _efree_32 in this build (R602 part A
+/// precedent); the shared arm is Z_DELREF_P(op) then
+/// ZVAL_COPY(op, Z_REFVAL_P(op)) -- note the copy reads
+/// the refval after the delref, exactly as upstream.
+unsafe fn help603a_zend_unwrap_reference(op: *mut zval) {
+    if help603a_gc_refcount(help603a_z_ptr_p(op)) == 1 {
+        debug_assert!(help603a_z_isref_p(op));
+        let ref_ = help603a_z_ptr_p(op);
+        help603a_zval_copy_value(op, help603a_z_refval_p(op));
+        _efree_32(ref_);
+    } else {
+        help603a_gc_delref(help603a_z_ptr_p(op));
+        let refval = help603a_z_refval_p(op);
+        help603a_zval_copy(op, refval);
+    }
+}
+
+/// is_numeric_string(str, length, NULL, NULL, false)
+/// (zend_operators.h:176-188), static inline chain: a
+/// first byte > '9' short-circuits to 0 without calling
+/// _is_numeric_string_ex. The comparison is on C char,
+/// which is signed on x86_64 gcc, so bytes >= 0x80 do
+/// NOT short-circuit; the empty-string case reads
+/// str[0] (the NUL), exactly as upstream.
+unsafe fn help603a_is_numeric_string(str_: *const c_char, length: usize) -> u8 {
+    if *str_ > b'9' as c_char {
+        return 0;
+    }
+    _is_numeric_string_ex(
+        str_,
+        length,
+        ::core::ptr::null_mut(),
+        ::core::ptr::null_mut(),
+        false,
+        ::core::ptr::null_mut(),
+        ::core::ptr::null_mut(),
+    )
+}
+
+/// zval_get_long_ex(op, is_strict=true)
+/// (zend_operators.h:335-337), static inline.
+unsafe fn help603a_zval_get_long_ex_strict(op: *const zval) -> zend_long {
+    if help603a_z_type_p(op) == IS_LONG {
+        (*op).value.lval
+    } else {
+        zval_get_long_func(op, true)
+    }
+}
+
+/// HashTable arData / nNumUsed reads (arData@16,
+/// nNumUsed@24, both measured; zend_types.h:409-439).
+unsafe fn help603a_ht_ar_data(ht: *const HashTable) -> *mut u8 {
+    *((ht as *const u8).add(HASH_TABLE_AR_DATA_OFFSET) as *const *mut u8)
+}
+unsafe fn help603a_ht_n_num_used(ht: *const HashTable) -> u32 {
+    *((ht as *const u8).add(HASH_TABLE_N_NUM_USED_OFFSET) as *const u32)
+}
+
+/// The cached-Bucket key test shared verbatim by
+/// fetch_global and the fetch_obj_*_dynamic helpers:
+/// p->key == name || (p->h == ZSTR_H(name) &&
+/// p->key != NULL && zend_string_equal_content(p->key,
+/// name)), with upstream short-circuit order (Bucket
+/// val@0, h@16, key@24, sizeof 32, measured).
+unsafe fn help603a_bucket_key_matches(p: *const u8, name: *const zend_string) -> bool {
+    let key = *((p).add(BUCKET_KEY_OFFSET) as *const *mut zend_string);
+    if key as *const zend_string == name {
+        return true;
+    }
+    let h = *((p).add(BUCKET_H_OFFSET) as *const zend_ulong);
+    h == help603a_zstr_h(name)
+        && !key.is_null()
+        && help603a_zend_string_equal_content(key, name)
+}
+
+// Object handler call shapes (zend_object_handlers.h:
+// 84-126 typedefs; handlers@24 in zend_object).
+type Help603aReadProperty = unsafe extern "C" fn(
+    obj: *mut zend_object,
+    member: *mut zend_string,
+    type_: c_int,
+    cache_slot: *mut *mut c_void,
+    rv: *mut zval,
+) -> *mut zval;
+type Help603aReadDimension = unsafe extern "C" fn(
+    obj: *mut zend_object,
+    offset: *mut zval,
+    type_: c_int,
+    rv: *mut zval,
+) -> *mut zval;
+type Help603aWriteDimension =
+    unsafe extern "C" fn(obj: *mut zend_object, offset: *mut zval, value: *mut zval);
+type Help603aHasDimension =
+    unsafe extern "C" fn(
+        obj: *mut zend_object,
+        member: *mut zval,
+        check_empty: c_int,
+    ) -> c_int;
+
+unsafe fn help603a_handlers(obj: *const zend_object) -> *const u8 {
+    *((obj as *const u8).add(HELP603A_OBJ_HANDLERS_OFFSET) as *const *const u8)
+}
+
+/// obj->handlers->read_property(obj, name, type,
+/// cache_slot, rv).
+unsafe fn help603a_read_property(
+    obj: *mut zend_object,
+    name: *mut zend_string,
+    type_: c_int,
+    cache_slot: *mut *mut c_void,
+    rv: *mut zval,
+) -> *mut zval {
+    let func = *(help603a_handlers(obj).add(HELP603A_HANDLERS_READ_PROPERTY_OFFSET)
+        as *const Help603aReadProperty);
+    func(obj, name, type_, cache_slot, rv)
+}
+
+/// obj->handlers->read_dimension(obj, dim, type, rv).
+unsafe fn help603a_read_dimension(
+    obj: *mut zend_object,
+    dim: *mut zval,
+    type_: c_int,
+    rv: *mut zval,
+) -> *mut zval {
+    let func = *(help603a_handlers(obj).add(HELP603A_HANDLERS_READ_DIMENSION_OFFSET)
+        as *const Help603aReadDimension);
+    func(obj, dim, type_, rv)
+}
+
+/// obj->handlers->write_dimension(obj, dim, value).
+unsafe fn help603a_write_dimension(
+    obj: *mut zend_object,
+    dim: *mut zval,
+    value: *mut zval,
+) {
+    let func = *(help603a_handlers(obj).add(HELP603A_HANDLERS_WRITE_DIMENSION_OFFSET)
+        as *const Help603aWriteDimension);
+    func(obj, dim, value)
+}
+
+/// obj->handlers->has_dimension(obj, offset, check_empty).
+unsafe fn help603a_has_dimension(
+    obj: *mut zend_object,
+    offset: *mut zval,
+    check_empty: c_int,
+) -> c_int {
+    let func = *(help603a_handlers(obj).add(HELP603A_HANDLERS_HAS_DIMENSION_OFFSET)
+        as *const Help603aHasDimension);
+    func(obj, offset, check_empty)
+}
+
+/// zobj->properties (properties@32, measured), re-read
+/// at each use exactly where upstream dereferences it.
+unsafe fn help603a_obj_properties(zobj: *const zend_object) -> *mut HashTable {
+    *((zobj as *const u8).add(HELP603A_OBJ_PROPERTIES_OFFSET) as *const *mut HashTable)
+}
+
+// ============================================================
+// zend_jit_assign_dim_fetch_w_helper (1645-1657)
+// ============================================================
+
+/// static zval* ZEND_FASTCALL
+/// zend_jit_assign_dim_fetch_w_helper(zend_array *ht,
+/// zval *dim)
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_assign_dim_fetch_w_helper(
+    ht: *mut HashTable,
+    dim: *mut zval,
+) -> *mut zval {
+    let retval = zend_jit_fetch_dim_w_helper(ht, dim);
+
+    if retval.is_null() {
+        let execute_data = help603a_eg_current_execute_data();
+        // Throwing replaces EX(opline) with
+        // HANDLE_EXCEPTION, so the opline that carries
+        // the OP_DATA is EG(opline_before_exception)
+        // when an exception is pending.
+        let opline = if help603a_eg_exception() {
+            help603a_eg_ptr(EG_OPLINE_BEFORE_EXCEPTION_OFFSET) as *const zend_op
+        } else {
+            help603a_ex_opline(execute_data)
+        };
+
+        help603a_zval_ptr_dtor_nogc(help603a_ex_var(
+            execute_data,
+            (*opline.add(1)).op1.var,
+        ));
+    }
+    retval
+}
+
+// ============================================================
+// zend_jit_assign_dim_helper (1659-1755)
+// ============================================================
+
+/// static void ZEND_FASTCALL
+/// zend_jit_assign_dim_helper(zval *object_ptr,
+/// zval *dim, zval *value, zval *result)
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_assign_dim_helper(
+    object_ptr: *mut zval,
+    mut dim: *mut zval,
+    mut value: *mut zval,
+    result: *mut zval,
+) {
+    if help603a_z_type_p(object_ptr) == IS_OBJECT {
+        let obj = help603a_z_ptr_p(object_ptr) as *mut zend_object;
+
+        help603a_gc_addref(obj as *mut c_void);
+        if !dim.is_null() && help603a_z_type_p(dim) == IS_UNDEF {
+            let opline = help603a_ex_opline(help603a_eg_current_execute_data());
+            zend_jit_undefined_op_helper((*opline).op2.var);
+            dim = help603a_eg_uninitialized_zval();
+        }
+
+        if help603a_z_type_p(value) == IS_UNDEF {
+            let op_data =
+                help603a_ex_opline(help603a_eg_current_execute_data()).add(1);
+            debug_assert!(
+                (*op_data).opcode == ZEND_OP_DATA && (*op_data).op1_type == IS_CV
+            );
+            zend_jit_undefined_op_helper((*op_data).op1.var);
+            value = help603a_eg_uninitialized_zval();
+        } else {
+            value = help603a_zval_deref(value);
+        }
+
+        help603a_write_dimension(obj, dim, value);
+        if !result.is_null() {
+            if !help603a_eg_exception() {
+                help603a_zval_copy(result, value);
+            } else {
+                help603a_zval_set_type_info(result, IS_UNDEF as u32);
+            }
+        }
+        if help603a_gc_delref(obj as *mut c_void) == 0 {
+            zend_objects_store_del(obj as *mut c_void);
+        }
+        return;
+    } else if help603a_z_type_p(object_ptr) == IS_STRING && !dim.is_null() {
+        zend_assign_to_string_offset(object_ptr, dim, value, result);
+        return;
+    }
+
+    if help603a_z_type_p(object_ptr) == IS_STRING {
+        zend_throw_error(
+            ::core::ptr::null_mut(),
+            b"[] operator not supported for strings\0".as_ptr() as *const c_char,
+        );
+        if !result.is_null() {
+            help603a_zval_set_type_info(result, IS_UNDEF as u32);
+        }
+    } else if help603a_z_type_p(object_ptr) == IS_FALSE {
+        // zend_new_array(0) is _zend_new_array_0() in
+        // this build (zend_hash.h:347-354, non-debug
+        // constant-size form).
+        let mut arr = _zend_new_array_0();
+        help603a_zval_set_ptr_type(object_ptr, arr as *mut c_void, IS_ARRAY_EX);
+        help603a_gc_addref(arr as *mut c_void);
+        zend_false_to_array_deprecated();
+        if help603a_gc_delref(arr as *mut c_void) == 0 {
+            zend_array_destroy(arr);
+            if !result.is_null() {
+                help603a_zval_set_type_info(result, IS_NULL as u32);
+            }
+            return;
+        }
+        help603a_separate_array(object_ptr);
+        arr = help603a_z_ptr_p(object_ptr) as *mut HashTable;
+        let var = if !dim.is_null() {
+            zend_jit_fetch_dim_w_helper(arr, dim)
+        } else {
+            zend_hash_next_index_insert_new(arr, help603a_eg_uninitialized_zval())
+        };
+        if var.is_null() {
+            if !result.is_null() {
+                help603a_zval_set_type_info(result, IS_UNDEF as u32);
+            }
+            return;
+        }
+
+        if help603a_z_type_p(value) == IS_UNDEF {
+            // EX(opline) no longer points to ASSIGN_DIM
+            // after a throw; the VM skips the warning too.
+            if !help603a_eg_exception() {
+                let op_data =
+                    help603a_ex_opline(help603a_eg_current_execute_data()).add(1);
+                debug_assert!(
+                    (*op_data).opcode == ZEND_OP_DATA
+                        && (*op_data).op1_type == IS_CV
+                );
+                if zend_jit_undefined_op_helper_write(arr, (*op_data).op1.var) == 0
+                {
+                    if !result.is_null() {
+                        if help603a_eg_exception() {
+                            help603a_zval_set_type_info(result, IS_UNDEF as u32);
+                        } else {
+                            help603a_zval_set_type_info(result, IS_NULL as u32);
+                        }
+                    }
+                    return;
+                }
+            }
+            value = help603a_eg_uninitialized_zval();
+        }
+
+        help603a_zval_copy_deref(var, value);
+        if !result.is_null() {
+            help603a_zval_copy(result, var);
+        }
+    } else {
+        zend_throw_error(
+            ::core::ptr::null_mut(),
+            b"Cannot use a scalar value as an array\0".as_ptr() as *const c_char,
+        );
+        if !result.is_null() {
+            help603a_zval_set_type_info(result, IS_UNDEF as u32);
+        }
+    }
+}
+
+// ============================================================
+// zend_jit_assign_dim_op_helper (1757-1821)
+// ============================================================
+
+/// static void ZEND_FASTCALL
+/// zend_jit_assign_dim_op_helper(zval *container,
+/// zval *dim, zval *value, binary_op_type binary_op)
+/// binary_op is called unconditionally on the paths
+/// that reach it; a NULL binary_op is a null call
+/// upstream (UB), here it panics on unwrap instead of
+/// segfaulting -- callers always pass a real operator.
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_assign_dim_op_helper(
+    container: *mut zval,
+    mut dim: *mut zval,
+    value: *mut zval,
+    binary_op: binary_op_type,
+) {
+    if help603a_z_type_p(container) == IS_OBJECT {
+        let obj = help603a_z_ptr_p(container) as *mut zend_object;
+        // zval rv, res; -- uninitialized stack slots
+        // upstream; only their addresses are passed out
+        // and (for res) dtor'd, never read as Rust values.
+        let mut rv = ::core::mem::MaybeUninit::<zval>::uninit();
+        let mut res = ::core::mem::MaybeUninit::<zval>::uninit();
+
+        help603a_gc_addref(obj as *mut c_void);
+        if !dim.is_null() && help603a_z_type_p(dim) == IS_UNDEF {
+            let opline = help603a_ex_opline(help603a_eg_current_execute_data());
+            zend_jit_undefined_op_helper((*opline).op2.var);
+            dim = help603a_eg_uninitialized_zval();
+        }
+
+        let z = help603a_read_dimension(
+            obj,
+            dim,
+            BP_VAR_R as c_int,
+            rv.as_mut_ptr(),
+        );
+        if !z.is_null() {
+            let operand = if help603a_z_isref_p(z) {
+                help603a_z_refval_p(z)
+            } else {
+                z
+            };
+            if binary_op.unwrap()(res.as_mut_ptr(), operand, value) == SUCCESS {
+                help603a_write_dimension(obj, dim, res.as_mut_ptr());
+            }
+            if z == rv.as_mut_ptr() {
+                zval_ptr_dtor(rv.as_mut_ptr());
+            }
+            // Dtor'd even when binary_op failed, exactly
+            // as upstream (res then holds whatever the
+            // operator left in it).
+            zval_ptr_dtor(res.as_mut_ptr());
+        } else {
+            // Exception is thrown in this case. Note:
+            // upstream delrefs without the store_del
+            // check on this path; kept verbatim.
+            help603a_gc_delref(obj as *mut c_void);
+            return;
+        }
+        if help603a_gc_delref(obj as *mut c_void) == 0 {
+            zend_objects_store_del(obj as *mut c_void);
+            //???   if (retval) {
+            //???       ZVAL_NULL(retval);
+            //???   }
+            // (commented out upstream; no retval here)
+        }
+    } else if help603a_z_type_p(container) == IS_STRING {
+        if dim.is_null() {
+            zend_throw_error(
+                ::core::ptr::null_mut(),
+                b"[] operator not supported for strings\0".as_ptr()
+                    as *const c_char,
+            );
+        } else {
+            if help603a_z_type_p(dim) != IS_LONG {
+                zend_check_string_offset(dim, BP_VAR_RW as c_int);
+            }
+            zend_wrong_string_offset_error();
+        }
+    } else if help603a_z_type_p(container) == IS_FALSE {
+        let mut arr = _zend_new_array_0();
+        help603a_zval_set_ptr_type(container, arr as *mut c_void, IS_ARRAY_EX);
+        help603a_gc_addref(arr as *mut c_void);
+        zend_false_to_array_deprecated();
+        if help603a_gc_delref(arr as *mut c_void) == 0 {
+            zend_array_destroy(arr);
+            return;
+        }
+        help603a_separate_array(container);
+        arr = help603a_z_ptr_p(container) as *mut HashTable;
+        let var = if !dim.is_null() {
+            zend_jit_fetch_dim_rw_helper(arr, dim)
+        } else {
+            zend_hash_next_index_insert_new(arr, help603a_eg_uninitialized_zval())
+        };
+        if !var.is_null() {
+            binary_op.unwrap()(var, var, value);
+        }
+    } else {
+        zend_throw_error(
+            ::core::ptr::null_mut(),
+            b"Cannot use a scalar value as an array\0".as_ptr() as *const c_char,
+        );
+    }
+}
+
+// ============================================================
+// zend_jit_fast_assign_concat_helper (1823-1857)
+// ============================================================
+
+/// static void ZEND_FASTCALL
+/// zend_jit_fast_assign_concat_helper(zval *op1,
+/// zval *op2)
+/// Length/flag reads happen before the overflow check,
+/// and result_len wraps as C size_t does; the check
+/// itself is op1_len > ZSTR_MAX_LEN - op2_len with
+/// wrapping subtraction, exactly as written upstream.
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_fast_assign_concat_helper(
+    op1: *mut zval,
+    op2: *mut zval,
+) {
+    let op1_len = help603a_z_strlen_p(op1);
+    let op2_len = help603a_z_strlen_p(op2);
+    let result_len = op1_len.wrapping_add(op2_len);
+    let result_str: *mut zend_string;
+    // ZSTR_GET_COPYABLE_CONCAT_PROPERTIES_BOTH
+    // (zend_string.h:86): GC_FLAGS(s1) & GC_FLAGS(s2) &
+    // IS_STR_VALID_UTF8.
+    let flags = help603a_gc_flags(help603a_z_ptr_p(op1))
+        & help603a_gc_flags(help603a_z_ptr_p(op2))
+        & HELP603A_IS_STR_VALID_UTF8;
+
+    if op1_len > HELP603A_ZSTR_MAX_LEN.wrapping_sub(op2_len) {
+        zend_throw_error(
+            ::core::ptr::null_mut(),
+            b"String size overflow\0".as_ptr() as *const c_char,
+        );
+        return;
+    }
+
+    // do { ... } while(0) upstream; the break arm is
+    // the realloc-in-place path.
+    'alloc: {
+        if help603a_z_refcounted_p(op1) {
+            if help603a_gc_refcount(help603a_z_ptr_p(op1)) == 1 {
+                // perealloc(Z_STR_P(op1),
+                // ZEND_MM_ALIGNED_SIZE(_ZSTR_STRUCT_SIZE
+                // (result_len)), 0)
+                let size = (ZEND_STRING_VAL_OFFSET
+                    .wrapping_add(result_len)
+                    .wrapping_add(1)
+                    .wrapping_add(7))
+                    & !7usize;
+                result_str =
+                    _erealloc(help603a_z_ptr_p(op1), size) as *mut zend_string;
+                *((result_str as *mut u8).add(ZEND_STRING_LEN_OFFSET)
+                    as *mut usize) = result_len;
+                help603a_zend_string_forget_hash_val(result_str);
+                if help603a_z_ptr_p(op1) == help603a_z_ptr_p(op2) {
+                    help603a_zval_set_ptr_type(
+                        op2,
+                        result_str as *mut c_void,
+                        IS_STRING_EX,
+                    );
+                }
+                break 'alloc;
+            }
+            help603a_gc_delref(help603a_z_ptr_p(op1));
+        }
+        result_str = help603a_zend_string_alloc(result_len);
+        ::core::ptr::copy_nonoverlapping(
+            help603a_z_strval_p(op1) as *const u8,
+            help603a_zstr_val_mut(result_str) as *mut u8,
+            op1_len,
+        );
+    }
+
+    help603a_gc_add_flags(result_str as *mut c_void, flags);
+    help603a_zval_set_ptr_type(op1, result_str as *mut c_void, IS_STRING_EX);
+    // Z_STRVAL_P(op2) is read after ZVAL_NEW_STR(op1):
+    // when op1 and op2 alias the same zval this reads
+    // the new string, exactly as upstream.
+    ::core::ptr::copy_nonoverlapping(
+        help603a_z_strval_p(op2) as *const u8,
+        (help603a_zstr_val_mut(result_str) as *mut u8).add(op1_len),
+        op2_len,
+    );
+    *help603a_zstr_val_mut(result_str).add(result_len) = 0;
+}
+
+// ============================================================
+// zend_jit_fast_concat_helper (1859-1880)
+// ============================================================
+
+/// static void ZEND_FASTCALL
+/// zend_jit_fast_concat_helper(zval *result, zval *op1,
+/// zval *op2)
+/// On overflow upstream returns without touching
+/// result; kept.
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_fast_concat_helper(
+    result: *mut zval,
+    op1: *mut zval,
+    op2: *mut zval,
+) {
+    let op1_len = help603a_z_strlen_p(op1);
+    let op2_len = help603a_z_strlen_p(op2);
+    let result_len = op1_len.wrapping_add(op2_len);
+    let flags = help603a_gc_flags(help603a_z_ptr_p(op1))
+        & help603a_gc_flags(help603a_z_ptr_p(op2))
+        & HELP603A_IS_STR_VALID_UTF8;
+
+    if op1_len > HELP603A_ZSTR_MAX_LEN.wrapping_sub(op2_len) {
+        zend_throw_error(
+            ::core::ptr::null_mut(),
+            b"String size overflow\0".as_ptr() as *const c_char,
+        );
+        return;
+    }
+
+    let result_str = help603a_zend_string_alloc(result_len);
+    help603a_gc_add_flags(result_str as *mut c_void, flags);
+    ::core::ptr::copy_nonoverlapping(
+        help603a_z_strval_p(op1) as *const u8,
+        help603a_zstr_val_mut(result_str) as *mut u8,
+        op1_len,
+    );
+
+    help603a_zval_set_ptr_type(result, result_str as *mut c_void, IS_STRING_EX);
+
+    ::core::ptr::copy_nonoverlapping(
+        help603a_z_strval_p(op2) as *const u8,
+        (help603a_zstr_val_mut(result_str) as *mut u8).add(op1_len),
+        op2_len,
+    );
+    *help603a_zstr_val_mut(result_str).add(result_len) = 0;
+}
+
+// ============================================================
+// zend_jit_fast_concat_tmp_helper (1882-1916)
+// ============================================================
+
+/// static void ZEND_FASTCALL
+/// zend_jit_fast_concat_tmp_helper(zval *result,
+/// zval *op1, zval *op2)
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_fast_concat_tmp_helper(
+    result: *mut zval,
+    op1: *mut zval,
+    op2: *mut zval,
+) {
+    let op1_str = help603a_z_ptr_p(op1) as *mut zend_string;
+    let op1_len = help603a_zstr_len(op1_str);
+    let op2_len = help603a_z_strlen_p(op2);
+    let result_len = op1_len.wrapping_add(op2_len);
+    let result_str: *mut zend_string;
+    let flags = help603a_gc_flags(help603a_z_ptr_p(op1))
+        & help603a_gc_flags(help603a_z_ptr_p(op2))
+        & HELP603A_IS_STR_VALID_UTF8;
+
+    if op1_len > HELP603A_ZSTR_MAX_LEN.wrapping_sub(op2_len) {
+        zend_throw_error(
+            ::core::ptr::null_mut(),
+            b"String size overflow\0".as_ptr() as *const c_char,
+        );
+        return;
+    }
+
+    'alloc: {
+        // !ZSTR_IS_INTERNED(op1_str)
+        if help603a_gc_flags(op1_str as *const c_void) & IS_STR_INTERNED == 0 {
+            if help603a_gc_refcount(op1_str as *const c_void) == 1 {
+                // Z_STR_P(op1) = result_str =
+                // perealloc(op1_str, aligned struct
+                // size, 0); only the value word of op1
+                // is stored, its type_info is untouched.
+                let size = (ZEND_STRING_VAL_OFFSET
+                    .wrapping_add(result_len)
+                    .wrapping_add(1)
+                    .wrapping_add(7))
+                    & !7usize;
+                result_str =
+                    _erealloc(op1_str as *mut c_void, size) as *mut zend_string;
+                (*op1).value.ptr = result_str as *mut c_void;
+                *((result_str as *mut u8).add(ZEND_STRING_LEN_OFFSET)
+                    as *mut usize) = result_len;
+                help603a_zend_string_forget_hash_val(result_str);
+                break 'alloc;
+            }
+            help603a_gc_delref(op1_str as *mut c_void);
+        }
+        result_str = help603a_zend_string_alloc(result_len);
+        ::core::ptr::copy_nonoverlapping(
+            help603a_zstr_val(op1_str) as *const u8,
+            help603a_zstr_val_mut(result_str) as *mut u8,
+            op1_len,
+        );
+    }
+
+    help603a_gc_add_flags(result_str as *mut c_void, flags);
+    help603a_zval_set_ptr_type(result, result_str as *mut c_void, IS_STRING_EX);
+
+    ::core::ptr::copy_nonoverlapping(
+        help603a_z_strval_p(op2) as *const u8,
+        (help603a_zstr_val_mut(result_str) as *mut u8).add(op1_len),
+        op2_len,
+    );
+    *help603a_zstr_val_mut(result_str).add(result_len) = 0;
+}
+
+// ============================================================
+// zend_jit_isset_dim_helper (1918-1950)
+// ============================================================
+
+/// static int ZEND_FASTCALL
+/// zend_jit_isset_dim_helper(zval *container,
+/// zval *offset)
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_isset_dim_helper(
+    container: *mut zval,
+    mut offset: *mut zval,
+) -> c_int {
+    if help603a_z_type_p(offset) == IS_UNDEF {
+        zend_jit_undefined_op_helper(
+            (*help603a_ex_opline(help603a_eg_current_execute_data()))
+                .op2
+                .var,
+        );
+        offset = help603a_eg_uninitialized_zval();
+    }
+
+    if help603a_z_type_p(container) == IS_OBJECT {
+        return help603a_has_dimension(
+            help603a_z_ptr_p(container) as *mut zend_object,
+            offset,
+            0,
+        );
+    } else if help603a_z_type_p(container) == IS_STRING {
+        // string offsets
+        let mut lval: zend_long;
+        if help603a_z_type_p(offset) == IS_LONG {
+            lval = (*offset).value.lval;
+        } else {
+            offset = help603a_zval_deref(offset);
+            if help603a_z_type_p(offset) < IS_STRING
+                || (help603a_z_type_p(offset) == IS_STRING
+                    && IS_LONG
+                        == help603a_is_numeric_string(
+                            help603a_z_strval_p(offset),
+                            help603a_z_strlen_p(offset),
+                        ))
+            {
+                lval = help603a_zval_get_long_ex_strict(offset);
+            } else {
+                return 0;
+            }
+        }
+        // isset_str_offset:
+        if lval < 0 {
+            // Handle negative offset. The C addition is
+            // zend_long + (zend_long)strlen; wrapping
+            // mirrors it (overflow would be UB upstream
+            // and needs a >9 exabyte string).
+            lval = lval.wrapping_add(help603a_z_strlen_p(container) as zend_long);
+        }
+        if lval >= 0 && (lval as usize) < help603a_z_strlen_p(container) {
+            return 1;
+        }
+    }
+    0
+}
+
+// ============================================================
+// zend_jit_free_call_frame (1952-1955)
+// ============================================================
+
+/// static void ZEND_FASTCALL
+/// zend_jit_free_call_frame(zend_execute_data *call)
+/// Body is zend_vm_stack_free_call_frame(call)
+/// (zend_execute.h:431-434), static inline, over
+/// zend_vm_stack_free_call_frame_ex(call_info, call)
+/// (zend_execute.h:411-429). ZEND_CALL_INFO(call) is
+/// call->This.u1.type_info (zend_compile.h:666-667).
+/// ZEND_ASSERT_VM_STACK_GLOBAL is empty in this build
+/// (ZEND_DEBUG=0, zend_execute.h:316-323) and is not
+/// reproduced; the call == ZEND_VM_STACK_ELEMENTS
+/// assert becomes debug_assert!.
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_free_call_frame(call: *mut zend_execute_data) {
+    let call_info =
+        *((call as *const u8).add(EX_THIS_TYPE_INFO_OFFSET) as *const u32);
+
+    if call_info & ZEND_CALL_ALLOCATED != 0 {
+        let p = help603a_eg_ptr(HELP603A_EG_VM_STACK_OFFSET) as *mut u8;
+        let prev = *((p).add(HELP603A_VM_STACK_PREV_OFFSET) as *const *mut u8);
+
+        debug_assert!(
+            call as *mut u8
+                == p.add(HELP603A_VM_STACK_HEADER_SLOTS * 16)
+        );
+        // EG(vm_stack_top) = prev->top;
+        // EG(vm_stack_end) = prev->end; EG(vm_stack) = prev;
+        *((&raw mut executor_globals as *mut u8).add(EG_VM_STACK_TOP_OFFSET)
+            as *mut *mut c_void) =
+            *((prev).add(HELP603A_VM_STACK_TOP_OFFSET) as *const *mut c_void);
+        *((&raw mut executor_globals as *mut u8).add(EG_VM_STACK_END_OFFSET)
+            as *mut *mut c_void) =
+            *((prev).add(HELP603A_VM_STACK_END_OFFSET) as *const *mut c_void);
+        *((&raw mut executor_globals as *mut u8).add(HELP603A_EG_VM_STACK_OFFSET)
+            as *mut *mut c_void) = prev as *mut c_void;
+        // efree(p)
+        _efree(p as *mut c_void);
+    } else {
+        // EG(vm_stack_top) = (zval*)call;
+        *((&raw mut executor_globals as *mut u8).add(EG_VM_STACK_TOP_OFFSET)
+            as *mut *mut c_void) = call as *mut c_void;
+    }
+}
+
+// ============================================================
+// zend_jit_fetch_global_helper (1957-2007)
+// ============================================================
+
+/// static zend_reference* ZEND_FASTCALL
+/// zend_jit_fetch_global_helper(zend_string *varname,
+/// void **cache_slot)
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_fetch_global_helper(
+    varname: *mut zend_string,
+    cache_slot: *mut *mut c_void,
+) -> *mut zend_reference {
+    let mut value: *mut zval;
+    // We store "hash slot index" + 1 (NULL is a mark of
+    // uninitialized cache slot). CACHED_PTR_EX(cache_slot)
+    // is cache_slot[0] (zend_execute.h:545-546); the - 1
+    // wraps for a NULL slot, exactly as upstream, and
+    // the huge idx then fails the bounds test below.
+    let mut idx = (*cache_slot as usize).wrapping_sub(1);
+    let mut check_indirect = false;
+
+    if idx
+        < (help603a_ht_n_num_used(help603a_eg_symbol_table()) as usize)
+            .wrapping_mul(SIZEOF_BUCKET)
+    {
+        let p = help603a_ht_ar_data(help603a_eg_symbol_table()).add(idx);
+
+        if help603a_bucket_key_matches(p, varname) {
+            value = p as *mut zval; // value = &p->val;
+            check_indirect = true;
+        } else {
+            value = ::core::ptr::null_mut();
+        }
+    } else {
+        value = ::core::ptr::null_mut();
+    }
+
+    if !check_indirect {
+        value = zend_hash_find_known_hash(help603a_eg_symbol_table(), varname);
+        if value.is_null() {
+            value = zend_hash_add_new(
+                help603a_eg_symbol_table(),
+                varname,
+                help603a_eg_uninitialized_zval(),
+            );
+            idx = (value as usize)
+                .wrapping_sub(help603a_ht_ar_data(help603a_eg_symbol_table()) as usize);
+            // Store "hash slot index" + 1 (NULL is a mark
+            // of uninitialized cache slot).
+            // CACHE_PTR_EX(cache_slot, (void*)(idx + 1))
+            *cache_slot = idx.wrapping_add(1) as *mut c_void;
+            // Note: the just-added path does NOT run the
+            // check_indirect block upstream (the goto
+            // target sits in the else arm); kept.
+        } else {
+            idx = (value as usize)
+                .wrapping_sub(help603a_ht_ar_data(help603a_eg_symbol_table()) as usize);
+            *cache_slot = idx.wrapping_add(1) as *mut c_void;
+            check_indirect = true;
+        }
+    }
+
+    if check_indirect {
+        // GLOBAL variable may be an INDIRECT pointer to CV
+        if help603a_z_type_p(value) == IS_INDIRECT {
+            value = help603a_z_ptr_p(value) as *mut zval;
+            if help603a_z_type_p(value) == IS_UNDEF {
+                help603a_zval_set_type_info(value, IS_NULL as u32);
+            }
+        }
+    }
+
+    let ref_: *mut zend_reference;
+    if !help603a_z_isref_p(value) {
+        // ZVAL_MAKE_REF_EX(value, 2)
+        // (zend_types.h:1260-1272): emalloc a
+        // zend_reference, refcount 2, GC_REFERENCE,
+        // copy value into ref->val, sources.ptr = NULL,
+        // then point value at it as IS_REFERENCE_EX.
+        let new_ref = _emalloc(HELP603A_SIZEOF_ZEND_REFERENCE)
+            as *mut zend_reference;
+        *(new_ref as *mut u32) = 2;
+        *((new_ref as *mut u8).add(4) as *mut u32) = HELP603A_GC_REFERENCE;
+        help603a_zval_copy_value(
+            (new_ref as *mut u8).add(ZEND_REFERENCE_VAL_OFFSET) as *mut zval,
+            value,
+        );
+        *((new_ref as *mut u8).add(HELP603A_REF_SOURCES_OFFSET)
+            as *mut *mut c_void) = ::core::ptr::null_mut();
+        help603a_zval_set_ptr_type(
+            value,
+            new_ref as *mut c_void,
+            IS_REFERENCE_EX,
+        );
+        ref_ = new_ref;
+    } else {
+        ref_ = help603a_z_ptr_p(value) as *mut zend_reference;
+        help603a_gc_addref(ref_ as *mut c_void);
+    }
+
+    ref_
+}
+
+// ============================================================
+// zend_jit_verify_arg_slow (2009-2020)
+// ============================================================
+
+/// static bool ZEND_FASTCALL
+/// zend_jit_verify_arg_slow(zval *arg,
+/// zend_arg_info *arg_info)
+/// execute_data/opline are read from memory before the
+/// check; EX(func) is re-read after it, exactly as
+/// upstream (the check may run user code).
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_verify_arg_slow(
+    arg: *mut zval,
+    arg_info: *mut zend_arg_info,
+) -> bool {
+    let execute_data = help603a_eg_current_execute_data();
+    let opline = help603a_ex_opline(execute_data);
+    let ret = zend_check_user_type_slow(
+        (arg_info as *const u8).add(HELP603A_ARG_INFO_TYPE_OFFSET)
+            as *const zend_type,
+        arg,
+        // ref
+        ::core::ptr::null(),
+        // is_return_type
+        false,
+    );
+    if !ret {
+        let func = *((execute_data as *const u8).add(EX_FUNC_OFFSET)
+            as *const *const zend_function);
+        zend_verify_arg_error(func, arg_info, (*opline).op1.num, arg);
+        return false;
+    }
+    ret
+}
+
+// ============================================================
+// zend_jit_verify_return_slow (2022-2034)
+// ============================================================
+
+/// static void ZEND_FASTCALL
+/// zend_jit_verify_return_slow(zval *arg,
+/// const zend_op_array *op_array,
+/// zend_arg_info *arg_info)
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_verify_return_slow(
+    arg: *mut zval,
+    op_array: *const zend_op_array,
+    arg_info: *mut zend_arg_info,
+) {
+    if help603a_z_type_p(arg) == IS_NULL {
+        // ZEND_ASSERT(ZEND_TYPE_IS_SET(arg_info->type))
+        // (zend_types.h:166-167): type_mask & _ZEND_TYPE_
+        // MASK != 0. With the assert off (release), an
+        // unset type falls through to the check below.
+        let type_mask = *((arg_info as *const u8)
+            .add(HELP603A_ARG_INFO_TYPE_OFFSET)
+            .add(HELP603A_ZEND_TYPE_TYPE_MASK_OFFSET)
+            as *const u32);
+        debug_assert!(type_mask & _ZEND_TYPE_MASK != 0);
+        // ZEND_TYPE_CONTAINS_CODE(arg_info->type, IS_NULL)
+        // (zend_types.h:287-288).
+        if type_mask & (1u32 << IS_NULL) != 0 {
+            return;
+        }
+    }
+    if !zend_check_user_type_slow(
+        (arg_info as *const u8).add(HELP603A_ARG_INFO_TYPE_OFFSET)
+            as *const zend_type,
+        arg,
+        // ref
+        ::core::ptr::null(),
+        // is_return_type
+        true,
+    ) {
+        zend_verify_return_error(op_array as *const zend_function, arg);
+    }
+}
+
+// ============================================================
+// zend_jit_fetch_obj_r_slow (2036-2051)
+// ============================================================
+
+/// static void ZEND_FASTCALL
+/// zend_jit_fetch_obj_r_slow(zend_object *zobj)
+/// name/result/cache_slot come from EX(opline) in
+/// memory: name is Z_STR_P(RT_CONSTANT(opline, op2)),
+/// result is EX_VAR(result.var), cache_slot is
+/// CACHE_ADDR(extended_value & ~ZEND_FETCH_OBJ_FLAGS).
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_fetch_obj_r_slow(zobj: *mut zend_object) {
+    let execute_data = help603a_eg_current_execute_data();
+    let opline = help603a_ex_opline(execute_data);
+    let name = help603a_z_ptr_p(help603a_rt_constant(opline, (*opline).op2))
+        as *mut zend_string;
+    let result = help603a_ex_var(execute_data, (*opline).result.var);
+    let cache_slot = help603a_cache_addr(
+        execute_data,
+        (*opline).extended_value & !ZEND_FETCH_OBJ_FLAGS,
+    );
+
+    let retval =
+        help603a_read_property(zobj, name, BP_VAR_R as c_int, cache_slot, result);
+    if retval != result {
+        help603a_zval_copy_deref(result, retval);
+    } else if help603a_z_isref_p(retval) {
+        help603a_zend_unwrap_reference(retval);
+    }
+}
+
+// ============================================================
+// zend_jit_fetch_obj_r_dynamic (2053-2090)
+// ============================================================
+
+/// static void ZEND_FASTCALL
+/// zend_jit_fetch_obj_r_dynamic(zend_object *zobj,
+/// intptr_t prop_offset)
+/// prop_offset encoding (zend_object_handlers.h:35-80):
+/// -1 (ZEND_DYNAMIC_PROPERTY_OFFSET) is unknown dynamic,
+/// 1..15 is a hooked property, other negative values
+/// encode a Bucket byte offset as -(offset + 2).
+/// zobj->properties is re-read at each dereference,
+/// exactly where upstream writes it.
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_fetch_obj_r_dynamic(
+    zobj: *mut zend_object,
+    prop_offset: isize,
+) {
+    // zobj->properties && !IS_HOOKED_PROPERTY_OFFSET
+    if !help603a_obj_properties(zobj).is_null()
+        && !(prop_offset > 0 && prop_offset < 16)
+    {
+        let execute_data = help603a_eg_current_execute_data();
+        let opline = help603a_ex_opline(execute_data);
+        let name = help603a_z_ptr_p(help603a_rt_constant(opline, (*opline).op2))
+            as *mut zend_string;
+        let result = help603a_ex_var(execute_data, (*opline).result.var);
+        let cache_slot = help603a_cache_addr(
+            execute_data,
+            (*opline).extended_value & !ZEND_FETCH_OBJ_FLAGS,
+        );
+
+        // !IS_UNKNOWN_DYNAMIC_PROPERTY_OFFSET(prop_offset)
+        if prop_offset != -1 {
+            // ZEND_DECODE_DYN_PROP_OFFSET(prop_offset):
+            // (uintptr_t)(-(intptr_t)(offset) - 2); the C
+            // idx is intptr_t but compared against the
+            // size_t bound, so the comparison is unsigned.
+            let idx = prop_offset.wrapping_neg().wrapping_sub(2) as usize;
+
+            if idx
+                < (help603a_ht_n_num_used(help603a_obj_properties(zobj))
+                    as usize)
+                    .wrapping_mul(SIZEOF_BUCKET)
+            {
+                let p = help603a_ht_ar_data(help603a_obj_properties(zobj))
+                    .add(idx);
+
+                if help603a_bucket_key_matches(p, name) {
+                    help603a_zval_copy_deref(result, p as *mut zval);
+                    return;
+                }
+            }
+            // CACHE_PTR_EX(cache_slot + 1,
+            // (void*)ZEND_DYNAMIC_PROPERTY_OFFSET)
+            *cache_slot.add(1) =
+                HELP603A_ZEND_DYNAMIC_PROPERTY_OFFSET as *mut c_void;
+        }
+
+        let retval =
+            zend_hash_find_known_hash(help603a_obj_properties(zobj), name);
+
+        if !retval.is_null() {
+            let idx = (retval as usize).wrapping_sub(
+                help603a_ht_ar_data(help603a_obj_properties(zobj)) as usize,
+            );
+            // CACHE_PTR_EX(cache_slot + 1, (void*)
+            // ZEND_ENCODE_DYN_PROP_OFFSET(idx)):
+            // (uintptr_t)(-((intptr_t)(idx) + 2)).
+            *cache_slot.add(1) = 0usize
+                .wrapping_sub(idx)
+                .wrapping_sub(2) as *mut c_void;
+            help603a_zval_copy_deref(result, retval);
+            return;
+        }
+    }
+    zend_jit_fetch_obj_r_slow(zobj);
+}
+
+// ============================================================
+// zend_jit_fetch_obj_is_slow (2092-2107)
+// ============================================================
+
+/// static void ZEND_FASTCALL
+/// zend_jit_fetch_obj_is_slow(zend_object *zobj)
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_fetch_obj_is_slow(zobj: *mut zend_object) {
+    let execute_data = help603a_eg_current_execute_data();
+    let opline = help603a_ex_opline(execute_data);
+    let name = help603a_z_ptr_p(help603a_rt_constant(opline, (*opline).op2))
+        as *mut zend_string;
+    let result = help603a_ex_var(execute_data, (*opline).result.var);
+    let cache_slot = help603a_cache_addr(
+        execute_data,
+        (*opline).extended_value & !ZEND_FETCH_OBJ_FLAGS,
+    );
+
+    let retval =
+        help603a_read_property(zobj, name, BP_VAR_IS as c_int, cache_slot, result);
+    if retval != result {
+        help603a_zval_copy_deref(result, retval);
+    } else if help603a_z_isref_p(retval) {
+        help603a_zend_unwrap_reference(retval);
+    }
+}
+
+// ============================================================
+// zend_jit_fetch_obj_is_dynamic (2109-2146)
+// ============================================================
+
+/// static void ZEND_FASTCALL
+/// zend_jit_fetch_obj_is_dynamic(zend_object *zobj,
+/// intptr_t prop_offset)
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_fetch_obj_is_dynamic(
+    zobj: *mut zend_object,
+    prop_offset: isize,
+) {
+    if !help603a_obj_properties(zobj).is_null()
+        && !(prop_offset > 0 && prop_offset < 16)
+    {
+        let execute_data = help603a_eg_current_execute_data();
+        let opline = help603a_ex_opline(execute_data);
+        let name = help603a_z_ptr_p(help603a_rt_constant(opline, (*opline).op2))
+            as *mut zend_string;
+        let result = help603a_ex_var(execute_data, (*opline).result.var);
+        let cache_slot = help603a_cache_addr(
+            execute_data,
+            (*opline).extended_value & !ZEND_FETCH_OBJ_FLAGS,
+        );
+
+        if prop_offset != -1 {
+            let idx = prop_offset.wrapping_neg().wrapping_sub(2) as usize;
+
+            if idx
+                < (help603a_ht_n_num_used(help603a_obj_properties(zobj))
+                    as usize)
+                    .wrapping_mul(SIZEOF_BUCKET)
+            {
+                let p = help603a_ht_ar_data(help603a_obj_properties(zobj))
+                    .add(idx);
+
+                if help603a_bucket_key_matches(p, name) {
+                    help603a_zval_copy_deref(result, p as *mut zval);
+                    return;
+                }
+            }
+            *cache_slot.add(1) =
+                HELP603A_ZEND_DYNAMIC_PROPERTY_OFFSET as *mut c_void;
+        }
+
+        let retval =
+            zend_hash_find_known_hash(help603a_obj_properties(zobj), name);
+
+        if !retval.is_null() {
+            let idx = (retval as usize).wrapping_sub(
+                help603a_ht_ar_data(help603a_obj_properties(zobj)) as usize,
+            );
+            *cache_slot.add(1) = 0usize
+                .wrapping_sub(idx)
+                .wrapping_sub(2) as *mut c_void;
+            help603a_zval_copy_deref(result, retval);
+            return;
+        }
+    }
+    zend_jit_fetch_obj_is_slow(zobj);
+}
+
+// ============================================================
+// zend_jit_fetch_obj_r_slow_ex (2148-2167)
+// ============================================================
+
+/// static zval* ZEND_FASTCALL
+/// zend_jit_fetch_obj_r_slow_ex(zend_object *zobj)
+/// Unlike the non-_ex form, a reference retval that is
+/// not result is returned as its refval (no copy, no
+/// addref); the trailing assert then demands the
+/// returned zval is not refcounted, which only holds
+/// for the caller's known-property shapes -- with the
+/// assert off a refcounted inner value is returned
+/// as-is, exactly as upstream.
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_fetch_obj_r_slow_ex(
+    zobj: *mut zend_object,
+) -> *mut zval {
+    let execute_data = help603a_eg_current_execute_data();
+    let opline = help603a_ex_opline(execute_data);
+    let name = help603a_z_ptr_p(help603a_rt_constant(opline, (*opline).op2))
+        as *mut zend_string;
+    let result = help603a_ex_var(execute_data, (*opline).result.var);
+    let cache_slot = help603a_cache_addr(
+        execute_data,
+        (*opline).extended_value & !ZEND_FETCH_OBJ_FLAGS,
+    );
+
+    let mut retval =
+        help603a_read_property(zobj, name, BP_VAR_R as c_int, cache_slot, result);
+    if help603a_z_isref_p(retval) {
+        if retval == result {
+            help603a_zend_unwrap_reference(retval);
+        } else {
+            retval = help603a_z_refval_p(retval);
+        }
+        debug_assert!(!help603a_z_refcounted_p(retval));
+    }
+    retval
+}
+
+// ============================================================
+// zend_jit_fetch_obj_r_dynamic_ex (2169-2203)
+// ============================================================
+
+/// static zval* ZEND_FASTCALL
+/// zend_jit_fetch_obj_r_dynamic_ex(zend_object *zobj,
+/// intptr_t prop_offset)
+/// Bucket/hash hits return the stored zval pointer
+/// directly (no copy, no deref, no addref), unlike
+/// the non-_ex form.
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_fetch_obj_r_dynamic_ex(
+    zobj: *mut zend_object,
+    prop_offset: isize,
+) -> *mut zval {
+    if !help603a_obj_properties(zobj).is_null()
+        && !(prop_offset > 0 && prop_offset < 16)
+    {
+        let execute_data = help603a_eg_current_execute_data();
+        let opline = help603a_ex_opline(execute_data);
+        let name = help603a_z_ptr_p(help603a_rt_constant(opline, (*opline).op2))
+            as *mut zend_string;
+        let cache_slot = help603a_cache_addr(
+            execute_data,
+            (*opline).extended_value & !ZEND_FETCH_OBJ_FLAGS,
+        );
+
+        if prop_offset != -1 {
+            let idx = prop_offset.wrapping_neg().wrapping_sub(2) as usize;
+
+            if idx
+                < (help603a_ht_n_num_used(help603a_obj_properties(zobj))
+                    as usize)
+                    .wrapping_mul(SIZEOF_BUCKET)
+            {
+                let p = help603a_ht_ar_data(help603a_obj_properties(zobj))
+                    .add(idx);
+
+                if help603a_bucket_key_matches(p, name) {
+                    return p as *mut zval;
+                }
+            }
+            *cache_slot.add(1) =
+                HELP603A_ZEND_DYNAMIC_PROPERTY_OFFSET as *mut c_void;
+        }
+
+        let retval =
+            zend_hash_find_known_hash(help603a_obj_properties(zobj), name);
+
+        if !retval.is_null() {
+            let idx = (retval as usize).wrapping_sub(
+                help603a_ht_ar_data(help603a_obj_properties(zobj)) as usize,
+            );
+            *cache_slot.add(1) = 0usize
+                .wrapping_sub(idx)
+                .wrapping_sub(2) as *mut c_void;
+            return retval;
+        }
+    }
+    zend_jit_fetch_obj_r_slow_ex(zobj)
+}
+
+// ============================================================
+// zend_jit_fetch_obj_is_slow_ex (2205-2219)
+// ============================================================
+
+/// static zval* ZEND_FASTCALL
+/// zend_jit_fetch_obj_is_slow_ex(zend_object *zobj)
+/// A reference retval that is not result is returned
+/// untouched (still a reference), unlike
+/// zend_jit_fetch_obj_r_slow_ex.
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_fetch_obj_is_slow_ex(
+    zobj: *mut zend_object,
+) -> *mut zval {
+    let execute_data = help603a_eg_current_execute_data();
+    let opline = help603a_ex_opline(execute_data);
+    let name = help603a_z_ptr_p(help603a_rt_constant(opline, (*opline).op2))
+        as *mut zend_string;
+    let result = help603a_ex_var(execute_data, (*opline).result.var);
+    let cache_slot = help603a_cache_addr(
+        execute_data,
+        (*opline).extended_value & !ZEND_FETCH_OBJ_FLAGS,
+    );
+
+    let retval =
+        help603a_read_property(zobj, name, BP_VAR_IS as c_int, cache_slot, result);
+    if retval == result && help603a_z_isref_p(retval) {
+        help603a_zend_unwrap_reference(retval);
+    }
+    retval
+}
+
+// ============================================================
+// zend_jit_fetch_obj_is_dynamic_ex (2221-2256)
+// ============================================================
+
+/// static zval* ZEND_FASTCALL
+/// zend_jit_fetch_obj_is_dynamic_ex(zend_object *zobj,
+/// intptr_t prop_offset)
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_fetch_obj_is_dynamic_ex(
+    zobj: *mut zend_object,
+    prop_offset: isize,
+) -> *mut zval {
+    if !help603a_obj_properties(zobj).is_null()
+        && !(prop_offset > 0 && prop_offset < 16)
+    {
+        let execute_data = help603a_eg_current_execute_data();
+        let opline = help603a_ex_opline(execute_data);
+        let name = help603a_z_ptr_p(help603a_rt_constant(opline, (*opline).op2))
+            as *mut zend_string;
+        let cache_slot = help603a_cache_addr(
+            execute_data,
+            (*opline).extended_value & !ZEND_FETCH_OBJ_FLAGS,
+        );
+
+        if prop_offset != -1 {
+            let idx = prop_offset.wrapping_neg().wrapping_sub(2) as usize;
+
+            if idx
+                < (help603a_ht_n_num_used(help603a_obj_properties(zobj))
+                    as usize)
+                    .wrapping_mul(SIZEOF_BUCKET)
+            {
+                let p = help603a_ht_ar_data(help603a_obj_properties(zobj))
+                    .add(idx);
+
+                if help603a_bucket_key_matches(p, name) {
+                    return p as *mut zval;
+                }
+            }
+            *cache_slot.add(1) =
+                HELP603A_ZEND_DYNAMIC_PROPERTY_OFFSET as *mut c_void;
+        }
+
+        let retval =
+            zend_hash_find_known_hash(help603a_obj_properties(zobj), name);
+
+        if !retval.is_null() {
+            let idx = (retval as usize).wrapping_sub(
+                help603a_ht_ar_data(help603a_obj_properties(zobj)) as usize,
+            );
+            *cache_slot.add(1) = 0usize
+                .wrapping_sub(idx)
+                .wrapping_sub(2) as *mut c_void;
+            return retval;
+        }
+    }
+    zend_jit_fetch_obj_is_slow_ex(zobj)
+}
+
+// ===== part B (r603): zend_jit_helpers.c:2257-2898 =====
+//
+// promotes_to_array / check_type_array_assignable
+// (always_inline), the auto-init / uninit-by-ref
+// throwers, zend_handle_fetch_obj_flags,
+// zend_jit_fetch_obj_w_slow,
+// zend_jit_check_array_promotion,
+// zend_jit_create_typed_ref,
+// zend_jit_extract_helper,
+// zend_jit_vm_stack_free_args_helper, the
+// assign_*_to_typed_ref and assign_*_to_typed_ref2
+// families (over the always_inline
+// zend_jit_assign_to_typed_ref{,2}_helper),
+// zend_jit_get_prop_not_accepting_double, the
+// inc/dec typed-ref error throwers,
+// pre/post inc/dec typed_ref,
+// assign_op_to_typed_ref{,_tmp},
+// only_vars_by_reference, invalid_array_use/access,
+// nan_coerced_to_type_warning, the
+// invalid_property_* family,
+// prepare_assign_dim_ref, pre_inc/pre_dec,
+// _zend_hash_iterators_remove, array_free,
+// zval_array_dup, add_arrays_helper,
+// assign_obj_helper, verify_readonly_and_avis
+// (always_inline) and assign_to_typed_prop.
+// (Range ends at the closing brace of
+// zend_jit_assign_to_typed_prop, line 2898; the
+// next function starts at 2900.)
+//
+// Build shape (measured 2026-12-25, see
+// partB-notes.txt): x86_64, non-ZTS,
+// ZEND_VM_KIND=HYBRID, HAVE_GCC_GLOBAL_REGS=1,
+// ZEND_DEBUG=0. No conditional compilation inside
+// 2257-2898 itself; the shape matters for the ABI:
+// ZEND_FASTCALL is empty on x86_64
+// (zend_portability.h:326-333, fastcall only on
+// __i386__), so every FASTCALL helper below is a
+// plain SysV extern "C" function taking exactly
+// the arguments written upstream.
+// execute_data/opline are NOT arguments and NOT
+// read from r14/r15 here: upstream reads
+// EG(current_execute_data) and EX(opline) from
+// memory, matching the landed IR call sites (the
+// builders take these helpers' addresses as IR
+// constants after jit_set_ex_opline). No naked
+// trampoline is needed or wanted for this range.
+//
+// Visibility: every helper whose address the IR
+// module takes (it holds a jit_deferred_abort!
+// stub of the same name) is #[no_mangle] pub
+// unsafe extern "C" with the upstream name; the
+// integrator deletes those stubs. The
+// always_inline functions (promotes_to_array,
+// check_type_array_assignable,
+// zend_jit_assign_to_typed_ref_helper,
+// zend_jit_assign_to_typed_ref2_helper,
+// verify_readonly_and_avis) and the purely
+// internal statics with no IR call site
+// (zend_throw_auto_init_in_prop_error,
+// zend_throw_access_uninit_prop_by_ref_error,
+// zend_jit_get_prop_not_accepting_double,
+// zend_jit_throw_inc_ref_error,
+// zend_jit_throw_dec_ref_error,
+// _zend_hash_iterators_remove) are plain pub
+// unsafe Rust fns under their upstream names, so
+// sibling parts in this module can call them
+// unqualified. zend_handle_fetch_obj_flags is
+// #[no_mangle] despite being static upstream:
+// the IR module calls it directly
+// (IR_CALL_5 IR_BOOL) and holds a stub for it.
+//
+// Same-module callees defined by earlier parts of
+// zend_jit_helpers.c (called unqualified; the
+// integrator must keep these exact signatures):
+//   zend_jit_undefined_op_helper(var: u32) -> c_int
+//     (helpers.c:429; return value ignored here)
+// Same-module types/constants already defined by
+// the landed chunk (used unqualified):
+//   zend_object, zend_reference (opaque views),
+//   OBJ_HANDLERS_OFFSET (24),
+//   SIZEOF_ZEND_REFERENCE (32).
+
+
+
+
+
+// ---- new constants (measured 2026-12-25 against
+// ---- the php-src headers with a gcc value/offsetof
+// ---- probe; HELP603B_ prefix avoids collisions
+// ---- with sibling parts defining the same
+// ---- upstream names in this module; the notes
+// ---- list these as candidates to hoist into the
+// ---- IR module under their upstream names)
+
+// E_NOTICE (zend_errors.h:26): (1<<3). (HELPC_E_NOTICE
+// already exists in this module with the same value;
+// this copy keeps the fragment self-describing and
+// the integrator dedupes.)
+pub const HELP603B_E_NOTICE: c_int = 1 << 3;
+// _IS_ERROR (zend_types.h:659): 15, the ZVAL_ERROR
+// type_info.
+pub const HELP603B_IS_ERROR: u32 = 15;
+// _IS_BOOL (zend_types.h:662): 18, the cast-type
+// argument to zend_nan_coerced_to_type_warning.
+pub const HELP603B_IS_BOOL: u8 = 18;
+// IS_PROP_REINITABLE (zend_types.h:1622): (1<<1), a
+// Z_PROP_FLAG_P (zval.u2) bit.
+pub const HELP603B_IS_PROP_REINITABLE: u32 = 1 << 1;
+// HASH_FLAG_UNINITIALIZED (zend_hash.h:46): (1<<3).
+pub const HELP603B_HASH_FLAG_UNINITIALIZED: u32 = 1 << 3;
+// GC_INFO_MASK (zend_types.h:783): 0xfffffc00, the
+// GC_REMOVE_FROM_BUFFER / GC_MAY_LEAK mask.
+pub const HELP603B_GC_INFO_MASK: u32 = 0xffff_fc00;
+// GC_NOT_COLLECTABLE (zend_types.h:825): (1<<4), in
+// GC_FLAGS space (GC_FLAGS_SHIFT == 0).
+pub const HELP603B_GC_NOT_COLLECTABLE: u32 = 1 << 4;
+// GC_REFERENCE (zend_types.h:834): IS_REFERENCE |
+// (GC_NOT_COLLECTABLE << GC_FLAGS_SHIFT) = 26, the
+// GC_TYPE_INFO ZVAL_NEW_REF stores.
+pub const HELP603B_GC_REFERENCE: u32 = IS_REFERENCE as u32 | HELP603B_GC_NOT_COLLECTABLE;
+// _ZEND_TYPE_MASK (zend_types.h:146): (1<<25)-1, the
+// ZEND_TYPE_IS_SET mask; _ZEND_TYPE_NULLABLE_BIT
+// (zend_types.h:164): 0x2, ZEND_TYPE_ALLOW_NULL.
+pub const HELP603B_ZEND_TYPE_MASK: u32 = (1 << 25) - 1;
+pub const HELP603B_ZEND_TYPE_NULLABLE_BIT: u32 = 0x2;
+// ZEND_ACC_STRICT_TYPES (zend_compile.h:409):
+// (1U<<31), the fn_flags bit
+// ZEND_CALL_USES_STRICT_TYPES tests.
+pub const HELP603B_ZEND_ACC_STRICT_TYPES: u32 = 1 << 31;
+// offsetof(zend_property_info, name) (measured;
+// offset@0/flags@4/ce@32/type@40 are fields of the
+// IR module's zend_property_info view, name is in
+// its padding).
+pub const HELP603B_PROP_INFO_NAME_OFFSET: usize = 8;
+// offsetof(zend_reference, sources) (measured;
+// val is ZEND_REFERENCE_VAL_OFFSET=8 in the IR
+// module, sizeof 32).
+pub const HELP603B_REF_SOURCES_OFFSET: usize = 24;
+// offsetof(zend_object_handlers, read_property /
+// write_property / get_property_ptr_ptr) (measured;
+// handlers itself is OBJ_HANDLERS_OFFSET=24 in
+// this module, get_method@120 likewise).
+pub const HELP603B_HANDLERS_READ_PROPERTY_OFFSET: usize = 40;
+pub const HELP603B_HANDLERS_WRITE_PROPERTY_OFFSET: usize = 48;
+pub const HELP603B_HANDLERS_GET_PROPERTY_PTR_PTR_OFFSET: usize = 72;
+// offsetof(zend_executor_globals, ht_iterators_used
+// / ht_iterators) (measured; current_execute_data
+// @512, exception@960, uninitialized_zval@0 are IR
+// module offsets).
+pub const HELP603B_EG_HT_ITERATORS_USED_OFFSET: usize = 1108;
+pub const HELP603B_EG_HT_ITERATORS_OFFSET: usize = 1112;
+// offsetof(HashTable, nTableMask) (measured;
+// u.flags is HASH_TABLE_U_FLAGS_OFFSET=8 and
+// arData is HASH_TABLE_AR_PACKED_OFFSET=16 in the
+// IR module). nIteratorsCount is the third byte of
+// the u union on little-endian
+// (zend_types.h:411-420), i.e. flags word + 2.
+pub const HELP603B_HT_N_TABLE_MASK_OFFSET: usize = 12;
+pub const HELP603B_HT_N_ITERATORS_COUNT_OFFSET: usize = HASH_TABLE_U_FLAGS_OFFSET + 2;
+// sizeof(HashTable) (measured), the FREE_HASHTABLE
+// efree_size size.
+pub const HELP603B_SIZEOF_HASH_TABLE: usize = 56;
+
+/// `HashTableIterator` view (zend_types.h:583-587):
+/// ht@0, pos@8, next_copy@12, sizeof 16 (measured).
+/// The IR module has no such view yet; the notes
+/// list it as a candidate to hoist there.
+#[repr(C)]
+pub struct help603b_hash_table_iterator {
+    pub ht: *mut HashTable,
+    pub pos: u32,
+    pub next_copy: u32,
+}
+
+extern "C" {
+    // Real Zend symbols. Declarations already present
+    // in this module from earlier parts (_emalloc,
+    // _efree, _zend_new_array_0, zend_array_dup,
+    // zend_error, zend_error_unchecked,
+    // zend_false_to_array_deprecated, rc_dtor_func,
+    // zend_throw_error, zend_zval_value_name) are NOT
+    // repeated here; the integrator keeps one copy of
+    // each. The ones below are new to this fragment.
+    // zend_compile.h:1018 (zend_type by value).
+    fn zend_type_to_string(type_: zend_type) -> *mut zend_string;
+    // zend.h:396 (variadic).
+    fn zend_type_error(format: *const c_char, ...);
+    // zend_compile.h:978 (behind the always_inline
+    // zend_get_unmangled_property_name, 977-982);
+    // zend_result is c_int.
+    fn zend_unmangle_property_name_ex(
+        name: *const zend_string,
+        class_name: *mut *const c_char,
+        prop_name: *mut *const c_char,
+        prop_len: *mut usize,
+    ) -> c_int;
+    // zend_execute.h:132 (behind
+    // ZEND_REF_ADD_TYPE_SOURCE, 595-596).
+    fn zend_ref_add_type_source(
+        source_list: *mut c_void,
+        prop: *mut zend_property_info,
+    );
+    // zend_execute.h:135-136 (the typed-ref tails of
+    // the always_inline zend_assign_to_variable{,_ex}
+    // expansions below). zend_refcounted** is spelled
+    // *mut *mut c_void; there is no zend_refcounted
+    // view in the IR module.
+    fn zend_assign_to_typed_ref(
+        variable_ptr: *mut zval,
+        value: *mut zval,
+        value_type: u8,
+        strict: bool,
+    ) -> *mut zval;
+    fn zend_assign_to_typed_ref_ex(
+        variable_ptr: *mut zval,
+        value: *mut zval,
+        value_type: u8,
+        strict: bool,
+        garbage_ptr: *mut *mut c_void,
+    ) -> *mut zval;
+    // zend_execute.h:75,110.
+    fn zend_verify_ref_assignable_zval(
+        ref_: *mut zend_reference,
+        zv: *mut zval,
+        strict: bool,
+    ) -> bool;
+    fn zend_verify_ref_array_assignable(ref_: *mut zend_reference) -> bool;
+    // zend_execute.h:591.
+    fn zend_verify_property_type(
+        info: *const zend_property_info,
+        property: *mut zval,
+        strict: bool,
+    ) -> bool;
+    // zend_execute.h:90,100,101.
+    fn zend_readonly_property_modification_error(info: *const zend_property_info);
+    fn zend_asymmetric_property_has_set_access(
+        prop_info: *const zend_property_info,
+    ) -> bool;
+    fn zend_asymmetric_visibility_property_modification_error(
+        prop_info: *const zend_property_info,
+        operation: *const c_char,
+    );
+    // zend_operators.h:69,314,315 (zend_result is
+    // c_int). concat_function's address is compared
+    // against the binary_op argument upstream.
+    fn concat_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> c_int;
+    fn increment_function(op1: *mut zval) -> c_int;
+    fn decrement_function(op2: *mut zval) -> c_int;
+    // zend_operators.h:122.
+    fn zend_nan_coerced_to_type_warning(type_: u8);
+    // zend_API.h:369 (zend_zval_value_name at :370 is
+    // already declared in this module).
+    fn zend_zval_type_name(arg: *const zval) -> *const c_char;
+    // zend_variables.h:80,87. zval_add_ref is the
+    // copy_ctor_func_t (zend_types.h:108) passed to
+    // zend_hash_merge.
+    fn zval_add_ref(p: *mut zval);
+    // zend_hash.h:313. overwrite is bool upstream.
+    fn zend_hash_merge(
+        target: *mut HashTable,
+        source: *const HashTable,
+        p_copy_constructor: Option<unsafe extern "C" fn(*mut zval)>,
+        overwrite: bool,
+    );
+    // zend_gc.h:49 (behind GC_REMOVE_FROM_BUFFER,
+    // 77-83) and the gc_possible_root behind
+    // gc_check_possible_root{,_no_ref} (88-110).
+    fn gc_remove_from_buffer(ref_: *mut c_void);
+    fn gc_possible_root(ref_: *mut c_void);
+}
+
+// ---- raw field access at measured offsets ----
+
+/// EG(field) pointer read off executor_globals.
+unsafe fn help603b_eg_ptr(offset: usize) -> *mut c_void {
+    *((&raw const executor_globals as *const u8).add(offset) as *const *mut c_void)
+}
+
+/// EG(current_execute_data).
+unsafe fn help603b_eg_current_execute_data() -> *mut zend_execute_data {
+    help603b_eg_ptr(EG_CURRENT_EXECUTE_DATA_OFFSET) as *mut zend_execute_data
+}
+
+/// EG(exception) != NULL test.
+unsafe fn help603b_eg_exception() -> bool {
+    !help603b_eg_ptr(EG_EXCEPTION_OFFSET).is_null()
+}
+
+/// &EG(uninitialized_zval).
+unsafe fn help603b_eg_uninitialized_zval() -> *mut zval {
+    (&raw mut executor_globals as *mut u8).add(EG_UNINITIALIZED_ZVAL_OFFSET) as *mut zval
+}
+
+/// EX(opline) read (execute_data->opline@0).
+unsafe fn help603b_ex_opline(execute_data: *mut zend_execute_data) -> *const zend_op {
+    *((execute_data as *const u8).add(EX_OPLINE_OFFSET) as *const *const zend_op)
+}
+
+/// EX(func) read (execute_data->func@24).
+unsafe fn help603b_ex_func(execute_data: *mut zend_execute_data) -> *mut zend_function {
+    *((execute_data as *const u8).add(EX_FUNC_OFFSET) as *const *mut zend_function)
+}
+
+/// EX_VAR(n) (zend_compile.h:735): (zval*)((char*)ex
+/// + n), n is the byte offset in opline->result.var
+/// etc.
+unsafe fn help603b_ex_var(execute_data: *mut zend_execute_data, n: u32) -> *mut zval {
+    (execute_data as *mut u8).offset(n as i32 as isize) as *mut zval
+}
+
+/// EX_VAR_TO_NUM(n) (zend_compile.h:738):
+/// (uint32_t)(n / sizeof(zval) - ZEND_CALL_FRAME_SLOT).
+unsafe fn help603b_ex_var_to_num(n: u32) -> u32 {
+    (n / 16).wrapping_sub(ZEND_CALL_FRAME_SLOT)
+}
+
+/// RT_CONSTANT(opline, node) (zend_compile.h:820,
+/// non-abs form): (zval*)((char*)opline +
+/// (int32_t)node.constant).
+unsafe fn help603b_rt_constant(opline: *const zend_op) -> *mut zval {
+    (opline as *const u8).offset((*opline).op2.constant as i32 as isize) as *mut zval
+}
+
+/// Z_REF_P(zv) / Z_REFVAL_P(zv) (zend_types.h:
+/// 1076-1077): the value word, and &ref->val
+/// (zend_reference.val@8).
+unsafe fn help603b_z_ref_p(zv: *const zval) -> *mut zend_reference {
+    (*zv).value.ptr as *mut zend_reference
+}
+unsafe fn help603b_z_refval_p(zv: *const zval) -> *mut zval {
+    ((*zv).value.ptr as *mut u8).add(ZEND_REFERENCE_VAL_OFFSET) as *mut zval
+}
+
+/// &ref->val for a bare zend_reference*.
+unsafe fn help603b_ref_val(ref_: *mut zend_reference) -> *mut zval {
+    (ref_ as *mut u8).add(ZEND_REFERENCE_VAL_OFFSET) as *mut zval
+}
+
+/// &ref->sources (zend_reference.sources@24), the
+/// zend_property_info_source_list word.
+unsafe fn help603b_ref_sources(ref_: *mut zend_reference) -> *mut usize {
+    (ref_ as *mut u8).add(HELP603B_REF_SOURCES_OFFSET) as *mut usize
+}
+
+/// Z_STR_P(zv) (zend_types.h:1040).
+unsafe fn help603b_z_str_p(zv: *const zval) -> *mut zend_string {
+    (*zv).value.ptr as *mut zend_string
+}
+
+/// ZSTR_VAL(str) (zend_string.val@24).
+unsafe fn help603b_zstr_val(str_: *const zend_string) -> *const c_char {
+    (str_ as *const u8).add(ZEND_STRING_VAL_OFFSET) as *const c_char
+}
+
+/// prop->name (zend_property_info.name@8).
+unsafe fn help603b_prop_name(prop: *const zend_property_info) -> *mut zend_string {
+    *((prop as *const u8).add(HELP603B_PROP_INFO_NAME_OFFSET) as *const *mut zend_string)
+}
+
+/// ZSTR_VAL(prop->ce->name): ce is a field of the IR
+/// zend_property_info view, name@8 in the class
+/// entry, val@24 in the string.
+unsafe fn help603b_prop_ce_name_val(prop: *const zend_property_info) -> *const c_char {
+    let ce = (*prop).ce;
+    let name = *((ce as *const u8).add(CE_NAME_OFFSET) as *const *mut zend_string);
+    help603b_zstr_val(name)
+}
+
+/// ZVAL_UNDEF / ZVAL_NULL / ZVAL_ERROR(z):
+/// Z_TYPE_INFO_P(z) = type (zend_types.h:1099-1106,
+/// 1315-1318). The value word is left untouched,
+/// exactly as upstream.
+unsafe fn help603b_zval_set_type_info(z: *mut zval, type_info: u32) {
+    (*z).u1.type_info = type_info;
+}
+
+/// ZVAL_INDIRECT(z, v) (zend_types.h:1290-1294) /
+/// ZVAL_ARR(z, a) (1169-1175) / ZVAL_REF(z, r)
+/// (1233-1238): value.ptr + type_info stores.
+unsafe fn help603b_zval_set_ptr_type(z: *mut zval, ptr: *mut c_void, type_info: u32) {
+    (*z).value.ptr = ptr;
+    (*z).u1.type_info = type_info;
+}
+
+/// ZVAL_LONG(z, l) (zend_types.h:1120-1125).
+unsafe fn help603b_zval_long(z: *mut zval, l: zend_long) {
+    (*z).value.lval = l;
+    (*z).u1.type_info = IS_LONG as u32;
+}
+
+// ---- static-inline expansions (no upstream
+// ---- symbol exists, so an extern would not link)
+
+/// GC_ADDREF / GC_DELREF / GC_REFCOUNT(p)
+/// (zend_types.h:740-743,1373-1405): refcount is
+/// the first u32 of the gc header.
+/// ZEND_RC_MOD_CHECK is a no-op in this build; the
+/// GC_DELREF ZEND_ASSERT is kept as debug_assert!.
+unsafe fn help603b_gc_addref(p: *mut c_void) -> u32 {
+    let refcount = p as *mut u32;
+    *refcount += 1;
+    *refcount
+}
+unsafe fn help603b_gc_delref(p: *mut c_void) -> u32 {
+    let refcount = p as *mut u32;
+    debug_assert!(*refcount > 0);
+    *refcount -= 1;
+    *refcount
+}
+unsafe fn help603b_gc_refcount(p: *const c_void) -> u32 {
+    *(p as *const u32)
+}
+
+/// GC_TYPE_INFO(p) (zend_types.h:800): gc.u.type_info
+/// at offset 4.
+unsafe fn help603b_gc_type_info(p: *const c_void) -> u32 {
+    *((p as *const u8).add(4) as *const u32)
+}
+
+/// Z_REFCOUNT_P(zv): the counted pointer's refcount.
+unsafe fn help603b_z_refcount_p(zv: *const zval) -> u32 {
+    help603b_gc_refcount((*zv).value.ptr)
+}
+
+/// ZVAL_COPY_VALUE(z, v) (zend_types.h:1457-1463,
+/// SIZEOF_SIZE_T == 8 arm): value word + type_info;
+/// u2 is not copied.
+unsafe fn help603b_zval_copy_value(z: *mut zval, v: *const zval) {
+    (*z).value.ptr = (*v).value.ptr;
+    (*z).u1.type_info = (*v).u1.type_info;
+}
+
+/// ZVAL_COPY(z, v) (zend_types.h:1468-1480): copy
+/// value, then GC_ADDREF if the copied type_info is
+/// refcounted (type_flags byte != 0, the #if 1 form
+/// at zend_types.h:968-972).
+unsafe fn help603b_zval_copy(z: *mut zval, v: *const zval) {
+    let gc = (*v).value.ptr;
+    let t = (*v).u1.type_info;
+    (*z).value.ptr = gc;
+    (*z).u1.type_info = t;
+    if (t >> 8) as u8 != 0 {
+        help603b_gc_addref(gc);
+    }
+}
+
+/// ZVAL_COPY_DEREF(z, v) (zend_types.h:1552-1570).
+/// Z_OPT_REFCOUNTED_P is type_info & 0xff00 != 0;
+/// IS_INDIRECT elements are copied as-is, exactly
+/// as upstream.
+unsafe fn help603b_zval_copy_deref(z: *mut zval, mut v: *mut zval) {
+    if (*v).u1.type_info & 0xff00 != 0 {
+        if z_type_p(v) == IS_REFERENCE {
+            v = help603b_z_refval_p(v);
+            if (*v).u1.type_info & 0xff00 != 0 {
+                help603b_gc_addref((*v).value.ptr);
+            }
+        } else {
+            help603b_gc_addref((*v).value.ptr);
+        }
+    }
+    help603b_zval_copy_value(z, v);
+}
+
+/// ZVAL_NEW_REF(z, r) (zend_types.h:1249-1260):
+/// emalloc(sizeof(zend_reference)), refcount 1,
+/// GC_TYPE_INFO = GC_REFERENCE, copy r's value into
+/// ref->val, sources.ptr = NULL, then point z at
+/// the reference. The copy happens before z is
+/// overwritten, so z == r (the only shape in this
+/// range) is safe, as upstream.
+unsafe fn help603b_zval_new_ref(z: *mut zval, r: *const zval) {
+    let ref_ = _emalloc(SIZEOF_ZEND_REFERENCE) as *mut zend_reference;
+    *(ref_ as *mut u32) = 1;
+    *((ref_ as *mut u8).add(4) as *mut u32) = HELP603B_GC_REFERENCE;
+    help603b_zval_copy_value(help603b_ref_val(ref_), r);
+    *help603b_ref_sources(ref_) = 0;
+    help603b_zval_set_ptr_type(z, ref_ as *mut c_void, IS_REFERENCE_EX);
+}
+
+/// ZVAL_UNREF(z) (zend_types.h:1543-1550): copy the
+/// reference's val over z, efree_size(ref, 32).
+/// efree_size with a constant size is the sized
+/// deallocator; _efree is the same free in this
+/// build (module precedent, part C).
+unsafe fn help603b_zval_unref(z: *mut zval) {
+    debug_assert!(z_type_p(z) == IS_REFERENCE);
+    let ref_ = (*z).value.ptr;
+    help603b_zval_copy_value(z, help603b_z_refval_p(z));
+    _efree(ref_);
+}
+
+/// zval_ptr_dtor_nogc (zend_variables.h:33-38).
+unsafe fn help603b_zval_ptr_dtor_nogc(zval_ptr: *mut zval) {
+    if (*zval_ptr).u1.v.type_flags != 0 && help603b_gc_delref((*zval_ptr).value.ptr) == 0 {
+        rc_dtor_func((*zval_ptr).value.ptr);
+    }
+}
+
+/// GC_MAY_LEAK(ref) (zend_gc.h:85-86):
+/// (GC_TYPE_INFO(ref) & (GC_INFO_MASK |
+/// (GC_NOT_COLLECTABLE << GC_FLAGS_SHIFT))) == 0.
+unsafe fn help603b_gc_may_leak(ref_: *const c_void) -> bool {
+    help603b_gc_type_info(ref_) & (HELP603B_GC_INFO_MASK | HELP603B_GC_NOT_COLLECTABLE) == 0
+}
+
+/// gc_check_possible_root (zend_gc.h:88-101):
+/// through a reference to its val's counted pointer
+/// when collectable, then gc_possible_root iff
+/// GC_MAY_LEAK. Z_COLLECTABLE_P is type_flags &
+/// IS_TYPE_COLLECTABLE (1<<1) (zend_types.h:974).
+unsafe fn help603b_gc_check_possible_root(mut ref_: *mut c_void) {
+    if help603b_gc_type_info(ref_) == HELP603B_GC_REFERENCE {
+        let zv = (ref_ as *mut u8).add(ZEND_REFERENCE_VAL_OFFSET) as *mut zval;
+        if (*zv).u1.v.type_flags & (1 << 1) == 0 {
+            return;
+        }
+        ref_ = (*zv).value.ptr;
+    }
+    if help603b_gc_may_leak(ref_) {
+        gc_possible_root(ref_);
+    }
+}
+
+/// gc_check_possible_root_no_ref (zend_gc.h:103-110).
+unsafe fn help603b_gc_check_possible_root_no_ref(ref_: *mut c_void) {
+    debug_assert!(help603b_gc_type_info(ref_) != HELP603B_GC_REFERENCE);
+    if help603b_gc_may_leak(ref_) {
+        gc_possible_root(ref_);
+    }
+}
+
+/// GC_DTOR(p) (zend_types.h:749-758) /
+/// GC_DTOR_NO_REF(p) (759-768).
+unsafe fn help603b_gc_dtor(p: *mut c_void) {
+    if help603b_gc_delref(p) == 0 {
+        rc_dtor_func(p);
+    } else {
+        help603b_gc_check_possible_root(p);
+    }
+}
+unsafe fn help603b_gc_dtor_no_ref(p: *mut c_void) {
+    if help603b_gc_delref(p) == 0 {
+        rc_dtor_func(p);
+    } else {
+        help603b_gc_check_possible_root_no_ref(p);
+    }
+}
+
+/// zend_get_unmangled_property_name
+/// (zend_compile.h:977-982), static inline over
+/// zend_unmangle_property_name_ex with a NULL
+/// prop_len; the zend_result is discarded, as
+/// upstream.
+unsafe fn help603b_get_unmangled_property_name(
+    mangled_prop: *const zend_string,
+) -> *const c_char {
+    let mut class_name: *const c_char = ::core::ptr::null();
+    let mut prop_name: *const c_char = ::core::ptr::null();
+    zend_unmangle_property_name_ex(
+        mangled_prop,
+        &raw mut class_name,
+        &raw mut prop_name,
+        ::core::ptr::null_mut(),
+    );
+    prop_name
+}
+
+/// ZEND_CALL_USES_STRICT_TYPES(call)
+/// (zend_compile.h:716-717):
+/// (call->func->common.fn_flags &
+/// ZEND_ACC_STRICT_TYPES) != 0. fn_flags@4 is read
+/// through the IR module's func_fn_flags.
+unsafe fn help603b_call_uses_strict_types(call: *mut zend_execute_data) -> bool {
+    func_fn_flags(help603b_ex_func(call)) & HELP603B_ZEND_ACC_STRICT_TYPES != 0
+}
+
+/// zend_copy_to_variable (zend_execute.h:138-163),
+/// static inline. ZEND_CONST_COND(x, c) is x at
+/// runtime here (value_type is a runtime argument
+/// of the helpers in this range; upstream const-
+/// propagates it per wrapper, same semantics).
+/// Z_OPT_REFCOUNTED_P is type_info & 0xff00 != 0;
+/// Z_ADDREF_P is GC_ADDREF of the counted pointer;
+/// the efree_size(ref, sizeof(zend_reference)) is
+/// _efree in this build (see help603b_zval_unref).
+unsafe fn help603b_zend_copy_to_variable(
+    variable_ptr: *mut zval,
+    mut value: *mut zval,
+    value_type: u8,
+) {
+    let mut ref_: *mut c_void = ::core::ptr::null_mut();
+    if value_type & (IS_VAR | IS_CV) != 0 && z_type_p(value) == IS_REFERENCE {
+        ref_ = (*value).value.ptr;
+        value = help603b_z_refval_p(value);
+    }
+    help603b_zval_copy_value(variable_ptr, value);
+    if value_type == IS_CONST {
+        if (*variable_ptr).u1.type_info & 0xff00 != 0 {
+            help603b_gc_addref((*variable_ptr).value.ptr);
+        }
+    } else if value_type & (IS_CONST | IS_CV) != 0 {
+        if (*variable_ptr).u1.type_info & 0xff00 != 0 {
+            help603b_gc_addref((*variable_ptr).value.ptr);
+        }
+    } else if value_type == IS_VAR && !ref_.is_null() {
+        if help603b_gc_delref(ref_) == 0 {
+            _efree(ref_);
+        } else if (*variable_ptr).u1.type_info & 0xff00 != 0 {
+            help603b_gc_addref((*variable_ptr).value.ptr);
+        }
+    }
+}
+
+/// zend_assign_to_variable (zend_execute.h:165-190),
+/// static inline. ZEND_REF_HAS_TYPE_SOURCES(ref) is
+/// ref->sources.ptr != NULL (zend_execute.h:123-124).
+unsafe fn help603b_zend_assign_to_variable(
+    mut variable_ptr: *mut zval,
+    value: *mut zval,
+    value_type: u8,
+    strict: bool,
+) -> *mut zval {
+    // do { if (Z_REFCOUNTED_P(variable_ptr)) { ... } }
+    // while (0); the break arm falls to the copy below.
+    if (*variable_ptr).u1.v.type_flags != 0 {
+        let mut break_out = false;
+        if z_type_p(variable_ptr) == IS_REFERENCE {
+            if *help603b_ref_sources(help603b_z_ref_p(variable_ptr)) != 0 {
+                return zend_assign_to_typed_ref(variable_ptr, value, value_type, strict);
+            }
+            variable_ptr = help603b_z_refval_p(variable_ptr);
+            if (*variable_ptr).u1.v.type_flags == 0 {
+                break_out = true;
+            }
+        }
+        if !break_out {
+            let garbage = (*variable_ptr).value.ptr;
+            help603b_zend_copy_to_variable(variable_ptr, value, value_type);
+            help603b_gc_dtor_no_ref(garbage);
+            return variable_ptr;
+        }
+    }
+    help603b_zend_copy_to_variable(variable_ptr, value, value_type);
+    variable_ptr
+}
+
+/// zend_assign_to_variable_ex (zend_execute.h:
+/// 192-212), static inline. Note the garbage is
+/// only recorded, not dtored, on the non-typed-ref
+/// path, and *garbage_ptr is left untouched when
+/// variable_ptr is not refcounted (the callers in
+/// this range pre-initialize it to NULL, as
+/// upstream).
+unsafe fn help603b_zend_assign_to_variable_ex(
+    mut variable_ptr: *mut zval,
+    value: *mut zval,
+    value_type: u8,
+    strict: bool,
+    garbage_ptr: *mut *mut c_void,
+) -> *mut zval {
+    if (*variable_ptr).u1.v.type_flags != 0 {
+        let mut break_out = false;
+        if z_type_p(variable_ptr) == IS_REFERENCE {
+            if *help603b_ref_sources(help603b_z_ref_p(variable_ptr)) != 0 {
+                return zend_assign_to_typed_ref_ex(
+                    variable_ptr,
+                    value,
+                    value_type,
+                    strict,
+                    garbage_ptr,
+                );
+            }
+            variable_ptr = help603b_z_refval_p(variable_ptr);
+            if (*variable_ptr).u1.v.type_flags == 0 {
+                break_out = true;
+            }
+        }
+        if !break_out {
+            *garbage_ptr = (*variable_ptr).value.ptr;
+        }
+    }
+    help603b_zend_copy_to_variable(variable_ptr, value, value_type);
+    variable_ptr
+}
+
+/// zend_vm_stack_free_args (zend_execute.h:397-408),
+/// static inline: dtor_nogc each of the
+/// ZEND_CALL_NUM_ARGS(call) argument zvals starting
+/// at ZEND_CALL_ARG(call, 1) =
+/// (zval*)call + ZEND_CALL_FRAME_SLOT
+/// (zend_compile.h:691-692,707-708; num_args is
+/// This.u2.num_args@44).
+unsafe fn help603b_zend_vm_stack_free_args(call: *mut zend_execute_data) {
+    let mut num_args =
+        *((call as *const u8).add(EX_THIS_NUM_ARGS_OFFSET) as *const u32);
+    if num_args > 0 {
+        let mut p = (call as *mut zval).add(ZEND_CALL_FRAME_SLOT as usize);
+        loop {
+            help603b_zval_ptr_dtor_nogc(p);
+            p = p.add(1);
+            num_args -= 1;
+            if num_args == 0 {
+                break;
+            }
+        }
+    }
+}
+
+/// zobj->handlers->get_property_ptr_ptr /
+/// read_property / write_property function-pointer
+/// reads (handlers@24 in the object, slots at the
+/// measured offsets above; typedefs at
+/// zend_object_handlers.h:84,93,106).
+unsafe fn help603b_handlers(zobj: *mut zend_object) -> *const u8 {
+    *((zobj as *const u8).add(OBJ_HANDLERS_OFFSET) as *const *const u8)
+}
+
+// ---- zend_jit_helpers.c:2257-2426 ----
+
+/// promotes_to_array (2257-2261), always_inline.
+pub unsafe fn promotes_to_array(val: *mut zval) -> bool {
+    z_type_p(val) <= IS_FALSE
+        || (z_type_p(val) == IS_REFERENCE && z_type_p(help603b_z_refval_p(val)) <= IS_FALSE)
+}
+
+/// check_type_array_assignable (2262-2267),
+/// always_inline. ZEND_TYPE_IS_SET is
+/// (type_mask & _ZEND_TYPE_MASK) != 0
+/// (zend_types.h:166-167); ZEND_TYPE_FULL_MASK is
+/// type_mask itself (275-276). Upstream returns
+/// the int literals 1/0-ish bool; same values.
+pub unsafe fn check_type_array_assignable(type_: zend_type) -> bool {
+    if type_.type_mask & HELP603B_ZEND_TYPE_MASK == 0 {
+        return true;
+    }
+    type_.type_mask & MAY_BE_ARRAY != 0
+}
+
+/// zend_throw_auto_init_in_prop_error (2269-2278),
+/// never_inline cold static. zend_string_release is
+/// the IR module's expansion of the always_inline
+/// at zend_string.h:415-422.
+pub unsafe fn zend_throw_auto_init_in_prop_error(
+    prop: *mut zend_property_info,
+    type_: *const c_char,
+) {
+    let type_str = zend_type_to_string((*prop).type_);
+    zend_type_error(
+        c"Cannot auto-initialize an %s inside property %s::$%s of type %s".as_ptr(),
+        type_,
+        help603b_prop_ce_name_val(prop),
+        help603b_get_unmangled_property_name(help603b_prop_name(prop)),
+        help603b_zstr_val(type_str),
+    );
+    zend_string_release(type_str);
+}
+
+/// zend_throw_access_uninit_prop_by_ref_error
+/// (2280-2286), never_inline cold static.
+pub unsafe fn zend_throw_access_uninit_prop_by_ref_error(prop: *mut zend_property_info) {
+    zend_throw_error(
+        ::core::ptr::null_mut(),
+        c"Cannot access uninitialized non-nullable property %s::$%s by reference".as_ptr(),
+        help603b_prop_ce_name_val(prop),
+        help603b_get_unmangled_property_name(help603b_prop_name(prop)),
+    );
+}
+
+/// zend_handle_fetch_obj_flags (2288-2326),
+/// never_inline static, #[no_mangle] because the
+/// IR module calls it directly (see header). The
+/// obj argument is unused upstream (only result /
+/// ptr / prop_info / flags are read); kept for the
+/// exact signature. EMPTY_SWITCH_DEFAULT_CASE is
+/// default: ZEND_UNREACHABLE() (zend_portability.h:
+/// 139), i.e. UB for any flags other than
+/// ZEND_FETCH_REF (1) / ZEND_FETCH_DIM_WRITE (2) in
+/// this ZEND_DEBUG=0 build; the Rust arm keeps the
+/// behaviour defined (debug_assert + return true)
+/// instead of invoking UB -- see partB-notes.txt.
+#[no_mangle]
+pub unsafe extern "C" fn zend_handle_fetch_obj_flags(
+    result: *mut zval,
+    ptr: *mut zval,
+    _obj: *mut zend_object,
+    prop_info: *mut zend_property_info,
+    flags: u32,
+) -> bool {
+    match flags {
+        ZEND_FETCH_DIM_WRITE => {
+            if promotes_to_array(ptr) {
+                if prop_info.is_null() {
+                    // break
+                } else if !check_type_array_assignable((*prop_info).type_) {
+                    zend_throw_auto_init_in_prop_error(prop_info, c"array".as_ptr());
+                    if !result.is_null() {
+                        help603b_zval_set_type_info(result, HELP603B_IS_ERROR);
+                    }
+                    return false;
+                }
+            }
+        }
+        ZEND_FETCH_REF => {
+            if z_type_p(ptr) != IS_REFERENCE {
+                if prop_info.is_null() {
+                    // break
+                } else {
+                    if z_type_p(ptr) == IS_UNDEF {
+                        // ZEND_TYPE_ALLOW_NULL:
+                        // type_mask & 0x2 (zend_types.h:290-291).
+                        if (*prop_info).type_.type_mask & HELP603B_ZEND_TYPE_NULLABLE_BIT == 0 {
+                            zend_throw_access_uninit_prop_by_ref_error(prop_info);
+                            if !result.is_null() {
+                                help603b_zval_set_type_info(result, HELP603B_IS_ERROR);
+                            }
+                            return false;
+                        }
+                        help603b_zval_set_type_info(ptr, IS_NULL as u32);
+                    }
+                    if (*prop_info).type_.type_mask & HELP603B_ZEND_TYPE_MASK != 0 {
+                        help603b_zval_new_ref(ptr, ptr);
+                        // ZEND_REF_ADD_TYPE_SOURCE(
+                        // Z_REF_P(ptr), prop_info)
+                        zend_ref_add_type_source(
+                            help603b_ref_sources(help603b_z_ref_p(ptr)) as *mut c_void,
+                            prop_info,
+                        );
+                    }
+                }
+            }
+        }
+        _ => {
+            debug_assert!(false, "EMPTY_SWITCH_DEFAULT_CASE: flags={flags}");
+        }
+    }
+    true
+}
+
+/// zend_jit_fetch_obj_w_slow (2328-2377).
+/// CACHE_ADDR(num) is (void**)((char*)
+/// EX(run_time_cache) + num) (zend_execute.h:524-525)
+/// with num = extended_value & ~ZEND_FETCH_OBJ_FLAGS;
+/// CACHED_PTR_EX(slot) is slot[0] (545-546), here
+/// cache_slot[2]. The ZEND_ASSERT(cache_slot) is an
+/// assume in this build, kept as debug_assert!.
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_fetch_obj_w_slow(zobj: *mut zend_object) {
+    let execute_data = help603b_eg_current_execute_data();
+    let opline = help603b_ex_opline(execute_data);
+    let name = help603b_z_str_p(help603b_rt_constant(opline));
+    let result = help603b_ex_var(execute_data, (*opline).result.var);
+    let rtc = *((execute_data as *const u8).add(EX_RUN_TIME_CACHE_OFFSET)
+        as *const *mut u8);
+    let cache_slot = rtc.add(((*opline).extended_value & !ZEND_FETCH_OBJ_FLAGS) as usize)
+        as *mut *mut c_void;
+    debug_assert!(!cache_slot.is_null());
+
+    let handlers = help603b_handlers(zobj);
+    let get_property_ptr_ptr: unsafe extern "C" fn(
+        *mut zend_object,
+        *mut zend_string,
+        c_int,
+        *mut *mut c_void,
+    ) -> *mut zval = ::core::mem::transmute(
+        *(handlers.add(HELP603B_HANDLERS_GET_PROPERTY_PTR_PTR_OFFSET)
+            as *const *const c_void),
+    );
+    let mut retval = get_property_ptr_ptr(zobj, name, BP_VAR_W as c_int, cache_slot);
+    if retval.is_null() {
+        let read_property: unsafe extern "C" fn(
+            *mut zend_object,
+            *mut zend_string,
+            c_int,
+            *mut *mut c_void,
+            *mut zval,
+        ) -> *mut zval = ::core::mem::transmute(
+            *(handlers.add(HELP603B_HANDLERS_READ_PROPERTY_OFFSET) as *const *const c_void),
+        );
+        retval = read_property(zobj, name, BP_VAR_W as c_int, cache_slot, result);
+        if retval == result {
+            if z_type_p(retval) == IS_REFERENCE && help603b_z_refcount_p(retval) == 1 {
+                help603b_zval_unref(retval);
+            }
+            return;
+        }
+        if help603b_eg_exception() {
+            help603b_zval_set_type_info(result, HELP603B_IS_ERROR);
+            return;
+        }
+    } else if z_type_p(retval) == HELP603B_IS_ERROR as u8 {
+        // Z_ISERROR_P: Z_TYPE_P == _IS_ERROR (15).
+        help603b_zval_set_type_info(result, HELP603B_IS_ERROR);
+        return;
+    }
+
+    help603b_zval_set_ptr_type(result, retval as *mut c_void, IS_INDIRECT as u32);
+
+    // Support for typed properties
+    let flags = (*opline).extended_value & ZEND_FETCH_OBJ_FLAGS;
+    if flags != 0 {
+        let prop_info = *cache_slot.add(2) as *mut zend_property_info;
+        if !prop_info.is_null()
+            && !zend_handle_fetch_obj_flags(result, retval, zobj, prop_info, flags)
+        {
+            return;
+        }
+    }
+
+    if z_type_p(retval) == IS_UNDEF {
+        help603b_zval_set_type_info(retval, IS_NULL as u32);
+    }
+}
+
+/// zend_jit_check_array_promotion (2379-2400). The
+/// promotes test is spelled out upstream rather
+/// than calling promotes_to_array; kept spelled
+/// out. Note this one does not go through
+/// zend_throw_auto_init_in_prop_error either: the
+/// message is inlined with "array" baked in.
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_check_array_promotion(
+    val: *mut zval,
+    prop: *mut zend_property_info,
+) {
+    let execute_data = help603b_eg_current_execute_data();
+    let opline = help603b_ex_opline(execute_data);
+    let result = help603b_ex_var(execute_data, (*opline).result.var);
+
+    if (z_type_p(val) <= IS_FALSE
+        || (z_type_p(val) == IS_REFERENCE && z_type_p(help603b_z_refval_p(val)) <= IS_FALSE))
+        && (*prop).type_.type_mask & HELP603B_ZEND_TYPE_MASK != 0
+        && (*prop).type_.type_mask & MAY_BE_ARRAY == 0
+    {
+        let type_str = zend_type_to_string((*prop).type_);
+        zend_type_error(
+            c"Cannot auto-initialize an array inside property %s::$%s of type %s".as_ptr(),
+            help603b_prop_ce_name_val(prop),
+            help603b_get_unmangled_property_name(help603b_prop_name(prop)),
+            help603b_zstr_val(type_str),
+        );
+        zend_string_release(type_str);
+        help603b_zval_set_type_info(result, HELP603B_IS_ERROR);
+    } else {
+        help603b_zval_set_ptr_type(result, val as *mut c_void, IS_INDIRECT as u32);
+    }
+}
+
+/// zend_jit_create_typed_ref (2402-2409).
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_create_typed_ref(
+    val: *mut zval,
+    prop: *mut zend_property_info,
+    result: *mut zval,
+) {
+    if z_type_p(val) != IS_REFERENCE {
+        help603b_zval_new_ref(val, val);
+        zend_ref_add_type_source(
+            help603b_ref_sources(help603b_z_ref_p(val)) as *mut c_void,
+            prop,
+        );
+    }
+    help603b_zval_set_ptr_type(result, val as *mut c_void, IS_INDIRECT as u32);
+}
+
+/// zend_jit_extract_helper (2411-2421). garbage is
+/// zend_refcounted* upstream, spelled *mut c_void
+/// (no such view in the IR module); rc_dtor_func
+/// takes it unconditionally, even when the result
+/// was not IS_INDIRECT.
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_extract_helper(garbage: *mut c_void) {
+    let execute_data = help603b_eg_current_execute_data();
+    let opline = help603b_ex_opline(execute_data);
+    let zv = help603b_ex_var(execute_data, (*opline).result.var);
+
+    if z_type_p(zv) == IS_INDIRECT {
+        help603b_zval_copy(zv, (*zv).value.ptr as *mut zval);
+    }
+    rc_dtor_func(garbage);
+}
+
+/// zend_jit_vm_stack_free_args_helper (2423-2426):
+/// zend_vm_stack_free_args(call), expanded above.
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_vm_stack_free_args_helper(
+    call: *mut zend_execute_data,
+) {
+    help603b_zend_vm_stack_free_args(call);
+}
+
+// ---- zend_jit_helpers.c:2428-2512: typed-ref
+// ---- assignment families ----
+//
+// The stack zval locals (variable / tmp / z_copy)
+// are zero-initialized here where upstream leaves
+// them uninitialized; every path writes value +
+// type_info before reading, and u2 is never read
+// (ZVAL_COPY / ZVAL_COPY_VALUE do not copy it), so
+// the zeroed u2 is unobservable. See notes.
+
+/// zend_jit_assign_to_typed_ref_helper (2428-2434),
+/// always_inline.
+pub unsafe fn zend_jit_assign_to_typed_ref_helper(
+    ref_: *mut zend_reference,
+    value: *mut zval,
+    value_type: u8,
+) -> *mut zval {
+    let mut variable: zval = ::core::mem::zeroed();
+    help603b_zval_set_ptr_type(
+        &raw mut variable,
+        ref_ as *mut c_void,
+        IS_REFERENCE_EX,
+    );
+    help603b_zend_assign_to_variable(
+        &raw mut variable,
+        value,
+        value_type,
+        help603b_call_uses_strict_types(help603b_eg_current_execute_data()),
+    )
+}
+
+/// zend_jit_assign_const_to_typed_ref (2436-2439).
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_assign_const_to_typed_ref(
+    ref_: *mut zend_reference,
+    value: *mut zval,
+) -> *mut zval {
+    zend_jit_assign_to_typed_ref_helper(ref_, value, IS_CONST)
+}
+
+/// zend_jit_assign_tmp_to_typed_ref (2441-2444).
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_assign_tmp_to_typed_ref(
+    ref_: *mut zend_reference,
+    value: *mut zval,
+) -> *mut zval {
+    zend_jit_assign_to_typed_ref_helper(ref_, value, IS_TMP_VAR)
+}
+
+/// zend_jit_assign_var_to_typed_ref (2446-2449).
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_assign_var_to_typed_ref(
+    ref_: *mut zend_reference,
+    value: *mut zval,
+) -> *mut zval {
+    zend_jit_assign_to_typed_ref_helper(ref_, value, IS_VAR)
+}
+
+/// The IS_UNDEF arm shared by the two assign_cv
+/// wrappers (2453-2465 and 2499-2511), spelled out
+/// in each below to keep the upstream bodies
+/// auditable; only the var selection is shared.
+/// The ZEND_ASSERT((opline+1)->opcode ==
+/// ZEND_OP_DATA) is an assume in this build, kept
+/// as debug_assert!.
+unsafe fn help603b_assign_cv_undef_var(opline: *const zend_op) -> u32 {
+    if (*opline).opcode == ZEND_ASSIGN {
+        (*opline).op2.var
+    } else {
+        debug_assert!((*opline.add(1)).opcode == ZEND_OP_DATA);
+        (*opline.add(1)).op1.var
+    }
+}
+
+/// zend_jit_assign_cv_to_typed_ref (2451-2466).
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_assign_cv_to_typed_ref(
+    ref_: *mut zend_reference,
+    mut value: *mut zval,
+) -> *mut zval {
+    if z_type_p(value) == IS_UNDEF {
+        let opline = help603b_ex_opline(help603b_eg_current_execute_data());
+        let var = help603b_assign_cv_undef_var(opline);
+        zend_jit_undefined_op_helper(var);
+        value = help603b_eg_uninitialized_zval();
+    }
+    zend_jit_assign_to_typed_ref_helper(ref_, value, IS_CV)
+}
+
+/// zend_jit_assign_to_typed_ref2_helper
+/// (2468-2480), always_inline. ZVAL_COPY(result,
+/// ret) runs before the garbage GC_DTOR, as
+/// upstream.
+pub unsafe fn zend_jit_assign_to_typed_ref2_helper(
+    ref_: *mut zend_reference,
+    value: *mut zval,
+    result: *mut zval,
+    value_type: u8,
+) -> *mut zval {
+    let mut variable: zval = ::core::mem::zeroed();
+    let mut garbage: *mut c_void = ::core::ptr::null_mut();
+    help603b_zval_set_ptr_type(
+        &raw mut variable,
+        ref_ as *mut c_void,
+        IS_REFERENCE_EX,
+    );
+    let ret = help603b_zend_assign_to_variable_ex(
+        &raw mut variable,
+        value,
+        value_type,
+        help603b_call_uses_strict_types(help603b_eg_current_execute_data()),
+        &raw mut garbage,
+    );
+    help603b_zval_copy(result, ret);
+    if !garbage.is_null() {
+        help603b_gc_dtor(garbage);
+    }
+    ret
+}
+
+/// zend_jit_assign_const_to_typed_ref2 (2482-2485).
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_assign_const_to_typed_ref2(
+    ref_: *mut zend_reference,
+    value: *mut zval,
+    result: *mut zval,
+) -> *mut zval {
+    zend_jit_assign_to_typed_ref2_helper(ref_, value, result, IS_CONST)
+}
+
+/// zend_jit_assign_tmp_to_typed_ref2 (2487-2490).
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_assign_tmp_to_typed_ref2(
+    ref_: *mut zend_reference,
+    value: *mut zval,
+    result: *mut zval,
+) -> *mut zval {
+    zend_jit_assign_to_typed_ref2_helper(ref_, value, result, IS_TMP_VAR)
+}
+
+/// zend_jit_assign_var_to_typed_ref2 (2492-2495).
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_assign_var_to_typed_ref2(
+    ref_: *mut zend_reference,
+    value: *mut zval,
+    result: *mut zval,
+) -> *mut zval {
+    zend_jit_assign_to_typed_ref2_helper(ref_, value, result, IS_VAR)
+}
+
+/// zend_jit_assign_cv_to_typed_ref2 (2497-2512).
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_assign_cv_to_typed_ref2(
+    ref_: *mut zend_reference,
+    mut value: *mut zval,
+    result: *mut zval,
+) -> *mut zval {
+    if z_type_p(value) == IS_UNDEF {
+        let opline = help603b_ex_opline(help603b_eg_current_execute_data());
+        let var = help603b_assign_cv_undef_var(opline);
+        zend_jit_undefined_op_helper(var);
+        value = help603b_eg_uninitialized_zval();
+    }
+    zend_jit_assign_to_typed_ref2_helper(ref_, value, result, IS_CV)
+}
+
+// ---- zend_jit_helpers.c:2514-2671: typed-ref
+// ---- inc/dec and assign-op ----
+
+/// zend_jit_get_prop_not_accepting_double
+/// (2514-2523). ZEND_REF_FOREACH_TYPE_SOURCES
+/// (zend_execute.h:601-620): sources.ptr NULL means
+/// no sources; the low bit set means a
+/// zend_property_info_list (num@0, num_allocated@8,
+/// ptr[1]@16; zend_types.h:606-619) with the bit
+/// masked off, otherwise the word is the single
+/// zend_property_info*. The early return inside
+/// the loop is upstream's.
+pub unsafe fn zend_jit_get_prop_not_accepting_double(
+    ref_: *mut zend_reference,
+) -> *mut zend_property_info {
+    let sources = *help603b_ref_sources(ref_);
+    if sources != 0 {
+        if sources & 0x1 != 0 {
+            let list = (sources & !0x1) as *const u8;
+            let num = *(list as *const usize);
+            let ptrs = list.add(16) as *const *mut zend_property_info;
+            let mut i = 0usize;
+            while i < num {
+                let prop = *ptrs.add(i);
+                if (*prop).type_.type_mask & MAY_BE_DOUBLE == 0 {
+                    return prop;
+                }
+                i += 1;
+            }
+        } else {
+            let prop = sources as *mut zend_property_info;
+            if (*prop).type_.type_mask & MAY_BE_DOUBLE == 0 {
+                return prop;
+            }
+        }
+    }
+    ::core::ptr::null_mut()
+}
+
+/// zend_jit_throw_inc_ref_error (2525-2535), cold
+/// static. The ref argument is unused upstream;
+/// kept for the exact signature.
+pub unsafe fn zend_jit_throw_inc_ref_error(
+    _ref: *mut zend_reference,
+    error_prop: *mut zend_property_info,
+) {
+    let type_str = zend_type_to_string((*error_prop).type_);
+    zend_type_error(
+        c"Cannot increment a reference held by property %s::$%s of type %s past its maximal value"
+            .as_ptr(),
+        help603b_prop_ce_name_val(error_prop),
+        help603b_get_unmangled_property_name(help603b_prop_name(error_prop)),
+        help603b_zstr_val(type_str),
+    );
+    zend_string_release(type_str);
+}
+
+/// zend_jit_throw_dec_ref_error (2537-2547), cold
+/// static. The ref argument is unused upstream.
+pub unsafe fn zend_jit_throw_dec_ref_error(
+    _ref: *mut zend_reference,
+    error_prop: *mut zend_property_info,
+) {
+    let type_str = zend_type_to_string((*error_prop).type_);
+    zend_type_error(
+        c"Cannot decrement a reference held by property %s::$%s of type %s past its minimal value"
+            .as_ptr(),
+        help603b_prop_ce_name_val(error_prop),
+        help603b_get_unmangled_property_name(help603b_prop_name(error_prop)),
+        help603b_zstr_val(type_str),
+    );
+    zend_string_release(type_str);
+}
+
+/// zend_jit_pre_inc_typed_ref (2549-2573). ret may
+/// be NULL. On the overflow-error arm tmp is
+/// deliberately not dtored upstream (it holds the
+/// pre-increment long copy); kept. The
+/// increment_function zend_result is discarded, as
+/// upstream.
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_pre_inc_typed_ref(
+    ref_: *mut zend_reference,
+    ret: *mut zval,
+) {
+    let var_ptr = help603b_ref_val(ref_);
+    let mut tmp: zval = ::core::mem::zeroed();
+    help603b_zval_copy(&raw mut tmp, var_ptr);
+    increment_function(var_ptr);
+    if z_type_p(var_ptr) == IS_DOUBLE && z_type_p(&raw const tmp) == IS_LONG {
+        let error_prop = zend_jit_get_prop_not_accepting_double(ref_);
+        if !error_prop.is_null() {
+            zend_jit_throw_inc_ref_error(ref_, error_prop);
+            help603b_zval_long(var_ptr, zend_long::MAX);
+        }
+    } else if !zend_verify_ref_assignable_zval(
+        ref_,
+        var_ptr,
+        help603b_call_uses_strict_types(help603b_eg_current_execute_data()),
+    ) {
+        zval_ptr_dtor(var_ptr);
+        help603b_zval_copy_value(var_ptr, &raw const tmp);
+    } else {
+        zval_ptr_dtor(&raw mut tmp);
+    }
+    if !ret.is_null() {
+        help603b_zval_copy(ret, var_ptr);
+    }
+}
+
+/// zend_jit_pre_dec_typed_ref (2575-2599). Same
+/// shape as pre_inc with decrement / ZEND_LONG_MIN.
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_pre_dec_typed_ref(
+    ref_: *mut zend_reference,
+    ret: *mut zval,
+) {
+    let var_ptr = help603b_ref_val(ref_);
+    let mut tmp: zval = ::core::mem::zeroed();
+    help603b_zval_copy(&raw mut tmp, var_ptr);
+    decrement_function(var_ptr);
+    if z_type_p(var_ptr) == IS_DOUBLE && z_type_p(&raw const tmp) == IS_LONG {
+        let error_prop = zend_jit_get_prop_not_accepting_double(ref_);
+        if !error_prop.is_null() {
+            zend_jit_throw_dec_ref_error(ref_, error_prop);
+            help603b_zval_long(var_ptr, zend_long::MIN);
+        }
+    } else if !zend_verify_ref_assignable_zval(
+        ref_,
+        var_ptr,
+        help603b_call_uses_strict_types(help603b_eg_current_execute_data()),
+    ) {
+        zval_ptr_dtor(var_ptr);
+        help603b_zval_copy_value(var_ptr, &raw const tmp);
+    } else {
+        zval_ptr_dtor(&raw mut tmp);
+    }
+    if !ret.is_null() {
+        help603b_zval_copy(ret, var_ptr);
+    }
+}
+
+/// zend_jit_post_inc_typed_ref (2601-2618). ret is
+/// dereferenced unconditionally (unlike the pre
+/// forms); a NULL ret is upstream UB, kept. There
+/// is no tmp dtor arm: ret holds the old value.
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_post_inc_typed_ref(
+    ref_: *mut zend_reference,
+    ret: *mut zval,
+) {
+    let var_ptr = help603b_ref_val(ref_);
+    help603b_zval_copy(ret, var_ptr);
+    increment_function(var_ptr);
+    if z_type_p(var_ptr) == IS_DOUBLE && z_type_p(ret) == IS_LONG {
+        let error_prop = zend_jit_get_prop_not_accepting_double(ref_);
+        if !error_prop.is_null() {
+            zend_jit_throw_inc_ref_error(ref_, error_prop);
+            help603b_zval_long(var_ptr, zend_long::MAX);
+        }
+    } else if !zend_verify_ref_assignable_zval(
+        ref_,
+        var_ptr,
+        help603b_call_uses_strict_types(help603b_eg_current_execute_data()),
+    ) {
+        zval_ptr_dtor(var_ptr);
+        help603b_zval_copy_value(var_ptr, ret);
+    }
+}
+
+/// zend_jit_post_dec_typed_ref (2620-2637).
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_post_dec_typed_ref(
+    ref_: *mut zend_reference,
+    ret: *mut zval,
+) {
+    let var_ptr = help603b_ref_val(ref_);
+    help603b_zval_copy(ret, var_ptr);
+    decrement_function(var_ptr);
+    if z_type_p(var_ptr) == IS_DOUBLE && z_type_p(ret) == IS_LONG {
+        let error_prop = zend_jit_get_prop_not_accepting_double(ref_);
+        if !error_prop.is_null() {
+            zend_jit_throw_dec_ref_error(ref_, error_prop);
+            help603b_zval_long(var_ptr, zend_long::MIN);
+        }
+    } else if !zend_verify_ref_assignable_zval(
+        ref_,
+        var_ptr,
+        help603b_call_uses_strict_types(help603b_eg_current_execute_data()),
+    ) {
+        zval_ptr_dtor(var_ptr);
+        help603b_zval_copy_value(var_ptr, ret);
+    }
+}
+
+/// zend_jit_assign_op_to_typed_ref (2639-2657).
+/// The binary_op == concat_function comparison is
+/// a function-address comparison upstream; the
+/// binary_op_type (IR module) is an Option<fn>, so
+/// addresses are compared. Calling through a NULL
+/// binary_op is upstream UB; unwrap_unchecked
+/// keeps that shape (caller invariant). The
+/// zend_result of the op is discarded, as upstream.
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_assign_op_to_typed_ref(
+    ref_: *mut zend_reference,
+    val: *mut zval,
+    binary_op: binary_op_type,
+) {
+    let mut z_copy: zval = ::core::mem::zeroed();
+    // Make sure that in-place concatenation is used
+    // if the LHS is a string.
+    if binary_op.map(|f| f as usize) == Some(concat_function as *const () as usize)
+        && z_type_p(help603b_ref_val(ref_)) == IS_STRING
+    {
+        concat_function(help603b_ref_val(ref_), help603b_ref_val(ref_), val);
+        debug_assert!(
+            z_type_p(help603b_ref_val(ref_)) == IS_STRING,
+            "Concat should return string"
+        );
+        return;
+    }
+    binary_op.unwrap_unchecked()(&raw mut z_copy, help603b_ref_val(ref_), val);
+    if zend_verify_ref_assignable_zval(
+        ref_,
+        &raw mut z_copy,
+        help603b_call_uses_strict_types(help603b_eg_current_execute_data()),
+    ) {
+        zval_ptr_dtor(help603b_ref_val(ref_));
+        help603b_zval_copy_value(help603b_ref_val(ref_), &raw const z_copy);
+    } else {
+        zval_ptr_dtor(&raw mut z_copy);
+    }
+}
+
+/// zend_jit_assign_op_to_typed_ref_tmp (2659-2671).
+/// No concat fast path here; val is dtored (nogc)
+/// on every path, as upstream.
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_assign_op_to_typed_ref_tmp(
+    ref_: *mut zend_reference,
+    val: *mut zval,
+    binary_op: binary_op_type,
+) {
+    let mut z_copy: zval = ::core::mem::zeroed();
+    binary_op.unwrap_unchecked()(&raw mut z_copy, help603b_ref_val(ref_), val);
+    if zend_verify_ref_assignable_zval(
+        ref_,
+        &raw mut z_copy,
+        help603b_call_uses_strict_types(help603b_eg_current_execute_data()),
+    ) {
+        zval_ptr_dtor(help603b_ref_val(ref_));
+        help603b_zval_copy_value(help603b_ref_val(ref_), &raw const z_copy);
+    } else {
+        zval_ptr_dtor(&raw mut z_copy);
+    }
+    help603b_zval_ptr_dtor_nogc(val);
+}
+
+// ---- zend_jit_helpers.c:2673-2765: invalid-use
+// ---- reporters and prepare_assign_dim_ref ----
+
+/// zend_jit_only_vars_by_reference (2673-2677).
+/// The new reference is created before the notice,
+/// as upstream.
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_only_vars_by_reference(arg: *mut zval) {
+    help603b_zval_new_ref(arg, arg);
+    zend_error(
+        HELP603B_E_NOTICE,
+        c"Only variables should be passed by reference".as_ptr(),
+    );
+}
+
+/// zend_jit_invalid_array_use (2679-2685).
+/// Warning should not occur on null.
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_invalid_array_use(container: *const zval) {
+    if z_type_p(container) != IS_NULL {
+        zend_error(
+            E_WARNING,
+            c"Cannot use %s as array".as_ptr(),
+            zend_zval_type_name(container),
+        );
+    }
+}
+
+/// zend_jit_invalid_array_access (2687-2690).
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_invalid_array_access(container: *mut zval) {
+    zend_error(
+        E_WARNING,
+        c"Trying to access array offset on %s".as_ptr(),
+        zend_zval_value_name(container),
+    );
+}
+
+/// zend_jit_nan_coerced_to_type_warning
+/// (2692-2695): zend_nan_coerced_to_type_warning(
+/// _IS_BOOL).
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_nan_coerced_to_type_warning() {
+    zend_nan_coerced_to_type_warning(HELP603B_IS_BOOL);
+}
+
+/// zend_jit_invalid_property_read (2697-2700).
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_invalid_property_read(
+    container: *mut zval,
+    property_name: *const c_char,
+) {
+    zend_error(
+        E_WARNING,
+        c"Attempt to read property \"%s\" on %s".as_ptr(),
+        property_name,
+        zend_zval_value_name(container),
+    );
+}
+
+/// zend_jit_invalid_property_write (2702-2707).
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_invalid_property_write(
+    container: *mut zval,
+    property_name: *const c_char,
+) {
+    zend_throw_error(
+        ::core::ptr::null_mut(),
+        c"Attempt to modify property \"%s\" on %s".as_ptr(),
+        property_name,
+        zend_zval_value_name(container),
+    );
+}
+
+/// zend_jit_invalid_property_incdec (2709-2728).
+/// EX(func)->op_array.vars is the vars pointer at
+/// op_array+128 (OP_ARRAY_VARS_OFFSET in the IR
+/// module; func and op_array share the address).
+/// The throw happens before the op1 dtor, and the
+/// result UNDEF write before the throw, as
+/// upstream.
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_invalid_property_incdec(
+    container: *mut zval,
+    property_name: *const c_char,
+) {
+    let execute_data = help603b_eg_current_execute_data();
+    let opline = help603b_ex_opline(execute_data);
+    if z_type_p(container) == IS_UNDEF && (*opline).op1_type == IS_CV {
+        let vars = *((help603b_ex_func(execute_data) as *const u8)
+            .add(OP_ARRAY_VARS_OFFSET) as *const *mut *mut zend_string);
+        let cv = *vars.add(help603b_ex_var_to_num((*opline).op1.var) as usize);
+        zend_error_unchecked(E_WARNING, c"Undefined variable $%S".as_ptr(), cv);
+    }
+    if (*opline).result_type & (IS_VAR | IS_TMP_VAR) != 0 {
+        help603b_zval_set_type_info(
+            help603b_ex_var(execute_data, (*opline).result.var),
+            IS_UNDEF as u32,
+        );
+    }
+    zend_throw_error(
+        ::core::ptr::null_mut(),
+        c"Attempt to increment/decrement property \"%s\" on %s".as_ptr(),
+        property_name,
+        zend_zval_value_name(container),
+    );
+    if (*opline).op1_type == IS_VAR {
+        help603b_zval_ptr_dtor_nogc(help603b_ex_var(execute_data, (*opline).op1.var));
+    }
+}
+
+/// zend_jit_invalid_property_assign (2730-2735).
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_invalid_property_assign(
+    container: *mut zval,
+    property_name: *const c_char,
+) {
+    zend_throw_error(
+        ::core::ptr::null_mut(),
+        c"Attempt to assign property \"%s\" on %s".as_ptr(),
+        property_name,
+        zend_zval_value_name(container),
+    );
+}
+
+/// zend_jit_invalid_property_assign_op (2737-2745).
+/// EG(current_execute_data) is re-read for the
+/// undefined-op var, as upstream.
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_invalid_property_assign_op(
+    container: *mut zval,
+    property_name: *const c_char,
+) {
+    if z_type_p(container) == IS_UNDEF {
+        let execute_data = help603b_eg_current_execute_data();
+        zend_jit_undefined_op_helper((*help603b_ex_opline(execute_data)).op1.var);
+    }
+    zend_jit_invalid_property_assign(container, property_name);
+}
+
+/// zend_jit_prepare_assign_dim_ref (2747-2765).
+/// zend_new_array(8) with the constant 8 <=
+/// HT_MIN_SIZE (8) is _zend_new_array_0() in this
+/// build (zend_hash.h:345-356, !ZEND_DEBUG &&
+/// HAVE_BUILTIN_CONSTANT_P). The false arm installs
+/// the array before the deprecation error and
+/// returns NULL if that raised, leaving the array
+/// in place, as upstream. ref is a zval* (not a
+/// zend_reference*) upstream; Z_REF_P(ref) is its
+/// value word.
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_prepare_assign_dim_ref(ref_: *mut zval) -> *mut zval {
+    let val = help603b_z_refval_p(ref_);
+    if z_type_p(val) <= IS_FALSE {
+        if *help603b_ref_sources(help603b_z_ref_p(ref_)) != 0
+            && !zend_verify_ref_array_assignable(help603b_z_ref_p(ref_))
+        {
+            return ::core::ptr::null_mut();
+        }
+        if z_type_p(val) == IS_FALSE {
+            help603b_zval_set_ptr_type(
+                val,
+                _zend_new_array_0() as *mut c_void,
+                IS_ARRAY_EX,
+            );
+            zend_false_to_array_deprecated();
+            if help603b_eg_exception() {
+                return ::core::ptr::null_mut();
+            }
+        } else {
+            help603b_zval_set_ptr_type(
+                val,
+                _zend_new_array_0() as *mut c_void,
+                IS_ARRAY_EX,
+            );
+        }
+    }
+    val
+}
+
+// ---- zend_jit_helpers.c:2767-2898: pre_inc/dec,
+// ---- array free/dup/merge, assign_obj, typed prop
+
+/// zend_jit_pre_inc (2767-2771). ret is
+/// dereferenced unconditionally; the
+/// increment_function zend_result is discarded.
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_pre_inc(var_ptr: *mut zval, ret: *mut zval) {
+    increment_function(var_ptr);
+    help603b_zval_copy(ret, var_ptr);
+}
+
+/// zend_jit_pre_dec (2773-2777).
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_pre_dec(var_ptr: *mut zval, ret: *mut zval) {
+    decrement_function(var_ptr);
+    help603b_zval_copy(ret, var_ptr);
+}
+
+// HT_POISONED_PTR (2779): ((HashTable*)(intptr_t)-1).
+
+/// _zend_hash_iterators_remove (2781-2792),
+/// never_inline static. The end pointer is
+/// EG(ht_iterators) + EG(ht_iterators_used)
+/// (used, not count), and matching slots are
+/// poisoned in place, as upstream.
+pub unsafe fn _zend_hash_iterators_remove(ht: *mut HashTable) {
+    let mut iter = help603b_eg_ptr(HELP603B_EG_HT_ITERATORS_OFFSET)
+        as *mut help603b_hash_table_iterator;
+    let used = *((&raw const executor_globals as *const u8)
+        .add(HELP603B_EG_HT_ITERATORS_USED_OFFSET) as *const u32);
+    let end = iter.add(used as usize);
+    while iter != end {
+        if (*iter).ht == ht {
+            (*iter).ht = -1isize as *mut HashTable;
+        }
+        iter = iter.add(1);
+    }
+}
+
+/// zend_jit_array_free (2794-2804).
+/// GC_REMOVE_FROM_BUFFER(ht) (zend_gc.h:77-83):
+/// gc_remove_from_buffer iff GC_TYPE_INFO(ht) &
+/// GC_INFO_MASK. HT_HAS_ITERATORS is
+/// u.v.nIteratorsCount != 0 (zend_hash.h:79-80).
+/// HT_GET_DATA_ADDR(ht) is (char*)arData -
+/// HT_HASH_SIZE(nTableMask), HT_HASH_SIZE(m) =
+/// ((size_t)-(uint32_t)m) * sizeof(uint32_t)
+/// (zend_types.h:578-580,489-490). FREE_HASHTABLE
+/// is efree_size(ht, sizeof(HashTable))
+/// (zend_alloc.h:284-285), _efree here.
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_array_free(ht: *mut HashTable) {
+    if help603b_gc_type_info(ht as *const c_void) & HELP603B_GC_INFO_MASK != 0 {
+        gc_remove_from_buffer(ht as *mut c_void);
+    }
+    if *((ht as *const u8).add(HELP603B_HT_N_ITERATORS_COUNT_OFFSET)) != 0 {
+        _zend_hash_iterators_remove(ht);
+    }
+    let flags = *((ht as *const u8).add(HASH_TABLE_U_FLAGS_OFFSET) as *const u32);
+    if flags & HELP603B_HASH_FLAG_UNINITIALIZED == 0 {
+        let ar_data = *((ht as *const u8).add(HASH_TABLE_AR_PACKED_OFFSET)
+            as *const *mut u8);
+        let n_table_mask =
+            *((ht as *const u8).add(HELP603B_HT_N_TABLE_MASK_OFFSET) as *const i32);
+        let hash_size = (n_table_mask as u32).wrapping_neg() as usize * 4;
+        _efree(ar_data.sub(hash_size) as *mut c_void);
+    }
+    _efree(ht as *mut c_void);
+}
+
+/// zend_jit_zval_array_dup (2806-2815).
+/// Z_TRY_DELREF_P(arr) (zend_types.h:1336-1342):
+/// GC_DELREF of the counted pointer iff refcounted
+/// (no dtor at zero -- the dup replaces it).
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_zval_array_dup(arr: *mut zval) -> *mut HashTable {
+    if (*arr).u1.v.type_flags != 0 {
+        help603b_gc_delref((*arr).value.ptr);
+    }
+    let ht = zend_array_dup((*arr).value.ptr as *const HashTable);
+    help603b_zval_set_ptr_type(arr, ht as *mut c_void, IS_ARRAY_EX);
+    ht
+}
+
+/// zend_jit_add_arrays_helper (2817-2823).
+/// zend_array is a typedef of HashTable
+/// (zend_types.h:408); zend_hash_merge's overwrite
+/// argument is the int literal 0 upstream, false
+/// here.
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_add_arrays_helper(
+    op1: *mut HashTable,
+    op2: *mut HashTable,
+) -> *mut HashTable {
+    let res = zend_array_dup(op1);
+    zend_hash_merge(res, op2, Some(zval_add_ref), false);
+    res
+}
+
+/// zend_jit_assign_obj_helper (2825-2839). The
+/// ZEND_ASSERT(op_data->opcode == ZEND_OP_DATA &&
+/// op_data->op1_type == IS_CV) is an assume in
+/// this build, kept as debug_assert!. ZVAL_DEREF
+/// (zend_types.h:1518-1523) reassigns the local
+/// value pointer to the reference's val.
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_assign_obj_helper(
+    zobj: *mut zend_object,
+    name: *mut zend_string,
+    mut value: *mut zval,
+    cache_slot: *mut *mut c_void,
+    result: *mut zval,
+) {
+    if z_type_p(value) == IS_UNDEF {
+        let op_data = help603b_ex_opline(help603b_eg_current_execute_data()).add(1);
+        debug_assert!((*op_data).opcode == ZEND_OP_DATA && (*op_data).op1_type == IS_CV);
+        zend_jit_undefined_op_helper((*op_data).op1.var);
+        value = help603b_eg_uninitialized_zval();
+    }
+    if z_type_p(value) == IS_REFERENCE {
+        value = help603b_z_refval_p(value);
+    }
+    let handlers = help603b_handlers(zobj);
+    let write_property: unsafe extern "C" fn(
+        *mut zend_object,
+        *mut zend_string,
+        *mut zval,
+        *mut *mut c_void,
+    ) -> *mut zval = ::core::mem::transmute(
+        *(handlers.add(HELP603B_HANDLERS_WRITE_PROPERTY_OFFSET) as *const *const c_void),
+    );
+    value = write_property(zobj, name, value, cache_slot);
+    if !result.is_null() && !value.is_null() {
+        help603b_zval_copy_deref(result, value);
+    }
+}
+
+/// verify_readonly_and_avis (2841-2855),
+/// always_inline. Z_PROP_FLAG_P(property_val) is
+/// property_val->u2 (zend_types.h:1624).
+pub unsafe fn verify_readonly_and_avis(
+    property_val: *mut zval,
+    info: *mut zend_property_info,
+    indirect: bool,
+) -> bool {
+    if (*info).flags & (ZEND_ACC_READONLY | ZEND_ACC_PPP_SET_MASK) != 0 {
+        if (*info).flags & ZEND_ACC_READONLY != 0
+            && (*property_val).u2 & HELP603B_IS_PROP_REINITABLE == 0
+        {
+            zend_readonly_property_modification_error(info);
+            return false;
+        }
+        if (*info).flags & ZEND_ACC_PPP_SET_MASK != 0
+            && !zend_asymmetric_property_has_set_access(info)
+        {
+            let operation = if indirect {
+                c"indirectly modify".as_ptr()
+            } else {
+                c"modify".as_ptr()
+            };
+            zend_asymmetric_visibility_property_modification_error(info, operation);
+            return false;
+        }
+    }
+    true
+}
+
+/// zend_jit_assign_to_typed_prop (2857-2898).
+/// EX_USES_STRICT_TYPES() uses the execute_data
+/// captured at entry (zend_compile.h:719-720),
+/// evaluated fresh at each use upstream; the func
+/// cannot change in between, and it is re-read
+/// here at the same points. The reinitable flag
+/// is cleared only after the type check passes,
+/// and ZVAL_COPY_DEREF(result, value) runs before
+/// the garbage GC_DTOR, as upstream.
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_assign_to_typed_prop(
+    property_val: *mut zval,
+    info: *mut zend_property_info,
+    mut value: *mut zval,
+    result: *mut zval,
+) {
+    let execute_data = help603b_eg_current_execute_data();
+    let mut garbage: *mut c_void = ::core::ptr::null_mut();
+    let mut tmp: zval = ::core::mem::zeroed();
+
+    if z_type_p(value) == IS_UNDEF {
+        let op_data = help603b_ex_opline(execute_data).add(1);
+        debug_assert!((*op_data).opcode == ZEND_OP_DATA && (*op_data).op1_type == IS_CV);
+        zend_jit_undefined_op_helper((*op_data).op1.var);
+        value = help603b_eg_uninitialized_zval();
+    }
+
+    if !verify_readonly_and_avis(property_val, info, false) {
+        if !result.is_null() {
+            help603b_zval_set_type_info(result, IS_UNDEF as u32);
+        }
+        return;
+    }
+
+    if z_type_p(value) == IS_REFERENCE {
+        value = help603b_z_refval_p(value);
+    }
+    help603b_zval_copy(&raw mut tmp, value);
+
+    if !zend_verify_property_type(
+        info,
+        &raw mut tmp,
+        help603b_call_uses_strict_types(execute_data),
+    ) {
+        zval_ptr_dtor(&raw mut tmp);
+        if !result.is_null() {
+            help603b_zval_set_type_info(result, IS_NULL as u32);
+        }
+        return;
+    }
+
+    (*property_val).u2 &= !HELP603B_IS_PROP_REINITABLE;
+
+    value = help603b_zend_assign_to_variable_ex(
+        property_val,
+        &raw mut tmp,
+        IS_TMP_VAR,
+        help603b_call_uses_strict_types(execute_data),
+        &raw mut garbage,
+    );
+    if !result.is_null() {
+        help603b_zval_copy_deref(result, value);
+    }
+    if !garbage.is_null() {
+        help603b_gc_dtor(garbage);
+    }
+}
+
+// ===== part C: zend_jit_helpers.c:2899-3498 =====
+//
+// _zend_jit_assign_op_overloaded_property (2899,
+// never_inline), zend_jit_assign_op_to_typed_prop
+// (2926), zend_jit_assign_obj_op_helper (2953),
+// _zend_jit_throw_inc_prop_error (2999, cold),
+// _zend_jit_throw_dec_prop_error (3010, cold),
+// zend_jit_inc_typed_prop (3021),
+// zend_jit_dec_typed_prop (3053),
+// zend_jit_pre_inc_typed_prop (3085),
+// zend_jit_pre_dec_typed_prop (3092),
+// zend_jit_post_inc_typed_prop (3099),
+// zend_jit_post_dec_typed_prop (3133),
+// zend_jit_pre_inc_obj_helper (3167),
+// zend_jit_pre_dec_obj_helper (3240),
+// zend_jit_post_inc_obj_helper (3313),
+// zend_jit_post_dec_obj_helper (3377),
+// zend_jit_uninit_static_prop (3441),
+// zend_jit_free_trampoline_helper (3453),
+// zend_jit_exception_in_interrupt_handler_helper
+// (3460), zend_jit_rope_end (3477, to EOF 3498).
+// The //??? commented-out RETURN_VALUE_USED blocks
+// in 2899-2998 are comments upstream; not
+// translated (see partC-notes.txt).
+//
+// Build shape (measured, see partC-notes.txt):
+// x86_64, non-ZTS, ZEND_VM_KIND=HYBRID,
+// HAVE_GCC_GLOBAL_REGS=1. No conditional
+// compilation inside 2899-3498 itself; the shape
+// matters for the ABI and for the
+// fast_long_increment/decrement_function inline
+// expansions (x86_64 asm-goto form, translated to
+// the checked add/sub with the same overflow
+// result). ZEND_FASTCALL is empty on x86_64
+// (zend_portability.h:326-333), so the sixteen
+// exported helpers are plain SysV extern "C"
+// #[no_mangle] functions with exactly the upstream
+// arguments, replacing the jit_deferred_abort!
+// stubs of the same names in the IR module.
+// execute_data/opline are NOT arguments and NOT
+// read from r14/r15: the ones needing the current
+// frame read EG(current_execute_data) / EX(opline)
+// from memory, matching the landed IR call sites.
+// No naked trampoline.
+//
+// The three upstream statics with no IR stub
+// (_zend_jit_assign_op_overloaded_property,
+// _zend_jit_throw_inc/dec_prop_error) are pub plain
+// Rust fns (not #[no_mangle]), r602 part C
+// precedent for statics.
+//
+// Same-module callees defined by the earlier r603
+// parts of zend_jit_helpers.c (called unqualified;
+// the integrator must keep these exact signatures,
+// zend_reference is the module's part A view):
+//   verify_readonly_and_avis(zval *,
+//     *mut zend_property_info, bool) -> bool
+//     (helpers.c:2841, always_inline upstream)
+//   zend_jit_assign_op_to_typed_ref
+//     (*mut zend_reference, *mut zval,
+//      binary_op_type) (helpers.c:2639)
+//   zend_jit_pre_inc_typed_ref /
+//   zend_jit_pre_dec_typed_ref /
+//   zend_jit_post_inc_typed_ref /
+//   zend_jit_post_dec_typed_ref
+//     (*mut zend_reference, *mut zval)
+//     (helpers.c:2549/2575/2601/2620)
+// Same-module helpers reused from the landed r602
+// part C block: helpc_gc_addref / helpc_gc_delref /
+// helpc_gc_flags, helpc_zval_copy /
+// helpc_zval_copy_value / helpc_zval_copy_deref,
+// helpc_z_refval_p, helpc_zstr_len / helpc_zstr_val
+// / helpc_zstr_val_mut, helpc_zend_string_alloc,
+// helpc_zend_string_release_ex. Externs reused from
+// the module's existing extern blocks (not
+// redeclared here): zend_throw_error (variadic),
+// zend_objects_store_del, _efree.
+
+
+
+
+
+// ---- new constants (measured 2026-12-25 against
+// ---- the php-src headers with a gcc offsetof/value
+// ---- probe; HELP603C_ prefix avoids collisions
+// ---- with sibling parts defining the same
+// ---- upstream names in this module; values and
+// ---- header lines in partC-notes.txt)
+
+// _IS_ERROR (zend_types.h, measured 15; the IR
+// module has it as _IS_ERROR, imported shape kept
+// local to avoid a second name for one value).
+pub const HELP603C_IS_ERROR: u8 = 15;
+// IS_PROP_REINITABLE (zend_types.h:1622), (1<<1),
+// a Z_EXTRA (zval u2, offset 12) flag bit.
+pub const HELP603C_IS_PROP_REINITABLE: u32 = 1 << 1;
+// _ZEND_TYPE_MASK (zend_types.h:146),
+// ((1u << 25) - 1); ZEND_TYPE_IS_SET(t) is
+// (t.type_mask & _ZEND_TYPE_MASK) != 0
+// (zend_types.h:166-167).
+pub const HELP603C_ZEND_TYPE_MASK: u32 = (1 << 25) - 1;
+// ZEND_ACC_STRICT_TYPES (zend_compile.h, measured
+// 1u << 31); EX_USES_STRICT_TYPES() tests it in
+// execute_data->func->common.fn_flags
+// (zend_compile.h:716-720).
+pub const HELP603C_ZEND_ACC_STRICT_TYPES: u32 = 1 << 31;
+// IS_STR_VALID_UTF8 (zend_string.h:82 via
+// ZSTR_COPYABLE_CONCAT_PROPERTIES; zend_types.h
+// GC flag bit (1<<9), GC_FLAGS_SHIFT is 0).
+pub const HELP603C_IS_STR_VALID_UTF8: u32 = 1 << 9;
+// offsetof(zend_object, handlers) is
+// OBJ_HANDLERS_OFFSET=24 in the module (part A);
+// offsetof(zend_object_handlers, read_property /
+// write_property / get_property_ptr_ptr)
+// (measured; sizeof handlers 208,
+// zend_object_handlers.h:214-218).
+pub const HELP603C_HANDLERS_READ_PROPERTY_OFFSET: usize = 40;
+pub const HELP603C_HANDLERS_WRITE_PROPERTY_OFFSET: usize = 48;
+pub const HELP603C_HANDLERS_GET_PROPERTY_PTR_PTR_OFFSET: usize = 72;
+// offsetof(zend_property_info, name / ce /
+// type.type_mask) (measured; ce and type_ are
+// fields of the IR zend_property_info view, name
+// is inside its padding, so all three are read
+// raw here for one shape).
+pub const HELP603C_PROP_INFO_NAME_OFFSET: usize = 8;
+pub const HELP603C_PROP_INFO_CE_OFFSET: usize = 32;
+pub const HELP603C_PROP_INFO_TYPE_MASK_OFFSET: usize = 48;
+// offsetof(zend_reference, sources) (measured;
+// val is ZEND_REFERENCE_VAL_OFFSET=8 in the IR
+// module). ZEND_REF_HAS_TYPE_SOURCES(ref) is
+// ref->sources.ptr != NULL (zend_execute.h:123-124).
+pub const HELP603C_REF_SOURCES_OFFSET: usize = 24;
+// offsetof(zend_function, common.attributes)
+// (measured; function_name is
+// FUNC_FUNCTION_NAME_OFFSET=8 in the IR module,
+// fn_flags read via func_fn_flags).
+pub const HELP603C_FUNC_ATTRIBUTES_OFFSET: usize = 48;
+// offsetof(zend_executor_globals, trampoline)
+// (measured; sizeof EG 2008).
+pub const HELP603C_EG_TRAMPOLINE_OFFSET: usize = 1384;
+
+extern "C" {
+    // Real Zend symbols (definitions in the crate).
+    // zend_operators.h:69; address compared against
+    // the binary_op argument and called through it.
+    // zend_operators.h:314-315 (zend_result return,
+    // ignored upstream).
+    // zend_variables.h:80.
+    // zend_execute.h:591.
+    // zend_compile.h:1018; zend_type by value
+    // (ptr@0, type_mask@8, sizeof 16).
+    // zend.h:396 (variadic).
+    // zend_compile.h:975; the symbol behind the
+    // zend_get_unmangled_property_name static
+    // inline (977-982), which passes NULL for
+    // prop_len and returns prop_name.
+    // zend_gc.h:48 (OBJ_RELEASE slow arm).
+}
+
+// ---- local macro expansions (help603c_ prefix) ----
+
+/// EG(current_execute_data): executor_globals + 512.
+unsafe fn help603c_eg_current_execute_data() -> *mut zend_execute_data {
+    *((&raw const executor_globals as *const u8).add(EG_CURRENT_EXECUTE_DATA_OFFSET)
+        as *const *mut zend_execute_data)
+}
+
+/// EG(exception) != NULL: executor_globals + 960.
+unsafe fn help603c_eg_exception() -> bool {
+    !(*((&raw const executor_globals as *const u8).add(EG_EXCEPTION_OFFSET)
+        as *const *mut c_void))
+        .is_null()
+}
+
+/// EX_USES_STRICT_TYPES() (zend_compile.h:716-720):
+/// execute_data->func->common.fn_flags &
+/// ZEND_ACC_STRICT_TYPES. func@24 in
+/// zend_execute_data, fn_flags@4 in zend_function.
+unsafe fn help603c_ex_uses_strict_types(execute_data: *mut zend_execute_data) -> bool {
+    let func = *((execute_data as *const u8).add(EX_FUNC_OFFSET)
+        as *const *const zend_function);
+    func_fn_flags(func) & HELP603C_ZEND_ACC_STRICT_TYPES != 0
+}
+
+/// ZVAL_UNDEF(z) / ZVAL_NULL(z) / ZVAL_LONG(z, l)
+/// (zend_types.h:1099-1126): type_info store, plus
+/// the lval store for LONG; value word otherwise
+/// untouched, u2 untouched.
+unsafe fn help603c_zval_undef(z: *mut zval) {
+    (*z).u1.type_info = IS_UNDEF as u32;
+}
+unsafe fn help603c_zval_null(z: *mut zval) {
+    (*z).u1.type_info = IS_NULL as u32;
+}
+unsafe fn help603c_zval_long(z: *mut zval, l: zend_long) {
+    (*z).value.lval = l;
+    (*z).u1.type_info = IS_LONG as u32;
+}
+
+/// ZVAL_DEREF(z) (zend_types.h:1518-1523): if
+/// Z_ISREF_P(z), z = Z_REFVAL_P(z) (&ref->val,
+/// val@8 in zend_reference). Returns the possibly
+/// reassigned pointer, as the macro reassigns its
+/// argument.
+unsafe fn help603c_zval_deref(z: *mut zval) -> *mut zval {
+    if z_type_p(z) == IS_REFERENCE {
+        helpc_z_refval_p(z)
+    } else {
+        z
+    }
+}
+
+/// Z_ISERROR_P(z) (zend_types.h:1017):
+/// Z_TYPE_P(z) == _IS_ERROR.
+unsafe fn help603c_z_iserror_p(z: *const zval) -> bool {
+    z_type_p(z) == HELP603C_IS_ERROR
+}
+
+/// Z_PROP_FLAG_P(z) &= ~IS_PROP_REINITABLE
+/// (zend_types.h:1622-1624): Z_EXTRA_P(z) is
+/// z->u2.extra (offset 12).
+unsafe fn help603c_clear_prop_reinitable(z: *mut zval) {
+    (*z).u2 &= !HELP603C_IS_PROP_REINITABLE;
+}
+
+/// ZEND_TYPE_IS_SET(prop_info->type)
+/// (zend_types.h:166-167) on the raw type_mask@48.
+unsafe fn help603c_prop_type_is_set(prop_info: *const zend_property_info) -> bool {
+    let type_mask = *((prop_info as *const u8)
+        .add(HELP603C_PROP_INFO_TYPE_MASK_OFFSET) as *const u32);
+    type_mask & HELP603C_ZEND_TYPE_MASK != 0
+}
+
+/// ZEND_TYPE_FULL_MASK(prop_info->type)
+/// (zend_types.h:275-276): the type_mask itself.
+unsafe fn help603c_prop_type_full_mask(prop_info: *const zend_property_info) -> u32 {
+    *((prop_info as *const u8).add(HELP603C_PROP_INFO_TYPE_MASK_OFFSET) as *const u32)
+}
+
+/// ZEND_REF_HAS_TYPE_SOURCES(ref)
+/// (zend_execute.h:123-124): ref->sources.ptr
+/// (sources@24) != NULL.
+unsafe fn help603c_ref_has_type_sources(ref_: *const zend_reference) -> bool {
+    !(*((ref_ as *const u8).add(HELP603C_REF_SOURCES_OFFSET)
+        as *const *mut c_void))
+        .is_null()
+}
+
+/// CACHED_PTR_EX(cache_slot + 2)
+/// (zend_execute.h:545-546): (cache_slot + 2)[0].
+unsafe fn help603c_cached_prop_info(
+    cache_slot: *mut *mut c_void,
+) -> *mut zend_property_info {
+    *cache_slot.add(2) as *mut zend_property_info
+}
+
+/// object->handlers->read_property
+/// (zend_object_handlers.h:84,214):
+/// zval *(*)(zend_object *, zend_string *, int,
+/// void **, zval *). handlers@24 in zend_object,
+/// read_property@40 in the handlers table.
+unsafe fn help603c_read_property(
+    object: *mut zend_object,
+    name: *mut zend_string,
+    type_: c_int,
+    cache_slot: *mut *mut c_void,
+    rv: *mut zval,
+) -> *mut zval {
+    let handlers = *((object as *const u8).add(OBJ_HANDLERS_OFFSET)
+        as *const *const u8);
+    let read_property: unsafe extern "C" fn(
+        *mut zend_object,
+        *mut zend_string,
+        c_int,
+        *mut *mut c_void,
+        *mut zval,
+    ) -> *mut zval = ::core::mem::transmute(
+        *(handlers.add(HELP603C_HANDLERS_READ_PROPERTY_OFFSET)
+            as *const *const c_void),
+    );
+    read_property(object, name, type_, cache_slot, rv)
+}
+
+/// object->handlers->write_property
+/// (zend_object_handlers.h:93,215):
+/// zval *(*)(zend_object *, zend_string *, zval *,
+/// void **); return value ignored upstream.
+unsafe fn help603c_write_property(
+    object: *mut zend_object,
+    name: *mut zend_string,
+    value: *mut zval,
+    cache_slot: *mut *mut c_void,
+) {
+    let handlers = *((object as *const u8).add(OBJ_HANDLERS_OFFSET)
+        as *const *const u8);
+    let write_property: unsafe extern "C" fn(
+        *mut zend_object,
+        *mut zend_string,
+        *mut zval,
+        *mut *mut c_void,
+    ) -> *mut zval = ::core::mem::transmute(
+        *(handlers.add(HELP603C_HANDLERS_WRITE_PROPERTY_OFFSET)
+            as *const *const c_void),
+    );
+    write_property(object, name, value, cache_slot);
+}
+
+/// object->handlers->get_property_ptr_ptr
+/// (zend_object_handlers.h:106,218):
+/// zval *(*)(zend_object *, zend_string *, int,
+/// void **).
+unsafe fn help603c_get_property_ptr_ptr(
+    object: *mut zend_object,
+    name: *mut zend_string,
+    type_: c_int,
+    cache_slot: *mut *mut c_void,
+) -> *mut zval {
+    let handlers = *((object as *const u8).add(OBJ_HANDLERS_OFFSET)
+        as *const *const u8);
+    let get_property_ptr_ptr: unsafe extern "C" fn(
+        *mut zend_object,
+        *mut zend_string,
+        c_int,
+        *mut *mut c_void,
+    ) -> *mut zval = ::core::mem::transmute(
+        *(handlers.add(HELP603C_HANDLERS_GET_PROPERTY_PTR_PTR_OFFSET)
+            as *const *const c_void),
+    );
+    get_property_ptr_ptr(object, name, type_, cache_slot)
+}
+
+/// OBJ_RELEASE(obj) (zend_objects_API.h:45,74-82):
+/// zend_object_release: GC_DELREF(obj) == 0 ->
+/// zend_objects_store_del(obj), else
+/// GC_MAY_LEAK(obj) (zend_gc.h:84-86:
+/// (GC_TYPE_INFO & (GC_INFO_MASK |
+/// GC_NOT_COLLECTABLE)) == 0, GC_FLAGS_SHIFT 0)
+/// -> gc_possible_root(obj).
+unsafe fn help603c_obj_release(object: *mut zend_object) {
+    if helpc_gc_delref(object as *mut c_void) == 0 {
+        zend_objects_store_del(object as *mut c_void);
+    } else {
+        let type_info = *((object as *const u8).add(4) as *const u32);
+        if type_info & (GC_INFO_MASK | GC_NOT_COLLECTABLE) == 0 {
+            gc_possible_root(object as *mut c_void);
+        }
+    }
+}
+
+/// fast_long_increment_function
+/// (zend_operators.h:553-575), x86_64 asm-goto
+/// form: addq $1 to value.lval, on signed overflow
+/// ZVAL_DOUBLE(op1, (double)ZEND_LONG_MAX + 1.0).
+/// The non-overflow arm leaves type_info untouched.
+/// Caller has checked Z_TYPE_P == IS_LONG.
+unsafe fn help603c_fast_long_increment(op1: *mut zval) {
+    match z_lval_p(op1).checked_add(1) {
+        Some(v) => (*op1).value.lval = v,
+        None => {
+            (*op1).value.dval = ZEND_LONG_MAX as f64 + 1.0;
+            (*op1).u1.type_info = IS_DOUBLE as u32;
+        }
+    }
+}
+
+/// fast_long_decrement_function
+/// (zend_operators.h:632-654), x86_64 asm-goto
+/// form: subq $1, on overflow
+/// ZVAL_DOUBLE(op1, (double)ZEND_LONG_MIN - 1.0).
+unsafe fn help603c_fast_long_decrement(op1: *mut zval) {
+    match z_lval_p(op1).checked_sub(1) {
+        Some(v) => (*op1).value.lval = v,
+        None => {
+            (*op1).value.dval = ZEND_LONG_MIN as f64 - 1.0;
+            (*op1).u1.type_info = IS_DOUBLE as u32;
+        }
+    }
+}
+
+/// zend_get_unmangled_property_name(name)
+/// (zend_compile.h:977-982), static inline:
+/// zend_unmangle_property_name_ex(name, &class_name,
+/// &prop_name, NULL), return prop_name. Upstream
+/// leaves prop_name uninitialized if the unmangle
+/// fails; zeroed here (see notes).
+unsafe fn help603c_get_unmangled_property_name(
+    name: *const zend_string,
+) -> *const c_char {
+    let mut class_name: *const c_char = ::core::ptr::null();
+    let mut prop_name: *const c_char = ::core::ptr::null();
+    zend_unmangle_property_name_ex(
+        name,
+        &mut class_name,
+        &mut prop_name,
+        ::core::ptr::null_mut(),
+    );
+    prop_name
+}
+
+/// ZSTR_VAL(prop->ce->name): ce@32 in
+/// zend_property_info, name@8 in zend_class_entry
+/// (CE_NAME_OFFSET), val@24 in zend_string.
+unsafe fn help603c_prop_ce_name_val(
+    prop: *const zend_property_info,
+) -> *const c_char {
+    let ce = *((prop as *const u8).add(HELP603C_PROP_INFO_CE_OFFSET)
+        as *const *const u8);
+    let name = *(ce.add(CE_NAME_OFFSET) as *const *const zend_string);
+    helpc_zstr_val(name)
+}
+
+/// prop->name (name@8 in zend_property_info, inside
+/// the IR view's padding).
+unsafe fn help603c_prop_name(prop: *const zend_property_info) -> *const zend_string {
+    *((prop as *const u8).add(HELP603C_PROP_INFO_NAME_OFFSET)
+        as *const *const zend_string)
+}
+
+// ---- 2899-2998: assign-op on properties ----
+
+/// _zend_jit_assign_op_overloaded_property
+/// (zend_jit_helpers.c:2899-2924), never_inline
+/// static upstream; pub plain fn here. The
+/// //??? RETURN_VALUE_USED blocks are comments
+/// upstream and stay untranslated: res is never
+/// copied to a result slot.
+pub unsafe fn _zend_jit_assign_op_overloaded_property(
+    object: *mut zend_object,
+    name: *mut zend_string,
+    cache_slot: *mut *mut c_void,
+    value: *mut zval,
+    binary_op: binary_op_type,
+) {
+    let mut rv: zval = ::core::mem::zeroed();
+    // Upstream res is uninitialized until binary_op
+    // writes it; on binary_op FAILURE the
+    // zval_ptr_dtor(&res) below destroys whatever
+    // binary_op left there. Zeroed (IS_UNDEF) here
+    // so an untouched res dtors as a no-op instead
+    // of reading stack garbage (see notes).
+    let mut res: zval = ::core::mem::zeroed();
+
+    // GC_ADDREF(object)
+    helpc_gc_addref(object as *mut c_void);
+    let z = help603c_read_property(
+        object,
+        name,
+        BP_VAR_R as c_int,
+        cache_slot,
+        &mut rv,
+    );
+    if help603c_eg_exception() {
+        help603c_obj_release(object);
+        return;
+    }
+    if binary_op.unwrap()(&mut res, z, value) == SUCCESS {
+        help603c_write_property(object, name, &mut res, cache_slot);
+    }
+    if z == &mut rv as *mut zval {
+        zval_ptr_dtor(z);
+    }
+    zval_ptr_dtor(&mut res);
+    help603c_obj_release(object);
+}
+
+/// zend_jit_assign_op_to_typed_prop
+/// (zend_jit_helpers.c:2926-2951).
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_assign_op_to_typed_prop(
+    zptr: *mut zval,
+    prop_info: *mut zend_property_info,
+    value: *mut zval,
+    binary_op: binary_op_type,
+) {
+    let execute_data = help603c_eg_current_execute_data();
+    let mut z_copy: zval = ::core::mem::zeroed();
+
+    if !verify_readonly_and_avis(zptr, prop_info, true) {
+        return;
+    }
+
+    let zptr = help603c_zval_deref(zptr);
+    // Make sure that in-place concatenation is used
+    // if the LHS is a string. Function-pointer
+    // identity against the concat_function symbol,
+    // as upstream compares the pointers.
+    if binary_op.map(|f| f as usize) == Some(concat_function as *const () as usize)
+        && z_type_p(zptr) == IS_STRING
+    {
+        concat_function(zptr, zptr, value);
+        debug_assert!(
+            z_type_p(zptr) == IS_STRING,
+            "Concat should return string"
+        );
+        return;
+    }
+
+    binary_op.unwrap()(&mut z_copy, zptr, value);
+    if zend_verify_property_type(
+        prop_info,
+        &mut z_copy,
+        help603c_ex_uses_strict_types(execute_data),
+    ) {
+        help603c_clear_prop_reinitable(zptr);
+        zval_ptr_dtor(zptr);
+        helpc_zval_copy_value(zptr, &z_copy);
+    } else {
+        zval_ptr_dtor(&mut z_copy);
+    }
+}
+
+/// zend_jit_assign_obj_op_helper
+/// (zend_jit_helpers.c:2953-2997). The //???
+/// orig_zptr / OP2_TYPE / RETURN_VALUE_USED lines
+/// are comments upstream: prop_info always comes
+/// from CACHED_PTR_EX(cache_slot + 2) and no result
+/// slot is written.
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_assign_obj_op_helper(
+    zobj: *mut zend_object,
+    name: *mut zend_string,
+    value: *mut zval,
+    cache_slot: *mut *mut c_void,
+    binary_op: binary_op_type,
+) {
+    let mut zptr = help603c_get_property_ptr_ptr(
+        zobj,
+        name,
+        BP_VAR_RW as c_int,
+        cache_slot,
+    );
+    if !zptr.is_null() {
+        if help603c_z_iserror_p(zptr) {
+            // RETURN_VALUE_USED block is a comment
+            // upstream; nothing happens.
+        } else {
+            // do { ... } while (0), break on the
+            // typed-reference arm.
+            'do_while: {
+                if z_type_p(zptr) == IS_REFERENCE {
+                    let ref_ = (*zptr).value.ptr as *mut zend_reference;
+                    zptr = helpc_z_refval_p(zptr);
+                    if help603c_ref_has_type_sources(ref_) {
+                        zend_jit_assign_op_to_typed_ref(ref_, value, binary_op);
+                        break 'do_while;
+                    }
+                }
+
+                let prop_info = help603c_cached_prop_info(cache_slot);
+                if !prop_info.is_null() && help603c_prop_type_is_set(prop_info) {
+                    // special case for typed properties
+                    zend_jit_assign_op_to_typed_prop(
+                        zptr, prop_info, value, binary_op,
+                    );
+                } else {
+                    binary_op.unwrap()(zptr, zptr, value);
+                }
+            }
+        }
+    } else {
+        _zend_jit_assign_op_overloaded_property(
+            zobj, name, cache_slot, value, binary_op,
+        );
+    }
+}
+
+// ---- 2999-3166: typed-property inc/dec ----
+
+/// _zend_jit_throw_inc_prop_error
+/// (zend_jit_helpers.c:2999-3008), cold static
+/// upstream; pub plain fn here.
+pub unsafe fn _zend_jit_throw_inc_prop_error(
+    prop: *mut zend_property_info,
+) -> zend_long {
+    let type_str = zend_type_to_string((*prop).type_);
+    zend_type_error(
+        b"Cannot increment property %s::$%s of type %s past its maximal value\0"
+            .as_ptr() as *const c_char,
+        help603c_prop_ce_name_val(prop),
+        help603c_get_unmangled_property_name(help603c_prop_name(prop)),
+        helpc_zstr_val(type_str),
+    );
+    zend_string_release(type_str);
+    ZEND_LONG_MAX
+}
+
+/// _zend_jit_throw_dec_prop_error
+/// (zend_jit_helpers.c:3010-3019), cold static
+/// upstream; pub plain fn here.
+pub unsafe fn _zend_jit_throw_dec_prop_error(
+    prop: *mut zend_property_info,
+) -> zend_long {
+    let type_str = zend_type_to_string((*prop).type_);
+    zend_type_error(
+        b"Cannot decrement property %s::$%s of type %s past its minimal value\0"
+            .as_ptr() as *const c_char,
+        help603c_prop_ce_name_val(prop),
+        help603c_get_unmangled_property_name(help603c_prop_name(prop)),
+        helpc_zstr_val(type_str),
+    );
+    zend_string_release(type_str);
+    ZEND_LONG_MIN
+}
+
+/// zend_jit_inc_typed_prop
+/// (zend_jit_helpers.c:3021-3051). Note the
+/// upstream order: verify_readonly_and_avis runs
+/// on the undereferenced var_ptr, before
+/// execute_data is read and before ZVAL_DEREF.
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_inc_typed_prop(
+    var_ptr: *mut zval,
+    prop_info: *mut zend_property_info,
+) {
+    debug_assert!(z_type_p(var_ptr) != IS_UNDEF);
+
+    if !verify_readonly_and_avis(var_ptr, prop_info, true) {
+        return;
+    }
+
+    let execute_data = help603c_eg_current_execute_data();
+    let mut tmp: zval = ::core::mem::zeroed();
+
+    let var_ptr = help603c_zval_deref(var_ptr);
+    helpc_zval_copy(&mut tmp, var_ptr);
+
+    increment_function(var_ptr);
+
+    if z_type_p(var_ptr) == IS_DOUBLE && z_type_p(&tmp) == IS_LONG {
+        if help603c_prop_type_full_mask(prop_info) & MAY_BE_DOUBLE == 0 {
+            let val = _zend_jit_throw_inc_prop_error(prop_info);
+            help603c_zval_long(var_ptr, val);
+        } else {
+            help603c_clear_prop_reinitable(var_ptr);
+        }
+    } else if !zend_verify_property_type(
+        prop_info,
+        var_ptr,
+        help603c_ex_uses_strict_types(execute_data),
+    ) {
+        zval_ptr_dtor(var_ptr);
+        helpc_zval_copy_value(var_ptr, &tmp);
+    } else {
+        help603c_clear_prop_reinitable(var_ptr);
+        zval_ptr_dtor(&mut tmp);
+    }
+}
+
+/// zend_jit_dec_typed_prop
+/// (zend_jit_helpers.c:3053-3083).
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_dec_typed_prop(
+    var_ptr: *mut zval,
+    prop_info: *mut zend_property_info,
+) {
+    debug_assert!(z_type_p(var_ptr) != IS_UNDEF);
+
+    if !verify_readonly_and_avis(var_ptr, prop_info, true) {
+        return;
+    }
+
+    let execute_data = help603c_eg_current_execute_data();
+    let mut tmp: zval = ::core::mem::zeroed();
+
+    let var_ptr = help603c_zval_deref(var_ptr);
+    helpc_zval_copy(&mut tmp, var_ptr);
+
+    decrement_function(var_ptr);
+
+    if z_type_p(var_ptr) == IS_DOUBLE && z_type_p(&tmp) == IS_LONG {
+        if help603c_prop_type_full_mask(prop_info) & MAY_BE_DOUBLE == 0 {
+            let val = _zend_jit_throw_dec_prop_error(prop_info);
+            help603c_zval_long(var_ptr, val);
+        } else {
+            help603c_clear_prop_reinitable(var_ptr);
+        }
+    } else if !zend_verify_property_type(
+        prop_info,
+        var_ptr,
+        help603c_ex_uses_strict_types(execute_data),
+    ) {
+        zval_ptr_dtor(var_ptr);
+        helpc_zval_copy_value(var_ptr, &tmp);
+    } else {
+        help603c_clear_prop_reinitable(var_ptr);
+        zval_ptr_dtor(&mut tmp);
+    }
+}
+
+/// zend_jit_pre_inc_typed_prop
+/// (zend_jit_helpers.c:3085-3090). result is
+/// dereferenced unconditionally upstream.
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_pre_inc_typed_prop(
+    var_ptr: *mut zval,
+    prop_info: *mut zend_property_info,
+    result: *mut zval,
+) {
+    let var_ptr = help603c_zval_deref(var_ptr);
+    zend_jit_inc_typed_prop(var_ptr, prop_info);
+    helpc_zval_copy(result, var_ptr);
+}
+
+/// zend_jit_pre_dec_typed_prop
+/// (zend_jit_helpers.c:3092-3097).
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_pre_dec_typed_prop(
+    var_ptr: *mut zval,
+    prop_info: *mut zend_property_info,
+    result: *mut zval,
+) {
+    let var_ptr = help603c_zval_deref(var_ptr);
+    zend_jit_dec_typed_prop(var_ptr, prop_info);
+    helpc_zval_copy(result, var_ptr);
+}
+
+/// zend_jit_post_inc_typed_prop
+/// (zend_jit_helpers.c:3099-3131). result is
+/// NULL-checked only in the verify-failure arm;
+/// the ZVAL_COPY below is unconditional upstream.
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_post_inc_typed_prop(
+    var_ptr: *mut zval,
+    prop_info: *mut zend_property_info,
+    result: *mut zval,
+) {
+    debug_assert!(z_type_p(var_ptr) != IS_UNDEF);
+
+    if !verify_readonly_and_avis(var_ptr, prop_info, true) {
+        if !result.is_null() {
+            help603c_zval_undef(result);
+        }
+        return;
+    }
+
+    let execute_data = help603c_eg_current_execute_data();
+
+    let var_ptr = help603c_zval_deref(var_ptr);
+    helpc_zval_copy(result, var_ptr);
+
+    increment_function(var_ptr);
+
+    if z_type_p(var_ptr) == IS_DOUBLE && z_type_p(result) == IS_LONG {
+        if help603c_prop_type_full_mask(prop_info) & MAY_BE_DOUBLE == 0 {
+            let val = _zend_jit_throw_inc_prop_error(prop_info);
+            help603c_zval_long(var_ptr, val);
+        } else {
+            help603c_clear_prop_reinitable(var_ptr);
+        }
+    } else if !zend_verify_property_type(
+        prop_info,
+        var_ptr,
+        help603c_ex_uses_strict_types(execute_data),
+    ) {
+        zval_ptr_dtor(var_ptr);
+        helpc_zval_copy_value(var_ptr, result);
+        help603c_zval_undef(result);
+    } else {
+        help603c_clear_prop_reinitable(var_ptr);
+    }
+}
+
+/// zend_jit_post_dec_typed_prop
+/// (zend_jit_helpers.c:3133-3165).
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_post_dec_typed_prop(
+    var_ptr: *mut zval,
+    prop_info: *mut zend_property_info,
+    result: *mut zval,
+) {
+    debug_assert!(z_type_p(var_ptr) != IS_UNDEF);
+
+    if !verify_readonly_and_avis(var_ptr, prop_info, true) {
+        if !result.is_null() {
+            help603c_zval_undef(result);
+        }
+        return;
+    }
+
+    let execute_data = help603c_eg_current_execute_data();
+
+    let var_ptr = help603c_zval_deref(var_ptr);
+    helpc_zval_copy(result, var_ptr);
+
+    decrement_function(var_ptr);
+
+    if z_type_p(var_ptr) == IS_DOUBLE && z_type_p(result) == IS_LONG {
+        if help603c_prop_type_full_mask(prop_info) & MAY_BE_DOUBLE == 0 {
+            let val = _zend_jit_throw_dec_prop_error(prop_info);
+            help603c_zval_long(var_ptr, val);
+        } else {
+            help603c_clear_prop_reinitable(var_ptr);
+        }
+    } else if !zend_verify_property_type(
+        prop_info,
+        var_ptr,
+        help603c_ex_uses_strict_types(execute_data),
+    ) {
+        zval_ptr_dtor(var_ptr);
+        helpc_zval_copy_value(var_ptr, result);
+        help603c_zval_undef(result);
+    } else {
+        help603c_clear_prop_reinitable(var_ptr);
+    }
+}
+
+// ---- 3167-3440: object inc/dec helpers ----
+
+/// zend_jit_pre_inc_obj_helper
+/// (zend_jit_helpers.c:3167-3238). result may be
+/// NULL; every result write is guarded upstream.
+/// The IS_LONG fast path does not deref and does
+/// not clear IS_PROP_REINITABLE; the slow path
+/// copies *prop (the dereferenced pointer, when a
+/// reference was unwrapped) into result even after
+/// the typed-ref break.
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_pre_inc_obj_helper(
+    zobj: *mut zend_object,
+    name: *mut zend_string,
+    cache_slot: *mut *mut c_void,
+    result: *mut zval,
+) {
+    let mut prop = help603c_get_property_ptr_ptr(
+        zobj,
+        name,
+        BP_VAR_RW as c_int,
+        cache_slot,
+    );
+    if !prop.is_null() {
+        if help603c_z_iserror_p(prop) {
+            if !result.is_null() {
+                help603c_zval_null(result);
+            }
+        } else {
+            let mut prop_info = help603c_cached_prop_info(cache_slot);
+            if !prop_info.is_null() && !help603c_prop_type_is_set(prop_info) {
+                prop_info = ::core::ptr::null_mut();
+            }
+
+            if z_type_p(prop) == IS_LONG {
+                help603c_fast_long_increment(prop);
+                if z_type_p(prop) != IS_LONG
+                    && !prop_info.is_null()
+                    && help603c_prop_type_full_mask(prop_info) & MAY_BE_DOUBLE == 0
+                {
+                    let val = _zend_jit_throw_inc_prop_error(prop_info);
+                    help603c_zval_long(prop, val);
+                }
+            } else {
+                // do { ... } while (0)
+                'do_while: {
+                    if z_type_p(prop) == IS_REFERENCE {
+                        let ref_ = (*prop).value.ptr as *mut zend_reference;
+                        prop = helpc_z_refval_p(prop);
+                        if help603c_ref_has_type_sources(ref_) {
+                            zend_jit_pre_inc_typed_ref(ref_, result);
+                            break 'do_while;
+                        }
+                    }
+
+                    if !prop_info.is_null() {
+                        zend_jit_inc_typed_prop(prop, prop_info);
+                    } else {
+                        increment_function(prop);
+                    }
+                }
+            }
+            if !result.is_null() {
+                helpc_zval_copy(result, prop);
+            }
+        }
+    } else {
+        let mut rv: zval = ::core::mem::zeroed();
+        let mut z_copy: zval = ::core::mem::zeroed();
+
+        helpc_gc_addref(zobj as *mut c_void);
+        let z = help603c_read_property(
+            zobj,
+            name,
+            BP_VAR_R as c_int,
+            cache_slot,
+            &mut rv,
+        );
+        if help603c_eg_exception() {
+            help603c_obj_release(zobj);
+            if !result.is_null() {
+                help603c_zval_null(result);
+            }
+            return;
+        }
+
+        helpc_zval_copy_deref(&mut z_copy, z);
+        increment_function(&mut z_copy);
+        if !result.is_null() {
+            helpc_zval_copy(result, &z_copy);
+        }
+        help603c_write_property(zobj, name, &mut z_copy, cache_slot);
+        help603c_obj_release(zobj);
+        zval_ptr_dtor(&mut z_copy);
+        if z == &mut rv as *mut zval {
+            zval_ptr_dtor(z);
+        }
+    }
+}
+
+/// zend_jit_pre_dec_obj_helper
+/// (zend_jit_helpers.c:3240-3311).
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_pre_dec_obj_helper(
+    zobj: *mut zend_object,
+    name: *mut zend_string,
+    cache_slot: *mut *mut c_void,
+    result: *mut zval,
+) {
+    let mut prop = help603c_get_property_ptr_ptr(
+        zobj,
+        name,
+        BP_VAR_RW as c_int,
+        cache_slot,
+    );
+    if !prop.is_null() {
+        if help603c_z_iserror_p(prop) {
+            if !result.is_null() {
+                help603c_zval_null(result);
+            }
+        } else {
+            let mut prop_info = help603c_cached_prop_info(cache_slot);
+            if !prop_info.is_null() && !help603c_prop_type_is_set(prop_info) {
+                prop_info = ::core::ptr::null_mut();
+            }
+
+            if z_type_p(prop) == IS_LONG {
+                help603c_fast_long_decrement(prop);
+                if z_type_p(prop) != IS_LONG
+                    && !prop_info.is_null()
+                    && help603c_prop_type_full_mask(prop_info) & MAY_BE_DOUBLE == 0
+                {
+                    let val = _zend_jit_throw_dec_prop_error(prop_info);
+                    help603c_zval_long(prop, val);
+                }
+            } else {
+                'do_while: {
+                    if z_type_p(prop) == IS_REFERENCE {
+                        let ref_ = (*prop).value.ptr as *mut zend_reference;
+                        prop = helpc_z_refval_p(prop);
+                        if help603c_ref_has_type_sources(ref_) {
+                            zend_jit_pre_dec_typed_ref(ref_, result);
+                            break 'do_while;
+                        }
+                    }
+
+                    if !prop_info.is_null() {
+                        zend_jit_dec_typed_prop(prop, prop_info);
+                    } else {
+                        decrement_function(prop);
+                    }
+                }
+            }
+            if !result.is_null() {
+                helpc_zval_copy(result, prop);
+            }
+        }
+    } else {
+        let mut rv: zval = ::core::mem::zeroed();
+        let mut z_copy: zval = ::core::mem::zeroed();
+
+        helpc_gc_addref(zobj as *mut c_void);
+        let z = help603c_read_property(
+            zobj,
+            name,
+            BP_VAR_R as c_int,
+            cache_slot,
+            &mut rv,
+        );
+        if help603c_eg_exception() {
+            help603c_obj_release(zobj);
+            if !result.is_null() {
+                help603c_zval_null(result);
+            }
+            return;
+        }
+
+        helpc_zval_copy_deref(&mut z_copy, z);
+        decrement_function(&mut z_copy);
+        if !result.is_null() {
+            helpc_zval_copy(result, &z_copy);
+        }
+        help603c_write_property(zobj, name, &mut z_copy, cache_slot);
+        help603c_obj_release(zobj);
+        zval_ptr_dtor(&mut z_copy);
+        if z == &mut rv as *mut zval {
+            zval_ptr_dtor(z);
+        }
+    }
+}
+
+/// zend_jit_post_inc_obj_helper
+/// (zend_jit_helpers.c:3313-3375). result is
+/// dereferenced unconditionally upstream (unlike
+/// the pre_ helpers); the typed-ref arm returns
+/// early, skipping nothing else.
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_post_inc_obj_helper(
+    zobj: *mut zend_object,
+    name: *mut zend_string,
+    cache_slot: *mut *mut c_void,
+    result: *mut zval,
+) {
+    let mut prop = help603c_get_property_ptr_ptr(
+        zobj,
+        name,
+        BP_VAR_RW as c_int,
+        cache_slot,
+    );
+    if !prop.is_null() {
+        if help603c_z_iserror_p(prop) {
+            help603c_zval_null(result);
+        } else {
+            let mut prop_info = help603c_cached_prop_info(cache_slot);
+            if !prop_info.is_null() && !help603c_prop_type_is_set(prop_info) {
+                prop_info = ::core::ptr::null_mut();
+            }
+
+            if z_type_p(prop) == IS_LONG {
+                help603c_zval_long(result, z_lval_p(prop));
+                help603c_fast_long_increment(prop);
+                if z_type_p(prop) != IS_LONG
+                    && !prop_info.is_null()
+                    && help603c_prop_type_full_mask(prop_info) & MAY_BE_DOUBLE == 0
+                {
+                    let val = _zend_jit_throw_inc_prop_error(prop_info);
+                    help603c_zval_long(prop, val);
+                }
+            } else {
+                if z_type_p(prop) == IS_REFERENCE {
+                    let ref_ = (*prop).value.ptr as *mut zend_reference;
+                    prop = helpc_z_refval_p(prop);
+                    if help603c_ref_has_type_sources(ref_) {
+                        zend_jit_post_inc_typed_ref(ref_, result);
+                        return;
+                    }
+                }
+
+                if !prop_info.is_null() {
+                    zend_jit_post_inc_typed_prop(prop, prop_info, result);
+                } else {
+                    helpc_zval_copy(result, prop);
+                    increment_function(prop);
+                }
+            }
+        }
+    } else {
+        let mut rv: zval = ::core::mem::zeroed();
+        let mut z_copy: zval = ::core::mem::zeroed();
+
+        helpc_gc_addref(zobj as *mut c_void);
+        let z = help603c_read_property(
+            zobj,
+            name,
+            BP_VAR_R as c_int,
+            cache_slot,
+            &mut rv,
+        );
+        if help603c_eg_exception() {
+            help603c_obj_release(zobj);
+            help603c_zval_undef(result);
+            return;
+        }
+
+        helpc_zval_copy_deref(&mut z_copy, z);
+        helpc_zval_copy(result, &z_copy);
+        increment_function(&mut z_copy);
+        help603c_write_property(zobj, name, &mut z_copy, cache_slot);
+        help603c_obj_release(zobj);
+        zval_ptr_dtor(&mut z_copy);
+        if z == &mut rv as *mut zval {
+            zval_ptr_dtor(z);
+        }
+    }
+}
+
+/// zend_jit_post_dec_obj_helper
+/// (zend_jit_helpers.c:3377-3439).
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_post_dec_obj_helper(
+    zobj: *mut zend_object,
+    name: *mut zend_string,
+    cache_slot: *mut *mut c_void,
+    result: *mut zval,
+) {
+    let mut prop = help603c_get_property_ptr_ptr(
+        zobj,
+        name,
+        BP_VAR_RW as c_int,
+        cache_slot,
+    );
+    if !prop.is_null() {
+        if help603c_z_iserror_p(prop) {
+            help603c_zval_null(result);
+        } else {
+            let mut prop_info = help603c_cached_prop_info(cache_slot);
+            if !prop_info.is_null() && !help603c_prop_type_is_set(prop_info) {
+                prop_info = ::core::ptr::null_mut();
+            }
+
+            if z_type_p(prop) == IS_LONG {
+                help603c_zval_long(result, z_lval_p(prop));
+                help603c_fast_long_decrement(prop);
+                if z_type_p(prop) != IS_LONG
+                    && !prop_info.is_null()
+                    && help603c_prop_type_full_mask(prop_info) & MAY_BE_DOUBLE == 0
+                {
+                    let val = _zend_jit_throw_dec_prop_error(prop_info);
+                    help603c_zval_long(prop, val);
+                }
+            } else {
+                if z_type_p(prop) == IS_REFERENCE {
+                    let ref_ = (*prop).value.ptr as *mut zend_reference;
+                    prop = helpc_z_refval_p(prop);
+                    if help603c_ref_has_type_sources(ref_) {
+                        zend_jit_post_dec_typed_ref(ref_, result);
+                        return;
+                    }
+                }
+
+                if !prop_info.is_null() {
+                    zend_jit_post_dec_typed_prop(prop, prop_info, result);
+                } else {
+                    helpc_zval_copy(result, prop);
+                    decrement_function(prop);
+                }
+            }
+        }
+    } else {
+        let mut rv: zval = ::core::mem::zeroed();
+        let mut z_copy: zval = ::core::mem::zeroed();
+
+        helpc_gc_addref(zobj as *mut c_void);
+        let z = help603c_read_property(
+            zobj,
+            name,
+            BP_VAR_R as c_int,
+            cache_slot,
+            &mut rv,
+        );
+        if help603c_eg_exception() {
+            help603c_obj_release(zobj);
+            help603c_zval_undef(result);
+            return;
+        }
+
+        helpc_zval_copy_deref(&mut z_copy, z);
+        helpc_zval_copy(result, &z_copy);
+        decrement_function(&mut z_copy);
+        help603c_write_property(zobj, name, &mut z_copy, cache_slot);
+        help603c_obj_release(zobj);
+        zval_ptr_dtor(&mut z_copy);
+        if z == &mut rv as *mut zval {
+            zval_ptr_dtor(z);
+        }
+    }
+}
+
+// ---- 3441-3498: file tail ----
+
+/// zend_jit_uninit_static_prop
+/// (zend_jit_helpers.c:3441-3451). No arguments:
+/// execute_data/opline come from EG memory.
+/// cache_slot is a byte offset into the run-time
+/// cache (extended_value & ~ZEND_FETCH_OBJ_FLAGS);
+/// CACHED_PTR(cache_slot + sizeof(void *) * 2) is
+/// ((void **)((char *)EX(run_time_cache) +
+/// cache_slot + 16))[0] (zend_execute.h:527-528).
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_uninit_static_prop() {
+    let execute_data = help603c_eg_current_execute_data();
+    let opline = *((execute_data as *const u8).add(EX_OPLINE_OFFSET)
+        as *const *const zend_op);
+    let cache_slot = (*opline).extended_value & !ZEND_FETCH_OBJ_FLAGS;
+    let run_time_cache = *((execute_data as *const u8).add(EX_RUN_TIME_CACHE_OFFSET)
+        as *const *const u8);
+    let property_info = *(run_time_cache
+        .add(cache_slot as usize)
+        .add(::core::mem::size_of::<*mut c_void>() * 2)
+        as *const *const zend_property_info);
+
+    zend_throw_error(
+        ::core::ptr::null_mut(),
+        b"Typed static property %s::$%s must not be accessed before initialization\0"
+            .as_ptr() as *const c_char,
+        help603c_prop_ce_name_val(property_info),
+        help603c_get_unmangled_property_name(help603c_prop_name(property_info)),
+    );
+}
+
+/// zend_jit_free_trampoline_helper
+/// (zend_jit_helpers.c:3453-3458).
+/// zend_free_trampoline(func)
+/// (zend_object_handlers.h:345-353) is a macro:
+/// func == &EG(trampoline) clears
+/// common.attributes (@48) and common.function_name
+/// (@8) in place, otherwise efree(func).
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_free_trampoline_helper(
+    func: *mut zend_function,
+) {
+    debug_assert!(
+        func_fn_flags(func) & ZEND_ACC_CALL_VIA_TRAMPOLINE != 0
+    );
+    let function_name = *((func as *const u8).add(FUNC_FUNCTION_NAME_OFFSET)
+        as *const *mut zend_string);
+    helpc_zend_string_release_ex(function_name, false);
+    let trampoline = (&raw mut executor_globals as *mut u8)
+        .add(HELP603C_EG_TRAMPOLINE_OFFSET) as *mut zend_function;
+    if func == trampoline {
+        *((func as *mut u8).add(HELP603C_FUNC_ATTRIBUTES_OFFSET)
+            as *mut *mut c_void) = ::core::ptr::null_mut();
+        *((func as *mut u8).add(FUNC_FUNCTION_NAME_OFFSET)
+            as *mut *mut zend_string) = ::core::ptr::null_mut();
+    } else {
+        _efree(func as *mut c_void);
+    }
+}
+
+/// zend_jit_exception_in_interrupt_handler_helper
+/// (zend_jit_helpers.c:3460-3475).
+/// ZEND_CALL_VAR(call, n) is (zval *)((char *)call
+/// + n) (zend_compile.h:701-702); n is
+/// throw_op->result.var, a byte offset.
+/// EG(current_execute_data) is re-read at the
+/// store, as upstream.
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_exception_in_interrupt_handler_helper() {
+    if help603c_eg_exception() {
+        // We have to UNDEF result, because
+        // ZEND_HANDLE_EXCEPTION is going to free it
+        let throw_op = *((&raw const executor_globals as *const u8)
+            .add(EG_OPLINE_BEFORE_EXCEPTION_OFFSET)
+            as *const *const zend_op);
+
+        if !throw_op.is_null()
+            && (*throw_op).result_type & (IS_TMP_VAR | IS_VAR) != 0
+            && (*throw_op).opcode != ZEND_ADD_ARRAY_ELEMENT
+            && (*throw_op).opcode != ZEND_ADD_ARRAY_UNPACK
+            && (*throw_op).opcode != ZEND_ROPE_INIT
+            && (*throw_op).opcode != ZEND_ROPE_ADD
+        {
+            let var = (help603c_eg_current_execute_data() as *mut u8)
+                .add((*throw_op).result.var as usize) as *mut zval;
+            help603c_zval_undef(var);
+        }
+    }
+}
+
+/// zend_jit_rope_end (zend_jit_helpers.c:
+/// 3477-3498, EOF). The loops run i = 0..=count
+/// inclusive, as upstream: rope holds count + 1
+/// strings. zend_string_alloc(len, 0) is the
+/// landed helpc_ expansion (persistent=false);
+/// GC_ADD_FLAGS(ret, flags) is
+/// GC_TYPE_INFO(ret) |= flags << GC_FLAGS_SHIFT
+/// (zend_types.h:804-806, shift 0);
+/// zend_mempcpy (zend_operators.h:305-312) is
+/// memcpy + advance.
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_rope_end(
+    rope: *mut *mut zend_string,
+    count: u32,
+) -> *mut zend_string {
+    let mut len: usize = 0;
+
+    // ZSTR_COPYABLE_CONCAT_PROPERTIES ==
+    // IS_STR_VALID_UTF8 (zend_string.h:82);
+    // ZSTR_GET_COPYABLE_CONCAT_PROPERTIES(s) ==
+    // GC_FLAGS(s) & that (zend_string.h:84).
+    let mut flags: u32 = HELP603C_IS_STR_VALID_UTF8;
+    let mut i: u32 = 0;
+    while i <= count {
+        flags &= helpc_gc_flags(*rope.add(i as usize) as *const c_void)
+            & HELP603C_IS_STR_VALID_UTF8;
+        len += helpc_zstr_len(*rope.add(i as usize));
+        i += 1;
+    }
+    let ret = helpc_zend_string_alloc(len);
+    *((ret as *mut u8).add(4) as *mut u32) |= flags;
+
+    let mut target = helpc_zstr_val_mut(ret);
+    let mut i: u32 = 0;
+    while i <= count {
+        let s = *rope.add(i as usize);
+        let s_len = helpc_zstr_len(s);
+        ::core::ptr::copy_nonoverlapping(
+            helpc_zstr_val(s) as *const u8,
+            target as *mut u8,
+            s_len,
+        );
+        target = target.add(s_len);
+        helpc_zend_string_release_ex(s, false);
+        i += 1;
+    }
+    *target = 0;
+    ret
 }

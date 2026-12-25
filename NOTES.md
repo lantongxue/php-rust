@@ -23666,3 +23666,83 @@ Push scope:
 src/ext_opcache_jit_zend_jit_helpers.rs,
 src/ext_opcache_jit_zend_jit_ir.rs,
 src/lib.rs, README, NOTES.
+
+Round 603 (2026-12-25): OPcache JIT
+zend_jit_helpers.c remainder (1645-3498)
+translated; helpers.c fully translated,
+module ext_opcache_jit_zend_jit_helpers.rs
+now 8,598 lines. Landed assign_dim
+(_fetch_w/_op), fast concat family,
+isset_dim, free_call_frame, fetch_global,
+verify_arg/return_slow, fetch_obj
+r/is slow+dynamic (+_ex), handle_fetch_
+obj_flags, fetch_obj_w_slow, check_array_
+promotion, create_typed_ref, extract,
+vm_stack_free_args, assign_*_to_typed_ref
+(2) family, typed-ref inc/dec/assign-op,
+only_vars_by_reference, invalid array/
+property helpers, nan_coerced warning,
+prepare_assign_dim_ref, pre_inc/pre_dec,
+array_free, zval_array_dup, add_arrays,
+assign_obj(_op), assign_to_typed_prop,
+assign_op_to_typed_prop, inc/dec typed
+prop + pre/post, pre/post inc/dec obj,
+uninit_static_prop, free_trampoline,
+exception_in_interrupt_handler, rope_end.
+All 70 remaining jit_deferred_abort! stubs
+in the IR module replaced (plus the hand
+zend_jit_array_free abort stub deleted);
+extern declarations added in IR, only
+addresses taken. Integration fixes:
+duplicate extern declarations across
+parts deduped, 7 missing imports added.
+Entry points still unwired behind shim
+degrade gate, JIT still degraded, no fake
+enable; check_support SUCCESS waits for
+genuine-enable round. tls/protect
+inventory: zend_jit_unprotect/protect
+real bodies already in IR module
+(mprotect dasm_buf), shim exports stay
+degrade no-ops until wiring; tls
+zend_jit_tls_x86_64.c 232 lines not
+translated (resolve_tsrm_ls_cache_offsets
+is ZTS-only path, non-ZTS build does not
+reference it; recorded for genuine-enable
+round). Probe helpD 151 + helpE 179 +
+helpF 103 scenarios, C/Rust byte-identical
+92,810 lines (md5 409f853c..., baseline
+prefix unchanged, stderr empty both).
+NOT run: concat overflow real backing
+store, NULL binary_op/read_property
+retval, flags 3/0 handle_fetch_obj_flags,
+NULL ret typed-ref inc/dec, fetch_global
+stale cache mid-bucket, false-container
+deprecation destroy arm, real verify_
+property_type coercion, bailout/OOM, real
+exception unwinding, JIT-generated
+callers. Scanner A e2e round603 added
+(A 806 tests, B 339 unchanged).
+VPS validate-main r603 full,
+LOCK_WAIT_SECS=0: build-php 101s,
+local tests first run 1,232/1,234
+(A 804/806 incl. round603, B 339/339,
+small 89/89; failures cli-server
+bad-address wording and enchant provider
+order, known environment diffs). .phpt
+19 chunks 1,312s, merge 22,765/22,804
+(uncovered 39 com_dotnet only): oracle
+20,237/295/2,233, rust 20,234/298,
+rust-only 7 first run (fixed list,
+curl bug78775 out vs r602), oracle-only
+4, both-fail 291. VPS disk 12G free of
+39G (target 1.9G, validate dirs
+accumulating, cleanup due under lock);
+LEFTOVER_DAEMONS_KILLED=1,
+BIG_TMP_FILES_DELETED=1.
+Next: tls/protect lifecycle, then genuine
+JIT enable (wire entries, check_support
+SUCCESS, 606 jit .phpt); phpinfo+H11
+after JIT, then Xdebug, event.
+php-test refresh cancelled, not refreshed.
+Push scope: helpers + IR modules,
+README, NOTES.

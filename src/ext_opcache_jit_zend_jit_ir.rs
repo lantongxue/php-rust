@@ -1721,16 +1721,8 @@ extern "C" {
     fn gc_possible_root(p: *mut c_void);
 }
 
-/// zend_jit_array_free (zend_jit_helpers.c:2794) lands
-/// with the helpers chunk; loud abort stub until then
-/// (round-580 pattern), never a silent no-op.
-#[no_mangle]
-pub unsafe extern "C" fn zend_jit_array_free(_ht: *mut HashTable) {
-    extern "C" {
-        fn abort() -> !;
-    }
-    abort()
-}
+// zend_jit_array_free real body: round 603
+// helpers module (abort stub deleted).
 
 unsafe fn jctx(jit: *mut zend_jit_ctx) -> *mut ir_ctx {
     &raw mut (*jit).ctx
@@ -3150,7 +3142,6 @@ macro_rules! jit_deferred_abort {
         }
     };
 }
-jit_deferred_abort!(zend_jit_exception_in_interrupt_handler_helper);
 
 // Round 602: zend_jit_helpers.c chunk 1 (1-1644)
 // real bodies live in
@@ -3193,6 +3184,85 @@ extern "C" {
     fn zend_jit_fetch_dim_obj_is_helper();
     fn zend_jit_fetch_dim_obj_w_helper();
     fn zend_jit_fetch_dim_obj_rw_helper();
+}
+
+// Round 603: zend_jit_helpers.c remainder
+// (1645-3498) real bodies live in
+// ext_opcache_jit_zend_jit_helpers.rs,
+// replacing all remaining jit_deferred_abort!
+// stubs; only addresses taken here.
+extern "C" {
+    fn zend_jit_exception_in_interrupt_handler_helper();
+    fn zend_jit_pre_inc();
+    fn zend_jit_pre_dec();
+    fn zend_jit_pre_inc_typed_ref();
+    fn zend_jit_pre_dec_typed_ref();
+    fn zend_jit_post_inc_typed_ref();
+    fn zend_jit_post_dec_typed_ref();
+    fn zend_jit_add_arrays_helper();
+    fn zend_jit_fast_assign_concat_helper();
+    fn zend_jit_fast_concat_helper();
+    fn zend_jit_fast_concat_tmp_helper();
+    fn zend_jit_assign_op_to_typed_ref();
+    fn zend_jit_assign_op_to_typed_ref_tmp();
+    fn zend_jit_assign_const_to_typed_ref();
+    fn zend_jit_assign_tmp_to_typed_ref();
+    fn zend_jit_assign_var_to_typed_ref();
+    fn zend_jit_assign_cv_to_typed_ref();
+    fn zend_jit_assign_const_to_typed_ref2();
+    fn zend_jit_assign_tmp_to_typed_ref2();
+    fn zend_jit_assign_var_to_typed_ref2();
+    fn zend_jit_assign_cv_to_typed_ref2();
+    fn zend_jit_nan_coerced_to_type_warning();
+    fn zend_jit_free_trampoline_helper();
+    fn zend_jit_only_vars_by_reference();
+    fn zend_jit_vm_stack_free_args_helper();
+    fn zend_jit_free_call_frame();
+    fn zend_jit_verify_arg_slow();
+    fn zend_jit_verify_return_slow();
+    fn zend_jit_fetch_global_helper();
+    fn zend_jit_rope_end();
+    fn zend_jit_assign_dim_fetch_w_helper();
+    fn zend_jit_invalid_array_use();
+    fn zend_jit_invalid_array_access();
+    fn zend_jit_prepare_assign_dim_ref();
+    fn zend_jit_zval_array_dup();
+    fn zend_jit_isset_dim_helper();
+    fn zend_jit_assign_dim_helper();
+    fn zend_jit_assign_dim_op_helper();
+    fn zend_jit_invalid_property_read();
+    fn zend_jit_invalid_property_write();
+    fn zend_jit_invalid_property_assign();
+    fn zend_jit_fetch_obj_r_slow();
+    fn zend_jit_fetch_obj_r_slow_ex();
+    fn zend_jit_fetch_obj_is_slow();
+    fn zend_jit_fetch_obj_r_dynamic();
+    fn zend_jit_fetch_obj_r_dynamic_ex();
+    fn zend_jit_fetch_obj_is_dynamic();
+    fn zend_jit_fetch_obj_is_dynamic_ex();
+    fn zend_jit_check_array_promotion();
+    fn zend_jit_create_typed_ref();
+    fn zend_jit_extract_helper();
+    fn zend_jit_fetch_obj_w_slow();
+    fn zend_jit_assign_to_typed_prop();
+    fn zend_jit_assign_obj_helper();
+    fn zend_jit_invalid_property_assign_op();
+    fn zend_jit_invalid_property_incdec();
+    fn zend_jit_assign_op_to_typed_prop();
+    fn zend_jit_assign_obj_op_helper();
+    fn zend_jit_inc_typed_prop();
+    fn zend_jit_dec_typed_prop();
+    fn zend_jit_pre_inc_typed_prop();
+    fn zend_jit_pre_dec_typed_prop();
+    fn zend_jit_post_inc_typed_prop();
+    fn zend_jit_post_dec_typed_prop();
+    fn zend_jit_pre_inc_obj_helper();
+    fn zend_jit_pre_dec_obj_helper();
+    fn zend_jit_post_inc_obj_helper();
+    fn zend_jit_post_dec_obj_helper();
+    fn zend_jit_uninit_static_prop();
+    fn zend_handle_fetch_obj_flags();
+    fn zend_jit_array_free();
 }
 
 // vm_helpers bodies (round 601 module); builders
@@ -6534,12 +6604,6 @@ extern "C" {
 // chunk; loud abort stubs until then (round-582
 // pattern), never silent no-ops. The builders below
 // only take their addresses as IR constants.
-jit_deferred_abort!(zend_jit_pre_inc);
-jit_deferred_abort!(zend_jit_pre_dec);
-jit_deferred_abort!(zend_jit_pre_inc_typed_ref);
-jit_deferred_abort!(zend_jit_pre_dec_typed_ref);
-jit_deferred_abort!(zend_jit_post_inc_typed_ref);
-jit_deferred_abort!(zend_jit_post_dec_typed_ref);
 
 
 /// jit_CG(field) (non-ZTS): ir_CONST_ADDR(&CG(field)).
@@ -8451,12 +8515,6 @@ extern "C" {
 // chunk; loud abort stubs until then (round-582
 // pattern), never silent no-ops. The builders below
 // only take their addresses as IR constants.
-jit_deferred_abort!(zend_jit_add_arrays_helper);
-jit_deferred_abort!(zend_jit_fast_assign_concat_helper);
-jit_deferred_abort!(zend_jit_fast_concat_helper);
-jit_deferred_abort!(zend_jit_fast_concat_tmp_helper);
-jit_deferred_abort!(zend_jit_assign_op_to_typed_ref);
-jit_deferred_abort!(zend_jit_assign_op_to_typed_ref_tmp);
 
 pub unsafe fn zend_jit_add_arrays(
     jit: *mut zend_jit_ctx,
@@ -9433,14 +9491,6 @@ extern "C" {
 // chunk; loud abort stubs until then (round-582
 // pattern), never silent no-ops. The builders below
 // only take their addresses as IR constants.
-jit_deferred_abort!(zend_jit_assign_const_to_typed_ref);
-jit_deferred_abort!(zend_jit_assign_tmp_to_typed_ref);
-jit_deferred_abort!(zend_jit_assign_var_to_typed_ref);
-jit_deferred_abort!(zend_jit_assign_cv_to_typed_ref);
-jit_deferred_abort!(zend_jit_assign_const_to_typed_ref2);
-jit_deferred_abort!(zend_jit_assign_tmp_to_typed_ref2);
-jit_deferred_abort!(zend_jit_assign_var_to_typed_ref2);
-jit_deferred_abort!(zend_jit_assign_cv_to_typed_ref2);
 
 pub unsafe fn jit_zval_deref_ref(jit: *mut zend_jit_ctx, ref_: ir_ref) -> ir_ref {
     // ir_IF(ir_EQ(jit_Z_TYPE_ref(..), ir_CONST_U8(..)))
@@ -11483,7 +11533,6 @@ extern "C" {
 // then (round-582 pattern), never silent no-ops. The
 // builders below only take their addresses as IR
 // constants.
-jit_deferred_abort!(zend_jit_nan_coerced_to_type_warning);
 // zend_jit_check_constant real body: round 601 vm_helpers module.
 
 pub unsafe fn zend_jit_bool_jmpznz(
@@ -13164,7 +13213,6 @@ extern "C" {
 // chunk; loud abort stubs until then (round-582
 // pattern), never silent no-ops. The builders below
 // only take their addresses as IR constants.
-jit_deferred_abort!(zend_jit_free_trampoline_helper);
 
 // func->common.function_name raw read at the measured
 // offset (the zend_function view has no common
@@ -15974,7 +16022,6 @@ extern "C" {
 // chunk; loud abort stub until then (round-582
 // pattern), never a silent no-op. The builders
 // below only take its address as an IR constant.
-jit_deferred_abort!(zend_jit_only_vars_by_reference);
 
 /// zend_jit_needs_call_chain (zend_jit.c:259) lands
 /// with the zend_jit.c chunk; loud abort stub until
@@ -17692,10 +17739,6 @@ extern "C" {
 // zend_jit_deprecated_nodiscard_helper real body: round 601 vm_helpers module.
 // zend_jit_copy_extra_args_helper real body: round 601 vm_helpers module.
 // zend_jit_copy_extra_args_helper_no_skip_recv real body: round 601 vm_helpers module.
-jit_deferred_abort!(zend_jit_vm_stack_free_args_helper);
-jit_deferred_abort!(zend_jit_free_call_frame);
-jit_deferred_abort!(zend_jit_verify_arg_slow);
-jit_deferred_abort!(zend_jit_verify_return_slow);
 // zend_jit_leave_func_helper real body: round 601 vm_helpers module.
 
 /// _const_op_type (zend_inference.h:154-167).
@@ -21222,10 +21265,7 @@ pub unsafe fn zend_hash_num_elements(ht: *const HashTable) -> u32 {
         as *const u32)
 }
 
-jit_deferred_abort!(zend_jit_fetch_global_helper);
-jit_deferred_abort!(zend_jit_rope_end);
 // zend_jit_undefined_long_key_ex real body: round 601 vm_helpers module.
-jit_deferred_abort!(zend_jit_assign_dim_fetch_w_helper);
 // ---- zend_jit_ir.c:11498-11869 (chunk 10 part A:
 // zend_jit_bind_global, zend_jit_free, zend_jit_echo,
 // zend_jit_strlen, zend_jit_count, zend_jit_in_array,
@@ -23422,13 +23462,6 @@ extern "C" {
     ) -> u32;
 }
 
-jit_deferred_abort!(zend_jit_invalid_array_use);
-jit_deferred_abort!(zend_jit_invalid_array_access);
-jit_deferred_abort!(zend_jit_prepare_assign_dim_ref);
-jit_deferred_abort!(zend_jit_zval_array_dup);
-jit_deferred_abort!(zend_jit_isset_dim_helper);
-jit_deferred_abort!(zend_jit_assign_dim_helper);
-jit_deferred_abort!(zend_jit_assign_dim_op_helper);
 // ---- zend_jit.c:511-547 (pull forward:
 // zend_jit_may_avoid_refcounting) +
 // zend_jit_ir.c:12582-13049 (chunk 11 part A:
@@ -26161,22 +26194,6 @@ unsafe fn zend_hash_find_ptr(
     }
 }
 
-jit_deferred_abort!(zend_jit_invalid_property_read);
-jit_deferred_abort!(zend_jit_invalid_property_write);
-jit_deferred_abort!(zend_jit_invalid_property_assign);
-jit_deferred_abort!(zend_jit_fetch_obj_r_slow);
-jit_deferred_abort!(zend_jit_fetch_obj_r_slow_ex);
-jit_deferred_abort!(zend_jit_fetch_obj_is_slow);
-jit_deferred_abort!(zend_jit_fetch_obj_r_dynamic);
-jit_deferred_abort!(zend_jit_fetch_obj_r_dynamic_ex);
-jit_deferred_abort!(zend_jit_fetch_obj_is_dynamic);
-jit_deferred_abort!(zend_jit_fetch_obj_is_dynamic_ex);
-jit_deferred_abort!(zend_jit_check_array_promotion);
-jit_deferred_abort!(zend_jit_create_typed_ref);
-jit_deferred_abort!(zend_jit_extract_helper);
-jit_deferred_abort!(zend_jit_fetch_obj_w_slow);
-jit_deferred_abort!(zend_jit_assign_to_typed_prop);
-jit_deferred_abort!(zend_jit_assign_obj_helper);
 
 // zend_jit.c:610
 pub unsafe fn zend_get_known_property_info(
@@ -29316,20 +29333,6 @@ pub const ZEND_POST_DEC_OBJ: u8 = 135;
 // zend_jit_pre_dec_obj_helper (:3240),
 // zend_jit_post_inc_obj_helper (:3313),
 // zend_jit_post_dec_obj_helper (:3377).
-jit_deferred_abort!(zend_jit_invalid_property_assign_op);
-jit_deferred_abort!(zend_jit_invalid_property_incdec);
-jit_deferred_abort!(zend_jit_assign_op_to_typed_prop);
-jit_deferred_abort!(zend_jit_assign_obj_op_helper);
-jit_deferred_abort!(zend_jit_inc_typed_prop);
-jit_deferred_abort!(zend_jit_dec_typed_prop);
-jit_deferred_abort!(zend_jit_pre_inc_typed_prop);
-jit_deferred_abort!(zend_jit_pre_dec_typed_prop);
-jit_deferred_abort!(zend_jit_post_inc_typed_prop);
-jit_deferred_abort!(zend_jit_post_dec_typed_prop);
-jit_deferred_abort!(zend_jit_pre_inc_obj_helper);
-jit_deferred_abort!(zend_jit_pre_dec_obj_helper);
-jit_deferred_abort!(zend_jit_post_inc_obj_helper);
-jit_deferred_abort!(zend_jit_post_dec_obj_helper);
 
 // Already in the module, no new declaration
 // (chunk 12 zend_jit_assign_obj shape throughout):
@@ -31116,8 +31119,6 @@ extern "C" {
 // 3441, static ZEND_FASTCALL void) and
 // zend_handle_fetch_obj_flags (zend_jit_helpers.c:
 // 2288, static bool).
-jit_deferred_abort!(zend_jit_uninit_static_prop);
-jit_deferred_abort!(zend_handle_fetch_obj_flags);
 
 // zend_jit_ir.c:16151
 pub unsafe fn zend_jit_fetch_static_prop(
