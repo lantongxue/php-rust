@@ -2085,7 +2085,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2219,7 +2219,7 @@ unsafe extern "C" fn php_stream_ftp_stream_close(
 ) -> ::core::ffi::c_int {
     let mut controlstream: *mut php_stream = (*stream).wrapperthis as *mut php_stream;
     let mut ret: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    if !controlstream.is_null() {
+    if php_zend_type_core::ptr_is_present(controlstream.is_null()) {
         if !strpbrk(
             &raw mut (*stream).mode as *mut ::core::ffi::c_char,
             b"wa+\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2306,7 +2306,7 @@ unsafe extern "C" fn php_ftp_fopen_connect(
         b"ftp\0" as *const u8 as *const ::core::ffi::c_char,
         context,
     ) as *const php_uri_parser;
-    if uri_parser.is_null() {
+    if php_zend_type_core::ptr_is_absent(uri_parser.is_null()) {
         zend_value_error(
             b"%s(): Provided stream context has invalid value for the \"uri_parser_class\" option\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -2321,13 +2321,13 @@ unsafe extern "C" fn php_ftp_fopen_connect(
         PHP_URI_COMPONENT_READ_MODE_RAW,
         true_0 != 0,
     );
-    if resource.is_null() || (*resource).path.is_null() {
-        if !resource.is_null() && !presource.is_null() {
+    if php_zend_type_core::ptr_is_absent(resource.is_null()) || php_zend_type_core::ptr_is_absent((*resource).path.is_null()) {
+        if php_zend_type_core::ptr_is_present(resource.is_null()) && php_zend_type_core::ptr_is_present(presource.is_null()) {
             *presource = resource;
         }
         return ::core::ptr::null_mut::<php_stream>();
     }
-    use_ssl = (!(*resource).scheme.is_null()
+    use_ssl = (php_zend_type_core::ptr_is_present((*resource).scheme.is_null())
         && ((*(*resource).scheme).len
             == (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as usize)
                 .wrapping_sub(1 as usize)
@@ -2360,11 +2360,11 @@ unsafe extern "C" fn php_ftp_fopen_connect(
         ::core::ptr::null_mut::<::core::ffi::c_int>(),
     );
     _efree(transport as *mut ::core::ffi::c_void);
-    if stream.is_null() {
+    if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         result = 0 as ::core::ffi::c_int;
     } else {
         php_stream_context_set(stream, context);
-        if !context.is_null() && !(*context).notifier.is_null() {
+        if php_zend_type_core::ptr_is_present(context.is_null()) && php_zend_type_core::ptr_is_present((*context).notifier.is_null()) {
             php_stream_notification_notify(
                 context,
                 2 as ::core::ffi::c_int,
@@ -2382,7 +2382,7 @@ unsafe extern "C" fn php_ftp_fopen_connect(
             ::core::mem::size_of::<[::core::ffi::c_char; 512]>() as size_t,
         );
         if result > 299 as ::core::ffi::c_int || result < 200 as ::core::ffi::c_int {
-            if !context.is_null() && !(*context).notifier.is_null() {
+            if php_zend_type_core::ptr_is_present(context.is_null()) && php_zend_type_core::ptr_is_present((*context).notifier.is_null()) {
                 php_stream_notification_notify(
                     context,
                     9 as ::core::ffi::c_int,
@@ -2479,7 +2479,7 @@ unsafe extern "C" fn php_ftp_fopen_connect(
                             );
                             use_ssl_on_data = (result >= 200 as ::core::ffi::c_int
                                 && result <= 299 as ::core::ffi::c_int
-                                || !reuseid.is_null())
+                                || php_zend_type_core::ptr_is_present(reuseid.is_null()))
                                 as ::core::ffi::c_int;
                             current_block = 9441801433784995173;
                         }
@@ -2489,7 +2489,7 @@ unsafe extern "C" fn php_ftp_fopen_connect(
                     match current_block {
                         1227294375169982656 => {}
                         _ => {
-                            if !(*resource).user.is_null() {
+                            if php_zend_type_core::ptr_is_present((*resource).user.is_null()) {
                                 let mut user: *mut zend_string =
                                     php_ftp_url_decode((*resource).user);
                                 if php_ftp_has_cntrl(user) {
@@ -2535,7 +2535,7 @@ unsafe extern "C" fn php_ftp_fopen_connect(
                                     if result >= 300 as ::core::ffi::c_int
                                         && result <= 399 as ::core::ffi::c_int
                                     {
-                                        if !context.is_null() && !(*context).notifier.is_null() {
+                                        if php_zend_type_core::ptr_is_present(context.is_null()) && php_zend_type_core::ptr_is_present((*context).notifier.is_null()) {
                                             php_stream_notification_notify(
                                                 context,
                                                 3 as ::core::ffi::c_int,
@@ -2547,7 +2547,7 @@ unsafe extern "C" fn php_ftp_fopen_connect(
                                                 NULL_0,
                                             );
                                         }
-                                        if !(*resource).password.is_null() {
+                                        if php_zend_type_core::ptr_is_present((*resource).password.is_null()) {
                                             let mut password: *mut zend_string =
                                                 php_ftp_url_decode((*resource).password);
                                             if php_ftp_has_cntrl(password) {
@@ -2573,7 +2573,7 @@ unsafe extern "C" fn php_ftp_fopen_connect(
                                                 current_block = 12264624100856317061;
                                             }
                                         } else {
-                                            if !file_globals.from_address.is_null() {
+                                            if php_zend_type_core::ptr_is_present(file_globals.from_address.is_null()) {
                                                 _php_stream_printf(
                                                     stream,
                                                     b"PASS %s\r\n\0" as *const u8
@@ -2606,8 +2606,8 @@ unsafe extern "C" fn php_ftp_fopen_connect(
                                                 if result > 299 as ::core::ffi::c_int
                                                     || result < 200 as ::core::ffi::c_int
                                                 {
-                                                    if !context.is_null()
-                                                        && !(*context).notifier.is_null()
+                                                    if php_zend_type_core::ptr_is_present(context.is_null())
+                                                        && php_zend_type_core::ptr_is_present((*context).notifier.is_null())
                                                     {
                                                         php_stream_notification_notify(
                                                             context,
@@ -2621,8 +2621,8 @@ unsafe extern "C" fn php_ftp_fopen_connect(
                                                             NULL_0,
                                                         );
                                                     }
-                                                } else if !context.is_null()
-                                                    && !(*context).notifier.is_null()
+                                                } else if php_zend_type_core::ptr_is_present(context.is_null())
+                                                    && php_zend_type_core::ptr_is_present((*context).notifier.is_null())
                                                 {
                                                     php_stream_notification_notify(
                                                         context,
@@ -2648,16 +2648,16 @@ unsafe extern "C" fn php_ftp_fopen_connect(
                                             if !(result > 299 as ::core::ffi::c_int
                                                 || result < 200 as ::core::ffi::c_int)
                                             {
-                                                if !puse_ssl.is_null() {
+                                                if php_zend_type_core::ptr_is_present(puse_ssl.is_null()) {
                                                     *puse_ssl = use_ssl;
                                                 }
-                                                if !puse_ssl_on_data.is_null() {
+                                                if php_zend_type_core::ptr_is_present(puse_ssl_on_data.is_null()) {
                                                     *puse_ssl_on_data = use_ssl_on_data;
                                                 }
-                                                if !preuseid.is_null() {
+                                                if php_zend_type_core::ptr_is_present(preuseid.is_null()) {
                                                     *preuseid = reuseid;
                                                 }
-                                                if !presource.is_null() {
+                                                if php_zend_type_core::ptr_is_present(presource.is_null()) {
                                                     *presource = resource;
                                                 }
                                                 return stream;
@@ -2673,7 +2673,7 @@ unsafe extern "C" fn php_ftp_fopen_connect(
         }
     }
     php_uri_struct_free(resource);
-    if !stream.is_null() {
+    if php_zend_type_core::ptr_is_present(stream.is_null()) {
         _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
     }
     return ::core::ptr::null_mut::<php_stream>();
@@ -2760,7 +2760,7 @@ unsafe extern "C" fn php_fopen_do_pasv(
         portno = (strtoul(tpath, &raw mut ttpath, 10 as ::core::ffi::c_int) as ::core::ffi::c_ushort
             as ::core::ffi::c_int
             * 256 as ::core::ffi::c_int) as ::core::ffi::c_ushort;
-        if ttpath.is_null() {
+        if php_zend_type_core::ptr_is_absent(ttpath.is_null()) {
             return 0 as ::core::ffi::c_ushort;
         }
         tpath = ttpath;
@@ -2793,10 +2793,10 @@ unsafe extern "C" fn php_fopen_do_pasv(
             10 as ::core::ffi::c_int,
         ) as ::core::ffi::c_ushort;
     }
-    if ttpath.is_null() {
+    if php_zend_type_core::ptr_is_absent(ttpath.is_null()) {
         return 0 as ::core::ffi::c_ushort;
     }
-    if !phoststart.is_null() {
+    if php_zend_type_core::ptr_is_present(phoststart.is_null()) {
         *phoststart = hoststart;
     }
     return portno;
@@ -2857,13 +2857,13 @@ pub unsafe extern "C" fn php_stream_url_wrap_ftp(
         );
         return ::core::ptr::null_mut::<php_stream>();
     }
-    if !context.is_null() && {
+    if php_zend_type_core::ptr_is_present(context.is_null()) && {
         tmpzval = php_stream_context_get_option(
             context,
             b"ftp\0" as *const u8 as *const ::core::ffi::c_char,
             b"proxy\0" as *const u8 as *const ::core::ffi::c_char,
         );
-        !tmpzval.is_null()
+        php_zend_type_core::ptr_is_present(tmpzval.is_null())
     } {
         if read_write as ::core::ffi::c_int == 1 as ::core::ffi::c_int {
             return php_stream_url_wrap_http(wrapper, path, mode, options, opened_path, context);
@@ -2889,7 +2889,7 @@ pub unsafe extern "C" fn php_stream_url_wrap_ftp(
         &raw mut use_ssl,
         &raw mut use_ssl_on_data,
     );
-    if !stream.is_null() {
+    if php_zend_type_core::ptr_is_present(stream.is_null()) {
         _php_stream_write(
             stream,
             b"TYPE I\r\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2919,10 +2919,10 @@ pub unsafe extern "C" fn php_stream_url_wrap_ftp(
                     current_block = 11799016085098763093;
                 } else {
                     sizestr = strchr(&raw mut tmp_line as *mut ::core::ffi::c_char, ' ' as i32);
-                    if !sizestr.is_null() {
+                    if php_zend_type_core::ptr_is_present(sizestr.is_null()) {
                         sizestr = sizestr.offset(1);
                         file_size = atoi(sizestr) as size_t;
-                        if !context.is_null() && !(*context).notifier.is_null() {
+                        if php_zend_type_core::ptr_is_present(context.is_null()) && php_zend_type_core::ptr_is_present((*context).notifier.is_null()) {
                             php_stream_notification_notify(
                                 context,
                                 PHP_STREAM_NOTIFY_FILE_SIZE_IS,
@@ -2938,13 +2938,13 @@ pub unsafe extern "C" fn php_stream_url_wrap_ftp(
                     current_block = 2290177392965769716;
                 }
             } else if read_write as ::core::ffi::c_int == 2 as ::core::ffi::c_int {
-                if !context.is_null() && {
+                if php_zend_type_core::ptr_is_present(context.is_null()) && {
                     tmpzval = php_stream_context_get_option(
                         context,
                         b"ftp\0" as *const u8 as *const ::core::ffi::c_char,
                         b"overwrite\0" as *const u8 as *const ::core::ffi::c_char,
                     );
-                    !tmpzval.is_null()
+                    php_zend_type_core::ptr_is_present(tmpzval.is_null())
                 } {
                     allow_overwrite = zend_is_true(tmpzval);
                 }
@@ -2994,14 +2994,14 @@ pub unsafe extern "C" fn php_stream_url_wrap_ftp(
                     );
                     if !(portno == 0) {
                         if read_write as ::core::ffi::c_int == 1 as ::core::ffi::c_int {
-                            if !context.is_null()
+                            if php_zend_type_core::ptr_is_present(context.is_null())
                                 && {
                                     tmpzval = php_stream_context_get_option(
                                         context,
                                         b"ftp\0" as *const u8 as *const ::core::ffi::c_char,
                                         b"resume_pos\0" as *const u8 as *const ::core::ffi::c_char,
                                     );
-                                    !tmpzval.is_null()
+                                    php_zend_type_core::ptr_is_present(tmpzval.is_null())
                                 }
                                 && zval_get_type(tmpzval) as ::core::ffi::c_int == IS_LONG
                                 && (*tmpzval).value.lval > 0 as zend_long
@@ -3074,14 +3074,14 @@ pub unsafe extern "C" fn php_stream_url_wrap_ftp(
                                     stream,
                                     b"%s %s\r\n\0" as *const u8 as *const ::core::ffi::c_char,
                                     &raw mut tmp_line as *mut ::core::ffi::c_char,
-                                    if !(*resource).path.is_null() {
+                                    if php_zend_type_core::ptr_is_present((*resource).path.is_null()) {
                                         &raw mut (*(*resource).path).val as *mut ::core::ffi::c_char
                                             as *const ::core::ffi::c_char
                                     } else {
                                         b"/\0" as *const u8 as *const ::core::ffi::c_char
                                     },
                                 );
-                                if hoststart.is_null() {
+                                if php_zend_type_core::ptr_is_absent(hoststart.is_null()) {
                                     hoststart = &raw mut (*(*resource).host).val
                                         as *mut ::core::ffi::c_char;
                                 }
@@ -3105,7 +3105,7 @@ pub unsafe extern "C" fn php_stream_url_wrap_ftp(
                                     ::core::ptr::null_mut::<::core::ffi::c_int>(),
                                 );
                                 _efree(transport as *mut ::core::ffi::c_void);
-                                if datastream.is_null() {
+                                if php_zend_type_core::ptr_is_absent(datastream.is_null()) {
                                     tmp_line[0 as ::core::ffi::c_int as usize] =
                                         '\0' as i32 as ::core::ffi::c_char;
                                 } else {
@@ -3122,12 +3122,12 @@ pub unsafe extern "C" fn php_stream_url_wrap_ftp(
                                         datastream = ::core::ptr::null_mut::<php_stream>();
                                     } else {
                                         php_stream_context_set(datastream, context);
-                                        if !context.is_null() && !(*context).notifier.is_null() {
+                                        if php_zend_type_core::ptr_is_present(context.is_null()) && php_zend_type_core::ptr_is_present((*context).notifier.is_null()) {
                                             (*(*context).notifier).progress = 0 as size_t;
                                             (*(*context).notifier).progress_max = file_size;
                                             (*(*context).notifier).mask |=
                                                 PHP_STREAM_NOTIFIER_PROGRESS;
-                                            if !context.is_null() && !(*context).notifier.is_null()
+                                            if php_zend_type_core::ptr_is_present(context.is_null()) && php_zend_type_core::ptr_is_present((*context).notifier.is_null())
                                             {
                                                 php_stream_notification_notify(
                                                     context,
@@ -3177,11 +3177,11 @@ pub unsafe extern "C" fn php_stream_url_wrap_ftp(
             }
         }
     }
-    if !resource.is_null() {
+    if php_zend_type_core::ptr_is_present(resource.is_null()) {
         php_uri_struct_free(resource);
     }
-    if !stream.is_null() {
-        if !context.is_null() && !(*context).notifier.is_null() {
+    if php_zend_type_core::ptr_is_present(stream.is_null()) {
+        if php_zend_type_core::ptr_is_present(context.is_null()) && php_zend_type_core::ptr_is_present((*context).notifier.is_null()) {
             php_stream_notification_notify(
                 context,
                 9 as ::core::ffi::c_int,
@@ -3203,7 +3203,7 @@ pub unsafe extern "C" fn php_stream_url_wrap_ftp(
             &raw mut tmp_line as *mut ::core::ffi::c_char,
         );
     }
-    if !error_message.is_null() {
+    if php_zend_type_core::ptr_is_present(error_message.is_null()) {
         php_stream_wrapper_log_error(
             wrapper,
             options,
@@ -3282,7 +3282,7 @@ unsafe extern "C" fn php_ftp_dirstream_close(
     mut close_handle: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     let mut data: *mut php_ftp_dirstream_data = (*stream).abstract_0 as *mut php_ftp_dirstream_data;
-    if !(*data).controlstream.is_null() {
+    if php_zend_type_core::ptr_is_present((*data).controlstream.is_null()) {
         _php_stream_free((*data).controlstream, PHP_STREAM_FREE_CLOSE);
         (*data).controlstream = ::core::ptr::null_mut::<php_stream>();
     }
@@ -3349,7 +3349,7 @@ unsafe extern "C" fn php_stream_ftp_opendir(
         &raw mut use_ssl,
         &raw mut use_ssl_on_data,
     );
-    if !stream.is_null() {
+    if php_zend_type_core::ptr_is_present(stream.is_null()) {
         _php_stream_write(
             stream,
             b"TYPE A\r\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3369,7 +3369,7 @@ unsafe extern "C" fn php_stream_ftp_opendir(
                 &raw mut hoststart,
             );
             if !(portno == 0) {
-                if hoststart.is_null() {
+                if php_zend_type_core::ptr_is_absent(hoststart.is_null()) {
                     hoststart = &raw mut (*(*resource).host).val as *mut ::core::ffi::c_char;
                 }
                 datastream = _php_stream_sock_open_host(
@@ -3379,11 +3379,11 @@ unsafe extern "C" fn php_stream_ftp_opendir(
                     ::core::ptr::null_mut::<timeval>(),
                     ::core::ptr::null::<::core::ffi::c_char>(),
                 );
-                if !datastream.is_null() {
+                if php_zend_type_core::ptr_is_present(datastream.is_null()) {
                     _php_stream_printf(
                         stream,
                         b"NLST %s\r\n\0" as *const u8 as *const ::core::ffi::c_char,
-                        if !(*resource).path.is_null() {
+                        if php_zend_type_core::ptr_is_present((*resource).path.is_null()) {
                             &raw mut (*(*resource).path).val as *mut ::core::ffi::c_char
                                 as *const ::core::ffi::c_char
                         } else {
@@ -3572,11 +3572,11 @@ unsafe extern "C" fn php_stream_ftp_opendir(
             }
         }
     }
-    if !resource.is_null() {
+    if php_zend_type_core::ptr_is_present(resource.is_null()) {
         php_uri_struct_free(resource);
     }
-    if !stream.is_null() {
-        if !context.is_null() && !(*context).notifier.is_null() {
+    if php_zend_type_core::ptr_is_present(stream.is_null()) {
+        if php_zend_type_core::ptr_is_present(context.is_null()) && php_zend_type_core::ptr_is_present((*context).notifier.is_null()) {
             php_stream_notification_notify(
                 context,
                 9 as ::core::ffi::c_int,
@@ -3612,7 +3612,7 @@ unsafe extern "C" fn php_stream_ftp_url_stat(
     let mut resource: *mut php_uri = ::core::ptr::null_mut::<php_uri>();
     let mut result: ::core::ffi::c_int = 0;
     let mut tmp_line: [::core::ffi::c_char; 512] = [0; 512];
-    if ssb.is_null() {
+    if php_zend_type_core::ptr_is_absent(ssb.is_null()) {
         return -(1 as ::core::ffi::c_int);
     }
     stream = php_ftp_fopen_connect(
@@ -3627,12 +3627,12 @@ unsafe extern "C" fn php_stream_ftp_url_stat(
         ::core::ptr::null_mut::<::core::ffi::c_int>(),
         ::core::ptr::null_mut::<::core::ffi::c_int>(),
     );
-    if !stream.is_null() {
+    if php_zend_type_core::ptr_is_present(stream.is_null()) {
         (*ssb).sb.st_mode = 0o644 as __mode_t;
         _php_stream_printf(
             stream,
             b"CWD %s\r\n\0" as *const u8 as *const ::core::ffi::c_char,
-            if !(*resource).path.is_null() {
+            if php_zend_type_core::ptr_is_present((*resource).path.is_null()) {
                 &raw mut (*(*resource).path).val as *mut ::core::ffi::c_char
                     as *const ::core::ffi::c_char
             } else {
@@ -3663,7 +3663,7 @@ unsafe extern "C" fn php_stream_ftp_url_stat(
             _php_stream_printf(
                 stream,
                 b"SIZE %s\r\n\0" as *const u8 as *const ::core::ffi::c_char,
-                if !(*resource).path.is_null() {
+                if php_zend_type_core::ptr_is_present((*resource).path.is_null()) {
                     &raw mut (*(*resource).path).val as *mut ::core::ffi::c_char
                         as *const ::core::ffi::c_char
                 } else {
@@ -3695,7 +3695,7 @@ unsafe extern "C" fn php_stream_ftp_url_stat(
                     _php_stream_printf(
                         stream,
                         b"MDTM %s\r\n\0" as *const u8 as *const ::core::ffi::c_char,
-                        if !(*resource).path.is_null() {
+                        if php_zend_type_core::ptr_is_present((*resource).path.is_null()) {
                             &raw mut (*(*resource).path).val as *mut ::core::ffi::c_char
                                 as *const ::core::ffi::c_char
                         } else {
@@ -3771,7 +3771,7 @@ unsafe extern "C" fn php_stream_ftp_url_stat(
                                 tm.tm_isdst = -(1 as ::core::ffi::c_int);
                                 stamp = time(::core::ptr::null_mut::<time_t>());
                                 gmt = gmtime_r(&raw mut stamp, &raw mut tmbuf);
-                                if gmt.is_null() {
+                                if php_zend_type_core::ptr_is_absent(gmt.is_null()) {
                                     current_block = 5151193947068836992;
                                 } else {
                                     (*gmt).tm_isdst = -(1 as ::core::ffi::c_int);
@@ -3813,10 +3813,10 @@ unsafe extern "C" fn php_stream_ftp_url_stat(
             }
         }
     }
-    if !resource.is_null() {
+    if php_zend_type_core::ptr_is_present(resource.is_null()) {
         php_uri_struct_free(resource);
     }
-    if !stream.is_null() {
+    if php_zend_type_core::ptr_is_present(stream.is_null()) {
         _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
     }
     return -(1 as ::core::ffi::c_int);
@@ -3843,7 +3843,7 @@ unsafe extern "C" fn php_stream_ftp_unlink(
         ::core::ptr::null_mut::<::core::ffi::c_int>(),
         ::core::ptr::null_mut::<::core::ffi::c_int>(),
     );
-    if stream.is_null() {
+    if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         if options & REPORT_ERRORS != 0 {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -3852,7 +3852,7 @@ unsafe extern "C" fn php_stream_ftp_unlink(
                 url,
             );
         }
-    } else if (*resource).path.is_null() {
+    } else if php_zend_type_core::ptr_is_absent((*resource).path.is_null()) {
         if options & REPORT_ERRORS != 0 {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -3887,10 +3887,10 @@ unsafe extern "C" fn php_stream_ftp_unlink(
             return 1 as ::core::ffi::c_int;
         }
     }
-    if !resource.is_null() {
+    if php_zend_type_core::ptr_is_present(resource.is_null()) {
         php_uri_struct_free(resource);
     }
-    if !stream.is_null() {
+    if php_zend_type_core::ptr_is_present(stream.is_null()) {
         _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
     }
     return 0 as ::core::ffi::c_int;
@@ -3911,7 +3911,7 @@ unsafe extern "C" fn php_stream_ftp_rename(
         b"ftp\0" as *const u8 as *const ::core::ffi::c_char,
         context,
     ) as *const php_uri_parser;
-    if uri_parser.is_null() {
+    if php_zend_type_core::ptr_is_absent(uri_parser.is_null()) {
         zend_value_error(
             b"%s(): Provided stream context has invalid value for the \"uri_parser_class\" option\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -3926,7 +3926,7 @@ unsafe extern "C" fn php_stream_ftp_rename(
         PHP_URI_COMPONENT_READ_MODE_RAW,
         true_0 != 0,
     );
-    if resource_from.is_null() {
+    if php_zend_type_core::ptr_is_absent(resource_from.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
     resource_to = php_uri_parse_to_struct(
@@ -3936,18 +3936,18 @@ unsafe extern "C" fn php_stream_ftp_rename(
         PHP_URI_COMPONENT_READ_MODE_RAW,
         true_0 != 0,
     );
-    if !resource_to.is_null() {
-        if !((*resource_from).scheme.is_null()
-            || (*resource_to).scheme.is_null()
+    if php_zend_type_core::ptr_is_present(resource_to.is_null()) {
+        if !(php_zend_type_core::ptr_is_absent((*resource_from).scheme.is_null())
+            || php_zend_type_core::ptr_is_absent((*resource_to).scheme.is_null())
             || !zend_string_equals((*resource_from).scheme, (*resource_to).scheme)
-            || (*resource_from).host.is_null()
-            || (*resource_to).host.is_null()
+            || php_zend_type_core::ptr_is_absent((*resource_from).host.is_null())
+            || php_zend_type_core::ptr_is_absent((*resource_to).host.is_null())
             || !zend_string_equals((*resource_from).host, (*resource_to).host)
             || (*resource_from).port != (*resource_to).port
                 && (*resource_from).port * (*resource_to).port != 0 as zend_long
                 && (*resource_from).port + (*resource_to).port != 21 as zend_long
-            || (*resource_from).path.is_null()
-            || (*resource_to).path.is_null())
+            || php_zend_type_core::ptr_is_absent((*resource_from).path.is_null())
+            || php_zend_type_core::ptr_is_absent((*resource_to).path.is_null()))
         {
             stream = php_ftp_fopen_connect(
                 wrapper,
@@ -3961,7 +3961,7 @@ unsafe extern "C" fn php_stream_ftp_rename(
                 ::core::ptr::null_mut::<::core::ffi::c_int>(),
                 ::core::ptr::null_mut::<::core::ffi::c_int>(),
             );
-            if stream.is_null() {
+            if php_zend_type_core::ptr_is_absent(stream.is_null()) {
                 if options & REPORT_ERRORS != 0 {
                     php_error_docref(
                         ::core::ptr::null::<::core::ffi::c_char>(),
@@ -4022,10 +4022,10 @@ unsafe extern "C" fn php_stream_ftp_rename(
         }
     }
     php_uri_struct_free(resource_from);
-    if !resource_to.is_null() {
+    if php_zend_type_core::ptr_is_present(resource_to.is_null()) {
         php_uri_struct_free(resource_to);
     }
-    if !stream.is_null() {
+    if php_zend_type_core::ptr_is_present(stream.is_null()) {
         _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
     }
     return 0 as ::core::ffi::c_int;
@@ -4054,7 +4054,7 @@ unsafe extern "C" fn php_stream_ftp_mkdir(
         ::core::ptr::null_mut::<::core::ffi::c_int>(),
         ::core::ptr::null_mut::<::core::ffi::c_int>(),
     );
-    if stream.is_null() {
+    if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         if options & REPORT_ERRORS != 0 {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -4063,7 +4063,7 @@ unsafe extern "C" fn php_stream_ftp_mkdir(
                 url,
             );
         }
-    } else if (*resource).path.is_null() {
+    } else if php_zend_type_core::ptr_is_absent((*resource).path.is_null()) {
         if options & REPORT_ERRORS != 0 {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -4095,7 +4095,7 @@ unsafe extern "C" fn php_stream_ftp_mkdir(
             e = buf.offset((*(*resource).path).len as isize);
             loop {
                 p = strrchr(buf, '/' as i32);
-                if p.is_null() {
+                if php_zend_type_core::ptr_is_absent(p.is_null()) {
                     break;
                 }
                 *p = '\0' as i32 as ::core::ffi::c_char;
@@ -4134,7 +4134,7 @@ unsafe extern "C" fn php_stream_ftp_mkdir(
                 ::core::mem::size_of::<[::core::ffi::c_char; 512]>() as size_t,
             );
             if result >= 200 as ::core::ffi::c_int && result <= 299 as ::core::ffi::c_int {
-                if p.is_null() {
+                if php_zend_type_core::ptr_is_absent(p.is_null()) {
                     p = buf;
                 }
                 while p != e {
@@ -4178,10 +4178,10 @@ unsafe extern "C" fn php_stream_ftp_mkdir(
         }
         return 1 as ::core::ffi::c_int;
     }
-    if !resource.is_null() {
+    if php_zend_type_core::ptr_is_present(resource.is_null()) {
         php_uri_struct_free(resource);
     }
-    if !stream.is_null() {
+    if php_zend_type_core::ptr_is_present(stream.is_null()) {
         _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
     }
     return 0 as ::core::ffi::c_int;
@@ -4208,7 +4208,7 @@ unsafe extern "C" fn php_stream_ftp_rmdir(
         ::core::ptr::null_mut::<::core::ffi::c_int>(),
         ::core::ptr::null_mut::<::core::ffi::c_int>(),
     );
-    if stream.is_null() {
+    if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         if options & REPORT_ERRORS != 0 {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -4217,7 +4217,7 @@ unsafe extern "C" fn php_stream_ftp_rmdir(
                 url,
             );
         }
-    } else if (*resource).path.is_null() {
+    } else if php_zend_type_core::ptr_is_absent((*resource).path.is_null()) {
         if options & REPORT_ERRORS != 0 {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -4252,10 +4252,10 @@ unsafe extern "C" fn php_stream_ftp_rmdir(
             return 1 as ::core::ffi::c_int;
         }
     }
-    if !resource.is_null() {
+    if php_zend_type_core::ptr_is_present(resource.is_null()) {
         php_uri_struct_free(resource);
     }
-    if !stream.is_null() {
+    if php_zend_type_core::ptr_is_present(stream.is_null()) {
         _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
     }
     return 0 as ::core::ffi::c_int;

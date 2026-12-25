@@ -1438,7 +1438,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1472,7 +1472,7 @@ pub const NI_NUMERICHOST: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 #[no_mangle]
 pub unsafe extern "C" fn php_inet_ntop(mut addr: *const sockaddr) -> *mut zend_string {
     let mut addrlen: socklen_t = ::core::mem::size_of::<sockaddr_in>() as socklen_t;
-    if addr.is_null() {
+    if php_zend_type_core::ptr_is_absent(addr.is_null()) {
         return ::core::ptr::null_mut::<zend_string>();
     }
     match (*addr).sa_family as ::core::ffi::c_int {
@@ -1544,7 +1544,7 @@ pub unsafe extern "C" fn php_inet_ntop(mut addr: *const sockaddr) -> *mut zend_s
                     &raw mut (*ret_1).val as *mut ::core::ffi::c_char,
                     '%' as i32,
                 );
-                if !colon.is_null() {
+                if php_zend_type_core::ptr_is_present(colon.is_null()) {
                     *colon = 0 as ::core::ffi::c_char;
                 }
                 (*ret_1).len = strlen(&raw mut (*ret_1).val as *mut ::core::ffi::c_char);
@@ -1587,14 +1587,14 @@ unsafe extern "C" fn iface_append_unicast(
         b"flags\0" as *const u8 as *const ::core::ffi::c_char,
         flags,
     );
-    if !addr.is_null() {
+    if php_zend_type_core::ptr_is_present(addr.is_null()) {
         add_assoc_long(
             &raw mut u,
             b"family\0" as *const u8 as *const ::core::ffi::c_char,
             (*addr).sa_family as zend_long,
         );
         host = php_inet_ntop(addr);
-        if !host.is_null() {
+        if php_zend_type_core::ptr_is_present(host.is_null()) {
             add_assoc_str(
                 &raw mut u,
                 b"address\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1603,7 +1603,7 @@ unsafe extern "C" fn iface_append_unicast(
         }
     }
     host = php_inet_ntop(netmask);
-    if !host.is_null() {
+    if php_zend_type_core::ptr_is_present(host.is_null()) {
         add_assoc_str(
             &raw mut u,
             b"netmask\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1611,7 +1611,7 @@ unsafe extern "C" fn iface_append_unicast(
         );
     }
     host = php_inet_ntop(broadcast);
-    if !host.is_null() {
+    if php_zend_type_core::ptr_is_present(host.is_null()) {
         add_assoc_str(
             &raw mut u,
             b"broadcast\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1619,7 +1619,7 @@ unsafe extern "C" fn iface_append_unicast(
         );
     }
     host = php_inet_ntop(ptp);
-    if !host.is_null() {
+    if php_zend_type_core::ptr_is_present(host.is_null()) {
         add_assoc_str(
             &raw mut u,
             b"ptp\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1665,7 +1665,7 @@ pub unsafe extern "C" fn zif_net_get_interfaces(
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     p = addrs;
-    while !p.is_null() {
+    while php_zend_type_core::ptr_is_present(p.is_null()) {
         let mut iface: *mut zval = zend_hash_str_find(
             (*return_value).value.arr,
             (*p).ifa_name,
@@ -1673,7 +1673,7 @@ pub unsafe extern "C" fn zif_net_get_interfaces(
         ) as *mut zval;
         let mut unicast: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut status: *mut zval = ::core::ptr::null_mut::<zval>();
-        if iface.is_null() {
+        if php_zend_type_core::ptr_is_absent(iface.is_null()) {
             let mut newif: zval = _zval_struct {
                 value: _zend_value { lval: 0 },
                 u1: C2RustUnnamed_0 { type_info: 0 },
@@ -1704,7 +1704,7 @@ pub unsafe extern "C" fn zif_net_get_interfaces(
             (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zval;
-        if unicast.is_null() {
+        if php_zend_type_core::ptr_is_absent(unicast.is_null()) {
             let mut newuni: zval = _zval_struct {
                 value: _zend_value { lval: 0 },
                 u1: C2RustUnnamed_0 { type_info: 0 },
@@ -1752,7 +1752,7 @@ pub unsafe extern "C" fn zif_net_get_interfaces(
             (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zval;
-        if status.is_null() {
+        if php_zend_type_core::ptr_is_absent(status.is_null()) {
             add_assoc_bool(
                 iface,
                 b"up\0" as *const u8 as *const ::core::ffi::c_char,

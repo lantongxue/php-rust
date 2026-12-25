@@ -1071,7 +1071,7 @@ pub unsafe extern "C" fn php_statpage() {
     if basic_globals.page_uid == -(1 as ::core::ffi::c_int) as zend_long
         || basic_globals.page_gid == -(1 as ::core::ffi::c_int) as zend_long
     {
-        if !pstat.is_null() {
+        if php_zend_type_core::ptr_is_present(pstat.is_null()) {
             basic_globals.page_uid = (*pstat).st_uid as zend_long;
             basic_globals.page_gid = (*pstat).st_gid as zend_long;
             basic_globals.page_inode = (*pstat).st_ino as zend_long;

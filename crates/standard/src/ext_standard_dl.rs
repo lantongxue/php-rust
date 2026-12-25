@@ -1405,7 +1405,7 @@ unsafe extern "C" fn zend_parse_arg_string(
         return 0 as ::core::ffi::c_int != 0;
     }
     if check_null as ::core::ffi::c_int != 0
-        && str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -1534,7 +1534,7 @@ pub unsafe extern "C" fn php_load_shlib(
     let mut handle: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     let mut err: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     handle = dlopen(path, PHP_RTLD_MODE | RTLD_GLOBAL);
-    if handle.is_null() {
+    if php_zend_type_core::ptr_is_absent(handle.is_null()) {
         err = dlerror();
         *errp = _estrdup(err);
         dlerror();
@@ -1583,7 +1583,7 @@ pub unsafe extern "C" fn php_load_extension(
             return FAILURE as ::core::ffi::c_int;
         }
         libpath = _estrdup(filename);
-    } else if !extension_dir.is_null()
+    } else if php_zend_type_core::ptr_is_present(extension_dir.is_null())
         && *extension_dir.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int != 0
     {
         slash_suffix = (*extension_dir
@@ -1612,7 +1612,7 @@ pub unsafe extern "C" fn php_load_extension(
         return FAILURE as ::core::ffi::c_int;
     }
     handle = php_load_shlib(libpath, &raw mut err1);
-    if handle.is_null() {
+    if php_zend_type_core::ptr_is_absent(handle.is_null()) {
         let mut orig_libpath: *mut ::core::ffi::c_char = libpath;
         if slash_suffix != 0 {
             zend_spprintf(
@@ -1633,7 +1633,7 @@ pub unsafe extern "C" fn php_load_extension(
             );
         }
         handle = php_load_shlib(libpath, &raw mut err2);
-        if handle.is_null() {
+        if php_zend_type_core::ptr_is_absent(handle.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 error_type,
@@ -1748,7 +1748,7 @@ pub unsafe extern "C" fn php_load_extension(
         return FAILURE as ::core::ffi::c_int;
     }
     module_entry = zend_register_module_ex(module_entry, type_0);
-    if module_entry.is_null() {
+    if php_zend_type_core::ptr_is_absent(module_entry.is_null()) {
         dlclose(handle);
         return FAILURE as ::core::ffi::c_int;
     }

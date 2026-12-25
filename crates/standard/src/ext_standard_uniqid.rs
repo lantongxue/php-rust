@@ -1256,7 +1256,7 @@ unsafe extern "C" fn zend_parse_arg_string(
     }
     let mut current_block_8: u64;
     if check_null as ::core::ffi::c_int != 0
-        && str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         current_block_8 = 14916268686031723178;
     } else {

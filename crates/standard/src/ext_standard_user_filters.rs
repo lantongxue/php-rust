@@ -2249,7 +2249,7 @@ unsafe extern "C" fn zend_parse_arg_string(
         return 0 as ::core::ffi::c_int != 0;
     }
     if check_null as ::core::ffi::c_int != 0
-        && str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -2269,7 +2269,7 @@ unsafe extern "C" fn zend_parse_arg_object(
     if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
-        && (ce.is_null()
+        && (php_zend_type_core::ptr_is_absent(ce.is_null())
             || (instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int
                 != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                 as ::core::ffi::c_long
@@ -2645,7 +2645,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2731,7 +2731,7 @@ unsafe extern "C" fn zend_hash_add_ptr(
     tmp.value.ptr = pData;
     tmp.u1.type_info = IS_PTR as uint32_t;
     zv = zend_hash_add(ht, key, &raw mut tmp);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -2745,7 +2745,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -2874,7 +2874,7 @@ static mut stream_bucket_class_entry: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 unsafe extern "C" fn php_bucket_dtor(mut res: *mut zend_resource) {
     let mut bucket: *mut php_stream_bucket = (*res).ptr as *mut php_stream_bucket;
-    if !bucket.is_null() {
+    if php_zend_type_core::ptr_is_present(bucket.is_null()) {
         php_stream_bucket_delref(bucket);
         bucket = ::core::ptr::null_mut::<php_stream_bucket>();
     }
@@ -2909,7 +2909,7 @@ pub unsafe extern "C" fn zm_deactivate_user_filters(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    if !basic_globals.user_filter_map.is_null() {
+    if php_zend_type_core::ptr_is_present(basic_globals.user_filter_map.is_null()) {
         zend_hash_destroy(basic_globals.user_filter_map);
         _efree(basic_globals.user_filter_map as *mut ::core::ffi::c_void);
         basic_globals.user_filter_map = ::core::ptr::null_mut::<HashTable>();
@@ -2920,7 +2920,7 @@ unsafe extern "C" fn userfilter_release_brigade(mut brigade: *mut php_stream_buc
     let mut bucket: *mut php_stream_bucket = ::core::ptr::null_mut::<php_stream_bucket>();
     loop {
         bucket = (*brigade).head;
-        if bucket.is_null() {
+        if php_zend_type_core::ptr_is_absent(bucket.is_null()) {
             break;
         }
         php_stream_bucket_unlink(bucket);
@@ -3006,7 +3006,7 @@ unsafe extern "C" fn userfilter_filter(
             u1: C2RustUnnamed_0 { type_info: 0 },
             u2: C2RustUnnamed { next: 0 },
         };
-        if (!(*stream).res.is_null() && (*(*stream).res).type_0 >= 0 as ::core::ffi::c_int)
+        if (php_zend_type_core::ptr_is_present((*stream).res.is_null()) && (*(*stream).res).type_0 >= 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
@@ -3023,9 +3023,9 @@ unsafe extern "C" fn userfilter_filter(
             stream_name,
             &raw mut stream_zval,
         );
-        if !executor_globals.exception.is_null() {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
             executor_globals.fake_scope = old_scope;
-            if !(*buckets_in).head.is_null() {
+            if php_zend_type_core::ptr_is_present((*buckets_in).head.is_null()) {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     E_WARNING,
@@ -3041,9 +3041,9 @@ unsafe extern "C" fn userfilter_filter(
         }
     }
     executor_globals.fake_scope = old_scope;
-    if !(*thisfilter).buffer.head.is_null() {
+    if php_zend_type_core::ptr_is_present((*thisfilter).buffer.head.is_null()) {
         let mut bucket: *mut php_stream_bucket = (*thisfilter).buffer.tail;
-        while !bucket.is_null() {
+        while php_zend_type_core::ptr_is_present(bucket.is_null()) {
             let mut prev: *mut php_stream_bucket = (*bucket).prev;
             php_stream_bucket_unlink(bucket);
             php_stream_bucket_prepend(buckets_in, bucket);
@@ -3068,7 +3068,7 @@ unsafe extern "C" fn userfilter_filter(
     (*__z_2).value.res =
         zend_register_resource(buckets_out as *mut ::core::ffi::c_void, le_bucket_brigade);
     (*__z_2).u1.type_info = IS_RESOURCE_EX as uint32_t;
-    if !bytes_consumed.is_null() {
+    if php_zend_type_core::ptr_is_present(bytes_consumed.is_null()) {
         let mut __z_3: *mut zval =
             (&raw mut args as *mut zval).offset(2 as ::core::ffi::c_int as isize) as *mut zval;
         (*__z_3).value.lval = *bytes_consumed as zend_long;
@@ -3186,17 +3186,17 @@ unsafe extern "C" fn userfilter_filter(
             b"Failed to call filter function\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if !bytes_consumed.is_null() {
+    if php_zend_type_core::ptr_is_present(bytes_consumed.is_null()) {
         *bytes_consumed = zval_get_long(
             (&raw mut args as *mut zval).offset(2 as ::core::ffi::c_int as isize) as *mut zval,
         ) as size_t;
     }
-    if !(*buckets_in).head.is_null() {
+    if php_zend_type_core::ptr_is_present((*buckets_in).head.is_null()) {
         if ret == PSFS_FEED_ME as ::core::ffi::c_int && flags & PSFS_FLAG_FLUSH_CLOSE == 0 {
             let mut bucket_0: *mut php_stream_bucket = ::core::ptr::null_mut::<php_stream_bucket>();
             loop {
                 bucket_0 = (*buckets_in).head;
-                if bucket_0.is_null() {
+                if php_zend_type_core::ptr_is_absent(bucket_0.is_null()) {
                     break;
                 }
                 bucket_0 = php_stream_bucket_make_writeable(bucket_0);
@@ -3212,7 +3212,7 @@ unsafe extern "C" fn userfilter_filter(
             userfilter_release_brigade(buckets_in);
         }
     }
-    if ret != PSFS_PASS_ON as ::core::ffi::c_int && !(*buckets_out).head.is_null() {
+    if ret != PSFS_PASS_ON as ::core::ffi::c_int && php_zend_type_core::ptr_is_present((*buckets_out).head.is_null()) {
         userfilter_release_brigade(buckets_out);
     }
     if stream_property_exists {
@@ -3287,10 +3287,10 @@ unsafe extern "C" fn user_filter_factory_create(
     len = strlen(filtername);
     fdat = zend_hash_str_find_ptr(basic_globals.user_filter_map, filtername, len)
         as *mut php_user_filter_data;
-    if fdat.is_null() {
+    if php_zend_type_core::ptr_is_absent(fdat.is_null()) {
         let mut period: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
         period = strrchr(filtername, '.' as i32);
-        if !period.is_null() {
+        if php_zend_type_core::ptr_is_present(period.is_null()) {
             let mut wildcard: *mut ::core::ffi::c_char =
                 _safe_emalloc(len, 1 as size_t, 3 as size_t) as *mut ::core::ffi::c_char;
             memcpy(
@@ -3300,7 +3300,7 @@ unsafe extern "C" fn user_filter_factory_create(
             );
             let mut new_period: *mut ::core::ffi::c_char =
                 wildcard.offset(period.offset_from(filtername) as ::core::ffi::c_long as isize);
-            while !new_period.is_null() {
+            while php_zend_type_core::ptr_is_present(new_period.is_null()) {
                 *new_period.offset(1 as ::core::ffi::c_int as isize) =
                     '*' as i32 as ::core::ffi::c_char;
                 *new_period.offset(2 as ::core::ffi::c_int as isize) =
@@ -3310,7 +3310,7 @@ unsafe extern "C" fn user_filter_factory_create(
                     wildcard,
                     strlen(wildcard),
                 ) as *mut php_user_filter_data;
-                if !fdat.is_null() {
+                if php_zend_type_core::ptr_is_present(fdat.is_null()) {
                     new_period = ::core::ptr::null_mut::<::core::ffi::c_char>();
                 } else {
                     *new_period = '\0' as i32 as ::core::ffi::c_char;
@@ -3320,9 +3320,9 @@ unsafe extern "C" fn user_filter_factory_create(
             _efree(wildcard as *mut ::core::ffi::c_void);
         }
     }
-    if (*fdat).ce.is_null() {
+    if php_zend_type_core::ptr_is_absent((*fdat).ce.is_null()) {
         (*fdat).ce = zend_lookup_class((*fdat).classname);
-        if (*fdat).ce.is_null() {
+        if php_zend_type_core::ptr_is_absent((*fdat).ce.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -3349,7 +3349,7 @@ unsafe extern "C" fn user_filter_factory_create(
         b"filtername\0" as *const u8 as *const ::core::ffi::c_char,
         filtername,
     );
-    if !filterparams.is_null() {
+    if php_zend_type_core::ptr_is_present(filterparams.is_null()) {
         add_property_zval(
             &raw mut obj,
             b"params\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3487,12 +3487,12 @@ pub unsafe extern "C" fn zif_stream_bucket_make_writeable(
         PHP_STREAM_BRIGADE_RES_NAME.as_ptr(),
         le_bucket_brigade,
     ) as *mut php_stream_bucket_brigade;
-    if brigade.is_null() {
+    if php_zend_type_core::ptr_is_absent(brigade.is_null()) {
         return;
     }
-    if !(*brigade).head.is_null() && {
+    if php_zend_type_core::ptr_is_present((*brigade).head.is_null()) && {
         bucket = php_stream_bucket_make_writeable((*brigade).head);
-        !bucket.is_null()
+        php_zend_type_core::ptr_is_present(bucket.is_null())
     } {
         let mut __z_0: *mut zval = &raw mut zbucket;
         (*__z_0).value.res = zend_register_resource(bucket as *mut ::core::ffi::c_void, le_bucket);
@@ -3627,7 +3627,7 @@ unsafe extern "C" fn php_stream_bucket_attach(
                                 as ::core::ffi::c_long
                                 != 0
                             {
-                                if !stream_bucket_class_entry.is_null() {
+                                if php_zend_type_core::ptr_is_present(stream_bucket_class_entry.is_null()) {
                                     _error = &raw mut (*(*stream_bucket_class_entry).name).val
                                         as *mut ::core::ffi::c_char;
                                     _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -3662,7 +3662,7 @@ unsafe extern "C" fn php_stream_bucket_attach(
         PHP_STREAM_BRIGADE_RES_NAME.as_ptr(),
         le_bucket_brigade,
     ) as *mut php_stream_bucket_brigade;
-    if brigade.is_null() {
+    if php_zend_type_core::ptr_is_absent(brigade.is_null()) {
         return;
     }
     pzbucket = zend_read_property(
@@ -3673,7 +3673,7 @@ unsafe extern "C" fn php_stream_bucket_attach(
         false_0 != 0,
         &raw mut rv,
     );
-    if pzbucket.is_null() {
+    if php_zend_type_core::ptr_is_absent(pzbucket.is_null()) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be an object that has a \"bucket\" property\0" as *const u8
@@ -3689,7 +3689,7 @@ unsafe extern "C" fn php_stream_bucket_attach(
     }
     bucket = zend_fetch_resource_ex(pzbucket, PHP_STREAM_BUCKET_RES_NAME.as_ptr(), le_bucket)
         as *mut php_stream_bucket;
-    if bucket.is_null() {
+    if php_zend_type_core::ptr_is_absent(bucket.is_null()) {
         return;
     }
     pzdata = zend_read_property(
@@ -3700,8 +3700,8 @@ unsafe extern "C" fn php_stream_bucket_attach(
         false_0 != 0,
         &raw mut rv,
     );
-    if !pzdata.is_null() {
-        if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(pzdata.is_null()) {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
             return;
         }
         if (zval_get_type(pzdata) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
@@ -3742,7 +3742,7 @@ unsafe extern "C" fn php_stream_bucket_attach(
             (*bucket).buflen,
         );
     }
-    if !(*bucket).brigade.is_null() {
+    if php_zend_type_core::ptr_is_present((*bucket).brigade.is_null()) {
         php_stream_bucket_unlink(bucket);
     } else {
         (*bucket).refcount += 1;
@@ -3830,7 +3830,7 @@ pub unsafe extern "C" fn zif_stream_bucket_new(
                     != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if executor_globals.exception.is_null() {
+                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                         _expected_type = (if 0 as ::core::ffi::c_int != 0 {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -4017,7 +4017,7 @@ pub unsafe extern "C" fn zif_stream_get_filters(
         return;
     }
     filters_hash = _php_get_stream_filters_hash();
-    if !filters_hash.is_null()
+    if php_zend_type_core::ptr_is_present(filters_hash.is_null())
         && !((*filters_hash).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t)
     {
         let mut __arr: *mut zend_array = if 0 != 0 {
@@ -4054,7 +4054,7 @@ pub unsafe extern "C" fn zif_stream_get_filters(
                 != 0)
             {
                 filter_name = (*_p).key as *mut zend_string;
-                if !filter_name.is_null() {
+                if php_zend_type_core::ptr_is_present(filter_name.is_null()) {
                     add_next_index_str(
                         return_value,
                         zend_string_copy(filter_name as *mut zend_string) as *mut zend_string,
@@ -4186,7 +4186,7 @@ pub unsafe extern "C" fn zif_stream_filter_register(
         );
         return;
     }
-    if basic_globals.user_filter_map.is_null() {
+    if php_zend_type_core::ptr_is_absent(basic_globals.user_filter_map.is_null()) {
         basic_globals.user_filter_map = (if 0 != 0 {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _emalloc_8()

@@ -2022,7 +2022,7 @@ unsafe extern "C" fn php_stream_input_seek(
     mut newoffset: *mut zend_off_t,
 ) -> ::core::ffi::c_int {
     let mut input: *mut php_stream_input_t = (*stream).abstract_0 as *mut php_stream_input_t;
-    if !(*input).body.is_null() {
+    if php_zend_type_core::ptr_is_present((*input).body.is_null()) {
         let mut sought: ::core::ffi::c_int = _php_stream_seek((*input).body, offset, whence);
         (*input).position = (*(*input).body).position;
         *newoffset = (*input).position;
@@ -2084,7 +2084,7 @@ unsafe extern "C" fn php_stream_apply_filter_list(
         b"|\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut token,
     );
-    while !p.is_null() {
+    while php_zend_type_core::ptr_is_present(p.is_null()) {
         php_url_decode(p, strlen(p));
         if read_chain != 0 {
             temp_filter = php_stream_filter_create(
@@ -2092,7 +2092,7 @@ unsafe extern "C" fn php_stream_apply_filter_list(
                 ::core::ptr::null_mut::<zval>(),
                 (*stream).is_persistent() as uint8_t,
             );
-            if !temp_filter.is_null() {
+            if php_zend_type_core::ptr_is_present(temp_filter.is_null()) {
                 _php_stream_filter_append(&raw mut (*stream).readfilters, temp_filter);
             } else {
                 php_error_docref(
@@ -2109,7 +2109,7 @@ unsafe extern "C" fn php_stream_apply_filter_list(
                 ::core::ptr::null_mut::<zval>(),
                 (*stream).is_persistent() as uint8_t,
             );
-            if !temp_filter.is_null() {
+            if php_zend_type_core::ptr_is_present(temp_filter.is_null()) {
                 _php_stream_filter_append(&raw mut (*stream).writefilters, temp_filter);
             } else {
                 php_error_docref(
@@ -2213,7 +2213,7 @@ unsafe extern "C" fn php_stream_url_wrap_php(
             ::core::mem::size_of::<php_stream_input_t>() as size_t,
         ) as *mut php_stream_input_t;
         (*input).body = sapi_globals.request_info.request_body as *mut php_stream;
-        if !(*input).body.is_null() {
+        if php_zend_type_core::ptr_is_present((*input).body.is_null()) {
             _php_stream_seek((*input).body, 0 as zend_off_t, SEEK_SET);
         } else {
             (*input).body = _php_stream_temp_create_ex(
@@ -2390,7 +2390,7 @@ unsafe extern "C" fn php_stream_url_wrap_php(
             pathdup,
             b"/resource=\0" as *const u8 as *const ::core::ffi::c_char,
         );
-        if p.is_null() {
+        if php_zend_type_core::ptr_is_absent(p.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"No URL resource specified\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2405,7 +2405,7 @@ unsafe extern "C" fn php_stream_url_wrap_php(
             opened_path,
             context,
         );
-        if stream.is_null() {
+        if php_zend_type_core::ptr_is_absent(stream.is_null()) {
             _efree(pathdup as *mut ::core::ffi::c_void);
             return ::core::ptr::null_mut::<php_stream>();
         }
@@ -2415,7 +2415,7 @@ unsafe extern "C" fn php_stream_url_wrap_php(
             b"/\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut token,
         );
-        while !p.is_null() {
+        while php_zend_type_core::ptr_is_present(p.is_null()) {
             if strncasecmp(
                 p,
                 b"read=\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2455,7 +2455,7 @@ unsafe extern "C" fn php_stream_url_wrap_php(
             );
         }
         _efree(pathdup as *mut ::core::ffi::c_void);
-        if !executor_globals.exception.is_null() {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
             _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
             return ::core::ptr::null_mut::<php_stream>();
         }
@@ -2509,12 +2509,12 @@ unsafe extern "C" fn php_stream_url_wrap_php(
             fd as php_socket_t,
             ::core::ptr::null::<::core::ffi::c_char>(),
         );
-        if !stream.is_null() {
+        if php_zend_type_core::ptr_is_present(stream.is_null()) {
             (*stream).ops = &raw const php_stream_socket_ops;
             return stream;
         }
     }
-    if !file.is_null() {
+    if php_zend_type_core::ptr_is_present(file.is_null()) {
         stream = _php_stream_fopen_from_file(file, mode);
     } else {
         stream = _php_stream_fopen_from_fd(
@@ -2523,7 +2523,7 @@ unsafe extern "C" fn php_stream_url_wrap_php(
             ::core::ptr::null::<::core::ffi::c_char>(),
             false_0 != 0,
         );
-        if stream.is_null() {
+        if php_zend_type_core::ptr_is_absent(stream.is_null()) {
             close(fd);
         }
     }

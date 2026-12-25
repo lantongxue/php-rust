@@ -2278,7 +2278,7 @@ unsafe extern "C" fn zend_parse_arg_path_str(
     mut arg_num: uint32_t,
 ) -> bool {
     if !zend_parse_arg_str(arg, dest, check_null, arg_num)
-        || !(*dest).is_null()
+        || php_zend_type_core::ptr_is_present((*dest).is_null())
             && zend_str_has_nul_byte(*dest) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return 0 as ::core::ffi::c_int != 0;
@@ -2298,7 +2298,7 @@ unsafe extern "C" fn zend_parse_arg_path(
         return 0 as ::core::ffi::c_int != 0;
     }
     if check_null as ::core::ffi::c_int != 0
-        && str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -2666,7 +2666,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2803,10 +2803,10 @@ unsafe extern "C" fn dir_class_get_constructor(mut object: *mut zend_object) -> 
     return ::core::ptr::null_mut::<zend_function>();
 }
 unsafe extern "C" fn php_set_default_dir(mut res: *mut zend_resource) {
-    if !dir_globals.default_dir.is_null() {
+    if php_zend_type_core::ptr_is_present(dir_globals.default_dir.is_null()) {
         zend_list_delete(dir_globals.default_dir);
     }
-    if !res.is_null() {
+    if php_zend_type_core::ptr_is_present(res.is_null()) {
         zend_gc_addref(&raw mut (*res).gc);
     }
     dir_globals.default_dir = res;
@@ -2955,7 +2955,7 @@ unsafe extern "C" fn _php_do_opendir(
         }
         return;
     }
-    context = (if !zcontext.is_null() {
+    context = (if php_zend_type_core::ptr_is_present(zcontext.is_null()) {
         zend_fetch_resource_ex(
             zcontext,
             b"Stream-Context\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2964,7 +2964,7 @@ unsafe extern "C" fn _php_do_opendir(
     } else {
         (if 0 as ::core::ffi::c_int != 0 {
             ::core::ptr::null_mut::<php_stream_context>()
-        } else if !file_globals.default_context.is_null() {
+        } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
             file_globals.default_context
         } else {
             file_globals.default_context = php_stream_context_alloc();
@@ -2972,7 +2972,7 @@ unsafe extern "C" fn _php_do_opendir(
         }) as *mut ::core::ffi::c_void
     }) as *mut php_stream_context;
     dirp = _php_stream_opendir(dirname, 0x8 as ::core::ffi::c_int, context);
-    if dirp.is_null() {
+    if php_zend_type_core::ptr_is_absent(dirp.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -3017,14 +3017,14 @@ pub unsafe extern "C" fn zif_dir(
 unsafe extern "C" fn php_dir_get_directory_stream_from_user_arg(
     mut dir_stream: *mut php_stream,
 ) -> *mut php_stream {
-    if dir_stream.is_null() {
+    if php_zend_type_core::ptr_is_absent(dir_stream.is_null()) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_DEPRECATED,
             b"Passing null is deprecated, instead the last opened directory stream should be provided\0"
                 as *const u8 as *const ::core::ffi::c_char,
         );
-        if dir_globals.default_dir.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_absent(dir_globals.default_dir.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             zend_type_error(b"No resource supplied\0" as *const u8 as *const ::core::ffi::c_char);
             return ::core::ptr::null_mut::<php_stream>();
         }
@@ -3135,7 +3135,7 @@ pub unsafe extern "C" fn zif_closedir(
                     != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if executor_globals.exception.is_null() {
+                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                         _expected_type = (if 1 as ::core::ffi::c_int != 0 {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -3154,7 +3154,7 @@ pub unsafe extern "C" fn zif_closedir(
         return;
     }
     dirp = php_dir_get_directory_stream_from_user_arg(dirp);
-    if dirp.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(dirp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return;
     }
     let mut res: *mut zend_resource = (*dirp).res;
@@ -3177,7 +3177,7 @@ pub unsafe extern "C" fn zim_Directory_close(
     }
     let mut dirp: *mut php_stream =
         php_dir_get_directory_stream_from_this(&raw mut (*execute_data).This);
-    if dirp.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(dirp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return;
     }
     let mut res: *mut zend_resource = (*dirp).res;
@@ -3241,7 +3241,7 @@ pub unsafe extern "C" fn zif_rewinddir(
                     != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if executor_globals.exception.is_null() {
+                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                         _expected_type = (if 1 as ::core::ffi::c_int != 0 {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -3260,7 +3260,7 @@ pub unsafe extern "C" fn zif_rewinddir(
         return;
     }
     dirp = php_dir_get_directory_stream_from_user_arg(dirp);
-    if dirp.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(dirp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return;
     }
     _php_stream_seek(dirp, 0 as zend_off_t, SEEK_SET);
@@ -3279,7 +3279,7 @@ pub unsafe extern "C" fn zim_Directory_rewind(
     }
     let mut dirp: *mut php_stream =
         php_dir_get_directory_stream_from_this(&raw mut (*execute_data).This);
-    if dirp.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(dirp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return;
     }
     _php_stream_seek(dirp, 0 as zend_off_t, SEEK_SET);
@@ -3339,7 +3339,7 @@ pub unsafe extern "C" fn zif_readdir(
                     != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if executor_globals.exception.is_null() {
+                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                         _expected_type = (if 1 as ::core::ffi::c_int != 0 {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -3358,7 +3358,7 @@ pub unsafe extern "C" fn zif_readdir(
         return;
     }
     dirp = php_dir_get_directory_stream_from_user_arg(dirp);
-    if dirp.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(dirp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return;
     }
     let mut entry: php_stream_dirent = _php_stream_dirent {
@@ -3390,7 +3390,7 @@ pub unsafe extern "C" fn zim_Directory_read(
     }
     let mut dirp: *mut php_stream =
         php_dir_get_directory_stream_from_this(&raw mut (*execute_data).This);
-    if dirp.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(dirp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return;
     }
     let mut entry: php_stream_dirent = _php_stream_dirent {
@@ -3599,7 +3599,7 @@ pub unsafe extern "C" fn zif_chdir(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if !basic_globals.CurrentStatFile.is_null()
+    if php_zend_type_core::ptr_is_present(basic_globals.CurrentStatFile.is_null())
         && !(*(&raw mut (*basic_globals.CurrentStatFile).val as *mut ::core::ffi::c_char)
             .offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == '/' as i32)
@@ -3607,7 +3607,7 @@ pub unsafe extern "C" fn zif_chdir(
         zend_string_release(basic_globals.CurrentStatFile as *mut zend_string);
         basic_globals.CurrentStatFile = ::core::ptr::null_mut::<zend_string>();
     }
-    if !basic_globals.CurrentLStatFile.is_null()
+    if php_zend_type_core::ptr_is_present(basic_globals.CurrentLStatFile.is_null())
         && !(*(&raw mut (*basic_globals.CurrentLStatFile).val as *mut ::core::ffi::c_char)
             .offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == '/' as i32)
@@ -3632,7 +3632,7 @@ pub unsafe extern "C" fn zif_getcwd(
         return;
     }
     ret = getcwd(&raw mut path as *mut ::core::ffi::c_char, 4096 as size_t);
-    if !ret.is_null() {
+    if php_zend_type_core::ptr_is_present(ret.is_null()) {
         let mut _s: *const ::core::ffi::c_char = &raw mut path as *mut ::core::ffi::c_char;
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string =
@@ -3815,7 +3815,7 @@ pub unsafe extern "C" fn zif_glob(
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         }
-    } else if !(globbuf.gl_pathc == 0 || globbuf.gl_pathv.is_null()) {
+    } else if !(globbuf.gl_pathc == 0 || php_zend_type_core::ptr_is_absent(globbuf.gl_pathv.is_null())) {
         let mut __arr_1: *mut zend_array = if 0 != 0 {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
@@ -3831,7 +3831,7 @@ pub unsafe extern "C" fn zif_glob(
         let mut current_block_128: u64;
         n = 0 as size_t;
         while n < globbuf.gl_pathc {
-            if !core_globals.open_basedir.is_null()
+            if php_zend_type_core::ptr_is_present(core_globals.open_basedir.is_null())
                 && *core_globals.open_basedir as ::core::ffi::c_int != 0
             {
                 if php_check_open_basedir_ex(
@@ -4079,8 +4079,8 @@ pub unsafe extern "C" fn zif_scandir(
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
-    if !zcontext.is_null() {
-        context = (if !zcontext.is_null() {
+    if php_zend_type_core::ptr_is_present(zcontext.is_null()) {
+        context = (if php_zend_type_core::ptr_is_present(zcontext.is_null()) {
             zend_fetch_resource_ex(
                 zcontext,
                 b"Stream-Context\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4089,7 +4089,7 @@ pub unsafe extern "C" fn zif_scandir(
         } else {
             (if 0 as ::core::ffi::c_int != 0 {
                 ::core::ptr::null_mut::<php_stream_context>()
-            } else if !file_globals.default_context.is_null() {
+            } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
                 file_globals.default_context
             } else {
                 file_globals.default_context = php_stream_context_alloc();

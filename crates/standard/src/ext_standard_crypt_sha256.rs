@@ -142,7 +142,7 @@ pub unsafe extern "C" fn php_sha256_crypt(
                 needed as size_t,
             ) as *mut ::core::ffi::c_char;
             let mut current_block_1: u64;
-            if new_buffer.is_null() {
+            if php_zend_type_core::ptr_is_absent(new_buffer.is_null()) {
                 current_block_1 = 4988723283678924448;
             } else {
                 current_block_1 = 10680521327981672866;

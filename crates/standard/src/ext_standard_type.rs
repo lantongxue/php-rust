@@ -1602,7 +1602,7 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
                         as *mut zend_object;
                     let mut current_block_6: u64;
                     if separate as ::core::ffi::c_int != 0
-                        && !(*zobj).properties.is_null()
+                        && php_zend_type_core::ptr_is_present((*zobj).properties.is_null())
                         && (zend_gc_refcount(&raw mut (*(*zobj).properties).gc)
                             > 1 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
@@ -1993,7 +1993,7 @@ unsafe extern "C" fn zend_string_falloc(
     }) as *mut zend_string;
     let mut current_block_1: u64;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         current_block_1 = 792017965103506125;
     } else {
@@ -2120,7 +2120,7 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
                         num_idx = (*_p).h;
                         str_idx = (*_p).key as *mut zend_string;
                         let mut current_block_26: u64;
-                        if !str_idx.is_null()
+                        if php_zend_type_core::ptr_is_present(str_idx.is_null())
                             || {
                                 let fresh1 = expected_idx;
                                 expected_idx = expected_idx.wrapping_add(1);
@@ -2390,7 +2390,7 @@ pub unsafe extern "C" fn zif_gettype(
     }
     type_0 = zend_zval_get_legacy_type(arg);
     let mut current_block_70: u64;
-    if !type_0.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(type_0.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         current_block_70 = 5891011138178424807;
     } else {
         current_block_70 = 11793792312832361944;
@@ -2680,7 +2680,7 @@ pub unsafe extern "C" fn zif_get_debug_type(
         _ => {
             name = zend_rsrc_list_get_rsrc_type((*arg).value.res);
             let mut current_block_131: u64;
-            if !name.is_null() {
+            if php_zend_type_core::ptr_is_present(name.is_null()) {
                 current_block_131 = 12065775993741208975;
             } else {
                 current_block_131 = 7639320476250304355;
@@ -3951,7 +3951,7 @@ unsafe extern "C" fn php_is_type(
                         (*arg).value.res,
                     );
                     let mut current_block_56: u64;
-                    if type_name.is_null() {
+                    if php_zend_type_core::ptr_is_absent(type_name.is_null()) {
                         current_block_56 = 7990025728955927862;
                     } else {
                         current_block_56 = 16415152177862271243;
@@ -4853,7 +4853,7 @@ pub unsafe extern "C" fn zif_is_callable(
             match current_block_119 {
                 17702298541784679949 => {
                     let mut ref_0: *mut zend_reference = (*_zv_2).value.ref_0;
-                    if !(*ref_0).sources.ptr.is_null() as ::core::ffi::c_int
+                    if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int
                         as ::core::ffi::c_long != 0
                     {
                         current_block_119 = 16375338222180917333;

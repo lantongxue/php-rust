@@ -916,11 +916,11 @@ unsafe fn reference_levdist(
     let columns = right.len() + 1;
     let row_size = ::core::mem::size_of::<zend_long>();
     let first = _safe_femalloc(columns, row_size, 0).cast::<zend_long>();
-    if first.is_null() {
+    if php_zend_type_core::ptr_is_absent(first.is_null()) {
         return false;
     }
     let second = _safe_femalloc(columns, row_size, 0).cast::<zend_long>();
-    if second.is_null() {
+    if php_zend_type_core::ptr_is_absent(second.is_null()) {
         _efree(first.cast());
         return false;
     }

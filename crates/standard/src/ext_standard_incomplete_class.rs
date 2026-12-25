@@ -1227,13 +1227,13 @@ unsafe extern "C" fn incomplete_class_message(mut object: *mut zend_object) {
         E_WARNING,
         INCOMPLETE_CLASS_MSG.as_ptr(),
         b"access a property\0" as *const u8 as *const ::core::ffi::c_char,
-        if !class_name.is_null() {
+        if php_zend_type_core::ptr_is_present(class_name.is_null()) {
             &raw mut (*class_name).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_char
         } else {
             b"unknown\0" as *const u8 as *const ::core::ffi::c_char
         },
     );
-    if !class_name.is_null() {
+    if php_zend_type_core::ptr_is_present(class_name.is_null()) {
         zend_string_release_ex(class_name as *mut zend_string, 0 as ::core::ffi::c_int != 0);
     }
 }
@@ -1246,13 +1246,13 @@ unsafe extern "C" fn throw_incomplete_class_error(
         ::core::ptr::null_mut::<zend_class_entry>(),
         INCOMPLETE_CLASS_MSG.as_ptr(),
         what,
-        if !class_name.is_null() {
+        if php_zend_type_core::ptr_is_present(class_name.is_null()) {
             &raw mut (*class_name).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_char
         } else {
             b"unknown\0" as *const u8 as *const ::core::ffi::c_char
         },
     );
-    if !class_name.is_null() {
+    if php_zend_type_core::ptr_is_present(class_name.is_null()) {
         zend_string_release_ex(class_name as *mut zend_string, 0 as ::core::ffi::c_int != 0);
     }
 }
@@ -1403,14 +1403,14 @@ pub unsafe extern "C" fn php_register_incomplete_class_handlers() {
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_lookup_class_name(mut object: *mut zend_object) -> *mut zend_string {
-    if !(*object).properties.is_null() {
+    if php_zend_type_core::ptr_is_present((*object).properties.is_null()) {
         let mut val: *mut zval = zend_hash_str_find(
             (*object).properties,
             MAGIC_MEMBER.as_ptr(),
             (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zval;
-        if !val.is_null() && zval_get_type(val) as ::core::ffi::c_int == IS_STRING {
+        if php_zend_type_core::ptr_is_present(val.is_null()) && zval_get_type(val) as ::core::ffi::c_int == IS_STRING {
             return zend_string_copy((*val).value.str_0 as *mut zend_string) as *mut zend_string;
         }
     }

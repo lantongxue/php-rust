@@ -1072,7 +1072,7 @@ unsafe extern "C" fn zend_parse_arg_string(
         return 0 as ::core::ffi::c_int != 0;
     }
     if check_null as ::core::ffi::c_int != 0
-        && str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -1212,7 +1212,7 @@ pub unsafe extern "C" fn zif_strptime(
         ::core::mem::size_of::<tm>() as size_t,
     );
     unparsed_part = strptime(ts, format, &raw mut parsed_time);
-    if unparsed_part.is_null() {
+    if php_zend_type_core::ptr_is_absent(unparsed_part.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }

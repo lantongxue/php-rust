@@ -2537,7 +2537,7 @@ unsafe extern "C" fn zend_parse_arg_string(
         return 0 as ::core::ffi::c_int != 0;
     }
     if check_null as ::core::ffi::c_int != 0
-        && str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -2555,7 +2555,7 @@ unsafe extern "C" fn zend_parse_arg_path_str(
     mut arg_num: uint32_t,
 ) -> bool {
     if !zend_parse_arg_str(arg, dest, check_null, arg_num)
-        || !(*dest).is_null()
+        || php_zend_type_core::ptr_is_present((*dest).is_null())
             && zend_str_has_nul_byte(*dest) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return 0 as ::core::ffi::c_int != 0;
@@ -2575,7 +2575,7 @@ unsafe extern "C" fn zend_parse_arg_path(
         return 0 as ::core::ffi::c_int != 0;
     }
     if check_null as ::core::ffi::c_int != 0
-        && str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -2992,7 +2992,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -3058,7 +3058,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -3103,7 +3103,7 @@ unsafe extern "C" fn zend_string_finit(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -3171,7 +3171,7 @@ unsafe extern "C" fn zend_string_ftruncate(
             } else {
                 1 as ::core::ffi::c_int
             }) != 0
-                && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -3186,7 +3186,7 @@ unsafe extern "C" fn zend_string_ftruncate(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -3285,7 +3285,7 @@ unsafe extern "C" fn zend_memnstr(
                 *needle as ::core::ffi::c_int,
                 (end.offset_from(p) as ::core::ffi::c_long + 1 as ::core::ffi::c_long) as size_t,
             ) as *const ::core::ffi::c_char;
-            if !p.is_null() {
+            if php_zend_type_core::ptr_is_present(p.is_null()) {
                 if ne as ::core::ffi::c_int
                     == *p.offset(needle_len.wrapping_sub(1 as size_t) as isize)
                         as ::core::ffi::c_int
@@ -3334,7 +3334,7 @@ unsafe extern "C" fn zval_get_tmp_string(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_tmp_string_release(mut tmp: *mut zend_string) {
-    if !tmp.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(tmp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         zend_string_release_ex(tmp as *mut zend_string, 0 as ::core::ffi::c_int != 0);
     }
 }
@@ -3386,7 +3386,7 @@ unsafe extern "C" fn file_globals_ctor(mut file_globals_p: *mut php_file_globals
     (*file_globals_p).def_chunk_size = PHP_SOCK_CHUNK_SIZE as size_t;
 }
 unsafe extern "C" fn file_globals_dtor(mut file_globals_p: *mut php_file_globals) {
-    if !(*file_globals_p).tmp_host_buf.is_null() {
+    if php_zend_type_core::ptr_is_present((*file_globals_p).tmp_host_buf.is_null()) {
         free((*file_globals_p).tmp_host_buf as *mut ::core::ffi::c_void);
     }
 }
@@ -3482,7 +3482,7 @@ pub unsafe extern "C" fn php_flock_common(
         );
         return;
     }
-    if !wouldblock.is_null() {
+    if php_zend_type_core::ptr_is_present(wouldblock.is_null()) {
         let mut current_block_16: u64;
         let mut _zv: *mut zval = wouldblock;
         if 1 as ::core::ffi::c_int != 0
@@ -3491,7 +3491,7 @@ pub unsafe extern "C" fn php_flock_common(
                 != 0
         {
             let mut ref_0: *mut zend_reference = (*_zv).value.ref_0;
-            if !(*ref_0).sources.ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 zend_try_assign_typed_ref_long(ref_0, 0 as zend_long);
                 current_block_16 = 2370887241019905314;
             } else {
@@ -3518,7 +3518,7 @@ pub unsafe extern "C" fn php_flock_common(
             0 as ::core::ffi::c_int
         });
     if _php_stream_set_option(stream, PHP_STREAM_OPTION_LOCKING, act, NULL_1) != 0 {
-        if operation != 0 && *__errno_location() == EWOULDBLOCK && !wouldblock.is_null() {
+        if operation != 0 && *__errno_location() == EWOULDBLOCK && php_zend_type_core::ptr_is_present(wouldblock.is_null()) {
             let mut current_block_30: u64;
             let mut _zv_0: *mut zval = wouldblock;
             if 1 as ::core::ffi::c_int != 0
@@ -3527,7 +3527,7 @@ pub unsafe extern "C" fn php_flock_common(
                     != 0
             {
                 let mut ref_1: *mut zend_reference = (*_zv_0).value.ref_0;
-                if !(*ref_1).sources.ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                if php_zend_type_core::ptr_is_present((*ref_1).sources.ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     zend_try_assign_typed_ref_long(ref_1, 1 as zend_long);
                     current_block_30 = 7245201122033322888;
@@ -3609,7 +3609,7 @@ pub unsafe extern "C" fn zif_flock(
                     != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if executor_globals.exception.is_null() {
+                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                         _expected_type = (if 0 as ::core::ffi::c_int != 0 {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -3839,7 +3839,7 @@ pub unsafe extern "C" fn zif_get_meta_tags(
         ::core::ptr::null_mut::<*mut zend_string>(),
         ::core::ptr::null_mut::<php_stream_context>(),
     );
-    if md.stream.is_null() {
+    if php_zend_type_core::ptr_is_absent(md.stream.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -3884,12 +3884,12 @@ pub unsafe extern "C" fn zif_get_meta_tags(
                 && looking_for_val != 0
             {
                 if saw_name != 0 {
-                    if !name.is_null() {
+                    if php_zend_type_core::ptr_is_present(name.is_null()) {
                         _efree(name as *mut ::core::ffi::c_void);
                     }
                     name = _estrndup(md.token_data, md.token_len as size_t);
                     temp = name;
-                    while !temp.is_null() && *temp as ::core::ffi::c_int != 0 {
+                    while php_zend_type_core::ptr_is_present(temp.is_null()) && *temp as ::core::ffi::c_int != 0 {
                         if !strchr(PHP_META_UNSAFE.as_ptr(), *temp as ::core::ffi::c_int).is_null()
                         {
                             *temp = '_' as i32 as ::core::ffi::c_char;
@@ -3898,7 +3898,7 @@ pub unsafe extern "C" fn zif_get_meta_tags(
                     }
                     have_name = 1 as ::core::ffi::c_int;
                 } else if saw_content != 0 {
-                    if !value.is_null() {
+                    if php_zend_type_core::ptr_is_present(value.is_null()) {
                         _efree(value as *mut ::core::ffi::c_void);
                     }
                     value = _estrndup(md.token_data, md.token_len as size_t);
@@ -3931,12 +3931,12 @@ pub unsafe extern "C" fn zif_get_meta_tags(
             && looking_for_val != 0
         {
             if saw_name != 0 {
-                if !name.is_null() {
+                if php_zend_type_core::ptr_is_present(name.is_null()) {
                     _efree(name as *mut ::core::ffi::c_void);
                 }
                 name = _estrndup(md.token_data, md.token_len as size_t);
                 temp = name;
-                while !temp.is_null() && *temp as ::core::ffi::c_int != 0 {
+                while php_zend_type_core::ptr_is_present(temp.is_null()) && *temp as ::core::ffi::c_int != 0 {
                     if !strchr(PHP_META_UNSAFE.as_ptr(), *temp as ::core::ffi::c_int).is_null() {
                         *temp = '_' as i32 as ::core::ffi::c_char;
                     }
@@ -3944,7 +3944,7 @@ pub unsafe extern "C" fn zif_get_meta_tags(
                 }
                 have_name = 1 as ::core::ffi::c_int;
             } else if saw_content != 0 {
-                if !value.is_null() {
+                if php_zend_type_core::ptr_is_present(value.is_null()) {
                     _efree(value as *mut ::core::ffi::c_void);
                 }
                 value = _estrndup(md.token_data, md.token_len as size_t);
@@ -3977,10 +3977,10 @@ pub unsafe extern "C" fn zif_get_meta_tags(
                     );
                 }
             }
-            if !name.is_null() {
+            if php_zend_type_core::ptr_is_present(name.is_null()) {
                 _efree(name as *mut ::core::ffi::c_void);
             }
-            if !value.is_null() {
+            if php_zend_type_core::ptr_is_present(value.is_null()) {
                 _efree(value as *mut ::core::ffi::c_void);
             }
             value = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -3994,15 +3994,15 @@ pub unsafe extern "C" fn zif_get_meta_tags(
             md.in_meta = 0 as ::core::ffi::c_int;
         }
         tok_last = tok;
-        if !md.token_data.is_null() {
+        if php_zend_type_core::ptr_is_present(md.token_data.is_null()) {
             _efree(md.token_data as *mut ::core::ffi::c_void);
         }
         md.token_data = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if !value.is_null() {
+    if php_zend_type_core::ptr_is_present(value.is_null()) {
         _efree(value as *mut ::core::ffi::c_void);
     }
-    if !name.is_null() {
+    if php_zend_type_core::ptr_is_present(name.is_null()) {
         _efree(name as *mut ::core::ffi::c_void);
     }
     _php_stream_free(md.stream, PHP_STREAM_FREE_CLOSE);
@@ -4261,7 +4261,7 @@ pub unsafe extern "C" fn zif_file_get_contents(
         );
         return;
     }
-    context = (if !zcontext.is_null() {
+    context = (if php_zend_type_core::ptr_is_present(zcontext.is_null()) {
         zend_fetch_resource_ex(
             zcontext,
             b"Stream-Context\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4270,7 +4270,7 @@ pub unsafe extern "C" fn zif_file_get_contents(
     } else {
         (if 0 as ::core::ffi::c_int != 0 {
             ::core::ptr::null_mut::<php_stream_context>()
-        } else if !file_globals.default_context.is_null() {
+        } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
             file_globals.default_context
         } else {
             file_globals.default_context = php_stream_context_alloc();
@@ -4288,7 +4288,7 @@ pub unsafe extern "C" fn zif_file_get_contents(
         ::core::ptr::null_mut::<*mut zend_string>(),
         context,
     );
-    if stream.is_null() {
+    if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -4323,7 +4323,7 @@ pub unsafe extern "C" fn zif_file_get_contents(
         return;
     }
     contents = _php_stream_copy_to_mem(stream, maxlen as size_t, 0 as ::core::ffi::c_int != 0);
-    if !contents.is_null() {
+    if php_zend_type_core::ptr_is_present(contents.is_null()) {
         let mut __z_4: *mut zval = return_value;
         let mut __s: *mut zend_string = contents;
         (*__z_4).value.str_0 = __s as *mut zend_string;
@@ -4530,11 +4530,11 @@ pub unsafe extern "C" fn zif_file_put_contents(
             php_file_le_stream(),
             php_file_le_pstream(),
         ) as *mut php_stream;
-        if srcstream.is_null() {
+        if php_zend_type_core::ptr_is_absent(srcstream.is_null()) {
             return;
         }
     }
-    context = (if !zcontext.is_null() {
+    context = (if php_zend_type_core::ptr_is_present(zcontext.is_null()) {
         zend_fetch_resource_ex(
             zcontext,
             b"Stream-Context\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4543,7 +4543,7 @@ pub unsafe extern "C" fn zif_file_put_contents(
     } else {
         (if flags & ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as zend_long != 0 {
             ::core::ptr::null_mut::<php_stream_context>()
-        } else if !file_globals.default_context.is_null() {
+        } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
             file_globals.default_context
         } else {
             file_globals.default_context = php_stream_context_alloc();
@@ -4593,7 +4593,7 @@ pub unsafe extern "C" fn zif_file_put_contents(
         ::core::ptr::null_mut::<*mut zend_string>(),
         context,
     );
-    if stream.is_null() {
+    if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -4978,7 +4978,7 @@ pub unsafe extern "C" fn zif_file(
     use_include_path = flags & PHP_FILE_USE_INCLUDE_PATH as zend_long != 0;
     include_new_line = flags & PHP_FILE_IGNORE_NEW_LINES as zend_long == 0;
     skip_blank_lines = flags & PHP_FILE_SKIP_EMPTY_LINES as zend_long != 0;
-    context = (if !zcontext.is_null() {
+    context = (if php_zend_type_core::ptr_is_present(zcontext.is_null()) {
         zend_fetch_resource_ex(
             zcontext,
             b"Stream-Context\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4987,7 +4987,7 @@ pub unsafe extern "C" fn zif_file(
     } else {
         (if flags & ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as zend_long != 0 {
             ::core::ptr::null_mut::<php_stream_context>()
-        } else if !file_globals.default_context.is_null() {
+        } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
             file_globals.default_context
         } else {
             file_globals.default_context = php_stream_context_alloc();
@@ -5005,7 +5005,7 @@ pub unsafe extern "C" fn zif_file(
         ::core::ptr::null_mut::<*mut zend_string>(),
         context,
     );
-    if stream.is_null() {
+    if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -5026,12 +5026,12 @@ pub unsafe extern "C" fn zif_file(
         -(1 as ::core::ffi::c_int) as size_t,
         0 as ::core::ffi::c_int != 0,
     );
-    if !target_buf.is_null() {
+    if php_zend_type_core::ptr_is_present(target_buf.is_null()) {
         s = &raw mut (*target_buf).val as *mut ::core::ffi::c_char;
         e = (&raw mut (*target_buf).val as *mut ::core::ffi::c_char)
             .offset((*target_buf).len as isize);
         p = php_stream_locate_eol(stream, target_buf) as *mut ::core::ffi::c_char;
-        if p.is_null() {
+        if php_zend_type_core::ptr_is_absent(p.is_null()) {
             p = e;
             current_block = 15118692371300437687;
         } else {
@@ -5083,7 +5083,7 @@ pub unsafe extern "C" fn zif_file(
                         eol_marker as ::core::ffi::c_int,
                         e.offset_from(p) as ::core::ffi::c_long as size_t,
                     ) as *mut ::core::ffi::c_char;
-                    if p.is_null() {
+                    if php_zend_type_core::ptr_is_absent(p.is_null()) {
                         break;
                     }
                 }
@@ -5131,7 +5131,7 @@ pub unsafe extern "C" fn zif_file(
                         eol_marker as ::core::ffi::c_int,
                         e.offset_from(p) as ::core::ffi::c_long as size_t,
                     ) as *mut ::core::ffi::c_char;
-                    if !p.is_null() {
+                    if php_zend_type_core::ptr_is_present(p.is_null()) {
                         current_block = 850175865728824115;
                     } else {
                         current_block = 14978853949656116236;
@@ -5140,7 +5140,7 @@ pub unsafe extern "C" fn zif_file(
             }
         }
     }
-    if !target_buf.is_null() {
+    if php_zend_type_core::ptr_is_present(target_buf.is_null()) {
         zend_string_free(target_buf as *mut zend_string);
     }
     _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
@@ -5302,7 +5302,7 @@ pub unsafe extern "C" fn zif_tmpfile(
         return;
     }
     stream = _php_stream_fopen_tmpfile(0 as ::core::ffi::c_int);
-    if !stream.is_null() {
+    if php_zend_type_core::ptr_is_present(stream.is_null()) {
         let mut __z: *mut zval = return_value;
         (*__z).value.res = (*stream).res;
         (*__z).u1.type_info = IS_RESOURCE_EX as uint32_t;
@@ -5506,7 +5506,7 @@ pub unsafe extern "C" fn zif_fopen(
         }
         return;
     }
-    context = (if !zcontext.is_null() {
+    context = (if php_zend_type_core::ptr_is_present(zcontext.is_null()) {
         zend_fetch_resource_ex(
             zcontext,
             b"Stream-Context\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5515,7 +5515,7 @@ pub unsafe extern "C" fn zif_fopen(
     } else {
         (if 0 as ::core::ffi::c_int != 0 {
             ::core::ptr::null_mut::<php_stream_context>()
-        } else if !file_globals.default_context.is_null() {
+        } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
             file_globals.default_context
         } else {
             file_globals.default_context = php_stream_context_alloc();
@@ -5533,7 +5533,7 @@ pub unsafe extern "C" fn zif_fopen(
         ::core::ptr::null_mut::<*mut zend_string>(),
         context,
     );
-    if stream.is_null() {
+    if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -5596,7 +5596,7 @@ pub unsafe extern "C" fn zif_fclose(
                     != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if executor_globals.exception.is_null() {
+                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                         _expected_type = (if 0 as ::core::ffi::c_int != 0 {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -5753,7 +5753,7 @@ pub unsafe extern "C" fn zif_popen(
         'b' as i32,
         mode_len,
     ) as *mut ::core::ffi::c_char;
-    if !z.is_null() {
+    if php_zend_type_core::ptr_is_present(z.is_null()) {
         memmove(
             z as *mut ::core::ffi::c_void,
             z.offset(1 as ::core::ffi::c_int as isize) as *const ::core::ffi::c_void,
@@ -5787,7 +5787,7 @@ pub unsafe extern "C" fn zif_popen(
         return;
     }
     fp = popen(command, posix_mode);
-    if fp.is_null() {
+    if php_zend_type_core::ptr_is_absent(fp.is_null()) {
         php_error_docref2(
             ::core::ptr::null::<::core::ffi::c_char>(),
             command,
@@ -5801,7 +5801,7 @@ pub unsafe extern "C" fn zif_popen(
         return;
     }
     stream = _php_stream_fopen_from_pipe(fp, mode);
-    if stream.is_null() {
+    if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         php_error_docref2(
             ::core::ptr::null::<::core::ffi::c_char>(),
             command,
@@ -5873,7 +5873,7 @@ pub unsafe extern "C" fn zif_pclose(
                     != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if executor_globals.exception.is_null() {
+                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                         _expected_type = (if 0 as ::core::ffi::c_int != 0 {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -5964,7 +5964,7 @@ pub unsafe extern "C" fn zif_feof(
                     != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if executor_globals.exception.is_null() {
+                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                         _expected_type = (if 0 as ::core::ffi::c_int != 0 {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -6049,7 +6049,7 @@ pub unsafe extern "C" fn zif_fgets(
                     != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if executor_globals.exception.is_null() {
+                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                         _expected_type = (if 0 as ::core::ffi::c_int != 0 {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -6111,13 +6111,13 @@ pub unsafe extern "C" fn zif_fgets(
             0 as size_t,
             &raw mut line_len,
         );
-        if buf.is_null() {
+        if php_zend_type_core::ptr_is_absent(buf.is_null()) {
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         }
         str = zend_string_finit(buf, line_len, false_0 != 0, true_0 != 0) as *mut zend_string;
         _efree(buf as *mut ::core::ffi::c_void);
-        if str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             return;
         }
         let mut __z_1: *mut zval = return_value;
@@ -6220,7 +6220,7 @@ pub unsafe extern "C" fn zif_fgetc(
                     != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if executor_globals.exception.is_null() {
+                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                         _expected_type = (if 0 as ::core::ffi::c_int != 0 {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -6392,7 +6392,7 @@ pub unsafe extern "C" fn zif_fscanf(
         php_file_le_stream(),
         php_file_le_pstream(),
     );
-    if what.is_null() {
+    if php_zend_type_core::ptr_is_absent(what.is_null()) {
         return;
     }
     buf = _php_stream_get_line(
@@ -6401,7 +6401,7 @@ pub unsafe extern "C" fn zif_fscanf(
         0 as size_t,
         &raw mut len,
     );
-    if buf.is_null() {
+    if php_zend_type_core::ptr_is_absent(buf.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -6479,7 +6479,7 @@ pub unsafe extern "C" fn zif_fwrite(
                     != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if executor_globals.exception.is_null() {
+                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                         _expected_type = (if 0 as ::core::ffi::c_int != 0 {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -6654,7 +6654,7 @@ pub unsafe extern "C" fn zif_fflush(
                     != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if executor_globals.exception.is_null() {
+                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                         _expected_type = (if 0 as ::core::ffi::c_int != 0 {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -6733,7 +6733,7 @@ pub unsafe extern "C" fn zif_rewind(
                     != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if executor_globals.exception.is_null() {
+                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                         _expected_type = (if 0 as ::core::ffi::c_int != 0 {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -6812,7 +6812,7 @@ pub unsafe extern "C" fn zif_ftell(
                     != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if executor_globals.exception.is_null() {
+                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                         _expected_type = (if 0 as ::core::ffi::c_int != 0 {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -6895,7 +6895,7 @@ pub unsafe extern "C" fn zif_fseek(
                     != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if executor_globals.exception.is_null() {
+                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                         _expected_type = (if 0 as ::core::ffi::c_int != 0 {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -7186,7 +7186,7 @@ pub unsafe extern "C" fn zif_mkdir(
         }
         return;
     }
-    context = (if !zcontext.is_null() {
+    context = (if php_zend_type_core::ptr_is_present(zcontext.is_null()) {
         zend_fetch_resource_ex(
             zcontext,
             b"Stream-Context\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7195,7 +7195,7 @@ pub unsafe extern "C" fn zif_mkdir(
     } else {
         (if 0 as ::core::ffi::c_int != 0 {
             ::core::ptr::null_mut::<php_stream_context>()
-        } else if !file_globals.default_context.is_null() {
+        } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
             file_globals.default_context
         } else {
             file_globals.default_context = php_stream_context_alloc();
@@ -7326,7 +7326,7 @@ pub unsafe extern "C" fn zif_rmdir(
         }
         return;
     }
-    context = (if !zcontext.is_null() {
+    context = (if php_zend_type_core::ptr_is_present(zcontext.is_null()) {
         zend_fetch_resource_ex(
             zcontext,
             b"Stream-Context\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7335,7 +7335,7 @@ pub unsafe extern "C" fn zif_rmdir(
     } else {
         (if 0 as ::core::ffi::c_int != 0 {
             ::core::ptr::null_mut::<php_stream_context>()
-        } else if !file_globals.default_context.is_null() {
+        } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
             file_globals.default_context
         } else {
             file_globals.default_context = php_stream_context_alloc();
@@ -7499,7 +7499,7 @@ pub unsafe extern "C" fn zif_readfile(
         }
         return;
     }
-    context = (if !zcontext.is_null() {
+    context = (if php_zend_type_core::ptr_is_present(zcontext.is_null()) {
         zend_fetch_resource_ex(
             zcontext,
             b"Stream-Context\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7508,7 +7508,7 @@ pub unsafe extern "C" fn zif_readfile(
     } else {
         (if 0 as ::core::ffi::c_int != 0 {
             ::core::ptr::null_mut::<php_stream_context>()
-        } else if !file_globals.default_context.is_null() {
+        } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
             file_globals.default_context
         } else {
             file_globals.default_context = php_stream_context_alloc();
@@ -7526,7 +7526,7 @@ pub unsafe extern "C" fn zif_readfile(
         ::core::ptr::null_mut::<*mut zend_string>(),
         context,
     );
-    if !stream.is_null() {
+    if php_zend_type_core::ptr_is_present(stream.is_null()) {
         size = _php_stream_passthru(stream) as size_t;
         _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
         let mut __z_2: *mut zval = return_value;
@@ -7677,7 +7677,7 @@ pub unsafe extern "C" fn zif_fpassthru(
                     != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if executor_globals.exception.is_null() {
+                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                         _expected_type = (if 0 as ::core::ffi::c_int != 0 {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -7855,7 +7855,7 @@ pub unsafe extern "C" fn zif_rename(
         ::core::ptr::null_mut::<*const ::core::ffi::c_char>(),
         0 as ::core::ffi::c_int,
     );
-    if wrapper.is_null() || (*wrapper).wops.is_null() {
+    if php_zend_type_core::ptr_is_absent(wrapper.is_null()) || php_zend_type_core::ptr_is_absent((*wrapper).wops.is_null()) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -7894,7 +7894,7 @@ pub unsafe extern "C" fn zif_rename(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    context = (if !zcontext.is_null() {
+    context = (if php_zend_type_core::ptr_is_present(zcontext.is_null()) {
         zend_fetch_resource_ex(
             zcontext,
             b"Stream-Context\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7903,7 +7903,7 @@ pub unsafe extern "C" fn zif_rename(
     } else {
         (if 0 as ::core::ffi::c_int != 0 {
             ::core::ptr::null_mut::<php_stream_context>()
-        } else if !file_globals.default_context.is_null() {
+        } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
             file_globals.default_context
         } else {
             file_globals.default_context = php_stream_context_alloc();
@@ -8034,7 +8034,7 @@ pub unsafe extern "C" fn zif_unlink(
         }
         return;
     }
-    context = (if !zcontext.is_null() {
+    context = (if php_zend_type_core::ptr_is_present(zcontext.is_null()) {
         zend_fetch_resource_ex(
             zcontext,
             b"Stream-Context\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8043,7 +8043,7 @@ pub unsafe extern "C" fn zif_unlink(
     } else {
         (if 0 as ::core::ffi::c_int != 0 {
             ::core::ptr::null_mut::<php_stream_context>()
-        } else if !file_globals.default_context.is_null() {
+        } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
             file_globals.default_context
         } else {
             file_globals.default_context = php_stream_context_alloc();
@@ -8055,7 +8055,7 @@ pub unsafe extern "C" fn zif_unlink(
         ::core::ptr::null_mut::<*const ::core::ffi::c_char>(),
         0 as ::core::ffi::c_int,
     );
-    if wrapper.is_null() || (*wrapper).wops.is_null() {
+    if php_zend_type_core::ptr_is_absent(wrapper.is_null()) || php_zend_type_core::ptr_is_absent((*wrapper).wops.is_null()) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -8143,7 +8143,7 @@ pub unsafe extern "C" fn zif_fsync(
                     != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if executor_globals.exception.is_null() {
+                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                         _expected_type = (if 0 as ::core::ffi::c_int != 0 {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -8242,7 +8242,7 @@ pub unsafe extern "C" fn zif_fdatasync(
                     != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if executor_globals.exception.is_null() {
+                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                         _expected_type = (if 0 as ::core::ffi::c_int != 0 {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -8342,7 +8342,7 @@ pub unsafe extern "C" fn zif_ftruncate(
                     != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if executor_globals.exception.is_null() {
+                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                         _expected_type = (if 0 as ::core::ffi::c_int != 0 {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -8780,7 +8780,7 @@ pub unsafe extern "C" fn zif_fstat(
                     != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if executor_globals.exception.is_null() {
+                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                         _expected_type = (if 0 as ::core::ffi::c_int != 0 {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -8959,7 +8959,7 @@ pub unsafe extern "C" fn zif_copy(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    context = (if !zcontext.is_null() {
+    context = (if php_zend_type_core::ptr_is_present(zcontext.is_null()) {
         zend_fetch_resource_ex(
             zcontext,
             b"Stream-Context\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8968,7 +8968,7 @@ pub unsafe extern "C" fn zif_copy(
     } else {
         (if 0 as ::core::ffi::c_int != 0 {
             ::core::ptr::null_mut::<php_stream_context>()
-        } else if !file_globals.default_context.is_null() {
+        } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
             file_globals.default_context
         } else {
             file_globals.default_context = php_stream_context_alloc();
@@ -9120,14 +9120,14 @@ pub unsafe extern "C" fn php_copy_file_ctx(
                                     src,
                                     ::core::ptr::null_mut::<::core::ffi::c_char>(),
                                 );
-                                if sp.is_null() {
+                                if php_zend_type_core::ptr_is_absent(sp.is_null()) {
                                     return ret;
                                 }
                                 dp = expand_filepath(
                                     dest,
                                     ::core::ptr::null_mut::<::core::ffi::c_char>(),
                                 );
-                                if dp.is_null() {
+                                if php_zend_type_core::ptr_is_absent(dp.is_null()) {
                                     _efree(sp as *mut ::core::ffi::c_void);
                                 } else {
                                     res = (strcmp(sp, dp) == 0) as ::core::ffi::c_int;
@@ -9169,14 +9169,14 @@ pub unsafe extern "C" fn php_copy_file_ctx(
                                     src,
                                     ::core::ptr::null_mut::<::core::ffi::c_char>(),
                                 );
-                                if sp.is_null() {
+                                if php_zend_type_core::ptr_is_absent(sp.is_null()) {
                                     return ret;
                                 }
                                 dp = expand_filepath(
                                     dest,
                                     ::core::ptr::null_mut::<::core::ffi::c_char>(),
                                 );
-                                if dp.is_null() {
+                                if php_zend_type_core::ptr_is_absent(dp.is_null()) {
                                     _efree(sp as *mut ::core::ffi::c_void);
                                 } else {
                                     res = (strcmp(sp, dp) == 0) as ::core::ffi::c_int;
@@ -9205,7 +9205,7 @@ pub unsafe extern "C" fn php_copy_file_ctx(
         ::core::ptr::null_mut::<*mut zend_string>(),
         ctx,
     );
-    if srcstream.is_null() {
+    if php_zend_type_core::ptr_is_absent(srcstream.is_null()) {
         return ret;
     }
     deststream = _php_stream_open_wrapper_ex(
@@ -9215,7 +9215,7 @@ pub unsafe extern "C" fn php_copy_file_ctx(
         ::core::ptr::null_mut::<*mut zend_string>(),
         ctx,
     );
-    if !deststream.is_null() {
+    if php_zend_type_core::ptr_is_present(deststream.is_null()) {
         ret = _php_stream_copy_to_stream_ex(
             srcstream,
             deststream,
@@ -9224,7 +9224,7 @@ pub unsafe extern "C" fn php_copy_file_ctx(
         );
     }
     _php_stream_free(srcstream, PHP_STREAM_FREE_CLOSE);
-    if !deststream.is_null() {
+    if php_zend_type_core::ptr_is_present(deststream.is_null()) {
         _php_stream_free(deststream, PHP_STREAM_FREE_CLOSE);
     }
     return ret;
@@ -9285,7 +9285,7 @@ pub unsafe extern "C" fn zif_fread(
                     != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if executor_globals.exception.is_null() {
+                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                         _expected_type = (if 0 as ::core::ffi::c_int != 0 {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -9347,7 +9347,7 @@ pub unsafe extern "C" fn zif_fread(
         return;
     }
     str = php_stream_read_to_str(stream, len as size_t);
-    if str.is_null() {
+    if php_zend_type_core::ptr_is_absent(str.is_null()) {
         zval_ptr_dtor_str(return_value as *mut zval);
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
@@ -9420,7 +9420,7 @@ pub unsafe extern "C" fn php_csv_handle_escape_argument(
     mut escape_str: *const zend_string,
     mut arg_num: uint32_t,
 ) -> ::core::ffi::c_int {
-    if !escape_str.is_null() {
+    if php_zend_type_core::ptr_is_present(escape_str.is_null()) {
         if (*escape_str).len > 1 as size_t {
             zend_argument_value_error(
                 arg_num,
@@ -9442,7 +9442,7 @@ pub unsafe extern "C" fn php_csv_handle_escape_argument(
             b"the $escape parameter must be provided as its default value will change\0"
                 as *const u8 as *const ::core::ffi::c_char,
         );
-        if !executor_globals.exception.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             return PHP_CSV_ESCAPE_ERROR;
         }
         return '\\' as i32 as ::core::ffi::c_uchar as ::core::ffi::c_int;
@@ -9514,7 +9514,7 @@ pub unsafe extern "C" fn zif_fputcsv(
                     != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if executor_globals.exception.is_null() {
+                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                         _expected_type = (if 0 as ::core::ffi::c_int != 0 {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -9737,7 +9737,7 @@ pub unsafe extern "C" fn zif_fputcsv(
         }
         return;
     }
-    if !delimiter_str.is_null() {
+    if php_zend_type_core::ptr_is_present(delimiter_str.is_null()) {
         if delimiter_str_len != 1 as size_t {
             zend_argument_value_error(
                 3 as uint32_t,
@@ -9747,7 +9747,7 @@ pub unsafe extern "C" fn zif_fputcsv(
         }
         delimiter = *delimiter_str;
     }
-    if !enclosure_str.is_null() {
+    if php_zend_type_core::ptr_is_present(enclosure_str.is_null()) {
         if enclosure_str_len != 1 as size_t {
             zend_argument_value_error(
                 4 as uint32_t,
@@ -9890,7 +9890,7 @@ pub unsafe extern "C" fn php_fputcsv(
         _z = (_z as *mut ::core::ffi::c_char).offset(_size as isize) as *mut zval;
         _count = _count.wrapping_sub(1);
     }
-    if !eol_str.is_null() {
+    if php_zend_type_core::ptr_is_present(eol_str.is_null()) {
         smart_str_append(&raw mut csvline, eol_str);
     } else {
         smart_str_appendc(&raw mut csvline, '\n' as i32 as ::core::ffi::c_char);
@@ -9971,7 +9971,7 @@ pub unsafe extern "C" fn zif_fgetcsv(
                     != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if executor_globals.exception.is_null() {
+                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                         _expected_type = (if 0 as ::core::ffi::c_int != 0 {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -10157,7 +10157,7 @@ pub unsafe extern "C" fn zif_fgetcsv(
         }
         return;
     }
-    if !delimiter_str.is_null() {
+    if php_zend_type_core::ptr_is_present(delimiter_str.is_null()) {
         if delimiter_str_len != 1 as size_t {
             zend_argument_value_error(
                 3 as uint32_t,
@@ -10167,7 +10167,7 @@ pub unsafe extern "C" fn zif_fgetcsv(
         }
         delimiter = *delimiter_str.offset(0 as ::core::ffi::c_int as isize);
     }
-    if !enclosure_str.is_null() {
+    if php_zend_type_core::ptr_is_present(enclosure_str.is_null()) {
         if enclosure_str_len != 1 as size_t {
             zend_argument_value_error(
                 4 as uint32_t,
@@ -10199,7 +10199,7 @@ pub unsafe extern "C" fn zif_fgetcsv(
             0 as size_t,
             &raw mut buf_len,
         );
-        if buf.is_null() {
+        if php_zend_type_core::ptr_is_absent(buf.is_null()) {
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         }
@@ -10288,7 +10288,7 @@ pub unsafe extern "C" fn zif_fgetcsv(
     }
     let mut values: *mut HashTable =
         php_fgetcsv(stream, delimiter, enclosure, escape_char, buf_len, buf);
-    if values.is_null() {
+    if php_zend_type_core::ptr_is_absent(values.is_null()) {
         values = php_bc_fgetcsv_empty_line();
     }
     let mut __arr_4: *mut zend_array = values as *mut zend_array;
@@ -10654,7 +10654,7 @@ pub unsafe extern "C" fn php_fgetcsv(
                                     line_end_len,
                                 )
                                     as *mut ::core::ffi::c_char;
-                                if stream.is_null() {
+                                if php_zend_type_core::ptr_is_absent(stream.is_null()) {
                                     if bptr > limit {
                                         if hunk_begin == bptr {
                                             hunk_begin = hunk_begin.offset(-1);
@@ -10671,7 +10671,7 @@ pub unsafe extern "C" fn php_fgetcsv(
                                             0 as size_t,
                                             &raw mut new_len,
                                         );
-                                    if new_buf.is_null() {
+                                    if php_zend_type_core::ptr_is_absent(new_buf.is_null()) {
                                         if bptr > limit {
                                             if hunk_begin == bptr {
                                                 hunk_begin = hunk_begin.offset(-1);
@@ -10748,7 +10748,7 @@ pub unsafe extern "C" fn php_fgetcsv(
                                     line_end_len,
                                 )
                                     as *mut ::core::ffi::c_char;
-                                if stream.is_null() {
+                                if php_zend_type_core::ptr_is_absent(stream.is_null()) {
                                     if bptr > limit {
                                         if hunk_begin == bptr {
                                             hunk_begin = hunk_begin.offset(-1);
@@ -10765,7 +10765,7 @@ pub unsafe extern "C" fn php_fgetcsv(
                                             0 as size_t,
                                             &raw mut new_len,
                                         );
-                                    if new_buf.is_null() {
+                                    if php_zend_type_core::ptr_is_absent(new_buf.is_null()) {
                                         if bptr > limit {
                                             if hunk_begin == bptr {
                                                 hunk_begin = hunk_begin.offset(-1);
@@ -10842,7 +10842,7 @@ pub unsafe extern "C" fn php_fgetcsv(
                                     line_end_len,
                                 )
                                     as *mut ::core::ffi::c_char;
-                                if stream.is_null() {
+                                if php_zend_type_core::ptr_is_absent(stream.is_null()) {
                                     if bptr > limit {
                                         if hunk_begin == bptr {
                                             hunk_begin = hunk_begin.offset(-1);
@@ -10859,7 +10859,7 @@ pub unsafe extern "C" fn php_fgetcsv(
                                             0 as size_t,
                                             &raw mut new_len,
                                         );
-                                    if new_buf.is_null() {
+                                    if php_zend_type_core::ptr_is_absent(new_buf.is_null()) {
                                         if bptr > limit {
                                             if hunk_begin == bptr {
                                                 hunk_begin = hunk_begin.offset(-1);
@@ -11127,7 +11127,7 @@ pub unsafe extern "C" fn php_fgetcsv(
         }
     }
     _efree(temp as *mut ::core::ffi::c_void);
-    if !stream.is_null() {
+    if php_zend_type_core::ptr_is_present(stream.is_null()) {
         _efree(buf as *mut ::core::ffi::c_void);
     }
     return values;
@@ -11873,7 +11873,7 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if (*str).s.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         current_block_11 = 2282051215308871140;
     } else {
         len = len.wrapping_add((*(*str).s).len);
@@ -11924,7 +11924,7 @@ unsafe extern "C" fn smart_str_alloc(
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_free_ex(mut str: *mut smart_str, mut persistent: bool) {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         zend_string_release_ex((*str).s as *mut zend_string, persistent);
         (*str).s = ::core::ptr::null_mut::<zend_string>();
     }
@@ -11936,7 +11936,7 @@ unsafe extern "C" fn smart_str_free(mut str: *mut smart_str) {
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_0(mut str: *mut smart_str) {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         *(&raw mut (*(*str).s).val as *mut ::core::ffi::c_char).offset((*(*str).s).len as isize) =
             '\0' as i32 as ::core::ffi::c_char;
     }

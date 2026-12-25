@@ -1598,7 +1598,7 @@ unsafe extern "C" fn zend_parse_arg_string(
         return 0 as ::core::ffi::c_int != 0;
     }
     if check_null as ::core::ffi::c_int != 0
-        && str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -2011,7 +2011,7 @@ unsafe extern "C" fn php_fsockopen_stream(
         if port > 0 as zend_long {
             _efree(hostname as *mut ::core::ffi::c_void);
         }
-        if !hashkey.is_null() {
+        if php_zend_type_core::ptr_is_present(hashkey.is_null()) {
             _efree(hashkey as *mut ::core::ffi::c_void);
         }
         zend_argument_value_error(
@@ -2039,25 +2039,25 @@ unsafe extern "C" fn php_fsockopen_stream(
     if port > 0 as zend_long {
         _efree(hostname as *mut ::core::ffi::c_void);
     }
-    if stream.is_null() {
+    if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
             b"Unable to connect to %s:%ld (%s)\0" as *const u8 as *const ::core::ffi::c_char,
             host,
             port,
-            if errstr.is_null() {
+            if php_zend_type_core::ptr_is_absent(errstr.is_null()) {
                 b"Unknown error\0" as *const u8 as *const ::core::ffi::c_char
             } else {
                 &raw mut (*errstr).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_char
             },
         );
     }
-    if !hashkey.is_null() {
+    if php_zend_type_core::ptr_is_present(hashkey.is_null()) {
         _efree(hashkey as *mut ::core::ffi::c_void);
     }
-    if stream.is_null() {
-        if !zerrno.is_null() {
+    if php_zend_type_core::ptr_is_absent(stream.is_null()) {
+        if php_zend_type_core::ptr_is_present(zerrno.is_null()) {
             let mut current_block_217: u64;
             let mut _zv_4: *mut zval = zerrno;
             if 1 as ::core::ffi::c_int != 0
@@ -2066,7 +2066,7 @@ unsafe extern "C" fn php_fsockopen_stream(
                     != 0
             {
                 let mut ref_0: *mut zend_reference = (*_zv_4).value.ref_0;
-                if !(*ref_0).sources.ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     zend_try_assign_typed_ref_long(ref_0, err as zend_long);
                     current_block_217 = 162359820444412279;
@@ -2087,8 +2087,8 @@ unsafe extern "C" fn php_fsockopen_stream(
                 _ => {}
             }
         }
-        if !errstr.is_null() {
-            if !zerrstr.is_null() {
+        if php_zend_type_core::ptr_is_present(errstr.is_null()) {
+            if php_zend_type_core::ptr_is_present(zerrstr.is_null()) {
                 let mut current_block_230: u64;
                 let mut _zv_5: *mut zval = zerrstr;
                 if 1 as ::core::ffi::c_int != 0
@@ -2097,7 +2097,7 @@ unsafe extern "C" fn php_fsockopen_stream(
                         != 0
                 {
                     let mut ref_1: *mut zend_reference = (*_zv_5).value.ref_0;
-                    if !(*ref_1).sources.ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+                    if php_zend_type_core::ptr_is_present((*ref_1).sources.ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
                         zend_try_assign_typed_ref_str(ref_1, errstr);
@@ -2133,7 +2133,7 @@ unsafe extern "C" fn php_fsockopen_stream(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if !zerrno.is_null() {
+    if php_zend_type_core::ptr_is_present(zerrno.is_null()) {
         let mut current_block_255: u64;
         let mut _zv_6: *mut zval = zerrno;
         if 1 as ::core::ffi::c_int != 0
@@ -2142,7 +2142,7 @@ unsafe extern "C" fn php_fsockopen_stream(
                 != 0
         {
             let mut ref_2: *mut zend_reference = (*_zv_6).value.ref_0;
-            if !(*ref_2).sources.ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_present((*ref_2).sources.ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 zend_try_assign_typed_ref_long(ref_2, 0 as zend_long);
                 current_block_255 = 10405964186021900795;
             } else {
@@ -2162,7 +2162,7 @@ unsafe extern "C" fn php_fsockopen_stream(
             _ => {}
         }
     }
-    if !zerrstr.is_null() {
+    if php_zend_type_core::ptr_is_present(zerrstr.is_null()) {
         let mut current_block_270: u64;
         let mut _zv_7: *mut zval = zerrstr;
         if 1 as ::core::ffi::c_int != 0
@@ -2171,7 +2171,7 @@ unsafe extern "C" fn php_fsockopen_stream(
                 != 0
         {
             let mut ref_3: *mut zend_reference = (*_zv_7).value.ref_0;
-            if !(*ref_3).sources.ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_present((*ref_3).sources.ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 zend_try_assign_typed_ref_empty_string(ref_3);
                 current_block_270 = 8169728755214547442;
             } else {
@@ -2192,7 +2192,7 @@ unsafe extern "C" fn php_fsockopen_stream(
             _ => {}
         }
     }
-    if !errstr.is_null() {
+    if php_zend_type_core::ptr_is_present(errstr.is_null()) {
         zend_string_release_ex(errstr as *mut zend_string, 0 as ::core::ffi::c_int != 0);
     }
     let mut __z_8: *mut zval = return_value;

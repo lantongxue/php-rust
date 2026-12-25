@@ -1544,7 +1544,7 @@ unsafe extern "C" fn zend_parse_arg_obj_or_str(
         as ::core::ffi::c_long
         != 0
     {
-        if base_ce.is_null()
+        if php_zend_type_core::ptr_is_absent(base_ce.is_null())
             || instanceof_function((*(*arg).value.obj).ce, base_ce) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
@@ -1893,7 +1893,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2000,12 +2000,12 @@ unsafe extern "C" fn OnChangeCallback(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if !executor_globals.current_execute_data.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null()) {
         if zval_get_type(&raw mut assert_globals.callback) as ::core::ffi::c_int != IS_UNDEF {
             zval_ptr_dtor(&raw mut assert_globals.callback);
             assert_globals.callback.u1.type_info = IS_UNDEF as uint32_t;
         }
-        if !new_value.is_null()
+        if php_zend_type_core::ptr_is_present(new_value.is_null())
             && (zval_get_type(&raw mut assert_globals.callback) as ::core::ffi::c_int != IS_UNDEF
                 || (*new_value).len != 0)
         {
@@ -2028,14 +2028,14 @@ unsafe extern "C" fn OnChangeCallback(
             }
         }
     } else {
-        if !assert_globals.cb.is_null() {
+        if php_zend_type_core::ptr_is_present(assert_globals.cb.is_null()) {
             if 1 as ::core::ffi::c_int != 0 {
                 free(assert_globals.cb as *mut ::core::ffi::c_void);
             } else {
                 _efree(assert_globals.cb as *mut ::core::ffi::c_void);
             };
         }
-        if !new_value.is_null() && (*new_value).len != 0 {
+        if php_zend_type_core::ptr_is_present(new_value.is_null()) && (*new_value).len != 0 {
             if php_must_emit_ini_deprecation(stage) {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
@@ -2246,7 +2246,7 @@ pub unsafe extern "C" fn zm_shutdown_assert(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    if !assert_globals.cb.is_null() {
+    if php_zend_type_core::ptr_is_present(assert_globals.cb.is_null()) {
         if 1 as ::core::ffi::c_int != 0 {
             free(assert_globals.cb as *mut ::core::ffi::c_void);
         } else {
@@ -2349,7 +2349,7 @@ pub unsafe extern "C" fn zif_assert(
                         ) as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
-                            if !zend_ce_throwable.is_null() {
+                            if php_zend_type_core::ptr_is_present(zend_ce_throwable.is_null()) {
                                 _error = &raw mut (*(*zend_ce_throwable).name).val
                                     as *mut ::core::ffi::c_char;
                                 _error_code = if 1 as ::core::ffi::c_int != 0 {
@@ -2382,13 +2382,13 @@ pub unsafe extern "C" fn zif_assert(
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
     }
-    if !description_obj.is_null() {
+    if php_zend_type_core::ptr_is_present(description_obj.is_null()) {
         zend_gc_addref(&raw mut (*description_obj).gc);
         zend_throw_exception_internal(description_obj);
         return;
     }
     if zval_get_type(&raw mut assert_globals.callback) as ::core::ffi::c_int == IS_UNDEF
-        && !assert_globals.cb.is_null()
+        && php_zend_type_core::ptr_is_present(assert_globals.cb.is_null())
     {
         let mut _s: *const ::core::ffi::c_char = assert_globals.cb;
         let mut __z_1: *mut zval = &raw mut assert_globals.callback;
@@ -2410,7 +2410,7 @@ pub unsafe extern "C" fn zif_assert(
         };
         let mut lineno: uint32_t = zend_get_executed_lineno();
         let mut filename: *mut zend_string = zend_get_executed_filename_ex();
-        if filename.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_absent(filename.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             filename = *zend_known_strings
                 .offset(ZEND_STR_UNKNOWN_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string;
@@ -2431,7 +2431,7 @@ pub unsafe extern "C" fn zif_assert(
         (*__z_3).u1.type_info = IS_LONG as uint32_t;
         args[2 as ::core::ffi::c_int as usize].u1.type_info = IS_NULL as uint32_t;
         retval.u1.type_info = IS_FALSE as uint32_t;
-        if !description_str.is_null() {
+        if php_zend_type_core::ptr_is_present(description_str.is_null()) {
             let mut __z_4: *mut zval =
                 (&raw mut args as *mut zval).offset(3 as ::core::ffi::c_int as isize) as *mut zval;
             let mut __s_1: *mut zend_string = description_str;
@@ -2465,7 +2465,7 @@ pub unsafe extern "C" fn zif_assert(
     if assert_globals.exception {
         zend_throw_exception(
             assertion_error_ce,
-            if !description_str.is_null() {
+            if php_zend_type_core::ptr_is_present(description_str.is_null()) {
                 &raw mut (*description_str).val as *mut ::core::ffi::c_char
             } else {
                 ::core::ptr::null_mut::<::core::ffi::c_char>()
@@ -2480,7 +2480,7 @@ pub unsafe extern "C" fn zif_assert(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
             b"%s failed\0" as *const u8 as *const ::core::ffi::c_char,
-            if !description_str.is_null() {
+            if php_zend_type_core::ptr_is_present(description_str.is_null()) {
                 &raw mut (*description_str).val as *mut ::core::ffi::c_char
                     as *const ::core::ffi::c_char
             } else {
@@ -2489,10 +2489,10 @@ pub unsafe extern "C" fn zif_assert(
         );
     }
     if assert_globals.bail {
-        if !executor_globals.exception.is_null() {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
             zend_exception_error(executor_globals.exception, E_WARNING);
         }
-        if executor_globals.exception.is_null() {
+        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
             zend_throw_unwind_exit();
         }
         return;
@@ -2604,7 +2604,7 @@ pub unsafe extern "C" fn zif_assert_options(
             oldint = assert_globals.active;
             if ac == 2 as uint32_t {
                 let mut value_str: *mut zend_string = zval_try_get_string(value as *mut zval);
-                if value_str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if php_zend_type_core::ptr_is_absent(value_str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                     return;
                 }
                 key = zend_string_init(
@@ -2631,7 +2631,7 @@ pub unsafe extern "C" fn zif_assert_options(
             oldint = assert_globals.bail;
             if ac == 2 as uint32_t {
                 let mut value_str_0: *mut zend_string = zval_try_get_string(value as *mut zval);
-                if value_str_0.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if php_zend_type_core::ptr_is_absent(value_str_0.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                     return;
                 }
                 key = zend_string_init(
@@ -2661,7 +2661,7 @@ pub unsafe extern "C" fn zif_assert_options(
             oldint = assert_globals.warning;
             if ac == 2 as uint32_t {
                 let mut value_str_1: *mut zend_string = zval_try_get_string(value as *mut zval);
-                if value_str_1.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if php_zend_type_core::ptr_is_absent(value_str_1.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                     return;
                 }
                 key = zend_string_init(
@@ -2698,7 +2698,7 @@ pub unsafe extern "C" fn zif_assert_options(
                 if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
                     zend_gc_addref(&raw mut (*_gc).gc);
                 }
-            } else if !assert_globals.cb.is_null() {
+            } else if php_zend_type_core::ptr_is_present(assert_globals.cb.is_null()) {
                 let mut _s: *const ::core::ffi::c_char = assert_globals.cb;
                 let mut __z_4: *mut zval = return_value;
                 let mut __s: *mut zend_string =
@@ -2731,7 +2731,7 @@ pub unsafe extern "C" fn zif_assert_options(
             oldint = assert_globals.exception;
             if ac == 2 as uint32_t {
                 let mut val: *mut zend_string = zval_try_get_string(value as *mut zval);
-                if val.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if php_zend_type_core::ptr_is_absent(val.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                     return;
                 }
                 key = zend_string_init(

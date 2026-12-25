@@ -1917,7 +1917,7 @@ unsafe extern "C" fn zend_try_array_init_size(mut zv: *mut zval, mut size: uint3
         != 0
     {
         let mut ref_0: *mut zend_reference = (*zv).value.ref_0;
-        if !(*ref_0).sources.ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             if zend_try_assign_typed_ref_arr(ref_0, arr) as ::core::ffi::c_int
                 == FAILURE as ::core::ffi::c_int
             {
@@ -2409,7 +2409,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2474,7 +2474,7 @@ unsafe extern "C" fn zend_hash_index_add_ptr(
     tmp.value.ptr = pData;
     tmp.u1.type_info = IS_PTR as uint32_t;
     zv = zend_hash_index_add(ht, h, &raw mut tmp);
-    return if !zv.is_null() { (*zv).value.ptr } else { NULL };
+    return if php_zend_type_core::ptr_is_present(zv.is_null()) { (*zv).value.ptr } else { NULL };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_hash_index_find_ptr(
@@ -2483,7 +2483,7 @@ unsafe extern "C" fn zend_hash_index_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_index_find(ht, h);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -2803,7 +2803,7 @@ unsafe extern "C" fn php_handle_swc(mut stream: *mut php_stream) -> *mut php_gfx
             -(1 as ::core::ffi::c_int) as size_t,
             0 as ::core::ffi::c_int != 0,
         );
-        if bufz.is_null() {
+        if php_zend_type_core::ptr_is_absent(bufz.is_null()) {
             _efree(b as *mut ::core::ffi::c_void);
             return ::core::ptr::null_mut::<php_gfxinfo>();
         }
@@ -2832,7 +2832,7 @@ unsafe extern "C" fn php_handle_swc(mut stream: *mut php_stream) -> *mut php_gfx
                         0 as size_t,
                     )
                 }) as *mut ::core::ffi::c_uchar;
-                if new_buf.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if php_zend_type_core::ptr_is_absent(new_buf.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                     _efree(b as *mut ::core::ffi::c_void);
                     zend_string_release_ex(
                         bufz as *mut zend_string,
@@ -2854,7 +2854,7 @@ unsafe extern "C" fn php_handle_swc(mut stream: *mut php_stream) -> *mut php_gfx
                 }
             }
         }
-        if !bufz.is_null() {
+        if php_zend_type_core::ptr_is_present(bufz.is_null()) {
             zend_string_release_ex(
                 bufz as *mut zend_string,
                 0 as ::core::ffi::c_int != 0,
@@ -2867,7 +2867,7 @@ unsafe extern "C" fn php_handle_swc(mut stream: *mut php_stream) -> *mut php_gfx
                 len as size_t,
             );
         }
-        if !buf.is_null() {
+        if php_zend_type_core::ptr_is_present(buf.is_null()) {
             _efree(buf as *mut ::core::ffi::c_void);
         }
     }
@@ -3149,7 +3149,7 @@ unsafe extern "C" fn php_read_APP(
         &raw mut markername as *mut ::core::ffi::c_char,
         strlen(&raw mut markername as *mut ::core::ffi::c_char),
     ) as *mut zval;
-    if tmp.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp.is_null()) {
         add_assoc_stringl(
             info,
             &raw mut markername as *mut ::core::ffi::c_char,
@@ -3177,7 +3177,7 @@ unsafe extern "C" fn php_handle_jpeg(
         ff_read = 0 as ::core::ffi::c_ushort;
         match marker {
             192 | 193 | 194 | 195 | 197 | 198 | 199 | 201 | 202 | 203 | 205 | 206 | 207 => {
-                if result.is_null() {
+                if php_zend_type_core::ptr_is_absent(result.is_null()) {
                     result = _ecalloc(1 as size_t, ::core::mem::size_of::<php_gfxinfo>() as size_t)
                         as *mut php_gfxinfo;
                     length = php_read2(stream);
@@ -3185,7 +3185,7 @@ unsafe extern "C" fn php_handle_jpeg(
                     (*result).height = php_read2(stream) as ::core::ffi::c_uint;
                     (*result).width = php_read2(stream) as ::core::ffi::c_uint;
                     (*result).channels = _php_stream_getc(stream) as ::core::ffi::c_uint;
-                    if info.is_null() || (length as ::core::ffi::c_int) < 8 as ::core::ffi::c_int {
+                    if php_zend_type_core::ptr_is_absent(info.is_null()) || (length as ::core::ffi::c_int) < 8 as ::core::ffi::c_int {
                         return result;
                     }
                     if _php_stream_seek(
@@ -3202,7 +3202,7 @@ unsafe extern "C" fn php_handle_jpeg(
             }
             224 | 225 | 226 | 227 | 228 | 229 | 230 | 231 | 232 | 233 | 234 | 235 | 236 | 237
             | 238 | 239 => {
-                if !info.is_null() {
+                if php_zend_type_core::ptr_is_present(info.is_null()) {
                     if php_read_APP(stream, marker, info) == 0 {
                         return result;
                     }
@@ -3338,7 +3338,7 @@ unsafe extern "C" fn php_handle_jp2(mut stream: *mut php_stream) -> *mut php_gfx
             }
         }
     }
-    if result.is_null() {
+    if php_zend_type_core::ptr_is_absent(result.is_null()) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -3825,7 +3825,7 @@ unsafe extern "C" fn php_get_xbm(
     let mut value: ::core::ffi::c_long = 0;
     let mut width: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
     let mut height: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
-    if !result.is_null() {
+    if php_zend_type_core::ptr_is_present(result.is_null()) {
         *result = ::core::ptr::null_mut::<php_gfxinfo>();
     }
     if _php_stream_seek(stream, 0 as zend_off_t, SEEK_SET) != 0 {
@@ -3838,7 +3838,7 @@ unsafe extern "C" fn php_get_xbm(
             0 as size_t,
             ::core::ptr::null_mut::<size_t>(),
         );
-        if fline.is_null() {
+        if php_zend_type_core::ptr_is_absent(fline.is_null()) {
             break;
         }
         if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
@@ -3870,7 +3870,7 @@ unsafe extern "C" fn php_get_xbm(
                     && value <= INT_MAX as ::core::ffi::c_long
                 {
                     type_0 = strrchr(iname, '_' as i32);
-                    if type_0.is_null() {
+                    if php_zend_type_core::ptr_is_absent(type_0.is_null()) {
                         type_0 = iname;
                     } else {
                         type_0 = type_0.offset(1);
@@ -3903,11 +3903,11 @@ unsafe extern "C" fn php_get_xbm(
             _efree(iname as *mut ::core::ffi::c_void);
         }
     }
-    if !fline.is_null() {
+    if php_zend_type_core::ptr_is_present(fline.is_null()) {
         _efree(fline as *mut ::core::ffi::c_void);
     }
     if width != 0 && height != 0 {
-        if !result.is_null() {
+        if php_zend_type_core::ptr_is_present(result.is_null()) {
             *result = _ecalloc(1 as size_t, ::core::mem::size_of::<php_gfxinfo>() as size_t)
                 as *mut php_gfxinfo;
             (**result).width = width;
@@ -4059,7 +4059,7 @@ unsafe extern "C" fn php_avif_stream_read(
     mut num_bytes: size_t,
 ) -> *const uint8_t {
     let mut avif_stream: *mut php_avif_stream = stream as *mut php_avif_stream;
-    if avif_stream.is_null() || (*avif_stream).stream.is_null() {
+    if php_zend_type_core::ptr_is_absent(avif_stream.is_null()) || php_zend_type_core::ptr_is_absent((*avif_stream).stream.is_null()) {
         return ::core::ptr::null::<uint8_t>();
     }
     if _php_stream_read(
@@ -4079,7 +4079,7 @@ unsafe extern "C" fn php_avif_stream_skip(
     mut num_bytes: size_t,
 ) {
     let mut avif_stream: *mut php_avif_stream = stream as *mut php_avif_stream;
-    if avif_stream.is_null() || (*avif_stream).stream.is_null() {
+    if php_zend_type_core::ptr_is_absent(avif_stream.is_null()) || php_zend_type_core::ptr_is_absent((*avif_stream).stream.is_null()) {
         return;
     }
     if _php_stream_seek(
@@ -4177,7 +4177,7 @@ pub unsafe extern "C" fn php_image_type_to_mime_type(
             let mut handler: *const php_image_handler =
                 zend_hash_index_find_ptr(&raw mut php_image_handlers, image_type as zend_ulong)
                     as *const php_image_handler;
-            if !handler.is_null() {
+            if php_zend_type_core::ptr_is_present(handler.is_null()) {
                 return (*handler).mime_type;
             }
         }
@@ -4427,12 +4427,12 @@ pub unsafe extern "C" fn zif_image_type_to_extension(
             let mut handler: *const php_image_handler =
                 zend_hash_index_find_ptr(&raw mut php_image_handlers, image_type as zend_ulong)
                     as *const php_image_handler;
-            if !handler.is_null() {
+            if php_zend_type_core::ptr_is_present(handler.is_null()) {
                 imgext = (*handler).extension;
             }
         }
     }
-    if !imgext.is_null() {
+    if php_zend_type_core::ptr_is_present(imgext.is_null()) {
         let mut _s: *const ::core::ffi::c_char =
             imgext.offset(!inc_dot as ::core::ffi::c_int as isize) as *const ::core::ffi::c_char;
         let mut __z_1: *mut zval = return_value;
@@ -4452,7 +4452,7 @@ pub unsafe extern "C" fn php_getimagetype(
 ) -> ::core::ffi::c_int {
     let mut tmp: [::core::ffi::c_char; 12] = [0; 12];
     let mut twelve_bytes_read: ::core::ffi::c_int = 0;
-    if filetype.is_null() {
+    if php_zend_type_core::ptr_is_absent(filetype.is_null()) {
         filetype = &raw mut tmp as *mut ::core::ffi::c_char;
     }
     if _php_stream_read(stream, filetype, 3 as size_t) != 3 as ssize_t {
@@ -4747,7 +4747,7 @@ unsafe extern "C" fn php_getimagesize_from_stream(
     let mut itype: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut result: *mut php_gfxinfo = ::core::ptr::null_mut::<php_gfxinfo>();
     let mut mime_type: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    if stream.is_null() {
+    if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -4761,7 +4761,7 @@ unsafe extern "C" fn php_getimagesize_from_stream(
             result = php_handle_gif(stream);
         }
         2 => {
-            if !info.is_null() {
+            if php_zend_type_core::ptr_is_present(info.is_null()) {
                 result = php_handle_jpeg(stream, info);
             } else {
                 result = php_handle_jpeg(stream, ::core::ptr::null_mut::<zval>());
@@ -4830,13 +4830,13 @@ unsafe extern "C" fn php_getimagesize_from_stream(
             let mut handler: *mut php_image_handler =
                 zend_hash_index_find_ptr(&raw mut php_image_handlers, itype as zend_ulong)
                     as *mut php_image_handler;
-            if !handler.is_null() {
+            if php_zend_type_core::ptr_is_present(handler.is_null()) {
                 result = (*handler).get_info.expect("non-null function pointer")(stream);
                 mime_type = (*handler).mime_type;
             }
         }
     }
-    if !result.is_null() {
+    if php_zend_type_core::ptr_is_present(result.is_null()) {
         let mut __arr: *mut zend_array = if 0 != 0 {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
@@ -4852,7 +4852,7 @@ unsafe extern "C" fn php_getimagesize_from_stream(
         add_index_long(return_value, 0 as zend_ulong, (*result).width as zend_long);
         add_index_long(return_value, 1 as zend_ulong, (*result).height as zend_long);
         add_index_long(return_value, 2 as zend_ulong, itype as zend_long);
-        if ((*result).width_unit.is_null()
+        if (php_zend_type_core::ptr_is_absent((*result).width_unit.is_null())
             || zend_string_equals_cstr(
                 (*result).width_unit,
                 b"px\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4860,7 +4860,7 @@ unsafe extern "C" fn php_getimagesize_from_stream(
                     .wrapping_sub(1 as size_t),
             ) as ::core::ffi::c_int
                 != 0)
-            && ((*result).height_unit.is_null()
+            && (php_zend_type_core::ptr_is_absent((*result).height_unit.is_null())
                 || zend_string_equals_cstr(
                     (*result).height_unit,
                     b"px\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4900,13 +4900,13 @@ unsafe extern "C" fn php_getimagesize_from_stream(
         add_assoc_string(
             return_value,
             b"mime\0" as *const u8 as *const ::core::ffi::c_char,
-            if !mime_type.is_null() {
+            if php_zend_type_core::ptr_is_present(mime_type.is_null()) {
                 mime_type
             } else {
                 php_image_type_to_mime_type(itype)
             },
         );
-        if !(*result).width_unit.is_null() {
+        if php_zend_type_core::ptr_is_present((*result).width_unit.is_null()) {
             add_assoc_str(
                 return_value,
                 b"width_unit\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4919,7 +4919,7 @@ unsafe extern "C" fn php_getimagesize_from_stream(
                 b"px\0" as *const u8 as *const ::core::ffi::c_char,
             );
         }
-        if !(*result).height_unit.is_null() {
+        if php_zend_type_core::ptr_is_present((*result).height_unit.is_null()) {
             add_assoc_str(
                 return_value,
                 b"height_unit\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5041,7 +5041,7 @@ unsafe extern "C" fn php_getimagesize_from_any(
     }
     if argc == 2 as ::core::ffi::c_int {
         info = zend_try_array_init(info);
-        if info.is_null() {
+        if php_zend_type_core::ptr_is_absent(info.is_null()) {
             return;
         }
     }
@@ -5056,7 +5056,7 @@ unsafe extern "C" fn php_getimagesize_from_any(
     } else {
         stream = _php_stream_memory_open(0x1 as ::core::ffi::c_int, input);
     }
-    if stream.is_null() {
+    if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }

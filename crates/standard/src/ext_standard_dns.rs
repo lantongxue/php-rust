@@ -1443,7 +1443,7 @@ unsafe extern "C" fn zend_try_array_init_size(mut zv: *mut zval, mut size: uint3
         != 0
     {
         let mut ref_0: *mut zend_reference = (*zv).value.ref_0;
-        if !(*ref_0).sources.ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             if zend_try_assign_typed_ref_arr(ref_0, arr) as ::core::ffi::c_int
                 == FAILURE as ::core::ffi::c_int
             {
@@ -1591,7 +1591,7 @@ unsafe extern "C" fn zend_parse_arg_path_str(
     mut arg_num: uint32_t,
 ) -> bool {
     if !zend_parse_arg_str(arg, dest, check_null, arg_num)
-        || !(*dest).is_null()
+        || php_zend_type_core::ptr_is_present((*dest).is_null())
             && zend_str_has_nul_byte(*dest) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return 0 as ::core::ffi::c_int != 0;
@@ -1611,7 +1611,7 @@ unsafe extern "C" fn zend_parse_arg_path(
         return 0 as ::core::ffi::c_int != 0;
     }
     if check_null as ::core::ffi::c_int != 0
-        && str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -1973,7 +1973,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2153,7 +2153,7 @@ pub unsafe extern "C" fn zif_gethostbyaddr(
         return;
     }
     hostname = php_gethostbyaddr(addr);
-    if hostname.is_null() {
+    if php_zend_type_core::ptr_is_absent(hostname.is_null()) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -2339,7 +2339,7 @@ pub unsafe extern "C" fn zif_gethostbyname(
         return;
     }
     ipaddr = php_gethostbyname(hostname);
-    if ipaddr.is_null() {
+    if php_zend_type_core::ptr_is_absent(ipaddr.is_null()) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -2448,7 +2448,7 @@ pub unsafe extern "C" fn zif_gethostbynamel(
         return;
     }
     hp = php_network_gethostbyname(hostname);
-    if hp.is_null() {
+    if php_zend_type_core::ptr_is_absent(hp.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -2474,7 +2474,7 @@ pub unsafe extern "C" fn zif_gethostbynamel(
                 as *const ::core::ffi::c_void,
             ::core::mem::size_of::<*mut in_addr>() as size_t,
         );
-        if h_addr_entry.is_null() {
+        if php_zend_type_core::ptr_is_absent(h_addr_entry.is_null()) {
             return;
         }
         in_0 = *h_addr_entry;
@@ -2484,7 +2484,7 @@ pub unsafe extern "C" fn zif_gethostbynamel(
             &raw mut addr4 as *mut ::core::ffi::c_char,
             INET_ADDRSTRLEN as socklen_t,
         );
-        if ipaddr.is_null() {
+        if php_zend_type_core::ptr_is_absent(ipaddr.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -2504,7 +2504,7 @@ unsafe extern "C" fn php_gethostbyname(mut name: *mut ::core::ffi::c_char) -> *m
     let mut addr4: [::core::ffi::c_char; 16] = [0; 16];
     let mut address: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     hp = php_network_gethostbyname(name);
-    if hp.is_null() {
+    if php_zend_type_core::ptr_is_absent(hp.is_null()) {
         return zend_string_init(name, strlen(name), 0 as ::core::ffi::c_int != 0)
             as *mut zend_string;
     }
@@ -2514,7 +2514,7 @@ unsafe extern "C" fn php_gethostbyname(mut name: *mut ::core::ffi::c_char) -> *m
             as *const ::core::ffi::c_void,
         ::core::mem::size_of::<*mut in_addr>() as size_t,
     );
-    if h_addr_0.is_null() {
+    if php_zend_type_core::ptr_is_absent(h_addr_0.is_null()) {
         return zend_string_init(name, strlen(name), 0 as ::core::ffi::c_int != 0)
             as *mut zend_string;
     }
@@ -2529,7 +2529,7 @@ unsafe extern "C" fn php_gethostbyname(mut name: *mut ::core::ffi::c_char) -> *m
         &raw mut addr4 as *mut ::core::ffi::c_char,
         INET_ADDRSTRLEN as socklen_t,
     );
-    if address.is_null() {
+    if php_zend_type_core::ptr_is_absent(address.is_null()) {
         return ::core::ptr::null_mut::<zend_string>();
     }
     return zend_string_init(address, strlen(address), 0 as ::core::ffi::c_int != 0)
@@ -2713,7 +2713,7 @@ pub unsafe extern "C" fn zif_dns_check_record(
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
-    if !rectype.is_null() {
+    if php_zend_type_core::ptr_is_present(rectype.is_null()) {
         if (*rectype).len
             == (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
                 .wrapping_sub(1 as usize)
@@ -5219,15 +5219,15 @@ pub unsafe extern "C" fn zif_dns_get_record(
         }
         return;
     }
-    if !authns.is_null() {
+    if php_zend_type_core::ptr_is_present(authns.is_null()) {
         authns = zend_try_array_init(authns);
-        if authns.is_null() {
+        if php_zend_type_core::ptr_is_absent(authns.is_null()) {
             return;
         }
     }
-    if !addtl.is_null() {
+    if php_zend_type_core::ptr_is_present(addtl.is_null()) {
         addtl = zend_try_array_init(addtl);
-        if addtl.is_null() {
+        if php_zend_type_core::ptr_is_absent(addtl.is_null()) {
             return;
         }
     }
@@ -5268,7 +5268,7 @@ pub unsafe extern "C" fn zif_dns_get_record(
     }
     let mut current_block_306: u64;
     while type_0
-        < (if !addtl.is_null() {
+        < (if php_zend_type_core::ptr_is_present(addtl.is_null()) {
             PHP_DNS_NUM_TYPES + 2 as ::core::ffi::c_int
         } else {
             PHP_DNS_NUM_TYPES
@@ -5552,7 +5552,7 @@ pub unsafe extern "C" fn zif_dns_get_record(
                         loop {
                             let fresh1 = an;
                             an = an - 1;
-                            if !(fresh1 != 0 && !cp.is_null() && cp < end) {
+                            if !(fresh1 != 0 && php_zend_type_core::ptr_is_present(cp.is_null()) && cp < end) {
                                 break;
                             }
                             let mut retval: zval = _zval_struct {
@@ -5575,11 +5575,11 @@ pub unsafe extern "C" fn zif_dns_get_record(
                                 add_next_index_zval(return_value, &raw mut retval);
                             }
                         }
-                        if !authns.is_null() || !addtl.is_null() {
+                        if php_zend_type_core::ptr_is_present(authns.is_null()) || php_zend_type_core::ptr_is_present(addtl.is_null()) {
                             loop {
                                 let fresh2 = ns;
                                 ns = ns - 1;
-                                if !(fresh2 > 0 as ::core::ffi::c_int && !cp.is_null() && cp < end)
+                                if !(fresh2 > 0 as ::core::ffi::c_int && php_zend_type_core::ptr_is_present(cp.is_null()) && cp < end)
                                 {
                                     break;
                                 }
@@ -5604,11 +5604,11 @@ pub unsafe extern "C" fn zif_dns_get_record(
                                 }
                             }
                         }
-                        if !addtl.is_null() {
+                        if php_zend_type_core::ptr_is_present(addtl.is_null()) {
                             loop {
                                 let fresh3 = ar;
                                 ar = ar - 1;
-                                if !(fresh3 > 0 as ::core::ffi::c_int && !cp.is_null() && cp < end)
+                                if !(fresh3 > 0 as ::core::ffi::c_int && php_zend_type_core::ptr_is_present(cp.is_null()) && cp < end)
                                 {
                                     break;
                                 }
@@ -6851,12 +6851,12 @@ pub unsafe extern "C" fn zif_dns_get_mx(
         return;
     }
     mx_list = zend_try_array_init(mx_list);
-    if mx_list.is_null() {
+    if php_zend_type_core::ptr_is_absent(mx_list.is_null()) {
         return;
     }
-    if !weight_list.is_null() {
+    if php_zend_type_core::ptr_is_present(weight_list.is_null()) {
         weight_list = zend_try_array_init(weight_list);
-        if weight_list.is_null() {
+        if php_zend_type_core::ptr_is_absent(weight_list.is_null()) {
             return;
         }
     }
@@ -6955,7 +6955,7 @@ pub unsafe extern "C" fn zif_dns_get_mx(
             }
             cp = cp.offset(i as isize);
             add_next_index_string(mx_list, &raw mut buf as *mut ::core::ffi::c_char);
-            if !weight_list.is_null() {
+            if php_zend_type_core::ptr_is_present(weight_list.is_null()) {
                 add_next_index_long(weight_list, weight as zend_long);
             }
         }

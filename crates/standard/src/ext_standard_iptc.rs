@@ -1302,7 +1302,7 @@ unsafe extern "C" fn zend_parse_arg_string(
         return 0 as ::core::ffi::c_int != 0;
     }
     if check_null as ::core::ffi::c_int != 0
-        && str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -1320,7 +1320,7 @@ unsafe extern "C" fn zend_parse_arg_path_str(
     mut arg_num: uint32_t,
 ) -> bool {
     if !zend_parse_arg_str(arg, dest, check_null, arg_num)
-        || !(*dest).is_null()
+        || php_zend_type_core::ptr_is_present((*dest).is_null())
             && zend_str_has_nul_byte(*dest) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return 0 as ::core::ffi::c_int != 0;
@@ -1340,7 +1340,7 @@ unsafe extern "C" fn zend_parse_arg_path(
         return 0 as ::core::ffi::c_int != 0;
     }
     if check_null as ::core::ffi::c_int != 0
-        && str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -1692,7 +1692,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1754,7 +1754,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1833,7 +1833,7 @@ unsafe extern "C" fn zend_string_ftruncate(
             } else {
                 1 as ::core::ffi::c_int
             }) != 0
-                && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -1848,7 +1848,7 @@ unsafe extern "C" fn zend_string_ftruncate(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -1889,7 +1889,7 @@ unsafe extern "C" fn php_iptc_put1(
     if spool > 0 as ::core::ffi::c_int {
         php_output_write(&raw mut c as *const ::core::ffi::c_char, 1 as size_t);
     }
-    if !spoolbuf.is_null() {
+    if php_zend_type_core::ptr_is_present(spoolbuf.is_null()) {
         if (*spoolbuf >= spoolbuf_end as *mut ::core::ffi::c_uchar) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
@@ -1918,7 +1918,7 @@ unsafe extern "C" fn php_iptc_get1(
         cc = c as ::core::ffi::c_char;
         php_output_write(&raw mut cc as *const ::core::ffi::c_char, 1 as size_t);
     }
-    if !spoolbuf.is_null() {
+    if php_zend_type_core::ptr_is_present(spoolbuf.is_null()) {
         if (*spoolbuf >= spoolbuf_end as *mut ::core::ffi::c_uchar) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
@@ -2216,7 +2216,7 @@ pub unsafe extern "C" fn zif_iptcembed(
         jpeg_file,
         b"rb\0" as *const u8 as *const ::core::ffi::c_char,
     ) as *mut FILE;
-    if fp.is_null() {
+    if php_zend_type_core::ptr_is_absent(fp.is_null()) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -2256,7 +2256,7 @@ pub unsafe extern "C" fn zif_iptcembed(
     if php_iptc_get1(
         fp,
         spool as ::core::ffi::c_int,
-        (if !poi.is_null() {
+        (if php_zend_type_core::ptr_is_present(poi.is_null()) {
             &raw mut poi
         } else {
             ::core::ptr::null_mut::<*mut ::core::ffi::c_uchar>()
@@ -2265,7 +2265,7 @@ pub unsafe extern "C" fn zif_iptcembed(
     ) != 0xff as ::core::ffi::c_int
     {
         fclose(fp);
-        if !spoolbuf.is_null() {
+        if php_zend_type_core::ptr_is_present(spoolbuf.is_null()) {
             zend_string_efree(spoolbuf as *mut zend_string);
         }
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
@@ -2274,7 +2274,7 @@ pub unsafe extern "C" fn zif_iptcembed(
     if !(php_iptc_get1(
         fp,
         spool as ::core::ffi::c_int,
-        (if !poi.is_null() {
+        (if php_zend_type_core::ptr_is_present(poi.is_null()) {
             &raw mut poi
         } else {
             ::core::ptr::null_mut::<*mut ::core::ffi::c_uchar>()
@@ -2290,7 +2290,7 @@ pub unsafe extern "C" fn zif_iptcembed(
             marker = php_iptc_next_marker(
                 fp,
                 spool as ::core::ffi::c_int,
-                if !poi.is_null() {
+                if php_zend_type_core::ptr_is_present(poi.is_null()) {
                     &raw mut poi
                 } else {
                     ::core::ptr::null_mut::<*mut ::core::ffi::c_uchar>()
@@ -2306,7 +2306,7 @@ pub unsafe extern "C" fn zif_iptcembed(
                     fp,
                     spool as ::core::ffi::c_int,
                     marker as ::core::ffi::c_uchar,
-                    (if !poi.is_null() {
+                    (if php_zend_type_core::ptr_is_present(poi.is_null()) {
                         &raw mut poi
                     } else {
                         ::core::ptr::null_mut::<*mut ::core::ffi::c_uchar>()
@@ -2330,7 +2330,7 @@ pub unsafe extern "C" fn zif_iptcembed(
                     php_iptc_read_remaining(
                         fp,
                         spool as ::core::ffi::c_int,
-                        if !poi.is_null() {
+                        if php_zend_type_core::ptr_is_present(poi.is_null()) {
                             &raw mut poi
                         } else {
                             ::core::ptr::null_mut::<*mut ::core::ffi::c_uchar>()
@@ -2347,7 +2347,7 @@ pub unsafe extern "C" fn zif_iptcembed(
                     php_iptc_skip_variable(
                         fp,
                         spool as ::core::ffi::c_int,
-                        if !poi.is_null() {
+                        if php_zend_type_core::ptr_is_present(poi.is_null()) {
                             &raw mut poi
                         } else {
                             ::core::ptr::null_mut::<*mut ::core::ffi::c_uchar>()
@@ -2369,7 +2369,7 @@ pub unsafe extern "C" fn zif_iptcembed(
                             fp,
                             spool as ::core::ffi::c_int,
                             psheader[inx as usize] as ::core::ffi::c_uchar,
-                            (if !poi.is_null() {
+                            (if php_zend_type_core::ptr_is_present(poi.is_null()) {
                                 &raw mut poi
                             } else {
                                 ::core::ptr::null_mut::<*mut ::core::ffi::c_uchar>()
@@ -2386,7 +2386,7 @@ pub unsafe extern "C" fn zif_iptcembed(
                         fp,
                         spool as ::core::ffi::c_int,
                         (iptcdata_len >> 8 as ::core::ffi::c_int) as ::core::ffi::c_uchar,
-                        (if !poi.is_null() {
+                        (if php_zend_type_core::ptr_is_present(poi.is_null()) {
                             &raw mut poi
                         } else {
                             ::core::ptr::null_mut::<*mut ::core::ffi::c_uchar>()
@@ -2401,7 +2401,7 @@ pub unsafe extern "C" fn zif_iptcembed(
                         fp,
                         spool as ::core::ffi::c_int,
                         (iptcdata_len & 0xff as size_t) as ::core::ffi::c_uchar,
-                        (if !poi.is_null() {
+                        (if php_zend_type_core::ptr_is_present(poi.is_null()) {
                             &raw mut poi
                         } else {
                             ::core::ptr::null_mut::<*mut ::core::ffi::c_uchar>()
@@ -2418,7 +2418,7 @@ pub unsafe extern "C" fn zif_iptcembed(
                             fp,
                             spool as ::core::ffi::c_int,
                             *iptcdata.offset(inx as isize) as ::core::ffi::c_uchar,
-                            (if !poi.is_null() {
+                            (if php_zend_type_core::ptr_is_present(poi.is_null()) {
                                 &raw mut poi
                             } else {
                                 ::core::ptr::null_mut::<*mut ::core::ffi::c_uchar>()
@@ -2436,7 +2436,7 @@ pub unsafe extern "C" fn zif_iptcembed(
                     php_iptc_read_remaining(
                         fp,
                         spool as ::core::ffi::c_int,
-                        if !poi.is_null() {
+                        if php_zend_type_core::ptr_is_present(poi.is_null()) {
                             &raw mut poi
                         } else {
                             ::core::ptr::null_mut::<*mut ::core::ffi::c_uchar>()
@@ -2449,7 +2449,7 @@ pub unsafe extern "C" fn zif_iptcembed(
                     php_iptc_skip_variable(
                         fp,
                         spool as ::core::ffi::c_int,
-                        if !poi.is_null() {
+                        if php_zend_type_core::ptr_is_present(poi.is_null()) {
                             &raw mut poi
                         } else {
                             ::core::ptr::null_mut::<*mut ::core::ffi::c_uchar>()
@@ -2486,7 +2486,7 @@ pub unsafe extern "C" fn zif_iptcembed(
         }
     }
     fclose(fp);
-    if !spoolbuf.is_null() {
+    if php_zend_type_core::ptr_is_present(spoolbuf.is_null()) {
         zend_string_efree(spoolbuf as *mut zend_string);
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
@@ -2600,7 +2600,7 @@ pub unsafe extern "C" fn zif_iptcparse(
             &raw mut key as *mut ::core::ffi::c_char,
             strlen(&raw mut key as *mut ::core::ffi::c_char),
         ) as *mut zval;
-        if element.is_null() {
+        if php_zend_type_core::ptr_is_absent(element.is_null()) {
             let mut __arr_1: *mut zend_array = _zend_new_array(0 as uint32_t) as *mut zend_array;
             let mut __z_1: *mut zval = &raw mut values;
             (*__z_1).value.arr = __arr_1 as *mut zend_array;

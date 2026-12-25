@@ -1752,7 +1752,7 @@ unsafe extern "C" fn zend_parse_arg_string(
         return 0 as ::core::ffi::c_int != 0;
     }
     if check_null as ::core::ffi::c_int != 0
-        && str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -2150,7 +2150,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2540,7 +2540,7 @@ pub unsafe extern "C" fn zif_header_remove(
     ctr.line = line;
     ctr.line_len = len;
     sapi_header_op(
-        (if line.is_null() {
+        (if php_zend_type_core::ptr_is_absent(line.is_null()) {
             SAPI_HEADER_DELETE_ALL as ::core::ffi::c_int
         } else {
             SAPI_HEADER_DELETE as ::core::ffi::c_int
@@ -2600,7 +2600,7 @@ pub unsafe extern "C" fn php_setcookie(
         return FAILURE;
     }
     if !url_encode
-        && !value.is_null()
+        && php_zend_type_core::ptr_is_present(value.is_null())
         && !strpbrk(
             &raw mut (*value).val as *mut ::core::ffi::c_char,
             b",; \t\r\n\x0B\x0C\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2614,7 +2614,7 @@ pub unsafe extern "C" fn php_setcookie(
         );
         return FAILURE;
     }
-    if !path.is_null()
+    if php_zend_type_core::ptr_is_present(path.is_null())
         && !strpbrk(
             &raw mut (*path).val as *mut ::core::ffi::c_char,
             b",; \t\r\n\x0B\x0C\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2628,7 +2628,7 @@ pub unsafe extern "C" fn php_setcookie(
         );
         return FAILURE;
     }
-    if !domain.is_null()
+    if php_zend_type_core::ptr_is_present(domain.is_null())
         && !strpbrk(
             &raw mut (*domain).val as *mut ::core::ffi::c_char,
             b",; \t\r\n\x0B\x0C\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2658,7 +2658,7 @@ pub unsafe extern "C" fn php_setcookie(
         );
         return FAILURE;
     }
-    if value.is_null() || (*value).len == 0 as size_t {
+    if php_zend_type_core::ptr_is_absent(value.is_null()) || (*value).len == 0 as size_t {
         smart_str_appends(
             &raw mut buf,
             b"Set-Cookie: \0" as *const u8 as *const ::core::ffi::c_char,
@@ -2728,11 +2728,11 @@ pub unsafe extern "C" fn php_setcookie(
             smart_str_append_long(&raw mut buf, diff as zend_long);
         }
     }
-    if !path.is_null() && (*path).len != 0 {
+    if php_zend_type_core::ptr_is_present(path.is_null()) && (*path).len != 0 {
         smart_str_appends(&raw mut buf, COOKIE_PATH.as_ptr());
         smart_str_append(&raw mut buf, path);
     }
-    if !domain.is_null() && (*domain).len != 0 {
+    if php_zend_type_core::ptr_is_present(domain.is_null()) && (*domain).len != 0 {
         smart_str_appends(&raw mut buf, COOKIE_DOMAIN.as_ptr());
         smart_str_append(&raw mut buf, domain);
     }
@@ -2742,7 +2742,7 @@ pub unsafe extern "C" fn php_setcookie(
     if httponly {
         smart_str_appends(&raw mut buf, COOKIE_HTTPONLY.as_ptr());
     }
-    if !samesite.is_null() && (*samesite).len != 0 {
+    if php_zend_type_core::ptr_is_present(samesite.is_null()) && (*samesite).len != 0 {
         smart_str_appends(&raw mut buf, COOKIE_SAMESITE.as_ptr());
         smart_str_append(&raw mut buf, samesite);
     }
@@ -2808,7 +2808,7 @@ unsafe extern "C" fn php_head_parse_cookie_options_array(
         {
             key = __key;
             value = _z;
-            if key.is_null() {
+            if php_zend_type_core::ptr_is_absent(key.is_null()) {
                 zend_value_error(
                     b"%s(): option array cannot have numeric keys\0" as *const u8
                         as *const ::core::ffi::c_char,
@@ -2839,7 +2839,7 @@ unsafe extern "C" fn php_head_parse_cookie_options_array(
                         .wrapping_sub(1 as size_t),
                 ) == 0
             {
-                if !(*path).is_null() {
+                if php_zend_type_core::ptr_is_present((*path).is_null()) {
                     zend_string_release(*path);
                 }
                 *path = zval_get_string(value as *mut zval);
@@ -2854,7 +2854,7 @@ unsafe extern "C" fn php_head_parse_cookie_options_array(
                         .wrapping_sub(1 as size_t),
                 ) == 0
             {
-                if !(*domain).is_null() {
+                if php_zend_type_core::ptr_is_present((*domain).is_null()) {
                     zend_string_release(*domain);
                 }
                 *domain = zval_get_string(value as *mut zval);
@@ -2893,7 +2893,7 @@ unsafe extern "C" fn php_head_parse_cookie_options_array(
                         .wrapping_sub(1 as size_t),
                 ) == 0
             {
-                if !(*samesite).is_null() {
+                if php_zend_type_core::ptr_is_present((*samesite).is_null()) {
                     zend_string_release(*samesite);
                 }
                 *samesite = zval_get_string(value as *mut zval);
@@ -3244,7 +3244,7 @@ unsafe extern "C" fn php_setcookie_common(
         }
         return;
     }
-    if !options.is_null() {
+    if php_zend_type_core::ptr_is_present(options.is_null()) {
         if ((*execute_data).This.u2.num_args > 3 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
@@ -3295,7 +3295,7 @@ unsafe extern "C" fn php_setcookie_common(
             } else {
                 (*return_value).u1.type_info = IS_FALSE as uint32_t;
             }
-            if !options.is_null() {
+            if php_zend_type_core::ptr_is_present(options.is_null()) {
                 current_block = 18422120872567438573;
             } else {
                 current_block = 4931126274483841711;
@@ -3305,13 +3305,13 @@ unsafe extern "C" fn php_setcookie_common(
     }
     match current_block {
         18422120872567438573 => {
-            if !path.is_null() {
+            if php_zend_type_core::ptr_is_present(path.is_null()) {
                 zend_string_release(path as *mut zend_string);
             }
-            if !domain.is_null() {
+            if php_zend_type_core::ptr_is_present(domain.is_null()) {
                 zend_string_release(domain as *mut zend_string);
             }
-            if !samesite.is_null() {
+            if php_zend_type_core::ptr_is_present(samesite.is_null()) {
                 zend_string_release(samesite as *mut zend_string);
             }
         }
@@ -3428,7 +3428,7 @@ pub unsafe extern "C" fn zif_headers_sent(
                     != 0
             {
                 let mut ref_0: *mut zend_reference = (*_zv_1).value.ref_0;
-                if !(*ref_0).sources.ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     zend_try_assign_typed_ref_long(ref_0, line as zend_long);
                     current_block_90 = 2616667235040759262;
@@ -3459,7 +3459,7 @@ pub unsafe extern "C" fn zif_headers_sent(
     }
     match current_block_125 {
         14443615127614586458 => {
-            if !file.is_null() {
+            if php_zend_type_core::ptr_is_present(file.is_null()) {
                 let mut current_block_106: u64;
                 let mut _zv_2: *mut zval = arg1;
                 if 1 as ::core::ffi::c_int != 0
@@ -3468,7 +3468,7 @@ pub unsafe extern "C" fn zif_headers_sent(
                         != 0
                 {
                     let mut ref_1: *mut zend_reference = (*_zv_2).value.ref_0;
-                    if !(*ref_1).sources.ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+                    if php_zend_type_core::ptr_is_present((*ref_1).sources.ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
                         zend_try_assign_typed_ref_string(ref_1, file);
@@ -3502,7 +3502,7 @@ pub unsafe extern "C" fn zif_headers_sent(
                         != 0
                 {
                     let mut ref_2: *mut zend_reference = (*_zv_3).value.ref_0;
-                    if !(*ref_2).sources.ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+                    if php_zend_type_core::ptr_is_present((*ref_2).sources.ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
                         zend_try_assign_typed_ref_empty_string(ref_2);
@@ -3541,7 +3541,7 @@ unsafe extern "C" fn php_head_apply_header_list_to_hash(
     mut arg: *mut ::core::ffi::c_void,
 ) {
     let mut sapi_header: *mut sapi_header_struct = data as *mut sapi_header_struct;
-    if !arg.is_null() && !sapi_header.is_null() {
+    if php_zend_type_core::ptr_is_present(arg.is_null()) && php_zend_type_core::ptr_is_present(sapi_header.is_null()) {
         add_next_index_string(arg as *mut zval, (*sapi_header).header);
     }
 }
@@ -3656,7 +3656,7 @@ pub unsafe extern "C" fn zif_http_response_code(
             let mut output_start_filename: *const ::core::ffi::c_char =
                 php_output_get_start_filename();
             let mut output_start_lineno: ::core::ffi::c_int = php_output_get_start_lineno();
-            if !output_start_filename.is_null() {
+            if php_zend_type_core::ptr_is_present(output_start_filename.is_null()) {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     E_WARNING,
@@ -3676,7 +3676,7 @@ pub unsafe extern "C" fn zif_http_response_code(
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         }
-        if !sapi_globals.sapi_headers.http_status_line.is_null() {
+        if php_zend_type_core::ptr_is_present(sapi_globals.sapi_headers.http_status_line.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -3714,7 +3714,7 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if (*str).s.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         current_block_11 = 9107387162489249744;
     } else {
         len = len.wrapping_add((*(*str).s).len);
@@ -3765,7 +3765,7 @@ unsafe extern "C" fn smart_str_alloc(
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_free_ex(mut str: *mut smart_str, mut persistent: bool) {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         zend_string_release_ex((*str).s as *mut zend_string, persistent);
         (*str).s = ::core::ptr::null_mut::<zend_string>();
     }

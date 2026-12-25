@@ -1620,7 +1620,7 @@ unsafe extern "C" fn zend_parse_arg_string(
     }
     let mut current_block_8: u64;
     if check_null as ::core::ffi::c_int != 0
-        && str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         current_block_8 = 14916268686031723178;
     } else {
@@ -1971,7 +1971,7 @@ unsafe extern "C" fn zend_string_falloc(
     }) as *mut zend_string;
     let mut current_block_1: u64;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         current_block_1 = 792017965103506125;
     } else {
@@ -2043,7 +2043,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     }) as *mut zend_string;
     let mut current_block_1: u64;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         current_block_1 = 792017965103506125;
     } else {
@@ -2096,7 +2096,7 @@ unsafe extern "C" fn zend_string_finit(
     );
     let mut current_block_1: u64;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         current_block_1 = 792017965103506125;
     } else {
@@ -2319,7 +2319,7 @@ unsafe extern "C" fn zval_get_tmp_string(
 #[inline(always)]
 unsafe extern "C" fn zend_tmp_string_release(mut tmp: *mut zend_string) {
     let mut current_block_1: u64;
-    if !tmp.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(tmp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         current_block_1 = 18088007599891946824;
     } else {
         current_block_1 = 6239978542346980191;
@@ -4846,7 +4846,7 @@ pub unsafe extern "C" fn zif_unpack(
                                         5790857258831596080 => {}
                                         _ => {
                                             let mut current_block_249: u64;
-                                            if !real_name.is_null() {
+                                            if php_zend_type_core::ptr_is_present(real_name.is_null()) {
                                                 current_block_249 = 11573789974424595537;
                                             } else {
                                                 current_block_249 = 6936584767197543976;
@@ -5445,7 +5445,7 @@ pub unsafe extern "C" fn zif_unpack(
                             match current_block {
                                 4660169784392089448 => {
                                     let mut current_block_374: u64;
-                                    if !real_name.is_null() {
+                                    if php_zend_type_core::ptr_is_present(real_name.is_null()) {
                                         current_block_374 = 11924925386998228636;
                                     } else {
                                         current_block_374 = 1771714053403391377;
@@ -5470,7 +5470,7 @@ pub unsafe extern "C" fn zif_unpack(
                                 _ => {}
                             }
                             let mut current_block_377: u64;
-                            if !real_name.is_null() {
+                            if php_zend_type_core::ptr_is_present(real_name.is_null()) {
                                 current_block_377 = 2757691970708669645;
                             } else {
                                 current_block_377 = 8478868103403534984;

@@ -165,7 +165,7 @@ unsafe extern "C" fn AvifInfoInternalRead(
 ) -> AvifInfoInternalStatus {
     *data =
         (*stream).read.expect("non-null function pointer")((*stream).stream, num_bytes as size_t);
-    if (*data).is_null() {
+    if php_zend_type_core::ptr_is_absent((*data).is_null()) {
         return kTruncated;
     }
     (*stream).num_read_bytes = (*stream).num_read_bytes.wrapping_add(num_bytes as uint64_t);
@@ -1603,7 +1603,7 @@ pub unsafe extern "C" fn AvifInfoIdentify(
     stream.data_size = data_size;
     return AvifInfoIdentifyStream(
         &raw mut stream as *mut ::core::ffi::c_void,
-        if data.is_null() {
+        if php_zend_type_core::ptr_is_absent(data.is_null()) {
             None
         } else {
             Some(
@@ -1625,7 +1625,7 @@ pub unsafe extern "C" fn AvifInfoGetFeatures(
 ) -> AvifInfoStatus {
     let status: AvifInfoStatus = AvifInfoIdentify(data, data_size) as AvifInfoStatus;
     if status as ::core::ffi::c_uint != kAvifInfoOk as ::core::ffi::c_int as ::core::ffi::c_uint {
-        if !features.is_null() {
+        if php_zend_type_core::ptr_is_present(features.is_null()) {
             memset(
                 features as *mut ::core::ffi::c_void,
                 0 as ::core::ffi::c_int,
@@ -1642,7 +1642,7 @@ pub unsafe extern "C" fn AvifInfoGetFeatures(
     stream.data_size = data_size;
     return AvifInfoGetFeaturesStream(
         &raw mut stream as *mut ::core::ffi::c_void,
-        if data.is_null() {
+        if php_zend_type_core::ptr_is_absent(data.is_null()) {
             None
         } else {
             Some(
@@ -1685,7 +1685,7 @@ pub unsafe extern "C" fn AvifInfoGetFeaturesStream(
     mut skip: skip_stream_t,
     mut features: *mut AvifInfoFeatures,
 ) -> AvifInfoStatus {
-    if !features.is_null() {
+    if php_zend_type_core::ptr_is_present(features.is_null()) {
         memset(
             features as *mut ::core::ffi::c_void,
             0 as ::core::ffi::c_int,
@@ -1760,7 +1760,7 @@ pub unsafe extern "C" fn AvifInfoGetFeaturesStream(
         &raw mut internal_features,
     ) as AvifInfoInternalStatus;
     if status as ::core::ffi::c_uint == kFound as ::core::ffi::c_int as ::core::ffi::c_uint
-        && !features.is_null()
+        && php_zend_type_core::ptr_is_present(features.is_null())
     {
         memcpy(
             features as *mut ::core::ffi::c_void,

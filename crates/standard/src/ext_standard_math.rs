@@ -1293,7 +1293,7 @@ unsafe extern "C" fn zend_parse_arg_string(
         return 0 as ::core::ffi::c_int != 0;
     }
     if check_null as ::core::ffi::c_int != 0
-        && str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -1695,7 +1695,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2309,7 +2309,7 @@ pub unsafe extern "C" fn zif_round(
             };
         }
     }
-    if !mode_object.is_null() {
+    if php_zend_type_core::ptr_is_present(mode_object.is_null()) {
         mode = php_math_round_mode_from_enum(mode_object) as zend_long;
     }
     match mode {
@@ -5204,7 +5204,7 @@ pub unsafe extern "C" fn zif_base_convert(
     }
     _php_math_basetozval(number, frombase as ::core::ffi::c_int, &raw mut temp);
     result = _php_math_zvaltobase(&raw mut temp, tobase as ::core::ffi::c_int);
-    if result.is_null() {
+    if php_zend_type_core::ptr_is_absent(result.is_null()) {
         return;
     }
     let mut __z_2: *mut zval = return_value;
@@ -5267,7 +5267,7 @@ pub unsafe extern "C" fn _php_math_number_format_ex(
         dec,
         d,
     );
-    if tmpbuf.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmpbuf.is_null()) {
         return ::core::ptr::null_mut::<zend_string>();
     } else if *(*__ctype_b_loc()).offset(
         *(&raw mut (*tmpbuf).val as *mut ::core::ffi::c_char)
@@ -5290,13 +5290,13 @@ pub unsafe extern "C" fn _php_math_number_format_ex(
     } else {
         dp = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if !dp.is_null() {
+    if php_zend_type_core::ptr_is_present(dp.is_null()) {
         integral = dp.offset_from(&raw mut (*tmpbuf).val as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as size_t;
     } else {
         integral = (*tmpbuf).len;
     }
-    if !thousand_sep.is_null() {
+    if php_zend_type_core::ptr_is_present(thousand_sep.is_null()) {
         integral = zend_safe_addmult(
             integral.wrapping_sub(1 as size_t).wrapping_div(3 as size_t),
             thousand_sep_len,
@@ -5307,7 +5307,7 @@ pub unsafe extern "C" fn _php_math_number_format_ex(
     reslen = integral;
     if dec != 0 {
         reslen = reslen.wrapping_add(dec as size_t);
-        if !dec_point.is_null() {
+        if php_zend_type_core::ptr_is_present(dec_point.is_null()) {
             reslen = zend_safe_addmult(
                 reslen,
                 1 as size_t,
@@ -5327,7 +5327,7 @@ pub unsafe extern "C" fn _php_math_number_format_ex(
         (&raw const (*tmpbuf).val).cast::<u8>(),
         (*tmpbuf).len,
     );
-    let (integral_digits, fraction_digits): (&[u8], &[u8]) = if dp.is_null() {
+    let (integral_digits, fraction_digits): (&[u8], &[u8]) = if php_zend_type_core::ptr_is_absent(dp.is_null()) {
         (tmp, &[])
     } else {
         let at = dp.offset_from(&raw mut (*tmpbuf).val as *mut ::core::ffi::c_char) as usize;
@@ -5341,9 +5341,9 @@ pub unsafe extern "C" fn _php_math_number_format_ex(
         integral_digits,
         fraction_digits,
         dec as usize,
-        (!dec_point.is_null())
+        (php_zend_type_core::ptr_is_present(dec_point.is_null()))
             .then(|| ::core::slice::from_raw_parts(dec_point.cast::<u8>(), dec_point_len)),
-        (!thousand_sep.is_null())
+        (php_zend_type_core::ptr_is_present(thousand_sep.is_null()))
             .then(|| ::core::slice::from_raw_parts(thousand_sep.cast::<u8>(), thousand_sep_len)),
         is_negative != 0,
         out,
@@ -5427,7 +5427,7 @@ pub unsafe extern "C" fn _php_math_number_format_long(
     let digits = tmpnum.to_string();
     tmpbuf = zend_string_init(digits.as_ptr().cast(), digits.len(), false);
     reslen = (*tmpbuf).len;
-    if !thousand_sep.is_null() {
+    if php_zend_type_core::ptr_is_present(thousand_sep.is_null()) {
         reslen = zend_safe_addmult(
             reslen.wrapping_sub(1 as size_t).wrapping_div(3 as size_t),
             thousand_sep_len,
@@ -5438,7 +5438,7 @@ pub unsafe extern "C" fn _php_math_number_format_long(
     reslen = reslen.wrapping_add(is_negative as size_t);
     if dec > 0 as zend_long {
         reslen = reslen.wrapping_add(dec as size_t);
-        if !dec_point.is_null() {
+        if php_zend_type_core::ptr_is_present(dec_point.is_null()) {
             reslen = zend_safe_addmult(
                 reslen,
                 1 as size_t,
@@ -5463,9 +5463,9 @@ pub unsafe extern "C" fn _php_math_number_format_long(
         digits,
         &[],
         if dec > 0 as zend_long { dec as usize } else { 0 },
-        (!dec_point.is_null())
+        (php_zend_type_core::ptr_is_present(dec_point.is_null()))
             .then(|| ::core::slice::from_raw_parts(dec_point.cast::<u8>(), dec_point_len)),
-        (!thousand_sep.is_null())
+        (php_zend_type_core::ptr_is_present(thousand_sep.is_null()))
             .then(|| ::core::slice::from_raw_parts(thousand_sep.cast::<u8>(), thousand_sep_len)),
         is_negative != 0,
         out,
@@ -5663,11 +5663,11 @@ pub unsafe extern "C" fn zif_number_format(
         }
         return;
     }
-    if dec_point.is_null() {
+    if php_zend_type_core::ptr_is_absent(dec_point.is_null()) {
         dec_point = b".\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
         dec_point_len = 1 as size_t;
     }
-    if thousand_sep.is_null() {
+    if php_zend_type_core::ptr_is_absent(thousand_sep.is_null()) {
         thousand_sep =
             b",\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
         thousand_sep_len = 1 as size_t;

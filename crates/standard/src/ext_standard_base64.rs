@@ -1394,7 +1394,7 @@ unsafe extern "C" fn zend_parse_arg_string(
     }
     let mut current_block_8: u64;
     if check_null as ::core::ffi::c_int != 0
-        && str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         current_block_8 = 14916268686031723178;
     } else {
@@ -1745,7 +1745,7 @@ unsafe extern "C" fn zend_string_falloc(
     }) as *mut zend_string;
     let mut current_block_1: u64;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         current_block_1 = 792017965103506125;
     } else {
@@ -1817,7 +1817,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     }) as *mut zend_string;
     let mut current_block_1: u64;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         current_block_1 = 792017965103506125;
     } else {
@@ -3240,7 +3240,7 @@ pub unsafe extern "C" fn zif_base64_decode(
     }
     result = php_base64_decode_ex(str as *mut ::core::ffi::c_uchar, str_len, strict);
     let mut current_block_96: u64;
-    if !result.is_null() {
+    if php_zend_type_core::ptr_is_present(result.is_null()) {
         current_block_96 = 54079586644752974;
     } else {
         current_block_96 = 18383263831861166299;

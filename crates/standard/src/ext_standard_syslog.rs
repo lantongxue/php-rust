@@ -1335,7 +1335,7 @@ unsafe extern "C" fn zend_parse_arg_string(
         return 0 as ::core::ffi::c_int != 0;
     }
     if check_null as ::core::ffi::c_int != 0
-        && str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -1360,7 +1360,7 @@ pub unsafe extern "C" fn zm_deactivate_syslog(
     if core_globals.have_called_openlog {
         php_closelog();
     }
-    if !basic_globals.syslog_device.is_null() {
+    if php_zend_type_core::ptr_is_present(basic_globals.syslog_device.is_null()) {
         free(basic_globals.syslog_device as *mut ::core::ffi::c_void);
         basic_globals.syslog_device = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
@@ -1514,7 +1514,7 @@ pub unsafe extern "C" fn zif_openlog(
         }
         return;
     }
-    if !basic_globals.syslog_device.is_null() {
+    if php_zend_type_core::ptr_is_present(basic_globals.syslog_device.is_null()) {
         free(basic_globals.syslog_device as *mut ::core::ffi::c_void);
     }
     basic_globals.syslog_device = zend_strndup(ident, ident_len);
@@ -1538,7 +1538,7 @@ pub unsafe extern "C" fn zif_closelog(
         return;
     }
     php_closelog();
-    if !basic_globals.syslog_device.is_null() {
+    if php_zend_type_core::ptr_is_present(basic_globals.syslog_device.is_null()) {
         free(basic_globals.syslog_device as *mut ::core::ffi::c_void);
         basic_globals.syslog_device = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }

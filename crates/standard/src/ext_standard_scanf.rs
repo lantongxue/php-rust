@@ -1391,7 +1391,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1505,7 +1505,7 @@ unsafe extern "C" fn CharInSet(
 }
 unsafe extern "C" fn ReleaseCharSet(mut cset: *mut CharSet) {
     _efree((*cset).chars as *mut ::core::ffi::c_void);
-    if !(*cset).ranges.is_null() {
+    if php_zend_type_core::ptr_is_present((*cset).ranges.is_null()) {
         _efree((*cset).ranges as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void);
     }
 }
@@ -1525,7 +1525,7 @@ pub unsafe extern "C" fn ValidateFormat(
     });
     match result {
         Ok(total) => {
-            if !totalSubs.is_null() {
+            if php_zend_type_core::ptr_is_present(totalSubs.is_null()) {
                 *totalSubs = total;
             }
             SUCCESS as ::core::ffi::c_int
@@ -1769,7 +1769,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                                                 != 0
                                         {
                                             let mut ref_0: *mut zend_reference = (*_zv).value.ref_0;
-                                            if !(*ref_0).sources.ptr.is_null() as ::core::ffi::c_int
+                                            if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int
                                                 as ::core::ffi::c_long
                                                 != 0
                                             {
@@ -2020,7 +2020,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                                             {
                                                 let mut ref_1: *mut zend_reference =
                                                     (*_zv_0).value.ref_0;
-                                                if !(*ref_1).sources.ptr.is_null()
+                                                if php_zend_type_core::ptr_is_present((*ref_1).sources.ptr.is_null())
                                                     as ::core::ffi::c_int
                                                     as ::core::ffi::c_long
                                                     != 0
@@ -2128,7 +2128,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                                             {
                                                 let mut ref_2: *mut zend_reference =
                                                     (*_zv_1).value.ref_0;
-                                                if !(*ref_2).sources.ptr.is_null()
+                                                if php_zend_type_core::ptr_is_present((*ref_2).sources.ptr.is_null())
                                                     as ::core::ffi::c_int
                                                     as ::core::ffi::c_long
                                                     != 0
@@ -2343,7 +2343,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                                                     {
                                                         let mut ref_3: *mut zend_reference =
                                                             (*_zv_2).value.ref_0;
-                                                        if !(*ref_3).sources.ptr.is_null()
+                                                        if php_zend_type_core::ptr_is_present((*ref_3).sources.ptr.is_null())
                                                             as ::core::ffi::c_int
                                                             as ::core::ffi::c_long
                                                             != 0
@@ -2410,7 +2410,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                                                 {
                                                     let mut ref_4: *mut zend_reference =
                                                         (*_zv_3).value.ref_0;
-                                                    if !(*ref_4).sources.ptr.is_null()
+                                                    if php_zend_type_core::ptr_is_present((*ref_4).sources.ptr.is_null())
                                                         as ::core::ffi::c_int
                                                         as ::core::ffi::c_long
                                                         != 0
@@ -2557,7 +2557,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                                             {
                                                 let mut ref_5: *mut zend_reference =
                                                     (*_zv_4).value.ref_0;
-                                                if !(*ref_5).sources.ptr.is_null()
+                                                if php_zend_type_core::ptr_is_present((*ref_5).sources.ptr.is_null())
                                                     as ::core::ffi::c_int
                                                     as ::core::ffi::c_long
                                                     != 0

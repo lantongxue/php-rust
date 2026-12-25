@@ -1573,7 +1573,7 @@ unsafe extern "C" fn zval_get_tmp_string(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_tmp_string_release(mut tmp: *mut zend_string) {
-    if !tmp.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(tmp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         zend_string_release_ex(tmp as *mut zend_string, 0 as ::core::ffi::c_int != 0);
     }
 }
@@ -1598,7 +1598,7 @@ unsafe extern "C" fn strfilter_rot13_filter(
 ) -> php_stream_filter_status_t {
     let mut bucket: *mut php_stream_bucket = ::core::ptr::null_mut::<php_stream_bucket>();
     let mut consumed: size_t = 0 as size_t;
-    while !(*buckets_in).head.is_null() {
+    while php_zend_type_core::ptr_is_present((*buckets_in).head.is_null()) {
         bucket = php_stream_bucket_make_writeable((*buckets_in).head);
         php_strtr(
             (*bucket).buf,
@@ -1610,7 +1610,7 @@ unsafe extern "C" fn strfilter_rot13_filter(
         consumed = consumed.wrapping_add((*bucket).buflen);
         php_stream_bucket_append(buckets_out, bucket);
     }
-    if !bytes_consumed.is_null() {
+    if php_zend_type_core::ptr_is_present(bytes_consumed.is_null()) {
         *bytes_consumed = consumed;
     }
     return PSFS_PASS_ON;
@@ -1671,7 +1671,7 @@ unsafe extern "C" fn strfilter_toupper_filter(
 ) -> php_stream_filter_status_t {
     let mut bucket: *mut php_stream_bucket = ::core::ptr::null_mut::<php_stream_bucket>();
     let mut consumed: size_t = 0 as size_t;
-    while !(*buckets_in).head.is_null() {
+    while php_zend_type_core::ptr_is_present((*buckets_in).head.is_null()) {
         bucket = php_stream_bucket_make_writeable((*buckets_in).head);
         php_strtr(
             (*bucket).buf,
@@ -1683,7 +1683,7 @@ unsafe extern "C" fn strfilter_toupper_filter(
         consumed = consumed.wrapping_add((*bucket).buflen);
         php_stream_bucket_append(buckets_out, bucket);
     }
-    if !bytes_consumed.is_null() {
+    if php_zend_type_core::ptr_is_present(bytes_consumed.is_null()) {
         *bytes_consumed = consumed;
     }
     return PSFS_PASS_ON;
@@ -1698,7 +1698,7 @@ unsafe extern "C" fn strfilter_tolower_filter(
 ) -> php_stream_filter_status_t {
     let mut bucket: *mut php_stream_bucket = ::core::ptr::null_mut::<php_stream_bucket>();
     let mut consumed: size_t = 0 as size_t;
-    while !(*buckets_in).head.is_null() {
+    while php_zend_type_core::ptr_is_present((*buckets_in).head.is_null()) {
         bucket = php_stream_bucket_make_writeable((*buckets_in).head);
         php_strtr(
             (*bucket).buf,
@@ -1710,7 +1710,7 @@ unsafe extern "C" fn strfilter_tolower_filter(
         consumed = consumed.wrapping_add((*bucket).buflen);
         php_stream_bucket_append(buckets_out, bucket);
     }
-    if !bytes_consumed.is_null() {
+    if php_zend_type_core::ptr_is_present(bytes_consumed.is_null()) {
         *bytes_consumed = consumed;
     }
     return PSFS_PASS_ON;
@@ -2091,7 +2091,7 @@ unsafe extern "C" fn php_conv_base64_encode_ctor(
     (*inst).erem_len = 0 as size_t;
     (*inst).line_ccnt = line_len;
     (*inst).line_len = line_len;
-    if !lbchars.is_null() {
+    if php_zend_type_core::ptr_is_present(lbchars.is_null()) {
         (*inst).lbchars = if lbchars_dup != 0 {
             (if persistent as ::core::ffi::c_int != 0 {
                 zend_strndup(lbchars, lbchars_len)
@@ -2110,7 +2110,7 @@ unsafe extern "C" fn php_conv_base64_encode_ctor(
     return PHP_CONV_ERR_SUCCESS;
 }
 unsafe extern "C" fn php_conv_base64_encode_dtor(mut inst: *mut php_conv_base64_encode) {
-    if (*inst).lbchars_dup != 0 && !(*inst).lbchars.is_null() {
+    if (*inst).lbchars_dup != 0 && php_zend_type_core::ptr_is_present((*inst).lbchars.is_null()) {
         if (*inst).persistent as ::core::ffi::c_int != 0 {
             free((*inst).lbchars as *mut ::core::ffi::c_void);
         } else {
@@ -2135,7 +2135,7 @@ unsafe extern "C" fn php_conv_base64_encode_flush(
     match (*inst).erem_len {
         0 => {}
         1 => {
-            if line_ccnt < 4 as ::core::ffi::c_uint && !(*inst).lbchars.is_null() {
+            if line_ccnt < 4 as ::core::ffi::c_uint && php_zend_type_core::ptr_is_present((*inst).lbchars.is_null()) {
                 if ocnt < (*inst).lbchars_len {
                     return PHP_CONV_ERR_TOO_BIG;
                 }
@@ -2174,7 +2174,7 @@ unsafe extern "C" fn php_conv_base64_encode_flush(
             }
         }
         2 => {
-            if line_ccnt < 4 as ::core::ffi::c_uint && !(*inst).lbchars.is_null() {
+            if line_ccnt < 4 as ::core::ffi::c_uint && php_zend_type_core::ptr_is_present((*inst).lbchars.is_null()) {
                 if ocnt < (*inst).lbchars_len {
                     return PHP_CONV_ERR_TOO_BIG;
                 }
@@ -2241,7 +2241,7 @@ unsafe extern "C" fn php_conv_base64_encode_convert(
     let mut ps: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut pd: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut line_ccnt: ::core::ffi::c_uint = 0;
-    if in_pp.is_null() || in_left_p.is_null() {
+    if php_zend_type_core::ptr_is_absent(in_pp.is_null()) || php_zend_type_core::ptr_is_absent(in_left_p.is_null()) {
         return php_conv_base64_encode_flush(inst, in_pp, in_left_p, out_pp, out_left_p);
     }
     pd = *out_pp as *mut ::core::ffi::c_uchar;
@@ -2252,7 +2252,7 @@ unsafe extern "C" fn php_conv_base64_encode_convert(
     match (*inst).erem_len {
         1 => {
             if icnt >= 2 as size_t {
-                if line_ccnt < 4 as ::core::ffi::c_uint && !(*inst).lbchars.is_null() {
+                if line_ccnt < 4 as ::core::ffi::c_uint && php_zend_type_core::ptr_is_present((*inst).lbchars.is_null()) {
                     if ocnt < (*inst).lbchars_len {
                         return PHP_CONV_ERR_TOO_BIG;
                     }
@@ -2313,7 +2313,7 @@ unsafe extern "C" fn php_conv_base64_encode_convert(
         }
         2 => {
             if icnt >= 1 as size_t {
-                if (*inst).line_ccnt < 4 as ::core::ffi::c_uint && !(*inst).lbchars.is_null() {
+                if (*inst).line_ccnt < 4 as ::core::ffi::c_uint && php_zend_type_core::ptr_is_present((*inst).lbchars.is_null()) {
                     if ocnt < (*inst).lbchars_len {
                         return PHP_CONV_ERR_TOO_BIG;
                     }
@@ -2384,7 +2384,7 @@ unsafe extern "C" fn php_conv_base64_encode_convert(
             }
             _ => {
                 if icnt >= 3 as size_t {
-                    if line_ccnt < 4 as ::core::ffi::c_uint && !(*inst).lbchars.is_null() {
+                    if line_ccnt < 4 as ::core::ffi::c_uint && php_zend_type_core::ptr_is_present((*inst).lbchars.is_null()) {
                         if ocnt < (*inst).lbchars_len {
                             ::core::ptr::write_volatile(
                                 &mut err as *mut php_conv_err_t,
@@ -2775,7 +2775,7 @@ unsafe extern "C" fn php_conv_base64_decode_convert(
     let mut ocnt: size_t = 0;
     let mut ustat: ::core::ffi::c_uint = 0;
     static mut nbitsof_pack: ::core::ffi::c_uint = 8 as ::core::ffi::c_uint;
-    if in_pp.is_null() || in_left_p.is_null() {
+    if php_zend_type_core::ptr_is_absent(in_pp.is_null()) || php_zend_type_core::ptr_is_absent(in_left_p.is_null()) {
         if (*inst).eos != 0 || (*inst).urem_nbits == 0 as ::core::ffi::c_uint {
             return PHP_CONV_ERR_SUCCESS;
         }
@@ -2875,7 +2875,7 @@ pub const PHP_CONV_QPRINT_OPT_BINARY: ::core::ffi::c_int = 0x1 as ::core::ffi::c
 pub const PHP_CONV_QPRINT_OPT_FORCE_ENCODE_FIRST: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
 unsafe extern "C" fn php_conv_qprint_encode_dtor(base: *mut php_conv) {
     let inst = base.cast::<php_conv_qprint_encode>();
-    if (*inst).lbchars_dup != 0 && !(*inst).lbchars.is_null() {
+    if (*inst).lbchars_dup != 0 && php_zend_type_core::ptr_is_present((*inst).lbchars.is_null()) {
         if (*inst).persistent as ::core::ffi::c_int != 0 {
             free((*inst).lbchars as *mut ::core::ffi::c_void);
         } else {
@@ -2892,7 +2892,7 @@ unsafe extern "C" fn php_conv_qprint_encode_convert(
 ) -> php_conv_err_t {
     // In the filter ABI, base points to the leading converter header.
     let inst = &mut *base.cast::<php_conv_qprint_encode>();
-    if in_pp.is_null() || in_left_p.is_null() {
+    if php_zend_type_core::ptr_is_absent(in_pp.is_null()) || php_zend_type_core::ptr_is_absent(in_left_p.is_null()) {
         return PHP_CONV_ERR_SUCCESS;
     }
 
@@ -2911,7 +2911,7 @@ unsafe extern "C" fn php_conv_qprint_encode_convert(
             *out_left_p,
         )
     };
-    let separator = if inst.lbchars.is_null() {
+    let separator = if php_zend_type_core::ptr_is_absent(inst.lbchars.is_null()) {
         None
     } else {
         Some(core::slice::from_raw_parts(
@@ -2943,7 +2943,7 @@ unsafe extern "C" fn php_conv_qprint_encode_ctor(
     mut opts: ::core::ffi::c_int,
     mut persistent: bool,
 ) -> php_conv_err_t {
-    if line_len < 4 as ::core::ffi::c_uint && !lbchars.is_null() {
+    if line_len < 4 as ::core::ffi::c_uint && php_zend_type_core::ptr_is_present(lbchars.is_null()) {
         return PHP_CONV_ERR_TOO_BIG;
     }
     (*inst)._super.convert_op = Some(php_conv_qprint_encode_convert);
@@ -2954,7 +2954,7 @@ unsafe extern "C" fn php_conv_qprint_encode_ctor(
         opts & PHP_CONV_QPRINT_OPT_FORCE_ENCODE_FIRST != 0,
         core::ffi::c_char::MIN != 0,
     ));
-    if !lbchars.is_null() {
+    if php_zend_type_core::ptr_is_present(lbchars.is_null()) {
         (*inst).lbchars = if lbchars_dup != 0 {
             (if persistent as ::core::ffi::c_int != 0 {
                 zend_strndup(lbchars, lbchars_len)
@@ -2975,7 +2975,7 @@ unsafe extern "C" fn php_conv_qprint_encode_ctor(
 }
 unsafe extern "C" fn php_conv_qprint_decode_dtor(base: *mut php_conv) {
     let inst = base.cast::<php_conv_qprint_decode>();
-    if (*inst).lbchars_dup != 0 && !(*inst).lbchars.is_null() {
+    if (*inst).lbchars_dup != 0 && php_zend_type_core::ptr_is_present((*inst).lbchars.is_null()) {
         if (*inst).persistent as ::core::ffi::c_int != 0 {
             free((*inst).lbchars as *mut ::core::ffi::c_void);
         } else {
@@ -2994,7 +2994,7 @@ unsafe extern "C" fn php_conv_qprint_decode_convert(
 
     // In the filter ABI, base points to the leading converter header.
     let inst = &mut *base.cast::<php_conv_qprint_decode>();
-    if in_pp.is_null() || in_left_p.is_null() {
+    if php_zend_type_core::ptr_is_absent(in_pp.is_null()) || php_zend_type_core::ptr_is_absent(in_left_p.is_null()) {
         return if inst.state.is_finished() {
             PHP_CONV_ERR_SUCCESS
         } else {
@@ -3017,7 +3017,7 @@ unsafe extern "C" fn php_conv_qprint_decode_convert(
             *out_left_p,
         )
     };
-    let separator = if inst.lbchars.is_null() {
+    let separator = if php_zend_type_core::ptr_is_absent(inst.lbchars.is_null()) {
         None
     } else {
         Some(core::slice::from_raw_parts(
@@ -3050,7 +3050,7 @@ unsafe extern "C" fn php_conv_qprint_decode_ctor(
     (*inst)._super.convert_op = Some(php_conv_qprint_decode_convert);
     (*inst)._super.dtor = Some(php_conv_qprint_decode_dtor);
     (&raw mut (*inst).state).write(php_quoted_printable::StreamDecoder::default());
-    if !lbchars.is_null() {
+    if php_zend_type_core::ptr_is_present(lbchars.is_null()) {
         (*inst).lbchars = if lbchars_dup != 0 {
             (if persistent as ::core::ffi::c_int != 0 {
                 zend_strndup(lbchars, lbchars_len)
@@ -3089,7 +3089,7 @@ unsafe extern "C" fn php_conv_get_string_prop_ex(
         field_name,
         field_name_len.wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !tmpval.is_null() {
+    if php_zend_type_core::ptr_is_present(tmpval.is_null()) {
         let mut tmp: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut str: *mut zend_string = zval_get_tmp_string(tmpval as *mut zval, &raw mut tmp);
         *pretval = (if persistent as ::core::ffi::c_int != 0 {
@@ -3186,7 +3186,7 @@ unsafe extern "C" fn php_conv_get_ulong_prop_ex(
         field_name,
         field_name_len.wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !tmpval.is_null() {
+    if php_zend_type_core::ptr_is_present(tmpval.is_null()) {
         let mut lval: zend_long = zval_get_long(tmpval);
         if lval < 0 as zend_long {
             *pretval = 0 as zend_ulong;
@@ -3210,7 +3210,7 @@ unsafe extern "C" fn php_conv_get_bool_prop_ex(
         field_name,
         field_name_len.wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !tmpval.is_null() {
+    if php_zend_type_core::ptr_is_present(tmpval.is_null()) {
         *pretval = zend_is_true(tmpval);
         return PHP_CONV_ERR_SUCCESS;
     } else {
@@ -3248,7 +3248,7 @@ unsafe extern "C" fn php_conv_open(
             let mut lbchars: *mut ::core::ffi::c_char =
                 ::core::ptr::null_mut::<::core::ffi::c_char>();
             let mut lbchars_len: size_t = 0;
-            if !options.is_null() {
+            if php_zend_type_core::ptr_is_present(options.is_null()) {
                 php_conv_get_string_prop_ex(
                     options,
                     &raw mut lbchars,
@@ -3266,7 +3266,7 @@ unsafe extern "C" fn php_conv_open(
                     ::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t,
                 );
                 if line_len < 4 as ::core::ffi::c_uint {
-                    if !lbchars.is_null() {
+                    if php_zend_type_core::ptr_is_present(lbchars.is_null()) {
                         if 0 as ::core::ffi::c_int != 0 {
                             free(lbchars as *mut ::core::ffi::c_void);
                         } else {
@@ -3274,7 +3274,7 @@ unsafe extern "C" fn php_conv_open(
                         };
                     }
                     lbchars = ::core::ptr::null_mut::<::core::ffi::c_char>();
-                } else if lbchars.is_null() {
+                } else if php_zend_type_core::ptr_is_absent(lbchars.is_null()) {
                     lbchars = if 0 as ::core::ffi::c_int != 0 {
                         __zend_strdup(b"\r\n\0" as *const u8 as *const ::core::ffi::c_char)
                     } else {
@@ -3376,7 +3376,7 @@ unsafe extern "C" fn php_conv_open(
             } else {
                 _emalloc(::core::mem::size_of::<php_conv_base64_encode>() as size_t)
             }) as *mut php_conv;
-            if !lbchars.is_null() {
+            if php_zend_type_core::ptr_is_present(lbchars.is_null()) {
                 if php_conv_base64_encode_ctor(
                     retval as *mut php_conv_base64_encode,
                     line_len,
@@ -3519,7 +3519,7 @@ unsafe extern "C" fn php_conv_open(
                 ::core::ptr::null_mut::<::core::ffi::c_char>();
             let mut lbchars_len_0: size_t = 0;
             let mut opts: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-            if !options.is_null() {
+            if php_zend_type_core::ptr_is_present(options.is_null()) {
                 let mut opt_binary: bool = false_0 != 0;
                 let mut opt_force_encode_first: bool = false_0 != 0;
                 php_conv_get_string_prop_ex(
@@ -3553,7 +3553,7 @@ unsafe extern "C" fn php_conv_open(
                     ::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t,
                 );
                 if line_len_0 < 4 as ::core::ffi::c_uint {
-                    if !lbchars_0.is_null() {
+                    if php_zend_type_core::ptr_is_present(lbchars_0.is_null()) {
                         if 0 as ::core::ffi::c_int != 0 {
                             free(lbchars_0 as *mut ::core::ffi::c_void);
                         } else {
@@ -3561,7 +3561,7 @@ unsafe extern "C" fn php_conv_open(
                         };
                     }
                     lbchars_0 = ::core::ptr::null_mut::<::core::ffi::c_char>();
-                } else if lbchars_0.is_null() {
+                } else if php_zend_type_core::ptr_is_absent(lbchars_0.is_null()) {
                     lbchars_0 = if 0 as ::core::ffi::c_int != 0 {
                         __zend_strdup(b"\r\n\0" as *const u8 as *const ::core::ffi::c_char)
                     } else {
@@ -3673,7 +3673,7 @@ unsafe extern "C" fn php_conv_open(
             } else {
                 _emalloc(::core::mem::size_of::<php_conv_qprint_encode>() as size_t)
             }) as *mut php_conv;
-            if !lbchars_0.is_null() {
+            if php_zend_type_core::ptr_is_present(lbchars_0.is_null()) {
                 if php_conv_qprint_encode_ctor(
                     retval as *mut php_conv_qprint_encode,
                     line_len_0,
@@ -3719,7 +3719,7 @@ unsafe extern "C" fn php_conv_open(
             let mut lbchars_1: *mut ::core::ffi::c_char =
                 ::core::ptr::null_mut::<::core::ffi::c_char>();
             let mut lbchars_len_1: size_t = 0;
-            if !options.is_null() {
+            if php_zend_type_core::ptr_is_present(options.is_null()) {
                 php_conv_get_string_prop_ex(
                     options,
                     &raw mut lbchars_1,
@@ -3823,7 +3823,7 @@ unsafe extern "C" fn php_conv_open(
             } else {
                 _emalloc(::core::mem::size_of::<php_conv_qprint_decode>() as size_t)
             }) as *mut php_conv;
-            if !lbchars_1.is_null() {
+            if php_zend_type_core::ptr_is_present(lbchars_1.is_null()) {
                 if php_conv_qprint_decode_ctor(
                     retval as *mut php_conv_qprint_decode,
                     lbchars_1,
@@ -3869,7 +3869,7 @@ unsafe extern "C" fn php_conv_open(
     match current_block {
         1623252117315916725 => return retval,
         _ => {
-            if !retval.is_null() {
+            if php_zend_type_core::ptr_is_present(retval.is_null()) {
                 if persistent as ::core::ffi::c_int != 0 {
                     free(retval as *mut ::core::ffi::c_void);
                 } else {
@@ -3895,8 +3895,8 @@ unsafe extern "C" fn php_convert_filter_ctor(
     };
     (*inst).stub_len = 0 as size_t;
     (*inst).cd = php_conv_open(conv_mode, conv_opts, persistent);
-    if (*inst).cd.is_null() {
-        if !(*inst).filtername.is_null() {
+    if php_zend_type_core::ptr_is_absent((*inst).cd.is_null()) {
+        if php_zend_type_core::ptr_is_present((*inst).filtername.is_null()) {
             if persistent as ::core::ffi::c_int != 0 {
                 free((*inst).filtername as *mut ::core::ffi::c_void);
             } else {
@@ -3908,7 +3908,7 @@ unsafe extern "C" fn php_convert_filter_ctor(
     return SUCCESS;
 }
 unsafe extern "C" fn php_convert_filter_dtor(mut inst: *mut php_convert_filter) {
-    if !(*inst).cd.is_null() {
+    if php_zend_type_core::ptr_is_present((*inst).cd.is_null()) {
         (*(*inst).cd).dtor.expect("non-null function pointer")((*inst).cd);
         if (*inst).persistent as ::core::ffi::c_int != 0 {
             free((*inst).cd as *mut ::core::ffi::c_void);
@@ -3916,7 +3916,7 @@ unsafe extern "C" fn php_convert_filter_dtor(mut inst: *mut php_convert_filter) 
             _efree((*inst).cd as *mut ::core::ffi::c_void);
         };
     }
-    if !(*inst).filtername.is_null() {
+    if php_zend_type_core::ptr_is_present((*inst).filtername.is_null()) {
         if (*inst).persistent as ::core::ffi::c_int != 0 {
             free((*inst).filtername as *mut ::core::ffi::c_void);
         } else {
@@ -3945,7 +3945,7 @@ unsafe extern "C" fn strfilter_convert_append_bucket(
     let mut icnt: size_t = 0;
     let mut tcnt: size_t = 0;
     let mut initial_out_buf_size: size_t = 0;
-    if ps.is_null() {
+    if php_zend_type_core::ptr_is_absent(ps.is_null()) {
         initial_out_buf_size = 64 as size_t;
         icnt = 1 as size_t;
     } else {
@@ -4054,7 +4054,7 @@ unsafe extern "C" fn strfilter_convert_append_bucket(
                     break;
                 }
                 6 => {
-                    if ps.is_null() {
+                    if php_zend_type_core::ptr_is_absent(ps.is_null()) {
                         continue;
                     }
                     if icnt > 0 as size_t {
@@ -4108,7 +4108,7 @@ unsafe extern "C" fn strfilter_convert_append_bucket(
                             1 as uint8_t,
                             persistent as uint8_t,
                         );
-                        if new_bucket.is_null() {
+                        if php_zend_type_core::ptr_is_absent(new_bucket.is_null()) {
                             current_block = 8649408649419721157;
                             break;
                         }
@@ -4241,7 +4241,7 @@ unsafe extern "C" fn strfilter_convert_append_bucket(
             }
             _ => {
                 if icnt > 0 as size_t {
-                    err = (if ps.is_null() {
+                    err = (if php_zend_type_core::ptr_is_absent(ps.is_null()) {
                         (*(*inst).cd).convert_op.expect("non-null function pointer")(
                             (*inst).cd,
                             ::core::ptr::null_mut::<*const ::core::ffi::c_char>(),
@@ -4270,7 +4270,7 @@ unsafe extern "C" fn strfilter_convert_append_bucket(
                             current_block = 8649408649419721157;
                         }
                         6 => {
-                            if !ps.is_null() {
+                            if php_zend_type_core::ptr_is_present(ps.is_null()) {
                                 if icnt
                                     > ::core::mem::size_of::<[::core::ffi::c_char; 128]>() as usize
                                 {
@@ -4318,7 +4318,7 @@ unsafe extern "C" fn strfilter_convert_append_bucket(
                                     1 as uint8_t,
                                     persistent as uint8_t,
                                 );
-                                if new_bucket.is_null() {
+                                if php_zend_type_core::ptr_is_absent(new_bucket.is_null()) {
                                     current_block = 8649408649419721157;
                                     continue;
                                 }
@@ -4434,7 +4434,7 @@ unsafe extern "C" fn strfilter_convert_append_bucket(
                             current_block = 8649408649419721157;
                         }
                         _ => {
-                            if ps.is_null() {
+                            if php_zend_type_core::ptr_is_absent(ps.is_null()) {
                                 icnt = 0 as size_t;
                             }
                             current_block = 12997042908615822766;
@@ -4448,7 +4448,7 @@ unsafe extern "C" fn strfilter_convert_append_bucket(
                         1 as uint8_t,
                         persistent as uint8_t,
                     );
-                    if new_bucket.is_null() {
+                    if php_zend_type_core::ptr_is_absent(new_bucket.is_null()) {
                         current_block = 8649408649419721157;
                         continue;
                     }
@@ -4482,7 +4482,7 @@ unsafe extern "C" fn strfilter_convert_filter(
     let mut inst: *mut php_convert_filter =
         (*thisfilter).abstract_0.value.ptr as *mut php_convert_filter;
     loop {
-        if (*buckets_in).head.is_null() {
+        if php_zend_type_core::ptr_is_absent((*buckets_in).head.is_null()) {
             current_block = 6873731126896040597;
             break;
         }
@@ -4530,7 +4530,7 @@ unsafe extern "C" fn strfilter_convert_filter(
             match current_block {
                 4461958150327041177 => {}
                 _ => {
-                    if !bytes_consumed.is_null() {
+                    if php_zend_type_core::ptr_is_present(bytes_consumed.is_null()) {
                         *bytes_consumed = consumed;
                     }
                     return PSFS_PASS_ON;
@@ -4539,7 +4539,7 @@ unsafe extern "C" fn strfilter_convert_filter(
         }
         _ => {}
     }
-    if !bucket.is_null() {
+    if php_zend_type_core::ptr_is_present(bucket.is_null()) {
         php_stream_bucket_delref(bucket);
     }
     return PSFS_ERR_FATAL;
@@ -4580,7 +4580,7 @@ unsafe extern "C" fn strfilter_convert_create(
     let mut inst: *mut php_convert_filter = ::core::ptr::null_mut::<php_convert_filter>();
     let mut dot: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut conv_mode: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    if !filterparams.is_null() && zval_get_type(filterparams) as ::core::ffi::c_int != IS_ARRAY {
+    if php_zend_type_core::ptr_is_present(filterparams.is_null()) && zval_get_type(filterparams) as ::core::ffi::c_int != IS_ARRAY {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -4591,7 +4591,7 @@ unsafe extern "C" fn strfilter_convert_create(
         return ::core::ptr::null_mut::<php_stream_filter>();
     }
     dot = strchr(filtername, '.' as i32);
-    if dot.is_null() {
+    if php_zend_type_core::ptr_is_absent(dot.is_null()) {
         return ::core::ptr::null_mut::<php_stream_filter>();
     }
     dot = dot.offset(1);
@@ -4694,7 +4694,7 @@ unsafe extern "C" fn strfilter_convert_create(
     if php_convert_filter_ctor(
         inst,
         conv_mode,
-        (if !filterparams.is_null() {
+        (if php_zend_type_core::ptr_is_present(filterparams.is_null()) {
             (*filterparams).value.arr as *mut HashTable
         } else {
             ::core::ptr::null_mut::<HashTable>()
@@ -4746,14 +4746,14 @@ unsafe extern "C" fn consumed_filter_filter(
     }
     loop {
         bucket = (*buckets_in).head;
-        if bucket.is_null() {
+        if php_zend_type_core::ptr_is_absent(bucket.is_null()) {
             break;
         }
         php_stream_bucket_unlink(bucket);
         consumed = consumed.wrapping_add((*bucket).buflen);
         php_stream_bucket_append(buckets_out, bucket);
     }
-    if !bytes_consumed.is_null() {
+    if php_zend_type_core::ptr_is_present(bytes_consumed.is_null()) {
         *bytes_consumed = consumed;
     }
     /* C's consumed_filter_filter has no FLUSH_CLOSE handling. The seek
@@ -4765,7 +4765,7 @@ unsafe extern "C" fn consumed_filter_filter(
     return PSFS_PASS_ON;
 }
 unsafe extern "C" fn consumed_filter_dtor(mut thisfilter: *mut php_stream_filter) {
-    if !thisfilter.is_null() && !(*thisfilter).abstract_0.value.ptr.is_null() {
+    if php_zend_type_core::ptr_is_present(thisfilter.is_null()) && php_zend_type_core::ptr_is_present((*thisfilter).abstract_0.value.ptr.is_null()) {
         let mut data: *mut php_consumed_filter_data =
             (*thisfilter).abstract_0.value.ptr as *mut php_consumed_filter_data;
         if (*data).persistent as ::core::ffi::c_int != 0 {
@@ -4865,19 +4865,19 @@ unsafe extern "C" fn php_chunked_filter(
     let mut consumed: size_t = 0 as size_t;
     let mut data: *mut php_chunked_filter_data =
         (*thisfilter).abstract_0.value.ptr as *mut php_chunked_filter_data;
-    while !(*buckets_in).head.is_null() {
+    while php_zend_type_core::ptr_is_present((*buckets_in).head.is_null()) {
         bucket = php_stream_bucket_make_writeable((*buckets_in).head);
         consumed = consumed.wrapping_add((*bucket).buflen);
         (*bucket).buflen = php_dechunk((*bucket).buf, (*bucket).buflen, data);
         php_stream_bucket_append(buckets_out, bucket);
     }
-    if !bytes_consumed.is_null() {
+    if php_zend_type_core::ptr_is_present(bytes_consumed.is_null()) {
         *bytes_consumed = consumed;
     }
     return PSFS_PASS_ON;
 }
 unsafe extern "C" fn php_chunked_dtor(mut thisfilter: *mut php_stream_filter) {
-    if !thisfilter.is_null() && !(*thisfilter).abstract_0.value.ptr.is_null() {
+    if php_zend_type_core::ptr_is_present(thisfilter.is_null()) && php_zend_type_core::ptr_is_present((*thisfilter).abstract_0.value.ptr.is_null()) {
         let mut data: *mut php_chunked_filter_data =
             (*thisfilter).abstract_0.value.ptr as *mut php_chunked_filter_data;
         if (*data).persistent as ::core::ffi::c_int != 0 {

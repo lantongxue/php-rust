@@ -1619,7 +1619,7 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut zobj: *mut zend_object = (*arg).value.obj as *mut zend_object;
-        if separate as ::core::ffi::c_int != 0 && !(*zobj).properties.is_null()
+        if separate as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present((*zobj).properties.is_null())
             && (zend_gc_refcount(&raw mut (*(*zobj).properties).gc) > 1 as uint32_t)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
@@ -2008,7 +2008,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2121,7 +2121,7 @@ unsafe extern "C" fn zend_hash_add_ptr(
     tmp.value.ptr = pData;
     tmp.u1.type_info = IS_PTR as uint32_t;
     zv = zend_hash_add(ht, key, &raw mut tmp);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
 }
 #[inline(always)]
 unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
@@ -2276,7 +2276,7 @@ unsafe extern "C" fn php_password_get_salt(
     mut required_salt_len: size_t,
     mut options: *mut HashTable,
 ) -> *mut zend_string {
-    if !options.is_null()
+    if php_zend_type_core::ptr_is_present(options.is_null())
         && zend_hash_str_exists(
             options,
             b"salt\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2356,7 +2356,7 @@ unsafe extern "C" fn php_password_bcrypt_needs_rehash(
     if !php_password_bcrypt_get_cost(hash, &raw mut old_cost) {
         return 1 as ::core::ffi::c_int != 0;
     }
-    if !options.is_null()
+    if php_zend_type_core::ptr_is_present(options.is_null())
         && {
             znew_cost = zend_hash_str_find(
                 options,
@@ -2364,7 +2364,7 @@ unsafe extern "C" fn php_password_bcrypt_needs_rehash(
                 (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zval;
-            !znew_cost.is_null()
+            php_zend_type_core::ptr_is_present(znew_cost.is_null())
         }
     {
         new_cost = zval_get_long(znew_cost);
@@ -2383,7 +2383,7 @@ unsafe extern "C" fn php_password_bcrypt_verify(
         (*hash).len as ::core::ffi::c_int,
         1 as ::core::ffi::c_int != 0,
     );
-    if ret.is_null() {
+    if php_zend_type_core::ptr_is_absent(ret.is_null()) {
         return 0 as ::core::ffi::c_int != 0;
     }
     if (*hash).len < 13 as size_t {
@@ -2419,7 +2419,7 @@ unsafe extern "C" fn php_password_bcrypt_hash(
         );
         return ::core::ptr::null_mut::<zend_string>();
     }
-    if !options.is_null()
+    if php_zend_type_core::ptr_is_present(options.is_null())
         && {
             zcost = zend_hash_str_find(
                 options,
@@ -2427,7 +2427,7 @@ unsafe extern "C" fn php_password_bcrypt_hash(
                 (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zval;
-            !zcost.is_null()
+            php_zend_type_core::ptr_is_present(zcost.is_null())
         }
     {
         cost = zval_get_long(zcost);
@@ -2451,7 +2451,7 @@ unsafe extern "C" fn php_password_bcrypt_hash(
         22 as size_t,
         options as *mut HashTable,
     );
-    if salt.is_null() {
+    if php_zend_type_core::ptr_is_absent(salt.is_null()) {
         return ::core::ptr::null_mut::<zend_string>();
     }
     *(&raw mut (*salt).val as *mut ::core::ffi::c_char).offset((*salt).len as isize) = 0
@@ -2471,7 +2471,7 @@ unsafe extern "C" fn php_password_bcrypt_hash(
         1 as ::core::ffi::c_int != 0,
     );
     zend_string_release_ex(hash as *mut zend_string, 0 as ::core::ffi::c_int != 0);
-    if result.is_null() {
+    if php_zend_type_core::ptr_is_absent(result.is_null()) {
         return ::core::ptr::null_mut::<zend_string>();
     }
     if (*result).len < 13 as size_t {
@@ -2520,7 +2520,7 @@ unsafe extern "C" fn extract_argon2_parameters(
 ) -> ::core::ffi::c_int {
     let mut p: *const ::core::ffi::c_char = &raw const (*hash).val
         as *const ::core::ffi::c_char;
-    if hash.is_null()
+    if php_zend_type_core::ptr_is_absent(hash.is_null())
         || (*hash).len < ::core::mem::size_of::<[::core::ffi::c_char; 11]>() as usize
     {
         return FAILURE as ::core::ffi::c_int;
@@ -2608,7 +2608,7 @@ unsafe extern "C" fn php_password_argon2_needs_rehash(
     let mut new_threads: zend_long = PHP_PASSWORD_ARGON2_THREADS as zend_long;
     let mut threads: zend_long = 0 as zend_long;
     let mut option_buffer: *mut zval = ::core::ptr::null_mut::<zval>();
-    if !options.is_null()
+    if php_zend_type_core::ptr_is_present(options.is_null())
         && {
             option_buffer = zend_hash_str_find(
                 options,
@@ -2616,12 +2616,12 @@ unsafe extern "C" fn php_password_argon2_needs_rehash(
                 (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zval;
-            !option_buffer.is_null()
+            php_zend_type_core::ptr_is_present(option_buffer.is_null())
         }
     {
         new_memory_cost = zval_get_long(option_buffer);
     }
-    if !options.is_null()
+    if php_zend_type_core::ptr_is_present(options.is_null())
         && {
             option_buffer = zend_hash_str_find(
                 options,
@@ -2629,12 +2629,12 @@ unsafe extern "C" fn php_password_argon2_needs_rehash(
                 (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zval;
-            !option_buffer.is_null()
+            php_zend_type_core::ptr_is_present(option_buffer.is_null())
         }
     {
         new_time_cost = zval_get_long(option_buffer);
     }
-    if !options.is_null()
+    if php_zend_type_core::ptr_is_present(options.is_null())
         && {
             option_buffer = zend_hash_str_find(
                 options,
@@ -2642,7 +2642,7 @@ unsafe extern "C" fn php_password_argon2_needs_rehash(
                 (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zval;
-            !option_buffer.is_null()
+            php_zend_type_core::ptr_is_present(option_buffer.is_null())
         }
     {
         new_threads = zval_get_long(option_buffer);
@@ -2698,7 +2698,7 @@ unsafe fn php_password_argon2_hash(
     let mut time_cost: size_t = PHP_PASSWORD_ARGON2_TIME_COST as size_t;
     let mut memory_cost: size_t = PHP_PASSWORD_ARGON2_MEMORY_COST as size_t;
     let mut threads: size_t = PHP_PASSWORD_ARGON2_THREADS as size_t;
-    if !options.is_null()
+    if php_zend_type_core::ptr_is_present(options.is_null())
         && {
             option_buffer = zend_hash_str_find(
                 options,
@@ -2706,7 +2706,7 @@ unsafe fn php_password_argon2_hash(
                 (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zval;
-            !option_buffer.is_null()
+            php_zend_type_core::ptr_is_present(option_buffer.is_null())
         }
     {
         memory_cost = zval_get_long(option_buffer) as size_t;
@@ -2719,7 +2719,7 @@ unsafe fn php_password_argon2_hash(
         );
         return ::core::ptr::null_mut::<zend_string>();
     }
-    if !options.is_null()
+    if php_zend_type_core::ptr_is_present(options.is_null())
         && {
             option_buffer = zend_hash_str_find(
                 options,
@@ -2727,7 +2727,7 @@ unsafe fn php_password_argon2_hash(
                 (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zval;
-            !option_buffer.is_null()
+            php_zend_type_core::ptr_is_present(option_buffer.is_null())
         }
     {
         time_cost = zval_get_long(option_buffer) as size_t;
@@ -2740,7 +2740,7 @@ unsafe fn php_password_argon2_hash(
         );
         return ::core::ptr::null_mut::<zend_string>();
     }
-    if !options.is_null()
+    if php_zend_type_core::ptr_is_present(options.is_null())
         && {
             option_buffer = zend_hash_str_find(
                 options,
@@ -2748,7 +2748,7 @@ unsafe fn php_password_argon2_hash(
                 (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zval;
-            !option_buffer.is_null()
+            php_zend_type_core::ptr_is_present(option_buffer.is_null())
         }
     {
         threads = zval_get_long(option_buffer) as size_t;
@@ -2764,7 +2764,7 @@ unsafe fn php_password_argon2_hash(
         16 as size_t,
         options as *mut HashTable,
     );
-    if salt.is_null() {
+    if php_zend_type_core::ptr_is_absent(salt.is_null()) {
         return ::core::ptr::null_mut::<zend_string>();
     }
     let cost = php_password_kdf::Cost {
@@ -2936,12 +2936,12 @@ pub unsafe extern "C" fn php_password_algo_find(
     mut ident: *const zend_string,
 ) -> *const php_password_algo {
     let mut tmp: *mut zval = ::core::ptr::null_mut::<zval>();
-    if ident.is_null() {
+    if php_zend_type_core::ptr_is_absent(ident.is_null()) {
         return ::core::ptr::null::<php_password_algo>();
     }
     tmp = zend_hash_find(&raw mut php_password_algos, ident as *mut zend_string)
         as *mut zval;
-    if tmp.is_null() || zval_get_type(tmp) as ::core::ffi::c_int != IS_PTR {
+    if php_zend_type_core::ptr_is_absent(tmp.is_null()) || zval_get_type(tmp) as ::core::ffi::c_int != IS_PTR {
         return ::core::ptr::null::<php_password_algo>();
     }
     return (*tmp).value.ptr as *const php_password_algo;
@@ -2954,7 +2954,7 @@ unsafe extern "C" fn php_password_algo_find_zval(
     if arg_is_null {
         return php_password_algo_default();
     }
-    if !arg_str.is_null() {
+    if php_zend_type_core::ptr_is_present(arg_str.is_null()) {
         return php_password_algo_find(arg_str);
     }
     match arg_long {
@@ -2976,13 +2976,13 @@ pub unsafe extern "C" fn php_password_algo_extract_ident(
     let mut ident_end: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
-    if hash.is_null() || (*hash).len < 3 as size_t {
+    if php_zend_type_core::ptr_is_absent(hash.is_null()) || (*hash).len < 3 as size_t {
         return ::core::ptr::null_mut::<zend_string>();
     }
     ident = (&raw const (*hash).val as *const ::core::ffi::c_char)
         .offset(1 as ::core::ffi::c_int as isize);
     ident_end = strchr(ident, '$' as i32);
-    if ident_end.is_null() {
+    if php_zend_type_core::ptr_is_absent(ident_end.is_null()) {
         return ::core::ptr::null_mut::<zend_string>();
     }
     return zend_string_init(
@@ -2998,12 +2998,12 @@ pub unsafe extern "C" fn php_password_algo_identify_ex(
 ) -> *const php_password_algo {
     let mut algo: *const php_password_algo = ::core::ptr::null::<php_password_algo>();
     let mut ident: *mut zend_string = php_password_algo_extract_ident(hash);
-    if ident.is_null() {
+    if php_zend_type_core::ptr_is_absent(ident.is_null()) {
         return default_algo;
     }
     algo = php_password_algo_find(ident);
     zend_string_release(ident as *mut zend_string);
-    return if algo.is_null()
+    return if php_zend_type_core::ptr_is_absent(algo.is_null())
         || (*algo).valid.is_some()
             && !(*algo).valid.expect("non-null function pointer")(hash)
     {
@@ -3119,11 +3119,11 @@ pub unsafe extern "C" fn zif_password_get_info(
     (*__z_1).u1.type_info = IS_ARRAY_EX as uint32_t;
     ident = php_password_algo_extract_ident(hash);
     algo = php_password_algo_find(ident);
-    if algo.is_null()
+    if php_zend_type_core::ptr_is_absent(algo.is_null())
         || (*algo).valid.is_some()
             && !(*algo).valid.expect("non-null function pointer")(hash)
     {
-        if !ident.is_null() {
+        if php_zend_type_core::ptr_is_present(ident.is_null()) {
             zend_string_release(ident as *mut zend_string);
         }
         add_assoc_null(
@@ -3323,7 +3323,7 @@ pub unsafe extern "C" fn zif_password_needs_rehash(
         new_algo_long,
         new_algo_is_null,
     );
-    if new_algo.is_null() {
+    if php_zend_type_core::ptr_is_absent(new_algo.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -3455,7 +3455,7 @@ pub unsafe extern "C" fn zif_password_verify(
         return;
     }
     algo = php_password_algo_identify(hash);
-    (*return_value).u1.type_info = (if !algo.is_null()
+    (*return_value).u1.type_info = (if php_zend_type_core::ptr_is_present(algo.is_null())
         && ((*algo).verify.is_none()
             || (*algo).verify.expect("non-null function pointer")(password, hash)
                 as ::core::ffi::c_int != 0)
@@ -3618,7 +3618,7 @@ pub unsafe extern "C" fn zif_password_hash(
         return;
     }
     algo = php_password_algo_find_zval(algo_str, algo_long, algo_is_null);
-    if algo.is_null() {
+    if php_zend_type_core::ptr_is_absent(algo.is_null()) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be a valid password hashing algorithm\0" as *const u8
@@ -3627,8 +3627,8 @@ pub unsafe extern "C" fn zif_password_hash(
         return;
     }
     digest = (*algo).hash.expect("non-null function pointer")(password, options);
-    if digest.is_null() {
-        if executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_absent(digest.is_null()) {
+        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"Password hashing failed for unknown reason\0" as *const u8

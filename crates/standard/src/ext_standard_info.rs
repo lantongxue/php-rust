@@ -1727,7 +1727,7 @@ unsafe extern "C" fn zend_parse_arg_string(
         return 0 as ::core::ffi::c_int != 0;
     }
     if check_null as ::core::ffi::c_int != 0
-        && str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -2073,7 +2073,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2171,7 +2171,7 @@ unsafe extern "C" fn zend_hash_find_deref(
     mut str: *mut zend_string,
 ) -> *mut zval {
     let mut zv: *mut zval = zend_hash_find(ht, str);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
@@ -2199,7 +2199,7 @@ unsafe extern "C" fn zval_get_tmp_string(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_tmp_string_release(mut tmp: *mut zend_string) {
-    if !tmp.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(tmp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         zend_string_release_ex(tmp as *mut zend_string, 0 as ::core::ffi::c_int != 0);
     }
 }
@@ -2247,7 +2247,7 @@ unsafe extern "C" fn php_info_print_stream_hash(
     mut ht: *mut HashTable,
 ) {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if !ht.is_null() {
+    if php_zend_type_core::ptr_is_present(ht.is_null()) {
         if zend_hash_num_elements(ht) != 0 {
             let mut first: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
             if sapi_module.phpinfo_as_text == 0 {
@@ -2284,7 +2284,7 @@ unsafe extern "C" fn php_info_print_stream_hash(
                         != 0)
                     {
                         key = (*_p).key as *mut zend_string;
-                        if !key.is_null() {
+                        if php_zend_type_core::ptr_is_present(key.is_null()) {
                             if first != 0 {
                                 first = 0 as ::core::ffi::c_int;
                             } else {
@@ -2330,7 +2330,7 @@ unsafe extern "C" fn php_info_print_stream_hash(
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_info_print_module(mut zend_module: *mut zend_module_entry) {
-    if (*zend_module).info_func.is_some() || !(*zend_module).version.is_null() {
+    if (*zend_module).info_func.is_some() || php_zend_type_core::ptr_is_present((*zend_module).version.is_null()) {
         if sapi_module.phpinfo_as_text == 0 {
             let mut url_name: *mut zend_string =
                 php_url_encode((*zend_module).name, strlen((*zend_module).name));
@@ -2390,7 +2390,7 @@ unsafe extern "C" fn php_print_gpcse_array(
         &raw mut executor_globals.symbol_table,
         key as *mut zend_string,
     ) as *mut zval;
-    if !data.is_null() && zval_get_type(data) as ::core::ffi::c_int == IS_ARRAY {
+    if php_zend_type_core::ptr_is_present(data.is_null()) && zval_get_type(data) as ::core::ffi::c_int == IS_ARRAY {
         let mut __ht: *const HashTable = (*data).value.arr;
         let mut __h: zend_ulong = 0;
         let mut __key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -2439,7 +2439,7 @@ unsafe extern "C" fn php_print_gpcse_array(
                 php_info_print(b"$\0" as *const u8 as *const ::core::ffi::c_char);
                 php_info_print(name);
                 php_info_print(b"['\0" as *const u8 as *const ::core::ffi::c_char);
-                if !string_key.is_null() {
+                if php_zend_type_core::ptr_is_present(string_key.is_null()) {
                     if sapi_module.phpinfo_as_text == 0 {
                         php_info_print_html_esc(
                             &raw mut (*string_key).val as *mut ::core::ffi::c_char,
@@ -2635,7 +2635,7 @@ pub unsafe extern "C" fn php_print_info(mut flag: ::core::ffi::c_int) {
                 b"<a href=\"https://www.php.net/\"><img src=\"\0" as *const u8
                     as *const ::core::ffi::c_char,
             );
-            if !ta.is_null()
+            if php_zend_type_core::ptr_is_present(ta.is_null())
                 && (*ta).tm_mon == 3 as ::core::ffi::c_int
                 && (*ta).tm_mday == 1 as ::core::ffi::c_int
             {
@@ -2692,7 +2692,7 @@ pub unsafe extern "C" fn php_print_info(mut flag: ::core::ffi::c_int) {
             b"Configure Command\0" as *const u8 as *const ::core::ffi::c_char,
             CONFIGURE_COMMAND.as_ptr(),
         );
-        if !sapi_module.pretty_name.is_null() {
+        if php_zend_type_core::ptr_is_present(sapi_module.pretty_name.is_null()) {
             php_info_print_table_row(
                 2 as ::core::ffi::c_int,
                 b"Server API\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2712,7 +2712,7 @@ pub unsafe extern "C" fn php_print_info(mut flag: ::core::ffi::c_int) {
         php_info_print_table_row(
             2 as ::core::ffi::c_int,
             b"Loaded Configuration File\0" as *const u8 as *const ::core::ffi::c_char,
-            if !php_ini_opened_path.is_null() {
+            if php_zend_type_core::ptr_is_present(php_ini_opened_path.is_null()) {
                 php_ini_opened_path as *const ::core::ffi::c_char
             } else {
                 b"(none)\0" as *const u8 as *const ::core::ffi::c_char
@@ -2721,7 +2721,7 @@ pub unsafe extern "C" fn php_print_info(mut flag: ::core::ffi::c_int) {
         php_info_print_table_row(
             2 as ::core::ffi::c_int,
             b"Scan this dir for additional .ini files\0" as *const u8 as *const ::core::ffi::c_char,
-            if !php_ini_scanned_path.is_null() {
+            if php_zend_type_core::ptr_is_present(php_ini_scanned_path.is_null()) {
                 php_ini_scanned_path as *const ::core::ffi::c_char
             } else {
                 b"(none)\0" as *const u8 as *const ::core::ffi::c_char
@@ -2730,7 +2730,7 @@ pub unsafe extern "C" fn php_print_info(mut flag: ::core::ffi::c_int) {
         php_info_print_table_row(
             2 as ::core::ffi::c_int,
             b"Additional .ini files parsed\0" as *const u8 as *const ::core::ffi::c_char,
-            if !php_ini_scanned_files.is_null() {
+            if php_zend_type_core::ptr_is_present(php_ini_scanned_files.is_null()) {
                 php_ini_scanned_files as *const ::core::ffi::c_char
             } else {
                 b"(none)\0" as *const u8 as *const ::core::ffi::c_char
@@ -2816,7 +2816,7 @@ pub unsafe extern "C" fn php_print_info(mut flag: ::core::ffi::c_int) {
         );
         let mut functions: *const zend_multibyte_functions = zend_multibyte_get_functions();
         let mut descr: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-        if !functions.is_null() {
+        if php_zend_type_core::ptr_is_present(functions.is_null()) {
             zend_spprintf(
                 &raw mut descr,
                 0 as size_t,
@@ -2983,7 +2983,7 @@ pub unsafe extern "C" fn php_print_info(mut flag: ::core::ffi::c_int) {
                 != 0)
             {
                 module = (*_z).value.ptr as *mut zend_module_entry;
-                if (*module).info_func.is_some() || !(*module).version.is_null() {
+                if (*module).info_func.is_some() || php_zend_type_core::ptr_is_present((*module).version.is_null()) {
                     php_info_print_module(module);
                 }
             }
@@ -3027,7 +3027,7 @@ pub unsafe extern "C" fn php_print_info(mut flag: ::core::ffi::c_int) {
                 != 0)
             {
                 module = (*_z_0).value.ptr as *mut zend_module_entry;
-                if (*module).info_func.is_none() && (*module).version.is_null() {
+                if (*module).info_func.is_none() && php_zend_type_core::ptr_is_absent((*module).version.is_null()) {
                     php_info_print_module(module);
                 }
             }
@@ -3054,10 +3054,10 @@ pub unsafe extern "C" fn php_print_info(mut flag: ::core::ffi::c_int) {
             b"Value\0" as *const u8 as *const ::core::ffi::c_char,
         );
         env = environ;
-        while !env.is_null() && !(*env).is_null() {
+        while php_zend_type_core::ptr_is_present(env.is_null()) && php_zend_type_core::ptr_is_present((*env).is_null()) {
             tmp1 = _estrdup(*env);
             tmp2 = strchr(tmp1, '=' as i32);
-            if tmp2.is_null() {
+            if php_zend_type_core::ptr_is_absent(tmp2.is_null()) {
                 _efree(tmp1 as *mut ::core::ffi::c_void);
             } else {
                 *tmp2 = 0 as ::core::ffi::c_char;
@@ -3095,7 +3095,7 @@ pub unsafe extern "C" fn php_print_info(mut flag: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zval;
-        if !data.is_null() && zval_get_type(data) as ::core::ffi::c_int == IS_STRING {
+        if php_zend_type_core::ptr_is_present(data.is_null()) && zval_get_type(data) as ::core::ffi::c_int == IS_STRING {
             php_info_print_table_row(
                 2 as ::core::ffi::c_int,
                 b"PHP_SELF\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3108,7 +3108,7 @@ pub unsafe extern "C" fn php_print_info(mut flag: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zval;
-        if !data.is_null() && zval_get_type(data) as ::core::ffi::c_int == IS_STRING {
+        if php_zend_type_core::ptr_is_present(data.is_null()) && zval_get_type(data) as ::core::ffi::c_int == IS_STRING {
             php_info_print_table_row(
                 2 as ::core::ffi::c_int,
                 b"PHP_AUTH_TYPE\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3121,7 +3121,7 @@ pub unsafe extern "C" fn php_print_info(mut flag: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zval;
-        if !data.is_null() && zval_get_type(data) as ::core::ffi::c_int == IS_STRING {
+        if php_zend_type_core::ptr_is_present(data.is_null()) && zval_get_type(data) as ::core::ffi::c_int == IS_STRING {
             php_info_print_table_row(
                 2 as ::core::ffi::c_int,
                 b"PHP_AUTH_USER\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3134,7 +3134,7 @@ pub unsafe extern "C" fn php_print_info(mut flag: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zval;
-        if !data.is_null() && zval_get_type(data) as ::core::ffi::c_int == IS_STRING {
+        if php_zend_type_core::ptr_is_present(data.is_null()) && zval_get_type(data) as ::core::ffi::c_int == IS_STRING {
             php_info_print_table_row(
                 2 as ::core::ffi::c_int,
                 b"PHP_AUTH_PW\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3365,7 +3365,7 @@ pub unsafe extern "C" fn php_info_print_table_header(
     i = 0 as ::core::ffi::c_int;
     while i < num_cols {
         row_element = row_elements.arg::<*mut ::core::ffi::c_char>();
-        if row_element.is_null() || *row_element == 0 {
+        if php_zend_type_core::ptr_is_absent(row_element.is_null()) || *row_element == 0 {
             row_element =
                 b" \0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
         }
@@ -3411,7 +3411,7 @@ unsafe extern "C" fn php_info_print_table_row_internal(
             );
         }
         row_element = row_elements.arg::<*mut ::core::ffi::c_char>();
-        if row_element.is_null() || *row_element == 0 {
+        if php_zend_type_core::ptr_is_absent(row_element.is_null()) || *row_element == 0 {
             if sapi_module.phpinfo_as_text == 0 {
                 php_info_print(b"<i>no value</i>\0" as *const u8 as *const ::core::ffi::c_char);
             } else {
@@ -3604,7 +3604,7 @@ pub unsafe extern "C" fn zif_phpversion(
         }
         return;
     }
-    if ext_name.is_null() {
+    if php_zend_type_core::ptr_is_absent(ext_name.is_null()) {
         let mut _s: *const ::core::ffi::c_char =
             b"8.5.14-dev\0" as *const u8 as *const ::core::ffi::c_char;
         let mut __z_0: *mut zval = return_value;
@@ -3616,7 +3616,7 @@ pub unsafe extern "C" fn zif_phpversion(
     } else {
         let mut version: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
         version = zend_get_module_version(ext_name);
-        if version.is_null() {
+        if php_zend_type_core::ptr_is_absent(version.is_null()) {
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         }
@@ -3715,7 +3715,7 @@ pub unsafe extern "C" fn zif_php_sapi_name(
         zend_wrong_parameters_none_error();
         return;
     }
-    if !sapi_module.name.is_null() {
+    if php_zend_type_core::ptr_is_present(sapi_module.name.is_null()) {
         let mut _s: *const ::core::ffi::c_char = sapi_module.name;
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string =
@@ -3840,7 +3840,7 @@ pub unsafe extern "C" fn zif_php_ini_scanned_files(
         zend_wrong_parameters_none_error();
         return;
     }
-    if !php_ini_scanned_files.is_null() {
+    if php_zend_type_core::ptr_is_present(php_ini_scanned_files.is_null()) {
         let mut _s: *const ::core::ffi::c_char = php_ini_scanned_files;
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string =
@@ -3865,7 +3865,7 @@ pub unsafe extern "C" fn zif_php_ini_loaded_file(
         zend_wrong_parameters_none_error();
         return;
     }
-    if !php_ini_opened_path.is_null() {
+    if php_zend_type_core::ptr_is_present(php_ini_opened_path.is_null()) {
         let mut _s: *const ::core::ffi::c_char = php_ini_opened_path;
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string =

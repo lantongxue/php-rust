@@ -1895,7 +1895,7 @@ unsafe extern "C" fn zend_parse_arg_string(
         return 0 as ::core::ffi::c_int != 0;
     }
     if check_null as ::core::ffi::c_int != 0
-        && str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -1913,7 +1913,7 @@ unsafe extern "C" fn zend_parse_arg_path_str(
     mut arg_num: uint32_t,
 ) -> bool {
     if !zend_parse_arg_str(arg, dest, check_null, arg_num)
-        || !(*dest).is_null()
+        || php_zend_type_core::ptr_is_present((*dest).is_null())
             && zend_str_has_nul_byte(*dest) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return 0 as ::core::ffi::c_int != 0;
@@ -1933,7 +1933,7 @@ unsafe extern "C" fn zend_parse_arg_path(
         return 0 as ::core::ffi::c_int != 0;
     }
     if check_null as ::core::ffi::c_int != 0
-        && str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -2307,7 +2307,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2373,7 +2373,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2475,7 +2475,7 @@ unsafe extern "C" fn zend_string_ftruncate(
             } else {
                 1 as ::core::ffi::c_int
             }) != 0
-                && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -2490,7 +2490,7 @@ unsafe extern "C" fn zend_string_ftruncate(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -2597,7 +2597,7 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if (*str).s.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         current_block_11 = 1110601167665459106;
     } else {
         len = len.wrapping_add((*(*str).s).len);
@@ -2676,7 +2676,7 @@ unsafe extern "C" fn smart_str_extend(
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_get_len(mut str: *mut smart_str) -> size_t {
-    return if !(*str).s.is_null() {
+    return if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         (*(*str).s).len
     } else {
         0 as size_t
@@ -2689,43 +2689,43 @@ pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const E_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long;
 #[no_mangle]
 pub unsafe extern "C" fn php_url_free(mut theurl: *mut php_url) {
-    if !(*theurl).scheme.is_null() {
+    if php_zend_type_core::ptr_is_present((*theurl).scheme.is_null()) {
         zend_string_release_ex(
             (*theurl).scheme as *mut zend_string,
             0 as ::core::ffi::c_int != 0,
         );
     }
-    if !(*theurl).user.is_null() {
+    if php_zend_type_core::ptr_is_present((*theurl).user.is_null()) {
         zend_string_release_ex(
             (*theurl).user as *mut zend_string,
             0 as ::core::ffi::c_int != 0,
         );
     }
-    if !(*theurl).pass.is_null() {
+    if php_zend_type_core::ptr_is_present((*theurl).pass.is_null()) {
         zend_string_release_ex(
             (*theurl).pass as *mut zend_string,
             0 as ::core::ffi::c_int != 0,
         );
     }
-    if !(*theurl).host.is_null() {
+    if php_zend_type_core::ptr_is_present((*theurl).host.is_null()) {
         zend_string_release_ex(
             (*theurl).host as *mut zend_string,
             0 as ::core::ffi::c_int != 0,
         );
     }
-    if !(*theurl).path.is_null() {
+    if php_zend_type_core::ptr_is_present((*theurl).path.is_null()) {
         zend_string_release_ex(
             (*theurl).path as *mut zend_string,
             0 as ::core::ffi::c_int != 0,
         );
     }
-    if !(*theurl).query.is_null() {
+    if php_zend_type_core::ptr_is_present((*theurl).query.is_null()) {
         zend_string_release_ex(
             (*theurl).query as *mut zend_string,
             0 as ::core::ffi::c_int != 0,
         );
     }
-    if !(*theurl).fragment.is_null() {
+    if php_zend_type_core::ptr_is_present((*theurl).fragment.is_null()) {
         zend_string_release_ex(
             (*theurl).fragment as *mut zend_string,
             0 as ::core::ffi::c_int != 0,
@@ -2953,14 +2953,14 @@ pub unsafe extern "C" fn zif_parse_url(
         return;
     }
     resource = php_url_parse_ex2(str, str_len, &raw mut has_port);
-    if resource.is_null() {
+    if php_zend_type_core::ptr_is_absent(resource.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
     if key > -(1 as ::core::ffi::c_int) as zend_long {
         match key {
             0 => {
-                if !(*resource).scheme.is_null() {
+                if php_zend_type_core::ptr_is_present((*resource).scheme.is_null()) {
                     let mut __z_1: *mut zval = return_value;
                     let mut __s: *mut zend_string = (*resource).scheme;
                     (*__z_1).value.str_0 = __s as *mut zend_string;
@@ -2973,7 +2973,7 @@ pub unsafe extern "C" fn zif_parse_url(
                 }
             }
             1 => {
-                if !(*resource).host.is_null() {
+                if php_zend_type_core::ptr_is_present((*resource).host.is_null()) {
                     let mut __z_2: *mut zval = return_value;
                     let mut __s_0: *mut zend_string = (*resource).host;
                     (*__z_2).value.str_0 = __s_0 as *mut zend_string;
@@ -2993,7 +2993,7 @@ pub unsafe extern "C" fn zif_parse_url(
                 }
             }
             3 => {
-                if !(*resource).user.is_null() {
+                if php_zend_type_core::ptr_is_present((*resource).user.is_null()) {
                     let mut __z_4: *mut zval = return_value;
                     let mut __s_1: *mut zend_string = (*resource).user;
                     (*__z_4).value.str_0 = __s_1 as *mut zend_string;
@@ -3006,7 +3006,7 @@ pub unsafe extern "C" fn zif_parse_url(
                 }
             }
             4 => {
-                if !(*resource).pass.is_null() {
+                if php_zend_type_core::ptr_is_present((*resource).pass.is_null()) {
                     let mut __z_5: *mut zval = return_value;
                     let mut __s_2: *mut zend_string = (*resource).pass;
                     (*__z_5).value.str_0 = __s_2 as *mut zend_string;
@@ -3019,7 +3019,7 @@ pub unsafe extern "C" fn zif_parse_url(
                 }
             }
             5 => {
-                if !(*resource).path.is_null() {
+                if php_zend_type_core::ptr_is_present((*resource).path.is_null()) {
                     let mut __z_6: *mut zval = return_value;
                     let mut __s_3: *mut zend_string = (*resource).path;
                     (*__z_6).value.str_0 = __s_3 as *mut zend_string;
@@ -3032,7 +3032,7 @@ pub unsafe extern "C" fn zif_parse_url(
                 }
             }
             6 => {
-                if !(*resource).query.is_null() {
+                if php_zend_type_core::ptr_is_present((*resource).query.is_null()) {
                     let mut __z_7: *mut zval = return_value;
                     let mut __s_4: *mut zend_string = (*resource).query;
                     (*__z_7).value.str_0 = __s_4 as *mut zend_string;
@@ -3045,7 +3045,7 @@ pub unsafe extern "C" fn zif_parse_url(
                 }
             }
             7 => {
-                if !(*resource).fragment.is_null() {
+                if php_zend_type_core::ptr_is_present((*resource).fragment.is_null()) {
                     let mut __z_8: *mut zval = return_value;
                     let mut __s_5: *mut zend_string = (*resource).fragment;
                     (*__z_8).value.str_0 = __s_5 as *mut zend_string;
@@ -3079,7 +3079,7 @@ pub unsafe extern "C" fn zif_parse_url(
         let mut __z_9: *mut zval = return_value;
         (*__z_9).value.arr = __arr_1 as *mut zend_array;
         (*__z_9).u1.type_info = IS_ARRAY_EX as uint32_t;
-        if !(*resource).scheme.is_null() {
+        if php_zend_type_core::ptr_is_present((*resource).scheme.is_null()) {
             let mut __z_10: *mut zval = &raw mut tmp;
             let mut __s_6: *mut zend_string = (*resource).scheme;
             (*__z_10).value.str_0 = __s_6 as *mut zend_string;
@@ -3095,7 +3095,7 @@ pub unsafe extern "C" fn zif_parse_url(
                 &raw mut tmp,
             );
         }
-        if !(*resource).host.is_null() {
+        if php_zend_type_core::ptr_is_present((*resource).host.is_null()) {
             let mut __z_11: *mut zval = &raw mut tmp;
             let mut __s_7: *mut zend_string = (*resource).host;
             (*__z_11).value.str_0 = __s_7 as *mut zend_string;
@@ -3121,7 +3121,7 @@ pub unsafe extern "C" fn zif_parse_url(
                 &raw mut tmp,
             );
         }
-        if !(*resource).user.is_null() {
+        if php_zend_type_core::ptr_is_present((*resource).user.is_null()) {
             let mut __z_13: *mut zval = &raw mut tmp;
             let mut __s_8: *mut zend_string = (*resource).user;
             (*__z_13).value.str_0 = __s_8 as *mut zend_string;
@@ -3137,7 +3137,7 @@ pub unsafe extern "C" fn zif_parse_url(
                 &raw mut tmp,
             );
         }
-        if !(*resource).pass.is_null() {
+        if php_zend_type_core::ptr_is_present((*resource).pass.is_null()) {
             let mut __z_14: *mut zval = &raw mut tmp;
             let mut __s_9: *mut zend_string = (*resource).pass;
             (*__z_14).value.str_0 = __s_9 as *mut zend_string;
@@ -3153,7 +3153,7 @@ pub unsafe extern "C" fn zif_parse_url(
                 &raw mut tmp,
             );
         }
-        if !(*resource).path.is_null() {
+        if php_zend_type_core::ptr_is_present((*resource).path.is_null()) {
             let mut __z_15: *mut zval = &raw mut tmp;
             let mut __s_10: *mut zend_string = (*resource).path;
             (*__z_15).value.str_0 = __s_10 as *mut zend_string;
@@ -3169,7 +3169,7 @@ pub unsafe extern "C" fn zif_parse_url(
                 &raw mut tmp,
             );
         }
-        if !(*resource).query.is_null() {
+        if php_zend_type_core::ptr_is_present((*resource).query.is_null()) {
             let mut __z_16: *mut zval = &raw mut tmp;
             let mut __s_11: *mut zend_string = (*resource).query;
             (*__z_16).value.str_0 = __s_11 as *mut zend_string;
@@ -3185,7 +3185,7 @@ pub unsafe extern "C" fn zif_parse_url(
                 &raw mut tmp,
             );
         }
-        if !(*resource).fragment.is_null() {
+        if php_zend_type_core::ptr_is_present((*resource).fragment.is_null()) {
             let mut __z_17: *mut zval = &raw mut tmp;
             let mut __s_12: *mut zend_string = (*resource).fragment;
             (*__z_17).value.str_0 = __s_12 as *mut zend_string;
@@ -3757,7 +3757,7 @@ pub unsafe extern "C" fn zif_get_headers(
         }
         return;
     }
-    context = (if !zcontext.is_null() {
+    context = (if php_zend_type_core::ptr_is_present(zcontext.is_null()) {
         zend_fetch_resource_ex(
             zcontext,
             b"Stream-Context\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3766,7 +3766,7 @@ pub unsafe extern "C" fn zif_get_headers(
     } else {
         (if 0 as ::core::ffi::c_int != 0 {
             ::core::ptr::null_mut::<php_stream_context>()
-        } else if !file_globals.default_context.is_null() {
+        } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
             file_globals.default_context
         } else {
             file_globals.default_context = php_stream_context_alloc();
@@ -3780,7 +3780,7 @@ pub unsafe extern "C" fn zif_get_headers(
         ::core::ptr::null_mut::<*mut zend_string>(),
         context,
     );
-    if stream.is_null() {
+    if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -3831,7 +3831,7 @@ pub unsafe extern "C" fn zif_get_headers(
                         &raw mut (*(*hdr).value.str_0).val as *mut ::core::ffi::c_char,
                         ':' as i32,
                     );
-                    if !p.is_null() {
+                    if php_zend_type_core::ptr_is_present(p.is_null()) {
                         c = *p;
                         *p = '\0' as i32 as ::core::ffi::c_char;
                         s = p.offset(1 as ::core::ffi::c_int as isize);
@@ -3851,7 +3851,7 @@ pub unsafe extern "C" fn zif_get_headers(
                                 &raw mut (*(*hdr).value.str_0).val as *mut ::core::ffi::c_char,
                             ) as ::core::ffi::c_long as size_t,
                         ) as *mut zval;
-                        if prev_val.is_null() {
+                        if php_zend_type_core::ptr_is_absent(prev_val.is_null()) {
                             add_assoc_stringl_ex(
                                 return_value,
                                 &raw mut (*(*hdr).value.str_0).val as *mut ::core::ffi::c_char,

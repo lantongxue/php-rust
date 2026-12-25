@@ -1237,7 +1237,7 @@ unsafe extern "C" fn zend_parse_arg_string(
     }
     let mut current_block_8: u64;
     if check_null as ::core::ffi::c_int != 0
-        && str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         current_block_8 = 14916268686031723178;
     } else {
@@ -1588,7 +1588,7 @@ unsafe extern "C" fn zend_string_falloc(
     }) as *mut zend_string;
     let mut current_block_1: u64;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         current_block_1 = 792017965103506125;
     } else {
@@ -1793,7 +1793,7 @@ pub unsafe extern "C" fn php_crypt(
                                                 &raw mut buffer,
                                             );
                                             let mut current_block_53: u64;
-                                            if crypt_res.is_null()
+                                            if php_zend_type_core::ptr_is_absent(crypt_res.is_null())
                                                 || *salt.offset(0 as ::core::ffi::c_int as isize)
                                                     as ::core::ffi::c_int == '*' as i32
                                                     && *salt.offset(1 as ::core::ffi::c_int as isize)
@@ -1833,7 +1833,7 @@ pub unsafe extern "C" fn php_crypt(
                                             as ::core::ffi::c_int,
                                     );
                                     let mut current_block_43: u64;
-                                    if crypt_res.is_null() {
+                                    if php_zend_type_core::ptr_is_absent(crypt_res.is_null()) {
                                         current_block_43 = 14648156034262866959;
                                     } else {
                                         current_block_43 = 3437258052017859086;
@@ -2004,7 +2004,7 @@ pub unsafe extern "C" fn php_crypt(
                                 PHP_MAX_SALT_LEN,
                             );
                             let mut current_block_32: u64;
-                            if crypt_res.is_null() {
+                            if php_zend_type_core::ptr_is_absent(crypt_res.is_null()) {
                                 current_block_32 = 7175849428784450219;
                             } else {
                                 current_block_32 = 12124785117276362961;
@@ -2135,7 +2135,7 @@ pub unsafe extern "C" fn php_crypt(
                         PHP_MAX_SALT_LEN,
                     );
                     let mut current_block_19: u64;
-                    if crypt_res.is_null() {
+                    if php_zend_type_core::ptr_is_absent(crypt_res.is_null()) {
                         current_block_19 = 2868539653012386629;
                     } else {
                         current_block_19 = 11650488183268122163;
@@ -2177,7 +2177,7 @@ pub unsafe extern "C" fn php_crypt(
                 &raw mut output as *mut ::core::ffi::c_char,
             );
             let mut current_block_5: u64;
-            if !out.is_null() {
+            if php_zend_type_core::ptr_is_present(out.is_null()) {
                 current_block_5 = 15240798224410183470;
             } else {
                 current_block_5 = 2473556513754201174;
@@ -2413,7 +2413,7 @@ pub unsafe extern "C" fn zif_crypt(
         salt_in_len as ::core::ffi::c_int,
         0 as ::core::ffi::c_int != 0,
     );
-    if result.is_null() {
+    if php_zend_type_core::ptr_is_absent(result.is_null()) {
         current_block_110 = 6838274324784804404;
     } else {
         current_block_110 = 4983594971376015098;

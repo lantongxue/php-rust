@@ -1786,7 +1786,7 @@ unsafe extern "C" fn zend_parse_arg_string(
         return 0 as ::core::ffi::c_int != 0;
     }
     if check_null as ::core::ffi::c_int != 0
-        && str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -1816,7 +1816,7 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
     {
         let mut zobj: *mut zend_object = (*arg).value.obj as *mut zend_object;
         if separate as ::core::ffi::c_int != 0
-            && !(*zobj).properties.is_null()
+            && php_zend_type_core::ptr_is_present((*zobj).properties.is_null())
             && (zend_gc_refcount(&raw mut (*(*zobj).properties).gc) > 1 as uint32_t)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
@@ -2186,7 +2186,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2260,7 +2260,7 @@ unsafe extern "C" fn zend_string_fextend(
             } else {
                 1 as ::core::ffi::c_int
             }) != 0
-                && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -2275,7 +2275,7 @@ unsafe extern "C" fn zend_string_fextend(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -2359,7 +2359,7 @@ unsafe extern "C" fn zval_get_tmp_string(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_tmp_string_release(mut tmp: *mut zend_string) {
-    if !tmp.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(tmp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         zend_string_release_ex(tmp as *mut zend_string, 0 as ::core::ffi::c_int != 0);
     }
 }
@@ -2828,7 +2828,7 @@ unsafe extern "C" fn php_sprintf_getnumber(
     let mut num: zend_long =
         strtoll(*buffer, &raw mut endptr, 10 as ::core::ffi::c_int) as zend_long;
     let mut i: size_t = 0;
-    if !endptr.is_null() {
+    if php_zend_type_core::ptr_is_present(endptr.is_null()) {
         i = endptr.offset_from(*buffer) as ::core::ffi::c_long as size_t;
         *len = (*len).wrapping_sub(i);
         *buffer = endptr;
@@ -2908,7 +2908,7 @@ unsafe extern "C" fn php_formatted_print(
         let mut tmp: *mut zval = ::core::ptr::null_mut::<zval>();
         temppos = memchr(format as *const ::core::ffi::c_void, '%' as i32, format_len)
             as *mut ::core::ffi::c_char;
-        if temppos.is_null() {
+        if php_zend_type_core::ptr_is_absent(temppos.is_null()) {
             php_sprintf_appendchars(&raw mut result, &raw mut outpos, format, format_len);
             current_block = 4235089732467486934;
             break;
@@ -3511,7 +3511,7 @@ pub unsafe extern "C" fn zif_sprintf(
         return;
     }
     result = php_formatted_print(format, format_len, args, argc, 1 as ::core::ffi::c_int);
-    if result.is_null() {
+    if php_zend_type_core::ptr_is_absent(result.is_null()) {
         return;
     }
     let mut __z_0: *mut zval = return_value;
@@ -3638,7 +3638,7 @@ pub unsafe extern "C" fn zif_vsprintf(
     args = php_formatted_print_get_array(array, &raw mut argc);
     result = php_formatted_print(format, format_len, args, argc, -(1 as ::core::ffi::c_int));
     _efree(args as *mut ::core::ffi::c_void);
-    if result.is_null() {
+    if php_zend_type_core::ptr_is_absent(result.is_null()) {
         return;
     }
     let mut __z_1: *mut zval = return_value;
@@ -3748,7 +3748,7 @@ pub unsafe extern "C" fn zif_printf(
         return;
     }
     result = php_formatted_print(format, format_len, args, argc, 1 as ::core::ffi::c_int);
-    if result.is_null() {
+    if php_zend_type_core::ptr_is_absent(result.is_null()) {
         return;
     }
     rlen = php_output_write(
@@ -3875,7 +3875,7 @@ pub unsafe extern "C" fn zif_vprintf(
     args = php_formatted_print_get_array(array, &raw mut argc);
     result = php_formatted_print(format, format_len, args, argc, -(1 as ::core::ffi::c_int));
     _efree(args as *mut ::core::ffi::c_void);
-    if result.is_null() {
+    if php_zend_type_core::ptr_is_absent(result.is_null()) {
         return;
     }
     rlen = php_output_write(
@@ -3946,7 +3946,7 @@ pub unsafe extern "C" fn zif_fprintf(
                     != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if executor_globals.exception.is_null() {
+                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                         _expected_type = (if 0 as ::core::ffi::c_int != 0 {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -4025,7 +4025,7 @@ pub unsafe extern "C" fn zif_fprintf(
         return;
     }
     result = php_formatted_print(format, format_len, args, argc, 2 as ::core::ffi::c_int);
-    if result.is_null() {
+    if php_zend_type_core::ptr_is_absent(result.is_null()) {
         return;
     }
     _php_stream_write(
@@ -4098,7 +4098,7 @@ pub unsafe extern "C" fn zif_vfprintf(
                     != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if executor_globals.exception.is_null() {
+                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                         _expected_type = (if 0 as ::core::ffi::c_int != 0 {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -4194,7 +4194,7 @@ pub unsafe extern "C" fn zif_vfprintf(
     args = php_formatted_print_get_array(array, &raw mut argc);
     result = php_formatted_print(format, format_len, args, argc, -(1 as ::core::ffi::c_int));
     _efree(args as *mut ::core::ffi::c_void);
-    if result.is_null() {
+    if php_zend_type_core::ptr_is_absent(result.is_null()) {
         return;
     }
     _php_stream_write(
