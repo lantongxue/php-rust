@@ -2954,3 +2954,42 @@ crate 总数 86。尚未真正纯 Rust，不假装已纯。
 接线（JIT 收尾后），或 zend 类型层 safe 化设计（单独
 成轮、先设计后试点），或其余判定族（bool 字面量比较、
 len==0、gc type_info）。standard offset 下一片 2280。
+
+## 第 62 轮（2026-12-25 14:09–18:32 CST）
+新内核入 forbid zend-type-core（单测 236→237，shim
+re-export 已补）：value_is_positive/negative/nonnegative/
+nonpositive、value_is_one/not_one、bool_is_true/false。
+src+扩展 crate（opcache 除外，JIT 未收尾）简单 receiver
+的符号/一/bool 判定接线，实测该族很小（约 344 处，
+dom/mbstring/soap/phar 等多为零处，intl 221 处）；
+随即发现更大判定族：字面量 cast 形式
+`expr ==/!=/>/</>=/<= 0|1 as TYPE`，整批接线约 4,200 处
+（src 449、standard 469、redis 288、spl 283、imagick
+213、lexbor 154 等），合计约 4,500 处。陷阱排除同前
+（末操作数、尾随运算符/cast、static 表）；value_is_one
+初版 From<u8> 在 i8 上构建失败，改 TryFrom<u8> 后通过。
+合并主线 R604（OPcache JIT 真启用，0067a9d）双亲
+10aa7ad：opcache 文件重命名检测自动落 crates/opcache，
+仅 src/zend_execute.rs 冲突 3 处（VM 循环换
+php_rust_vm_loop 桥、hybrid handler，取主线结构、
+enter-bit 清除接 vm_strip_enter_bit 内核）。合并时主线
+已到 R606（phpinfo 标识），落后 2、领先 676，下检查点
+合并 R605+R606。验证：各批 standard offset2280–2920
+步进 40、合并 offset2960 双边一致，Rust 独有失败 0；
+冒烟逐字节一致；php -m 差仅 oracle 缺三 PECL。构建
+57–296 秒；等锁 b7 1534 秒、b9 1597 秒、b2 98、b5 75、
+b1 31、其余多 0，合并验证等主线约 50 分钟（同步拒绝
+重试+重启后重验，smoke 路径误传两次如实记录）；未并发；
+sccache 不开，VPS 剩 19G、target 7.2G。
+插曲：b1/b12/合并验证三次服务重启丢锁，均重拿 HELD
+finish-batch 不重复应用；b12 构建失败后 loop 未停、
+已手动停 loop 防污染后续批次。
+度量（出现次数）：unsafe 103,169（+2，合并 JIT 真启用
+带入）、extern "C" 100,138（+3）、*mut 541,195；
+forbid crate 11 个，crate 总数 86。尚未真正纯 Rust，
+不假装已纯。
+下一步：合并 R605+R606；JIT 已真启用，opcache
+ptr/零/cast-literal 接线可开（加 zend-type-core 依赖）；
+或 zend 类型层 safe 化设计（单独成轮、先设计后试点）；
+或复杂 receiver cast 形式（expr as TYPE == 0）。
+standard offset 下一片 3000。
