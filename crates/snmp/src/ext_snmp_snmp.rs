@@ -3899,7 +3899,7 @@ unsafe extern "C" fn php_snmp_internal(
                         (*(*objid_query).vars.offset((*objid_query).offset as isize))
                             .value,
                     );
-                    if snmp_errno != 0 {
+                    if php_zend_type_core::value_is_nonzero(snmp_errno) {
                         snprint_objid(
                             &raw mut buf as *mut ::core::ffi::c_char,
                             ::core::mem::size_of::<[::core::ffi::c_char; 2048]>()
@@ -4251,7 +4251,7 @@ unsafe extern "C" fn php_snmp_internal(
                                         count += 1;
                                     }
                                 }
-                                if found != 0 {
+                                if php_zend_type_core::value_is_nonzero(found) {
                                     add_assoc_zval(
                                         return_value,
                                         (*(*objid_query).vars.offset(count as isize)).oid,
@@ -5437,7 +5437,7 @@ unsafe extern "C" fn snmp_session_gen_auth_key(
         &raw mut (*s).securityAuthKey as *mut u_char,
         &raw mut (*s).securityAuthKeyLen,
     );
-    if snmp_errno != 0 {
+    if php_zend_type_core::value_is_nonzero(snmp_errno) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -5464,7 +5464,7 @@ unsafe extern "C" fn snmp_session_gen_sec_key(
         &raw mut (*s).securityPrivKey as *mut u_char,
         &raw mut (*s).securityPrivKeyLen,
     );
-    if snmp_errno != 0 {
+    if php_zend_type_core::value_is_nonzero(snmp_errno) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -5650,7 +5650,7 @@ unsafe extern "C" fn snmp_session_set_security(
         );
         (*session).contextNameLen = (*contextName).len;
     }
-    if php_zend_type_core::ptr_is_present(contextEngineID.is_null()) && (*contextEngineID).len != 0
+    if php_zend_type_core::ptr_is_present(contextEngineID.is_null()) && php_zend_type_core::value_is_nonzero((*contextEngineID).len)
         && !snmp_session_set_contextEngineID(session, contextEngineID)
     {
         return false_0 != 0;
@@ -5736,7 +5736,7 @@ unsafe extern "C" fn php_snmp(
     objid_query.errstat = 0 as zend_long;
     objid_query.valueretrieval = snmp_globals.valueretrieval;
     objid_query.oid_increasing_check = true_0 != 0;
-    if session_less_mode != 0 {
+    if php_zend_type_core::value_is_nonzero(session_less_mode) {
         if version == SNMP_VERSION_3 {
             if st & SNMP_CMD_SET != 0 {
                 let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -7662,7 +7662,7 @@ unsafe extern "C" fn php_snmp(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if session_less_mode != 0 {
+    if php_zend_type_core::value_is_nonzero(session_less_mode) {
         if !snmp_session_init(
             &raw mut session,
             version,
@@ -7721,7 +7721,7 @@ unsafe extern "C" fn php_snmp(
                 objid_query.errindex = (*snmp_object).max_oids as zend_long;
             }
         }
-        objid_query.oid_increasing_check = (*snmp_object).oid_increasing_check != 0;
+        objid_query.oid_increasing_check = php_zend_type_core::value_is_nonzero((*snmp_object).oid_increasing_check);
         objid_query.valueretrieval = (*snmp_object).valueretrieval;
         glob_snmp_object.enum_print = netsnmp_ds_get_boolean(
             NETSNMP_DS_LIBRARY_ID,
@@ -7762,7 +7762,7 @@ unsafe extern "C" fn php_snmp(
         &raw mut objid_query,
     );
     php_free_objid_query(&raw mut objid_query, oid_ht, value_ht, st);
-    if session_less_mode != 0 {
+    if php_zend_type_core::value_is_nonzero(session_less_mode) {
         snmp_session_free(&raw mut session);
     } else {
         netsnmp_ds_set_boolean(
@@ -8667,7 +8667,7 @@ unsafe extern "C" fn php_snmp_read_oid_increasing_check(
     mut snmp_object: *mut php_snmp_object,
     mut retval: *mut zval,
 ) -> ::core::ffi::c_int {
-    (*retval).u1.type_info = (if (*snmp_object).oid_increasing_check != 0 {
+    (*retval).u1.type_info = (if php_zend_type_core::value_is_nonzero((*snmp_object).oid_increasing_check) {
         IS_TRUE
     } else {
         IS_FALSE
@@ -8678,7 +8678,7 @@ unsafe extern "C" fn php_snmp_read_quick_print(
     mut snmp_object: *mut php_snmp_object,
     mut retval: *mut zval,
 ) -> ::core::ffi::c_int {
-    (*retval).u1.type_info = (if (*snmp_object).quick_print != 0 {
+    (*retval).u1.type_info = (if php_zend_type_core::value_is_nonzero((*snmp_object).quick_print) {
         IS_TRUE
     } else {
         IS_FALSE
@@ -8689,7 +8689,7 @@ unsafe extern "C" fn php_snmp_read_enum_print(
     mut snmp_object: *mut php_snmp_object,
     mut retval: *mut zval,
 ) -> ::core::ffi::c_int {
-    (*retval).u1.type_info = (if (*snmp_object).enum_print != 0 {
+    (*retval).u1.type_info = (if php_zend_type_core::value_is_nonzero((*snmp_object).enum_print) {
         IS_TRUE
     } else {
         IS_FALSE

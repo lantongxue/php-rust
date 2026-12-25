@@ -2851,7 +2851,7 @@ unsafe extern "C" fn _xmlwriter_get_valid_file_path(
             source = source.offset(16 as ::core::ffi::c_int as isize);
         }
     }
-    if php_zend_type_core::ptr_is_absent((*uri).scheme.is_null()) || isFileUri != 0 {
+    if php_zend_type_core::ptr_is_absent((*uri).scheme.is_null()) || php_zend_type_core::value_is_nonzero(isFileUri) {
         let mut file_dirname: [::core::ffi::c_char; 4096] = [0; 4096];
         let mut dir_len: size_t = 0;
         if tsrm_realpath(source, resolved_path).is_null()

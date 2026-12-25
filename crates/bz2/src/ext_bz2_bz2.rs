@@ -2671,7 +2671,7 @@ unsafe extern "C" fn php_bz2iop_read(
         if just_read < 1 as ::core::ffi::c_int {
             (*stream).set_eof(1 as uint16_t as uint16_t);
             if just_read < 0 as ::core::ffi::c_int {
-                if ret != 0 {
+                if php_zend_type_core::value_is_nonzero(ret) {
                     return ret as ssize_t;
                 }
                 return -(1 as ::core::ffi::c_int) as ssize_t;
@@ -2730,7 +2730,7 @@ unsafe extern "C" fn php_bz2iop_close(
     let mut self_0: *mut php_bz2_stream_data_t = (*stream).abstract_0
         as *mut php_bz2_stream_data_t;
     let mut ret: ::core::ffi::c_int = EOF;
-    if close_handle != 0 {
+    if php_zend_type_core::value_is_nonzero(close_handle) {
         BZ2_bzclose((*self_0).bz_file);
     }
     if php_zend_type_core::ptr_is_present((*self_0).stream_res.is_null()) {

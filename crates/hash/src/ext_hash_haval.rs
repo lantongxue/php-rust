@@ -1359,7 +1359,7 @@ pub unsafe extern "C" fn PHP_HAVALUpdate(
     input: *const ::core::ffi::c_uchar,
     input_len: size_t,
 ) {
-    if input_len == 0 {
+    if php_zend_type_core::value_is_zero(input_len) {
         return;
     }
     // Zend supplies a valid input range disjoint from the live context.

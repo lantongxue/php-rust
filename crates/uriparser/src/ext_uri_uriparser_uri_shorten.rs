@@ -359,7 +359,7 @@ unsafe extern "C" fn uriRemoveBaseUriImplA(
                         ch = ch.offset(1);
                     }
                 }
-                if containsColon != 0 {
+                if php_zend_type_core::value_is_nonzero(containsColon) {
                     if uriAppendSegmentA(
                         dest,
                         uriConstPwdA,
@@ -604,7 +604,7 @@ unsafe extern "C" fn uriRemoveBaseUriImplW(
                         ch = ch.offset(1);
                     }
                 }
-                if containsColon != 0 {
+                if php_zend_type_core::value_is_nonzero(containsColon) {
                     if uriAppendSegmentW(
                         dest,
                         uriConstPwdW,

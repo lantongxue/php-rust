@@ -998,7 +998,7 @@ pub unsafe extern "C" fn PHP_WHIRLPOOLUpdate(
     input: *const ::core::ffi::c_uchar,
     len: size_t,
 ) {
-    if len == 0 {
+    if php_zend_type_core::value_is_zero(len) {
         return;
     }
     // Zend supplies a valid input range disjoint from the live context.

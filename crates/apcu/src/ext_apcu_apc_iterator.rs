@@ -2268,14 +2268,14 @@ unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
 }
 #[inline]
 unsafe extern "C" fn apc_cache_rlock(mut cache: *mut apc_cache_t) -> zend_bool {
-    if apcu_globals.entry_level == 0 {
+    if php_zend_type_core::value_is_zero(apcu_globals.entry_level) {
         return apc_lock_rlock(&raw mut (*(*cache).header).lock);
     }
     return 1 as ::core::ffi::c_int != 0;
 }
 #[inline]
 unsafe extern "C" fn apc_cache_runlock(mut cache: *mut apc_cache_t) {
-    if apcu_globals.entry_level == 0 {
+    if php_zend_type_core::value_is_zero(apcu_globals.entry_level) {
         apc_lock_runlock(&raw mut (*(*cache).header).lock);
         let fresh0 = zend_signal_globals.depth;
         zend_signal_globals.depth = zend_signal_globals.depth - 1;
@@ -2670,7 +2670,7 @@ unsafe extern "C" fn apc_iterator_check_expiry(
     mut entry: *mut apc_cache_entry_t,
     mut t: time_t,
 ) -> ::core::ffi::c_int {
-    if (*entry).ttl != 0 {
+    if php_zend_type_core::value_is_nonzero((*entry).ttl) {
         if (((*entry).ctime as zend_long + (*entry).ttl) as time_t) < t {
             return 0 as ::core::ffi::c_int;
         }
@@ -2720,7 +2720,7 @@ unsafe extern "C" fn apc_iterator_fetch_active(
                 let mut entry_offset: uintptr_t = *(*cache)
                     .slots
                     .offset((*iterator).slot_idx as isize);
-                while entry_offset != 0 {
+                while php_zend_type_core::value_is_nonzero(entry_offset) {
                     let mut entry: *mut apc_cache_entry_t = ((*cache).header
                         as uintptr_t)
                         .wrapping_add(entry_offset) as *mut apc_cache_entry_t;
@@ -2816,14 +2816,14 @@ unsafe extern "C" fn apc_iterator_fetch_deleted(
             == SUCCESS as ::core::ffi::c_int
         {
             let mut entry_offset: uintptr_t = (*(*cache).header).gc;
-            while entry_offset != 0 && count <= (*iterator).slot_idx {
+            while php_zend_type_core::value_is_nonzero(entry_offset) && count <= (*iterator).slot_idx {
                 count = count.wrapping_add(1);
                 entry_offset = (*(((*cache).header as uintptr_t)
                     .wrapping_add(entry_offset) as *mut apc_cache_entry_t))
                     .next;
             }
             count = 0 as size_t;
-            while entry_offset != 0 && count < (*iterator).chunk_size {
+            while php_zend_type_core::value_is_nonzero(entry_offset) && count < (*iterator).chunk_size {
                 let mut entry: *mut apc_cache_entry_t = ((*cache).header as uintptr_t)
                     .wrapping_add(entry_offset) as *mut apc_cache_entry_t;
                 if apc_iterator_search_match(iterator, entry) != 0 {
@@ -2904,7 +2904,7 @@ unsafe extern "C" fn apc_iterator_totals(mut iterator: *mut apc_iterator_t) {
         i = 0 as size_t;
         while i < (*cache).nslots {
             let mut entry_offset: uintptr_t = *(*cache).slots.offset(i as isize);
-            while entry_offset != 0 {
+            while php_zend_type_core::value_is_nonzero(entry_offset) {
                 let mut entry: *mut apc_cache_entry_t = ((*cache).header as uintptr_t)
                     .wrapping_add(entry_offset) as *mut apc_cache_entry_t;
                 if apc_iterator_check_expiry(cache, entry, t) != 0 {
@@ -3245,7 +3245,7 @@ pub unsafe extern "C" fn zim_APCUIterator_rewind(
     {
         return;
     }
-    if (*iterator).initialized == 0 {
+    if php_zend_type_core::value_is_zero((*iterator).initialized) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Trying to use uninitialized APCUIterator\0" as *const u8
@@ -3287,7 +3287,7 @@ pub unsafe extern "C" fn zim_APCUIterator_valid(
     {
         return;
     }
-    if (*iterator).initialized == 0 {
+    if php_zend_type_core::value_is_zero((*iterator).initialized) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Trying to use uninitialized APCUIterator\0" as *const u8
@@ -3343,7 +3343,7 @@ pub unsafe extern "C" fn zim_APCUIterator_current(
     {
         return;
     }
-    if (*iterator).initialized == 0 {
+    if php_zend_type_core::value_is_zero((*iterator).initialized) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Trying to use uninitialized APCUIterator\0" as *const u8
@@ -3407,7 +3407,7 @@ pub unsafe extern "C" fn zim_APCUIterator_key(
     {
         return;
     }
-    if (*iterator).initialized == 0 {
+    if php_zend_type_core::value_is_zero((*iterator).initialized) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Trying to use uninitialized APCUIterator\0" as *const u8
@@ -3476,7 +3476,7 @@ pub unsafe extern "C" fn zim_APCUIterator_next(
     {
         return;
     }
-    if (*iterator).initialized == 0 {
+    if php_zend_type_core::value_is_zero((*iterator).initialized) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Trying to use uninitialized APCUIterator\0" as *const u8
@@ -3517,7 +3517,7 @@ pub unsafe extern "C" fn zim_APCUIterator_getTotalHits(
     {
         return;
     }
-    if (*iterator).initialized == 0 {
+    if php_zend_type_core::value_is_zero((*iterator).initialized) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Trying to use uninitialized APCUIterator\0" as *const u8
@@ -3559,7 +3559,7 @@ pub unsafe extern "C" fn zim_APCUIterator_getTotalSize(
     {
         return;
     }
-    if (*iterator).initialized == 0 {
+    if php_zend_type_core::value_is_zero((*iterator).initialized) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Trying to use uninitialized APCUIterator\0" as *const u8
@@ -3601,7 +3601,7 @@ pub unsafe extern "C" fn zim_APCUIterator_getTotalCount(
     {
         return;
     }
-    if (*iterator).initialized == 0 {
+    if php_zend_type_core::value_is_zero((*iterator).initialized) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Trying to use uninitialized APCUIterator\0" as *const u8

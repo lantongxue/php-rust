@@ -72,7 +72,7 @@ pub unsafe extern "C" fn KeccakP1600_AddBytes(
     offset: ::core::ffi::c_uint,
     length: ::core::ffi::c_uint,
 ) {
-    if length == 0 || offset > 200 || length > 200 - offset {
+    if php_zend_type_core::value_is_zero(length) || offset > 200 || length > 200 - offset {
         return;
     }
     let len = length as usize;
@@ -116,7 +116,7 @@ pub unsafe extern "C" fn KeccakP1600_OverwriteBytes(
     offset: ::core::ffi::c_uint,
     length: ::core::ffi::c_uint,
 ) {
-    if length == 0 || offset > 200 || length > 200 - offset {
+    if php_zend_type_core::value_is_zero(length) || offset > 200 || length > 200 - offset {
         return;
     }
     let len = length as usize;
@@ -133,7 +133,7 @@ pub unsafe extern "C" fn KeccakP1600_OverwriteWithZeroes(
     state: *mut ::core::ffi::c_void,
     byteCount: ::core::ffi::c_uint,
 ) {
-    if byteCount == 0 || byteCount > 200 {
+    if php_zend_type_core::value_is_zero(byteCount) || byteCount > 200 {
         return;
     }
     if byteCount == 200 {
@@ -205,7 +205,7 @@ pub unsafe extern "C" fn KeccakP1600_ExtractBytes(
     offset: ::core::ffi::c_uint,
     length: ::core::ffi::c_uint,
 ) {
-    if length == 0 || offset > 200 || length > 200 - offset {
+    if php_zend_type_core::value_is_zero(length) || offset > 200 || length > 200 - offset {
         return;
     }
     let len = length as usize;
@@ -249,7 +249,7 @@ pub unsafe extern "C" fn KeccakP1600_ExtractAndAddBytes(
     offset: ::core::ffi::c_uint,
     length: ::core::ffi::c_uint,
 ) {
-    if length == 0 || offset > 200 || length > 200 - offset {
+    if php_zend_type_core::value_is_zero(length) || offset > 200 || length > 200 - offset {
         return;
     }
     let len = length as usize;

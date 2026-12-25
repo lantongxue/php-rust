@@ -40,14 +40,14 @@ pub unsafe extern "C" fn KeccakWidth1600_Sponge(
         sponge24_absorb, sponge24_initialize, sponge24_pad, sponge24_squeeze,
     };
 
-    if suffix == 0 {
+    if php_zend_type_core::value_is_zero(suffix) {
         return 1;
     }
     let Some(mut state) = sponge24_initialize(rate, capacity) else {
         return 1;
     };
     let next = {
-        let message = if input_len == 0 {
+        let message = if php_zend_type_core::value_is_zero(input_len) {
             &[]
         } else {
             // The caller supplies initialized readable data.
@@ -63,7 +63,7 @@ pub unsafe extern "C" fn KeccakWidth1600_Sponge(
     }
     // Input is no longer borrowed: one-shot callers may reuse its memory
     // for output. Output storage need not already contain initialized bytes.
-    let dest = if output_len == 0 {
+    let dest = if php_zend_type_core::value_is_zero(output_len) {
         &mut []
     } else {
         unsafe {
@@ -108,10 +108,10 @@ pub unsafe extern "C" fn KeccakWidth1600_SpongeAbsorb(
     data_byte_len: size_t,
 ) -> ::core::ffi::c_int {
     let instance = unsafe { &mut *instance };
-    if instance.squeezing != 0 {
+    if php_zend_type_core::value_is_nonzero(instance.squeezing) {
         return 1;
     }
-    let input = if data_byte_len == 0 {
+    let input = if php_zend_type_core::value_is_zero(data_byte_len) {
         &[]
     } else {
         // The caller supplies a readable input buffer disjoint from the context.
@@ -133,11 +133,11 @@ pub unsafe extern "C" fn KeccakWidth1600_SpongeAbsorbLastFewBits(
     instance: *mut KeccakWidth1600_SpongeInstance,
     suffix: ::core::ffi::c_uchar,
 ) -> ::core::ffi::c_int {
-    if suffix == 0 {
+    if php_zend_type_core::value_is_zero(suffix) {
         return 1;
     }
     let instance = unsafe { &mut *instance };
-    if instance.squeezing != 0 || !php_hash_algorithms::keccak::sponge24_pad(
+    if php_zend_type_core::value_is_nonzero(instance.squeezing) || !php_hash_algorithms::keccak::sponge24_pad(
         &mut instance.state,
         instance.rate,
         instance.byteIOIndex,
@@ -157,7 +157,7 @@ pub unsafe extern "C" fn KeccakWidth1600_SpongeSqueeze(
     data_byte_len: size_t,
 ) -> ::core::ffi::c_int {
     let instance = unsafe { &mut *instance };
-    let output = if data_byte_len == 0 {
+    let output = if php_zend_type_core::value_is_zero(data_byte_len) {
         &mut []
     } else {
         // The caller supplies writable (not necessarily initialized) storage,
@@ -170,14 +170,14 @@ pub unsafe extern "C" fn KeccakWidth1600_SpongeSqueeze(
         &mut instance.state,
         instance.rate,
         instance.byteIOIndex,
-        instance.squeezing != 0,
+        php_zend_type_core::value_is_nonzero(instance.squeezing),
         output,
         |slot, byte| { slot.write(byte); },
     ) else {
         return 1;
     };
     instance.byteIOIndex = next;
-    if instance.squeezing == 0 {
+    if php_zend_type_core::value_is_zero(instance.squeezing) {
         instance.squeezing = 1;
     }
     0
@@ -196,14 +196,14 @@ pub unsafe extern "C" fn KeccakWidth1600_12rounds_Sponge(
         sponge12_absorb, sponge12_initialize, sponge12_pad, sponge12_squeeze,
     };
 
-    if suffix == 0 {
+    if php_zend_type_core::value_is_zero(suffix) {
         return 1;
     }
     let Some(mut state) = sponge12_initialize(rate, capacity) else {
         return 1;
     };
     let next = {
-        let message = if input_len == 0 {
+        let message = if php_zend_type_core::value_is_zero(input_len) {
             &[]
         } else {
             // The caller supplies initialized readable data.
@@ -219,7 +219,7 @@ pub unsafe extern "C" fn KeccakWidth1600_12rounds_Sponge(
     }
     // Input is no longer borrowed: one-shot callers may reuse its memory
     // for output. Output storage need not already contain initialized bytes.
-    let dest = if output_len == 0 {
+    let dest = if php_zend_type_core::value_is_zero(output_len) {
         &mut []
     } else {
         unsafe {
@@ -264,10 +264,10 @@ pub unsafe extern "C" fn KeccakWidth1600_12rounds_SpongeAbsorb(
     data_byte_len: size_t,
 ) -> ::core::ffi::c_int {
     let instance = unsafe { &mut *instance };
-    if instance.squeezing != 0 {
+    if php_zend_type_core::value_is_nonzero(instance.squeezing) {
         return 1;
     }
-    let input = if data_byte_len == 0 {
+    let input = if php_zend_type_core::value_is_zero(data_byte_len) {
         &[]
     } else {
         // The caller supplies a readable input buffer disjoint from the context.
@@ -289,11 +289,11 @@ pub unsafe extern "C" fn KeccakWidth1600_12rounds_SpongeAbsorbLastFewBits(
     instance: *mut KeccakWidth1600_12rounds_SpongeInstance,
     suffix: ::core::ffi::c_uchar,
 ) -> ::core::ffi::c_int {
-    if suffix == 0 {
+    if php_zend_type_core::value_is_zero(suffix) {
         return 1;
     }
     let instance = unsafe { &mut *instance };
-    if instance.squeezing != 0 || !php_hash_algorithms::keccak::sponge12_pad(
+    if php_zend_type_core::value_is_nonzero(instance.squeezing) || !php_hash_algorithms::keccak::sponge12_pad(
         &mut instance.state,
         instance.rate,
         instance.byteIOIndex,
@@ -313,7 +313,7 @@ pub unsafe extern "C" fn KeccakWidth1600_12rounds_SpongeSqueeze(
     data_byte_len: size_t,
 ) -> ::core::ffi::c_int {
     let instance = unsafe { &mut *instance };
-    let output = if data_byte_len == 0 {
+    let output = if php_zend_type_core::value_is_zero(data_byte_len) {
         &mut []
     } else {
         // The caller supplies writable (not necessarily initialized) storage,
@@ -326,14 +326,14 @@ pub unsafe extern "C" fn KeccakWidth1600_12rounds_SpongeSqueeze(
         &mut instance.state,
         instance.rate,
         instance.byteIOIndex,
-        instance.squeezing != 0,
+        php_zend_type_core::value_is_nonzero(instance.squeezing),
         output,
         |slot, byte| { slot.write(byte); },
     ) else {
         return 1;
     };
     instance.byteIOIndex = next;
-    if instance.squeezing == 0 {
+    if php_zend_type_core::value_is_zero(instance.squeezing) {
         instance.squeezing = 1;
     }
     0

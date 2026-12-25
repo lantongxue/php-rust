@@ -3326,7 +3326,7 @@ pub unsafe extern "C" fn php_hash_copy(
 unsafe extern "C" fn align_to(mut pos: size_t, mut alignment: size_t) -> size_t {
     let mut offset: size_t = pos & alignment.wrapping_sub(1 as size_t);
     return pos.wrapping_add(
-        (if offset != 0 {
+        (if php_zend_type_core::value_is_nonzero(offset) {
             alignment.wrapping_sub(offset)
         } else {
             0 as size_t
@@ -4865,7 +4865,7 @@ pub unsafe extern "C" fn zif_hash_update_stream(
         );
         return;
     }
-    while length != 0 {
+    while php_zend_type_core::value_is_nonzero(length) {
         let mut buf: [::core::ffi::c_char; 1024] = [0; 1024];
         let mut toread: zend_long = 1024 as zend_long;
         let mut n: ssize_t = 0;

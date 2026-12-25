@@ -1643,7 +1643,7 @@ unsafe extern "C" fn php_gziop_close(
     let mut self_0: *mut php_gz_stream_data_t = (*stream).abstract_0
         as *mut php_gz_stream_data_t;
     let mut ret: ::core::ffi::c_int = EOF;
-    if close_handle != 0 {
+    if php_zend_type_core::value_is_nonzero(close_handle) {
         if php_zend_type_core::ptr_is_present((*self_0).gz_file.is_null()) {
             ret = gzclose((*self_0).gz_file);
             (*self_0).gz_file = ::core::ptr::null_mut::<gzFile_s>();
@@ -1744,7 +1744,7 @@ struct RustGzipStream {
 unsafe extern "C" fn rust_gzip_read(
     stream: *mut php_stream, dst: *mut ::core::ffi::c_char, len: usize,
 ) -> ssize_t {
-    if len == 0 { return 0; }
+    if php_zend_type_core::value_is_zero(len) { return 0; }
     if php_zend_type_core::ptr_is_absent(dst.is_null()) || len > isize::MAX as usize { return -1; }
     // PHP supplies writable output storage, which need not have been initialized.
     let out = unsafe {
@@ -1820,7 +1820,7 @@ unsafe extern "C" fn rust_gzip_close(
     let RustGzipStream { reader, inner } = *state;
     let (file, incomplete) = reader.into_file();
     let fd = file.into_raw_fd();
-    if close_handle == 0 {
+    if php_zend_type_core::value_is_zero(close_handle) {
         // Match the existing stream destructor's preserve-handle behavior.
         return EOF;
     }

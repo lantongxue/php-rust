@@ -980,7 +980,7 @@ pub unsafe extern "C" fn PHP_ADLER32Update(
     mut len: size_t,
 ) {
     // The Zend hash callback provides a readable input buffer of this length.
-    let input = if len == 0 {
+    let input = if php_zend_type_core::value_is_zero(len) {
         &[]
     } else {
         ::core::slice::from_raw_parts(input, len)

@@ -1408,7 +1408,7 @@ unsafe extern "C" fn php_json_scanner_copy_string(
         as size_t)
         .wrapping_sub(esc_size)
         .wrapping_sub(1 as size_t);
-    if len != 0 {
+    if php_zend_type_core::value_is_nonzero(len) {
         memcpy(
             (*s).pstr as *mut ::core::ffi::c_void,
             (*s).str_start as *const ::core::ffi::c_void,
@@ -2225,7 +2225,7 @@ pub unsafe extern "C" fn php_json_scan(mut s: *mut php_json_scanner) -> ::core::
                             } else {
                                 IS_STRING_EX
                             }) as uint32_t;
-                            if (*s).str_esc != 0 || (*s).utf8_invalid != 0 {
+                            if php_zend_type_core::value_is_nonzero((*s).str_esc) || php_zend_type_core::value_is_nonzero((*s).utf8_invalid) {
                                 current_block = 13567963862951993727;
                                 break;
                             } else {
@@ -3077,7 +3077,7 @@ pub unsafe extern "C" fn php_json_scan(mut s: *mut php_json_scanner) -> ::core::
                     (*s).pstr = &raw mut (*(*s).value.value.str_0).val as *mut ::core::ffi::c_char
                         as *mut php_json_ctype;
                     (*s).cursor = (*s).str_start;
-                    if (*s).utf8_invalid != 0 {
+                    if php_zend_type_core::value_is_nonzero((*s).utf8_invalid) {
                         current_block = 15000928072803123368;
                     } else {
                         current_block = 6399955003693774358;
@@ -3437,7 +3437,7 @@ pub unsafe extern "C" fn php_json_scan(mut s: *mut php_json_scanner) -> ::core::
                                                                         as ::core::ffi::c_uchar
                                                                         as php_json_ctype;
                                                                     (*s).str_start = (*s).cursor;
-                                                                    if (*s).utf8_invalid != 0 {
+                                                                    if php_zend_type_core::value_is_nonzero((*s).utf8_invalid) {
                                                                         current_block =
                                                                             15000928072803123368;
                                                                         continue;
@@ -3568,7 +3568,7 @@ pub unsafe extern "C" fn php_json_scan(mut s: *mut php_json_scanner) -> ::core::
                                                                     as ::core::ffi::c_uchar
                                                                     as php_json_ctype;
                                                                 (*s).str_start = (*s).cursor;
-                                                                if (*s).utf8_invalid != 0 {
+                                                                if php_zend_type_core::value_is_nonzero((*s).utf8_invalid) {
                                                                     current_block =
                                                                         15000928072803123368;
                                                                     continue;
@@ -3851,7 +3851,7 @@ pub unsafe extern "C" fn php_json_scan(mut s: *mut php_json_scanner) -> ::core::
                                                                                                                     | utf32 & 0x3f as ::core::ffi::c_int)
                                                                                                                     as ::core::ffi::c_uchar as php_json_ctype;
                                                                                                                 (*s).str_start = (*s).cursor;
-                                                                                                                if (*s).utf8_invalid != 0 {
+                                                                                                                if php_zend_type_core::value_is_nonzero((*s).utf8_invalid) {
                                                                                                                     current_block = 15000928072803123368;
                                                                                                                     continue;
                                                                                                                 } else {
@@ -3988,7 +3988,7 @@ pub unsafe extern "C" fn php_json_scan(mut s: *mut php_json_scanner) -> ::core::
                                                                 as ::core::ffi::c_uchar
                                                                 as php_json_ctype;
                                                             (*s).str_start = (*s).cursor;
-                                                            if (*s).utf8_invalid != 0 {
+                                                            if php_zend_type_core::value_is_nonzero((*s).utf8_invalid) {
                                                                 current_block =
                                                                     15000928072803123368;
                                                                 continue;
@@ -4156,7 +4156,7 @@ pub unsafe extern "C" fn php_json_scan(mut s: *mut php_json_scanner) -> ::core::
                 }
                 match current_block {
                     5797965191200279867 => {
-                        if (*s).utf8_invalid != 0 {
+                        if php_zend_type_core::value_is_nonzero((*s).utf8_invalid) {
                             php_json_scanner_copy_string(s, 0 as size_t);
                             if (*s).options & PHP_JSON_INVALID_UTF8_SUBSTITUTE != 0 {
                                 let fresh1 = (*s).pstr;
@@ -4215,7 +4215,7 @@ pub unsafe extern "C" fn php_json_scan(mut s: *mut php_json_scanner) -> ::core::
                         *fresh0 = esc as php_json_ctype;
                         (*s).cursor = (*s).cursor.offset(1);
                         (*s).str_start = (*s).cursor;
-                        if (*s).utf8_invalid != 0 {
+                        if php_zend_type_core::value_is_nonzero((*s).utf8_invalid) {
                             current_block = 15000928072803123368;
                         } else {
                             current_block = 6399955003693774358;
@@ -4308,7 +4308,7 @@ pub unsafe extern "C" fn php_json_scan(mut s: *mut php_json_scanner) -> ::core::
                                                                     as ::core::ffi::c_uchar
                                                                     as php_json_ctype;
                                                                 (*s).str_start = (*s).cursor;
-                                                                if (*s).utf8_invalid != 0 {
+                                                                if php_zend_type_core::value_is_nonzero((*s).utf8_invalid) {
                                                                     current_block =
                                                                         15000928072803123368;
                                                                     continue;
@@ -4420,7 +4420,7 @@ pub unsafe extern "C" fn php_json_scan(mut s: *mut php_json_scanner) -> ::core::
                                                                 as ::core::ffi::c_uchar
                                                                 as php_json_ctype;
                                                             (*s).str_start = (*s).cursor;
-                                                            if (*s).utf8_invalid != 0 {
+                                                            if php_zend_type_core::value_is_nonzero((*s).utf8_invalid) {
                                                                 current_block =
                                                                     15000928072803123368;
                                                                 continue;
@@ -4683,7 +4683,7 @@ pub unsafe extern "C" fn php_json_scan(mut s: *mut php_json_scanner) -> ::core::
                                                                                                         | utf32_0 & 0x3f as ::core::ffi::c_int)
                                                                                                         as ::core::ffi::c_uchar as php_json_ctype;
                                                                                                     (*s).str_start = (*s).cursor;
-                                                                                                    if (*s).utf8_invalid != 0 {
+                                                                                                    if php_zend_type_core::value_is_nonzero((*s).utf8_invalid) {
                                                                                                         current_block = 15000928072803123368;
                                                                                                         continue;
                                                                                                     } else {
@@ -4804,7 +4804,7 @@ pub unsafe extern "C" fn php_json_scan(mut s: *mut php_json_scanner) -> ::core::
                                                     as ::core::ffi::c_uchar
                                                     as php_json_ctype;
                                                 (*s).str_start = (*s).cursor;
-                                                if (*s).utf8_invalid != 0 {
+                                                if php_zend_type_core::value_is_nonzero((*s).utf8_invalid) {
                                                     current_block = 15000928072803123368;
                                                     continue;
                                                 } else {
@@ -4851,7 +4851,7 @@ pub unsafe extern "C" fn php_json_scan(mut s: *mut php_json_scanner) -> ::core::
                     *fresh14 = esc_0 as php_json_ctype;
                     (*s).cursor = (*s).cursor.offset(1);
                     (*s).str_start = (*s).cursor;
-                    if (*s).utf8_invalid != 0 {
+                    if php_zend_type_core::value_is_nonzero((*s).utf8_invalid) {
                         current_block = 15000928072803123368;
                     } else {
                         current_block = 6399955003693774358;

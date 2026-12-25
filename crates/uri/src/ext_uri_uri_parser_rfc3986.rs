@@ -2797,7 +2797,7 @@ unsafe extern "C" fn php_uri_parser_rfc3986_path_read(
             s: ::core::ptr::null_mut::<zend_string>(),
             a: 0,
         };
-        if (*uriparser_uri).absolutePath != 0 || uriHasHostA(uriparser_uri) != 0 {
+        if php_zend_type_core::value_is_nonzero((*uriparser_uri).absolutePath) || uriHasHostA(uriparser_uri) != 0 {
             smart_str_appendc(&raw mut str, '/' as i32 as ::core::ffi::c_char);
         }
         let mut p: *const UriPathSegmentA = (*uriparser_uri).pathHead;
@@ -2816,7 +2816,7 @@ unsafe extern "C" fn php_uri_parser_rfc3986_path_read(
         let mut __s: *mut zend_string = smart_str_extract(&raw mut str);
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
-    } else if (*uriparser_uri).absolutePath != 0 {
+    } else if php_zend_type_core::value_is_nonzero((*uriparser_uri).absolutePath) {
         let mut _c: ::core::ffi::c_char = '/' as i32 as ::core::ffi::c_char;
         let mut __z_0: *mut zval = retval;
         let mut __s_0: *mut zend_string = zend_one_char_string[_c as zend_uchar as usize];

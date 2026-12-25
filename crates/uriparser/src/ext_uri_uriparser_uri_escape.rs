@@ -68,7 +68,7 @@ pub unsafe extern "C" fn uriEscapeExA(
                 return write;
             }
             32 => {
-                if spaceToPlus != 0 {
+                if php_zend_type_core::value_is_nonzero(spaceToPlus) {
                     *write.offset(0 as ::core::ffi::c_int as isize) = '+' as i32
                         as ::core::ffi::c_char;
                     write = write.offset(1);
@@ -94,8 +94,8 @@ pub unsafe extern "C" fn uriEscapeExA(
                 prevWasCr = URI_FALSE as UriBool;
             }
             10 => {
-                if normalizeBreaks != 0 {
-                    if prevWasCr == 0 {
+                if php_zend_type_core::value_is_nonzero(normalizeBreaks) {
+                    if php_zend_type_core::value_is_zero(prevWasCr) {
                         *write.offset(0 as ::core::ffi::c_int as isize) = '%' as i32
                             as ::core::ffi::c_char;
                         *write.offset(1 as ::core::ffi::c_int as isize) = '0' as i32
@@ -122,7 +122,7 @@ pub unsafe extern "C" fn uriEscapeExA(
                 prevWasCr = URI_FALSE as UriBool;
             }
             13 => {
-                if normalizeBreaks != 0 {
+                if php_zend_type_core::value_is_nonzero(normalizeBreaks) {
                     *write.offset(0 as ::core::ffi::c_int as isize) = '%' as i32
                         as ::core::ffi::c_char;
                     *write.offset(1 as ::core::ffi::c_int as isize) = '0' as i32
@@ -219,14 +219,14 @@ pub unsafe extern "C" fn uriUnescapeInPlaceExA(
                                     10 => {
                                         match breakConversion as ::core::ffi::c_uint {
                                             0 => {
-                                                if prevWasCr == 0 {
+                                                if php_zend_type_core::value_is_zero(prevWasCr) {
                                                     *write.offset(0 as ::core::ffi::c_int as isize) = 10
                                                         as ::core::ffi::c_int as ::core::ffi::c_char;
                                                     write = write.offset(1);
                                                 }
                                             }
                                             1 => {
-                                                if prevWasCr == 0 {
+                                                if php_zend_type_core::value_is_zero(prevWasCr) {
                                                     *write.offset(0 as ::core::ffi::c_int as isize) = 13
                                                         as ::core::ffi::c_int as ::core::ffi::c_char;
                                                     *write.offset(1 as ::core::ffi::c_int as isize) = 10
@@ -235,7 +235,7 @@ pub unsafe extern "C" fn uriUnescapeInPlaceExA(
                                                 }
                                             }
                                             2 => {
-                                                if prevWasCr == 0 {
+                                                if php_zend_type_core::value_is_zero(prevWasCr) {
                                                     *write.offset(0 as ::core::ffi::c_int as isize) = 13
                                                         as ::core::ffi::c_int as ::core::ffi::c_char;
                                                     write = write.offset(1);
@@ -310,7 +310,7 @@ pub unsafe extern "C" fn uriUnescapeInPlaceExA(
                 }
             }
             43 => {
-                if plusToSpace != 0 {
+                if php_zend_type_core::value_is_nonzero(plusToSpace) {
                     *write.offset(0 as ::core::ffi::c_int as isize) = ' ' as i32
                         as ::core::ffi::c_char;
                 } else if read > write {
@@ -378,7 +378,7 @@ pub unsafe extern "C" fn uriEscapeExW(
                 return write;
             }
             32 => {
-                if spaceToPlus != 0 {
+                if php_zend_type_core::value_is_nonzero(spaceToPlus) {
                     *write.offset(0 as ::core::ffi::c_int as isize) = '+' as i32
                         as wchar_t;
                     write = write.offset(1);
@@ -404,8 +404,8 @@ pub unsafe extern "C" fn uriEscapeExW(
                 prevWasCr = URI_FALSE as UriBool;
             }
             10 => {
-                if normalizeBreaks != 0 {
-                    if prevWasCr == 0 {
+                if php_zend_type_core::value_is_nonzero(normalizeBreaks) {
+                    if php_zend_type_core::value_is_zero(prevWasCr) {
                         *write.offset(0 as ::core::ffi::c_int as isize) = '%' as i32
                             as wchar_t;
                         *write.offset(1 as ::core::ffi::c_int as isize) = '0' as i32
@@ -432,7 +432,7 @@ pub unsafe extern "C" fn uriEscapeExW(
                 prevWasCr = URI_FALSE as UriBool;
             }
             13 => {
-                if normalizeBreaks != 0 {
+                if php_zend_type_core::value_is_nonzero(normalizeBreaks) {
                     *write.offset(0 as ::core::ffi::c_int as isize) = '%' as i32
                         as wchar_t;
                     *write.offset(1 as ::core::ffi::c_int as isize) = '0' as i32
@@ -522,14 +522,14 @@ pub unsafe extern "C" fn uriUnescapeInPlaceExW(
                                     10 => {
                                         match breakConversion as ::core::ffi::c_uint {
                                             0 => {
-                                                if prevWasCr == 0 {
+                                                if php_zend_type_core::value_is_zero(prevWasCr) {
                                                     *write.offset(0 as ::core::ffi::c_int as isize) = 10
                                                         as ::core::ffi::c_int as wchar_t;
                                                     write = write.offset(1);
                                                 }
                                             }
                                             1 => {
-                                                if prevWasCr == 0 {
+                                                if php_zend_type_core::value_is_zero(prevWasCr) {
                                                     *write.offset(0 as ::core::ffi::c_int as isize) = 13
                                                         as ::core::ffi::c_int as wchar_t;
                                                     *write.offset(1 as ::core::ffi::c_int as isize) = 10
@@ -538,7 +538,7 @@ pub unsafe extern "C" fn uriUnescapeInPlaceExW(
                                                 }
                                             }
                                             2 => {
-                                                if prevWasCr == 0 {
+                                                if php_zend_type_core::value_is_zero(prevWasCr) {
                                                     *write.offset(0 as ::core::ffi::c_int as isize) = 13
                                                         as ::core::ffi::c_int as wchar_t;
                                                     write = write.offset(1);
@@ -613,7 +613,7 @@ pub unsafe extern "C" fn uriUnescapeInPlaceExW(
                 }
             }
             43 => {
-                if plusToSpace != 0 {
+                if php_zend_type_core::value_is_nonzero(plusToSpace) {
                     *write.offset(0 as ::core::ffi::c_int as isize) = ' ' as i32
                         as wchar_t;
                 } else if read > write {

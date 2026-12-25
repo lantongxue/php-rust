@@ -165,6 +165,9 @@ dependencies = [
 [[package]]
 name = "php-c2rust-ctype"
 version = "0.1.0"
+dependencies = [
+ "php-zend-type-core",
+]
 
 [[package]]
 name = "php-c2rust-curl"
@@ -657,6 +660,9 @@ dependencies = [
 [[package]]
 name = "php-c2rust-sysvsem"
 version = "0.1.0"
+dependencies = [
+ "php-zend-type-core",
+]
 
 [[package]]
 name = "php-c2rust-sysvshm"

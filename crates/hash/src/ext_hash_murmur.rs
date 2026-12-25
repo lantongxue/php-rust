@@ -1106,7 +1106,7 @@ pub unsafe extern "C" fn PHP_MURMUR3AUpdate(
     mut len: size_t,
 ) {
     (*ctx).len = ((*ctx).len as size_t).wrapping_add(len) as uint32_t as uint32_t;
-    let input = if len == 0 {
+    let input = if php_zend_type_core::value_is_zero(len) {
         &[]
     } else {
         // Zend provides a readable hash update buffer for the duration of this callback.

@@ -703,7 +703,7 @@ unsafe extern "C" fn uriParseIPv6address2A(
                     58 => {
                         let mut setZipper: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
                         if digitCount > 0 as ::core::ffi::c_int {
-                            if zipperEver != 0 {
+                            if php_zend_type_core::value_is_nonzero(zipperEver) {
                                 uriWriteQuadToDoubleByte(
                                     &raw mut digitHistory as *mut ::core::ffi::c_uchar,
                                     digitCount,
@@ -744,7 +744,7 @@ unsafe extern "C" fn uriParseIPv6address2A(
                                     + (digitCount > 0 as ::core::ffi::c_int)
                                         as ::core::ffi::c_int);
                             first = first.offset(1);
-                            if zipperEver != 0 {
+                            if php_zend_type_core::value_is_nonzero(zipperEver) {
                                 uriStopSyntaxA(state, first, memory);
                                 return ::core::ptr::null::<::core::ffi::c_char>();
                             }
@@ -779,14 +779,14 @@ unsafe extern "C" fn uriParseIPv6address2A(
                             uriStopSyntaxA(state, first, memory);
                             return ::core::ptr::null::<::core::ffi::c_char>();
                         }
-                        if setZipper != 0 {
+                        if php_zend_type_core::value_is_nonzero(setZipper) {
                             zipperEver = 1 as ::core::ffi::c_int;
                         }
                     }
                     46 => {
                         if quadsDone + zipperEver > 6 as ::core::ffi::c_int
-                            || zipperEver == 0 && quadsDone < 6 as ::core::ffi::c_int
-                            || letterAmong != 0 || digitCount == 0 as ::core::ffi::c_int
+                            || php_zend_type_core::value_is_zero(zipperEver) && quadsDone < 6 as ::core::ffi::c_int
+                            || php_zend_type_core::value_is_nonzero(letterAmong) || digitCount == 0 as ::core::ffi::c_int
                             || digitCount == 4 as ::core::ffi::c_int
                         {
                             uriStopSyntaxA(state, first, memory);
@@ -847,7 +847,7 @@ unsafe extern "C" fn uriParseIPv6address2A(
                         walking = 0 as ::core::ffi::c_int;
                     }
                     93 => {
-                        if zipperEver == 0
+                        if php_zend_type_core::value_is_zero(zipperEver)
                             && !(quadsDone == 7 as ::core::ffi::c_int
                                 && digitCount > 0 as ::core::ffi::c_int)
                         {
@@ -855,7 +855,7 @@ unsafe extern "C" fn uriParseIPv6address2A(
                             return ::core::ptr::null::<::core::ffi::c_char>();
                         }
                         if digitCount > 0 as ::core::ffi::c_int {
-                            if zipperEver != 0 {
+                            if php_zend_type_core::value_is_nonzero(zipperEver) {
                                 if quadsDone >= 7 as ::core::ffi::c_int {
                                     uriStopSyntaxA(state, first, memory);
                                     return ::core::ptr::null::<::core::ffi::c_char>();
@@ -904,7 +904,7 @@ unsafe extern "C" fn uriParseIPv6address2A(
                     uriStopSyntaxA(state, afterLast, memory);
                     return ::core::ptr::null::<::core::ffi::c_char>();
                 }
-                if !(walking != 0) {
+                if !(php_zend_type_core::value_is_nonzero(walking)) {
                     break;
                 }
             }
@@ -2235,7 +2235,7 @@ pub unsafe extern "C" fn uriFreeUriMembersMmA(
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
     }
-    if (*uri).owner != 0 {
+    if php_zend_type_core::value_is_nonzero((*uri).owner) {
         if php_zend_type_core::ptr_is_present((*uri).scheme.first.is_null()) {
             if (*uri).scheme.first != (*uri).scheme.afterLast {
                 (*memory)
@@ -2323,7 +2323,7 @@ pub unsafe extern "C" fn uriFreeUriMembersMmA(
         );
         (*uri).hostData.ip6 = ::core::ptr::null_mut::<UriIp6>();
     }
-    if (*uri).owner != 0 && php_zend_type_core::ptr_is_present((*uri).portText.first.is_null()) {
+    if php_zend_type_core::value_is_nonzero((*uri).owner) && php_zend_type_core::ptr_is_present((*uri).portText.first.is_null()) {
         if (*uri).portText.first != (*uri).portText.afterLast {
             (*memory)
                 .free
@@ -2339,7 +2339,7 @@ pub unsafe extern "C" fn uriFreeUriMembersMmA(
         (*uri).portText.afterLast = ::core::ptr::null::<::core::ffi::c_char>();
     }
     uriFreeUriPathA(uri, memory);
-    if (*uri).owner != 0 {
+    if php_zend_type_core::value_is_nonzero((*uri).owner) {
         if php_zend_type_core::ptr_is_present((*uri).query.first.is_null()) {
             if (*uri).query.first != (*uri).query.afterLast {
                 (*memory)
@@ -2946,7 +2946,7 @@ unsafe extern "C" fn uriParseIPv6address2W(
                     58 => {
                         let mut setZipper: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
                         if digitCount > 0 as ::core::ffi::c_int {
-                            if zipperEver != 0 {
+                            if php_zend_type_core::value_is_nonzero(zipperEver) {
                                 uriWriteQuadToDoubleByte(
                                     &raw mut digitHistory as *mut ::core::ffi::c_uchar,
                                     digitCount,
@@ -2986,7 +2986,7 @@ unsafe extern "C" fn uriParseIPv6address2W(
                                     + (digitCount > 0 as ::core::ffi::c_int)
                                         as ::core::ffi::c_int);
                             first = first.offset(1);
-                            if zipperEver != 0 {
+                            if php_zend_type_core::value_is_nonzero(zipperEver) {
                                 uriStopSyntaxW(state, first, memory);
                                 return ::core::ptr::null::<wchar_t>();
                             }
@@ -3021,14 +3021,14 @@ unsafe extern "C" fn uriParseIPv6address2W(
                             uriStopSyntaxW(state, first, memory);
                             return ::core::ptr::null::<wchar_t>();
                         }
-                        if setZipper != 0 {
+                        if php_zend_type_core::value_is_nonzero(setZipper) {
                             zipperEver = 1 as ::core::ffi::c_int;
                         }
                     }
                     46 => {
                         if quadsDone + zipperEver > 6 as ::core::ffi::c_int
-                            || zipperEver == 0 && quadsDone < 6 as ::core::ffi::c_int
-                            || letterAmong != 0 || digitCount == 0 as ::core::ffi::c_int
+                            || php_zend_type_core::value_is_zero(zipperEver) && quadsDone < 6 as ::core::ffi::c_int
+                            || php_zend_type_core::value_is_nonzero(letterAmong) || digitCount == 0 as ::core::ffi::c_int
                             || digitCount == 4 as ::core::ffi::c_int
                         {
                             uriStopSyntaxW(state, first, memory);
@@ -3089,7 +3089,7 @@ unsafe extern "C" fn uriParseIPv6address2W(
                         walking = 0 as ::core::ffi::c_int;
                     }
                     93 => {
-                        if zipperEver == 0
+                        if php_zend_type_core::value_is_zero(zipperEver)
                             && !(quadsDone == 7 as ::core::ffi::c_int
                                 && digitCount > 0 as ::core::ffi::c_int)
                         {
@@ -3097,7 +3097,7 @@ unsafe extern "C" fn uriParseIPv6address2W(
                             return ::core::ptr::null::<wchar_t>();
                         }
                         if digitCount > 0 as ::core::ffi::c_int {
-                            if zipperEver != 0 {
+                            if php_zend_type_core::value_is_nonzero(zipperEver) {
                                 if quadsDone >= 7 as ::core::ffi::c_int {
                                     uriStopSyntaxW(state, first, memory);
                                     return ::core::ptr::null::<wchar_t>();
@@ -3146,7 +3146,7 @@ unsafe extern "C" fn uriParseIPv6address2W(
                     uriStopSyntaxW(state, afterLast, memory);
                     return ::core::ptr::null::<wchar_t>();
                 }
-                if !(walking != 0) {
+                if !(php_zend_type_core::value_is_nonzero(walking)) {
                     break;
                 }
             }
@@ -4440,7 +4440,7 @@ pub unsafe extern "C" fn uriFreeUriMembersMmW(
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
     }
-    if (*uri).owner != 0 {
+    if php_zend_type_core::value_is_nonzero((*uri).owner) {
         if php_zend_type_core::ptr_is_present((*uri).scheme.first.is_null()) {
             if (*uri).scheme.first != (*uri).scheme.afterLast {
                 (*memory)
@@ -4523,7 +4523,7 @@ pub unsafe extern "C" fn uriFreeUriMembersMmW(
         );
         (*uri).hostData.ip6 = ::core::ptr::null_mut::<UriIp6>();
     }
-    if (*uri).owner != 0 && php_zend_type_core::ptr_is_present((*uri).portText.first.is_null()) {
+    if php_zend_type_core::value_is_nonzero((*uri).owner) && php_zend_type_core::ptr_is_present((*uri).portText.first.is_null()) {
         if (*uri).portText.first != (*uri).portText.afterLast {
             (*memory)
                 .free
@@ -4538,7 +4538,7 @@ pub unsafe extern "C" fn uriFreeUriMembersMmW(
         (*uri).portText.afterLast = ::core::ptr::null::<wchar_t>();
     }
     uriFreeUriPathW(uri, memory);
-    if (*uri).owner != 0 {
+    if php_zend_type_core::value_is_nonzero((*uri).owner) {
         if php_zend_type_core::ptr_is_present((*uri).query.first.is_null()) {
             if (*uri).query.first != (*uri).query.afterLast {
                 (*memory)

@@ -34,7 +34,7 @@ pub type int64_t = __int64_t;
 #[no_mangle]
 pub unsafe extern "C" fn apc_time() -> time_t {
     if apcu_globals.use_request_time {
-        if apcu_globals.request_time == 0 {
+        if php_zend_type_core::value_is_zero(apcu_globals.request_time) {
             apcu_globals.request_time = sapi_get_request_time() as time_t;
         }
         return apcu_globals.request_time;

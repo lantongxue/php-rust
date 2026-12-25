@@ -4627,13 +4627,13 @@ pub unsafe extern "C" fn zif_apcu_fetch(
         match current_block_126 {
             2627991079881472758 => {
                 zval_ptr_safe_dtor(_zv_1 as *mut zval);
-                (*_zv_1).u1.type_info = (if result != 0 { IS_TRUE } else { IS_FALSE })
+                (*_zv_1).u1.type_info = (if php_zend_type_core::value_is_nonzero(result) { IS_TRUE } else { IS_FALSE })
                     as uint32_t;
             }
             _ => {}
         }
     }
-    if result == 0 {
+    if php_zend_type_core::value_is_zero(result) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }

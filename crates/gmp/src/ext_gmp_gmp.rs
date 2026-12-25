@@ -3649,7 +3649,7 @@ unsafe extern "C" fn gmp_verify_base(
     mut base: zend_long,
     mut arg_num: uint32_t,
 ) -> bool {
-    if base != 0 && (base < 2 as zend_long || base > GMP_MAX_BASE as zend_long) {
+    if php_zend_type_core::value_is_nonzero(base) && (base < 2 as zend_long || base > GMP_MAX_BASE as zend_long) {
         zend_argument_value_error(
             arg_num,
             b"must be 0 or between 2 and %d\0" as *const u8
@@ -7934,7 +7934,7 @@ pub unsafe extern "C" fn zif_gmp_invert(
     }
     gmp_create(return_value, &raw mut gmpnum_result);
     res = __gmpz_invert(gmpnum_result, gmpnum_a as mpz_srcptr, gmpnum_b as mpz_srcptr);
-    if res == 0 {
+    if php_zend_type_core::value_is_zero(res) {
         zval_ptr_dtor(return_value as *mut zval);
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;

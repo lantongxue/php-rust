@@ -1999,7 +1999,7 @@ unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_hash_val(mut s: *mut zend_string) -> zend_ulong {
-    return if (*s).h != 0 { (*s).h } else { zend_string_hash_func(s) };
+    return if php_zend_type_core::value_is_nonzero((*s).h) { (*s).h } else { zend_string_hash_func(s) };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_falloc(
@@ -2510,7 +2510,7 @@ unsafe extern "C" fn apc_cache_entry_hard_expired(
     mut entry: *mut apc_cache_entry_t,
     mut t: time_t,
 ) -> zend_bool {
-    return (*entry).ttl != 0
+    return php_zend_type_core::value_is_nonzero((*entry).ttl)
         && (((*entry).ctime as zend_long + (*entry).ttl) as time_t) < t;
 }
 unsafe extern "C" fn apc_cache_entry_soft_expired(
@@ -2518,7 +2518,7 @@ unsafe extern "C" fn apc_cache_entry_soft_expired(
     mut entry: *mut apc_cache_entry_t,
     mut t: time_t,
 ) -> zend_bool {
-    return (*entry).ttl == 0 && (*cache).ttl != 0
+    return php_zend_type_core::value_is_zero((*entry).ttl) && php_zend_type_core::value_is_nonzero((*cache).ttl)
         && (((*entry).atime as zend_long + (*cache).ttl) as time_t) < t;
 }
 unsafe extern "C" fn apc_cache_entry_expired(
@@ -2540,7 +2540,7 @@ unsafe extern "C" fn apc_cache_wlocked_move_entry(
     (*(((*cache).header as uintptr_t).wrapping_add((*old).prev)
         as *mut apc_cache_entry_t))
         .next = (new as uintptr_t).wrapping_sub((*cache).header as uintptr_t);
-    if (*old).next != 0 {
+    if php_zend_type_core::value_is_nonzero((*old).next) {
         (*(((*cache).header as uintptr_t).wrapping_add((*old).next)
             as *mut apc_cache_entry_t))
             .prev = (new as uintptr_t).wrapping_sub((*cache).header as uintptr_t);
@@ -2556,7 +2556,7 @@ unsafe extern "C" fn apc_cache_wlocked_link_entry(
     (*entry).prev = (entry_offset as uintptr_t)
         .wrapping_sub((*cache).header as uintptr_t);
     *entry_offset = (entry as uintptr_t).wrapping_sub((*cache).header as uintptr_t);
-    if (*entry).next != 0 {
+    if php_zend_type_core::value_is_nonzero((*entry).next) {
         (*(((*cache).header as uintptr_t).wrapping_add((*entry).next)
             as *mut apc_cache_entry_t))
             .prev = *entry_offset;
@@ -2569,7 +2569,7 @@ unsafe extern "C" fn apc_cache_wlocked_unlink_entry(
     (*(((*cache).header as uintptr_t).wrapping_add((*entry).prev)
         as *mut apc_cache_entry_t))
         .next = (*entry).next;
-    if (*entry).next != 0 {
+    if php_zend_type_core::value_is_nonzero((*entry).next) {
         (*(((*cache).header as uintptr_t).wrapping_add((*entry).next)
             as *mut apc_cache_entry_t))
             .prev = (*entry).prev;
@@ -2602,7 +2602,7 @@ unsafe extern "C" fn apc_cache_wlocked_gc(mut cache: *mut apc_cache_t) {
     while *entry_offset != 0 {
         let mut entry: *mut apc_cache_entry_t = ((*cache).header as uintptr_t)
             .wrapping_add(*entry_offset) as *mut apc_cache_entry_t;
-        let mut gc_sec: time_t = if (*cache).gc_ttl != 0 {
+        let mut gc_sec: time_t = if php_zend_type_core::value_is_nonzero((*cache).gc_ttl) {
             now - (*entry).dtime
         } else {
             0 as time_t
@@ -2675,7 +2675,7 @@ pub unsafe extern "C" fn php_apc_unserializer(
     );
     php_var_unserialize_destroy(var_hash);
     basic_globals.serialize_lock = basic_globals.serialize_lock.wrapping_sub(1);
-    if result == 0 {
+    if php_zend_type_core::value_is_zero(result) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_NOTICE,
@@ -2910,7 +2910,7 @@ unsafe extern "C" fn apc_cache_rlocked_find_nostat(
     let mut s: size_t = 0;
     apc_cache_hash_slot(cache, key, &raw mut s);
     let mut entry_offset: uintptr_t = *(*cache).slots.offset(s as isize);
-    while entry_offset != 0 {
+    while php_zend_type_core::value_is_nonzero(entry_offset) {
         let mut entry: *mut apc_cache_entry_t = ((*cache).header as uintptr_t)
             .wrapping_add(entry_offset) as *mut apc_cache_entry_t;
         if apc_entry_key_equals(entry, key) {
@@ -2933,7 +2933,7 @@ unsafe extern "C" fn apc_cache_rlocked_find(
     let mut s: size_t = 0;
     apc_cache_hash_slot(cache, key, &raw mut s);
     let mut entry_offset: uintptr_t = *(*cache).slots.offset(s as isize);
-    while entry_offset != 0 {
+    while php_zend_type_core::value_is_nonzero(entry_offset) {
         let mut entry: *mut apc_cache_entry_t = ((*cache).header as uintptr_t)
             .wrapping_add(entry_offset) as *mut apc_cache_entry_t;
         if apc_entry_key_equals(entry, key) {
@@ -11989,7 +11989,7 @@ pub unsafe extern "C" fn apc_cache_info(
             while i < (*cache).nslots {
                 j = 0 as zend_ulong;
                 entry_offset = *(*cache).slots.offset(i as isize);
-                while entry_offset != 0 {
+                while php_zend_type_core::value_is_nonzero(entry_offset) {
                     let mut entry: *mut apc_cache_entry_t = ((*cache).header
                         as uintptr_t)
                         .wrapping_add(entry_offset) as *mut apc_cache_entry_t;
@@ -12016,7 +12016,7 @@ pub unsafe extern "C" fn apc_cache_info(
             (*__z_2).value.arr = __arr_2 as *mut zend_array;
             (*__z_2).u1.type_info = IS_ARRAY_EX as uint32_t;
             entry_offset = (*(*cache).header).gc;
-            while entry_offset != 0 {
+            while php_zend_type_core::value_is_nonzero(entry_offset) {
                 let mut entry_0: *mut apc_cache_entry_t = ((*cache).header as uintptr_t)
                     .wrapping_add(entry_offset) as *mut apc_cache_entry_t;
                 let mut link_0: zval = apc_cache_link_info(cache, entry_0);
@@ -12081,7 +12081,7 @@ pub unsafe extern "C" fn apc_cache_stat(
         == SUCCESS as ::core::ffi::c_int
     {
         let mut entry_offset: uintptr_t = *(*cache).slots.offset(s as isize);
-        while entry_offset != 0 {
+        while php_zend_type_core::value_is_nonzero(entry_offset) {
             let mut entry: *mut apc_cache_entry_t = ((*cache).header as uintptr_t)
                 .wrapping_add(entry_offset) as *mut apc_cache_entry_t;
             if apc_entry_key_equals(entry, key) {
@@ -12249,14 +12249,14 @@ pub unsafe extern "C" fn apc_cache_entry(
 }
 #[inline]
 unsafe extern "C" fn apc_cache_wlock(mut cache: *mut apc_cache_t) -> zend_bool {
-    if apcu_globals.entry_level == 0 {
+    if php_zend_type_core::value_is_zero(apcu_globals.entry_level) {
         return apc_lock_wlock(&raw mut (*(*cache).header).lock);
     }
     return 1 as ::core::ffi::c_int != 0;
 }
 #[inline]
 unsafe extern "C" fn apc_cache_wunlock(mut cache: *mut apc_cache_t) {
-    if apcu_globals.entry_level == 0 {
+    if php_zend_type_core::value_is_zero(apcu_globals.entry_level) {
         apc_lock_wunlock(&raw mut (*(*cache).header).lock);
         let fresh2 = zend_signal_globals.depth;
         zend_signal_globals.depth = zend_signal_globals.depth - 1;
@@ -12267,14 +12267,14 @@ unsafe extern "C" fn apc_cache_wunlock(mut cache: *mut apc_cache_t) {
 }
 #[inline]
 unsafe extern "C" fn apc_cache_rlock(mut cache: *mut apc_cache_t) -> zend_bool {
-    if apcu_globals.entry_level == 0 {
+    if php_zend_type_core::value_is_zero(apcu_globals.entry_level) {
         return apc_lock_rlock(&raw mut (*(*cache).header).lock);
     }
     return 1 as ::core::ffi::c_int != 0;
 }
 #[inline]
 unsafe extern "C" fn apc_cache_runlock(mut cache: *mut apc_cache_t) {
-    if apcu_globals.entry_level == 0 {
+    if php_zend_type_core::value_is_zero(apcu_globals.entry_level) {
         apc_lock_runlock(&raw mut (*(*cache).header).lock);
         let fresh3 = zend_signal_globals.depth;
         zend_signal_globals.depth = zend_signal_globals.depth - 1;

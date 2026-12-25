@@ -981,7 +981,7 @@ pub unsafe extern "C" fn PHP_CRC32Update(
     mut input: *const ::core::ffi::c_uchar,
     mut len: size_t,
 ) {
-    let input = if len == 0 {
+    let input = if php_zend_type_core::value_is_zero(len) {
         &[]
     } else {
         // The Zend callback supplies a buffer with len readable bytes.
@@ -1001,7 +1001,7 @@ pub unsafe extern "C" fn PHP_CRC32BUpdate(
     mut input: *const ::core::ffi::c_uchar,
     mut len: size_t,
 ) {
-    let input = if len == 0 {
+    let input = if php_zend_type_core::value_is_zero(len) {
         &[]
     } else {
         // The Zend callback supplies a buffer with len readable bytes.
@@ -1021,7 +1021,7 @@ pub unsafe extern "C" fn PHP_CRC32CUpdate(
     mut input: *const ::core::ffi::c_uchar,
     mut len: size_t,
 ) {
-    let input = if len == 0 {
+    let input = if php_zend_type_core::value_is_zero(len) {
         &[]
     } else {
         // The Zend callback supplies a buffer with len readable bytes.

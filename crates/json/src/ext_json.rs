@@ -2661,7 +2661,7 @@ pub unsafe extern "C" fn zif_json_decode(
     if options & PHP_JSON_THROW_ON_ERROR as zend_long == 0 {
         json_globals.error_code = PHP_JSON_ERROR_NONE;
     }
-    if str_len == 0 {
+    if php_zend_type_core::value_is_zero(str_len) {
         if options & PHP_JSON_THROW_ON_ERROR as zend_long == 0 {
             json_globals.error_code = PHP_JSON_ERROR_SYNTAX;
         } else {
@@ -2855,7 +2855,7 @@ pub unsafe extern "C" fn zif_json_validate(
         );
         return;
     }
-    if str_len == 0 {
+    if php_zend_type_core::value_is_zero(str_len) {
         json_globals.error_code = PHP_JSON_ERROR_SYNTAX;
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;

@@ -1262,7 +1262,7 @@ pub unsafe extern "C" fn PHP_XXH32Update(
     mut len: size_t,
 ) {
     if php_zend_type_core::ptr_is_present(in_0.is_null()) {
-        let input: &[u8] = if len == 0 {
+        let input: &[u8] = if php_zend_type_core::value_is_zero(len) {
             &[]
         } else {
             ::core::slice::from_raw_parts(in_0, len)
@@ -1362,7 +1362,7 @@ pub unsafe extern "C" fn PHP_XXH64Update(
     mut len: size_t,
 ) {
     if php_zend_type_core::ptr_is_present(in_0.is_null()) {
-        let input: &[u8] = if len == 0 {
+        let input: &[u8] = if php_zend_type_core::value_is_zero(len) {
             &[]
         } else {
             ::core::slice::from_raw_parts(in_0, len)
@@ -1678,7 +1678,7 @@ unsafe extern "C" fn XXH_swap32(mut x: xxh_u32) -> xxh_u32 {
 }
 #[inline(always)]
 unsafe extern "C" fn XXH_readLE32(mut ptr: *const ::core::ffi::c_void) -> xxh_u32 {
-    return if XXH_CPU_LITTLE_ENDIAN != 0 {
+    return if php_zend_type_core::value_is_nonzero(XXH_CPU_LITTLE_ENDIAN) {
         XXH_read32(ptr)
     } else {
         XXH_swap32(XXH_read32(ptr))
@@ -1692,7 +1692,7 @@ unsafe extern "C" fn XXH_readLE32_align(
     if align as ::core::ffi::c_uint == XXH_unaligned as ::core::ffi::c_int as ::core::ffi::c_uint {
         return XXH_readLE32(ptr);
     } else {
-        return if XXH_CPU_LITTLE_ENDIAN != 0 {
+        return if php_zend_type_core::value_is_nonzero(XXH_CPU_LITTLE_ENDIAN) {
             *(ptr as *const xxh_u32)
         } else {
             XXH_swap32(*(ptr as *const xxh_u32))
@@ -1733,7 +1733,7 @@ unsafe extern "C" fn XXH_swap64(mut x: xxh_u64) -> xxh_u64 {
 }
 #[inline(always)]
 unsafe extern "C" fn XXH_readLE64(mut ptr: *const ::core::ffi::c_void) -> xxh_u64 {
-    return if XXH_CPU_LITTLE_ENDIAN != 0 {
+    return if php_zend_type_core::value_is_nonzero(XXH_CPU_LITTLE_ENDIAN) {
         XXH_read64(ptr)
     } else {
         XXH_swap64(XXH_read64(ptr))
@@ -1747,7 +1747,7 @@ unsafe extern "C" fn XXH_readLE64_align(
     if align as ::core::ffi::c_uint == XXH_unaligned as ::core::ffi::c_int as ::core::ffi::c_uint {
         return XXH_readLE64(ptr);
     } else {
-        return if XXH_CPU_LITTLE_ENDIAN != 0 {
+        return if php_zend_type_core::value_is_nonzero(XXH_CPU_LITTLE_ENDIAN) {
             *(ptr as *const xxh_u64)
         } else {
             XXH_swap64(*(ptr as *const xxh_u64))
@@ -2070,7 +2070,7 @@ unsafe extern "C" fn XXH3_len_0to16_64b(
     if (len >= 4 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return XXH3_len_4to8_64b(input, len, secret, seed);
     }
-    if len != 0 {
+    if php_zend_type_core::value_is_nonzero(len) {
         return XXH3_len_1to3_64b(input, len, secret, seed);
     }
     return php_hash_algorithms::xxh64::avalanche64(
@@ -2216,7 +2216,7 @@ pub const XXH_STRIPE_LEN: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
 pub const XXH_SECRET_CONSUME_RATE: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 #[inline(always)]
 unsafe extern "C" fn XXH_writeLE64(mut dst: *mut ::core::ffi::c_void, mut v64: xxh_u64) {
-    if XXH_CPU_LITTLE_ENDIAN == 0 {
+    if php_zend_type_core::value_is_zero(XXH_CPU_LITTLE_ENDIAN) {
         v64 = XXH_swap64(v64);
     }
     XXH_memcpy(
@@ -2778,7 +2778,7 @@ unsafe extern "C" fn XXH3_update(
         (*state).bufferedSize = (*state).bufferedSize.wrapping_add(len as XXH32_hash_t);
         return XXH_NAMESPACEXXH_OK;
     }
-    if (*state).bufferedSize != 0 {
+    if php_zend_type_core::value_is_nonzero((*state).bufferedSize) {
         let loadSize: size_t = (XXH3_INTERNALBUFFER_SIZE as XXH32_hash_t)
             .wrapping_sub((*state).bufferedSize) as size_t;
         XXH_memcpy(
@@ -3020,7 +3020,7 @@ unsafe extern "C" fn XXH_INLINE_XXH3_64bits_digest(
             ((*state).totalLen as ::core::ffi::c_ulonglong).wrapping_mul(XXH_PRIME64_1) as xxh_u64,
         );
     }
-    if (*state).useSeed != 0 {
+    if php_zend_type_core::value_is_nonzero((*state).useSeed) {
         return XXH_INLINE_XXH3_64bits_withSeed(
             &raw const (*state).buffer as *const ::core::ffi::c_uchar as *const ::core::ffi::c_void,
             (*state).totalLen as size_t,
@@ -3187,7 +3187,7 @@ unsafe extern "C" fn XXH3_len_0to16_128b(
     if len >= 4 as size_t {
         return XXH3_len_4to8_128b(input, len, secret, seed);
     }
-    if len != 0 {
+    if php_zend_type_core::value_is_nonzero(len) {
         return XXH3_len_1to3_128b(input, len, secret, seed);
     }
     let mut h128: XXH_NAMESPACEXXH128_hash_t = XXH_NAMESPACEXXH128_hash_t {
@@ -3676,7 +3676,7 @@ unsafe extern "C" fn XXH_INLINE_XXH3_128bits_digest(
         );
         return h128;
     }
-    if (*state).seed != 0 {
+    if php_zend_type_core::value_is_nonzero((*state).seed) {
         return XXH_INLINE_XXH3_128bits_withSeed(
             &raw const (*state).buffer as *const ::core::ffi::c_uchar as *const ::core::ffi::c_void,
             (*state).totalLen as size_t,

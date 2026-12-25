@@ -3078,7 +3078,7 @@ pub unsafe extern "C" fn zif_enchant_dict_quick_check(
             wordlen as ssize_t,
             &raw mut n_sugg,
         );
-        if php_zend_type_core::ptr_is_present(suggs.is_null()) && n_sugg != 0 {
+        if php_zend_type_core::ptr_is_present(suggs.is_null()) && php_zend_type_core::value_is_nonzero(n_sugg) {
             let mut i: size_t = 0;
             i = 0 as size_t;
             while i < n_sugg {
@@ -3185,7 +3185,7 @@ pub unsafe extern "C" fn zif_enchant_dict_suggest(
         wordlen as ssize_t,
         &raw mut n_sugg,
     );
-    if php_zend_type_core::ptr_is_present(suggs.is_null()) && n_sugg != 0 {
+    if php_zend_type_core::ptr_is_present(suggs.is_null()) && php_zend_type_core::value_is_nonzero(n_sugg) {
         let mut i: size_t = 0;
         i = 0 as size_t;
         while i < n_sugg {

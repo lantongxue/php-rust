@@ -2827,7 +2827,7 @@ unsafe extern "C" fn cli_is_valid_code(
                         if brackets_count > 0 as ::core::ffi::c_int {
                             brackets_count -= 1;
                         }
-                        valid_end = if brackets_count != 0 {
+                        valid_end = if php_zend_type_core::value_is_nonzero(brackets_count) {
                             0 as ::core::ffi::c_int
                         } else {
                             1 as ::core::ffi::c_int
@@ -2950,13 +2950,13 @@ unsafe extern "C" fn cli_is_valid_code(
             );
         }
         _ => {
-            if brace_count != 0 {
+            if php_zend_type_core::value_is_nonzero(brace_count) {
                 *prompt = cli_get_prompt(
                     b"php\0" as *const u8 as *const ::core::ffi::c_char
                         as *mut ::core::ffi::c_char,
                     '(' as i32 as ::core::ffi::c_char,
                 );
-            } else if brackets_count != 0 {
+            } else if php_zend_type_core::value_is_nonzero(brackets_count) {
                 *prompt = cli_get_prompt(
                     b"php\0" as *const u8 as *const ::core::ffi::c_char
                         as *mut ::core::ffi::c_char,
@@ -2971,7 +2971,7 @@ unsafe extern "C" fn cli_is_valid_code(
             }
         }
     }
-    if valid_end == 0 || brackets_count != 0 {
+    if php_zend_type_core::value_is_zero(valid_end) || php_zend_type_core::value_is_nonzero(brackets_count) {
         return 0 as ::core::ffi::c_int
     } else {
         return 1 as ::core::ffi::c_int
@@ -2994,7 +2994,7 @@ unsafe extern "C" fn cli_completion_generator_ht(
         == SUCCESS as ::core::ffi::c_int
     {
         zend_hash_get_current_key(ht, &raw mut name, &raw mut number);
-        if textlen == 0
+        if php_zend_type_core::value_is_zero(textlen)
             || strncmp(&raw mut (*name).val as *mut ::core::ffi::c_char, text, textlen)
                 == 0
         {
@@ -3153,7 +3153,7 @@ unsafe extern "C" fn cli_completion_generator(
         ::core::ffi::c_char,
     >();
     let mut textlen: size_t = strlen(text);
-    if index == 0 {
+    if php_zend_type_core::value_is_zero(index) {
         cli_completion_state = 0 as ::core::ffi::c_int;
     }
     if *text.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '$' as i32
@@ -3477,7 +3477,7 @@ unsafe extern "C" fn readline_shell_run() -> ::core::ffi::c_int {
         {
             free(line as *mut ::core::ffi::c_void);
             break;
-        } else if pos == 0 && *line == 0 {
+        } else if php_zend_type_core::value_is_zero(pos) && *line == 0 {
             free(line as *mut ::core::ffi::c_void);
         } else {
             len = strlen(line);
@@ -3560,7 +3560,7 @@ unsafe extern "C" fn readline_shell_run() -> ::core::ffi::c_int {
             if cli_is_valid_code(code, pos, &raw mut prompt) == 0 {
                 continue;
             }
-            if history_lines_to_write != 0 {
+            if php_zend_type_core::value_is_nonzero(history_lines_to_write) {
                 append_history(history_lines_to_write, history_file);
                 history_lines_to_write = 0 as ::core::ffi::c_int;
             }

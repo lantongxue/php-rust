@@ -2399,7 +2399,7 @@ pub unsafe extern "C" fn zif_shmop_read(
         return;
     }
     startaddr = (*shmop).addr.offset(start as isize);
-    let mut bytes: zend_long = if count != 0 { count } else { (*shmop).size - start };
+    let mut bytes: zend_long = if php_zend_type_core::value_is_nonzero(count) { count } else { (*shmop).size - start };
     return_string = zend_string_finit(
         startaddr,
         bytes as size_t,

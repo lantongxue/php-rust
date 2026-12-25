@@ -1275,7 +1275,7 @@ unsafe extern "C" fn apc_rehandle_signal(
     while i < apc_signal_info.installed && p_sig.signo != signo {
         p_sig = **apc_signal_info.prev.offset(i as isize);
         if p_sig.signo == signo {
-            if p_sig.siginfo != 0 {
+            if php_zend_type_core::value_is_nonzero(p_sig.siginfo) {
                 Some(
                         ::core::mem::transmute::<
                             *mut ::core::ffi::c_void,

@@ -167,14 +167,14 @@ pub unsafe extern "C" fn php_signal4(
                 *mut ::core::ffi::c_void,
             ) -> (),
         >;
-    if mask_all != 0 {
+    if php_zend_type_core::value_is_nonzero(mask_all) {
         sigfillset(&raw mut act.sa_mask);
     } else {
         sigemptyset(&raw mut act.sa_mask);
     }
     act.sa_flags = SA_ONSTACK;
     act.sa_flags |= SA_SIGINFO;
-    if restart == 0 {
+    if php_zend_type_core::value_is_zero(restart) {
         act.sa_flags |= SA_INTERRUPT;
     } else {
         act.sa_flags |= SA_RESTART;

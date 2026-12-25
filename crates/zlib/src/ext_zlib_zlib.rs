@@ -4273,7 +4273,7 @@ unsafe extern "C" fn php_zlib_output_conflict_check(
 }
 unsafe extern "C" fn php_zlib_output_encoding() -> ::core::ffi::c_int {
     let mut enc: *mut zval = ::core::ptr::null_mut::<zval>();
-    if zlib_globals.compression_coding == 0 {
+    if php_zend_type_core::value_is_zero(zlib_globals.compression_coding) {
         if !executor_globals.active {
             return 0 as ::core::ffi::c_int;
         }
@@ -4364,7 +4364,7 @@ unsafe extern "C" fn php_zlib_output_handler_ex(
             (*ctx).buffer.used = 0 as size_t;
         }
     } else {
-        if (*output_context).in_0.used != 0 {
+        if php_zend_type_core::value_is_nonzero((*output_context).in_0.used) {
             if (*ctx).buffer.free < (*output_context).in_0.used {
                 (*ctx).buffer.aptr = _erealloc(
                     (*ctx).buffer.data as *mut ::core::ffi::c_void,
@@ -4498,7 +4498,7 @@ unsafe extern "C" fn php_zlib_output_handler_ex(
                 return FAILURE;
             }
         }
-        if (*ctx).Z.avail_in != 0 {
+        if php_zend_type_core::value_is_nonzero((*ctx).Z.avail_in) {
             memmove(
                 (*ctx).buffer.data as *mut ::core::ffi::c_void,
                 (*ctx)
@@ -4564,7 +4564,7 @@ unsafe extern "C" fn php_zlib_output_handler(
         {
             if flags & PHP_OUTPUT_HANDLER_STARTED == 0 {
                 if sapi_globals.headers_sent as ::core::ffi::c_int != 0
-                    || zlib_globals.output_compression == 0
+                    || php_zend_type_core::value_is_zero(zlib_globals.output_compression)
                 {
                     deflateEnd(&raw mut (*ctx).Z);
                     return FAILURE;
@@ -4641,8 +4641,8 @@ unsafe extern "C" fn php_zlib_output_handler_init(
     mut flags: ::core::ffi::c_int,
 ) -> *mut php_output_handler {
     let mut h: *mut php_output_handler = ::core::ptr::null_mut::<php_output_handler>();
-    if zlib_globals.output_compression == 0 {
-        zlib_globals.output_compression = (if chunk_size != 0 {
+    if php_zend_type_core::value_is_zero(zlib_globals.output_compression) {
+        zlib_globals.output_compression = (if php_zend_type_core::value_is_nonzero(chunk_size) {
             chunk_size
         } else {
             PHP_OUTPUT_HANDLER_DEFAULT_SIZE as size_t
@@ -4838,13 +4838,13 @@ unsafe fn php_zlib_inflate_rounds(
     };
     *buf = ::core::ptr::null_mut::<::core::ffi::c_char>();
     *len = 0 as size_t;
-    buffer.size = if max != 0 && max < stream.avail_in as size_t {
+    buffer.size = if php_zend_type_core::value_is_nonzero(max) && max < stream.avail_in as size_t {
         max
     } else {
         stream.avail_in as size_t
     };
     loop {
-        if max != 0 && max <= buffer.used
+        if php_zend_type_core::value_is_nonzero(max) && max <= buffer.used
             || {
                 buffer.aptr = (if 1 as ::core::ffi::c_int != 0 {
                     _safe_ferealloc(
@@ -4887,7 +4887,7 @@ unsafe fn php_zlib_inflate_rounds(
                     (buffer.size >> 3 as ::core::ffi::c_int).wrapping_add(1 as size_t),
                 );
         }
-        if !((Z_BUF_ERROR == status || Z_OK == status && stream.avail_in != 0)
+        if !((Z_BUF_ERROR == status || Z_OK == status && php_zend_type_core::value_is_nonzero(stream.avail_in))
             && {
                 round += 1;
                 round < 100 as ::core::ffi::c_int
@@ -4924,7 +4924,7 @@ unsafe extern "C" fn php_zlib_decode(
     use zlib_rs::{c_api::z_stream as RustStream, InflateConfig, ReturnCode};
 
     let mut status = ReturnCode::DataError;
-    if in_len != 0 {
+    if php_zend_type_core::value_is_nonzero(in_len) {
         loop {
             // Keep compression-state allocation and output buffers on the
             // Zend heap, so memory_limit still accounts for both.
@@ -5013,7 +5013,7 @@ pub unsafe extern "C" fn zif_ob_gzhandler(
         return;
     }
     encoding = php_zlib_output_encoding();
-    if encoding == 0 {
+    if php_zend_type_core::value_is_zero(encoding) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -15065,7 +15065,7 @@ unsafe extern "C" fn OnUpdate_zlib_output_compression(
             .wrapping_sub(1 as size_t),
         0 as ::core::ffi::c_int,
     );
-    if php_zend_type_core::ptr_is_present(ini_value.is_null()) && *ini_value as ::core::ffi::c_int != 0 && int_value != 0 {
+    if php_zend_type_core::ptr_is_present(ini_value.is_null()) && *ini_value as ::core::ffi::c_int != 0 && php_zend_type_core::value_is_nonzero(int_value) {
         php_error_docref(
             b"ref.outcontrol\0" as *const u8 as *const ::core::ffi::c_char,
             E_CORE_ERROR,
@@ -15090,7 +15090,7 @@ unsafe extern "C" fn OnUpdate_zlib_output_compression(
         .offset(mh_arg1 as size_t as isize) as *mut zend_long;
     *p = int_value as zend_long;
     zlib_globals.output_compression = zlib_globals.output_compression_default;
-    if stage == PHP_INI_STAGE_RUNTIME && int_value != 0 {
+    if stage == PHP_INI_STAGE_RUNTIME && php_zend_type_core::value_is_nonzero(int_value) {
         if !php_output_handler_started(
             b"zlib output compression\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as size_t)

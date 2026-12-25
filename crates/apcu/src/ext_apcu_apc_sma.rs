@@ -209,7 +209,7 @@ unsafe extern "C" fn find_block(
     if (*smaheader).avail < realsize {
         return ::core::ptr::null_mut::<block_t>();
     }
-    while (*cur).fnext != 0 {
+    while php_zend_type_core::value_is_nonzero((*cur).fnext) {
         cur = (smaheader as *mut ::core::ffi::c_char).offset((*cur).fnext as isize)
             as *mut block_t;
         if !((*cur).size >= realsize) {
@@ -220,7 +220,7 @@ unsafe extern "C" fn find_block(
     }
     if php_zend_type_core::ptr_is_present(found.is_null()) {
         i = 0 as uint32_t;
-        while i < BEST_FIT_LIMIT as uint32_t && (*cur).fnext != 0 {
+        while i < BEST_FIT_LIMIT as uint32_t && php_zend_type_core::value_is_nonzero((*cur).fnext) {
             cur = (smaheader as *mut ::core::ffi::c_char).offset((*cur).fnext as isize)
                 as *mut block_t;
             if (*cur).size >= realsize && (*cur).size < (*found).size {
@@ -832,7 +832,7 @@ pub unsafe extern "C" fn apc_sma_check_avail_contiguous(
                 .wrapping_sub(1 as usize)
                 & !(8 as ::core::ffi::c_int as usize).wrapping_sub(1 as usize)) as isize,
         ) as *mut block_t;
-    while (*cur).fnext != 0 {
+    while php_zend_type_core::value_is_nonzero((*cur).fnext) {
         cur = (smaheader as *mut ::core::ffi::c_char).offset((*cur).fnext as isize)
             as *mut block_t;
         if (*cur).size >= realsize {
@@ -887,7 +887,7 @@ pub unsafe extern "C" fn apc_sma_defrag(
         .offset_from(smaheader as *mut ::core::ffi::c_char) as ::core::ffi::c_long
         as size_t;
     while (*cur).size != 0 as size_t {
-        if (*cur).fnext == 0 {
+        if php_zend_type_core::value_is_zero((*cur).fnext) {
             cur = (cur as *mut ::core::ffi::c_char).offset((*cur).size as isize)
                 as *mut block_t;
         } else {
@@ -935,7 +935,7 @@ pub unsafe extern "C" fn apc_sma_defrag(
                 (*cur).fnext = 1 as size_t;
                 nxt = (cur as *mut ::core::ffi::c_char).offset((*cur).size as isize)
                     as *mut block_t;
-                if (*nxt).fnext != 0 {
+                if php_zend_type_core::value_is_nonzero((*nxt).fnext) {
                     (*cur).size = (*cur).size.wrapping_add((*nxt).size);
                 }
             }

@@ -1346,7 +1346,7 @@ unsafe extern "C" fn test_traversable_get_iterator(
     let mut iterator: *mut test_traversable_it = ::core::ptr::null_mut::<
         test_traversable_it,
     >();
-    if by_ref != 0 {
+    if php_zend_type_core::value_is_nonzero(by_ref) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"An iterator cannot be used with foreach by reference\0" as *const u8

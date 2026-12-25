@@ -3723,7 +3723,7 @@ unsafe extern "C" fn xmlreader_property_reader(
             }
         }
         _IS_BOOL => {
-            (*rv).u1.type_info = (if retint != 0 { IS_TRUE } else { IS_FALSE })
+            (*rv).u1.type_info = (if php_zend_type_core::value_is_nonzero(retint) { IS_TRUE } else { IS_FALSE })
                 as uint32_t;
         }
         IS_LONG => {
@@ -4016,7 +4016,7 @@ pub unsafe extern "C" fn _xmlreader_get_valid_file_path(
         }
     }
     file_dest = source;
-    if php_zend_type_core::ptr_is_absent((*uri).scheme.is_null()) || isFileUri != 0 {
+    if php_zend_type_core::ptr_is_absent((*uri).scheme.is_null()) || php_zend_type_core::value_is_nonzero(isFileUri) {
         if tsrm_realpath(source, resolved_path).is_null()
             && expand_filepath(source, resolved_path).is_null()
         {
@@ -4219,7 +4219,7 @@ unsafe extern "C" fn php_xmlreader_string_arg(
     {
         return;
     }
-    if name_len == 0 {
+    if php_zend_type_core::value_is_zero(name_len) {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
@@ -4326,7 +4326,7 @@ unsafe extern "C" fn php_xmlreader_set_relaxng_schema(
     {
         return;
     }
-    if php_zend_type_core::ptr_is_present(source.is_null()) && source_len == 0 {
+    if php_zend_type_core::ptr_is_present(source.is_null()) && php_zend_type_core::value_is_zero(source_len) {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
@@ -4537,7 +4537,7 @@ pub unsafe extern "C" fn zim_XMLReader_getParserProperty(
         );
         return;
     }
-    (*return_value).u1.type_info = (if retval != 0 { IS_TRUE } else { IS_FALSE })
+    (*return_value).u1.type_info = (if php_zend_type_core::value_is_nonzero(retval) { IS_TRUE } else { IS_FALSE })
         as uint32_t;
 }
 #[no_mangle]
@@ -4761,7 +4761,7 @@ pub unsafe extern "C" fn zim_XMLReader_read(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     } else {
-        (*return_value).u1.type_info = (if retval != 0 { IS_TRUE } else { IS_FALSE })
+        (*return_value).u1.type_info = (if php_zend_type_core::value_is_nonzero(retval) { IS_TRUE } else { IS_FALSE })
             as uint32_t;
         return;
     };
@@ -4806,7 +4806,7 @@ pub unsafe extern "C" fn zim_XMLReader_next(
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         } else {
-            (*return_value).u1.type_info = (if retval != 0 { IS_TRUE } else { IS_FALSE })
+            (*return_value).u1.type_info = (if php_zend_type_core::value_is_nonzero(retval) { IS_TRUE } else { IS_FALSE })
                 as uint32_t;
             return;
         }
@@ -4875,7 +4875,7 @@ unsafe extern "C" fn xml_reader_from_uri(
         intern = php_xmlreader_fetch_object((*id).value.obj as *mut zend_object);
         xmlreader_free_resources(intern);
     }
-    if source_len == 0 {
+    if php_zend_type_core::value_is_zero(source_len) {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
@@ -5327,7 +5327,7 @@ pub unsafe extern "C" fn zim_XMLReader_setSchema(
     {
         return;
     }
-    if php_zend_type_core::ptr_is_present(source.is_null()) && source_len == 0 {
+    if php_zend_type_core::ptr_is_present(source.is_null()) && php_zend_type_core::value_is_zero(source_len) {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
@@ -5492,7 +5492,7 @@ unsafe extern "C" fn xml_reader_from_string(
         intern = php_xmlreader_fetch_object((*id).value.obj as *mut zend_object);
         xmlreader_free_resources(intern);
     }
-    if source_len == 0 {
+    if php_zend_type_core::value_is_zero(source_len) {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }

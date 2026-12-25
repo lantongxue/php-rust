@@ -1542,7 +1542,7 @@ unsafe extern "C" fn sysvsem_free_obj(mut object: *mut zend_object) {
         sem_flg: 0,
     }; 2];
     let mut opcount: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-    if (*sem_ptr).count == -(1 as ::core::ffi::c_int) || (*sem_ptr).auto_release == 0 {
+    if (*sem_ptr).count == -(1 as ::core::ffi::c_int) || php_zend_type_core::value_is_zero((*sem_ptr).auto_release) {
         zend_object_std_dtor(&raw mut (*sem_ptr).std);
         return;
     }
@@ -1551,7 +1551,7 @@ unsafe extern "C" fn sysvsem_free_obj(mut object: *mut zend_object) {
     sop[0 as ::core::ffi::c_int as usize].sem_op = -(1 as ::core::ffi::c_int)
         as ::core::ffi::c_short;
     sop[0 as ::core::ffi::c_int as usize].sem_flg = SEM_UNDO as ::core::ffi::c_short;
-    if (*sem_ptr).count != 0 {
+    if php_zend_type_core::value_is_nonzero((*sem_ptr).count) {
         sop[1 as ::core::ffi::c_int as usize].sem_num = SYSVSEM_SEM
             as ::core::ffi::c_ushort;
         sop[1 as ::core::ffi::c_int as usize].sem_op = (*sem_ptr).count

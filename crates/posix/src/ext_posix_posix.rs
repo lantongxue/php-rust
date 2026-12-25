@@ -4861,7 +4861,7 @@ pub unsafe extern "C" fn zif_posix_access(
     }
     ret = access(path, mode as ::core::ffi::c_int) as size_t;
     _efree(path as *mut ::core::ffi::c_void);
-    if ret != 0 {
+    if php_zend_type_core::value_is_nonzero(ret) {
         posix_globals.last_error = *__errno_location();
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
@@ -5000,7 +5000,7 @@ pub unsafe extern "C" fn zif_posix_eaccess(
     }
     ret = eaccess(path, mode as ::core::ffi::c_int) as size_t;
     _efree(path as *mut ::core::ffi::c_void);
-    if ret != 0 {
+    if php_zend_type_core::value_is_nonzero(ret) {
         posix_globals.last_error = *__errno_location();
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;

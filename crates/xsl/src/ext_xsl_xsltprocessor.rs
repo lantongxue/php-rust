@@ -4257,7 +4257,7 @@ pub unsafe extern "C" fn zim_XSLTProcessor_transformToXml(
             newdocp as xmlDocPtr,
             sheetp,
         );
-        if php_zend_type_core::ptr_is_present(doc_txt_ptr.is_null()) && doc_txt_len != 0 {
+        if php_zend_type_core::ptr_is_present(doc_txt_ptr.is_null()) && php_zend_type_core::value_is_nonzero(doc_txt_len) {
             let mut __z: *mut zval = return_value;
             let mut __s: *mut zend_string = zend_string_init(
                 doc_txt_ptr as *mut ::core::ffi::c_char,

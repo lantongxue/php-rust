@@ -96,7 +96,7 @@ impl Reader {
                     while written < out.len() {
                         self.fill(1)?;
                         let n = (out.len() - written).min(self.end - self.at);
-                        if n == 0 { break; }
+                        if php_zend_type_core::value_is_zero(n) { break; }
                         for (slot, byte) in out[written..written+n].iter_mut()
                             .zip(&self.input[self.at..self.at+n])
                         {
@@ -129,11 +129,11 @@ impl Reader {
                             self.decoder = None;
                             break;
                         }
-                        if consumed == 0 && produced == 0 {
+                        if php_zend_type_core::value_is_zero(consumed) && php_zend_type_core::value_is_zero(produced) {
                             return Err(Failure::Data);
                         }
                     }
-                    if written != 0 { return Ok(written); }
+                    if php_zend_type_core::value_is_nonzero(written) { return Ok(written); }
                 }
             }
         }
@@ -150,7 +150,7 @@ impl Reader {
                 written += n;
             } else if out.len() - written >= OUTPUT {
                 let n = self.fetch(&mut out[written..])?;
-                if n == 0 { self.eof = true; break; }
+                if php_zend_type_core::value_is_zero(n) { self.eof = true; break; }
                 written += n;
             } else {
                 let mut buffer = std::mem::take(&mut self.buffer);
@@ -159,7 +159,7 @@ impl Reader {
                 self.buffer = buffer;
                 self.first = 0;
                 self.filled = filled?;
-                if self.filled == 0 { self.eof = true; break; }
+                if php_zend_type_core::value_is_zero(self.filled) { self.eof = true; break; }
             }
         }
         Ok(written)

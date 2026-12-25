@@ -3332,7 +3332,7 @@ unsafe extern "C" fn php_iconv_output_handler(
                 mimetype_len = s.offset_from(sapi_globals.sapi_headers.mimetype)
                     as ::core::ffi::c_long as ::core::ffi::c_int;
             }
-        } else if sapi_globals.sapi_headers.send_default_content_type != 0 {
+        } else if php_zend_type_core::value_is_nonzero(sapi_globals.sapi_headers.send_default_content_type) {
             mimetype = (if php_zend_type_core::ptr_is_present(sapi_globals.default_mimetype.is_null()) {
                 sapi_globals.default_mimetype as *const ::core::ffi::c_char
             } else {
@@ -3355,7 +3355,7 @@ unsafe extern "C" fn php_iconv_output_handler(
                     0 as size_t,
                     b"Content-Type:%.*s; charset=%.*s\0" as *const u8
                         as *const ::core::ffi::c_char,
-                    if mimetype_len != 0 {
+                    if php_zend_type_core::value_is_nonzero(mimetype_len) {
                         mimetype_len
                     } else {
                         strlen(mimetype) as ::core::ffi::c_int
@@ -3371,7 +3371,7 @@ unsafe extern "C" fn php_iconv_output_handler(
                     0 as size_t,
                     b"Content-Type:%.*s; charset=%s\0" as *const u8
                         as *const ::core::ffi::c_char,
-                    if mimetype_len != 0 {
+                    if php_zend_type_core::value_is_nonzero(mimetype_len) {
                         mimetype_len
                     } else {
                         strlen(mimetype) as ::core::ffi::c_int
@@ -3395,7 +3395,7 @@ unsafe extern "C" fn php_iconv_output_handler(
             }
         }
     }
-    if (*output_context).in_0.used != 0 {
+    if php_zend_type_core::value_is_nonzero((*output_context).in_0.used) {
         let mut out: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         (*output_context).out.set_free(1 as uint32_t as uint32_t);
         _php_iconv_show_error(
@@ -5455,7 +5455,7 @@ unsafe extern "C" fn _php_iconv_mime_decode(
                                 current_block = 8466485602140941539;
                             }
                             _ => {
-                                if eos == 0 {
+                                if php_zend_type_core::value_is_zero(eos) {
                                     if mode & PHP_ICONV_MIME_DECODE_STRICT != 0 {
                                         err = _php_iconv_appendl(
                                             pretval,
@@ -5586,7 +5586,7 @@ unsafe extern "C" fn _php_iconv_mime_decode(
                                     match current_block {
                                         15652330335145281839 => {}
                                         _ => {
-                                            if eos != 0 {
+                                            if php_zend_type_core::value_is_nonzero(eos) {
                                                 scan_stat = 0 as ::core::ffi::c_uint;
                                             } else {
                                                 match *p1 as ::core::ffi::c_int {
@@ -6761,12 +6761,12 @@ unsafe extern "C" fn php_iconv_stream_filter_dtor(
     mut self_0: *mut php_iconv_stream_filter,
 ) {
     iconv_close((*self_0).cd);
-    if (*self_0).persistent != 0 {
+    if php_zend_type_core::value_is_nonzero((*self_0).persistent) {
         free((*self_0).to_charset as *mut ::core::ffi::c_void);
     } else {
         _efree((*self_0).to_charset as *mut ::core::ffi::c_void);
     };
-    if (*self_0).persistent != 0 {
+    if php_zend_type_core::value_is_nonzero((*self_0).persistent) {
         free((*self_0).from_charset as *mut ::core::ffi::c_void);
     } else {
         _efree((*self_0).from_charset as *mut ::core::ffi::c_void);
@@ -6780,7 +6780,7 @@ unsafe extern "C" fn php_iconv_stream_filter_ctor(
     mut from_charset_len: size_t,
     mut persistent: ::core::ffi::c_int,
 ) -> php_iconv_err_t {
-    (*self_0).to_charset = (if persistent != 0 {
+    (*self_0).to_charset = (if php_zend_type_core::value_is_nonzero(persistent) {
         __zend_malloc(to_charset_len.wrapping_add(1 as size_t))
     } else if 0 != 0 {
         if to_charset_len.wrapping_add(1 as size_t) <= 8 as size_t {
@@ -6852,7 +6852,7 @@ unsafe extern "C" fn php_iconv_stream_filter_ctor(
         _emalloc(to_charset_len.wrapping_add(1 as size_t))
     }) as *mut ::core::ffi::c_char;
     (*self_0).to_charset_len = to_charset_len;
-    (*self_0).from_charset = (if persistent != 0 {
+    (*self_0).from_charset = (if php_zend_type_core::value_is_nonzero(persistent) {
         __zend_malloc(from_charset_len.wrapping_add(1 as size_t))
     } else if 0 != 0 {
         if from_charset_len.wrapping_add(1 as size_t) <= 8 as size_t {
@@ -6940,12 +6940,12 @@ unsafe extern "C" fn php_iconv_stream_filter_ctor(
         as ::core::ffi::c_char;
     (*self_0).cd = iconv_open((*self_0).to_charset, (*self_0).from_charset);
     if -(1 as ::core::ffi::c_int) as iconv_t == (*self_0).cd {
-        if persistent != 0 {
+        if php_zend_type_core::value_is_nonzero(persistent) {
             free((*self_0).from_charset as *mut ::core::ffi::c_void);
         } else {
             _efree((*self_0).from_charset as *mut ::core::ffi::c_void);
         };
-        if persistent != 0 {
+        if php_zend_type_core::value_is_nonzero(persistent) {
             free((*self_0).to_charset as *mut ::core::ffi::c_void);
         } else {
             _efree((*self_0).to_charset as *mut ::core::ffi::c_void);
@@ -6995,7 +6995,7 @@ unsafe extern "C" fn php_iconv_stream_filter_append_bucket(
     prev_ocnt = initial_out_buf_size;
     ocnt = prev_ocnt;
     out_buf_size = ocnt;
-    out_buf = (if persistent != 0 {
+    out_buf = (if php_zend_type_core::value_is_nonzero(persistent) {
         __zend_malloc(out_buf_size)
     } else if 0 != 0 {
         if out_buf_size <= 8 as size_t {
@@ -7160,7 +7160,7 @@ unsafe extern "C" fn php_iconv_stream_filter_append_bucket(
                             php_stream_bucket_append(buckets_out, new_bucket);
                             ocnt = initial_out_buf_size;
                             out_buf_size = ocnt;
-                            out_buf = (if persistent != 0 {
+                            out_buf = (if php_zend_type_core::value_is_nonzero(persistent) {
                                 __zend_malloc(out_buf_size)
                             } else if 0 != 0 {
                                 if out_buf_size <= 8 as size_t {
@@ -7233,7 +7233,7 @@ unsafe extern "C" fn php_iconv_stream_filter_append_bucket(
                             }) as *mut ::core::ffi::c_char;
                             pd = out_buf;
                         } else {
-                            new_out_buf = (if persistent != 0 {
+                            new_out_buf = (if php_zend_type_core::value_is_nonzero(persistent) {
                                 __zend_realloc(
                                     out_buf as *mut ::core::ffi::c_void,
                                     new_out_buf_size,
@@ -7289,7 +7289,7 @@ unsafe extern "C" fn php_iconv_stream_filter_append_bucket(
     loop {
         match current_block {
             2674539069772660071 => {
-                if persistent != 0 {
+                if php_zend_type_core::value_is_nonzero(persistent) {
                     free(out_buf as *mut ::core::ffi::c_void);
                 } else {
                     _efree(out_buf as *mut ::core::ffi::c_void);
@@ -7391,7 +7391,7 @@ unsafe extern "C" fn php_iconv_stream_filter_append_bucket(
                                     php_stream_bucket_append(buckets_out, new_bucket);
                                     ocnt = initial_out_buf_size;
                                     out_buf_size = ocnt;
-                                    out_buf = (if persistent != 0 {
+                                    out_buf = (if php_zend_type_core::value_is_nonzero(persistent) {
                                         __zend_malloc(out_buf_size)
                                     } else if 0 != 0 {
                                         if out_buf_size <= 8 as size_t {
@@ -7464,7 +7464,7 @@ unsafe extern "C" fn php_iconv_stream_filter_append_bucket(
                                     }) as *mut ::core::ffi::c_char;
                                     pd = out_buf;
                                 } else {
-                                    new_out_buf_0 = (if persistent != 0 {
+                                    new_out_buf_0 = (if php_zend_type_core::value_is_nonzero(persistent) {
                                         __zend_realloc(
                                             out_buf as *mut ::core::ffi::c_void,
                                             new_out_buf_size_0,
@@ -7530,7 +7530,7 @@ unsafe extern "C" fn php_iconv_stream_filter_append_bucket(
                     php_stream_bucket_append(buckets_out, new_bucket);
                     break;
                 } else {
-                    if persistent != 0 {
+                    if php_zend_type_core::value_is_nonzero(persistent) {
                         free(out_buf as *mut ::core::ffi::c_void);
                     } else {
                         _efree(out_buf as *mut ::core::ffi::c_void);

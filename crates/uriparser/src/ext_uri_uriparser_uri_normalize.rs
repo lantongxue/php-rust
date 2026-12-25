@@ -927,18 +927,18 @@ unsafe extern "C" fn uriNormalizeSyntaxEngineA(
             (*uri).hostText.first,
             (*uri).hostText.afterLast,
         ) as UriBool;
-        if normalizeScheme != 0 {
+        if php_zend_type_core::value_is_nonzero(normalizeScheme) {
             *outMask
                 |= URI_NORMALIZE_SCHEME as ::core::ffi::c_int as ::core::ffi::c_uint;
         }
-        if normalizeHostCase != 0 {
+        if php_zend_type_core::value_is_nonzero(normalizeHostCase) {
             *outMask |= URI_NORMALIZE_HOST as ::core::ffi::c_int as ::core::ffi::c_uint;
         } else {
             let normalizeHostPrecent: UriBool = uriContainsUglyPercentEncodingA(
                 (*uri).hostText.first,
                 (*uri).hostText.afterLast,
             ) as UriBool;
-            if normalizeHostPrecent != 0 {
+            if php_zend_type_core::value_is_nonzero(normalizeHostPrecent) {
                 *outMask
                     |= URI_NORMALIZE_HOST as ::core::ffi::c_int as ::core::ffi::c_uint;
             }
@@ -947,7 +947,7 @@ unsafe extern "C" fn uriNormalizeSyntaxEngineA(
         if inMask & URI_NORMALIZE_SCHEME as ::core::ffi::c_int as ::core::ffi::c_uint
             != 0 && php_zend_type_core::ptr_is_present((*uri).scheme.first.is_null())
         {
-            if (*uri).owner != 0 {
+            if php_zend_type_core::value_is_nonzero((*uri).owner) {
                 uriLowercaseInplaceA((*uri).scheme.first, (*uri).scheme.afterLast);
             } else {
                 if uriLowercaseMallocA(
@@ -966,7 +966,7 @@ unsafe extern "C" fn uriNormalizeSyntaxEngineA(
         if inMask & URI_NORMALIZE_HOST as ::core::ffi::c_int as ::core::ffi::c_uint != 0
         {
             if php_zend_type_core::ptr_is_present((*uri).hostData.ipFuture.first.is_null()) {
-                if (*uri).owner != 0 {
+                if php_zend_type_core::value_is_nonzero((*uri).owner) {
                     uriLowercaseInplaceA(
                         (*uri).hostData.ipFuture.first,
                         (*uri).hostData.ipFuture.afterLast,
@@ -988,7 +988,7 @@ unsafe extern "C" fn uriNormalizeSyntaxEngineA(
                 (*uri).hostText.first = (*uri).hostData.ipFuture.first;
                 (*uri).hostText.afterLast = (*uri).hostData.ipFuture.afterLast;
             } else if php_zend_type_core::ptr_is_present((*uri).hostText.first.is_null()) && php_zend_type_core::ptr_is_absent((*uri).hostData.ip4.is_null()) {
-                if (*uri).owner != 0 {
+                if php_zend_type_core::value_is_nonzero((*uri).owner) {
                     uriFixPercentEncodingInplaceA(
                         (*uri).hostText.first,
                         &raw mut (*uri).hostText.afterLast,
@@ -1031,7 +1031,7 @@ unsafe extern "C" fn uriNormalizeSyntaxEngineA(
     } else if inMask & URI_NORMALIZE_PORT as ::core::ffi::c_int as ::core::ffi::c_uint
         != 0 && php_zend_type_core::ptr_is_present((*uri).portText.first.is_null())
     {
-        if (*uri).owner != 0 {
+        if php_zend_type_core::value_is_nonzero((*uri).owner) {
             uriDropLeadingZerosInplaceA(
                 (*uri).portText.first as *mut ::core::ffi::c_char,
                 &raw mut (*uri).portText.afterLast,
@@ -1048,7 +1048,7 @@ unsafe extern "C" fn uriNormalizeSyntaxEngineA(
             (*uri).userInfo.first,
             (*uri).userInfo.afterLast,
         ) as UriBool;
-        if normalizeUserInfo != 0 {
+        if php_zend_type_core::value_is_nonzero(normalizeUserInfo) {
             *outMask
                 |= URI_NORMALIZE_USER_INFO as ::core::ffi::c_int as ::core::ffi::c_uint;
         }
@@ -1056,7 +1056,7 @@ unsafe extern "C" fn uriNormalizeSyntaxEngineA(
         & URI_NORMALIZE_USER_INFO as ::core::ffi::c_int as ::core::ffi::c_uint != 0
         && php_zend_type_core::ptr_is_present((*uri).userInfo.first.is_null())
     {
-        if (*uri).owner != 0 {
+        if php_zend_type_core::value_is_nonzero((*uri).owner) {
             uriFixPercentEncodingInplaceA(
                 (*uri).userInfo.first,
                 &raw mut (*uri).userInfo.afterLast,
@@ -1107,14 +1107,14 @@ unsafe extern "C" fn uriNormalizeSyntaxEngineA(
             UriPathSegmentA,
         >();
         let relative: UriBool = if php_zend_type_core::ptr_is_absent((*uri).scheme.first.is_null())
-            && (*uri).absolutePath == 0
+            && php_zend_type_core::value_is_zero((*uri).absolutePath)
         {
             URI_TRUE
         } else {
             URI_FALSE
         };
         walker_0 = (*uri).pathHead;
-        if (*uri).owner != 0 {
+        if php_zend_type_core::value_is_nonzero((*uri).owner) {
             while php_zend_type_core::ptr_is_present(walker_0.is_null()) {
                 uriFixPercentEncodingInplaceA(
                     (*walker_0).text.first,
@@ -1162,10 +1162,10 @@ unsafe extern "C" fn uriNormalizeSyntaxEngineA(
             (*uri).fragment.first,
             (*uri).fragment.afterLast,
         ) as UriBool;
-        if normalizeQuery != 0 {
+        if php_zend_type_core::value_is_nonzero(normalizeQuery) {
             *outMask |= URI_NORMALIZE_QUERY as ::core::ffi::c_int as ::core::ffi::c_uint;
         }
-        if normalizeFragment != 0 {
+        if php_zend_type_core::value_is_nonzero(normalizeFragment) {
             *outMask
                 |= URI_NORMALIZE_FRAGMENT as ::core::ffi::c_int as ::core::ffi::c_uint;
         }
@@ -1173,7 +1173,7 @@ unsafe extern "C" fn uriNormalizeSyntaxEngineA(
         if inMask & URI_NORMALIZE_QUERY as ::core::ffi::c_int as ::core::ffi::c_uint != 0
             && php_zend_type_core::ptr_is_present((*uri).query.first.is_null())
         {
-            if (*uri).owner != 0 {
+            if php_zend_type_core::value_is_nonzero((*uri).owner) {
                 uriFixPercentEncodingInplaceA(
                     (*uri).query.first,
                     &raw mut (*uri).query.afterLast,
@@ -1195,7 +1195,7 @@ unsafe extern "C" fn uriNormalizeSyntaxEngineA(
         if inMask & URI_NORMALIZE_FRAGMENT as ::core::ffi::c_int as ::core::ffi::c_uint
             != 0 && php_zend_type_core::ptr_is_present((*uri).fragment.first.is_null())
         {
-            if (*uri).owner != 0 {
+            if php_zend_type_core::value_is_nonzero((*uri).owner) {
                 uriFixPercentEncodingInplaceA(
                     (*uri).fragment.first,
                     &raw mut (*uri).fragment.afterLast,
@@ -1216,7 +1216,7 @@ unsafe extern "C" fn uriNormalizeSyntaxEngineA(
             }
         }
     }
-    if php_zend_type_core::ptr_is_absent(outMask.is_null()) && (*uri).owner == 0 {
+    if php_zend_type_core::ptr_is_absent(outMask.is_null()) && php_zend_type_core::value_is_zero((*uri).owner) {
         if uriMakeOwnerEngineA(uri, &raw mut revertMask, memory) == 0 {
             uriPreventLeakageA(uri, revertMask, memory);
             return URI_ERROR_MALLOC;
@@ -1951,18 +1951,18 @@ unsafe extern "C" fn uriNormalizeSyntaxEngineW(
             (*uri).hostText.first,
             (*uri).hostText.afterLast,
         ) as UriBool;
-        if normalizeScheme != 0 {
+        if php_zend_type_core::value_is_nonzero(normalizeScheme) {
             *outMask
                 |= URI_NORMALIZE_SCHEME as ::core::ffi::c_int as ::core::ffi::c_uint;
         }
-        if normalizeHostCase != 0 {
+        if php_zend_type_core::value_is_nonzero(normalizeHostCase) {
             *outMask |= URI_NORMALIZE_HOST as ::core::ffi::c_int as ::core::ffi::c_uint;
         } else {
             let normalizeHostPrecent: UriBool = uriContainsUglyPercentEncodingW(
                 (*uri).hostText.first,
                 (*uri).hostText.afterLast,
             ) as UriBool;
-            if normalizeHostPrecent != 0 {
+            if php_zend_type_core::value_is_nonzero(normalizeHostPrecent) {
                 *outMask
                     |= URI_NORMALIZE_HOST as ::core::ffi::c_int as ::core::ffi::c_uint;
             }
@@ -1971,7 +1971,7 @@ unsafe extern "C" fn uriNormalizeSyntaxEngineW(
         if inMask & URI_NORMALIZE_SCHEME as ::core::ffi::c_int as ::core::ffi::c_uint
             != 0 && php_zend_type_core::ptr_is_present((*uri).scheme.first.is_null())
         {
-            if (*uri).owner != 0 {
+            if php_zend_type_core::value_is_nonzero((*uri).owner) {
                 uriLowercaseInplaceW((*uri).scheme.first, (*uri).scheme.afterLast);
             } else {
                 if uriLowercaseMallocW(
@@ -1990,7 +1990,7 @@ unsafe extern "C" fn uriNormalizeSyntaxEngineW(
         if inMask & URI_NORMALIZE_HOST as ::core::ffi::c_int as ::core::ffi::c_uint != 0
         {
             if php_zend_type_core::ptr_is_present((*uri).hostData.ipFuture.first.is_null()) {
-                if (*uri).owner != 0 {
+                if php_zend_type_core::value_is_nonzero((*uri).owner) {
                     uriLowercaseInplaceW(
                         (*uri).hostData.ipFuture.first,
                         (*uri).hostData.ipFuture.afterLast,
@@ -2012,7 +2012,7 @@ unsafe extern "C" fn uriNormalizeSyntaxEngineW(
                 (*uri).hostText.first = (*uri).hostData.ipFuture.first;
                 (*uri).hostText.afterLast = (*uri).hostData.ipFuture.afterLast;
             } else if php_zend_type_core::ptr_is_present((*uri).hostText.first.is_null()) && php_zend_type_core::ptr_is_absent((*uri).hostData.ip4.is_null()) {
-                if (*uri).owner != 0 {
+                if php_zend_type_core::value_is_nonzero((*uri).owner) {
                     uriFixPercentEncodingInplaceW(
                         (*uri).hostText.first,
                         &raw mut (*uri).hostText.afterLast,
@@ -2055,7 +2055,7 @@ unsafe extern "C" fn uriNormalizeSyntaxEngineW(
     } else if inMask & URI_NORMALIZE_PORT as ::core::ffi::c_int as ::core::ffi::c_uint
         != 0 && php_zend_type_core::ptr_is_present((*uri).portText.first.is_null())
     {
-        if (*uri).owner != 0 {
+        if php_zend_type_core::value_is_nonzero((*uri).owner) {
             uriDropLeadingZerosInplaceW(
                 (*uri).portText.first as *mut wchar_t,
                 &raw mut (*uri).portText.afterLast,
@@ -2072,7 +2072,7 @@ unsafe extern "C" fn uriNormalizeSyntaxEngineW(
             (*uri).userInfo.first,
             (*uri).userInfo.afterLast,
         ) as UriBool;
-        if normalizeUserInfo != 0 {
+        if php_zend_type_core::value_is_nonzero(normalizeUserInfo) {
             *outMask
                 |= URI_NORMALIZE_USER_INFO as ::core::ffi::c_int as ::core::ffi::c_uint;
         }
@@ -2080,7 +2080,7 @@ unsafe extern "C" fn uriNormalizeSyntaxEngineW(
         & URI_NORMALIZE_USER_INFO as ::core::ffi::c_int as ::core::ffi::c_uint != 0
         && php_zend_type_core::ptr_is_present((*uri).userInfo.first.is_null())
     {
-        if (*uri).owner != 0 {
+        if php_zend_type_core::value_is_nonzero((*uri).owner) {
             uriFixPercentEncodingInplaceW(
                 (*uri).userInfo.first,
                 &raw mut (*uri).userInfo.afterLast,
@@ -2128,14 +2128,14 @@ unsafe extern "C" fn uriNormalizeSyntaxEngineW(
             UriPathSegmentW,
         >();
         let relative: UriBool = if php_zend_type_core::ptr_is_absent((*uri).scheme.first.is_null())
-            && (*uri).absolutePath == 0
+            && php_zend_type_core::value_is_zero((*uri).absolutePath)
         {
             URI_TRUE
         } else {
             URI_FALSE
         };
         walker_0 = (*uri).pathHead;
-        if (*uri).owner != 0 {
+        if php_zend_type_core::value_is_nonzero((*uri).owner) {
             while php_zend_type_core::ptr_is_present(walker_0.is_null()) {
                 uriFixPercentEncodingInplaceW(
                     (*walker_0).text.first,
@@ -2183,10 +2183,10 @@ unsafe extern "C" fn uriNormalizeSyntaxEngineW(
             (*uri).fragment.first,
             (*uri).fragment.afterLast,
         ) as UriBool;
-        if normalizeQuery != 0 {
+        if php_zend_type_core::value_is_nonzero(normalizeQuery) {
             *outMask |= URI_NORMALIZE_QUERY as ::core::ffi::c_int as ::core::ffi::c_uint;
         }
-        if normalizeFragment != 0 {
+        if php_zend_type_core::value_is_nonzero(normalizeFragment) {
             *outMask
                 |= URI_NORMALIZE_FRAGMENT as ::core::ffi::c_int as ::core::ffi::c_uint;
         }
@@ -2194,7 +2194,7 @@ unsafe extern "C" fn uriNormalizeSyntaxEngineW(
         if inMask & URI_NORMALIZE_QUERY as ::core::ffi::c_int as ::core::ffi::c_uint != 0
             && php_zend_type_core::ptr_is_present((*uri).query.first.is_null())
         {
-            if (*uri).owner != 0 {
+            if php_zend_type_core::value_is_nonzero((*uri).owner) {
                 uriFixPercentEncodingInplaceW(
                     (*uri).query.first,
                     &raw mut (*uri).query.afterLast,
@@ -2216,7 +2216,7 @@ unsafe extern "C" fn uriNormalizeSyntaxEngineW(
         if inMask & URI_NORMALIZE_FRAGMENT as ::core::ffi::c_int as ::core::ffi::c_uint
             != 0 && php_zend_type_core::ptr_is_present((*uri).fragment.first.is_null())
         {
-            if (*uri).owner != 0 {
+            if php_zend_type_core::value_is_nonzero((*uri).owner) {
                 uriFixPercentEncodingInplaceW(
                     (*uri).fragment.first,
                     &raw mut (*uri).fragment.afterLast,
@@ -2237,7 +2237,7 @@ unsafe extern "C" fn uriNormalizeSyntaxEngineW(
             }
         }
     }
-    if php_zend_type_core::ptr_is_absent(outMask.is_null()) && (*uri).owner == 0 {
+    if php_zend_type_core::ptr_is_absent(outMask.is_null()) && php_zend_type_core::value_is_zero((*uri).owner) {
         if uriMakeOwnerEngineW(uri, &raw mut revertMask, memory) == 0 {
             uriPreventLeakageW(uri, revertMask, memory);
             return URI_ERROR_MALLOC;

@@ -1202,7 +1202,7 @@ unsafe extern "C" fn zend_hash_index_find_ptr(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_hash_val(mut s: *mut zend_string) -> zend_ulong {
-    return if (*s).h != 0 { (*s).h } else { zend_string_hash_func(s) };
+    return if php_zend_type_core::value_is_nonzero((*s).h) { (*s).h } else { zend_string_hash_func(s) };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_falloc(

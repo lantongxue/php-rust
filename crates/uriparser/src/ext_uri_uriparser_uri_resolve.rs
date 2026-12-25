@@ -268,7 +268,7 @@ unsafe extern "C" fn uriResolveAbsolutePathFlagA(
     if php_zend_type_core::ptr_is_absent(absWork.is_null()) {
         return URI_ERROR_NULL;
     }
-    if uriHasHostA(absWork) != 0 && (*absWork).absolutePath != 0 {
+    if uriHasHostA(absWork) != 0 && php_zend_type_core::value_is_nonzero((*absWork).absolutePath) {
         if php_zend_type_core::ptr_is_absent((*absWork).pathHead.is_null()) {
             let segment: *mut UriPathSegmentA = (*memory)
                 .malloc
@@ -323,7 +323,7 @@ unsafe extern "C" fn uriAddBaseUriImplA(
     {
         relSourceHasScheme = URI_FALSE as UriBool;
     }
-    if relSourceHasScheme != 0 {
+    if php_zend_type_core::value_is_nonzero(relSourceHasScheme) {
         (*absDest).scheme = (*relSource).scheme;
         if uriCopyAuthorityA(absDest, relSource, memory) == 0 {
             return URI_ERROR_MALLOC;
@@ -351,7 +351,7 @@ unsafe extern "C" fn uriAddBaseUriImplA(
             if uriCopyAuthorityA(absDest, absBase, memory) == 0 {
                 return URI_ERROR_MALLOC;
             }
-            if php_zend_type_core::ptr_is_absent((*relSource).pathHead.is_null()) && (*relSource).absolutePath == 0 {
+            if php_zend_type_core::ptr_is_absent((*relSource).pathHead.is_null()) && php_zend_type_core::value_is_zero((*relSource).absolutePath) {
                 if uriCopyPathA(absDest, absBase, memory) == 0 {
                     return URI_ERROR_MALLOC;
                 }
@@ -361,7 +361,7 @@ unsafe extern "C" fn uriAddBaseUriImplA(
                     (*absDest).query = (*absBase).query;
                 }
             } else {
-                if (*relSource).absolutePath != 0 {
+                if php_zend_type_core::value_is_nonzero((*relSource).absolutePath) {
                     let mut res: ::core::ffi::c_int = 0;
                     if uriCopyPathA(absDest, relSource, memory) == 0 {
                         return URI_ERROR_MALLOC;
@@ -512,7 +512,7 @@ unsafe extern "C" fn uriResolveAbsolutePathFlagW(
     if php_zend_type_core::ptr_is_absent(absWork.is_null()) {
         return URI_ERROR_NULL;
     }
-    if uriHasHostW(absWork) != 0 && (*absWork).absolutePath != 0 {
+    if uriHasHostW(absWork) != 0 && php_zend_type_core::value_is_nonzero((*absWork).absolutePath) {
         if php_zend_type_core::ptr_is_absent((*absWork).pathHead.is_null()) {
             let segment: *mut UriPathSegmentW = (*memory)
                 .malloc
@@ -567,7 +567,7 @@ unsafe extern "C" fn uriAddBaseUriImplW(
     {
         relSourceHasScheme = URI_FALSE as UriBool;
     }
-    if relSourceHasScheme != 0 {
+    if php_zend_type_core::value_is_nonzero(relSourceHasScheme) {
         (*absDest).scheme = (*relSource).scheme;
         if uriCopyAuthorityW(absDest, relSource, memory) == 0 {
             return URI_ERROR_MALLOC;
@@ -595,7 +595,7 @@ unsafe extern "C" fn uriAddBaseUriImplW(
             if uriCopyAuthorityW(absDest, absBase, memory) == 0 {
                 return URI_ERROR_MALLOC;
             }
-            if php_zend_type_core::ptr_is_absent((*relSource).pathHead.is_null()) && (*relSource).absolutePath == 0 {
+            if php_zend_type_core::ptr_is_absent((*relSource).pathHead.is_null()) && php_zend_type_core::value_is_zero((*relSource).absolutePath) {
                 if uriCopyPathW(absDest, absBase, memory) == 0 {
                     return URI_ERROR_MALLOC;
                 }
@@ -605,7 +605,7 @@ unsafe extern "C" fn uriAddBaseUriImplW(
                     (*absDest).query = (*absBase).query;
                 }
             } else {
-                if (*relSource).absolutePath != 0 {
+                if php_zend_type_core::value_is_nonzero((*relSource).absolutePath) {
                     let mut res: ::core::ffi::c_int = 0;
                     if uriCopyPathW(absDest, relSource, memory) == 0 {
                         return URI_ERROR_MALLOC;

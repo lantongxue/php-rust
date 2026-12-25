@@ -3639,7 +3639,7 @@ unsafe extern "C" fn tokenize(
             &raw mut token,
             ::core::ptr::null_mut::<zend_parser_stack_elem>(),
         );
-        if !(token_type != 0) {
+        if !(php_zend_type_core::value_is_nonzero(token_type)) {
             break;
         }
         if !add_token(
@@ -3990,7 +3990,7 @@ unsafe extern "C" fn tokenize_common(
         let mut success: ::core::ffi::c_int = tokenize(return_value, source, token_class)
             as ::core::ffi::c_int;
         zend_clear_exception();
-        return success != 0;
+        return php_zend_type_core::value_is_nonzero(success);
     };
 }
 #[no_mangle]

@@ -1873,7 +1873,7 @@ pub unsafe extern "C" fn zif_readline_info(
         add_assoc_bool(
             return_value,
             b"completion_suppress_append\0" as *const u8 as *const ::core::ffi::c_char,
-            rl_completion_suppress_append != 0,
+            php_zend_type_core::value_is_nonzero(rl_completion_suppress_append),
         );
         add_assoc_long(
             return_value,
@@ -2096,7 +2096,7 @@ pub unsafe extern "C" fn zif_readline_info(
         if php_zend_type_core::ptr_is_present(value.is_null()) {
             rl_completion_suppress_append = zend_is_true(value) as ::core::ffi::c_int;
         }
-        (*return_value).u1.type_info = (if oldval != 0 { IS_TRUE } else { IS_FALSE })
+        (*return_value).u1.type_info = (if php_zend_type_core::value_is_nonzero(oldval) { IS_TRUE } else { IS_FALSE })
             as uint32_t;
     } else if (*what).len
         == (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as usize)
@@ -2371,7 +2371,7 @@ unsafe extern "C" fn _readline_command_generator(
 ) -> *mut ::core::ffi::c_char {
     let mut myht: *mut HashTable = _readline_array.value.arr as *mut HashTable;
     let mut entry: *mut zval = ::core::ptr::null_mut::<zval>();
-    if state == 0 {
+    if php_zend_type_core::value_is_zero(state) {
         zend_hash_internal_pointer_reset(myht);
     }
     loop {

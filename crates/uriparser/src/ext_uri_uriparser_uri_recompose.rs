@@ -781,7 +781,7 @@ unsafe extern "C" fn uriToStringEngineA(
             }
         }
     }
-    if (*uri).absolutePath != 0 || php_zend_type_core::ptr_is_present((*uri).pathHead.is_null()) && uriHasHostA(uri) != 0 {
+    if php_zend_type_core::value_is_nonzero((*uri).absolutePath) || php_zend_type_core::ptr_is_present((*uri).pathHead.is_null()) && uriHasHostA(uri) != 0 {
         if php_zend_type_core::ptr_is_present(dest.is_null()) {
             if written + 1 as ::core::ffi::c_int <= maxChars {
                 memcpy(
@@ -1663,7 +1663,7 @@ unsafe extern "C" fn uriToStringEngineW(
             }
         }
     }
-    if (*uri).absolutePath != 0 || php_zend_type_core::ptr_is_present((*uri).pathHead.is_null()) && uriHasHostW(uri) != 0 {
+    if php_zend_type_core::value_is_nonzero((*uri).absolutePath) || php_zend_type_core::ptr_is_present((*uri).pathHead.is_null()) && uriHasHostW(uri) != 0 {
         if php_zend_type_core::ptr_is_present(dest.is_null()) {
             if written + 1 as ::core::ffi::c_int <= maxChars {
                 memcpy(

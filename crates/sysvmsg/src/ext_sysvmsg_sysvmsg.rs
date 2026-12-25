@@ -2846,7 +2846,7 @@ pub unsafe extern "C" fn zif_msg_receive(
                 &raw mut var_hash,
             );
             php_var_unserialize_destroy(var_hash);
-            if res == 0 {
+            if php_zend_type_core::value_is_zero(res) {
                 zval_ptr_dtor(&raw mut tmp);
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),

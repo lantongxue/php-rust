@@ -1058,7 +1058,7 @@ pub unsafe extern "C" fn PHP_FNV132Update(
     mut inputLen: size_t,
 ) {
     // The Zend hash callback provides a readable input buffer of this length.
-    let input = if inputLen == 0 {
+    let input = if php_zend_type_core::value_is_zero(inputLen) {
         &[]
     } else {
         ::core::slice::from_raw_parts(input, inputLen)
@@ -1072,7 +1072,7 @@ pub unsafe extern "C" fn PHP_FNV1a32Update(
     mut inputLen: size_t,
 ) {
     // The Zend hash callback provides a readable input buffer of this length.
-    let input = if inputLen == 0 {
+    let input = if php_zend_type_core::value_is_zero(inputLen) {
         &[]
     } else {
         ::core::slice::from_raw_parts(input, inputLen)
@@ -1103,7 +1103,7 @@ pub unsafe extern "C" fn PHP_FNV164Update(
     mut inputLen: size_t,
 ) {
     // The Zend hash callback provides a readable input buffer of this length.
-    let input = if inputLen == 0 {
+    let input = if php_zend_type_core::value_is_zero(inputLen) {
         &[]
     } else {
         ::core::slice::from_raw_parts(input, inputLen)
@@ -1117,7 +1117,7 @@ pub unsafe extern "C" fn PHP_FNV1a64Update(
     mut inputLen: size_t,
 ) {
     // The Zend hash callback provides a readable input buffer of this length.
-    let input = if inputLen == 0 {
+    let input = if php_zend_type_core::value_is_zero(inputLen) {
         &[]
     } else {
         ::core::slice::from_raw_parts(input, inputLen)

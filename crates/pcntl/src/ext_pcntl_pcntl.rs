@@ -4198,7 +4198,7 @@ pub unsafe extern "C" fn zif_pcntl_wait(
         );
         child_id = wait3(&raw mut status, options as ::core::ffi::c_int, &raw mut rusage)
             as pid_t;
-    } else if options != 0 {
+    } else if php_zend_type_core::value_is_nonzero(options) {
         child_id = wait3(
             &raw mut status,
             options as ::core::ffi::c_int,
@@ -6496,7 +6496,7 @@ pub unsafe extern "C" fn zif_pcntl_sigwaitinfo(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if signal_no == 0 && siginfo.si_signo != 0 {
+    if php_zend_type_core::value_is_zero(signal_no) && php_zend_type_core::value_is_nonzero(siginfo.si_signo) {
         signal_no = siginfo.si_signo;
     }
     pcntl_siginfo_to_zval(signal_no, &raw mut siginfo, user_siginfo);
@@ -6741,7 +6741,7 @@ pub unsafe extern "C" fn zif_pcntl_sigtimedwait(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if signal_no == 0 && siginfo.si_signo != 0 {
+    if php_zend_type_core::value_is_zero(signal_no) && php_zend_type_core::value_is_nonzero(siginfo.si_signo) {
         signal_no = siginfo.si_signo;
     }
     pcntl_siginfo_to_zval(signal_no, &raw mut siginfo, user_siginfo);

@@ -35,7 +35,7 @@ pub unsafe extern "C" fn Keccak_HashUpdate(
     mut databitlen: DataLength,
 ) -> HashReturn {
     let len = databitlen.div_ceil(8);
-    let input = if len == 0 {
+    let input = if php_zend_type_core::value_is_zero(len) {
         &[]
     } else {
         ::core::slice::from_raw_parts(data, len)
@@ -57,7 +57,7 @@ pub unsafe extern "C" fn Keccak_HashSqueeze(
     mut databitlen: DataLength,
 ) -> HashReturn {
     let len = databitlen.div_ceil(8);
-    let output = if len == 0 {
+    let output = if php_zend_type_core::value_is_zero(len) {
         &mut []
     } else {
         ::core::slice::from_raw_parts_mut(data, len)

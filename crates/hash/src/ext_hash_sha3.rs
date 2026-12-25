@@ -1026,7 +1026,7 @@ pub unsafe extern "C" fn PHP_SHA3224Update(
     mut input: *const ::core::ffi::c_uchar,
     mut inputLen: size_t,
 ) {
-    let data = if inputLen == 0 { &[] } else { ::core::slice::from_raw_parts(input, inputLen) };
+    let data = if php_zend_type_core::value_is_zero(inputLen) { &[] } else { ::core::slice::from_raw_parts(input, inputLen) };
     (*ctx).update(data, inputLen.wrapping_mul(8));
 }
 #[no_mangle]
@@ -1081,7 +1081,7 @@ pub unsafe extern "C" fn PHP_SHA3256Update(
     mut input: *const ::core::ffi::c_uchar,
     mut inputLen: size_t,
 ) {
-    let data = if inputLen == 0 { &[] } else { ::core::slice::from_raw_parts(input, inputLen) };
+    let data = if php_zend_type_core::value_is_zero(inputLen) { &[] } else { ::core::slice::from_raw_parts(input, inputLen) };
     (*ctx).update(data, inputLen.wrapping_mul(8));
 }
 #[no_mangle]
@@ -1123,7 +1123,7 @@ pub unsafe extern "C" fn PHP_SHA3384Update(
     mut input: *const ::core::ffi::c_uchar,
     mut inputLen: size_t,
 ) {
-    let data = if inputLen == 0 { &[] } else { ::core::slice::from_raw_parts(input, inputLen) };
+    let data = if php_zend_type_core::value_is_zero(inputLen) { &[] } else { ::core::slice::from_raw_parts(input, inputLen) };
     (*ctx).update(data, inputLen.wrapping_mul(8));
 }
 #[no_mangle]
@@ -1161,7 +1161,7 @@ pub unsafe extern "C" fn PHP_SHA3512Update(
     mut input: *const ::core::ffi::c_uchar,
     mut inputLen: size_t,
 ) {
-    let data = if inputLen == 0 { &[] } else { ::core::slice::from_raw_parts(input, inputLen) };
+    let data = if php_zend_type_core::value_is_zero(inputLen) { &[] } else { ::core::slice::from_raw_parts(input, inputLen) };
     (*ctx).update(data, inputLen.wrapping_mul(8));
 }
 unsafe extern "C" fn run_static_initializers() {

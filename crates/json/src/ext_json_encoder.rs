@@ -2414,7 +2414,7 @@ pub unsafe extern "C" fn php_json_escape_string(
                 (*(*buf).s).len = checkpoint;
                 return FAILURE;
             }
-            if pos != 0 {
+            if php_zend_type_core::value_is_nonzero(pos) {
                 smart_str_appendl(buf, s, pos);
                 s = s.offset(pos as isize);
                 pos = 0 as size_t;
@@ -2646,7 +2646,7 @@ pub unsafe extern "C" fn php_json_escape_string(
                 len = len.wrapping_sub(1);
             }
         }
-        if !(len != 0) {
+        if !(php_zend_type_core::value_is_nonzero(len)) {
             break;
         }
     }

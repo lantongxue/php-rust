@@ -1829,7 +1829,7 @@ unsafe extern "C" fn mt19937_reload(mut state: *mut php_random_status_state_mt19
         loop {
             let fresh1 = i;
             i = i.wrapping_sub(1);
-            if !(fresh1 != 0) {
+            if !(php_zend_type_core::value_is_nonzero(fresh1)) {
                 break;
             }
             *p = *p.offset(397 as ::core::ffi::c_int as isize)
@@ -1844,7 +1844,7 @@ unsafe extern "C" fn mt19937_reload(mut state: *mut php_random_status_state_mt19
         let mut i_0: uint32_t = M as uint32_t;
         loop {
             i_0 = i_0.wrapping_sub(1);
-            if !(i_0 != 0) {
+            if !(php_zend_type_core::value_is_nonzero(i_0)) {
                 break;
             }
             *p = *p.offset((397 as ::core::ffi::c_int - 624 as ::core::ffi::c_int) as isize)
@@ -1868,7 +1868,7 @@ unsafe extern "C" fn mt19937_reload(mut state: *mut php_random_status_state_mt19
         loop {
             let fresh2 = i_1;
             i_1 = i_1.wrapping_sub(1);
-            if !(fresh2 != 0) {
+            if !(php_zend_type_core::value_is_nonzero(fresh2)) {
                 break;
             }
             *p = *p.offset(397 as ::core::ffi::c_int as isize)
@@ -1883,7 +1883,7 @@ unsafe extern "C" fn mt19937_reload(mut state: *mut php_random_status_state_mt19
         let mut i_2: uint32_t = M as uint32_t;
         loop {
             i_2 = i_2.wrapping_sub(1);
-            if !(i_2 != 0) {
+            if !(php_zend_type_core::value_is_nonzero(i_2)) {
                 break;
             }
             *p = *p.offset((397 as ::core::ffi::c_int - 624 as ::core::ffi::c_int) as isize)

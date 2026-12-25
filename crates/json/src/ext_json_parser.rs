@@ -2177,7 +2177,7 @@ pub unsafe extern "C" fn php_json_yyparse(mut parser: *mut php_json_parser) -> :
                             yyn = -yyn;
                             current_block = 16083501052737990637;
                         } else {
-                            if yyerrstatus != 0 {
+                            if php_zend_type_core::value_is_nonzero(yyerrstatus) {
                                 yyerrstatus -= 1;
                             }
                             yystate = yyn as yy_state_fast_t;
@@ -2201,7 +2201,7 @@ pub unsafe extern "C" fn php_json_yyparse(mut parser: *mut php_json_parser) -> :
                     } else {
                         YYSYMBOL_YYUNDEF as ::core::ffi::c_int
                     }) as yysymbol_kind_t;
-                    if yyerrstatus == 0 {
+                    if php_zend_type_core::value_is_zero(yyerrstatus) {
                         php_json_yynerrs += 1;
                         php_json_yyerror(
                             parser,
@@ -2257,7 +2257,7 @@ pub unsafe extern "C" fn php_json_yyparse(mut parser: *mut php_json_parser) -> :
                         break;
                     }
                     3 => {
-                        if (*parser).max_depth != 0 && (*parser).depth >= (*parser).max_depth {
+                        if php_zend_type_core::value_is_nonzero((*parser).max_depth) && (*parser).depth >= (*parser).max_depth {
                             (*parser).scanner.errcode = PHP_JSON_ERROR_DEPTH;
                             current_block = 16098508315428432339;
                         } else {
@@ -2393,7 +2393,7 @@ pub unsafe extern "C" fn php_json_yyparse(mut parser: *mut php_json_parser) -> :
                         }
                     }
                     11 => {
-                        if (*parser).max_depth != 0 && (*parser).depth >= (*parser).max_depth {
+                        if php_zend_type_core::value_is_nonzero((*parser).max_depth) && (*parser).depth >= (*parser).max_depth {
                             (*parser).scanner.errcode = PHP_JSON_ERROR_DEPTH;
                             current_block = 16098508315428432339;
                         } else {

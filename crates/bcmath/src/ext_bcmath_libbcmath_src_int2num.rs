@@ -45,7 +45,7 @@ pub unsafe extern "C" fn bc_int2num(mut num: *mut bc_num, mut val: ::core::ffi::
     }
     _bc_free_num_ex(num, 0 as ::core::ffi::c_int != 0);
     *num = _bc_new_num_ex(ix as size_t, 0 as size_t, 0 as ::core::ffi::c_int != 0);
-    if neg != 0 {
+    if php_zend_type_core::value_is_nonzero(neg) {
         (**num).n_sign = MINUS;
     }
     vptr = (**num).n_value;

@@ -1995,7 +1995,7 @@ unsafe extern "C" fn zend_fiber_from_context(
 unsafe extern "C" fn observer_show_opcode_in_user_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
-    if zend_test_globals.observer_show_output != 0 {
+    if php_zend_type_core::value_is_nonzero(zend_test_globals.observer_show_output) {
         php_printf(
             b"%*s<!-- opcode: '%s' in user handler -->\n\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -2045,7 +2045,7 @@ unsafe extern "C" fn observer_set_user_opcode_handler(
     };
 }
 unsafe extern "C" fn observer_show_opcode(mut execute_data: *mut zend_execute_data) {
-    if zend_test_globals.observer_show_opcode == 0
+    if php_zend_type_core::value_is_zero(zend_test_globals.observer_show_opcode)
         || !((*(*execute_data).func).type_0 as ::core::ffi::c_int
             != ZEND_INTERNAL_FUNCTION)
     {
@@ -2062,12 +2062,12 @@ unsafe extern "C" fn observer_show_opcode(mut execute_data: *mut zend_execute_da
 unsafe extern "C" fn assert_observer_opline(mut execute_data: *mut zend_execute_data) {}
 unsafe extern "C" fn observer_begin(mut execute_data: *mut zend_execute_data) {
     assert_observer_opline(execute_data);
-    if zend_test_globals.observer_set_vm_interrupt_on_begin != 0
-        || zend_test_globals.observer_set_vm_interrupt_on_begin_without_callback != 0
+    if php_zend_type_core::value_is_nonzero(zend_test_globals.observer_set_vm_interrupt_on_begin)
+        || php_zend_type_core::value_is_nonzero(zend_test_globals.observer_set_vm_interrupt_on_begin_without_callback)
     {
         zend_atomic_bool_store_ex(&raw mut executor_globals.vm_interrupt, true_0 != 0);
     }
-    if zend_test_globals.observer_show_output == 0 {
+    if php_zend_type_core::value_is_zero(zend_test_globals.observer_show_output) {
         return;
     }
     if php_zend_type_core::ptr_is_present((*execute_data).func.is_null())
@@ -2105,8 +2105,8 @@ unsafe extern "C" fn observer_begin(mut execute_data: *mut zend_execute_data) {
     observer_show_opcode(execute_data);
 }
 unsafe extern "C" fn get_retval_info(mut retval: *mut zval, mut buf: *mut smart_str) {
-    if zend_test_globals.observer_show_return_type == 0
-        && zend_test_globals.observer_show_return_value == 0
+    if php_zend_type_core::value_is_zero(zend_test_globals.observer_show_return_type)
+        && php_zend_type_core::value_is_zero(zend_test_globals.observer_show_return_value)
     {
         return;
     }
@@ -2117,7 +2117,7 @@ unsafe extern "C" fn get_retval_info(mut retval: *mut zval, mut buf: *mut smart_
             b"NULL\0" as *const u8 as *const ::core::ffi::c_char,
             4 as size_t,
         );
-    } else if zend_test_globals.observer_show_return_value != 0 {
+    } else if php_zend_type_core::value_is_nonzero(zend_test_globals.observer_show_return_value) {
         if zval_get_type(retval) as ::core::ffi::c_int == IS_OBJECT {
             smart_str_appendl(
                 buf,
@@ -2139,7 +2139,7 @@ unsafe extern "C" fn get_retval_info(mut retval: *mut zval, mut buf: *mut smart_
                 buf,
             );
         }
-    } else if zend_test_globals.observer_show_return_type != 0 {
+    } else if php_zend_type_core::value_is_nonzero(zend_test_globals.observer_show_return_type) {
         smart_str_appends(buf, zend_zval_type_name(retval));
     }
     smart_str_0(buf);
@@ -2149,13 +2149,13 @@ unsafe extern "C" fn observer_end(
     mut retval: *mut zval,
 ) {
     assert_observer_opline(execute_data);
-    if zend_test_globals.observer_set_vm_interrupt_on_end != 0
+    if php_zend_type_core::value_is_nonzero(zend_test_globals.observer_set_vm_interrupt_on_end)
         && php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null())
     {
         zend_test_globals.observer_throw_on_vm_interrupt = true_0 != 0;
         zend_atomic_bool_store_ex(&raw mut executor_globals.vm_interrupt, true_0 != 0);
     }
-    if zend_test_globals.observer_show_output == 0 {
+    if php_zend_type_core::value_is_zero(zend_test_globals.observer_show_output) {
         return;
     }
     if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
@@ -2335,14 +2335,14 @@ unsafe extern "C" fn observer_fcall_init(
     mut execute_data: *mut zend_execute_data,
 ) -> zend_observer_fcall_handlers {
     let mut fbc: *mut zend_function = (*execute_data).func;
-    if zend_test_globals.observer_show_output != 0 {
+    if php_zend_type_core::value_is_nonzero(zend_test_globals.observer_show_output) {
         observer_show_init(fbc);
-        if zend_test_globals.observer_show_init_backtrace != 0 {
+        if php_zend_type_core::value_is_nonzero(zend_test_globals.observer_show_init_backtrace) {
             observer_show_init_backtrace(execute_data);
         }
         observer_show_opcode(execute_data);
     }
-    if zend_test_globals.observer_observe_all != 0 {
+    if php_zend_type_core::value_is_nonzero(zend_test_globals.observer_observe_all) {
         return _zend_observer_fcall_handlers {
             begin: Some(
                 observer_begin as unsafe extern "C" fn(*mut zend_execute_data) -> (),
@@ -2353,7 +2353,7 @@ unsafe extern "C" fn observer_fcall_init(
             ),
         }
     } else if php_zend_type_core::ptr_is_present((*fbc).common.function_name.is_null()) {
-        if zend_test_globals.observer_observe_functions != 0 {
+        if php_zend_type_core::value_is_nonzero(zend_test_globals.observer_observe_functions) {
             return _zend_observer_fcall_handlers {
                 begin: Some(
                     observer_begin as unsafe extern "C" fn(*mut zend_execute_data) -> (),
@@ -2377,7 +2377,7 @@ unsafe extern "C" fn observer_fcall_init(
                 ),
             }
         }
-    } else if zend_test_globals.observer_observe_includes != 0 {
+    } else if php_zend_type_core::value_is_nonzero(zend_test_globals.observer_observe_includes) {
         return _zend_observer_fcall_handlers {
             begin: Some(
                 observer_begin as unsafe extern "C" fn(*mut zend_execute_data) -> (),
@@ -2394,7 +2394,7 @@ unsafe extern "C" fn observer_fcall_init(
     };
 }
 unsafe extern "C" fn fiber_init_observer(mut initializing: *mut zend_fiber_context) {
-    if zend_test_globals.observer_fiber_init != 0 {
+    if php_zend_type_core::value_is_nonzero(zend_test_globals.observer_fiber_init) {
         php_printf(
             b"<!-- alloc: %p -->\n\0" as *const u8 as *const ::core::ffi::c_char,
             initializing,
@@ -2402,7 +2402,7 @@ unsafe extern "C" fn fiber_init_observer(mut initializing: *mut zend_fiber_conte
     }
 }
 unsafe extern "C" fn fiber_destroy_observer(mut destroying: *mut zend_fiber_context) {
-    if zend_test_globals.observer_fiber_destroy != 0 {
+    if php_zend_type_core::value_is_nonzero(zend_test_globals.observer_fiber_destroy) {
         php_printf(
             b"<!-- destroy: %p -->\n\0" as *const u8 as *const ::core::ffi::c_char,
             destroying,
@@ -2413,7 +2413,7 @@ unsafe extern "C" fn fiber_address_observer(
     mut from: *mut zend_fiber_context,
     mut to: *mut zend_fiber_context,
 ) {
-    if zend_test_globals.observer_fiber_switch != 0 {
+    if php_zend_type_core::value_is_nonzero(zend_test_globals.observer_fiber_switch) {
         php_printf(
             b"<!-- switching from fiber %p to %p -->\n\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -2426,7 +2426,7 @@ unsafe extern "C" fn fiber_enter_observer(
     mut from: *mut zend_fiber_context,
     mut to: *mut zend_fiber_context,
 ) {
-    if zend_test_globals.observer_fiber_switch != 0 {
+    if php_zend_type_core::value_is_nonzero(zend_test_globals.observer_fiber_switch) {
         if (*to).status as ::core::ffi::c_uint
             == ZEND_FIBER_STATUS_INIT as ::core::ffi::c_int as ::core::ffi::c_uint
         {
@@ -2461,7 +2461,7 @@ unsafe extern "C" fn fiber_suspend_observer(
     mut from: *mut zend_fiber_context,
     mut to: *mut zend_fiber_context,
 ) {
-    if zend_test_globals.observer_fiber_switch != 0 {
+    if php_zend_type_core::value_is_nonzero(zend_test_globals.observer_fiber_switch) {
         if (*from).status as ::core::ffi::c_uint
             == ZEND_FIBER_STATUS_DEAD as ::core::ffi::c_int as ::core::ffi::c_uint
         {
@@ -2510,7 +2510,7 @@ pub unsafe extern "C" fn declared_function_observer(
     mut op_array: *mut zend_op_array,
     mut name: *mut zend_string,
 ) {
-    if zend_test_globals.observer_observe_declaring != 0 {
+    if php_zend_type_core::value_is_nonzero(zend_test_globals.observer_observe_declaring) {
         php_printf(
             b"%*s<!-- declared function '%s' -->\n\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -2525,7 +2525,7 @@ pub unsafe extern "C" fn declared_class_observer(
     mut ce: *mut zend_class_entry,
     mut name: *mut zend_string,
 ) {
-    if zend_test_globals.observer_observe_declaring != 0 {
+    if php_zend_type_core::value_is_nonzero(zend_test_globals.observer_observe_declaring) {
         php_printf(
             b"%*s<!-- declared class '%s' -->\n\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -2593,7 +2593,7 @@ unsafe extern "C" fn zend_test_observer_OnUpdateCommaList(
         .offset(mh_arg1 as size_t as isize) as *mut *mut zend_array;
     let mut funcname: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut func: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
-    if zend_test_globals.observer_enabled == 0 {
+    if php_zend_type_core::value_is_zero(zend_test_globals.observer_enabled) {
         return FAILURE as ::core::ffi::c_int;
     }
     if stage != PHP_INI_STAGE_STARTUP && stage != PHP_INI_STAGE_ACTIVATE
@@ -2671,7 +2671,7 @@ unsafe extern "C" fn zend_test_observer_OnUpdateCommaList(
         }
     }
     zend_hash_clean(*p);
-    if php_zend_type_core::ptr_is_present(new_value.is_null()) && (*new_value).len != 0 {
+    if php_zend_type_core::ptr_is_present(new_value.is_null()) && php_zend_type_core::value_is_nonzero((*new_value).len) {
         let mut start: *const ::core::ffi::c_char = &raw mut (*new_value).val
             as *mut ::core::ffi::c_char;
         let mut ptr: *const ::core::ffi::c_char = ::core::ptr::null::<
@@ -2796,8 +2796,8 @@ pub unsafe extern "C" fn zend_test_observer_init(
             module_number,
             type_0,
         );
-        if zend_test_globals.observer_enabled != 0 {
-            if zend_test_globals.observer_reserve_op_array_handle != 0 {
+        if php_zend_type_core::value_is_nonzero(zend_test_globals.observer_enabled) {
+            if php_zend_type_core::value_is_nonzero(zend_test_globals.observer_reserve_op_array_handle) {
                 zend_get_op_array_extension_handle(
                     b"zend_test\0" as *const u8 as *const ::core::ffi::c_char,
                 );
@@ -2812,7 +2812,7 @@ pub unsafe extern "C" fn zend_test_observer_init(
             );
         }
     }
-    if zend_test_globals.observer_enabled != 0
+    if php_zend_type_core::value_is_nonzero(zend_test_globals.observer_enabled)
         && php_zend_type_core::ptr_is_present(zend_test_globals.observer_show_opcode_in_user_handler.is_null())
     {
         observer_set_user_opcode_handler(
@@ -2823,7 +2823,7 @@ pub unsafe extern "C" fn zend_test_observer_init(
             ),
         );
     }
-    if zend_test_globals.observer_enabled != 0 {
+    if php_zend_type_core::value_is_nonzero(zend_test_globals.observer_enabled) {
         zend_observer_fiber_init_register(
             Some(
                 fiber_init_observer
@@ -2879,15 +2879,15 @@ pub unsafe extern "C" fn zend_test_observer_init(
             ),
         );
     }
-    if zend_test_globals.observer_execute_internal != 0 {
+    if php_zend_type_core::value_is_nonzero(zend_test_globals.observer_execute_internal) {
         zend_test_prev_execute_internal = zend_execute_internal;
         zend_execute_internal = Some(
             zend_test_execute_internal
                 as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
         ) as Option<unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> ()>;
     }
-    if zend_test_globals.observer_set_vm_interrupt_on_begin != 0
-        || zend_test_globals.observer_set_vm_interrupt_on_end != 0
+    if php_zend_type_core::value_is_nonzero(zend_test_globals.observer_set_vm_interrupt_on_begin)
+        || php_zend_type_core::value_is_nonzero(zend_test_globals.observer_set_vm_interrupt_on_end)
     {
         zend_test_prev_interrupt_function = zend_interrupt_function;
         zend_interrupt_function = Some(

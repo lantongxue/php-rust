@@ -1511,7 +1511,7 @@ unsafe extern "C" fn uri_parser_php_parse_url_port_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut parse_url_uri: *const php_url = uri as *const php_url;
-    if (*parse_url_uri).port != 0 {
+    if php_zend_type_core::value_is_nonzero((*parse_url_uri).port) {
         let mut __z: *mut zval = retval;
         (*__z).value.lval = (*parse_url_uri).port as zend_long;
         (*__z).u1.type_info = IS_LONG as uint32_t;

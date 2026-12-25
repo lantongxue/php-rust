@@ -2591,7 +2591,7 @@ unsafe extern "C" fn zend_string_checked_alloc(
             len,
         );
     }
-    zs = zend_string_alloc(len, persistent != 0) as *mut zend_string;
+    zs = zend_string_alloc(len, php_zend_type_core::value_is_nonzero(persistent)) as *mut zend_string;
     *(&raw mut (*zs).val as *mut ::core::ffi::c_char).offset(len as isize) = 0
         as ::core::ffi::c_char;
     return zs;

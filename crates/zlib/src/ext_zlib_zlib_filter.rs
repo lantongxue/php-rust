@@ -1939,17 +1939,17 @@ unsafe extern "C" fn php_zlib_inflate_dtor(mut thisfilter: *mut php_stream_filte
         if !(*data).finished {
             zlib_rs::inflate::end(&mut (*data).inflate_stream);
         }
-        if (*data).persistent != 0 {
+        if php_zend_type_core::value_is_nonzero((*data).persistent) {
             free((*data).inbuf as *mut ::core::ffi::c_void);
         } else {
             _efree((*data).inbuf as *mut ::core::ffi::c_void);
         };
-        if (*data).persistent != 0 {
+        if php_zend_type_core::value_is_nonzero((*data).persistent) {
             free((*data).outbuf as *mut ::core::ffi::c_void);
         } else {
             _efree((*data).outbuf as *mut ::core::ffi::c_void);
         };
-        if (*data).persistent != 0 {
+        if php_zend_type_core::value_is_nonzero((*data).persistent) {
             free(data as *mut ::core::ffi::c_void);
         } else {
             _efree(data as *mut ::core::ffi::c_void);
@@ -2091,17 +2091,17 @@ unsafe extern "C" fn php_zlib_deflate_dtor(mut thisfilter: *mut php_stream_filte
         let mut data: *mut php_zlib_filter_data = (*thisfilter).abstract_0.value.ptr
             as *mut php_zlib_filter_data;
         deflateEnd(&raw mut (*data).strm);
-        if (*data).persistent != 0 {
+        if php_zend_type_core::value_is_nonzero((*data).persistent) {
             free((*data).inbuf as *mut ::core::ffi::c_void);
         } else {
             _efree((*data).inbuf as *mut ::core::ffi::c_void);
         };
-        if (*data).persistent != 0 {
+        if php_zend_type_core::value_is_nonzero((*data).persistent) {
             free((*data).outbuf as *mut ::core::ffi::c_void);
         } else {
             _efree((*data).outbuf as *mut ::core::ffi::c_void);
         };
-        if (*data).persistent != 0 {
+        if php_zend_type_core::value_is_nonzero((*data).persistent) {
             free(data as *mut ::core::ffi::c_void);
         } else {
             _efree(data as *mut ::core::ffi::c_void);

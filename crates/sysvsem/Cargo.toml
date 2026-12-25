@@ -8,3 +8,6 @@ license = "PHP-3.01"
 [lib]
 name = "php_c2rust_sysvsem"
 path = "src/lib.rs"
+
+[dependencies]
+php-zend-type-core = { path = "../zend-type-core" } # pure-Rust line round 61

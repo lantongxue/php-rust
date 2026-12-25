@@ -4093,7 +4093,7 @@ unsafe extern "C" fn php_tidy_quick_repair(
         as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
     {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
-    } else if enc_len != 0 {
+    } else if php_zend_type_core::value_is_nonzero(enc_len) {
         if tidySetCharEncoding(doc, enc as ctmbstr) < 0 as ::core::ffi::c_int {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -4137,14 +4137,14 @@ unsafe extern "C" fn php_tidy_quick_repair(
             };
             tidyBufInit(&raw mut output);
             tidySaveBuffer(doc, &raw mut output);
-            if output.size != 0 {
+            if php_zend_type_core::value_is_nonzero(output.size) {
                 *output.bp.offset(output.size.wrapping_sub(1 as uint) as isize) = '\0'
                     as i32 as byte;
             }
             let mut __z_6: *mut zval = return_value;
             let mut __s: *mut zend_string = zend_string_init(
                 output.bp as *const ::core::ffi::c_char,
-                (if output.size != 0 {
+                (if php_zend_type_core::value_is_nonzero(output.size) {
                     output.size.wrapping_sub(1 as uint)
                 } else {
                     0 as uint
@@ -4456,7 +4456,7 @@ unsafe extern "C" fn tidy_doc_cast_handler(
             obj = php_tidy_fetch_object(in_0);
             tidyBufInit(&raw mut output);
             tidySaveBuffer((*(*obj).ptdoc).doc, &raw mut output);
-            if output.size != 0 {
+            if php_zend_type_core::value_is_nonzero(output.size) {
                 let mut __z_1: *mut zval = out;
                 let mut __s: *mut zend_string = zend_string_init(
                     output.bp as *const ::core::ffi::c_char,
@@ -4546,7 +4546,7 @@ unsafe extern "C" fn tidy_doc_update_properties(mut obj: *mut PHPTidyObj) {
     };
     tidyBufInit(&raw mut output);
     tidySaveBuffer((*(*obj).ptdoc).doc, &raw mut output);
-    if output.size != 0 {
+    if php_zend_type_core::value_is_nonzero(output.size) {
         zend_update_property_stringl(
             tidy_ce_doc,
             &raw mut (*obj).std,
@@ -4609,12 +4609,12 @@ unsafe extern "C" fn tidy_add_node_default_properties(mut obj: *mut PHPTidyObj) 
         b"value\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
             .wrapping_sub(1 as size_t),
-        if buf.size != 0 {
+        if php_zend_type_core::value_is_nonzero(buf.size) {
             buf.bp as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
-        (if buf.size != 0 { buf.size.wrapping_sub(1 as uint) } else { 0 as uint })
+        (if php_zend_type_core::value_is_nonzero(buf.size) { buf.size.wrapping_sub(1 as uint) } else { 0 as uint })
             as size_t,
     );
     tidyBufFree(&raw mut buf);
@@ -5287,7 +5287,7 @@ unsafe extern "C" fn php_tidy_output_handler_init(
     mut chunk_size: size_t,
     mut flags: ::core::ffi::c_int,
 ) -> *mut php_output_handler {
-    if chunk_size != 0 {
+    if php_zend_type_core::value_is_nonzero(chunk_size) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -5379,12 +5379,12 @@ unsafe extern "C" fn php_tidy_output_handler(
             {
                 tidyBufInit(&raw mut outbuf);
                 tidySaveBuffer(doc, &raw mut outbuf);
-                if outbuf.size != 0 {
+                if php_zend_type_core::value_is_nonzero(outbuf.size) {
                     *outbuf.bp.offset(outbuf.size.wrapping_sub(1 as uint) as isize) = '\0'
                         as i32 as byte;
                 }
                 (*output_context).out.data = outbuf.bp as *mut ::core::ffi::c_char;
-                (*output_context).out.used = (if outbuf.size != 0 {
+                (*output_context).out.used = (if php_zend_type_core::value_is_nonzero(outbuf.size) {
                     outbuf.size.wrapping_sub(1 as uint)
                 } else {
                     0 as uint
@@ -5646,14 +5646,14 @@ pub unsafe extern "C" fn zif_tidy_get_output(
     obj = php_tidy_fetch_object((*object).value.obj as *mut zend_object);
     tidyBufInit(&raw mut output);
     tidySaveBuffer((*(*obj).ptdoc).doc, &raw mut output);
-    if output.size != 0 {
+    if php_zend_type_core::value_is_nonzero(output.size) {
         *output.bp.offset(output.size.wrapping_sub(1 as uint) as isize) = '\0' as i32
             as byte;
     }
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string = zend_string_init(
         output.bp as *const ::core::ffi::c_char,
-        (if output.size != 0 { output.size.wrapping_sub(1 as uint) } else { 0 as uint })
+        (if php_zend_type_core::value_is_nonzero(output.size) { output.size.wrapping_sub(1 as uint) } else { 0 as uint })
             as size_t,
         0 as ::core::ffi::c_int != 0,
     ) as *mut zend_string;

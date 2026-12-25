@@ -1282,7 +1282,7 @@ pub unsafe extern "C" fn zend_test_mm_custom_handlers_rshutdown() {
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_test_mm_custom_handlers_rinit() {
-    if zend_test_globals.zend_mm_custom_handlers_enabled != 0 {
+    if php_zend_type_core::value_is_nonzero(zend_test_globals.zend_mm_custom_handlers_enabled) {
         zend_test_mm_custom_handlers_init();
     }
 }

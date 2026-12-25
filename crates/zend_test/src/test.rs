@@ -11484,13 +11484,13 @@ pub unsafe extern "C" fn zm_startup_zend_test(
             );
         }
     }
-    if zend_test_globals.replace_zend_execute_ex != 0 {
+    if php_zend_type_core::value_is_nonzero(zend_test_globals.replace_zend_execute_ex) {
         old_zend_execute_ex = zend_execute_ex;
         zend_execute_ex = Some(
             custom_zend_execute_ex as unsafe extern "C" fn(*mut zend_execute_data) -> (),
         ) as Option<unsafe extern "C" fn(*mut zend_execute_data) -> ()>;
     }
-    if zend_test_globals.register_passes != 0 {
+    if php_zend_type_core::value_is_nonzero(zend_test_globals.register_passes) {
         zend_optimizer_register_pass(
             Some(
                 pass1

@@ -49,7 +49,7 @@ unsafe extern "C" fn apc_mmap_hugepage_flags(
     mut size: size_t,
     mut hugepage_size: zend_long,
 ) -> ::core::ffi::c_int {
-    if hugepage_size == 0 {
+    if php_zend_type_core::value_is_zero(hugepage_size) {
         return 0 as ::core::ffi::c_int;
     }
     if size.wrapping_rem(hugepage_size as size_t) != 0 {
@@ -61,11 +61,11 @@ unsafe extern "C" fn apc_mmap_hugepage_flags(
     }
     let mut page_size: zend_long = hugepage_size;
     let mut log2_page_size: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
-    while page_size != 0 {
+    while php_zend_type_core::value_is_nonzero(page_size) {
         page_size >>= 1 as ::core::ffi::c_int;
         log2_page_size += 1;
     }
-    if log2_page_size == 0 || log2_page_size & MAP_HUGE_MASK != log2_page_size {
+    if php_zend_type_core::value_is_zero(log2_page_size) || log2_page_size & MAP_HUGE_MASK != log2_page_size {
         zend_error_noreturn(
             E_CORE_ERROR,
             b"Invalid hugepage size: %ld\0" as *const u8 as *const ::core::ffi::c_char,
@@ -133,7 +133,7 @@ pub unsafe extern "C" fn apc_mmap(
     if shmaddr as ::core::ffi::c_long
         == -(1 as ::core::ffi::c_int) as ::core::ffi::c_long
     {
-        if hugepage_size != 0 {
+        if php_zend_type_core::value_is_nonzero(hugepage_size) {
             zend_error_noreturn(
                 E_CORE_ERROR,
                 b"apc_mmap: Failed to mmap %zu bytes with hugepage size %ld. apc.shm_size may be too large, apc.mmap_hugepage_size may be invalid, or the system lacks sufficient reserved hugepages.\0"
@@ -150,7 +150,7 @@ pub unsafe extern "C" fn apc_mmap(
             );
         }
     }
-    if hugepage_size == 0 {
+    if php_zend_type_core::value_is_zero(hugepage_size) {
         madvise(shmaddr, size, MADV_HUGEPAGE);
     }
     if fd != -(1 as ::core::ffi::c_int) {

@@ -84,19 +84,19 @@ unsafe extern "C" fn uriFilenameToUriStringA(
         as ::core::ffi::c_int == '\\' as i32
         && *filename.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == '\\' as i32) as ::core::ffi::c_int as UriBool;
-    absolute = (if fromUnix != 0 {
+    absolute = (if php_zend_type_core::value_is_nonzero(fromUnix) {
         (*filename.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == '/' as i32) as ::core::ffi::c_int
     } else {
         (*filename.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             != '\0' as i32
             && *filename.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                == ':' as i32 || is_windows_network != 0) as ::core::ffi::c_int
+                == ':' as i32 || php_zend_type_core::value_is_nonzero(is_windows_network)) as ::core::ffi::c_int
     }) as UriBool;
-    if absolute != 0 {
-        let prefix: *const ::core::ffi::c_char = if fromUnix != 0 {
+    if php_zend_type_core::value_is_nonzero(absolute) {
+        let prefix: *const ::core::ffi::c_char = if php_zend_type_core::value_is_nonzero(fromUnix) {
             b"file://\0" as *const u8 as *const ::core::ffi::c_char
-        } else if is_windows_network != 0 {
+        } else if php_zend_type_core::value_is_nonzero(is_windows_network) {
             b"file:\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"file:///\0" as *const u8 as *const ::core::ffi::c_char
@@ -119,15 +119,15 @@ unsafe extern "C" fn uriFilenameToUriStringA(
     loop {
         if *input.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == '\0' as i32
-            || fromUnix != 0
+            || php_zend_type_core::value_is_nonzero(fromUnix)
                 && *input.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                     == '/' as i32
-            || fromUnix == 0
+            || php_zend_type_core::value_is_zero(fromUnix)
                 && *input.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                     == '\\' as i32
         {
             if afterLastSep < input {
-                if fromUnix == 0 && absolute != 0 && firstSegment == URI_TRUE {
+                if php_zend_type_core::value_is_zero(fromUnix) && php_zend_type_core::value_is_nonzero(absolute) && firstSegment == URI_TRUE {
                     let charsToCopy: size_t = input.offset_from(afterLastSep)
                         as ::core::ffi::c_long as size_t;
                     if charsToCopy
@@ -166,7 +166,7 @@ unsafe extern "C" fn uriFilenameToUriStringA(
                 as ::core::ffi::c_char;
             break;
         } else {
-            if fromUnix != 0
+            if php_zend_type_core::value_is_nonzero(fromUnix)
                 && *input.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                     == '/' as i32
             {
@@ -174,7 +174,7 @@ unsafe extern "C" fn uriFilenameToUriStringA(
                     as ::core::ffi::c_char;
                 output = output.offset(1);
                 afterLastSep = input.offset(1 as ::core::ffi::c_int as isize);
-            } else if fromUnix == 0
+            } else if php_zend_type_core::value_is_zero(fromUnix)
                 && *input.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                     == '\\' as i32
             {
@@ -202,27 +202,27 @@ unsafe extern "C" fn uriUriStringToFilenameA(
         b"file:\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"file:\0" as *const u8 as *const ::core::ffi::c_char),
     ) == 0 as ::core::ffi::c_int) as ::core::ffi::c_int;
-    let file_one_or_more_slashes: UriBool = (file_unknown_slashes != 0
+    let file_one_or_more_slashes: UriBool = (php_zend_type_core::value_is_nonzero(file_unknown_slashes)
         && strncmp(
             uriString,
             b"file:/\0" as *const u8 as *const ::core::ffi::c_char,
             strlen(b"file:/\0" as *const u8 as *const ::core::ffi::c_char),
         ) == 0 as ::core::ffi::c_int) as ::core::ffi::c_int;
-    let file_two_or_more_slashes: UriBool = (file_one_or_more_slashes != 0
+    let file_two_or_more_slashes: UriBool = (php_zend_type_core::value_is_nonzero(file_one_or_more_slashes)
         && strncmp(
             uriString,
             b"file://\0" as *const u8 as *const ::core::ffi::c_char,
             strlen(b"file://\0" as *const u8 as *const ::core::ffi::c_char),
         ) == 0 as ::core::ffi::c_int) as ::core::ffi::c_int;
-    let file_three_or_more_slashes: UriBool = (file_two_or_more_slashes != 0
+    let file_three_or_more_slashes: UriBool = (php_zend_type_core::value_is_nonzero(file_two_or_more_slashes)
         && strncmp(
             uriString,
             b"file:///\0" as *const u8 as *const ::core::ffi::c_char,
             strlen(b"file:///\0" as *const u8 as *const ::core::ffi::c_char),
         ) == 0 as ::core::ffi::c_int) as ::core::ffi::c_int;
-    let charsToSkip: size_t = if file_two_or_more_slashes != 0 {
-        if file_three_or_more_slashes != 0 {
-            if toUnix != 0 {
+    let charsToSkip: size_t = if php_zend_type_core::value_is_nonzero(file_two_or_more_slashes) {
+        if php_zend_type_core::value_is_nonzero(file_three_or_more_slashes) {
+            if php_zend_type_core::value_is_nonzero(toUnix) {
                 strlen(b"file://\0" as *const u8 as *const ::core::ffi::c_char) as size_t
             } else {
                 strlen(b"file:///\0" as *const u8 as *const ::core::ffi::c_char)
@@ -231,9 +231,9 @@ unsafe extern "C" fn uriUriStringToFilenameA(
         } else {
             strlen(b"file://\0" as *const u8 as *const ::core::ffi::c_char) as size_t
         }
-    } else if file_one_or_more_slashes != 0 && toUnix != 0 {
+    } else if php_zend_type_core::value_is_nonzero(file_one_or_more_slashes) && php_zend_type_core::value_is_nonzero(toUnix) {
         strlen(b"file:\0" as *const u8 as *const ::core::ffi::c_char) as size_t
-    } else if toUnix == 0 && file_unknown_slashes != 0 && file_one_or_more_slashes == 0 {
+    } else if php_zend_type_core::value_is_zero(toUnix) && php_zend_type_core::value_is_nonzero(file_unknown_slashes) && php_zend_type_core::value_is_zero(file_one_or_more_slashes) {
         strlen(b"file:\0" as *const u8 as *const ::core::ffi::c_char) as size_t
     } else {
         0 as size_t
@@ -241,7 +241,7 @@ unsafe extern "C" fn uriUriStringToFilenameA(
     let charsToCopy: size_t = (strlen(uriString.offset(charsToSkip as isize)) as size_t)
         .wrapping_add(1 as size_t);
     let is_windows_network_with_authority: UriBool = (toUnix == URI_FALSE
-        && file_two_or_more_slashes != 0 && file_three_or_more_slashes == 0)
+        && php_zend_type_core::value_is_nonzero(file_two_or_more_slashes) && php_zend_type_core::value_is_zero(file_three_or_more_slashes))
         as ::core::ffi::c_int;
     let unescape_target: *mut ::core::ffi::c_char = if is_windows_network_with_authority
         != 0
@@ -250,7 +250,7 @@ unsafe extern "C" fn uriUriStringToFilenameA(
     } else {
         filename
     };
-    if is_windows_network_with_authority != 0 {
+    if php_zend_type_core::value_is_nonzero(is_windows_network_with_authority) {
         *filename.offset(0 as ::core::ffi::c_int as isize) = '\\' as i32
             as ::core::ffi::c_char;
         *filename.offset(1 as ::core::ffi::c_int as isize) = '\\' as i32
@@ -262,7 +262,7 @@ unsafe extern "C" fn uriUriStringToFilenameA(
         charsToCopy.wrapping_mul(::core::mem::size_of::<::core::ffi::c_char>() as size_t),
     );
     uriUnescapeInPlaceExA(filename, URI_FALSE, URI_BR_DONT_TOUCH);
-    if toUnix == 0 {
+    if php_zend_type_core::value_is_zero(toUnix) {
         let mut walker: *mut ::core::ffi::c_char = filename;
         while *walker.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             != '\0' as i32
@@ -325,19 +325,19 @@ unsafe extern "C" fn uriFilenameToUriStringW(
         == '\\' as i32
         && *filename.offset(1 as ::core::ffi::c_int as isize) == '\\' as i32)
         as ::core::ffi::c_int as UriBool;
-    absolute = (if fromUnix != 0 {
+    absolute = (if php_zend_type_core::value_is_nonzero(fromUnix) {
         (*filename.offset(0 as ::core::ffi::c_int as isize) == '/' as i32)
             as ::core::ffi::c_int
     } else {
         (*filename.offset(0 as ::core::ffi::c_int as isize) != '\0' as i32
             && *filename.offset(1 as ::core::ffi::c_int as isize) == ':' as i32
-            || is_windows_network != 0) as ::core::ffi::c_int
+            || php_zend_type_core::value_is_nonzero(is_windows_network)) as ::core::ffi::c_int
     }) as UriBool;
-    if absolute != 0 {
-        let prefix: *const wchar_t = if fromUnix != 0 {
+    if php_zend_type_core::value_is_nonzero(absolute) {
+        let prefix: *const wchar_t = if php_zend_type_core::value_is_nonzero(fromUnix) {
             (b"f\0\0\0i\0\0\0l\0\0\0e\0\0\0:\0\0\0/\0\0\0/\0\0\0\0\0\0\0" as *const u8 as *const [u8; 32])
                 as *const wchar_t
-        } else if is_windows_network != 0 {
+        } else if php_zend_type_core::value_is_nonzero(is_windows_network) {
             (b"f\0\0\0i\0\0\0l\0\0\0e\0\0\0:\0\0\0\0\0\0\0" as *const u8 as *const [u8; 24]) as *const wchar_t
         } else {
             (b"f\0\0\0i\0\0\0l\0\0\0e\0\0\0:\0\0\0/\0\0\0/\0\0\0/\0\0\0\0\0\0\0" as *const u8 as *const [u8; 36])
@@ -359,13 +359,13 @@ unsafe extern "C" fn uriFilenameToUriStringW(
     }
     loop {
         if *input.offset(0 as ::core::ffi::c_int as isize) == '\0' as i32
-            || fromUnix != 0
+            || php_zend_type_core::value_is_nonzero(fromUnix)
                 && *input.offset(0 as ::core::ffi::c_int as isize) == '/' as i32
-            || fromUnix == 0
+            || php_zend_type_core::value_is_zero(fromUnix)
                 && *input.offset(0 as ::core::ffi::c_int as isize) == '\\' as i32
         {
             if afterLastSep < input {
-                if fromUnix == 0 && absolute != 0 && firstSegment == URI_TRUE {
+                if php_zend_type_core::value_is_zero(fromUnix) && php_zend_type_core::value_is_nonzero(absolute) && firstSegment == URI_TRUE {
                     let charsToCopy: size_t = input.offset_from(afterLastSep)
                         as ::core::ffi::c_long as size_t;
                     if charsToCopy
@@ -397,13 +397,13 @@ unsafe extern "C" fn uriFilenameToUriStringW(
             *output.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32 as wchar_t;
             break;
         } else {
-            if fromUnix != 0
+            if php_zend_type_core::value_is_nonzero(fromUnix)
                 && *input.offset(0 as ::core::ffi::c_int as isize) == '/' as i32
             {
                 *output.offset(0 as ::core::ffi::c_int as isize) = '/' as i32 as wchar_t;
                 output = output.offset(1);
                 afterLastSep = input.offset(1 as ::core::ffi::c_int as isize);
-            } else if fromUnix == 0
+            } else if php_zend_type_core::value_is_zero(fromUnix)
                 && *input.offset(0 as ::core::ffi::c_int as isize) == '\\' as i32
             {
                 *output.offset(0 as ::core::ffi::c_int as isize) = '/' as i32 as wchar_t;
@@ -431,7 +431,7 @@ unsafe extern "C" fn uriUriStringToFilenameW(
             (b"f\0\0\0i\0\0\0l\0\0\0e\0\0\0:\0\0\0\0\0\0\0" as *const u8 as *const [u8; 24]) as *const wchar_t,
         ) as size_t,
     ) == 0 as ::core::ffi::c_int) as ::core::ffi::c_int;
-    let file_one_or_more_slashes: UriBool = (file_unknown_slashes != 0
+    let file_one_or_more_slashes: UriBool = (php_zend_type_core::value_is_nonzero(file_unknown_slashes)
         && wcsncmp(
             uriString,
             (b"f\0\0\0i\0\0\0l\0\0\0e\0\0\0:\0\0\0/\0\0\0\0\0\0\0" as *const u8 as *const [u8; 28]) as *const wchar_t,
@@ -440,7 +440,7 @@ unsafe extern "C" fn uriUriStringToFilenameW(
                     as *const wchar_t,
             ) as size_t,
         ) == 0 as ::core::ffi::c_int) as ::core::ffi::c_int;
-    let file_two_or_more_slashes: UriBool = (file_one_or_more_slashes != 0
+    let file_two_or_more_slashes: UriBool = (php_zend_type_core::value_is_nonzero(file_one_or_more_slashes)
         && wcsncmp(
             uriString,
             (b"f\0\0\0i\0\0\0l\0\0\0e\0\0\0:\0\0\0/\0\0\0/\0\0\0\0\0\0\0" as *const u8 as *const [u8; 32])
@@ -450,7 +450,7 @@ unsafe extern "C" fn uriUriStringToFilenameW(
                     as *const wchar_t,
             ) as size_t,
         ) == 0 as ::core::ffi::c_int) as ::core::ffi::c_int;
-    let file_three_or_more_slashes: UriBool = (file_two_or_more_slashes != 0
+    let file_three_or_more_slashes: UriBool = (php_zend_type_core::value_is_nonzero(file_two_or_more_slashes)
         && wcsncmp(
             uriString,
             (b"f\0\0\0i\0\0\0l\0\0\0e\0\0\0:\0\0\0/\0\0\0/\0\0\0/\0\0\0\0\0\0\0" as *const u8 as *const [u8; 36])
@@ -460,9 +460,9 @@ unsafe extern "C" fn uriUriStringToFilenameW(
                     as *const wchar_t,
             ) as size_t,
         ) == 0 as ::core::ffi::c_int) as ::core::ffi::c_int;
-    let charsToSkip: size_t = if file_two_or_more_slashes != 0 {
-        if file_three_or_more_slashes != 0 {
-            if toUnix != 0 {
+    let charsToSkip: size_t = if php_zend_type_core::value_is_nonzero(file_two_or_more_slashes) {
+        if php_zend_type_core::value_is_nonzero(file_three_or_more_slashes) {
+            if php_zend_type_core::value_is_nonzero(toUnix) {
                 wcslen(
                     (b"f\0\0\0i\0\0\0l\0\0\0e\0\0\0:\0\0\0/\0\0\0/\0\0\0\0\0\0\0" as *const u8 as *const [u8; 32])
                         as *const wchar_t,
@@ -478,11 +478,11 @@ unsafe extern "C" fn uriUriStringToFilenameW(
                     as *const wchar_t,
             ) as size_t
         }
-    } else if file_one_or_more_slashes != 0 && toUnix != 0 {
+    } else if php_zend_type_core::value_is_nonzero(file_one_or_more_slashes) && php_zend_type_core::value_is_nonzero(toUnix) {
         wcslen(
             (b"f\0\0\0i\0\0\0l\0\0\0e\0\0\0:\0\0\0\0\0\0\0" as *const u8 as *const [u8; 24]) as *const wchar_t,
         ) as size_t
-    } else if toUnix == 0 && file_unknown_slashes != 0 && file_one_or_more_slashes == 0 {
+    } else if php_zend_type_core::value_is_zero(toUnix) && php_zend_type_core::value_is_nonzero(file_unknown_slashes) && php_zend_type_core::value_is_zero(file_one_or_more_slashes) {
         wcslen(
             (b"f\0\0\0i\0\0\0l\0\0\0e\0\0\0:\0\0\0\0\0\0\0" as *const u8 as *const [u8; 24]) as *const wchar_t,
         ) as size_t
@@ -492,14 +492,14 @@ unsafe extern "C" fn uriUriStringToFilenameW(
     let charsToCopy: size_t = (wcslen(uriString.offset(charsToSkip as isize)) as size_t)
         .wrapping_add(1 as size_t);
     let is_windows_network_with_authority: UriBool = (toUnix == URI_FALSE
-        && file_two_or_more_slashes != 0 && file_three_or_more_slashes == 0)
+        && php_zend_type_core::value_is_nonzero(file_two_or_more_slashes) && php_zend_type_core::value_is_zero(file_three_or_more_slashes))
         as ::core::ffi::c_int;
-    let unescape_target: *mut wchar_t = if is_windows_network_with_authority != 0 {
+    let unescape_target: *mut wchar_t = if php_zend_type_core::value_is_nonzero(is_windows_network_with_authority) {
         filename.offset(2 as ::core::ffi::c_int as isize)
     } else {
         filename
     };
-    if is_windows_network_with_authority != 0 {
+    if php_zend_type_core::value_is_nonzero(is_windows_network_with_authority) {
         *filename.offset(0 as ::core::ffi::c_int as isize) = '\\' as i32 as wchar_t;
         *filename.offset(1 as ::core::ffi::c_int as isize) = '\\' as i32 as wchar_t;
     }
@@ -509,7 +509,7 @@ unsafe extern "C" fn uriUriStringToFilenameW(
         charsToCopy.wrapping_mul(::core::mem::size_of::<wchar_t>() as size_t),
     );
     uriUnescapeInPlaceExW(filename, URI_FALSE, URI_BR_DONT_TOUCH);
-    if toUnix == 0 {
+    if php_zend_type_core::value_is_zero(toUnix) {
         let mut walker: *mut wchar_t = filename;
         while *walker.offset(0 as ::core::ffi::c_int as isize) != '\0' as i32 {
             if *walker.offset(0 as ::core::ffi::c_int as isize) == '/' as i32 {
