@@ -84,7 +84,7 @@ pub unsafe fn fetch_constructed(
     unconstructed_msg: &[u8],
 ) -> *mut intl_object_layout {
     let intern = fetch_and_reset(object);
-    if (*intern).handle.is_null() {
+    if php_zend_type_core::ptr_is_absent((*intern).handle.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut(),
             unconstructed_msg.as_ptr() as *const ::core::ffi::c_char,
@@ -125,7 +125,7 @@ pub unsafe fn zval_get_tmp_string(op: *mut zval) -> (*mut zend_string, *mut zend
     }
 }
 pub unsafe fn zend_tmp_string_release(tmp: *mut zend_string) {
-    if !tmp.is_null() {
+    if php_zend_type_core::ptr_is_present(tmp.is_null()) {
         zend_string_release_ex(tmp, false);
     }
 }
@@ -135,7 +135,7 @@ pub unsafe fn try_assign_ref_new_str(zv: *mut zval, str_: *mut zend_string) {
     if (*zv).u1 & 0xff == IS_REFERENCE {
         let ref_ = (*zv).value.ref_0;
         let sources = *((ref_ as *const u8).add(24) as *const *mut ::core::ffi::c_void);
-        if !sources.is_null() {
+        if php_zend_type_core::ptr_is_present(sources.is_null()) {
             zend_try_assign_typed_ref_str(ref_, str_);
             return;
         }
@@ -259,7 +259,7 @@ pub unsafe fn zend_hash_str_find_ptr(
     len: usize,
 ) -> *mut ::core::ffi::c_void {
     let zv = zend_hash_str_find(ht, key, len);
-    if zv.is_null() {
+    if php_zend_type_core::ptr_is_absent(zv.is_null()) {
         ::core::ptr::null_mut()
     } else {
         (*zv).value.ptr

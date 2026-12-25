@@ -54,7 +54,7 @@ unsafe fn dfo_fetch(object: *mut zval) -> *mut dateformatter_object_layout {
 /// DATE_FORMAT_METHOD_FETCH_OBJECT: null when Error thrown.
 unsafe fn dfo_fetch_constructed(object: *mut zval) -> *mut dateformatter_object_layout {
     let dfo = dfo_fetch(object);
-    if (*dfo).udatf.is_null() {
+    if php_zend_type_core::ptr_is_absent((*dfo).udatf.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut(),
             b"Found unconstructed IntlDateFormatter\0".as_ptr() as *const ::core::ffi::c_char,
@@ -71,12 +71,12 @@ unsafe extern "C" fn dateformatter_free_obj(object: *mut ::core::ffi::c_void) {
     let dfo = (object as *mut u8).sub(DATEFORMATTER_ZO_OFFSET)
         as *mut dateformatter_object_layout;
     zend_object_std_dtor(object);
-    if !(*dfo).requested_locale.is_null() {
+    if php_zend_type_core::ptr_is_present((*dfo).requested_locale.is_null()) {
         _efree((*dfo).requested_locale as *mut ::core::ffi::c_void);
         (*dfo).requested_locale = ::core::ptr::null_mut();
     }
     // dateformat_data_free
-    if !(*dfo).udatf.is_null() {
+    if php_zend_type_core::ptr_is_present((*dfo).udatf.is_null()) {
         udat_close((*dfo).udatf);
         (*dfo).udatf = ::core::ptr::null_mut();
     }
@@ -112,10 +112,10 @@ unsafe extern "C" fn dateformatter_clone_obj(
     (*new_dfo).date_type = (*dfo).date_type;
     (*new_dfo).time_type = (*dfo).time_type;
     (*new_dfo).calendar = (*dfo).calendar;
-    if !(*dfo).requested_locale.is_null() {
+    if php_zend_type_core::ptr_is_present((*dfo).requested_locale.is_null()) {
         (*new_dfo).requested_locale = _estrdup((*dfo).requested_locale);
     }
-    if !(*dfo).udatf.is_null() {
+    if php_zend_type_core::ptr_is_present((*dfo).udatf.is_null()) {
         let mut error: UErrorCode = U_ZERO_ERROR;
         (*new_dfo).udatf = udat_clone((*dfo).udatf, &raw mut error);
         if error > 0 {
@@ -253,7 +253,7 @@ unsafe fn process_calendar_arg(
             1i64,
             true,
         )
-    } else if calendar_obj.is_null() {
+    } else if php_zend_type_core::ptr_is_absent(calendar_obj.is_null()) {
         if calendar_long != 0 && calendar_long != 1 {
             intl_errors_set(
                 err,
@@ -281,7 +281,7 @@ unsafe fn process_calendar_arg(
             u2: 0,
         };
         let co = cal_fetch_no_reset(&raw mut zv);
-        if (*co).handle.is_null() {
+        if php_zend_type_core::ptr_is_absent((*co).handle.is_null()) {
             intl_errors_set(
                 err,
                 U_ILLEGAL_ARGUMENT_ERROR,
@@ -292,11 +292,11 @@ unsafe fn process_calendar_arg(
         }
         (ucal_clone(cal_handle(co), &raw mut status), -1i64, false)
     };
-    if cal.is_null() && status <= 0 {
+    if php_zend_type_core::ptr_is_absent(cal.is_null()) && status <= 0 {
         status = U_MEMORY_ALLOCATION_ERROR;
     }
     if status > 0 {
-        if !cal.is_null() {
+        if php_zend_type_core::ptr_is_present(cal.is_null()) {
             ucal_close(cal);
         }
         intl_errors_set(
@@ -350,7 +350,7 @@ unsafe fn datefmt_ctor(
         return false;
     }
     let dfo = dfo_fetch(object_zv);
-    if !(*dfo).udatf.is_null() {
+    if php_zend_type_core::ptr_is_present((*dfo).udatf.is_null()) {
         intl_errors_set(
             &raw mut (*dfo).err,
             U_ILLEGAL_ARGUMENT_ERROR,
@@ -392,7 +392,7 @@ unsafe fn datefmt_ctor(
         locale_len = libc_strlen(locale_str);
     }
     let canonicalized = canonicalize_locale_string(locale_str);
-    let final_locale = if canonicalized.is_null() {
+    let final_locale = if php_zend_type_core::ptr_is_absent(canonicalized.is_null()) {
         locale_str
     } else {
         canonicalized
@@ -402,7 +402,7 @@ unsafe fn datefmt_ctor(
     // multi-char names, and single-char non-C is rejected
     // explicitly, matching the measured oracle cases.
     let iso3 = uloc_getISO3Language(final_locale);
-    let iso3_empty = iso3.is_null() || *iso3 == 0;
+    let iso3_empty = php_zend_type_core::ptr_is_absent(iso3.is_null()) || *iso3 == 0;
     if (orig_locale_len == 1 && *locale_str != b'C' as ::core::ffi::c_char)
         || (orig_locale_len > 1 && iso3_empty)
     {
@@ -411,40 +411,40 @@ unsafe fn datefmt_ctor(
             b"\"%s\" is invalid\0".as_ptr() as *const ::core::ffi::c_char,
             locale_str,
         );
-        if !canonicalized.is_null() {
+        if php_zend_type_core::ptr_is_present(canonicalized.is_null()) {
             _efree(canonicalized as *mut ::core::ffi::c_void);
         }
         return intl_error_get_code(::core::ptr::null_mut()) <= 0;
     }
     // calendar + timezone arguments
-    let (timezone_object, timezone_string) = if timezone_z.is_null() {
+    let (timezone_object, timezone_string) = if php_zend_type_core::ptr_is_absent(timezone_z.is_null()) {
         (::core::ptr::null_mut(), ::core::ptr::null_mut())
     } else {
         match timezone_arg(execute_data, timezone_z, 4) {
             Some(v) => v,
             None => {
-                if !canonicalized.is_null() {
+                if php_zend_type_core::ptr_is_present(canonicalized.is_null()) {
                     _efree(canonicalized as *mut ::core::ffi::c_void);
                 }
                 return false;
             }
         }
     };
-    let (calendar_obj, calendar_long, calendar_is_null) = if calendar_z.is_null() {
+    let (calendar_obj, calendar_long, calendar_is_null) = if php_zend_type_core::ptr_is_absent(calendar_z.is_null()) {
         (::core::ptr::null_mut(), 0, true)
     } else {
         match calendar_arg(calendar_z, 5) {
             Some(v) => v,
             None => {
-                if !canonicalized.is_null() {
+                if php_zend_type_core::ptr_is_present(canonicalized.is_null()) {
                     _efree(canonicalized as *mut ::core::ffi::c_void);
                 }
                 return false;
             }
         }
     };
-    let explicit_tz = !timezone_object.is_null() || !timezone_string.is_null();
-    let calendar_owned = calendar_is_null || calendar_obj.is_null();
+    let explicit_tz = php_zend_type_core::ptr_is_present(timezone_object.is_null()) || php_zend_type_core::ptr_is_present(timezone_string.is_null());
+    let calendar_owned = calendar_is_null || php_zend_type_core::ptr_is_absent(calendar_obj.is_null());
     // Timezone first when it will be needed, so an owned
     // calendar can be opened directly in that zone; upstream
     // opens the calendar then adopts the zone into the
@@ -460,14 +460,14 @@ unsafe fn datefmt_ctor(
             u2: 0,
         };
         let co = cal_fetch_no_reset(&raw mut zv);
-        if (*co).handle.is_null() {
+        if php_zend_type_core::ptr_is_absent((*co).handle.is_null()) {
             intl_errors_set(
                 &raw mut (*dfo).err,
                 U_ILLEGAL_ARGUMENT_ERROR,
                 b"Found unconstructed IntlCalendar object\0".as_ptr()
                     as *const ::core::ffi::c_char,
             );
-            if !canonicalized.is_null() {
+            if php_zend_type_core::ptr_is_present(canonicalized.is_null()) {
                 _efree(canonicalized as *mut ::core::ffi::c_void);
             }
             return false;
@@ -480,7 +480,7 @@ unsafe fn datefmt_ctor(
             b"Invalid value for calendar type; it must be one of IntlDateFormatter::TRADITIONAL (locale's default calendar) or IntlDateFormatter::GREGORIAN. Alternatively, it can be an IntlCalendar object\0"
                 .as_ptr() as *const ::core::ffi::c_char,
         );
-        if !canonicalized.is_null() {
+        if php_zend_type_core::ptr_is_present(canonicalized.is_null()) {
             _efree(canonicalized as *mut ::core::ffi::c_void);
         }
         return false;
@@ -493,7 +493,7 @@ unsafe fn datefmt_ctor(
         ) {
             Some(z) => Some(z),
             None => {
-                if !canonicalized.is_null() {
+                if php_zend_type_core::ptr_is_present(canonicalized.is_null()) {
                     _efree(canonicalized as *mut ::core::ffi::c_void);
                 }
                 return false;
@@ -510,7 +510,7 @@ unsafe fn datefmt_ctor(
         &raw mut (*dfo).err,
         zone_id.as_deref(),
     ) else {
-        if !canonicalized.is_null() {
+        if php_zend_type_core::ptr_is_present(canonicalized.is_null()) {
             _efree(canonicalized as *mut ::core::ffi::c_void);
         }
         return false;
@@ -522,7 +522,7 @@ unsafe fn datefmt_ctor(
     }
     // pattern
     let mut pattern_u: Vec<u16> = Vec::new();
-    if !pattern_str.is_null() && pattern_len > 0 {
+    if php_zend_type_core::ptr_is_present(pattern_str.is_null()) && pattern_len > 0 {
         let bytes = ::core::slice::from_raw_parts(pattern_str as *const u8, pattern_len);
         match utf8_to_utf16_status(bytes, &raw mut (*dfo).err.code) {
             Some(u) => pattern_u = u,
@@ -534,7 +534,7 @@ unsafe fn datefmt_ctor(
                         as *const ::core::ffi::c_char,
                 );
                 ucal_close(cal);
-                if !canonicalized.is_null() {
+                if php_zend_type_core::ptr_is_present(canonicalized.is_null()) {
                     _efree(canonicalized as *mut ::core::ffi::c_void);
                 }
                 return false;
@@ -555,7 +555,7 @@ unsafe fn datefmt_ctor(
         pattern_u.len() as i32,
         &raw mut (*dfo).err.code,
     );
-    if !pattern_str.is_null() && pattern_len > 0 && !(*dfo).udatf.is_null() {
+    if php_zend_type_core::ptr_is_present(pattern_str.is_null()) && pattern_len > 0 && php_zend_type_core::ptr_is_present((*dfo).udatf.is_null()) {
         udat_applyPattern((*dfo).udatf, 1, pattern_u.as_ptr(), pattern_u.len() as i32);
         if (*dfo).err.code > 0 {
             intl_error_set(
@@ -564,13 +564,13 @@ unsafe fn datefmt_ctor(
                 b"error applying pattern\0".as_ptr() as *const ::core::ffi::c_char,
             );
             ucal_close(cal);
-            if !canonicalized.is_null() {
+            if php_zend_type_core::ptr_is_present(canonicalized.is_null()) {
                 _efree(canonicalized as *mut ::core::ffi::c_void);
             }
             return false;
         }
     }
-    if (*dfo).err.code <= 0 && !(*dfo).udatf.is_null() {
+    if (*dfo).err.code <= 0 && php_zend_type_core::ptr_is_present((*dfo).udatf.is_null()) {
         udat_setCalendar((*dfo).udatf, cal);
         ucal_close(cal);
     } else {
@@ -580,7 +580,7 @@ unsafe fn datefmt_ctor(
             b"date formatter creation failed\0".as_ptr() as *const ::core::ffi::c_char,
         );
         ucal_close(cal);
-        if !canonicalized.is_null() {
+        if php_zend_type_core::ptr_is_present(canonicalized.is_null()) {
             _efree(canonicalized as *mut ::core::ffi::c_void);
         }
         return false;
@@ -589,7 +589,7 @@ unsafe fn datefmt_ctor(
     (*dfo).time_type = time_type as i32;
     (*dfo).calendar = calendar_type as i32;
     (*dfo).requested_locale = _estrdup(final_locale);
-    if !canonicalized.is_null() {
+    if php_zend_type_core::ptr_is_present(canonicalized.is_null()) {
         _efree(canonicalized as *mut ::core::ffi::c_void);
     }
     intl_error_get_code(::core::ptr::null_mut()) <= 0
@@ -649,7 +649,7 @@ pub unsafe extern "C" fn zif_datefmt_get_datetype(
     return_value: *mut zval,
 ) {
     let dfo = noarg_fetch(execute_data);
-    if dfo.is_null() {
+    if php_zend_type_core::ptr_is_absent(dfo.is_null()) {
         return;
     }
     if check_status(
@@ -668,7 +668,7 @@ pub unsafe extern "C" fn zif_datefmt_get_timetype(
     return_value: *mut zval,
 ) {
     let dfo = noarg_fetch(execute_data);
-    if dfo.is_null() {
+    if php_zend_type_core::ptr_is_absent(dfo.is_null()) {
         return;
     }
     if check_status(
@@ -687,7 +687,7 @@ pub unsafe extern "C" fn zif_datefmt_get_pattern(
     return_value: *mut zval,
 ) {
     let dfo = noarg_fetch(execute_data);
-    if dfo.is_null() {
+    if php_zend_type_core::ptr_is_absent(dfo.is_null()) {
         return;
     }
     let mut cap: i32 = 64;
@@ -740,7 +740,7 @@ pub unsafe extern "C" fn zif_datefmt_set_pattern(
         return;
     }
     let dfo = dfo_fetch_constructed(object);
-    if dfo.is_null() {
+    if php_zend_type_core::ptr_is_absent(dfo.is_null()) {
         return;
     }
     let bytes = ::core::slice::from_raw_parts(value as *const u8, value_len);
@@ -783,7 +783,7 @@ pub unsafe extern "C" fn zif_datefmt_get_locale(
         return;
     }
     let dfo = dfo_fetch_constructed(object);
-    if dfo.is_null() {
+    if php_zend_type_core::ptr_is_absent(dfo.is_null()) {
         return;
     }
     // Upstream passes the PHP ULOC_* value straight to
@@ -792,7 +792,7 @@ pub unsafe extern "C" fn zif_datefmt_get_locale(
     if check_status(dfo_intern(dfo), b"Error getting locale\0", return_value) {
         return;
     }
-    if loc.is_null() {
+    if php_zend_type_core::ptr_is_absent(loc.is_null()) {
         retval_bool(return_value, false);
         return;
     }
@@ -805,7 +805,7 @@ pub unsafe extern "C" fn zif_datefmt_is_lenient(
     return_value: *mut zval,
 ) {
     let dfo = noarg_fetch(execute_data);
-    if dfo.is_null() {
+    if php_zend_type_core::ptr_is_absent(dfo.is_null()) {
         return;
     }
     retval_bool(return_value, udat_isLenient((*dfo).udatf) != 0);
@@ -831,7 +831,7 @@ pub unsafe extern "C" fn zif_datefmt_set_lenient(
         return;
     }
     let dfo = dfo_fetch_constructed(object);
-    if dfo.is_null() {
+    if php_zend_type_core::ptr_is_absent(dfo.is_null()) {
         return;
     }
     udat_setLenient((*dfo).udatf, is_lenient as i8);
@@ -843,11 +843,11 @@ pub unsafe extern "C" fn zif_datefmt_get_timezone_id(
     return_value: *mut zval,
 ) {
     let dfo = noarg_fetch(execute_data);
-    if dfo.is_null() {
+    if php_zend_type_core::ptr_is_absent(dfo.is_null()) {
         return;
     }
     let cal = udat_getCalendar((*dfo).udatf);
-    let id = if cal.is_null() {
+    let id = if php_zend_type_core::ptr_is_absent(cal.is_null()) {
         String::new()
     } else {
         cal_zone_id(cal as *mut UCalendar)
@@ -876,11 +876,11 @@ pub unsafe extern "C" fn zif_datefmt_get_timezone(
     return_value: *mut zval,
 ) {
     let dfo = noarg_fetch(execute_data);
-    if dfo.is_null() {
+    if php_zend_type_core::ptr_is_absent(dfo.is_null()) {
         return;
     }
     let cal = udat_getCalendar((*dfo).udatf);
-    let id = if cal.is_null() {
+    let id = if php_zend_type_core::ptr_is_absent(cal.is_null()) {
         String::new()
     } else {
         cal_zone_id(cal as *mut UCalendar)
@@ -901,10 +901,10 @@ unsafe fn set_timezone_impl(
         return;
     };
     let cal = udat_getCalendar((*dfo).udatf);
-    if !cal.is_null() {
+    if php_zend_type_core::ptr_is_present(cal.is_null()) {
         let mut status: UErrorCode = U_ZERO_ERROR;
         let clone = ucal_clone(cal, &raw mut status);
-        if !clone.is_null() {
+        if php_zend_type_core::ptr_is_present(clone.is_null()) {
             set_cal_zone(clone, &zone_id);
             udat_setCalendar((*dfo).udatf, clone);
             ucal_close(clone);
@@ -933,7 +933,7 @@ pub unsafe extern "C" fn zif_datefmt_set_timezone(
         return;
     }
     let dfo = dfo_fetch_constructed(object);
-    if dfo.is_null() {
+    if php_zend_type_core::ptr_is_absent(dfo.is_null()) {
         return;
     }
     let Some((tz_obj, tz_str)) = timezone_arg(execute_data, timezone_z, 2) else {
@@ -959,7 +959,7 @@ pub unsafe extern "C" fn zim_IntlDateFormatter_setTimeZone(
     }
     let this = this_ptr(execute_data);
     let dfo = dfo_fetch_constructed(this);
-    if dfo.is_null() {
+    if php_zend_type_core::ptr_is_absent(dfo.is_null()) {
         return;
     }
     let Some((tz_obj, tz_str)) = timezone_arg(execute_data, timezone_z, 1) else {
@@ -974,7 +974,7 @@ pub unsafe extern "C" fn zif_datefmt_get_calendar(
     return_value: *mut zval,
 ) {
     let dfo = noarg_fetch(execute_data);
-    if dfo.is_null() {
+    if php_zend_type_core::ptr_is_absent(dfo.is_null()) {
         return;
     }
     if (*dfo).calendar == -1 {
@@ -990,17 +990,17 @@ pub unsafe extern "C" fn zif_datefmt_get_calendar_object(
     return_value: *mut zval,
 ) {
     let dfo = noarg_fetch(execute_data);
-    if dfo.is_null() {
+    if php_zend_type_core::ptr_is_absent(dfo.is_null()) {
         return;
     }
     let cal = udat_getCalendar((*dfo).udatf);
-    if cal.is_null() {
+    if php_zend_type_core::ptr_is_absent(cal.is_null()) {
         retval_null(return_value);
         return;
     }
     let mut status: UErrorCode = U_ZERO_ERROR;
     let clone = ucal_clone(cal, &raw mut status);
-    if clone.is_null() {
+    if php_zend_type_core::ptr_is_absent(clone.is_null()) {
         intl_errors_set(
             &raw mut (*dfo).err,
             U_MEMORY_ALLOCATION_ERROR,
@@ -1019,7 +1019,7 @@ pub unsafe extern "C" fn zif_datefmt_set_calendar(
 ) {
     reset_global_error();
     let this = this_ptr(execute_data);
-    let (object, calendar_z, pos) = if !this.is_null() {
+    let (object, calendar_z, pos) = if php_zend_type_core::ptr_is_present(this.is_null()) {
         let mut calendar_z: *mut zval = ::core::ptr::null_mut();
         if zend_parse_parameters(
             num_args(execute_data),
@@ -1047,22 +1047,22 @@ pub unsafe extern "C" fn zif_datefmt_set_calendar(
         (object, calendar_z, 2u32)
     };
     let dfo = dfo_fetch_constructed(object);
-    if dfo.is_null() {
+    if php_zend_type_core::ptr_is_absent(dfo.is_null()) {
         return;
     }
     let Some((calendar_obj, calendar_long, calendar_is_null)) = calendar_arg(calendar_z, pos)
     else {
         return;
     };
-    let locale = if (*dfo).requested_locale.is_null() {
+    let locale = if php_zend_type_core::ptr_is_absent((*dfo).requested_locale.is_null()) {
         intl_locale_get_default()
     } else {
         (*dfo).requested_locale as *const ::core::ffi::c_char
     };
-    let owned = calendar_is_null || calendar_obj.is_null();
+    let owned = calendar_is_null || php_zend_type_core::ptr_is_absent(calendar_obj.is_null());
     let old_zone = if owned {
         let cal = udat_getCalendar((*dfo).udatf);
-        if cal.is_null() {
+        if php_zend_type_core::ptr_is_absent(cal.is_null()) {
             None
         } else {
             Some(cal_zone_id(cal as *mut UCalendar))
@@ -1135,7 +1135,7 @@ unsafe fn arr_ele(
         key.as_ptr() as *const ::core::ffi::c_char,
         key.len() - 1,
     );
-    if ele.is_null() {
+    if php_zend_type_core::ptr_is_absent(ele.is_null()) {
         return 0;
     }
     if (*ele).u1 & 0xff != IS_LONG {
@@ -1189,13 +1189,13 @@ pub unsafe extern "C" fn zif_datefmt_format(
         return;
     }
     let dfo = dfo_fetch_constructed(object);
-    if dfo.is_null() {
+    if php_zend_type_core::ptr_is_absent(dfo.is_null()) {
         return;
     }
     let z = zval_deref(zarg);
     let timestamp = if (*z).u1 & 0xff == IS_ARRAY {
         let hash = (*z).value.arr;
-        if hash.is_null() || zend_hash_num_elements(hash) == 0 {
+        if php_zend_type_core::ptr_is_absent(hash.is_null()) || zend_hash_num_elements(hash) == 0 {
             retval_bool(return_value, false);
             return;
         }
@@ -1207,7 +1207,7 @@ pub unsafe extern "C" fn zif_datefmt_format(
         let mday = arr_ele(dfo, hash, b"tm_mday\0");
         let mut status: UErrorCode = U_ZERO_ERROR;
         let pcal = ucal_clone(udat_getCalendar((*dfo).udatf), &raw mut status);
-        if status != U_ZERO_ERROR || pcal.is_null() {
+        if status != U_ZERO_ERROR || php_zend_type_core::ptr_is_absent(pcal.is_null()) {
             (*dfo).err.code = status;
             intl_errors_set(
                 &raw mut (*dfo).err,
@@ -1271,13 +1271,13 @@ pub unsafe extern "C" fn zif_datefmt_format_object(
     {
         return;
     }
-    if locale_str.is_null() {
+    if php_zend_type_core::ptr_is_absent(locale_str.is_null()) {
         locale_str = intl_locale_get_default() as *mut ::core::ffi::c_char;
     }
     let mut pattern = false;
     let mut date_style: i64 = 2; // kDefault == MEDIUM
     let mut time_style: i64 = 2;
-    if !format.is_null() && (*format).u1 & 0xff != IS_NULL {
+    if php_zend_type_core::ptr_is_present(format.is_null()) && (*format).u1 & 0xff != IS_NULL {
         let f = zval_deref(format);
         if (*f).u1 & 0xff == IS_ARRAY {
             let ht = (*f).value.arr;
@@ -1355,7 +1355,7 @@ pub unsafe extern "C" fn zif_datefmt_format_object(
     }
     // Locale bogus check (C API approximation, as in ctor)
     let iso3 = uloc_getISO3Language(locale_str);
-    if libc_strlen(locale_str) > 1 && (iso3.is_null() || *iso3 == 0) {
+    if libc_strlen(locale_str) > 1 && (php_zend_type_core::ptr_is_absent(iso3.is_null()) || *iso3 == 0) {
         intl_error_set(
             ::core::ptr::null_mut(),
             U_ILLEGAL_ARGUMENT_ERROR,
@@ -1369,7 +1369,7 @@ pub unsafe extern "C" fn zif_datefmt_format_object(
     let (date, cal): (f64, *mut UCalendar) =
         if instanceof_ce(ce, calendar_ce()) {
             let co = cal_fetch_no_reset(object);
-            if (*co).handle.is_null() {
+            if php_zend_type_core::ptr_is_absent((*co).handle.is_null()) {
                 intl_error_set(
                     ::core::ptr::null_mut(),
                     U_ILLEGAL_ARGUMENT_ERROR,
@@ -1402,7 +1402,7 @@ pub unsafe extern "C" fn zif_datefmt_format_object(
             };
             let mut status: UErrorCode = U_ZERO_ERROR;
             let cal = open_calendar(&zone_id, locale_str, 1, &raw mut status);
-            if status > 0 || cal.is_null() {
+            if status > 0 || php_zend_type_core::ptr_is_absent(cal.is_null()) {
                 intl_error_set(
                     ::core::ptr::null_mut(),
                     status,
@@ -1438,14 +1438,14 @@ pub unsafe extern "C" fn zif_datefmt_format_object(
             u.len() as i32,
             &raw mut status,
         );
-        if status > 0 || df.is_null() {
+        if status > 0 || php_zend_type_core::ptr_is_absent(df.is_null()) {
             intl_error_set(
                 ::core::ptr::null_mut(),
                 status,
                 b"could not create SimpleDateFormat\0".as_ptr()
                     as *const ::core::ffi::c_char,
             );
-            if !cal.is_null() {
+            if php_zend_type_core::ptr_is_present(cal.is_null()) {
                 ucal_close(cal);
             }
             retval_bool(return_value, false);
@@ -1463,13 +1463,13 @@ pub unsafe extern "C" fn zif_datefmt_format_object(
             0,
             &raw mut status,
         );
-        if df.is_null() {
+        if php_zend_type_core::ptr_is_absent(df.is_null()) {
             intl_error_set(
                 ::core::ptr::null_mut(),
                 status,
                 b"could not create DateFormat\0".as_ptr() as *const ::core::ffi::c_char,
             );
-            if !cal.is_null() {
+            if php_zend_type_core::ptr_is_present(cal.is_null()) {
                 ucal_close(cal);
             }
             retval_bool(return_value, false);
@@ -1477,7 +1477,7 @@ pub unsafe extern "C" fn zif_datefmt_format_object(
         }
         df
     };
-    if !cal.is_null() {
+    if php_zend_type_core::ptr_is_present(cal.is_null()) {
         udat_setCalendar(df, cal);
         ucal_close(cal);
     }
@@ -1506,7 +1506,7 @@ pub unsafe extern "C" fn zif_datefmt_format_object(
     udat_close(df);
     let n = needed.max(0).min(buf.len() as i32) as usize;
     let u8str = intl_convert_utf16_to_utf8(buf.as_ptr(), n as i32, &raw mut status);
-    if u8str.is_null() || status > 0 {
+    if php_zend_type_core::ptr_is_absent(u8str.is_null()) || status > 0 {
         intl_error_set(
             ::core::ptr::null_mut(),
             status,
@@ -1676,11 +1676,11 @@ unsafe fn parse_common(
         return;
     }
     let dfo = dfo_fetch_constructed(object);
-    if dfo.is_null() {
+    if php_zend_type_core::ptr_is_absent(dfo.is_null()) {
         return;
     }
     let mut parse_pos: i32 = -1;
-    if !z_parse_pos.is_null() {
+    if php_zend_type_core::ptr_is_present(z_parse_pos.is_null()) {
         let tmp = zval_deref(z_parse_pos);
         let long_pos = offset_override.unwrap_or_else(|| zval_get_long(tmp));
         if long_pos > i32::MAX as i64 || long_pos < i32::MIN as i64 {
@@ -1708,7 +1708,7 @@ unsafe fn parse_common(
         internal_parse_to_localtime(
             dfo,
             bytes,
-            if z_parse_pos.is_null() {
+            if php_zend_type_core::ptr_is_absent(z_parse_pos.is_null()) {
                 None
             } else {
                 Some(&mut parse_pos)
@@ -1719,7 +1719,7 @@ unsafe fn parse_common(
         internal_parse_to_timestamp(
             dfo,
             bytes,
-            if z_parse_pos.is_null() {
+            if php_zend_type_core::ptr_is_absent(z_parse_pos.is_null()) {
                 None
             } else {
                 Some(&mut parse_pos)
@@ -1728,7 +1728,7 @@ unsafe fn parse_common(
             return_value,
         );
     }
-    if !z_parse_pos.is_null() {
+    if php_zend_type_core::ptr_is_present(z_parse_pos.is_null()) {
         try_assign_ref_long(z_parse_pos, parse_pos as i64);
     }
 }

@@ -2657,7 +2657,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2703,7 +2703,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
 }
 pub const U_UNICODE_VERSION: [::core::ffi::c_char; 5] = unsafe {
     ::core::mem::transmute::<[u8; 5], [::core::ffi::c_char; 5]>(*b"15.1\0")
@@ -2724,7 +2724,7 @@ pub static mut intl_globals: zend_intl_globals = _zend_intl_globals {
 };
 #[no_mangle]
 pub unsafe extern "C" fn intl_locale_get_default() -> *const ::core::ffi::c_char {
-    if intl_globals.default_locale.is_null() {
+    if php_zend_type_core::ptr_is_absent(intl_globals.default_locale.is_null()) {
         return uloc_getDefault_74();
     }
     return intl_globals.default_locale;
@@ -2918,7 +2918,7 @@ pub unsafe extern "C" fn zm_shutdown_intl(
     >();
     zend_unregister_ini_entries_ex(module_number, type_0);
     cleanup = getenv(EXPLICIT_CLEANUP_ENV_VAR.as_ptr());
-    if !cleanup.is_null()
+    if php_zend_type_core::ptr_is_present(cleanup.is_null())
         && !(*cleanup.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == '0' as i32
             && *cleanup.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
@@ -2941,7 +2941,7 @@ pub unsafe extern "C" fn zm_deactivate_intl(
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     intl_globals.current_collator = ::core::ptr::null_mut::<UCollator>();
-    if !intl_globals.grapheme_iterator.is_null() {
+    if php_zend_type_core::ptr_is_present(intl_globals.grapheme_iterator.is_null()) {
         grapheme_close_global_iterator();
         intl_globals.grapheme_iterator = ::core::ptr::null_mut::<UBreakIterator>();
     }
@@ -3312,7 +3312,7 @@ unsafe extern "C" fn register_php_intl_symbols(mut module_number: ::core::ffi::c
             fname.as_ptr() as *const ::core::ffi::c_char,
             fname.len() - 1,
         ) as *mut zend_function;
-        if !func.is_null() {
+        if php_zend_type_core::ptr_is_present(func.is_null()) {
             let attr = zend_add_function_attribute(
                 func,
                 *zend_known_strings

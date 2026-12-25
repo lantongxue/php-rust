@@ -223,7 +223,7 @@ unsafe fn msg_err_code_ptr(mfo: *mut msg_object_layout) -> *mut UErrorCode {
 unsafe fn msg_fetch_constructed(object: *mut zval) -> *mut msg_object_layout {
     let mfo = msg_fetch(object);
     intl_error_reset(msg_err_ptr(mfo) as *mut intl_error);
-    if (*mfo).umsgf.is_null() {
+    if php_zend_type_core::ptr_is_absent((*mfo).umsgf.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut(),
             b"Found unconstructed MessageFormatter\0".as_ptr() as *const ::core::ffi::c_char,
@@ -233,7 +233,7 @@ unsafe fn msg_fetch_constructed(object: *mut zval) -> *mut msg_object_layout {
     mfo
 }
 unsafe fn msg_orig_pattern(mfo: *mut msg_object_layout) -> Vec<u8> {
-    if (*mfo).orig_format.is_null() {
+    if php_zend_type_core::ptr_is_absent((*mfo).orig_format.is_null()) {
         return Vec::new();
     }
     std::slice::from_raw_parts(
@@ -243,7 +243,7 @@ unsafe fn msg_orig_pattern(mfo: *mut msg_object_layout) -> Vec<u8> {
     .to_vec()
 }
 unsafe fn msg_frozen_tz(mfo: *mut msg_object_layout) -> Option<Vec<u8>> {
-    if (*mfo).arg_types.is_null() {
+    if php_zend_type_core::ptr_is_absent((*mfo).arg_types.is_null()) {
         None
     } else {
         let s = (*mfo).arg_types as *mut zend_string;
@@ -262,14 +262,14 @@ unsafe fn msgformat_data_init(mfo: *mut msg_object_layout) {
     intl_error_reset(msg_err_ptr(mfo) as *mut intl_error);
 }
 unsafe fn msgformat_data_free(mfo: *mut msg_object_layout) {
-    if !(*mfo).umsgf.is_null() {
+    if php_zend_type_core::ptr_is_present((*mfo).umsgf.is_null()) {
         umsg_close((*mfo).umsgf);
     }
-    if !(*mfo).orig_format.is_null() {
+    if php_zend_type_core::ptr_is_present((*mfo).orig_format.is_null()) {
         _efree((*mfo).orig_format as *mut ::core::ffi::c_void);
         (*mfo).orig_format = ::core::ptr::null_mut();
     }
-    if !(*mfo).arg_types.is_null() {
+    if php_zend_type_core::ptr_is_present((*mfo).arg_types.is_null()) {
         // Frozen timezone zend_string (arg_types repurposed).
         zend_string_release_ex((*mfo).arg_types as *mut zend_string, false);
         (*mfo).arg_types = ::core::ptr::null_mut();
@@ -308,16 +308,16 @@ unsafe extern "C" fn messageformatter_object_clone(
     let new_mfo = msg_alloc_object(ce);
     let new_zo = (new_mfo as *mut u8).add(MSG_OBJECT_ZO_OFFSET) as *mut ::core::ffi::c_void;
     zend_objects_clone_members(new_zo, object);
-    if !(*mfo).orig_format.is_null() {
+    if php_zend_type_core::ptr_is_present((*mfo).orig_format.is_null()) {
         (*new_mfo).orig_format = _estrndup((*mfo).orig_format, (*mfo).orig_format_len as usize);
         (*new_mfo).orig_format_len = (*mfo).orig_format_len;
     }
     (*new_mfo).tz_set = (*mfo).tz_set;
-    if !(*mfo).arg_types.is_null() {
+    if php_zend_type_core::ptr_is_present((*mfo).arg_types.is_null()) {
         (*new_mfo).arg_types = zstr_copy((*mfo).arg_types as *mut zend_string)
             as *mut ::core::ffi::c_void;
     }
-    if !(*mfo).umsgf.is_null() {
+    if php_zend_type_core::ptr_is_present((*mfo).umsgf.is_null()) {
         let mut error: UErrorCode = U_ZERO_ERROR;
         (*new_mfo).umsgf = umsg_clone((*mfo).umsgf, &raw mut error);
         if error > 0 {
@@ -363,7 +363,7 @@ unsafe fn msgfmt_ctor(execute_data: *mut zend_execute_data, return_value: *mut z
     }
     let mfo = msg_fetch(return_value);
     intl_error_reset(msg_err_ptr(mfo) as *mut intl_error);
-    if !pattern.is_null() && pattern_len > 0 {
+    if php_zend_type_core::ptr_is_present(pattern.is_null()) && pattern_len > 0 {
         intl_convert_utf8_to_utf16(&raw mut spattern, &raw mut spattern_len, pattern, pattern_len, msg_err_code_ptr(mfo));
         if ctor_check_status(msg_as_intl(mfo), b"error converting pattern to UTF-16\0") {
             return FAILURE;
@@ -373,30 +373,30 @@ unsafe fn msgfmt_ctor(execute_data: *mut zend_execute_data, return_value: *mut z
         locale = intl_locale_get_default() as *mut ::core::ffi::c_char;
     }
     let umsgf = umsg_open(spattern, spattern_len, locale, &raw mut parse_error, msg_err_code_ptr(mfo));
-    if !spattern.is_null() {
+    if php_zend_type_core::ptr_is_present(spattern.is_null()) {
         _efree(spattern as *mut ::core::ffi::c_void);
     }
     if msg_err_code(mfo) <= 0 {
-        if !(*mfo).orig_format.is_null() {
+        if php_zend_type_core::ptr_is_present((*mfo).orig_format.is_null()) {
             msgformat_data_free(mfo);
         }
         (*mfo).orig_format = _estrndup(pattern, pattern_len);
         (*mfo).orig_format_len = pattern_len as u64;
         (*mfo).tz_set = 0;
         (*mfo).umsgf = umsgf;
-    } else if !umsgf.is_null() {
+    } else if php_zend_type_core::ptr_is_present(umsgf.is_null()) {
         umsg_close(umsgf);
     }
     if msg_err_code(mfo) == U_PATTERN_SYNTAX_ERROR {
         let mut parse_error_str = intl_parse_error_to_string(&raw mut parse_error);
         let mut msg: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
-        let detail = if parse_error_str.s.is_null() {
+        let detail = if php_zend_type_core::ptr_is_absent(parse_error_str.s.is_null()) {
             b"unknown parser error\0".as_ptr() as *const ::core::ffi::c_char
         } else {
             zstr_val(parse_error_str.s)
         };
         zend_spprintf(&raw mut msg, 0, b"pattern syntax error (%s)\0".as_ptr() as *const ::core::ffi::c_char, detail);
-        if !parse_error_str.s.is_null() { zend_string_release_ex(parse_error_str.s, false); }
+        if php_zend_type_core::ptr_is_present(parse_error_str.s.is_null()) { zend_string_release_ex(parse_error_str.s, false); }
         intl_error_set_code(::core::ptr::null_mut(), msg_err_code(mfo));
         intl_errors_set_custom_msg(msg_err_ptr(mfo), msg);
         _efree(msg as *mut ::core::ffi::c_void);
@@ -476,10 +476,10 @@ pub unsafe extern "C" fn zif_msgfmt_get_pattern(
         return;
     }
     let mfo = msg_fetch_constructed(object);
-    if mfo.is_null() {
+    if php_zend_type_core::ptr_is_absent(mfo.is_null()) {
         return;
     }
-    if !(*mfo).orig_format.is_null() {
+    if php_zend_type_core::ptr_is_present((*mfo).orig_format.is_null()) {
         retval_stringl(return_value, (*mfo).orig_format, (*mfo).orig_format_len as usize);
     } else {
         retval_bool(return_value, false);
@@ -502,7 +502,7 @@ pub unsafe extern "C" fn zif_msgfmt_set_pattern(
         return;
     }
     let mfo = msg_fetch_constructed(object);
-    if mfo.is_null() {
+    if php_zend_type_core::ptr_is_absent(mfo.is_null()) {
         return;
     }
     intl_convert_utf8_to_utf16(&raw mut spattern, &raw mut spattern_len, value, value_len, msg_err_code_ptr(mfo));
@@ -514,16 +514,16 @@ pub unsafe extern "C" fn zif_msgfmt_set_pattern(
     // equivalent is umsg_clone + umsg_applyPattern on the clone.
     let mut clone_status: UErrorCode = U_ZERO_ERROR;
     let new_mf = umsg_clone((*mfo).umsgf, &raw mut clone_status);
-    if new_mf.is_null() || clone_status > 0 {
+    if php_zend_type_core::ptr_is_absent(new_mf.is_null()) || clone_status > 0 {
         *msg_err_code_ptr(mfo) = U_MEMORY_ALLOCATION_ERROR;
     } else {
         umsg_applyPattern(new_mf, spattern, spattern_len, &raw mut spattern_error, msg_err_code_ptr(mfo));
     }
-    if !spattern.is_null() {
+    if php_zend_type_core::ptr_is_present(spattern.is_null()) {
         _efree(spattern as *mut ::core::ffi::c_void);
     }
     if msg_err_code(mfo) > 0 {
-        if !new_mf.is_null() {
+        if php_zend_type_core::ptr_is_present(new_mf.is_null()) {
             umsg_close(new_mf);
         }
         let mut msg: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
@@ -537,12 +537,12 @@ pub unsafe extern "C" fn zif_msgfmt_set_pattern(
     umsg_close((*mfo).umsgf);
     (*mfo).umsgf = new_mf;
     (*mfo).tz_set = 0;
-    if !(*mfo).orig_format.is_null() {
+    if php_zend_type_core::ptr_is_present((*mfo).orig_format.is_null()) {
         _efree((*mfo).orig_format as *mut ::core::ffi::c_void);
     }
     (*mfo).orig_format = _estrndup(value, value_len);
     (*mfo).orig_format_len = value_len as u64;
-    if !(*mfo).arg_types.is_null() {
+    if php_zend_type_core::ptr_is_present((*mfo).arg_types.is_null()) {
         zend_string_release_ex((*mfo).arg_types as *mut zend_string, false);
         (*mfo).arg_types = ::core::ptr::null_mut();
     }
@@ -560,7 +560,7 @@ pub unsafe extern "C" fn zif_msgfmt_get_locale(
         return;
     }
     let mfo = msg_fetch_constructed(object);
-    if mfo.is_null() {
+    if php_zend_type_core::ptr_is_absent(mfo.is_null()) {
         return;
     }
     let loc = umsg_getLocale((*mfo).umsgf);
@@ -946,10 +946,10 @@ unsafe fn intl_zval_to_millis(
         IS_OBJECT => {
             let obj = (*date).value.ptr as *mut u8;
             let ce = *(obj.add(16) as *const *mut zend_class_entry);
-            if !ce.is_null() && instanceof_function_slow(ce, php_date_get_interface_ce()) {
+            if php_zend_type_core::ptr_is_present(ce.is_null()) && instanceof_function_slow(ce, php_date_get_interface_ce()) {
                 // php_date_obj { timelib_time *time; zend_object std; }
                 let time_ptr = *(obj.sub(8) as *const *mut u8);
-                if time_ptr.is_null() {
+                if php_zend_type_core::ptr_is_absent(time_ptr.is_null()) {
                     // Uninitialized DateTime object.
                     let mut msg: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
                     zend_spprintf(&raw mut msg, 0, b"DateTime object is not correctly initialized\0".as_ptr() as *const ::core::ffi::c_char);
@@ -966,7 +966,7 @@ unsafe fn intl_zval_to_millis(
                     12,
                 );
                 let mut retval = zval { value: zend_value { lval: 0 }, u1: IS_UNDEF, u2: 0 };
-                if !func.is_null() {
+                if php_zend_type_core::ptr_is_present(func.is_null()) {
                     zend_call_known_function(
                         func,
                         obj as *mut ::core::ffi::c_void,
@@ -984,7 +984,7 @@ unsafe fn intl_zval_to_millis(
                 // timelib_time.us (microseconds) at offset 48.
                 let us = *(time_ptr.add(48) as *const i64);
                 ts as f64 * 1000.0 + (us / 1000) as f64
-            } else if !ce.is_null()
+            } else if php_zend_type_core::ptr_is_present(ce.is_null())
                 && crate::ext_intl_stage5_common::instanceof_ce(
                     ce,
                     crate::ext_intl_stage5_handlers::calendar_ce(),
@@ -992,7 +992,7 @@ unsafe fn intl_zval_to_millis(
             {
                 // Calendar_object: handle (UCalendar*) at zo-8.
                 let handle = *(obj.sub(8) as *const *mut crate::ext_intl_stage5_common::UCalendar);
-                if handle.is_null() {
+                if php_zend_type_core::ptr_is_absent(handle.is_null()) {
                     intl_errors_set(err, U_ILLEGAL_ARGUMENT_ERROR, b"IntlCalendar object is not properly constructed\0".as_ptr() as *const ::core::ffi::c_char);
                     *err_code = U_ILLEGAL_ARGUMENT_ERROR;
                     return 0.0;
@@ -1072,7 +1072,7 @@ unsafe fn set_err_msg(
     fmt: &[u8],
     arg: *const ::core::ffi::c_char,
 ) {
-    if arg.is_null() {
+    if php_zend_type_core::ptr_is_absent(arg.is_null()) {
         intl_errors_set(msg_err_ptr(mfo), code, fmt.as_ptr() as *const ::core::ffi::c_char);
     } else {
         let mut msg: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
@@ -1111,7 +1111,7 @@ unsafe fn convert_arg(
             let mut ulen: i32 = 0;
             let mut status: UErrorCode = U_ZERO_ERROR;
             intl_convert_utf8_to_utf16(&raw mut ustr, &raw mut ulen, bytes.as_ptr() as *const ::core::ffi::c_char, bytes.len(), &raw mut status);
-            if !ustr.is_null() {
+            if php_zend_type_core::ptr_is_present(ustr.is_null()) {
                 _efree(ustr as *mut ::core::ffi::c_void);
             }
             if status > 0 {
@@ -1260,8 +1260,8 @@ unsafe fn format_int64_literal(locale: &[u8], value: i64) -> Vec<u8> {
     let mut status: UErrorCode = U_ZERO_ERROR;
     // UNUM_DECIMAL = 1, UNUM_MAX_FRACTION_DIGITS = 6.
     let fmt = unum_open2(1, ::core::ptr::null(), 0, locale_c.as_ptr() as *const ::core::ffi::c_char, ::core::ptr::null_mut(), &raw mut status);
-    if fmt.is_null() || status > 0 {
-        if !fmt.is_null() {
+    if php_zend_type_core::ptr_is_absent(fmt.is_null()) || status > 0 {
+        if php_zend_type_core::ptr_is_present(fmt.is_null()) {
             unum_close2(fmt);
         }
         return value.to_string().into_bytes();
@@ -1273,7 +1273,7 @@ unsafe fn format_int64_literal(locale: &[u8], value: i64) -> Vec<u8> {
     let result = if status <= 0 && len >= 0 {
         let mut code: UErrorCode = U_ZERO_ERROR;
         let s = intl_convert_utf16_to_utf8(buf.as_ptr(), len, &raw mut code);
-        if s.is_null() {
+        if php_zend_type_core::ptr_is_absent(s.is_null()) {
             value.to_string().into_bytes()
         } else {
             let bytes = std::slice::from_raw_parts(zstr_val(s) as *const u8, zstr_len(s)).to_vec();
@@ -1475,12 +1475,12 @@ unsafe fn msg_freeze_timezone(mfo: *mut msg_object_layout, pattern: &[u8]) -> bo
         return true;
     }
     let tzinfo = get_timezone_info();
-    let name_ptr = if tzinfo.is_null() {
+    let name_ptr = if php_zend_type_core::ptr_is_absent(tzinfo.is_null()) {
         ::core::ptr::null()
     } else {
         *(tzinfo as *const *const ::core::ffi::c_char)
     };
-    let name: Vec<u8> = if name_ptr.is_null() {
+    let name: Vec<u8> = if php_zend_type_core::ptr_is_absent(name_ptr.is_null()) {
         b"UTC".to_vec()
     } else {
         std::slice::from_raw_parts(name_ptr as *const u8, libc_strlen(name_ptr)).to_vec()
@@ -1502,10 +1502,10 @@ unsafe fn msg_freeze_timezone(mfo: *mut msg_object_layout, pattern: &[u8]) -> bo
         let mut status: UErrorCode = U_ZERO_ERROR;
         intl_convert_utf8_to_utf16(&raw mut uname, &raw mut uname_len, name.as_ptr() as *const ::core::ffi::c_char, name.len(), &raw mut status);
         let mut known = true;
-        if status <= 0 && !uname.is_null() {
+        if status <= 0 && php_zend_type_core::ptr_is_present(uname.is_null()) {
             let mut st: UErrorCode = U_ZERO_ERROR;
             let cal = ucal_open(uname, uname_len, b"en\0".as_ptr() as *const ::core::ffi::c_char, 0, &raw mut st);
-            if !cal.is_null() {
+            if php_zend_type_core::ptr_is_present(cal.is_null()) {
                 let mut id_buf = [0u16; 64];
                 let mut st2: UErrorCode = U_ZERO_ERROR;
                 let id_len = ucal_getTimeZoneID(cal, id_buf.as_mut_ptr(), 64, &raw mut st2);
@@ -1516,7 +1516,7 @@ unsafe fn msg_freeze_timezone(mfo: *mut msg_object_layout, pattern: &[u8]) -> bo
                 ucal_close(cal);
             }
         }
-        if !uname.is_null() {
+        if php_zend_type_core::ptr_is_present(uname.is_null()) {
             _efree(uname as *mut ::core::ffi::c_void);
         }
         if !known {
@@ -1533,7 +1533,7 @@ unsafe fn msg_freeze_timezone(mfo: *mut msg_object_layout, pattern: &[u8]) -> bo
             return false;
         }
     }
-    if !(*mfo).arg_types.is_null() {
+    if php_zend_type_core::ptr_is_present((*mfo).arg_types.is_null()) {
         zend_string_release_ex((*mfo).arg_types as *mut zend_string, false);
     }
     (*mfo).arg_types = zend_string_init(name.as_ptr() as *const ::core::ffi::c_char, name.len(), false)
@@ -1572,7 +1572,7 @@ unsafe fn msgfmt_do_format(
             stop = true;
             return false;
         }
-        let key_name: Vec<u8> = if key_str.is_null() {
+        let key_name: Vec<u8> = if php_zend_type_core::ptr_is_absent(key_str.is_null()) {
             {
                 if h > i32::MAX as u64 {
                     set_err_msg(mfo, U_ILLEGAL_ARGUMENT_ERROR, b"Found negative or too large array key\0", ::core::ptr::null());
@@ -1588,7 +1588,7 @@ unsafe fn msgfmt_do_format(
                 let mut ulen: i32 = 0;
                 let mut status: UErrorCode = U_ZERO_ERROR;
                 intl_convert_utf8_to_utf16(&raw mut ustr, &raw mut ulen, bytes.as_ptr() as *const ::core::ffi::c_char, bytes.len(), &raw mut status);
-                if !ustr.is_null() {
+                if php_zend_type_core::ptr_is_present(ustr.is_null()) {
                     _efree(ustr as *mut ::core::ffi::c_void);
                 }
                 if status > 0 {
@@ -1651,7 +1651,7 @@ unsafe fn msgfmt_do_format(
                 let mut ulen: i32 = 0;
                 let mut status: UErrorCode = U_ZERO_ERROR;
                 intl_convert_utf8_to_utf16(&raw mut ustr, &raw mut ulen, bytes.as_ptr() as *const ::core::ffi::c_char, bytes.len(), &raw mut status);
-                if ustr.is_null() {
+                if php_zend_type_core::ptr_is_absent(ustr.is_null()) {
                     ustr = eumalloc(1);
                     *ustr = 0;
                 }
@@ -1684,12 +1684,12 @@ unsafe fn msgfmt_do_format(
             let mut utz_len: i32 = 0;
             let mut st2: UErrorCode = U_ZERO_ERROR;
             intl_convert_utf8_to_utf16(&raw mut utz, &raw mut utz_len, tz.as_ptr() as *const ::core::ffi::c_char, tz.len(), &raw mut st2);
-            if st2 <= 0 && !utz.is_null() {
+            if st2 <= 0 && php_zend_type_core::ptr_is_present(utz.is_null()) {
                 let mut st3: UErrorCode = U_ZERO_ERROR;
                 ucal_setDefaultTimeZone(utz, &raw mut st3);
                 tz_swapped = st3 <= 0;
             }
-            if !utz.is_null() {
+            if php_zend_type_core::ptr_is_present(utz.is_null()) {
                 _efree(utz as *mut ::core::ffi::c_void);
             }
         }
@@ -1701,13 +1701,13 @@ unsafe fn msgfmt_do_format(
         fmt_status = status;
         ::core::ptr::null_mut()
     };
-    if !upattern.is_null() {
+    if php_zend_type_core::ptr_is_present(upattern.is_null()) {
         _efree(upattern as *mut ::core::ffi::c_void);
     }
     let mut result: *mut u16 = ::core::ptr::null_mut();
     let mut result_len: i32 = 0;
     let mut format_status: UErrorCode = U_ZERO_ERROR;
-    if !tmp_fmt.is_null() && fmt_status <= 0 {
+    if php_zend_type_core::ptr_is_present(tmp_fmt.is_null()) && fmt_status <= 0 {
         let mut va = FabricatedVaList::new(&varargs);
         result_len = umsg_vformat(tmp_fmt, ::core::ptr::null_mut(), 0, va.as_mut_ptr(), &raw mut format_status);
         if format_status == U_BUFFER_OVERFLOW_ERROR {
@@ -1718,7 +1718,7 @@ unsafe fn msgfmt_do_format(
         }
         umsg_close(tmp_fmt);
     } else {
-        if !tmp_fmt.is_null() {
+        if php_zend_type_core::ptr_is_present(tmp_fmt.is_null()) {
             umsg_close(tmp_fmt);
         }
         format_status = if fmt_status > 0 { fmt_status } else { U_INVALID_FORMAT_ERROR };
@@ -1738,7 +1738,7 @@ unsafe fn msgfmt_do_format(
         _efree(ustr as *mut ::core::ffi::c_void);
     }
     if format_status > 0 {
-        if !result.is_null() {
+        if php_zend_type_core::ptr_is_present(result.is_null()) {
             _efree(result as *mut ::core::ffi::c_void);
         }
         set_err_msg(mfo, format_status, b"Call to ICU MessageFormat::format() has failed\0", ::core::ptr::null());
@@ -1746,7 +1746,7 @@ unsafe fn msgfmt_do_format(
         return;
     }
     let u8str = intl_convert_utf16_to_utf8(result, result_len, msg_err_code_ptr(mfo));
-    if !result.is_null() {
+    if php_zend_type_core::ptr_is_present(result.is_null()) {
         _efree(result as *mut ::core::ffi::c_void);
     }
     if check_status(msg_as_intl(mfo), b"Error converting formatted message to UTF-8\0", return_value) {
@@ -1767,7 +1767,7 @@ pub unsafe extern "C" fn zif_msgfmt_format(
         return;
     }
     let mfo = msg_fetch_constructed(object);
-    if mfo.is_null() {
+    if php_zend_type_core::ptr_is_absent(mfo.is_null()) {
         return;
     }
     msgfmt_do_format(mfo, args, return_value);
@@ -1818,19 +1818,19 @@ pub unsafe extern "C" fn zif_msgfmt_format_message(
         locale = intl_locale_get_default() as *mut ::core::ffi::c_char;
     }
     (*mfo).umsgf = umsg_open(spattern, spattern_len, locale, &raw mut parse_error, msg_err_code_ptr(mfo));
-    if !spattern.is_null() {
+    if php_zend_type_core::ptr_is_present(spattern.is_null()) {
         _efree(spattern as *mut ::core::ffi::c_void);
     }
     if msg_err_code(mfo) == U_PATTERN_SYNTAX_ERROR {
         let mut parse_error_str = intl_parse_error_to_string(&raw mut parse_error);
         let mut msg: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
-        let detail = if parse_error_str.s.is_null() {
+        let detail = if php_zend_type_core::ptr_is_absent(parse_error_str.s.is_null()) {
             b"unknown parser error\0".as_ptr() as *const ::core::ffi::c_char
         } else {
             zstr_val(parse_error_str.s)
         };
         zend_spprintf(&raw mut msg, 0, b"pattern syntax error (%s)\0".as_ptr() as *const ::core::ffi::c_char, detail);
-        if !parse_error_str.s.is_null() { zend_string_release_ex(parse_error_str.s, false); }
+        if php_zend_type_core::ptr_is_present(parse_error_str.s.is_null()) { zend_string_release_ex(parse_error_str.s, false); }
         intl_error_set_code(::core::ptr::null_mut(), msg_err_code(mfo));
         intl_errors_set_custom_msg(msg_err_ptr(mfo), msg);
         _efree(msg as *mut ::core::ffi::c_void);
@@ -1986,7 +1986,7 @@ unsafe fn parse_subformat(
     let mut status: UErrorCode = U_ZERO_ERROR;
     intl_convert_utf8_to_utf16(&raw mut urest, &raw mut urest_len, rest.as_ptr() as *const ::core::ffi::c_char, rest.len(), &raw mut status);
     if status > 0 {
-        if !urest.is_null() {
+        if php_zend_type_core::ptr_is_present(urest.is_null()) {
             _efree(urest as *mut ::core::ffi::c_void);
         }
         return None;
@@ -2011,7 +2011,7 @@ unsafe fn parse_subformat(
                         Some(b"currency") => {
                             // ICU MessageFormat currency parse
                             // fails (currency Formattable object).
-                            if !urest.is_null() {
+                            if php_zend_type_core::ptr_is_present(urest.is_null()) {
                                 _efree(urest as *mut ::core::ffi::c_void);
                             }
                             return None;
@@ -2019,7 +2019,7 @@ unsafe fn parse_subformat(
                         Some(b"percent") => (3, None, false),
                         Some(s) if s.starts_with(b"::") => {
                             // Skeleton subformat parse fails in ICU.
-                            if !urest.is_null() {
+                            if php_zend_type_core::ptr_is_present(urest.is_null()) {
                                 _efree(urest as *mut ::core::ffi::c_void);
                             }
                             return None;
@@ -2035,10 +2035,10 @@ unsafe fn parse_subformat(
             }
             let mut st: UErrorCode = U_ZERO_ERROR;
             let fmt = unum_open3(unum_style, upat, upat_len, locale_c.as_ptr() as *const ::core::ffi::c_char, ::core::ptr::null_mut(), &raw mut st);
-            if !upat.is_null() {
+            if php_zend_type_core::ptr_is_present(upat.is_null()) {
                 _efree(upat as *mut ::core::ffi::c_void);
             }
-            if !fmt.is_null() && st <= 0 {
+            if php_zend_type_core::ptr_is_present(fmt.is_null()) && st <= 0 {
                 let mut parse_pos: i32 = 0;
                 let mut st2: UErrorCode = U_ZERO_ERROR;
                 if int_only {
@@ -2060,7 +2060,7 @@ unsafe fn parse_subformat(
                     }
                 }
             }
-            if !fmt.is_null() {
+            if php_zend_type_core::ptr_is_present(fmt.is_null()) {
                 unum_close3(fmt);
             }
         }
@@ -2098,13 +2098,13 @@ unsafe fn parse_subformat(
             }
             let mut st: UErrorCode = U_ZERO_ERROR;
             let fmt = udat_open(time_style, date_style, locale_c.as_ptr() as *const ::core::ffi::c_char, utz, utz_len, upat, upat_len, &raw mut st);
-            if !upat.is_null() {
+            if php_zend_type_core::ptr_is_present(upat.is_null()) {
                 _efree(upat as *mut ::core::ffi::c_void);
             }
-            if !utz.is_null() {
+            if php_zend_type_core::ptr_is_present(utz.is_null()) {
                 _efree(utz as *mut ::core::ffi::c_void);
             }
-            if !fmt.is_null() && st <= 0 {
+            if php_zend_type_core::ptr_is_present(fmt.is_null()) && st <= 0 {
                 let mut parse_pos: i32 = 0;
                 let mut st2: UErrorCode = U_ZERO_ERROR;
                 let millis = udat_parse(fmt, urest, urest_len, &raw mut parse_pos, &raw mut st2);
@@ -2113,13 +2113,13 @@ unsafe fn parse_subformat(
                     result = Some((ParsedValue::Double(millis / 1000.0), pos + adv as usize));
                 }
             }
-            if !fmt.is_null() {
+            if php_zend_type_core::ptr_is_present(fmt.is_null()) {
                 udat_close(fmt);
             }
         }
         _ => {}
     }
-    if !urest.is_null() {
+    if php_zend_type_core::ptr_is_present(urest.is_null()) {
         _efree(urest as *mut ::core::ffi::c_void);
     }
     result
@@ -2232,7 +2232,7 @@ unsafe fn msgfmt_do_parse(
     let mut sstr: *mut u16 = ::core::ptr::null_mut();
     let mut sstr_len: i32 = 0;
     intl_convert_utf8_to_utf16(&raw mut sstr, &raw mut sstr_len, source, source_len, msg_err_code_ptr(mfo));
-    if !sstr.is_null() {
+    if php_zend_type_core::ptr_is_present(sstr.is_null()) {
         _efree(sstr as *mut ::core::ffi::c_void);
     }
     if check_status(msg_as_intl(mfo), b"Converting parse string failed\0", return_value) {
@@ -2309,7 +2309,7 @@ pub unsafe extern "C" fn zif_msgfmt_parse(
         return;
     }
     let mfo = msg_fetch_constructed(object);
-    if mfo.is_null() {
+    if php_zend_type_core::ptr_is_absent(mfo.is_null()) {
         return;
     }
     msgfmt_do_parse(mfo, source, source_len, return_value);
@@ -2359,7 +2359,7 @@ pub unsafe extern "C" fn zif_msgfmt_parse_message(
         locale = intl_locale_get_default() as *mut ::core::ffi::c_char;
     }
     (*mfo).umsgf = umsg_open(spattern, spattern_len, locale, ::core::ptr::null_mut(), msg_err_code_ptr(mfo));
-    if !spattern.is_null() {
+    if php_zend_type_core::ptr_is_present(spattern.is_null()) {
         _efree(spattern as *mut ::core::ffi::c_void);
     }
     if check_status(msg_as_intl(mfo), b"Creating message formatter failed\0", return_value) {

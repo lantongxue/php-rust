@@ -549,7 +549,7 @@ unsafe extern "C" fn mb_convert_buf_ensure(
                     .wrapping_add(1 as size_t),
             )
         }) as *mut zend_string;
-        if newstr.is_null() {
+        if php_zend_type_core::ptr_is_absent(newstr.is_null()) {
             (*buf).out = *out;
             (*buf).limit = *limit;
             return FAILURE;
@@ -685,7 +685,7 @@ pub unsafe extern "C" fn mbfl_convert_filter_new(
     mut data: *mut ::core::ffi::c_void,
 ) -> *mut mbfl_convert_filter {
     let mut vtbl: *const mbfl_convert_vtbl = mbfl_convert_filter_get_vtbl(from, to);
-    if vtbl.is_null() {
+    if php_zend_type_core::ptr_is_absent(vtbl.is_null()) {
         return ::core::ptr::null_mut::<mbfl_convert_filter>();
     }
     let mut filter: *mut mbfl_convert_filter = (if 0 != 0 {
@@ -923,7 +923,7 @@ pub unsafe extern "C" fn mbfl_convert_filter_reset(
             .expect("non-null function pointer")(filter);
     }
     let mut vtbl: *const mbfl_convert_vtbl = mbfl_convert_filter_get_vtbl(from, to);
-    if vtbl.is_null() {
+    if php_zend_type_core::ptr_is_absent(vtbl.is_null()) {
         vtbl = &raw const vtbl_pass;
     }
     mbfl_convert_filter_init(
@@ -1136,7 +1136,7 @@ pub unsafe extern "C" fn mbfl_convert_filter_get_vtbl(
             let fresh1 = i;
             i = i + 1;
             vtbl = mbfl_special_filter_list[fresh1 as usize];
-            if vtbl.is_null() {
+            if php_zend_type_core::ptr_is_absent(vtbl.is_null()) {
                 break;
             }
             if (*vtbl).from as ::core::ffi::c_int == (*from).no_encoding as ::core::ffi::c_int

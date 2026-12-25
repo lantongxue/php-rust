@@ -427,7 +427,7 @@ pub unsafe fn utf8_to_utf16(s: &[u8]) -> Option<Vec<u16>> {
         &raw mut status,
     );
     if status > 0 {
-        if !ustr.is_null() {
+        if php_zend_type_core::ptr_is_present(ustr.is_null()) {
             _efree(ustr as *mut ::core::ffi::c_void);
         }
         return None;
@@ -449,7 +449,7 @@ pub unsafe fn utf8_to_utf16_status(s: &[u8], status: *mut UErrorCode) -> Option<
         status,
     );
     if *status > 0 {
-        if !ustr.is_null() {
+        if php_zend_type_core::ptr_is_present(ustr.is_null()) {
             _efree(ustr as *mut ::core::ffi::c_void);
         }
         return None;
@@ -514,7 +514,7 @@ pub unsafe fn tz_create_id(id: &str) -> String {
         0,
         &raw mut status,
     );
-    if cal.is_null() {
+    if php_zend_type_core::ptr_is_absent(cal.is_null()) {
         return "Etc/Unknown".to_string();
     }
     let mut st2: UErrorCode = U_ZERO_ERROR;
@@ -556,7 +556,7 @@ pub unsafe fn open_cal_for_zone(id: &str, locale: *const ::core::ffi::c_char) ->
 /// system and custom zones.
 pub unsafe fn tz_raw_offset(id: &str) -> i32 {
     let cal = open_cal_for_zone(id, b"en_US\0".as_ptr() as *const ::core::ffi::c_char);
-    if cal.is_null() {
+    if php_zend_type_core::ptr_is_absent(cal.is_null()) {
         return 0;
     }
     let mut status: UErrorCode = U_ZERO_ERROR;
@@ -586,7 +586,7 @@ pub unsafe fn tz_use_daylight(id: &str) -> bool {
 /// duplicated wall times to the later offset, measured).
 pub unsafe fn tz_get_offset(id: &str, millis: f64, local: bool) -> (i32, i32, UErrorCode) {
     let cal = open_cal_for_zone(id, b"en_US\0".as_ptr() as *const ::core::ffi::c_char);
-    if cal.is_null() {
+    if php_zend_type_core::ptr_is_absent(cal.is_null()) {
         return (0, 0, U_ILLEGAL_ARGUMENT_ERROR);
     }
     let mut status: UErrorCode = U_ZERO_ERROR;
@@ -620,14 +620,14 @@ pub unsafe fn tz_get_offset(id: &str, millis: f64, local: bool) -> (i32, i32, UE
 
 pub unsafe fn enum_to_vec(en: *mut UEnumeration) -> Vec<String> {
     let mut out = Vec::new();
-    if en.is_null() {
+    if php_zend_type_core::ptr_is_absent(en.is_null()) {
         return out;
     }
     loop {
         let mut len: i32 = 0;
         let mut status: UErrorCode = U_ZERO_ERROR;
         let p = uenum_next(en, &raw mut len, &raw mut status);
-        if p.is_null() || status > 0 {
+        if php_zend_type_core::ptr_is_absent(p.is_null()) || status > 0 {
             break;
         }
         let bytes = ::core::slice::from_raw_parts(p as *const u8, len as usize);
@@ -903,7 +903,7 @@ pub unsafe fn process_timezone_argument(
     err: *mut intl_error_layout,
 ) -> Option<String> {
     let mut owned_string: Option<String> = None;
-    if timezone_object.is_null() && timezone_string.is_null() {
+    if php_zend_type_core::ptr_is_absent(timezone_object.is_null()) && php_zend_type_core::ptr_is_absent(timezone_string.is_null()) {
         let tzinfo = get_timezone_info() as *const u8;
         let name = *(tzinfo as *const *const ::core::ffi::c_char);
         owned_string = Some(
@@ -914,12 +914,12 @@ pub unsafe fn process_timezone_argument(
             .into_owned(),
         );
     }
-    if !timezone_object.is_null() {
+    if php_zend_type_core::ptr_is_present(timezone_object.is_null()) {
         let ce = ce_of_object(timezone_object);
         if instanceof_ce(ce, crate::ext_intl_stage5_handlers::timezone_ce()) {
             let to = (timezone_object as *mut u8).sub(TIMEZONE_ZO_OFFSET)
                 as *mut timezone_object_layout;
-            if (*to).handle.is_null() {
+            if php_zend_type_core::ptr_is_absent((*to).handle.is_null()) {
                 tz_throw_with_location(
                     b"passed IntlTimeZone is not properly constructed\0",
                     None,
@@ -1069,7 +1069,7 @@ pub unsafe fn datetime_decompose(
         u1: IS_UNDEF,
         u2: 0,
     };
-    if !func.is_null() {
+    if php_zend_type_core::ptr_is_present(func.is_null()) {
         zend_call_known_function(
             func,
             obj,
@@ -1097,7 +1097,7 @@ pub unsafe fn datetime_decompose(
         _efree(msg as *mut ::core::ffi::c_void);
         return None;
     }
-    if time_ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent(time_ptr.is_null()) {
         let ce_name = *((ce as *const u8).add(8) as *const *mut zend_string);
         let mut msg: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
         zend_spprintf(
@@ -1140,7 +1140,7 @@ pub unsafe fn datetime_decompose(
 
 /// intl_zval_to_millis (common_date.cpp). NaN + err set on error.
 pub unsafe fn zval_to_millis(z: *mut zval, err: *mut intl_error_layout) -> f64 {
-    if !err.is_null() && (*err).code > 0 {
+    if php_zend_type_core::ptr_is_present(err.is_null()) && (*err).code > 0 {
         return f64::NAN;
     }
     let z = zval_deref(z);
@@ -1193,7 +1193,7 @@ pub unsafe fn zval_to_millis(z: *mut zval, err: *mut intl_error_layout) -> f64 {
                 crate::ext_intl_stage5_handlers::calendar_ce(),
             ) {
                 let co = (obj as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
-                if (*co).handle.is_null() {
+                if php_zend_type_core::ptr_is_absent((*co).handle.is_null()) {
                     intl_errors_set(
                         err,
                         U_ILLEGAL_ARGUMENT_ERROR,
@@ -1254,7 +1254,7 @@ pub unsafe fn try_assign_ref_bool(zv: *mut zval, value: bool) {
     if (*zv).u1 & 0xff == IS_REFERENCE {
         let ref_ = (*zv).value.ref_0;
         let sources = *((ref_ as *const u8).add(24) as *const *mut ::core::ffi::c_void);
-        if !sources.is_null() {
+        if php_zend_type_core::ptr_is_present(sources.is_null()) {
             zend_try_assign_typed_ref_bool(ref_, value);
             return;
         }
@@ -1314,7 +1314,7 @@ pub unsafe fn zend_call_known_instance_method_with_1_params(
         u1: IS_UNDEF,
         u2: 0,
     };
-    let rv = if retval.is_null() {
+    let rv = if php_zend_type_core::ptr_is_absent(retval.is_null()) {
         &raw mut tmp
     } else {
         retval
@@ -1328,7 +1328,7 @@ pub unsafe fn zend_call_known_instance_method_with_1_params(
         param1,
         ::core::ptr::null_mut(),
     );
-    if retval.is_null() && tmp.u1 & 0xff != IS_UNDEF {
+    if php_zend_type_core::ptr_is_absent(retval.is_null()) && tmp.u1 & 0xff != IS_UNDEF {
         zval_ptr_dtor(&raw mut tmp);
     }
 }
@@ -1356,10 +1356,10 @@ unsafe fn call_method_impl(
     params: *mut zval,
     param_count: u32,
 ) -> *mut zval {
-    let ce = if ce.is_null() { ce_of_object(obj) } else { ce };
+    let ce = if php_zend_type_core::ptr_is_absent(ce.is_null()) { ce_of_object(obj) } else { ce };
     let fn_table = (ce as *const u8).add(64) as *const zend_array;
     let func = zend_hash_str_find_ptr(fn_table, method_name, libc_strlen(method_name));
-    if func.is_null() {
+    if php_zend_type_core::ptr_is_absent(func.is_null()) {
         return ::core::ptr::null_mut();
     }
     zend_call_known_function(
@@ -1406,7 +1406,7 @@ pub unsafe fn zend_call_known_instance_method_with_2_params(
         u1: IS_UNDEF,
         u2: 0,
     };
-    let rv = if retval.is_null() { &raw mut tmp } else { retval };
+    let rv = if php_zend_type_core::ptr_is_absent(retval.is_null()) { &raw mut tmp } else { retval };
     zend_call_known_function(
         fn_,
         obj,
@@ -1416,7 +1416,7 @@ pub unsafe fn zend_call_known_instance_method_with_2_params(
         params.as_mut_ptr(),
         ::core::ptr::null_mut(),
     );
-    if retval.is_null() && tmp.u1 & 0xff != IS_UNDEF {
+    if php_zend_type_core::ptr_is_absent(retval.is_null()) && tmp.u1 & 0xff != IS_UNDEF {
         zval_ptr_dtor(&raw mut tmp);
     }
 }
@@ -1427,7 +1427,7 @@ pub unsafe fn timezone_arg_zval(
     z: *mut zval,
     pos: u32,
 ) -> Option<(*mut ::core::ffi::c_void, *mut zend_string)> {
-    if z.is_null() {
+    if php_zend_type_core::ptr_is_absent(z.is_null()) {
         return Some((::core::ptr::null_mut(), ::core::ptr::null_mut()));
     }
     let z = zval_deref(z);

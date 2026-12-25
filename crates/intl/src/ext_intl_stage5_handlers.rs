@@ -68,7 +68,7 @@ unsafe fn tz_id(to: *mut timezone_object_layout) -> String {
 /// TIMEZONE_METHOD_FETCH_OBJECT: null when Error thrown.
 unsafe fn tz_fetch_constructed(object: *mut zval) -> *mut timezone_object_layout {
     let to = tz_fetch(object);
-    if (*to).handle.is_null() {
+    if php_zend_type_core::ptr_is_absent((*to).handle.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut(),
             b"Found unconstructed IntlTimeZone\0".as_ptr() as *const ::core::ffi::c_char,
@@ -88,7 +88,7 @@ pub unsafe fn timezone_object_construct(id: String, object: *mut zval) {
 
 unsafe extern "C" fn timezone_free_obj(object: *mut ::core::ffi::c_void) {
     let to = (object as *mut u8).sub(TIMEZONE_ZO_OFFSET) as *mut timezone_object_layout;
-    if !(*to).handle.is_null() && (*to).should_delete {
+    if php_zend_type_core::ptr_is_present((*to).handle.is_null()) && (*to).should_delete {
         drop(Box::from_raw((*to).handle as *mut String));
         (*to).handle = ::core::ptr::null_mut();
     }
@@ -117,7 +117,7 @@ unsafe extern "C" fn timezone_clone_obj(
     let ret_val = timezone_create_object(ce);
     let to_new = (ret_val as *mut u8).sub(TIMEZONE_ZO_OFFSET) as *mut timezone_object_layout;
     zend_objects_clone_members(ret_val, object);
-    if !(*to_orig).handle.is_null() {
+    if php_zend_type_core::ptr_is_present((*to_orig).handle.is_null()) {
         (*to_new).handle =
             Box::into_raw(Box::new(tz_id(to_orig))) as *mut ::core::ffi::c_void;
         (*to_new).should_delete = true;
@@ -147,7 +147,7 @@ unsafe extern "C" fn timezone_compare_objects(o1: *mut zval, o2: *mut zval) -> i
     }
     let to1 = tz_fetch_no_reset(o1);
     let to2 = tz_fetch_no_reset(o2);
-    if (*to1).handle.is_null() || (*to2).handle.is_null() {
+    if php_zend_type_core::ptr_is_absent((*to1).handle.is_null()) || php_zend_type_core::ptr_is_absent((*to2).handle.is_null()) {
         zend_throw_exception(
             ::core::ptr::null_mut(),
             b"Comparison with at least one unconstructed IntlTimeZone operand\0".as_ptr()
@@ -172,7 +172,7 @@ unsafe extern "C" fn timezone_get_debug_info(
         u1: IS_UNDEF,
         u2: 0,
     };
-    if (*to).handle.is_null() {
+    if php_zend_type_core::ptr_is_absent((*to).handle.is_null()) {
         retval_bool(&raw mut zv, false);
         zend_hash_str_update(
             debug_info,
@@ -425,7 +425,7 @@ pub unsafe extern "C" fn zif_intltz_create_enumeration(
     }
     let (mut timezone, mut timezone_shift, mut is_null) =
         (::core::ptr::null_mut::<zend_string>(), 0i64, true);
-    if !arg.is_null() {
+    if php_zend_type_core::ptr_is_present(arg.is_null()) {
         let z = zval_deref(arg);
         match (*z).u1 & 0xff {
             IS_NULL => {}
@@ -451,7 +451,7 @@ pub unsafe extern "C" fn zif_intltz_create_enumeration(
     let ids: Vec<String> = if is_null {
         let mut st: UErrorCode = U_ZERO_ERROR;
         enum_to_vec(ucal_openTimeZones(&raw mut st))
-    } else if !timezone.is_null() {
+    } else if php_zend_type_core::ptr_is_present(timezone.is_null()) {
         let country = std::ffi::CString::new(bytes_of(zstr_val(timezone), zstr_len(timezone)))
             .unwrap_or_default();
         let mut st: UErrorCode = U_ZERO_ERROR;
@@ -548,7 +548,7 @@ pub unsafe extern "C" fn zif_intltz_create_time_zone_id_enumeration(
         offsetp = &raw const offset;
     }
     let region_c;
-    let region_ptr = if region.is_null() {
+    let region_ptr = if php_zend_type_core::ptr_is_absent(region.is_null()) {
         ::core::ptr::null()
     } else {
         region_c = std::ffi::CString::new(bytes_of(region, region_len)).unwrap_or_default();
@@ -557,7 +557,7 @@ pub unsafe extern "C" fn zif_intltz_create_time_zone_id_enumeration(
     let mut uec: UErrorCode = U_ZERO_ERROR;
     let en = ucal_openTimeZoneIDEnumeration(zone_type as i32, region_ptr, offsetp, &raw mut uec);
     if check_status_plain(uec, b"error obtaining time zone id enumeration\0", return_value) {
-        if !en.is_null() {
+        if php_zend_type_core::ptr_is_present(en.is_null()) {
             uenum_close(en);
         }
         return;
@@ -605,7 +605,7 @@ pub unsafe extern "C" fn zif_intltz_get_canonical_id(
         canon.as_ptr() as *const ::core::ffi::c_char,
         canon.len(),
     );
-    if !is_systemid.is_null() {
+    if php_zend_type_core::ptr_is_present(is_systemid.is_null()) {
         try_assign_ref_bool(is_systemid, is_system);
     }
 }
@@ -783,7 +783,7 @@ pub unsafe extern "C" fn zif_intltz_get_id(
         return;
     }
     let to = tz_fetch_constructed(object);
-    if to.is_null() {
+    if php_zend_type_core::ptr_is_absent(to.is_null()) {
         return;
     }
     let id = tz_id(to);
@@ -808,7 +808,7 @@ pub unsafe extern "C" fn zif_intltz_use_daylight_time(
         return;
     }
     let to = tz_fetch_constructed(object);
-    if to.is_null() {
+    if php_zend_type_core::ptr_is_absent(to.is_null()) {
         return;
     }
     retval_bool(return_value, tz_use_daylight(&tz_id(to)));
@@ -840,7 +840,7 @@ pub unsafe extern "C" fn zif_intltz_get_offset(
         return;
     }
     let to = tz_fetch_constructed(object);
-    if to.is_null() {
+    if php_zend_type_core::ptr_is_absent(to.is_null()) {
         return;
     }
     let (raw, dst, status) = if date.is_finite() { tz_get_offset(&tz_id(to), date, local) } else { (0, 0, U_ILLEGAL_ARGUMENT_ERROR) };
@@ -871,7 +871,7 @@ pub unsafe extern "C" fn zif_intltz_get_raw_offset(
         return;
     }
     let to = tz_fetch_constructed(object);
-    if to.is_null() {
+    if php_zend_type_core::ptr_is_absent(to.is_null()) {
         return;
     }
     retval_long(return_value, tz_raw_offset(&tz_id(to)) as i64);
@@ -898,11 +898,11 @@ pub unsafe extern "C" fn zif_intltz_has_same_rules(
         return;
     }
     let to = tz_fetch_constructed(object);
-    if to.is_null() {
+    if php_zend_type_core::ptr_is_absent(to.is_null()) {
         return;
     }
     let other_to = tz_fetch_no_reset(other_object);
-    if (*other_to).handle.is_null() {
+    if php_zend_type_core::ptr_is_absent((*other_to).handle.is_null()) {
         intl_errors_set(
             &raw mut (*to).err,
             U_ILLEGAL_ARGUMENT_ERROR,
@@ -951,7 +951,7 @@ pub unsafe extern "C" fn zif_intltz_get_display_name(
         return;
     }
     let to = tz_fetch_constructed(object);
-    if to.is_null() {
+    if php_zend_type_core::ptr_is_absent(to.is_null()) {
         return;
     }
     if !(1..=8).contains(&display_type) {
@@ -963,7 +963,7 @@ pub unsafe extern "C" fn zif_intltz_get_display_name(
         retval_bool(return_value, false);
         return;
     }
-    if locale_str.is_null() {
+    if php_zend_type_core::ptr_is_absent(locale_str.is_null()) {
         locale_str = intl_locale_get_default() as *mut ::core::ffi::c_char;
     }
     let id = tz_id(to);
@@ -988,7 +988,7 @@ pub unsafe fn tz_display_name(
         1 | 2 | 7 => {
             // SHORT / LONG / SHORT_COMMONLY_USED
             let cal = open_cal_for_zone(id, locale);
-            if cal.is_null() {
+            if php_zend_type_core::ptr_is_absent(cal.is_null()) {
                 return String::new();
             }
             let type_ = match (style, daylight) {
@@ -1031,7 +1031,7 @@ pub unsafe fn tz_display_name(
                 pattern.len() as i32,
                 &raw mut status,
             );
-            if fmt.is_null() {
+            if php_zend_type_core::ptr_is_absent(fmt.is_null()) {
                 return String::new();
             }
             let out = icu_utf16_call(
@@ -1109,7 +1109,7 @@ pub unsafe extern "C" fn zif_intltz_get_dst_savings(
         return;
     }
     let to = tz_fetch_constructed(object);
-    if to.is_null() {
+    if php_zend_type_core::ptr_is_absent(to.is_null()) {
         return;
     }
     retval_long(return_value, tz_dst_savings(&tz_id(to)) as i64);
@@ -1133,7 +1133,7 @@ pub unsafe extern "C" fn zif_intltz_to_date_time_zone(
         return;
     }
     let to = tz_fetch_constructed(object);
-    if to.is_null() {
+    if php_zend_type_core::ptr_is_absent(to.is_null()) {
         return;
     }
     if !convert_to_datetimezone(&tz_id(to), &raw mut (*to).err, return_value) {
@@ -1257,7 +1257,7 @@ pub unsafe extern "C" fn zif_intltz_get_id_for_windows_id(
         return;
     };
     let region_c;
-    let region_ptr = if region.is_null() {
+    let region_ptr = if php_zend_type_core::ptr_is_absent(region.is_null()) {
         ::core::ptr::null()
     } else {
         region_c =
@@ -1410,7 +1410,7 @@ unsafe extern "C" fn string_enum_rewind(iter: *mut zend_object_iterator_layout) 
 }
 unsafe extern "C" fn string_enum_destroy_it(iter: *mut zend_object_iterator_layout) {
     let se = (*iter).data.value.ptr as *mut StringEnum;
-    if !se.is_null() {
+    if php_zend_type_core::ptr_is_present(se.is_null()) {
         drop(Box::from_raw(se));
     }
 }
@@ -1448,7 +1448,7 @@ pub unsafe fn intl_iterator_from_strings(items: Vec<String>, object: *mut zval) 
 
 unsafe extern "C" fn intliterator_dtor_obj(object: *mut ::core::ffi::c_void) {
     let ii = (object as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
-    if !(*ii).handle.is_null() {
+    if php_zend_type_core::ptr_is_present((*ii).handle.is_null()) {
         // OBJ_RELEASE(&ii->iterator->std)
         let iter = (*ii).handle as *mut u8;
         let rc = iter as *mut u32;
@@ -1476,7 +1476,7 @@ unsafe extern "C" fn intliterator_get_gc(
     n: *mut i32,
 ) -> *mut zend_array {
     let ii = (object as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
-    if (*ii).handle.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ii).handle.is_null()) {
         *table = ::core::ptr::null_mut();
         *n = 0;
         return ::core::ptr::null_mut();
@@ -1514,7 +1514,7 @@ unsafe extern "C" fn intliterator_get_iterator(
         return ::core::ptr::null_mut();
     }
     let ii = iterator_fetch_no_check(object);
-    if (*ii).handle.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ii).handle.is_null()) {
         zend_throw_exception(
             ::core::ptr::null_mut(),
             b"The IntlIterator is not properly constructed\0".as_ptr()
@@ -1573,7 +1573,7 @@ unsafe fn iterator_fetch_constructed(
 ) -> *mut intl_object_layout {
     let this = this_ptr(execute_data);
     let ii = iterator_fetch_no_check(this);
-    if (*ii).handle.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ii).handle.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut(),
             b"Found unconstructed IntlIterator\0".as_ptr() as *const ::core::ffi::c_char,
@@ -1596,12 +1596,12 @@ pub unsafe extern "C" fn zim_IntlIterator_current(
         return;
     }
     let ii = iterator_fetch_constructed(execute_data);
-    if ii.is_null() {
+    if php_zend_type_core::ptr_is_absent(ii.is_null()) {
         return;
     }
     let iter = (*ii).handle as *mut zend_object_iterator_layout;
     let data = zoi_with_current_get_current_data(iter);
-    if !data.is_null() {
+    if php_zend_type_core::ptr_is_present(data.is_null()) {
         // RETURN_COPY_DEREF
         let data = zval_deref(data);
         *return_value = *data;
@@ -1622,7 +1622,7 @@ pub unsafe extern "C" fn zim_IntlIterator_key(
         return;
     }
     let ii = iterator_fetch_constructed(execute_data);
-    if ii.is_null() {
+    if php_zend_type_core::ptr_is_absent(ii.is_null()) {
         return;
     }
     let iter = (*ii).handle as *mut zend_object_iterator_layout;
@@ -1642,7 +1642,7 @@ pub unsafe extern "C" fn zim_IntlIterator_next(
         return;
     }
     let ii = iterator_fetch_constructed(execute_data);
-    if ii.is_null() {
+    if php_zend_type_core::ptr_is_absent(ii.is_null()) {
         return;
     }
     let iter = (*ii).handle as *mut zend_object_iterator_layout;
@@ -1663,7 +1663,7 @@ pub unsafe extern "C" fn zim_IntlIterator_rewind(
         return;
     }
     let ii = iterator_fetch_constructed(execute_data);
-    if ii.is_null() {
+    if php_zend_type_core::ptr_is_absent(ii.is_null()) {
         return;
     }
     let iter = (*ii).handle as *mut zend_object_iterator_layout;
@@ -1683,7 +1683,7 @@ pub unsafe extern "C" fn zim_IntlIterator_valid(
         return;
     }
     let ii = iterator_fetch_constructed(execute_data);
-    if ii.is_null() {
+    if php_zend_type_core::ptr_is_absent(ii.is_null()) {
         return;
     }
     let iter = (*ii).handle as *mut zend_object_iterator_layout;

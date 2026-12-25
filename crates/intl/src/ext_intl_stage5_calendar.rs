@@ -45,7 +45,7 @@ unsafe fn cal_fetch(object: *mut zval) -> *mut intl_object_layout {
 /// CALENDAR_METHOD_FETCH_OBJECT
 unsafe fn cal_fetch_constructed(object: *mut zval) -> *mut intl_object_layout {
     let co = cal_fetch(object);
-    if (*co).handle.is_null() {
+    if php_zend_type_core::ptr_is_absent((*co).handle.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut(),
             b"Found unconstructed IntlCalendar\0".as_ptr() as *const ::core::ffi::c_char,
@@ -68,7 +68,7 @@ pub unsafe fn cal_zone_id(cal: *mut UCalendar) -> String {
 pub unsafe fn cal_type(cal: *mut UCalendar) -> String {
     let mut status: UErrorCode = U_ZERO_ERROR;
     let t = ucal_getType(cal, &raw mut status);
-    if t.is_null() {
+    if php_zend_type_core::ptr_is_absent(t.is_null()) {
         String::new()
     } else {
         String::from_utf8_lossy(::core::slice::from_raw_parts(
@@ -94,7 +94,7 @@ pub unsafe fn calendar_object_create(object: *mut zval, cal: *mut UCalendar) {
 
 unsafe extern "C" fn calendar_free_obj(object: *mut ::core::ffi::c_void) {
     let co = (object as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
-    if !(*co).handle.is_null() {
+    if php_zend_type_core::ptr_is_present((*co).handle.is_null()) {
         ucal_close((*co).handle as *mut UCalendar);
         (*co).handle = ::core::ptr::null_mut();
     }
@@ -120,10 +120,10 @@ unsafe extern "C" fn calendar_clone_obj(
     let ret_val = calendar_create_object(ce);
     let co_new = (ret_val as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
     zend_objects_clone_members(ret_val, object);
-    if !(*co_orig).handle.is_null() {
+    if php_zend_type_core::ptr_is_present((*co_orig).handle.is_null()) {
         let mut status: UErrorCode = U_ZERO_ERROR;
         let new_cal = ucal_clone((*co_orig).handle as *mut UCalendar, &raw mut status);
-        if new_cal.is_null() {
+        if php_zend_type_core::ptr_is_absent(new_cal.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut(),
                 b"Failed to clone IntlCalendar\0".as_ptr() as *const ::core::ffi::c_char,
@@ -153,7 +153,7 @@ unsafe extern "C" fn calendar_get_debug_info(
         u1: IS_UNDEF,
         u2: 0,
     };
-    if (*co).handle.is_null() {
+    if php_zend_type_core::ptr_is_absent((*co).handle.is_null()) {
         retval_bool(&raw mut zv, false);
         zend_hash_str_update(
             debug_info,
@@ -220,7 +220,7 @@ unsafe extern "C" fn calendar_get_debug_info(
     {
         let mut uec: UErrorCode = U_ZERO_ERROR;
         let locale = ucal_getLocaleByType(cal, 0, &raw mut uec); // ULOC_VALID_LOCALE
-        if uec <= 0 && !locale.is_null() {
+        if uec <= 0 && php_zend_type_core::ptr_is_present(locale.is_null()) {
             retval_stringl(&raw mut zv, locale, libc_strlen(locale));
         } else {
             extern "C" {
@@ -462,12 +462,12 @@ pub unsafe extern "C" fn zif_intlcal_create_instance(
         retval_null(return_value);
         return;
     };
-    if locale_str.is_null() {
+    if php_zend_type_core::ptr_is_absent(locale_str.is_null()) {
         locale_str = intl_locale_get_default() as *mut ::core::ffi::c_char;
     }
     let mut status: UErrorCode = U_ZERO_ERROR;
     let cal = open_calendar(&zone_id, locale_str, 0, &raw mut status);
-    if cal.is_null() {
+    if php_zend_type_core::ptr_is_absent(cal.is_null()) {
         intl_error_set(
             ::core::ptr::null_mut(),
             status,
@@ -504,7 +504,7 @@ pub unsafe extern "C" fn zif_intlcal_get_keyword_values_for_locale(
     }
     let mut status: UErrorCode = U_ZERO_ERROR;
     let en = ucal_getKeywordValuesForLocale(key, locale, commonly_used as i8, &raw mut status);
-    if en.is_null() {
+    if php_zend_type_core::ptr_is_absent(en.is_null()) {
         intl_error_set(
             ::core::ptr::null_mut(),
             status,
@@ -578,7 +578,7 @@ unsafe fn field_limit_method(
         return;
     }
     let co = cal_fetch_constructed(object);
-    if co.is_null() {
+    if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
     let result = if limit_type < 0 {
@@ -671,7 +671,7 @@ pub unsafe extern "C" fn zif_intlcal_get_time(
     return_value: *mut zval,
 ) {
     let co = cal_noarg_fetch(execute_data);
-    if co.is_null() {
+    if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
     let result = ucal_getMillis(cal_handle(co), &raw mut (*co).err.code);
@@ -701,7 +701,7 @@ pub unsafe extern "C" fn zif_intlcal_set_time(
         return;
     }
     let co = cal_fetch_constructed(object);
-    if co.is_null() {
+    if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
     if !time_arg.is_finite() {
@@ -748,7 +748,7 @@ pub unsafe extern "C" fn zif_intlcal_add(
         return;
     }
     let co = cal_fetch_constructed(object);
-    if co.is_null() {
+    if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
     ucal_add(
@@ -769,7 +769,7 @@ unsafe fn set_time_zone_impl(
     timezone_string: *mut zend_string,
     return_value: *mut zval,
 ) {
-    if timezone_object.is_null() && timezone_string.is_null() {
+    if php_zend_type_core::ptr_is_absent(timezone_object.is_null()) && php_zend_type_core::ptr_is_absent(timezone_string.is_null()) {
         retval_bool(return_value, true);
         return;
     }
@@ -808,7 +808,7 @@ pub unsafe extern "C" fn zif_intlcal_set_time_zone(
         return;
     };
     let co = cal_fetch_constructed(object);
-    if co.is_null() {
+    if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
     set_time_zone_impl(co, timezone_object, timezone_string, return_value);
@@ -834,7 +834,7 @@ pub unsafe extern "C" fn zim_IntlCalendar_setTimeZone(
     };
     let this = this_ptr(execute_data);
     let co = cal_fetch_constructed(this);
-    if co.is_null() {
+    if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
     set_time_zone_impl(co, timezone_object, timezone_string, return_value);
@@ -861,11 +861,11 @@ unsafe fn before_after(
         return;
     }
     let co = cal_fetch_constructed(object);
-    if co.is_null() {
+    if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
     let when_co = cal_fetch_no_reset(when_object);
-    if (*when_co).handle.is_null() {
+    if php_zend_type_core::ptr_is_absent((*when_co).handle.is_null()) {
         zend_argument_error(
             ::core::ptr::null_mut(),
             arg_pos(execute_data, 2),
@@ -929,8 +929,8 @@ pub unsafe extern "C" fn zif_intlcal_set(
     let mut args = [0i64; 6];
     reset_global_error();
     let this = this_ptr(execute_data);
-    let arg_num = num_args(execute_data) as i32 - if this.is_null() { 1 } else { 0 };
-    if !this.is_null() && arg_num > 2 {
+    let arg_num = num_args(execute_data) as i32 - if php_zend_type_core::ptr_is_absent(this.is_null()) { 1 } else { 0 };
+    if php_zend_type_core::ptr_is_present(this.is_null()) && arg_num > 2 {
         zend_error(
             8192, // E_DEPRECATED
             b"Calling IntlCalendar::set() with more than 2 arguments is deprecated, use either IntlCalendar::setDate() or IntlCalendar::setDateTime() instead\0"
@@ -962,7 +962,7 @@ pub unsafe extern "C" fn zif_intlcal_set(
         }
     }
     let co = cal_fetch_constructed(object);
-    if co.is_null() {
+    if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
     let cal = cal_handle(co);
@@ -1041,7 +1041,7 @@ pub unsafe extern "C" fn zim_IntlCalendar_setDate(
         return;
     }
     let co = cal_fetch_constructed(object);
-    if co.is_null() {
+    if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
     cal_set_fields(
@@ -1086,7 +1086,7 @@ pub unsafe extern "C" fn zim_IntlCalendar_setDateTime(
         return;
     }
     let co = cal_fetch_constructed(object);
-    if co.is_null() {
+    if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
     if second_is_null {
@@ -1140,7 +1140,7 @@ pub unsafe extern "C" fn zif_intlcal_roll(
         return;
     }
     let co = cal_fetch_constructed(object);
-    if co.is_null() {
+    if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
     if invalid_field(execute_data, field, 2) {
@@ -1196,7 +1196,7 @@ pub unsafe extern "C" fn zif_intlcal_clear(
         return;
     }
     let co = cal_fetch_constructed(object);
-    if co.is_null() {
+    if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
     if field_is_null {
@@ -1235,7 +1235,7 @@ pub unsafe extern "C" fn zif_intlcal_field_difference(
         return;
     }
     let co = cal_fetch_constructed(object);
-    if co.is_null() {
+    if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
     let result = ucal_getFieldDifference(
@@ -1273,7 +1273,7 @@ pub unsafe extern "C" fn zif_intlcal_get_day_of_week_type(
         return;
     }
     let co = cal_fetch_constructed(object);
-    if co.is_null() {
+    if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
     let result = ucal_getDayOfWeekType(cal_handle(co), dow as i32, &raw mut (*co).err.code);
@@ -1289,7 +1289,7 @@ pub unsafe extern "C" fn zif_intlcal_get_first_day_of_week(
     return_value: *mut zval,
 ) {
     let co = cal_noarg_fetch(execute_data);
-    if co.is_null() {
+    if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
     let result = ucal_getAttribute(cal_handle(co), 1); // UCAL_FIRST_DAY_OF_WEEK
@@ -1328,7 +1328,7 @@ pub unsafe extern "C" fn zif_intlcal_get_locale(
         return;
     }
     let co = cal_fetch_constructed(object);
-    if co.is_null() {
+    if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
     let locale = ucal_getLocaleByType(
@@ -1348,7 +1348,7 @@ pub unsafe extern "C" fn zif_intlcal_get_minimal_days_in_first_week(
     return_value: *mut zval,
 ) {
     let co = cal_noarg_fetch(execute_data);
-    if co.is_null() {
+    if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
     let result = ucal_getAttribute(cal_handle(co), 2);
@@ -1364,7 +1364,7 @@ pub unsafe extern "C" fn zif_intlcal_get_time_zone(
     return_value: *mut zval,
 ) {
     let co = cal_noarg_fetch(execute_data);
-    if co.is_null() {
+    if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
     timezone_object_construct(cal_zone_id(cal_handle(co)), return_value);
@@ -1376,7 +1376,7 @@ pub unsafe extern "C" fn zif_intlcal_get_type(
     return_value: *mut zval,
 ) {
     let co = cal_noarg_fetch(execute_data);
-    if co.is_null() {
+    if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
     let type_ = cal_type(cal_handle(co));
@@ -1410,7 +1410,7 @@ pub unsafe extern "C" fn zif_intlcal_get_weekend_transition(
         return;
     }
     let co = cal_fetch_constructed(object);
-    if co.is_null() {
+    if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
     let res = ucal_getWeekendTransition(cal_handle(co), dow as i32, &raw mut (*co).err.code);
@@ -1426,7 +1426,7 @@ pub unsafe extern "C" fn zif_intlcal_in_daylight_time(
     return_value: *mut zval,
 ) {
     let co = cal_noarg_fetch(execute_data);
-    if co.is_null() {
+    if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
     let ret = ucal_inDaylightTime(cal_handle(co), &raw mut (*co).err.code);
@@ -1457,7 +1457,7 @@ pub unsafe extern "C" fn zif_intlcal_is_equivalent_to(
         return;
     }
     let other_co = cal_fetch_no_reset(other_object);
-    if (*other_co).handle.is_null() {
+    if php_zend_type_core::ptr_is_absent((*other_co).handle.is_null()) {
         zend_argument_error(
             ::core::ptr::null_mut(),
             arg_pos(execute_data, 2),
@@ -1466,7 +1466,7 @@ pub unsafe extern "C" fn zif_intlcal_is_equivalent_to(
         return;
     }
     let co = cal_fetch_constructed(object);
-    if co.is_null() {
+    if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
     retval_bool(
@@ -1481,7 +1481,7 @@ pub unsafe extern "C" fn zif_intlcal_is_lenient(
     return_value: *mut zval,
 ) {
     let co = cal_noarg_fetch(execute_data);
-    if co.is_null() {
+    if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
     retval_bool(return_value, ucal_getAttribute(cal_handle(co), 0) != 0);
@@ -1510,7 +1510,7 @@ pub unsafe extern "C" fn zif_intlcal_is_set(
         return;
     }
     let co = cal_fetch_constructed(object);
-    if co.is_null() {
+    if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
     retval_bool(return_value, ucal_isSet(cal_handle(co), field as i32) != 0);
@@ -1538,7 +1538,7 @@ pub unsafe extern "C" fn zif_intlcal_is_weekend(
         return;
     }
     let co = cal_fetch_constructed(object);
-    if co.is_null() {
+    if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
     if date_is_null {
@@ -1581,7 +1581,7 @@ pub unsafe extern "C" fn zif_intlcal_set_first_day_of_week(
         return;
     }
     let co = cal_fetch_constructed(object);
-    if co.is_null() {
+    if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
     ucal_setAttribute(cal_handle(co), 1, dow as i32);
@@ -1608,7 +1608,7 @@ pub unsafe extern "C" fn zif_intlcal_set_lenient(
         return;
     }
     let co = cal_fetch_constructed(object);
-    if co.is_null() {
+    if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
     ucal_setAttribute(cal_handle(co), 0, is_lenient as i32);
@@ -1642,7 +1642,7 @@ pub unsafe extern "C" fn zif_intlcal_set_minimal_days_in_first_week(
         return;
     }
     let co = cal_fetch_constructed(object);
-    if co.is_null() {
+    if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
     ucal_setAttribute(cal_handle(co), 2, num_days as i32);
@@ -1670,11 +1670,11 @@ pub unsafe extern "C" fn zif_intlcal_equals(
         return;
     }
     let co = cal_fetch_constructed(object);
-    if co.is_null() {
+    if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
     let other_co = cal_fetch_no_reset(other_object);
-    if (*other_co).handle.is_null() {
+    if php_zend_type_core::ptr_is_absent((*other_co).handle.is_null()) {
         zend_argument_error(
             ::core::ptr::null_mut(),
             arg_pos(execute_data, 2),
@@ -1702,7 +1702,7 @@ pub unsafe extern "C" fn zif_intlcal_get_repeated_wall_time_option(
     return_value: *mut zval,
 ) {
     let co = cal_noarg_fetch(execute_data);
-    if co.is_null() {
+    if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
     retval_long(return_value, ucal_getAttribute(cal_handle(co), 3) as i64);
@@ -1713,7 +1713,7 @@ pub unsafe extern "C" fn zif_intlcal_get_skipped_wall_time_option(
     return_value: *mut zval,
 ) {
     let co = cal_noarg_fetch(execute_data);
-    if co.is_null() {
+    if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
     retval_long(return_value, ucal_getAttribute(cal_handle(co), 4) as i64);
@@ -1746,7 +1746,7 @@ pub unsafe extern "C" fn zif_intlcal_set_repeated_wall_time_option(
         return;
     }
     let co = cal_fetch_constructed(object);
-    if co.is_null() {
+    if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
     ucal_setAttribute(cal_handle(co), 3, option as i32);
@@ -1780,7 +1780,7 @@ pub unsafe extern "C" fn zif_intlcal_set_skipped_wall_time_option(
         return;
     }
     let co = cal_fetch_constructed(object);
-    if co.is_null() {
+    if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
     ucal_setAttribute(cal_handle(co), 4, option as i32);
@@ -1841,7 +1841,7 @@ pub unsafe extern "C" fn zif_intlcal_from_date_time(
         u1: IS_UNDEF,
         u2: 0,
     };
-    if !date_str.is_null() {
+    if php_zend_type_core::ptr_is_present(date_str.is_null()) {
         object_init_ex(&raw mut zv_tmp, php_date_get_date_ce());
         let mut zv_arg = zval {
             value: zend_value { lval: 0 },
@@ -1866,13 +1866,13 @@ pub unsafe extern "C" fn zif_intlcal_from_date_time(
         }
     }
     let time_ptr = *((date_obj as *const u8).sub(8) as *const *mut u8);
-    if time_ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent(time_ptr.is_null()) {
         intl_error_set(
             ::core::ptr::null_mut(),
             U_ILLEGAL_ARGUMENT_ERROR,
             b"DateTime object is unconstructed\0".as_ptr() as *const ::core::ffi::c_char,
         );
-        if !date_str.is_null() {
+        if php_zend_type_core::ptr_is_present(date_str.is_null()) {
             zval_ptr_dtor(&raw mut zv_tmp);
         }
         return;
@@ -1897,7 +1897,7 @@ pub unsafe extern "C" fn zif_intlcal_from_date_time(
                 as *const ::core::ffi::c_char,
         );
         zval_ptr_dtor(&raw mut zv_timestamp);
-        if !date_str.is_null() {
+        if php_zend_type_core::ptr_is_present(date_str.is_null()) {
             zval_ptr_dtor(&raw mut zv_tmp);
         }
         return;
@@ -1915,23 +1915,23 @@ pub unsafe extern "C" fn zif_intlcal_from_date_time(
         )
     };
     let Some(zone_id) = zone_id else {
-        if !date_str.is_null() {
+        if php_zend_type_core::ptr_is_present(date_str.is_null()) {
             zval_ptr_dtor(&raw mut zv_tmp);
         }
         return;
     };
-    if locale_str.is_null() {
+    if php_zend_type_core::ptr_is_absent(locale_str.is_null()) {
         locale_str = intl_locale_get_default() as *mut ::core::ffi::c_char;
     }
     let mut status: UErrorCode = U_ZERO_ERROR;
     let cal = open_calendar(&zone_id, locale_str, 0, &raw mut status);
-    if cal.is_null() {
+    if php_zend_type_core::ptr_is_absent(cal.is_null()) {
         intl_error_set(
             ::core::ptr::null_mut(),
             status,
             b"error creating ICU Calendar object\0".as_ptr() as *const ::core::ffi::c_char,
         );
-        if !date_str.is_null() {
+        if php_zend_type_core::ptr_is_present(date_str.is_null()) {
             zval_ptr_dtor(&raw mut zv_tmp);
         }
         return;
@@ -1944,13 +1944,13 @@ pub unsafe extern "C" fn zif_intlcal_from_date_time(
             status,
             b"error creating ICU Calendar::setTime()\0".as_ptr() as *const ::core::ffi::c_char,
         );
-        if !date_str.is_null() {
+        if php_zend_type_core::ptr_is_present(date_str.is_null()) {
             zval_ptr_dtor(&raw mut zv_tmp);
         }
         return;
     }
     calendar_object_create(return_value, cal);
-    if !date_str.is_null() {
+    if php_zend_type_core::ptr_is_present(date_str.is_null()) {
         zval_ptr_dtor(&raw mut zv_tmp);
     }
 }
@@ -1961,7 +1961,7 @@ pub unsafe extern "C" fn zif_intlcal_to_date_time(
     return_value: *mut zval,
 ) {
     let co = cal_noarg_fetch(execute_data);
-    if co.is_null() {
+    if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
     let date = ucal_getMillis(cal_handle(co), &raw mut (*co).err.code) / 1000.0;
@@ -2103,7 +2103,7 @@ unsafe fn greg_fetch(
     a1: *mut i64,
 ) -> *mut intl_object_layout {
     reset_global_error();
-    let rc = if a1.is_null() {
+    let rc = if php_zend_type_core::ptr_is_absent(a1.is_null()) {
         zend_parse_method_parameters(
             num_args(execute_data),
             this_ptr(execute_data),
@@ -2147,7 +2147,7 @@ pub unsafe extern "C" fn zif_intlgregcal_set_gregorian_change(
         return;
     }
     let co = cal_fetch_constructed(object);
-    if co.is_null() {
+    if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
     ucal_setGregorianChange(cal_handle(co), date, &raw mut (*co).err.code);
@@ -2164,7 +2164,7 @@ pub unsafe extern "C" fn zif_intlgregcal_get_gregorian_change(
 ) {
     let mut object: *mut zval = ::core::ptr::null_mut();
     let co = greg_fetch(execute_data, b"O\0", &raw mut object, ::core::ptr::null_mut());
-    if co.is_null() {
+    if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
     let mut status: UErrorCode = U_ZERO_ERROR;
@@ -2203,7 +2203,7 @@ pub unsafe extern "C" fn zif_intlgregcal_is_leap_year(
         return;
     }
     let co = cal_fetch_constructed(object);
-    if co.is_null() {
+    if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
     // GregorianCalendar::isLeapYear: proleptic Gregorian rule.
@@ -2244,7 +2244,7 @@ unsafe fn greg_create_from_fields(
         1, // UCAL_GREGORIAN
         &raw mut status,
     );
-    if cal.is_null() {
+    if php_zend_type_core::ptr_is_absent(cal.is_null()) {
         intl_error_set(
             ::core::ptr::null_mut(),
             status,
@@ -2375,7 +2375,7 @@ unsafe fn greg_constructor_body(
         return;
     }
     let co = cal_fetch_no_reset(return_value);
-    if !(*co).handle.is_null() {
+    if php_zend_type_core::ptr_is_present((*co).handle.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut(),
             b"IntlGregorianCalendar object is already constructed\0".as_ptr()
@@ -2400,13 +2400,13 @@ unsafe fn greg_constructor_body(
             }
             return;
         };
-        if locale.is_null() {
+        if php_zend_type_core::ptr_is_absent(locale.is_null()) {
             locale = intl_locale_get_default() as *mut ::core::ffi::c_char;
         }
         let mut status: UErrorCode = U_ZERO_ERROR;
         let cal = open_calendar(&zone_id, locale, 1, &raw mut status);
-        if cal.is_null() || status > 0 {
-            if !cal.is_null() {
+        if php_zend_type_core::ptr_is_absent(cal.is_null()) || status > 0 {
+            if php_zend_type_core::ptr_is_present(cal.is_null()) {
                 ucal_close(cal);
             }
             intl_error_set(

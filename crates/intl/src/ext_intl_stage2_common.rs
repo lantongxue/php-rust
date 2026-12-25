@@ -214,7 +214,7 @@ pub unsafe extern "C" fn zend_string_alloc(len: usize, _persistent: bool) -> *mu
 /// zend_string_release_ex(s, false)
 #[no_mangle]
 pub unsafe extern "C" fn zend_string_release_ex(s: *mut zend_string, _persistent: bool) {
-    if s.is_null() {
+    if php_zend_type_core::ptr_is_absent(s.is_null()) {
         return;
     }
     let type_info = *((s as *const u8).add(4) as *const u32);
@@ -421,7 +421,7 @@ pub unsafe fn zend_hash_str_find_deref(
     len: usize,
 ) -> *mut zval {
     let zv = zend_hash_str_find(ht, key, len);
-    if zv.is_null() {
+    if php_zend_type_core::ptr_is_absent(zv.is_null()) {
         return zv;
     }
     zval_deref(zv)
@@ -456,7 +456,7 @@ pub unsafe fn try_assign_ref_long(zv: *mut zval, lval: i64) {
     if (*zv).u1 & 0xff == IS_REFERENCE {
         let ref_ = (*zv).value.ref_0;
         let sources = *((ref_ as *const u8).add(24) as *const *mut ::core::ffi::c_void);
-        if !sources.is_null() {
+        if php_zend_type_core::ptr_is_present(sources.is_null()) {
             zend_try_assign_typed_ref_long(ref_, lval);
             return;
         }
@@ -475,7 +475,7 @@ pub unsafe fn zend_try_array_init(zv: *mut zval) -> *mut zval {
     if (*zv).u1 & 0xff == IS_REFERENCE {
         let ref_ = (*zv).value.ref_0;
         let sources = *((ref_ as *const u8).add(24) as *const *mut ::core::ffi::c_void);
-        if !sources.is_null() {
+        if php_zend_type_core::ptr_is_present(sources.is_null()) {
             if zend_try_assign_typed_ref_arr(ref_, arr) == FAILURE {
                 return ::core::ptr::null_mut();
             }

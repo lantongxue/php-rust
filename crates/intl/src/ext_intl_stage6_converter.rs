@@ -40,7 +40,7 @@ unsafe fn conv_fetch(object: *mut zval) -> *mut converter_layout {
     conv_from_zo(obj_of_zval(object))
 }
 unsafe fn conv_err(obj: *mut converter_layout) -> *mut intl_error_layout {
-    if obj.is_null() {
+    if php_zend_type_core::ptr_is_absent(obj.is_null()) {
         ::core::ptr::null_mut()
     } else {
         &raw mut (*obj).error
@@ -55,7 +55,7 @@ unsafe fn throw_failure(obj: *mut converter_layout, error: UErrorCode, msg: &[u8
 /// THROW_UFAILURE
 unsafe fn throw_ufailure(obj: *mut converter_layout, error: UErrorCode) {
     let name = u_errorName(error);
-    let name = if name.is_null() {
+    let name = if php_zend_type_core::ptr_is_absent(name.is_null()) {
         b"".to_vec()
     } else {
         bytes_of(name, libc_strlen(name))
@@ -80,7 +80,7 @@ unsafe fn default_callback(
     let mut chars = [0u8; 127];
     let mut chars_len: i8 = 127;
     let mut uerror: UErrorCode = U_ZERO_ERROR;
-    if (*objval).src.is_null() {
+    if php_zend_type_core::ptr_is_absent((*objval).src.is_null()) {
         throw_failure(
             objval,
             U_INVALID_STATE_ERROR,
@@ -349,13 +349,13 @@ unsafe extern "C" fn to_u_callback(
         u2: 0,
     }; 4];
     retval_long(&raw mut zargs[0], reason as i64);
-    if !(*args).source.is_null() {
+    if php_zend_type_core::ptr_is_present((*args).source.is_null()) {
         let len = (*args).source_limit.offset_from((*args).source) as usize;
         retval_stringl(&raw mut zargs[1], (*args).source, len);
     } else {
         retval_empty_string(&raw mut zargs[1]);
     }
-    if !code_units.is_null() {
+    if php_zend_type_core::ptr_is_present(code_units.is_null()) {
         retval_stringl(&raw mut zargs[2], code_units, length as usize);
     } else {
         retval_empty_string(&raw mut zargs[2]);
@@ -529,7 +529,7 @@ unsafe fn set_encoding(
     enc: *const ::core::ffi::c_char,
 ) -> bool {
     let mut error: UErrorCode = U_ZERO_ERROR;
-    if !objval.is_null() && (*objval).convert_depth > 0 {
+    if php_zend_type_core::ptr_is_present(objval.is_null()) && (*objval).convert_depth > 0 {
         throw_failure(
             objval,
             U_INVALID_STATE_ERROR,
@@ -541,7 +541,7 @@ unsafe fn set_encoding(
     if error == U_AMBIGUOUS_ALIAS_WARNING {
         let mut getname_error: UErrorCode = U_ZERO_ERROR;
         let actual = ucnv_getName(cnv, &raw mut getname_error);
-        let actual = if getname_error > 0 || actual.is_null() {
+        let actual = if getname_error > 0 || php_zend_type_core::ptr_is_absent(actual.is_null()) {
             b"(unknown)".to_vec()
         } else {
             bytes_of(actual, libc_strlen(actual))
@@ -555,11 +555,11 @@ unsafe fn set_encoding(
             c.as_ptr() as *const ::core::ffi::c_char,
         );
     } else if error > 0 {
-        if !objval.is_null() {
+        if php_zend_type_core::ptr_is_present(objval.is_null()) {
             throw_ufailure(objval, error);
         } else {
             let name = u_errorName(error);
-            let name = if name.is_null() {
+            let name = if php_zend_type_core::ptr_is_absent(name.is_null()) {
                 Vec::new()
             } else {
                 bytes_of(name, libc_strlen(name))
@@ -575,10 +575,10 @@ unsafe fn set_encoding(
         }
         return false;
     }
-    if !objval.is_null() && !set_callbacks(objval, cnv) {
+    if php_zend_type_core::ptr_is_present(objval.is_null()) && !set_callbacks(objval, cnv) {
         return false;
     }
-    if !(*pcnv).is_null() {
+    if php_zend_type_core::ptr_is_present((*pcnv).is_null()) {
         let old = *pcnv;
         *pcnv = cnv;
         ucnv_close(old);
@@ -643,7 +643,7 @@ unsafe fn do_get_encoding(
     }
     intl_errors_reset(conv_err(objval));
     let cnv = if is_src { (*objval).src } else { (*objval).dest };
-    if cnv.is_null() {
+    if php_zend_type_core::ptr_is_absent(cnv.is_null()) {
         retval_null(return_value);
         return;
     }
@@ -685,7 +685,7 @@ unsafe fn do_get_type(
     }
     intl_errors_reset(conv_err(objval));
     let cnv = if is_src { (*objval).src } else { (*objval).dest };
-    if cnv.is_null() {
+    if php_zend_type_core::ptr_is_absent(cnv.is_null()) {
         retval_null(return_value);
         return;
     }
@@ -768,7 +768,7 @@ pub unsafe extern "C" fn zim_UConverter_setSubstChars(
         return;
     }
     intl_errors_reset(conv_err(objval));
-    if !(*objval).src.is_null() {
+    if php_zend_type_core::ptr_is_present((*objval).src.is_null()) {
         let mut error: UErrorCode = U_ZERO_ERROR;
         ucnv_setSubstChars((*objval).src, chars, chars_len as i8, &raw mut error);
         if error > 0 {
@@ -783,7 +783,7 @@ pub unsafe extern "C" fn zim_UConverter_setSubstChars(
         );
         ret = false;
     }
-    if !(*objval).dest.is_null() {
+    if php_zend_type_core::ptr_is_present((*objval).dest.is_null()) {
         let mut error: UErrorCode = U_ZERO_ERROR;
         ucnv_setSubstChars((*objval).dest, chars, chars_len as i8, &raw mut error);
         if error > 0 {
@@ -818,7 +818,7 @@ pub unsafe extern "C" fn zim_UConverter_getSubstChars(
         return;
     }
     intl_errors_reset(conv_err(objval));
-    if (*objval).src.is_null() {
+    if php_zend_type_core::ptr_is_absent((*objval).src.is_null()) {
         retval_null(return_value);
         return;
     }
@@ -849,7 +849,7 @@ unsafe fn do_convert(
     objval: *mut converter_layout,
 ) -> *mut zend_string {
     let mut error: UErrorCode = U_ZERO_ERROR;
-    if src_cnv.is_null() || dest_cnv.is_null() {
+    if php_zend_type_core::ptr_is_absent(src_cnv.is_null()) || php_zend_type_core::ptr_is_absent(dest_cnv.is_null()) {
         throw_failure(
             objval,
             U_INVALID_STATE_ERROR,
@@ -870,7 +870,7 @@ unsafe fn do_convert(
         return ::core::ptr::null_mut();
     }
     let temp = safe_femalloc(2, temp_len as usize, 2, true) as *mut u16;
-    if temp.is_null() {
+    if php_zend_type_core::ptr_is_absent(temp.is_null()) {
         return ::core::ptr::null_mut();
     }
     error = U_ZERO_ERROR;
@@ -895,7 +895,7 @@ unsafe fn do_convert(
         return ::core::ptr::null_mut();
     }
     let ret = zend_string_falloc(ret_len as usize, false, true);
-    if ret.is_null() {
+    if php_zend_type_core::ptr_is_absent(ret.is_null()) {
         _efree(temp as *mut ::core::ffi::c_void);
         return ::core::ptr::null_mut();
     }
@@ -985,7 +985,7 @@ pub unsafe extern "C" fn zim_UConverter_convert(
         objval,
     );
     (*objval).convert_depth -= 1;
-    if !ret.is_null() {
+    if php_zend_type_core::ptr_is_present(ret.is_null()) {
         retval_str(return_value, ret);
     } else {
         retval_bool(return_value, false);
@@ -1025,7 +1025,7 @@ pub unsafe extern "C" fn zim_UConverter_transcode(
         && set_encoding(::core::ptr::null_mut(), &raw mut dest_cnv, dest)
     {
         let mut error: UErrorCode = U_ZERO_ERROR;
-        if !options.is_null() && zend_hash_num_elements((*options).value.arr) != 0 {
+        if php_zend_type_core::ptr_is_present(options.is_null()) && zend_hash_num_elements((*options).value.arr) != 0 {
             let ht = (*options).value.arr;
             if error <= 0 {
                 let tmp = zend_hash_str_find_deref(
@@ -1033,7 +1033,7 @@ pub unsafe extern "C" fn zim_UConverter_transcode(
                     b"from_subst\0".as_ptr() as *const ::core::ffi::c_char,
                     10,
                 );
-                if !tmp.is_null() && (*tmp).u1 & 0xff == IS_STRING {
+                if php_zend_type_core::ptr_is_present(tmp.is_null()) && (*tmp).u1 & 0xff == IS_STRING {
                     error = U_ZERO_ERROR;
                     ucnv_setSubstChars(
                         src_cnv,
@@ -1049,7 +1049,7 @@ pub unsafe extern "C" fn zim_UConverter_transcode(
                     b"to_subst\0".as_ptr() as *const ::core::ffi::c_char,
                     8,
                 );
-                if !tmp.is_null() && (*tmp).u1 & 0xff == IS_STRING {
+                if php_zend_type_core::ptr_is_present(tmp.is_null()) && (*tmp).u1 & 0xff == IS_STRING {
                     error = U_ZERO_ERROR;
                     ucnv_setSubstChars(
                         dest_cnv,
@@ -1068,7 +1068,7 @@ pub unsafe extern "C" fn zim_UConverter_transcode(
                 str_len as i32,
                 ::core::ptr::null_mut(),
             );
-            if !ret.is_null() {
+            if php_zend_type_core::ptr_is_present(ret.is_null()) {
                 retval_str(return_value, ret);
             }
         }
@@ -1079,10 +1079,10 @@ pub unsafe extern "C" fn zim_UConverter_transcode(
     } else {
         retval_bool(return_value, false);
     }
-    if !src_cnv.is_null() {
+    if php_zend_type_core::ptr_is_present(src_cnv.is_null()) {
         ucnv_close(src_cnv);
     }
-    if !dest_cnv.is_null() {
+    if php_zend_type_core::ptr_is_present(dest_cnv.is_null()) {
         ucnv_close(dest_cnv);
     }
 }
@@ -1119,7 +1119,7 @@ pub unsafe extern "C" fn zim_UConverter_getErrorMessage(
         return;
     }
     let message = intl_error_get_message(conv_err(objval));
-    if !message.is_null() {
+    if php_zend_type_core::ptr_is_present(message.is_null()) {
         retval_str(return_value, message);
     } else {
         retval_null(return_value);
@@ -1220,10 +1220,10 @@ pub unsafe extern "C" fn zim_UConverter_getStandards(
 unsafe extern "C" fn conv_free_obj(object: *mut ::core::ffi::c_void) {
     let objval = conv_from_zo(object);
     (*objval).convert_depth += 1;
-    if !(*objval).src.is_null() {
+    if php_zend_type_core::ptr_is_present((*objval).src.is_null()) {
         ucnv_close((*objval).src);
     }
-    if !(*objval).dest.is_null() {
+    if php_zend_type_core::ptr_is_present((*objval).dest.is_null()) {
         ucnv_close((*objval).dest);
     }
     intl_error_reset(conv_err(objval) as *mut intl_error);

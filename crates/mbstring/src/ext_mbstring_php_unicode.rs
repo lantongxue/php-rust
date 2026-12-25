@@ -834,7 +834,7 @@ unsafe extern "C" fn scan_back_for_cased_letter(
     mut begin: *mut uint32_t,
     mut end: *mut uint32_t,
 ) -> bool {
-    if !end.is_null() {
+    if php_zend_type_core::ptr_is_present(end.is_null()) {
         loop {
             end = end.offset(-1);
             if !(end >= begin) {

@@ -164,7 +164,7 @@ unsafe fn grapheme_iterator_slot() -> *mut *mut UBreakIterator {
 #[no_mangle]
 pub unsafe extern "C" fn grapheme_close_global_iterator() {
     let slot = grapheme_iterator_slot();
-    if !(*slot).is_null() {
+    if php_zend_type_core::ptr_is_present((*slot).is_null()) {
         ubrk_close(*slot);
         *slot = ::core::ptr::null_mut();
     }
@@ -178,7 +178,7 @@ pub unsafe extern "C" fn grapheme_get_break_iterator(
     status: *mut UErrorCode,
 ) -> *mut UBreakIterator {
     let slot = grapheme_iterator_slot();
-    if (*slot).is_null() {
+    if php_zend_type_core::ptr_is_absent((*slot).is_null()) {
         *slot = ubrk_open(
             UBRK_CHARACTER,
             ::core::ptr::null(),
@@ -264,7 +264,7 @@ pub unsafe extern "C" fn grapheme_split_string(
     while pos != UBRK_DONE {
         pos = ubrk_next(bi);
         if pos != UBRK_DONE {
-            if !boundary_array.is_null() && ret_len < boundary_array_len {
+            if php_zend_type_core::ptr_is_present(boundary_array.is_null()) && ret_len < boundary_array_len {
                 *boundary_array.add(ret_len as usize) = pos;
             }
             ret_len += 1;
@@ -417,7 +417,7 @@ pub unsafe extern "C" fn grapheme_strpos_utf16(
     let mut status: UErrorCode;
     let ret_pos: i32;
 
-    if !puchar_pos.is_null() {
+    if php_zend_type_core::ptr_is_present(puchar_pos.is_null()) {
         *puchar_pos = -1;
     }
     if haystack_len == 0 && needle_len > 0 {
@@ -445,19 +445,19 @@ pub unsafe extern "C" fn grapheme_strpos_utf16(
         src: *mut UStringSearch,
         coll: *mut UCollator,
     ) -> i32 {
-        if !uhaystack.is_null() {
+        if php_zend_type_core::ptr_is_present(uhaystack.is_null()) {
             _efree(uhaystack as *mut ::core::ffi::c_void);
         }
-        if !uneedle.is_null() {
+        if php_zend_type_core::ptr_is_present(uneedle.is_null()) {
             _efree(uneedle as *mut ::core::ffi::c_void);
         }
-        if !bi.is_null() {
+        if php_zend_type_core::ptr_is_present(bi.is_null()) {
             ubrk_close(bi);
         }
-        if !src.is_null() {
+        if php_zend_type_core::ptr_is_present(src.is_null()) {
             usearch_close(src);
         }
-        if !coll.is_null() {
+        if php_zend_type_core::ptr_is_present(coll.is_null()) {
             ucol_close(coll);
         }
         ret_pos
@@ -586,7 +586,7 @@ pub unsafe extern "C" fn grapheme_strpos_utf16(
     check_status!(b"Error looking up string\0");
     if char_pos != USEARCH_DONE && ubrk_isBoundary(bi, char_pos) != 0 {
         ret_pos = grapheme_count_graphemes(bi, uhaystack, char_pos);
-        if !puchar_pos.is_null() {
+        if php_zend_type_core::ptr_is_present(puchar_pos.is_null()) {
             *puchar_pos = u_countChar32(uhaystack, char_pos);
         }
     } else {

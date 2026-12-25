@@ -13,4 +13,5 @@ path = "src/lib.rs"
 # to the rest of the translation through extern "C" declarations
 # (linker-resolved).
 [dependencies]
+php-zend-type-core = { path = "../zend-type-core" } # pure-Rust line round 60
 php-zend-numeric-core = { path = "../zend-numeric-core" }

@@ -52,7 +52,7 @@ static mut LISTFORMATTER_HANDLERS: zend_object_handlers = zend_object_handlers {
 
 unsafe extern "C" fn listformatter_free_obj(object: *mut ::core::ffi::c_void) {
     let obj = (object as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
-    if !(*obj).handle.is_null() {
+    if php_zend_type_core::ptr_is_present((*obj).handle.is_null()) {
         ulistfmt_close((*obj).handle as *mut UListFormatter);
     }
     (*obj).handle = ::core::ptr::null_mut();
@@ -96,7 +96,7 @@ pub unsafe extern "C" fn zim_IntlListFormatter___construct(
     {
         return;
     }
-    if !(*obj).handle.is_null() {
+    if php_zend_type_core::ptr_is_present((*obj).handle.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut(),
             b"IntlListFormatter object is already constructed\0".as_ptr()
@@ -170,7 +170,7 @@ pub unsafe extern "C" fn zim_IntlListFormatter_format(
         return;
     }
     intl_errors_reset(err_ptr(obj));
-    if (*obj).handle.is_null() {
+    if php_zend_type_core::ptr_is_absent((*obj).handle.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut(),
             b"Found unconstructed IntlListFormatter\0".as_ptr() as *const ::core::ffi::c_char,
@@ -275,7 +275,7 @@ pub unsafe extern "C" fn zim_IntlListFormatter_format(
             let ret = intl_convert_utf16_to_utf8(result, result_length, &raw mut status);
             _efree(result as *mut ::core::ffi::c_void);
             result = ::core::ptr::null_mut();
-            if ret.is_null() {
+            if php_zend_type_core::ptr_is_absent(ret.is_null()) {
                 intl_errors_set(
                     err_ptr(obj),
                     status,

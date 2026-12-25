@@ -316,7 +316,7 @@ unsafe extern "C" fn mb_convert_buf_ensure(
                     .wrapping_add(1 as size_t),
             )
         }) as *mut zend_string;
-        if newstr.is_null() {
+        if php_zend_type_core::ptr_is_absent(newstr.is_null()) {
             (*buf).out = *out;
             (*buf).limit = *limit;
             return FAILURE;
@@ -725,7 +725,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_html_enc(
         loop {
             e = (&raw const mbfl_html_entity_list as *const mbfl_html_entity_entry)
                 .offset(i as isize) as *const mbfl_html_entity_entry;
-            if (*e).name.is_null() {
+            if php_zend_type_core::ptr_is_absent((*e).name.is_null()) {
                 current_block_37 = 11584701595673473500;
                 break;
             }
@@ -910,7 +910,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_html_dec_ctor(mut filter: *mut mbfl_conv
 #[no_mangle]
 pub unsafe extern "C" fn mbfl_filt_conv_html_dec_dtor(mut filter: *mut mbfl_convert_filter) {
     (*filter).status = 0 as ::core::ffi::c_int;
-    if !(*filter).opaque.is_null() {
+    if php_zend_type_core::ptr_is_present((*filter).opaque.is_null()) {
         _efree((*filter).opaque);
     }
     (*filter).opaque = NULL;
@@ -1038,7 +1038,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_html_dec(
             *buffer.offset((*filter).status as isize) = 0 as ::core::ffi::c_uchar;
             entity = &raw const mbfl_html_entity_list as *const mbfl_html_entity_entry
                 as *mut mbfl_html_entity_entry;
-            while !(*entity).name.is_null() {
+            while php_zend_type_core::ptr_is_present((*entity).name.is_null()) {
                 if strcmp(
                     (buffer as *const ::core::ffi::c_char).offset(1 as ::core::ffi::c_int as isize),
                     (*entity).name,
@@ -1382,7 +1382,7 @@ unsafe extern "C" fn mb_htmlent_to_wchar(
                     let mut entity: *mut mbfl_html_entity_entry = &raw const mbfl_html_entity_list
                         as *const mbfl_html_entity_entry
                         as *mut mbfl_html_entity_entry;
-                    while !(*entity).name.is_null() {
+                    while php_zend_type_core::ptr_is_present((*entity).name.is_null()) {
                         if strncmp(
                             p as *mut ::core::ffi::c_char,
                             (*entity).name,
@@ -1467,7 +1467,7 @@ unsafe extern "C" fn mb_wchar_to_htmlent(
                 as *const mbfl_html_entity_entry
                 as *mut mbfl_html_entity_entry;
             loop {
-                if (*entity).name.is_null() {
+                if php_zend_type_core::ptr_is_absent((*entity).name.is_null()) {
                     current_block_35 = 15904375183555213903;
                     break;
                 }

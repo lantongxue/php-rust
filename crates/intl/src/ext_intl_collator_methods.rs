@@ -90,7 +90,7 @@ unsafe fn set_globals_compare_func(f: CompareFunc) {
 
 /// collator_check_initialized()
 unsafe fn collator_check_initialized(co: *mut intl_object_layout) -> i32 {
-    if (*co).handle.is_null() {
+    if php_zend_type_core::ptr_is_absent((*co).handle.is_null()) {
         intl_error_set_code(::core::ptr::null_mut(), err_code(co));
         intl_errors_set_custom_msg(
             err_ptr(co),
@@ -140,7 +140,7 @@ unsafe fn collator_ctor(execute_data: *mut zend_execute_data, return_value: *mut
         return FAILURE;
     }
     let co = fetch_and_reset(return_value);
-    if !(*co).handle.is_null() {
+    if php_zend_type_core::ptr_is_present((*co).handle.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut(),
             b"Collator object is already constructed\0".as_ptr()
@@ -241,7 +241,7 @@ pub unsafe extern "C" fn zif_collator_compare(
             b"Error converting first argument to UTF-16\0".as_ptr()
                 as *const ::core::ffi::c_char,
         );
-        if !ustr1.is_null() {
+        if php_zend_type_core::ptr_is_present(ustr1.is_null()) {
             _efree(ustr1 as *mut ::core::ffi::c_void);
         }
         retval_bool(return_value, false);
@@ -261,10 +261,10 @@ pub unsafe extern "C" fn zif_collator_compare(
             b"Error converting second argument to UTF-16\0".as_ptr()
                 as *const ::core::ffi::c_char,
         );
-        if !ustr1.is_null() {
+        if php_zend_type_core::ptr_is_present(ustr1.is_null()) {
             _efree(ustr1 as *mut ::core::ffi::c_void);
         }
-        if !ustr2.is_null() {
+        if php_zend_type_core::ptr_is_present(ustr2.is_null()) {
             _efree(ustr2 as *mut ::core::ffi::c_void);
         }
         retval_bool(return_value, false);
@@ -277,10 +277,10 @@ pub unsafe extern "C" fn zif_collator_compare(
         ustr2,
         ustr2_len,
     );
-    if !ustr1.is_null() {
+    if php_zend_type_core::ptr_is_present(ustr1.is_null()) {
         _efree(ustr1 as *mut ::core::ffi::c_void);
     }
-    if !ustr2.is_null() {
+    if php_zend_type_core::ptr_is_present(ustr2.is_null()) {
         _efree(ustr2 as *mut ::core::ffi::c_void);
     }
     retval_long(return_value, result as i64);
@@ -561,12 +561,12 @@ unsafe fn collator_u_strtod(nptr: *const u16, endptr: *mut *const u16) -> f64 {
         if numbuf != buf.as_mut_ptr() {
             _efree(numbuf as *mut ::core::ffi::c_void);
         }
-        if !endptr.is_null() {
+        if php_zend_type_core::ptr_is_present(endptr.is_null()) {
             *endptr = u;
         }
         return value;
     }
-    if !endptr.is_null() {
+    if php_zend_type_core::ptr_is_present(endptr.is_null()) {
         *endptr = nptr;
     }
     0.0
@@ -582,9 +582,9 @@ unsafe fn collator_u_strtol(
     let mut c: u16;
     let mut neg = false;
     *erange = false;
-    if s.is_null() {
+    if php_zend_type_core::ptr_is_absent(s.is_null()) {
         *erange = true;
-        if !endptr.is_null() {
+        if php_zend_type_core::ptr_is_present(endptr.is_null()) {
             *endptr = ::core::ptr::null();
         }
         return 0;
@@ -649,7 +649,7 @@ unsafe fn collator_u_strtol(
     } else if neg {
         acc = acc.wrapping_neg();
     }
-    if !endptr.is_null() {
+    if php_zend_type_core::ptr_is_present(endptr.is_null()) {
         *endptr = if any != 0 { s.sub(1) } else { nptr };
     }
     acc as i64
@@ -681,7 +681,7 @@ pub unsafe extern "C" fn collator_is_numeric(
     if !erange {
         end_ptr_long = collator_skip_ws(end_ptr_long);
         if end_ptr_long == str_.add(length as usize) {
-            if !lval.is_null() {
+            if php_zend_type_core::ptr_is_present(lval.is_null()) {
                 *lval = local_lval;
             }
             return IS_LONG as u8;
@@ -704,7 +704,7 @@ pub unsafe extern "C" fn collator_is_numeric(
             if !local_dval.is_finite() {
                 return 0;
             }
-            if !dval.is_null() {
+            if php_zend_type_core::ptr_is_present(dval.is_null()) {
                 *dval = local_dval;
             }
             return IS_DOUBLE_TYPE;
@@ -713,10 +713,10 @@ pub unsafe extern "C" fn collator_is_numeric(
     if !allow_errors {
         return 0;
     }
-    if end_ptr_double > end_ptr_long && !dval.is_null() {
+    if end_ptr_double > end_ptr_long && php_zend_type_core::ptr_is_present(dval.is_null()) {
         *dval = local_dval;
         return IS_DOUBLE_TYPE;
-    } else if !end_ptr_long.is_null() && !lval.is_null() {
+    } else if php_zend_type_core::ptr_is_present(end_ptr_long.is_null()) && php_zend_type_core::ptr_is_present(lval.is_null()) {
         *lval = local_lval;
         return IS_LONG as u8;
     }
@@ -746,7 +746,7 @@ unsafe fn convert_hash_item_utf8_to_utf16(
         u1: IS_STRING_EX,
         u2: 0,
     };
-    if !hash_key.is_null() {
+    if php_zend_type_core::ptr_is_present(hash_key.is_null()) {
         zend_hash_update(hash, hash_key, &raw mut znew_val);
     } else {
         zend_hash_index_update(hash, hash_index, &raw mut znew_val);
@@ -765,7 +765,7 @@ unsafe fn convert_hash_item_utf16_to_utf8(
     let old_val = zstr_val((*hash_data).value.str_0);
     let old_val_len = zstr_len((*hash_data).value.str_0);
     let u8str = intl_convert_utf16_to_utf8(old_val as *const u16, (old_val_len / 2) as i32, status);
-    if u8str.is_null() {
+    if php_zend_type_core::ptr_is_absent(u8str.is_null()) {
         return;
     }
     let mut znew_val = zval {
@@ -773,7 +773,7 @@ unsafe fn convert_hash_item_utf16_to_utf8(
         u1: IS_STRING_EX,
         u2: 0,
     };
-    if !hash_key.is_null() {
+    if php_zend_type_core::ptr_is_present(hash_key.is_null()) {
         zend_hash_update(hash, hash_key, &raw mut znew_val);
     } else {
         zend_hash_index_update(hash, hash_index, &raw mut znew_val);
@@ -811,7 +811,7 @@ pub unsafe extern "C" fn collator_convert_zstr_utf16_to_utf8(
         (zstr_len((*utf16_zval).value.str_0) / 2) as i32,
         &raw mut status,
     );
-    if u8str.is_null() {
+    if php_zend_type_core::ptr_is_absent(u8str.is_null()) {
         zend_error(
             E_WARNING,
             b"Error converting utf16 to utf8 in collator_convert_zval_utf16_to_utf8()\0"
@@ -1018,7 +1018,7 @@ unsafe extern "C" fn collator_regular_compare_function(
     } else {
         let norm1_p: *mut zval;
         let norm2_p: *mut zval;
-        if !num1_p.is_null() {
+        if php_zend_type_core::ptr_is_present(num1_p.is_null()) {
             if num1_p == str1_p {
                 norm1_p = collator_convert_zstr_utf16_to_utf8(str1_p, &raw mut norm1);
                 norm2_p = collator_normalize_sort_argument(str2_p, &raw mut norm2);
@@ -1036,10 +1036,10 @@ unsafe extern "C" fn collator_regular_compare_function(
         zval_ptr_dtor(norm1_p);
         zval_ptr_dtor(norm2_p);
     }
-    if !num1_p.is_null() {
+    if php_zend_type_core::ptr_is_present(num1_p.is_null()) {
         zval_ptr_dtor(num1_p);
     }
-    if !num2_p.is_null() {
+    if php_zend_type_core::ptr_is_present(num2_p.is_null()) {
         zval_ptr_dtor(num2_p);
     }
     zval_ptr_dtor(str1_p);
@@ -1067,10 +1067,10 @@ unsafe extern "C" fn collator_numeric_compare_function(
         op2 = num2_p;
     }
     *result = zval_long(numeric_compare_function(op1, op2) as i64);
-    if !num1_p.is_null() {
+    if php_zend_type_core::ptr_is_present(num1_p.is_null()) {
         zval_ptr_dtor(num1_p);
     }
-    if !num2_p.is_null() {
+    if php_zend_type_core::ptr_is_present(num2_p.is_null()) {
         zval_ptr_dtor(num2_p);
     }
     SUCCESS
@@ -1151,7 +1151,7 @@ unsafe fn collator_sort_internal(
         return;
     }
     let co = fetch_and_reset(object);
-    if (*co).handle.is_null() {
+    if php_zend_type_core::ptr_is_absent((*co).handle.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut(),
             b"Object not initialized\0".as_ptr() as *const ::core::ffi::c_char,
@@ -1266,7 +1266,7 @@ pub unsafe extern "C" fn zif_collator_sort_with_sort_keys(
         return;
     }
     let hash = (*array).value.arr;
-    if hash.is_null() || zend_hash_num_elements(hash) == 0 {
+    if php_zend_type_core::ptr_is_absent(hash.is_null()) || zend_hash_num_elements(hash) == 0 {
         retval_bool(return_value, true);
         return;
     }
@@ -1356,7 +1356,7 @@ pub unsafe extern "C" fn zif_collator_sort_with_sort_keys(
         sort_key_count += 1;
     });
     if failed {
-        if !utf16_buf.is_null() {
+        if php_zend_type_core::ptr_is_present(utf16_buf.is_null()) {
             _efree(utf16_buf as *mut ::core::ffi::c_void);
         }
         _efree(sort_key_indx_buf as *mut ::core::ffi::c_void);
@@ -1383,7 +1383,7 @@ pub unsafe extern "C" fn zif_collator_sort_with_sort_keys(
         z_try_addref(zstr);
         zend_hash_next_index_insert((*array).value.arr, zstr);
     }
-    if !utf16_buf.is_null() {
+    if php_zend_type_core::ptr_is_present(utf16_buf.is_null()) {
         _efree(utf16_buf as *mut ::core::ffi::c_void);
     }
     zval_ptr_dtor(&raw mut garbage);
@@ -1470,10 +1470,10 @@ pub unsafe extern "C" fn zif_collator_get_sort_key(
 
 /// collator_object_destroy() (collator_class.c)
 pub unsafe fn collator_object_destroy(co: *mut intl_object_layout) {
-    if co.is_null() {
+    if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
-    if !(*co).handle.is_null() {
+    if php_zend_type_core::ptr_is_present((*co).handle.is_null()) {
         ucol_close((*co).handle as *mut UCollator);
         (*co).handle = ::core::ptr::null_mut();
     }
@@ -1481,7 +1481,7 @@ pub unsafe fn collator_object_destroy(co: *mut intl_object_layout) {
 }
 /// collator_object_init() (collator_class.c)
 pub unsafe fn collator_object_init(co: *mut intl_object_layout) {
-    if co.is_null() {
+    if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
     intl_error_init(err_ptr(co));

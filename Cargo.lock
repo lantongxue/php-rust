@@ -308,6 +308,7 @@ version = "0.1.0"
 name = "php-c2rust-intl"
 version = "0.1.0"
 dependencies = [
+ "php-zend-type-core",
  "php-zend-numeric-core",
 ]
 
@@ -378,6 +379,9 @@ dependencies = [
 [[package]]
 name = "php-c2rust-mbstring"
 version = "0.1.0"
+dependencies = [
+ "php-zend-type-core",
+]
 
 [[package]]
 name = "php-c2rust-mysqli"

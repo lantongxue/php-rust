@@ -322,7 +322,7 @@ pub unsafe fn zend_string_falloc(
     } else {
         _emalloc(size) as *mut zend_string
     };
-    if ret.is_null() {
+    if php_zend_type_core::ptr_is_absent(ret.is_null()) {
         return ret;
     }
     *(ret as *mut u32) = 1;
@@ -587,7 +587,7 @@ pub unsafe fn locale_is_bogus(locale: &[u8]) -> bool {
 }
 
 pub unsafe fn bytes_of(s: *const ::core::ffi::c_char, len: usize) -> Vec<u8> {
-    if s.is_null() {
+    if php_zend_type_core::ptr_is_absent(s.is_null()) {
         return Vec::new();
     }
     ::core::slice::from_raw_parts(s as *const u8, len).to_vec()

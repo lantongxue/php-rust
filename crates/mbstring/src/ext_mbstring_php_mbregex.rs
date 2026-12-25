@@ -1872,7 +1872,7 @@ unsafe extern "C" fn zend_try_array_init_size(mut zv: *mut zval, mut size: uint3
         != 0
     {
         let mut ref_0: *mut zend_reference = (*zv).value.ref_0;
-        if !(*ref_0).sources.ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             if zend_try_assign_typed_ref_arr(ref_0, arr) as ::core::ffi::c_int
                 == FAILURE as ::core::ffi::c_int
             {
@@ -2235,7 +2235,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2325,7 +2325,7 @@ unsafe extern "C" fn zend_string_frealloc(
             } else {
                 1 as ::core::ffi::c_int
             }) != 0
-                && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -2340,7 +2340,7 @@ unsafe extern "C" fn zend_string_frealloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -2400,7 +2400,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -2414,7 +2414,7 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if (*str).s.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         current_block_11 = 6382703284350472978;
     } else {
         len = len.wrapping_add((*(*str).s).len);
@@ -2456,7 +2456,7 @@ unsafe extern "C" fn smart_str_falloc(
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_free_ex(mut str: *mut smart_str, mut persistent: bool) {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         zend_string_release_ex((*str).s as *mut zend_string, persistent);
         (*str).s = ::core::ptr::null_mut::<zend_string>();
     }
@@ -2468,14 +2468,14 @@ unsafe extern "C" fn smart_str_free(mut str: *mut smart_str) {
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_0(mut str: *mut smart_str) {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         *(&raw mut (*(*str).s).val as *mut ::core::ffi::c_char).offset((*(*str).s).len as isize) =
             '\0' as i32 as ::core::ffi::c_char;
     }
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_trim_to_size_ex(mut str: *mut smart_str, mut persistent: bool) {
-    if !(*str).s.is_null() && (*str).a > (*(*str).s).len {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) && (*str).a > (*(*str).s).len {
         (*str).s = zend_string_realloc((*str).s as *mut zend_string, (*(*str).s).len, persistent)
             as *mut zend_string;
         (*str).a = (*(*str).s).len;
@@ -2486,7 +2486,7 @@ unsafe extern "C" fn smart_str_extract_ex(
     mut str: *mut smart_str,
     mut persistent: bool,
 ) -> *mut zend_string {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         let mut res: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         smart_str_0(str);
         smart_str_trim_to_size_ex(str, persistent);
@@ -2651,7 +2651,7 @@ pub unsafe extern "C" fn php_mb_regex_globals_alloc() -> *mut zend_mb_regex_glob
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_mb_regex_globals_free(mut pglobals: *mut zend_mb_regex_globals) {
-    if pglobals.is_null() {
+    if php_zend_type_core::ptr_is_absent(pglobals.is_null()) {
         return;
     }
     if 1 as ::core::ffi::c_int != 0 {
@@ -2689,7 +2689,7 @@ pub unsafe extern "C" fn zm_activate_mb_regex(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    if mbstring_globals.mb_regex_globals.is_null() {
+    if php_zend_type_core::ptr_is_absent(mbstring_globals.mb_regex_globals.is_null()) {
         return FAILURE;
     }
     _zend_hash_init(
@@ -2718,7 +2718,7 @@ pub unsafe extern "C" fn zm_deactivate_mb_regex(
     }
     (*mbstring_globals.mb_regex_globals).search_pos = 0 as size_t;
     (*mbstring_globals.mb_regex_globals).search_re = ::core::ptr::null_mut::<php_mb_regex_t>();
-    if !(*mbstring_globals.mb_regex_globals).search_regs.is_null() {
+    if php_zend_type_core::ptr_is_present((*mbstring_globals.mb_regex_globals).search_regs.is_null()) {
         onig_region_free(
             (*mbstring_globals.mb_regex_globals).search_regs,
             1 as ::core::ffi::c_int,
@@ -2883,11 +2883,11 @@ unsafe extern "C" fn _php_mb_regex_name2mbctype(
     let mut p: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut mapping: *const php_mb_regex_enc_name_map_t =
         ::core::ptr::null::<php_mb_regex_enc_name_map_t>();
-    if pname.is_null() || *pname == 0 {
+    if php_zend_type_core::ptr_is_absent(pname.is_null()) || *pname == 0 {
         return ONIG_ENCODING_UNDEF;
     }
     mapping = &raw const enc_name_map as *const php_mb_regex_enc_name_map_t;
-    while !(*mapping).names.is_null() {
+    while php_zend_type_core::ptr_is_present((*mapping).names.is_null()) {
         p = (*mapping).names;
         while *p as ::core::ffi::c_int != '\0' as i32 {
             if strcasecmp(p, pname) == 0 as ::core::ffi::c_int {
@@ -2905,7 +2905,7 @@ unsafe extern "C" fn _php_mb_regex_mbctype2name(
     let mut mapping: *const php_mb_regex_enc_name_map_t =
         ::core::ptr::null::<php_mb_regex_enc_name_map_t>();
     mapping = &raw const enc_name_map as *const php_mb_regex_enc_name_map_t;
-    while !(*mapping).names.is_null() {
+    while php_zend_type_core::ptr_is_present((*mapping).names.is_null()) {
         if (*mapping).code == mbctype {
             return (*mapping).names;
         }
@@ -2918,11 +2918,11 @@ pub unsafe extern "C" fn php_mb_regex_set_mbctype(
     mut encname: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
     let mut mbctype: OnigEncoding = _php_mb_regex_name2mbctype(encname);
-    if mbctype.is_null() {
+    if php_zend_type_core::ptr_is_absent(mbctype.is_null()) {
         return FAILURE as ::core::ffi::c_int;
     }
     let mut mbfl_enc: *const mbfl_encoding = mbfl_name2encoding(encname);
-    if mbfl_enc.is_null() {
+    if php_zend_type_core::ptr_is_absent(mbfl_enc.is_null()) {
         return FAILURE as ::core::ffi::c_int;
     }
     (*mbstring_globals.mb_regex_globals).current_mbctype = mbctype;
@@ -2934,7 +2934,7 @@ pub unsafe extern "C" fn php_mb_regex_set_default_mbctype(
     mut encname: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
     let mut mbctype: OnigEncoding = _php_mb_regex_name2mbctype(encname);
-    if mbctype.is_null() {
+    if php_zend_type_core::ptr_is_absent(mbctype.is_null()) {
         return FAILURE as ::core::ffi::c_int;
     }
     (*mbstring_globals.mb_regex_globals).default_mbctype = mbctype;
@@ -2982,7 +2982,7 @@ unsafe extern "C" fn php_mbregex_compile_pattern(
         pattern as *mut ::core::ffi::c_char,
         patlen,
     ) as *mut php_mb_regex_t;
-    if rc.is_null()
+    if php_zend_type_core::ptr_is_absent(rc.is_null())
         || onig_get_options(rc as OnigRegex) != options
         || onig_get_encoding(rc as OnigRegex) != enc
         || onig_get_syntax(rc as OnigRegex) != syntax
@@ -3013,7 +3013,7 @@ unsafe extern "C" fn php_mbregex_compile_pattern(
         if rc == (*mbstring_globals.mb_regex_globals).search_re {
             (*mbstring_globals.mb_regex_globals).search_re =
                 ::core::ptr::null_mut::<php_mb_regex_t>();
-            if !(*mbstring_globals.mb_regex_globals).search_regs.is_null() {
+            if php_zend_type_core::ptr_is_present((*mbstring_globals.mb_regex_globals).search_regs.is_null()) {
                 onig_region_free(
                     (*mbstring_globals.mb_regex_globals).search_regs,
                     1 as ::core::ffi::c_int,
@@ -3158,7 +3158,7 @@ unsafe extern "C" fn _php_mb_regex_init_options(
     let mut c: ::core::ffi::c_char = 0;
     let mut optm: OnigOptionType = 0 as OnigOptionType;
     *syntax = &raw mut OnigSyntaxRuby;
-    if !parg.is_null() {
+    if php_zend_type_core::ptr_is_present(parg.is_null()) {
         n = 0 as size_t;
         while n < narg {
             let fresh9 = n;
@@ -3220,7 +3220,7 @@ unsafe extern "C" fn _php_mb_regex_init_options(
                 }
             }
         }
-        if !option.is_null() {
+        if php_zend_type_core::ptr_is_present(option.is_null()) {
             *option |= optm;
         }
     }
@@ -3488,7 +3488,7 @@ pub unsafe extern "C" fn zif_mb_regex_encoding(
     {
         return;
     }
-    if encoding.is_null() {
+    if php_zend_type_core::ptr_is_absent(encoding.is_null()) {
         let mut retval: *const ::core::ffi::c_char = php_mb_regex_get_mbctype();
         let mut _s: *const ::core::ffi::c_char = retval;
         let mut __z: *mut zval = return_value;
@@ -3587,9 +3587,9 @@ unsafe extern "C" fn _php_mb_regex_ereg_exec(
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
-    if !array.is_null() {
+    if php_zend_type_core::ptr_is_present(array.is_null()) {
         array = zend_try_array_init(array);
-        if array.is_null() {
+        if php_zend_type_core::ptr_is_absent(array.is_null()) {
             return;
         }
     }
@@ -3607,7 +3607,7 @@ unsafe extern "C" fn _php_mb_regex_ereg_exec(
         options,
         (*mbstring_globals.mb_regex_globals).regex_default_syntax,
     );
-    if re.is_null() {
+    if php_zend_type_core::ptr_is_absent(re.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     } else {
         regs = onig_region_new();
@@ -3624,7 +3624,7 @@ unsafe extern "C" fn _php_mb_regex_ereg_exec(
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
         } else {
             str = string;
-            if !array.is_null() {
+            if php_zend_type_core::ptr_is_present(array.is_null()) {
                 i = 0 as ::core::ffi::c_int;
                 while i < (*regs).num_regs {
                     beg = *(*regs).beg.offset(i as isize);
@@ -3669,7 +3669,7 @@ unsafe extern "C" fn _php_mb_regex_ereg_exec(
             (*return_value).u1.type_info = IS_TRUE as uint32_t;
         }
     }
-    if !regs.is_null() {
+    if php_zend_type_core::ptr_is_present(regs.is_null()) {
         onig_region_free(regs, 1 as ::core::ffi::c_int);
     }
 }
@@ -3776,7 +3776,7 @@ unsafe extern "C" fn _php_mb_regex_ereg_replace_exec(
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     }
-    if !option_str.is_null() {
+    if php_zend_type_core::ptr_is_present(option_str.is_null()) {
         if !_php_mb_regex_init_options(
             option_str,
             option_str_len,
@@ -3790,7 +3790,7 @@ unsafe extern "C" fn _php_mb_regex_ereg_replace_exec(
         syntax = (*mbstring_globals.mb_regex_globals).regex_default_syntax;
     }
     re = php_mbregex_compile_pattern(arg_pattern, arg_pattern_len, options, syntax);
-    if re.is_null() {
+    if php_zend_type_core::ptr_is_absent(re.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -3968,10 +3968,10 @@ unsafe extern "C" fn _php_mb_regex_ereg_replace_exec(
             onig_region_free(regs, 0 as ::core::ffi::c_int);
         }
     }
-    if !description.is_null() {
+    if php_zend_type_core::ptr_is_present(description.is_null()) {
         _efree(description as *mut ::core::ffi::c_void);
     }
-    if !regs.is_null() {
+    if php_zend_type_core::ptr_is_present(regs.is_null()) {
         onig_region_free(regs, 1 as ::core::ffi::c_int);
     }
     smart_str_free(&raw mut eval_buf);
@@ -4067,7 +4067,7 @@ pub unsafe extern "C" fn zif_mb_split(
         (*mbstring_globals.mb_regex_globals).regex_default_options,
         (*mbstring_globals.mb_regex_globals).regex_default_syntax,
     );
-    if re.is_null() {
+    if php_zend_type_core::ptr_is_absent(re.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -4195,7 +4195,7 @@ pub unsafe extern "C" fn zif_mb_ereg_match(
     {
         return;
     }
-    if !option_str.is_null() {
+    if php_zend_type_core::ptr_is_present(option_str.is_null()) {
         if !_php_mb_regex_init_options(option_str, option_str_len, &raw mut option, &raw mut syntax)
         {
             return;
@@ -4209,7 +4209,7 @@ pub unsafe extern "C" fn zif_mb_ereg_match(
         return;
     }
     re = php_mbregex_compile_pattern(arg_pattern, arg_pattern_len, option, syntax);
-    if re.is_null() {
+    if php_zend_type_core::ptr_is_absent(re.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -4278,7 +4278,7 @@ unsafe extern "C" fn _php_mb_regex_ereg_search_exec(
     {
         return;
     }
-    if !arg_options.is_null() {
+    if php_zend_type_core::ptr_is_present(arg_options.is_null()) {
         _php_mb_regex_init_options(
             arg_options,
             arg_options_len,
@@ -4289,17 +4289,17 @@ unsafe extern "C" fn _php_mb_regex_ereg_search_exec(
         option |= (*mbstring_globals.mb_regex_globals).regex_default_options;
         syntax = (*mbstring_globals.mb_regex_globals).regex_default_syntax;
     }
-    if !(*mbstring_globals.mb_regex_globals).search_regs.is_null() {
+    if php_zend_type_core::ptr_is_present((*mbstring_globals.mb_regex_globals).search_regs.is_null()) {
         onig_region_free(
             (*mbstring_globals.mb_regex_globals).search_regs,
             1 as ::core::ffi::c_int,
         );
         (*mbstring_globals.mb_regex_globals).search_regs = ::core::ptr::null_mut::<OnigRegion>();
     }
-    if !arg_pattern.is_null() {
+    if php_zend_type_core::ptr_is_present(arg_pattern.is_null()) {
         (*mbstring_globals.mb_regex_globals).search_re =
             php_mbregex_compile_pattern(arg_pattern, arg_pattern_len, option, syntax);
-        if (*mbstring_globals.mb_regex_globals).search_re.is_null() {
+        if php_zend_type_core::ptr_is_absent((*mbstring_globals.mb_regex_globals).search_re.is_null()) {
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         }
@@ -4318,14 +4318,14 @@ unsafe extern "C" fn _php_mb_regex_ereg_search_exec(
             as *mut ::core::ffi::c_char as *mut OnigUChar;
         len = (*(*mbstring_globals.mb_regex_globals).search_str.value.str_0).len;
     }
-    if (*mbstring_globals.mb_regex_globals).search_re.is_null() {
+    if php_zend_type_core::ptr_is_absent((*mbstring_globals.mb_regex_globals).search_re.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"No pattern was provided\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
     }
-    if str.is_null() {
+    if php_zend_type_core::ptr_is_absent(str.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"No string was provided\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4513,11 +4513,11 @@ pub unsafe extern "C" fn zif_mb_ereg_search_init(
     {
         return;
     }
-    if !arg_pattern.is_null() && arg_pattern_len == 0 as size_t {
+    if php_zend_type_core::ptr_is_present(arg_pattern.is_null()) && arg_pattern_len == 0 as size_t {
         zend_argument_must_not_be_empty_error(2 as uint32_t);
         return;
     }
-    if !arg_options.is_null() {
+    if php_zend_type_core::ptr_is_present(arg_options.is_null()) {
         option = 0 as OnigOptionType;
         _php_mb_regex_init_options(
             arg_options,
@@ -4529,10 +4529,10 @@ pub unsafe extern "C" fn zif_mb_ereg_search_init(
         option = (*mbstring_globals.mb_regex_globals).regex_default_options;
         syntax = (*mbstring_globals.mb_regex_globals).regex_default_syntax;
     }
-    if !arg_pattern.is_null() {
+    if php_zend_type_core::ptr_is_present(arg_pattern.is_null()) {
         (*mbstring_globals.mb_regex_globals).search_re =
             php_mbregex_compile_pattern(arg_pattern, arg_pattern_len, option, syntax);
-        if (*mbstring_globals.mb_regex_globals).search_re.is_null() {
+        if php_zend_type_core::ptr_is_absent((*mbstring_globals.mb_regex_globals).search_re.is_null()) {
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         }
@@ -4563,7 +4563,7 @@ pub unsafe extern "C" fn zif_mb_ereg_search_init(
         (*mbstring_globals.mb_regex_globals).search_pos = (*arg_str).len;
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     }
-    if !(*mbstring_globals.mb_regex_globals).search_regs.is_null() {
+    if php_zend_type_core::ptr_is_present((*mbstring_globals.mb_regex_globals).search_regs.is_null()) {
         onig_region_free(
             (*mbstring_globals.mb_regex_globals).search_regs,
             1 as ::core::ffi::c_int,
@@ -4594,7 +4594,7 @@ pub unsafe extern "C" fn zif_mb_ereg_search_getregs(
     {
         return;
     }
-    if !(*mbstring_globals.mb_regex_globals).search_regs.is_null()
+    if php_zend_type_core::ptr_is_present((*mbstring_globals.mb_regex_globals).search_regs.is_null())
         && zval_get_type(&raw mut (*mbstring_globals.mb_regex_globals).search_str)
             as ::core::ffi::c_int
             == IS_STRING
@@ -4738,10 +4738,10 @@ unsafe extern "C" fn _php_mb_regex_set_options(
     mut prev_options: *mut OnigOptionType,
     mut prev_syntax: *mut *mut OnigSyntaxType,
 ) {
-    if !prev_options.is_null() {
+    if php_zend_type_core::ptr_is_present(prev_options.is_null()) {
         *prev_options = (*mbstring_globals.mb_regex_globals).regex_default_options;
     }
-    if !prev_syntax.is_null() {
+    if php_zend_type_core::ptr_is_present(prev_syntax.is_null()) {
         *prev_syntax = (*mbstring_globals.mb_regex_globals).regex_default_syntax;
     }
     (*mbstring_globals.mb_regex_globals).regex_default_options = options;
@@ -4769,7 +4769,7 @@ pub unsafe extern "C" fn zif_mb_regex_set_options(
     {
         return;
     }
-    if !string.is_null() {
+    if php_zend_type_core::ptr_is_present(string.is_null()) {
         opt = 0 as OnigOptionType;
         syntax = ::core::ptr::null_mut::<OnigSyntaxType>();
         if !_php_mb_regex_init_options(string, string_len, &raw mut opt, &raw mut syntax) {

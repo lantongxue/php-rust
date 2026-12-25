@@ -361,7 +361,7 @@ pub unsafe extern "C" fn mbfl_memory_device_realloc(
 }
 #[no_mangle]
 pub unsafe extern "C" fn mbfl_memory_device_clear(mut device: *mut mbfl_memory_device) {
-    if !(*device).buffer.is_null() {
+    if php_zend_type_core::ptr_is_present((*device).buffer.is_null()) {
         _efree((*device).buffer as *mut ::core::ffi::c_void);
     }
     (*device).buffer = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
@@ -417,7 +417,7 @@ pub unsafe extern "C" fn mbfl_memory_device_output(
                 0 as size_t,
             )
         }) as *mut ::core::ffi::c_uchar;
-        if newbuffer.is_null() {
+        if php_zend_type_core::ptr_is_absent(newbuffer.is_null()) {
             return -(1 as ::core::ffi::c_int);
         }
         (*device).buffer = newbuffer;
@@ -468,7 +468,7 @@ pub unsafe extern "C" fn mbfl_memory_device_strncat(
                 0 as size_t,
             )
         }) as *mut ::core::ffi::c_uchar;
-        if newbuffer.is_null() {
+        if php_zend_type_core::ptr_is_absent(newbuffer.is_null()) {
             return -(1 as ::core::ffi::c_int);
         }
         (*device).buffer = newbuffer;
@@ -504,7 +504,7 @@ pub unsafe extern "C" fn mbfl_wchar_device_init(mut device: *mut mbfl_wchar_devi
 }
 #[no_mangle]
 pub unsafe extern "C" fn mbfl_wchar_device_clear(mut device: *mut mbfl_wchar_device) {
-    if !(*device).buffer.is_null() {
+    if php_zend_type_core::ptr_is_present((*device).buffer.is_null()) {
         _efree((*device).buffer as *mut ::core::ffi::c_void);
     }
     (*device).buffer = ::core::ptr::null_mut::<::core::ffi::c_uint>();
@@ -544,7 +544,7 @@ pub unsafe extern "C" fn mbfl_wchar_device_output(
                 0 as size_t,
             )
         }) as *mut ::core::ffi::c_uint;
-        if newbuffer.is_null() {
+        if php_zend_type_core::ptr_is_absent(newbuffer.is_null()) {
             return -(1 as ::core::ffi::c_int);
         }
         (*device).buffer = newbuffer;

@@ -299,7 +299,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -328,7 +328,7 @@ unsafe extern "C" fn zend_string_finit(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -399,7 +399,7 @@ unsafe extern "C" fn mb_convert_buf_ensure(
                     .wrapping_add(1 as size_t),
             )
         }) as *mut zend_string;
-        if newstr.is_null() {
+        if php_zend_type_core::ptr_is_absent(newstr.is_null()) {
             (*buf).out = *out;
             (*buf).limit = *limit;
             return FAILURE;
@@ -17764,7 +17764,7 @@ unsafe extern "C" fn mb_wchar_to_cp932(
                     .wrapping_div(::core::mem::size_of::<[::core::ffi::c_ushort; 2]>() as usize)
                     as ::core::ffi::c_int,
             );
-            if !lookup.is_null() {
+            if php_zend_type_core::ptr_is_present(lookup.is_null()) {
                 s1 = (((*lookup as ::core::ffi::c_int / 94 as ::core::ffi::c_int
                     + 0x2d as ::core::ffi::c_int)
                     << 8 as ::core::ffi::c_int)
@@ -17779,7 +17779,7 @@ unsafe extern "C" fn mb_wchar_to_cp932(
                         .wrapping_div(::core::mem::size_of::<[::core::ffi::c_ushort; 2]>() as usize)
                         as ::core::ffi::c_int,
                 );
-                if !lookup.is_null() {
+                if php_zend_type_core::ptr_is_present(lookup.is_null()) {
                     s1 = (((*lookup as ::core::ffi::c_int / 94 as ::core::ffi::c_int
                         + 0x93 as ::core::ffi::c_int)
                         << 8 as ::core::ffi::c_int)
@@ -17935,7 +17935,7 @@ unsafe extern "C" fn mb_wchar_to_sjiswin(
                     .wrapping_div(::core::mem::size_of::<[::core::ffi::c_ushort; 2]>() as usize)
                     as ::core::ffi::c_int,
             );
-            if !lookup.is_null() {
+            if php_zend_type_core::ptr_is_present(lookup.is_null()) {
                 s1 = (((*lookup as ::core::ffi::c_int / 94 as ::core::ffi::c_int
                     + 0x2d as ::core::ffi::c_int)
                     << 8 as ::core::ffi::c_int)
@@ -17950,7 +17950,7 @@ unsafe extern "C" fn mb_wchar_to_sjiswin(
                         .wrapping_div(::core::mem::size_of::<[::core::ffi::c_ushort; 2]>() as usize)
                         as ::core::ffi::c_int,
                 );
-                if !lookup.is_null() {
+                if php_zend_type_core::ptr_is_present(lookup.is_null()) {
                     s1 = (((*lookup as ::core::ffi::c_int / 94 as ::core::ffi::c_int
                         + 0x93 as ::core::ffi::c_int)
                         << 8 as ::core::ffi::c_int)

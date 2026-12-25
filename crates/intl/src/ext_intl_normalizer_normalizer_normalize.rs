@@ -258,7 +258,7 @@ pub unsafe extern "C" fn zif_normalizer_normalize(
             b"Error converting input string to UTF-16\0".as_ptr()
                 as *const ::core::ffi::c_char,
         );
-        if !uinput.is_null() {
+        if php_zend_type_core::ptr_is_present(uinput.is_null()) {
             _efree(uinput as *mut ::core::ffi::c_void);
         }
         retval_bool(return_value, false);
@@ -271,7 +271,7 @@ pub unsafe extern "C" fn zif_normalizer_normalize(
     // the soft limit and only die at the hard limit).
     uret_len = uinput_len * expansion_factor;
     uret_buf = _safe_femalloc((uret_len + 1) as usize, 2, 0) as *mut u16;
-    if uret_buf.is_null() {
+    if php_zend_type_core::ptr_is_absent(uret_buf.is_null()) {
         return; // RETURN_OOM
     }
 
@@ -300,7 +300,7 @@ pub unsafe extern "C" fn zif_normalizer_normalize(
     if size_needed > uret_len {
         _efree(uret_buf as *mut ::core::ffi::c_void);
         uret_buf = _safe_femalloc((size_needed + 1) as usize, 2, 0) as *mut u16;
-        if uret_buf.is_null() {
+        if php_zend_type_core::ptr_is_absent(uret_buf.is_null()) {
             _efree(uinput as *mut ::core::ffi::c_void);
             return; // RETURN_OOM
         }
@@ -330,7 +330,7 @@ pub unsafe extern "C" fn zif_normalizer_normalize(
     uret_len = size_needed;
     let u8str = intl_convert_utf16_to_utf8(uret_buf, uret_len, &raw mut status);
     _efree(uret_buf as *mut ::core::ffi::c_void);
-    if u8str.is_null() {
+    if php_zend_type_core::ptr_is_absent(u8str.is_null()) {
         intl_error_set(
             ::core::ptr::null_mut(),
             status,
@@ -400,7 +400,7 @@ pub unsafe extern "C" fn zif_normalizer_is_normalized(
             b"Error converting string to UTF-16.\0".as_ptr()
                 as *const ::core::ffi::c_char,
         );
-        if !uinput.is_null() {
+        if php_zend_type_core::ptr_is_present(uinput.is_null()) {
             _efree(uinput as *mut ::core::ffi::c_void);
         }
         retval_bool(return_value, false);

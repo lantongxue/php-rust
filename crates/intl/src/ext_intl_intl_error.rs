@@ -1569,7 +1569,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1654,7 +1654,7 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if (*str).s.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         current_block_11 = 14603355405861323836;
     } else {
         len = len.wrapping_add((*(*str).s).len);
@@ -1694,7 +1694,7 @@ unsafe extern "C" fn smart_str_falloc(
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_free_ex(mut str: *mut smart_str, mut persistent: bool) {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         zend_string_release_ex((*str).s as *mut zend_string, persistent);
         (*str).s = ::core::ptr::null_mut::<zend_string>();
     }
@@ -1706,7 +1706,7 @@ unsafe extern "C" fn smart_str_free(mut str: *mut smart_str) {
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_0(mut str: *mut smart_str) {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         *(&raw mut (*(*str).s).val as *mut ::core::ffi::c_char)
             .offset((*(*str).s).len as isize) = '\0' as i32 as ::core::ffi::c_char;
     }
@@ -1812,15 +1812,15 @@ unsafe extern "C" fn intl_g_error_get() -> *mut intl_error {
     return &raw mut intl_globals.g_error;
 }
 unsafe extern "C" fn intl_free_custom_error_msg(mut err: *mut intl_error) {
-    if err.is_null()
+    if php_zend_type_core::ptr_is_absent(err.is_null())
         && {
             err = intl_g_error_get();
-            err.is_null()
+            php_zend_type_core::ptr_is_absent(err.is_null())
         }
     {
         return;
     }
-    if !(*err).custom_error_message.is_null() {
+    if php_zend_type_core::ptr_is_present((*err).custom_error_message.is_null()) {
         zend_string_release_ex(
             (*err).custom_error_message as *mut zend_string,
             false_0 != 0,
@@ -1839,10 +1839,10 @@ pub unsafe extern "C" fn intl_error_create() -> *mut intl_error {
 }
 #[no_mangle]
 pub unsafe extern "C" fn intl_error_init(mut err: *mut intl_error) {
-    if err.is_null()
+    if php_zend_type_core::ptr_is_absent(err.is_null())
         && {
             err = intl_g_error_get();
-            err.is_null()
+            php_zend_type_core::ptr_is_absent(err.is_null())
         }
     {
         return;
@@ -1852,10 +1852,10 @@ pub unsafe extern "C" fn intl_error_init(mut err: *mut intl_error) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn intl_error_reset(mut err: *mut intl_error) {
-    if err.is_null()
+    if php_zend_type_core::ptr_is_absent(err.is_null())
         && {
             err = intl_g_error_get();
-            err.is_null()
+            php_zend_type_core::ptr_is_absent(err.is_null())
         }
     {
         return;
@@ -1868,7 +1868,7 @@ pub unsafe extern "C" fn intl_error_set_custom_msg(
     mut err: *mut intl_error,
     mut msg: *const ::core::ffi::c_char,
 ) {
-    if msg.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(msg.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return;
     }
     let mut prefixed_message: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -1888,7 +1888,7 @@ pub unsafe extern "C" fn intl_error_set_custom_msg(
         prefixed_message = zend_string_init(msg, strlen(msg), false_0 != 0)
             as *mut zend_string;
     }
-    if err.is_null() {
+    if php_zend_type_core::ptr_is_absent(err.is_null()) {
         if intl_globals.error_level != 0 {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -1906,10 +1906,10 @@ pub unsafe extern "C" fn intl_error_set_custom_msg(
             );
         }
     }
-    if err.is_null()
+    if php_zend_type_core::ptr_is_absent(err.is_null())
         && {
             err = intl_g_error_get();
-            err.is_null()
+            php_zend_type_core::ptr_is_absent(err.is_null())
         }
     {
         zend_string_release_ex(prefixed_message as *mut zend_string, false_0 != 0);
@@ -1926,17 +1926,17 @@ pub unsafe extern "C" fn intl_error_get_message(
         ::core::ffi::c_char,
     >();
     let mut errMessage: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if err.is_null()
+    if php_zend_type_core::ptr_is_absent(err.is_null())
         && {
             err = intl_g_error_get();
-            err.is_null()
+            php_zend_type_core::ptr_is_absent(err.is_null())
         }
     {
         return zend_empty_string as *mut zend_string;
     }
     uErrorName = u_errorName_74((*err).code);
     let mut uErrorLen: size_t = strlen(uErrorName);
-    if !(*err).custom_error_message.is_null() {
+    if php_zend_type_core::ptr_is_present((*err).custom_error_message.is_null()) {
         errMessage = zend_string_concat3(
             &raw mut (*(*err).custom_error_message).val as *mut ::core::ffi::c_char,
             (*(*err).custom_error_message).len,
@@ -1957,10 +1957,10 @@ pub unsafe extern "C" fn intl_error_set_code(
     mut err: *mut intl_error,
     mut err_code: UErrorCode,
 ) {
-    if err.is_null()
+    if php_zend_type_core::ptr_is_absent(err.is_null())
         && {
             err = intl_g_error_get();
-            err.is_null()
+            php_zend_type_core::ptr_is_absent(err.is_null())
         }
     {
         return;
@@ -1969,10 +1969,10 @@ pub unsafe extern "C" fn intl_error_set_code(
 }
 #[no_mangle]
 pub unsafe extern "C" fn intl_error_get_code(mut err: *mut intl_error) -> UErrorCode {
-    if err.is_null()
+    if php_zend_type_core::ptr_is_absent(err.is_null())
         && {
             err = intl_g_error_get();
-            err.is_null()
+            php_zend_type_core::ptr_is_absent(err.is_null())
         }
     {
         return U_ZERO_ERROR;
@@ -1999,7 +1999,7 @@ pub unsafe extern "C" fn intl_errors_set(
 }
 #[no_mangle]
 pub unsafe extern "C" fn intl_errors_reset(mut err: *mut intl_error) {
-    if !err.is_null() {
+    if php_zend_type_core::ptr_is_present(err.is_null()) {
         intl_error_reset(err);
     }
     intl_error_reset(::core::ptr::null_mut::<intl_error>());
@@ -2009,7 +2009,7 @@ pub unsafe extern "C" fn intl_errors_set_custom_msg(
     mut err: *mut intl_error,
     mut msg: *const ::core::ffi::c_char,
 ) {
-    if !err.is_null() {
+    if php_zend_type_core::ptr_is_present(err.is_null()) {
         intl_error_set_custom_msg(err, msg);
     }
     intl_error_set_custom_msg(::core::ptr::null_mut::<intl_error>(), msg);
@@ -2019,7 +2019,7 @@ pub unsafe extern "C" fn intl_errors_set_code(
     mut err: *mut intl_error,
     mut err_code: UErrorCode,
 ) {
-    if !err.is_null() {
+    if php_zend_type_core::ptr_is_present(err.is_null()) {
         intl_error_set_code(err, err_code);
     }
     intl_error_set_code(::core::ptr::null_mut::<intl_error>(), err_code);
@@ -2084,7 +2084,7 @@ pub unsafe extern "C" fn intl_parse_error_to_string(
             -(1 as int32_t),
             &raw mut status,
         );
-        if u8str.is_null() {
+        if php_zend_type_core::ptr_is_absent(u8str.is_null()) {
             smart_str_appends(
                 &raw mut ret,
                 b"(could not convert parser error pre-context to UTF-8)\0" as *const u8
@@ -2121,7 +2121,7 @@ pub unsafe extern "C" fn intl_parse_error_to_string(
             -(1 as int32_t),
             &raw mut status,
         );
-        if u8str.is_null() {
+        if php_zend_type_core::ptr_is_absent(u8str.is_null()) {
             smart_str_appends(
                 &raw mut ret,
                 b"(could not convert parser error post-context to UTF-8)\0" as *const u8

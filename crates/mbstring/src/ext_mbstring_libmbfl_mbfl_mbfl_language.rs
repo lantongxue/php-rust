@@ -164,7 +164,7 @@ pub unsafe extern "C" fn mbfl_name2language(
     let mut language: *const mbfl_language = ::core::ptr::null::<mbfl_language>();
     let mut i: ::core::ffi::c_int = 0;
     let mut j: ::core::ffi::c_int = 0;
-    if name.is_null() {
+    if php_zend_type_core::ptr_is_absent(name.is_null()) {
         return ::core::ptr::null::<mbfl_language>();
     }
     i = 0 as ::core::ffi::c_int;
@@ -172,7 +172,7 @@ pub unsafe extern "C" fn mbfl_name2language(
         let fresh0 = i;
         i = i + 1;
         language = mbfl_language_ptr_table[fresh0 as usize];
-        if language.is_null() {
+        if php_zend_type_core::ptr_is_absent(language.is_null()) {
             break;
         }
         if strcasecmp((*language).name, name) == 0 as ::core::ffi::c_int {
@@ -184,7 +184,7 @@ pub unsafe extern "C" fn mbfl_name2language(
         let fresh1 = i;
         i = i + 1;
         language = mbfl_language_ptr_table[fresh1 as usize];
-        if language.is_null() {
+        if php_zend_type_core::ptr_is_absent(language.is_null()) {
             break;
         }
         if strcasecmp((*language).short_name, name) == 0 as ::core::ffi::c_int {
@@ -196,10 +196,10 @@ pub unsafe extern "C" fn mbfl_name2language(
         let fresh2 = i;
         i = i + 1;
         language = mbfl_language_ptr_table[fresh2 as usize];
-        if language.is_null() {
+        if php_zend_type_core::ptr_is_absent(language.is_null()) {
             break;
         }
-        if !(*language).aliases.is_null() {
+        if php_zend_type_core::ptr_is_present((*language).aliases.is_null()) {
             j = 0 as ::core::ffi::c_int;
             while !(*(*language).aliases.offset(j as isize)).is_null() {
                 if strcasecmp(*(*language).aliases.offset(j as isize), name)
@@ -224,7 +224,7 @@ pub unsafe extern "C" fn mbfl_no2language(
         let fresh3 = i;
         i = i + 1;
         language = mbfl_language_ptr_table[fresh3 as usize];
-        if language.is_null() {
+        if php_zend_type_core::ptr_is_absent(language.is_null()) {
             break;
         }
         if (*language).no_language as ::core::ffi::c_int == no_language as ::core::ffi::c_int {
@@ -239,7 +239,7 @@ pub unsafe extern "C" fn mbfl_name2no_language(
 ) -> mbfl_no_language {
     let mut language: *const mbfl_language = ::core::ptr::null::<mbfl_language>();
     language = mbfl_name2language(name);
-    if language.is_null() {
+    if php_zend_type_core::ptr_is_absent(language.is_null()) {
         return mbfl_no_language_invalid;
     } else {
         return (*language).no_language;
@@ -251,7 +251,7 @@ pub unsafe extern "C" fn mbfl_no_language2name(
 ) -> *const ::core::ffi::c_char {
     let mut language: *const mbfl_language = ::core::ptr::null::<mbfl_language>();
     language = mbfl_no2language(no_language);
-    if language.is_null() {
+    if php_zend_type_core::ptr_is_absent(language.is_null()) {
         return b"\0" as *const u8 as *const ::core::ffi::c_char;
     } else {
         return (*language).name;

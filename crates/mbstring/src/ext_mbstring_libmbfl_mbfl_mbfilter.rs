@@ -283,7 +283,7 @@ pub unsafe extern "C" fn mbfl_strcut(
     if (*encoding).flag
         & (MBFL_ENCTYPE_SBCS | MBFL_ENCTYPE_WCS2 | MBFL_ENCTYPE_WCS4) as ::core::ffi::c_uint
         != 0
-        || !(*encoding).mblen_table.is_null()
+        || php_zend_type_core::ptr_is_present((*encoding).mblen_table.is_null())
     {
         let mut start: *const ::core::ffi::c_uchar = ::core::ptr::null::<::core::ffi::c_uchar>();
         let mut end: *const ::core::ffi::c_uchar = ::core::ptr::null::<::core::ffi::c_uchar>();
@@ -309,7 +309,7 @@ pub unsafe extern "C" fn mbfl_strcut(
             }
             start = (*string).val.offset(from as isize);
             end = start.offset(length as isize);
-        } else if !(*encoding).mblen_table.is_null() {
+        } else if php_zend_type_core::ptr_is_present((*encoding).mblen_table.is_null()) {
             let mut mbtab: *const ::core::ffi::c_uchar = (*encoding).mblen_table;
             let mut p: *const ::core::ffi::c_uchar = ::core::ptr::null::<::core::ffi::c_uchar>();
             let mut q: *const ::core::ffi::c_uchar = ::core::ptr::null::<::core::ffi::c_uchar>();
@@ -457,7 +457,7 @@ pub unsafe extern "C" fn mbfl_strcut(
             None,
             &raw mut device as *mut ::core::ffi::c_void,
         );
-        if decoder.is_null() {
+        if php_zend_type_core::ptr_is_absent(decoder.is_null()) {
             return ::core::ptr::null_mut::<mbfl_string>();
         }
         encoder = mbfl_convert_filter_new(
@@ -473,7 +473,7 @@ pub unsafe extern "C" fn mbfl_strcut(
             None,
             NULL,
         );
-        if encoder.is_null() {
+        if php_zend_type_core::ptr_is_absent(encoder.is_null()) {
             mbfl_convert_filter_delete(decoder);
             return ::core::ptr::null_mut::<mbfl_string>();
         }

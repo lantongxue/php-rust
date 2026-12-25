@@ -2892,7 +2892,7 @@ unsafe extern "C" fn _array_finit_ex(
     } else {
         _zend_fnew_array(size as uint32_t) as *mut zend_array
     };
-    if ht.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(ht.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         (*arg).u1.type_info = IS_NULL as uint32_t;
         return false_0 != 0;
     }
@@ -2955,7 +2955,7 @@ unsafe extern "C" fn ZVAL_FSTRINGL(
 ) -> bool {
     let mut str: *mut zend_string =
         zend_string_finit(s, l, false_0 != 0, true_0 != 0) as *mut zend_string;
-    if str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         let mut __z: *mut zval = z;
         let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
@@ -2984,7 +2984,7 @@ unsafe extern "C" fn zend_try_array_init_size(mut zv: *mut zval, mut size: uint3
         != 0
     {
         let mut ref_0: *mut zend_reference = (*zv).value.ref_0;
-        if !(*ref_0).sources.ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             if zend_try_assign_typed_ref_arr(ref_0, arr) as ::core::ffi::c_int
                 == FAILURE as ::core::ffi::c_int
             {
@@ -3138,7 +3138,7 @@ unsafe extern "C" fn zend_parse_arg_string(
         return 0 as ::core::ffi::c_int != 0;
     }
     if check_null as ::core::ffi::c_int != 0
-        && str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -3156,7 +3156,7 @@ unsafe extern "C" fn zend_parse_arg_path_str(
     mut arg_num: uint32_t,
 ) -> bool {
     if !zend_parse_arg_str(arg, dest, check_null, arg_num)
-        || !(*dest).is_null()
+        || php_zend_type_core::ptr_is_present((*dest).is_null())
             && zend_str_has_nul_byte(*dest) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return 0 as ::core::ffi::c_int != 0;
@@ -3176,7 +3176,7 @@ unsafe extern "C" fn zend_parse_arg_path(
         return 0 as ::core::ffi::c_int != 0;
     }
     if check_null as ::core::ffi::c_int != 0
-        && str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -3206,7 +3206,7 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
     {
         let mut zobj: *mut zend_object = (*arg).value.obj as *mut zend_object;
         if separate as ::core::ffi::c_int != 0
-            && !(*zobj).properties.is_null()
+            && php_zend_type_core::ptr_is_present((*zobj).properties.is_null())
             && (zend_gc_refcount(&raw mut (*(*zobj).properties).gc) > 1 as uint32_t)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
@@ -3660,7 +3660,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -3726,7 +3726,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -3771,7 +3771,7 @@ unsafe extern "C" fn zend_string_finit(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -3867,7 +3867,7 @@ unsafe extern "C" fn zend_string_frealloc(
             } else {
                 1 as ::core::ffi::c_int
             }) != 0
-                && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -3882,7 +3882,7 @@ unsafe extern "C" fn zend_string_frealloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -4026,7 +4026,7 @@ unsafe extern "C" fn zend_memnstr(
                 *needle as ::core::ffi::c_int,
                 (end.offset_from(p) as ::core::ffi::c_long + 1 as ::core::ffi::c_long) as size_t,
             ) as *const ::core::ffi::c_char;
-            if !p.is_null() {
+            if php_zend_type_core::ptr_is_present(p.is_null()) {
                 if ne as ::core::ffi::c_int
                     == *p.offset(needle_len.wrapping_sub(1 as size_t) as isize)
                         as ::core::ffi::c_int
@@ -4099,7 +4099,7 @@ unsafe extern "C" fn zend_memnrstr(
                 (p.offset_from(haystack) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
                     as size_t,
             ) as *const ::core::ffi::c_char;
-            if p.is_null() {
+            if php_zend_type_core::ptr_is_absent(p.is_null()) {
                 return ::core::ptr::null::<::core::ffi::c_char>();
             }
             if ne as ::core::ffi::c_int
@@ -4133,7 +4133,7 @@ unsafe extern "C" fn zend_mempcpy(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_tmp_string_release(mut tmp: *mut zend_string) {
-    if !tmp.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(tmp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         zend_string_release_ex(tmp as *mut zend_string, 0 as ::core::ffi::c_int != 0);
     }
 }
@@ -4179,7 +4179,7 @@ unsafe extern "C" fn zend_get_typed_property_info_for_slot(
     mut slot: *mut zval,
 ) -> *mut zend_property_info {
     let mut prop_info: *mut zend_property_info = zend_get_property_info_for_slot(obj, slot);
-    if !prop_info.is_null()
+    if php_zend_type_core::ptr_is_present(prop_info.is_null())
         && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t != 0 as uint32_t
     {
         return prop_info;
@@ -4454,7 +4454,7 @@ unsafe extern "C" fn mb_convert_buf_ensure(
                     .wrapping_add(1 as size_t),
             )
         }) as *mut zend_string;
-        if newstr.is_null() {
+        if php_zend_type_core::ptr_is_absent(newstr.is_null()) {
             (*buf).out = *out;
             (*buf).limit = *limit;
             return FAILURE;
@@ -4809,10 +4809,10 @@ unsafe extern "C" fn php_mb_get_encoding(
     mut encoding_name: *mut zend_string,
     mut arg_num: uint32_t,
 ) -> *const mbfl_encoding {
-    if !encoding_name.is_null() {
+    if php_zend_type_core::ptr_is_present(encoding_name.is_null()) {
         let mut encoding: *const mbfl_encoding = ::core::ptr::null::<mbfl_encoding>();
         let mut last_encoding_name: *mut zend_string = mbstring_globals.last_used_encoding_name;
-        if !last_encoding_name.is_null()
+        if php_zend_type_core::ptr_is_present(last_encoding_name.is_null())
             && (last_encoding_name == encoding_name
                 || (*encoding_name).len == (*last_encoding_name).len
                     && zend_binary_strcasecmp(
@@ -4825,7 +4825,7 @@ unsafe extern "C" fn php_mb_get_encoding(
             return mbstring_globals.last_used_encoding;
         }
         encoding = mbfl_name2encoding(&raw mut (*encoding_name).val as *mut ::core::ffi::c_char);
-        if encoding.is_null() {
+        if php_zend_type_core::ptr_is_absent(encoding.is_null()) {
             zend_argument_value_error(
                 arg_num,
                 b"must be a valid encoding, \"%s\" given\0" as *const u8
@@ -4866,7 +4866,7 @@ unsafe extern "C" fn php_mb_get_encoding(
                 );
             }
         }
-        if !last_encoding_name.is_null() {
+        if php_zend_type_core::ptr_is_present(last_encoding_name.is_null()) {
             zend_string_release(last_encoding_name as *mut zend_string);
         }
         mbstring_globals.last_used_encoding_name =
@@ -4903,7 +4903,7 @@ unsafe extern "C" fn count_commas(
             ',' as i32,
             end.offset_from(p) as ::core::ffi::c_long as size_t,
         ) as *const ::core::ffi::c_char;
-        if p.is_null() {
+        if php_zend_type_core::ptr_is_absent(p.is_null()) {
             break;
         }
         count = count.wrapping_add(1);
@@ -4919,7 +4919,7 @@ unsafe extern "C" fn php_mb_parse_encoding_list(
     mut persistent: bool,
     mut arg_num: uint32_t,
 ) -> zend_result {
-    if value.is_null() || value_length == 0 as size_t {
+    if php_zend_type_core::ptr_is_absent(value.is_null()) || value_length == 0 as size_t {
         *return_list = ::core::ptr::null_mut::<*const mbfl_encoding>();
         *return_size = 0 as size_t;
         return SUCCESS;
@@ -4961,7 +4961,7 @@ unsafe extern "C" fn php_mb_parse_encoding_list(
                 ',' as i32,
                 endp.offset_from(p1) as ::core::ffi::c_long as size_t,
             ) as *const ::core::ffi::c_char;
-            let mut p: *const ::core::ffi::c_char = if !comma.is_null() { comma } else { endp };
+            let mut p: *const ::core::ffi::c_char = if php_zend_type_core::ptr_is_present(comma.is_null()) { comma } else { endp };
             while p1 < p
                 && (*p1 as ::core::ffi::c_int == ' ' as i32
                     || *p1 as ::core::ffi::c_int == '\t' as i32)
@@ -5004,7 +5004,7 @@ unsafe extern "C" fn php_mb_parse_encoding_list(
                 }
             } else {
                 let mut encoding: *const mbfl_encoding = mbfl_name2encoding_ex(p1, p1_length);
-                if encoding.is_null() {
+                if php_zend_type_core::ptr_is_absent(encoding.is_null()) {
                     if arg_num == 0 as uint32_t {
                         php_error_docref(
                             b"ref.mbstring\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5035,7 +5035,7 @@ unsafe extern "C" fn php_mb_parse_encoding_list(
                 *fresh25 = encoding;
                 n = n.wrapping_add(1);
             }
-            if n >= size || comma.is_null() {
+            if n >= size || php_zend_type_core::ptr_is_absent(comma.is_null()) {
                 break;
             }
             p1 = comma.offset(1 as ::core::ffi::c_int as isize);
@@ -5079,7 +5079,7 @@ unsafe extern "C" fn php_mb_parse_encoding_array(
             let mut tmp_encoding_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
             let mut encoding_str: *mut zend_string =
                 zval_try_get_tmp_string(hash_entry as *mut zval, &raw mut tmp_encoding_str);
-            if encoding_str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_absent(encoding_str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 _efree(list as *mut ::core::ffi::c_void);
                 return FAILURE;
             }
@@ -5115,7 +5115,7 @@ unsafe extern "C" fn php_mb_parse_encoding_array(
             } else {
                 let mut encoding: *const mbfl_encoding =
                     mbfl_name2encoding(&raw mut (*encoding_str).val as *mut ::core::ffi::c_char);
-                if !encoding.is_null() {
+                if php_zend_type_core::ptr_is_present(encoding.is_null()) {
                     let fresh67 = entry;
                     entry = entry.offset(1);
                     *fresh67 = encoding;
@@ -5163,7 +5163,7 @@ unsafe extern "C" fn php_mb_zend_encoding_detector(
     mut list: *mut *const zend_encoding,
     mut list_size: size_t,
 ) -> *const zend_encoding {
-    if list.is_null() {
+    if php_zend_type_core::ptr_is_absent(list.is_null()) {
         list = mbstring_globals.current_detect_order_list as *mut *const zend_encoding;
         list_size = mbstring_globals.current_detect_order_list_size;
     }
@@ -5370,7 +5370,7 @@ unsafe extern "C" fn _php_mb_compile_regex(
         &raw mut err_offset,
         php_pcre_cctx(),
     );
-    if retval.is_null() {
+    if php_zend_type_core::ptr_is_absent(retval.is_null()) {
         let mut err_str: [PCRE2_UCHAR8; 128] = [0; 128];
         php_pcre2_get_error_message(
             errnum,
@@ -5396,7 +5396,7 @@ unsafe extern "C" fn _php_mb_match_regex(
     let mut res: ::core::ffi::c_int = 0;
     let mut match_data: *mut pcre2_match_data_8 =
         php_pcre_create_match_data(0 as uint32_t, opaque as *mut pcre2_code_8);
-    if match_data.is_null() {
+    if php_zend_type_core::ptr_is_absent(match_data.is_null()) {
         php_pcre2_code_free(opaque as *mut pcre2_code_8);
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -5682,7 +5682,7 @@ unsafe extern "C" fn php_mb_rfc1867_basename(
         filename_len,
         encoding as *const mbfl_encoding,
     );
-    if !s.is_null() && !s2.is_null() {
+    if php_zend_type_core::ptr_is_present(s.is_null()) && php_zend_type_core::ptr_is_present(s2.is_null()) {
         if s > s2 {
             s = s.offset(1);
             return s;
@@ -5690,10 +5690,10 @@ unsafe extern "C" fn php_mb_rfc1867_basename(
             s2 = s2.offset(1);
             return s2;
         }
-    } else if !s.is_null() {
+    } else if php_zend_type_core::ptr_is_present(s.is_null()) {
         s = s.offset(1);
         return s;
-    } else if !s2.is_null() {
+    } else if php_zend_type_core::ptr_is_present(s2.is_null()) {
         s2 = s2.offset(1);
         return s2;
     } else {
@@ -5732,8 +5732,8 @@ unsafe extern "C" fn OnUpdate_mbstring_detect_order(
 ) -> ::core::ffi::c_int {
     let mut list: *mut *const mbfl_encoding = ::core::ptr::null_mut::<*const mbfl_encoding>();
     let mut size: size_t = 0;
-    if new_value.is_null() {
-        if !mbstring_globals.detect_order_list.is_null() {
+    if php_zend_type_core::ptr_is_absent(new_value.is_null()) {
+        if php_zend_type_core::ptr_is_present(mbstring_globals.detect_order_list.is_null()) {
             if 1 as ::core::ffi::c_int != 0 {
                 free(mbstring_globals.detect_order_list as *mut ::core::ffi::c_void);
             } else {
@@ -5757,7 +5757,7 @@ unsafe extern "C" fn OnUpdate_mbstring_detect_order(
     {
         return FAILURE as ::core::ffi::c_int;
     }
-    if !mbstring_globals.detect_order_list.is_null() {
+    if php_zend_type_core::ptr_is_present(mbstring_globals.detect_order_list.is_null()) {
         if 1 as ::core::ffi::c_int != 0 {
             free(mbstring_globals.detect_order_list as *mut ::core::ffi::c_void);
         } else {
@@ -5807,7 +5807,7 @@ unsafe extern "C" fn _php_mb_ini_mbstring_http_input_set(
     {
         return FAILURE;
     }
-    if !mbstring_globals.http_input_list.is_null() {
+    if php_zend_type_core::ptr_is_present(mbstring_globals.http_input_list.is_null()) {
         if 1 as ::core::ffi::c_int != 0 {
             free(mbstring_globals.http_input_list as *mut ::core::ffi::c_void);
         } else {
@@ -5826,7 +5826,7 @@ unsafe extern "C" fn OnUpdate_mbstring_http_input(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if !new_value.is_null() {
+    if php_zend_type_core::ptr_is_present(new_value.is_null()) {
         php_error_docref(
             b"ref.mbstring\0" as *const u8 as *const ::core::ffi::c_char,
             E_DEPRECATED,
@@ -5834,7 +5834,7 @@ unsafe extern "C" fn OnUpdate_mbstring_http_input(
                 as *const ::core::ffi::c_char,
         );
     }
-    if new_value.is_null() || (*new_value).len == 0 {
+    if php_zend_type_core::ptr_is_absent(new_value.is_null()) || (*new_value).len == 0 {
         let mut encoding: *const ::core::ffi::c_char = php_get_input_encoding();
         mbstring_globals.http_input_set = 0 as ::core::ffi::c_int != 0;
         _php_mb_ini_mbstring_http_input_set(encoding, strlen(encoding));
@@ -5851,7 +5851,7 @@ unsafe extern "C" fn _php_mb_ini_mbstring_http_output_set(
     mut length: size_t,
 ) -> zend_result {
     let mut encoding: *const mbfl_encoding = php_mb_get_encoding_or_pass(new_value, length);
-    if encoding.is_null() {
+    if php_zend_type_core::ptr_is_absent(encoding.is_null()) {
         return FAILURE;
     }
     mbstring_globals.http_output_encoding = encoding;
@@ -5866,7 +5866,7 @@ unsafe extern "C" fn OnUpdate_mbstring_http_output(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if !new_value.is_null() {
+    if php_zend_type_core::ptr_is_present(new_value.is_null()) {
         php_error_docref(
             b"ref.mbstring\0" as *const u8 as *const ::core::ffi::c_char,
             E_DEPRECATED,
@@ -5874,7 +5874,7 @@ unsafe extern "C" fn OnUpdate_mbstring_http_output(
                 as *const ::core::ffi::c_char,
         );
     }
-    if new_value.is_null() || (*new_value).len == 0 as size_t {
+    if php_zend_type_core::ptr_is_absent(new_value.is_null()) || (*new_value).len == 0 as size_t {
         let mut encoding: *const ::core::ffi::c_char = php_get_output_encoding();
         mbstring_globals.http_output_set = 0 as ::core::ffi::c_int != 0;
         _php_mb_ini_mbstring_http_output_set(encoding, strlen(encoding));
@@ -5891,11 +5891,11 @@ unsafe extern "C" fn _php_mb_ini_mbstring_internal_encoding_set(
     mut new_value_length: size_t,
 ) -> zend_result {
     let mut encoding: *const mbfl_encoding = ::core::ptr::null::<mbfl_encoding>();
-    if new_value.is_null() || new_value_length == 0 || {
+    if php_zend_type_core::ptr_is_absent(new_value.is_null()) || new_value_length == 0 || {
         encoding = mbfl_name2encoding(new_value);
-        encoding.is_null()
+        php_zend_type_core::ptr_is_absent(encoding.is_null())
     } {
-        if !new_value.is_null() {
+        if php_zend_type_core::ptr_is_present(new_value.is_null()) {
             php_error_docref(
                 b"ref.mbstring\0" as *const u8 as *const ::core::ffi::c_char,
                 E_WARNING,
@@ -5924,7 +5924,7 @@ unsafe extern "C" fn OnUpdate_mbstring_internal_encoding(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if !new_value.is_null() {
+    if php_zend_type_core::ptr_is_present(new_value.is_null()) {
         php_error_docref(
             b"ref.mbstring\0" as *const u8 as *const ::core::ffi::c_char,
             E_DEPRECATED,
@@ -5937,7 +5937,7 @@ unsafe extern "C" fn OnUpdate_mbstring_internal_encoding(
     {
         return FAILURE as ::core::ffi::c_int;
     }
-    if !new_value.is_null() && (*new_value).len != 0 {
+    if php_zend_type_core::ptr_is_present(new_value.is_null()) && (*new_value).len != 0 {
         mbstring_globals.internal_encoding_set = 1 as ::core::ffi::c_int != 0;
         return _php_mb_ini_mbstring_internal_encoding_set(
             &raw mut (*new_value).val as *mut ::core::ffi::c_char,
@@ -5958,7 +5958,7 @@ unsafe extern "C" fn OnUpdate_mbstring_substitute_character(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if !new_value.is_null() {
+    if php_zend_type_core::ptr_is_present(new_value.is_null()) {
         if (*new_value).len
             == (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as usize)
                 .wrapping_sub(1 as usize)
@@ -6031,7 +6031,7 @@ unsafe extern "C" fn OnUpdate_mbstring_encoding_translation(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if new_value.is_null() {
+    if php_zend_type_core::ptr_is_absent(new_value.is_null()) {
         return FAILURE as ::core::ffi::c_int;
     }
     OnUpdateBool(entry, new_value, mh_arg1, mh_arg2, mh_arg3, stage);
@@ -6054,7 +6054,7 @@ unsafe extern "C" fn OnUpdate_mbstring_http_output_conv_mimetypes(
 ) -> ::core::ffi::c_int {
     let mut tmp: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut re: *mut ::core::ffi::c_void = NULL_0;
-    if new_value.is_null() {
+    if php_zend_type_core::ptr_is_absent(new_value.is_null()) {
         new_value = (*entry).orig_value;
     }
     tmp = php_trim(
@@ -6065,12 +6065,12 @@ unsafe extern "C" fn OnUpdate_mbstring_http_output_conv_mimetypes(
     );
     if (*tmp).len > 0 as size_t {
         re = _php_mb_compile_regex(&raw mut (*tmp).val as *mut ::core::ffi::c_char);
-        if re.is_null() {
+        if php_zend_type_core::ptr_is_absent(re.is_null()) {
             zend_string_release_ex(tmp as *mut zend_string, 0 as ::core::ffi::c_int != 0);
             return FAILURE as ::core::ffi::c_int;
         }
     }
-    if !mbstring_globals.http_output_conv_mimetypes.is_null() {
+    if php_zend_type_core::ptr_is_present(mbstring_globals.http_output_conv_mimetypes.is_null()) {
         _php_mb_free_regex(mbstring_globals.http_output_conv_mimetypes);
     }
     mbstring_globals.http_output_conv_mimetypes = re;
@@ -6147,13 +6147,13 @@ pub unsafe extern "C" fn zm_globals_ctor_mbstring(mut mbstring_globals_0: *mut z
     (*mbstring_globals_0).all_encodings_list = ::core::ptr::null_mut::<HashTable>();
 }
 unsafe extern "C" fn zm_globals_dtor_mbstring(mut mbstring_globals_0: *mut zend_mbstring_globals) {
-    if !(*mbstring_globals_0).http_input_list.is_null() {
+    if php_zend_type_core::ptr_is_present((*mbstring_globals_0).http_input_list.is_null()) {
         free((*mbstring_globals_0).http_input_list as *mut ::core::ffi::c_void);
     }
-    if !(*mbstring_globals_0).detect_order_list.is_null() {
+    if php_zend_type_core::ptr_is_present((*mbstring_globals_0).detect_order_list.is_null()) {
         free((*mbstring_globals_0).detect_order_list as *mut ::core::ffi::c_void);
     }
-    if !(*mbstring_globals_0).http_output_conv_mimetypes.is_null() {
+    if php_zend_type_core::ptr_is_present((*mbstring_globals_0).http_output_conv_mimetypes.is_null()) {
         _php_mb_free_regex((*mbstring_globals_0).http_output_conv_mimetypes);
     }
     php_mb_regex_globals_free((*mbstring_globals_0).mb_regex_globals as *mut zend_mb_regex_globals);
@@ -6265,7 +6265,7 @@ pub unsafe extern "C" fn zm_deactivate_mbstring(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    if !mbstring_globals.current_detect_order_list.is_null() {
+    if php_zend_type_core::ptr_is_present(mbstring_globals.current_detect_order_list.is_null()) {
         _efree(mbstring_globals.current_detect_order_list as *mut ::core::ffi::c_void);
         mbstring_globals.current_detect_order_list =
             ::core::ptr::null_mut::<*const mbfl_encoding>();
@@ -6276,7 +6276,7 @@ pub unsafe extern "C" fn zm_deactivate_mbstring(
     mbstring_globals.http_input_identify_get = ::core::ptr::null::<mbfl_encoding>();
     mbstring_globals.http_input_identify_cookie = ::core::ptr::null::<mbfl_encoding>();
     mbstring_globals.http_input_identify_string = ::core::ptr::null::<mbfl_encoding>();
-    if !mbstring_globals.last_used_encoding_name.is_null() {
+    if php_zend_type_core::ptr_is_present(mbstring_globals.last_used_encoding_name.is_null()) {
         zend_string_release(mbstring_globals.last_used_encoding_name as *mut zend_string);
         mbstring_globals.last_used_encoding_name = ::core::ptr::null_mut::<zend_string>();
     }
@@ -6285,7 +6285,7 @@ pub unsafe extern "C" fn zm_deactivate_mbstring(
     mbstring_globals.http_input_set = 0 as ::core::ffi::c_int != 0;
     mbstring_globals.outconv_enabled = false_0 != 0;
     mbstring_globals.outconv_state = 0 as ::core::ffi::c_uint;
-    if !mbstring_globals.all_encodings_list.is_null() {
+    if php_zend_type_core::ptr_is_present(mbstring_globals.all_encodings_list.is_null()) {
         zend_array_release(mbstring_globals.all_encodings_list as *mut zend_array);
         mbstring_globals.all_encodings_list = ::core::ptr::null_mut::<HashTable>();
     }
@@ -6405,7 +6405,7 @@ pub unsafe extern "C" fn zif_mb_language(
         }
         return;
     }
-    if name.is_null() {
+    if php_zend_type_core::ptr_is_absent(name.is_null()) {
         let mut _s: *const ::core::ffi::c_char =
             mbfl_no_language2name(mbstring_globals.language) as *mut ::core::ffi::c_char;
         let mut __z_0: *mut zval = return_value;
@@ -6509,7 +6509,7 @@ pub unsafe extern "C" fn zif_mb_internal_encoding(
         }
         return;
     }
-    if name.is_null() {
+    if php_zend_type_core::ptr_is_absent(name.is_null()) {
         let mut _s: *const ::core::ffi::c_char = (*mbstring_globals.current_internal_encoding).name;
         let mut __z_0: *mut zval = return_value;
         let mut __s: *mut zend_string =
@@ -6519,7 +6519,7 @@ pub unsafe extern "C" fn zif_mb_internal_encoding(
         return;
     } else {
         encoding = mbfl_name2encoding(name);
-        if encoding.is_null() {
+        if php_zend_type_core::ptr_is_absent(encoding.is_null()) {
             zend_argument_value_error(
                 1 as uint32_t,
                 b"must be a valid encoding, \"%s\" given\0" as *const u8
@@ -6610,7 +6610,7 @@ pub unsafe extern "C" fn zif_mb_http_input(
         }
         return;
     }
-    if type_0.is_null() {
+    if php_zend_type_core::ptr_is_absent(type_0.is_null()) {
         encoding = mbstring_globals.http_input_identify;
     } else if type_len != 1 as size_t {
         zend_argument_value_error(
@@ -6701,7 +6701,7 @@ pub unsafe extern "C" fn zif_mb_http_input(
             }
         }
     }
-    if !encoding.is_null() {
+    if php_zend_type_core::ptr_is_present(encoding.is_null()) {
         let mut _s: *const ::core::ffi::c_char = (*encoding).name;
         let mut __z_2: *mut zval = return_value;
         let mut __s_0: *mut zend_string =
@@ -6786,7 +6786,7 @@ pub unsafe extern "C" fn zif_mb_http_output(
         }
         return;
     }
-    if name.is_null() {
+    if php_zend_type_core::ptr_is_absent(name.is_null()) {
         let mut _s: *const ::core::ffi::c_char =
             (*mbstring_globals.current_http_output_encoding).name;
         let mut __z_0: *mut zval = return_value;
@@ -6797,7 +6797,7 @@ pub unsafe extern "C" fn zif_mb_http_output(
         return;
     } else {
         let mut encoding: *const mbfl_encoding = php_mb_get_encoding_or_pass(name, name_len);
-        if encoding.is_null() {
+        if php_zend_type_core::ptr_is_absent(encoding.is_null()) {
             zend_argument_value_error(
                 1 as uint32_t,
                 b"must be a valid encoding, \"%s\" given\0" as *const u8
@@ -6885,7 +6885,7 @@ pub unsafe extern "C" fn zif_mb_detect_order(
         }
         return;
     }
-    if order_str.is_null() && order_ht.is_null() {
+    if php_zend_type_core::ptr_is_absent(order_str.is_null()) && php_zend_type_core::ptr_is_absent(order_ht.is_null()) {
         let mut n: size_t = mbstring_globals.current_detect_order_list_size;
         let mut entry: *mut *const mbfl_encoding = mbstring_globals.current_detect_order_list;
         let mut __arr_0: *mut zend_array = if 0 != 0 {
@@ -6909,7 +6909,7 @@ pub unsafe extern "C" fn zif_mb_detect_order(
     } else {
         let mut list: *mut *const mbfl_encoding = ::core::ptr::null_mut::<*const mbfl_encoding>();
         let mut size: size_t = 0;
-        if !order_ht.is_null() {
+        if php_zend_type_core::ptr_is_present(order_ht.is_null()) {
             if FAILURE as ::core::ffi::c_int
                 == php_mb_parse_encoding_array(
                     order_ht,
@@ -6940,7 +6940,7 @@ pub unsafe extern "C" fn zif_mb_detect_order(
             );
             return;
         }
-        if !mbstring_globals.current_detect_order_list.is_null() {
+        if php_zend_type_core::ptr_is_present(mbstring_globals.current_detect_order_list.is_null()) {
             _efree(mbstring_globals.current_detect_order_list as *mut ::core::ffi::c_void);
         }
         mbstring_globals.current_detect_order_list = list;
@@ -7071,7 +7071,7 @@ pub unsafe extern "C" fn zif_mb_substitute_character(
         (*__z_3).u1.type_info = IS_LONG as uint32_t;
         return;
     }
-    if !substitute_character.is_null() {
+    if php_zend_type_core::ptr_is_present(substitute_character.is_null()) {
         if (*substitute_character).len
             == (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as usize)
                 .wrapping_sub(1 as usize)
@@ -7207,7 +7207,7 @@ pub unsafe extern "C" fn zif_mb_preferred_mime_name(
         return;
     }
     let mut enc: *const mbfl_encoding = mbfl_name2encoding(name);
-    if enc.is_null() {
+    if php_zend_type_core::ptr_is_absent(enc.is_null()) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be a valid encoding, \"%s\" given\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7216,7 +7216,7 @@ pub unsafe extern "C" fn zif_mb_preferred_mime_name(
         return;
     }
     let mut preferred_name: *const ::core::ffi::c_char = mbfl_encoding_preferred_mime_name(enc);
-    if preferred_name.is_null() || *preferred_name as ::core::ffi::c_int == '\0' as i32 {
+    if php_zend_type_core::ptr_is_absent(preferred_name.is_null()) || *preferred_name as ::core::ffi::c_int == '\0' as i32 {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -7339,7 +7339,7 @@ pub unsafe extern "C" fn zif_mb_parse_str(
         return;
     }
     track_vars_array = zend_try_array_init(track_vars_array);
-    if track_vars_array.is_null() {
+    if php_zend_type_core::ptr_is_absent(track_vars_array.is_null()) {
         return;
     }
     encstr = _estrndup(encstr, encstr_len);
@@ -7351,12 +7351,12 @@ pub unsafe extern "C" fn zif_mb_parse_str(
     info.num_from_encodings = mbstring_globals.http_input_list_size;
     detected = _php_mb_encoding_handler_ex(&raw mut info, track_vars_array, encstr);
     mbstring_globals.http_input_identify = detected;
-    (*return_value).u1.type_info = (if !detected.is_null() {
+    (*return_value).u1.type_info = (if php_zend_type_core::ptr_is_present(detected.is_null()) {
         IS_TRUE
     } else {
         IS_FALSE
     }) as uint32_t;
-    if !encstr.is_null() {
+    if php_zend_type_core::ptr_is_present(encstr.is_null()) {
         _efree(encstr as *mut ::core::ffi::c_void);
     }
 }
@@ -7478,8 +7478,8 @@ pub unsafe extern "C" fn zif_mb_output_handler(
     if arg_status & PHP_OUTPUT_HANDLER_START as zend_long != 0 {
         let mut free_mimetype: bool = false_0 != 0;
         let mut mimetype: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-        if !sapi_globals.sapi_headers.mimetype.is_null()
-            && !mbstring_globals.http_output_conv_mimetypes.is_null()
+        if php_zend_type_core::ptr_is_present(sapi_globals.sapi_headers.mimetype.is_null())
+            && php_zend_type_core::ptr_is_present(mbstring_globals.http_output_conv_mimetypes.is_null())
             && _php_mb_match_regex(
                 mbstring_globals.http_output_conv_mimetypes,
                 sapi_globals.sapi_headers.mimetype,
@@ -7488,7 +7488,7 @@ pub unsafe extern "C" fn zif_mb_output_handler(
         {
             let mut s: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
             s = strchr(sapi_globals.sapi_headers.mimetype, ';' as i32);
-            if s.is_null() {
+            if php_zend_type_core::ptr_is_absent(s.is_null()) {
                 mimetype = _estrdup(sapi_globals.sapi_headers.mimetype);
             } else {
                 mimetype = _estrndup(
@@ -7499,7 +7499,7 @@ pub unsafe extern "C" fn zif_mb_output_handler(
             }
             free_mimetype = true_0 != 0;
         } else if sapi_globals.sapi_headers.send_default_content_type != 0 {
-            mimetype = (if !sapi_globals.default_mimetype.is_null() {
+            mimetype = (if php_zend_type_core::ptr_is_present(sapi_globals.default_mimetype.is_null()) {
                 sapi_globals.default_mimetype as *const ::core::ffi::c_char
             } else {
                 SAPI_DEFAULT_MIMETYPE.as_ptr()
@@ -7509,7 +7509,7 @@ pub unsafe extern "C" fn zif_mb_output_handler(
             || free_mimetype as ::core::ffi::c_int != 0
         {
             let mut charset: *const ::core::ffi::c_char = (*encoding).mime_name;
-            if !charset.is_null() {
+            if php_zend_type_core::ptr_is_present(charset.is_null()) {
                 let mut unused: ::core::ffi::c_int = 0;
                 let mut in_handler: bool = php_output_handler_hook(
                     PHP_OUTPUT_HANDLER_HOOK_GET_FLAGS,
@@ -7770,7 +7770,7 @@ pub unsafe extern "C" fn zif_mb_str_split(
         split_len = (*str).len as zend_long;
     }
     let mut enc: *const mbfl_encoding = php_mb_get_encoding(encoding, 3 as uint32_t);
-    if enc.is_null() {
+    if php_zend_type_core::ptr_is_absent(enc.is_null()) {
         return;
     }
     if (*str).len == 0 as size_t {
@@ -7819,7 +7819,7 @@ pub unsafe extern "C" fn zif_mb_str_split(
                 return;
             }
         }
-    } else if !(*enc).mblen_table.is_null() {
+    } else if php_zend_type_core::ptr_is_present((*enc).mblen_table.is_null()) {
         let mut mbtab: *const ::core::ffi::c_uchar = (*enc).mblen_table;
         if !_array_finit_ex(
             return_value,
@@ -8161,7 +8161,7 @@ pub unsafe extern "C" fn zif_mb_strlen(
         return;
     }
     let mut enc: *const mbfl_encoding = php_mb_get_encoding(enc_name, 2 as uint32_t);
-    if enc.is_null() {
+    if php_zend_type_core::ptr_is_absent(enc.is_null()) {
         return;
     }
     let mut __z_1: *mut zval = return_value;
@@ -8266,7 +8266,7 @@ unsafe extern "C" fn mb_find_strpos(
             .offset((*haystack_u8).len as isize),
         offset,
     );
-    if offset_pointer.is_null() {
+    if php_zend_type_core::ptr_is_absent(offset_pointer.is_null()) {
         result = MBFL_ERROR_OFFSET;
     } else {
         result = MBFL_ERROR_NOT_FOUND;
@@ -8303,7 +8303,7 @@ unsafe extern "C" fn mb_find_strpos(
                         .offset((*haystack_u8).len as isize),
                     needle_len as ::core::ffi::c_long,
                 );
-                if offset_pointer.is_null() {
+                if php_zend_type_core::ptr_is_absent(offset_pointer.is_null()) {
                     offset_pointer = (&raw mut (*haystack_u8).val as *mut ::core::ffi::c_char
                         as *mut ::core::ffi::c_uchar)
                         .offset((*haystack_u8).len as isize);
@@ -8315,7 +8315,7 @@ unsafe extern "C" fn mb_find_strpos(
                     offset_pointer as *const ::core::ffi::c_char,
                 );
             }
-            if !found_pos.is_null() {
+            if php_zend_type_core::ptr_is_present(found_pos.is_null()) {
                 result = pointer_to_offset_utf8(
                     &raw mut (*haystack_u8).val as *mut ::core::ffi::c_char
                         as *mut ::core::ffi::c_uchar,
@@ -8542,7 +8542,7 @@ pub unsafe extern "C" fn zif_mb_strpos(
         return;
     }
     let mut enc: *const mbfl_encoding = php_mb_get_encoding(enc_name, 4 as uint32_t);
-    if enc.is_null() {
+    if php_zend_type_core::ptr_is_absent(enc.is_null()) {
         return;
     }
     let mut n: size_t = mb_find_strpos(
@@ -8747,7 +8747,7 @@ pub unsafe extern "C" fn zif_mb_strrpos(
         return;
     }
     let mut enc: *const mbfl_encoding = php_mb_get_encoding(enc_name, 4 as uint32_t);
-    if enc.is_null() {
+    if php_zend_type_core::ptr_is_absent(enc.is_null()) {
         return;
     }
     let mut n: size_t = mb_find_strpos(
@@ -8952,7 +8952,7 @@ pub unsafe extern "C" fn zif_mb_stripos(
         return;
     }
     let mut enc: *const mbfl_encoding = php_mb_get_encoding(from_encoding, 4 as uint32_t);
-    if enc.is_null() {
+    if php_zend_type_core::ptr_is_absent(enc.is_null()) {
         return;
     }
     let mut n: size_t = php_mb_stripos(false_0 != 0, haystack, needle, offset, enc);
@@ -9151,7 +9151,7 @@ pub unsafe extern "C" fn zif_mb_strripos(
         return;
     }
     let mut enc: *const mbfl_encoding = php_mb_get_encoding(from_encoding, 4 as uint32_t);
-    if enc.is_null() {
+    if php_zend_type_core::ptr_is_absent(enc.is_null()) {
         return;
     }
     let mut n: size_t = php_mb_stripos(true_0 != 0, haystack, needle, offset, enc);
@@ -9441,7 +9441,7 @@ unsafe extern "C" fn php_mb_strstr_variants(
         return;
     }
     let mut enc: *const mbfl_encoding = php_mb_get_encoding(encoding_name, 4 as uint32_t);
-    if enc.is_null() {
+    if php_zend_type_core::ptr_is_absent(enc.is_null()) {
         return;
     }
     if variant == MB_STRRCHR as ::core::ffi::c_uint || variant == MB_STRRICHR as ::core::ffi::c_uint
@@ -9677,7 +9677,7 @@ pub unsafe extern "C" fn zif_mb_substr_count(
         return;
     }
     let mut enc: *const mbfl_encoding = php_mb_get_encoding(enc_name, 3 as uint32_t);
-    if enc.is_null() {
+    if php_zend_type_core::ptr_is_absent(enc.is_null()) {
         return;
     }
     if php_mb_is_no_encoding_utf8((*enc).no_encoding) {
@@ -9760,7 +9760,7 @@ pub unsafe extern "C" fn zif_mb_substr_count(
                 (*needle_u8).len,
                 e,
             );
-            if p.is_null() {
+            if php_zend_type_core::ptr_is_absent(p.is_null()) {
                 break;
             }
             p = p.offset((*needle_u8).len as isize);
@@ -9985,7 +9985,7 @@ pub unsafe extern "C" fn zif_mb_substr(
         return;
     }
     let mut enc: *const mbfl_encoding = php_mb_get_encoding(encoding, 4 as uint32_t);
-    if enc.is_null() {
+    if php_zend_type_core::ptr_is_absent(enc.is_null()) {
         return;
     }
     let mut mblen: size_t = 0 as size_t;
@@ -10222,7 +10222,7 @@ pub unsafe extern "C" fn zif_mb_strcut(
         return;
     }
     let mut enc: *const mbfl_encoding = php_mb_get_encoding(encoding, 4 as uint32_t);
-    if enc.is_null() {
+    if php_zend_type_core::ptr_is_absent(enc.is_null()) {
         return;
     }
     string.val = string_val as *mut ::core::ffi::c_uchar;
@@ -10290,7 +10290,7 @@ pub unsafe extern "C" fn zif_mb_strcut(
             }) as uint32_t;
         return;
     }
-    if !(*enc).mblen_table.is_null() {
+    if php_zend_type_core::ptr_is_present((*enc).mblen_table.is_null()) {
         let mut mbtab: *const ::core::ffi::c_uchar = (*enc).mblen_table;
         let mut p: *const ::core::ffi::c_uchar = ::core::ptr::null::<::core::ffi::c_uchar>();
         let mut q: *const ::core::ffi::c_uchar = ::core::ptr::null::<::core::ffi::c_uchar>();
@@ -10344,7 +10344,7 @@ pub unsafe extern "C" fn zif_mb_strcut(
         from as size_t,
         len as size_t,
     );
-    if ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return;
     }
     ZVAL_FSTRINGL(
@@ -10503,7 +10503,7 @@ pub unsafe extern "C" fn zif_mb_strwidth(
         return;
     }
     let mut enc: *const mbfl_encoding = php_mb_get_encoding(enc_name, 2 as uint32_t);
-    if enc.is_null() {
+    if php_zend_type_core::ptr_is_absent(enc.is_null()) {
         return;
     }
     let mut __z_1: *mut zval = return_value;
@@ -10917,7 +10917,7 @@ pub unsafe extern "C" fn zif_mb_strimwidth(
         return;
     }
     let mut enc: *const mbfl_encoding = php_mb_get_encoding(encoding, 5 as uint32_t);
-    if enc.is_null() {
+    if php_zend_type_core::ptr_is_absent(enc.is_null()) {
         return;
     }
     if from != 0 as zend_long {
@@ -10958,7 +10958,7 @@ pub unsafe extern "C" fn zif_mb_strimwidth(
     }
     let mut ret: *mut zend_string =
         mb_trim_string(str, trimmarker, enc, from as size_t, width as size_t);
-    if ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return;
     }
     let mut __z_4: *mut zval = return_value;
@@ -11024,7 +11024,7 @@ pub unsafe extern "C" fn php_mb_convert_encoding(
             mbstring_globals.strict_detection,
             true_0 != 0,
         );
-        if from_encoding.is_null() {
+        if php_zend_type_core::ptr_is_absent(from_encoding.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -11063,7 +11063,7 @@ pub unsafe extern "C" fn php_mb_convert_encoding_recursive(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if input.is_null() {
+    if php_zend_type_core::ptr_is_absent(input.is_null()) {
         return ::core::ptr::null_mut::<HashTable>();
     }
     if mb_check_stack_limit() {
@@ -11134,7 +11134,7 @@ pub unsafe extern "C" fn php_mb_convert_encoding_recursive(
             idx = __h as zend_long;
             key = __key;
             entry = _z;
-            if !key.is_null() {
+            if php_zend_type_core::ptr_is_present(key.is_null()) {
                 let mut converted_key: *mut zend_string = php_mb_convert_encoding(
                     &raw mut (*key).val as *mut ::core::ffi::c_char,
                     (*key).len,
@@ -11142,7 +11142,7 @@ pub unsafe extern "C" fn php_mb_convert_encoding_recursive(
                     from_encodings,
                     num_from_encodings,
                 );
-                if converted_key.is_null() {
+                if php_zend_type_core::ptr_is_absent(converted_key.is_null()) {
                     current_block_98 = 9828876828309294594;
                 } else {
                     key = converted_key;
@@ -11165,7 +11165,7 @@ pub unsafe extern "C" fn php_mb_convert_encoding_recursive(
                                     from_encodings,
                                     num_from_encodings,
                                 );
-                                if converted_key_0.is_null() {
+                                if php_zend_type_core::ptr_is_absent(converted_key_0.is_null()) {
                                     current_block_98 = 3160140712158701372;
                                     break;
                                 } else {
@@ -11193,17 +11193,17 @@ pub unsafe extern "C" fn php_mb_convert_encoding_recursive(
                                     from_encodings,
                                     num_from_encodings,
                                 );
-                                if !chash.is_null() {
+                                if php_zend_type_core::ptr_is_present(chash.is_null()) {
                                     let mut __arr: *mut zend_array = chash as *mut zend_array;
                                     let mut __z_1: *mut zval = &raw mut entry_tmp;
                                     (*__z_1).value.arr = __arr as *mut zend_array;
                                     (*__z_1).u1.type_info = IS_ARRAY_EX as uint32_t;
-                                } else if !executor_globals.exception.is_null()
+                                } else if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
                                     as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
                                 {
-                                    if !key.is_null() {
+                                    if php_zend_type_core::ptr_is_present(key.is_null()) {
                                         zend_string_release(key as *mut zend_string);
                                     }
                                     if zval_gc_flags((*input).gc.u.type_info)
@@ -11231,7 +11231,7 @@ pub unsafe extern "C" fn php_mb_convert_encoding_recursive(
                                 entry = &raw mut (*(*entry).value.ref_0).val as *mut zval;
                             }
                             IS_OBJECT | _ => {
-                                if !key.is_null() {
+                                if php_zend_type_core::ptr_is_present(key.is_null()) {
                                     zend_string_release(key as *mut zend_string);
                                 }
                                 php_error_docref(
@@ -11250,7 +11250,7 @@ pub unsafe extern "C" fn php_mb_convert_encoding_recursive(
                         _ => {
                             match current_block_98 {
                                 3160140712158701372 => {
-                                    if !key.is_null() {
+                                    if php_zend_type_core::ptr_is_present(key.is_null()) {
                                         zend_string_release(key as *mut zend_string);
                                     }
                                     current_block_98 = 9828876828309294594;
@@ -11275,7 +11275,7 @@ pub unsafe extern "C" fn php_mb_convert_encoding_recursive(
                             match current_block_98 {
                                 9828876828309294594 => {}
                                 _ => {
-                                    if !key.is_null() {
+                                    if php_zend_type_core::ptr_is_present(key.is_null()) {
                                         zend_hash_add(
                                             output,
                                             key as *mut zend_string,
@@ -11480,10 +11480,10 @@ pub unsafe extern "C" fn zif_mb_convert_encoding(
     }
     let mut to_encoding: *const mbfl_encoding =
         php_mb_get_encoding(to_encoding_name, 2 as uint32_t);
-    if to_encoding.is_null() {
+    if php_zend_type_core::ptr_is_absent(to_encoding.is_null()) {
         return;
     }
-    if !from_encodings_ht.is_null() {
+    if php_zend_type_core::ptr_is_present(from_encodings_ht.is_null()) {
         if php_mb_parse_encoding_array(
             from_encodings_ht,
             &raw mut from_encodings,
@@ -11495,7 +11495,7 @@ pub unsafe extern "C" fn zif_mb_convert_encoding(
             return;
         }
         free_from_encodings = true_0 != 0;
-    } else if !from_encodings_str.is_null() {
+    } else if php_zend_type_core::ptr_is_present(from_encodings_str.is_null()) {
         if php_mb_parse_encoding_list(
             &raw mut (*from_encodings_str).val as *mut ::core::ffi::c_char,
             (*from_encodings_str).len,
@@ -11524,7 +11524,7 @@ pub unsafe extern "C" fn zif_mb_convert_encoding(
         );
         return;
     }
-    if !input_str.is_null() {
+    if php_zend_type_core::ptr_is_present(input_str.is_null()) {
         let mut ret: *mut zend_string = php_mb_convert_encoding(
             &raw mut (*input_str).val as *mut ::core::ffi::c_char,
             (*input_str).len,
@@ -11532,7 +11532,7 @@ pub unsafe extern "C" fn zif_mb_convert_encoding(
             from_encodings,
             num_from_encodings,
         );
-        if !ret.is_null() {
+        if php_zend_type_core::ptr_is_present(ret.is_null()) {
             let mut __z_2: *mut zval = return_value;
             let mut __s: *mut zend_string = ret;
             (*__z_2).value.str_0 = __s as *mut zend_string;
@@ -11553,7 +11553,7 @@ pub unsafe extern "C" fn zif_mb_convert_encoding(
             from_encodings,
             num_from_encodings,
         );
-        if !tmp.is_null() {
+        if php_zend_type_core::ptr_is_present(tmp.is_null()) {
             let mut __arr_2: *mut zend_array = tmp as *mut zend_array;
             let mut __z_3: *mut zval = return_value;
             (*__z_3).value.arr = __arr_2 as *mut zend_array;
@@ -11723,7 +11723,7 @@ pub unsafe extern "C" fn zif_mb_convert_case(
         return;
     }
     let mut enc: *const mbfl_encoding = php_mb_get_encoding(from_encoding, 3 as uint32_t);
-    if enc.is_null() {
+    if php_zend_type_core::ptr_is_absent(enc.is_null()) {
         return;
     }
     if case_mode < 0 as zend_long
@@ -11853,7 +11853,7 @@ pub unsafe extern "C" fn zif_mb_strtoupper(
         return;
     }
     let mut enc: *const mbfl_encoding = php_mb_get_encoding(from_encoding, 2 as uint32_t);
-    if enc.is_null() {
+    if php_zend_type_core::ptr_is_absent(enc.is_null()) {
         return;
     }
     let mut __z_1: *mut zval = return_value;
@@ -11974,7 +11974,7 @@ pub unsafe extern "C" fn zif_mb_strtolower(
         return;
     }
     let mut enc: *const mbfl_encoding = php_mb_get_encoding(from_encoding, 2 as uint32_t);
-    if enc.is_null() {
+    if php_zend_type_core::ptr_is_absent(enc.is_null()) {
         return;
     }
     let mut __z_1: *mut zval = return_value;
@@ -12095,7 +12095,7 @@ unsafe extern "C" fn php_mb_ulcfirst(
         return;
     }
     let mut enc: *const mbfl_encoding = php_mb_get_encoding(from_encoding, 2 as uint32_t);
-    if enc.is_null() {
+    if php_zend_type_core::ptr_is_absent(enc.is_null()) {
         return;
     }
     let mut first: *mut zend_string = mb_get_substr(str, 0 as size_t, 1 as size_t, enc);
@@ -12160,7 +12160,7 @@ unsafe extern "C" fn is_trim_wchar(
     mut default_chars: *const uint32_t,
     mut default_chars_length: size_t,
 ) -> bool {
-    if !ht.is_null() {
+    if php_zend_type_core::ptr_is_present(ht.is_null()) {
         return zend_hash_index_exists(ht, w as zend_ulong);
     } else {
         let mut i: size_t = 0 as size_t;
@@ -12570,10 +12570,10 @@ unsafe extern "C" fn php_do_mb_trim(
         return;
     }
     let mut enc: *const mbfl_encoding = php_mb_get_encoding(encoding, 3 as uint32_t);
-    if enc.is_null() {
+    if php_zend_type_core::ptr_is_absent(enc.is_null()) {
         return;
     }
-    if !what.is_null() {
+    if php_zend_type_core::ptr_is_present(what.is_null()) {
         let mut __z_2: *mut zval = return_value;
         let mut __s: *mut zend_string = mb_trim_what_chars(str, what, mode, enc);
         (*__z_2).value.str_0 = __s as *mut zend_string;
@@ -13278,7 +13278,7 @@ pub unsafe extern "C" fn zif_mb_detect_encoding(
         return;
     }
     let mut order_significant: bool = true_0 != 0;
-    if !encoding_ht.is_null() {
+    if php_zend_type_core::ptr_is_present(encoding_ht.is_null()) {
         if encoding_ht == mbstring_globals.all_encodings_list {
             order_significant = false_0 != 0;
         }
@@ -13292,7 +13292,7 @@ pub unsafe extern "C" fn zif_mb_detect_encoding(
         {
             return;
         }
-    } else if !encoding_str.is_null() {
+    } else if php_zend_type_core::ptr_is_present(encoding_str.is_null()) {
         if FAILURE as ::core::ffi::c_int
             == php_mb_parse_encoding_list(
                 &raw mut (*encoding_str).val as *mut ::core::ffi::c_char,
@@ -13345,7 +13345,7 @@ pub unsafe extern "C" fn zif_mb_detect_encoding(
         );
     }
     _efree(elist as *mut ::core::ffi::c_void);
-    if ret.is_null() {
+    if php_zend_type_core::ptr_is_absent(ret.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -13368,7 +13368,7 @@ pub unsafe extern "C" fn zif_mb_list_encodings(
         zend_wrong_parameters_none_error();
         return;
     }
-    if mbstring_globals.all_encodings_list.is_null() {
+    if php_zend_type_core::ptr_is_absent(mbstring_globals.all_encodings_list.is_null()) {
         let mut array: *mut HashTable = (if 0 != 0 {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _emalloc_8()
@@ -13445,7 +13445,7 @@ pub unsafe extern "C" fn zif_mb_list_encodings(
             0 as ::core::ffi::c_int != 0,
         );
         let mut encodings: *mut *const mbfl_encoding = mbfl_get_supported_encodings();
-        while !(*encodings).is_null() {
+        while php_zend_type_core::ptr_is_present((*encodings).is_null()) {
             let mut tmp: zval = _zval_struct {
                 value: _zend_value { lval: 0 },
                 u1: C2RustUnnamed_0 { type_info: 0 },
@@ -13539,7 +13539,7 @@ pub unsafe extern "C" fn zif_mb_encoding_aliases(
         return;
     }
     encoding = php_mb_get_encoding(encoding_name, 1 as uint32_t);
-    if encoding.is_null() {
+    if php_zend_type_core::ptr_is_absent(encoding.is_null()) {
         return;
     }
     let mut __arr_0: *mut zend_array = if 0 != 0 {
@@ -13554,9 +13554,9 @@ pub unsafe extern "C" fn zif_mb_encoding_aliases(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.arr = __arr_0 as *mut zend_array;
     (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
-    if !(*encoding).aliases.is_null() {
+    if php_zend_type_core::ptr_is_present((*encoding).aliases.is_null()) {
         let mut alias: *mut *const ::core::ffi::c_char = (*encoding).aliases;
-        while !(*alias).is_null() {
+        while php_zend_type_core::ptr_is_present((*alias).is_null()) {
             add_next_index_string(return_value, *alias as *mut ::core::ffi::c_char);
             alias = alias.offset(1);
         }
@@ -13835,7 +13835,7 @@ pub unsafe extern "C" fn zif_mb_convert_kana(
         }
         return;
     }
-    if !optstr.is_null() {
+    if php_zend_type_core::ptr_is_present(optstr.is_null()) {
         let mut p: *mut ::core::ffi::c_char = optstr;
         let mut e: *mut ::core::ffi::c_char = p.offset(optstr_len as isize);
         opt = 0 as ::core::ffi::c_uint;
@@ -13952,7 +13952,7 @@ pub unsafe extern "C" fn zif_mb_convert_kana(
         opt = (MBFL_HAN2ZEN_KATAKANA | MBFL_HAN2ZEN_GLUE) as ::core::ffi::c_uint;
     }
     let mut enc: *const mbfl_encoding = php_mb_get_encoding(encname, 3 as uint32_t);
-    if enc.is_null() {
+    if php_zend_type_core::ptr_is_absent(enc.is_null()) {
         return;
     }
     let mut __z_2: *mut zval = return_value;
@@ -14001,7 +14001,7 @@ unsafe extern "C" fn mb_recursive_count_strings(mut var: *mut zval) -> uint64_t 
         } else {
             ::core::ptr::null_mut::<HashTable>()
         };
-        if !ht.is_null() {
+        if php_zend_type_core::ptr_is_present(ht.is_null()) {
             let mut entry: *mut zval = ::core::ptr::null_mut::<zval>();
             let mut __ht: *const HashTable = ht;
             let mut __h: zend_ulong = 0;
@@ -14097,7 +14097,7 @@ unsafe extern "C" fn mb_recursive_find_strings(
         } else {
             ::core::ptr::null_mut::<HashTable>()
         };
-        if !ht.is_null() {
+        if php_zend_type_core::ptr_is_present(ht.is_null()) {
             let mut entry: *mut zval = ::core::ptr::null_mut::<zval>();
             let mut __ht: *const HashTable = ht;
             let mut __h: zend_ulong = 0;
@@ -14212,7 +14212,7 @@ unsafe extern "C" fn mb_recursive_convert_variable(
             ::core::ptr::null_mut::<HashTable>()
         };
         let mut orig_ht: *mut HashTable = ht;
-        if !ht.is_null() {
+        if php_zend_type_core::ptr_is_present(ht.is_null()) {
             if zval_gc_flags((*ht).gc.u.type_info) & GC_PROTECTED as uint32_t != 0 {
                 return true_0 != 0;
             }
@@ -14235,7 +14235,7 @@ unsafe extern "C" fn mb_recursive_convert_variable(
                 zend_gc_try_delref(&raw mut (*_arr).gc);
             }
             ht = (*var).value.arr as *mut HashTable;
-            if !ht.is_null()
+            if php_zend_type_core::ptr_is_present(ht.is_null())
                 && ht != orig_ht
                 && zval_gc_flags((*ht).gc.u.type_info) & GC_PROTECTED as uint32_t == 0
             {
@@ -14245,7 +14245,7 @@ unsafe extern "C" fn mb_recursive_convert_variable(
                 }
             }
         }
-        if !ht.is_null() {
+        if php_zend_type_core::ptr_is_present(ht.is_null()) {
             let mut __ht: *const HashTable = ht;
             let mut _count: uint32_t = (*__ht).nNumUsed;
             let mut _size: size_t = (::core::mem::size_of::<zval>() as size_t).wrapping_add(
@@ -14274,7 +14274,7 @@ unsafe extern "C" fn mb_recursive_convert_variable(
                                     (*var).value.obj as *mut zend_object,
                                     entry,
                                 );
-                            if !info.is_null() {
+                            if php_zend_type_core::ptr_is_present(info.is_null()) {
                                 zend_ref_del_type_source(
                                     &raw mut (*(*entry).value.ref_0).sources,
                                     info,
@@ -14283,7 +14283,7 @@ unsafe extern "C" fn mb_recursive_convert_variable(
                         }
                     }
                     if mb_recursive_convert_variable(entry, from_encoding, to_encoding) {
-                        if !ht.is_null() && ht != orig_ht {
+                        if php_zend_type_core::ptr_is_present(ht.is_null()) && ht != orig_ht {
                             if zval_gc_flags((*ht).gc.u.type_info) & GC_IMMUTABLE as uint32_t == 0 {
                                 (*ht).gc.u.type_info &= !(((1 as ::core::ffi::c_int)
                                     << 5 as ::core::ffi::c_int)
@@ -14291,7 +14291,7 @@ unsafe extern "C" fn mb_recursive_convert_variable(
                                     as uint32_t;
                             }
                         }
-                        if !orig_ht.is_null() {
+                        if php_zend_type_core::ptr_is_present(orig_ht.is_null()) {
                             if zval_gc_flags((*orig_ht).gc.u.type_info) & GC_IMMUTABLE as uint32_t
                                 == 0
                             {
@@ -14308,13 +14308,13 @@ unsafe extern "C" fn mb_recursive_convert_variable(
                 _count = _count.wrapping_sub(1);
             }
         }
-        if !ht.is_null() && ht != orig_ht {
+        if php_zend_type_core::ptr_is_present(ht.is_null()) && ht != orig_ht {
             if zval_gc_flags((*ht).gc.u.type_info) & GC_IMMUTABLE as uint32_t == 0 {
                 (*ht).gc.u.type_info &= !(((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int)
                     << GC_FLAGS_SHIFT) as uint32_t;
             }
         }
-        if !orig_ht.is_null() {
+        if php_zend_type_core::ptr_is_present(orig_ht.is_null()) {
             if zval_gc_flags((*orig_ht).gc.u.type_info) & GC_IMMUTABLE as uint32_t == 0 {
                 (*orig_ht).gc.u.type_info &= !(((1 as ::core::ffi::c_int)
                     << 5 as ::core::ffi::c_int)
@@ -14458,12 +14458,12 @@ pub unsafe extern "C" fn zif_mb_convert_variables(
         return;
     }
     to_encoding = php_mb_get_encoding(to_enc_str, 1 as uint32_t);
-    if to_encoding.is_null() {
+    if php_zend_type_core::ptr_is_absent(to_encoding.is_null()) {
         return;
     }
     from_encoding = mbstring_globals.current_internal_encoding;
     let mut order_significant: bool = true_0 != 0;
-    if !from_enc_ht.is_null() {
+    if php_zend_type_core::ptr_is_present(from_enc_ht.is_null()) {
         if from_enc_ht == mbstring_globals.all_encodings_list {
             order_significant = false_0 != 0;
         }
@@ -14533,7 +14533,7 @@ pub unsafe extern "C" fn zif_mb_convert_variables(
                 _efree(elist as *mut ::core::ffi::c_void);
                 _efree(val_list as *mut ::core::ffi::c_void);
                 _efree(len_list as *mut ::core::ffi::c_void);
-                if executor_globals.exception.is_null() {
+                if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                     php_error_docref(
                         ::core::ptr::null::<::core::ffi::c_char>(),
                         E_WARNING,
@@ -14557,7 +14557,7 @@ pub unsafe extern "C" fn zif_mb_convert_variables(
         );
         _efree(val_list as *mut ::core::ffi::c_void);
         _efree(len_list as *mut ::core::ffi::c_void);
-        if from_encoding.is_null() {
+        if php_zend_type_core::ptr_is_absent(from_encoding.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -14579,7 +14579,7 @@ pub unsafe extern "C" fn zif_mb_convert_variables(
             zv_1 = &raw mut (*(*zv_1).value.ref_0).val as *mut zval;
         }
         if mb_recursive_convert_variable(zv_1, from_encoding, to_encoding) {
-            if executor_globals.exception.is_null() {
+            if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     E_WARNING,
@@ -14977,11 +14977,11 @@ pub unsafe extern "C" fn zif_mb_encode_numericentity(
         return;
     }
     let mut enc: *const mbfl_encoding = php_mb_get_encoding(encoding, 3 as uint32_t);
-    if enc.is_null() {
+    if php_zend_type_core::ptr_is_absent(enc.is_null()) {
         return;
     }
     let mut convmap: *mut uint32_t = make_conversion_map(target_hash, &raw mut conversion_map_size);
-    if convmap.is_null() {
+    if php_zend_type_core::ptr_is_absent(convmap.is_null()) {
         return;
     }
     let mut __z_3: *mut zval = return_value;
@@ -15451,11 +15451,11 @@ pub unsafe extern "C" fn zif_mb_decode_numericentity(
         return;
     }
     let mut enc: *const mbfl_encoding = php_mb_get_encoding(encoding, 3 as uint32_t);
-    if enc.is_null() {
+    if php_zend_type_core::ptr_is_absent(enc.is_null()) {
         return;
     }
     let mut convmap: *mut uint32_t = make_conversion_map(target_hash, &raw mut conversion_map_size);
-    if convmap.is_null() {
+    if php_zend_type_core::ptr_is_absent(convmap.is_null()) {
         return;
     }
     let mut __z_2: *mut zval = return_value;
@@ -15496,7 +15496,7 @@ unsafe extern "C" fn _php_mbstr_parse_mail_headers(
                     token_pos = token_pos.wrapping_add(1);
                 }
                 if state == 0 as ::core::ffi::c_int || state == 1 as ::core::ffi::c_int {
-                    if !token.is_null() && token_pos > 0 as size_t {
+                    if php_zend_type_core::ptr_is_present(token.is_null()) && token_pos > 0 as size_t {
                         fld_name = zend_string_init(token, token_pos, 0 as ::core::ffi::c_int != 0)
                             as *mut zend_string;
                     }
@@ -15570,15 +15570,15 @@ unsafe extern "C" fn _php_mbstr_parse_mail_headers(
                 match current_block_64 {
                     12794922966266916975 => {
                         if crlf_state == -(1 as ::core::ffi::c_int) {
-                            if !token.is_null() && token_pos > 0 as size_t {
+                            if php_zend_type_core::ptr_is_present(token.is_null()) && token_pos > 0 as size_t {
                                 fld_val = zend_string_init(
                                     token,
                                     token_pos,
                                     0 as ::core::ffi::c_int != 0,
                                 ) as *mut zend_string;
                             }
-                            if !fld_name.is_null() {
-                                if !fld_val.is_null() {
+                            if php_zend_type_core::ptr_is_present(fld_name.is_null()) {
+                                if php_zend_type_core::ptr_is_present(fld_val.is_null()) {
                                     let mut val: zval = _zval_struct {
                                         value: _zend_value { lval: 0 },
                                         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -15636,12 +15636,12 @@ unsafe extern "C" fn _php_mbstr_parse_mail_headers(
         state = 3 as ::core::ffi::c_int;
     }
     if state == 3 as ::core::ffi::c_int {
-        if !token.is_null() && token_pos > 0 as size_t {
+        if php_zend_type_core::ptr_is_present(token.is_null()) && token_pos > 0 as size_t {
             fld_val = zend_string_init(token, token_pos, 0 as ::core::ffi::c_int != 0)
                 as *mut zend_string;
         }
-        if !fld_name.is_null() {
-            if !fld_val.is_null() {
+        if php_zend_type_core::ptr_is_present(fld_name.is_null()) {
+            if php_zend_type_core::ptr_is_present(fld_val.is_null()) {
                 let mut val_0: zval = _zval_struct {
                     value: _zend_value { lval: 0 },
                     u1: C2RustUnnamed_0 { type_info: 0 },
@@ -15718,7 +15718,7 @@ pub unsafe extern "C" fn zif_mb_send_mail(
     head_enc = &raw const mbfl_encoding_base64;
     body_enc = &raw const mbfl_encoding_base64;
     lang = mbfl_no2language(mbstring_globals.language);
-    if !lang.is_null() {
+    if php_zend_type_core::ptr_is_present(lang.is_null()) {
         tran_cs = mbfl_no2encoding((*lang).mail_charset);
         head_enc = mbfl_no2encoding((*lang).mail_header_encoding);
         body_enc = mbfl_no2encoding((*lang).mail_body_encoding);
@@ -15954,7 +15954,7 @@ pub unsafe extern "C" fn zif_mb_send_mail(
         }
         return;
     }
-    if !str_headers.is_null() {
+    if php_zend_type_core::ptr_is_present(str_headers.is_null()) {
         if zend_str_has_nul_byte(str_headers) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             zend_argument_value_error(
                 4 as uint32_t,
@@ -15968,9 +15968,9 @@ pub unsafe extern "C" fn zif_mb_send_mail(
             0 as size_t,
             2 as ::core::ffi::c_int,
         );
-    } else if !headers_ht.is_null() {
+    } else if php_zend_type_core::ptr_is_present(headers_ht.is_null()) {
         str_headers = php_mail_build_headers(headers_ht);
-        if !executor_globals.exception.is_null() {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
             return;
         }
     }
@@ -15980,7 +15980,7 @@ pub unsafe extern "C" fn zif_mb_send_mail(
         Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
         0 as ::core::ffi::c_int != 0,
     );
-    if !str_headers.is_null() {
+    if php_zend_type_core::ptr_is_present(str_headers.is_null()) {
         _php_mbstr_parse_mail_headers(
             &raw mut ht_headers,
             &raw mut (*str_headers).val as *mut ::core::ffi::c_char,
@@ -15992,7 +15992,7 @@ pub unsafe extern "C" fn zif_mb_send_mail(
         b"content-type\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t).wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !s.is_null() {
+    if php_zend_type_core::ptr_is_present(s.is_null()) {
         let mut tmp: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
         let mut param_name: *mut ::core::ffi::c_char =
             ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -16001,7 +16001,7 @@ pub unsafe extern "C" fn zif_mb_send_mail(
             &raw mut (*(*s).value.str_0).val as *mut ::core::ffi::c_char,
             ';' as i32,
         );
-        if !p.is_null() {
+        if php_zend_type_core::ptr_is_present(p.is_null()) {
             loop {
                 p = p.offset(1);
                 if !(*p as ::core::ffi::c_int == ' ' as i32
@@ -16016,7 +16016,7 @@ pub unsafe extern "C" fn zif_mb_send_mail(
                     b"= \0" as *const u8 as *const ::core::ffi::c_char,
                     &raw mut tmp,
                 );
-                if !param_name.is_null() {
+                if php_zend_type_core::ptr_is_present(param_name.is_null()) {
                     if strcasecmp(
                         param_name,
                         b"charset\0" as *const u8 as *const ::core::ffi::c_char,
@@ -16028,10 +16028,10 @@ pub unsafe extern "C" fn zif_mb_send_mail(
                             b"= \"\0" as *const u8 as *const ::core::ffi::c_char,
                             &raw mut tmp,
                         );
-                        if !charset.is_null() {
+                        if php_zend_type_core::ptr_is_present(charset.is_null()) {
                             _tran_cs = mbfl_name2encoding(charset);
                         }
-                        if _tran_cs.is_null() {
+                        if php_zend_type_core::ptr_is_absent(_tran_cs.is_null()) {
                             php_error_docref(
                                 ::core::ptr::null::<::core::ffi::c_char>(),
                                 E_WARNING,
@@ -16054,11 +16054,11 @@ pub unsafe extern "C" fn zif_mb_send_mail(
         b"content-transfer-encoding\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as size_t).wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !s.is_null() {
+    if php_zend_type_core::ptr_is_present(s.is_null()) {
         let mut _body_enc: *const mbfl_encoding = ::core::ptr::null::<mbfl_encoding>();
         _body_enc =
             mbfl_name2encoding(&raw mut (*(*s).value.str_0).val as *mut ::core::ffi::c_char);
-        match if !_body_enc.is_null() {
+        match if php_zend_type_core::ptr_is_present(_body_enc.is_null()) {
             (*_body_enc).no_encoding as ::core::ffi::c_int
         } else {
             mbfl_no_encoding_invalid as ::core::ffi::c_int
@@ -16156,7 +16156,7 @@ pub unsafe extern "C" fn zif_mb_send_mail(
         strlen(b"Subject: [PHP-jp nnnnnnnn]\0" as *const u8 as *const ::core::ffi::c_char)
             .wrapping_add(line_sep_len) as zend_long,
     );
-    if subject.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(subject.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return;
     }
     let mut msg_enc: *const mbfl_encoding = mbstring_globals.current_internal_encoding;
@@ -16196,7 +16196,7 @@ pub unsafe extern "C" fn zif_mb_send_mail(
         a: 0,
     };
     let mut empty: bool = true_0 != 0;
-    if !str_headers.is_null() && (*str_headers).len > 0 as size_t {
+    if php_zend_type_core::ptr_is_present(str_headers.is_null()) && (*str_headers).len > 0 as size_t {
         let mut len: size_t = (*str_headers).len;
         if *(&raw mut (*str_headers).val as *mut ::core::ffi::c_char)
             .offset(len.wrapping_sub(1 as size_t) as isize) as ::core::ffi::c_int
@@ -16248,7 +16248,7 @@ pub unsafe extern "C" fn zif_mb_send_mail(
                 .wrapping_sub(1 as size_t),
         );
         p = mbfl_encoding_preferred_mime_name(tran_cs) as *mut ::core::ffi::c_char;
-        if !p.is_null() {
+        if php_zend_type_core::ptr_is_present(p.is_null()) {
             smart_str_appendl(
                 &raw mut str,
                 PHP_MBSTR_MAIL_MIME_HEADER3.as_ptr(),
@@ -16270,7 +16270,7 @@ pub unsafe extern "C" fn zif_mb_send_mail(
                 .wrapping_sub(1 as size_t),
         );
         p = mbfl_encoding_preferred_mime_name(body_enc) as *mut ::core::ffi::c_char;
-        if p.is_null() {
+        if php_zend_type_core::ptr_is_absent(p.is_null()) {
             p = b"7bit\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
         }
         smart_str_appends(&raw mut str, p);
@@ -16282,9 +16282,9 @@ pub unsafe extern "C" fn zif_mb_send_mail(
         false_0 != 0,
         ::core::ptr::null_mut::<bool>(),
     );
-    if !force_extra_parameters.is_null() {
+    if php_zend_type_core::ptr_is_present(force_extra_parameters.is_null()) {
         extra_cmd = php_escape_shell_cmd(force_extra_parameters);
-    } else if !extra_cmd.is_null() {
+    } else if php_zend_type_core::ptr_is_present(extra_cmd.is_null()) {
         extra_cmd = php_escape_shell_cmd(extra_cmd);
     }
     (*return_value).u1.type_info = (if php_mail(
@@ -16292,7 +16292,7 @@ pub unsafe extern "C" fn zif_mb_send_mail(
         &raw mut (*subject).val as *mut ::core::ffi::c_char,
         message,
         &raw mut (*str_headers).val as *mut ::core::ffi::c_char,
-        if !extra_cmd.is_null() {
+        if php_zend_type_core::ptr_is_present(extra_cmd.is_null()) {
             &raw mut (*extra_cmd).val as *mut ::core::ffi::c_char
         } else {
             ::core::ptr::null_mut::<::core::ffi::c_char>()
@@ -16304,7 +16304,7 @@ pub unsafe extern "C" fn zif_mb_send_mail(
     } else {
         IS_FALSE
     }) as uint32_t;
-    if !extra_cmd.is_null() {
+    if php_zend_type_core::ptr_is_present(extra_cmd.is_null()) {
         zend_string_release_ex(extra_cmd as *mut zend_string, 0 as ::core::ffi::c_int != 0);
     }
     if to_r != to {
@@ -16313,7 +16313,7 @@ pub unsafe extern "C" fn zif_mb_send_mail(
     zend_string_release(subject as *mut zend_string);
     zend_string_free(conv as *mut zend_string);
     zend_hash_destroy(&raw mut ht_headers);
-    if !str_headers.is_null() {
+    if php_zend_type_core::ptr_is_present(str_headers.is_null()) {
         zend_string_release_ex(
             str_headers as *mut zend_string,
             0 as ::core::ffi::c_int != 0,
@@ -16406,7 +16406,7 @@ pub unsafe extern "C" fn zif_mb_get_info(
         }
         return;
     }
-    if type_0.is_null()
+    if php_zend_type_core::ptr_is_absent(type_0.is_null())
         || (*type_0).len
             == (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize)
                 .wrapping_sub(1 as usize)
@@ -16430,21 +16430,21 @@ pub unsafe extern "C" fn zif_mb_get_info(
         let mut __z_0: *mut zval = return_value;
         (*__z_0).value.arr = __arr_0 as *mut zend_array;
         (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
-        if !mbstring_globals.current_internal_encoding.is_null() {
+        if php_zend_type_core::ptr_is_present(mbstring_globals.current_internal_encoding.is_null()) {
             add_assoc_string(
                 return_value,
                 b"internal_encoding\0" as *const u8 as *const ::core::ffi::c_char,
                 (*mbstring_globals.current_internal_encoding).name as *mut ::core::ffi::c_char,
             );
         }
-        if !mbstring_globals.http_input_identify.is_null() {
+        if php_zend_type_core::ptr_is_present(mbstring_globals.http_input_identify.is_null()) {
             add_assoc_string(
                 return_value,
                 b"http_input\0" as *const u8 as *const ::core::ffi::c_char,
                 (*mbstring_globals.http_input_identify).name as *mut ::core::ffi::c_char,
             );
         }
-        if !mbstring_globals.current_http_output_encoding.is_null() {
+        if php_zend_type_core::ptr_is_present(mbstring_globals.current_http_output_encoding.is_null()) {
             add_assoc_string(
                 return_value,
                 b"http_output\0" as *const u8 as *const ::core::ffi::c_char,
@@ -16601,7 +16601,7 @@ pub unsafe extern "C" fn zif_mb_get_info(
                 .wrapping_sub(1 as size_t),
         ) == 0
     {
-        if !mbstring_globals.http_input_identify.is_null() {
+        if php_zend_type_core::ptr_is_present(mbstring_globals.http_input_identify.is_null()) {
             let mut _s_0: *const ::core::ffi::c_char =
                 (*mbstring_globals.http_input_identify).name as *mut ::core::ffi::c_char;
             let mut __z_3: *mut zval = return_value;
@@ -17061,7 +17061,7 @@ unsafe extern "C" fn php_mb_check_encoding_recursive(
             {
                 entry = &raw mut (*(*entry).value.ref_0).val as *mut zval;
             }
-            if !key.is_null() {
+            if php_zend_type_core::ptr_is_present(key.is_null()) {
                 if !mb_check_str_encoding(key, encoding) {
                     valid = false_0 != 0;
                     break;
@@ -17078,7 +17078,7 @@ unsafe extern "C" fn php_mb_check_encoding_recursive(
                         (*entry).value.arr as *mut HashTable,
                         encoding,
                     ) {
-                        if !executor_globals.exception.is_null() as ::core::ffi::c_int
+                        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
                             as ::core::ffi::c_long
                             != 0
                         {
@@ -17218,10 +17218,10 @@ pub unsafe extern "C" fn zif_mb_check_encoding(
         return;
     }
     encoding = php_mb_get_encoding(enc, 2 as uint32_t);
-    if encoding.is_null() {
+    if php_zend_type_core::ptr_is_absent(encoding.is_null()) {
         return;
     }
-    if !input_ht.is_null() {
+    if php_zend_type_core::ptr_is_present(input_ht.is_null()) {
         (*return_value).u1.type_info =
             (if php_mb_check_encoding_recursive(input_ht, encoding) as ::core::ffi::c_int != 0 {
                 IS_TRUE
@@ -17229,7 +17229,7 @@ pub unsafe extern "C" fn zif_mb_check_encoding(
                 IS_FALSE
             }) as uint32_t;
         return;
-    } else if !input_str.is_null() {
+    } else if php_zend_type_core::ptr_is_present(input_str.is_null()) {
         (*return_value).u1.type_info =
             (if mb_check_str_encoding(input_str, encoding) as ::core::ffi::c_int != 0 {
                 IS_TRUE
@@ -17262,7 +17262,7 @@ unsafe extern "C" fn php_mb_ord(
     let mut enc: *const mbfl_encoding = ::core::ptr::null::<mbfl_encoding>();
     let mut no_enc: mbfl_no_encoding = mbfl_no_encoding_pass;
     enc = php_mb_get_encoding(enc_name, enc_name_arg_num);
-    if enc.is_null() {
+    if php_zend_type_core::ptr_is_absent(enc.is_null()) {
         return -(2 as ::core::ffi::c_int) as zend_long;
     }
     no_enc = (*enc).no_encoding;
@@ -17424,7 +17424,7 @@ unsafe extern "C" fn php_mb_chr(
     let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut buf: [::core::ffi::c_char; 4] = [0; 4];
     enc = php_mb_get_encoding(enc_name, enc_name_arg_num);
-    if enc.is_null() {
+    if php_zend_type_core::ptr_is_absent(enc.is_null()) {
         return ::core::ptr::null_mut::<zend_string>();
     }
     no_enc = (*enc).no_encoding;
@@ -17621,7 +17621,7 @@ pub unsafe extern "C" fn zif_mb_chr(
         return;
     }
     let mut ret: *mut zend_string = php_mb_chr(cp, enc, 2 as uint32_t);
-    if ret.is_null() {
+    if php_zend_type_core::ptr_is_absent(ret.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -17879,7 +17879,7 @@ pub unsafe extern "C" fn zif_mb_str_pad(
         return;
     }
     let mut encoding: *const mbfl_encoding = php_mb_get_encoding(encoding_str, 5 as uint32_t);
-    if encoding.is_null() {
+    if php_zend_type_core::ptr_is_absent(encoding.is_null()) {
         return;
     }
     let mut input_length: size_t = mb_get_strlen(input, encoding);
@@ -18000,7 +18000,7 @@ pub unsafe extern "C" fn zif_mb_str_pad(
                     false_0 != 0,
                     true_0 != 0,
                 ) as *mut zend_string;
-                if result.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if php_zend_type_core::ptr_is_absent(result.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                     zend_string_release_ex(
                         remaining_left_pad_str as *mut zend_string,
                         false_0 != 0,
@@ -18175,7 +18175,7 @@ pub unsafe extern "C" fn zif_mb_scrub(
         return;
     }
     let mut enc: *const mbfl_encoding = php_mb_get_encoding(enc_name, 2 as uint32_t);
-    if enc.is_null() {
+    if php_zend_type_core::ptr_is_absent(enc.is_null()) {
         return;
     }
     if enc == &raw const mbfl_encoding_utf8
@@ -18210,7 +18210,7 @@ pub unsafe extern "C" fn zif_mb_scrub(
 unsafe extern "C" fn php_mb_populate_current_detect_order_list() {
     let mut entry: *mut *const mbfl_encoding = ::core::ptr::null_mut::<*const mbfl_encoding>();
     let mut nentries: size_t = 0;
-    if !mbstring_globals.detect_order_list.is_null() && mbstring_globals.detect_order_list_size != 0
+    if php_zend_type_core::ptr_is_present(mbstring_globals.detect_order_list.is_null()) && mbstring_globals.detect_order_list_size != 0
     {
         nentries = mbstring_globals.detect_order_list_size;
         entry = _safe_emalloc(
@@ -18250,9 +18250,9 @@ pub unsafe extern "C" fn php_mb_mbchar_bytes(
     mut s: *const ::core::ffi::c_char,
     mut enc: *const mbfl_encoding,
 ) -> size_t {
-    if !enc.is_null() {
-        if !(*enc).mblen_table.is_null() {
-            if !s.is_null() {
+    if php_zend_type_core::ptr_is_present(enc.is_null()) {
+        if php_zend_type_core::ptr_is_present((*enc).mblen_table.is_null()) {
+            if php_zend_type_core::ptr_is_present(s.is_null()) {
                 return *(*enc)
                     .mblen_table
                     .offset(*(s as *mut ::core::ffi::c_uchar) as isize)
@@ -19408,11 +19408,11 @@ pub unsafe extern "C" fn zif_mb_encode_mimeheader(
         }
         return;
     }
-    if !charset_name.is_null() {
+    if php_zend_type_core::ptr_is_present(charset_name.is_null()) {
         charset = php_mb_get_encoding(charset_name, 2 as uint32_t);
-        if charset.is_null() {
+        if php_zend_type_core::ptr_is_absent(charset.is_null()) {
             return;
-        } else if (*charset).mime_name.is_null()
+        } else if php_zend_type_core::ptr_is_absent((*charset).mime_name.is_null())
             || *(*charset)
                 .mime_name
                 .offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
@@ -19429,7 +19429,7 @@ pub unsafe extern "C" fn zif_mb_encode_mimeheader(
         }
     } else {
         let mut lang: *const mbfl_language = mbfl_no2language(mbstring_globals.language);
-        if !lang.is_null() {
+        if php_zend_type_core::ptr_is_present(lang.is_null()) {
             charset = mbfl_no2encoding((*lang).mail_charset);
             let mut transenc: *const mbfl_encoding = mbfl_no2encoding((*lang).mail_header_encoding);
             let mut t: ::core::ffi::c_char =
@@ -19439,7 +19439,7 @@ pub unsafe extern "C" fn zif_mb_encode_mimeheader(
             }
         }
     }
-    if !transenc_name.is_null() && (*transenc_name).len > 0 as size_t {
+    if php_zend_type_core::ptr_is_present(transenc_name.is_null()) && (*transenc_name).len > 0 as size_t {
         let mut t_0: ::core::ffi::c_char = *(&raw mut (*transenc_name).val
             as *mut ::core::ffi::c_char)
             .offset(0 as ::core::ffi::c_int as isize);
@@ -19456,7 +19456,7 @@ pub unsafe extern "C" fn zif_mb_encode_mimeheader(
         linefeed_len,
         indent,
     );
-    if ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return;
     }
     let mut __z_4: *mut zval = return_value;
@@ -19758,7 +19758,7 @@ unsafe extern "C" fn mime_header_decode_encoded_word(
         '?' as i32,
         e.offset_from(charset) as ::core::ffi::c_long as size_t,
     ) as *mut ::core::ffi::c_uchar;
-    if charset_end.is_null() {
+    if php_zend_type_core::ptr_is_absent(charset_end.is_null()) {
         return ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     }
     let mut encoding: *mut ::core::ffi::c_uchar =
@@ -19777,7 +19777,7 @@ unsafe extern "C" fn mime_header_decode_encoded_word(
     );
     let mut incode: *const mbfl_encoding = mbfl_name2encoding(charset_name);
     _efree(charset_name as *mut ::core::ffi::c_void);
-    if incode.is_null() {
+    if php_zend_type_core::ptr_is_absent(incode.is_null()) {
         return ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     }
     let mut end_marker: *mut ::core::ffi::c_uchar = zend_memnstr(
@@ -19786,7 +19786,7 @@ unsafe extern "C" fn mime_header_decode_encoded_word(
         2 as size_t,
         e as *const ::core::ffi::c_char,
     ) as *mut ::core::ffi::c_uchar;
-    if !end_marker.is_null() {
+    if php_zend_type_core::ptr_is_present(end_marker.is_null()) {
         e = end_marker;
     } else if p < e
         && *e.offset(-(1 as ::core::ffi::c_int as isize)) as ::core::ffi::c_int == '?' as i32
@@ -20030,12 +20030,12 @@ unsafe extern "C" fn mb_mime_header_decode(
                 (e.offset_from(p) as ::core::ffi::c_long - 2 as ::core::ffi::c_long) as size_t,
             )
                 as *mut ::core::ffi::c_uchar;
-            if !incode_end.is_null()
+            if php_zend_type_core::ptr_is_present(incode_end.is_null())
                 && e.offset_from(incode_end) as ::core::ffi::c_long >= 3 as ::core::ffi::c_long
             {
                 let mut temp: *mut ::core::ffi::c_uchar =
                     mime_header_decode_encoded_word(p, e, outcode, &raw mut buf, &raw mut state);
-                if !temp.is_null() {
+                if php_zend_type_core::ptr_is_present(temp.is_null()) {
                     p = temp;
                     if p < e
                         && (*p as ::core::ffi::c_int == '\n' as i32
@@ -20857,7 +20857,7 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if (*str).s.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         current_block_11 = 6072513760585976796;
     } else {
         len = len.wrapping_add((*(*str).s).len);
@@ -20908,14 +20908,14 @@ unsafe extern "C" fn smart_str_alloc(
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_0(mut str: *mut smart_str) {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         *(&raw mut (*(*str).s).val as *mut ::core::ffi::c_char).offset((*(*str).s).len as isize) =
             '\0' as i32 as ::core::ffi::c_char;
     }
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_trim_to_size_ex(mut str: *mut smart_str, mut persistent: bool) {
-    if !(*str).s.is_null() && (*str).a > (*(*str).s).len {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) && (*str).a > (*(*str).s).len {
         (*str).s = zend_string_realloc((*str).s as *mut zend_string, (*(*str).s).len, persistent)
             as *mut zend_string;
         (*str).a = (*(*str).s).len;
@@ -20926,7 +20926,7 @@ unsafe extern "C" fn smart_str_extract_ex(
     mut str: *mut smart_str,
     mut persistent: bool,
 ) -> *mut zend_string {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         let mut res: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         smart_str_0(str);
         smart_str_trim_to_size_ex(str, persistent);

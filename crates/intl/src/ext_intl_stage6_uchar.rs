@@ -21,7 +21,7 @@ unsafe fn convert_cp(
     string_codepoint: *mut zend_string,
     mut int_codepoint: i64,
 ) -> Option<i32> {
-    if !string_codepoint.is_null() {
+    if php_zend_type_core::ptr_is_present(string_codepoint.is_null()) {
         let bytes = zstr_bytes(string_codepoint);
         if bytes.len() > i32::MAX as usize {
             intl_error_set_code(::core::ptr::null_mut(), U_ILLEGAL_ARGUMENT_ERROR);
@@ -172,7 +172,7 @@ unsafe fn parse_cp_arg(
     }
     let (s, l) = parse_str_or_long(arg, 1)?;
     let cp = convert_cp(s, l)?;
-    Some((cp, !s.is_null()))
+    Some((cp, php_zend_type_core::ptr_is_present(s.is_null())))
 }
 
 /// INTL_CHECK_STATUS(err, msg): true = failed (false set).
@@ -618,7 +618,7 @@ pub unsafe extern "C" fn zim_IntlChar_getPropertyName(
         return;
     }
     let ret = u_getPropertyName(property as i32, name_choice as i32);
-    if !ret.is_null() {
+    if php_zend_type_core::ptr_is_present(ret.is_null()) {
         retval_stringl(return_value, ret, libc_strlen(ret));
     } else {
         intl_error_set_code(::core::ptr::null_mut(), U_ILLEGAL_ARGUMENT_ERROR);
@@ -668,7 +668,7 @@ pub unsafe extern "C" fn zim_IntlChar_getPropertyValueName(
         return;
     }
     let ret = u_getPropertyValueName(property as i32, value as i32, name_choice as i32);
-    if !ret.is_null() {
+    if php_zend_type_core::ptr_is_present(ret.is_null()) {
         retval_stringl(return_value, ret, libc_strlen(ret));
     } else {
         intl_error_set_code(::core::ptr::null_mut(), U_ILLEGAL_ARGUMENT_ERROR);
@@ -721,7 +721,7 @@ unsafe fn cp_and_opt_long(
         return None;
     }
     let (s, l) = parse_str_or_long(arg, 1)?;
-    Some((convert_cp(s, l)?, !s.is_null(), opt))
+    Some((convert_cp(s, l)?, php_zend_type_core::ptr_is_present(s.is_null()), opt))
 }
 
 #[no_mangle]

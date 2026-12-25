@@ -301,7 +301,7 @@ unsafe extern "C" fn mb_convert_buf_ensure(
                     .wrapping_add(1 as size_t),
             )
         }) as *mut zend_string;
-        if newstr.is_null() {
+        if php_zend_type_core::ptr_is_absent(newstr.is_null()) {
             (*buf).out = *out;
             (*buf).limit = *limit;
             return FAILURE;

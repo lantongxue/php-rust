@@ -122,7 +122,7 @@ unsafe fn php_intl_idn_to_46(
     }
     *zstr_val(buffer).add(len as usize) = 0;
     zstr_set_len(buffer, len as usize);
-    if !idna_info.is_null() {
+    if php_zend_type_core::ptr_is_present(idna_info.is_null()) {
         add_assoc_str_ex(
             idna_info,
             b"result\0".as_ptr() as *const ::core::ffi::c_char,
@@ -193,9 +193,9 @@ unsafe fn php_intl_idn_handoff(
         );
         return;
     }
-    if !idna_info.is_null() {
+    if php_zend_type_core::ptr_is_present(idna_info.is_null()) {
         idna_info = zend_try_array_init(idna_info);
-        if idna_info.is_null() {
+        if php_zend_type_core::ptr_is_absent(idna_info.is_null()) {
             return;
         }
     }
