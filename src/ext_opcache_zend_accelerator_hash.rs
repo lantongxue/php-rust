@@ -845,20 +845,81 @@ pub struct _zend_accel_hash_entry {
     pub hash_value: zend_ulong,
     pub key: *mut zend_string,
     pub next: *mut zend_accel_hash_entry,
-    pub data: *mut ::core::ffi::c_void,
-    pub indirect: bool,
+    /* Tagged pointer: bit 0 (ZEND_ACCEL_HASH_INDIRECT) selects an
+     * indirect entry; otherwise a script. Published/consumed with
+     * atomic release/acquire (zend_accelerator_hash.h, gh24319). */
+    pub data: uintptr_t,
 }
 pub type zend_accel_hash_entry = _zend_accel_hash_entry;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _zend_accel_hash {
-    pub hash_table: *mut *mut zend_accel_hash_entry,
+    /* Bucket heads are untagged entry addresses. */
+    pub hash_table: *mut uintptr_t,
     pub hash_entries: *mut zend_accel_hash_entry,
     pub num_entries: uint32_t,
     pub max_num_entries: uint32_t,
     pub num_direct_entries: uint32_t,
 }
 pub type zend_accel_hash = _zend_accel_hash;
+// zend_accelerator_hash.h (gh24319): entry.data is a tagged
+// uintptr_t; bit 0 set means indirect (points at another entry,
+// tag cleared), clear means a direct script pointer. Readers do
+// not take the writer lock, so the pointer and its kind are
+// published together with atomic release/acquire on the slot.
+// Slots are 8-byte aligned (hash_table from zend_shared_alloc;
+// entry is 32 bytes with data at offset 24), as AtomicUsize
+// requires. Static-inline helpers are copied per translation
+// unit, as upstream.
+pub const ZEND_ACCEL_HASH_INDIRECT: uintptr_t = 1;
+#[inline(always)]
+unsafe extern "C" fn zend_atomic_load_acquire_uintptr(
+    mut ptr: *const uintptr_t,
+) -> uintptr_t {
+    return ::core::sync::atomic::AtomicUsize::from_ptr(ptr as *mut usize)
+        .load(::core::sync::atomic::Ordering::Acquire);
+}
+#[inline(always)]
+unsafe extern "C" fn zend_atomic_store_release_uintptr(
+    mut ptr: *mut uintptr_t,
+    mut value: uintptr_t,
+) {
+    ::core::sync::atomic::AtomicUsize::from_ptr(ptr as *mut usize)
+        .store(value, ::core::sync::atomic::Ordering::Release);
+}
+#[inline(always)]
+unsafe extern "C" fn zend_accel_hash_load_entry(
+    mut ptr: *const uintptr_t,
+) -> *mut zend_accel_hash_entry {
+    return zend_atomic_load_acquire_uintptr(ptr) as *mut zend_accel_hash_entry;
+}
+#[inline(always)]
+unsafe extern "C" fn zend_accel_hash_store_entry(
+    mut ptr: *mut uintptr_t,
+    mut value: *mut zend_accel_hash_entry,
+) {
+    zend_atomic_store_release_uintptr(ptr, value as uintptr_t);
+}
+#[inline(always)]
+unsafe extern "C" fn zend_accel_hash_load_data(
+    mut entry: *const zend_accel_hash_entry,
+) -> uintptr_t {
+    return zend_atomic_load_acquire_uintptr(&raw const (*entry).data);
+}
+#[inline(always)]
+unsafe extern "C" fn zend_accel_hash_store_data(
+    mut entry: *mut zend_accel_hash_entry,
+    mut value: uintptr_t,
+) {
+    zend_atomic_store_release_uintptr(&raw mut (*entry).data, value);
+}
+#[inline(always)]
+unsafe extern "C" fn zend_accel_hash_indirect_target(
+    mut data: uintptr_t,
+) -> *mut zend_accel_hash_entry {
+    debug_assert!(data & ZEND_ACCEL_HASH_INDIRECT != 0);
+    return (data & !ZEND_ACCEL_HASH_INDIRECT) as *mut zend_accel_hash_entry;
+}
 pub type zend_accel_globals = _zend_accel_globals;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -996,7 +1057,7 @@ pub unsafe extern "C" fn zend_accel_hash_clean(mut accel_hash: *mut zend_accel_h
     memset(
         (*accel_hash).hash_table as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
-        (::core::mem::size_of::<*mut zend_accel_hash_entry>() as size_t)
+        (::core::mem::size_of::<uintptr_t>() as size_t)
             .wrapping_mul((*accel_hash).max_num_entries as size_t),
     );
 }
@@ -1019,9 +1080,9 @@ pub unsafe extern "C" fn zend_accel_hash_init(
     (*accel_hash).num_direct_entries = 0 as uint32_t;
     (*accel_hash).max_num_entries = hash_size;
     (*accel_hash).hash_table = zend_shared_alloc(
-        (::core::mem::size_of::<*mut zend_accel_hash_entry>() as size_t)
+        (::core::mem::size_of::<uintptr_t>() as size_t)
             .wrapping_mul((*accel_hash).max_num_entries as size_t),
-    ) as *mut *mut zend_accel_hash_entry;
+    ) as *mut uintptr_t;
     if (*accel_hash).hash_table.is_null() {
         zend_accel_error_noreturn(
             ACCEL_LOG_FATAL,
@@ -1041,7 +1102,7 @@ pub unsafe extern "C" fn zend_accel_hash_init(
     memset(
         (*accel_hash).hash_table as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
-        (::core::mem::size_of::<*mut zend_accel_hash_entry>() as size_t)
+        (::core::mem::size_of::<uintptr_t>() as size_t)
             .wrapping_mul((*accel_hash).max_num_entries as size_t),
     );
 }
@@ -1057,38 +1118,55 @@ pub unsafe extern "C" fn zend_accel_hash_update(
     let mut entry: *mut zend_accel_hash_entry = ::core::ptr::null_mut::<zend_accel_hash_entry>();
     let mut indirect_bucket: *mut zend_accel_hash_entry =
         ::core::ptr::null_mut::<zend_accel_hash_entry>();
+    debug_assert!(
+        !data.is_null() && data as uintptr_t & ZEND_ACCEL_HASH_INDIRECT == 0
+    );
     if indirect {
+        let mut target: uintptr_t = 0;
         indirect_bucket = data as *mut zend_accel_hash_entry;
-        while (*indirect_bucket).indirect {
-            indirect_bucket = (*indirect_bucket).data as *mut zend_accel_hash_entry;
+        target = zend_accel_hash_load_data(indirect_bucket);
+        while target & ZEND_ACCEL_HASH_INDIRECT != 0 {
+            indirect_bucket = zend_accel_hash_indirect_target(target);
+            target = zend_accel_hash_load_data(indirect_bucket);
         }
     }
     hash_value = zend_string_hash_val(key as *mut zend_string);
     hash_value ^= accel_globals.root_hash;
     index = hash_value.wrapping_rem((*accel_hash).max_num_entries as zend_ulong);
-    entry = *(*accel_hash).hash_table.offset(index as isize);
+    /* try to see if the element already exists in the hash */
+    entry = zend_accel_hash_load_entry((*accel_hash).hash_table.offset(index as isize));
     while !entry.is_null() {
         if (*entry).hash_value == hash_value
             && zend_string_equals((*entry).key, key) as ::core::ffi::c_int != 0
         {
-            if (*entry).indirect {
-                if !indirect_bucket.is_null() {
-                    (*entry).data = indirect_bucket as *mut ::core::ffi::c_void;
-                } else {
-                    let ref mut fresh0 = (*((*entry).data as *mut zend_accel_hash_entry)).data;
-                    *fresh0 = data;
+            let mut old_data: uintptr_t = zend_accel_hash_load_data(entry);
+            if !indirect_bucket.is_null() {
+                /* The target was resolved under the writer lock. Do not
+                 * create a self-reference when an existing alias resolves
+                 * back to us. */
+                if indirect_bucket != entry {
+                    if old_data & ZEND_ACCEL_HASH_INDIRECT == 0 {
+                        (*accel_hash).num_direct_entries =
+                            (*accel_hash).num_direct_entries.wrapping_sub(1);
+                    }
+                    zend_accel_hash_store_data(
+                        entry,
+                        indirect_bucket as uintptr_t | ZEND_ACCEL_HASH_INDIRECT,
+                    );
                 }
-            } else if !indirect_bucket.is_null() {
-                (*accel_hash).num_direct_entries = (*accel_hash).num_direct_entries.wrapping_sub(1);
-                (*entry).data = indirect_bucket as *mut ::core::ffi::c_void;
-                (*entry).indirect = 1 as ::core::ffi::c_int != 0;
             } else {
-                (*entry).data = data;
+                let mut target: *mut zend_accel_hash_entry = entry;
+                while old_data & ZEND_ACCEL_HASH_INDIRECT != 0 {
+                    target = zend_accel_hash_indirect_target(old_data);
+                    old_data = zend_accel_hash_load_data(target);
+                }
+                zend_accel_hash_store_data(target, data as uintptr_t);
             }
             return entry;
         }
         entry = (*entry).next;
     }
+    /* Does not exist, add a new entry */
     if (*accel_hash).num_entries == (*accel_hash).max_num_entries {
         return ::core::ptr::null_mut::<zend_accel_hash_entry>();
     }
@@ -1096,18 +1174,17 @@ pub unsafe extern "C" fn zend_accel_hash_update(
     (*accel_hash).num_entries = (*accel_hash).num_entries.wrapping_add(1);
     entry = (*accel_hash).hash_entries.offset(fresh1 as isize) as *mut zend_accel_hash_entry;
     if indirect {
-        (*entry).data = indirect_bucket as *mut ::core::ffi::c_void;
-        (*entry).indirect = 1 as ::core::ffi::c_int != 0;
+        (*entry).data = indirect_bucket as uintptr_t | ZEND_ACCEL_HASH_INDIRECT;
     } else {
         (*accel_hash).num_direct_entries = (*accel_hash).num_direct_entries.wrapping_add(1);
-        (*entry).data = data;
-        (*entry).indirect = 0 as ::core::ffi::c_int != 0;
+        (*entry).data = data as uintptr_t;
     }
     (*entry).hash_value = hash_value;
     (*entry).key = key;
-    (*entry).next = *(*accel_hash).hash_table.offset(index as isize);
-    let ref mut fresh2 = *(*accel_hash).hash_table.offset(index as isize);
-    *fresh2 = entry;
+    (*entry).next =
+        zend_accel_hash_load_entry((*accel_hash).hash_table.offset(index as isize));
+    /* Publish only after both the entry and its referenced data are ready. */
+    zend_accel_hash_store_entry((*accel_hash).hash_table.offset(index as isize), entry);
     return entry;
 }
 #[inline(always)]
@@ -1122,22 +1199,21 @@ unsafe extern "C" fn zend_accel_hash_find_ex(
     hash_value = zend_string_hash_val(key as *mut zend_string);
     hash_value ^= accel_globals.root_hash;
     index = hash_value.wrapping_rem((*accel_hash).max_num_entries as zend_ulong);
-    entry = *(*accel_hash).hash_table.offset(index as isize);
+    entry = zend_accel_hash_load_entry((*accel_hash).hash_table.offset(index as isize));
     while !entry.is_null() {
         if (*entry).hash_value == hash_value
             && zend_string_equals((*entry).key, key) as ::core::ffi::c_int != 0
         {
-            if (*entry).indirect {
-                if data != 0 {
-                    return (*((*entry).data as *mut zend_accel_hash_entry)).data;
-                } else {
-                    return (*entry).data;
-                }
-            } else if data != 0 {
-                return (*entry).data;
-            } else {
-                return entry as *mut ::core::ffi::c_void;
+            let mut value: uintptr_t = zend_accel_hash_load_data(entry);
+            while value & ZEND_ACCEL_HASH_INDIRECT != 0 {
+                entry = zend_accel_hash_indirect_target(value);
+                value = zend_accel_hash_load_data(entry);
             }
+            return if data != 0 {
+                value as *mut ::core::ffi::c_void
+            } else {
+                entry as *mut ::core::ffi::c_void
+            };
         }
         entry = (*entry).next;
     }
@@ -1171,19 +1247,22 @@ pub unsafe extern "C" fn zend_accel_hash_unlink(
     hash_value = zend_string_hash_val(key as *mut zend_string);
     hash_value ^= accel_globals.root_hash;
     index = hash_value.wrapping_rem((*accel_hash).max_num_entries as zend_ulong);
-    entry = *(*accel_hash).hash_table.offset(index as isize);
+    entry = zend_accel_hash_load_entry((*accel_hash).hash_table.offset(index as isize));
     while !entry.is_null() {
         if (*entry).hash_value == hash_value
             && zend_string_equals((*entry).key, key) as ::core::ffi::c_int != 0
         {
-            if !(*entry).indirect {
-                (*accel_hash).num_direct_entries = (*accel_hash).num_direct_entries.wrapping_sub(1);
+            if zend_accel_hash_load_data(entry) & ZEND_ACCEL_HASH_INDIRECT == 0 {
+                (*accel_hash).num_direct_entries =
+                    (*accel_hash).num_direct_entries.wrapping_sub(1);
             }
             if !last_entry.is_null() {
                 (*last_entry).next = (*entry).next;
             } else {
-                let ref mut fresh3 = *(*accel_hash).hash_table.offset(index as isize);
-                *fresh3 = (*entry).next;
+                zend_accel_hash_store_entry(
+                    (*accel_hash).hash_table.offset(index as isize),
+                    (*entry).next,
+                );
             }
             return SUCCESS as ::core::ffi::c_int;
         }

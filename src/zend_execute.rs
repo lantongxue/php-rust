@@ -15119,6 +15119,7 @@ static mut zend_opcode_handlers: *const zend_vm_opcode_handler_t =
     ::core::ptr::null::<zend_vm_opcode_handler_t>();
 static mut zend_handlers_count: ::core::ffi::c_int = 0;
 pub const ZEND_VM_ENTER_BIT: uintptr_t = 1 as ::core::ffi::c_int as uintptr_t;
+pub const ZEND_VM_ENTER_CHECK_BIT: uintptr_t = 2 as ::core::ffi::c_int as uintptr_t;
 #[inline(never)]
 unsafe extern "C" fn zend_add_helper_SPEC(
     mut execute_data: *mut zend_execute_data,
@@ -17243,7 +17244,7 @@ unsafe extern "C" fn ZEND_DO_UCALL_SPEC_RETVAL_UNUSED_HANDLER(
         execute_data,
     );
     opline = (*execute_data).opline as *const zend_op;
-    return (opline as uintptr_t | ZEND_VM_ENTER_BIT) as *mut zend_op;
+    return (opline as uintptr_t | ZEND_VM_ENTER_BIT | ZEND_VM_ENTER_CHECK_BIT) as *mut zend_op;
 }
 unsafe extern "C" fn ZEND_DO_UCALL_SPEC_RETVAL_USED_HANDLER(
     mut execute_data: *mut zend_execute_data,
@@ -17266,7 +17267,7 @@ unsafe extern "C" fn ZEND_DO_UCALL_SPEC_RETVAL_USED_HANDLER(
         execute_data,
     );
     opline = (*execute_data).opline as *const zend_op;
-    return (opline as uintptr_t | ZEND_VM_ENTER_BIT) as *mut zend_op;
+    return (opline as uintptr_t | ZEND_VM_ENTER_BIT | ZEND_VM_ENTER_CHECK_BIT) as *mut zend_op;
 }
 unsafe extern "C" fn ZEND_DO_UCALL_SPEC_OBSERVER_HANDLER(
     mut execute_data: *mut zend_execute_data,
@@ -17293,7 +17294,7 @@ unsafe extern "C" fn ZEND_DO_UCALL_SPEC_OBSERVER_HANDLER(
     opline = (*execute_data).opline as *const zend_op;
     (*execute_data).opline = opline as *const zend_op;
     zend_observer_fcall_begin_specialized(execute_data, false_0 != 0);
-    return (opline as uintptr_t | ZEND_VM_ENTER_BIT) as *mut zend_op;
+    return (opline as uintptr_t | ZEND_VM_ENTER_BIT | ZEND_VM_ENTER_CHECK_BIT) as *mut zend_op;
 }
 unsafe extern "C" fn ZEND_DO_FCALL_BY_NAME_SPEC_RETVAL_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
@@ -17361,7 +17362,7 @@ unsafe extern "C" fn ZEND_DO_FCALL_BY_NAME_SPEC_RETVAL_UNUSED_HANDLER(
                     execute_data,
                 );
                 opline = (*execute_data).opline as *const zend_op;
-                return (opline as uintptr_t | ZEND_VM_ENTER_BIT) as *mut zend_op;
+                return (opline as uintptr_t | ZEND_VM_ENTER_BIT | ZEND_VM_ENTER_CHECK_BIT) as *mut zend_op;
             } else {
                 (*call).prev_execute_data = execute_data as *mut zend_execute_data;
                 executor_globals.current_execute_data = call as *mut _zend_execute_data;
@@ -17485,7 +17486,7 @@ unsafe extern "C" fn ZEND_DO_FCALL_BY_NAME_SPEC_RETVAL_USED_HANDLER(
                     execute_data,
                 );
                 opline = (*execute_data).opline as *const zend_op;
-                return (opline as uintptr_t | ZEND_VM_ENTER_BIT) as *mut zend_op;
+                return (opline as uintptr_t | ZEND_VM_ENTER_BIT | ZEND_VM_ENTER_CHECK_BIT) as *mut zend_op;
             } else {
                 (*call).prev_execute_data = execute_data as *mut zend_execute_data;
                 executor_globals.current_execute_data = call as *mut _zend_execute_data;
@@ -17613,7 +17614,7 @@ unsafe extern "C" fn ZEND_DO_FCALL_BY_NAME_SPEC_OBSERVER_HANDLER(
                 opline = (*execute_data).opline as *const zend_op;
                 (*execute_data).opline = opline as *const zend_op;
                 zend_observer_fcall_begin_specialized(execute_data, false_0 != 0);
-                return (opline as uintptr_t | ZEND_VM_ENTER_BIT) as *mut zend_op;
+                return (opline as uintptr_t | ZEND_VM_ENTER_BIT | ZEND_VM_ENTER_CHECK_BIT) as *mut zend_op;
             } else {
                 ret = ::core::ptr::null_mut::<zval>();
                 (*call).prev_execute_data = execute_data as *mut zend_execute_data;
@@ -17760,7 +17761,7 @@ unsafe extern "C" fn ZEND_DO_FCALL_SPEC_RETVAL_UNUSED_HANDLER(
                     != 0
                 {
                     opline = (*execute_data).opline as *const zend_op;
-                    return (opline as uintptr_t | ZEND_VM_ENTER_BIT) as *mut zend_op;
+                    return (opline as uintptr_t | ZEND_VM_ENTER_BIT | ZEND_VM_ENTER_CHECK_BIT) as *mut zend_op;
                 } else {
                     execute_data = (*execute_data).prev_execute_data as *mut zend_execute_data;
                     opline = (*execute_data).opline as *const zend_op;
@@ -17924,7 +17925,7 @@ unsafe extern "C" fn ZEND_DO_FCALL_SPEC_RETVAL_USED_HANDLER(
                     != 0
                 {
                     opline = (*execute_data).opline as *const zend_op;
-                    return (opline as uintptr_t | ZEND_VM_ENTER_BIT) as *mut zend_op;
+                    return (opline as uintptr_t | ZEND_VM_ENTER_BIT | ZEND_VM_ENTER_CHECK_BIT) as *mut zend_op;
                 } else {
                     execute_data = (*execute_data).prev_execute_data as *mut zend_execute_data;
                     opline = (*execute_data).opline as *const zend_op;
@@ -18092,7 +18093,7 @@ unsafe extern "C" fn ZEND_DO_FCALL_SPEC_OBSERVER_HANDLER(
                     opline = (*execute_data).opline as *const zend_op;
                     (*execute_data).opline = opline as *const zend_op;
                     zend_observer_fcall_begin_specialized(execute_data, false_0 != 0);
-                    return (opline as uintptr_t | ZEND_VM_ENTER_BIT) as *mut zend_op;
+                    return (opline as uintptr_t | ZEND_VM_ENTER_BIT | ZEND_VM_ENTER_CHECK_BIT) as *mut zend_op;
                 } else {
                     zend_observer_fcall_begin_specialized(execute_data, false_0 != 0);
                     execute_data = (*execute_data).prev_execute_data as *mut zend_execute_data;
@@ -21707,7 +21708,7 @@ unsafe extern "C" fn ZEND_USER_OPCODE_SPEC_HANDLER(
         ZEND_USER_OPCODE_ENTER => {
             execute_data = executor_globals.current_execute_data as *mut zend_execute_data;
             opline = (*execute_data).opline as *const zend_op;
-            return (opline as uintptr_t | ZEND_VM_ENTER_BIT) as *mut zend_op;
+            return (opline as uintptr_t | ZEND_VM_ENTER_BIT | ZEND_VM_ENTER_CHECK_BIT) as *mut zend_op;
         }
         ZEND_USER_OPCODE_LEAVE => {
             return (opline as uintptr_t | ZEND_VM_ENTER_BIT) as *mut zend_op;
@@ -22059,7 +22060,7 @@ unsafe extern "C" fn ZEND_CALL_TRAMPOLINE_SPEC_HANDLER(
             != 0
         {
             opline = (*execute_data).opline as *const zend_op;
-            return (opline as uintptr_t | ZEND_VM_ENTER_BIT) as *mut zend_op;
+            return (opline as uintptr_t | ZEND_VM_ENTER_BIT | ZEND_VM_ENTER_CHECK_BIT) as *mut zend_op;
         } else {
             execute_data = (*execute_data).prev_execute_data as *mut zend_execute_data;
             if !execute_data.is_null() {
@@ -22297,7 +22298,7 @@ unsafe extern "C" fn ZEND_CALL_TRAMPOLINE_SPEC_OBSERVER_HANDLER(
             opline = (*execute_data).opline as *const zend_op;
             (*execute_data).opline = opline as *const zend_op;
             zend_observer_fcall_begin_specialized(execute_data, false_0 != 0);
-            return (opline as uintptr_t | ZEND_VM_ENTER_BIT) as *mut zend_op;
+            return (opline as uintptr_t | ZEND_VM_ENTER_BIT | ZEND_VM_ENTER_CHECK_BIT) as *mut zend_op;
         } else {
             zend_observer_fcall_begin_specialized(execute_data, false_0 != 0);
             execute_data = (*execute_data).prev_execute_data as *mut zend_execute_data;
@@ -26719,7 +26720,7 @@ unsafe extern "C" fn ZEND_INCLUDE_OR_EVAL_SPEC_CONST_HANDLER(
         {
             execute_data = executor_globals.current_execute_data as *mut zend_execute_data;
             opline = (*execute_data).opline as *const zend_op;
-            return (opline as uintptr_t | ZEND_VM_ENTER_BIT) as *mut zend_op;
+            return (opline as uintptr_t | ZEND_VM_ENTER_BIT | ZEND_VM_ENTER_CHECK_BIT) as *mut zend_op;
         } else {
             (*call).This.u1.type_info |=
                 ((1 as ::core::ffi::c_int) << 17 as ::core::ffi::c_int) as uint32_t;
@@ -27102,7 +27103,7 @@ unsafe extern "C" fn ZEND_INCLUDE_OR_EVAL_SPEC_OBSERVER_HANDLER(
             }
             execute_data = executor_globals.current_execute_data as *mut zend_execute_data;
             opline = (*execute_data).opline as *const zend_op;
-            return (opline as uintptr_t | ZEND_VM_ENTER_BIT) as *mut zend_op;
+            return (opline as uintptr_t | ZEND_VM_ENTER_BIT | ZEND_VM_ENTER_CHECK_BIT) as *mut zend_op;
         } else {
             (*call).This.u1.type_info |=
                 ((1 as ::core::ffi::c_int) << 17 as ::core::ffi::c_int) as uint32_t;
@@ -31016,7 +31017,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_CONST_HANDLER(
                                 );
                                 (*execute_data).opline = (*hook).op_array.opcodes;
                                 opline = (*execute_data).opline as *const zend_op;
-                                return (opline as uintptr_t | ZEND_VM_ENTER_BIT) as *mut zend_op;
+                                return (opline as uintptr_t | ZEND_VM_ENTER_BIT | ZEND_VM_ENTER_CHECK_BIT) as *mut zend_op;
                             }
                             current_block = 17688141731389699982;
                         }
@@ -37983,7 +37984,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_TMPVAR_HANDLER(
                                 );
                                 (*execute_data).opline = (*hook).op_array.opcodes;
                                 opline = (*execute_data).opline as *const zend_op;
-                                return (opline as uintptr_t | ZEND_VM_ENTER_BIT) as *mut zend_op;
+                                return (opline as uintptr_t | ZEND_VM_ENTER_BIT | ZEND_VM_ENTER_CHECK_BIT) as *mut zend_op;
                             }
                             current_block = 17688141731389699982;
                         }
@@ -44289,7 +44290,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_CV_HANDLER(
                                 );
                                 (*execute_data).opline = (*hook).op_array.opcodes;
                                 opline = (*execute_data).opline as *const zend_op;
-                                return (opline as uintptr_t | ZEND_VM_ENTER_BIT) as *mut zend_op;
+                                return (opline as uintptr_t | ZEND_VM_ENTER_BIT | ZEND_VM_ENTER_CHECK_BIT) as *mut zend_op;
                             }
                             current_block = 17688141731389699982;
                         }
@@ -52906,7 +52907,7 @@ unsafe extern "C" fn ZEND_INCLUDE_OR_EVAL_SPEC_TMPVAR_HANDLER(
             );
             execute_data = executor_globals.current_execute_data as *mut zend_execute_data;
             opline = (*execute_data).opline as *const zend_op;
-            return (opline as uintptr_t | ZEND_VM_ENTER_BIT) as *mut zend_op;
+            return (opline as uintptr_t | ZEND_VM_ENTER_BIT | ZEND_VM_ENTER_CHECK_BIT) as *mut zend_op;
         } else {
             (*call).This.u1.type_info |=
                 ((1 as ::core::ffi::c_int) << 17 as ::core::ffi::c_int) as uint32_t;
@@ -55058,7 +55059,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CONST_HANDLER(
                                 );
                                 (*execute_data).opline = (*hook).op_array.opcodes;
                                 opline = (*execute_data).opline as *const zend_op;
-                                return (opline as uintptr_t | ZEND_VM_ENTER_BIT) as *mut zend_op;
+                                return (opline as uintptr_t | ZEND_VM_ENTER_BIT | ZEND_VM_ENTER_CHECK_BIT) as *mut zend_op;
                             }
                             current_block = 17688141731389699982;
                         }
@@ -59095,7 +59096,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_TMPVAR_HANDLER(
                                 );
                                 (*execute_data).opline = (*hook).op_array.opcodes;
                                 opline = (*execute_data).opline as *const zend_op;
-                                return (opline as uintptr_t | ZEND_VM_ENTER_BIT) as *mut zend_op;
+                                return (opline as uintptr_t | ZEND_VM_ENTER_BIT | ZEND_VM_ENTER_CHECK_BIT) as *mut zend_op;
                             }
                             current_block = 17688141731389699982;
                         }
@@ -62812,7 +62813,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CV_HANDLER(
                                 );
                                 (*execute_data).opline = (*hook).op_array.opcodes;
                                 opline = (*execute_data).opline as *const zend_op;
-                                return (opline as uintptr_t | ZEND_VM_ENTER_BIT) as *mut zend_op;
+                                return (opline as uintptr_t | ZEND_VM_ENTER_BIT | ZEND_VM_ENTER_CHECK_BIT) as *mut zend_op;
                             }
                             current_block = 17688141731389699982;
                         }
@@ -109167,7 +109168,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_CONST_INLINE_HANDLER(
                                 );
                                 (*execute_data).opline = (*hook).op_array.opcodes;
                                 opline = (*execute_data).opline as *const zend_op;
-                                return (opline as uintptr_t | ZEND_VM_ENTER_BIT) as *mut zend_op;
+                                return (opline as uintptr_t | ZEND_VM_ENTER_BIT | ZEND_VM_ENTER_CHECK_BIT) as *mut zend_op;
                             }
                             current_block = 17688141731389699982;
                         }
@@ -115994,7 +115995,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_TMPVAR_HANDLER(
                                 );
                                 (*execute_data).opline = (*hook).op_array.opcodes;
                                 opline = (*execute_data).opline as *const zend_op;
-                                return (opline as uintptr_t | ZEND_VM_ENTER_BIT) as *mut zend_op;
+                                return (opline as uintptr_t | ZEND_VM_ENTER_BIT | ZEND_VM_ENTER_CHECK_BIT) as *mut zend_op;
                             }
                             current_block = 17688141731389699982;
                         }
@@ -123522,7 +123523,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_CV_HANDLER(
                                 );
                                 (*execute_data).opline = (*hook).op_array.opcodes;
                                 opline = (*execute_data).opline as *const zend_op;
-                                return (opline as uintptr_t | ZEND_VM_ENTER_BIT) as *mut zend_op;
+                                return (opline as uintptr_t | ZEND_VM_ENTER_BIT | ZEND_VM_ENTER_CHECK_BIT) as *mut zend_op;
                             }
                             current_block = 17688141731389699982;
                         }
@@ -131054,7 +131055,7 @@ unsafe extern "C" fn ZEND_INCLUDE_OR_EVAL_SPEC_CV_HANDLER(
         {
             execute_data = executor_globals.current_execute_data as *mut zend_execute_data;
             opline = (*execute_data).opline as *const zend_op;
-            return (opline as uintptr_t | ZEND_VM_ENTER_BIT) as *mut zend_op;
+            return (opline as uintptr_t | ZEND_VM_ENTER_BIT | ZEND_VM_ENTER_CHECK_BIT) as *mut zend_op;
         } else {
             (*call).This.u1.type_info |=
                 ((1 as ::core::ffi::c_int) << 17 as ::core::ffi::c_int) as uint32_t;
@@ -136062,7 +136063,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_CONST_INLINE_HANDLER(
                                 );
                                 (*execute_data).opline = (*hook).op_array.opcodes;
                                 opline = (*execute_data).opline as *const zend_op;
-                                return (opline as uintptr_t | ZEND_VM_ENTER_BIT) as *mut zend_op;
+                                return (opline as uintptr_t | ZEND_VM_ENTER_BIT | ZEND_VM_ENTER_CHECK_BIT) as *mut zend_op;
                             }
                             current_block = 17688141731389699982;
                         }
@@ -148323,7 +148324,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_TMPVAR_HANDLER(
                                 );
                                 (*execute_data).opline = (*hook).op_array.opcodes;
                                 opline = (*execute_data).opline as *const zend_op;
-                                return (opline as uintptr_t | ZEND_VM_ENTER_BIT) as *mut zend_op;
+                                return (opline as uintptr_t | ZEND_VM_ENTER_BIT | ZEND_VM_ENTER_CHECK_BIT) as *mut zend_op;
                             }
                             current_block = 17688141731389699982;
                         }
@@ -164572,7 +164573,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_CV_HANDLER(
                                 );
                                 (*execute_data).opline = (*hook).op_array.opcodes;
                                 opline = (*execute_data).opline as *const zend_op;
-                                return (opline as uintptr_t | ZEND_VM_ENTER_BIT) as *mut zend_op;
+                                return (opline as uintptr_t | ZEND_VM_ENTER_BIT | ZEND_VM_ENTER_CHECK_BIT) as *mut zend_op;
                             }
                             current_block = 17688141731389699982;
                         }
@@ -172652,6 +172653,14 @@ unsafe extern "C" fn ZEND_NULL_HANDLER(
 // - zend_get_halt_op returns a real halt op whose handler sets
 //   r15 = NULL and returns (HYBRID_HALT_LABEL equivalent).
 // ---------------------------------------------------------------------------
+#[no_mangle]
+pub unsafe extern "C" fn php_rust_interrupt_helper(
+    execute_data: *mut zend_execute_data,
+    opline: *const zend_op,
+) -> *const zend_op {
+    zend_interrupt_helper_SPEC(execute_data, opline)
+}
+
 ::core::arch::global_asm!(
     ".text",
     ".globl php_rust_vm_loop",
@@ -172663,16 +172672,31 @@ unsafe extern "C" fn ZEND_NULL_HANDLER(
     "push r13",
     "push r14",
     "push r15",
-    "sub rsp, 48",
+    // Frame layout, rsp = JIT red zone base (16-aligned):
+    // [rsp, rsp+48) HYBRID JIT red zone (spill/call slots,
+    // written by JIT code), +48 orig_opline, +56
+    // orig_execute_data (upstream vm_stack_data), +64
+    // continue address, +72 magic. Handlers are entered by
+    // JMP, never CALL: a return address at [rsp] would sit
+    // in JIT spill slot 0 and be overwritten. Trampoline
+    // and halt exits recognise the magic frame and jump to
+    // the continue address instead of ret.
+    "sub rsp, 88",
     "mov r14, rdi",
     "mov r15, qword ptr [rdi]",
-    "2:",
+    "mov qword ptr [rsp + 48], r15",
+    "mov qword ptr [rsp + 56], r14",
+    "lea rax, [rip + php_rust_vm_loop_continue]",
+    "mov qword ptr [rsp + 64], rax",
+    "mov rax, 0x5048525553544d47",
+    "mov qword ptr [rsp + 72], rax",
+    ".globl php_rust_vm_loop_continue",
+    "php_rust_vm_loop_continue:",
     "test r15, r15",
     "jz 3f",
-    "call qword ptr [r15]",
-    "jmp 2b",
+    "jmp qword ptr [r15]",
     "3:",
-    "add rsp, 48",
+    "add rsp, 88",
     "pop r15",
     "pop r14",
     "pop r13",
@@ -172685,6 +172709,18 @@ unsafe extern "C" fn ZEND_NULL_HANDLER(
     ".type php_rust_halt_trampoline, @function",
     "php_rust_halt_trampoline:",
     "xor r15, r15",
+    "mov rax, 0x5048525553544d47",
+    "cmp qword ptr [rsp + 72], rax",
+    "jne 8f",
+    "lea rax, [rip + php_rust_vm_loop_continue]",
+    "cmp qword ptr [rsp + 64], rax",
+    "je 9f",
+    "lea rax, [rip + php_rust_call_hybrid_continue]",
+    "cmp qword ptr [rsp + 64], rax",
+    "jne 8f",
+    "9:",
+    "jmp qword ptr [rsp + 64]",
+    "8:",
     "ret",
     ".size php_rust_halt_trampoline, .-php_rust_halt_trampoline",
     ".globl php_rust_handler_trampoline",
@@ -172706,15 +172742,62 @@ unsafe extern "C" fn ZEND_NULL_HANDLER(
     "jz 4f",
     "test al, 1",
     "jz 5f",
+    // ENTER_BIT: frame switch. ENTER_CHECK_BIT (bit 2, set only
+    // at ZEND_VM_ENTER_EX sites) additionally runs the upstream
+    // HYBRID ZEND_VM_INTERRUPT_CHECK before entering the new
+    // frame: delayed OOM / timeout / interrupt function. LEAVE
+    // returns carry bit 1 only and must not check.
+    "test al, 2",
+    "jz 6f",
+    "and rax, -4",
+    "jz 4f",
+    "lea rcx, [rip + executor_globals]",
+    "mov r14, qword ptr [rcx + 512]",
+    "cmp byte ptr [rcx + 574], 0",
+    "je 5f",
+    "push rbp",
+    "mov rbp, rsp",
+    "and rsp, -16",
+    "mov rdi, r14",
+    "mov rsi, rax",
+    "call php_rust_interrupt_helper",
+    "mov rsp, rbp",
+    "pop rbp",
+    "and rax, -2",
+    "jz 4f",
+    "lea rcx, [rip + executor_globals]",
+    "mov r14, qword ptr [rcx + 512]",
+    "jmp 5f",
+    "6:",
     "and rax, -2",
     "jz 4f",
     "lea rcx, [rip + executor_globals]",
     "mov r14, qword ptr [rcx + 512]",
     "5:",
     "mov r15, rax",
-    "ret",
+    "jmp 7f",
     "4:",
     "xor r15, r15",
+    // Exit: jmp-entry (rsp = red zone base, magic frame)
+    // jumps to the loop continue address; call-entry
+    // (JIT ir_CALL handler, rsp below red zone) rets.
+    "7:",
+    // r10 scratch: rax must keep the result opline for
+    // CALL-convention callers of the trampoline
+    // (ZEND_USER_OPCODE_DISPATCH calls the handler as
+    // fn(execute_data, opline) -> opline, gh24081).
+    "mov r10, 0x5048525553544d47",
+    "cmp qword ptr [rsp + 72], r10",
+    "jne 8f",
+    "lea r10, [rip + php_rust_vm_loop_continue]",
+    "cmp qword ptr [rsp + 64], r10",
+    "je 9f",
+    "lea r10, [rip + php_rust_call_hybrid_continue]",
+    "cmp qword ptr [rsp + 64], r10",
+    "jne 8f",
+    "9:",
+    "jmp qword ptr [rsp + 64]",
+    "8:",
     "ret",
     ".size php_rust_handler_trampoline, .-php_rust_handler_trampoline",
 );

@@ -10,54 +10,51 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-25，第 604 轮）
+## 当前状态（2026-12-25，第 605 轮）
 
-- 第 604 轮完成：**OPcache JIT 真启用
-  验收第一轮**。接线入口
-  （zend_jit_check_support/op_array/
-  script/blacklist_function 真身，
-  check_support 真返回 SUCCESS），
-  protect/unprotect 生命周期接通；
-  tls x86_64 232 行仍未译（ZTS 路径，
-  非 ZTS 构建不引用，明记）。
-  VM 改 HYBRID 桥：r14=execute_data、
-  r15=opline，每 handler 一个
-  trampoline，JIT 代码真编译真跑。
-  冒烟与 C 版一致：tracing/function
-  输出 332833500 / 60000，tracing
-  jit 状态 enabled/on/kind5/opt4/
-  buffer_free 67104981 与 C 版逐项
-  一致；function buffer_free 差 96 字节。
+- 第 605 轮完成：**OPcache JIT 真启用
+  验收收尾**。修掉 R604 新暴露的
+  全部 Rust 独有失败：HYBRID 桥
+  red-zone 帧布局（JIT spill 槽 0
+  不再压返回地址，gh9011/gh21710/
+  gh24337 崩溃）、ENTER 中断检查
+  恢复（软 OOM 回溯 GHSA-8mjj、
+  bug54268、gh17727）、OPcache hash
+  alias tagged-pointer 设计
+  （gh24319_001/002）、zend_system_id
+  finalize + disable_functions 顺序
+  （gh17733 file cache）、preload 后
+  interned storage 切换
+  （preload_restart_hot_counters）、
+  module-startup-only 不跑 re-arm
+  （gh8739 reader lock）、user opcode
+  dispatch 返回值保留（gh24081）。
+  JIT 真编译真跑，tracing/function
+  冒烟与 C 版一致；tls x86_64
+  232 行仍未译（ZTS 路径，非 ZTS
+  构建不引用，明记）。
 - **构建验证在香港 VPS**：本地测试
-  首跑 1,186/1,234（scanner 阶段
-  e2e 的 jit 状态期望仍是降级时代
-  数字，48 个失败；期望更新后
-  round603 单测复跑通过，另 2 个
-  已知环境差异）。VPS 盘剩 9.3G/39G。
+  1,232/1,235（A 804/807 含新 e2e
+  round605、B 339/339、小目标
+  89/89；3 失败为 cli-server 坏地址
+  文案、enchant provider 顺序两个
+  环境差异 + end_to_end_reflection
+  全量并行下失败、单跑通过）。
+  VPS 盘剩 17G/39G。
 - .phpt 对比组 **22,765 / 22,804**，
   未覆盖 **39**（com_dotnet 明确
   不做）。VPS 全量合并：C 版
-  20,880 过 / 374 失败 / 1,511 跳过，
-  Rust 版 20,869 / 385，Rust 独有
-  失败 **15** = 固定名单 7（6 mysqli
-  ghsa 抖动 + 1 cli-server 文案）
-  + 新暴露 8（opcache 测试此前因
-  runner 的 EXTENSIONS 判定整批
-  跳过，本轮修正后真跑：gh17733、
-  gh24319_002、jit gh17727/gh21710/
-  gh24337/preload_restart_hot_counters
-  共 6 个，另 Zend OOM 回溯
-  GHSA-8mjj、bug54268 共 2 个）。
-  oracle 独有 4，双边同失败 370。
-  强制 tracing 跑 opcache 全组
-  1,075 个：C 版 965/78/32，Rust 版
-  956/87，Rust 独有 9（多 gh8739、
-  jit gh9011 崩溃）。
-- 下一步：JIT 真启用验收收尾
-  （修上述新暴露失败）；其后 phpinfo
-  Rust 标识与 H11 退出码，再
-  Xdebug、event。php-test 更新已
-  按用户决定取消。
+  20,880 过 / 375 失败 / 1,510 跳过，
+  Rust 版 20,878 / 377，Rust 独有
+  失败 **7** = 固定名单（6 mysqli
+  ghsa 抖动 + 1 cli-server 文案），
+  稳态为 0；oracle 独有 5，
+  双边同失败 370。强制 tracing 跑
+  opcache 全组 1,075 个：双边同为
+  966/79/30，Rust 独有 0。
+- 下一步：phpinfo Rust 标识与 H11
+  退出码，再 Xdebug、event。
+  php-test 更新已按用户决定取消。
 
 ## 已落地
 

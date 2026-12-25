@@ -1361,6 +1361,16 @@ pub fn build_ini_entries(args: &[&str]) -> String {
 }
 
 pub unsafe fn request_startup() {
+    // Round 605: the harness re-runs the MINIT region every
+    // request; C runs MINIT under permanent interned storage
+    // and switches to request storage at RINIT. A preload
+    // cycle left the request (accel) handlers installed, so
+    // the second request's MINIT interned through
+    // accel_new_interned_string_for_php with counted=false
+    // and got refcounted strings back (preload_restart_
+    // hot_counters fatal). Switch to permanent here, back to
+    // request before the OPcache re-arm below.
+    crate::zend_string::zend_interned_strings_switch_storage(false);
     // Round 60: save the real thread errno for the server-mode
     // restore after the startup Onces below (see there).
     let saved_errno = unsafe { *libc::__errno_location() };
@@ -6644,6 +6654,31 @@ pub unsafe fn request_startup() {
     OPCACHE_STARTUP.call_once(|| unsafe {
         accel::start_accel_extension();
         ze::zend_startup_extensions();
+        // Round 605: mirror php_module_startup's tail order
+        // (main/main.c:2409-2425): zend_disable_functions, then
+        // zend_finalize_system_id, then zend_post_startup
+        // (accel_post_startup reads the id for the file cache
+        // path/log). The harness only ran startup_system_id, so
+        // zend_system_id stayed all-zero and every file-cache
+        // path collapsed to the cache directory itself
+        // (gh17733). disable_functions must be applied before
+        // finalize so the function-table entropy differs per
+        // disabled set; the per-request disable in
+        // run_script_inner stays (table rebuilt per request).
+        let mut df: *mut c_char = core::ptr::null_mut();
+        let _ = ini::cfg_get_string(
+            b"disable_functions\0".as_ptr() as *const c_char,
+            &mut df,
+        );
+        // Suppress the "Cannot disable function exit()"
+        // warning here: the per-request disable in
+        // run_script_inner emits it once, as C's single
+        // module-startup call does (disabling_exit.phpt).
+        let saved_error_reporting = ea::executor_globals.error_reporting;
+        ea::executor_globals.error_reporting = 0;
+        api::zend_disable_functions(df);
+        ea::executor_globals.error_reporting = saved_error_reporting;
+        crate::zend_system_id::zend_finalize_system_id();
         // Round 557: preloading runs for real. The translated
         // accel_post_startup (zend_post_startup_cb below) calls
         // accel_finish_startup, which runs the preload script in
@@ -6788,7 +6823,19 @@ pub unsafe fn request_startup() {
     // activate hook, in C's zend_activate order (extensions first,
     // then module RINITs — accel_activate only memsets the preload
     // run-time cache, so the order is unobservable here).
-    if accel::accel_startup_ok {
+    // Round 605: switch to request interned storage for the
+    // RINIT/execution phase (see request_startup top), and do
+    // not run the per-request re-arm during module-startup-
+    // only: the -S master took the OPcache reader lock there
+    // with no matching post-deactivate, workers forked with
+    // counted=true but no fcntl lock, and opcache_reset's
+    // restart stayed blocked until the master served (gh8739).
+    if !MODULE_STARTUP_ONLY.load(std::sync::atomic::Ordering::SeqCst) {
+        crate::zend_string::zend_interned_strings_switch_storage(true);
+    }
+    if accel::accel_startup_ok
+        && !MODULE_STARTUP_ONLY.load(std::sync::atomic::Ordering::SeqCst)
+    {
         unsafe {
             let compile_fn: unsafe extern "C" fn(
                 *mut accel::zend_file_handle,
