@@ -3073,7 +3073,7 @@ pub unsafe extern "C" fn OnUpdateEncode(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if php_zend_type_core::ptr_is_present(new_value.is_null()) && (*new_value).len != 0 {
+    if php_zend_type_core::ptr_is_present(new_value.is_null()) && php_zend_type_core::value_is_nonzero((*new_value).len) {
         let mut return_list: *mut *const zend_encoding = ::core::ptr::null_mut::<
             *const zend_encoding,
         >();
@@ -7409,7 +7409,7 @@ unsafe extern "C" fn php_ifd_get16u(
     mut value: *mut ::core::ffi::c_void,
     mut motorola_intel: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if motorola_intel != 0 {
+    if php_zend_type_core::value_is_nonzero(motorola_intel) {
         return (*(value as *mut uchar).offset(0 as ::core::ffi::c_int as isize)
             as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
             | *(value as *mut uchar).offset(1 as ::core::ffi::c_int as isize)
@@ -7432,7 +7432,7 @@ unsafe extern "C" fn php_ifd_get32u(
     mut motorola_intel: ::core::ffi::c_int,
 ) -> ::core::ffi::c_uint {
     let mut value: *mut uchar = void_value as *mut uchar;
-    if motorola_intel != 0 {
+    if php_zend_type_core::value_is_nonzero(motorola_intel) {
         return (*value.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_uint)
             << 24 as ::core::ffi::c_int
             | (*value.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_uint)
@@ -7455,7 +7455,7 @@ unsafe extern "C" fn php_ifd_get64u(
     mut motorola_intel: ::core::ffi::c_int,
 ) -> uint64_t {
     let mut value: *mut uchar = void_value as *mut uchar;
-    if motorola_intel != 0 {
+    if php_zend_type_core::value_is_nonzero(motorola_intel) {
         return (*value.offset(0 as ::core::ffi::c_int as isize) as uint64_t)
             << 56 as ::core::ffi::c_int
             | (*value.offset(1 as ::core::ffi::c_int as isize) as uint64_t)
@@ -7501,7 +7501,7 @@ unsafe extern "C" fn php_ifd_set16u(
     mut value: ::core::ffi::c_uint,
     mut motorola_intel: ::core::ffi::c_int,
 ) {
-    if motorola_intel != 0 {
+    if php_zend_type_core::value_is_nonzero(motorola_intel) {
         *data.offset(0 as ::core::ffi::c_int as isize) = ((value
             & 0xff00 as ::core::ffi::c_uint) >> 8 as ::core::ffi::c_int)
             as ::core::ffi::c_char;
@@ -7520,7 +7520,7 @@ unsafe extern "C" fn php_ifd_set32u(
     mut value: size_t,
     mut motorola_intel: ::core::ffi::c_int,
 ) {
-    if motorola_intel != 0 {
+    if php_zend_type_core::value_is_nonzero(motorola_intel) {
         *data.offset(0 as ::core::ffi::c_int as isize) = ((value
             & 0xff000000 as ::core::ffi::c_uint as size_t) >> 24 as ::core::ffi::c_int)
             as ::core::ffi::c_char;
@@ -7985,7 +7985,7 @@ unsafe extern "C" fn exif_file_sections_add(
     *fresh7 = ::core::ptr::null_mut::<uchar>();
     (*(*ImageInfo).file.list.offset(count as isize)).size = 0 as size_t;
     (*ImageInfo).file.count = count + 1 as ::core::ffi::c_int;
-    if size == 0 {
+    if php_zend_type_core::value_is_zero(size) {
         data = ::core::ptr::null_mut::<uchar>();
     } else if php_zend_type_core::ptr_is_absent(data.is_null()) {
         data = _safe_emalloc(size, 1 as size_t, 0 as size_t) as *mut uchar;
@@ -8040,7 +8040,7 @@ unsafe extern "C" fn exif_file_sections_realloc(
     return 0 as ::core::ffi::c_int;
 }
 unsafe extern "C" fn exif_file_sections_free(mut ImageInfo: *mut image_info_type) {
-    if (*ImageInfo).file.count != 0 {
+    if php_zend_type_core::value_is_nonzero((*ImageInfo).file.count) {
         let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
         while i < (*ImageInfo).file.count {
             if !(*(*ImageInfo).file.list.offset(i as isize)).data.is_null() {
@@ -8061,7 +8061,7 @@ unsafe extern "C" fn exif_alloc_image_info_data(
     mut info_list: *mut image_info_list,
 ) -> *mut image_info_data {
     if (*info_list).count == (*info_list).alloc_count {
-        let mut new_alloc_count: ::core::ffi::c_int = if (*info_list).alloc_count != 0 {
+        let mut new_alloc_count: ::core::ffi::c_int = if php_zend_type_core::value_is_nonzero((*info_list).alloc_count) {
             (*info_list).alloc_count * 2 as ::core::ffi::c_int
         } else {
             1 as ::core::ffi::c_int
@@ -8267,7 +8267,7 @@ unsafe extern "C" fn exif_iif_add_value(
     }
     match current_block_62 {
         11252724052741772967 => {
-            if length == 0 {
+            if php_zend_type_core::value_is_zero(length) {
                 current_block_62 = 1134115459065347084;
             } else {
                 current_block_62 = 7994277375802089919;
@@ -8497,7 +8497,7 @@ unsafe extern "C" fn add_assoc_image_info(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if sub_array != 0 {
+    if php_zend_type_core::value_is_nonzero(sub_array) {
         let mut __arr: *mut zend_array = if 0 != 0 {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
@@ -8805,13 +8805,13 @@ unsafe extern "C" fn add_assoc_image_info(
     }
     match current_block {
         9969331099394599648 => {
-            if sub_array != 0 {
+            if php_zend_type_core::value_is_nonzero(sub_array) {
                 zval_ptr_dtor(&raw mut tmpi);
             }
             return FAILURE;
         }
         _ => {
-            if sub_array != 0 {
+            if php_zend_type_core::value_is_nonzero(sub_array) {
                 add_assoc_zval(
                     value,
                     exif_get_sectionname(section_index),
@@ -8936,7 +8936,7 @@ unsafe extern "C" fn exif_ifd_make_value(
         0 as size_t,
     ) as *mut ::core::ffi::c_char;
     memset(value_ptr as *mut ::core::ffi::c_void, 0 as ::core::ffi::c_int, 4 as size_t);
-    if (*info_data).length == 0 {
+    if php_zend_type_core::value_is_zero((*info_data).length) {
         return value_ptr as *mut ::core::ffi::c_void;
     }
     if (*info_data).format as ::core::ffi::c_int == TAG_FMT_UNDEFINED
@@ -9051,8 +9051,8 @@ unsafe extern "C" fn exif_thumbnail_build(mut ImageInfo: *mut image_info_type) {
     let mut byte_count: ::core::ffi::c_int = 0;
     let mut info_list: *mut image_info_list = ::core::ptr::null_mut::<image_info_list>();
     let mut info_data: *mut image_info_data = ::core::ptr::null_mut::<image_info_data>();
-    if (*ImageInfo).read_thumbnail == 0 || (*ImageInfo).Thumbnail.offset == 0
-        || (*ImageInfo).Thumbnail.size == 0
+    if php_zend_type_core::value_is_zero((*ImageInfo).read_thumbnail) || php_zend_type_core::value_is_zero((*ImageInfo).Thumbnail.offset)
+        || php_zend_type_core::value_is_zero((*ImageInfo).Thumbnail.size)
     {
         return;
     }
@@ -9099,7 +9099,7 @@ unsafe extern "C" fn exif_thumbnail_build(mut ImageInfo: *mut image_info_type) {
                 .Thumbnail
                 .size
                 .wrapping_add(new_size);
-            if (*ImageInfo).motorola_intel != 0 {
+            if php_zend_type_core::value_is_nonzero((*ImageInfo).motorola_intel) {
                 memcpy(
                     new_data as *mut ::core::ffi::c_void,
                     b"MM\0*\0\0\0\x08\0" as *const u8 as *const ::core::ffi::c_char
@@ -9238,7 +9238,7 @@ unsafe extern "C" fn exif_thumbnail_extract(
         );
         return;
     }
-    if (*ImageInfo).read_thumbnail == 0 {
+    if php_zend_type_core::value_is_zero((*ImageInfo).read_thumbnail) {
         return;
     }
     if (*ImageInfo).Thumbnail.size >= 65536 as ::core::ffi::c_int as size_t
@@ -9276,7 +9276,7 @@ unsafe extern "C" fn exif_process_undefined(
     mut value: *const ::core::ffi::c_char,
     mut byte_count: size_t,
 ) -> ::core::ffi::c_int {
-    if byte_count != 0 {
+    if php_zend_type_core::value_is_nonzero(byte_count) {
         *result = _estrndup(value, byte_count);
         return byte_count.wrapping_add(1 as size_t) as ::core::ffi::c_int;
     }
@@ -9287,7 +9287,7 @@ unsafe extern "C" fn exif_process_string_raw(
     mut value: *const ::core::ffi::c_char,
     mut byte_count: size_t,
 ) -> ::core::ffi::c_int {
-    if byte_count != 0 {
+    if php_zend_type_core::value_is_nonzero(byte_count) {
         *result = _safe_emalloc(byte_count, 1 as size_t, 1 as size_t)
             as *mut ::core::ffi::c_char;
         memcpy(
@@ -9361,7 +9361,7 @@ unsafe extern "C" fn exif_process_user_comment(
                     as *mut ::core::ffi::c_char;
                 szValuePtr = szValuePtr.offset(2 as ::core::ffi::c_int as isize);
                 ByteCount -= 2 as ::core::ffi::c_int;
-            } else if (*ImageInfo).motorola_intel != 0 {
+            } else if php_zend_type_core::value_is_nonzero((*ImageInfo).motorola_intel) {
                 decode = (*ImageInfo).decode_unicode_be;
             } else {
                 decode = (*ImageInfo).decode_unicode_le;
@@ -9407,7 +9407,7 @@ unsafe extern "C" fn exif_process_user_comment(
             ByteCount -= 8 as ::core::ffi::c_int;
             to = zend_multibyte_fetch_encoding((*ImageInfo).encode_jis);
             from = zend_multibyte_fetch_encoding(
-                if (*ImageInfo).motorola_intel != 0 {
+                if php_zend_type_core::value_is_nonzero((*ImageInfo).motorola_intel) {
                     (*ImageInfo).decode_jis_be
                 } else {
                     (*ImageInfo).decode_jis_le
@@ -9446,7 +9446,7 @@ unsafe extern "C" fn exif_process_user_comment(
     }
     if ByteCount > 0 as ::core::ffi::c_int {
         let mut a: ::core::ffi::c_int = ByteCount - 1 as ::core::ffi::c_int;
-        while a != 0
+        while php_zend_type_core::value_is_nonzero(a)
             && *szValuePtr.offset(a as isize) as ::core::ffi::c_int == ' ' as i32
         {
             *szValuePtr.offset(a as isize) = '\0' as i32 as ::core::ffi::c_char;
@@ -9472,7 +9472,7 @@ unsafe extern "C" fn exif_process_unicode(
         ByteCount as size_t,
         zend_multibyte_fetch_encoding((*ImageInfo).encode_unicode),
         zend_multibyte_fetch_encoding(
-            (if (*ImageInfo).motorola_intel != 0 {
+            (if php_zend_type_core::value_is_nonzero((*ImageInfo).motorola_intel) {
                 (*ImageInfo).decode_unicode_be
             } else {
                 (*ImageInfo).decode_unicode_le
@@ -9690,7 +9690,7 @@ unsafe extern "C" fn exif_process_IFD_TAG_impl(
         dir_entry.offset(4 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_void,
         (*ImageInfo).motorola_intel,
     );
-    if format == 0 || format > NUM_FORMATS as ::core::ffi::c_uint {
+    if php_zend_type_core::value_is_zero(format) || format > NUM_FORMATS as ::core::ffi::c_uint {
         exif_error_docref(
             b"exif_read_data#error_ifd\0" as *const u8 as *const ::core::ffi::c_char,
             ImageInfo,
@@ -10236,7 +10236,7 @@ unsafe extern "C" fn exif_process_IFD_TAG_impl(
                 }
             }
             34665 | 34853 | 40965 => {
-                if ReadNextIFD != 0 {
+                if php_zend_type_core::value_is_nonzero(ReadNextIFD) {
                     if byte_count == 0 as size_t {
                         if php_zend_type_core::ptr_is_present(outside.is_null()) {
                             _efree(outside as *mut ::core::ffi::c_void);
@@ -10471,7 +10471,7 @@ unsafe extern "C" fn exif_process_IFD_in_JPEG(
             (*ImageInfo).motorola_intel,
         ) as ::core::ffi::c_int;
     }
-    if NextDirOffset != 0 {
+    if php_zend_type_core::value_is_nonzero(NextDirOffset) {
         let mut next_dir_start: *mut ::core::ffi::c_char = exif_offset_info_try_get(
             info,
             NextDirOffset as size_t,
@@ -10496,8 +10496,8 @@ unsafe extern "C" fn exif_process_IFD_in_JPEG(
         ) {
             if (*ImageInfo).Thumbnail.filetype as ::core::ffi::c_uint
                 != IMAGE_FILETYPE_UNKNOWN as ::core::ffi::c_int as ::core::ffi::c_uint
-                && (*ImageInfo).Thumbnail.size != 0 && (*ImageInfo).Thumbnail.offset != 0
-                && (*ImageInfo).read_thumbnail != 0
+                && php_zend_type_core::value_is_nonzero((*ImageInfo).Thumbnail.size) && php_zend_type_core::value_is_nonzero((*ImageInfo).Thumbnail.offset)
+                && php_zend_type_core::value_is_nonzero((*ImageInfo).read_thumbnail)
             {
                 exif_thumbnail_extract(ImageInfo, info);
             }
@@ -10719,7 +10719,7 @@ unsafe extern "C" fn exif_scan_JPEG_header(mut ImageInfo: *mut image_info_type) 
         {
             return false_0 != 0;
         }
-        if last_marker == M_COM && comment_correction != 0 {
+        if last_marker == M_COM && php_zend_type_core::value_is_nonzero(comment_correction) {
             comment_correction = 2 as ::core::ffi::c_int;
         }
         loop {
@@ -10746,7 +10746,7 @@ unsafe extern "C" fn exif_scan_JPEG_header(mut ImageInfo: *mut image_info_type) 
                 break;
             }
         }
-        if last_marker == M_COM && comment_correction == 0 {
+        if last_marker == M_COM && php_zend_type_core::value_is_zero(comment_correction) {
             exif_error_docref(
                 b"exif_read_data#error_mcom\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -10756,8 +10756,8 @@ unsafe extern "C" fn exif_scan_JPEG_header(mut ImageInfo: *mut image_info_type) 
                     as *const u8 as *const ::core::ffi::c_char,
             );
         }
-        if last_marker == M_COM && comment_correction != 0 {
-            return M_EOI != 0;
+        if last_marker == M_COM && php_zend_type_core::value_is_nonzero(comment_correction) {
+            return php_zend_type_core::value_is_nonzero(M_EOI);
         }
         fpos = _php_stream_tell((*ImageInfo).infile) as size_t;
         lh = _php_stream_getc((*ImageInfo).infile) as ::core::ffi::c_uint;
@@ -10823,7 +10823,7 @@ unsafe extern "C" fn exif_scan_JPEG_header(mut ImageInfo: *mut image_info_type) 
         }
         match marker {
             M_SOS => {
-                if (*ImageInfo).read_all != 0 {
+                if php_zend_type_core::value_is_nonzero((*ImageInfo).read_all) {
                     fpos = _php_stream_tell((*ImageInfo).infile) as size_t;
                     size = (*ImageInfo).FileSize.wrapping_sub(fpos);
                     sn = exif_file_sections_add(
@@ -10933,7 +10933,7 @@ unsafe extern "C" fn exif_scan_thumbnail(mut ImageInfo: *mut image_info_type) ->
         3 as size_t,
     ) != 0
     {
-        if (*ImageInfo).Thumbnail.width == 0 && (*ImageInfo).Thumbnail.height == 0 {
+        if php_zend_type_core::value_is_zero((*ImageInfo).Thumbnail.width) && php_zend_type_core::value_is_zero((*ImageInfo).Thumbnail.height) {
             exif_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 ImageInfo,
@@ -10967,7 +10967,7 @@ unsafe extern "C" fn exif_scan_thumbnail(mut ImageInfo: *mut image_info_type) ->
                 && {
                     let fresh2 = n;
                     n = n - 1;
-                    fresh2 != 0
+                    php_zend_type_core::value_is_nonzero(fresh2)
                 })
             {
                 break;
@@ -11302,9 +11302,9 @@ unsafe extern "C" fn exif_process_IFD_in_TIFF_impl(
                         {
                             if (*ImageInfo).Thumbnail.filetype as ::core::ffi::c_uint
                                 != IMAGE_FILETYPE_UNKNOWN as ::core::ffi::c_int
-                                    as ::core::ffi::c_uint && (*ImageInfo).Thumbnail.size != 0
-                                && (*ImageInfo).Thumbnail.offset != 0
-                                && (*ImageInfo).read_thumbnail != 0
+                                    as ::core::ffi::c_uint && php_zend_type_core::value_is_nonzero((*ImageInfo).Thumbnail.size)
+                                && php_zend_type_core::value_is_nonzero((*ImageInfo).Thumbnail.offset)
+                                && php_zend_type_core::value_is_nonzero((*ImageInfo).read_thumbnail)
                             {
                                 if php_zend_type_core::ptr_is_absent((*ImageInfo).Thumbnail.data.is_null())
                                     && exif_thumbnail_in_file(ImageInfo) as ::core::ffi::c_int
@@ -11387,12 +11387,12 @@ unsafe extern "C" fn exif_process_IFD_in_TIFF_impl(
                     }
                     i += 1;
                 }
-                if next_offset != 0 && section_index != SECTION_THUMBNAIL {
+                if php_zend_type_core::value_is_nonzero(next_offset) && section_index != SECTION_THUMBNAIL {
                     exif_process_IFD_in_TIFF(ImageInfo, next_offset, SECTION_THUMBNAIL);
                     if php_zend_type_core::ptr_is_absent((*ImageInfo).Thumbnail.data.is_null())
-                        && (*ImageInfo).Thumbnail.offset != 0
-                        && (*ImageInfo).Thumbnail.size != 0
-                        && (*ImageInfo).read_thumbnail != 0
+                        && php_zend_type_core::value_is_nonzero((*ImageInfo).Thumbnail.offset)
+                        && php_zend_type_core::value_is_nonzero((*ImageInfo).Thumbnail.size)
+                        && php_zend_type_core::value_is_nonzero((*ImageInfo).read_thumbnail)
                         && exif_thumbnail_in_file(ImageInfo) as ::core::ffi::c_int != 0
                     {
                         (*ImageInfo).Thumbnail.data = (if 1 as ::core::ffi::c_int != 0 {
@@ -11872,7 +11872,7 @@ unsafe extern "C" fn exif_scan_HEIF_header(
                 _emalloc(limit as size_t)
             }) as *mut ::core::ffi::c_uchar;
             remain = 16 as ::core::ffi::c_int - box_header_size;
-            if remain != 0 {
+            if php_zend_type_core::value_is_nonzero(remain) {
                 memcpy(
                     data as *mut ::core::ffi::c_void,
                     buf.offset(box_header_size as isize) as *const ::core::ffi::c_void,
@@ -12321,7 +12321,7 @@ unsafe extern "C" fn exif_read_from_impl(
             (*ImageInfo).FileDateTime = st.st_mtim.tv_sec as time_t;
             (*ImageInfo).FileSize = st.st_size as size_t;
         }
-    } else if (*ImageInfo).FileSize == 0 {
+    } else if php_zend_type_core::value_is_zero((*ImageInfo).FileSize) {
         _php_stream_seek((*ImageInfo).infile, 0 as zend_off_t, 2 as ::core::ffi::c_int);
         (*ImageInfo).FileSize = _php_stream_tell((*ImageInfo).infile) as size_t;
         _php_stream_seek((*ImageInfo).infile, 0 as zend_off_t, 0 as ::core::ffi::c_int);
@@ -12349,11 +12349,11 @@ unsafe extern "C" fn exif_read_from_stream(
 ) -> bool {
     let mut ret: bool = false;
     let mut old_pos: off_t = _php_stream_tell(stream) as off_t;
-    if old_pos != 0 {
+    if php_zend_type_core::value_is_nonzero(old_pos) {
         _php_stream_seek(stream, 0 as zend_off_t, 0 as ::core::ffi::c_int);
     }
     ret = exif_read_from_impl(ImageInfo, stream, read_thumbnail, read_all);
-    if old_pos != 0 {
+    if php_zend_type_core::value_is_nonzero(old_pos) {
         _php_stream_seek(stream, old_pos as zend_off_t, 0 as ::core::ffi::c_int);
     }
     return ret;
@@ -12716,7 +12716,7 @@ pub unsafe extern "C" fn zif_exif_read_data(
     sections_str = exif_get_sectionlist(ImageInfo.sections_found);
     ImageInfo.sections_found |= FOUND_COMPUTED | FOUND_FILE;
     if ret as ::core::ffi::c_int == false_0
-        || sections_needed != 0 && sections_needed & ImageInfo.sections_found == 0
+        || php_zend_type_core::value_is_nonzero(sections_needed) && sections_needed & ImageInfo.sections_found == 0
     {
         exif_discard_imageinfo(&raw mut ImageInfo);
         if php_zend_type_core::ptr_is_present(sections_str.is_null()) {
@@ -12953,7 +12953,7 @@ pub unsafe extern "C" fn zif_exif_read_data(
         );
         i += 1;
     }
-    if ImageInfo.Thumbnail.size != 0 {
+    if php_zend_type_core::value_is_nonzero(ImageInfo.Thumbnail.size) {
         if read_thumbnail {
             exif_iif_add_tag(
                 &raw mut ImageInfo,
@@ -12966,7 +12966,7 @@ pub unsafe extern "C" fn zif_exif_read_data(
                 ImageInfo.Thumbnail.size,
             );
         }
-        if ImageInfo.Thumbnail.width == 0 || ImageInfo.Thumbnail.height == 0 {
+        if php_zend_type_core::value_is_zero(ImageInfo.Thumbnail.width) || php_zend_type_core::value_is_zero(ImageInfo.Thumbnail.height) {
             exif_scan_thumbnail(&raw mut ImageInfo);
         }
         exif_iif_add_int(
@@ -12984,7 +12984,7 @@ pub unsafe extern "C" fn zif_exif_read_data(
             ) as *mut ::core::ffi::c_char,
         );
     }
-    if ImageInfo.Thumbnail.width != 0 && ImageInfo.Thumbnail.height != 0 {
+    if php_zend_type_core::value_is_nonzero(ImageInfo.Thumbnail.width) && php_zend_type_core::value_is_nonzero(ImageInfo.Thumbnail.height) {
         exif_iif_add_int(
             &raw mut ImageInfo,
             SECTION_COMPUTED,
@@ -13342,14 +13342,14 @@ pub unsafe extern "C" fn zif_exif_thumbnail(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if php_zend_type_core::ptr_is_absent(ImageInfo.Thumbnail.data.is_null()) || ImageInfo.Thumbnail.size == 0 {
+    if php_zend_type_core::ptr_is_absent(ImageInfo.Thumbnail.data.is_null()) || php_zend_type_core::value_is_zero(ImageInfo.Thumbnail.size) {
         exif_discard_imageinfo(&raw mut ImageInfo);
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
     ZVAL_FSTRINGL(return_value, ImageInfo.Thumbnail.data, ImageInfo.Thumbnail.size);
     if (php_zend_type_core::ptr_is_present(z_width.is_null()) || php_zend_type_core::ptr_is_present(z_height.is_null()))
-        && (ImageInfo.Thumbnail.width == 0 || ImageInfo.Thumbnail.height == 0)
+        && (php_zend_type_core::value_is_zero(ImageInfo.Thumbnail.width) || php_zend_type_core::value_is_zero(ImageInfo.Thumbnail.height))
     {
         if !exif_scan_thumbnail(&raw mut ImageInfo) {
             ImageInfo.Thumbnail.height = 0 as size_t;

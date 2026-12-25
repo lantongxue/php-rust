@@ -2134,8 +2134,8 @@ pub unsafe extern "C" fn php_filter_int(
     } else if !php_filter_parse_int(p, len, &raw mut ctx_value) {
         error = true_0 != 0;
     }
-    if error as ::core::ffi::c_int != 0 || min_range_set != 0 && ctx_value < min_range
-        || max_range_set != 0 && ctx_value > max_range
+    if error as ::core::ffi::c_int != 0 || php_zend_type_core::value_is_nonzero(min_range_set) && ctx_value < min_range
+        || php_zend_type_core::value_is_nonzero(max_range_set) && ctx_value > max_range
     {
         if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
             return SUCCESS
@@ -2192,7 +2192,7 @@ pub unsafe extern "C" fn php_filter_boolean(
         return SUCCESS;
     } else {
         zval_ptr_dtor(value as *mut zval);
-        (*value).u1.type_info = (if ret != 0 { IS_TRUE } else { IS_FALSE }) as uint32_t;
+        (*value).u1.type_info = (if php_zend_type_core::value_is_nonzero(ret) { IS_TRUE } else { IS_FALSE }) as uint32_t;
     }
     return SUCCESS;
 }
@@ -2277,7 +2277,7 @@ pub unsafe extern "C" fn php_filter_float(
             }
         }
     }
-    if decimal_set != 0 {
+    if php_zend_type_core::value_is_nonzero(decimal_set) {
         if decimal_len != 1 as size_t {
             zend_value_error(
                 b"%s(): \"decimal\" option must be one character long\0" as *const u8
@@ -2321,7 +2321,7 @@ pub unsafe extern "C" fn php_filter_float(
             }
         }
     }
-    if thousand_set != 0 {
+    if php_zend_type_core::value_is_nonzero(thousand_set) {
         if thousand_len < 1 as size_t {
             zend_value_error(
                 b"%s(): \"thousand\" option must not be empty\0" as *const u8
@@ -2451,7 +2451,7 @@ pub unsafe extern "C" fn php_filter_float(
         let src = ::core::slice::from_raw_parts(str as *const u8, len);
         let tsd_full = ::core::slice::from_raw_parts(
             tsd_sep as *const u8,
-            if thousand_set != 0 { thousand_len } else { 3 },
+            if php_zend_type_core::value_is_nonzero(thousand_set) { thousand_len } else { 3 },
         );
         let tsd = match tsd_full.iter().position(|&c| c == 0) {
             Some(z) => &tsd_full[..z],
@@ -2502,8 +2502,8 @@ pub unsafe extern "C" fn php_filter_float(
                                         .is_null() || dval.is_finite() as i32 == 0
                                 {
                                     current_block = 297269164980893549;
-                                } else if min_range_set != 0 && dval < min_range
-                                    || max_range_set != 0 && dval > max_range
+                                } else if php_zend_type_core::value_is_nonzero(min_range_set) && dval < min_range
+                                    || php_zend_type_core::value_is_nonzero(max_range_set) && dval > max_range
                                 {
                                     current_block = 297269164980893549;
                                 } else {
@@ -2515,9 +2515,9 @@ pub unsafe extern "C" fn php_filter_float(
                                 }
                             }
                             _ => {
-                                if min_range_set != 0
+                                if php_zend_type_core::value_is_nonzero(min_range_set)
                                     && (lval as ::core::ffi::c_double) < min_range
-                                    || max_range_set != 0
+                                    || php_zend_type_core::value_is_nonzero(max_range_set)
                                         && lval as ::core::ffi::c_double > max_range
                                 {
                                     current_block = 297269164980893549;
@@ -2552,8 +2552,8 @@ pub unsafe extern "C" fn php_filter_float(
                                         .is_null() || dval.is_finite() as i32 == 0
                                 {
                                     current_block = 297269164980893549;
-                                } else if min_range_set != 0 && dval < min_range
-                                    || max_range_set != 0 && dval > max_range
+                                } else if php_zend_type_core::value_is_nonzero(min_range_set) && dval < min_range
+                                    || php_zend_type_core::value_is_nonzero(max_range_set) && dval > max_range
                                 {
                                     current_block = 297269164980893549;
                                 } else {
@@ -2565,9 +2565,9 @@ pub unsafe extern "C" fn php_filter_float(
                                 }
                             }
                             _ => {
-                                if min_range_set != 0
+                                if php_zend_type_core::value_is_nonzero(min_range_set)
                                     && (lval as ::core::ffi::c_double) < min_range
-                                    || max_range_set != 0
+                                    || php_zend_type_core::value_is_nonzero(max_range_set)
                                         && lval as ::core::ffi::c_double > max_range
                                 {
                                     current_block = 297269164980893549;
@@ -2642,7 +2642,7 @@ pub unsafe extern "C" fn php_filter_validate_regexp(
             }
         }
     }
-    if regexp_set == 0 {
+    if php_zend_type_core::value_is_zero(regexp_set) {
         zend_value_error(
             b"%s(): \"regexp\" option is missing\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -2848,7 +2848,7 @@ pub unsafe extern "C" fn php_filter_validate_url(
         }
     }
     let mut uri_parser: *const php_uri_parser = php_uri_get_parser(
-        if parser_name_set != 0 {
+        if php_zend_type_core::value_is_nonzero(parser_name_set) {
             parser_name
         } else {
             ::core::ptr::null_mut::<zend_string>()
@@ -3333,7 +3333,7 @@ pub unsafe extern "C" fn php_filter_validate_mac(
             }
         }
     }
-    if exp_separator_set != 0 && exp_separator_len != 1 as size_t {
+    if php_zend_type_core::value_is_nonzero(exp_separator_set) && exp_separator_len != 1 as size_t {
         zend_value_error(
             b"%s(): \"separator\" option must be one character long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -3355,7 +3355,7 @@ pub unsafe extern "C" fn php_filter_validate_mac(
         return SUCCESS;
     }
     let input_slice = ::core::slice::from_raw_parts(input as *const u8, input_len);
-    let exp_sep = if exp_separator_set != 0 {
+    let exp_sep = if php_zend_type_core::value_is_nonzero(exp_separator_set) {
         Some(*exp_separator as u8)
     } else {
         None

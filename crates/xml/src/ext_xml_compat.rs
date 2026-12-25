@@ -1888,7 +1888,7 @@ pub unsafe extern "C" fn php_XML_Parse(
         data_len,
         is_final,
     );
-    if error == 0 {
+    if php_zend_type_core::value_is_zero(error) {
         let mut error_data: *const xmlError = xmlCtxtGetLastError(
             (*parser).parser as *mut ::core::ffi::c_void,
         ) as *const xmlError;
@@ -2143,7 +2143,7 @@ pub unsafe extern "C" fn php_XML_ExpatVersion() -> *const XML_Char {
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_XML_ParserFree(mut parser: XML_Parser) {
-    if (*parser).use_namespace != 0 {
+    if php_zend_type_core::value_is_nonzero((*parser).use_namespace) {
         if php_zend_type_core::ptr_is_present((*parser)._ns_separator.is_null()) {
             xmlFree
                 .expect(

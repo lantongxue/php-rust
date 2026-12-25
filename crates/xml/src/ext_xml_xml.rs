@@ -5136,7 +5136,7 @@ pub unsafe extern "C" fn xml_startElementHandler(
                     return;
                 }
             }
-            if atcnt != 0 {
+            if php_zend_type_core::value_is_nonzero(atcnt) {
                 zend_hash_str_add(
                     tag.value.arr as *mut HashTable,
                     b"attributes\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6090,7 +6090,7 @@ unsafe extern "C" fn php_xml_parser_create_impl(
     let mut encoding: *mut XML_Char = ::core::ptr::null_mut::<XML_Char>();
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
-        (if ns_support != 0 {
+        (if php_zend_type_core::value_is_nonzero(ns_support) {
             b"|S!s\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"|S!\0" as *const u8 as *const ::core::ffi::c_char
@@ -6156,14 +6156,14 @@ unsafe extern "C" fn php_xml_parser_create_impl(
     } else {
         encoding = xml_globals.default_encoding;
     }
-    if ns_support != 0 && php_zend_type_core::ptr_is_absent(ns_param.is_null()) {
+    if php_zend_type_core::value_is_nonzero(ns_support) && php_zend_type_core::ptr_is_absent(ns_param.is_null()) {
         ns_param = b":\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char;
     }
     object_init_ex(return_value, xml_parser_ce);
     parser = xml_parser_from_obj((*return_value).value.obj as *mut zend_object);
     (*parser).parser = php_XML_ParserCreate_MM(
-        if auto_detect != 0 { ::core::ptr::null_mut::<XML_Char>() } else { encoding },
+        if php_zend_type_core::value_is_nonzero(auto_detect) { ::core::ptr::null_mut::<XML_Char>() } else { encoding },
         &raw mut php_xml_mem_hdlrs,
         ns_param as *mut XML_Char,
     );
@@ -6216,7 +6216,7 @@ unsafe extern "C" fn php_xml_check_string_method_arg(
         method_name as *mut zend_string,
     ) as *mut zend_function;
     if php_zend_type_core::ptr_is_absent(method_ptr.is_null()) {
-        if arg_num != 0 {
+        if php_zend_type_core::value_is_nonzero(arg_num) {
             zend_argument_value_error(
                 arg_num as uint32_t,
                 b"method %s::%s() does not exist\0" as *const u8

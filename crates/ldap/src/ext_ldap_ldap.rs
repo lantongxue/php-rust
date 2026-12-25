@@ -4124,7 +4124,7 @@ unsafe extern "C" fn _php_ldap_control_to_array(
             bv_len: 0 as ber_len_t,
             bv_val: ::core::ptr::null_mut::<::core::ffi::c_char>(),
         };
-        if (*ctrl).ldctl_value.bv_len != 0 {
+        if php_zend_type_core::value_is_nonzero((*ctrl).ldctl_value.bv_len) {
             rc_0 = ldap_parse_pageresponse_control(
                 ld,
                 ctrl,
@@ -4279,7 +4279,7 @@ unsafe extern "C" fn _php_ldap_control_to_array(
         let mut attribute: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
             ::core::ffi::c_char,
         >();
-        if (*ctrl).ldctl_value.bv_len != 0 {
+        if php_zend_type_core::value_is_nonzero((*ctrl).ldctl_value.bv_len) {
             rc_1 = ldap_parse_sortresponse_control(
                 ld,
                 ctrl,
@@ -4336,7 +4336,7 @@ unsafe extern "C" fn _php_ldap_control_to_array(
         let mut errcode_0: ::core::ffi::c_int = 0;
         let mut rc_2: ::core::ffi::c_int = 0;
         let mut context: *mut berval = ::core::ptr::null_mut::<berval>();
-        if (*ctrl).ldctl_value.bv_len != 0 {
+        if php_zend_type_core::value_is_nonzero((*ctrl).ldctl_value.bv_len) {
             rc_2 = ldap_parse_vlvresponse_control(
                 ld,
                 ctrl,
@@ -4398,7 +4398,7 @@ unsafe extern "C" fn _php_ldap_control_to_array(
         } else {
             add_assoc_null(array, b"value\0" as *const u8 as *const ::core::ffi::c_char);
         }
-    } else if (*ctrl).ldctl_value.bv_len != 0 {
+    } else if php_zend_type_core::value_is_nonzero((*ctrl).ldctl_value.bv_len) {
         add_assoc_stringl(
             array,
             b"value\0" as *const u8 as *const ::core::ffi::c_char,
@@ -12090,7 +12090,7 @@ pub unsafe extern "C" fn zif_ldap_escape(
     {
         return;
     }
-    if valuelen == 0 {
+    if php_zend_type_core::value_is_zero(valuelen) {
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
@@ -12124,7 +12124,7 @@ pub unsafe extern "C" fn zif_ldap_escape(
             i = i.wrapping_add(1);
         }
     }
-    if ignoreslen != 0 {
+    if php_zend_type_core::value_is_nonzero(ignoreslen) {
         php_ldap_escape_map_set_chars(
             &raw mut map as *mut bool,
             ignores,

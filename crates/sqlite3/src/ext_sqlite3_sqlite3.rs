@@ -3986,7 +3986,7 @@ pub unsafe extern "C" fn zim_SQLite3_open(
         ),
         db_obj as *mut ::core::ffi::c_void,
     );
-    if sqlite3_globals.dbconfig_defensive != 0 {
+    if php_zend_type_core::value_is_nonzero(sqlite3_globals.dbconfig_defensive) {
         sqlite3_db_config(
             (*db_obj).db,
             SQLITE_DBCONFIG_DEFENSIVE,
@@ -4020,7 +4020,7 @@ pub unsafe extern "C" fn zim_SQLite3_close(
         return;
     }
     if (*db_obj).initialised {
-        if (*db_obj).in_callback != 0 {
+        if php_zend_type_core::value_is_nonzero((*db_obj).in_callback) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"Cannot close SQLite3 database while inside a callback\0" as *const u8
@@ -4533,7 +4533,7 @@ pub unsafe extern "C" fn zim_SQLite3_escapeString(
     {
         return;
     }
-    if (*sql).len != 0 {
+    if php_zend_type_core::value_is_nonzero((*sql).len) {
         ret = sqlite3_mprintf(
             b"%q\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut (*sql).val as *mut ::core::ffi::c_char,
@@ -4583,7 +4583,7 @@ pub unsafe extern "C" fn zim_SQLite3_prepare(
         );
         return;
     }
-    if (*sql).len == 0 {
+    if php_zend_type_core::value_is_zero((*sql).len) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -4650,7 +4650,7 @@ pub unsafe extern "C" fn zim_SQLite3_query(
         );
         return;
     }
-    if (*sql).len == 0 {
+    if php_zend_type_core::value_is_zero((*sql).len) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -4840,7 +4840,7 @@ pub unsafe extern "C" fn zim_SQLite3_querySingle(
         );
         return;
     }
-    if (*sql).len == 0 {
+    if php_zend_type_core::value_is_zero((*sql).len) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -4973,21 +4973,21 @@ unsafe extern "C" fn sqlite3_do_callback(
     } else {
         ::core::ptr::null_mut::<::core::ffi::c_uint>()
     };
-    if is_agg != 0 {
+    if php_zend_type_core::value_is_nonzero(is_agg) {
         is_agg = 2 as ::core::ffi::c_int;
     }
     fake_argc = argc.wrapping_add(is_agg as uint32_t);
     if php_zend_type_core::ptr_is_present(in_callback.is_null()) {
         *in_callback = (*in_callback).wrapping_add(1);
     }
-    if fake_argc != 0 {
+    if php_zend_type_core::value_is_nonzero(fake_argc) {
         zargs = _safe_emalloc(
             fake_argc as size_t,
             ::core::mem::size_of::<zval>() as size_t,
             0 as size_t,
         ) as *mut zval;
     }
-    if is_agg != 0 {
+    if php_zend_type_core::value_is_nonzero(is_agg) {
         agg_context = sqlite3_aggregate_context(
             context,
             ::core::mem::size_of::<php_sqlite3_agg_context>() as ::core::ffi::c_int,
@@ -5069,11 +5069,11 @@ unsafe extern "C" fn sqlite3_do_callback(
     if php_zend_type_core::ptr_is_present(in_callback.is_null()) {
         *in_callback = (*in_callback).wrapping_sub(1);
     }
-    if is_agg != 0 {
+    if php_zend_type_core::value_is_nonzero(is_agg) {
         zval_ptr_dtor(zargs.offset(0 as ::core::ffi::c_int as isize) as *mut zval);
         zval_ptr_dtor(zargs.offset(1 as ::core::ffi::c_int as isize) as *mut zval);
     }
-    if fake_argc != 0 {
+    if php_zend_type_core::value_is_nonzero(fake_argc) {
         i = is_agg as uint32_t;
         while i < argc.wrapping_add(is_agg as uint32_t) {
             zval_ptr_dtor(zargs.offset(i as isize) as *mut zval);
@@ -5081,7 +5081,7 @@ unsafe extern "C" fn sqlite3_do_callback(
         }
         _efree(zargs as *mut ::core::ffi::c_void);
     }
-    if is_agg == 0 || php_zend_type_core::ptr_is_absent(argv.is_null()) {
+    if php_zend_type_core::value_is_zero(is_agg) || php_zend_type_core::ptr_is_absent(argv.is_null()) {
         if !(zval_get_type(&raw mut retval) as ::core::ffi::c_int == IS_UNDEF) {
             match zval_get_type(&raw mut retval) as ::core::ffi::c_int {
                 IS_LONG => {
@@ -5340,7 +5340,7 @@ pub unsafe extern "C" fn zim_SQLite3_createFunction(
         );
         return;
     }
-    if (*sql_func).len == 0 {
+    if php_zend_type_core::value_is_zero((*sql_func).len) {
         zend_release_fcall_info_cache(&raw mut fcc);
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
@@ -5413,7 +5413,7 @@ pub unsafe extern "C" fn zim_SQLite3_createAggregate(
                 b"The SQLite3 object has not been correctly initialised or is already closed\0"
                     as *const u8 as *const ::core::ffi::c_char,
             );
-        } else if !((*sql_func).len == 0) {
+        } else if !(php_zend_type_core::value_is_zero((*sql_func).len)) {
             func = _ecalloc(
                 1 as size_t,
                 ::core::mem::size_of::<php_sqlite3_func>() as size_t,
@@ -5489,7 +5489,7 @@ pub unsafe extern "C" fn zim_SQLite3_createCollation(
         );
         return;
     }
-    if (*collation_name).len == 0 {
+    if php_zend_type_core::value_is_zero((*collation_name).len) {
         zend_release_fcall_info_cache(&raw mut fcc);
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
@@ -5583,7 +5583,7 @@ unsafe extern "C" fn php_sqlite3_stream_read(
             .wrapping_sub((*sqlite3_stream).position);
         (*stream).set_eof(1 as uint16_t as uint16_t);
     }
-    if count != 0 {
+    if php_zend_type_core::value_is_nonzero(count) {
         if sqlite3_blob_read(
             (*sqlite3_stream).blob,
             buf as *mut ::core::ffi::c_void,
@@ -7394,7 +7394,7 @@ pub unsafe extern "C" fn zim_SQLite3Stmt___construct(
         );
         return;
     }
-    if (*sql).len == 0 {
+    if php_zend_type_core::value_is_zero((*sql).len) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }

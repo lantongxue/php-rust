@@ -29,7 +29,7 @@ pub fn encode_html(
                 pos -= 1;
                 num[pos] = b'0' + n % 10;
                 n /= 10;
-                if n == 0 {
+                if php_zend_type_core::value_is_zero(n) {
                     break;
                 }
             }

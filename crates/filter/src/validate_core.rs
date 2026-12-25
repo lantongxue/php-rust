@@ -114,7 +114,7 @@ pub fn is_userinfo_valid(
     let mut idx = 0;
     while idx < s.len() {
         let c = s[idx];
-        if is_alpha(c) || is_digit(c) || c == 0 || VALID.contains(&c) {
+        if is_alpha(c) || is_digit(c) || php_zend_type_core::value_is_zero(c) || VALID.contains(&c) {
             idx += 1;
         } else if c == b'%'
             && idx + 2 < s.len()
@@ -161,7 +161,7 @@ pub fn validate_ipv4(s: &[u8], ip: &mut [i32]) -> bool {
                 return false;
             }
         }
-        if leading_zero && (num != 0 || m > 1) {
+        if leading_zero && (php_zend_type_core::value_is_nonzero(num) || m > 1) {
             return false;
         }
         ip[n] = num;

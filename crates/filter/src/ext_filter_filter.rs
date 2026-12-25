@@ -3299,7 +3299,7 @@ unsafe extern "C" fn php_zval_filter(
         function: None,
     };
     filter_func = php_find_filter(filter);
-    if filter_func.id == 0 {
+    if php_zend_type_core::value_is_zero(filter_func.id) {
         filter_func = php_find_filter(FILTER_DEFAULT as zend_long);
     }
     if zval_get_type(value) as ::core::ffi::c_int == IS_OBJECT {
@@ -3543,7 +3543,7 @@ unsafe extern "C" fn php_sapi_filter(
             return 0 as ::core::ffi::c_uint;
         }
     }
-    if val_len != 0 {
+    if php_zend_type_core::value_is_nonzero(val_len) {
         if !ZVAL_FSTRINGL(&raw mut new_var, *val, val_len) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
@@ -3573,7 +3573,7 @@ unsafe extern "C" fn php_sapi_filter(
     if php_zend_type_core::ptr_is_present(orig_array_ptr.is_null()) {
         php_register_variable_ex(var, &raw mut new_var, orig_array_ptr);
     }
-    if retval != 0 {
+    if php_zend_type_core::value_is_nonzero(retval) {
         let mut tmp_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut str: *mut zend_string = zval_get_tmp_string(
             &raw mut new_var,
@@ -3583,7 +3583,7 @@ unsafe extern "C" fn php_sapi_filter(
             *new_val_len = (*str).len;
         }
         _efree(*val as *mut ::core::ffi::c_void);
-        if (*str).len != 0 {
+        if php_zend_type_core::value_is_nonzero((*str).len) {
             *val = (if 1 as ::core::ffi::c_int != 0 {
                 _femalloc((*str).len.wrapping_add(1 as size_t))
             } else if 0 != 0 {
