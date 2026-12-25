@@ -2790,7 +2790,7 @@ unsafe extern "C" fn zend_ast_add_unpacked_element(
         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
         while crate::zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z;
-            if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+            if crate::zend_type_core::flags_any_set((*__ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
                 __z = __z.offset(1);
                 __h = _idx as zend_ulong;
                 _idx = _idx.wrapping_add(1);
@@ -3024,7 +3024,7 @@ pub unsafe extern "C" fn zend_ast_evaluate_inner(
             let mut _t: uint32_t = (*_z2).u1.type_info;
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
-            if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+            if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
                 zend_gc_addref(&raw mut (*_gc).gc);
             }
         }
@@ -3041,7 +3041,7 @@ pub unsafe extern "C" fn zend_ast_evaluate_inner(
             let mut _t_0: uint32_t = (*_z2_0).u1.type_info;
             (*_z1_0).value.counted = _gc_0;
             (*_z1_0).u1.type_info = _t_0;
-            if _t_0 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+            if crate::zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
                 if (zval_gc_flags((*_gc_0).gc.u.type_info)
                     & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
                     == 0
@@ -3214,9 +3214,7 @@ pub unsafe extern "C" fn zend_ast_evaluate_inner(
                         let mut __z_5: *mut zval = result;
                         let mut __s_3: *mut zend_string = zval_get_string_func(&raw mut op1);
                         (*__z_5).value.str_0 = __s_3 as *mut zend_string;
-                        (*__z_5).u1.type_info = (if zval_gc_flags((*__s_3).gc.u.type_info)
-                            & IS_STR_INTERNED as uint32_t
-                            != 0
+                        (*__z_5).u1.type_info = (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_3).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                         {
                             IS_INTERNED_STRING_EX
                         } else {
@@ -3712,7 +3710,7 @@ pub unsafe extern "C" fn zend_ast_evaluate_inner(
             let mut _t_2: uint32_t = (*_z2_2).u1.type_info;
             (*_z1_2).value.counted = _gc_2;
             (*_z1_2).u1.type_info = _t_2;
-            if _t_2 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+            if crate::zend_type_core::flags_any_set(_t_2, Z_TYPE_FLAGS_MASK as uint32_t) {
                 if (zval_gc_flags((*_gc_2).gc.u.type_info)
                     & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
                     == 0
@@ -4223,7 +4221,7 @@ pub unsafe extern "C" fn zend_ast_evaluate_inner(
                         if crate::zend_type_core::flags_any_set((*fptr).common.fn_flags, ZEND_ACC_ABSTRACT as uint32_t) {
                             zend_abstract_method_call(fptr);
                             return FAILURE;
-                        } else if (*(*fptr).common.scope).ce_flags & ZEND_ACC_TRAIT as uint32_t != 0
+                        } else if crate::zend_type_core::flags_any_set((*(*fptr).common.scope).ce_flags, ZEND_ACC_TRAIT as uint32_t)
                         {
                             zend_error(
                                 E_DEPRECATED,
@@ -4335,7 +4333,7 @@ pub unsafe extern "C" fn zend_ast_evaluate_inner(
                 return SUCCESS;
             }
             let mut zobj: *mut zend_object = op1.value.obj as *mut zend_object;
-            if (*(*zobj).ce).ce_flags & ZEND_ACC_ENUM as uint32_t == 0 {
+            if crate::zend_type_core::flags_are_clear((*(*zobj).ce).ce_flags, ZEND_ACC_ENUM as uint32_t) {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     b"Fetching properties on non-enums in constant expressions is not allowed\0"
@@ -4360,7 +4358,7 @@ pub unsafe extern "C" fn zend_ast_evaluate_inner(
                 let mut _t_3: uint32_t = (*_z2_3).u1.type_info;
                 (*_z1_3).value.counted = _gc_3;
                 (*_z1_3).u1.type_info = _t_3;
-                if _t_3 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if crate::zend_type_core::flags_any_set(_t_3, Z_TYPE_FLAGS_MASK as uint32_t) {
                     zend_gc_addref(&raw mut (*_gc_3).gc);
                 }
             }
@@ -4445,7 +4443,7 @@ unsafe extern "C" fn zend_ast_tree_copy(
         let mut _t: uint32_t = (*_z2).u1.type_info;
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
-        if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc).gc);
         }
         (*new).val.u2.lineno = zend_ast_get_lineno(ast);
@@ -5100,9 +5098,7 @@ unsafe extern "C" fn zend_ast_export_var_list(
             smart_str_appends(str, b", \0" as *const u8 as *const ::core::ffi::c_char);
         }
         if (**(&raw const (*list).child as *const *mut zend_ast).offset(i as isize)).attr
-            as ::core::ffi::c_int
-            & ZEND_BIND_REF
-            != 0
+            as ::core::ffi::c_int & ZEND_BIND_REF != 0
         {
             smart_str_appendc(str, '&' as i32 as ::core::ffi::c_char);
         }
@@ -5293,7 +5289,7 @@ unsafe extern "C" fn zend_ast_export_zval(
             let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
             while crate::zend_type_core::value_is_positive(_count) {
                 let mut _z: *mut zval = __z;
-                if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+                if crate::zend_type_core::flags_any_set((*__ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
                     __z = __z.offset(1);
                     __h = _idx as zend_ulong;
                     _idx = _idx.wrapping_add(1);
@@ -8614,7 +8610,7 @@ unsafe extern "C" fn zend_cast_zval_to_object(
             {
                 zval_addref_p(expr as *mut zval);
             }
-        } else if (*expr).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        } else if crate::zend_type_core::flags_any_set((*expr).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
             zval_addref_p(expr as *mut zval);
         }
     }
@@ -8664,7 +8660,7 @@ unsafe extern "C" fn zend_cast_zval_to_array(
                 {
                     zval_addref_p(expr as *mut zval);
                 }
-            } else if (*expr).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+            } else if crate::zend_type_core::flags_any_set((*expr).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
                 zval_addref_p(expr as *mut zval);
             }
         } else {

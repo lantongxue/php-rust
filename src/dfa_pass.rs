@@ -2827,8 +2827,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
     }
     block_num = 0 as ::core::ffi::c_int;
     while block_num < (*ssa).cfg.blocks_count
-        && (*(*ssa).cfg.blocks.offset(block_num as isize)).flags & ZEND_BB_REACHABLE as uint32_t
-            == 0
+        && (*(*ssa).cfg.blocks.offset(block_num as isize)).flags & ZEND_BB_REACHABLE as uint32_t == 0
     {
         block_num += 1;
     }
@@ -2841,13 +2840,9 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
         let mut ssa_op: *mut zend_ssa_op = ::core::ptr::null_mut::<zend_ssa_op>();
         let mut can_follow: bool = 1 as ::core::ffi::c_int != 0;
         while next_block_num < (*ssa).cfg.blocks_count
-            && (*(*ssa).cfg.blocks.offset(next_block_num as isize)).flags
-                & ZEND_BB_REACHABLE as uint32_t
-                == 0
+            && (*(*ssa).cfg.blocks.offset(next_block_num as isize)).flags & ZEND_BB_REACHABLE as uint32_t == 0
         {
-            if (*(*ssa).cfg.blocks.offset(next_block_num as isize)).flags
-                & ZEND_BB_UNREACHABLE_FREE as uint32_t
-                != 0
+            if (*(*ssa).cfg.blocks.offset(next_block_num as isize)).flags & ZEND_BB_UNREACHABLE_FREE as uint32_t != 0
             {
                 can_follow = 0 as ::core::ffi::c_int != 0;
             }
@@ -3174,9 +3169,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                         {
                                             take_successor_0(ssa, block_num, block_0);
                                             if (*opline).op1_type as ::core::ffi::c_int == IS_CV
-                                                && _ssa_op1_info(op_array, ssa, opline, ssa_op)
-                                                    & MAY_BE_UNDEF as uint32_t
-                                                    != 0
+                                                && crate::zend_type_core::flags_any_set(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_BE_UNDEF as uint32_t)
                                             {
                                                 (*opline).opcode = ZEND_CHECK_VAR as uint8_t;
                                                 (*opline).op2.num = 0 as uint32_t;
@@ -3246,9 +3239,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                     {
                                         take_successor_0(ssa, block_num, block_0);
                                         if (*opline).op1_type as ::core::ffi::c_int == IS_CV
-                                            && _ssa_op1_info(op_array, ssa, opline, ssa_op)
-                                                & MAY_BE_UNDEF as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::flags_any_set(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_BE_UNDEF as uint32_t)
                                         {
                                             (*opline).opcode = ZEND_CHECK_VAR as uint8_t;
                                             (*opline).op2.num = 0 as uint32_t;
@@ -3326,9 +3317,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                                 .cfg
                                                                 .blocks
                                                                 .offset(block_num as isize))
-                                                            .flags
-                                                                & ZEND_BB_REACHABLE as uint32_t
-                                                                == 0)
+                                                            .flags & ZEND_BB_REACHABLE as uint32_t == 0)
                                                         {
                                                             break;
                                                         }
@@ -3658,9 +3647,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                         {
                                             take_successor_0(ssa, block_num, block_0);
                                             if (*opline).op1_type as ::core::ffi::c_int == IS_CV
-                                                && _ssa_op1_info(op_array, ssa, opline, ssa_op)
-                                                    & MAY_BE_UNDEF as uint32_t
-                                                    != 0
+                                                && crate::zend_type_core::flags_any_set(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_BE_UNDEF as uint32_t)
                                             {
                                                 (*opline).opcode = ZEND_CHECK_VAR as uint8_t;
                                                 (*opline).op2.num = 0 as uint32_t;
@@ -3730,9 +3717,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                     {
                                         take_successor_0(ssa, block_num, block_0);
                                         if (*opline).op1_type as ::core::ffi::c_int == IS_CV
-                                            && _ssa_op1_info(op_array, ssa, opline, ssa_op)
-                                                & MAY_BE_UNDEF as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::flags_any_set(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_BE_UNDEF as uint32_t)
                                         {
                                             (*opline).opcode = ZEND_CHECK_VAR as uint8_t;
                                             (*opline).op2.num = 0 as uint32_t;
@@ -3810,9 +3795,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                                 .cfg
                                                                 .blocks
                                                                 .offset(block_num as isize))
-                                                            .flags
-                                                                & ZEND_BB_REACHABLE as uint32_t
-                                                                == 0)
+                                                            .flags & ZEND_BB_REACHABLE as uint32_t == 0)
                                                         {
                                                             break;
                                                         }
@@ -4142,9 +4125,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                         {
                                             take_successor_0(ssa, block_num, block_0);
                                             if (*opline).op1_type as ::core::ffi::c_int == IS_CV
-                                                && _ssa_op1_info(op_array, ssa, opline, ssa_op)
-                                                    & MAY_BE_UNDEF as uint32_t
-                                                    != 0
+                                                && crate::zend_type_core::flags_any_set(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_BE_UNDEF as uint32_t)
                                             {
                                                 (*opline).opcode = ZEND_CHECK_VAR as uint8_t;
                                                 (*opline).op2.num = 0 as uint32_t;
@@ -4214,9 +4195,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                     {
                                         take_successor_0(ssa, block_num, block_0);
                                         if (*opline).op1_type as ::core::ffi::c_int == IS_CV
-                                            && _ssa_op1_info(op_array, ssa, opline, ssa_op)
-                                                & MAY_BE_UNDEF as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::flags_any_set(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_BE_UNDEF as uint32_t)
                                         {
                                             (*opline).opcode = ZEND_CHECK_VAR as uint8_t;
                                             (*opline).op2.num = 0 as uint32_t;
@@ -4294,9 +4273,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                                 .cfg
                                                                 .blocks
                                                                 .offset(block_num as isize))
-                                                            .flags
-                                                                & ZEND_BB_REACHABLE as uint32_t
-                                                                == 0)
+                                                            .flags & ZEND_BB_REACHABLE as uint32_t == 0)
                                                         {
                                                             break;
                                                         }
@@ -4626,9 +4603,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                         {
                                             take_successor_0(ssa, block_num, block_0);
                                             if (*opline).op1_type as ::core::ffi::c_int == IS_CV
-                                                && _ssa_op1_info(op_array, ssa, opline, ssa_op)
-                                                    & MAY_BE_UNDEF as uint32_t
-                                                    != 0
+                                                && crate::zend_type_core::flags_any_set(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_BE_UNDEF as uint32_t)
                                             {
                                                 (*opline).opcode = ZEND_CHECK_VAR as uint8_t;
                                                 (*opline).op2.num = 0 as uint32_t;
@@ -4698,9 +4673,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                     {
                                         take_successor_0(ssa, block_num, block_0);
                                         if (*opline).op1_type as ::core::ffi::c_int == IS_CV
-                                            && _ssa_op1_info(op_array, ssa, opline, ssa_op)
-                                                & MAY_BE_UNDEF as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::flags_any_set(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_BE_UNDEF as uint32_t)
                                         {
                                             (*opline).opcode = ZEND_CHECK_VAR as uint8_t;
                                             (*opline).op2.num = 0 as uint32_t;
@@ -4778,9 +4751,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                                 .cfg
                                                                 .blocks
                                                                 .offset(block_num as isize))
-                                                            .flags
-                                                                & ZEND_BB_REACHABLE as uint32_t
-                                                                == 0)
+                                                            .flags & ZEND_BB_REACHABLE as uint32_t == 0)
                                                         {
                                                             break;
                                                         }
@@ -5110,9 +5081,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                         {
                                             take_successor_0(ssa, block_num, block_0);
                                             if (*opline).op1_type as ::core::ffi::c_int == IS_CV
-                                                && _ssa_op1_info(op_array, ssa, opline, ssa_op)
-                                                    & MAY_BE_UNDEF as uint32_t
-                                                    != 0
+                                                && crate::zend_type_core::flags_any_set(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_BE_UNDEF as uint32_t)
                                             {
                                                 (*opline).opcode = ZEND_CHECK_VAR as uint8_t;
                                                 (*opline).op2.num = 0 as uint32_t;
@@ -5182,9 +5151,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                     {
                                         take_successor_0(ssa, block_num, block_0);
                                         if (*opline).op1_type as ::core::ffi::c_int == IS_CV
-                                            && _ssa_op1_info(op_array, ssa, opline, ssa_op)
-                                                & MAY_BE_UNDEF as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::flags_any_set(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_BE_UNDEF as uint32_t)
                                         {
                                             (*opline).opcode = ZEND_CHECK_VAR as uint8_t;
                                             (*opline).op2.num = 0 as uint32_t;
@@ -5262,9 +5229,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                                 .cfg
                                                                 .blocks
                                                                 .offset(block_num as isize))
-                                                            .flags
-                                                                & ZEND_BB_REACHABLE as uint32_t
-                                                                == 0)
+                                                            .flags & ZEND_BB_REACHABLE as uint32_t == 0)
                                                         {
                                                             break;
                                                         }
@@ -5594,9 +5559,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                         {
                                             take_successor_0(ssa, block_num, block_0);
                                             if (*opline).op1_type as ::core::ffi::c_int == IS_CV
-                                                && _ssa_op1_info(op_array, ssa, opline, ssa_op)
-                                                    & MAY_BE_UNDEF as uint32_t
-                                                    != 0
+                                                && crate::zend_type_core::flags_any_set(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_BE_UNDEF as uint32_t)
                                             {
                                                 (*opline).opcode = ZEND_CHECK_VAR as uint8_t;
                                                 (*opline).op2.num = 0 as uint32_t;
@@ -5666,9 +5629,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                     {
                                         take_successor_0(ssa, block_num, block_0);
                                         if (*opline).op1_type as ::core::ffi::c_int == IS_CV
-                                            && _ssa_op1_info(op_array, ssa, opline, ssa_op)
-                                                & MAY_BE_UNDEF as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::flags_any_set(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_BE_UNDEF as uint32_t)
                                         {
                                             (*opline).opcode = ZEND_CHECK_VAR as uint8_t;
                                             (*opline).op2.num = 0 as uint32_t;
@@ -5746,9 +5707,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                                 .cfg
                                                                 .blocks
                                                                 .offset(block_num as isize))
-                                                            .flags
-                                                                & ZEND_BB_REACHABLE as uint32_t
-                                                                == 0)
+                                                            .flags & ZEND_BB_REACHABLE as uint32_t == 0)
                                                         {
                                                             break;
                                                         }
@@ -6078,9 +6037,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                         {
                                             take_successor_0(ssa, block_num, block_0);
                                             if (*opline).op1_type as ::core::ffi::c_int == IS_CV
-                                                && _ssa_op1_info(op_array, ssa, opline, ssa_op)
-                                                    & MAY_BE_UNDEF as uint32_t
-                                                    != 0
+                                                && crate::zend_type_core::flags_any_set(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_BE_UNDEF as uint32_t)
                                             {
                                                 (*opline).opcode = ZEND_CHECK_VAR as uint8_t;
                                                 (*opline).op2.num = 0 as uint32_t;
@@ -6150,9 +6107,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                     {
                                         take_successor_0(ssa, block_num, block_0);
                                         if (*opline).op1_type as ::core::ffi::c_int == IS_CV
-                                            && _ssa_op1_info(op_array, ssa, opline, ssa_op)
-                                                & MAY_BE_UNDEF as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::flags_any_set(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_BE_UNDEF as uint32_t)
                                         {
                                             (*opline).opcode = ZEND_CHECK_VAR as uint8_t;
                                             (*opline).op2.num = 0 as uint32_t;
@@ -6230,9 +6185,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                                 .cfg
                                                                 .blocks
                                                                 .offset(block_num as isize))
-                                                            .flags
-                                                                & ZEND_BB_REACHABLE as uint32_t
-                                                                == 0)
+                                                            .flags & ZEND_BB_REACHABLE as uint32_t == 0)
                                                         {
                                                             break;
                                                         }
@@ -6562,9 +6515,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                         {
                                             take_successor_0(ssa, block_num, block_0);
                                             if (*opline).op1_type as ::core::ffi::c_int == IS_CV
-                                                && _ssa_op1_info(op_array, ssa, opline, ssa_op)
-                                                    & MAY_BE_UNDEF as uint32_t
-                                                    != 0
+                                                && crate::zend_type_core::flags_any_set(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_BE_UNDEF as uint32_t)
                                             {
                                                 (*opline).opcode = ZEND_CHECK_VAR as uint8_t;
                                                 (*opline).op2.num = 0 as uint32_t;
@@ -6634,9 +6585,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                     {
                                         take_successor_0(ssa, block_num, block_0);
                                         if (*opline).op1_type as ::core::ffi::c_int == IS_CV
-                                            && _ssa_op1_info(op_array, ssa, opline, ssa_op)
-                                                & MAY_BE_UNDEF as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::flags_any_set(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_BE_UNDEF as uint32_t)
                                         {
                                             (*opline).opcode = ZEND_CHECK_VAR as uint8_t;
                                             (*opline).op2.num = 0 as uint32_t;
@@ -6714,9 +6663,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                                 .cfg
                                                                 .blocks
                                                                 .offset(block_num as isize))
-                                                            .flags
-                                                                & ZEND_BB_REACHABLE as uint32_t
-                                                                == 0)
+                                                            .flags & ZEND_BB_REACHABLE as uint32_t == 0)
                                                         {
                                                             break;
                                                         }
@@ -7046,9 +6993,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                         {
                                             take_successor_0(ssa, block_num, block_0);
                                             if (*opline).op1_type as ::core::ffi::c_int == IS_CV
-                                                && _ssa_op1_info(op_array, ssa, opline, ssa_op)
-                                                    & MAY_BE_UNDEF as uint32_t
-                                                    != 0
+                                                && crate::zend_type_core::flags_any_set(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_BE_UNDEF as uint32_t)
                                             {
                                                 (*opline).opcode = ZEND_CHECK_VAR as uint8_t;
                                                 (*opline).op2.num = 0 as uint32_t;
@@ -7118,9 +7063,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                     {
                                         take_successor_0(ssa, block_num, block_0);
                                         if (*opline).op1_type as ::core::ffi::c_int == IS_CV
-                                            && _ssa_op1_info(op_array, ssa, opline, ssa_op)
-                                                & MAY_BE_UNDEF as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::flags_any_set(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_BE_UNDEF as uint32_t)
                                         {
                                             (*opline).opcode = ZEND_CHECK_VAR as uint8_t;
                                             (*opline).op2.num = 0 as uint32_t;
@@ -7198,9 +7141,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                                 .cfg
                                                                 .blocks
                                                                 .offset(block_num as isize))
-                                                            .flags
-                                                                & ZEND_BB_REACHABLE as uint32_t
-                                                                == 0)
+                                                            .flags & ZEND_BB_REACHABLE as uint32_t == 0)
                                                         {
                                                             break;
                                                         }
@@ -7530,9 +7471,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                         {
                                             take_successor_0(ssa, block_num, block_0);
                                             if (*opline).op1_type as ::core::ffi::c_int == IS_CV
-                                                && _ssa_op1_info(op_array, ssa, opline, ssa_op)
-                                                    & MAY_BE_UNDEF as uint32_t
-                                                    != 0
+                                                && crate::zend_type_core::flags_any_set(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_BE_UNDEF as uint32_t)
                                             {
                                                 (*opline).opcode = ZEND_CHECK_VAR as uint8_t;
                                                 (*opline).op2.num = 0 as uint32_t;
@@ -7602,9 +7541,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                     {
                                         take_successor_0(ssa, block_num, block_0);
                                         if (*opline).op1_type as ::core::ffi::c_int == IS_CV
-                                            && _ssa_op1_info(op_array, ssa, opline, ssa_op)
-                                                & MAY_BE_UNDEF as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::flags_any_set(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_BE_UNDEF as uint32_t)
                                         {
                                             (*opline).opcode = ZEND_CHECK_VAR as uint8_t;
                                             (*opline).op2.num = 0 as uint32_t;
@@ -7682,9 +7619,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                                 .cfg
                                                                 .blocks
                                                                 .offset(block_num as isize))
-                                                            .flags
-                                                                & ZEND_BB_REACHABLE as uint32_t
-                                                                == 0)
+                                                            .flags & ZEND_BB_REACHABLE as uint32_t == 0)
                                                         {
                                                             break;
                                                         }
@@ -7948,9 +7883,7 @@ pub unsafe extern "C" fn zend_dfa_optimize_op_array(
                                 && (*zv_1).value.lval == 2 as zend_long
                                 || (*zv_1).u1.type_info == IS_DOUBLE as uint32_t
                                     && (*zv_1).value.dval == 2.0f64
-                                    && _ssa_op2_info(op_array, ssa, opline, ssa_op)
-                                        & MAY_BE_LONG as uint32_t
-                                        == 0
+                                    && crate::zend_type_core::flags_are_clear(_ssa_op2_info(op_array, ssa, opline, ssa_op), MAY_BE_LONG as uint32_t)
                             {
                                 (*opline).opcode = ZEND_ADD as uint8_t;
                                 (*opline).op1_type = (*opline).op2_type;
@@ -8009,9 +7942,7 @@ pub unsafe extern "C" fn zend_dfa_optimize_op_array(
                                 && (*zv_2).value.lval == 2 as zend_long
                                 || (*zv_2).u1.type_info == IS_DOUBLE as uint32_t
                                     && (*zv_2).value.dval == 2.0f64
-                                    && _ssa_op1_info(op_array, ssa, opline, ssa_op)
-                                        & MAY_BE_LONG as uint32_t
-                                        == 0
+                                    && crate::zend_type_core::flags_are_clear(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_BE_LONG as uint32_t)
                             {
                                 (*opline).opcode = ZEND_ADD as uint8_t;
                                 (*opline).op2_type = (*opline).op1_type;
@@ -8025,8 +7956,7 @@ pub unsafe extern "C" fn zend_dfa_optimize_op_array(
                     }
                 } else if (*opline).opcode as ::core::ffi::c_int == ZEND_CONCAT {
                     if crate::zend_type_core::flags_are_clear(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_BE_OBJECT as uint32_t)
-                        && _ssa_op2_info(op_array, ssa, opline, ssa_op) & MAY_BE_OBJECT as uint32_t
-                            == 0
+                        && crate::zend_type_core::flags_are_clear(_ssa_op2_info(op_array, ssa, opline, ssa_op), MAY_BE_OBJECT as uint32_t)
                     {
                         (*opline).opcode = ZEND_FAST_CONCAT as uint8_t;
                     }
@@ -8111,9 +8041,7 @@ pub unsafe extern "C" fn zend_dfa_optimize_op_array(
                     let mut src_var: ::core::ffi::c_int =
                         (*(*ssa).ops.offset(op_1 as isize)).op1_use;
                     if src_var >= 0 as ::core::ffi::c_int
-                        && (*(*ssa).var_info.offset(src_var as isize)).type_0
-                            & MAY_BE_REF as uint32_t
-                            == 0
+                        && (*(*ssa).var_info.offset(src_var as isize)).type_0 & MAY_BE_REF as uint32_t == 0
                         && (*(*ssa).var_info.offset(src_var as isize)).type_0
                             & (MAY_BE_UNDEF | MAY_BE_ANY) as uint32_t
                             != 0
@@ -8442,9 +8370,7 @@ pub unsafe extern "C" fn zend_dfa_optimize_op_array(
                                 (*(*ssa).ops.offset(op_1 as isize)).op2_use;
                             if (*opline).op2_type as ::core::ffi::c_int & (IS_TMP_VAR | IS_VAR) != 0
                                 && src_var_0 >= 0 as ::core::ffi::c_int
-                                && (*(*ssa).var_info.offset(src_var_0 as isize)).type_0
-                                    & MAY_BE_REF as uint32_t
-                                    == 0
+                                && (*(*ssa).var_info.offset(src_var_0 as isize)).type_0 & MAY_BE_REF as uint32_t == 0
                                 && (*(*ssa).var_info.offset(src_var_0 as isize)).type_0
                                     & (MAY_BE_UNDEF | MAY_BE_ANY) as uint32_t
                                     != 0

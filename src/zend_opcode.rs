@@ -1502,8 +1502,7 @@ unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted) {
         != 0
     {
         let mut zv: *mut zval = &raw mut (*(ref_0 as *mut zend_reference)).val;
-        if !((*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE
-            != 0 as ::core::ffi::c_int)
+        if !((*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int)
         {
             return;
         }
@@ -3392,9 +3391,7 @@ unsafe extern "C" fn zend_calc_live_ranges(
                     == ZEND_FREE
                     || (*opline.offset(jump_offset as isize)).opcode as ::core::ffi::c_int
                         == ZEND_FE_FREE)
-                    && (*opline.offset(jump_offset as isize)).extended_value
-                        & ZEND_FREE_ON_RETURN as uint32_t
-                        != 0
+                    && crate::zend_type_core::flags_any_set((*opline.offset(jump_offset as isize)).extended_value, ZEND_FREE_ON_RETURN as uint32_t)
                 {
                     jump_offset += 1;
                 }

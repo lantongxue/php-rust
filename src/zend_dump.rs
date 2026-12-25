@@ -1319,7 +1319,7 @@ pub unsafe extern "C" fn zend_dump_ht(mut ht: *mut HashTable) {
     let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
     while crate::zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z;
-        if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::flags_any_set((*__ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
             __z = __z.offset(1);
             __h = _idx as zend_ulong;
             _idx = _idx.wrapping_add(1);
@@ -1807,7 +1807,7 @@ unsafe extern "C" fn zend_dump_type_info(
                     b"hash \0" as *const u8 as *const ::core::ffi::c_char,
                 );
             } else if info & MAY_BE_ARRAY_KEY_ANY as uint32_t != MAY_BE_ARRAY_KEY_ANY as uint32_t
-                && info & MAY_BE_ARRAY_KEY_ANY as uint32_t != 0 as uint32_t
+                && crate::zend_type_core::flags_any_set(info, MAY_BE_ARRAY_KEY_ANY as uint32_t)
             {
                 let mut afirst: bool = 1 as ::core::ffi::c_int != 0;
                 fprintf(stderr, b"[\0" as *const u8 as *const ::core::ffi::c_char);
@@ -1848,8 +1848,8 @@ unsafe extern "C" fn zend_dump_type_info(
                 b"array\0" as *const u8 as *const ::core::ffi::c_char,
             );
             if info & (MAY_BE_ARRAY_KEY_LONG | MAY_BE_ARRAY_KEY_STRING) as uint32_t != 0 as uint32_t
-                && (info & MAY_BE_ARRAY_KEY_LONG as uint32_t == 0 as uint32_t
-                    || info & MAY_BE_ARRAY_KEY_STRING as uint32_t == 0 as uint32_t)
+                && (crate::zend_type_core::flags_are_clear(info, MAY_BE_ARRAY_KEY_LONG as uint32_t)
+                    || crate::zend_type_core::flags_are_clear(info, MAY_BE_ARRAY_KEY_STRING as uint32_t))
             {
                 let mut afirst_0: bool = 1 as ::core::ffi::c_int != 0;
                 fprintf(stderr, b" [\0" as *const u8 as *const ::core::ffi::c_char);
@@ -2688,7 +2688,7 @@ pub unsafe extern "C" fn zend_dump_op(
             let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
             while crate::zend_type_core::value_is_positive(_count) {
                 let mut _z: *mut zval = __z;
-                if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+                if crate::zend_type_core::flags_any_set((*__ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
                     __z = __z.offset(1);
                     __h = _idx as zend_ulong;
                     _idx = _idx.wrapping_add(1);
@@ -3410,7 +3410,7 @@ pub unsafe extern "C" fn zend_dump_op_array(
         n = 0 as ::core::ffi::c_int;
         while n < (*cfg).blocks_count {
             b = (*cfg).blocks.offset(n as isize);
-            if dump_flags & ZEND_DUMP_HIDE_UNREACHABLE as uint32_t == 0
+            if crate::zend_type_core::flags_are_clear(dump_flags, ZEND_DUMP_HIDE_UNREACHABLE as uint32_t)
                 || crate::zend_type_core::flags_any_set((*b).flags, ZEND_BB_REACHABLE as uint32_t)
             {
                 let mut opline: *const zend_op = ::core::ptr::null::<zend_op>();
@@ -3443,8 +3443,7 @@ pub unsafe extern "C" fn zend_dump_op_array(
                     (*(*op_array).live_range.offset(i_0 as isize)).start,
                     (*(*op_array).live_range.offset(i_0 as isize)).end,
                 );
-                match (*(*op_array).live_range.offset(i_0 as isize)).var
-                    & ZEND_LIVE_MASK as uint32_t
+                match (*(*op_array).live_range.offset(i_0 as isize)).var & ZEND_LIVE_MASK as uint32_t
                 {
                     0 => {
                         fprintf(
@@ -3566,8 +3565,7 @@ pub unsafe extern "C" fn zend_dump_op_array(
                     (*(*op_array).live_range.offset(i_2 as isize)).start,
                     (*(*op_array).live_range.offset(i_2 as isize)).end,
                 );
-                match (*(*op_array).live_range.offset(i_2 as isize)).var
-                    & ZEND_LIVE_MASK as uint32_t
+                match (*(*op_array).live_range.offset(i_2 as isize)).var & ZEND_LIVE_MASK as uint32_t
                 {
                     0 => {
                         fprintf(

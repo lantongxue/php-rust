@@ -2723,8 +2723,7 @@ unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted) {
         as ::core::ffi::c_long != 0
     {
         let mut zv: *mut zval = &raw mut (*(ref_0 as *mut zend_reference)).val;
-        if !((*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE
-            != 0 as ::core::ffi::c_int)
+        if !((*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int)
         {
             return;
         }
@@ -4026,8 +4025,7 @@ pub unsafe extern "C" fn _convert_to_string(mut op: *mut zval) {
                 let mut __z_2: *mut zval = op;
                 let mut __s_2: *mut zend_string = zend_long_to_str((*op).value.lval);
                 (*__z_2).value.str_0 = __s_2 as *mut zend_string;
-                (*__z_2).u1.type_info = (if zval_gc_flags((*__s_2).gc.u.type_info)
-                    & IS_STR_INTERNED as uint32_t != 0
+                (*__z_2).u1.type_info = (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                 {
                     IS_INTERNED_STRING_EX
                 } else {
@@ -4119,8 +4117,7 @@ pub unsafe extern "C" fn _try_convert_to_string(mut op: *mut zval) -> bool {
     let mut __z: *mut zval = op;
     let mut __s: *mut zend_string = str;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -4205,9 +4202,7 @@ pub unsafe extern "C" fn convert_to_array(mut op: *mut zval) {
                             (*(*obj).ce).default_properties_count != 0
                                 || (*obj).handlers
                                     != &raw const std_object_handlers
-                                || zval_gc_flags((*obj_ht).gc.u.type_info)
-                                    & GC_PROTECTED as uint32_t
-                                    != 0,
+                                || crate::zend_type_core::flags_any_set(zval_gc_flags((*obj_ht).gc.u.type_info), GC_PROTECTED as uint32_t),
                         );
                         zval_ptr_dtor(op as *mut zval);
                         (*op).value.arr = new_obj_ht as *mut zend_array;
@@ -4255,8 +4250,7 @@ pub unsafe extern "C" fn convert_to_object(mut op: *mut zval) {
                     (*op).value.arr as *mut HashTable,
                 );
                 let mut obj: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
-                if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t
-                    != 0
+                if crate::zend_type_core::flags_any_set(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                 {
                     ht = zend_array_dup(ht);
                 } else if ht != (*op).value.arr {
@@ -6909,8 +6903,7 @@ pub unsafe extern "C" fn concat_function(
                 let mut __z: *mut zval = result;
                 let mut __s: *mut zend_string = op2_string;
                 (*__z).value.str_0 = __s as *mut zend_string;
-                (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-                    & IS_STR_INTERNED as uint32_t != 0
+                (*__z).u1.type_info = (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                 {
                     IS_INTERNED_STRING_EX
                 } else {
@@ -6921,8 +6914,7 @@ pub unsafe extern "C" fn concat_function(
                 let mut __z_0: *mut zval = result;
                 let mut __s_0: *mut zend_string = op2_string;
                 (*__z_0).value.str_0 = __s_0 as *mut zend_string;
-                if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t
-                    != 0
+                if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                 {
                     (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
@@ -6947,8 +6939,7 @@ pub unsafe extern "C" fn concat_function(
                 let mut __z_1: *mut zval = result;
                 let mut __s_1: *mut zend_string = op1_string;
                 (*__z_1).value.str_0 = __s_1 as *mut zend_string;
-                (*__z_1).u1.type_info = (if zval_gc_flags((*__s_1).gc.u.type_info)
-                    & IS_STR_INTERNED as uint32_t != 0
+                (*__z_1).u1.type_info = (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                 {
                     IS_INTERNED_STRING_EX
                 } else {
@@ -6959,8 +6950,7 @@ pub unsafe extern "C" fn concat_function(
                 let mut __z_2: *mut zval = result;
                 let mut __s_2: *mut zend_string = op1_string;
                 (*__z_2).value.str_0 = __s_2 as *mut zend_string;
-                if zval_gc_flags((*__s_2).gc.u.type_info) & IS_STR_INTERNED as uint32_t
-                    != 0
+                if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                 {
                     (*__z_2).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
@@ -7738,8 +7728,7 @@ unsafe extern "C" fn increment_string(mut str: *mut zval) -> bool {
     let mut __z: *mut zval = str;
     let mut __s: *mut zend_string = zstr;
     (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z).u1.type_info = (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -8189,8 +8178,7 @@ pub unsafe extern "C" fn decrement_function(mut op1: *mut zval) -> zend_result {
                     let mut __z_3: *mut zval = op1;
                     let mut __s: *mut zend_string = zstr;
                     (*__z_3).value.str_0 = __s as *mut zend_string;
-                    (*__z_3).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-                        & IS_STR_INTERNED as uint32_t != 0
+                    (*__z_3).u1.type_info = (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                     {
                         IS_INTERNED_STRING_EX
                     } else {
@@ -9785,7 +9773,7 @@ unsafe extern "C" fn zend_unwrap_reference(mut op: *mut zval) {
         let mut _t_0: uint32_t = (*_z2_0).u1.type_info;
         (*_z1_0).value.counted = _gc_0;
         (*_z1_0).u1.type_info = _t_0;
-        if _t_0 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc_0).gc);
         }
     };

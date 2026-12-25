@@ -2361,7 +2361,7 @@ pub unsafe extern "C" fn smart_str_append_zval(
     if zval_get_type(value) as ::core::ffi::c_int <= IS_STRING {
         smart_str_append_scalar(dest, value, truncate);
     } else if zval_get_type(value) as ::core::ffi::c_int == IS_OBJECT
-        && (*(*(*value).value.obj).ce).ce_flags & ZEND_ACC_ENUM as uint32_t != 0
+        && crate::zend_type_core::flags_any_set((*(*(*value).value.obj).ce).ce_flags, ZEND_ACC_ENUM as uint32_t)
     {
         smart_str_append(dest, (*(*(*value).value.obj).ce).name);
         smart_str_appends(dest, b"::\0" as *const u8 as *const ::core::ffi::c_char);

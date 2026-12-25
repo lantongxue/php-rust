@@ -2558,8 +2558,7 @@ pub unsafe extern "C" fn zend_restore_ini_entry(
         as *mut zend_ini_entry;
     if crate::zend_type_core::ptr_is_absent(ini_entry.is_null())
         || stage == ZEND_INI_STAGE_RUNTIME
-            && (*ini_entry).modifiable as ::core::ffi::c_int & ZEND_INI_USER
-                == 0 as ::core::ffi::c_int
+            && (*ini_entry).modifiable as ::core::ffi::c_int & ZEND_INI_USER == 0 as ::core::ffi::c_int
     {
         return FAILURE;
     }

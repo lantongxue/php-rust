@@ -1776,8 +1776,7 @@ unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted) {
         != 0
     {
         let mut zv: *mut zval = &raw mut (*(ref_0 as *mut zend_reference)).val;
-        if !((*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE
-            != 0 as ::core::ffi::c_int)
+        if !((*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int)
         {
             return;
         }
@@ -2144,7 +2143,7 @@ pub unsafe extern "C" fn zend_object_make_lazy(
                 if zval_get_type(p_1) as ::core::ffi::c_int != IS_UNDEF {
                     if crate::zend_type_core::flags_any_set((*prop_info_0).flags, ZEND_ACC_READONLY as uint32_t)
                         && crate::zend_type_core::flags_are_clear((*p_1).u2.extra, IS_PROP_REINITABLE as uint32_t)
-                        && ((*(*obj).ce).ce_flags & ZEND_ACC_FINAL as uint32_t != 0
+                        && (crate::zend_type_core::flags_any_set((*(*obj).ce).ce_flags, ZEND_ACC_FINAL as uint32_t)
                             || crate::zend_type_core::flags_any_set((*prop_info_0).flags, ZEND_ACC_FINAL as uint32_t))
                     {
                         current_block_79 = 9512719473022792396;
@@ -2253,7 +2252,7 @@ pub unsafe extern "C" fn zend_object_make_lazy(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
-    if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+    if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&raw mut (*_gc).gc);
     }
     (*info).flags = flags;
@@ -2272,14 +2271,14 @@ pub unsafe extern "C" fn zend_lazy_object_mark_as_initialized(
         & !(IS_OBJ_LAZY_UNINITIALIZED | IS_OBJ_LAZY_PROXY)) as uint32_t;
     let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     while i < (*ce).default_properties_count {
-        if (*properties_table.offset(i as isize)).u2.extra & IS_PROP_LAZY as uint32_t != 0 {
+        if crate::zend_type_core::flags_any_set((*properties_table.offset(i as isize)).u2.extra, IS_PROP_LAZY as uint32_t) {
             let mut _z1: *mut zval = properties_table.offset(i as isize) as *mut zval;
             let mut _z2: *const zval = default_properties_table.offset(i as isize) as *mut zval;
             let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
             let mut _t: uint32_t = (*_z2).u1.type_info;
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
-            if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+            if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
                 zend_gc_addref(&raw mut (*_gc).gc);
             }
             (*properties_table.offset(i as isize)).u2.extra =
@@ -2692,12 +2691,12 @@ pub unsafe extern "C" fn zend_lazy_object_init(mut obj: *mut zend_object) -> *mu
             let mut _t: uint32_t = (*_z2).u1.type_info;
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
-            if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+            if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
                 zend_gc_addref(&raw mut (*_gc).gc);
             }
             (*properties_table_snapshot.offset(i as isize)).u2.extra =
                 (*properties_table.offset(i as isize)).u2.extra;
-            if (*properties_table.offset(i as isize)).u2.extra & IS_PROP_LAZY as uint32_t != 0 {
+            if crate::zend_type_core::flags_any_set((*properties_table.offset(i as isize)).u2.extra, IS_PROP_LAZY as uint32_t) {
                 let mut _z1_0: *mut zval = properties_table.offset(i as isize) as *mut zval;
                 let mut _z2_0: *const zval =
                     default_properties_table.offset(i as isize) as *mut zval;
@@ -2705,7 +2704,7 @@ pub unsafe extern "C" fn zend_lazy_object_init(mut obj: *mut zend_object) -> *mu
                 let mut _t_0: uint32_t = (*_z2_0).u1.type_info;
                 (*_z1_0).value.counted = _gc_0;
                 (*_z1_0).u1.type_info = _t_0;
-                if _t_0 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if crate::zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
                     zend_gc_addref(&raw mut (*_gc_0).gc);
                 }
                 (*properties_table.offset(i as isize)).u2.extra =

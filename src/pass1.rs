@@ -1834,7 +1834,7 @@ pub unsafe extern "C" fn zend_optimizer_pass1(
                         let mut _t: uint32_t = (*_z2).u1.type_info;
                         (*_z1).value.counted = _gc;
                         (*_z1).u1.type_info = _t;
-                        if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                        if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
                             if (zval_gc_flags((*_gc).gc.u.type_info)
                                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int)
                                     as uint32_t

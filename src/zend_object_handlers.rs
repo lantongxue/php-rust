@@ -1850,9 +1850,7 @@ unsafe extern "C" fn zend_lazy_object_must_init(mut obj: *const zend_object) -> 
 }
 #[inline]
 unsafe extern "C" fn zend_lazy_object_initialize_on_serialize(mut obj: *const zend_object) -> bool {
-    return zend_lazy_object_get_flags(obj) as ::core::ffi::c_int
-        & ZEND_LAZY_OBJECT_SKIP_INITIALIZATION_ON_SERIALIZE
-        == 0;
+    return zend_lazy_object_get_flags(obj) as ::core::ffi::c_int & ZEND_LAZY_OBJECT_SKIP_INITIALIZATION_ON_SERIALIZE == 0;
 }
 pub const ZEND_ASSIGN_OBJ: ::core::ffi::c_int = 24 as ::core::ffi::c_int;
 pub const ZEND_FETCH_OBJ_R: ::core::ffi::c_int = 82 as ::core::ffi::c_int;
@@ -3014,7 +3012,7 @@ unsafe extern "C" fn zend_get_property_offset(
                     let mut p: *mut zend_property_info =
                         zend_get_parent_private_property(scope, ce, member);
                     if crate::zend_type_core::ptr_is_present(p.is_null())
-                        && ((*p).flags & ZEND_ACC_STATIC as uint32_t == 0
+                        && (crate::zend_type_core::flags_are_clear((*p).flags, ZEND_ACC_STATIC as uint32_t)
                             || crate::zend_type_core::flags_any_set(flags, ZEND_ACC_STATIC as uint32_t))
                     {
                         property_info = p;
@@ -3649,7 +3647,7 @@ pub unsafe extern "C" fn zend_get_property_guard(
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_get_recursion_guard(mut zobj: *mut zend_object) -> *mut uint32_t {
-    if (*(*zobj).ce).ce_flags & ZEND_ACC_USE_GUARDS as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear((*(*zobj).ce).ce_flags, ZEND_ACC_USE_GUARDS as uint32_t) {
         return ::core::ptr::null_mut::<uint32_t>();
     }
     let mut zv: *mut zval = zend_get_guard_value(zobj);
@@ -3898,7 +3896,7 @@ pub unsafe extern "C" fn zend_std_read_property(
                     let mut _t_0: uint32_t = (*_z2_0).u1.type_info;
                     (*_z1_0).value.counted = _gc_0;
                     (*_z1_0).u1.type_info = _t_0;
-                    if _t_0 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                    if crate::zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
                         zend_gc_addref(&raw mut (*_gc_0).gc);
                     }
                     retval = rv;
@@ -4022,7 +4020,7 @@ pub unsafe extern "C" fn zend_std_read_property(
                     != 0) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 && (type_0 == BP_VAR_W || type_0 == BP_VAR_RW || type_0 == BP_VAR_UNSET)
-                && ((*prop_info).flags & ZEND_ACC_READONLY as uint32_t != 0
+                && (crate::zend_type_core::flags_any_set((*prop_info).flags, ZEND_ACC_READONLY as uint32_t)
                     || !zend_asymmetric_property_has_set_access(prop_info))
             {
                 if zval_get_type(retval) as ::core::ffi::c_int == IS_OBJECT {
@@ -4032,7 +4030,7 @@ pub unsafe extern "C" fn zend_std_read_property(
                     let mut _t: uint32_t = (*_z2).u1.type_info;
                     (*_z1).value.counted = _gc;
                     (*_z1).u1.type_info = _t;
-                    if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                    if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
                         zend_gc_addref(&raw mut (*_gc).gc);
                     }
                     retval = rv;
@@ -4078,7 +4076,7 @@ pub unsafe extern "C" fn zend_std_read_property(
                 != 0
             {
                 let mut instance: *mut zend_object = zend_lazy_object_get_instance(zobj);
-                if (*(*instance).ce).ce_flags & ZEND_ACC_USE_GUARDS as uint32_t != 0 {
+                if crate::zend_type_core::flags_any_set((*(*instance).ce).ce_flags, ZEND_ACC_USE_GUARDS as uint32_t) {
                     let mut instance_guard: *mut uint32_t = zend_get_property_guard(instance, name);
                     let mut guard_type: uint32_t =
                         (if type_0 == BP_VAR_IS && !(*(*zobj).ce).__isset.is_null() {
@@ -4104,7 +4102,7 @@ pub unsafe extern "C" fn zend_std_read_property(
                     u2: C2RustUnnamed { next: 0 },
                 };
                 guard = zend_get_property_guard(zobj, name);
-                if *guard & IN_ISSET as uint32_t == 0 {
+                if crate::zend_type_core::flags_are_clear(*guard, IN_ISSET as uint32_t) {
                     zend_gc_addref(&raw mut (*zobj).gc);
                     *guard |= IN_ISSET as uint32_t;
                     zend_std_call_issetter(zobj, name, &raw mut tmp_result);
@@ -4116,21 +4114,21 @@ pub unsafe extern "C" fn zend_std_read_property(
                         current_block = 16995694936992622591;
                     } else {
                         zval_ptr_dtor(&raw mut tmp_result);
-                        if !(*(*zobj).ce).__get.is_null() && *guard & IN_GET as uint32_t == 0 {
+                        if !(*(*zobj).ce).__get.is_null() && crate::zend_type_core::flags_are_clear(*guard, IN_GET as uint32_t) {
                             current_block = 1563132745070619084;
                         } else {
                             zend_object_release(zobj);
                             current_block = 14499324165706106185;
                         }
                     }
-                } else if !(*(*zobj).ce).__get.is_null() && *guard & IN_GET as uint32_t == 0 {
+                } else if !(*(*zobj).ce).__get.is_null() && crate::zend_type_core::flags_are_clear(*guard, IN_GET as uint32_t) {
                     current_block = 13975875303307902086;
                 } else {
                     current_block = 14499324165706106185;
                 }
             } else if !(*(*zobj).ce).__get.is_null() {
                 guard = zend_get_property_guard(zobj, name);
-                if *guard & IN_GET as uint32_t == 0 {
+                if crate::zend_type_core::flags_are_clear(*guard, IN_GET as uint32_t) {
                     current_block = 13975875303307902086;
                 } else if (property_offset as intptr_t == 0 as intptr_t) as ::core::ffi::c_int
                     as ::core::ffi::c_long
@@ -4185,9 +4183,7 @@ pub unsafe extern "C" fn zend_std_read_property(
                         zend_verify_prop_assignable_by_ref_ex(
                             prop_info,
                             retval,
-                            (*(*(*zobj).ce).__get).common.fn_flags
-                                & ZEND_ACC_STRICT_TYPES as uint32_t
-                                != 0 as uint32_t,
+                            crate::zend_type_core::flags_any_set((*(*(*zobj).ce).__get).common.fn_flags, ZEND_ACC_STRICT_TYPES as uint32_t),
                             ZEND_VERIFY_PROP_ASSIGNABLE_BY_REF_CONTEXT_MAGIC_GET,
                         );
                     }
@@ -4271,9 +4267,7 @@ unsafe extern "C" fn property_uses_strict_types() -> bool {
         && crate::zend_type_core::ptr_is_present((*execute_data).func.is_null())
         && (*(*executor_globals.current_execute_data).func)
             .common
-            .fn_flags
-            & ZEND_ACC_STRICT_TYPES as uint32_t
-            != 0 as uint32_t;
+            .fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t != 0 as uint32_t;
 }
 unsafe extern "C" fn forward_write_to_lazy_object(
     mut zobj: *mut zend_object,
@@ -4295,7 +4289,7 @@ unsafe extern "C" fn forward_write_to_lazy_object(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
-    if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+    if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&raw mut (*_gc).gc);
     }
     let mut instance: *mut zend_object = zend_lazy_object_init(zobj);
@@ -4310,7 +4304,7 @@ unsafe extern "C" fn forward_write_to_lazy_object(
         != 0
     {
         let mut guard: *mut uint32_t = zend_get_property_guard(instance, name);
-        if *guard & IN_SET as uint32_t == 0 {
+        if crate::zend_type_core::flags_are_clear(*guard, IN_SET as uint32_t) {
             *guard |= IN_SET as uint32_t;
             variable_ptr =
                 zend_std_write_property(instance, name, &raw mut backup, cache_slot) as *mut zval;
@@ -4517,13 +4511,13 @@ pub unsafe extern "C" fn zend_std_write_property(
             {
                 let mut error: bool = false;
                 if zval_get_type(variable_ptr) as ::core::ffi::c_int != IS_UNDEF
-                    || (*variable_ptr).u2.extra & IS_PROP_UNINIT as uint32_t != 0
+                    || crate::zend_type_core::flags_any_set((*variable_ptr).u2.extra, IS_PROP_UNINIT as uint32_t)
                     || (*(*zobj).ce).__set.is_null()
                 {
                     error = true_0 != 0;
                 } else {
                     guard = zend_get_property_guard(zobj, name);
-                    error = *guard & IN_SET as uint32_t != 0;
+                    error = crate::zend_type_core::flags_any_set(*guard, IN_SET as uint32_t);
                 }
                 if error {
                     if crate::zend_type_core::flags_any_set((*prop_info).flags, ZEND_ACC_READONLY as uint32_t)
@@ -4593,9 +4587,9 @@ pub unsafe extern "C" fn zend_std_write_property(
                 != 0
             {
                 let mut instance: *mut zend_object = zend_lazy_object_get_instance(zobj);
-                if (*(*instance).ce).ce_flags & ZEND_ACC_USE_GUARDS as uint32_t != 0 {
+                if crate::zend_type_core::flags_any_set((*(*instance).ce).ce_flags, ZEND_ACC_USE_GUARDS as uint32_t) {
                     let mut instance_guard: *mut uint32_t = zend_get_property_guard(instance, name);
-                    if *instance_guard & IN_SET as uint32_t != 0 {
+                    if crate::zend_type_core::flags_any_set(*instance_guard, IN_SET as uint32_t) {
                         return zend_std_write_property(instance, name, value, cache_slot);
                     }
                 }
@@ -4604,7 +4598,7 @@ pub unsafe extern "C" fn zend_std_write_property(
                 if crate::zend_type_core::ptr_is_absent(guard.is_null()) {
                     guard = zend_get_property_guard(zobj, name);
                 }
-                if *guard & IN_SET as uint32_t == 0 {
+                if crate::zend_type_core::flags_are_clear(*guard, IN_SET as uint32_t) {
                     zend_gc_addref(&raw mut (*zobj).gc);
                     *guard |= IN_SET as uint32_t;
                     zend_std_call_setter(zobj, name, value);
@@ -4774,15 +4768,14 @@ pub unsafe extern "C" fn zend_std_write_property(
                         && (*(*execute_data).opline).result_type as ::core::ffi::c_int != 0
                     {
                         let mut _z3: *mut zval = variable_ptr;
-                        if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                        if crate::zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
                             if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
                             {
                                 _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
-                                if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                    != 0 as uint32_t
+                                if crate::zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t)
                                 {
                                     zval_addref_p(_z3 as *mut zval);
                                 }
@@ -4838,13 +4831,13 @@ pub unsafe extern "C" fn zend_std_read_dimension(
             tmp_offset.u1.type_info = IS_NULL as uint32_t;
         } else {
             let mut _z3: *mut zval = offset;
-            if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+            if crate::zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
                 if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
                     _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
-                    if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                    if crate::zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
                         zval_addref_p(_z3 as *mut zval);
                     }
                 } else {
@@ -4930,13 +4923,13 @@ pub unsafe extern "C" fn zend_std_write_dimension(
             tmp_offset.u1.type_info = IS_NULL as uint32_t;
         } else {
             let mut _z3: *mut zval = offset;
-            if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+            if crate::zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
                 if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
                     _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
-                    if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                    if crate::zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
                         zval_addref_p(_z3 as *mut zval);
                     }
                 } else {
@@ -4985,13 +4978,13 @@ pub unsafe extern "C" fn zend_std_has_dimension(
     let mut funcs: *mut zend_class_arrayaccess_funcs = (*ce).arrayaccess_funcs_ptr;
     if crate::zend_type_core::ptr_is_present(funcs.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         let mut _z3: *mut zval = offset;
-        if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
             if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
                 _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
-                if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if crate::zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
                     zval_addref_p(_z3 as *mut zval);
                 }
             } else {
@@ -5095,10 +5088,10 @@ pub unsafe extern "C" fn zend_std_get_property_ptr_ptr(
                     return &raw mut executor_globals.error_zval;
                 }
                 if guarded_0 as ::core::ffi::c_int != 0
-                    && (*(*instance_0).ce).ce_flags & ZEND_ACC_USE_GUARDS as uint32_t != 0
+                    && crate::zend_type_core::flags_any_set((*(*instance_0).ce).ce_flags, ZEND_ACC_USE_GUARDS as uint32_t)
                 {
                     let mut guard_0: *mut uint32_t = zend_get_property_guard(instance_0, name);
-                    if *guard_0 & IN_GET as uint32_t == 0 {
+                    if crate::zend_type_core::flags_are_clear(*guard_0, IN_GET as uint32_t) {
                         *guard_0 |= IN_GET as uint32_t;
                         retval = zend_std_get_property_ptr_ptr(instance_0, name, type_0, cache_slot)
                             as *mut zval;
@@ -5203,10 +5196,10 @@ pub unsafe extern "C" fn zend_std_get_property_ptr_ptr(
                             return &raw mut executor_globals.error_zval;
                         }
                         if guarded as ::core::ffi::c_int != 0
-                            && (*(*instance).ce).ce_flags & ZEND_ACC_USE_GUARDS as uint32_t != 0
+                            && crate::zend_type_core::flags_any_set((*(*instance).ce).ce_flags, ZEND_ACC_USE_GUARDS as uint32_t)
                         {
                             let mut guard: *mut uint32_t = zend_get_property_guard(instance, name);
-                            if *guard & IN_GET as uint32_t == 0 {
+                            if crate::zend_type_core::flags_are_clear(*guard, IN_GET as uint32_t) {
                                 *guard |= IN_GET as uint32_t;
                                 retval = zend_std_get_property_ptr_ptr(
                                     instance, name, type_0, cache_slot,
@@ -5252,7 +5245,7 @@ pub unsafe extern "C" fn zend_std_get_property_ptr_ptr(
                             as ::core::ffi::c_long
                             != 0
                     {
-                        if (*prop_info).flags & ZEND_ACC_READONLY as uint32_t != 0
+                        if crate::zend_type_core::flags_any_set((*prop_info).flags, ZEND_ACC_READONLY as uint32_t)
                             || !zend_asymmetric_property_has_set_access(prop_info)
                         {
                             retval = ::core::ptr::null_mut::<zval>();
@@ -5276,7 +5269,7 @@ pub unsafe extern "C" fn zend_std_get_property_ptr_ptr(
                     != 0) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
             {
-                if (*prop_info).flags & ZEND_ACC_READONLY as uint32_t != 0
+                if crate::zend_type_core::flags_any_set((*prop_info).flags, ZEND_ACC_READONLY as uint32_t)
                     || !zend_asymmetric_property_has_set_access(prop_info)
                 {
                     retval = ::core::ptr::null_mut::<zval>();
@@ -5322,13 +5315,13 @@ pub unsafe extern "C" fn zend_std_unset_property(
         {
             let mut error: bool = false;
             if zval_get_type(slot) as ::core::ffi::c_int != IS_UNDEF
-                || (*slot).u2.extra & IS_PROP_UNINIT as uint32_t != 0
+                || crate::zend_type_core::flags_any_set((*slot).u2.extra, IS_PROP_UNINIT as uint32_t)
                 || (*(*zobj).ce).__unset.is_null()
             {
                 error = true_0 != 0;
             } else {
                 guard = zend_get_property_guard(zobj, name);
-                error = *guard & IN_UNSET as uint32_t != 0;
+                error = crate::zend_type_core::flags_any_set(*guard, IN_UNSET as uint32_t);
             }
             if error {
                 if crate::zend_type_core::flags_any_set((*prop_info).flags, ZEND_ACC_READONLY as uint32_t)
@@ -5443,9 +5436,9 @@ pub unsafe extern "C" fn zend_std_unset_property(
         != 0
     {
         let mut instance: *mut zend_object = zend_lazy_object_get_instance(zobj);
-        if (*(*instance).ce).ce_flags & ZEND_ACC_USE_GUARDS as uint32_t != 0 {
+        if crate::zend_type_core::flags_any_set((*(*instance).ce).ce_flags, ZEND_ACC_USE_GUARDS as uint32_t) {
             let mut instance_guard: *mut uint32_t = zend_get_property_guard(instance, name);
-            if *instance_guard & IN_UNSET as uint32_t != 0 {
+            if crate::zend_type_core::flags_any_set(*instance_guard, IN_UNSET as uint32_t) {
                 zend_std_unset_property(instance, name, cache_slot);
                 return;
             }
@@ -5455,7 +5448,7 @@ pub unsafe extern "C" fn zend_std_unset_property(
         if crate::zend_type_core::ptr_is_absent(guard.is_null()) {
             guard = zend_get_property_guard(zobj, name);
         }
-        if *guard & IN_UNSET as uint32_t == 0 {
+        if crate::zend_type_core::flags_are_clear(*guard, IN_UNSET as uint32_t) {
             zend_gc_addref(&raw mut (*zobj).gc);
             *guard |= IN_UNSET as uint32_t;
             zend_std_call_unsetter(zobj, name);
@@ -5482,7 +5475,7 @@ pub unsafe extern "C" fn zend_std_unset_property(
             != 0
         {
             guard = zend_get_property_guard(zobj, name);
-            if *guard & IN_UNSET as uint32_t == 0 {
+            if crate::zend_type_core::flags_are_clear(*guard, IN_UNSET as uint32_t) {
                 *guard |= IN_UNSET as uint32_t;
                 zend_std_unset_property(zobj, name, cache_slot);
                 *guard &= !IN_UNSET as uint32_t;
@@ -5507,13 +5500,13 @@ pub unsafe extern "C" fn zend_std_unset_dimension(
     let mut funcs: *mut zend_class_arrayaccess_funcs = (*ce).arrayaccess_funcs_ptr;
     if crate::zend_type_core::ptr_is_present(funcs.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         let mut _z3: *mut zval = offset;
-        if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
             if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
                 _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
-                if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if crate::zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
                     zval_addref_p(_z3 as *mut zval);
                 }
             } else {
@@ -5729,7 +5722,7 @@ unsafe extern "C" fn zif_zend_parent_hook_get_trampoline(
             let mut _t_0: uint32_t = (*_z2_0).u1.type_info;
             (*_z1_0).value.counted = _gc_0;
             (*_z1_0).u1.type_info = _t_0;
-            if _t_0 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+            if crate::zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
                 zend_gc_addref(&raw mut (*_gc_0).gc);
             }
         }
@@ -5813,7 +5806,7 @@ unsafe extern "C" fn zif_zend_parent_hook_set_trampoline(
         let mut _t: uint32_t = (*_z2).u1.type_info;
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
-        if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc).gc);
         }
     }
@@ -6958,7 +6951,7 @@ pub unsafe extern "C" fn zend_class_init_statics(mut class_type: *mut zend_class
                 let mut _t: uint32_t = (*_z2).u1.type_info;
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
-                if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
                     if (zval_gc_flags((*_gc).gc.u.type_info)
                         & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
                         == 0
@@ -7538,9 +7531,9 @@ pub unsafe extern "C" fn zend_std_has_property(
                 != 0
             {
                 let mut instance: *mut zend_object = zend_lazy_object_get_instance(zobj);
-                if (*(*instance).ce).ce_flags & ZEND_ACC_USE_GUARDS as uint32_t != 0 {
+                if crate::zend_type_core::flags_any_set((*(*instance).ce).ce_flags, ZEND_ACC_USE_GUARDS as uint32_t) {
                     let mut instance_guard: *mut uint32_t = zend_get_property_guard(instance, name);
-                    if *instance_guard & IN_ISSET as uint32_t != 0 {
+                    if crate::zend_type_core::flags_any_set(*instance_guard, IN_ISSET as uint32_t) {
                         return zend_std_has_property(instance, name, has_set_exists, cache_slot);
                     }
                 }
@@ -7551,7 +7544,7 @@ pub unsafe extern "C" fn zend_std_has_property(
                 result = false_0 != 0;
                 if has_set_exists != ZEND_PROPERTY_EXISTS {
                     let mut guard: *mut uint32_t = zend_get_property_guard(zobj, name);
-                    if *guard & IN_ISSET as uint32_t == 0 {
+                    if crate::zend_type_core::flags_are_clear(*guard, IN_ISSET as uint32_t) {
                         let mut rv_0: zval = _zval_struct {
                             value: _zend_value { lval: 0 },
                             u1: C2RustUnnamed_0 { type_info: 0 },
@@ -7569,7 +7562,7 @@ pub unsafe extern "C" fn zend_std_has_property(
                                 as ::core::ffi::c_long
                                 != 0
                                 && !(*(*zobj).ce).__get.is_null()
-                                && *guard & IN_GET as uint32_t == 0
+                                && crate::zend_type_core::flags_are_clear(*guard, IN_GET as uint32_t)
                             {
                                 *guard |= IN_GET as uint32_t;
                                 zend_std_call_getter(zobj, name, &raw mut rv_0);
@@ -7622,7 +7615,7 @@ pub unsafe extern "C" fn zend_std_has_property(
                             != 0
                         {
                             let mut guard_0: *mut uint32_t = zend_get_property_guard(zobj, name);
-                            if *guard_0 & IN_ISSET as uint32_t == 0 {
+                            if crate::zend_type_core::flags_are_clear(*guard_0, IN_ISSET as uint32_t) {
                                 *guard_0 |= IN_ISSET as uint32_t;
                                 result =
                                     zend_std_has_property(zobj, name, has_set_exists, cache_slot)
@@ -8113,7 +8106,7 @@ unsafe extern "C" fn zend_unwrap_reference(mut op: *mut zval) {
         let mut _t_0: uint32_t = (*_z2_0).u1.type_info;
         (*_z1_0).value.counted = _gc_0;
         (*_z1_0).u1.type_info = _t_0;
-        if _t_0 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc_0).gc);
         }
     };
@@ -8157,7 +8150,7 @@ unsafe extern "C" fn zend_copy_to_variable(
             zval_addref_p(variable_ptr as *mut zval);
         }
     } else if value_type as ::core::ffi::c_int & (IS_CONST | IS_CV) != 0 {
-        if (*variable_ptr).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::flags_any_set((*variable_ptr).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
             zval_addref_p(variable_ptr as *mut zval);
         }
     } else if (if 0 != 0 {
@@ -8249,7 +8242,7 @@ unsafe extern "C" fn zend_copy_to_variable(
             } else {
                 _efree(ref_0 as *mut ::core::ffi::c_void);
             }
-        } else if (*variable_ptr).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        } else if crate::zend_type_core::flags_any_set((*variable_ptr).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
             zval_addref_p(variable_ptr as *mut zval);
         }
     }

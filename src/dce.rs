@@ -1904,8 +1904,7 @@ unsafe extern "C" fn may_have_side_effects(
             return 0 as ::core::ffi::c_int != 0;
         }
         ZEND_CHECK_VAR => {
-            return _ssa_op1_info(op_array, ssa, opline, ssa_op) & MAY_BE_UNDEF as uint32_t
-                != 0 as uint32_t;
+            return crate::zend_type_core::flags_any_set(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_BE_UNDEF as uint32_t);
         }
         ZEND_FE_RESET_R | ZEND_FE_RESET_RW => {
             return _ssa_op1_info(op_array, ssa, opline, ssa_op) & MAY_BE_ANY as uint32_t
@@ -1965,9 +1964,7 @@ unsafe extern "C" fn add_operands_to_worklists(
     if (*ssa_op).op1_use >= 0 as ::core::ffi::c_int {
         if !zend_ssa_is_no_val_use(opline, ssa_op, (*ssa_op).op1_use)
             || (*opline).opcode as ::core::ffi::c_int == ZEND_ASSIGN
-                && (*(*ssa).var_info.offset((*ssa_op).op1_use as isize)).type_0
-                    & MAY_BE_REF as uint32_t
-                    != 0 as uint32_t
+                && (*(*ssa).var_info.offset((*ssa_op).op1_use as isize)).type_0 & MAY_BE_REF as uint32_t != 0 as uint32_t
         {
             add_to_worklists(ctx, (*ssa_op).op1_use, check);
         } else {
@@ -1977,9 +1974,7 @@ unsafe extern "C" fn add_operands_to_worklists(
     if (*ssa_op).op2_use >= 0 as ::core::ffi::c_int {
         if !zend_ssa_is_no_val_use(opline, ssa_op, (*ssa_op).op2_use)
             || (*opline).opcode as ::core::ffi::c_int == ZEND_FE_FETCH_R
-                && (*(*ssa).var_info.offset((*ssa_op).op2_use as isize)).type_0
-                    & MAY_BE_REF as uint32_t
-                    != 0 as uint32_t
+                && (*(*ssa).var_info.offset((*ssa_op).op2_use as isize)).type_0 & MAY_BE_REF as uint32_t != 0 as uint32_t
         {
             add_to_worklists(ctx, (*ssa_op).op2_use, check);
         } else {
@@ -2257,7 +2252,7 @@ pub unsafe extern "C" fn dce_optimize_op_array(
     let mut i: ::core::ffi::c_int = 0;
     let mut phi: *mut zend_ssa_phi = ::core::ptr::null_mut::<zend_ssa_phi>();
     let mut removed_ops: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    let mut has_varargs: bool = (*ssa).cfg.flags & ZEND_FUNC_VARARG as uint32_t != 0 as uint32_t;
+    let mut has_varargs: bool = crate::zend_type_core::flags_any_set((*ssa).cfg.flags, ZEND_FUNC_VARARG as uint32_t);
     let mut ctx: context = context {
         ssa: ::core::ptr::null_mut::<zend_ssa>(),
         op_array: ::core::ptr::null_mut::<zend_op_array>(),

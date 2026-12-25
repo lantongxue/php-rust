@@ -36,7 +36,7 @@ pub(super) struct Ready(Vec<PollFd>);
 
 impl Ready {
     pub(super) fn listener(&self) -> bool {
-        self.0[0].revents & READABLE != 0
+        crate::zend_type_core::flags_any_set(self.0[0].revents, READABLE)
     }
 
     pub(super) fn client_count(&self) -> usize {
@@ -44,7 +44,7 @@ impl Ready {
     }
 
     pub(super) fn client(&self, index: usize) -> bool {
-        self.0[index + 1].revents & CLIENT_EVENTS != 0
+        crate::zend_type_core::flags_any_set(self.0[index + 1].revents, CLIENT_EVENTS)
     }
 }
 

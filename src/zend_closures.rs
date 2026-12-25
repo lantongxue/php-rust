@@ -2059,7 +2059,7 @@ unsafe extern "C" fn zend_unwrap_reference(mut op: *mut zval) {
         let mut _t_0: uint32_t = (*_z2_0).u1.type_info;
         (*_z1_0).value.counted = _gc_0;
         (*_z1_0).u1.type_info = _t_0;
-        if _t_0 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc_0).gc);
         }
     };
@@ -2304,7 +2304,7 @@ unsafe extern "C" fn zend_valid_closure_binding(
 ) -> bool {
     let mut func: *mut zend_function = &raw mut (*closure).func;
     let mut is_fake_closure: bool =
-        (*func).common.fn_flags & ZEND_ACC_FAKE_CLOSURE as uint32_t != 0 as uint32_t;
+        crate::zend_type_core::flags_any_set((*func).common.fn_flags, ZEND_ACC_FAKE_CLOSURE as uint32_t);
     if crate::zend_type_core::ptr_is_present(newthis.is_null()) {
         if crate::zend_type_core::flags_any_set((*func).common.fn_flags, ZEND_ACC_STATIC as uint32_t) {
             zend_error(
@@ -2480,9 +2480,7 @@ pub unsafe extern "C" fn zim_Closure_call(
                         fci.params = ::core::ptr::null_mut::<zval>();
                         fci.param_count = 0 as uint32_t;
                     }
-                    if (*execute_data).This.u1.type_info
-                        & ZEND_CALL_HAS_EXTRA_NAMED_PARAMS as uint32_t
-                        != 0
+                    if crate::zend_type_core::flags_any_set((*execute_data).This.u1.type_info, ZEND_CALL_HAS_EXTRA_NAMED_PARAMS as uint32_t)
                     {
                         fci.named_params = (*execute_data).extra_named_params as *mut HashTable;
                     } else {
@@ -2714,8 +2712,7 @@ pub unsafe extern "C" fn zim_Closure_call(
         }
         zend_call_function(&raw mut fci, &raw mut fci_cache);
         if (*my_function).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION {
-            if (*fci_cache.function_handler).common.fn_flags & ZEND_ACC_HEAP_RT_CACHE as uint32_t
-                != 0
+            if crate::zend_type_core::flags_any_set((*fci_cache.function_handler).common.fn_flags, ZEND_ACC_HEAP_RT_CACHE as uint32_t)
             {
                 _efree((*my_function).op_array.run_time_cache__ptr as *mut ::core::ffi::c_void);
             }
@@ -3018,7 +3015,7 @@ unsafe extern "C" fn zend_closure_call_magic(
     fci.size = ::core::mem::size_of::<zend_fcall_info>() as usize as size_t;
     fci.retval = return_value;
     fcc.function_handler =
-        (if (*(*execute_data).func).internal_function.fn_flags & ZEND_ACC_STATIC as uint32_t != 0 {
+        (if crate::zend_type_core::flags_any_set((*(*execute_data).func).internal_function.fn_flags, ZEND_ACC_STATIC as uint32_t) {
             (*(*(*execute_data).func).internal_function.scope).__callstatic
         } else {
             (*(*(*execute_data).func).internal_function.scope).__call
@@ -3553,7 +3550,7 @@ unsafe extern "C" fn zend_closure_get_debug_info(
                 let mut _t: uint32_t = (*_z2).u1.type_info;
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
-                if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
                     zend_gc_addref(&raw mut (*_gc).gc);
                 }
                 zend_hash_add_new(
@@ -3739,7 +3736,7 @@ pub unsafe extern "C" fn zend_create_closure(
         scope,
         called_scope,
         this_ptr,
-        (*func).common.fn_flags & ZEND_ACC_FAKE_CLOSURE as uint32_t != 0 as uint32_t,
+        crate::zend_type_core::flags_any_set((*func).common.fn_flags, ZEND_ACC_FAKE_CLOSURE as uint32_t),
     );
 }
 #[no_mangle]
@@ -5113,7 +5110,7 @@ pub unsafe extern "C" fn zim_Closure_fromCallable(
         let mut _t: uint32_t = (*_z2).u1.type_info;
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
-        if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc).gc);
         }
         return;

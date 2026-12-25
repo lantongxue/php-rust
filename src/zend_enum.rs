@@ -3065,7 +3065,7 @@ pub unsafe extern "C" fn zend_enum_new(
         let mut _t: uint32_t = (*_z2).u1.type_info;
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
-        if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc).gc);
         }
         (*prop).u2.extra = 0 as uint32_t;
@@ -3492,8 +3492,7 @@ pub unsafe extern "C" fn zend_enum_build_backed_enum_table(
             name = (*_p).key as *mut zend_string;
             val = _z;
             let mut c: *mut zend_class_constant = (*val).value.ptr as *mut zend_class_constant;
-            if !((*c).value.u2.constant_flags & ZEND_CLASS_CONST_IS_CASE as uint32_t
-                == 0 as uint32_t)
+            if !(crate::zend_type_core::flags_are_clear((*c).value.u2.constant_flags, ZEND_CLASS_CONST_IS_CASE as uint32_t))
             {
                 let mut c_value: *mut zval = &raw mut (*c).value;
                 let mut case_name: *mut zval =
@@ -3791,9 +3790,7 @@ unsafe extern "C" fn zend_enum_from_base(
             .is_null()
         && (*(*(*executor_globals.current_execute_data).prev_execute_data).func)
             .common
-            .fn_flags
-            & ZEND_ACC_STRICT_TYPES as uint32_t
-            != 0 as uint32_t
+            .fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t != 0 as uint32_t
     {
         let _flags_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
         let mut _min_num_args_0: uint32_t = 1 as uint32_t;
@@ -4631,8 +4628,7 @@ pub unsafe extern "C" fn zend_enum_add_case(
 ) {
     if crate::zend_type_core::ptr_is_present(value.is_null()) {
         if zval_get_type(value) as ::core::ffi::c_int == IS_STRING
-            && zval_gc_flags((*(*value).value.str_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t
-                == 0
+            && crate::zend_type_core::flags_are_clear(zval_gc_flags((*(*value).value.str_0).gc.u.type_info), IS_STR_INTERNED as uint32_t)
         {
             zval_make_interned_string(value);
         }

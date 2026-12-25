@@ -2159,7 +2159,7 @@ unsafe extern "C" fn zend_unwrap_reference(mut op: *mut zval) {
         let mut _t_0: uint32_t = (*_z2_0).u1.type_info;
         (*_z1_0).value.counted = _gc_0;
         (*_z1_0).u1.type_info = _t_0;
-        if _t_0 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc_0).gc);
         }
     };
@@ -2556,7 +2556,7 @@ unsafe extern "C" fn zend_implement_throwable(
     {
         return SUCCESS as ::core::ffi::c_int;
     }
-    let mut can_extend: bool = (*class_type).ce_flags & ZEND_ACC_ENUM as uint32_t == 0 as uint32_t;
+    let mut can_extend: bool = crate::zend_type_core::flags_are_clear((*class_type).ce_flags, ZEND_ACC_ENUM as uint32_t);
     zend_error_noreturn(
         E_ERROR,
         if can_extend as ::core::ffi::c_int != 0 {
@@ -3653,7 +3653,7 @@ unsafe extern "C" fn _build_trace_string(
             let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
             while crate::zend_type_core::value_is_positive(_count) {
                 let mut _z: *mut zval = __z;
-                if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+                if crate::zend_type_core::flags_any_set((*__ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
                     __z = __z.offset(1);
                     __h = _idx as zend_ulong;
                     _idx = _idx.wrapping_add(1);
@@ -3723,7 +3723,7 @@ pub unsafe extern "C" fn zend_trace_to_string(
     let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
     while crate::zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z;
-        if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::flags_any_set((*__ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
             __z = __z.offset(1);
             __h = _idx as zend_ulong;
             _idx = _idx.wrapping_add(1);
@@ -4067,9 +4067,7 @@ pub unsafe extern "C" fn zim_Exception___toString(
             exception = &raw mut (*(*exception).value.ref_0).val as *mut zval;
         }
         if zval_get_type(exception) as ::core::ffi::c_int == IS_OBJECT
-            && zval_gc_flags((*(*exception).value.counted).gc.u.type_info)
-                & GC_PROTECTED as uint32_t
-                != 0
+            && crate::zend_type_core::flags_any_set(zval_gc_flags((*(*exception).value.counted).gc.u.type_info), GC_PROTECTED as uint32_t)
         {
             break;
         }
@@ -4084,8 +4082,7 @@ pub unsafe extern "C" fn zim_Exception___toString(
         && instanceof_function((*(*exception).value.obj).ce, previous_base_ce) as ::core::ffi::c_int
             != 0
     {
-        if !(zval_gc_flags((*(*exception).value.counted).gc.u.type_info) & GC_PROTECTED as uint32_t
-            != 0)
+        if !(crate::zend_type_core::flags_any_set(zval_gc_flags((*(*exception).value.counted).gc.u.type_info), GC_PROTECTED as uint32_t))
         {
             break;
         }

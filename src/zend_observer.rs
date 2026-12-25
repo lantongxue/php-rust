@@ -1951,7 +1951,7 @@ pub unsafe extern "C" fn zend_observer_generator_resume(mut execute_data: *mut z
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_observer_fcall_begin(mut execute_data: *mut zend_execute_data) {
-    if (*(*execute_data).func).common.fn_flags & ZEND_ACC_GENERATOR as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear((*(*execute_data).func).common.fn_flags, ZEND_ACC_GENERATOR as uint32_t) {
         _zend_observe_fcall_begin(execute_data);
     }
 }

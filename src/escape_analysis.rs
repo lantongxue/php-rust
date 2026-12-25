@@ -1702,7 +1702,7 @@ unsafe extern "C" fn is_escape_use(
                 opline = opline.offset(-1);
                 ssa_op = ssa_op.offset(-1);
                 if (*opline).op1_type as ::core::ffi::c_int != IS_CV
-                    || _ssa_op1_info(op_array, ssa, opline, ssa_op) & MAY_BE_REF as uint32_t != 0
+                    || crate::zend_type_core::flags_any_set(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_BE_REF as uint32_t)
                     || (*ssa_op).op1_def >= 0 as ::core::ffi::c_int
                         && (*(*ssa).vars.offset((*ssa_op).op1_def as isize)).alias()
                             as ::core::ffi::c_int
@@ -1718,7 +1718,7 @@ unsafe extern "C" fn is_escape_use(
         match (*opline).opcode as ::core::ffi::c_int {
             ZEND_ASSIGN => {
                 if (*opline).op1_type as ::core::ffi::c_int != IS_CV
-                    || _ssa_op1_info(op_array, ssa, opline, ssa_op) & MAY_BE_REF as uint32_t != 0
+                    || crate::zend_type_core::flags_any_set(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_BE_REF as uint32_t)
                     || (*ssa_op).op1_def >= 0 as ::core::ffi::c_int
                         && (*(*ssa).vars.offset((*ssa_op).op1_def as isize)).alias()
                             as ::core::ffi::c_int

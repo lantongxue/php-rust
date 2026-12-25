@@ -1369,7 +1369,7 @@ unsafe extern "C" fn zend_try_inline_call(
             let mut i: uint32_t = 0;
             let mut num_args: uint32_t = (*func).op_array.num_args;
             num_args = num_args.wrapping_add(
-                ((*func).op_array.fn_flags & ZEND_ACC_VARIADIC as uint32_t != 0 as uint32_t)
+                (crate::zend_type_core::flags_any_set((*func).op_array.fn_flags, ZEND_ACC_VARIADIC as uint32_t))
                     as ::core::ffi::c_int as uint32_t,
             );
             if (*fcall).opcode as ::core::ffi::c_int == ZEND_INIT_STATIC_METHOD_CALL
@@ -1445,7 +1445,7 @@ unsafe extern "C" fn zend_try_inline_call(
                 let mut _t: uint32_t = (*_z2).u1.type_info;
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
-                if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
                     zend_gc_addref(&raw mut (*_gc).gc);
                 }
                 (*opline).opcode = ZEND_QM_ASSIGN as uint8_t;
@@ -1479,7 +1479,7 @@ unsafe extern "C" fn has_known_send_mode(
     }
     return !(*info).is_prototype
         || arg_num <= (*(*info).func).common.num_args
-        || (*(*info).func).common.fn_flags & ZEND_ACC_VARIADIC as uint32_t != 0;
+        || crate::zend_type_core::flags_any_set((*(*info).func).common.fn_flags, ZEND_ACC_VARIADIC as uint32_t);
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_optimize_func_calls(

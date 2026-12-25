@@ -2114,7 +2114,7 @@ unsafe extern "C" fn zho_build_properties_ex(
         let mut _count: uint32_t = (*__ht_0).nNumUsed.wrapping_sub(_idx);
         while crate::zend_type_core::value_is_positive(_count) {
             let mut _z_0: *mut zval = __z;
-            if (*__ht_0).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+            if crate::zend_type_core::flags_any_set((*__ht_0).u.flags, HASH_FLAG_PACKED as uint32_t) {
                 __z = __z.offset(1);
                 __h = _idx as zend_ulong;
                 _idx = _idx.wrapping_add(1);
@@ -2233,7 +2233,7 @@ unsafe extern "C" fn zho_declared_it_fetch_current(mut iter: *mut zend_object_it
             let mut _t: uint32_t = (*_z2).u1.type_info;
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
-            if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+            if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
                 zend_gc_addref(&raw mut (*_gc).gc);
             }
         }
@@ -2363,7 +2363,7 @@ unsafe extern "C" fn zho_declared_it_fetch_current(mut iter: *mut zend_object_it
         let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
         (*_z1_1).value.counted = _gc_1;
         (*_z1_1).u1.type_info = _t_1;
-        if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc_1).gc);
         }
     }
@@ -2516,7 +2516,7 @@ unsafe extern "C" fn zho_dynamic_it_fetch_current(mut iter: *mut zend_object_ite
     let mut _t_0: uint32_t = (*_z2_0).u1.type_info;
     (*_z1_0).value.counted = _gc_0;
     (*_z1_0).u1.type_info = _t_0;
-    if _t_0 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+    if crate::zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&raw mut (*_gc_0).gc);
     }
     if crate::zend_type_core::ptr_is_present((*bucket).key.is_null()) {
@@ -2597,7 +2597,7 @@ unsafe extern "C" fn zho_it_get_current_key(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
-    if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+    if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&raw mut (*_gc).gc);
     }
 }

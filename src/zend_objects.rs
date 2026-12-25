@@ -1407,8 +1407,7 @@ unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted) {
         != 0
     {
         let mut zv: *mut zval = &raw mut (*(ref_0 as *mut zend_reference)).val;
-        if !((*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE
-            != 0 as ::core::ffi::c_int)
+        if !((*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int)
         {
             return;
         }
@@ -2286,7 +2285,7 @@ pub unsafe extern "C" fn zend_objects_clone_members(
             new_object,
             ::core::ptr::null_mut::<zval>(),
         );
-        if (*(*new_object).ce).ce_flags & ZEND_ACC_HAS_READONLY_PROPS as uint32_t != 0 {
+        if crate::zend_type_core::flags_any_set((*(*new_object).ce).ce_flags, ZEND_ACC_HAS_READONLY_PROPS as uint32_t) {
             let mut i: uint32_t = 0 as uint32_t;
             while i < (*(*new_object).ce).default_properties_count as uint32_t {
                 let mut prop_0: *mut zval = (&raw mut (*new_object).properties_table as *mut zval)
@@ -2307,7 +2306,7 @@ pub unsafe extern "C" fn zend_objects_clone_obj_with(
         .clone_obj
         .expect("non-null function pointer")(old_object);
     if crate::zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if (*(*new_object).ce).ce_flags & ZEND_ACC_HAS_READONLY_PROPS as uint32_t != 0 {
+        if crate::zend_type_core::flags_any_set((*(*new_object).ce).ce_flags, ZEND_ACC_HAS_READONLY_PROPS as uint32_t) {
             let mut i: uint32_t = 0 as uint32_t;
             while i < (*(*new_object).ce).default_properties_count as uint32_t {
                 let mut prop: *mut zval = (&raw mut (*new_object).properties_table as *mut zval)
@@ -2335,7 +2334,7 @@ pub unsafe extern "C" fn zend_objects_clone_obj_with(
         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
         while crate::zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z;
-            if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+            if crate::zend_type_core::flags_any_set((*__ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
                 __z = __z.offset(1);
                 __h = _idx as zend_ulong;
                 _idx = _idx.wrapping_add(1);
@@ -2404,7 +2403,7 @@ pub unsafe extern "C" fn zend_objects_clone_obj_with(
             _count = _count.wrapping_sub(1);
         }
         executor_globals.fake_scope = old_scope;
-        if (*(*new_object).ce).ce_flags & ZEND_ACC_HAS_READONLY_PROPS as uint32_t != 0 {
+        if crate::zend_type_core::flags_any_set((*(*new_object).ce).ce_flags, ZEND_ACC_HAS_READONLY_PROPS as uint32_t) {
             let mut i_0: uint32_t = 0 as uint32_t;
             while i_0 < (*(*new_object).ce).default_properties_count as uint32_t {
                 let mut prop_0: *mut zval = (&raw mut (*new_object).properties_table as *mut zval)

@@ -1408,7 +1408,7 @@ pub unsafe extern "C" fn zend_objects_store_call_destructors(mut objects: *mut z
         i = 1 as uint32_t;
         while i < (*objects).top {
             let mut obj: *mut zend_object = *(*objects).object_buckets.offset(i as isize);
-            if obj as uintptr_t & OBJ_BUCKET_INVALID as uintptr_t == 0 {
+            if crate::zend_type_core::flags_are_clear(obj as uintptr_t, OBJ_BUCKET_INVALID as uintptr_t) {
                 if crate::zend_type_core::flags_are_clear(zval_gc_flags((*obj).gc.u.type_info), IS_OBJ_DESTRUCTOR_CALLED as uint32_t)
                 {
                     (*obj).gc.u.type_info |= (((1 as ::core::ffi::c_int)
@@ -1443,7 +1443,7 @@ pub unsafe extern "C" fn zend_objects_store_mark_destructed(mut objects: *mut ze
             (*objects).object_buckets.offset((*objects).top as isize);
         loop {
             let mut obj: *mut zend_object = *obj_ptr;
-            if obj as uintptr_t & OBJ_BUCKET_INVALID as uintptr_t == 0 {
+            if crate::zend_type_core::flags_are_clear(obj as uintptr_t, OBJ_BUCKET_INVALID as uintptr_t) {
                 (*obj).gc.u.type_info |= (((1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int)
                     << GC_FLAGS_SHIFT) as uint32_t;
             }
@@ -1473,7 +1473,7 @@ pub unsafe extern "C" fn zend_objects_store_free_object_storage(
         loop {
             obj_ptr = obj_ptr.offset(-1);
             obj = *obj_ptr;
-            if obj as uintptr_t & OBJ_BUCKET_INVALID as uintptr_t == 0 {
+            if crate::zend_type_core::flags_are_clear(obj as uintptr_t, OBJ_BUCKET_INVALID as uintptr_t) {
                 if crate::zend_type_core::flags_are_clear(zval_gc_flags((*obj).gc.u.type_info), IS_OBJ_FREE_CALLED as uint32_t) {
                     (*obj).gc.u.type_info |= (((1 as ::core::ffi::c_int)
                         << 9 as ::core::ffi::c_int)
@@ -1482,9 +1482,7 @@ pub unsafe extern "C" fn zend_objects_store_free_object_storage(
                         != Some(
                             zend_object_std_dtor as unsafe extern "C" fn(*mut zend_object) -> (),
                         )
-                        || zval_gc_flags((*obj).gc.u.type_info)
-                            & IS_OBJ_WEAKLY_REFERENCED as uint32_t
-                            != 0
+                        || crate::zend_type_core::flags_any_set(zval_gc_flags((*obj).gc.u.type_info), IS_OBJ_WEAKLY_REFERENCED as uint32_t)
                     {
                         zend_gc_addref(&raw mut (*obj).gc);
                         (*(*obj).handlers)
@@ -1501,7 +1499,7 @@ pub unsafe extern "C" fn zend_objects_store_free_object_storage(
         loop {
             obj_ptr = obj_ptr.offset(-1);
             obj = *obj_ptr;
-            if obj as uintptr_t & OBJ_BUCKET_INVALID as uintptr_t == 0 {
+            if crate::zend_type_core::flags_are_clear(obj as uintptr_t, OBJ_BUCKET_INVALID as uintptr_t) {
                 if crate::zend_type_core::flags_are_clear(zval_gc_flags((*obj).gc.u.type_info), IS_OBJ_FREE_CALLED as uint32_t) {
                     (*obj).gc.u.type_info |= (((1 as ::core::ffi::c_int)
                         << 9 as ::core::ffi::c_int)

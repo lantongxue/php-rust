@@ -4051,9 +4051,7 @@ unsafe extern "C" fn zend_check_method_accessible(
         (*fn_0).common.fn_flags,
         (*fn_0).common.scope
             == scope as *mut zend_class_entry,
-        (*fn_0).common.fn_flags
-            & ZEND_ACC_PUBLIC as uint32_t
-            != 0
+        crate::zend_type_core::flags_any_set((*fn_0).common.fn_flags, ZEND_ACC_PUBLIC as uint32_t)
             || (*fn_0).common.scope
                 == scope as *mut zend_class_entry
             || (*fn_0).common.fn_flags
@@ -5784,9 +5782,7 @@ unsafe extern "C" fn zend_check_type_slow(
         if is_return_type as ::core::ffi::c_int != 0 {
             ((*(*executor_globals.current_execute_data).func)
                 .common
-                .fn_flags
-                & ZEND_ACC_STRICT_TYPES as uint32_t
-                != 0 as uint32_t) as ::core::ffi::c_int
+                .fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t != 0 as uint32_t) as ::core::ffi::c_int
         } else {
             (!(*executor_globals.current_execute_data)
                 .prev_execute_data
@@ -5796,9 +5792,7 @@ unsafe extern "C" fn zend_check_type_slow(
                     .is_null()
                 && (*(*(*executor_globals.current_execute_data).prev_execute_data).func)
                     .common
-                    .fn_flags
-                    & ZEND_ACC_STRICT_TYPES as uint32_t
-                    != 0 as uint32_t) as ::core::ffi::c_int
+                    .fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t != 0 as uint32_t) as ::core::ffi::c_int
         } != 0,
         is_internal,
     );
@@ -13934,7 +13928,7 @@ pub unsafe extern "C" fn zend_handle_undef_args(mut call: *mut zend_execute_data
                         let mut _t_3: uint32_t = (*_z2_3).u1.type_info;
                         (*_z1_3).value.counted = _gc_3;
                         (*_z1_3).u1.type_info = _t_3;
-                        if _t_3 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                        if crate::zend_type_core::flags_any_set(_t_3, Z_TYPE_FLAGS_MASK as uint32_t) {
                             zend_gc_addref(&raw mut (*_gc_3).gc);
                         }
                     }
@@ -14017,9 +14011,7 @@ pub unsafe extern "C" fn zend_handle_undef_args(mut call: *mut zend_execute_data
                 (*_z1_4).value.counted = _gc_4;
                 (*_z1_4).u1.type_info = _t_4;
                 if (*arg_info).type_0.type_mask >> _ZEND_SEND_MODE_SHIFT
-                    & 3 as uint32_t
-                    & ZEND_SEND_BY_REF as uint32_t
-                    != 0
+                    & 3 as uint32_t & ZEND_SEND_BY_REF as uint32_t != 0
                 {
                     let mut _ref: *mut zend_reference = (if 0 != 0 {
                         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
@@ -14747,8 +14739,7 @@ unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted) {
         != 0
     {
         let mut zv: *mut zval = &raw mut (*(ref_0 as *mut zend_reference)).val;
-        if !((*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE
-            != 0 as ::core::ffi::c_int)
+        if !((*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int)
         {
             return;
         }
@@ -17203,9 +17194,7 @@ unsafe extern "C" fn zend_leave_helper_SPEC(
             old_execute_data = (*execute_data).prev_execute_data as *mut zend_execute_data;
             while !old_execute_data.is_null() {
                 if crate::zend_type_core::ptr_is_present((*old_execute_data).func.is_null())
-                    && (*old_execute_data).This.u1.type_info
-                        & ZEND_CALL_HAS_SYMBOL_TABLE as uint32_t
-                        != 0
+                    && crate::zend_type_core::flags_any_set((*old_execute_data).This.u1.type_info, ZEND_CALL_HAS_SYMBOL_TABLE as uint32_t)
                 {
                     if (*old_execute_data).symbol_table == symbol_table {
                         if crate::zend_type_core::last_var_positive((*(*old_execute_data).func).op_array.last_var) {
@@ -19967,9 +19956,7 @@ unsafe extern "C" fn ZEND_SEND_ARRAY_SPEC_HANDLER(
                                 }
                             }
                         } else if crate::zend_type_core::zval_type_is_reference(zval_get_type(arg) as ::core::ffi::c_int)
-                            && (*(*(*execute_data).call).func).common.fn_flags
-                                & ZEND_ACC_CALL_VIA_TRAMPOLINE as uint32_t
-                                == 0
+                            && crate::zend_type_core::flags_are_clear((*(*(*execute_data).call).func).common.fn_flags, ZEND_ACC_CALL_VIA_TRAMPOLINE as uint32_t)
                         {
                             arg = &raw mut (*(*arg).value.ref_0).val as *mut zval;
                         }
@@ -20258,9 +20245,7 @@ unsafe extern "C" fn ZEND_SEND_ARRAY_SPEC_HANDLER(
                         }
                     }
                 } else if crate::zend_type_core::zval_type_is_reference(zval_get_type(arg) as ::core::ffi::c_int)
-                    && (*(*(*execute_data).call).func).common.fn_flags
-                        & ZEND_ACC_CALL_VIA_TRAMPOLINE as uint32_t
-                        == 0
+                    && crate::zend_type_core::flags_are_clear((*(*(*execute_data).call).func).common.fn_flags, ZEND_ACC_CALL_VIA_TRAMPOLINE as uint32_t)
                 {
                     arg = &raw mut (*(*arg).value.ref_0).val as *mut zval;
                 }
@@ -21241,7 +21226,7 @@ unsafe extern "C" fn zend_fe_fetch_object_helper_SPEC(
                 let mut gc: *mut zend_refcounted = (*value).value.counted;
                 (*res).value.counted = gc;
                 (*res).u1.type_info = value_type;
-                if value_type & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if crate::zend_type_core::flags_any_set(value_type, Z_TYPE_FLAGS_MASK as uint32_t) {
                     zend_gc_addref(&raw mut (*gc).gc);
                 }
             }
@@ -23468,7 +23453,7 @@ unsafe extern "C" fn ZEND_RECV_INIT_SPEC_CONST_HANDLER(
                 let mut _t_2: uint32_t = (*_z2_2).u1.type_info;
                 (*_z1_2).value.counted = _gc_2;
                 (*_z1_2).u1.type_info = _t_2;
-                if _t_2 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if crate::zend_type_core::flags_any_set(_t_2, Z_TYPE_FLAGS_MASK as uint32_t) {
                     zend_gc_addref(&raw mut (*_gc_2).gc);
                 }
                 current_block_55 = 6528285054092551010;
@@ -23691,7 +23676,7 @@ unsafe extern "C" fn ZEND_RECV_VARIADIC_SPEC_UNUSED_HANDLER(
                     opline = (*execute_data).opline as *const zend_op;
                     return opline;
                 }
-                if (*param).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if crate::zend_type_core::flags_any_set((*param).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
                     zval_addref_p(param as *mut zval);
                 }
                 let mut _z1: *mut zval = __fill_val;
@@ -23710,7 +23695,7 @@ unsafe extern "C" fn ZEND_RECV_VARIADIC_SPEC_UNUSED_HANDLER(
             }
         } else {
             loop {
-                if (*param).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if crate::zend_type_core::flags_any_set((*param).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
                     zval_addref_p(param as *mut zval);
                 }
                 let mut _z1_0: *mut zval = __fill_val;
@@ -29307,7 +29292,7 @@ unsafe extern "C" fn ZEND_DEFINED_SPEC_CONST_HANDLER(
         .offset((*opline).extended_value as isize) as *mut *mut ::core::ffi::c_void)
         .offset(0 as ::core::ffi::c_int as isize) as *mut zend_constant;
     if crate::zend_type_core::ptr_is_present(c.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if c as uintptr_t & CACHE_SPECIAL as uintptr_t == 0 {
+        if crate::zend_type_core::flags_are_clear(c as uintptr_t, CACHE_SPECIAL as uintptr_t) {
             current_block = 4183941515316264774;
         } else if (zend_hash_num_elements(executor_globals.zend_constants) as uintptr_t
             == c as uintptr_t >> 1 as ::core::ffi::c_int) as ::core::ffi::c_int
@@ -31151,8 +31136,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_CONST_HANDLER(
                             .offset(2 as ::core::ffi::c_int as isize)
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
-                        if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t
-                            != 0 as uintptr_t
+                        if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t)
                         {
                             prop_offset = (*prop_info).offset as uintptr_t;
                             current_block = 7739067273021524657;
@@ -31579,8 +31563,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_CONST_HANDLER(
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
-                        if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t
-                            != 0 as uintptr_t
+                        if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t)
                         {
                             let mut prop_info: *mut zend_property_info = *cache_slot
                                 .offset(2 as ::core::ffi::c_int as isize)
@@ -32138,9 +32121,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CONST_CONST_HANDLER(
                         as *mut zval;
                     let mut __s_6: *mut zend_string = op1_str;
                     (*__z_6).value.str_0 = __s_6 as *mut zend_string;
-                    (*__z_6).u1.type_info = (if zval_gc_flags((*__s_6).gc.u.type_info)
-                        & IS_STR_INTERNED as uint32_t
-                        != 0
+                    (*__z_6).u1.type_info = (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_6).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                     {
                         IS_INTERNED_STRING_EX
                     } else {
@@ -38044,8 +38025,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_TMPVAR_HANDLER(
                             .offset(2 as ::core::ffi::c_int as isize)
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
-                        if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t
-                            != 0 as uintptr_t
+                        if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t)
                         {
                             prop_offset = (*prop_info).offset as uintptr_t;
                             current_block = 3278900034154984838;
@@ -38470,8 +38450,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_TMPVAR_HANDLER(
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
-                        if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t
-                            != 0 as uintptr_t
+                        if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t)
                         {
                             let mut prop_info: *mut zend_property_info = *cache_slot
                                 .offset(2 as ::core::ffi::c_int as isize)
@@ -39029,9 +39008,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CONST_TMPVAR_HANDLER(
                         as *mut zval;
                     let mut __s_6: *mut zend_string = op1_str;
                     (*__z_6).value.str_0 = __s_6 as *mut zend_string;
-                    (*__z_6).u1.type_info = (if zval_gc_flags((*__s_6).gc.u.type_info)
-                        & IS_STR_INTERNED as uint32_t
-                        != 0
+                    (*__z_6).u1.type_info = (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_6).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                     {
                         IS_INTERNED_STRING_EX
                     } else {
@@ -44268,8 +44245,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_CV_HANDLER(
                             .offset(2 as ::core::ffi::c_int as isize)
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
-                        if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t
-                            != 0 as uintptr_t
+                        if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t)
                         {
                             prop_offset = (*prop_info).offset as uintptr_t;
                             current_block = 11921282696722474529;
@@ -44690,8 +44666,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_CV_HANDLER(
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
-                        if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t
-                            != 0 as uintptr_t
+                        if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t)
                         {
                             let mut prop_info: *mut zend_property_info = *cache_slot
                                 .offset(2 as ::core::ffi::c_int as isize)
@@ -45243,9 +45218,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CONST_CV_HANDLER(
                         as *mut zval;
                     let mut __s_6: *mut zend_string = op1_str;
                     (*__z_6).value.str_0 = __s_6 as *mut zend_string;
-                    (*__z_6).u1.type_info = (if zval_gc_flags((*__s_6).gc.u.type_info)
-                        & IS_STR_INTERNED as uint32_t
-                        != 0
+                    (*__z_6).u1.type_info = (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_6).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                     {
                         IS_INTERNED_STRING_EX
                     } else {
@@ -54996,8 +54969,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CONST_HANDLER(
                             .offset(2 as ::core::ffi::c_int as isize)
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
-                        if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t
-                            != 0 as uintptr_t
+                        if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t)
                         {
                             prop_offset = (*prop_info).offset as uintptr_t;
                             current_block = 3637437922942430788;
@@ -55427,8 +55399,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_CONST_HANDLER(
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
-                        if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t
-                            != 0 as uintptr_t
+                        if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t)
                         {
                             let mut prop_info: *mut zend_property_info = *cache_slot
                                 .offset(2 as ::core::ffi::c_int as isize)
@@ -55953,9 +55924,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_CONST_HANDLER(
                         as *mut zval;
                     let mut __s_6: *mut zend_string = op1_str;
                     (*__z_6).value.str_0 = __s_6 as *mut zend_string;
-                    (*__z_6).u1.type_info = (if zval_gc_flags((*__s_6).gc.u.type_info)
-                        & IS_STR_INTERNED as uint32_t
-                        != 0
+                    (*__z_6).u1.type_info = (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_6).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                     {
                         IS_INTERNED_STRING_EX
                     } else {
@@ -59010,8 +58979,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_TMPVAR_HANDLER(
                             .offset(2 as ::core::ffi::c_int as isize)
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
-                        if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t
-                            != 0 as uintptr_t
+                        if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t)
                         {
                             prop_offset = (*prop_info).offset as uintptr_t;
                             current_block = 2957680626691524493;
@@ -59439,8 +59407,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_TMPVAR_HANDLER(
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
-                        if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t
-                            != 0 as uintptr_t
+                        if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t)
                         {
                             let mut prop_info: *mut zend_property_info = *cache_slot
                                 .offset(2 as ::core::ffi::c_int as isize)
@@ -59962,9 +59929,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_TMPVAR_HANDLER(
                         as *mut zval;
                     let mut __s_6: *mut zend_string = op1_str;
                     (*__z_6).value.str_0 = __s_6 as *mut zend_string;
-                    (*__z_6).u1.type_info = (if zval_gc_flags((*__s_6).gc.u.type_info)
-                        & IS_STR_INTERNED as uint32_t
-                        != 0
+                    (*__z_6).u1.type_info = (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_6).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                     {
                         IS_INTERNED_STRING_EX
                     } else {
@@ -62703,8 +62668,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CV_HANDLER(
                             .offset(2 as ::core::ffi::c_int as isize)
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
-                        if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t
-                            != 0 as uintptr_t
+                        if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t)
                         {
                             prop_offset = (*prop_info).offset as uintptr_t;
                             current_block = 9668032896353081499;
@@ -63128,8 +63092,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_CV_HANDLER(
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
-                        if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t
-                            != 0 as uintptr_t
+                        if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t)
                         {
                             let mut prop_info: *mut zend_property_info = *cache_slot
                                 .offset(2 as ::core::ffi::c_int as isize)
@@ -63648,9 +63611,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_CV_HANDLER(
                         as *mut zval;
                     let mut __s_6: *mut zend_string = op1_str;
                     (*__z_6).value.str_0 = __s_6 as *mut zend_string;
-                    (*__z_6).u1.type_info = (if zval_gc_flags((*__s_6).gc.u.type_info)
-                        & IS_STR_INTERNED as uint32_t
-                        != 0
+                    (*__z_6).u1.type_info = (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_6).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                     {
                         IS_INTERNED_STRING_EX
                     } else {
@@ -75074,7 +75035,7 @@ unsafe extern "C" fn ZEND_FE_FETCH_R_SPEC_VAR_HANDLER(
         let mut gc: *mut zend_refcounted = (*value).value.counted;
         (*res).value.counted = gc;
         (*res).u1.type_info = value_type;
-        if value_type & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::flags_any_set(value_type, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*gc).gc);
         }
         opline = opline.offset(1 as ::core::ffi::c_int as isize);
@@ -75190,8 +75151,7 @@ unsafe extern "C" fn ZEND_FE_FETCH_RW_SPEC_VAR_HANDLER(
                                 as *mut zval;
                             let mut __s: *mut zend_string = (*p).key as *mut zend_string;
                             (*__z_1).value.str_0 = __s as *mut zend_string;
-                            if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t
-                                != 0
+                            if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                             {
                                 (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                             } else {
@@ -75549,9 +75509,7 @@ unsafe extern "C" fn ZEND_FE_FETCH_RW_SPEC_VAR_HANDLER(
                                     as *mut zval;
                                 let mut __s_0: *mut zend_string = (*p).key as *mut zend_string;
                                 (*__z_3).value.str_0 = __s_0 as *mut zend_string;
-                                if zval_gc_flags((*__s_0).gc.u.type_info)
-                                    & IS_STR_INTERNED as uint32_t
-                                    != 0
+                                if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                                 {
                                     (*__z_3).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                                 } else {
@@ -78518,8 +78476,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_CONST_HANDLER(
                                 }
                             }
                         }
-                    } else if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t
-                        != 0 as uintptr_t
+                    } else if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t)
                     {
                         prop_info = *cache_slot
                             .offset(2 as ::core::ffi::c_int as isize)
@@ -79232,8 +79189,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_TMP_HANDLER(
                                 }
                             }
                         }
-                    } else if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t
-                        != 0 as uintptr_t
+                    } else if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t)
                     {
                         prop_info = *cache_slot
                             .offset(2 as ::core::ffi::c_int as isize)
@@ -79954,8 +79910,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_VAR_HANDLER(
                                 }
                             }
                         }
-                    } else if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t
-                        != 0 as uintptr_t
+                    } else if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t)
                     {
                         prop_info = *cache_slot
                             .offset(2 as ::core::ffi::c_int as isize)
@@ -80676,8 +80631,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_CV_HANDLER(
                                 }
                             }
                         }
-                    } else if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t
-                        != 0 as uintptr_t
+                    } else if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t)
                     {
                         prop_info = *cache_slot
                             .offset(2 as ::core::ffi::c_int as isize)
@@ -88464,8 +88418,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CONST_HANDLER(
                                 }
                             }
                         }
-                    } else if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t
-                        != 0 as uintptr_t
+                    } else if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t)
                     {
                         prop_info = *cache_slot
                             .offset(2 as ::core::ffi::c_int as isize)
@@ -89174,8 +89127,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
                                 }
                             }
                         }
-                    } else if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t
-                        != 0 as uintptr_t
+                    } else if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t)
                     {
                         prop_info = *cache_slot
                             .offset(2 as ::core::ffi::c_int as isize)
@@ -89892,8 +89844,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
                                 }
                             }
                         }
-                    } else if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t
-                        != 0 as uintptr_t
+                    } else if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t)
                     {
                         prop_info = *cache_slot
                             .offset(2 as ::core::ffi::c_int as isize)
@@ -90610,8 +90561,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
                                 }
                             }
                         }
-                    } else if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t
-                        != 0 as uintptr_t
+                    } else if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t)
                     {
                         prop_info = *cache_slot
                             .offset(2 as ::core::ffi::c_int as isize)
@@ -102147,8 +102097,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_CONST_HANDLER(
                                 }
                             }
                         }
-                    } else if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t
-                        != 0 as uintptr_t
+                    } else if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t)
                     {
                         prop_info = *cache_slot
                             .offset(2 as ::core::ffi::c_int as isize)
@@ -102853,8 +102802,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_TMP_HANDLER(
                                 }
                             }
                         }
-                    } else if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t
-                        != 0 as uintptr_t
+                    } else if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t)
                     {
                         prop_info = *cache_slot
                             .offset(2 as ::core::ffi::c_int as isize)
@@ -103567,8 +103515,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_VAR_HANDLER(
                                 }
                             }
                         }
-                    } else if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t
-                        != 0 as uintptr_t
+                    } else if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t)
                     {
                         prop_info = *cache_slot
                             .offset(2 as ::core::ffi::c_int as isize)
@@ -104281,8 +104228,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_CV_HANDLER(
                                 }
                             }
                         }
-                    } else if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t
-                        != 0 as uintptr_t
+                    } else if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t)
                     {
                         prop_info = *cache_slot
                             .offset(2 as ::core::ffi::c_int as isize)
@@ -108670,8 +108616,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_CONST_INLINE_HANDLER(
                             .offset(2 as ::core::ffi::c_int as isize)
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
-                        if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t
-                            != 0 as uintptr_t
+                        if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t)
                         {
                             prop_offset = (*prop_info).offset as uintptr_t;
                             current_block = 1782092411644177354;
@@ -109245,8 +109190,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_CONST_HANDLER(
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
-                        if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t
-                            != 0 as uintptr_t
+                        if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t)
                         {
                             let mut prop_info: *mut zend_property_info = *cache_slot
                                 .offset(2 as ::core::ffi::c_int as isize)
@@ -110136,8 +110080,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_CONST_HANDLER(
                                 }
                             }
                         }
-                    } else if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t
-                        != 0 as uintptr_t
+                    } else if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t)
                     {
                         prop_info = *cache_slot
                             .offset(2 as ::core::ffi::c_int as isize)
@@ -110846,8 +110789,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_TMP_HANDLER(
                                 }
                             }
                         }
-                    } else if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t
-                        != 0 as uintptr_t
+                    } else if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t)
                     {
                         prop_info = *cache_slot
                             .offset(2 as ::core::ffi::c_int as isize)
@@ -111564,8 +111506,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_VAR_HANDLER(
                                 }
                             }
                         }
-                    } else if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t
-                        != 0 as uintptr_t
+                    } else if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t)
                     {
                         prop_info = *cache_slot
                             .offset(2 as ::core::ffi::c_int as isize)
@@ -112282,8 +112223,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_CV_HANDLER(
                                 }
                             }
                         }
-                    } else if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t
-                        != 0 as uintptr_t
+                    } else if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t)
                     {
                         prop_info = *cache_slot
                             .offset(2 as ::core::ffi::c_int as isize)
@@ -115413,8 +115353,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_TMPVAR_HANDLER(
                             .offset(2 as ::core::ffi::c_int as isize)
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
-                        if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t
-                            != 0 as uintptr_t
+                        if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t)
                         {
                             prop_offset = (*prop_info).offset as uintptr_t;
                             current_block = 14339153709584345287;
@@ -115986,8 +115925,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_TMPVAR_HANDLER(
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
-                        if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t
-                            != 0 as uintptr_t
+                        if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t)
                         {
                             let mut prop_info: *mut zend_property_info = *cache_slot
                                 .offset(2 as ::core::ffi::c_int as isize)
@@ -116874,8 +116812,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CONST_HANDLER(
                                 }
                             }
                         }
-                    } else if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t
-                        != 0 as uintptr_t
+                    } else if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t)
                     {
                         prop_info = *cache_slot
                             .offset(2 as ::core::ffi::c_int as isize)
@@ -117580,8 +117517,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_TMP_HANDLER(
                                 }
                             }
                         }
-                    } else if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t
-                        != 0 as uintptr_t
+                    } else if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t)
                     {
                         prop_info = *cache_slot
                             .offset(2 as ::core::ffi::c_int as isize)
@@ -118294,8 +118230,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_VAR_HANDLER(
                                 }
                             }
                         }
-                    } else if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t
-                        != 0 as uintptr_t
+                    } else if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t)
                     {
                         prop_info = *cache_slot
                             .offset(2 as ::core::ffi::c_int as isize)
@@ -119008,8 +118943,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CV_HANDLER(
                                 }
                             }
                         }
-                    } else if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t
-                        != 0 as uintptr_t
+                    } else if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t)
                     {
                         prop_info = *cache_slot
                             .offset(2 as ::core::ffi::c_int as isize)
@@ -122846,8 +122780,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_CV_HANDLER(
                             .offset(2 as ::core::ffi::c_int as isize)
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
-                        if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t
-                            != 0 as uintptr_t
+                        if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t)
                         {
                             prop_offset = (*prop_info).offset as uintptr_t;
                             current_block = 16531114828227958493;
@@ -123407,8 +123340,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_CV_HANDLER(
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
-                        if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t
-                            != 0 as uintptr_t
+                        if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t)
                         {
                             let mut prop_info: *mut zend_property_info = *cache_slot
                                 .offset(2 as ::core::ffi::c_int as isize)
@@ -124287,8 +124219,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_CONST_HANDLER(
                                 }
                             }
                         }
-                    } else if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t
-                        != 0 as uintptr_t
+                    } else if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t)
                     {
                         prop_info = *cache_slot
                             .offset(2 as ::core::ffi::c_int as isize)
@@ -124989,8 +124920,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_TMP_HANDLER(
                                 }
                             }
                         }
-                    } else if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t
-                        != 0 as uintptr_t
+                    } else if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t)
                     {
                         prop_info = *cache_slot
                             .offset(2 as ::core::ffi::c_int as isize)
@@ -125699,8 +125629,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_VAR_HANDLER(
                                 }
                             }
                         }
-                    } else if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t
-                        != 0 as uintptr_t
+                    } else if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t)
                     {
                         prop_info = *cache_slot
                             .offset(2 as ::core::ffi::c_int as isize)
@@ -126409,8 +126338,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_CV_HANDLER(
                                 }
                             }
                         }
-                    } else if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t
-                        != 0 as uintptr_t
+                    } else if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t)
                     {
                         prop_info = *cache_slot
                             .offset(2 as ::core::ffi::c_int as isize)
@@ -135293,8 +135221,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_CONST_INLINE_HANDLER(
                             .offset(2 as ::core::ffi::c_int as isize)
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
-                        if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t
-                            != 0 as uintptr_t
+                        if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t)
                         {
                             prop_offset = (*prop_info).offset as uintptr_t;
                             current_block = 13651506663558087566;
@@ -135868,8 +135795,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_CONST_HANDLER(
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
-                        if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t
-                            != 0 as uintptr_t
+                        if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t)
                         {
                             let mut prop_info: *mut zend_property_info = *cache_slot
                                 .offset(2 as ::core::ffi::c_int as isize)
@@ -136759,8 +136685,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_CONST_HANDLER(
                                 }
                             }
                         }
-                    } else if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t
-                        != 0 as uintptr_t
+                    } else if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t)
                     {
                         prop_info = *cache_slot
                             .offset(2 as ::core::ffi::c_int as isize)
@@ -137470,8 +137395,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_TMP_HANDLER(
                                 }
                             }
                         }
-                    } else if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t
-                        != 0 as uintptr_t
+                    } else if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t)
                     {
                         prop_info = *cache_slot
                             .offset(2 as ::core::ffi::c_int as isize)
@@ -138189,8 +138113,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_VAR_HANDLER(
                                 }
                             }
                         }
-                    } else if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t
-                        != 0 as uintptr_t
+                    } else if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t)
                     {
                         prop_info = *cache_slot
                             .offset(2 as ::core::ffi::c_int as isize)
@@ -138908,8 +138831,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_CV_HANDLER(
                                 }
                             }
                         }
-                    } else if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t
-                        != 0 as uintptr_t
+                    } else if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t)
                     {
                         prop_info = *cache_slot
                             .offset(2 as ::core::ffi::c_int as isize)
@@ -141084,9 +141006,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CV_CONST_HANDLER(
                         as *mut zval;
                     let mut __s_6: *mut zend_string = op1_str;
                     (*__z_6).value.str_0 = __s_6 as *mut zend_string;
-                    (*__z_6).u1.type_info = (if zval_gc_flags((*__s_6).gc.u.type_info)
-                        & IS_STR_INTERNED as uint32_t
-                        != 0
+                    (*__z_6).u1.type_info = (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_6).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                     {
                         IS_INTERNED_STRING_EX
                     } else {
@@ -147445,8 +147365,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_TMPVAR_HANDLER(
                             .offset(2 as ::core::ffi::c_int as isize)
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
-                        if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t
-                            != 0 as uintptr_t
+                        if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t)
                         {
                             prop_offset = (*prop_info).offset as uintptr_t;
                             current_block = 16615644021017422588;
@@ -148018,8 +147937,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_TMPVAR_HANDLER(
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
-                        if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t
-                            != 0 as uintptr_t
+                        if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t)
                         {
                             let mut prop_info: *mut zend_property_info = *cache_slot
                                 .offset(2 as ::core::ffi::c_int as isize)
@@ -148906,8 +148824,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CONST_HANDLER(
                                 }
                             }
                         }
-                    } else if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t
-                        != 0 as uintptr_t
+                    } else if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t)
                     {
                         prop_info = *cache_slot
                             .offset(2 as ::core::ffi::c_int as isize)
@@ -149613,8 +149530,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
                                 }
                             }
                         }
-                    } else if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t
-                        != 0 as uintptr_t
+                    } else if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t)
                     {
                         prop_info = *cache_slot
                             .offset(2 as ::core::ffi::c_int as isize)
@@ -150328,8 +150244,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
                                 }
                             }
                         }
-                    } else if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t
-                        != 0 as uintptr_t
+                    } else if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t)
                     {
                         prop_info = *cache_slot
                             .offset(2 as ::core::ffi::c_int as isize)
@@ -151043,8 +150958,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
                                 }
                             }
                         }
-                    } else if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t
-                        != 0 as uintptr_t
+                    } else if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t)
                     {
                         prop_info = *cache_slot
                             .offset(2 as ::core::ffi::c_int as isize)
@@ -153092,9 +153006,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CV_TMPVAR_HANDLER(
                         as *mut zval;
                     let mut __s_6: *mut zend_string = op1_str;
                     (*__z_6).value.str_0 = __s_6 as *mut zend_string;
-                    (*__z_6).u1.type_info = (if zval_gc_flags((*__s_6).gc.u.type_info)
-                        & IS_STR_INTERNED as uint32_t
-                        != 0
+                    (*__z_6).u1.type_info = (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_6).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                     {
                         IS_INTERNED_STRING_EX
                     } else {
@@ -163553,8 +163465,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_CV_HANDLER(
                             .offset(2 as ::core::ffi::c_int as isize)
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
-                        if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t
-                            != 0 as uintptr_t
+                        if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t)
                         {
                             prop_offset = (*prop_info).offset as uintptr_t;
                             current_block = 15456627459641344132;
@@ -164114,8 +164025,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_CV_HANDLER(
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
-                        if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t
-                            != 0 as uintptr_t
+                        if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_READ_BIT as uintptr_t)
                         {
                             let mut prop_info: *mut zend_property_info = *cache_slot
                                 .offset(2 as ::core::ffi::c_int as isize)
@@ -164994,8 +164904,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_CONST_HANDLER(
                                 }
                             }
                         }
-                    } else if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t
-                        != 0 as uintptr_t
+                    } else if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t)
                     {
                         prop_info = *cache_slot
                             .offset(2 as ::core::ffi::c_int as isize)
@@ -165697,8 +165606,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_TMP_HANDLER(
                                 }
                             }
                         }
-                    } else if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t
-                        != 0 as uintptr_t
+                    } else if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t)
                     {
                         prop_info = *cache_slot
                             .offset(2 as ::core::ffi::c_int as isize)
@@ -166408,8 +166316,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_VAR_HANDLER(
                                 }
                             }
                         }
-                    } else if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t
-                        != 0 as uintptr_t
+                    } else if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t)
                     {
                         prop_info = *cache_slot
                             .offset(2 as ::core::ffi::c_int as isize)
@@ -167119,8 +167026,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_CV_HANDLER(
                                 }
                             }
                         }
-                    } else if prop_offset & ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t
-                        != 0 as uintptr_t
+                    } else if crate::zend_type_core::flags_any_set(prop_offset, ZEND_PROPERTY_HOOK_SIMPLE_WRITE_BIT as uintptr_t)
                     {
                         prop_info = *cache_slot
                             .offset(2 as ::core::ffi::c_int as isize)
@@ -169333,9 +169239,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CV_CV_HANDLER(
                         as *mut zval;
                     let mut __s_6: *mut zend_string = op1_str;
                     (*__z_6).value.str_0 = __s_6 as *mut zend_string;
-                    (*__z_6).u1.type_info = (if zval_gc_flags((*__s_6).gc.u.type_info)
-                        & IS_STR_INTERNED as uint32_t
-                        != 0
+                    (*__z_6).u1.type_info = (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_6).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                     {
                         IS_INTERNED_STRING_EX
                     } else {
@@ -197302,8 +197206,7 @@ pub unsafe extern "C" fn zend_vm_set_opcode_handler_ex(
             }
         }
         ZEND_USER_OPCODE => {
-            if *zend_spec_handlers.offset((*op).opcode as isize) & SPEC_RULE_COMMUTATIVE as uint32_t
-                != 0
+            if *zend_spec_handlers.offset((*op).opcode as isize) & SPEC_RULE_COMMUTATIVE as uint32_t != 0
             {
                 if ((*op).op1_type as ::core::ffi::c_int) < (*op).op2_type as ::core::ffi::c_int {
                     zend_swap_operands(op);

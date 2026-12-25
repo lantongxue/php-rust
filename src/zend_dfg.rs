@@ -1246,7 +1246,7 @@ unsafe extern "C" fn _zend_dfg_add_use_def_op(
         }
         ZEND_YIELD => {
             if (*opline).op1_type as ::core::ffi::c_int == IS_CV
-                && ((*op_array).fn_flags & ZEND_ACC_RETURN_REFERENCE as uint32_t != 0
+                && (crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_RETURN_REFERENCE as uint32_t)
                     || crate::zend_type_core::flags_any_set(build_flags, ZEND_SSA_RC_INFERENCE as uint32_t))
             {
                 current_block = 4349660428026027609;
@@ -1274,7 +1274,7 @@ unsafe extern "C" fn _zend_dfg_add_use_def_op(
             current_block = 6665878751423064961;
         }
         ZEND_BIND_LEXICAL => {
-            if (*opline).extended_value & ZEND_BIND_REF as uint32_t != 0
+            if crate::zend_type_core::flags_any_set((*opline).extended_value, ZEND_BIND_REF as uint32_t)
                 || crate::zend_type_core::flags_any_set(build_flags, ZEND_SSA_RC_INFERENCE as uint32_t)
             {
                 zend_bitset_incl(
@@ -1293,7 +1293,7 @@ unsafe extern "C" fn _zend_dfg_add_use_def_op(
     }
     match current_block {
         15518150445997938703 => {
-            if (build_flags & ZEND_SSA_RC_INFERENCE as uint32_t != 0
+            if (crate::zend_type_core::flags_any_set(build_flags, ZEND_SSA_RC_INFERENCE as uint32_t)
                 || crate::zend_type_core::flags_any_set((*opline).extended_value, ZEND_ARRAY_ELEMENT_REF as uint32_t))
                 && (*opline).op1_type as ::core::ffi::c_int == IS_CV
             {
@@ -1364,7 +1364,7 @@ pub unsafe extern "C" fn zend_build_dfg(
         let mut end: *mut zend_op = ::core::ptr::null_mut::<zend_op>();
         let mut b_use: zend_bitset = ::core::ptr::null_mut::<zend_ulong>();
         let mut b_def: zend_bitset = ::core::ptr::null_mut::<zend_ulong>();
-        if !((*blocks.offset(j as isize)).flags & ZEND_BB_REACHABLE as uint32_t == 0 as uint32_t) {
+        if !(crate::zend_type_core::flags_are_clear((*blocks.offset(j as isize)).flags, ZEND_BB_REACHABLE as uint32_t)) {
             opline = (*op_array)
                 .opcodes
                 .offset((*blocks.offset(j as isize)).start as isize);
@@ -1579,7 +1579,7 @@ pub unsafe extern "C" fn zend_build_dfg(
     while !zend_bitset_empty(worklist, worklist_len) {
         j = zend_bitset_last(worklist, worklist_len);
         zend_bitset_excl(worklist, j as uint32_t);
-        if (*blocks.offset(j as isize)).flags & ZEND_BB_REACHABLE as uint32_t == 0 as uint32_t {
+        if crate::zend_type_core::flags_are_clear((*blocks.offset(j as isize)).flags, ZEND_BB_REACHABLE as uint32_t) {
             continue;
         }
         if (*blocks.offset(j as isize)).successors_count != 0 as ::core::ffi::c_int {

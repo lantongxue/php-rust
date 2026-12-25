@@ -2197,9 +2197,7 @@ unsafe extern "C" fn zend_fiber_execute(mut transfer: *mut zend_fiber_transfer) 
         zend_call_function(&raw mut (*fiber).fci, &raw mut (*fiber).fci_cache);
         zend_fiber_release_callable(fiber);
         if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
-            if (*fiber).flags as ::core::ffi::c_int
-                & ZEND_FIBER_FLAG_DESTROYED as ::core::ffi::c_int
-                == 0
+            if (*fiber).flags as ::core::ffi::c_int & ZEND_FIBER_FLAG_DESTROYED as ::core::ffi::c_int == 0
                 || !zend_is_graceful_exit(executor_globals.exception)
             {
                 (*fiber).flags = ((*fiber).flags as ::core::ffi::c_int
@@ -2233,9 +2231,7 @@ unsafe extern "C" fn zend_fiber_delegate_transfer_result(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (*transfer).flags as ::core::ffi::c_int
-        & ZEND_FIBER_TRANSFER_FLAG_ERROR as ::core::ffi::c_int
-        != 0
+    if (*transfer).flags as ::core::ffi::c_int & ZEND_FIBER_TRANSFER_FLAG_ERROR as ::core::ffi::c_int != 0
     {
         zend_throw_exception_internal((*transfer).value.value.obj as *mut zend_object);
         return;
@@ -2278,16 +2274,14 @@ unsafe extern "C" fn zend_fiber_switch_to(
         let mut _t: uint32_t = (*_z2).u1.type_info;
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
-        if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc).gc);
         }
     } else {
         transfer.value.u1.type_info = IS_NULL as uint32_t;
     }
     zend_fiber_switch_context(&raw mut transfer);
-    if (transfer.flags as ::core::ffi::c_int
-        & ZEND_FIBER_TRANSFER_FLAG_BAILOUT as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+    if (transfer.flags as ::core::ffi::c_int & ZEND_FIBER_TRANSFER_FLAG_BAILOUT as ::core::ffi::c_int != 0) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         executor_globals.active_fiber = ::core::ptr::null_mut::<zend_fiber>();
@@ -2500,8 +2494,7 @@ unsafe extern "C" fn zend_fiber_object_destroy(mut object: *mut zend_object) {
         zend_fiber_resume_internal(fiber, &raw mut graceful_exit, true_0 != 0);
     executor_globals.opline_before_exception = opline_before_exception as *const zend_op;
     zval_ptr_dtor(&raw mut graceful_exit);
-    if transfer.flags as ::core::ffi::c_int & ZEND_FIBER_TRANSFER_FLAG_ERROR as ::core::ffi::c_int
-        != 0
+    if transfer.flags as ::core::ffi::c_int & ZEND_FIBER_TRANSFER_FLAG_ERROR as ::core::ffi::c_int != 0
     {
         executor_globals.exception = transfer.value.value.obj as *mut zend_object;
         if crate::zend_type_core::ptr_is_absent(exception.is_null())
@@ -2552,9 +2545,7 @@ unsafe extern "C" fn zend_fiber_object_gc(
         let mut symTable: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
         if crate::zend_type_core::flags_any_set((*ex).This.u1.type_info, ZEND_CALL_GENERATOR as uint32_t) {
             let mut generator: *mut zend_generator = (*ex).return_value as *mut zend_generator;
-            if (*generator).flags as ::core::ffi::c_int
-                & ZEND_GENERATOR_CURRENTLY_RUNNING as ::core::ffi::c_int
-                == 0
+            if (*generator).flags as ::core::ffi::c_int & ZEND_GENERATOR_CURRENTLY_RUNNING as ::core::ffi::c_int == 0
             {
                 current_block_23 = 11875828834189669668;
             } else {
@@ -3217,21 +3208,19 @@ pub unsafe extern "C" fn zim_Fiber_getReturn(
     {
         if (*fiber).flags as ::core::ffi::c_int & ZEND_FIBER_FLAG_THREW as ::core::ffi::c_int != 0 {
             message = b"The fiber threw an exception\0" as *const u8 as *const ::core::ffi::c_char;
-        } else if (*fiber).flags as ::core::ffi::c_int
-            & ZEND_FIBER_FLAG_BAILOUT as ::core::ffi::c_int
-            != 0
+        } else if (*fiber).flags as ::core::ffi::c_int & ZEND_FIBER_FLAG_BAILOUT as ::core::ffi::c_int != 0
         {
             message =
                 b"The fiber exited with a fatal error\0" as *const u8 as *const ::core::ffi::c_char;
         } else {
             let mut _z3: *mut zval = &raw mut (*fiber).result;
-            if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+            if crate::zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
                 if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
                     _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
-                    if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                    if crate::zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
                         zval_addref_p(_z3 as *mut zval);
                     }
                 } else {

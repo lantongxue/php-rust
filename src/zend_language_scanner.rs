@@ -96561,9 +96561,7 @@ pub unsafe extern "C" fn lex_scan(
                         let mut __z_2: *mut zval = zendlval;
                         let mut __s_2: *mut zend_string = new_str;
                         (*__z_2).value.str_0 = __s_2 as *mut zend_string;
-                        (*__z_2).u1.type_info = (if zval_gc_flags((*__s_2).gc.u.type_info)
-                            & IS_STR_INTERNED as uint32_t
-                            != 0
+                        (*__z_2).u1.type_info = (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                         {
                             IS_INTERNED_STRING_EX
                         } else {

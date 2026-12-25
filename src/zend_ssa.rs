@@ -1723,7 +1723,7 @@ unsafe extern "C" fn place_essa_pis(
             .offset(-(1 as ::core::ffi::c_int as isize));
         let mut bt: ::core::ffi::c_int = 0;
         let mut bf: ::core::ffi::c_int = 0;
-        if !((*blocks.offset(j as isize)).flags & ZEND_BB_REACHABLE as uint32_t == 0 as uint32_t
+        if !(crate::zend_type_core::flags_are_clear((*blocks.offset(j as isize)).flags, ZEND_BB_REACHABLE as uint32_t)
             || (*blocks.offset(j as isize)).len == 0 as uint32_t)
         {
             match (*opline).opcode as ::core::ffi::c_int {
@@ -1906,9 +1906,7 @@ unsafe extern "C" fn place_essa_pis(
                                             as ::core::ffi::c_int
                                             == IS_CONST
                                         {
-                                            let mut zv: *mut zval = if (*op_array).fn_flags
-                                                & ZEND_ACC_DONE_PASS_TWO as uint32_t
-                                                != 0
+                                            let mut zv: *mut zval = if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_DONE_PASS_TWO as uint32_t)
                                             {
                                                 (opline.offset(-(1 as ::core::ffi::c_int as isize))
                                                     as *mut ::core::ffi::c_char)
@@ -1954,9 +1952,7 @@ unsafe extern "C" fn place_essa_pis(
                                             as ::core::ffi::c_int
                                             == IS_CONST
                                         {
-                                            let mut zv_0: *mut zval = if (*op_array).fn_flags
-                                                & ZEND_ACC_DONE_PASS_TWO as uint32_t
-                                                != 0
+                                            let mut zv_0: *mut zval = if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_DONE_PASS_TWO as uint32_t)
                                             {
                                                 (opline.offset(-(1 as ::core::ffi::c_int as isize))
                                                     as *mut ::core::ffi::c_char)
@@ -2325,9 +2321,7 @@ unsafe extern "C" fn place_essa_pis(
                                             .wrapping_sub(ZEND_CALL_FRAME_SLOT as usize)
                                             as uint32_t
                                             as ::core::ffi::c_int;
-                                        val = if (*op_array).fn_flags
-                                            & ZEND_ACC_DONE_PASS_TWO as uint32_t
-                                            != 0
+                                        val = if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_DONE_PASS_TWO as uint32_t)
                                         {
                                             (opline.offset(-(1 as ::core::ffi::c_int as isize))
                                                 as *mut ::core::ffi::c_char)
@@ -2369,9 +2363,7 @@ unsafe extern "C" fn place_essa_pis(
                                             .wrapping_sub(ZEND_CALL_FRAME_SLOT as usize)
                                             as uint32_t
                                             as ::core::ffi::c_int;
-                                        val = if (*op_array).fn_flags
-                                            & ZEND_ACC_DONE_PASS_TWO as uint32_t
-                                            != 0
+                                        val = if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_DONE_PASS_TWO as uint32_t)
                                         {
                                             (opline.offset(-(1 as ::core::ffi::c_int as isize))
                                                 as *mut ::core::ffi::c_char)
@@ -2689,9 +2681,7 @@ unsafe extern "C" fn place_essa_pis(
                                             as ::core::ffi::c_int
                                             == IS_CONST
                                         {
-                                            let mut zv: *mut zval = if (*op_array).fn_flags
-                                                & ZEND_ACC_DONE_PASS_TWO as uint32_t
-                                                != 0
+                                            let mut zv: *mut zval = if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_DONE_PASS_TWO as uint32_t)
                                             {
                                                 (opline.offset(-(1 as ::core::ffi::c_int as isize))
                                                     as *mut ::core::ffi::c_char)
@@ -2737,9 +2727,7 @@ unsafe extern "C" fn place_essa_pis(
                                             as ::core::ffi::c_int
                                             == IS_CONST
                                         {
-                                            let mut zv_0: *mut zval = if (*op_array).fn_flags
-                                                & ZEND_ACC_DONE_PASS_TWO as uint32_t
-                                                != 0
+                                            let mut zv_0: *mut zval = if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_DONE_PASS_TWO as uint32_t)
                                             {
                                                 (opline.offset(-(1 as ::core::ffi::c_int as isize))
                                                     as *mut ::core::ffi::c_char)
@@ -3108,9 +3096,7 @@ unsafe extern "C" fn place_essa_pis(
                                             .wrapping_sub(ZEND_CALL_FRAME_SLOT as usize)
                                             as uint32_t
                                             as ::core::ffi::c_int;
-                                        val = if (*op_array).fn_flags
-                                            & ZEND_ACC_DONE_PASS_TWO as uint32_t
-                                            != 0
+                                        val = if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_DONE_PASS_TWO as uint32_t)
                                         {
                                             (opline.offset(-(1 as ::core::ffi::c_int as isize))
                                                 as *mut ::core::ffi::c_char)
@@ -3152,9 +3138,7 @@ unsafe extern "C" fn place_essa_pis(
                                             .wrapping_sub(ZEND_CALL_FRAME_SLOT as usize)
                                             as uint32_t
                                             as ::core::ffi::c_int;
-                                        val = if (*op_array).fn_flags
-                                            & ZEND_ACC_DONE_PASS_TWO as uint32_t
-                                            != 0
+                                        val = if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_DONE_PASS_TWO as uint32_t)
                                         {
                                             (opline.offset(-(1 as ::core::ffi::c_int as isize))
                                                 as *mut ::core::ffi::c_char)
@@ -3472,9 +3456,7 @@ unsafe extern "C" fn place_essa_pis(
                                             as ::core::ffi::c_int
                                             == IS_CONST
                                         {
-                                            let mut zv: *mut zval = if (*op_array).fn_flags
-                                                & ZEND_ACC_DONE_PASS_TWO as uint32_t
-                                                != 0
+                                            let mut zv: *mut zval = if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_DONE_PASS_TWO as uint32_t)
                                             {
                                                 (opline.offset(-(1 as ::core::ffi::c_int as isize))
                                                     as *mut ::core::ffi::c_char)
@@ -3520,9 +3502,7 @@ unsafe extern "C" fn place_essa_pis(
                                             as ::core::ffi::c_int
                                             == IS_CONST
                                         {
-                                            let mut zv_0: *mut zval = if (*op_array).fn_flags
-                                                & ZEND_ACC_DONE_PASS_TWO as uint32_t
-                                                != 0
+                                            let mut zv_0: *mut zval = if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_DONE_PASS_TWO as uint32_t)
                                             {
                                                 (opline.offset(-(1 as ::core::ffi::c_int as isize))
                                                     as *mut ::core::ffi::c_char)
@@ -3891,9 +3871,7 @@ unsafe extern "C" fn place_essa_pis(
                                             .wrapping_sub(ZEND_CALL_FRAME_SLOT as usize)
                                             as uint32_t
                                             as ::core::ffi::c_int;
-                                        val = if (*op_array).fn_flags
-                                            & ZEND_ACC_DONE_PASS_TWO as uint32_t
-                                            != 0
+                                        val = if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_DONE_PASS_TWO as uint32_t)
                                         {
                                             (opline.offset(-(1 as ::core::ffi::c_int as isize))
                                                 as *mut ::core::ffi::c_char)
@@ -3935,9 +3913,7 @@ unsafe extern "C" fn place_essa_pis(
                                             .wrapping_sub(ZEND_CALL_FRAME_SLOT as usize)
                                             as uint32_t
                                             as ::core::ffi::c_int;
-                                        val = if (*op_array).fn_flags
-                                            & ZEND_ACC_DONE_PASS_TWO as uint32_t
-                                            != 0
+                                        val = if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_DONE_PASS_TWO as uint32_t)
                                         {
                                             (opline.offset(-(1 as ::core::ffi::c_int as isize))
                                                 as *mut ::core::ffi::c_char)
@@ -4255,9 +4231,7 @@ unsafe extern "C" fn place_essa_pis(
                                             as ::core::ffi::c_int
                                             == IS_CONST
                                         {
-                                            let mut zv: *mut zval = if (*op_array).fn_flags
-                                                & ZEND_ACC_DONE_PASS_TWO as uint32_t
-                                                != 0
+                                            let mut zv: *mut zval = if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_DONE_PASS_TWO as uint32_t)
                                             {
                                                 (opline.offset(-(1 as ::core::ffi::c_int as isize))
                                                     as *mut ::core::ffi::c_char)
@@ -4303,9 +4277,7 @@ unsafe extern "C" fn place_essa_pis(
                                             as ::core::ffi::c_int
                                             == IS_CONST
                                         {
-                                            let mut zv_0: *mut zval = if (*op_array).fn_flags
-                                                & ZEND_ACC_DONE_PASS_TWO as uint32_t
-                                                != 0
+                                            let mut zv_0: *mut zval = if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_DONE_PASS_TWO as uint32_t)
                                             {
                                                 (opline.offset(-(1 as ::core::ffi::c_int as isize))
                                                     as *mut ::core::ffi::c_char)
@@ -4674,9 +4646,7 @@ unsafe extern "C" fn place_essa_pis(
                                             .wrapping_sub(ZEND_CALL_FRAME_SLOT as usize)
                                             as uint32_t
                                             as ::core::ffi::c_int;
-                                        val = if (*op_array).fn_flags
-                                            & ZEND_ACC_DONE_PASS_TWO as uint32_t
-                                            != 0
+                                        val = if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_DONE_PASS_TWO as uint32_t)
                                         {
                                             (opline.offset(-(1 as ::core::ffi::c_int as isize))
                                                 as *mut ::core::ffi::c_char)
@@ -4718,9 +4688,7 @@ unsafe extern "C" fn place_essa_pis(
                                             .wrapping_sub(ZEND_CALL_FRAME_SLOT as usize)
                                             as uint32_t
                                             as ::core::ffi::c_int;
-                                        val = if (*op_array).fn_flags
-                                            & ZEND_ACC_DONE_PASS_TWO as uint32_t
-                                            != 0
+                                        val = if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_DONE_PASS_TWO as uint32_t)
                                         {
                                             (opline.offset(-(1 as ::core::ffi::c_int as isize))
                                                 as *mut ::core::ffi::c_char)
@@ -5156,7 +5124,7 @@ unsafe extern "C" fn _zend_ssa_rename_op(
         }
         ZEND_YIELD => {
             if (*opline).op1_type as ::core::ffi::c_int == IS_CV
-                && ((*op_array).fn_flags & ZEND_ACC_RETURN_REFERENCE as uint32_t != 0
+                && (crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_RETURN_REFERENCE as uint32_t)
                     || crate::zend_type_core::flags_any_set(build_flags, ZEND_SSA_RC_INFERENCE as uint32_t))
             {
                 current_block = 16861604856119533440;
@@ -5189,7 +5157,7 @@ unsafe extern "C" fn _zend_ssa_rename_op(
             current_block = 4736343053266048700;
         }
         ZEND_BIND_LEXICAL => {
-            if (*opline).extended_value & ZEND_BIND_REF as uint32_t != 0
+            if crate::zend_type_core::flags_any_set((*opline).extended_value, ZEND_BIND_REF as uint32_t)
                 || crate::zend_type_core::flags_any_set(build_flags, ZEND_SSA_RC_INFERENCE as uint32_t)
             {
                 (*ssa_ops.offset(k as isize)).op2_def = ssa_vars_count;
@@ -5274,7 +5242,7 @@ unsafe extern "C" fn _zend_ssa_rename_op(
     }
     match current_block {
         1335759588895155540 => {
-            if (build_flags & ZEND_SSA_RC_INFERENCE as uint32_t != 0
+            if (crate::zend_type_core::flags_any_set(build_flags, ZEND_SSA_RC_INFERENCE as uint32_t)
                 || crate::zend_type_core::flags_any_set((*opline).extended_value, ZEND_ARRAY_ELEMENT_REF as uint32_t))
                 && (*opline).op1_type as ::core::ffi::c_int == IS_CV
             {
@@ -6505,12 +6473,10 @@ pub unsafe extern "C" fn zend_build_ssa(
                 def.offset((j as uint32_t).wrapping_mul(set_size) as isize);
             let mut phi_j: zend_bitset =
                 phi.offset((j as uint32_t).wrapping_mul(set_size) as isize);
-            if !((*blocks.offset(j as isize)).flags & ZEND_BB_REACHABLE as uint32_t
-                == 0 as uint32_t)
+            if !(crate::zend_type_core::flags_are_clear((*blocks.offset(j as isize)).flags, ZEND_BB_REACHABLE as uint32_t))
             {
                 if (*blocks.offset(j as isize)).predecessors_count > 1 as ::core::ffi::c_int {
-                    if (*blocks.offset(j as isize)).flags & ZEND_BB_IRREDUCIBLE_LOOP as uint32_t
-                        != 0
+                    if crate::zend_type_core::flags_any_set((*blocks.offset(j as isize)).flags, ZEND_BB_IRREDUCIBLE_LOOP as uint32_t)
                     {
                         zend_bitset_union(
                             phi_j,
@@ -6747,7 +6713,7 @@ pub unsafe extern "C" fn zend_build_ssa(
     }
     j = 0 as ::core::ffi::c_int;
     while j < blocks_count {
-        if !((*blocks.offset(j as isize)).flags & ZEND_BB_REACHABLE as uint32_t == 0 as uint32_t) {
+        if !(crate::zend_type_core::flags_are_clear((*blocks.offset(j as isize)).flags, ZEND_BB_REACHABLE as uint32_t)) {
             if !zend_bitset_empty(
                 phi.offset((j as uint32_t).wrapping_mul(set_size) as isize),
                 set_size,

@@ -2484,10 +2484,8 @@ pub unsafe extern "C" fn zend_optimizer_get_persistent_constant(
     if crate::zend_type_core::ptr_is_present(c.is_null()) {
         if (*c).value.u2.constant_flags & 0xff as uint32_t & CONST_PERSISTENT as uint32_t != 0
             && (*c).value.u2.constant_flags & 0xff as uint32_t & CONST_DEPRECATED as uint32_t == 0
-            && ((*c).value.u2.constant_flags & 0xff as uint32_t & CONST_NO_FILE_CACHE as uint32_t
-                == 0
-                || compiler_globals.compiler_options & ZEND_COMPILE_WITH_FILE_CACHE as uint32_t
-                    == 0)
+            && ((*c).value.u2.constant_flags & 0xff as uint32_t & CONST_NO_FILE_CACHE as uint32_t == 0
+                || crate::zend_type_core::flags_are_clear(compiler_globals.compiler_options, ZEND_COMPILE_WITH_FILE_CACHE as uint32_t))
         {
             let mut _z1: *mut zval = result;
             let mut _z2: *const zval = &raw mut (*c).value;
@@ -2703,7 +2701,7 @@ unsafe extern "C" fn zend_optimize_block(
                     let mut _t: uint32_t = (*_z2).u1.type_info;
                     (*_z1).value.counted = _gc;
                     (*_z1).u1.type_info = _t;
-                    if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                    if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
                         zend_gc_addref(&raw mut (*_gc).gc);
                     }
                     if (*opline).opcode as ::core::ffi::c_int != ZEND_CASE
@@ -2782,7 +2780,7 @@ unsafe extern "C" fn zend_optimize_block(
                 let mut _t_0: uint32_t = (*_z2_0).u1.type_info;
                 (*_z1_0).value.counted = _gc_0;
                 (*_z1_0).u1.type_info = _t_0;
-                if _t_0 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if crate::zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
                     zend_gc_addref(&raw mut (*_gc_0).gc);
                 }
                 if zend_optimizer_update_op2_const(op_array, opline as *mut zend_op, &raw mut c_0) {
@@ -3008,9 +3006,7 @@ unsafe extern "C" fn zend_optimize_block(
                                 .str_0 as *mut zend_string,
                             ) as *mut zend_string;
                         (*__z).value.str_0 = __s as *mut zend_string;
-                        (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-                            & IS_STR_INTERNED as uint32_t
-                            != 0
+                        (*__z).u1.type_info = (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                         {
                             IS_INTERNED_STRING_EX
                         } else {
@@ -3753,9 +3749,7 @@ unsafe extern "C" fn zend_optimize_block(
                             )
                                 as *mut zend_string;
                             (*__z_0).value.str_0 = __s_0 as *mut zend_string;
-                            (*__z_0).u1.type_info = (if zval_gc_flags((*__s_0).gc.u.type_info)
-                                & IS_STR_INTERNED as uint32_t
-                                != 0
+                            (*__z_0).u1.type_info = (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                             {
                                 IS_INTERNED_STRING_EX
                             } else {
@@ -5176,9 +5170,7 @@ unsafe extern "C" fn assemble_code_blocks(
                     .offset((*(*op_array).try_catch_array.offset(i as isize)).try_op as isize)
                     as isize,
             ))
-            .flags
-                & ZEND_BB_REACHABLE as uint32_t
-                != 0
+            .flags & ZEND_BB_REACHABLE as uint32_t != 0
             {
                 *map.offset(i as isize) = j as uint32_t;
                 (*(*op_array).try_catch_array.offset(j as isize)).try_op = (*blocks.offset(
@@ -5447,7 +5439,7 @@ unsafe extern "C" fn zend_jmp_optimization(
                         let mut _t: uint32_t = (*_z2).u1.type_info;
                         (*_z1).value.counted = _gc;
                         (*_z1).u1.type_info = _t;
-                        if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                        if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
                             zend_gc_addref(&raw mut (*_gc).gc);
                         }
                         (*last_op).op1.constant =
@@ -5731,7 +5723,7 @@ unsafe extern "C" fn zend_t_usage(
         if !(crate::zend_type_core::flags_are_clear((*block).flags, ZEND_BB_REACHABLE as uint32_t)) {
             opline = (*op_array).opcodes.offset((*block).start as isize) as *mut zend_op;
             end = opline.offset((*block).len as isize);
-            if (*block).flags & ZEND_BB_FOLLOW as uint32_t == 0
+            if crate::zend_type_core::flags_are_clear((*block).flags, ZEND_BB_FOLLOW as uint32_t)
                 || crate::zend_type_core::flags_any_set((*block).flags, ZEND_BB_TARGET as uint32_t)
             {
                 zend_bitset_clear(defined_here, bitset_len);
@@ -5835,7 +5827,7 @@ unsafe extern "C" fn zend_t_usage(
             .offset((*block).len as isize)
             .offset(-(1 as ::core::ffi::c_int as isize));
         if crate::zend_type_core::ptr_is_absent(next_block.is_null())
-            || (*next_block).flags & ZEND_BB_FOLLOW as uint32_t == 0
+            || crate::zend_type_core::flags_are_clear((*next_block).flags, ZEND_BB_FOLLOW as uint32_t)
             || crate::zend_type_core::flags_any_set((*next_block).flags, ZEND_BB_TARGET as uint32_t)
         {
             zend_bitset_copy(usage, used_ext, bitset_len);
@@ -6123,7 +6115,7 @@ pub unsafe extern "C" fn zend_optimize_cfg(
         b = blocks;
         while b < end {
             if !(crate::zend_type_core::flags_are_clear((*b).flags, ZEND_BB_REACHABLE as uint32_t)) {
-                if (*b).flags & ZEND_BB_FOLLOW as uint32_t == 0
+                if crate::zend_type_core::flags_are_clear((*b).flags, ZEND_BB_FOLLOW as uint32_t)
                     || crate::zend_type_core::flags_any_set((*b).flags, ZEND_BB_TARGET as uint32_t)
                 {
                     memset(

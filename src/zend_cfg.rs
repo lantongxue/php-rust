@@ -1943,9 +1943,7 @@ unsafe extern "C" fn zend_mark_reachable_blocks(
                                 .offset(def_opline.offset_from((*op_array).opcodes)
                                     as ::core::ffi::c_long
                                     as isize);
-                            if (*blocks.offset(def_block as isize)).flags
-                                & ZEND_BB_REACHABLE as uint32_t
-                                != 0
+                            if crate::zend_type_core::flags_any_set((*blocks.offset(def_block as isize)).flags, ZEND_BB_REACHABLE as uint32_t)
                             {
                                 (*b_0).flags |= ZEND_BB_UNREACHABLE_FREE as uint32_t;
                                 break;
@@ -1969,7 +1967,7 @@ pub unsafe extern "C" fn zend_cfg_remark_reachable_blocks(
     let mut start: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     i = 0 as ::core::ffi::c_int;
     while i < (*cfg).blocks_count {
-        if (*blocks.offset(i as isize)).flags & ZEND_BB_REACHABLE as uint32_t != 0 {
+        if crate::zend_type_core::flags_any_set((*blocks.offset(i as isize)).flags, ZEND_BB_REACHABLE as uint32_t) {
             start = i;
             i += 1;
             break;
@@ -2776,7 +2774,7 @@ pub unsafe extern "C" fn zend_cfg_build_predecessors(
     }
     j = 0 as ::core::ffi::c_int;
     while j < (*cfg).blocks_count {
-        if (*blocks.offset(j as isize)).flags & ZEND_BB_REACHABLE as uint32_t != 0 {
+        if crate::zend_type_core::flags_any_set((*blocks.offset(j as isize)).flags, ZEND_BB_REACHABLE as uint32_t) {
             s = 0 as ::core::ffi::c_int;
             while s < (*blocks.offset(j as isize)).successors_count {
                 let mut duplicate: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -3045,8 +3043,7 @@ pub unsafe extern "C" fn zend_cfg_compute_dominators_tree(
         j = 1 as ::core::ffi::c_int;
         while j < blocks_count {
             let mut idom: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
-            if !((*blocks.offset(j as isize)).flags & ZEND_BB_REACHABLE as uint32_t
-                == 0 as uint32_t)
+            if !(crate::zend_type_core::flags_are_clear((*blocks.offset(j as isize)).flags, ZEND_BB_REACHABLE as uint32_t))
             {
                 k = 0 as ::core::ffi::c_int;
                 while k < (*blocks.offset(j as isize)).predecessors_count {
@@ -3087,7 +3084,7 @@ pub unsafe extern "C" fn zend_cfg_compute_dominators_tree(
     (*blocks.offset(0 as ::core::ffi::c_int as isize)).idom = -(1 as ::core::ffi::c_int);
     j = 1 as ::core::ffi::c_int;
     while j < blocks_count {
-        if !((*blocks.offset(j as isize)).flags & ZEND_BB_REACHABLE as uint32_t == 0 as uint32_t) {
+        if !(crate::zend_type_core::flags_are_clear((*blocks.offset(j as isize)).flags, ZEND_BB_REACHABLE as uint32_t)) {
             if (*blocks.offset(j as isize)).idom >= 0 as ::core::ffi::c_int {
                 if (*blocks.offset((*blocks.offset(j as isize)).idom as isize)).children
                     < 0 as ::core::ffi::c_int
@@ -3116,7 +3113,7 @@ pub unsafe extern "C" fn zend_cfg_compute_dominators_tree(
     while j < blocks_count {
         let mut idom_0: ::core::ffi::c_int = (*blocks.offset(j as isize)).idom;
         let mut level: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-        if !((*blocks.offset(j as isize)).flags & ZEND_BB_REACHABLE as uint32_t == 0 as uint32_t) {
+        if !(crate::zend_type_core::flags_are_clear((*blocks.offset(j as isize)).flags, ZEND_BB_REACHABLE as uint32_t)) {
             while idom_0 >= 0 as ::core::ffi::c_int {
                 level += 1;
                 if (*blocks.offset(idom_0 as isize)).level >= 0 as ::core::ffi::c_int {
