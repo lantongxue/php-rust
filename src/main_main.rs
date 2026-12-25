@@ -6337,10 +6337,12 @@ unsafe extern "C" fn core_globals_dtor(mut core_globals_0: *mut php_core_globals
 #[no_mangle]
 pub unsafe extern "C" fn zm_info_php_core(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
+    // Round 606: php-rust display branding (see
+    // ext_standard_info.rs); this row also serves --ri core.
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
         b"PHP Version\0" as *const u8 as *const ::core::ffi::c_char,
-        PHP_VERSION.as_ptr(),
+        b"8.5.14-dev (php-rust)\0" as *const u8 as *const ::core::ffi::c_char,
     );
     php_info_print_table_end();
     display_ini_entries(zend_module);

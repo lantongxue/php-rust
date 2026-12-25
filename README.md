@@ -10,37 +10,29 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-25，第 605 轮）
+## 当前状态（2026-12-25，第 606 轮）
 
-- 第 605 轮完成：**OPcache JIT 真启用
-  验收收尾**。修掉 R604 新暴露的
-  全部 Rust 独有失败：HYBRID 桥
-  red-zone 帧布局（JIT spill 槽 0
-  不再压返回地址，gh9011/gh21710/
-  gh24337 崩溃）、ENTER 中断检查
-  恢复（软 OOM 回溯 GHSA-8mjj、
-  bug54268、gh17727）、OPcache hash
-  alias tagged-pointer 设计
-  （gh24319_001/002）、zend_system_id
-  finalize + disable_functions 顺序
-  （gh17733 file cache）、preload 后
-  interned storage 切换
-  （preload_restart_hot_counters）、
-  module-startup-only 不跑 re-arm
-  （gh8739 reader lock）、user opcode
-  dispatch 返回值保留（gh24081）。
-  JIT 真编译真跑，tracing/function
-  冒烟与 C 版一致；tls x86_64
-  232 行仍未译（ZTS 路径，非 ZTS
-  构建不引用，明记）。
+- 第 606 轮完成：**phpinfo Rust 标识
+  + H11 退出码修复**（用户定序 JIT 后
+  第一件）。`php --info` / phpinfo()
+  版本行显示
+  `PHP Version => 8.5.14-dev (php-rust)`
+  （HTML title/h1、文本行、core 段行
+  含 `--ri core` 一并标识）；只改显示
+  层，`PHP_VERSION` / `phpversion()` /
+  `php -v` 不变。H11：fatal 后 shutdown
+  函数 `exit(2)` 现在能覆盖 fatal 的
+  255（与 C 版一致），PHPUnit 内存耗尽
+  premature-end 用例双边退出码同为 2；
+  无 shutdown exit 的 OOM 仍为 255。
 - **构建验证在香港 VPS**：本地测试
-  1,232/1,235（A 804/807 含新 e2e
-  round605、B 339/339、小目标
+  1,233/1,236（A 805/808 含新 e2e
+  round606、B 339/339、小目标
   89/89；3 失败为 cli-server 坏地址
   文案、enchant provider 顺序两个
   环境差异 + end_to_end_reflection
-  全量并行下失败、单跑通过）。
-  VPS 盘剩 17G/39G。
+  全量并行下失败，与上一轮同名单）。
+  VPS 盘剩 19G/39G。
 - .phpt 对比组 **22,765 / 22,804**，
   未覆盖 **39**（com_dotnet 明确
   不做）。VPS 全量合并：C 版
@@ -48,12 +40,10 @@
   Rust 版 20,878 / 377，Rust 独有
   失败 **7** = 固定名单（6 mysqli
   ghsa 抖动 + 1 cli-server 文案），
-  稳态为 0；oracle 独有 5，
-  双边同失败 370。强制 tracing 跑
-  opcache 全组 1,075 个：双边同为
-  966/79/30，Rust 独有 0。
-- 下一步：phpinfo Rust 标识与 H11
-  退出码，再 Xdebug、event。
+  稳态为 0，进出全空；oracle 独有 5，
+  双边同失败 370。phpinfo 相关 .phpt
+  预期为 `%s` 吸收标识，无新增差异。
+- 下一步：Xdebug，再 event。
   php-test 更新已按用户决定取消。
 
 ## 已落地

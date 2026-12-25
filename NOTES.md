@@ -23887,3 +23887,52 @@ Next: phpinfo Rust identifier + H11, then
 Xdebug, event. php-test refresh cancelled, not
 refreshed.
 Push scope: Rust src, README, NOTES.
+
+Round 606 (2026-12-25): phpinfo Rust identifier +
+H11 exit-code fix (user-ordered first after JIT).
+(1) Display-only branding "(php-rust)" at the four
+phpinfo version sites: HTML title and h1
+(ext_standard_info.rs php_print_info_htmlhead /
+php_print_info), text-mode PHP Version row, and
+zm_info_php_core row (main_main.rs, also serves
+--ri core, branded likewise). Actual output:
+"phpinfo()\nPHP Version => 8.5.14-dev (php-rust)".
+PHP_VERSION, phpversion() and php -v unchanged
+(e2e-asserted). phpinfo .phpt expectations use %s
+for the version row (phpinfo.phpt, cli 019.phpt),
+so the branding is absorbed; no new .phpt diff,
+ledger unchanged. Scanner A phpinfo text
+expectation updated, round606 e2e added (A 808,
+B 339 unchanged).
+(2) H11: root cause was the harness keeping a
+printed fatal's 255 in `forced` and letting it
+override EG(exit_status) after request_tail, so a
+shutdown function exit(2) could not overwrite it.
+C sets EG(exit_status)=255 in php_error_cb and
+do_cli returns EG(exit_status) after
+php_request_shutdown. Fix: forced goes into
+EG(exit_status) before the tail; rc is
+EG(exit_status) after it. Oracle-measured before
+the fix: shutdown exit(2) after OOM / uncaught
+Error / uncaught Exception exits 2 on oracle,
+255 on rust; plain OOM 255 both. Acceptance:
+PHPUnit premature-end MemoryLimitExhaustedTest
+on VPS, oracle exit 2 and rust exit 2 (receipt
+identical modulo timing/memory bytes); round606
+e2e covers the three fatal shapes plus plain OOM.
+VPS validate-main r606 first full run (local
+polling process killed by runtime restart mid-run,
+numbers read from VPS log; sync first refused
+while pure line held the build lock, then ok):
+build 100s, local tests 1233/1236 (A 805/808 incl.
+round606 e2e, B 339/339, small 89/89; failures
+cli-server bad-address wording, enchant provider
+order, end_to_end_reflection full-parallel only —
+same list as r605d), phpt 19 chunks 1212s merge
+22765/22804: oracle 20880/375/1510, rust
+20878/377, rust-only 7 first run (fixed list,
+in/out empty vs r605d), oracle-only 5, both-fail
+370. VPS disk 19G free of 39G after cleanup.
+Next: Xdebug, then event. php-test refresh
+cancelled, not refreshed.
+Push scope: Rust src, README, NOTES.

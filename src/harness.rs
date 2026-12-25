@@ -11178,10 +11178,23 @@ unsafe fn run_script_inner(
     } else {
         forced
     };
+    // Round 606 (H11): a printed fatal's 255 goes through
+    // EG(exit_status) BEFORE the tail, exactly like C's
+    // php_error_cb (main/main.c:1539) — do_cli returns
+    // EG(exit_status) after php_request_shutdown, so a shutdown
+    // function calling exit(2) overwrites the fatal's 255
+    // (oracle-measured for OOM, uncaught Error and uncaught
+    // Exception; PHPUnit's premature-end handler relies on it).
+    // The old code kept 255 in `forced` and let it override
+    // whatever the tail set, so the process exited 255 where
+    // the oracle exits 2.
+    if let Some(forced) = forced {
+        ea::executor_globals.exit_status = forced;
+    }
     request_tail();
     // Round 18: restore EG(bailout) (stack slot, see above).
     ea::executor_globals.bailout = __orig_bailout;
-    let rc = forced.unwrap_or_else(|| ea::executor_globals.exit_status);
+    let rc = ea::executor_globals.exit_status;
     (OUTPUT.lock().unwrap().clone(), rc)
 }
 

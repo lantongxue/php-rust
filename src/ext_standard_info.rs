@@ -2578,7 +2578,7 @@ pub unsafe extern "C" fn php_print_info_htmlhead() {
     php_info_print(b"<head>\n\0" as *const u8 as *const ::core::ffi::c_char);
     php_info_print_style();
     php_info_printf(
-        b"<title>PHP %s - phpinfo()</title>\0" as *const u8 as *const ::core::ffi::c_char,
+        b"<title>PHP %s (php-rust) - phpinfo()</title>\0" as *const u8 as *const ::core::ffi::c_char,
         PHP_VERSION.as_ptr(),
     );
     php_info_print(
@@ -2652,15 +2652,19 @@ pub unsafe extern "C" fn php_print_info(mut flag: ::core::ffi::c_int) {
         }
         if sapi_module.phpinfo_as_text == 0 {
             php_info_printf(
-                b"<h1 class=\"p\">PHP Version %s</h1>\n\0" as *const u8
+                b"<h1 class=\"p\">PHP Version %s (php-rust)</h1>\n\0" as *const u8
                     as *const ::core::ffi::c_char,
                 PHP_VERSION.as_ptr(),
             );
         } else {
+            // Round 606: php-rust display branding (user request
+            // 2026-12-18): display-only "(php-rust)" suffix in
+            // phpinfo() version rows; PHP_VERSION/phpversion()/
+            // php -v unchanged. Keep in sync with PHP_VERSION.
             php_info_print_table_row(
                 2 as ::core::ffi::c_int,
                 b"PHP Version\0" as *const u8 as *const ::core::ffi::c_char,
-                PHP_VERSION.as_ptr(),
+                b"8.5.14-dev (php-rust)\0" as *const u8 as *const ::core::ffi::c_char,
             );
         }
         php_info_print_box_end();
