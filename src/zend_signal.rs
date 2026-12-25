@@ -262,7 +262,7 @@ unsafe extern "C" fn zend_signal_handler_defer(
                 zend_signal_handler(signo, siginfo, context);
                 queue = zend_signal_globals.phead;
                 zend_signal_globals.phead = ::core::ptr::null_mut::<zend_signal_queue_t>();
-                while !queue.is_null() {
+                while crate::zend_type_core::ptr_is_present(queue.is_null()) {
                     zend_signal_handler(
                         (*queue).zend_signal.signo,
                         (*queue).zend_signal.siginfo,
@@ -279,13 +279,13 @@ unsafe extern "C" fn zend_signal_handler_defer(
         } else {
             zend_signal_globals.blocked = 1 as ::core::ffi::c_int;
             queue = zend_signal_globals.pavail;
-            if !queue.is_null() {
+            if crate::zend_type_core::ptr_is_present(queue.is_null()) {
                 zend_signal_globals.pavail = (*queue).next as *mut zend_signal_queue_t;
                 (*queue).zend_signal.signo = signo;
                 (*queue).zend_signal.siginfo = siginfo;
                 (*queue).zend_signal.context = context;
                 (*queue).next = ::core::ptr::null_mut::<_zend_signal_queue_t>();
-                if !zend_signal_globals.phead.is_null() && !zend_signal_globals.ptail.is_null() {
+                if crate::zend_type_core::ptr_is_present(zend_signal_globals.phead.is_null()) && crate::zend_type_core::ptr_is_present(zend_signal_globals.ptail.is_null()) {
                     (*zend_signal_globals.ptail).next = queue as *mut _zend_signal_queue_t;
                 } else {
                     zend_signal_globals.phead = queue;
@@ -349,7 +349,7 @@ unsafe extern "C" fn zend_signal_handler(
         handler: ::core::ptr::null::<::core::ffi::c_void>() as *mut ::core::ffi::c_void,
     };
     p_sig = zend_signal_globals.handlers[(signo - 1 as ::core::ffi::c_int) as usize];
-    if p_sig.handler.is_null() {
+    if crate::zend_type_core::ptr_is_absent(p_sig.handler.is_null()) {
         if sigaction(signo, ::core::ptr::null::<sigaction>(), &raw mut sa)
             == 0 as ::core::ffi::c_int
         {
@@ -422,7 +422,7 @@ pub unsafe extern "C" fn zend_sigaction(
         sa_restorer: None,
     };
     let mut sigset: sigset_t = __sigset_t { __val: [0; 16] };
-    if !oldact.is_null() {
+    if crate::zend_type_core::ptr_is_present(oldact.is_null()) {
         (*oldact).sa_flags =
             zend_signal_globals.handlers[(signo - 1 as ::core::ffi::c_int) as usize].flags;
         (*oldact).__sigaction_handler.sa_handler =
@@ -431,7 +431,7 @@ pub unsafe extern "C" fn zend_sigaction(
             );
         (*oldact).sa_mask = global_sigmask as __sigset_t;
     }
-    if !act.is_null() {
+    if crate::zend_type_core::ptr_is_present(act.is_null()) {
         zend_signal_globals.handlers[(signo - 1 as ::core::ffi::c_int) as usize].flags =
             (*act).sa_flags;
         if (*act).sa_flags & SA_SIGINFO != 0 {
@@ -700,7 +700,7 @@ pub unsafe extern "C" fn zend_signal_deactivate() {
     zend_signal_globals.running = 0 as ::core::ffi::c_int;
     zend_signal_globals.blocked = 0 as ::core::ffi::c_int;
     zend_signal_globals.depth = 0 as ::core::ffi::c_int;
-    if !zend_signal_globals.phead.is_null() && !zend_signal_globals.ptail.is_null() {
+    if crate::zend_type_core::ptr_is_present(zend_signal_globals.phead.is_null()) && crate::zend_type_core::ptr_is_present(zend_signal_globals.ptail.is_null()) {
         (*zend_signal_globals.ptail).next = zend_signal_globals.pavail as *mut _zend_signal_queue_t;
         zend_signal_globals.pavail = zend_signal_globals.phead;
         zend_signal_globals.phead = ::core::ptr::null_mut::<zend_signal_queue_t>();

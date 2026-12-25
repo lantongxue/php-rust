@@ -1180,7 +1180,7 @@ unsafe extern "C" fn zend_hash_add_ptr(
     tmp.value.ptr = pData;
     tmp.u1.type_info = IS_PTR as uint32_t;
     zv = zend_hash_add(ht, key, &raw mut tmp);
-    if !zv.is_null() {
+    if crate::zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -1194,7 +1194,7 @@ unsafe extern "C" fn zend_range_info(
     if !(*call_info).send_unpack
         && ((*call_info).num_args == 2 as ::core::ffi::c_int
             || (*call_info).num_args == 3 as ::core::ffi::c_int)
-        && !ssa.is_null()
+        && crate::zend_type_core::ptr_is_present(ssa.is_null())
         && (*ssa).cfg.flags & ZEND_SSA_TSSA as uint32_t == 0
     {
         let mut op_array: *mut zend_op_array = (*call_info).caller_op_array;
@@ -1204,7 +1204,7 @@ unsafe extern "C" fn zend_range_info(
             (*(&raw const (*call_info).arg_info as *const zend_send_arg_info)
                 .offset(0 as ::core::ffi::c_int as isize))
             .opline,
-            if !(*ssa).ops.is_null() {
+            if crate::zend_type_core::ptr_is_present((*ssa).ops.is_null()) {
                 (*ssa).ops.offset(
                     (*(&raw const (*call_info).arg_info as *const zend_send_arg_info)
                         .offset(0 as ::core::ffi::c_int as isize))
@@ -1222,7 +1222,7 @@ unsafe extern "C" fn zend_range_info(
             (*(&raw const (*call_info).arg_info as *const zend_send_arg_info)
                 .offset(1 as ::core::ffi::c_int as isize))
             .opline,
-            if !(*ssa).ops.is_null() {
+            if crate::zend_type_core::ptr_is_present((*ssa).ops.is_null()) {
                 (*ssa).ops.offset(
                     (*(&raw const (*call_info).arg_info as *const zend_send_arg_info)
                         .offset(1 as ::core::ffi::c_int as isize))
@@ -1243,7 +1243,7 @@ unsafe extern "C" fn zend_range_info(
                 (*(&raw const (*call_info).arg_info as *const zend_send_arg_info)
                     .offset(2 as ::core::ffi::c_int as isize))
                 .opline,
-                if !(*ssa).ops.is_null() {
+                if crate::zend_type_core::ptr_is_present((*ssa).ops.is_null()) {
                     (*ssa).ops.offset(
                         (*(&raw const (*call_info).arg_info as *const zend_send_arg_info)
                             .offset(2 as ::core::ffi::c_int as isize))
@@ -1323,20 +1323,20 @@ pub unsafe extern "C" fn zend_get_internal_func_info(
     mut call_info: *const zend_call_info,
     mut ssa: *const zend_ssa,
 ) -> uint32_t {
-    if !(*callee_func).common.scope.is_null() {
+    if crate::zend_type_core::ptr_is_present((*callee_func).common.scope.is_null()) {
         return 0 as uint32_t;
     }
     let mut name: *mut zend_string = (*callee_func).common.function_name as *mut zend_string;
-    if name.is_null() {
+    if crate::zend_type_core::ptr_is_absent(name.is_null()) {
         return 0 as uint32_t;
     }
     let mut zv: *mut zval = zend_hash_find_known_hash(&raw mut func_info, name);
-    if zv.is_null() {
+    if crate::zend_type_core::ptr_is_absent(zv.is_null()) {
         return 0 as uint32_t;
     }
     let mut info: *mut func_info_t = (*zv).value.ptr as *mut func_info_t;
     if (*info).info_func.is_some() {
-        return if !call_info.is_null() {
+        return if crate::zend_type_core::ptr_is_present(call_info.is_null()) {
             (*info).info_func.expect("non-null function pointer")(call_info, ssa)
         } else {
             0 as uint32_t
@@ -1377,7 +1377,7 @@ pub unsafe extern "C" fn zend_get_func_info(
             let mut info: *mut zend_func_info = (*(callee_func as *mut zend_op_array)).reserved
                 [zend_func_info_rid as usize]
                 as *mut zend_func_info;
-            if !info.is_null() {
+            if crate::zend_type_core::ptr_is_present(info.is_null()) {
                 ret = (*info).return_info.type_0;
                 *ce = (*info).return_info.ce;
                 *ce_is_instanceof = (*info).return_info.is_instanceof();
@@ -1497,7 +1497,7 @@ unsafe extern "C" fn get_ssa_var_info(
     mut ssa: *const zend_ssa,
     mut ssa_var_num: ::core::ffi::c_int,
 ) -> uint32_t {
-    if !(*ssa).var_info.is_null() && ssa_var_num >= 0 as ::core::ffi::c_int {
+    if crate::zend_type_core::ptr_is_present((*ssa).var_info.is_null()) && ssa_var_num >= 0 as ::core::ffi::c_int {
         return (*(*ssa).var_info.offset(ssa_var_num as isize)).type_0;
     } else {
         return (MAY_BE_UNDEF | MAY_BE_RC1) as uint32_t
@@ -1529,7 +1529,7 @@ unsafe extern "C" fn _ssa_op1_info(
     } else {
         return get_ssa_var_info(
             ssa,
-            if !(*ssa).var_info.is_null() {
+            if crate::zend_type_core::ptr_is_present((*ssa).var_info.is_null()) {
                 (*ssa_op).op1_use
             } else {
                 -(1 as ::core::ffi::c_int)

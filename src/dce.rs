@@ -1641,7 +1641,7 @@ unsafe extern "C" fn get_ssa_var_info(
     mut ssa: *const zend_ssa,
     mut ssa_var_num: ::core::ffi::c_int,
 ) -> uint32_t {
-    if !(*ssa).var_info.is_null() && ssa_var_num >= 0 as ::core::ffi::c_int {
+    if crate::zend_type_core::ptr_is_present((*ssa).var_info.is_null()) && ssa_var_num >= 0 as ::core::ffi::c_int {
         return (*(*ssa).var_info.offset(ssa_var_num as isize)).type_0;
     } else {
         return (MAY_BE_UNDEF | MAY_BE_RC1) as uint32_t
@@ -1673,7 +1673,7 @@ unsafe extern "C" fn _ssa_op1_info(
     } else {
         return get_ssa_var_info(
             ssa,
-            if !(*ssa).var_info.is_null() {
+            if crate::zend_type_core::ptr_is_present((*ssa).var_info.is_null()) {
                 (*ssa_op).op1_use
             } else {
                 -(1 as ::core::ffi::c_int)
@@ -1700,7 +1700,7 @@ unsafe extern "C" fn _ssa_op2_info(
     } else {
         return get_ssa_var_info(
             ssa,
-            if !(*ssa).var_info.is_null() {
+            if crate::zend_type_core::ptr_is_present((*ssa).var_info.is_null()) {
                 (*ssa_op).op2_use
             } else {
                 -(1 as ::core::ffi::c_int)
@@ -1889,7 +1889,7 @@ unsafe extern "C" fn may_have_side_effects(
             return 0 as ::core::ffi::c_int != 0;
         }
         ZEND_BIND_STATIC => {
-            if !(*op_array).static_variables.is_null() {
+            if crate::zend_type_core::ptr_is_present((*op_array).static_variables.is_null()) {
                 if (*opline).extended_value & (ZEND_BIND_IMPLICIT | ZEND_BIND_EXPLICIT) as uint32_t
                     != 0
                 {
@@ -1930,7 +1930,7 @@ unsafe extern "C" fn add_to_worklists(
         {
             zend_bitset_incl((*ctx).instr_worklist, (*var).definition as uint32_t);
         }
-    } else if !(*var).definition_phi.is_null() {
+    } else if crate::zend_type_core::ptr_is_present((*var).definition_phi.is_null()) {
         if check == 0
             || zend_bitset_in((*ctx).phi_dead, var_num as uint32_t) as ::core::ffi::c_int != 0
         {
@@ -1945,7 +1945,7 @@ unsafe extern "C" fn add_to_phi_worklist_no_val(
 ) {
     let mut var: *mut zend_ssa_var =
         (*(*ctx).ssa).vars.offset(var_num as isize) as *mut zend_ssa_var;
-    if !(*var).definition_phi.is_null()
+    if crate::zend_type_core::ptr_is_present((*var).definition_phi.is_null())
         && zend_bitset_in((*ctx).phi_dead, var_num as uint32_t) as ::core::ffi::c_int != 0
     {
         zend_bitset_incl((*ctx).phi_worklist_no_val, var_num as uint32_t);
@@ -2013,7 +2013,7 @@ unsafe extern "C" fn add_phi_sources_to_worklists(
 unsafe extern "C" fn is_var_dead(mut ctx: *mut context, mut var_num: ::core::ffi::c_int) -> bool {
     let mut var: *mut zend_ssa_var =
         (*(*ctx).ssa).vars.offset(var_num as isize) as *mut zend_ssa_var;
-    if !(*var).definition_phi.is_null() {
+    if crate::zend_type_core::ptr_is_present((*var).definition_phi.is_null()) {
         return zend_bitset_in((*ctx).phi_dead, var_num as uint32_t);
     } else if (*var).definition >= 0 as ::core::ffi::c_int {
         return zend_bitset_in((*ctx).instr_dead, (*var).definition as uint32_t);
@@ -2037,7 +2037,7 @@ unsafe extern "C" fn try_remove_var_def(
         let mut def_op: *mut zend_ssa_op =
             (*(*ctx).ssa).ops.offset(def as isize) as *mut zend_ssa_op;
         if (*def_op).result_def == free_var
-            && (*var).phi_use_chain.is_null()
+            && crate::zend_type_core::ptr_is_absent((*var).phi_use_chain.is_null())
             && (*var).use_chain as ::core::ffi::c_long
                 == opline.offset_from((*(*ctx).op_array).opcodes) as ::core::ffi::c_long
         {
@@ -2314,7 +2314,7 @@ pub unsafe extern "C" fn dce_optimize_op_array(
     _i = 0 as ::core::ffi::c_int;
     while _i < (*ssa).cfg.blocks_count {
         phi = (*(*ssa).blocks.offset(_i as isize)).phis;
-        while !phi.is_null() {
+        while crate::zend_type_core::ptr_is_present(phi.is_null()) {
             if (*phi).var >= (*op_array).last_var
                 && may_be_refcounted((*(*ssa).var_info.offset((*phi).ssa_var as isize)).type_0)
                     as ::core::ffi::c_int
@@ -2539,7 +2539,7 @@ pub unsafe extern "C" fn dce_optimize_op_array(
     _i_2 = 0 as ::core::ffi::c_int;
     while _i_2 < (*ssa).cfg.blocks_count {
         phi = (*(*ssa).blocks.offset(_i_2 as isize)).phis;
-        while !phi.is_null() {
+        while crate::zend_type_core::ptr_is_present(phi.is_null()) {
             if zend_bitset_in(ctx.phi_dead, (*phi).ssa_var as uint32_t) {
                 zend_ssa_remove_uses_of_var(ssa, (*phi).ssa_var);
                 zend_ssa_remove_phi(ssa, phi);

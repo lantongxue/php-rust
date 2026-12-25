@@ -1273,7 +1273,7 @@ static mut last_resource_number: ::core::ffi::c_int = 0;
 pub unsafe extern "C" fn zend_load_extension(mut path: *const ::core::ffi::c_char) -> zend_result {
     let mut handle: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     handle = dlopen(path, PHP_RTLD_MODE | RTLD_GLOBAL);
-    if handle.is_null() {
+    if crate::zend_type_core::ptr_is_absent(handle.is_null()) {
         fprintf(
             stderr,
             b"Failed loading %s:  %s\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1295,7 +1295,7 @@ pub unsafe extern "C" fn zend_load_extension_handle(
         b"extension_version_info\0" as *const u8 as *const ::core::ffi::c_char,
     )
         as *const zend_extension_version_info;
-    if extension_version_info.is_null() {
+    if crate::zend_type_core::ptr_is_absent(extension_version_info.is_null()) {
         extension_version_info = dlsym(
             handle,
             b"_extension_version_info\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1305,13 +1305,13 @@ pub unsafe extern "C" fn zend_load_extension_handle(
         handle,
         b"zend_extension_entry\0" as *const u8 as *const ::core::ffi::c_char,
     ) as *mut zend_extension;
-    if new_extension.is_null() {
+    if crate::zend_type_core::ptr_is_absent(new_extension.is_null()) {
         new_extension = dlsym(
             handle,
             b"_zend_extension_entry\0" as *const u8 as *const ::core::ffi::c_char,
         ) as *mut zend_extension;
     }
-    if extension_version_info.is_null() || new_extension.is_null() {
+    if crate::zend_type_core::ptr_is_absent(extension_version_info.is_null()) || crate::zend_type_core::ptr_is_absent(new_extension.is_null()) {
         fprintf(
             stderr,
             b"%s doesn't appear to be a valid Zend extension\n\0" as *const u8
@@ -1510,7 +1510,7 @@ pub unsafe extern "C" fn zend_shutdown_extensions() {
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_extension_dtor(mut extension: *mut zend_extension) {
-    if !(*extension).handle.is_null()
+    if crate::zend_type_core::ptr_is_present((*extension).handle.is_null())
         && getenv(b"ZEND_DONT_UNLOAD_MODULES\0" as *const u8 as *const ::core::ffi::c_char)
             .is_null()
     {
@@ -1887,7 +1887,7 @@ pub unsafe extern "C" fn zend_init_internal_run_time_cache() {
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_reset_internal_run_time_cache() {
-    if !compiler_globals.internal_run_time_cache.is_null() {
+    if crate::zend_type_core::ptr_is_present(compiler_globals.internal_run_time_cache.is_null()) {
         memset(
             compiler_globals.internal_run_time_cache,
             0 as ::core::ffi::c_int,
@@ -1901,7 +1901,7 @@ pub unsafe extern "C" fn zend_get_extension(
 ) -> *mut zend_extension {
     let mut element: *mut zend_llist_element = ::core::ptr::null_mut::<zend_llist_element>();
     element = zend_extensions.head;
-    while !element.is_null() {
+    while crate::zend_type_core::ptr_is_present(element.is_null()) {
         let mut extension: *mut zend_extension =
             &raw mut (*element).data as *mut ::core::ffi::c_char as *mut zend_extension;
         if strcmp((*extension).name, extension_name) == 0 {

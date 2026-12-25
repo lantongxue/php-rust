@@ -1433,7 +1433,7 @@ pub unsafe extern "C" fn zend_analyze_calls(
                 *fresh8 = call_info;
                 func =
                     zend_optimizer_get_called_func(script, op_array, opline, &raw mut is_prototype);
-                if !func.is_null() {
+                if crate::zend_type_core::ptr_is_present(func.is_null()) {
                     call_info = zend_arena_calloc(
                         arena,
                         1 as size_t,
@@ -1464,7 +1464,7 @@ pub unsafe extern "C" fn zend_analyze_calls(
                         let mut callee_func_info: *mut zend_func_info = (*func).op_array.reserved
                             [zend_func_info_rid as usize]
                             as *mut zend_func_info;
-                        if !callee_func_info.is_null() {
+                        if crate::zend_type_core::ptr_is_present(callee_func_info.is_null()) {
                             (*call_info).next_caller = (*callee_func_info).caller_info;
                             (*callee_func_info).caller_info = call_info;
                         } else {
@@ -1514,7 +1514,7 @@ pub unsafe extern "C" fn zend_analyze_calls(
             | ZEND_DO_FCALL_BY_NAME
             | ZEND_CALLABLE_CONVERT => {
                 (*func_info).flags |= ZEND_FUNC_HAS_CALLS as uint32_t;
-                if !call_info.is_null() {
+                if crate::zend_type_core::ptr_is_present(call_info.is_null()) {
                     (*call_info).caller_call_opline = opline;
                 }
                 call -= 1;
@@ -1529,7 +1529,7 @@ pub unsafe extern "C" fn zend_analyze_calls(
             | ZEND_SEND_VAR_NO_REF
             | ZEND_SEND_VAR_NO_REF_EX
             | ZEND_SEND_USER => {
-                if !call_info.is_null() {
+                if crate::zend_type_core::ptr_is_present(call_info.is_null()) {
                     if (*opline).op2_type as ::core::ffi::c_int == IS_CONST {
                         (*call_info).named_args = 1 as ::core::ffi::c_int != 0;
                     } else {
@@ -1546,7 +1546,7 @@ pub unsafe extern "C" fn zend_analyze_calls(
                 }
             }
             ZEND_SEND_ARRAY | ZEND_SEND_UNPACK => {
-                if !call_info.is_null() {
+                if crate::zend_type_core::ptr_is_present(call_info.is_null()) {
                     (*call_info).send_unpack = 1 as ::core::ffi::c_int != 0;
                 }
             }
@@ -1575,7 +1575,7 @@ unsafe extern "C" fn zend_is_indirectly_recursive(
     }
     zend_bitset_incl(visited, (*func_info).num as uint32_t);
     call_info = (*func_info).caller_info;
-    while !call_info.is_null() {
+    while crate::zend_type_core::ptr_is_present(call_info.is_null()) {
         if zend_is_indirectly_recursive(root, (*call_info).caller_op_array, visited) {
             (*call_info).recursive = 1 as ::core::ffi::c_int != 0;
             ret = 1 as ::core::ffi::c_int != 0;
@@ -1750,7 +1750,7 @@ unsafe extern "C" fn zend_analyze_recursion(mut call_graph: *mut zend_call_graph
         op_array = *(*call_graph).op_arrays.offset(i as isize);
         func_info = (*call_graph).func_infos.offset(i as isize);
         call_info = (*func_info).caller_info;
-        while !call_info.is_null() {
+        while crate::zend_type_core::ptr_is_present(call_info.is_null()) {
             if !(*call_info).is_prototype {
                 if (*call_info).caller_op_array == op_array {
                     (*call_info).recursive = 1 as ::core::ffi::c_int != 0;
@@ -1844,7 +1844,7 @@ pub unsafe extern "C" fn zend_build_call_map(
 ) -> *mut *mut zend_call_info {
     let mut map: *mut *mut zend_call_info = ::core::ptr::null_mut::<*mut zend_call_info>();
     let mut call: *mut zend_call_info = ::core::ptr::null_mut::<zend_call_info>();
-    if (*info).callee_info.is_null() {
+    if crate::zend_type_core::ptr_is_absent((*info).callee_info.is_null()) {
         return ::core::ptr::null_mut::<*mut zend_call_info>();
     }
     map = zend_arena_calloc(
@@ -1853,13 +1853,13 @@ pub unsafe extern "C" fn zend_build_call_map(
         (*op_array).last as size_t,
     ) as *mut *mut zend_call_info;
     call = (*info).callee_info;
-    while !call.is_null() {
+    while crate::zend_type_core::ptr_is_present(call.is_null()) {
         let mut i: ::core::ffi::c_int = 0;
         let ref mut fresh11 = *map
             .offset((*call).caller_init_opline.offset_from((*op_array).opcodes)
                 as ::core::ffi::c_long as isize);
         *fresh11 = call;
-        if !(*call).caller_call_opline.is_null() {
+        if crate::zend_type_core::ptr_is_present((*call).caller_call_opline.is_null()) {
             let ref mut fresh12 = *map
                 .offset((*call).caller_call_opline.offset_from((*op_array).opcodes)
                     as ::core::ffi::c_long as isize);
