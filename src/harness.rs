@@ -361,7 +361,7 @@ unsafe extern "C" fn capture_write(s: *const c_char, len: usize) -> usize {
     // calls them.
     if !SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst)
         && !CGI_MODE.load(std::sync::atomic::Ordering::SeqCst)
-        && len > 0
+        && crate::zend_type_core::value_is_positive(len)
     {
         if let Some(ub) = CLI_SHELL_CALLBACKS.cli_shell_ub_write {
             let wrote = ub(s, len);
@@ -6635,7 +6635,7 @@ pub unsafe fn request_startup() {
                         continue;
                     }
                     let zif = (*bucket).val.value.ptr as *mut api::zend_internal_function;
-                    if crate::zend_type_core::ptr_is_absent(zif.is_null()) || (*zif).type_0 != 1 {
+                    if crate::zend_type_core::ptr_is_absent(zif.is_null()) || crate::zend_type_core::value_is_not_one((*zif).type_0) {
                         continue;
                     }
                     assert!((*ptr).add(rt_size) <= end, "internal RTC overflow");
@@ -8308,9 +8308,9 @@ fn format_ini_double(d: f64) -> String {
             out.push_str(&m[1..]);
         }
         out.push('e');
-        out.push(if exp < 0 { '-' } else { '+' });
+        out.push(if crate::zend_type_core::value_is_negative(exp) { '-' } else { '+' });
         out.push_str(&format!("{:02}", exp.abs()));
-    } else if exp >= 0 {
+    } else if crate::zend_type_core::value_is_nonnegative(exp) {
         // Fixed: the point goes after exp+1 digits.
         let int_len = (exp + 1) as usize;
         if digits.len() > int_len {
@@ -8885,7 +8885,7 @@ impl<'a> IniValueParser<'a> {
             i += 1;
         }
         let int_len = i - int_start;
-        if int_len > 0 {
+        if crate::zend_type_core::value_is_positive(int_len) {
             // LNUM, optionally followed by . + digits (DNUM).
             if self.chars.get(i) == Some(&b'.') {
                 i += 1;
@@ -9027,7 +9027,7 @@ impl<'a> IniValueParser<'a> {
             // so only this branch is affected; the `}` branch above
             // is untouched. Nested fallbacks inherit this through
             // parse_var_string_list_text -> parse_var_ref.
-            if name_raw.len() == 1 {
+            if crate::zend_type_core::value_is_one(name_raw.len()) {
                 return None;
             }
             self.pos += 2;
@@ -12174,7 +12174,7 @@ unsafe extern "C" fn server_read_post(buf: *mut c_char, count: usize) -> usize {
     let mut g = SERVER_BODY.lock().unwrap();
     let avail = g.0.len().saturating_sub(g.1);
     let n = avail.min(count);
-    if n > 0 {
+    if crate::zend_type_core::value_is_positive(n) {
         std::ptr::copy_nonoverlapping(g.0.as_ptr().add(g.1), buf as *mut u8, n);
         g.1 += n;
     }

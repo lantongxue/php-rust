@@ -215,7 +215,7 @@ pub fn parse_quantity(
         overflow = true;
     } else if unsigned_result {
         if is_negative {
-            if retval == 1 && digits_end == end {
+            if crate::zend_type_core::value_is_one(retval) && digits_end == end {
                 retval = u64::MAX;
             } else {
                 overflow = true;
@@ -268,7 +268,7 @@ pub fn parse_quantity(
         if !overflow {
             if !unsigned_result {
                 let sretval = retval as i64;
-                if sretval > 0 {
+                if crate::zend_type_core::value_is_positive(sretval) {
                     overflow = sretval > i64::MAX / factor as i64;
                 } else {
                     overflow = sretval < i64::MIN / factor as i64;

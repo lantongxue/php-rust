@@ -5986,6 +5986,47 @@ pub fn value_is_nonzero<T: Default + PartialEq>(value: T) -> bool {
     value != T::default()
 }
 
+/// Positive test for a scalar value (`expr > 0` shape;
+/// NaN compares false, as the original).
+pub fn value_is_positive<T: Default + PartialOrd>(value: T) -> bool {
+    value > T::default()
+}
+
+/// Negative test for a scalar value (`expr < 0` shape).
+pub fn value_is_negative<T: Default + PartialOrd>(value: T) -> bool {
+    value < T::default()
+}
+
+/// Non-negative test for a scalar value (`expr >= 0` shape).
+pub fn value_is_nonnegative<T: Default + PartialOrd>(value: T) -> bool {
+    value >= T::default()
+}
+
+/// Non-positive test for a scalar value (`expr <= 0` shape).
+pub fn value_is_nonpositive<T: Default + PartialOrd>(value: T) -> bool {
+    value <= T::default()
+}
+
+/// One test for a scalar value (`expr == 1` shape).
+pub fn value_is_one<T: PartialEq + From<u8>>(value: T) -> bool {
+    value == T::from(1u8)
+}
+
+/// Not-one test for a scalar value (`expr != 1` shape).
+pub fn value_is_not_one<T: PartialEq + From<u8>>(value: T) -> bool {
+    value != T::from(1u8)
+}
+
+/// Bool true test (`expr == true` shape).
+pub fn bool_is_true(value: bool) -> bool {
+    value
+}
+
+/// Bool false test (`expr == false` shape).
+pub fn bool_is_false(value: bool) -> bool {
+    !value
+}
+
 /// Mutable-array test: IS_ARRAY_IMMUTABLE flag absent from
 /// extracted GC flags (flag passed in).
 pub fn array_gc_is_mutable(gc_flags: u32, immutable_flag: u32) -> bool {
@@ -9398,6 +9439,19 @@ mod tests {
         assert!(!crate::value_is_zero(0.5f64));
         assert!(crate::value_is_nonzero(-1i64));
         assert!(!crate::value_is_nonzero(0u32));
+    }
+
+    #[test]
+    fn value_sign_one_bool_cases() {
+        assert!(crate::value_is_positive(1i32) && !crate::value_is_positive(0i32));
+        assert!(!crate::value_is_positive(f64::NAN));
+        assert!(crate::value_is_negative(-1i64) && !crate::value_is_negative(0u32));
+        assert!(crate::value_is_nonnegative(0usize) && !crate::value_is_nonnegative(-0.5f64));
+        assert!(crate::value_is_nonpositive(-0.0f64) && !crate::value_is_nonpositive(2i32));
+        assert!(crate::value_is_one(1u64) && !crate::value_is_one(0i32));
+        assert!(crate::value_is_one(1.0f64) && crate::value_is_not_one(2usize));
+        assert!(crate::bool_is_true(true) && crate::bool_is_false(false));
+        assert!(!crate::bool_is_true(false) && !crate::bool_is_false(true));
     }
 
     #[test]

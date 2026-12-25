@@ -17,7 +17,7 @@ pub enum ArithResult {
 /// overflow falling back to safe_pow on the remaining
 /// exponent, exactly as upstream.
 pub fn pow_long(base: i64, exponent: i64, safe_pow: &dyn Fn(f64, f64) -> f64) -> ArithResult {
-    if exponent < 0 {
+    if crate::zend_type_core::value_is_negative(exponent) {
         return ArithResult::Double(safe_pow(base as f64, exponent as f64));
     }
     let mut l1: i64 = 1;
@@ -141,7 +141,7 @@ pub fn dec_long(op1: i64) -> ArithResult {
 /// ArithmeticError). Shift >= 64 yields 0; the shift itself
 /// is the unsigned reinterpretation, as upstream.
 pub fn shift_left_long(op1: i64, op2: i64) -> Option<i64> {
-    if op2 < 0 {
+    if crate::zend_type_core::value_is_negative(op2) {
         None
     } else if op2 >= 64 {
         Some(0)
@@ -153,10 +153,10 @@ pub fn shift_left_long(op1: i64, op2: i64) -> Option<i64> {
 /// Long >> long: None is a negative shift. Shift >= 64
 /// yields the sign extension (-1 / 0); otherwise arithmetic.
 pub fn shift_right_long(op1: i64, op2: i64) -> Option<i64> {
-    if op2 < 0 {
+    if crate::zend_type_core::value_is_negative(op2) {
         None
     } else if op2 >= 64 {
-        Some(if op1 < 0 { -1 } else { 0 })
+        Some(if crate::zend_type_core::value_is_negative(op1) { -1 } else { 0 })
     } else {
         Some(op1 >> (op2 as u32))
     }
@@ -290,7 +290,7 @@ pub enum BitwiseStringShape {
 
 pub fn bitwise_string_shape(len1: u64, len2: u64) -> BitwiseStringShape {
     if len1 >= len2 {
-        if len1 == len2 && len1 == 1 {
+        if len1 == len2 && crate::zend_type_core::value_is_one(len1) {
             BitwiseStringShape::OneChar
         } else {
             BitwiseStringShape::Op1Longer

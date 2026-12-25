@@ -203,7 +203,7 @@ pub fn is_numeric_string_ex(
                 }
                 i += 1;
             }
-            if !(cmp < 0 || (crate::zend_type_core::value_is_zero(cmp) && byte_at(s) == b'-')) {
+            if !(crate::zend_type_core::value_is_negative(cmp) || (crate::zend_type_core::value_is_zero(cmp) && byte_at(s) == b'-')) {
                 if want_dval {
                     result.dval = strtod(s).0;
                 }
@@ -373,7 +373,7 @@ pub fn numeric_compare(d1: f64, d2: f64) -> i32 {
 /// normalizes it on the non-numeric arm.
 pub fn cmp_sign(cmp_result: i32) -> i32 {
     if crate::zend_type_core::value_is_nonzero(cmp_result) {
-        if cmp_result < 0 {
+        if crate::zend_type_core::value_is_negative(cmp_result) {
             -1
         } else {
             1
@@ -482,7 +482,7 @@ mod tests {
         // equal non-finite doubles: fall back
         assert_eq!(smart_streq_decision(&side(IS_DOUBLE, 0, f64::INFINITY, 0), &side(IS_DOUBLE, 0, f64::INFINITY, 0)), None);
         // NaN diff is crate::zend_type_core::value_is_nonzero(not) in the C code path taken here:
-        // d1-d2 is NaN, NaN != 0.0 is true, NaN < 0 is false.
+        // d1-d2 is NaN, NaN != 0.0 is true, crate::zend_type_core::value_is_negative(NaN) is false.
         assert_eq!(smart_strcmp_decision(&side(IS_DOUBLE, 0, f64::NAN, 0), &side(IS_DOUBLE, 0, 1.0, 0)), Some(1));
     }
 

@@ -1632,7 +1632,7 @@ fn startup_workers() {
     let master = unsafe { libc::getpid() };
     for i in 0..n {
         let pid = unsafe { libc::fork() };
-        if pid < 0 {
+        if crate::zend_type_core::value_is_negative(pid) {
             WORKERS_MAX.store(i + 1, std::sync::atomic::Ordering::SeqCst);
             return;
         }
@@ -2578,17 +2578,17 @@ fn method_is_implemented(method: &str) -> bool {
             continue;
         }
         matcher = match matcher {
-            "CONNECT" if i == 1 && ch == b'H' => "CHECKOUT",
+            "CONNECT" if crate::zend_type_core::value_is_one(i) && ch == b'H' => "CHECKOUT",
             "CONNECT" if i == 2 && ch == b'P' => "COPY",
-            "MKCOL" if i == 1 && ch == b'O' => "MOVE",
+            "MKCOL" if crate::zend_type_core::value_is_one(i) && ch == b'O' => "MOVE",
             "MKCOL" if i == 3 && ch == b'A' => "MKCALENDAR",
-            "MKCOL" if i == 1 && ch == b'E' => "MERGE",
-            "MKCOL" if i == 1 && ch == b'-' => "M-SEARCH",
+            "MKCOL" if crate::zend_type_core::value_is_one(i) && ch == b'E' => "MERGE",
+            "MKCOL" if crate::zend_type_core::value_is_one(i) && ch == b'-' => "M-SEARCH",
             "MKCOL" if i == 2 && ch == b'A' => "MKACTIVITY",
-            "POST" if i == 1 && ch == b'R' => "PROPFIND",
-            "POST" if i == 1 && ch == b'U' => "PUT",
-            "POST" if i == 1 && ch == b'A' => "PATCH",
-            "SUBSCRIBE" if i == 1 && ch == b'E' => "SEARCH",
+            "POST" if crate::zend_type_core::value_is_one(i) && ch == b'R' => "PROPFIND",
+            "POST" if crate::zend_type_core::value_is_one(i) && ch == b'U' => "PUT",
+            "POST" if crate::zend_type_core::value_is_one(i) && ch == b'A' => "PATCH",
+            "SUBSCRIBE" if crate::zend_type_core::value_is_one(i) && ch == b'E' => "SEARCH",
             "UNLOCK" if i == 2 && ch == b'S' => "UNSUBSCRIBE",
             "PROPFIND" if i == 4 && ch == b'P' => "PROPPATCH",
             _ => return false,

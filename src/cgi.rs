@@ -223,7 +223,7 @@ pub fn fcgi_ub_write(bytes: &[u8]) -> bool {
     }
     let mut remaining = bytes.len();
     let mut ptr = bytes.as_ptr() as *const c_char;
-    while remaining > 0 {
+    while crate::zend_type_core::value_is_positive(remaining) {
         let to_write = remaining.min(i32::MAX as usize) as c_int;
         let ret = unsafe {
             crate::main_fastcgi::fcgi_write(
@@ -233,7 +233,7 @@ pub fn fcgi_ub_write(bytes: &[u8]) -> bool {
                 to_write,
             )
         };
-        if ret <= 0 {
+        if crate::zend_type_core::value_is_nonpositive(ret) {
             unsafe { crate::main_main::php_handle_aborted_connection() };
             return true;
         }
@@ -278,7 +278,7 @@ pub unsafe extern "C" fn sapi_fcgi_read_post(
             buffer.add(read_bytes),
             to_read,
         );
-        if tmp <= 0 {
+        if crate::zend_type_core::value_is_nonpositive(tmp) {
             break;
         }
         read_bytes += tmp as usize;
@@ -512,7 +512,7 @@ pub unsafe extern "C" fn sapi_cgi_send_headers(
     ) as *mut sapi_header_struct;
     while crate::zend_type_core::ptr_is_present(h.is_null()) {
         // prevent CRLFCRLF
-        if (*h).header_len > 0 {
+        if crate::zend_type_core::value_is_positive((*h).header_len) {
             let header = std::slice::from_raw_parts(
                 (*h).header as *const u8,
                 (*h).header_len,
@@ -572,7 +572,7 @@ pub unsafe extern "C" fn sapi_cgi_read_post(
             buffer.add(read_bytes) as *mut c_void,
             count_bytes - read_bytes,
         );
-        if tmp <= 0 {
+        if crate::zend_type_core::value_is_nonpositive(tmp) {
             break;
         }
         read_bytes += tmp as usize;
@@ -634,7 +634,7 @@ pub unsafe extern "C" fn sapi_cgi_log_message(
                 buf.as_ptr() as *const c_char,
                 buf.len() as c_int,
             );
-            if ret < 0 {
+            if crate::zend_type_core::value_is_negative(ret) {
                 crate::main_main::php_handle_aborted_connection();
             }
             return;
@@ -1226,12 +1226,12 @@ pub unsafe fn init_request_info(
         }
 
         let spt_len = libc::strlen(script_path_translated);
-        let real_path = if spt_len > 0 {
+        let real_path = if crate::zend_type_core::value_is_positive(spt_len) {
             libc::realpath(script_path_translated, std::ptr::null_mut())
         } else {
             std::ptr::null_mut()
         };
-        let needs_fix = spt_len > 0
+        let needs_fix = crate::zend_type_core::value_is_positive(spt_len)
             && (*script_path_translated.add(spt_len - 1) == b'/' as c_char
                 || crate::zend_type_core::ptr_is_absent(real_path.is_null()));
         if needs_fix {
@@ -1314,7 +1314,7 @@ pub unsafe fn init_request_info(
                     // Figure out docroot / PATH_TRANSLATED.
                     if crate::zend_type_core::ptr_is_present(env_document_root.is_null()) {
                         let mut l = libc::strlen(env_document_root);
-                        if l > 0
+                        if crate::zend_type_core::value_is_positive(l)
                             && *env_document_root.add(l - 1)
                                 == b'/' as c_char
                         {

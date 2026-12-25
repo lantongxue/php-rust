@@ -9237,7 +9237,7 @@ pub unsafe fn zend_shutdown_shared_modules() {
         return;
     }
     let mut idx: uint32_t = (*ht).nNumUsed;
-    while idx > 0 {
+    while crate::zend_type_core::value_is_positive(idx) {
         idx -= 1;
         let bucket = (*ht).c2rust_unnamed.arData.offset(idx as isize);
         let zv = &raw mut (*bucket).val as *mut zval;
@@ -9269,7 +9269,7 @@ pub unsafe fn zend_shutdown_shared_modules() {
 pub unsafe fn zend_deactivate_temporary_modules() {
     let ht: *mut HashTable = &raw mut module_registry;
     let mut idx: uint32_t = (*ht).nNumUsed;
-    while idx > 0 {
+    while crate::zend_type_core::value_is_positive(idx) {
         idx -= 1;
         let bucket = (*ht).c2rust_unnamed.arData.offset(idx as isize);
         let zv = &raw mut (*bucket).val as *mut zval;

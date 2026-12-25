@@ -11,7 +11,7 @@ fn shift_table(needle: &[u8], reverse: bool) -> [usize; 256] {
     let mut td = [needle.len() + 1; 256];
     if reverse {
         let mut i = needle.len() as i64 - 1;
-        while i >= 0 {
+        while crate::zend_type_core::value_is_nonnegative(i) {
             td[needle[i as usize] as usize] = (i + 1) as usize;
             i -= 1;
         }

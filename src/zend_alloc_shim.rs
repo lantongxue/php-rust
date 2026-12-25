@@ -1382,7 +1382,7 @@ pub unsafe extern "C" fn sapi_read_post_block(
         return 0;
     };
     let read_bytes = read_post(buffer, buflen);
-    if read_bytes > 0 {
+    if crate::zend_type_core::value_is_positive(read_bytes) {
         (*sg).read_post_bytes += read_bytes as i64;
     }
     if read_bytes < buflen {
@@ -1546,7 +1546,7 @@ pub unsafe extern "C" fn sapi_read_standard_form_data() {
     // the options cache is zeroed by sapi_activate, so the default
     // (the post_max_size ini, in SG(post_max_size)) applies.
     let post_max_size = (*sg).post_max_size;
-    if post_max_size > 0 && (*sg).request_info.content_length > post_max_size {
+    if crate::zend_type_core::value_is_positive(post_max_size) && (*sg).request_info.content_length > post_max_size {
         // Round 49: C calls php_error_docref here (SAPI.c:263), not
         // zend_error — the docref path runs php_verror, which
         // prepends the origin ("PHP Request Startup" during request
@@ -1574,7 +1574,7 @@ pub unsafe extern "C" fn sapi_read_standard_form_data() {
         loop {
             let mut buffer = [0 as ::core::ffi::c_char; 0x4000];
             let read_bytes = sapi_read_post_block(buffer.as_mut_ptr(), 0x4000);
-            if read_bytes > 0 {
+            if crate::zend_type_core::value_is_positive(read_bytes) {
                 let written = crate::main_streams::_php_stream_write(
                     std::mem::transmute(body),
                     buffer.as_ptr(),
@@ -1596,7 +1596,7 @@ pub unsafe extern "C" fn sapi_read_standard_form_data() {
                     break;
                 }
             }
-            if post_max_size > 0 && (*sg).read_post_bytes > post_max_size {
+            if crate::zend_type_core::value_is_positive(post_max_size) && (*sg).read_post_bytes > post_max_size {
                 // Round 49: php_error_docref, like C (SAPI.c:289).
                 crate::main_main::php_error_docref(
                     ::core::ptr::null(),
@@ -1966,7 +1966,7 @@ unsafe fn zend_jit_parse_config_num(mut jit: ::core::ffi::c_long) -> ::core::ffi
         (*jg).on = false;
         return 0; // SUCCESS
     }
-    if jit < 0 {
+    if crate::zend_type_core::value_is_negative(jit) {
         return -1; // FAILURE
     }
     if jit % 10 == 0 || jit % 10 > 5 {

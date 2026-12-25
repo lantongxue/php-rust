@@ -119,9 +119,9 @@ pub fn print_hash_colon() -> &'static [u8] {
 }
 
 /// print_flat_hash separator decision: entries after the first
-/// (counter before increment > 0) are preceded by ','.
+/// (counter before crate::zend_type_core::value_is_positive(increment)) are preceded by ','.
 pub fn print_flat_separator(index_before: i32) -> bool {
-    index_before > 0
+    crate::zend_type_core::value_is_positive(index_before)
 }
 
 /// zend_print_flat_zval_r_to_buf fixed literals

@@ -70,7 +70,7 @@ pub fn only_ascii_alphanumeric(src: &[u8]) -> bool {
 pub fn increment_string_bytes(buf: &mut [u8]) -> Option<u8> {
     let mut pos = buf.len();
     let mut last = 0u8;
-    while pos > 0 {
+    while crate::zend_type_core::value_is_positive(pos) {
         pos -= 1;
         let ch = buf[pos];
         let (wrapped, kind) = match ch {
