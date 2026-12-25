@@ -28,6 +28,7 @@ dependencies = [
  "php-c2rust-redis",
  "php-c2rust-standard",
  "php-c2rust-uriparser",
+ "php-c2rust-xdebug",
 ]
 
 [[package]]
@@ -105,6 +106,10 @@ dependencies = [
 
 [[package]]
 name = "php-c2rust-uriparser"
+version = "0.1.0"
+
+[[package]]
+name = "php-c2rust-xdebug"
 version = "0.1.0"
 
 [[package]]

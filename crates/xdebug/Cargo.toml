@@ -1,0 +1,12 @@
+[package]
+name = "php-c2rust-xdebug"
+version = "0.1.0"
+edition = "2021"
+description = "Round-607 Xdebug 3.5.4-dev translation chunk 1 (src/lib small TUs, c2rust); own crate like crates/apcu"
+license = "Xdebug-1.03"
+
+[lib]
+name = "php_c2rust_xdebug"
+path = "src/lib.rs"
+
+[dependencies]

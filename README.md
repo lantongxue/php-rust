@@ -10,40 +10,41 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-25，第 606 轮）
+## 当前状态（2026-12-25，第 607 轮）
 
-- 第 606 轮完成：**phpinfo Rust 标识
-  + H11 退出码修复**（用户定序 JIT 后
-  第一件）。`php --info` / phpinfo()
-  版本行显示
-  `PHP Version => 8.5.14-dev (php-rust)`
-  （HTML title/h1、文本行、core 段行
-  含 `--ri core` 一并标识）；只改显示
-  层，`PHP_VERSION` / `phpversion()` /
-  `php -v` 不变。H11：fatal 后 shutdown
-  函数 `exit(2)` 现在能覆盖 fatal 的
-  255（与 C 版一致），PHPUnit 内存耗尽
-  premature-end 用例双边退出码同为 2；
-  无 shutdown exit 的 OOM 仍为 255。
-- **构建验证在香港 VPS**：本地测试
-  1,233/1,236（A 805/808 含新 e2e
-  round606、B 339/339、小目标
-  89/89；3 失败为 cli-server 坏地址
-  文案、enchant provider 顺序两个
-  环境差异 + end_to_end_reflection
-  全量并行下失败，与上一轮同名单）。
-  VPS 盘剩 19G/39G。
+- 第 607 轮完成：**Xdebug 3.5 翻译
+  chunk 1**。清点：src 28,958 行
+  C/H + xdebug.c 863 行，51 TU，
+  895 .phpt（debugger 304、develop
+  199、tracing 167、coverage 107、
+  base 51、profiler 42、gcstats 11、
+  library 10、filter 4）；41 函数、
+  77 ini、18 常量。VPS C oracle
+  已建（xdebug.so 2.1M，3.5.4-dev），
+  895 基线 780 过 / 111 跳 / 4 失败
+  （debugger ctrl-socket 环境失败）。
+  第一块落地：src/lib 15 个小 TU
+  （2,171 行 C）c2rust 进新
+  crates/xdebug（约 16,900 行 Rust），
+  模块入口尚未注册、71 模块不变，
+  xdebug_fopen/xdebug_log_ex 为响亮
+  abort stub、globals 零值存储，
+  均明记待后续块替换。PECL 不计
+  22,804 台账。
+- **构建验证在香港 VPS**：构建
+  98 秒，本地测试 1,234/1,237
+  （A 806/809 含新 e2e round607、
+  B 339/339、小目标 89/89；3 失败
+  与上一轮同名单）。VPS 盘剩
+  15G/39G。
 - .phpt 对比组 **22,765 / 22,804**，
   未覆盖 **39**（com_dotnet 明确
   不做）。VPS 全量合并：C 版
   20,880 过 / 375 失败 / 1,510 跳过，
   Rust 版 20,878 / 377，Rust 独有
-  失败 **7** = 固定名单（6 mysqli
-  ghsa 抖动 + 1 cli-server 文案），
-  稳态为 0，进出全空；oracle 独有 5，
-  双边同失败 370。phpinfo 相关 .phpt
-  预期为 `%s` 吸收标识，无新增差异。
-- 下一步：Xdebug，再 event。
+  失败 **7** = 固定名单，进出全空；
+  oracle 独有 5，双边同失败 370。
+- 下一步：Xdebug 余块，再 event。
   php-test 更新已按用户决定取消。
 
 ## 已落地
