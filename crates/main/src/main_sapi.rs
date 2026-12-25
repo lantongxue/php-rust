@@ -250,7 +250,7 @@ pub unsafe extern "C" fn php_ini_builder_prepend(
     length: usize,
 ) {
     php_ini_builder_realloc(b, length);
-    if (*b).length > 0 {
+    if php_zend_type_core::value_is_positive((*b).length) {
         std::ptr::copy((*b).value, (*b).value.add(length), (*b).length);
     }
     std::ptr::copy_nonoverlapping(src, (*b).value, length);
