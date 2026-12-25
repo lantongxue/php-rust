@@ -2368,7 +2368,7 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
     } else {
         return zend_parse_arg_str_slow(arg, dest, arg_num)
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_str(
@@ -2389,7 +2389,7 @@ unsafe extern "C" fn zend_parse_arg_string(
 ) -> bool {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if !zend_parse_arg_str(arg, &raw mut str, check_null, arg_num) {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -2400,7 +2400,7 @@ unsafe extern "C" fn zend_parse_arg_string(
         *dest = &raw mut (*str).val as *mut ::core::ffi::c_char;
         *dest_len = (*str).len;
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_array(
@@ -2422,9 +2422,9 @@ unsafe extern "C" fn zend_parse_arg_array(
     {
         *dest = ::core::ptr::null_mut::<zval>();
     } else {
-        return 0 as ::core::ffi::c_int != 0
+        return false
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_object(
@@ -2447,9 +2447,9 @@ unsafe extern "C" fn zend_parse_arg_object(
     {
         *dest = ::core::ptr::null_mut::<zval>();
     } else {
-        return 0 as ::core::ffi::c_int != 0
+        return false
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_falloc(
@@ -2475,7 +2475,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2782,7 +2782,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -2847,7 +2847,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -3153,7 +3153,7 @@ pub unsafe extern "C" fn dom_node_node_name_read(
                 let mut __s_1: *mut zend_string = zend_string_init(
                     _s,
                     strlen(_s),
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 ) as *mut zend_string;
                 (*__z_1).value.str_0 = __s_1 as *mut zend_string;
                 (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3168,7 +3168,7 @@ pub unsafe extern "C" fn dom_node_node_name_read(
                 let mut __s_2: *mut zend_string = zend_string_init(
                     _s_0,
                     strlen(_s_0),
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 ) as *mut zend_string;
                 (*__z_2).value.str_0 = __s_2 as *mut zend_string;
                 (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3187,7 +3187,7 @@ pub unsafe extern "C" fn dom_node_node_name_read(
             let mut __s_4: *mut zend_string = zend_string_init(
                 _s_1,
                 strlen(_s_1),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z_4).value.str_0 = __s_4 as *mut zend_string;
             (*__z_4).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3200,7 +3200,7 @@ pub unsafe extern "C" fn dom_node_node_name_read(
             let mut __s_5: *mut zend_string = zend_string_init(
                 _s_2,
                 strlen(_s_2),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z_5).value.str_0 = __s_5 as *mut zend_string;
             (*__z_5).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3213,7 +3213,7 @@ pub unsafe extern "C" fn dom_node_node_name_read(
             let mut __s_6: *mut zend_string = zend_string_init(
                 _s_3,
                 strlen(_s_3),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z_6).value.str_0 = __s_6 as *mut zend_string;
             (*__z_6).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3226,7 +3226,7 @@ pub unsafe extern "C" fn dom_node_node_name_read(
             let mut __s_7: *mut zend_string = zend_string_init(
                 _s_4,
                 strlen(_s_4),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z_7).value.str_0 = __s_7 as *mut zend_string;
             (*__z_7).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3239,7 +3239,7 @@ pub unsafe extern "C" fn dom_node_node_name_read(
             let mut __s_8: *mut zend_string = zend_string_init(
                 _s_5,
                 strlen(_s_5),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z_8).value.str_0 = __s_8 as *mut zend_string;
             (*__z_8).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3252,7 +3252,7 @@ pub unsafe extern "C" fn dom_node_node_name_read(
             let mut __s_9: *mut zend_string = zend_string_init(
                 _s_6,
                 strlen(_s_6),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z_9).value.str_0 = __s_9 as *mut zend_string;
             (*__z_9).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3308,7 +3308,7 @@ pub unsafe extern "C" fn dom_node_node_value_read(
                 let mut __s: *mut zend_string = zend_string_init(
                     _s,
                     strlen(_s),
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 ) as *mut zend_string;
                 (*__z).value.str_0 = __s as *mut zend_string;
                 (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3709,7 +3709,7 @@ pub unsafe extern "C" fn dom_node_namespace_uri_read(
         let mut __s: *mut zend_string = zend_string_init(
             _s,
             strlen(_s),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3751,7 +3751,7 @@ pub unsafe extern "C" fn dom_node_prefix_read(
         let mut __s_0: *mut zend_string = zend_string_init(
             _s,
             strlen(_s),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3776,7 +3776,7 @@ pub unsafe extern "C" fn dom_modern_node_prefix_read(
         let mut __s: *mut zend_string = zend_string_init(
             _s,
             strlen(_s),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3923,7 +3923,7 @@ pub unsafe extern "C" fn dom_node_local_name_read(
         let mut __s: *mut zend_string = zend_string_init(
             _s,
             strlen(_s),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3952,7 +3952,7 @@ pub unsafe extern "C" fn dom_node_base_uri_read(
         let mut __s: *mut zend_string = zend_string_init(
             _s,
             strlen(_s),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3982,7 +3982,7 @@ pub unsafe extern "C" fn dom_modern_node_base_uri_read(
         let mut __s: *mut zend_string = zend_string_init(
             _s,
             strlen(_s),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3994,7 +3994,7 @@ pub unsafe extern "C" fn dom_modern_node_base_uri_read(
         let mut __s_0: *mut zend_string = zend_string_init(
             _s_0,
             strlen(_s_0),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
@@ -4005,7 +4005,7 @@ pub unsafe extern "C" fn dom_modern_node_base_uri_read(
         let mut __s_1: *mut zend_string = zend_string_init(
             _s_1,
             strlen(_s_1),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z_1).value.str_0 = __s_1 as *mut zend_string;
         (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
@@ -4868,8 +4868,8 @@ unsafe extern "C" fn dom_node_remove_child(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_43: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -4904,19 +4904,19 @@ unsafe extern "C" fn dom_node_remove_child(
                     _arg,
                     &raw mut node,
                     node_ce,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     if php_zend_type_core::ptr_is_present(node_ce.is_null()) {
                         _error = &raw mut (*(*node_ce).name).val
                             as *mut ::core::ffi::c_char;
-                        _error_code = if 0 as ::core::ffi::c_int != 0 {
+                        _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
                         } else {
                             ZPP_ERROR_WRONG_CLASS
                         };
                     } else {
-                        _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                        _expected_type = (if false {
                             Z_EXPECTED_OBJECT_OR_NULL as ::core::ffi::c_int
                         } else {
                             Z_EXPECTED_OBJECT as ::core::ffi::c_int
@@ -5145,8 +5145,8 @@ pub unsafe extern "C" fn zim_DOMNode_appendChild(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_43: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -5181,19 +5181,19 @@ pub unsafe extern "C" fn zim_DOMNode_appendChild(
                     _arg,
                     &raw mut node,
                     dom_node_class_entry,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     if php_zend_type_core::ptr_is_present(dom_node_class_entry.is_null()) {
                         _error = &raw mut (*(*dom_node_class_entry).name).val
                             as *mut ::core::ffi::c_char;
-                        _error_code = if 0 as ::core::ffi::c_int != 0 {
+                        _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
                         } else {
                             ZPP_ERROR_WRONG_CLASS
                         };
                     } else {
-                        _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                        _expected_type = (if false {
                             Z_EXPECTED_OBJECT_OR_NULL as ::core::ffi::c_int
                         } else {
                             Z_EXPECTED_OBJECT as ::core::ffi::c_int
@@ -5255,8 +5255,8 @@ pub unsafe extern "C" fn zim_Dom_Node_appendChild(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_43: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -5291,19 +5291,19 @@ pub unsafe extern "C" fn zim_Dom_Node_appendChild(
                     _arg,
                     &raw mut node,
                     dom_modern_node_class_entry,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     if php_zend_type_core::ptr_is_present(dom_modern_node_class_entry.is_null()) {
                         _error = &raw mut (*(*dom_modern_node_class_entry).name).val
                             as *mut ::core::ffi::c_char;
-                        _error_code = if 0 as ::core::ffi::c_int != 0 {
+                        _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
                         } else {
                             ZPP_ERROR_WRONG_CLASS
                         };
                     } else {
-                        _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                        _expected_type = (if false {
                             Z_EXPECTED_OBJECT_OR_NULL as ::core::ffi::c_int
                         } else {
                             Z_EXPECTED_OBJECT as ::core::ffi::c_int
@@ -5390,7 +5390,7 @@ pub unsafe extern "C" fn zim_DOMNode_cloneNode(
     let mut n: *mut xmlNode = ::core::ptr::null_mut::<xmlNode>();
     let mut node: *mut xmlNode = ::core::ptr::null_mut::<xmlNode>();
     let mut intern: *mut dom_object = ::core::ptr::null_mut::<dom_object>();
-    let mut recursive: bool = 0 as ::core::ffi::c_int != 0;
+    let mut recursive: bool = false;
     id = &raw mut (*execute_data).This;
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -5629,8 +5629,8 @@ pub unsafe extern "C" fn zim_DOMNode_isSameNode(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_43: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -5665,19 +5665,19 @@ pub unsafe extern "C" fn zim_DOMNode_isSameNode(
                     _arg,
                     &raw mut node,
                     dom_node_class_entry,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     if php_zend_type_core::ptr_is_present(dom_node_class_entry.is_null()) {
                         _error = &raw mut (*(*dom_node_class_entry).name).val
                             as *mut ::core::ffi::c_char;
-                        _error_code = if 0 as ::core::ffi::c_int != 0 {
+                        _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
                         } else {
                             ZPP_ERROR_WRONG_CLASS
                         };
                     } else {
-                        _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                        _expected_type = (if false {
                             Z_EXPECTED_OBJECT_OR_NULL as ::core::ffi::c_int
                         } else {
                             Z_EXPECTED_OBJECT as ::core::ffi::c_int
@@ -5715,8 +5715,8 @@ pub unsafe extern "C" fn zim_Dom_Node_isSameNode(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_43: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -5751,19 +5751,19 @@ pub unsafe extern "C" fn zim_Dom_Node_isSameNode(
                     _arg,
                     &raw mut node,
                     dom_modern_node_class_entry,
-                    1 as ::core::ffi::c_int != 0,
+                    true,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     if php_zend_type_core::ptr_is_present(dom_modern_node_class_entry.is_null()) {
                         _error = &raw mut (*(*dom_modern_node_class_entry).name).val
                             as *mut ::core::ffi::c_char;
-                        _error_code = if 1 as ::core::ffi::c_int != 0 {
+                        _error_code = if true {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
                         } else {
                             ZPP_ERROR_WRONG_CLASS
                         };
                     } else {
-                        _expected_type = (if 1 as ::core::ffi::c_int != 0 {
+                        _expected_type = (if true {
                             Z_EXPECTED_OBJECT_OR_NULL as ::core::ffi::c_int
                         } else {
                             Z_EXPECTED_OBJECT as ::core::ffi::c_int
@@ -6080,8 +6080,8 @@ unsafe extern "C" fn dom_node_is_equal_node_common(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_44: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -6116,7 +6116,7 @@ unsafe extern "C" fn dom_node_is_equal_node_common(
                     _arg,
                     &raw mut node,
                     dom_get_node_ce(modern),
-                    1 as ::core::ffi::c_int != 0,
+                    true,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     if !dom_get_node_ce(modern).is_null() {
@@ -6126,13 +6126,13 @@ unsafe extern "C" fn dom_node_is_equal_node_common(
                             ) -> *mut zend_class_entry)(modern))
                             .name)
                             .val as *mut ::core::ffi::c_char;
-                        _error_code = if 1 as ::core::ffi::c_int != 0 {
+                        _error_code = if true {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
                         } else {
                             ZPP_ERROR_WRONG_CLASS
                         };
                     } else {
-                        _expected_type = (if 1 as ::core::ffi::c_int != 0 {
+                        _expected_type = (if true {
                             Z_EXPECTED_OBJECT_OR_NULL as ::core::ffi::c_int
                         } else {
                             Z_EXPECTED_OBJECT as ::core::ffi::c_int
@@ -6323,7 +6323,7 @@ unsafe extern "C" fn dom_node_lookup_prefix(
                     let mut __s: *mut zend_string = zend_string_init(
                         _s,
                         strlen(_s),
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     ) as *mut zend_string;
                     (*__z).value.str_0 = __s as *mut zend_string;
                     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -6342,7 +6342,7 @@ unsafe extern "C" fn dom_node_lookup_prefix(
                     let mut __s_0: *mut zend_string = zend_string_init(
                         _s_0,
                         strlen(_s_0),
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     ) as *mut zend_string;
                     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
                     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
@@ -6516,8 +6516,8 @@ pub unsafe extern "C" fn zim_DOMNode_isDefaultNamespace(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -6552,11 +6552,11 @@ pub unsafe extern "C" fn zim_DOMNode_isDefaultNamespace(
                     _arg,
                     &raw mut uri,
                     &raw mut uri_len,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                     _i,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                    _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
                     } else {
                         Z_EXPECTED_STRING as ::core::ffi::c_int
@@ -6632,8 +6632,8 @@ pub unsafe extern "C" fn zim_Dom_Node_isDefaultNamespace(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -6668,11 +6668,11 @@ pub unsafe extern "C" fn zim_Dom_Node_isDefaultNamespace(
                     _arg,
                     &raw mut uri,
                     &raw mut uri_len,
-                    1 as ::core::ffi::c_int != 0,
+                    true,
                     _i,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    _expected_type = (if 1 as ::core::ffi::c_int != 0 {
+                    _expected_type = (if true {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
                     } else {
                         Z_EXPECTED_STRING as ::core::ffi::c_int
@@ -6740,8 +6740,8 @@ pub unsafe extern "C" fn zim_DOMNode_lookupNamespaceURI(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_42: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -6775,11 +6775,11 @@ pub unsafe extern "C" fn zim_DOMNode_lookupNamespaceURI(
                 if !zend_parse_arg_str(
                     _arg,
                     &raw mut prefix,
-                    1 as ::core::ffi::c_int != 0,
+                    true,
                     _i,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    _expected_type = (if 1 as ::core::ffi::c_int != 0 {
+                    _expected_type = (if true {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
                     } else {
                         Z_EXPECTED_STRING as ::core::ffi::c_int
@@ -6824,7 +6824,7 @@ pub unsafe extern "C" fn zim_DOMNode_lookupNamespaceURI(
             let mut __s: *mut zend_string = zend_string_init(
                 _s,
                 strlen(_s),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z_0).value.str_0 = __s as *mut zend_string;
             (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
@@ -6858,7 +6858,7 @@ pub unsafe extern "C" fn zim_DOMNode_lookupNamespaceURI(
             let mut __s_0: *mut zend_string = zend_string_init(
                 _s_0,
                 strlen(_s_0),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z_1).value.str_0 = __s_0 as *mut zend_string;
             (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
@@ -6898,8 +6898,8 @@ unsafe extern "C" fn dom_canonicalization(
     let mut docp: xmlDocPtr = ::core::ptr::null_mut::<xmlDoc>();
     let mut nodeset: xmlNodeSetPtr = ::core::ptr::null_mut::<xmlNodeSet>();
     let mut intern: *mut dom_object = ::core::ptr::null_mut::<dom_object>();
-    let mut exclusive: bool = 0 as ::core::ffi::c_int != 0;
-    let mut with_comments: bool = 0 as ::core::ffi::c_int != 0;
+    let mut exclusive: bool = false;
+    let mut with_comments: bool = false;
     let mut inclusive_ns_prefixes: *mut *mut xmlChar = ::core::ptr::null_mut::<
         *mut xmlChar,
     >();
@@ -6996,7 +6996,7 @@ unsafe extern "C" fn dom_canonicalization(
             &raw mut links,
             0 as uint32_t,
             None,
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
         let mut root_element: xmlNodePtr = xmlDocGetRootElement(docp as *const xmlDoc);
         if php_zend_type_core::ptr_is_present(root_element.is_null()) {
@@ -7072,7 +7072,7 @@ unsafe extern "C" fn dom_canonicalization(
                     .offset((*__ht).nNumUsed as isize);
                 while _p != _end as *mut Bucket {
                     let mut _z: *mut zval = &raw mut (*_p).val;
-                    if 0 as ::core::ffi::c_int != 0
+                    if false
                         && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
                     {
                         _z = (*_z).value.zv as *mut zval;
@@ -7248,7 +7248,7 @@ unsafe extern "C" fn dom_canonicalization(
                     let mut __s: *mut zend_string = zend_string_init(
                         xmlOutputBufferGetContent(buf) as *mut ::core::ffi::c_char,
                         size,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     ) as *mut zend_string;
                     (*__z).value.str_0 = __s as *mut zend_string;
                     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -7337,7 +7337,7 @@ unsafe extern "C" fn dom_node_get_node_path(
         let mut __s: *mut zend_string = zend_string_init(
             _s,
             strlen(_s),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -7423,8 +7423,8 @@ pub unsafe extern "C" fn zim_DOMNode_contains(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -7459,10 +7459,10 @@ pub unsafe extern "C" fn zim_DOMNode_contains(
                     _arg,
                     &raw mut other,
                     ::core::ptr::null_mut::<zend_class_entry>(),
-                    1 as ::core::ffi::c_int != 0,
+                    true,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    _expected_type = (if 1 as ::core::ffi::c_int != 0 {
+                    _expected_type = (if true {
                         Z_EXPECTED_OBJECT_OR_NULL as ::core::ffi::c_int
                     } else {
                         Z_EXPECTED_OBJECT as ::core::ffi::c_int
@@ -7548,8 +7548,8 @@ pub unsafe extern "C" fn zim_Dom_Node_contains(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_43: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -7584,19 +7584,19 @@ pub unsafe extern "C" fn zim_Dom_Node_contains(
                     _arg,
                     &raw mut other,
                     dom_modern_node_class_entry,
-                    1 as ::core::ffi::c_int != 0,
+                    true,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     if php_zend_type_core::ptr_is_present(dom_modern_node_class_entry.is_null()) {
                         _error = &raw mut (*(*dom_modern_node_class_entry).name).val
                             as *mut ::core::ffi::c_char;
-                        _error_code = if 1 as ::core::ffi::c_int != 0 {
+                        _error_code = if true {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
                         } else {
                             ZPP_ERROR_WRONG_CLASS
                         };
                     } else {
-                        _expected_type = (if 1 as ::core::ffi::c_int != 0 {
+                        _expected_type = (if true {
                             Z_EXPECTED_OBJECT_OR_NULL as ::core::ffi::c_int
                         } else {
                             Z_EXPECTED_OBJECT as ::core::ffi::c_int
@@ -7668,8 +7668,8 @@ pub unsafe extern "C" fn zim_DOMNode_getRootNode(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_42: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -7685,7 +7685,7 @@ pub unsafe extern "C" fn zim_DOMNode_getRootNode(
                 (ZEND_CALL_FRAME_SLOT
                     + (0 as ::core::ffi::c_int - 1 as ::core::ffi::c_int)) as isize,
             );
-        _optional = 1 as ::core::ffi::c_int != 0;
+        _optional = true;
         _i = _i.wrapping_add(1);
         if _optional {
             if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -7704,11 +7704,11 @@ pub unsafe extern "C" fn zim_DOMNode_getRootNode(
                 if !zend_parse_arg_array(
                     _arg,
                     &raw mut options,
-                    1 as ::core::ffi::c_int != 0,
-                    0 as ::core::ffi::c_int != 0,
+                    true,
+                    false,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    _expected_type = (if 1 as ::core::ffi::c_int != 0 {
+                    _expected_type = (if true {
                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
                     } else {
                         Z_EXPECTED_ARRAY as ::core::ffi::c_int
@@ -7772,8 +7772,8 @@ unsafe extern "C" fn dom_node_compare_document_position(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_43: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -7808,19 +7808,19 @@ unsafe extern "C" fn dom_node_compare_document_position(
                     _arg,
                     &raw mut node_zval,
                     node_ce,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     if php_zend_type_core::ptr_is_present(node_ce.is_null()) {
                         _error = &raw mut (*(*node_ce).name).val
                             as *mut ::core::ffi::c_char;
-                        _error_code = if 0 as ::core::ffi::c_int != 0 {
+                        _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
                         } else {
                             ZPP_ERROR_WRONG_CLASS
                         };
                     } else {
-                        _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                        _expected_type = (if false {
                             Z_EXPECTED_OBJECT_OR_NULL as ::core::ffi::c_int
                         } else {
                             Z_EXPECTED_OBJECT as ::core::ffi::c_int

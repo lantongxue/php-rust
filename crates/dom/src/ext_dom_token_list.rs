@@ -1592,27 +1592,27 @@ unsafe extern "C" fn zend_parse_arg_bool_ex(
     mut frameless: bool,
 ) -> bool {
     if check_null {
-        *is_null = 0 as ::core::ffi::c_int != 0;
+        *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 3 as ::core::ffi::c_int)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        *dest = 1 as ::core::ffi::c_int != 0;
+        *dest = true;
     } else if (zval_get_type(arg) as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        *dest = 0 as ::core::ffi::c_int != 0;
+        *dest = false;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
     {
-        *is_null = 1 as ::core::ffi::c_int != 0;
-        *dest = 0 as ::core::ffi::c_int != 0;
+        *is_null = true;
+        *dest = false;
     } else if frameless {
         return zend_flf_parse_arg_bool_slow(arg, dest, arg_num)
     } else {
         return zend_parse_arg_bool_slow(arg, dest, arg_num)
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_bool(
@@ -1634,7 +1634,7 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
     mut frameless: bool,
 ) -> bool {
     if check_null {
-        *is_null = 0 as ::core::ffi::c_int != 0;
+        *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -1643,14 +1643,14 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
     {
-        *is_null = 1 as ::core::ffi::c_int != 0;
+        *is_null = true;
         *dest = 0 as zend_long;
     } else if frameless {
         return zend_flf_parse_arg_long_slow(arg, dest, arg_num)
     } else {
         return zend_parse_arg_long_slow(arg, dest, arg_num)
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_long(
@@ -1683,7 +1683,7 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
     } else {
         return zend_parse_arg_str_slow(arg, dest, arg_num)
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_str(
@@ -1706,9 +1706,9 @@ unsafe extern "C" fn zend_parse_arg_path_str(
             && zend_str_has_nul_byte(*dest) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
     {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_falloc(
@@ -1734,7 +1734,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2041,7 +2041,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -2116,16 +2116,16 @@ unsafe extern "C" fn _zend_handle_numeric_str(
     if (*tmp as ::core::ffi::c_int > '9' as i32) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        return 0 as ::core::ffi::c_int != 0
+        return false
     } else if (*tmp as ::core::ffi::c_int) < '0' as i32 {
         if *tmp as ::core::ffi::c_int != '-' as i32 {
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
         tmp = tmp.offset(1);
         if *tmp as ::core::ffi::c_int > '9' as i32
             || (*tmp as ::core::ffi::c_int) < '0' as i32
         {
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
     }
     return _zend_handle_numeric_str_ex(key, length, idx);
@@ -2273,7 +2273,7 @@ pub unsafe extern "C" fn dom_ordered_set_all_contained(
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0;
             let mut lc_str: *mut ::core::ffi::c_char = zend_str_tolower_copy(
                 (if php_zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
-                    if 0 != 0 {
+                    if false {
                         if length.wrapping_add(1 as size_t) <= 8 as size_t {
                             _emalloc_8()
                         } else if length.wrapping_add(1 as size_t) <= 16 as size_t {
@@ -2384,7 +2384,7 @@ pub unsafe extern "C" fn dom_ordered_set_all_contained(
         .offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
-        if 0 as ::core::ffi::c_int != 0
+        if false
             && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z = (*_z).value.zv as *mut zval;
@@ -2418,7 +2418,7 @@ unsafe extern "C" fn dom_ordered_set_serializer(
         .offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
-        if 0 as ::core::ffi::c_int != 0
+        if false
             && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z = (*_z).value.zv as *mut zval;
@@ -2450,7 +2450,7 @@ unsafe extern "C" fn dom_ordered_set_serializer(
         _p = _p.offset(1);
     }
     if php_zend_type_core::value_is_zero(length) {
-        let mut ret: *mut ::core::ffi::c_char = (if 0 != 0 {
+        let mut ret: *mut ::core::ffi::c_char = (if false {
             if 1 as ::core::ffi::c_int <= 8 as ::core::ffi::c_int {
                 _emalloc_8()
             } else if 1 as ::core::ffi::c_int <= 16 as ::core::ffi::c_int {
@@ -2522,7 +2522,7 @@ unsafe extern "C" fn dom_ordered_set_serializer(
         *ret = '\0' as i32 as ::core::ffi::c_char;
         return ret;
     }
-    let mut ret_0: *mut ::core::ffi::c_char = (if 0 != 0 {
+    let mut ret_0: *mut ::core::ffi::c_char = (if false {
         if length <= 8 as size_t {
             _emalloc_8()
         } else if length <= 16 as size_t {
@@ -2603,7 +2603,7 @@ unsafe extern "C" fn dom_ordered_set_serializer(
         .offset((*__ht_0).nNumUsed as isize);
     while _p_0 != _end_0 as *mut Bucket {
         let mut _z_0: *mut zval = &raw mut (*_p_0).val;
-        if 0 as ::core::ffi::c_int != 0
+        if false
             && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z_0 = (*_z_0).value.zv as *mut zval;
@@ -2714,7 +2714,7 @@ unsafe extern "C" fn dom_token_list_ensure_set_up_to_date(
         _efree((*intern).cached_string as *mut ::core::ffi::c_void);
         let mut token_set: *mut HashTable = &raw mut (*intern).token_set;
         zend_hash_destroy(token_set);
-        _zend_hash_init(token_set, 0 as uint32_t, None, 0 as ::core::ffi::c_int != 0);
+        _zend_hash_init(token_set, 0 as uint32_t, None, false);
         dom_token_list_update_set(intern, token_set);
     }
     if should_free {
@@ -2736,7 +2736,7 @@ pub unsafe extern "C" fn dom_token_list_ctor(
     (*intern).dom.document = (*element_obj).document;
     (*intern).cache_tag.modification_nr = 0 as size_t;
     let mut token_set: *mut HashTable = &raw mut (*intern).token_set;
-    _zend_hash_init(token_set, 0 as uint32_t, None, 0 as ::core::ffi::c_int != 0);
+    _zend_hash_init(token_set, 0 as uint32_t, None, false);
     dom_token_list_update_set(intern, token_set);
 }
 #[no_mangle]
@@ -2939,7 +2939,7 @@ pub unsafe extern "C" fn dom_token_list_value_read(
     let mut __s: *mut zend_string = zend_string_init(
         _s,
         strlen(_s),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -2989,8 +2989,8 @@ pub unsafe extern "C" fn zim_Dom_TokenList_item(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -3025,11 +3025,11 @@ pub unsafe extern "C" fn zim_Dom_TokenList_item(
                     _arg,
                     &raw mut index,
                     &raw mut _dummy,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                     _i,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                    _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
                     } else {
                         Z_EXPECTED_LONG as ::core::ffi::c_int
@@ -3070,8 +3070,8 @@ pub unsafe extern "C" fn zim_Dom_TokenList_contains(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -3105,11 +3105,11 @@ pub unsafe extern "C" fn zim_Dom_TokenList_contains(
                 if !zend_parse_arg_path_str(
                     _arg,
                     &raw mut token,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                     _i,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                    _expected_type = (if false {
                         Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
                     } else {
                         Z_EXPECTED_PATH as ::core::ffi::c_int
@@ -3215,8 +3215,8 @@ pub unsafe extern "C" fn zim_Dom_TokenList_add(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -3296,8 +3296,8 @@ pub unsafe extern "C" fn zim_Dom_TokenList_remove(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -3378,8 +3378,8 @@ pub unsafe extern "C" fn zim_Dom_TokenList_toggle(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_71: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -3413,18 +3413,18 @@ pub unsafe extern "C" fn zim_Dom_TokenList_toggle(
                 if !zend_parse_arg_path_str(
                     _arg,
                     &raw mut token,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                     _i,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                    _expected_type = (if false {
                         Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
                     } else {
                         Z_EXPECTED_PATH as ::core::ffi::c_int
                     }) as zend_expected_type;
                     _error_code = ZPP_ERROR_WRONG_ARG;
                 } else {
-                    _optional = 1 as ::core::ffi::c_int != 0;
+                    _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
                         if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
@@ -3446,11 +3446,11 @@ pub unsafe extern "C" fn zim_Dom_TokenList_toggle(
                                 _arg,
                                 &raw mut force,
                                 &raw mut force_not_given,
-                                1 as ::core::ffi::c_int != 0,
+                                true,
                                 _i,
                             ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
-                                _expected_type = (if 1 as ::core::ffi::c_int != 0 {
+                                _expected_type = (if true {
                                     Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
                                 } else {
                                     Z_EXPECTED_BOOL as ::core::ffi::c_int
@@ -3519,8 +3519,8 @@ pub unsafe extern "C" fn zim_Dom_TokenList_replace(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_70: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -3554,11 +3554,11 @@ pub unsafe extern "C" fn zim_Dom_TokenList_replace(
                 if !zend_parse_arg_path_str(
                     _arg,
                     &raw mut token,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                     _i,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                    _expected_type = (if false {
                         Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
                     } else {
                         Z_EXPECTED_PATH as ::core::ffi::c_int
@@ -3585,11 +3585,11 @@ pub unsafe extern "C" fn zim_Dom_TokenList_replace(
                             if !zend_parse_arg_path_str(
                                 _arg,
                                 &raw mut new_token,
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                                 _i,
                             ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
-                                _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                                _expected_type = (if false {
                                     Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
                                 } else {
                                     Z_EXPECTED_PATH as ::core::ffi::c_int
@@ -3660,8 +3660,8 @@ pub unsafe extern "C" fn zim_Dom_TokenList_supports(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -3695,11 +3695,11 @@ pub unsafe extern "C" fn zim_Dom_TokenList_supports(
                 if !zend_parse_arg_path_str(
                     _arg,
                     &raw mut token,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                     _i,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                    _expected_type = (if false {
                         Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
                     } else {
                         Z_EXPECTED_PATH as ::core::ffi::c_int
@@ -3894,7 +3894,7 @@ pub unsafe extern "C" fn dom_token_list_get_iterator(
     );
     dom_token_list_ensure_set_up_to_date(intern);
     let mut token_set: *mut HashTable = &raw mut (*intern).token_set;
-    let mut iterator: *mut dom_token_list_it = (if 0 != 0 {
+    let mut iterator: *mut dom_token_list_it = (if false {
         if ::core::mem::size_of::<dom_token_list_it>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<dom_token_list_it>() as usize <= 16 as usize {

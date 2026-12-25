@@ -1917,7 +1917,7 @@ unsafe extern "C" fn zend_fcc_addref(mut fcc: *mut zend_fcall_info_cache) {
     if ((*fcc).function_handler == &raw mut executor_globals.trampoline)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        let mut copy: *mut zend_function = (if 0 != 0 {
+        let mut copy: *mut zend_function = (if false {
             if ::core::mem::size_of::<zend_function>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<zend_function>() as usize <= 16 as usize {
@@ -2053,7 +2053,7 @@ unsafe extern "C" fn zend_call_known_fcc(
         & ((1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int) as uint32_t != 0)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        func = (if 0 != 0 {
+        func = (if false {
             if ::core::mem::size_of::<zend_function>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<zend_function>() as usize <= 16 as usize {
@@ -2176,7 +2176,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2483,7 +2483,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -2626,7 +2626,7 @@ unsafe extern "C" fn zval_get_tmp_string(
 #[inline(always)]
 unsafe extern "C" fn zend_tmp_string_release(mut tmp: *mut zend_string) {
     if php_zend_type_core::ptr_is_present(tmp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        zend_string_release_ex(tmp as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+        zend_string_release_ex(tmp as *mut zend_string, false);
     }
 }
 #[inline(always)]
@@ -2698,7 +2698,7 @@ pub unsafe extern "C" fn php_dom_xpath_callback_ns_ctor(
         &raw mut (*ns).functions,
         0 as uint32_t,
         Some(xpath_callbacks_entry_dtor as unsafe extern "C" fn(*mut zval) -> ()),
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     (*ns).mode = PHP_DOM_REG_FUNC_MODE_NONE;
 }
@@ -2722,7 +2722,7 @@ pub unsafe extern "C" fn php_dom_xpath_callbacks_clean_node_list(
 ) {
     if php_zend_type_core::ptr_is_present((*registry).node_list.is_null()) {
         zend_hash_destroy((*registry).node_list);
-        if 0 != 0 {
+        if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _efree_8((*registry).node_list as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -2841,7 +2841,7 @@ pub unsafe extern "C" fn php_dom_xpath_callbacks_dtor(
             .offset((*__ht).nNumUsed as isize);
         while _p != _end as *mut Bucket {
             let mut _z: *mut zval = &raw mut (*_p).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z = (*_z).value.zv as *mut zval;
@@ -2856,7 +2856,7 @@ pub unsafe extern "C" fn php_dom_xpath_callbacks_dtor(
             _p = _p.offset(1);
         }
         zend_hash_destroy(namespaces);
-        if 0 != 0 {
+        if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _efree_8(namespaces as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -2954,7 +2954,7 @@ unsafe extern "C" fn php_dom_xpath_callback_ns_get_gc(
         .offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
-        if 0 as ::core::ffi::c_int != 0
+        if false
             && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z = (*_z).value.zv as *mut zval;
@@ -2991,7 +2991,7 @@ pub unsafe extern "C" fn php_dom_xpath_callbacks_get_gc(
             .offset((*__ht).nNumUsed as isize);
         while _p != _end as *mut Bucket {
             let mut _z: *mut zval = &raw mut (*_p).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z = (*_z).value.zv as *mut zval;
@@ -3105,7 +3105,7 @@ pub unsafe extern "C" fn php_dom_xpath_callbacks_delayed_lib_registration(
             .offset((*__ht).nNumUsed as isize);
         while _p != _end as *mut Bucket {
             let mut _z: *mut zval = &raw mut (*_p).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z = (*_z).value.zv as *mut zval;
@@ -3127,7 +3127,7 @@ pub unsafe extern "C" fn php_dom_xpath_callbacks_delayed_lib_registration(
                     .offset((*__ht_0).nNumUsed as isize);
                 while _p_0 != _end_0 as *mut Bucket {
                     let mut _z_0: *mut zval = &raw mut (*_p_0).val;
-                    if 0 as ::core::ffi::c_int != 0
+                    if false
                         && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
                     {
                         _z_0 = (*_z_0).value.zv as *mut zval;
@@ -3193,7 +3193,7 @@ unsafe extern "C" fn php_dom_xpath_callback_ns_update_method_handler(
                     as *mut zval;
                 __h = (*_p).h;
                 __key = (*_p).key as *mut zend_string;
-                if 0 as ::core::ffi::c_int != 0
+                if false
                     && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
                 {
                     _z = (*_z).value.zv as *mut zval;
@@ -3204,7 +3204,7 @@ unsafe extern "C" fn php_dom_xpath_callback_ns_update_method_handler(
             {
                 key = __key;
                 entry = _z;
-                let mut fcc: *mut zend_fcall_info_cache = (if 0 != 0 {
+                let mut fcc: *mut zend_fcall_info_cache = (if false {
                     if ::core::mem::size_of::<zend_fcall_info_cache>() as usize
                         <= 8 as usize
                     {
@@ -3431,7 +3431,7 @@ unsafe extern "C" fn php_dom_xpath_callback_ns_update_method_handler(
             );
             return FAILURE;
         }
-        let mut fcc_0: *mut zend_fcall_info_cache = (if 0 != 0 {
+        let mut fcc_0: *mut zend_fcall_info_cache = (if false {
             if ::core::mem::size_of::<zend_fcall_info_cache>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<zend_fcall_info_cache>() as usize
@@ -3620,7 +3620,7 @@ unsafe extern "C" fn php_dom_xpath_callbacks_ensure_ns(
 ) -> *mut php_dom_xpath_callback_ns {
     if php_zend_type_core::ptr_is_absent(ns.is_null()) {
         if php_zend_type_core::ptr_is_absent((*registry).php_ns.is_null()) {
-            (*registry).php_ns = (if 0 != 0 {
+            (*registry).php_ns = (if false {
                 if ::core::mem::size_of::<php_dom_xpath_callback_ns>() as usize
                     <= 8 as usize
                 {
@@ -3760,7 +3760,7 @@ unsafe extern "C" fn php_dom_xpath_callbacks_ensure_ns(
         return (*registry).php_ns;
     } else {
         if php_zend_type_core::ptr_is_absent((*registry).namespaces.is_null()) {
-            (*registry).namespaces = if 0 != 0 {
+            (*registry).namespaces = if false {
                 if 1 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                     _zend_new_array_0()
                 } else {
@@ -3775,7 +3775,7 @@ unsafe extern "C" fn php_dom_xpath_callbacks_ensure_ns(
             ns as *mut zend_string,
         ) as *mut php_dom_xpath_callback_ns;
         if php_zend_type_core::ptr_is_absent(namespace.is_null()) {
-            namespace = (if 0 != 0 {
+            namespace = (if false {
                 if ::core::mem::size_of::<php_dom_xpath_callback_ns>() as usize
                     <= 8 as usize
                 {
@@ -3965,7 +3965,7 @@ pub unsafe extern "C" fn php_dom_xpath_callbacks_update_single_method_handler(
         registry,
         ns,
     );
-    let mut allocated_fcc: *mut zend_fcall_info_cache = (if 0 != 0 {
+    let mut allocated_fcc: *mut zend_fcall_info_cache = (if false {
         if ::core::mem::size_of::<zend_fcall_info_cache>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<zend_fcall_info_cache>() as usize <= 16 as usize
@@ -4135,7 +4135,7 @@ unsafe extern "C" fn php_dom_xpath_callback_fetch_args(
                 let mut __s: *mut zend_string = zend_string_init(
                     _s,
                     strlen(_s),
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 ) as *mut zend_string;
                 (*__z).value.str_0 = __s as *mut zend_string;
                 (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -4164,7 +4164,7 @@ unsafe extern "C" fn php_dom_xpath_callback_fetch_args(
                     let mut __s_0: *mut zend_string = zend_string_init(
                         _s_0,
                         strlen(_s_0),
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     ) as *mut zend_string;
                     (*__z_1).value.str_0 = __s_0 as *mut zend_string;
                     (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
@@ -4179,7 +4179,7 @@ unsafe extern "C" fn php_dom_xpath_callback_fetch_args(
                     if php_zend_type_core::ptr_is_present((*obj).nodesetval.is_null())
                         && (*(*obj).nodesetval).nodeNr > 0 as ::core::ffi::c_int
                     {
-                        let mut __arr: *mut zend_array = if 0 != 0 {
+                        let mut __arr: *mut zend_array = if false {
                             if (*(*obj).nodesetval).nodeNr as uint32_t <= 8 as uint32_t {
                                 _zend_new_array_0() as *mut zend_array
                             } else {
@@ -4259,7 +4259,7 @@ unsafe extern "C" fn php_dom_xpath_callback_fetch_args(
                 let mut __s_1: *mut zend_string = zend_string_init(
                     _s_1,
                     strlen(_s_1),
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 ) as *mut zend_string;
                 (*__z_4).value.str_0 = __s_1 as *mut zend_string;
                 (*__z_4).u1.type_info = IS_STRING_EX as uint32_t;
@@ -4287,7 +4287,7 @@ unsafe extern "C" fn php_dom_xpath_callback_cleanup_args(
                 || zval_get_type(param) as ::core::ffi::c_int == IS_ARRAY
             {
                 if php_zend_type_core::ptr_is_absent((*xpath_callbacks).node_list.is_null()) {
-                    (*xpath_callbacks).node_list = if 0 != 0 {
+                    (*xpath_callbacks).node_list = if false {
                         if 0 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t
                         {
                             _zend_new_array_0()
@@ -4361,7 +4361,7 @@ unsafe extern "C" fn php_dom_xpath_callback_dispatch(
         let mut __s: *mut zend_string = zend_string_init(
             function_name,
             function_name_length,
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -4414,7 +4414,7 @@ unsafe extern "C" fn php_dom_xpath_callback_dispatch(
             let mut nodep: *mut xmlNode = ::core::ptr::null_mut::<xmlNode>();
             let mut obj: *mut dom_object = ::core::ptr::null_mut::<dom_object>();
             if php_zend_type_core::ptr_is_absent((*xpath_callbacks).node_list.is_null()) {
-                (*xpath_callbacks).node_list = if 0 != 0 {
+                (*xpath_callbacks).node_list = if false {
                     if 0 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                         _zend_new_array_0()
                     } else {

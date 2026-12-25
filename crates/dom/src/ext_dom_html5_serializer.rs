@@ -1834,7 +1834,7 @@ unsafe extern "C" fn dom_html5_serialize_element_start(
                     if (dom_html5_escape_string(
                         ctx,
                         (*child).content as *const ::core::ffi::c_char,
-                        1 as ::core::ffi::c_int != 0,
+                        true,
                     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
                         as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
@@ -1860,7 +1860,7 @@ unsafe extern "C" fn dom_html5_serialize_element_start(
                 if (dom_html5_escape_string(
                     ctx,
                     (*child).name as *const ::core::ffi::c_char,
-                    1 as ::core::ffi::c_int != 0,
+                    true,
                 ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
                     as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {

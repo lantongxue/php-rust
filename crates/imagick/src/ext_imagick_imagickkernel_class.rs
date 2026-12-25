@@ -1190,7 +1190,7 @@ unsafe extern "C" fn php_imagickkernelvalues_to_zval(
     y = 0 as ::core::ffi::c_uint;
     while (y as size_t) < (*kernel_info).height {
         p_row = &raw mut row;
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -1207,7 +1207,7 @@ unsafe extern "C" fn php_imagickkernelvalues_to_zval(
             value = *(*kernel_info).values.offset(count as isize);
             count += 1;
             if value != value {
-                add_next_index_bool(p_row, 0 as ::core::ffi::c_int != 0);
+                add_next_index_bool(p_row, false);
             } else {
                 add_next_index_double(p_row, value);
             }
@@ -1235,7 +1235,7 @@ pub unsafe extern "C" fn php_imagickkernel_get_debug_info(
     *is_temp = 1 as ::core::ffi::c_int;
     internp = php_imagickkernel_fetch_object(obj);
     kernel_info = (*internp).kernel_info;
-    debug_info = (if 0 != 0 {
+    debug_info = (if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -1309,10 +1309,10 @@ pub unsafe extern "C" fn php_imagickkernel_get_debug_info(
         debug_info,
         1 as uint32_t,
         Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     while php_zend_type_core::ptr_is_present(kernel_info.is_null()) {
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -1933,7 +1933,7 @@ pub unsafe extern "C" fn zim_ImagickKernel_separate(
         return;
     }
     kernel_info = (*internp).kernel_info;
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -2011,7 +2011,7 @@ pub unsafe extern "C" fn zim_ImagickKernel_getMatrix(
         );
         return;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {

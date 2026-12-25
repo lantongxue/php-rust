@@ -1637,7 +1637,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -1944,7 +1944,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -2132,7 +2132,7 @@ unsafe extern "C" fn dom_xml_str_equals_treat_nulls_as_nulls(
 }
 #[inline(always)]
 unsafe extern "C" fn dom_xml_ns_prefix_map_ctor(mut map: *mut dom_xml_ns_prefix_map) {
-    (*map).ht = (if 0 != 0 {
+    (*map).ht = (if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -2202,7 +2202,7 @@ unsafe extern "C" fn dom_xml_ns_prefix_map_ctor(mut map: *mut dom_xml_ns_prefix_
     } else {
         _emalloc(::core::mem::size_of::<HashTable>() as size_t)
     }) as *mut HashTable;
-    _zend_hash_init((*map).ht, 8 as uint32_t, None, 0 as ::core::ffi::c_int != 0);
+    _zend_hash_init((*map).ht, 8 as uint32_t, None, false);
 }
 unsafe extern "C" fn dom_xml_ns_prefix_map_destroy(mut map: *mut dom_xml_ns_prefix_map) {
     let mut list: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -2217,7 +2217,7 @@ unsafe extern "C" fn dom_xml_ns_prefix_map_destroy(mut map: *mut dom_xml_ns_pref
         .offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
-        if 0 as ::core::ffi::c_int != 0
+        if false
             && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z = (*_z).value.zv as *mut zval;
@@ -2283,7 +2283,7 @@ unsafe extern "C" fn dom_xml_local_prefix_map_ctor(
         &raw mut (*map).ht,
         8 as uint32_t,
         None,
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
 }
 #[inline(always)]
@@ -2368,7 +2368,7 @@ unsafe extern "C" fn dom_xml_ns_prefix_map_add(
             .offset((*__ht).nNumUsed as isize);
         while _p != _end as *mut Bucket {
             let mut _z: *mut zval = &raw mut (*_p).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z = (*_z).value.zv as *mut zval;
@@ -2388,7 +2388,7 @@ unsafe extern "C" fn dom_xml_ns_prefix_map_add(
         ns_length,
     ) as *mut HashTable;
     if php_zend_type_core::ptr_is_absent(list_0.is_null()) {
-        list_0 = (if 0 != 0 {
+        list_0 = (if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -2459,7 +2459,7 @@ unsafe extern "C" fn dom_xml_ns_prefix_map_add(
         } else {
             _emalloc(::core::mem::size_of::<HashTable>() as size_t)
         }) as *mut HashTable;
-        _zend_hash_init(list_0, 8 as uint32_t, None, 0 as ::core::ffi::c_int != 0);
+        _zend_hash_init(list_0, 8 as uint32_t, None, false);
         zend_hash_str_add_new_ptr(
             (*map).ht,
             ns as *const ::core::ffi::c_char,
@@ -2725,7 +2725,7 @@ unsafe extern "C" fn dom_xml_generate_a_prefix(
             break;
         }
     }
-    let mut generated_prefix: *mut xmlChar = (if 0 != 0 {
+    let mut generated_prefix: *mut xmlChar = (if false {
         if length.wrapping_add(1 as size_t) <= 8 as size_t {
             _emalloc_8()
         } else if length.wrapping_add(1 as size_t) <= 16 as size_t {
@@ -3050,7 +3050,7 @@ unsafe extern "C" fn dom_xml_serialize_attribute_node_value(
                 if (dom_xml_common_text_serialization(
                     out,
                     (*child).content as *const ::core::ffi::c_char,
-                    1 as ::core::ffi::c_int != 0,
+                    true,
                 ) < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
@@ -3073,7 +3073,7 @@ unsafe extern "C" fn dom_xml_serialize_attribute_node_value(
             if (dom_xml_common_text_serialization(
                 out,
                 (*child).name as *const ::core::ffi::c_char,
-                1 as ::core::ffi::c_int != 0,
+                true,
             ) < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -3343,7 +3343,7 @@ unsafe extern "C" fn dom_xml_serialize_attributes(
         &raw mut localname_set,
         8 as uint32_t,
         None,
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     let mut attr: xmlAttrPtr = (*element).properties as xmlAttrPtr;
     loop {
@@ -3537,7 +3537,7 @@ unsafe extern "C" fn dom_xml_serialize_attributes(
                 if (dom_xml_common_text_serialization(
                     out,
                     attribute_namespace as *const ::core::ffi::c_char,
-                    1 as ::core::ffi::c_int != 0,
+                    true,
                 ) < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
@@ -3913,7 +3913,7 @@ unsafe extern "C" fn dom_xml_serialize_element_node(
                     } else if (dom_xml_common_text_serialization(
                         (*ctx).out,
                         ns as *const ::core::ffi::c_char,
-                        1 as ::core::ffi::c_int != 0,
+                        true,
                     ) < 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                         as ::core::ffi::c_long != 0
                     {
@@ -3965,7 +3965,7 @@ unsafe extern "C" fn dom_xml_serialize_element_node(
                     } else if (dom_xml_common_text_serialization(
                         (*ctx).out,
                         ns as *const ::core::ffi::c_char,
-                        1 as ::core::ffi::c_int != 0,
+                        true,
                     ) < 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                         as ::core::ffi::c_long != 0
                     {

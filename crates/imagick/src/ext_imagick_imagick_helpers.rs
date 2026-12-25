@@ -2242,13 +2242,13 @@ pub unsafe extern "C" fn php_imagick_thumbnail_dimensions(
     if orig_width == desired_width && orig_height == desired_height {
         *new_width = desired_width;
         *new_height = desired_height;
-        return 1 as ::core::ffi::c_int != 0;
+        return true;
     }
     if bestfit {
         let mut ratio_x: ::core::ffi::c_double = 0.;
         let mut ratio_y: ::core::ffi::c_double = 0.;
         if php_zend_type_core::value_is_nonpositive(desired_width) || php_zend_type_core::value_is_nonpositive(desired_height) {
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
         ratio_x = desired_width as ::core::ffi::c_double
             / orig_width as ::core::ffi::c_double;
@@ -2291,7 +2291,7 @@ pub unsafe extern "C" fn php_imagick_thumbnail_dimensions(
     } else {
         let mut ratio: ::core::ffi::c_double = 0.;
         if php_zend_type_core::value_is_nonpositive(desired_width) && php_zend_type_core::value_is_nonpositive(desired_height) {
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
         if php_zend_type_core::value_is_nonpositive(desired_width) || php_zend_type_core::value_is_nonpositive(desired_height) {
             if php_zend_type_core::value_is_nonpositive(desired_width) {
@@ -2324,7 +2324,7 @@ pub unsafe extern "C" fn php_imagick_thumbnail_dimensions(
             *new_height = desired_height;
         }
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_imagick_validate_map(
@@ -2348,22 +2348,22 @@ pub unsafe extern "C" fn php_imagick_validate_map(
     while *p as ::core::ffi::c_int != '\0' as i32 {
         let mut it: *mut ::core::ffi::c_char = &raw mut allow_map
             as *mut ::core::ffi::c_char;
-        match_0 = 0 as ::core::ffi::c_int != 0;
+        match_0 = false;
         while *it as ::core::ffi::c_int != '\0' as i32 {
             let fresh0 = it;
             it = it.offset(1);
             if !(*fresh0 as ::core::ffi::c_int == *p as ::core::ffi::c_int) {
                 continue;
             }
-            match_0 = 1 as ::core::ffi::c_int != 0;
+            match_0 = true;
             break;
         }
         if !match_0 {
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
         p = p.offset(1);
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_imagick_zval_to_double_array(
@@ -2513,7 +2513,7 @@ pub unsafe extern "C" fn php_imagick_check_font(
     mut font: *mut ::core::ffi::c_char,
     mut font_len: ::core::ffi::c_int,
 ) -> zend_bool {
-    let mut retval: zend_bool = 0 as ::core::ffi::c_int != 0;
+    let mut retval: zend_bool = false;
     let mut fonts: *mut *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         *mut ::core::ffi::c_char,
     >();
@@ -2528,7 +2528,7 @@ pub unsafe extern "C" fn php_imagick_check_font(
         if strncasecmp(*fonts.offset(i as isize), font, font_len as size_t)
             == 0 as ::core::ffi::c_int
         {
-            retval = 1 as ::core::ffi::c_int != 0;
+            retval = true;
             break;
         } else {
             i = i.wrapping_add(1);
@@ -2678,7 +2678,7 @@ pub unsafe extern "C" fn php_imagick_zval_to_pointinfo_array(
         return coordinates;
     }
     *num_elements = elements as ::core::ffi::c_int;
-    coordinates = (if 0 != 0 {
+    coordinates = (if false {
         if (::core::mem::size_of::<PointInfo>() as usize).wrapping_mul(elements as usize)
             <= 8 as usize
         {
@@ -3021,7 +3021,7 @@ pub unsafe extern "C" fn php_imagick_zval_to_pixelwand(
     mut allocated: *mut zend_bool,
 ) -> *mut PixelWand {
     let mut pixel_wand: *mut PixelWand = ::core::ptr::null_mut::<PixelWand>();
-    *allocated = 0 as ::core::ffi::c_int != 0;
+    *allocated = false;
     if (zval_get_type(param) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
@@ -3052,7 +3052,7 @@ pub unsafe extern "C" fn php_imagick_zval_to_pixelwand(
                     as *const ::core::ffi::c_char,
             );
         }
-        *allocated = 1 as ::core::ffi::c_int != 0;
+        *allocated = true;
         if PixelSetColor(
             pixel_wand,
             &raw mut (*(*param).value.str_0).val as *mut ::core::ffi::c_char,
@@ -3095,7 +3095,7 @@ pub unsafe extern "C" fn php_imagick_zval_to_opacity(
     mut allocated: *mut zend_bool,
 ) -> *mut PixelWand {
     let mut pixel_wand: *mut PixelWand = ::core::ptr::null_mut::<PixelWand>();
-    *allocated = 0 as ::core::ffi::c_int != 0;
+    *allocated = false;
     if (zval_get_type(param) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
@@ -3125,7 +3125,7 @@ pub unsafe extern "C" fn php_imagick_zval_to_opacity(
             );
         }
         PixelSetOpacity(pixel_wand, (*param).value.dval);
-        *allocated = 1 as ::core::ffi::c_int != 0;
+        *allocated = true;
     } else if zval_get_type(param) as ::core::ffi::c_int == IS_OBJECT {
         if instanceof_function((*(*param).value.obj).ce, php_imagickpixel_sc_entry) {
             let mut intern: *mut php_imagickpixel_object = php_imagickpixel_fetch_object(
@@ -3234,9 +3234,9 @@ pub unsafe extern "C" fn php_imagick_ensure_not_empty(
             b"Can not process empty Imagick object\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_imagickpixel_ensure_not_null(
@@ -3248,9 +3248,9 @@ pub unsafe extern "C" fn php_imagickpixel_ensure_not_null(
             b"Can not process empty ImagickPixel object\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_imagick_initialize_constants() {

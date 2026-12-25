@@ -1286,7 +1286,7 @@ pub unsafe extern "C" fn php_dom_ns_mapper_from_private(
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_dom_private_data_create() -> *mut php_dom_private_data {
-    let mut private_data: *mut php_dom_private_data = (if 0 != 0 {
+    let mut private_data: *mut php_dom_private_data = (if false {
         if ::core::mem::size_of::<php_dom_private_data>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<php_dom_private_data>() as usize <= 16 as usize
@@ -1413,7 +1413,7 @@ pub unsafe extern "C" fn php_dom_private_data_create() -> *mut php_dom_private_d
         &raw mut (*private_data).ns_mapper.uri_to_prefix_map,
         0 as uint32_t,
         Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     (*private_data).template_fragments = ::core::ptr::null_mut::<HashTable>();
     return private_data;
@@ -1436,7 +1436,7 @@ pub unsafe extern "C" fn php_dom_private_data_destroy(
             .offset((*__ht).nNumUsed as isize);
         while _p != _end as *mut Bucket {
             let mut _z: *mut zval = &raw mut (*_p).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z = (*_z).value.zv as *mut zval;
@@ -1450,7 +1450,7 @@ pub unsafe extern "C" fn php_dom_private_data_destroy(
             _p = _p.offset(1);
         }
         zend_hash_destroy((*data).template_fragments);
-        if 0 != 0 {
+        if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _efree_8((*data).template_fragments as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -1570,7 +1570,7 @@ pub unsafe extern "C" fn php_dom_add_templated_content(
     mut fragment: xmlNodePtr,
 ) {
     if php_zend_type_core::ptr_is_absent((*private_data).template_fragments.is_null()) {
-        (*private_data).template_fragments = (if 0 != 0 {
+        (*private_data).template_fragments = (if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -1645,7 +1645,7 @@ pub unsafe extern "C" fn php_dom_add_templated_content(
             (*private_data).template_fragments,
             0 as uint32_t,
             None,
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
         zend_hash_real_init_mixed((*private_data).template_fragments);
     }
@@ -1727,9 +1727,9 @@ pub unsafe extern "C" fn dom_add_element_ns_hook(
     mut private_data: *mut php_dom_private_data,
     mut element: xmlNodePtr,
 ) {
-    let mut ns: xmlNsPtr = (if 1 as ::core::ffi::c_int != 0 {
+    let mut ns: xmlNsPtr = (if true {
         __zend_malloc(::core::mem::size_of::<xmlNs>() as size_t)
-    } else if 0 != 0 {
+    } else if false {
         if ::core::mem::size_of::<xmlNs>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<xmlNs>() as usize <= 16 as usize {

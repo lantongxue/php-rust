@@ -1893,11 +1893,11 @@ unsafe extern "C" fn php_imagick_is_virtual_format(
     i = 0 as ::core::ffi::c_int;
     while i < elements {
         if strcasecmp(format, virtual_fmt[i as usize]) == 0 as ::core::ffi::c_int {
-            return 1 as ::core::ffi::c_int != 0;
+            return true;
         }
         i += 1;
     }
-    return 0 as ::core::ffi::c_int != 0;
+    return false;
 }
 unsafe extern "C" fn php_imagick_is_url(
     mut filename: *const ::core::ffi::c_char,
@@ -1912,9 +1912,9 @@ unsafe extern "C" fn php_imagick_is_url(
         )
         .is_null()
     {
-        return 1 as ::core::ffi::c_int != 0;
+        return true;
     }
-    return 0 as ::core::ffi::c_int != 0;
+    return false;
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_imagick_file_init(
@@ -1927,11 +1927,11 @@ pub unsafe extern "C" fn php_imagick_file_init(
     let mut tail_path: [::core::ffi::c_char; 4096] = [0; 4096];
     let mut buffer: [::core::ffi::c_char; 4096] = [0; 4096];
     if php_zend_type_core::value_is_zero(filename_len) {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     (*file).type_0 = ImagickUndefinedType;
     if filename_len >= MaxTextExtent as size_t {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     strlcpy(
         &raw mut (*file).filename as *mut ::core::ffi::c_char,
@@ -1957,13 +1957,13 @@ pub unsafe extern "C" fn php_imagick_file_init(
             (*file).absolute_path = _estrdup(
                 b"\0" as *const u8 as *const ::core::ffi::c_char,
             );
-            return 1 as ::core::ffi::c_int != 0;
+            return true;
         } else if php_imagick_is_url(filename) {
             (*file).type_0 = ImagickUri;
             (*file).absolute_path = _estrdup(
                 b"\0" as *const u8 as *const ::core::ffi::c_char,
             );
-            return 1 as ::core::ffi::c_int != 0;
+            return true;
         }
     }
     (*file).type_0 = ImagickFile;
@@ -2003,7 +2003,7 @@ pub unsafe extern "C" fn php_imagick_file_init(
             b"\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_imagick_file_deinit(mut file: *mut php_imagick_file_t) {
@@ -2255,11 +2255,11 @@ pub unsafe extern "C" fn php_imagick_stream_handler(
         ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         zend_restore_error_handling(&raw mut error_handling);
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     zend_restore_error_handling(&raw mut error_handling);
     if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     match type_0 as ::core::ffi::c_uint {
         5 => {
@@ -2274,14 +2274,14 @@ pub unsafe extern "C" fn php_imagick_stream_handler(
         8 => {
             status = MagickPingImageFile((*intern).magick_wand, fp);
         }
-        _ => return 0 as ::core::ffi::c_int != 0,
+        _ => return false,
     }
     if status as ::core::ffi::c_uint
         == MagickFalse as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

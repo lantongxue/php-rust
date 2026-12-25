@@ -1098,7 +1098,7 @@ pub unsafe extern "C" fn php_imagick_pixel_iterator_new(
         (*return_value).value.obj as *mut zend_object,
     );
     (*internpix).pixel_iterator = pixel_it;
-    (*internpix).initialized = 1 as ::core::ffi::c_int != 0;
+    (*internpix).initialized = true;
 }
 #[no_mangle]
 pub unsafe extern "C" fn zim_ImagickPixelIterator___construct(
@@ -1154,7 +1154,7 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator___construct(
         );
         return;
     }
-    (*internpix).initialized = 1 as ::core::ffi::c_int != 0;
+    (*internpix).initialized = true;
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
 #[no_mangle]
@@ -1474,7 +1474,7 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_newPixelIterator(
         DestroyPixelIterator((*internpix).pixel_iterator);
     }
     (*internpix).pixel_iterator = pixel_it;
-    (*internpix).initialized = 1 as ::core::ffi::c_int != 0;
+    (*internpix).initialized = true;
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
 #[no_mangle]
@@ -1618,7 +1618,7 @@ pub unsafe extern "C" fn zim_ImagickPixelIterator_newPixelRegionIterator(
         DestroyPixelIterator((*internpix).pixel_iterator);
     }
     (*internpix).pixel_iterator = pixel_it;
-    (*internpix).initialized = 1 as ::core::ffi::c_int != 0;
+    (*internpix).initialized = true;
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
 #[no_mangle]
@@ -1727,7 +1727,7 @@ unsafe extern "C" fn s_pixelwands_to_zval(
         u2: C2RustUnnamed { next: 0 },
     };
     let mut i: ::core::ffi::c_ulong = 0;
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -1743,7 +1743,7 @@ unsafe extern "C" fn s_pixelwands_to_zval(
     while i < num_wands {
         object_init_ex(&raw mut obj, php_imagickpixel_sc_entry);
         internp = php_imagickpixel_fetch_object(obj.value.obj as *mut zend_object);
-        (*internp).initialized_via_iterator = 1 as ::core::ffi::c_int != 0;
+        (*internp).initialized_via_iterator = true;
         php_imagick_replace_pixelwand(internp, *wand_array.offset(i as isize));
         add_next_index_zval(return_value, &raw mut obj);
         i = i.wrapping_add(1);

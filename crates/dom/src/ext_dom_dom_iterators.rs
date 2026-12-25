@@ -1449,7 +1449,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -1756,7 +1756,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -1942,7 +1942,7 @@ unsafe extern "C" fn php_dom_iterator_current_key(
                 let mut __z_0: *mut zval = key;
                 let mut __s: *mut zend_string = dom_node_get_node_name_attribute_or_element(
                     curnode as *const xmlNode,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 );
                 (*__z_0).value.str_0 = __s as *mut zend_string;
                 (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
@@ -1951,7 +1951,7 @@ unsafe extern "C" fn php_dom_iterator_current_key(
                 let mut __s_0: *mut zend_string = zend_string_init(
                     (*curnode).name as *const ::core::ffi::c_char,
                     xmlStrlen((*curnode).name) as size_t,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 ) as *mut zend_string;
                 (*__z_1).value.str_0 = __s_0 as *mut zend_string;
                 (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
@@ -2060,7 +2060,7 @@ pub unsafe extern "C" fn php_dom_get_iterator(
         );
         return ::core::ptr::null_mut::<zend_object_iterator>();
     }
-    iterator = (if 0 != 0 {
+    iterator = (if false {
         if ::core::mem::size_of::<php_dom_iterator>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<php_dom_iterator>() as usize <= 16 as usize {

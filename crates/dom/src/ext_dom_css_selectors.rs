@@ -2475,7 +2475,7 @@ pub unsafe extern "C" fn dom_parent_node_query_selector_all(
     mut return_value: *mut zval,
     mut selectors_str: *const zend_string,
 ) {
-    let mut list: *mut HashTable = if 0 != 0 {
+    let mut list: *mut HashTable = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
             _zend_new_array_0()
         } else {

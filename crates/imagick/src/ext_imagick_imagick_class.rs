@@ -4386,7 +4386,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -4693,7 +4693,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -5327,8 +5327,8 @@ pub unsafe extern "C" fn zim_Imagick_adaptiveResizeImage(
     let mut height: zend_long = 0;
     let mut new_width: zend_long = 0;
     let mut new_height: zend_long = 0;
-    let mut bestfit: zend_bool = 0 as ::core::ffi::c_int != 0;
-    let mut legacy: zend_bool = 0 as ::core::ffi::c_int != 0;
+    let mut bestfit: zend_bool = false;
+    let mut legacy: zend_bool = false;
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
         b"ll|bb\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6036,7 +6036,7 @@ pub unsafe extern "C" fn zim_Imagick_setIteratorIndex(
         );
         return;
     }
-    (*intern).next_out_of_bound = 0 as ::core::ffi::c_int != 0;
+    (*intern).next_out_of_bound = false;
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
 #[no_mangle]
@@ -6302,7 +6302,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageProperty(
         let mut __s: *mut zend_string = zend_string_init(
             _s,
             strlen(_s),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -6471,7 +6471,7 @@ pub unsafe extern "C" fn zim_Imagick_identifyFormat(
         let mut __s: *mut zend_string = zend_string_init(
             _s,
             strlen(_s),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -6839,8 +6839,8 @@ pub unsafe extern "C" fn zim_Imagick_paintFloodfillImage(
     let mut status: MagickBooleanType = MagickFalse;
     let mut fill_wand: *mut PixelWand = ::core::ptr::null_mut::<PixelWand>();
     let mut border_wand: *mut PixelWand = ::core::ptr::null_mut::<PixelWand>();
-    let mut fill_allocated: zend_bool = 0 as ::core::ffi::c_int != 0;
-    let mut border_allocated: zend_bool = 0 as ::core::ffi::c_int != 0;
+    let mut fill_allocated: zend_bool = false;
+    let mut border_allocated: zend_bool = false;
     zend_error(
         E_DEPRECATED,
         b"%s::%s method is deprecated and it's use should be avoided\0" as *const u8
@@ -7003,7 +7003,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageProperties(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    let mut values: zend_bool = 1 as ::core::ffi::c_int != 0;
+    let mut values: zend_bool = true;
     let mut pattern: *mut ::core::ffi::c_char = b"*\0" as *const u8
         as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
     let mut properties: *mut *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -7057,7 +7057,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageProperties(
         );
         return;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -7100,7 +7100,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageProfiles(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    let mut values: zend_bool = 1 as ::core::ffi::c_int != 0;
+    let mut values: zend_bool = true;
     let mut pattern: *mut ::core::ffi::c_char = b"*\0" as *const u8
         as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
     let mut profiles: *mut *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -7154,7 +7154,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageProfiles(
         );
         return;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -7840,7 +7840,7 @@ pub unsafe extern "C" fn zim_Imagick_getFont(
         let mut __s: *mut zend_string = zend_string_init(
             _s,
             strlen(_s),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -8000,8 +8000,8 @@ pub unsafe extern "C" fn zim_Imagick_floodfillPaintImage(
     let mut fuzz: ::core::ffi::c_double = 0.;
     let mut fill_wand: *mut PixelWand = ::core::ptr::null_mut::<PixelWand>();
     let mut border_wand: *mut PixelWand = ::core::ptr::null_mut::<PixelWand>();
-    let mut fill_allocated: zend_bool = 0 as ::core::ffi::c_int != 0;
-    let mut border_allocated: zend_bool = 0 as ::core::ffi::c_int != 0;
+    let mut fill_allocated: zend_bool = false;
+    let mut border_allocated: zend_bool = false;
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
         b"zdzllb|l\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8095,8 +8095,8 @@ pub unsafe extern "C" fn zim_Imagick_opaquePaintImage(
     let mut channel: zend_long = DefaultChannels as ::core::ffi::c_int as zend_long;
     let mut fill_wand: *mut PixelWand = ::core::ptr::null_mut::<PixelWand>();
     let mut target_wand: *mut PixelWand = ::core::ptr::null_mut::<PixelWand>();
-    let mut fill_allocated: zend_bool = 0 as ::core::ffi::c_int != 0;
-    let mut target_allocated: zend_bool = 0 as ::core::ffi::c_int != 0;
+    let mut fill_allocated: zend_bool = false;
+    let mut target_allocated: zend_bool = false;
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
         b"zzdb|l\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8567,7 +8567,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageChannelRange(
         );
         return;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -9033,7 +9033,7 @@ pub unsafe extern "C" fn zim_Imagick_segmentImage(
     >();
     let mut status: MagickBooleanType = MagickFalse;
     let mut colorspace: zend_long = 0;
-    let mut verbose: zend_bool = 0 as ::core::ffi::c_int != 0;
+    let mut verbose: zend_bool = false;
     let mut cluster_threshold: ::core::ffi::c_double = 0.;
     let mut smooth_threshold: ::core::ffi::c_double = 0.;
     if zend_parse_parameters(
@@ -9309,7 +9309,7 @@ pub unsafe extern "C" fn zim_Imagick_exportImagePixels(
         as ::core::ffi::c_int;
     match storage {
         3 => {
-            float_array = (if 0 != 0 {
+            float_array = (if false {
                 if (map_size as usize)
                     .wrapping_mul(
                         ::core::mem::size_of::<::core::ffi::c_float>() as usize,
@@ -9530,7 +9530,7 @@ pub unsafe extern "C" fn zim_Imagick_exportImagePixels(
             if status as ::core::ffi::c_uint
                 != MagickFalse as ::core::ffi::c_int as ::core::ffi::c_uint
             {
-                let mut __arr: *mut zend_array = if 0 != 0 {
+                let mut __arr: *mut zend_array = if false {
                     if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                         _zend_new_array_0() as *mut zend_array
                     } else {
@@ -9555,7 +9555,7 @@ pub unsafe extern "C" fn zim_Imagick_exportImagePixels(
             }
         }
         2 => {
-            double_array = (if 0 != 0 {
+            double_array = (if false {
                 if (map_size as usize)
                     .wrapping_mul(
                         ::core::mem::size_of::<::core::ffi::c_double>() as usize,
@@ -9776,7 +9776,7 @@ pub unsafe extern "C" fn zim_Imagick_exportImagePixels(
             if status as ::core::ffi::c_uint
                 != MagickFalse as ::core::ffi::c_int as ::core::ffi::c_uint
             {
-                let mut __arr_0: *mut zend_array = if 0 != 0 {
+                let mut __arr_0: *mut zend_array = if false {
                     if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                         _zend_new_array_0() as *mut zend_array
                     } else {
@@ -9801,7 +9801,7 @@ pub unsafe extern "C" fn zim_Imagick_exportImagePixels(
             }
         }
         7 => {
-            short_array = (if 0 != 0 {
+            short_array = (if false {
                 if (map_size as usize)
                     .wrapping_mul(
                         ::core::mem::size_of::<::core::ffi::c_ushort>() as usize,
@@ -10022,7 +10022,7 @@ pub unsafe extern "C" fn zim_Imagick_exportImagePixels(
             if status as ::core::ffi::c_uint
                 != MagickFalse as ::core::ffi::c_int as ::core::ffi::c_uint
             {
-                let mut __arr_1: *mut zend_array = if 0 != 0 {
+                let mut __arr_1: *mut zend_array = if false {
                     if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                         _zend_new_array_0() as *mut zend_array
                     } else {
@@ -10047,7 +10047,7 @@ pub unsafe extern "C" fn zim_Imagick_exportImagePixels(
             }
         }
         4 | 5 => {
-            long_array = (if 0 != 0 {
+            long_array = (if false {
                 if (map_size as usize)
                     .wrapping_mul(::core::mem::size_of::<::core::ffi::c_uint>() as usize)
                     <= 8 as usize
@@ -10237,7 +10237,7 @@ pub unsafe extern "C" fn zim_Imagick_exportImagePixels(
             if status as ::core::ffi::c_uint
                 != MagickFalse as ::core::ffi::c_int as ::core::ffi::c_uint
             {
-                let mut __arr_2: *mut zend_array = if 0 != 0 {
+                let mut __arr_2: *mut zend_array = if false {
                     if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                         _zend_new_array_0() as *mut zend_array
                     } else {
@@ -10262,7 +10262,7 @@ pub unsafe extern "C" fn zim_Imagick_exportImagePixels(
             }
         }
         1 => {
-            char_array = (if 0 != 0 {
+            char_array = (if false {
                 if (map_size as usize)
                     .wrapping_mul(::core::mem::size_of::<::core::ffi::c_char>() as usize)
                     <= 8 as usize
@@ -10452,7 +10452,7 @@ pub unsafe extern "C" fn zim_Imagick_exportImagePixels(
             if status as ::core::ffi::c_uint
                 != MagickFalse as ::core::ffi::c_int as ::core::ffi::c_uint
             {
-                let mut __arr_3: *mut zend_array = if 0 != 0 {
+                let mut __arr_3: *mut zend_array = if false {
                     if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                         _zend_new_array_0() as *mut zend_array
                     } else {
@@ -10477,7 +10477,7 @@ pub unsafe extern "C" fn zim_Imagick_exportImagePixels(
             }
         }
         6 => {
-            quantum_array = (if 0 != 0 {
+            quantum_array = (if false {
                 if (map_size as usize)
                     .wrapping_mul(::core::mem::size_of::<Quantum>() as usize)
                     <= 8 as usize
@@ -10661,7 +10661,7 @@ pub unsafe extern "C" fn zim_Imagick_exportImagePixels(
             if status as ::core::ffi::c_uint
                 != MagickFalse as ::core::ffi::c_int as ::core::ffi::c_uint
             {
-                let mut __arr_4: *mut zend_array = if 0 != 0 {
+                let mut __arr_4: *mut zend_array = if false {
                     if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                         _zend_new_array_0() as *mut zend_array
                     } else {
@@ -10755,7 +10755,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageChannelKurtosis(
         );
         return;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -11158,7 +11158,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageArtifact(
         let mut __s: *mut zend_string = zend_string_init(
             _s,
             strlen(_s),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -11584,7 +11584,7 @@ pub unsafe extern "C" fn zim_Imagick___toString(
         let mut __s: *mut zend_string = zend_string_init(
             _s,
             strlen(_s),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -11598,7 +11598,7 @@ pub unsafe extern "C" fn zim_Imagick___toString(
         let mut __s_0: *mut zend_string = zend_string_init(
             _s_0,
             strlen(_s_0),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
@@ -11612,7 +11612,7 @@ pub unsafe extern "C" fn zim_Imagick___toString(
     let mut __s_1: *mut zend_string = zend_string_init(
         image as *mut ::core::ffi::c_char,
         image_size,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z_1).value.str_0 = __s_1 as *mut zend_string;
     (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
@@ -11676,7 +11676,7 @@ pub unsafe extern "C" fn zim_Imagick_queryFormats(
         return;
     }
     supported_formats = MagickQueryFormats(pattern, &raw mut num_formats);
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -11728,7 +11728,7 @@ pub unsafe extern "C" fn zim_Imagick_queryFonts(
         return;
     }
     fonts = MagickQueryFonts(pattern, &raw mut num_fonts);
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -11780,8 +11780,8 @@ pub unsafe extern "C" fn zim_Imagick_queryFontMetrics(
         ::core::ffi::c_double,
     >();
     multiline = ::core::ptr::null_mut::<zval>();
-    remove_canvas = 0 as ::core::ffi::c_int != 0;
-    query_multiline = 0 as ::core::ffi::c_int != 0;
+    remove_canvas = false;
+    query_multiline = false;
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
         b"Os|z!\0" as *const u8 as *const ::core::ffi::c_char,
@@ -11796,12 +11796,12 @@ pub unsafe extern "C" fn zim_Imagick_queryFontMetrics(
     }
     if php_zend_type_core::ptr_is_absent(multiline.is_null()) {
         if !strchr(text, '\n' as i32).is_null() {
-            query_multiline = 1 as ::core::ffi::c_int != 0;
+            query_multiline = true;
         }
     } else {
         convert_to_boolean(multiline as *mut zval);
         if zval_get_type(multiline) as ::core::ffi::c_int == IS_TRUE {
-            query_multiline = 1 as ::core::ffi::c_int != 0;
+            query_multiline = true;
         }
     }
     intern = php_imagick_fetch_object(
@@ -11845,7 +11845,7 @@ pub unsafe extern "C" fn zim_Imagick_queryFontMetrics(
             );
             return;
         }
-        remove_canvas = 1 as ::core::ffi::c_int != 0;
+        remove_canvas = true;
     }
     if query_multiline {
         metrics = MagickQueryMultilineFontMetrics(
@@ -11878,7 +11878,7 @@ pub unsafe extern "C" fn zim_Imagick_queryFontMetrics(
             u2: C2RustUnnamed { next: 0 },
         };
         pbounding = &raw mut bounding;
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -11925,7 +11925,7 @@ pub unsafe extern "C" fn zim_Imagick_queryFontMetrics(
             b"maxHorizontalAdvance\0" as *const u8 as *const ::core::ffi::c_char,
             *metrics.offset(6 as ::core::ffi::c_int as isize),
         );
-        let mut __arr_0: *mut zend_array = if 0 != 0 {
+        let mut __arr_0: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -12047,7 +12047,7 @@ pub unsafe extern "C" fn zim_Imagick_current(
     if !(zval_get_type(__zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if 1 as ::core::ffi::c_int != 0 && 0 as ::core::ffi::c_int == 0 {
+        if true && 0 as ::core::ffi::c_int == 0 {
             let mut _z1: *mut zval = __z;
             let mut _z2: *const zval = __zv;
             let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -12075,7 +12075,7 @@ pub unsafe extern "C" fn zim_Imagick_current(
         if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc_1).gc);
         }
-        if 0 as ::core::ffi::c_int != 0 || 1 as ::core::ffi::c_int == 0 {
+        if false || 1 as ::core::ffi::c_int == 0 {
             zval_ptr_dtor(__zv as *mut zval);
         }
     };
@@ -12662,8 +12662,8 @@ pub unsafe extern "C" fn zim_Imagick_scaleImage(
         php_imagick_object,
     >();
     let mut status: MagickBooleanType = MagickFalse;
-    let mut bestfit: zend_bool = 0 as ::core::ffi::c_int != 0;
-    let mut legacy: zend_bool = 0 as ::core::ffi::c_int != 0;
+    let mut bestfit: zend_bool = false;
+    let mut legacy: zend_bool = false;
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
         b"ll|bb\0" as *const u8 as *const ::core::ffi::c_char,
@@ -13197,8 +13197,8 @@ pub unsafe extern "C" fn zim_Imagick_colorFloodfillImage(
     let mut status: MagickBooleanType = MagickFalse;
     let mut fill_wand: *mut PixelWand = ::core::ptr::null_mut::<PixelWand>();
     let mut border_wand: *mut PixelWand = ::core::ptr::null_mut::<PixelWand>();
-    let mut fill_allocated: zend_bool = 0 as ::core::ffi::c_int != 0;
-    let mut border_allocated: zend_bool = 0 as ::core::ffi::c_int != 0;
+    let mut fill_allocated: zend_bool = false;
+    let mut border_allocated: zend_bool = false;
     zend_error(
         E_DEPRECATED,
         b"%s::%s method is deprecated and it's use should be avoided\0" as *const u8
@@ -14183,8 +14183,8 @@ pub unsafe extern "C" fn zim_Imagick_paintOpaqueImage(
     let mut channel: zend_long = DefaultChannels as ::core::ffi::c_int as zend_long;
     let mut target_wand: *mut PixelWand = ::core::ptr::null_mut::<PixelWand>();
     let mut fill_wand: *mut PixelWand = ::core::ptr::null_mut::<PixelWand>();
-    let mut target_allocated: zend_bool = 0 as ::core::ffi::c_int != 0;
-    let mut fill_allocated: zend_bool = 0 as ::core::ffi::c_int != 0;
+    let mut target_allocated: zend_bool = false;
+    let mut fill_allocated: zend_bool = false;
     zend_error(
         E_DEPRECATED,
         b"%s::%s method is deprecated and it's use should be avoided\0" as *const u8
@@ -14728,7 +14728,7 @@ pub unsafe extern "C" fn zim_Imagick_removeImageProfile(
     let mut __s: *mut zend_string = zend_string_init(
         _s,
         strlen(_s),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -14887,14 +14887,14 @@ pub unsafe extern "C" fn zim_Imagick_setImageBiasQuantum(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    s_set_image_bias(execute_data, return_value, 1 as ::core::ffi::c_int != 0);
+    s_set_image_bias(execute_data, return_value, true);
 }
 #[no_mangle]
 pub unsafe extern "C" fn zim_Imagick_setImageBias(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    s_set_image_bias(execute_data, return_value, 0 as ::core::ffi::c_int != 0);
+    s_set_image_bias(execute_data, return_value, false);
 }
 #[no_mangle]
 pub unsafe extern "C" fn zim_Imagick_setImageBluePrimary(
@@ -15811,7 +15811,7 @@ pub unsafe extern "C" fn zim_Imagick_tintImage(
     let mut opacity_wand: *mut PixelWand = ::core::ptr::null_mut::<PixelWand>();
     let mut tint_allocated: zend_bool = false;
     let mut opacity_allocated: zend_bool = false;
-    let mut legacy: zend_bool = 0 as ::core::ffi::c_int != 0;
+    let mut legacy: zend_bool = false;
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
         b"zz|b\0" as *const u8 as *const ::core::ffi::c_char,
@@ -16622,7 +16622,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageGeometry(
     }
     width = MagickGetImageWidth((*intern).magick_wand) as ::core::ffi::c_long;
     height = MagickGetImageHeight((*intern).magick_wand) as ::core::ffi::c_long;
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -16697,7 +16697,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageAttribute(
     let mut __s: *mut zend_string = zend_string_init(
         _s,
         strlen(_s),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -16822,7 +16822,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageBluePrimary(
         );
         return;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -17075,7 +17075,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageChannelExtrema(
         );
         return;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -17150,7 +17150,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageChannelMean(
         );
         return;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -17231,7 +17231,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageChannelStatistics(
         return;
     }
     statistics = MagickGetImageChannelStatistics((*intern).magick_wand);
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -17245,7 +17245,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageChannelStatistics(
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     i = 0 as ::core::ffi::c_uint;
     while i < elements {
-        let mut __arr_0: *mut zend_array = if 0 != 0 {
+        let mut __arr_0: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -17642,7 +17642,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageExtrema(
         );
         return;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -17796,7 +17796,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageGreenPrimary(
         );
         return;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -17899,7 +17899,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageHistogram(
         return;
     }
     wand_array = MagickGetImageHistogram((*intern).magick_wand, &raw mut colors);
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -18133,7 +18133,7 @@ pub unsafe extern "C" fn zim_Imagick_getImagePage(
         );
         return;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -18285,7 +18285,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageProfile(
         let mut __s: *mut zend_string = zend_string_init(
             profile,
             length,
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -18349,7 +18349,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageRedPrimary(
         );
         return;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -18455,7 +18455,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageResolution(
         );
         return;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -18555,7 +18555,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageSignature(
     let mut __s: *mut zend_string = zend_string_init(
         _s,
         strlen(_s),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -18778,7 +18778,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageWhitePoint(
         );
         return;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -18883,23 +18883,23 @@ unsafe extern "C" fn s_resize_bounding_box(
     let mut extent_y: zend_long = 0;
     if !php_imagick_thumbnail_dimensions(
         magick_wand,
-        1 as ::core::ffi::c_int != 0,
+        true,
         box_width,
         box_height,
         &raw mut new_width,
         &raw mut new_height,
         legacy,
     ) {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     if MagickThumbnailImage(magick_wand, new_width as size_t, new_height as size_t)
         as ::core::ffi::c_uint
         == MagickFalse as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     if !fill {
-        return 1 as ::core::ffi::c_int != 0;
+        return true;
     }
     extent_x = if box_width > new_width {
         (box_width - new_width) / 2 as zend_long
@@ -18919,9 +18919,9 @@ unsafe extern "C" fn s_resize_bounding_box(
         extent_y as ssize_t * -(1 as ::core::ffi::c_int) as ssize_t,
     ) as ::core::ffi::c_uint == MagickFalse as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[no_mangle]
 pub unsafe extern "C" fn zim_Imagick_thumbnailImage(
@@ -18935,11 +18935,11 @@ pub unsafe extern "C" fn zim_Imagick_thumbnailImage(
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
-    let mut bestfit: zend_bool = 0 as ::core::ffi::c_int != 0;
-    let mut fill: zend_bool = 0 as ::core::ffi::c_int != 0;
-    let mut legacy: zend_bool = 0 as ::core::ffi::c_int != 0;
-    let mut width_is_null: bool = 0 as ::core::ffi::c_int != 0;
-    let mut height_is_null: bool = 0 as ::core::ffi::c_int != 0;
+    let mut bestfit: zend_bool = false;
+    let mut fill: zend_bool = false;
+    let mut legacy: zend_bool = false;
+    let mut width_is_null: bool = false;
+    let mut height_is_null: bool = false;
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
         b"l!l!|bbb\0" as *const u8 as *const ::core::ffi::c_char,
@@ -19081,7 +19081,7 @@ pub unsafe extern "C" fn zim_Imagick_calculateCrop(
     let mut new_height: zend_long = 0;
     let mut offset_x: zend_long = 0;
     let mut offset_y: zend_long = 0;
-    let mut legacy: zend_bool = 0 as ::core::ffi::c_int != 0;
+    let mut legacy: zend_bool = false;
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
         b"llll|b\0" as *const u8 as *const ::core::ffi::c_char,
@@ -19114,7 +19114,7 @@ pub unsafe extern "C" fn zim_Imagick_calculateCrop(
         &raw mut offset_y,
         legacy,
     );
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -19161,9 +19161,9 @@ unsafe extern "C" fn s_crop_thumbnail_image(
     let mut orig_height: zend_long = MagickGetImageHeight(magick_wand) as zend_long;
     if orig_width == desired_width && orig_height == desired_height {
         if php_zend_type_core::value_is_zero(MagickStripImage(magick_wand) as u64) {
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
-        return 1 as ::core::ffi::c_int != 0;
+        return true;
     }
     s_calculate_crop(
         orig_width,
@@ -19180,10 +19180,10 @@ unsafe extern "C" fn s_crop_thumbnail_image(
         as ::core::ffi::c_uint
         == MagickFalse as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     if new_width == desired_width && new_height == desired_height {
-        return 1 as ::core::ffi::c_int != 0;
+        return true;
     }
     if MagickCropImage(
         magick_wand,
@@ -19193,7 +19193,7 @@ unsafe extern "C" fn s_crop_thumbnail_image(
         offset_y as ssize_t,
     ) as ::core::ffi::c_uint == MagickFalse as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     MagickSetImagePage(
         magick_wand,
@@ -19202,7 +19202,7 @@ unsafe extern "C" fn s_crop_thumbnail_image(
         0 as ssize_t,
         0 as ssize_t,
     );
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[no_mangle]
 pub unsafe extern "C" fn zim_Imagick_cropThumbnailImage(
@@ -19211,7 +19211,7 @@ pub unsafe extern "C" fn zim_Imagick_cropThumbnailImage(
 ) {
     let mut crop_width: zend_long = 0;
     let mut crop_height: zend_long = 0;
-    let mut legacy: zend_bool = 0 as ::core::ffi::c_int != 0;
+    let mut legacy: zend_bool = false;
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -19284,7 +19284,7 @@ pub unsafe extern "C" fn zim_Imagick_resetIterator(
     if php_zend_type_core::ptr_is_absent((*intern).magick_wand.is_null()) {
         return;
     }
-    (*intern).next_out_of_bound = 0 as ::core::ffi::c_int != 0;
+    (*intern).next_out_of_bound = false;
     MagickResetIterator((*intern).magick_wand);
 }
 #[no_mangle]
@@ -19320,7 +19320,7 @@ pub unsafe extern "C" fn zim_Imagick_rewind(
     if php_zend_type_core::ptr_is_absent((*intern).magick_wand.is_null()) {
         return;
     }
-    (*intern).next_out_of_bound = 0 as ::core::ffi::c_int != 0;
+    (*intern).next_out_of_bound = false;
     MagickSetFirstIterator((*intern).magick_wand);
 }
 #[no_mangle]
@@ -19357,7 +19357,7 @@ pub unsafe extern "C" fn zim_Imagick_setFirstIterator(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    (*intern).next_out_of_bound = 0 as ::core::ffi::c_int != 0;
+    (*intern).next_out_of_bound = false;
     MagickSetFirstIterator((*intern).magick_wand);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
@@ -19395,7 +19395,7 @@ pub unsafe extern "C" fn zim_Imagick_setLastIterator(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    (*intern).next_out_of_bound = 0 as ::core::ffi::c_int != 0;
+    (*intern).next_out_of_bound = false;
     MagickSetLastIterator((*intern).magick_wand);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
@@ -19437,7 +19437,7 @@ pub unsafe extern "C" fn zim_Imagick_previousImage(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    (*intern).next_out_of_bound = 0 as ::core::ffi::c_int != 0;
+    (*intern).next_out_of_bound = false;
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
 #[no_mangle]
@@ -19475,7 +19475,7 @@ pub unsafe extern "C" fn zim_Imagick_next(
     if status as ::core::ffi::c_uint
         == MagickFalse as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        (*intern).next_out_of_bound = 1 as ::core::ffi::c_int != 0;
+        (*intern).next_out_of_bound = true;
     }
 }
 #[no_mangle]
@@ -19513,7 +19513,7 @@ pub unsafe extern "C" fn zim_Imagick_nextImage(
     if status as ::core::ffi::c_uint
         == MagickFalse as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        (*intern).next_out_of_bound = 1 as ::core::ffi::c_int != 0;
+        (*intern).next_out_of_bound = true;
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -19674,7 +19674,7 @@ pub unsafe extern "C" fn zim_Imagick_setImageIndex(
         );
         return;
     }
-    (*intern).next_out_of_bound = 0 as ::core::ffi::c_int != 0;
+    (*intern).next_out_of_bound = false;
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
 #[no_mangle]
@@ -19723,7 +19723,7 @@ pub unsafe extern "C" fn zim_Imagick_removeImage(
         );
         return;
     }
-    (*intern).next_out_of_bound = 0 as ::core::ffi::c_int != 0;
+    (*intern).next_out_of_bound = false;
     MagickSetLastIterator((*intern).magick_wand);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
@@ -19774,7 +19774,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageFilename(
     let mut __s: *mut zend_string = zend_string_init(
         _s,
         strlen(_s),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -19883,7 +19883,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageBlob(
     let mut __s: *mut zend_string = zend_string_init(
         image_contents as *mut ::core::ffi::c_char,
         image_size,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -19968,7 +19968,7 @@ pub unsafe extern "C" fn zim_Imagick_getImagesBlob(
     let mut __s: *mut zend_string = zend_string_init(
         image_contents as *mut ::core::ffi::c_char,
         image_size,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -20028,7 +20028,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageFormat(
     let mut __s: *mut zend_string = zend_string_init(
         _s,
         strlen(_s),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -20103,7 +20103,7 @@ pub unsafe extern "C" fn zim_Imagick_getImageMimeType(
     let mut __s: *mut zend_string = zend_string_init(
         _s,
         strlen(_s),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -20172,7 +20172,7 @@ unsafe extern "C" fn s_add_named_strings(
         &raw mut last_ptr,
     );
     while (found as size_t) < num_keys && php_zend_type_core::ptr_is_present(line.is_null()) {
-        line_string = zend_string_init(line, strlen(line), 0 as ::core::ffi::c_int != 0)
+        line_string = zend_string_init(line, strlen(line), false)
             as *mut zend_string;
         trim = php_trim(
             line_string,
@@ -20230,7 +20230,7 @@ pub unsafe extern "C" fn zim_Imagick_identifyImage(
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
-    let mut append_raw_string: zend_bool = 0 as ::core::ffi::c_int != 0;
+    let mut append_raw_string: zend_bool = false;
     let mut x: ::core::ffi::c_double = 0.;
     let mut y: ::core::ffi::c_double = 0.;
     let mut array: zval = _zval_struct {
@@ -20264,7 +20264,7 @@ pub unsafe extern "C" fn zim_Imagick_identifyImage(
         return;
     }
     identify = MagickIdentifyImage((*intern).magick_wand);
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -20318,7 +20318,7 @@ pub unsafe extern "C" fn zim_Imagick_identifyImage(
         );
     }
     s_add_named_strings(return_value, identify);
-    let mut __arr_0: *mut zend_array = if 0 != 0 {
+    let mut __arr_0: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -20354,7 +20354,7 @@ pub unsafe extern "C" fn zim_Imagick_identifyImage(
             u1: C2RustUnnamed_0 { type_info: 0 },
             u2: C2RustUnnamed { next: 0 },
         };
-        let mut __arr_1: *mut zend_array = if 0 != 0 {
+        let mut __arr_1: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -20856,7 +20856,7 @@ pub unsafe extern "C" fn zim_Imagick_colorizeImage(
     let mut opacity_wand: *mut PixelWand = ::core::ptr::null_mut::<PixelWand>();
     let mut color_allocated: zend_bool = false;
     let mut opacity_allocated: zend_bool = false;
-    let mut legacy: zend_bool = 0 as ::core::ffi::c_int != 0;
+    let mut legacy: zend_bool = false;
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
         b"zz|b\0" as *const u8 as *const ::core::ffi::c_char,
@@ -21016,7 +21016,7 @@ pub unsafe extern "C" fn zim_Imagick_compareImageChannels(
         return;
     }
     pNewWand = &raw mut new_wand;
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -21533,7 +21533,7 @@ pub unsafe extern "C" fn zim_Imagick_compareImages(
         return;
     }
     pNewWand = &raw mut new_wand;
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -22349,7 +22349,7 @@ pub unsafe extern "C" fn zim_Imagick_writeImage(
         ::core::ffi::c_char,
     >();
     let mut filename_len: size_t = 0 as size_t;
-    let mut free_filename: zend_bool = 0 as ::core::ffi::c_int != 0;
+    let mut free_filename: zend_bool = false;
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -22397,7 +22397,7 @@ pub unsafe extern "C" fn zim_Imagick_writeImage(
             return;
         }
         filename_len = strlen(filename);
-        free_filename = 1 as ::core::ffi::c_int != 0;
+        free_filename = true;
     }
     if php_zend_type_core::value_is_zero(filename_len) {
         php_imagick_throw_exception(
@@ -22418,7 +22418,7 @@ pub unsafe extern "C" fn zim_Imagick_writeImage(
         intern,
         &raw mut file,
         ImagickWriteImage,
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     php_imagick_file_deinit(&raw mut file);
     if rc as ::core::ffi::c_uint
@@ -24313,8 +24313,8 @@ pub unsafe extern "C" fn zim_Imagick_resizeImage(
         php_imagick_object,
     >();
     let mut status: MagickBooleanType = MagickFalse;
-    let mut bestfit: zend_bool = 0 as ::core::ffi::c_int != 0;
-    let mut legacy: zend_bool = 0 as ::core::ffi::c_int != 0;
+    let mut bestfit: zend_bool = false;
+    let mut legacy: zend_bool = false;
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
         b"llld|bb\0" as *const u8 as *const ::core::ffi::c_char,
@@ -24729,7 +24729,7 @@ pub unsafe extern "C" fn zim_Imagick_getCopyright(
     let mut __s: *mut zend_string = zend_string_init(
         _s,
         strlen(_s),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -24760,7 +24760,7 @@ pub unsafe extern "C" fn zim_Imagick_getConfigureOptions(
         return;
     }
     result = MagickQueryConfigureOptions(pattern, &raw mut number_options);
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -24807,7 +24807,7 @@ pub unsafe extern "C" fn zim_Imagick_getFeatures(
     let mut __s: *mut zend_string = zend_string_init(
         _s,
         strlen(_s),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -24852,7 +24852,7 @@ pub unsafe extern "C" fn zim_Imagick_getFilename(
         let mut __s: *mut zend_string = zend_string_init(
             _s,
             strlen(_s),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -24902,7 +24902,7 @@ pub unsafe extern "C" fn zim_Imagick_getFormat(
         let mut __s: *mut zend_string = zend_string_init(
             _s,
             strlen(_s),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -24938,7 +24938,7 @@ pub unsafe extern "C" fn zim_Imagick_getHomeURL(
         let mut __s: *mut zend_string = zend_string_init(
             _s,
             strlen(_s),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -25024,7 +25024,7 @@ pub unsafe extern "C" fn zim_Imagick_getOption(
         let mut __s: *mut zend_string = zend_string_init(
             _s,
             strlen(_s),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -25059,7 +25059,7 @@ pub unsafe extern "C" fn zim_Imagick_getPackageName(
     let mut __s: *mut zend_string = zend_string_init(
         _s,
         strlen(_s),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -25115,7 +25115,7 @@ pub unsafe extern "C" fn zim_Imagick_getPage(
         );
         return;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -25209,7 +25209,7 @@ pub unsafe extern "C" fn zim_Imagick_getQuantumDepth(
         return;
     }
     quantum_depth = MagickGetQuantumDepth(&raw mut depth);
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -25253,7 +25253,7 @@ pub unsafe extern "C" fn zim_Imagick_getQuantumRange(
         return;
     }
     quantum_range = MagickGetQuantumRange(&raw mut range);
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -25301,7 +25301,7 @@ pub unsafe extern "C" fn zim_Imagick_getReleaseDate(
     let mut __s: *mut zend_string = zend_string_init(
         _s,
         strlen(_s),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -25382,7 +25382,7 @@ pub unsafe extern "C" fn zim_Imagick_getSamplingFactors(
         (*intern).magick_wand,
         &raw mut number_factors,
     );
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -25444,7 +25444,7 @@ pub unsafe extern "C" fn zim_Imagick_getSize(
         );
         return;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -25489,7 +25489,7 @@ pub unsafe extern "C" fn zim_Imagick_getVersion(
     }
     version_string = MagickGetVersion(&raw mut version_number)
         as *mut ::core::ffi::c_char;
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -25523,7 +25523,7 @@ pub unsafe extern "C" fn zim_Imagick_setBackgroundColor(
     >();
     let mut status: MagickBooleanType = MagickFalse;
     let mut background_wand: *mut PixelWand = ::core::ptr::null_mut::<PixelWand>();
-    let mut allocated: zend_bool = 0 as ::core::ffi::c_int != 0;
+    let mut allocated: zend_bool = false;
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
         b"z\0" as *const u8 as *const ::core::ffi::c_char,
@@ -25989,7 +25989,7 @@ pub unsafe extern "C" fn zim_Imagick_setProgressMonitor(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    callback = (if 0 != 0 {
+    callback = (if false {
         if ::core::mem::size_of::<php_imagick_callback>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<php_imagick_callback>() as usize <= 16 as usize
@@ -26757,7 +26757,7 @@ pub unsafe extern "C" fn zim_Imagick_subimageMatch(
         (*__z).u1.type_info = IS_DOUBLE as uint32_t;
     }
     if php_zend_type_core::ptr_is_present(z_best_match_offset.is_null()) {
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -26878,7 +26878,7 @@ pub unsafe extern "C" fn zim_Imagick_getRegistry(
         let mut __s: *mut zend_string = zend_string_init(
             _s,
             strlen(_s),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -26912,7 +26912,7 @@ pub unsafe extern "C" fn zim_Imagick_listRegistry(
     {
         return;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {

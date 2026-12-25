@@ -1428,7 +1428,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -1735,7 +1735,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -1979,7 +1979,7 @@ unsafe extern "C" fn php_dom_libxml_ns_mapper_ensure_prefix_map(
         as *mut zval;
     let mut prefix_map: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     if php_zend_type_core::ptr_is_absent(zv.is_null()) {
-        prefix_map = (if 0 != 0 {
+        prefix_map = (if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -2057,7 +2057,7 @@ unsafe extern "C" fn php_dom_libxml_ns_mapper_ensure_prefix_map(
                 php_dom_libxml_ns_mapper_prefix_map_element_dtor
                     as unsafe extern "C" fn(*mut zval) -> (),
             ),
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
         let mut zv_prefix_map: zval = _zval_struct {
             value: _zend_value { lval: 0 },
@@ -2131,7 +2131,7 @@ unsafe extern "C" fn dom_create_owned_ns(
     mut prefix: *mut zend_string,
     mut uri: *mut zend_string,
 ) -> xmlNsPtr {
-    let mut ns: xmlNsPtr = (if 0 != 0 {
+    let mut ns: xmlNsPtr = (if false {
         if ::core::mem::size_of::<xmlNs>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<xmlNs>() as usize <= 16 as usize {
@@ -2596,7 +2596,7 @@ pub unsafe extern "C" fn php_dom_libxml_reconcile_modern(
         &raw mut ctx.old_ns_to_new_ns_ptr,
         0 as uint32_t,
         None,
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     ctx.last_mapped_src = ::core::ptr::null_mut::<xmlNs>();
     ctx.last_mapped_dst = ::core::ptr::null_mut::<xmlNs>();
@@ -2657,7 +2657,7 @@ pub unsafe extern "C" fn php_dom_get_in_scope_ns(
         &raw mut tmp_prefix_to_ns_table,
         0 as uint32_t,
         None,
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     zend_hash_real_init_mixed(&raw mut tmp_prefix_to_ns_table);
     let mut cur: *const xmlNode = node;
@@ -2724,7 +2724,7 @@ pub unsafe extern "C" fn php_dom_get_in_scope_ns(
         .offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
-        if 0 as ::core::ffi::c_int != 0
+        if false
             && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z = (*_z).value.zv as *mut zval;
@@ -2939,7 +2939,7 @@ pub unsafe extern "C" fn dom_unlink_ns_decls(mut links: *mut HashTable) {
         .offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
-        if 0 as ::core::ffi::c_int != 0
+        if false
             && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z = (*_z).value.zv as *mut zval;
