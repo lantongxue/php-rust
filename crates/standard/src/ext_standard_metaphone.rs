@@ -1088,7 +1088,7 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
     mut frameless: bool,
 ) -> bool {
     if check_null {
-        *is_null = 0 as ::core::ffi::c_int != 0;
+        *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -1098,14 +1098,14 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
     {
-        *is_null = 1 as ::core::ffi::c_int != 0;
+        *is_null = true;
         *dest = 0 as zend_long;
     } else if frameless {
         return zend_flf_parse_arg_long_slow(arg, dest, arg_num);
     } else {
         return zend_parse_arg_long_slow(arg, dest, arg_num);
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_long(
@@ -1139,7 +1139,7 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
     } else {
         return zend_parse_arg_str_slow(arg, dest, arg_num);
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_str(
@@ -1180,7 +1180,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -1487,7 +1487,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -1561,7 +1561,7 @@ unsafe extern "C" fn zend_string_fextend(
                         & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
                 )
             }) as *mut zend_string;
-            if (if 0 != 0 {
+            if (if false {
                 fallible as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
@@ -1576,7 +1576,7 @@ unsafe extern "C" fn zend_string_fextend(
         }
     }
     ret = zend_string_falloc(len, persistent, fallible);
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -1620,8 +1620,8 @@ pub unsafe extern "C" fn zif_metaphone(
     let mut _arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut _expected_type: zend_expected_type = Z_EXPECTED_LONG;
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_71: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -1650,18 +1650,18 @@ pub unsafe extern "C" fn zif_metaphone(
             _ => {
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
-                if !zend_parse_arg_str(_arg, &raw mut str, 0 as ::core::ffi::c_int != 0, _i)
+                if !zend_parse_arg_str(_arg, &raw mut str, false, _i)
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                    _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
                     } else {
                         Z_EXPECTED_STRING as ::core::ffi::c_int
                     }) as zend_expected_type;
                     _error_code = ZPP_ERROR_WRONG_ARG;
                 } else {
-                    _optional = 1 as ::core::ffi::c_int != 0;
+                    _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
                         if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -1681,13 +1681,13 @@ pub unsafe extern "C" fn zif_metaphone(
                                 _arg,
                                 &raw mut phones,
                                 &raw mut _dummy,
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                                 _i,
                             ) as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
                             {
-                                _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                                _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
                                 } else {
                                     Z_EXPECTED_LONG as ::core::ffi::c_int

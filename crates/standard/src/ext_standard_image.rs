@@ -1903,7 +1903,7 @@ unsafe extern "C" fn zend_str_has_nul_byte(mut str: *const zend_string) -> bool 
 }
 #[inline(always)]
 unsafe extern "C" fn zend_try_array_init_size(mut zv: *mut zval, mut size: uint32_t) -> *mut zval {
-    let mut arr: *mut zend_array = if 0 != 0 {
+    let mut arr: *mut zend_array = if false {
         if size <= HT_MIN_SIZE as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -1951,29 +1951,29 @@ unsafe extern "C" fn zend_parse_arg_bool_ex(
     mut frameless: bool,
 ) -> bool {
     if check_null {
-        *is_null = 0 as ::core::ffi::c_int != 0;
+        *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 3 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
-        *dest = 1 as ::core::ffi::c_int != 0;
+        *dest = true;
     } else if (zval_get_type(arg) as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        *dest = 0 as ::core::ffi::c_int != 0;
+        *dest = false;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
     {
-        *is_null = 1 as ::core::ffi::c_int != 0;
-        *dest = 0 as ::core::ffi::c_int != 0;
+        *is_null = true;
+        *dest = false;
     } else if frameless {
         return zend_flf_parse_arg_bool_slow(arg, dest, arg_num);
     } else {
         return zend_parse_arg_bool_slow(arg, dest, arg_num);
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_bool(
@@ -1995,7 +1995,7 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
     mut frameless: bool,
 ) -> bool {
     if check_null {
-        *is_null = 0 as ::core::ffi::c_int != 0;
+        *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -2005,14 +2005,14 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
     {
-        *is_null = 1 as ::core::ffi::c_int != 0;
+        *is_null = true;
         *dest = 0 as zend_long;
     } else if frameless {
         return zend_flf_parse_arg_long_slow(arg, dest, arg_num);
     } else {
         return zend_parse_arg_long_slow(arg, dest, arg_num);
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_long(
@@ -2046,7 +2046,7 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
     } else {
         return zend_parse_arg_str_slow(arg, dest, arg_num);
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_str(
@@ -2097,7 +2097,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2404,7 +2404,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -2801,7 +2801,7 @@ unsafe extern "C" fn php_handle_swc(mut stream: *mut php_stream) -> *mut php_gfx
         bufz = _php_stream_copy_to_mem(
             stream,
             -(1 as ::core::ffi::c_int) as size_t,
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
         if php_zend_type_core::ptr_is_absent(bufz.is_null()) {
             _efree(b as *mut ::core::ffi::c_void);
@@ -2836,7 +2836,7 @@ unsafe extern "C" fn php_handle_swc(mut stream: *mut php_stream) -> *mut php_gfx
                     _efree(b as *mut ::core::ffi::c_void);
                     zend_string_release_ex(
                         bufz as *mut zend_string,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                     _efree(buf as *mut ::core::ffi::c_void);
                     return ::core::ptr::null_mut::<php_gfxinfo>();
@@ -2857,7 +2857,7 @@ unsafe extern "C" fn php_handle_swc(mut stream: *mut php_stream) -> *mut php_gfx
         if php_zend_type_core::ptr_is_present(bufz.is_null()) {
             zend_string_release_ex(
                 bufz as *mut zend_string,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
         }
         if status == Z_OK {
@@ -3065,7 +3065,7 @@ unsafe extern "C" fn php_read_APP(
         return 0 as ::core::ffi::c_int;
     }
     length = length.wrapping_sub(2 as size_t);
-    buffer = (if 0 != 0 {
+    buffer = (if false {
         if length <= 8 as size_t {
             _emalloc_8()
         } else if length <= 16 as size_t {
@@ -3479,7 +3479,7 @@ unsafe extern "C" fn php_handle_tiff(
         return ::core::ptr::null_mut::<php_gfxinfo>();
     }
     ifd_size = 2 as size_t;
-    ifd_data = (if 0 != 0 {
+    ifd_data = (if false {
         if ifd_size <= 8 as size_t {
             _emalloc_8()
         } else if ifd_size <= 16 as size_t {
@@ -4199,8 +4199,8 @@ pub unsafe extern "C" fn zif_image_type_to_mime_type(
     let mut _arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut _expected_type: zend_expected_type = Z_EXPECTED_LONG;
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -4233,12 +4233,12 @@ pub unsafe extern "C" fn zif_image_type_to_mime_type(
                     _arg,
                     &raw mut p_image_type,
                     &raw mut _dummy,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                     _i,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                    _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
                     } else {
                         Z_EXPECTED_LONG as ::core::ffi::c_int
@@ -4258,7 +4258,7 @@ pub unsafe extern "C" fn zif_image_type_to_mime_type(
         php_image_type_to_mime_type(p_image_type as ::core::ffi::c_int);
     let mut __z_0: *mut zval = return_value;
     let mut __s: *mut zend_string =
-        zend_string_init(_s, strlen(_s), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+        zend_string_init(_s, strlen(_s), false) as *mut zend_string;
     (*__z_0).value.str_0 = __s as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
 }
@@ -4268,7 +4268,7 @@ pub unsafe extern "C" fn zif_image_type_to_extension(
     mut return_value: *mut zval,
 ) {
     let mut image_type: zend_long = 0;
-    let mut inc_dot: bool = 1 as ::core::ffi::c_int != 0;
+    let mut inc_dot: bool = true;
     let mut imgext: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -4279,8 +4279,8 @@ pub unsafe extern "C" fn zif_image_type_to_extension(
     let mut _arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut _expected_type: zend_expected_type = Z_EXPECTED_LONG;
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_71: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -4313,19 +4313,19 @@ pub unsafe extern "C" fn zif_image_type_to_extension(
                     _arg,
                     &raw mut image_type,
                     &raw mut _dummy,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                     _i,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                    _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
                     } else {
                         Z_EXPECTED_LONG as ::core::ffi::c_int
                     }) as zend_expected_type;
                     _error_code = ZPP_ERROR_WRONG_ARG;
                 } else {
-                    _optional = 1 as ::core::ffi::c_int != 0;
+                    _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
                         if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -4345,13 +4345,13 @@ pub unsafe extern "C" fn zif_image_type_to_extension(
                                 _arg,
                                 &raw mut inc_dot,
                                 &raw mut _dummy,
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                                 _i,
                             ) as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
                             {
-                                _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                                _expected_type = (if false {
                                     Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
                                 } else {
                                     Z_EXPECTED_BOOL as ::core::ffi::c_int
@@ -4437,7 +4437,7 @@ pub unsafe extern "C" fn zif_image_type_to_extension(
             imgext.offset(!inc_dot as ::core::ffi::c_int as isize) as *const ::core::ffi::c_char;
         let mut __z_1: *mut zval = return_value;
         let mut __s: *mut zend_string =
-            zend_string_init(_s, strlen(_s), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+            zend_string_init(_s, strlen(_s), false) as *mut zend_string;
         (*__z_1).value.str_0 = __s as *mut zend_string;
         (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
         return;
@@ -4714,7 +4714,7 @@ pub unsafe extern "C" fn php_getimagetype(
             __z = &raw mut (*_p.offset(1 as ::core::ffi::c_int as isize)).val as *mut zval;
             __h = (*_p).h;
             __key = (*_p).key as *mut zend_string;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z = (*_z).value.zv as *mut zval;
@@ -4837,7 +4837,7 @@ unsafe extern "C" fn php_getimagesize_from_stream(
         }
     }
     if php_zend_type_core::ptr_is_present(result.is_null()) {
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -4958,8 +4958,8 @@ unsafe extern "C" fn php_getimagesize_from_any(
     let mut _arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut _expected_type: zend_expected_type = Z_EXPECTED_LONG;
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_70: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -4988,18 +4988,18 @@ unsafe extern "C" fn php_getimagesize_from_any(
             _ => {
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
-                if !zend_parse_arg_str(_arg, &raw mut input, 0 as ::core::ffi::c_int != 0, _i)
+                if !zend_parse_arg_str(_arg, &raw mut input, false, _i)
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                    _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
                     } else {
                         Z_EXPECTED_STRING as ::core::ffi::c_int
                     }) as zend_expected_type;
                     _error_code = ZPP_ERROR_WRONG_ARG;
                 } else {
-                    _optional = 1 as ::core::ffi::c_int != 0;
+                    _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
                         if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -5018,7 +5018,7 @@ unsafe extern "C" fn php_getimagesize_from_any(
                             zend_parse_arg_zval_deref(
                                 _arg,
                                 &raw mut info,
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                             );
                         }
                     }
@@ -5092,7 +5092,7 @@ pub unsafe extern "C" fn zm_startup_image(
         &raw mut php_image_handlers,
         4 as uint32_t,
         None,
-        1 as ::core::ffi::c_int != 0,
+        true,
     );
     return SUCCESS;
 }

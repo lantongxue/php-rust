@@ -1126,7 +1126,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -1433,7 +1433,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -1478,7 +1478,7 @@ pub unsafe extern "C" fn php_inet_ntop(mut addr: *const sockaddr) -> *mut zend_s
     match (*addr).sa_family as ::core::ffi::c_int {
         AF_INET6 => {
             let mut ret: *mut zend_string =
-                zend_string_alloc(INET6_ADDRSTRLEN as size_t, 0 as ::core::ffi::c_int != 0)
+                zend_string_alloc(INET6_ADDRSTRLEN as size_t, false)
                     as *mut zend_string;
             if !inet_ntop(
                 AF_INET6,
@@ -1495,7 +1495,7 @@ pub unsafe extern "C" fn php_inet_ntop(mut addr: *const sockaddr) -> *mut zend_s
         }
         AF_INET => {
             let mut ret_0: *mut zend_string =
-                zend_string_alloc(INET_ADDRSTRLEN as size_t, 0 as ::core::ffi::c_int != 0)
+                zend_string_alloc(INET_ADDRSTRLEN as size_t, false)
                     as *mut zend_string;
             if !inet_ntop(
                 AF_INET,
@@ -1528,7 +1528,7 @@ pub unsafe extern "C" fn php_inet_ntop(mut addr: *const sockaddr) -> *mut zend_s
     match current_block_23 {
         17860125682698302841 => {
             let mut ret_1: *mut zend_string =
-                zend_string_alloc(NI_MAXHOST as size_t, 0 as ::core::ffi::c_int != 0)
+                zend_string_alloc(NI_MAXHOST as size_t, false)
                     as *mut zend_string;
             if getnameinfo(
                 addr,
@@ -1570,7 +1570,7 @@ unsafe extern "C" fn iface_append_unicast(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -1652,7 +1652,7 @@ pub unsafe extern "C" fn zif_net_get_interfaces(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -1679,7 +1679,7 @@ pub unsafe extern "C" fn zif_net_get_interfaces(
                 u1: C2RustUnnamed_0 { type_info: 0 },
                 u2: C2RustUnnamed { next: 0 },
             };
-            let mut __arr_0: *mut zend_array = if 0 != 0 {
+            let mut __arr_0: *mut zend_array = if false {
                 if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                     _zend_new_array_0() as *mut zend_array
                 } else {
@@ -1710,7 +1710,7 @@ pub unsafe extern "C" fn zif_net_get_interfaces(
                 u1: C2RustUnnamed_0 { type_info: 0 },
                 u2: C2RustUnnamed { next: 0 },
             };
-            let mut __arr_1: *mut zend_array = if 0 != 0 {
+            let mut __arr_1: *mut zend_array = if false {
                 if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                     _zend_new_array_0() as *mut zend_array
                 } else {

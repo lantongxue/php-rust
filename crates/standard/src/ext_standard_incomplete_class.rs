@@ -1234,7 +1234,7 @@ unsafe extern "C" fn incomplete_class_message(mut object: *mut zend_object) {
         },
     );
     if php_zend_type_core::ptr_is_present(class_name.is_null()) {
-        zend_string_release_ex(class_name as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+        zend_string_release_ex(class_name as *mut zend_string, false);
     }
 }
 unsafe extern "C" fn throw_incomplete_class_error(
@@ -1253,7 +1253,7 @@ unsafe extern "C" fn throw_incomplete_class_error(
         },
     );
     if php_zend_type_core::ptr_is_present(class_name.is_null()) {
-        zend_string_release_ex(class_name as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+        zend_string_release_ex(class_name as *mut zend_string, false);
     }
 }
 unsafe extern "C" fn incomplete_class_get_property(

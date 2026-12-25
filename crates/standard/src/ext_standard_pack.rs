@@ -1479,7 +1479,7 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
     }
     match current_block_1 {
         18088007599891946824 => {
-            *is_null = 0 as ::core::ffi::c_int != 0;
+            *is_null = false;
         }
         _ => {}
     }
@@ -1517,7 +1517,7 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
                     }
                 }
                 _ => {
-                    *is_null = 1 as ::core::ffi::c_int != 0;
+                    *is_null = true;
                     *dest = 0 as zend_long;
                 }
             }
@@ -1526,7 +1526,7 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
             *dest = (*arg).value.lval;
         }
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_long(
@@ -1588,7 +1588,7 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
             *dest = (*arg).value.str_0 as *mut zend_string;
         }
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_str(
@@ -1616,7 +1616,7 @@ unsafe extern "C" fn zend_parse_arg_string(
     }
     match current_block_1 {
         6239978542346980191 => {}
-        _ => return 0 as ::core::ffi::c_int != 0,
+        _ => return false,
     }
     let mut current_block_8: u64;
     if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -1636,7 +1636,7 @@ unsafe extern "C" fn zend_parse_arg_string(
             *dest_len = 0 as size_t;
         }
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_falloc(
@@ -1662,7 +1662,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -1970,7 +1970,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     let mut current_block_1: u64;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         current_block_1 = 792017965103506125;
@@ -2042,7 +2042,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
         )
     }) as *mut zend_string;
     let mut current_block_1: u64;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         current_block_1 = 792017965103506125;
@@ -2095,7 +2095,7 @@ unsafe extern "C" fn zend_string_finit(
         fallible,
     );
     let mut current_block_1: u64;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         current_block_1 = 792017965103506125;
@@ -2142,7 +2142,7 @@ unsafe extern "C" fn zend_string_finit_fast(
                 _ => return zend_empty_string,
             }
         }
-        _ => return zend_string_finit(str, len, 0 as ::core::ffi::c_int != 0, fallible),
+        _ => return zend_string_finit(str, len, false, fallible),
     };
 }
 #[inline(always)]
@@ -2210,7 +2210,7 @@ unsafe extern "C" fn _zend_handle_numeric_str(
         current_block_10 = 9386390421034826751;
     }
     match current_block_10 {
-        792017965103506125 => return 0 as ::core::ffi::c_int != 0,
+        792017965103506125 => return false,
         _ => {
             let mut current_block_9: u64;
             if (*tmp as ::core::ffi::c_int) < '0' as i32 {
@@ -2228,7 +2228,7 @@ unsafe extern "C" fn _zend_handle_numeric_str(
                     }
                     match current_block_3 {
                         17778012151635330486 => {}
-                        _ => return 0 as ::core::ffi::c_int != 0,
+                        _ => return false,
                     }
                     tmp = tmp.offset(1);
                     let mut current_block_7: u64;
@@ -2241,7 +2241,7 @@ unsafe extern "C" fn _zend_handle_numeric_str(
                     }
                     match current_block_7 {
                         2473556513754201174 => {}
-                        _ => return 0 as ::core::ffi::c_int != 0,
+                        _ => return false,
                     }
                 }
                 _ => {}
@@ -2328,7 +2328,7 @@ unsafe extern "C" fn zend_tmp_string_release(mut tmp: *mut zend_string) {
         18088007599891946824 => {
             zend_string_release_ex(
                 tmp as *mut zend_string,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
         }
         _ => {}
@@ -2344,7 +2344,7 @@ unsafe extern "C" fn try_convert_to_string(mut op: *mut zval) -> bool {
     }
     match current_block_1 {
         16668937799742929182 => {}
-        _ => return 1 as ::core::ffi::c_int != 0,
+        _ => return true,
     }
     return _try_convert_to_string(op);
 }
@@ -2469,8 +2469,8 @@ pub unsafe extern "C" fn zif_pack(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_52: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -2528,7 +2528,7 @@ pub unsafe extern "C" fn zif_pack(
                         _arg,
                         &raw mut format,
                         &raw mut formatlen,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                         _i,
                     ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
@@ -2579,7 +2579,7 @@ pub unsafe extern "C" fn zif_pack(
                             }
                         }
                         _ => {
-                            _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                            _expected_type = (if false {
                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
                             } else {
                                 Z_EXPECTED_STRING as ::core::ffi::c_int
@@ -3352,7 +3352,7 @@ pub unsafe extern "C" fn zif_pack(
         }
         i = i.wrapping_add(1);
     }
-    output = zend_string_alloc(outputsize as size_t, 0 as ::core::ffi::c_int != 0)
+    output = zend_string_alloc(outputsize as size_t, false)
         as *mut zend_string;
     outputpos = 0 as ::core::ffi::c_int;
     currentarg = 0 as ::core::ffi::c_int;
@@ -4059,8 +4059,8 @@ pub unsafe extern "C" fn zif_unpack(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_100: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -4117,7 +4117,7 @@ pub unsafe extern "C" fn zif_unpack(
                     if !zend_parse_arg_str(
                         _arg,
                         &raw mut formatarg,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                         _i,
                     ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
@@ -4127,7 +4127,7 @@ pub unsafe extern "C" fn zif_unpack(
                     }
                     match current_block_100 {
                         790185930182612747 => {
-                            _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                            _expected_type = (if false {
                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
                             } else {
                                 Z_EXPECTED_STRING as ::core::ffi::c_int
@@ -4161,7 +4161,7 @@ pub unsafe extern "C" fn zif_unpack(
                                     if !zend_parse_arg_str(
                                         _arg,
                                         &raw mut inputarg,
-                                        0 as ::core::ffi::c_int != 0,
+                                        false,
                                         _i,
                                     ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                                     {
@@ -4171,7 +4171,7 @@ pub unsafe extern "C" fn zif_unpack(
                                     }
                                     match current_block_100 {
                                         4746626699541760585 => {
-                                            _optional = 1 as ::core::ffi::c_int != 0;
+                                            _optional = true;
                                             _i = _i.wrapping_add(1);
                                             if _optional {
                                                 current_block_100 = 5658374378798827547;
@@ -4199,7 +4199,7 @@ pub unsafe extern "C" fn zif_unpack(
                                                         _arg,
                                                         &raw mut offset,
                                                         &raw mut _dummy,
-                                                        0 as ::core::ffi::c_int != 0,
+                                                        false,
                                                         _i,
                                                     ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                                                     {
@@ -4210,7 +4210,7 @@ pub unsafe extern "C" fn zif_unpack(
                                                     match current_block_100 {
                                                         6074735043880891984 => {}
                                                         _ => {
-                                                            _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                                                            _expected_type = (if false {
                                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
                                                             } else {
                                                                 Z_EXPECTED_LONG as ::core::ffi::c_int
@@ -4222,7 +4222,7 @@ pub unsafe extern "C" fn zif_unpack(
                                             }
                                         }
                                         _ => {
-                                            _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                                            _expected_type = (if false {
                                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
                                             } else {
                                                 Z_EXPECTED_STRING as ::core::ffi::c_int
@@ -4294,7 +4294,7 @@ pub unsafe extern "C" fn zif_unpack(
     }
     input = input.offset(offset as isize);
     inputlen -= offset;
-    let mut __arr_2: *mut zend_array = if 0 != 0 {
+    let mut __arr_2: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -4898,7 +4898,7 @@ pub unsafe extern "C" fn zif_unpack(
                                     }
                                     buf_0 = zend_string_alloc(
                                         len_2 as size_t,
-                                        0 as ::core::ffi::c_int != 0,
+                                        false,
                                     ) as *mut zend_string;
                                     opos = 0 as zend_long;
                                     ipos = opos;
@@ -4993,7 +4993,7 @@ pub unsafe extern "C" fn zif_unpack(
                                     let mut __s_1: *mut zend_string = zend_string_init(
                                         input.offset(inputpos as isize) as *mut ::core::ffi::c_char,
                                         len_1 as size_t,
-                                        0 as ::core::ffi::c_int != 0,
+                                        false,
                                     ) as *mut zend_string;
                                     (*__z_5).value.str_0 = __s_1 as *mut zend_string;
                                     (*__z_5).u1.type_info = IS_STRING_EX as uint32_t;
@@ -5039,7 +5039,7 @@ pub unsafe extern "C" fn zif_unpack(
                                     let mut __s_0: *mut zend_string = zend_string_init(
                                         input.offset(inputpos as isize) as *mut ::core::ffi::c_char,
                                         (len_0 + 1 as zend_long) as size_t,
-                                        0 as ::core::ffi::c_int != 0,
+                                        false,
                                     ) as *mut zend_string;
                                     (*__z_4).value.str_0 = __s_0 as *mut zend_string;
                                     (*__z_4).u1.type_info = IS_STRING_EX as uint32_t;
@@ -5066,7 +5066,7 @@ pub unsafe extern "C" fn zif_unpack(
                                     let mut __s: *mut zend_string = zend_string_init(
                                         input.offset(inputpos as isize) as *mut ::core::ffi::c_char,
                                         len as size_t,
-                                        0 as ::core::ffi::c_int != 0,
+                                        false,
                                     ) as *mut zend_string;
                                     (*__z_3).value.str_0 = __s as *mut zend_string;
                                     (*__z_3).u1.type_info = IS_STRING_EX as uint32_t;

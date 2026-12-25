@@ -1136,7 +1136,7 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
             *dest = (*arg).value.str_0 as *mut zend_string;
         }
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_str(
@@ -1164,7 +1164,7 @@ unsafe extern "C" fn zend_parse_arg_string(
     }
     match current_block_1 {
         6239978542346980191 => {}
-        _ => return 0 as ::core::ffi::c_int != 0,
+        _ => return false,
     }
     let mut current_block_8: u64;
     if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -1184,7 +1184,7 @@ unsafe extern "C" fn zend_parse_arg_string(
             *dest_len = 0 as size_t;
         }
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_equals_cstr(
@@ -1256,8 +1256,8 @@ pub unsafe extern "C" fn zif_version_compare(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_100: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -1315,7 +1315,7 @@ pub unsafe extern "C" fn zif_version_compare(
                         _arg,
                         &raw mut v1,
                         &raw mut v1_len,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                         _i,
                     ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
@@ -1325,7 +1325,7 @@ pub unsafe extern "C" fn zif_version_compare(
                     }
                     match current_block_100 {
                         2543120759711851213 => {
-                            _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                            _expected_type = (if false {
                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
                             } else {
                                 Z_EXPECTED_STRING as ::core::ffi::c_int
@@ -1360,7 +1360,7 @@ pub unsafe extern "C" fn zif_version_compare(
                                         _arg,
                                         &raw mut v2,
                                         &raw mut v2_len,
-                                        0 as ::core::ffi::c_int != 0,
+                                        false,
                                         _i,
                                     ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                                     {
@@ -1370,7 +1370,7 @@ pub unsafe extern "C" fn zif_version_compare(
                                     }
                                     match current_block_100 {
                                         9437375157805982253 => {
-                                            _optional = 1 as ::core::ffi::c_int != 0;
+                                            _optional = true;
                                             _i = _i.wrapping_add(1);
                                             if _optional {
                                                 current_block_100 = 10809827304263610514;
@@ -1397,7 +1397,7 @@ pub unsafe extern "C" fn zif_version_compare(
                                                     if !zend_parse_arg_str(
                                                         _arg,
                                                         &raw mut op,
-                                                        1 as ::core::ffi::c_int != 0,
+                                                        true,
                                                         _i,
                                                     ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                                                     {
@@ -1408,7 +1408,7 @@ pub unsafe extern "C" fn zif_version_compare(
                                                     match current_block_100 {
                                                         11995618668192240200 => {}
                                                         _ => {
-                                                            _expected_type = (if 1 as ::core::ffi::c_int != 0 {
+                                                            _expected_type = (if true {
                                                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
                                                             } else {
                                                                 Z_EXPECTED_STRING as ::core::ffi::c_int
@@ -1420,7 +1420,7 @@ pub unsafe extern "C" fn zif_version_compare(
                                             }
                                         }
                                         _ => {
-                                            _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                                            _expected_type = (if false {
                                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
                                             } else {
                                                 Z_EXPECTED_STRING as ::core::ffi::c_int

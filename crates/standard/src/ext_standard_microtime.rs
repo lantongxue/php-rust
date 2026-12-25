@@ -1330,7 +1330,7 @@ unsafe extern "C" fn zend_parse_arg_bool_ex(
     }
     match current_block_1 {
         18088007599891946824 => {
-            *is_null = 0 as ::core::ffi::c_int != 0;
+            *is_null = false;
         }
         _ => {}
     }
@@ -1378,21 +1378,21 @@ unsafe extern "C" fn zend_parse_arg_bool_ex(
                             }
                         }
                         _ => {
-                            *is_null = 1 as ::core::ffi::c_int != 0;
-                            *dest = 0 as ::core::ffi::c_int != 0;
+                            *is_null = true;
+                            *dest = false;
                         }
                     }
                 }
                 _ => {
-                    *dest = 0 as ::core::ffi::c_int != 0;
+                    *dest = false;
                 }
             }
         }
         _ => {
-            *dest = 1 as ::core::ffi::c_int != 0;
+            *dest = true;
         }
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_bool(
@@ -1421,7 +1421,7 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
     }
     match current_block_1 {
         18088007599891946824 => {
-            *is_null = 0 as ::core::ffi::c_int != 0;
+            *is_null = false;
         }
         _ => {}
     }
@@ -1459,7 +1459,7 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
                     }
                 }
                 _ => {
-                    *is_null = 1 as ::core::ffi::c_int != 0;
+                    *is_null = true;
                     *dest = 0 as zend_long;
                 }
             }
@@ -1468,7 +1468,7 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
             *dest = (*arg).value.lval;
         }
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_long(
@@ -1486,7 +1486,7 @@ unsafe extern "C" fn _php_gettimeofday(
     mut return_value: *mut zval,
     mut mode: ::core::ffi::c_int,
 ) {
-    let mut get_as_float: bool = 0 as ::core::ffi::c_int != 0;
+    let mut get_as_float: bool = false;
     let mut tp: timeval = timeval {
         tv_sec: 0 as __time_t,
         tv_usec: 0,
@@ -1502,8 +1502,8 @@ unsafe extern "C" fn _php_gettimeofday(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_42: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -1538,7 +1538,7 @@ unsafe extern "C" fn _php_gettimeofday(
                     (ZEND_CALL_FRAME_SLOT
                         + (0 as ::core::ffi::c_int - 1 as ::core::ffi::c_int)) as isize,
                 );
-            _optional = 1 as ::core::ffi::c_int != 0;
+            _optional = true;
             _i = _i.wrapping_add(1);
             if _optional {
                 current_block_42 = 6057473163062296781;
@@ -1565,7 +1565,7 @@ unsafe extern "C" fn _php_gettimeofday(
                         _arg,
                         &raw mut get_as_float,
                         &raw mut _dummy,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                         _i as uint32_t,
                     ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
@@ -1576,7 +1576,7 @@ unsafe extern "C" fn _php_gettimeofday(
                     match current_block_42 {
                         2122094917359643297 => {}
                         _ => {
-                            _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                            _expected_type = (if false {
                                 Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
                             } else {
                                 Z_EXPECTED_BOOL as ::core::ffi::c_int
@@ -1664,7 +1664,7 @@ unsafe extern "C" fn _php_gettimeofday(
                 tp.tv_sec as timelib_sll,
                 get_timezone_info(),
             );
-            let mut __arr_0: *mut zend_array = if 0 != 0 {
+            let mut __arr_0: *mut zend_array = if false {
                 if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                     _zend_new_array_0() as *mut zend_array
                 } else {
@@ -1750,8 +1750,8 @@ pub unsafe extern "C" fn zif_getrusage(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_42: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -1786,7 +1786,7 @@ pub unsafe extern "C" fn zif_getrusage(
                     (ZEND_CALL_FRAME_SLOT
                         + (0 as ::core::ffi::c_int - 1 as ::core::ffi::c_int)) as isize,
                 );
-            _optional = 1 as ::core::ffi::c_int != 0;
+            _optional = true;
             _i = _i.wrapping_add(1);
             if _optional {
                 current_block_42 = 13242334135786603907;
@@ -1813,7 +1813,7 @@ pub unsafe extern "C" fn zif_getrusage(
                         _arg,
                         &raw mut pwho,
                         &raw mut _dummy,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                         _i as uint32_t,
                     ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
@@ -1824,7 +1824,7 @@ pub unsafe extern "C" fn zif_getrusage(
                     match current_block_42 {
                         1345366029464561491 => {}
                         _ => {
-                            _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                            _expected_type = (if false {
                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
                             } else {
                                 Z_EXPECTED_LONG as ::core::ffi::c_int
@@ -1898,7 +1898,7 @@ pub unsafe extern "C" fn zif_getrusage(
             return;
         }
     }
-    let mut __arr_0: *mut zend_array = if 0 != 0 {
+    let mut __arr_0: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {

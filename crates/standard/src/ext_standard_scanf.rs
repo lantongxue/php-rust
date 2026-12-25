@@ -1079,7 +1079,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -1386,7 +1386,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -1642,7 +1642,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
             u1: C2RustUnnamed_1 { type_info: 0 },
             u2: C2RustUnnamed_0 { next: 0 },
         };
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -1761,7 +1761,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                                         current = args.offset(fresh17 as isize);
                                         let mut current_block_75: u64;
                                         let mut _zv: *mut zval = current;
-                                        if 1 as ::core::ffi::c_int != 0
+                                        if true
                                             || (zval_get_type(_zv) as ::core::ffi::c_int
                                                 == 10 as ::core::ffi::c_int)
                                                 as ::core::ffi::c_int
@@ -2011,7 +2011,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                                             current = args.offset(fresh19 as isize);
                                             let mut current_block_131: u64;
                                             let mut _zv_0: *mut zval = current;
-                                            if 1 as ::core::ffi::c_int != 0
+                                            if true
                                                 || (zval_get_type(_zv_0) as ::core::ffi::c_int
                                                     == 10 as ::core::ffi::c_int)
                                                     as ::core::ffi::c_int
@@ -2049,7 +2049,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                                                         end.offset_from(string)
                                                             as ::core::ffi::c_long
                                                             as size_t,
-                                                        0 as ::core::ffi::c_int != 0,
+                                                        false,
                                                     )
                                                         as *mut zend_string;
                                                     (*__z_1).value.str_0 = __s as *mut zend_string;
@@ -2119,7 +2119,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                                             current = args.offset(fresh21 as isize);
                                             let mut current_block_159: u64;
                                             let mut _zv_1: *mut zval = current;
-                                            if 1 as ::core::ffi::c_int != 0
+                                            if true
                                                 || (zval_get_type(_zv_1) as ::core::ffi::c_int
                                                     == 10 as ::core::ffi::c_int)
                                                     as ::core::ffi::c_int
@@ -2158,7 +2158,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                                                             end.offset_from(string)
                                                                 as ::core::ffi::c_long
                                                                 as size_t,
-                                                            0 as ::core::ffi::c_int != 0,
+                                                            false,
                                                         )
                                                             as *mut zend_string;
                                                     (*__z_2).value.str_0 =
@@ -2333,7 +2333,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                                                     current = args.offset(fresh25 as isize);
                                                     let mut current_block_221: u64;
                                                     let mut _zv_2: *mut zval = current;
-                                                    if 1 as ::core::ffi::c_int != 0
+                                                    if true
                                                         || (zval_get_type(_zv_2)
                                                             as ::core::ffi::c_int
                                                             == 10 as ::core::ffi::c_int)
@@ -2374,7 +2374,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                                                                 zend_string_init(
                                                                     _s,
                                                                     strlen(_s),
-                                                                    0 as ::core::ffi::c_int != 0,
+                                                                    false,
                                                                 )
                                                                     as *mut zend_string;
                                                             (*__z_3).value.str_0 =
@@ -2401,7 +2401,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                                                 current = args.offset(fresh27 as isize);
                                                 let mut current_block_237: u64;
                                                 let mut _zv_3: *mut zval = current;
-                                                if 1 as ::core::ffi::c_int != 0
+                                                if true
                                                     || (zval_get_type(_zv_3) as ::core::ffi::c_int
                                                         == 10 as ::core::ffi::c_int)
                                                         as ::core::ffi::c_int
@@ -2548,7 +2548,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                                             current = args.offset(fresh31 as isize);
                                             let mut current_block_275: u64;
                                             let mut _zv_4: *mut zval = current;
-                                            if 1 as ::core::ffi::c_int != 0
+                                            if true
                                                 || (zval_get_type(_zv_4) as ::core::ffi::c_int
                                                     == 10 as ::core::ffi::c_int)
                                                     as ::core::ffi::c_int

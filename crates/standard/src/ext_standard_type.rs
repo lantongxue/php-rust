@@ -1340,7 +1340,7 @@ unsafe extern "C" fn zend_parse_arg_bool_ex(
     }
     match current_block_1 {
         18088007599891946824 => {
-            *is_null = 0 as ::core::ffi::c_int != 0;
+            *is_null = false;
         }
         _ => {}
     }
@@ -1388,21 +1388,21 @@ unsafe extern "C" fn zend_parse_arg_bool_ex(
                             }
                         }
                         _ => {
-                            *is_null = 1 as ::core::ffi::c_int != 0;
-                            *dest = 0 as ::core::ffi::c_int != 0;
+                            *is_null = true;
+                            *dest = false;
                         }
                     }
                 }
                 _ => {
-                    *dest = 0 as ::core::ffi::c_int != 0;
+                    *dest = false;
                 }
             }
         }
         _ => {
-            *dest = 1 as ::core::ffi::c_int != 0;
+            *dest = true;
         }
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_bool(
@@ -1431,7 +1431,7 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
     }
     match current_block_1 {
         18088007599891946824 => {
-            *is_null = 0 as ::core::ffi::c_int != 0;
+            *is_null = false;
         }
         _ => {}
     }
@@ -1469,7 +1469,7 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
                     }
                 }
                 _ => {
-                    *is_null = 1 as ::core::ffi::c_int != 0;
+                    *is_null = true;
                     *dest = 0 as zend_long;
                 }
             }
@@ -1478,7 +1478,7 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
             *dest = (*arg).value.lval;
         }
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_long(
@@ -1540,7 +1540,7 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
             *dest = (*arg).value.str_0 as *mut zend_string;
         }
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_str(
@@ -1591,7 +1591,7 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
                         current_block_13 = 1394248824506584008;
                     }
                     match current_block_13 {
-                        1394248824506584008 => return 0 as ::core::ffi::c_int != 0,
+                        1394248824506584008 => return false,
                         _ => {
                             *dest = ::core::ptr::null_mut::<HashTable>();
                         }
@@ -1643,7 +1643,7 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
             *dest = (*arg).value.arr as *mut HashTable;
         }
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_zval_deref(
@@ -1684,7 +1684,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -1992,7 +1992,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     let mut current_block_1: u64;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         current_block_1 = 792017965103506125;
@@ -2072,7 +2072,7 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
     }
     match current_block_1 {
         14916268686031723178 => {}
-        _ => return 1 as ::core::ffi::c_int != 0,
+        _ => return true,
     }
     let mut current_block_32: u64;
     if php_zend_type_core::flags_any_set((*array).u.flags, HASH_FLAG_PACKED as uint32_t) {
@@ -2095,7 +2095,7 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
             while _p != _end_0 as *mut Bucket {
                 let mut _z_0: *mut zval = &raw mut (*_p).val;
                 let mut current_block_20: u64;
-                if 0 as ::core::ffi::c_int != 0
+                if false
                     && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
                 {
                     current_block_20 = 5634871135123216486;
@@ -2133,7 +2133,7 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
                         }
                         match current_block_26 {
                             5689316957504528238 => {}
-                            _ => return 0 as ::core::ffi::c_int != 0,
+                            _ => return false,
                         }
                     }
                     _ => {}
@@ -2150,7 +2150,7 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
             }
             match current_block_4 {
                 15240798224410183470 => {}
-                _ => return 1 as ::core::ffi::c_int != 0,
+                _ => return true,
             }
             let mut __ht: *const HashTable = array as *const HashTable;
             let mut _idx: zend_ulong = 0 as zend_ulong;
@@ -2184,7 +2184,7 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
                         }
                         match current_block_11 {
                             10048703153582371463 => {}
-                            _ => return 0 as ::core::ffi::c_int != 0,
+                            _ => return false,
                         }
                     }
                     _ => {}
@@ -2194,7 +2194,7 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
             }
         }
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn is_numeric_string_ex(
@@ -2292,8 +2292,8 @@ pub unsafe extern "C" fn zif_gettype(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_40: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -2350,7 +2350,7 @@ pub unsafe extern "C" fn zif_gettype(
                     zend_parse_arg_zval_deref(
                         _arg,
                         &raw mut arg,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                 }
             }
@@ -2403,7 +2403,7 @@ pub unsafe extern "C" fn zif_gettype(
             let mut __s_0: *mut zend_string = zend_string_init(
                 _s,
                 strlen(_s),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z_1).value.str_0 = __s_0 as *mut zend_string;
             (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
@@ -2438,8 +2438,8 @@ pub unsafe extern "C" fn zif_get_debug_type(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_40: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -2496,7 +2496,7 @@ pub unsafe extern "C" fn zif_get_debug_type(
                     zend_parse_arg_zval_deref(
                         _arg,
                         &raw mut arg,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                 }
             }
@@ -2668,7 +2668,7 @@ pub unsafe extern "C" fn zif_get_debug_type(
                     let mut __s_5: *mut zend_string = zend_string_init(
                         name,
                         strlen(name),
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     ) as *mut zend_string;
                     (*__z_6).value.str_0 = __s_5 as *mut zend_string;
                     (*__z_6).u1.type_info = IS_STRING_EX as uint32_t;
@@ -2733,8 +2733,8 @@ pub unsafe extern "C" fn zif_settype(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_69: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -2791,7 +2791,7 @@ pub unsafe extern "C" fn zif_settype(
                     zend_parse_arg_zval_deref(
                         _arg,
                         &raw mut var,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                     _i = _i.wrapping_add(1);
                     if _optional {
@@ -2819,7 +2819,7 @@ pub unsafe extern "C" fn zif_settype(
                             if !zend_parse_arg_str(
                                 _arg,
                                 &raw mut type_0,
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                                 _i,
                             ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
@@ -2830,7 +2830,7 @@ pub unsafe extern "C" fn zif_settype(
                             match current_block_69 {
                                 13910774313357589740 => {}
                                 _ => {
-                                    _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                                    _expected_type = (if false {
                                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
                                     } else {
                                         Z_EXPECTED_STRING as ::core::ffi::c_int
@@ -3276,8 +3276,8 @@ pub unsafe extern "C" fn zif_intval(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_70: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -3334,9 +3334,9 @@ pub unsafe extern "C" fn zif_intval(
                     zend_parse_arg_zval_deref(
                         _arg,
                         &raw mut num,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
-                    _optional = 1 as ::core::ffi::c_int != 0;
+                    _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
                         current_block_70 = 16799951812150840583;
@@ -3364,7 +3364,7 @@ pub unsafe extern "C" fn zif_intval(
                                 _arg,
                                 &raw mut base,
                                 &raw mut _dummy,
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                                 _i,
                             ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
@@ -3375,7 +3375,7 @@ pub unsafe extern "C" fn zif_intval(
                             match current_block_70 {
                                 16029476503615101993 => {}
                                 _ => {
-                                    _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                                    _expected_type = (if false {
                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
                                     } else {
                                         Z_EXPECTED_LONG as ::core::ffi::c_int
@@ -3469,8 +3469,8 @@ pub unsafe extern "C" fn zif_floatval(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_40: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -3527,7 +3527,7 @@ pub unsafe extern "C" fn zif_floatval(
                     zend_parse_arg_zval_deref(
                         _arg,
                         &raw mut num,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                 }
             }
@@ -3586,8 +3586,8 @@ pub unsafe extern "C" fn zif_boolval(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_40: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -3644,7 +3644,7 @@ pub unsafe extern "C" fn zif_boolval(
                     zend_parse_arg_zval_deref(
                         _arg,
                         &raw mut value,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                 }
             }
@@ -3705,8 +3705,8 @@ pub unsafe extern "C" fn zif_strval(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_40: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -3763,7 +3763,7 @@ pub unsafe extern "C" fn zif_strval(
                     zend_parse_arg_zval_deref(
                         _arg,
                         &raw mut value,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                 }
             }
@@ -3829,8 +3829,8 @@ unsafe extern "C" fn php_is_type(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_40: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -3887,7 +3887,7 @@ unsafe extern "C" fn php_is_type(
                     zend_parse_arg_zval_deref(
                         _arg,
                         &raw mut arg,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                 }
             }
@@ -4000,8 +4000,8 @@ pub unsafe extern "C" fn zif_is_bool(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_40: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -4058,7 +4058,7 @@ pub unsafe extern "C" fn zif_is_bool(
                     zend_parse_arg_zval_deref(
                         _arg,
                         &raw mut arg,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                 }
             }
@@ -4150,8 +4150,8 @@ pub unsafe extern "C" fn zif_array_is_list(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -4208,9 +4208,9 @@ pub unsafe extern "C" fn zif_array_is_list(
                     if !zend_parse_arg_array_ht(
                         _arg,
                         &raw mut array,
-                        0 as ::core::ffi::c_int != 0,
-                        0 as ::core::ffi::c_int != 0,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
+                        false,
+                        false,
                     ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
                         current_block_41 = 4567019141635105728;
@@ -4220,7 +4220,7 @@ pub unsafe extern "C" fn zif_array_is_list(
                     match current_block_41 {
                         14447253356787937536 => {}
                         _ => {
-                            _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                            _expected_type = (if false {
                                 Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
                             } else {
                                 Z_EXPECTED_ARRAY as ::core::ffi::c_int
@@ -4308,7 +4308,7 @@ unsafe extern "C" fn _zend_is_numeric(mut return_value: *mut zval, mut arg: *mut
                 (*(*arg).value.str_0).len,
                 ::core::ptr::null_mut::<zend_long>(),
                 ::core::ptr::null_mut::<::core::ffi::c_double>(),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) != 0
             {
                 current_block_19 = 6483416627284290920;
@@ -4349,8 +4349,8 @@ pub unsafe extern "C" fn zif_is_numeric(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_40: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -4407,7 +4407,7 @@ pub unsafe extern "C" fn zif_is_numeric(
                     zend_parse_arg_zval_deref(
                         _arg,
                         &raw mut arg,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                 }
             }
@@ -4473,8 +4473,8 @@ pub unsafe extern "C" fn zif_is_scalar(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_40: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -4531,7 +4531,7 @@ pub unsafe extern "C" fn zif_is_scalar(
                     zend_parse_arg_zval_deref(
                         _arg,
                         &raw mut arg,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                 }
             }
@@ -4610,7 +4610,7 @@ pub unsafe extern "C" fn zif_is_callable(
     let mut callable_name: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut retval: bool = false;
-    let mut syntax_only: bool = 0 as ::core::ffi::c_int != 0;
+    let mut syntax_only: bool = false;
     let mut check_flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -4623,8 +4623,8 @@ pub unsafe extern "C" fn zif_is_callable(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_98: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -4681,9 +4681,9 @@ pub unsafe extern "C" fn zif_is_callable(
                     zend_parse_arg_zval_deref(
                         _arg,
                         &raw mut var,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
-                    _optional = 1 as ::core::ffi::c_int != 0;
+                    _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
                         current_block_98 = 1345366029464561491;
@@ -4711,7 +4711,7 @@ pub unsafe extern "C" fn zif_is_callable(
                                 _arg,
                                 &raw mut syntax_only,
                                 &raw mut _dummy,
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                                 _i,
                             ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
@@ -4747,13 +4747,13 @@ pub unsafe extern "C" fn zif_is_callable(
                                             zend_parse_arg_zval_deref(
                                                 _arg,
                                                 &raw mut callable_name,
-                                                0 as ::core::ffi::c_int != 0,
+                                                false,
                                             );
                                         }
                                     }
                                 }
                                 _ => {
-                                    _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                                    _expected_type = (if false {
                                         Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
                                     } else {
                                         Z_EXPECTED_BOOL as ::core::ffi::c_int
@@ -4839,7 +4839,7 @@ pub unsafe extern "C" fn zif_is_callable(
             );
             let mut current_block_119: u64;
             let mut _zv_2: *mut zval = callable_name;
-            if 1 as ::core::ffi::c_int != 0
+            if true
                 || (zval_get_type(_zv_2) as ::core::ffi::c_int
                     == 10 as ::core::ffi::c_int) as ::core::ffi::c_int
                     as ::core::ffi::c_long != 0
@@ -4911,8 +4911,8 @@ pub unsafe extern "C" fn zif_is_iterable(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_40: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -4969,7 +4969,7 @@ pub unsafe extern "C" fn zif_is_iterable(
                     zend_parse_arg_zval_deref(
                         _arg,
                         &raw mut var,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                 }
             }
@@ -5030,8 +5030,8 @@ pub unsafe extern "C" fn zif_is_countable(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_40: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -5088,7 +5088,7 @@ pub unsafe extern "C" fn zif_is_countable(
                     zend_parse_arg_zval_deref(
                         _arg,
                         &raw mut var,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                 }
             }

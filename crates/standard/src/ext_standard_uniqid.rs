@@ -1100,7 +1100,7 @@ unsafe extern "C" fn zend_parse_arg_bool_ex(
     }
     match current_block_1 {
         18088007599891946824 => {
-            *is_null = 0 as ::core::ffi::c_int != 0;
+            *is_null = false;
         }
         _ => {}
     }
@@ -1148,21 +1148,21 @@ unsafe extern "C" fn zend_parse_arg_bool_ex(
                             }
                         }
                         _ => {
-                            *is_null = 1 as ::core::ffi::c_int != 0;
-                            *dest = 0 as ::core::ffi::c_int != 0;
+                            *is_null = true;
+                            *dest = false;
                         }
                     }
                 }
                 _ => {
-                    *dest = 0 as ::core::ffi::c_int != 0;
+                    *dest = false;
                 }
             }
         }
         _ => {
-            *dest = 1 as ::core::ffi::c_int != 0;
+            *dest = true;
         }
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_bool(
@@ -1224,7 +1224,7 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
             *dest = (*arg).value.str_0 as *mut zend_string;
         }
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_str(
@@ -1252,7 +1252,7 @@ unsafe extern "C" fn zend_parse_arg_string(
     }
     match current_block_1 {
         6239978542346980191 => {}
-        _ => return 0 as ::core::ffi::c_int != 0,
+        _ => return false,
     }
     let mut current_block_8: u64;
     if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -1272,7 +1272,7 @@ unsafe extern "C" fn zend_parse_arg_string(
             *dest_len = 0 as size_t;
         }
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline]
 unsafe extern "C" fn php_random_bytes_silent(
@@ -1292,7 +1292,7 @@ pub unsafe extern "C" fn zif_uniqid(
 ) {
     let mut prefix: *mut ::core::ffi::c_char = b"\0" as *const u8
         as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
-    let mut more_entropy: bool = 0 as ::core::ffi::c_int != 0;
+    let mut more_entropy: bool = false;
     let mut uniqid: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut sec: ::core::ffi::c_int = 0;
     let mut usec: ::core::ffi::c_int = 0;
@@ -1309,8 +1309,8 @@ pub unsafe extern "C" fn zif_uniqid(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_71: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -1342,7 +1342,7 @@ pub unsafe extern "C" fn zif_uniqid(
                     (ZEND_CALL_FRAME_SLOT
                         + (0 as ::core::ffi::c_int - 1 as ::core::ffi::c_int)) as isize,
                 );
-            _optional = 1 as ::core::ffi::c_int != 0;
+            _optional = true;
             _i = _i.wrapping_add(1);
             if _optional {
                 current_block_71 = 26972500619410423;
@@ -1369,7 +1369,7 @@ pub unsafe extern "C" fn zif_uniqid(
                         _arg,
                         &raw mut prefix,
                         &raw mut prefix_len,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                         _i,
                     ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
@@ -1379,7 +1379,7 @@ pub unsafe extern "C" fn zif_uniqid(
                     }
                     match current_block_71 {
                         1622411330066726685 => {
-                            _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                            _expected_type = (if false {
                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
                             } else {
                                 Z_EXPECTED_STRING as ::core::ffi::c_int
@@ -1414,7 +1414,7 @@ pub unsafe extern "C" fn zif_uniqid(
                                         _arg,
                                         &raw mut more_entropy,
                                         &raw mut _dummy,
-                                        0 as ::core::ffi::c_int != 0,
+                                        false,
                                         _i,
                                     ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                                     {
@@ -1425,7 +1425,7 @@ pub unsafe extern "C" fn zif_uniqid(
                                     match current_block_71 {
                                         17441561948628420366 => {}
                                         _ => {
-                                            _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                                            _expected_type = (if false {
                                                 Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
                                             } else {
                                                 Z_EXPECTED_BOOL as ::core::ffi::c_int

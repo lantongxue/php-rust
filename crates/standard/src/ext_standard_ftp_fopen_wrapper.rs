@@ -1773,7 +1773,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2080,7 +2080,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -2824,7 +2824,7 @@ pub unsafe extern "C" fn php_stream_url_wrap_ftp(
     let mut reuseid: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut file_size: size_t = 0 as size_t;
     let mut tmpzval: *mut zval = ::core::ptr::null_mut::<zval>();
-    let mut allow_overwrite: bool = 0 as ::core::ffi::c_int != 0;
+    let mut allow_overwrite: bool = false;
     let mut read_write: int8_t = 0 as int8_t;
     let mut transport: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut transport_len: ::core::ffi::c_int = 0;
@@ -3260,7 +3260,7 @@ unsafe extern "C" fn php_ftp_dirstream_read(
         tmp_len,
     );
     (*ent).d_name[tmp_len as usize] = '\0' as i32 as ::core::ffi::c_char;
-    zend_string_release_ex(basename as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+    zend_string_release_ex(basename as *mut zend_string, false);
     (*ent).d_type = DT_UNKNOWN as ::core::ffi::c_int as ::core::ffi::c_uchar;
     while php_zend_type_core::value_is_positive(tmp_len)
         && ((*ent).d_name[tmp_len.wrapping_sub(1 as size_t) as usize] as ::core::ffi::c_int
@@ -3421,7 +3421,7 @@ unsafe extern "C" fn php_stream_ftp_opendir(
                             datastream = ::core::ptr::null_mut::<php_stream>();
                         } else {
                             php_uri_struct_free(resource);
-                            dirsdata = (if 0 != 0 {
+                            dirsdata = (if false {
                                 if ::core::mem::size_of::<php_ftp_dirstream_data>() as usize
                                     <= 8 as usize
                                 {

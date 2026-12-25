@@ -1574,7 +1574,7 @@ unsafe extern "C" fn zval_get_tmp_string(
 #[inline(always)]
 unsafe extern "C" fn zend_tmp_string_release(mut tmp: *mut zend_string) {
     if php_zend_type_core::ptr_is_present(tmp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        zend_string_release_ex(tmp as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+        zend_string_release_ex(tmp as *mut zend_string, false);
     }
 }
 pub const PSFS_FLAG_FLUSH_CLOSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
@@ -3094,7 +3094,7 @@ unsafe extern "C" fn php_conv_get_string_prop_ex(
         let mut str: *mut zend_string = zval_get_tmp_string(tmpval as *mut zval, &raw mut tmp);
         *pretval = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             __zend_malloc((*str).len.wrapping_add(1 as size_t))
-        } else if 0 != 0 {
+        } else if false {
             if (*str).len.wrapping_add(1 as size_t) <= 8 as size_t {
                 _emalloc_8()
             } else if (*str).len.wrapping_add(1 as size_t) <= 16 as size_t {
@@ -3256,7 +3256,7 @@ unsafe extern "C" fn php_conv_open(
                     b"line-break-chars\0" as *const u8 as *const ::core::ffi::c_char
                         as *mut ::core::ffi::c_char,
                     ::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 );
                 php_conv_get_uint_prop_ex(
                     options,
@@ -3267,7 +3267,7 @@ unsafe extern "C" fn php_conv_open(
                 );
                 if line_len < 4 as ::core::ffi::c_uint {
                     if php_zend_type_core::ptr_is_present(lbchars.is_null()) {
-                        if 0 as ::core::ffi::c_int != 0 {
+                        if false {
                             free(lbchars as *mut ::core::ffi::c_void);
                         } else {
                             _efree(lbchars as *mut ::core::ffi::c_void);
@@ -3275,7 +3275,7 @@ unsafe extern "C" fn php_conv_open(
                     }
                     lbchars = ::core::ptr::null_mut::<::core::ffi::c_char>();
                 } else if php_zend_type_core::ptr_is_absent(lbchars.is_null()) {
-                    lbchars = if 0 as ::core::ffi::c_int != 0 {
+                    lbchars = if false {
                         __zend_strdup(b"\r\n\0" as *const u8 as *const ::core::ffi::c_char)
                     } else {
                         _estrdup(b"\r\n\0" as *const u8 as *const ::core::ffi::c_char)
@@ -3285,7 +3285,7 @@ unsafe extern "C" fn php_conv_open(
             }
             retval = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
                 __zend_malloc(::core::mem::size_of::<php_conv_base64_encode>() as size_t)
-            } else if 0 != 0 {
+            } else if false {
                 if ::core::mem::size_of::<php_conv_base64_encode>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<php_conv_base64_encode>() as usize <= 16 as usize {
@@ -3387,14 +3387,14 @@ unsafe extern "C" fn php_conv_open(
                 ) as ::core::ffi::c_uint
                     != PHP_CONV_ERR_SUCCESS as ::core::ffi::c_int as ::core::ffi::c_uint
                 {
-                    if 0 as ::core::ffi::c_int != 0 {
+                    if false {
                         free(lbchars as *mut ::core::ffi::c_void);
                     } else {
                         _efree(lbchars as *mut ::core::ffi::c_void);
                     };
                     current_block = 11524705177476607894;
                 } else {
-                    if 0 as ::core::ffi::c_int != 0 {
+                    if false {
                         free(lbchars as *mut ::core::ffi::c_void);
                     } else {
                         _efree(lbchars as *mut ::core::ffi::c_void);
@@ -3419,7 +3419,7 @@ unsafe extern "C" fn php_conv_open(
         PHP_CONV_BASE64_DECODE => {
             retval = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
                 __zend_malloc(::core::mem::size_of::<php_conv_base64_decode>() as size_t)
-            } else if 0 != 0 {
+            } else if false {
                 if ::core::mem::size_of::<php_conv_base64_decode>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<php_conv_base64_decode>() as usize <= 16 as usize {
@@ -3529,7 +3529,7 @@ unsafe extern "C" fn php_conv_open(
                     b"line-break-chars\0" as *const u8 as *const ::core::ffi::c_char
                         as *mut ::core::ffi::c_char,
                     ::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 );
                 php_conv_get_uint_prop_ex(
                     options,
@@ -3554,7 +3554,7 @@ unsafe extern "C" fn php_conv_open(
                 );
                 if line_len_0 < 4 as ::core::ffi::c_uint {
                     if php_zend_type_core::ptr_is_present(lbchars_0.is_null()) {
-                        if 0 as ::core::ffi::c_int != 0 {
+                        if false {
                             free(lbchars_0 as *mut ::core::ffi::c_void);
                         } else {
                             _efree(lbchars_0 as *mut ::core::ffi::c_void);
@@ -3562,7 +3562,7 @@ unsafe extern "C" fn php_conv_open(
                     }
                     lbchars_0 = ::core::ptr::null_mut::<::core::ffi::c_char>();
                 } else if php_zend_type_core::ptr_is_absent(lbchars_0.is_null()) {
-                    lbchars_0 = if 0 as ::core::ffi::c_int != 0 {
+                    lbchars_0 = if false {
                         __zend_strdup(b"\r\n\0" as *const u8 as *const ::core::ffi::c_char)
                     } else {
                         _estrdup(b"\r\n\0" as *const u8 as *const ::core::ffi::c_char)
@@ -3582,7 +3582,7 @@ unsafe extern "C" fn php_conv_open(
             }
             retval = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
                 __zend_malloc(::core::mem::size_of::<php_conv_qprint_encode>() as size_t)
-            } else if 0 != 0 {
+            } else if false {
                 if ::core::mem::size_of::<php_conv_qprint_encode>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<php_conv_qprint_encode>() as usize <= 16 as usize {
@@ -3685,14 +3685,14 @@ unsafe extern "C" fn php_conv_open(
                 ) as ::core::ffi::c_uint
                     != PHP_CONV_ERR_SUCCESS as ::core::ffi::c_int as ::core::ffi::c_uint
                 {
-                    if 0 as ::core::ffi::c_int != 0 {
+                    if false {
                         free(lbchars_0 as *mut ::core::ffi::c_void);
                     } else {
                         _efree(lbchars_0 as *mut ::core::ffi::c_void);
                     };
                     current_block = 11524705177476607894;
                 } else {
-                    if 0 as ::core::ffi::c_int != 0 {
+                    if false {
                         free(lbchars_0 as *mut ::core::ffi::c_void);
                     } else {
                         _efree(lbchars_0 as *mut ::core::ffi::c_void);
@@ -3727,12 +3727,12 @@ unsafe extern "C" fn php_conv_open(
                     b"line-break-chars\0" as *const u8 as *const ::core::ffi::c_char
                         as *mut ::core::ffi::c_char,
                     ::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 );
             }
             retval = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
                 __zend_malloc(::core::mem::size_of::<php_conv_qprint_decode>() as size_t)
-            } else if 0 != 0 {
+            } else if false {
                 if ::core::mem::size_of::<php_conv_qprint_decode>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<php_conv_qprint_decode>() as usize <= 16 as usize {
@@ -3833,14 +3833,14 @@ unsafe extern "C" fn php_conv_open(
                 ) as ::core::ffi::c_uint
                     != PHP_CONV_ERR_SUCCESS as ::core::ffi::c_int as ::core::ffi::c_uint
                 {
-                    if 0 as ::core::ffi::c_int != 0 {
+                    if false {
                         free(lbchars_1 as *mut ::core::ffi::c_void);
                     } else {
                         _efree(lbchars_1 as *mut ::core::ffi::c_void);
                     };
                     current_block = 11524705177476607894;
                 } else {
-                    if 0 as ::core::ffi::c_int != 0 {
+                    if false {
                         free(lbchars_1 as *mut ::core::ffi::c_void);
                     } else {
                         _efree(lbchars_1 as *mut ::core::ffi::c_void);
@@ -3956,7 +3956,7 @@ unsafe extern "C" fn strfilter_convert_append_bucket(
     out_buf_size = ocnt;
     out_buf = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(out_buf_size)
-    } else if 0 != 0 {
+    } else if false {
         if out_buf_size <= 8 as size_t {
             _emalloc_8()
         } else if out_buf_size <= 16 as size_t {
@@ -4117,7 +4117,7 @@ unsafe extern "C" fn strfilter_convert_append_bucket(
                         out_buf_size = ocnt;
                         out_buf = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
                             __zend_malloc(out_buf_size)
-                        } else if 0 != 0 {
+                        } else if false {
                             if out_buf_size <= 8 as size_t {
                                 _emalloc_8()
                             } else if out_buf_size <= 16 as size_t {
@@ -4327,7 +4327,7 @@ unsafe extern "C" fn strfilter_convert_append_bucket(
                                 out_buf_size = ocnt;
                                 out_buf = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
                                     __zend_malloc(out_buf_size)
-                                } else if 0 != 0 {
+                                } else if false {
                                     if out_buf_size <= 8 as size_t {
                                         _emalloc_8()
                                     } else if out_buf_size <= 16 as size_t {
@@ -4597,7 +4597,7 @@ unsafe extern "C" fn strfilter_convert_create(
     dot = dot.offset(1);
     inst = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(::core::mem::size_of::<php_convert_filter>() as size_t)
-    } else if 0 != 0 {
+    } else if false {
         if ::core::mem::size_of::<php_convert_filter>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<php_convert_filter>() as usize <= 16 as usize {

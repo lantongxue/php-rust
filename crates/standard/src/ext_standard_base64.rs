@@ -1238,7 +1238,7 @@ unsafe extern "C" fn zend_parse_arg_bool_ex(
     }
     match current_block_1 {
         18088007599891946824 => {
-            *is_null = 0 as ::core::ffi::c_int != 0;
+            *is_null = false;
         }
         _ => {}
     }
@@ -1286,21 +1286,21 @@ unsafe extern "C" fn zend_parse_arg_bool_ex(
                             }
                         }
                         _ => {
-                            *is_null = 1 as ::core::ffi::c_int != 0;
-                            *dest = 0 as ::core::ffi::c_int != 0;
+                            *is_null = true;
+                            *dest = false;
                         }
                     }
                 }
                 _ => {
-                    *dest = 0 as ::core::ffi::c_int != 0;
+                    *dest = false;
                 }
             }
         }
         _ => {
-            *dest = 1 as ::core::ffi::c_int != 0;
+            *dest = true;
         }
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_bool(
@@ -1362,7 +1362,7 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
             *dest = (*arg).value.str_0 as *mut zend_string;
         }
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_str(
@@ -1390,7 +1390,7 @@ unsafe extern "C" fn zend_parse_arg_string(
     }
     match current_block_1 {
         6239978542346980191 => {}
-        _ => return 0 as ::core::ffi::c_int != 0,
+        _ => return false,
     }
     let mut current_block_8: u64;
     if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -1410,7 +1410,7 @@ unsafe extern "C" fn zend_parse_arg_string(
             *dest_len = 0 as size_t;
         }
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_falloc(
@@ -1436,7 +1436,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -1744,7 +1744,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     let mut current_block_1: u64;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         current_block_1 = 792017965103506125;
@@ -1816,7 +1816,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
         )
     }) as *mut zend_string;
     let mut current_block_1: u64;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         current_block_1 = 792017965103506125;
@@ -2352,7 +2352,7 @@ pub unsafe extern "C" fn php_base64_encode_avx2(
         (4 as size_t)
             .wrapping_mul(::core::mem::size_of::<::core::ffi::c_char>() as size_t),
         0 as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     o = &raw mut (*result).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar;
     let mut current_block_11: u64;
@@ -2420,7 +2420,7 @@ pub unsafe extern "C" fn php_base64_encode_ssse3(
         (4 as size_t)
             .wrapping_mul(::core::mem::size_of::<::core::ffi::c_char>() as size_t),
         0 as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     o = &raw mut (*result).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar;
     while length > 15 as size_t {
@@ -2550,7 +2550,7 @@ pub unsafe extern "C" fn php_base64_decode_ex_avx2(
     >();
     let mut outl: size_t = 0 as size_t;
     let mut result: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    result = zend_string_alloc(length, 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+    result = zend_string_alloc(length, false) as *mut zend_string;
     o = &raw mut (*result).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar;
     while length
         > (31 as ::core::ffi::c_int + 11 as ::core::ffi::c_int + 2 as ::core::ffi::c_int)
@@ -2728,7 +2728,7 @@ pub unsafe extern "C" fn php_base64_decode_ex_ssse3(
     >();
     let mut outl: size_t = 0 as size_t;
     let mut result: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    result = zend_string_alloc(length, 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+    result = zend_string_alloc(length, false) as *mut zend_string;
     o = &raw mut (*result).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar;
     while length
         > (15 as ::core::ffi::c_int + 6 as ::core::ffi::c_int + 2 as ::core::ffi::c_int)
@@ -2862,7 +2862,7 @@ pub unsafe extern "C" fn php_base64_encode_default(
         (4 as size_t)
             .wrapping_mul(::core::mem::size_of::<::core::ffi::c_char>() as size_t),
         0 as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     p = &raw mut (*result).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar;
     p = php_base64_encode_impl(str, length, p, flags);
@@ -2881,7 +2881,7 @@ pub unsafe extern "C" fn php_base64_decode_ex_default(
 ) -> *mut zend_string {
     let mut result: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut outl: size_t = 0 as size_t;
-    result = zend_string_alloc(length, 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+    result = zend_string_alloc(length, false) as *mut zend_string;
     let mut current_block_3: u64;
     if php_base64_decode_impl(
         str,
@@ -2926,8 +2926,8 @@ pub unsafe extern "C" fn zif_base64_encode(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -2985,7 +2985,7 @@ pub unsafe extern "C" fn zif_base64_encode(
                         _arg,
                         &raw mut str,
                         &raw mut str_len,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                         _i,
                     ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
@@ -2996,7 +2996,7 @@ pub unsafe extern "C" fn zif_base64_encode(
                     match current_block_41 {
                         12381812505308290051 => {}
                         _ => {
-                            _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                            _expected_type = (if false {
                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
                             } else {
                                 Z_EXPECTED_STRING as ::core::ffi::c_int
@@ -3059,7 +3059,7 @@ pub unsafe extern "C" fn zif_base64_decode(
     let mut str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut strict: bool = 0 as ::core::ffi::c_int != 0;
+    let mut strict: bool = false;
     let mut str_len: size_t = 0;
     let mut result: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -3073,8 +3073,8 @@ pub unsafe extern "C" fn zif_base64_decode(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_71: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -3132,7 +3132,7 @@ pub unsafe extern "C" fn zif_base64_decode(
                         _arg,
                         &raw mut str,
                         &raw mut str_len,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                         _i,
                     ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
@@ -3142,7 +3142,7 @@ pub unsafe extern "C" fn zif_base64_decode(
                     }
                     match current_block_71 {
                         2543120759711851213 => {
-                            _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                            _expected_type = (if false {
                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
                             } else {
                                 Z_EXPECTED_STRING as ::core::ffi::c_int
@@ -3150,7 +3150,7 @@ pub unsafe extern "C" fn zif_base64_decode(
                             _error_code = ZPP_ERROR_WRONG_ARG;
                         }
                         _ => {
-                            _optional = 1 as ::core::ffi::c_int != 0;
+                            _optional = true;
                             _i = _i.wrapping_add(1);
                             if _optional {
                                 current_block_71 = 11763295167351361500;
@@ -3178,7 +3178,7 @@ pub unsafe extern "C" fn zif_base64_decode(
                                         _arg,
                                         &raw mut strict,
                                         &raw mut _dummy,
-                                        0 as ::core::ffi::c_int != 0,
+                                        false,
                                         _i,
                                     ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                                     {
@@ -3189,7 +3189,7 @@ pub unsafe extern "C" fn zif_base64_decode(
                                     match current_block_71 {
                                         17020603795727957434 => {}
                                         _ => {
-                                            _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                                            _expected_type = (if false {
                                                 Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
                                             } else {
                                                 Z_EXPECTED_BOOL as ::core::ffi::c_int

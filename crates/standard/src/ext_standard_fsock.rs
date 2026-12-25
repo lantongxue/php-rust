@@ -1497,7 +1497,7 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
     mut frameless: bool,
 ) -> bool {
     if check_null {
-        *is_null = 0 as ::core::ffi::c_int != 0;
+        *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -1507,14 +1507,14 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
     {
-        *is_null = 1 as ::core::ffi::c_int != 0;
+        *is_null = true;
         *dest = 0 as zend_long;
     } else if frameless {
         return zend_flf_parse_arg_long_slow(arg, dest, arg_num);
     } else {
         return zend_parse_arg_long_slow(arg, dest, arg_num);
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_long(
@@ -1535,7 +1535,7 @@ unsafe extern "C" fn zend_parse_arg_double(
     mut arg_num: uint32_t,
 ) -> bool {
     if check_null {
-        *is_null = 0 as ::core::ffi::c_int != 0;
+        *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 5 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -1545,12 +1545,12 @@ unsafe extern "C" fn zend_parse_arg_double(
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
     {
-        *is_null = 1 as ::core::ffi::c_int != 0;
+        *is_null = true;
         *dest = 0.0f64;
     } else {
         return zend_parse_arg_double_slow(arg, dest, arg_num);
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_str_ex(
@@ -1574,7 +1574,7 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
     } else {
         return zend_parse_arg_str_slow(arg, dest, arg_num);
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_str(
@@ -1595,7 +1595,7 @@ unsafe extern "C" fn zend_parse_arg_string(
 ) -> bool {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if !zend_parse_arg_str(arg, &raw mut str, check_null, arg_num) {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -1606,7 +1606,7 @@ unsafe extern "C" fn zend_parse_arg_string(
         *dest = &raw mut (*str).val as *mut ::core::ffi::c_char;
         *dest_len = (*str).len;
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_zval_deref(
@@ -1670,7 +1670,7 @@ unsafe extern "C" fn php_fsockopen_format_host_port(
     let mut total_len: size_t = prefix_len
         .wrapping_add(host_len)
         .wrapping_add(portlen as size_t);
-    let mut result: *mut ::core::ffi::c_char = (if 0 != 0 {
+    let mut result: *mut ::core::ffi::c_char = (if false {
         if total_len.wrapping_add(1 as size_t) <= 8 as size_t {
             _emalloc_8()
         } else if total_len.wrapping_add(1 as size_t) <= 16 as size_t {
@@ -1771,7 +1771,7 @@ unsafe extern "C" fn php_fsockopen_stream(
     let mut zerrno: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut zerrstr: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut timeout: ::core::ffi::c_double = 0.;
-    let mut timeout_is_null: bool = 1 as ::core::ffi::c_int != 0;
+    let mut timeout_is_null: bool = true;
     let mut conv: time_t = 0;
     let mut tv: timeval = timeval {
         tv_sec: 0,
@@ -1792,8 +1792,8 @@ unsafe extern "C" fn php_fsockopen_stream(
     let mut _arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut _expected_type: zend_expected_type = Z_EXPECTED_LONG;
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_156: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -1826,19 +1826,19 @@ unsafe extern "C" fn php_fsockopen_stream(
                     _arg,
                     &raw mut host,
                     &raw mut host_len,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                     _i,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                    _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
                     } else {
                         Z_EXPECTED_STRING as ::core::ffi::c_int
                     }) as zend_expected_type;
                     _error_code = ZPP_ERROR_WRONG_ARG;
                 } else {
-                    _optional = 1 as ::core::ffi::c_int != 0;
+                    _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
                         if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -1858,13 +1858,13 @@ unsafe extern "C" fn php_fsockopen_stream(
                                 _arg,
                                 &raw mut port,
                                 &raw mut _dummy,
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                                 _i,
                             ) as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
                             {
-                                _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                                _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
                                 } else {
                                     Z_EXPECTED_LONG as ::core::ffi::c_int
@@ -1892,7 +1892,7 @@ unsafe extern "C" fn php_fsockopen_stream(
                                         zend_parse_arg_zval_deref(
                                             _arg,
                                             &raw mut zerrno,
-                                            0 as ::core::ffi::c_int != 0,
+                                            false,
                                         );
                                         _i = _i.wrapping_add(1);
                                         if _optional {
@@ -1915,7 +1915,7 @@ unsafe extern "C" fn php_fsockopen_stream(
                                                 zend_parse_arg_zval_deref(
                                                     _arg,
                                                     &raw mut zerrstr,
-                                                    0 as ::core::ffi::c_int != 0,
+                                                    false,
                                                 );
                                                 _i = _i.wrapping_add(1);
                                                 if _optional {
@@ -1939,7 +1939,7 @@ unsafe extern "C" fn php_fsockopen_stream(
                                                             _arg,
                                                             &raw mut timeout,
                                                             &raw mut timeout_is_null,
-                                                            1 as ::core::ffi::c_int != 0,
+                                                            true,
                                                             _i,
                                                         )
                                                             as ::core::ffi::c_int
@@ -1947,7 +1947,7 @@ unsafe extern "C" fn php_fsockopen_stream(
                                                             != 0
                                                         {
                                                             _expected_type =
-                                                                (if 1 as ::core::ffi::c_int != 0 {
+                                                                (if true {
                                                                     Z_EXPECTED_DOUBLE_OR_NULL
                                                                         as ::core::ffi::c_int
                                                                 } else {
@@ -2060,7 +2060,7 @@ unsafe extern "C" fn php_fsockopen_stream(
         if php_zend_type_core::ptr_is_present(zerrno.is_null()) {
             let mut current_block_217: u64;
             let mut _zv_4: *mut zval = zerrno;
-            if 1 as ::core::ffi::c_int != 0
+            if true
                 || (zval_get_type(_zv_4) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
@@ -2091,7 +2091,7 @@ unsafe extern "C" fn php_fsockopen_stream(
             if php_zend_type_core::ptr_is_present(zerrstr.is_null()) {
                 let mut current_block_230: u64;
                 let mut _zv_5: *mut zval = zerrstr;
-                if 1 as ::core::ffi::c_int != 0
+                if true
                     || (zval_get_type(_zv_5) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
@@ -2134,7 +2134,7 @@ unsafe extern "C" fn php_fsockopen_stream(
     if php_zend_type_core::ptr_is_present(zerrno.is_null()) {
         let mut current_block_255: u64;
         let mut _zv_6: *mut zval = zerrno;
-        if 1 as ::core::ffi::c_int != 0
+        if true
             || (zval_get_type(_zv_6) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
@@ -2163,7 +2163,7 @@ unsafe extern "C" fn php_fsockopen_stream(
     if php_zend_type_core::ptr_is_present(zerrstr.is_null()) {
         let mut current_block_270: u64;
         let mut _zv_7: *mut zval = zerrstr;
-        if 1 as ::core::ffi::c_int != 0
+        if true
             || (zval_get_type(_zv_7) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
@@ -2191,7 +2191,7 @@ unsafe extern "C" fn php_fsockopen_stream(
         }
     }
     if php_zend_type_core::ptr_is_present(errstr.is_null()) {
-        zend_string_release_ex(errstr as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+        zend_string_release_ex(errstr as *mut zend_string, false);
     }
     let mut __z_8: *mut zval = return_value;
     (*__z_8).value.res = (*stream).res;

@@ -1205,7 +1205,7 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
             *dest = (*arg).value.str_0 as *mut zend_string;
         }
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_str(
@@ -1233,7 +1233,7 @@ unsafe extern "C" fn zend_parse_arg_string(
     }
     match current_block_1 {
         6239978542346980191 => {}
-        _ => return 0 as ::core::ffi::c_int != 0,
+        _ => return false,
     }
     let mut current_block_8: u64;
     if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -1253,7 +1253,7 @@ unsafe extern "C" fn zend_parse_arg_string(
             *dest_len = 0 as size_t;
         }
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_falloc(
@@ -1279,7 +1279,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -1587,7 +1587,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     let mut current_block_1: u64;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         current_block_1 = 792017965103506125;
@@ -1808,7 +1808,7 @@ pub unsafe extern "C" fn php_crypt(
                                                     result = zend_string_init(
                                                         crypt_res,
                                                         strlen(crypt_res),
-                                                        0 as ::core::ffi::c_int != 0,
+                                                        false,
                                                     ) as *mut zend_string;
                                                     return result;
                                                 }
@@ -1843,7 +1843,7 @@ pub unsafe extern "C" fn php_crypt(
                                             result = zend_string_init(
                                                 &raw mut output_2 as *mut ::core::ffi::c_char,
                                                 strlen(&raw mut output_2 as *mut ::core::ffi::c_char),
-                                                0 as ::core::ffi::c_int != 0,
+                                                false,
                                             ) as *mut zend_string;
                                             explicit_bzero(
                                                 &raw mut output_2 as *mut ::core::ffi::c_char
@@ -1870,7 +1870,7 @@ pub unsafe extern "C" fn php_crypt(
                             let mut output_1: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
                                 ::core::ffi::c_char,
                             >();
-                            output_1 = (if 0 != 0 {
+                            output_1 = (if false {
                                 if 123 as ::core::ffi::c_int <= 8 as ::core::ffi::c_int {
                                     _emalloc_8()
                                 } else if 123 as ::core::ffi::c_int
@@ -2014,7 +2014,7 @@ pub unsafe extern "C" fn php_crypt(
                                     result = zend_string_init(
                                         output_1,
                                         strlen(output_1),
-                                        0 as ::core::ffi::c_int != 0,
+                                        false,
                                     ) as *mut zend_string;
                                     explicit_bzero(
                                         output_1 as *mut ::core::ffi::c_void,
@@ -2039,7 +2039,7 @@ pub unsafe extern "C" fn php_crypt(
                     let mut output_0: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
                         ::core::ffi::c_char,
                     >();
-                    output_0 = (if 0 != 0 {
+                    output_0 = (if false {
                         if 123 as ::core::ffi::c_int <= 8 as ::core::ffi::c_int {
                             _emalloc_8()
                         } else if 123 as ::core::ffi::c_int <= 16 as ::core::ffi::c_int {
@@ -2145,7 +2145,7 @@ pub unsafe extern "C" fn php_crypt(
                             result = zend_string_init(
                                 output_0,
                                 strlen(output_0),
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                             ) as *mut zend_string;
                             explicit_bzero(
                                 output_0 as *mut ::core::ffi::c_void,
@@ -2188,7 +2188,7 @@ pub unsafe extern "C" fn php_crypt(
                     return zend_string_init(
                         out,
                         strlen(out),
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     ) as *mut zend_string;
                 }
             }
@@ -2222,8 +2222,8 @@ pub unsafe extern "C" fn zif_crypt(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_70: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -2281,7 +2281,7 @@ pub unsafe extern "C" fn zif_crypt(
                         _arg,
                         &raw mut str,
                         &raw mut str_len,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                         _i,
                     ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
@@ -2291,7 +2291,7 @@ pub unsafe extern "C" fn zif_crypt(
                     }
                     match current_block_70 {
                         2543120759711851213 => {
-                            _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                            _expected_type = (if false {
                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
                             } else {
                                 Z_EXPECTED_STRING as ::core::ffi::c_int
@@ -2326,7 +2326,7 @@ pub unsafe extern "C" fn zif_crypt(
                                         _arg,
                                         &raw mut salt_in,
                                         &raw mut salt_in_len,
-                                        0 as ::core::ffi::c_int != 0,
+                                        false,
                                         _i,
                                     ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                                     {
@@ -2337,7 +2337,7 @@ pub unsafe extern "C" fn zif_crypt(
                                     match current_block_70 {
                                         17515716450947708786 => {}
                                         _ => {
-                                            _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                                            _expected_type = (if false {
                                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
                                             } else {
                                                 Z_EXPECTED_STRING as ::core::ffi::c_int
@@ -2411,7 +2411,7 @@ pub unsafe extern "C" fn zif_crypt(
         str_len as ::core::ffi::c_int,
         &raw mut salt as *mut ::core::ffi::c_char,
         salt_in_len as ::core::ffi::c_int,
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     if php_zend_type_core::ptr_is_absent(result.is_null()) {
         current_block_110 = 6838274324784804404;
@@ -2438,7 +2438,7 @@ pub unsafe extern "C" fn zif_crypt(
                     let mut __s_0: *mut zend_string = zend_string_init(
                         _s_0,
                         strlen(_s_0),
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     ) as *mut zend_string;
                     (*__z_2).value.str_0 = __s_0 as *mut zend_string;
                     (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
@@ -2451,7 +2451,7 @@ pub unsafe extern "C" fn zif_crypt(
                     let mut __s: *mut zend_string = zend_string_init(
                         _s,
                         strlen(_s),
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     ) as *mut zend_string;
                     (*__z_1).value.str_0 = __s as *mut zend_string;
                     (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;

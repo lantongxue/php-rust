@@ -1876,7 +1876,7 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
     } else {
         return zend_parse_arg_str_slow(arg, dest, arg_num);
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_str(
@@ -1898,9 +1898,9 @@ unsafe extern "C" fn zend_parse_arg_path_str(
         || php_zend_type_core::ptr_is_present((*dest).is_null())
             && zend_str_has_nul_byte(*dest) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_path(
@@ -1912,7 +1912,7 @@ unsafe extern "C" fn zend_parse_arg_path(
 ) -> bool {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if !zend_parse_arg_path_str(arg, &raw mut str, check_null, arg_num) {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -1923,7 +1923,7 @@ unsafe extern "C" fn zend_parse_arg_path(
         *dest = &raw mut (*str).val as *mut ::core::ffi::c_char;
         *dest_len = (*str).len;
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_array_ht_or_str(
@@ -1956,7 +1956,7 @@ unsafe extern "C" fn zend_parse_arg_array_ht_or_str(
         *dest_ht = ::core::ptr::null_mut::<HashTable>();
         return zend_parse_arg_str_slow(arg, dest_str, arg_num);
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 pub const PHP_EOL: [::core::ffi::c_char; 2] =
     unsafe { ::core::mem::transmute::<[u8; 2], [::core::ffi::c_char; 2]>(*b"\n\0") };
@@ -2029,7 +2029,7 @@ unsafe extern "C" fn smart_str_falloc(
         14703995317599802490 => {
             if persistent {
                 let mut success: bool = smart_str_frealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -2040,7 +2040,7 @@ unsafe extern "C" fn smart_str_falloc(
                 }
             } else {
                 let mut success_0: bool = smart_str_ferealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -2083,7 +2083,7 @@ unsafe extern "C" fn smart_str_fappendl_ex(
     mut fallible: bool,
 ) -> bool {
     let mut new_len: size_t = smart_str_falloc(dest, len, persistent, fallible);
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -2283,7 +2283,7 @@ unsafe extern "C" fn php_mail_build_headers_elems(
             __z = &raw mut (*_p.offset(1 as ::core::ffi::c_int as isize)).val as *mut zval;
             __h = (*_p).h;
             __key = (*_p).key as *mut zend_string;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z = (*_z).value.zv as *mut zval;
@@ -2361,7 +2361,7 @@ pub unsafe extern "C" fn php_mail_build_headers(mut headers: *mut HashTable) -> 
             __z = &raw mut (*_p.offset(1 as ::core::ffi::c_int as isize)).val as *mut zval;
             __h = (*_p).h;
             __key = (*_p).key as *mut zend_string;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z = (*_z).value.zv as *mut zval;
@@ -2839,8 +2839,8 @@ pub unsafe extern "C" fn zif_mail(
     let mut _arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut _expected_type: zend_expected_type = Z_EXPECTED_LONG;
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_159: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -2873,12 +2873,12 @@ pub unsafe extern "C" fn zif_mail(
                     _arg,
                     &raw mut to,
                     &raw mut to_len,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                     _i as uint32_t,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                    _expected_type = (if false {
                         Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
                     } else {
                         Z_EXPECTED_PATH as ::core::ffi::c_int
@@ -2904,13 +2904,13 @@ pub unsafe extern "C" fn zif_mail(
                                 _arg,
                                 &raw mut subject,
                                 &raw mut subject_len,
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                                 _i as uint32_t,
                             ) as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
                             {
-                                _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                                _expected_type = (if false {
                                     Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
                                 } else {
                                     Z_EXPECTED_PATH as ::core::ffi::c_int
@@ -2939,14 +2939,14 @@ pub unsafe extern "C" fn zif_mail(
                                             _arg,
                                             &raw mut message,
                                             &raw mut message_len,
-                                            0 as ::core::ffi::c_int != 0,
+                                            false,
                                             _i as uint32_t,
                                         )
                                             as ::core::ffi::c_int
                                             as ::core::ffi::c_long
                                             != 0
                                         {
-                                            _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                                            _expected_type = (if false {
                                                 Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
                                             } else {
                                                 Z_EXPECTED_PATH as ::core::ffi::c_int
@@ -2954,7 +2954,7 @@ pub unsafe extern "C" fn zif_mail(
                                                 as zend_expected_type;
                                             _error_code = ZPP_ERROR_WRONG_ARG;
                                         } else {
-                                            _optional = 1 as ::core::ffi::c_int != 0;
+                                            _optional = true;
                                             _i = _i.wrapping_add(1);
                                             if _optional {
                                                 if (_i > _num_args) as ::core::ffi::c_int
@@ -2977,7 +2977,7 @@ pub unsafe extern "C" fn zif_mail(
                                                         _arg,
                                                         &raw mut headers_ht,
                                                         &raw mut headers_str,
-                                                        0 as ::core::ffi::c_int != 0,
+                                                        false,
                                                         _i as uint32_t,
                                                     )
                                                         as ::core::ffi::c_int
@@ -2985,7 +2985,7 @@ pub unsafe extern "C" fn zif_mail(
                                                         != 0
                                                     {
                                                         _expected_type =
-                                                            (if 0 as ::core::ffi::c_int != 0 {
+                                                            (if false {
                                                                 Z_EXPECTED_ARRAY_OR_STRING_OR_NULL
                                                                     as ::core::ffi::c_int
                                                             } else {
@@ -3019,7 +3019,7 @@ pub unsafe extern "C" fn zif_mail(
                                                                 if !zend_parse_arg_path_str(
                                                                     _arg,
                                                                     &raw mut extra_cmd,
-                                                                    0 as ::core::ffi::c_int != 0,
+                                                                    false,
                                                                     _i as uint32_t,
                                                                 )
                                                                     as ::core::ffi::c_int
@@ -3215,11 +3215,11 @@ pub unsafe extern "C" fn zif_mail(
     if php_zend_type_core::ptr_is_present(headers_str.is_null()) {
         zend_string_release_ex(
             headers_str as *mut zend_string,
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
     }
     if php_zend_type_core::ptr_is_present(extra_cmd.is_null()) {
-        zend_string_release_ex(extra_cmd as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+        zend_string_release_ex(extra_cmd as *mut zend_string, false);
     }
     if to_r != to {
         _efree(to_r as *mut ::core::ffi::c_void);
@@ -3334,7 +3334,7 @@ pub unsafe extern "C" fn php_mail(
                 b"d-M-Y H:i:s e\0" as *const u8 as *const ::core::ffi::c_char,
                 13 as size_t,
                 curtime,
-                1 as ::core::ffi::c_int != 0,
+                true,
             );
             len = zend_spprintf(
                 &raw mut tmp,
@@ -3354,7 +3354,7 @@ pub unsafe extern "C" fn php_mail(
         if php_zend_type_core::ptr_is_present(ahdr.is_null()) {
             _efree(ahdr as *mut ::core::ffi::c_void);
         }
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     let mut line_sep: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut cr_lf_mode: *mut zend_string = core_globals.mail_cr_lf_mode;
@@ -3428,7 +3428,7 @@ pub unsafe extern "C" fn php_mail(
             );
         }
         hdr = ahdr;
-        zend_string_release_ex(f as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+        zend_string_release_ex(f as *mut zend_string, false);
     }
     if php_zend_type_core::ptr_is_present(hdr.is_null()) && php_mail_detect_multiple_crlf(hdr) != 0 {
         php_error_docref(
@@ -3440,13 +3440,13 @@ pub unsafe extern "C" fn php_mail(
         if php_zend_type_core::ptr_is_present(ahdr.is_null()) {
             _efree(ahdr as *mut ::core::ffi::c_void);
         }
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     if php_zend_type_core::ptr_is_absent(sendmail_path.is_null()) {
         if php_zend_type_core::ptr_is_present(ahdr.is_null()) {
             _efree(ahdr as *mut ::core::ffi::c_void);
         }
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     if php_zend_type_core::ptr_is_present(extra_cmd.is_null()) {
         zend_spprintf(
@@ -3481,7 +3481,7 @@ pub unsafe extern "C" fn php_mail(
             if php_zend_type_core::ptr_is_present(ahdr.is_null()) {
                 _efree(ahdr as *mut ::core::ffi::c_void);
             }
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
         fprintf(
             sendmail,
@@ -3540,7 +3540,7 @@ pub unsafe extern "C" fn php_mail(
                         message,
                     );
                 } else {
-                    converted_message = (if 0 != 0 {
+                    converted_message = (if false {
                         if msg_len.wrapping_sub(new_len).wrapping_add(1 as size_t) <= 8 as size_t {
                             _emalloc_8()
                         } else if msg_len.wrapping_sub(new_len).wrapping_add(1 as size_t)
@@ -3724,7 +3724,7 @@ pub unsafe extern "C" fn php_mail(
             if php_zend_type_core::ptr_is_present(ahdr.is_null()) {
                 _efree(ahdr as *mut ::core::ffi::c_void);
             }
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         } else if ((wstatus & 0x7f as ::core::ffi::c_int) + 1 as ::core::ffi::c_int)
             as ::core::ffi::c_schar as ::core::ffi::c_int
             >> 1 as ::core::ffi::c_int
@@ -3740,7 +3740,7 @@ pub unsafe extern "C" fn php_mail(
             if php_zend_type_core::ptr_is_present(ahdr.is_null()) {
                 _efree(ahdr as *mut ::core::ffi::c_void);
             }
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         } else if wstatus & 0x7f as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
             ret = (wstatus & 0xff00 as ::core::ffi::c_int) >> 8 as ::core::ffi::c_int;
         } else {
@@ -3752,7 +3752,7 @@ pub unsafe extern "C" fn php_mail(
             if php_zend_type_core::ptr_is_present(ahdr.is_null()) {
                 _efree(ahdr as *mut ::core::ffi::c_void);
             }
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
         if ret != EX_OK && ret != EX_TEMPFAIL {
             php_error_docref(
@@ -3765,12 +3765,12 @@ pub unsafe extern "C" fn php_mail(
             if php_zend_type_core::ptr_is_present(ahdr.is_null()) {
                 _efree(ahdr as *mut ::core::ffi::c_void);
             }
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         } else {
             if php_zend_type_core::ptr_is_present(ahdr.is_null()) {
                 _efree(ahdr as *mut ::core::ffi::c_void);
             }
-            return 1 as ::core::ffi::c_int != 0;
+            return true;
         }
     } else {
         php_error_docref(
@@ -3783,7 +3783,7 @@ pub unsafe extern "C" fn php_mail(
         if php_zend_type_core::ptr_is_present(ahdr.is_null()) {
             _efree(ahdr as *mut ::core::ffi::c_void);
         }
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     };
 }
 #[no_mangle]

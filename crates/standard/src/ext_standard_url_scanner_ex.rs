@@ -2096,7 +2096,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2403,7 +2403,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -2511,7 +2511,7 @@ unsafe extern "C" fn zend_hash_add_mem(
             != 0
         {
             __zend_malloc(size)
-        } else if 0 != 0 {
+        } else if false {
             if size <= 8 as size_t {
                 _emalloc_8()
             } else if size <= 16 as size_t {
@@ -2724,7 +2724,7 @@ unsafe extern "C" fn php_ini_on_update_tags(
         (*ctx).tags,
         0 as uint32_t,
         Some(tag_dtor as unsafe extern "C" fn(*mut zval) -> ()),
-        1 as ::core::ffi::c_int != 0,
+        true,
     );
     key = strtok_r(
         tmp,
@@ -2746,7 +2746,7 @@ unsafe extern "C" fn php_ini_on_update_tags(
                 *q = ({
                     let mut __res: ::core::ffi::c_int = 0;
                     if ::core::mem::size_of::<::core::ffi::c_uchar>() as usize > 1 as usize {
-                        if 0 != 0 {
+                        if false {
                             let mut __c: ::core::ffi::c_int =
                                 *q as ::core::ffi::c_uchar as ::core::ffi::c_int;
                             __res = (if __c < -(128 as ::core::ffi::c_int)
@@ -2769,14 +2769,14 @@ unsafe extern "C" fn php_ini_on_update_tags(
                 q = q.offset(1);
             }
             keylen = q.offset_from(key) as ::core::ffi::c_long as size_t;
-            str = zend_string_init(key, keylen, 1 as ::core::ffi::c_int != 0) as *mut zend_string;
+            str = zend_string_init(key, keylen, true) as *mut zend_string;
             zend_hash_add_mem(
                 (*ctx).tags,
                 str as *mut zend_string,
                 val as *mut ::core::ffi::c_void,
                 strlen(val).wrapping_add(1 as size_t),
             );
-            zend_string_release_ex(str as *mut zend_string, 1 as ::core::ffi::c_int != 0);
+            zend_string_release_ex(str as *mut zend_string, true);
         }
         key = strtok_r(
             ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -2872,7 +2872,7 @@ unsafe extern "C" fn php_ini_on_update_hosts(
             *q = ({
                 let mut __res: ::core::ffi::c_int = 0;
                 if ::core::mem::size_of::<::core::ffi::c_uchar>() as usize > 1 as usize {
-                    if 0 != 0 {
+                    if false {
                         let mut __c: ::core::ffi::c_int =
                             *q as ::core::ffi::c_uchar as ::core::ffi::c_int;
                         __res = (if __c < -(128 as ::core::ffi::c_int)
@@ -3026,12 +3026,12 @@ unsafe extern "C" fn append_modified_url(
             &raw mut basic_globals.url_adapt_output_hosts_ht
         };
         if !zend_hash_exists(allowed_hosts, tmp as *mut zend_string) {
-            zend_string_release_ex(tmp as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+            zend_string_release_ex(tmp as *mut zend_string, false);
             smart_str_append_smart_str(dest, url);
             php_url_free(url_parts);
             return;
         }
-        zend_string_release_ex(tmp as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+        zend_string_release_ex(tmp as *mut zend_string, false);
     }
     if php_zend_type_core::ptr_is_absent((*url_parts).path.is_null())
         && php_zend_type_core::ptr_is_absent((*url_parts).query.is_null())
@@ -3179,7 +3179,7 @@ unsafe extern "C" fn check_http_host(mut target: *mut ::core::ffi::c_char) -> ze
         host_tmp = zend_string_init(
             &raw mut (*(*host).value.str_0).val as *mut ::core::ffi::c_char,
             (*(*host).value.str_0).len,
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         colon = strchr(
             &raw mut (*host_tmp).val as *mut ::core::ffi::c_char,
@@ -3193,10 +3193,10 @@ unsafe extern "C" fn check_http_host(mut target: *mut ::core::ffi::c_char) -> ze
                 .offset((*host_tmp).len as isize) = '\0' as i32 as ::core::ffi::c_char;
         }
         if strcasecmp(&raw mut (*host_tmp).val as *mut ::core::ffi::c_char, target) == 0 {
-            zend_string_release_ex(host_tmp as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+            zend_string_release_ex(host_tmp as *mut zend_string, false);
             return SUCCESS;
         }
-        zend_string_release_ex(host_tmp as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+        zend_string_release_ex(host_tmp as *mut zend_string, false);
     }
     return FAILURE;
 }
@@ -3311,7 +3311,7 @@ unsafe extern "C" fn handle_tag(
         *(&raw mut (*(*ctx).tag.s).val as *mut ::core::ffi::c_char).offset(i as isize) = ({
             let mut __res: ::core::ffi::c_int = 0;
             if ::core::mem::size_of::<::core::ffi::c_uchar>() as usize > 1 as usize {
-                if 0 != 0 {
+                if false {
                     let mut __c: ::core::ffi::c_int =
                         *(&raw mut (*(*ctx).tag.s).val as *mut ::core::ffi::c_char)
                             .offset(i as isize) as ::core::ffi::c_uchar
@@ -5581,8 +5581,8 @@ unsafe extern "C" fn php_url_scanner_ex_deactivate(mut is_session: bool) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_url_scanner_early_rinit() {
-    php_url_scanner_ex_activate(1 as ::core::ffi::c_int != 0);
-    php_url_scanner_ex_activate(0 as ::core::ffi::c_int != 0);
+    php_url_scanner_ex_activate(true);
+    php_url_scanner_ex_activate(false);
 }
 #[inline]
 unsafe extern "C" fn php_url_scanner_session_handler_impl(
@@ -5763,8 +5763,8 @@ unsafe extern "C" fn php_url_scanner_add_var_impl(
             0 as ::core::ffi::c_int,
             ENT_QUOTES | ENT_SUBSTITUTE,
             ::core::ptr::null::<::core::ffi::c_char>(),
-            0 as ::core::ffi::c_int != 0,
-            1 as ::core::ffi::c_int != 0,
+            false,
+            true,
         );
         smart_str_appendl(
             &raw mut hname,
@@ -5778,8 +5778,8 @@ unsafe extern "C" fn php_url_scanner_add_var_impl(
             0 as ::core::ffi::c_int,
             ENT_QUOTES | ENT_SUBSTITUTE,
             ::core::ptr::null::<::core::ffi::c_char>(),
-            0 as ::core::ffi::c_int != 0,
-            1 as ::core::ffi::c_int != 0,
+            false,
+            true,
         );
         smart_str_appendl(
             &raw mut hvalue,
@@ -5903,7 +5903,7 @@ unsafe extern "C" fn php_url_scanner_reset_var_impl(
     };
     let mut encoded: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut ret: ::core::ffi::c_int = SUCCESS as ::core::ffi::c_int;
-    let mut sep_removed: bool = 0 as ::core::ffi::c_int != 0;
+    let mut sep_removed: bool = false;
     let mut url_state: *mut url_adapt_state_ex_t = ::core::ptr::null_mut::<url_adapt_state_ex_t>();
     if is_session {
         url_state = &raw mut basic_globals.url_adapt_session_ex;
@@ -5930,8 +5930,8 @@ unsafe extern "C" fn php_url_scanner_reset_var_impl(
             0 as ::core::ffi::c_int,
             ENT_QUOTES | ENT_SUBSTITUTE,
             sapi_globals.default_charset,
-            0 as ::core::ffi::c_int != 0,
-            1 as ::core::ffi::c_int != 0,
+            false,
+            true,
         );
         smart_str_appendl(
             &raw mut hname,
@@ -5989,7 +5989,7 @@ unsafe extern "C" fn php_url_scanner_reset_var_impl(
             ) == 0
             {
                 end = end.offset(separator_len as isize);
-                sep_removed = 1 as ::core::ffi::c_int != 0;
+                sep_removed = true;
                 break;
             } else {
                 end = end.offset(1);
@@ -6171,7 +6171,7 @@ unsafe extern "C" fn smart_str_falloc(
         2690685445673764968 => {
             if persistent {
                 let mut success: bool = smart_str_frealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -6182,7 +6182,7 @@ unsafe extern "C" fn smart_str_falloc(
                 }
             } else {
                 let mut success_0: bool = smart_str_ferealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -6245,7 +6245,7 @@ unsafe extern "C" fn smart_str_fappendl_ex(
     mut fallible: bool,
 ) -> bool {
     let mut new_len: size_t = smart_str_falloc(dest, len, persistent, fallible);
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int

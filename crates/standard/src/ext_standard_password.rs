@@ -1591,7 +1591,7 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
     } else {
         return zend_parse_arg_str_slow(arg, dest, arg_num)
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_str(
@@ -1640,9 +1640,9 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
     {
         *dest = ::core::ptr::null_mut::<HashTable>();
     } else {
-        return 0 as ::core::ffi::c_int != 0
+        return false
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_str_or_long(
@@ -1654,7 +1654,7 @@ unsafe extern "C" fn zend_parse_arg_str_or_long(
     mut arg_num: uint32_t,
 ) -> bool {
     if allow_null {
-        *is_null = 0 as ::core::ffi::c_int != 0;
+        *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -1670,11 +1670,11 @@ unsafe extern "C" fn zend_parse_arg_str_or_long(
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest_str = ::core::ptr::null_mut::<zend_string>();
-        *is_null = 1 as ::core::ffi::c_int != 0;
+        *is_null = true;
     } else {
         return zend_parse_arg_str_or_long_slow(arg, dest_str, dest_long, arg_num)
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_falloc(
@@ -1700,7 +1700,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2007,7 +2007,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -2165,7 +2165,7 @@ pub unsafe extern "C" fn php_password_algo_register(
     let mut key: *mut zend_string = zend_string_init_interned
         .expect(
             "non-null function pointer",
-        )(ident, strlen(ident), 1 as ::core::ffi::c_int != 0) as *mut zend_string;
+        )(ident, strlen(ident), true) as *mut zend_string;
     return if !zend_hash_add_ptr(
             &raw mut php_password_algos,
             key as *mut zend_string,
@@ -2197,7 +2197,7 @@ unsafe extern "C" fn php_password_salt_to64(
     }
     buffer = php_base64_encode(str as *mut ::core::ffi::c_uchar, str_len);
     if (*buffer).len < out_len {
-        zend_string_release_ex(buffer as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+        zend_string_release_ex(buffer as *mut zend_string, false);
         return FAILURE as ::core::ffi::c_int;
     }
     pos = 0 as size_t;
@@ -2236,7 +2236,7 @@ unsafe extern "C" fn php_password_make_salt(mut length: size_t) -> *mut zend_str
             .wrapping_mul(3 as size_t)
             .wrapping_div(4 as size_t)
             .wrapping_add(1 as size_t),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     if FAILURE as ::core::ffi::c_int
         == php_random_bytes_throw(
@@ -2251,7 +2251,7 @@ unsafe extern "C" fn php_password_make_salt(mut length: size_t) -> *mut zend_str
         zend_string_efree(buffer as *mut zend_string);
         return ::core::ptr::null_mut::<zend_string>();
     }
-    ret = zend_string_alloc(length, 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+    ret = zend_string_alloc(length, false) as *mut zend_string;
     if php_password_salt_to64(
         &raw mut (*buffer).val as *mut ::core::ffi::c_char,
         (*buffer).len,
@@ -2354,7 +2354,7 @@ unsafe extern "C" fn php_password_bcrypt_needs_rehash(
     let mut old_cost: zend_long = 0;
     let mut new_cost: zend_long = PHP_PASSWORD_BCRYPT_COST as zend_long;
     if !php_password_bcrypt_get_cost(hash, &raw mut old_cost) {
-        return 1 as ::core::ffi::c_int != 0;
+        return true;
     }
     if php_zend_type_core::ptr_is_present(options.is_null())
         && {
@@ -2381,14 +2381,14 @@ unsafe extern "C" fn php_password_bcrypt_verify(
         (*password).len as ::core::ffi::c_int,
         &raw const (*hash).val as *const ::core::ffi::c_char,
         (*hash).len as ::core::ffi::c_int,
-        1 as ::core::ffi::c_int != 0,
+        true,
     );
     if php_zend_type_core::ptr_is_absent(ret.is_null()) {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     if (*hash).len < 13 as size_t {
         zend_string_free(ret as *mut zend_string);
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     status = php_safe_bcmp(ret, hash);
     zend_string_free(ret as *mut zend_string);
@@ -2462,15 +2462,15 @@ unsafe extern "C" fn php_password_bcrypt_hash(
         &raw mut (*salt).val as *mut ::core::ffi::c_char,
         (*salt).len,
     ) as *mut zend_string;
-    zend_string_release_ex(salt as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+    zend_string_release_ex(salt as *mut zend_string, false);
     result = php_crypt(
         &raw const (*password).val as *const ::core::ffi::c_char,
         (*password).len as ::core::ffi::c_int,
         &raw mut (*hash).val as *mut ::core::ffi::c_char,
         (*hash).len as ::core::ffi::c_int,
-        1 as ::core::ffi::c_int != 0,
+        true,
     );
-    zend_string_release_ex(hash as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+    zend_string_release_ex(hash as *mut zend_string, false);
     if php_zend_type_core::ptr_is_absent(result.is_null()) {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -2886,7 +2886,7 @@ pub unsafe extern "C" fn zm_startup_password(
         &raw mut php_password_algos,
         4 as uint32_t,
         Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
-        1 as ::core::ffi::c_int != 0,
+        true,
     );
     // NOTE (round 12, kept in round 514 re-transpile with
     // HAVE_ARGON2LIB): register_password_symbols() is NOT called
@@ -2988,7 +2988,7 @@ pub unsafe extern "C" fn php_password_algo_extract_ident(
     return zend_string_init(
         ident,
         ident_end.offset_from(ident) as ::core::ffi::c_long as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
 }
 #[no_mangle]
@@ -3036,8 +3036,8 @@ pub unsafe extern "C" fn zif_password_get_info(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -3071,11 +3071,11 @@ pub unsafe extern "C" fn zif_password_get_info(
                 if !zend_parse_arg_str(
                     _arg,
                     &raw mut hash,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                     _i,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                    _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
                     } else {
                         Z_EXPECTED_STRING as ::core::ffi::c_int
@@ -3093,7 +3093,7 @@ pub unsafe extern "C" fn zif_password_get_info(
         }
         return;
     }
-    let mut __arr_0: *mut zend_array = if 0 != 0 {
+    let mut __arr_0: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -3105,7 +3105,7 @@ pub unsafe extern "C" fn zif_password_get_info(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.arr = __arr_0 as *mut zend_array;
     (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
-    let mut __arr_1: *mut zend_array = if 0 != 0 {
+    let mut __arr_1: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -3189,8 +3189,8 @@ pub unsafe extern "C" fn zif_password_needs_rehash(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_101: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -3224,11 +3224,11 @@ pub unsafe extern "C" fn zif_password_needs_rehash(
                 if !zend_parse_arg_str(
                     _arg,
                     &raw mut hash,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                     _i,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                    _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
                     } else {
                         Z_EXPECTED_STRING as ::core::ffi::c_int
@@ -3257,18 +3257,18 @@ pub unsafe extern "C" fn zif_password_needs_rehash(
                                 &raw mut new_algo_str,
                                 &raw mut new_algo_long,
                                 &raw mut new_algo_is_null,
-                                1 as ::core::ffi::c_int != 0,
+                                true,
                                 _i,
                             ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
-                                _expected_type = (if 1 as ::core::ffi::c_int != 0 {
+                                _expected_type = (if true {
                                     Z_EXPECTED_STRING_OR_LONG_OR_NULL as ::core::ffi::c_int
                                 } else {
                                     Z_EXPECTED_STRING_OR_LONG as ::core::ffi::c_int
                                 }) as zend_expected_type;
                                 _error_code = ZPP_ERROR_WRONG_ARG;
                             } else {
-                                _optional = 1 as ::core::ffi::c_int != 0;
+                                _optional = true;
                                 _i = _i.wrapping_add(1);
                                 if _optional {
                                     if (_i > _num_args) as ::core::ffi::c_int
@@ -3289,12 +3289,12 @@ pub unsafe extern "C" fn zif_password_needs_rehash(
                                         if !zend_parse_arg_array_ht(
                                             _arg,
                                             &raw mut options,
-                                            0 as ::core::ffi::c_int != 0,
-                                            0 as ::core::ffi::c_int != 0,
-                                            0 as ::core::ffi::c_int != 0,
+                                            false,
+                                            false,
+                                            false,
                                         ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                                         {
-                                            _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                                            _expected_type = (if false {
                                                 Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
                                             } else {
                                                 Z_EXPECTED_ARRAY as ::core::ffi::c_int
@@ -3363,8 +3363,8 @@ pub unsafe extern "C" fn zif_password_verify(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_70: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -3398,11 +3398,11 @@ pub unsafe extern "C" fn zif_password_verify(
                 if !zend_parse_arg_str(
                     _arg,
                     &raw mut password,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                     _i,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                    _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
                     } else {
                         Z_EXPECTED_STRING as ::core::ffi::c_int
@@ -3429,11 +3429,11 @@ pub unsafe extern "C" fn zif_password_verify(
                             if !zend_parse_arg_str(
                                 _arg,
                                 &raw mut hash,
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                                 _i,
                             ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
-                                _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                                _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
                                 } else {
                                     Z_EXPECTED_STRING as ::core::ffi::c_int
@@ -3488,8 +3488,8 @@ pub unsafe extern "C" fn zif_password_hash(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_101: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -3523,11 +3523,11 @@ pub unsafe extern "C" fn zif_password_hash(
                 if !zend_parse_arg_str(
                     _arg,
                     &raw mut password,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                     _i,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                    _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
                     } else {
                         Z_EXPECTED_STRING as ::core::ffi::c_int
@@ -3556,18 +3556,18 @@ pub unsafe extern "C" fn zif_password_hash(
                                 &raw mut algo_str,
                                 &raw mut algo_long,
                                 &raw mut algo_is_null,
-                                1 as ::core::ffi::c_int != 0,
+                                true,
                                 _i,
                             ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
-                                _expected_type = (if 1 as ::core::ffi::c_int != 0 {
+                                _expected_type = (if true {
                                     Z_EXPECTED_STRING_OR_LONG_OR_NULL as ::core::ffi::c_int
                                 } else {
                                     Z_EXPECTED_STRING_OR_LONG as ::core::ffi::c_int
                                 }) as zend_expected_type;
                                 _error_code = ZPP_ERROR_WRONG_ARG;
                             } else {
-                                _optional = 1 as ::core::ffi::c_int != 0;
+                                _optional = true;
                                 _i = _i.wrapping_add(1);
                                 if _optional {
                                     if (_i > _num_args) as ::core::ffi::c_int
@@ -3588,12 +3588,12 @@ pub unsafe extern "C" fn zif_password_hash(
                                         if !zend_parse_arg_array_ht(
                                             _arg,
                                             &raw mut options,
-                                            0 as ::core::ffi::c_int != 0,
-                                            0 as ::core::ffi::c_int != 0,
-                                            0 as ::core::ffi::c_int != 0,
+                                            false,
+                                            false,
+                                            false,
                                         ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                                         {
-                                            _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                                            _expected_type = (if false {
                                                 Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
                                             } else {
                                                 Z_EXPECTED_ARRAY as ::core::ffi::c_int
@@ -3654,7 +3654,7 @@ pub unsafe extern "C" fn zif_password_algos(
         zend_wrong_parameters_none_error();
         return;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -3677,7 +3677,7 @@ pub unsafe extern "C" fn zif_password_algos(
         .offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
-        if 0 as ::core::ffi::c_int != 0
+        if false
             && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z = (*_z).value.zv as *mut zval;

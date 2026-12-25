@@ -1429,7 +1429,7 @@ unsafe extern "C" fn zend_str_has_nul_byte(mut str: *const zend_string) -> bool 
 }
 #[inline(always)]
 unsafe extern "C" fn zend_try_array_init_size(mut zv: *mut zval, mut size: uint32_t) -> *mut zval {
-    let mut arr: *mut zend_array = if 0 != 0 {
+    let mut arr: *mut zend_array = if false {
         if size <= HT_MIN_SIZE as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -1477,29 +1477,29 @@ unsafe extern "C" fn zend_parse_arg_bool_ex(
     mut frameless: bool,
 ) -> bool {
     if check_null {
-        *is_null = 0 as ::core::ffi::c_int != 0;
+        *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 3 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
-        *dest = 1 as ::core::ffi::c_int != 0;
+        *dest = true;
     } else if (zval_get_type(arg) as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        *dest = 0 as ::core::ffi::c_int != 0;
+        *dest = false;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
     {
-        *is_null = 1 as ::core::ffi::c_int != 0;
-        *dest = 0 as ::core::ffi::c_int != 0;
+        *is_null = true;
+        *dest = false;
     } else if frameless {
         return zend_flf_parse_arg_bool_slow(arg, dest, arg_num);
     } else {
         return zend_parse_arg_bool_slow(arg, dest, arg_num);
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_bool(
@@ -1521,7 +1521,7 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
     mut frameless: bool,
 ) -> bool {
     if check_null {
-        *is_null = 0 as ::core::ffi::c_int != 0;
+        *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -1531,14 +1531,14 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
     {
-        *is_null = 1 as ::core::ffi::c_int != 0;
+        *is_null = true;
         *dest = 0 as zend_long;
     } else if frameless {
         return zend_flf_parse_arg_long_slow(arg, dest, arg_num);
     } else {
         return zend_parse_arg_long_slow(arg, dest, arg_num);
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_long(
@@ -1572,7 +1572,7 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
     } else {
         return zend_parse_arg_str_slow(arg, dest, arg_num);
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_str(
@@ -1594,9 +1594,9 @@ unsafe extern "C" fn zend_parse_arg_path_str(
         || php_zend_type_core::ptr_is_present((*dest).is_null())
             && zend_str_has_nul_byte(*dest) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_path(
@@ -1608,7 +1608,7 @@ unsafe extern "C" fn zend_parse_arg_path(
 ) -> bool {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if !zend_parse_arg_path_str(arg, &raw mut str, check_null, arg_num) {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -1619,7 +1619,7 @@ unsafe extern "C" fn zend_parse_arg_path(
         *dest = &raw mut (*str).val as *mut ::core::ffi::c_char;
         *dest_len = (*str).len;
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_zval_deref(
@@ -1661,7 +1661,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -1968,7 +1968,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -2076,7 +2076,7 @@ pub unsafe extern "C" fn zif_gethostname(
     let mut _s: *const ::core::ffi::c_char = &raw mut buf as *mut ::core::ffi::c_char;
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string =
-        zend_string_init(_s, strlen(_s), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+        zend_string_init(_s, strlen(_s), false) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
@@ -2097,8 +2097,8 @@ pub unsafe extern "C" fn zif_gethostbyaddr(
     let mut _arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut _expected_type: zend_expected_type = Z_EXPECTED_LONG;
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -2131,12 +2131,12 @@ pub unsafe extern "C" fn zif_gethostbyaddr(
                     _arg,
                     &raw mut addr,
                     &raw mut addr_len,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                     _i,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                    _expected_type = (if false {
                         Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
                     } else {
                         Z_EXPECTED_PATH as ::core::ffi::c_int
@@ -2214,13 +2214,13 @@ unsafe extern "C" fn php_gethostbyaddr(mut ip: *mut ::core::ffi::c_char) -> *mut
             NI_NAMEREQD,
         ) != 0 as ::core::ffi::c_int
         {
-            return zend_string_init(ip, strlen(ip), 0 as ::core::ffi::c_int != 0)
+            return zend_string_init(ip, strlen(ip), false)
                 as *mut zend_string;
         }
         return zend_string_init(
             &raw mut out as *mut ::core::ffi::c_char,
             strlen(&raw mut out as *mut ::core::ffi::c_char),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
     } else if inet_pton(
         AF_INET,
@@ -2239,13 +2239,13 @@ unsafe extern "C" fn php_gethostbyaddr(mut ip: *mut ::core::ffi::c_char) -> *mut
             NI_NAMEREQD,
         ) != 0 as ::core::ffi::c_int
         {
-            return zend_string_init(ip, strlen(ip), 0 as ::core::ffi::c_int != 0)
+            return zend_string_init(ip, strlen(ip), false)
                 as *mut zend_string;
         }
         return zend_string_init(
             &raw mut out as *mut ::core::ffi::c_char,
             strlen(&raw mut out as *mut ::core::ffi::c_char),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
     }
     return ::core::ptr::null_mut::<zend_string>();
@@ -2267,8 +2267,8 @@ pub unsafe extern "C" fn zif_gethostbyname(
     let mut _arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut _expected_type: zend_expected_type = Z_EXPECTED_LONG;
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -2301,12 +2301,12 @@ pub unsafe extern "C" fn zif_gethostbyname(
                     _arg,
                     &raw mut hostname,
                     &raw mut hostname_len,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                     _i,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                    _expected_type = (if false {
                         Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
                     } else {
                         Z_EXPECTED_PATH as ::core::ffi::c_int
@@ -2332,7 +2332,7 @@ pub unsafe extern "C" fn zif_gethostbyname(
         );
         let mut __z_0: *mut zval = return_value;
         let mut __s: *mut zend_string =
-            zend_string_init(hostname, hostname_len, 0 as ::core::ffi::c_int != 0)
+            zend_string_init(hostname, hostname_len, false)
                 as *mut zend_string;
         (*__z_0).value.str_0 = __s as *mut zend_string;
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
@@ -2348,7 +2348,7 @@ pub unsafe extern "C" fn zif_gethostbyname(
         );
         let mut __z_1: *mut zval = return_value;
         let mut __s_0: *mut zend_string =
-            zend_string_init(hostname, hostname_len, 0 as ::core::ffi::c_int != 0)
+            zend_string_init(hostname, hostname_len, false)
                 as *mut zend_string;
         (*__z_1).value.str_0 = __s_0 as *mut zend_string;
         (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
@@ -2381,8 +2381,8 @@ pub unsafe extern "C" fn zif_gethostbynamel(
     let mut _arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut _expected_type: zend_expected_type = Z_EXPECTED_LONG;
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -2415,12 +2415,12 @@ pub unsafe extern "C" fn zif_gethostbynamel(
                     _arg,
                     &raw mut hostname,
                     &raw mut hostname_len,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                     _i,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                    _expected_type = (if false {
                         Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
                     } else {
                         Z_EXPECTED_PATH as ::core::ffi::c_int
@@ -2452,7 +2452,7 @@ pub unsafe extern "C" fn zif_gethostbynamel(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    let mut __arr_0: *mut zend_array = if 0 != 0 {
+    let mut __arr_0: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -2505,7 +2505,7 @@ unsafe extern "C" fn php_gethostbyname(mut name: *mut ::core::ffi::c_char) -> *m
     let mut address: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     hp = php_network_gethostbyname(name);
     if php_zend_type_core::ptr_is_absent(hp.is_null()) {
-        return zend_string_init(name, strlen(name), 0 as ::core::ffi::c_int != 0)
+        return zend_string_init(name, strlen(name), false)
             as *mut zend_string;
     }
     memcpy(
@@ -2515,7 +2515,7 @@ unsafe extern "C" fn php_gethostbyname(mut name: *mut ::core::ffi::c_char) -> *m
         ::core::mem::size_of::<*mut in_addr>() as size_t,
     );
     if php_zend_type_core::ptr_is_absent(h_addr_0.is_null()) {
-        return zend_string_init(name, strlen(name), 0 as ::core::ffi::c_int != 0)
+        return zend_string_init(name, strlen(name), false)
             as *mut zend_string;
     }
     memcpy(
@@ -2532,7 +2532,7 @@ unsafe extern "C" fn php_gethostbyname(mut name: *mut ::core::ffi::c_char) -> *m
     if php_zend_type_core::ptr_is_absent(address.is_null()) {
         return ::core::ptr::null_mut::<zend_string>();
     }
-    return zend_string_init(address, strlen(address), 0 as ::core::ffi::c_int != 0)
+    return zend_string_init(address, strlen(address), false)
         as *mut zend_string;
 }
 unsafe extern "C" fn _php_dns_free_res(mut res: *mut __res_state) {
@@ -2618,8 +2618,8 @@ pub unsafe extern "C" fn zif_dns_check_record(
     let mut _arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut _expected_type: zend_expected_type = Z_EXPECTED_LONG;
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_71: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -2652,19 +2652,19 @@ pub unsafe extern "C" fn zif_dns_check_record(
                     _arg,
                     &raw mut hostname,
                     &raw mut hostname_len,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                     _i,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                    _expected_type = (if false {
                         Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
                     } else {
                         Z_EXPECTED_PATH as ::core::ffi::c_int
                     }) as zend_expected_type;
                     _error_code = ZPP_ERROR_WRONG_ARG;
                 } else {
-                    _optional = 1 as ::core::ffi::c_int != 0;
+                    _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
                         if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -2683,13 +2683,13 @@ pub unsafe extern "C" fn zif_dns_check_record(
                             if !zend_parse_arg_str(
                                 _arg,
                                 &raw mut rectype,
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                                 _i,
                             ) as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
                             {
-                                _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                                _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
                                 } else {
                                     Z_EXPECTED_STRING as ::core::ffi::c_int
@@ -4014,7 +4014,7 @@ unsafe extern "C" fn php_parserr(
                 cp = cp.offset(dlen as ::core::ffi::c_int as isize);
                 return cp;
             }
-            let mut __arr: *mut zend_array = if 0 != 0 {
+            let mut __arr: *mut zend_array = if false {
                 if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                     _zend_new_array_0() as *mut zend_array
                 } else {
@@ -4231,9 +4231,9 @@ unsafe extern "C" fn php_parserr(
                         b"type\0" as *const u8 as *const ::core::ffi::c_char,
                         b"TXT\0" as *const u8 as *const ::core::ffi::c_char,
                     );
-                    tp_0 = zend_string_alloc(dlen as size_t, 0 as ::core::ffi::c_int != 0)
+                    tp_0 = zend_string_alloc(dlen as size_t, false)
                         as *mut zend_string;
-                    let mut __arr_0: *mut zend_array = if 0 != 0 {
+                    let mut __arr_0: *mut zend_array = if false {
                         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                             _zend_new_array_0() as *mut zend_array
                         } else {
@@ -5025,7 +5025,7 @@ pub unsafe extern "C" fn zif_dns_get_record(
     let mut type_0: ::core::ffi::c_int = 0;
     let mut first_query: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
     let mut store_results: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-    let mut raw: bool = 0 as ::core::ffi::c_int != 0;
+    let mut raw: bool = false;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
     let mut _max_num_args: uint32_t = 5 as ::core::ffi::c_int as uint32_t;
@@ -5035,8 +5035,8 @@ pub unsafe extern "C" fn zif_dns_get_record(
     let mut _arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut _expected_type: zend_expected_type = Z_EXPECTED_LONG;
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_156: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -5069,19 +5069,19 @@ pub unsafe extern "C" fn zif_dns_get_record(
                     _arg,
                     &raw mut hostname,
                     &raw mut hostname_len,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                     _i,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                    _expected_type = (if false {
                         Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
                     } else {
                         Z_EXPECTED_PATH as ::core::ffi::c_int
                     }) as zend_expected_type;
                     _error_code = ZPP_ERROR_WRONG_ARG;
                 } else {
-                    _optional = 1 as ::core::ffi::c_int != 0;
+                    _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
                         if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -5101,13 +5101,13 @@ pub unsafe extern "C" fn zif_dns_get_record(
                                 _arg,
                                 &raw mut type_param,
                                 &raw mut _dummy,
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                                 _i,
                             ) as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
                             {
-                                _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                                _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
                                 } else {
                                     Z_EXPECTED_LONG as ::core::ffi::c_int
@@ -5135,7 +5135,7 @@ pub unsafe extern "C" fn zif_dns_get_record(
                                         zend_parse_arg_zval_deref(
                                             _arg,
                                             &raw mut authns,
-                                            0 as ::core::ffi::c_int != 0,
+                                            false,
                                         );
                                         _i = _i.wrapping_add(1);
                                         if _optional {
@@ -5158,7 +5158,7 @@ pub unsafe extern "C" fn zif_dns_get_record(
                                                 zend_parse_arg_zval_deref(
                                                     _arg,
                                                     &raw mut addtl,
-                                                    0 as ::core::ffi::c_int != 0,
+                                                    false,
                                                 );
                                                 _i = _i.wrapping_add(1);
                                                 if _optional {
@@ -5182,7 +5182,7 @@ pub unsafe extern "C" fn zif_dns_get_record(
                                                             _arg,
                                                             &raw mut raw,
                                                             &raw mut _dummy,
-                                                            0 as ::core::ffi::c_int != 0,
+                                                            false,
                                                             _i,
                                                         )
                                                             as ::core::ffi::c_int
@@ -5190,7 +5190,7 @@ pub unsafe extern "C" fn zif_dns_get_record(
                                                             != 0
                                                         {
                                                             _expected_type =
-                                                                (if 0 as ::core::ffi::c_int != 0 {
+                                                                (if false {
                                                                     Z_EXPECTED_BOOL_OR_NULL
                                                                         as ::core::ffi::c_int
                                                                 } else {
@@ -5247,7 +5247,7 @@ pub unsafe extern "C" fn zif_dns_get_record(
         );
         return;
     }
-    let mut __arr_4: *mut zend_array = if 0 != 0 {
+    let mut __arr_4: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -6747,8 +6747,8 @@ pub unsafe extern "C" fn zif_dns_get_mx(
     let mut _arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut _expected_type: zend_expected_type = Z_EXPECTED_LONG;
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_98: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -6781,12 +6781,12 @@ pub unsafe extern "C" fn zif_dns_get_mx(
                     _arg,
                     &raw mut hostname,
                     &raw mut hostname_len,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                     _i,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                    _expected_type = (if false {
                         Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
                     } else {
                         Z_EXPECTED_PATH as ::core::ffi::c_int
@@ -6811,9 +6811,9 @@ pub unsafe extern "C" fn zif_dns_get_mx(
                             zend_parse_arg_zval_deref(
                                 _arg,
                                 &raw mut mx_list,
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                             );
-                            _optional = 1 as ::core::ffi::c_int != 0;
+                            _optional = true;
                             _i = _i.wrapping_add(1);
                             if _optional {
                                 if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
@@ -6834,7 +6834,7 @@ pub unsafe extern "C" fn zif_dns_get_mx(
                                     zend_parse_arg_zval_deref(
                                         _arg,
                                         &raw mut weight_list,
-                                        0 as ::core::ffi::c_int != 0,
+                                        false,
                                     );
                                 }
                             }
