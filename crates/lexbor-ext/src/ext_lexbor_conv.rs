@@ -72,7 +72,7 @@ pub unsafe extern "C" fn lexbor_conv_int64_to_data(
         }
         length = len;
     }
-    if have_minus != 0 {
+    if php_zend_type_core::value_is_nonzero(have_minus) {
         *buf.offset(0 as ::core::ffi::c_int as isize) = '-' as i32 as lxb_char_t;
     }
     i = length;

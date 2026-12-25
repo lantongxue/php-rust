@@ -269,12 +269,12 @@ pub unsafe extern "C" fn lexbor_mraw_init(
                 }),
             ),
     );
-    if status != 0 {
+    if php_zend_type_core::value_is_nonzero(status) {
         return status;
     }
     (*mraw).cache = lexbor_bst_create();
     status = lexbor_bst_init((*mraw).cache, 512 as size_t);
-    if status != 0 {
+    if php_zend_type_core::value_is_nonzero(status) {
         return status;
     }
     (*mraw).ref_count = 0 as size_t;

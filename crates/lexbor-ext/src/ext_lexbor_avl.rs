@@ -536,7 +536,7 @@ pub unsafe extern "C" fn lexbor_avl_foreach(
                     }
                 }
             } else if (*parent).left != node && (*parent).right != node {
-                if state != 0 {
+                if php_zend_type_core::value_is_nonzero(state) {
                     if php_zend_type_core::ptr_is_present((*parent).left.is_null()) && !(*(*parent).left).right.is_null() {
                         node = (*parent).left;
                     } else {

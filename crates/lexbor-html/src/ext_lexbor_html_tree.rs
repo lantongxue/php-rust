@@ -3064,7 +3064,7 @@ pub unsafe extern "C" fn lxb_html_tree_adoption_agency_algorithm(
         let mut formatting_element: *mut lxb_dom_node_t = ::core::ptr::null_mut::<
             lxb_dom_node_t,
         >();
-        while idx != 0 {
+        while php_zend_type_core::value_is_nonzero(idx) {
             idx = idx.wrapping_sub(1);
             if *afe_list.offset(idx as isize) == marker {
                 return true_0 != 0

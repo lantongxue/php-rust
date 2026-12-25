@@ -3217,7 +3217,7 @@ pub unsafe extern "C" fn lexbor_str_whitespace_from_end(
 ) -> size_t {
     let mut i: size_t = (*target).length;
     let mut data: *mut lxb_char_t = (*target).data;
-    while i != 0 {
+    while php_zend_type_core::value_is_nonzero(i) {
         i = i.wrapping_sub(1);
         if *data.offset(i as isize) as ::core::ffi::c_int != ' ' as i32
             && *data.offset(i as isize) as ::core::ffi::c_int != '\t' as i32
@@ -3484,7 +3484,7 @@ pub unsafe extern "C" fn lexbor_str_data_to_lowercase(
     mut from: *const lxb_char_t,
     mut len: size_t,
 ) {
-    while len != 0 {
+    while php_zend_type_core::value_is_nonzero(len) {
         len = len.wrapping_sub(1);
         *to.offset(len as isize) = lexbor_str_res_map_lowercase[*from
             .offset(len as isize) as usize];
@@ -3496,7 +3496,7 @@ pub unsafe extern "C" fn lexbor_str_data_to_uppercase(
     mut from: *const lxb_char_t,
     mut len: size_t,
 ) {
-    while len != 0 {
+    while php_zend_type_core::value_is_nonzero(len) {
         len = len.wrapping_sub(1);
         *to.offset(len as isize) = lexbor_str_res_map_uppercase[*from
             .offset(len as isize) as usize];
@@ -3507,7 +3507,7 @@ pub unsafe extern "C" fn lexbor_str_data_find_lowercase(
     mut data: *const lxb_char_t,
     mut len: size_t,
 ) -> *const lxb_char_t {
-    while len != 0 {
+    while php_zend_type_core::value_is_nonzero(len) {
         len = len.wrapping_sub(1);
         if *data.offset(len as isize) as ::core::ffi::c_int
             == lexbor_str_res_map_lowercase[*data.offset(len as isize) as usize]
@@ -3523,7 +3523,7 @@ pub unsafe extern "C" fn lexbor_str_data_find_uppercase(
     mut data: *const lxb_char_t,
     mut len: size_t,
 ) -> *const lxb_char_t {
-    while len != 0 {
+    while php_zend_type_core::value_is_nonzero(len) {
         len = len.wrapping_sub(1);
         if *data.offset(len as isize) as ::core::ffi::c_int
             == lexbor_str_res_map_uppercase[*data.offset(len as isize) as usize]

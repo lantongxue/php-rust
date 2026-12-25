@@ -786,7 +786,7 @@ pub unsafe extern "C" fn lxb_html_tree_active_formatting_between_last_marker(
     let mut list: *mut *mut lxb_dom_node_t = (*(*tree).active_formatting).list
         as *mut *mut lxb_dom_node_t;
     let mut idx: size_t = (*(*tree).active_formatting).length;
-    while idx != 0 {
+    while php_zend_type_core::value_is_nonzero(idx) {
         idx = idx.wrapping_sub(1);
         if *list.offset(idx as isize)
             == lxb_html_tree_active_formatting_marker_node_static
@@ -813,13 +813,13 @@ pub unsafe extern "C" fn lxb_html_tree_active_formatting_push_with_check_dupl(
     let mut list: *mut *mut lxb_dom_node_t = (*(*tree).active_formatting).list
         as *mut *mut lxb_dom_node_t;
     let mut idx: size_t = (*(*tree).active_formatting).length;
-    let mut earliest_idx: size_t = if idx != 0 {
+    let mut earliest_idx: size_t = if php_zend_type_core::value_is_nonzero(idx) {
         idx.wrapping_sub(1 as size_t)
     } else {
         0 as size_t
     };
     let mut count: size_t = 0 as size_t;
-    while idx != 0 {
+    while php_zend_type_core::value_is_nonzero(idx) {
         idx = idx.wrapping_sub(1);
         if *list.offset(idx as isize)
             == lxb_html_tree_active_formatting_marker_node_static

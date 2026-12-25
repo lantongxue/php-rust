@@ -151,12 +151,12 @@ pub unsafe extern "C" fn lexbor_dobject_init(
         (*dobject).mem,
         lexbor_mem_align(chunk_size.wrapping_mul((*dobject).struct_size)),
     );
-    if status != 0 {
+    if php_zend_type_core::value_is_nonzero(status) {
         return status;
     }
     (*dobject).cache = lexbor_array_create();
     status = lexbor_array_init((*dobject).cache, chunk_size);
-    if status != 0 {
+    if php_zend_type_core::value_is_nonzero(status) {
         return status;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
