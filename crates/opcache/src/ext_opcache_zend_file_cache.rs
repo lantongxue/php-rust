@@ -2430,7 +2430,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2504,7 +2504,7 @@ unsafe extern "C" fn zend_string_frealloc(
             } else {
                 1 as ::core::ffi::c_int
             }) != 0
-                && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -2519,7 +2519,7 @@ unsafe extern "C" fn zend_string_frealloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -2753,7 +2753,7 @@ unsafe extern "C" fn zend_file_cache_serialize_interned(
     let mut len: size_t = 0;
     let mut ret: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     ret = zend_shared_alloc_get_xlat_entry(str as *const ::core::ffi::c_void);
-    if !ret.is_null() {
+    if php_zend_type_core::ptr_is_present(ret.is_null()) {
         return ret;
     }
     len = (24 as size_t)
@@ -2810,7 +2810,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_interned(
             .wrapping_add((*str).len)
             .wrapping_add(1 as size_t);
         ret = zend_shared_alloc(size) as *mut zend_string;
-        if ret.is_null() {
+        if php_zend_type_core::ptr_is_absent(ret.is_null()) {
             zend_accel_schedule_restart_if_necessary(ACCEL_RESTART_OOM);
             siglongjmp(
                 &raw mut *executor_globals.bailout as *mut __jmp_buf_tag,
@@ -2848,14 +2848,14 @@ unsafe extern "C" fn zend_file_cache_serialize_hash(
     if (*ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
         let mut p: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut end: *mut zval = ::core::ptr::null_mut::<zval>();
-        if !(*ht).c2rust_unnamed.arPacked.is_null() {
+        if php_zend_type_core::ptr_is_present((*ht).c2rust_unnamed.arPacked.is_null()) {
             (*ht).c2rust_unnamed.arPacked =
                 ((*ht).c2rust_unnamed.arPacked as *mut ::core::ffi::c_char)
                     .offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long as *mut ::core::ffi::c_void as *mut zval;
         }
         p = (*ht).c2rust_unnamed.arPacked as *mut zval;
-        if !p.is_null() {
+        if php_zend_type_core::ptr_is_present(p.is_null()) {
             p = (buf as *mut ::core::ffi::c_char).offset(p as size_t as isize)
                 as *mut ::core::ffi::c_void as *mut zval;
         }
@@ -2869,7 +2869,7 @@ unsafe extern "C" fn zend_file_cache_serialize_hash(
     } else {
         let mut p_0: *mut Bucket = ::core::ptr::null_mut::<Bucket>();
         let mut end_0: *mut Bucket = ::core::ptr::null_mut::<Bucket>();
-        if !(*ht).c2rust_unnamed.arData.is_null() {
+        if php_zend_type_core::ptr_is_present((*ht).c2rust_unnamed.arData.is_null()) {
             (*ht).c2rust_unnamed.arData = ((*ht).c2rust_unnamed.arData as *mut ::core::ffi::c_char)
                 .offset_from((*script).mem as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long
@@ -2877,14 +2877,14 @@ unsafe extern "C" fn zend_file_cache_serialize_hash(
                 as *mut Bucket;
         }
         p_0 = (*ht).c2rust_unnamed.arData;
-        if !p_0.is_null() {
+        if php_zend_type_core::ptr_is_present(p_0.is_null()) {
             p_0 = (buf as *mut ::core::ffi::c_char).offset(p_0 as size_t as isize)
                 as *mut ::core::ffi::c_void as *mut Bucket;
         }
         end_0 = p_0.offset((*ht).nNumUsed as isize);
         while p_0 < end_0 {
             if zval_get_type(&raw mut (*p_0).val) as ::core::ffi::c_int != IS_UNDEF {
-                if !(*p_0).key.is_null() {
+                if php_zend_type_core::ptr_is_present((*p_0).key.is_null()) {
                     if (*p_0).key as *mut ::core::ffi::c_char
                         >= (*accel_shared_globals).interned_strings.start
                             as *mut ::core::ffi::c_char
@@ -2946,7 +2946,7 @@ unsafe extern "C" fn zend_file_cache_serialize_ast(
                         as *mut ::core::ffi::c_void as *mut zend_ast;
                 }
                 tmp = *(&raw mut (*list).child as *mut *mut zend_ast).offset(i as isize);
-                if !tmp.is_null() {
+                if php_zend_type_core::ptr_is_present(tmp.is_null()) {
                     tmp = (buf as *mut ::core::ffi::c_char).offset(tmp as size_t as isize)
                         as *mut ::core::ffi::c_void as *mut zend_ast;
                 }
@@ -2989,7 +2989,7 @@ unsafe extern "C" fn zend_file_cache_serialize_ast(
                         as *mut ::core::ffi::c_void as *mut zend_ast;
                 }
                 tmp = *(&raw mut (*ast).child as *mut *mut zend_ast).offset(i as isize);
-                if !tmp.is_null() {
+                if php_zend_type_core::ptr_is_present(tmp.is_null()) {
                     tmp = (buf as *mut ::core::ffi::c_char).offset(tmp as size_t as isize)
                         as *mut ::core::ffi::c_void as *mut zend_ast;
                 }
@@ -3010,7 +3010,7 @@ unsafe extern "C" fn zend_file_cache_serialize_zval(
             if !((*zv).value.str_0 as *mut ::core::ffi::c_char
                 <= (*script).size as *mut ::core::ffi::c_char)
             {
-                if !(*zv).value.str_0.is_null() {
+                if php_zend_type_core::ptr_is_present((*zv).value.str_0.is_null()) {
                     if (*zv).value.str_0 as *mut ::core::ffi::c_char
                         >= (*accel_shared_globals).interned_strings.start
                             as *mut ::core::ffi::c_char
@@ -3037,7 +3037,7 @@ unsafe extern "C" fn zend_file_cache_serialize_zval(
                 <= (*script).size as *mut ::core::ffi::c_char)
             {
                 let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-                if !(*zv).value.arr.is_null() {
+                if php_zend_type_core::ptr_is_present((*zv).value.arr.is_null()) {
                     (*zv).value.arr = ((*zv).value.arr as *mut ::core::ffi::c_char)
                         .offset_from((*script).mem as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long
@@ -3045,7 +3045,7 @@ unsafe extern "C" fn zend_file_cache_serialize_zval(
                         as *mut zend_array;
                 }
                 ht = (*zv).value.arr as *mut HashTable;
-                if !ht.is_null() {
+                if php_zend_type_core::ptr_is_present(ht.is_null()) {
                     ht = (buf as *mut ::core::ffi::c_char).offset(ht as size_t as isize)
                         as *mut ::core::ffi::c_void as *mut HashTable;
                 }
@@ -3071,7 +3071,7 @@ unsafe extern "C" fn zend_file_cache_serialize_zval(
                 <= (*script).size as *mut ::core::ffi::c_char)
             {
                 let mut ast: *mut zend_ast_ref = ::core::ptr::null_mut::<zend_ast_ref>();
-                if !(*zv).value.ast.is_null() {
+                if php_zend_type_core::ptr_is_present((*zv).value.ast.is_null()) {
                     (*zv).value.ast = ((*zv).value.ast as *mut ::core::ffi::c_char)
                         .offset_from((*script).mem as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long
@@ -3079,7 +3079,7 @@ unsafe extern "C" fn zend_file_cache_serialize_zval(
                         as *mut zend_ast_ref;
                 }
                 ast = (*zv).value.ast;
-                if !ast.is_null() {
+                if php_zend_type_core::ptr_is_present(ast.is_null()) {
                     ast = (buf as *mut ::core::ffi::c_char).offset(ast as size_t as isize)
                         as *mut ::core::ffi::c_void as *mut zend_ast_ref;
                 }
@@ -3094,7 +3094,7 @@ unsafe extern "C" fn zend_file_cache_serialize_zval(
             }
         }
         IS_INDIRECT => {
-            if !(*zv).value.zv.is_null() {
+            if php_zend_type_core::ptr_is_present((*zv).value.zv.is_null()) {
                 (*zv).value.zv = ((*zv).value.zv as *mut ::core::ffi::c_char)
                     .offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long
@@ -3112,17 +3112,17 @@ unsafe extern "C" fn zend_file_cache_serialize_attribute(
 ) {
     let mut attr: *mut zend_attribute = (*zv).value.ptr as *mut zend_attribute;
     let mut i: uint32_t = 0;
-    if !(*zv).value.ptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*zv).value.ptr.is_null()) {
         (*zv).value.ptr = ((*zv).value.ptr as *mut ::core::ffi::c_char)
             .offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void;
     }
     attr = (*zv).value.ptr as *mut zend_attribute;
-    if !attr.is_null() {
+    if php_zend_type_core::ptr_is_present(attr.is_null()) {
         attr = (buf as *mut ::core::ffi::c_char).offset(attr as size_t as isize)
             as *mut ::core::ffi::c_void as *mut zend_attribute;
     }
-    if !(*attr).name.is_null() {
+    if php_zend_type_core::ptr_is_present((*attr).name.is_null()) {
         if (*attr).name as *mut ::core::ffi::c_char
             >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
             && ((*attr).name as *mut ::core::ffi::c_char)
@@ -3137,7 +3137,7 @@ unsafe extern "C" fn zend_file_cache_serialize_attribute(
                 as *mut zend_string;
         }
     }
-    if !(*attr).lcname.is_null() {
+    if php_zend_type_core::ptr_is_present((*attr).lcname.is_null()) {
         if (*attr).lcname as *mut ::core::ffi::c_char
             >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
             && ((*attr).lcname as *mut ::core::ffi::c_char)
@@ -3152,7 +3152,7 @@ unsafe extern "C" fn zend_file_cache_serialize_attribute(
                 as *mut zend_string;
         }
     }
-    if !(*attr).validation_error.is_null() {
+    if php_zend_type_core::ptr_is_present((*attr).validation_error.is_null()) {
         if (*attr).validation_error as *mut ::core::ffi::c_char
             >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
             && ((*attr).validation_error as *mut ::core::ffi::c_char)
@@ -3215,14 +3215,14 @@ unsafe extern "C" fn zend_file_cache_serialize_type(
 ) {
     if (*type_0).type_mask & _ZEND_TYPE_LIST_BIT as uint32_t != 0 as uint32_t {
         let mut list: *mut zend_type_list = (*type_0).ptr as *mut zend_type_list;
-        if !list.is_null() {
+        if php_zend_type_core::ptr_is_present(list.is_null()) {
             list = (list as *mut ::core::ffi::c_char)
                 .offset_from((*script).mem as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as *mut ::core::ffi::c_void
                 as *mut zend_type_list;
         }
         (*type_0).ptr = list as *mut ::core::ffi::c_void;
-        if !list.is_null() {
+        if php_zend_type_core::ptr_is_present(list.is_null()) {
             list = (buf as *mut ::core::ffi::c_char).offset(list as size_t as isize)
                 as *mut ::core::ffi::c_void as *mut zend_type_list;
         }
@@ -3236,7 +3236,7 @@ unsafe extern "C" fn zend_file_cache_serialize_type(
         }
     } else if (*type_0).type_mask & _ZEND_TYPE_NAME_BIT as uint32_t != 0 as uint32_t {
         let mut type_name: *mut zend_string = (*type_0).ptr as *mut zend_string;
-        if !type_name.is_null() {
+        if php_zend_type_core::ptr_is_present(type_name.is_null()) {
             if type_name as *mut ::core::ffi::c_char
                 >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
                 && (type_name as *mut ::core::ffi::c_char)
@@ -3265,47 +3265,47 @@ unsafe extern "C" fn zend_file_cache_serialize_op_array(
     {
         return;
     }
-    if !(*op_array).scope.is_null() {
+    if php_zend_type_core::ptr_is_present((*op_array).scope.is_null()) {
         if !zend_shared_alloc_get_xlat_entry((*op_array).opcodes as *const ::core::ffi::c_void)
             .is_null() as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
             (*op_array).refcount = -(1 as ::core::ffi::c_int) as intptr_t as *mut uint32_t;
-            if !(*op_array).static_variables.is_null() {
+            if php_zend_type_core::ptr_is_present((*op_array).static_variables.is_null()) {
                 (*op_array).static_variables =
                     ((*op_array).static_variables as *mut ::core::ffi::c_char)
                         .offset_from((*script).mem as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long as *mut ::core::ffi::c_void
                         as *mut HashTable;
             }
-            if !(*op_array).literals.is_null() {
+            if php_zend_type_core::ptr_is_present((*op_array).literals.is_null()) {
                 (*op_array).literals = ((*op_array).literals as *mut ::core::ffi::c_char)
                     .offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long
                     as *mut ::core::ffi::c_void as *mut zval;
             }
-            if !(*op_array).opcodes.is_null() {
+            if php_zend_type_core::ptr_is_present((*op_array).opcodes.is_null()) {
                 (*op_array).opcodes = ((*op_array).opcodes as *mut ::core::ffi::c_char)
                     .offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long
                     as *mut ::core::ffi::c_void
                     as *mut zend_op;
             }
-            if !(*op_array).arg_info.is_null() {
+            if php_zend_type_core::ptr_is_present((*op_array).arg_info.is_null()) {
                 (*op_array).arg_info = ((*op_array).arg_info as *mut ::core::ffi::c_char)
                     .offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long
                     as *mut ::core::ffi::c_void
                     as *mut zend_arg_info;
             }
-            if !(*op_array).vars.is_null() {
+            if php_zend_type_core::ptr_is_present((*op_array).vars.is_null()) {
                 (*op_array).vars = ((*op_array).vars as *mut ::core::ffi::c_char)
                     .offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long
                     as *mut ::core::ffi::c_void
                     as *mut *mut zend_string;
             }
-            if !(*op_array).function_name.is_null() {
+            if php_zend_type_core::ptr_is_present((*op_array).function_name.is_null()) {
                 if (*op_array).function_name as *mut ::core::ffi::c_char
                     >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
                     && ((*op_array).function_name as *mut ::core::ffi::c_char)
@@ -3322,7 +3322,7 @@ unsafe extern "C" fn zend_file_cache_serialize_op_array(
                             as *mut ::core::ffi::c_void as *mut zend_string;
                 }
             }
-            if !(*op_array).filename.is_null() {
+            if php_zend_type_core::ptr_is_present((*op_array).filename.is_null()) {
                 if (*op_array).filename as *mut ::core::ffi::c_char
                     >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
                     && ((*op_array).filename as *mut ::core::ffi::c_char)
@@ -3339,21 +3339,21 @@ unsafe extern "C" fn zend_file_cache_serialize_op_array(
                         as *mut zend_string;
                 }
             }
-            if !(*op_array).live_range.is_null() {
+            if php_zend_type_core::ptr_is_present((*op_array).live_range.is_null()) {
                 (*op_array).live_range = ((*op_array).live_range as *mut ::core::ffi::c_char)
                     .offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long
                     as *mut ::core::ffi::c_void
                     as *mut zend_live_range;
             }
-            if !(*op_array).scope.is_null() {
+            if php_zend_type_core::ptr_is_present((*op_array).scope.is_null()) {
                 (*op_array).scope = ((*op_array).scope as *mut ::core::ffi::c_char)
                     .offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long
                     as *mut ::core::ffi::c_void
                     as *mut zend_class_entry;
             }
-            if !(*op_array).doc_comment.is_null() {
+            if php_zend_type_core::ptr_is_present((*op_array).doc_comment.is_null()) {
                 if (*op_array).doc_comment as *mut ::core::ffi::c_char
                     >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
                     && ((*op_array).doc_comment as *mut ::core::ffi::c_char)
@@ -3370,12 +3370,12 @@ unsafe extern "C" fn zend_file_cache_serialize_op_array(
                         as *mut zend_string;
                 }
             }
-            if !(*op_array).attributes.is_null()
+            if php_zend_type_core::ptr_is_present((*op_array).attributes.is_null())
                 && !((*op_array).attributes as *mut ::core::ffi::c_char
                     <= (*script).size as *mut ::core::ffi::c_char)
             {
                 let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-                if !(*op_array).attributes.is_null() {
+                if php_zend_type_core::ptr_is_present((*op_array).attributes.is_null()) {
                     (*op_array).attributes = ((*op_array).attributes as *mut ::core::ffi::c_char)
                         .offset_from((*script).mem as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long
@@ -3383,7 +3383,7 @@ unsafe extern "C" fn zend_file_cache_serialize_op_array(
                         as *mut HashTable;
                 }
                 ht = (*op_array).attributes;
-                if !ht.is_null() {
+                if php_zend_type_core::ptr_is_present(ht.is_null()) {
                     ht = (buf as *mut ::core::ffi::c_char).offset(ht as size_t as isize)
                         as *mut ::core::ffi::c_void as *mut HashTable;
                 }
@@ -3403,21 +3403,21 @@ unsafe extern "C" fn zend_file_cache_serialize_op_array(
                     ),
                 );
             }
-            if !(*op_array).try_catch_array.is_null() {
+            if php_zend_type_core::ptr_is_present((*op_array).try_catch_array.is_null()) {
                 (*op_array).try_catch_array =
                     ((*op_array).try_catch_array as *mut ::core::ffi::c_char)
                         .offset_from((*script).mem as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long as *mut ::core::ffi::c_void
                         as *mut zend_try_catch_element;
             }
-            if !(*op_array).prototype.is_null() {
+            if php_zend_type_core::ptr_is_present((*op_array).prototype.is_null()) {
                 (*op_array).prototype = ((*op_array).prototype as *mut ::core::ffi::c_char)
                     .offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long
                     as *mut ::core::ffi::c_void
                     as *mut zend_function;
             }
-            if !(*op_array).prop_info.is_null() {
+            if php_zend_type_core::ptr_is_present((*op_array).prop_info.is_null()) {
                 (*op_array).prop_info = ((*op_array).prop_info as *mut ::core::ffi::c_char)
                     .offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long
@@ -3431,9 +3431,9 @@ unsafe extern "C" fn zend_file_cache_serialize_op_array(
             (*op_array).opcodes as *const ::core::ffi::c_void,
         );
     }
-    if !(*op_array).static_variables.is_null() {
+    if php_zend_type_core::ptr_is_present((*op_array).static_variables.is_null()) {
         let mut ht_0: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-        if !(*op_array).static_variables.is_null() {
+        if php_zend_type_core::ptr_is_present((*op_array).static_variables.is_null()) {
             (*op_array).static_variables =
                 ((*op_array).static_variables as *mut ::core::ffi::c_char)
                     .offset_from((*script).mem as *mut ::core::ffi::c_char)
@@ -3441,7 +3441,7 @@ unsafe extern "C" fn zend_file_cache_serialize_op_array(
                     as *mut HashTable;
         }
         ht_0 = (*op_array).static_variables;
-        if !ht_0.is_null() {
+        if php_zend_type_core::ptr_is_present(ht_0.is_null()) {
             ht_0 = (buf as *mut ::core::ffi::c_char).offset(ht_0 as size_t as isize)
                 as *mut ::core::ffi::c_void as *mut HashTable;
         }
@@ -3461,17 +3461,17 @@ unsafe extern "C" fn zend_file_cache_serialize_op_array(
             ),
         );
     }
-    if !(*op_array).literals.is_null() {
+    if php_zend_type_core::ptr_is_present((*op_array).literals.is_null()) {
         let mut p: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut end: *mut zval = ::core::ptr::null_mut::<zval>();
-        if !(*op_array).literals.is_null() {
+        if php_zend_type_core::ptr_is_present((*op_array).literals.is_null()) {
             (*op_array).literals = ((*op_array).literals as *mut ::core::ffi::c_char)
                 .offset_from((*script).mem as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long
                 as *mut ::core::ffi::c_void as *mut zval;
         }
         p = (*op_array).literals;
-        if !p.is_null() {
+        if php_zend_type_core::ptr_is_present(p.is_null()) {
             p = (buf as *mut ::core::ffi::c_char).offset(p as size_t as isize)
                 as *mut ::core::ffi::c_void as *mut zval;
         }
@@ -3484,18 +3484,18 @@ unsafe extern "C" fn zend_file_cache_serialize_op_array(
     let mut opline: *mut zend_op = ::core::ptr::null_mut::<zend_op>();
     let mut end_0: *mut zend_op = ::core::ptr::null_mut::<zend_op>();
     let mut literals: *mut zval = (*op_array).literals;
-    if !literals.is_null() {
+    if php_zend_type_core::ptr_is_present(literals.is_null()) {
         literals = (buf as *mut ::core::ffi::c_char).offset(literals as size_t as isize)
             as *mut ::core::ffi::c_void as *mut zval;
     }
-    if !(*op_array).opcodes.is_null() {
+    if php_zend_type_core::ptr_is_present((*op_array).opcodes.is_null()) {
         (*op_array).opcodes = ((*op_array).opcodes as *mut ::core::ffi::c_char)
             .offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void
             as *mut zend_op;
     }
     opline = (*op_array).opcodes as *mut zend_op;
-    if !opline.is_null() {
+    if php_zend_type_core::ptr_is_present(opline.is_null()) {
         opline = (buf as *mut ::core::ffi::c_char).offset(opline as size_t as isize)
             as *mut ::core::ffi::c_void as *mut zend_op;
     }
@@ -3508,19 +3508,19 @@ unsafe extern "C" fn zend_file_cache_serialize_op_array(
             let mut literal: *mut zval = (opline as *mut ::core::ffi::c_char)
                 .offset((*opline).op1.constant as int32_t as isize)
                 as *mut zval;
-            if !(*literal).value.ptr.is_null()
+            if php_zend_type_core::ptr_is_present((*literal).value.ptr.is_null())
                 && !((*literal).value.ptr as *mut ::core::ffi::c_char
                     <= (*script).size as *mut ::core::ffi::c_char)
             {
                 let mut ht_1: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-                if !(*literal).value.ptr.is_null() {
+                if php_zend_type_core::ptr_is_present((*literal).value.ptr.is_null()) {
                     (*literal).value.ptr = ((*literal).value.ptr as *mut ::core::ffi::c_char)
                         .offset_from((*script).mem as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long
                         as *mut ::core::ffi::c_void;
                 }
                 ht_1 = (*literal).value.ptr as *mut HashTable;
-                if !ht_1.is_null() {
+                if php_zend_type_core::ptr_is_present(ht_1.is_null()) {
                     ht_1 = (buf as *mut ::core::ffi::c_char).offset(ht_1 as size_t as isize)
                         as *mut ::core::ffi::c_void as *mut HashTable;
                 }
@@ -3558,10 +3558,10 @@ unsafe extern "C" fn zend_file_cache_serialize_op_array(
         zend_serialize_opcode_handler(opline);
         opline = opline.offset(1);
     }
-    if !(*op_array).arg_info.is_null() {
+    if php_zend_type_core::ptr_is_present((*op_array).arg_info.is_null()) {
         let mut p_0: *mut zend_arg_info = ::core::ptr::null_mut::<zend_arg_info>();
         let mut end_1: *mut zend_arg_info = ::core::ptr::null_mut::<zend_arg_info>();
-        if !(*op_array).arg_info.is_null() {
+        if php_zend_type_core::ptr_is_present((*op_array).arg_info.is_null()) {
             (*op_array).arg_info = ((*op_array).arg_info as *mut ::core::ffi::c_char)
                 .offset_from((*script).mem as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long
@@ -3569,7 +3569,7 @@ unsafe extern "C" fn zend_file_cache_serialize_op_array(
                 as *mut zend_arg_info;
         }
         p_0 = (*op_array).arg_info;
-        if !p_0.is_null() {
+        if php_zend_type_core::ptr_is_present(p_0.is_null()) {
             p_0 = (buf as *mut ::core::ffi::c_char).offset(p_0 as size_t as isize)
                 as *mut ::core::ffi::c_void as *mut zend_arg_info;
         }
@@ -3584,7 +3584,7 @@ unsafe extern "C" fn zend_file_cache_serialize_op_array(
             if !((*p_0).name as *mut ::core::ffi::c_char
                 <= (*script).size as *mut ::core::ffi::c_char)
             {
-                if !(*p_0).name.is_null() {
+                if php_zend_type_core::ptr_is_present((*p_0).name.is_null()) {
                     if (*p_0).name as *mut ::core::ffi::c_char
                         >= (*accel_shared_globals).interned_strings.start
                             as *mut ::core::ffi::c_char
@@ -3607,24 +3607,24 @@ unsafe extern "C" fn zend_file_cache_serialize_op_array(
             p_0 = p_0.offset(1);
         }
     }
-    if !(*op_array).vars.is_null() {
+    if php_zend_type_core::ptr_is_present((*op_array).vars.is_null()) {
         let mut p_1: *mut *mut zend_string = ::core::ptr::null_mut::<*mut zend_string>();
         let mut end_2: *mut *mut zend_string = ::core::ptr::null_mut::<*mut zend_string>();
-        if !(*op_array).vars.is_null() {
+        if php_zend_type_core::ptr_is_present((*op_array).vars.is_null()) {
             (*op_array).vars = ((*op_array).vars as *mut ::core::ffi::c_char)
                 .offset_from((*script).mem as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as *mut ::core::ffi::c_void
                 as *mut *mut zend_string;
         }
         p_1 = (*op_array).vars;
-        if !p_1.is_null() {
+        if php_zend_type_core::ptr_is_present(p_1.is_null()) {
             p_1 = (buf as *mut ::core::ffi::c_char).offset(p_1 as size_t as isize)
                 as *mut ::core::ffi::c_void as *mut *mut zend_string;
         }
         end_2 = p_1.offset((*op_array).last_var as isize);
         while p_1 < end_2 {
             if !(*p_1 as *mut ::core::ffi::c_char <= (*script).size as *mut ::core::ffi::c_char) {
-                if !(*p_1).is_null() {
+                if php_zend_type_core::ptr_is_present((*p_1).is_null()) {
                     if *p_1 as *mut ::core::ffi::c_char
                         >= (*accel_shared_globals).interned_strings.start
                             as *mut ::core::ffi::c_char
@@ -3645,9 +3645,9 @@ unsafe extern "C" fn zend_file_cache_serialize_op_array(
             p_1 = p_1.offset(1);
         }
     }
-    if (*op_array).num_dynamic_func_defs != 0 {
+    if php_zend_type_core::value_is_nonzero((*op_array).num_dynamic_func_defs) {
         let mut defs: *mut *mut zend_op_array = ::core::ptr::null_mut::<*mut zend_op_array>();
-        if !(*op_array).dynamic_func_defs.is_null() {
+        if php_zend_type_core::ptr_is_present((*op_array).dynamic_func_defs.is_null()) {
             (*op_array).dynamic_func_defs =
                 ((*op_array).dynamic_func_defs as *mut ::core::ffi::c_char)
                     .offset_from((*script).mem as *mut ::core::ffi::c_char)
@@ -3655,7 +3655,7 @@ unsafe extern "C" fn zend_file_cache_serialize_op_array(
                     as *mut *mut zend_op_array;
         }
         defs = (*op_array).dynamic_func_defs;
-        if !defs.is_null() {
+        if php_zend_type_core::ptr_is_present(defs.is_null()) {
             defs = (buf as *mut ::core::ffi::c_char).offset(defs as size_t as isize)
                 as *mut ::core::ffi::c_void as *mut *mut zend_op_array;
         }
@@ -3670,7 +3670,7 @@ unsafe extern "C" fn zend_file_cache_serialize_op_array(
                     as *mut zend_op_array;
             }
             def = *defs.offset(i as isize);
-            if !def.is_null() {
+            if php_zend_type_core::ptr_is_present(def.is_null()) {
                 def = (buf as *mut ::core::ffi::c_char).offset(def as size_t as isize)
                     as *mut ::core::ffi::c_void as *mut zend_op_array;
             }
@@ -3678,7 +3678,7 @@ unsafe extern "C" fn zend_file_cache_serialize_op_array(
             i = i.wrapping_add(1);
         }
     }
-    if !(*op_array).function_name.is_null() {
+    if php_zend_type_core::ptr_is_present((*op_array).function_name.is_null()) {
         if (*op_array).function_name as *mut ::core::ffi::c_char
             >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
             && ((*op_array).function_name as *mut ::core::ffi::c_char)
@@ -3695,7 +3695,7 @@ unsafe extern "C" fn zend_file_cache_serialize_op_array(
                 as *mut zend_string;
         }
     }
-    if !(*op_array).filename.is_null() {
+    if php_zend_type_core::ptr_is_present((*op_array).filename.is_null()) {
         if (*op_array).filename as *mut ::core::ffi::c_char
             >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
             && ((*op_array).filename as *mut ::core::ffi::c_char)
@@ -3710,19 +3710,19 @@ unsafe extern "C" fn zend_file_cache_serialize_op_array(
                 as *mut ::core::ffi::c_void as *mut zend_string;
         }
     }
-    if !(*op_array).live_range.is_null() {
+    if php_zend_type_core::ptr_is_present((*op_array).live_range.is_null()) {
         (*op_array).live_range = ((*op_array).live_range as *mut ::core::ffi::c_char)
             .offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void
             as *mut zend_live_range;
     }
-    if !(*op_array).scope.is_null() {
+    if php_zend_type_core::ptr_is_present((*op_array).scope.is_null()) {
         (*op_array).scope = ((*op_array).scope as *mut ::core::ffi::c_char)
             .offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void
             as *mut zend_class_entry;
     }
-    if !(*op_array).doc_comment.is_null() {
+    if php_zend_type_core::ptr_is_present((*op_array).doc_comment.is_null()) {
         if (*op_array).doc_comment as *mut ::core::ffi::c_char
             >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
             && ((*op_array).doc_comment as *mut ::core::ffi::c_char)
@@ -3739,19 +3739,19 @@ unsafe extern "C" fn zend_file_cache_serialize_op_array(
                 as *mut zend_string;
         }
     }
-    if !(*op_array).attributes.is_null()
+    if php_zend_type_core::ptr_is_present((*op_array).attributes.is_null())
         && !((*op_array).attributes as *mut ::core::ffi::c_char
             <= (*script).size as *mut ::core::ffi::c_char)
     {
         let mut ht_2: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-        if !(*op_array).attributes.is_null() {
+        if php_zend_type_core::ptr_is_present((*op_array).attributes.is_null()) {
             (*op_array).attributes = ((*op_array).attributes as *mut ::core::ffi::c_char)
                 .offset_from((*script).mem as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long
                 as *mut ::core::ffi::c_void as *mut HashTable;
         }
         ht_2 = (*op_array).attributes;
-        if !ht_2.is_null() {
+        if php_zend_type_core::ptr_is_present(ht_2.is_null()) {
             ht_2 = (buf as *mut ::core::ffi::c_char).offset(ht_2 as size_t as isize)
                 as *mut ::core::ffi::c_void as *mut HashTable;
         }
@@ -3771,19 +3771,19 @@ unsafe extern "C" fn zend_file_cache_serialize_op_array(
             ),
         );
     }
-    if !(*op_array).try_catch_array.is_null() {
+    if php_zend_type_core::ptr_is_present((*op_array).try_catch_array.is_null()) {
         (*op_array).try_catch_array = ((*op_array).try_catch_array as *mut ::core::ffi::c_char)
             .offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void
             as *mut zend_try_catch_element;
     }
-    if !(*op_array).prototype.is_null() {
+    if php_zend_type_core::ptr_is_present((*op_array).prototype.is_null()) {
         (*op_array).prototype = ((*op_array).prototype as *mut ::core::ffi::c_char)
             .offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void
             as *mut zend_function;
     }
-    if !(*op_array).prop_info.is_null() {
+    if php_zend_type_core::ptr_is_present((*op_array).prop_info.is_null()) {
         (*op_array).prop_info = ((*op_array).prop_info as *mut ::core::ffi::c_char)
             .offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void
@@ -3797,13 +3797,13 @@ unsafe extern "C" fn zend_file_cache_serialize_func(
     mut buf: *mut ::core::ffi::c_void,
 ) {
     let mut func: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
-    if !(*zv).value.ptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*zv).value.ptr.is_null()) {
         (*zv).value.ptr = ((*zv).value.ptr as *mut ::core::ffi::c_char)
             .offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void;
     }
     func = (*zv).value.ptr as *mut zend_function;
-    if !func.is_null() {
+    if php_zend_type_core::ptr_is_present(func.is_null()) {
         func = (buf as *mut ::core::ffi::c_char).offset(func as size_t as isize)
             as *mut ::core::ffi::c_void as *mut zend_function;
     }
@@ -3818,24 +3818,24 @@ unsafe extern "C" fn zend_file_cache_serialize_prop_info(
     if !((*zv).value.ptr as *mut ::core::ffi::c_char <= (*script).size as *mut ::core::ffi::c_char)
     {
         let mut prop: *mut zend_property_info = ::core::ptr::null_mut::<zend_property_info>();
-        if !(*zv).value.ptr.is_null() {
+        if php_zend_type_core::ptr_is_present((*zv).value.ptr.is_null()) {
             (*zv).value.ptr = ((*zv).value.ptr as *mut ::core::ffi::c_char)
                 .offset_from((*script).mem as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as *mut ::core::ffi::c_void;
         }
         prop = (*zv).value.ptr as *mut zend_property_info;
-        if !prop.is_null() {
+        if php_zend_type_core::ptr_is_present(prop.is_null()) {
             prop = (buf as *mut ::core::ffi::c_char).offset(prop as size_t as isize)
                 as *mut ::core::ffi::c_void as *mut zend_property_info;
         }
         if !((*prop).ce as *mut ::core::ffi::c_char <= (*script).size as *mut ::core::ffi::c_char) {
-            if !(*prop).ce.is_null() {
+            if php_zend_type_core::ptr_is_present((*prop).ce.is_null()) {
                 (*prop).ce = ((*prop).ce as *mut ::core::ffi::c_char)
                     .offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long as *mut ::core::ffi::c_void
                     as *mut zend_class_entry;
             }
-            if !(*prop).name.is_null() {
+            if php_zend_type_core::ptr_is_present((*prop).name.is_null()) {
                 if (*prop).name as *mut ::core::ffi::c_char
                     >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
                     && ((*prop).name as *mut ::core::ffi::c_char)
@@ -3851,8 +3851,8 @@ unsafe extern "C" fn zend_file_cache_serialize_prop_info(
                         as *mut zend_string;
                 }
             }
-            if !(*prop).doc_comment.is_null() {
-                if !(*prop).doc_comment.is_null() {
+            if php_zend_type_core::ptr_is_present((*prop).doc_comment.is_null()) {
+                if php_zend_type_core::ptr_is_present((*prop).doc_comment.is_null()) {
                     if (*prop).doc_comment as *mut ::core::ffi::c_char
                         >= (*accel_shared_globals).interned_strings.start
                             as *mut ::core::ffi::c_char
@@ -3872,12 +3872,12 @@ unsafe extern "C" fn zend_file_cache_serialize_prop_info(
                     }
                 }
             }
-            if !(*prop).attributes.is_null()
+            if php_zend_type_core::ptr_is_present((*prop).attributes.is_null())
                 && !((*prop).attributes as *mut ::core::ffi::c_char
                     <= (*script).size as *mut ::core::ffi::c_char)
             {
                 let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-                if !(*prop).attributes.is_null() {
+                if php_zend_type_core::ptr_is_present((*prop).attributes.is_null()) {
                     (*prop).attributes = ((*prop).attributes as *mut ::core::ffi::c_char)
                         .offset_from((*script).mem as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long
@@ -3885,7 +3885,7 @@ unsafe extern "C" fn zend_file_cache_serialize_prop_info(
                         as *mut HashTable;
                 }
                 ht = (*prop).attributes;
-                if !ht.is_null() {
+                if php_zend_type_core::ptr_is_present(ht.is_null()) {
                     ht = (buf as *mut ::core::ffi::c_char).offset(ht as size_t as isize)
                         as *mut ::core::ffi::c_void as *mut HashTable;
                 }
@@ -3905,15 +3905,15 @@ unsafe extern "C" fn zend_file_cache_serialize_prop_info(
                     ),
                 );
             }
-            if !(*prop).prototype.is_null() {
+            if php_zend_type_core::ptr_is_present((*prop).prototype.is_null()) {
                 (*prop).prototype = ((*prop).prototype as *mut ::core::ffi::c_char)
                     .offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long
                     as *mut ::core::ffi::c_void
                     as *const zend_property_info;
             }
-            if !(*prop).hooks.is_null() {
-                if !(*prop).hooks.is_null() {
+            if php_zend_type_core::ptr_is_present((*prop).hooks.is_null()) {
+                if php_zend_type_core::ptr_is_present((*prop).hooks.is_null()) {
                     (*prop).hooks = ((*prop).hooks as *mut ::core::ffi::c_char)
                         .offset_from((*script).mem as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long
@@ -3921,7 +3921,7 @@ unsafe extern "C" fn zend_file_cache_serialize_prop_info(
                         as *mut *mut zend_function;
                 }
                 let mut hooks: *mut *mut zend_function = (*prop).hooks;
-                if !hooks.is_null() {
+                if php_zend_type_core::ptr_is_present(hooks.is_null()) {
                     hooks = (buf as *mut ::core::ffi::c_char).offset(hooks as size_t as isize)
                         as *mut ::core::ffi::c_void
                         as *mut *mut zend_function;
@@ -3938,7 +3938,7 @@ unsafe extern "C" fn zend_file_cache_serialize_prop_info(
                                 as *mut zend_function;
                         }
                         let mut hook: *mut zend_function = *hooks.offset(i as isize);
-                        if !hook.is_null() {
+                        if php_zend_type_core::ptr_is_present(hook.is_null()) {
                             hook = (buf as *mut ::core::ffi::c_char).offset(hook as size_t as isize)
                                 as *mut ::core::ffi::c_void
                                 as *mut zend_function;
@@ -3966,26 +3966,26 @@ unsafe extern "C" fn zend_file_cache_serialize_class_constant(
     if !((*zv).value.ptr as *mut ::core::ffi::c_char <= (*script).size as *mut ::core::ffi::c_char)
     {
         let mut c: *mut zend_class_constant = ::core::ptr::null_mut::<zend_class_constant>();
-        if !(*zv).value.ptr.is_null() {
+        if php_zend_type_core::ptr_is_present((*zv).value.ptr.is_null()) {
             (*zv).value.ptr = ((*zv).value.ptr as *mut ::core::ffi::c_char)
                 .offset_from((*script).mem as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as *mut ::core::ffi::c_void;
         }
         c = (*zv).value.ptr as *mut zend_class_constant;
-        if !c.is_null() {
+        if php_zend_type_core::ptr_is_present(c.is_null()) {
             c = (buf as *mut ::core::ffi::c_char).offset(c as size_t as isize)
                 as *mut ::core::ffi::c_void as *mut zend_class_constant;
         }
         if !((*c).ce as *mut ::core::ffi::c_char <= (*script).size as *mut ::core::ffi::c_char) {
-            if !(*c).ce.is_null() {
+            if php_zend_type_core::ptr_is_present((*c).ce.is_null()) {
                 (*c).ce = ((*c).ce as *mut ::core::ffi::c_char)
                     .offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long as *mut ::core::ffi::c_void
                     as *mut zend_class_entry;
             }
             zend_file_cache_serialize_zval(&raw mut (*c).value, script, info, buf);
-            if !(*c).doc_comment.is_null() {
-                if !(*c).doc_comment.is_null() {
+            if php_zend_type_core::ptr_is_present((*c).doc_comment.is_null()) {
+                if php_zend_type_core::ptr_is_present((*c).doc_comment.is_null()) {
                     if (*c).doc_comment as *mut ::core::ffi::c_char
                         >= (*accel_shared_globals).interned_strings.start
                             as *mut ::core::ffi::c_char
@@ -4005,12 +4005,12 @@ unsafe extern "C" fn zend_file_cache_serialize_class_constant(
                     }
                 }
             }
-            if !(*c).attributes.is_null()
+            if php_zend_type_core::ptr_is_present((*c).attributes.is_null())
                 && !((*c).attributes as *mut ::core::ffi::c_char
                     <= (*script).size as *mut ::core::ffi::c_char)
             {
                 let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-                if !(*c).attributes.is_null() {
+                if php_zend_type_core::ptr_is_present((*c).attributes.is_null()) {
                     (*c).attributes = ((*c).attributes as *mut ::core::ffi::c_char)
                         .offset_from((*script).mem as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long
@@ -4018,7 +4018,7 @@ unsafe extern "C" fn zend_file_cache_serialize_class_constant(
                         as *mut HashTable;
                 }
                 ht = (*c).attributes;
-                if !ht.is_null() {
+                if php_zend_type_core::ptr_is_present(ht.is_null()) {
                     ht = (buf as *mut ::core::ffi::c_char).offset(ht as size_t as isize)
                         as *mut ::core::ffi::c_void as *mut HashTable;
                 }
@@ -4049,17 +4049,17 @@ unsafe extern "C" fn zend_file_cache_serialize_class(
     mut buf: *mut ::core::ffi::c_void,
 ) {
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    if !(*zv).value.ptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*zv).value.ptr.is_null()) {
         (*zv).value.ptr = ((*zv).value.ptr as *mut ::core::ffi::c_char)
             .offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void;
     }
     ce = (*zv).value.ptr as *mut zend_class_entry;
-    if !ce.is_null() {
+    if php_zend_type_core::ptr_is_present(ce.is_null()) {
         ce = (buf as *mut ::core::ffi::c_char).offset(ce as size_t as isize)
             as *mut ::core::ffi::c_void as *mut zend_class_entry;
     }
-    if !(*ce).name.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).name.is_null()) {
         if (*ce).name as *mut ::core::ffi::c_char
             >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
             && ((*ce).name as *mut ::core::ffi::c_char)
@@ -4073,9 +4073,9 @@ unsafe extern "C" fn zend_file_cache_serialize_class(
                 as *mut zend_string;
         }
     }
-    if !(*ce).c2rust_unnamed.parent.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).c2rust_unnamed.parent.is_null()) {
         if (*ce).ce_flags & ZEND_ACC_LINKED as uint32_t == 0 {
-            if !(*ce).c2rust_unnamed.parent_name.is_null() {
+            if php_zend_type_core::ptr_is_present((*ce).c2rust_unnamed.parent_name.is_null()) {
                 if (*ce).c2rust_unnamed.parent_name as *mut ::core::ffi::c_char
                     >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
                     && ((*ce).c2rust_unnamed.parent_name as *mut ::core::ffi::c_char)
@@ -4092,7 +4092,7 @@ unsafe extern "C" fn zend_file_cache_serialize_class(
                             as *mut ::core::ffi::c_void as *mut zend_string;
                 }
             }
-        } else if !(*ce).c2rust_unnamed.parent.is_null() {
+        } else if php_zend_type_core::ptr_is_present((*ce).c2rust_unnamed.parent.is_null()) {
             (*ce).c2rust_unnamed.parent = ((*ce).c2rust_unnamed.parent as *mut ::core::ffi::c_char)
                 .offset_from((*script).mem as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long
@@ -4115,17 +4115,17 @@ unsafe extern "C" fn zend_file_cache_serialize_class(
                 ) -> (),
         ),
     );
-    if !(*ce).default_properties_table.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).default_properties_table.is_null()) {
         let mut p: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut end: *mut zval = ::core::ptr::null_mut::<zval>();
-        if !(*ce).default_properties_table.is_null() {
+        if php_zend_type_core::ptr_is_present((*ce).default_properties_table.is_null()) {
             (*ce).default_properties_table =
                 ((*ce).default_properties_table as *mut ::core::ffi::c_char)
                     .offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long as *mut ::core::ffi::c_void as *mut zval;
         }
         p = (*ce).default_properties_table as *mut zval;
-        if !p.is_null() {
+        if php_zend_type_core::ptr_is_present(p.is_null()) {
             p = (buf as *mut ::core::ffi::c_char).offset(p as size_t as isize)
                 as *mut ::core::ffi::c_void as *mut zval;
         }
@@ -4135,17 +4135,17 @@ unsafe extern "C" fn zend_file_cache_serialize_class(
             p = p.offset(1);
         }
     }
-    if !(*ce).default_static_members_table.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).default_static_members_table.is_null()) {
         let mut p_0: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut end_0: *mut zval = ::core::ptr::null_mut::<zval>();
-        if !(*ce).default_static_members_table.is_null() {
+        if php_zend_type_core::ptr_is_present((*ce).default_static_members_table.is_null()) {
             (*ce).default_static_members_table =
                 ((*ce).default_static_members_table as *mut ::core::ffi::c_char)
                     .offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long as *mut ::core::ffi::c_void as *mut zval;
         }
         p_0 = (*ce).default_static_members_table as *mut zval;
-        if !p_0.is_null() {
+        if php_zend_type_core::ptr_is_present(p_0.is_null()) {
             p_0 = (buf as *mut ::core::ffi::c_char).offset(p_0 as size_t as isize)
                 as *mut ::core::ffi::c_void as *mut zval;
         }
@@ -4170,7 +4170,7 @@ unsafe extern "C" fn zend_file_cache_serialize_class(
                 ) -> (),
         ),
     );
-    if !(*ce).info.user.filename.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).info.user.filename.is_null()) {
         if (*ce).info.user.filename as *mut ::core::ffi::c_char
             >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
             && ((*ce).info.user.filename as *mut ::core::ffi::c_char)
@@ -4187,7 +4187,7 @@ unsafe extern "C" fn zend_file_cache_serialize_class(
                 as *mut zend_string;
         }
     }
-    if !(*ce).doc_comment.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).doc_comment.is_null()) {
         if (*ce).doc_comment as *mut ::core::ffi::c_char
             >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
             && ((*ce).doc_comment as *mut ::core::ffi::c_char)
@@ -4202,19 +4202,19 @@ unsafe extern "C" fn zend_file_cache_serialize_class(
                 as *mut zend_string;
         }
     }
-    if !(*ce).attributes.is_null()
+    if php_zend_type_core::ptr_is_present((*ce).attributes.is_null())
         && !((*ce).attributes as *mut ::core::ffi::c_char
             <= (*script).size as *mut ::core::ffi::c_char)
     {
         let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-        if !(*ce).attributes.is_null() {
+        if php_zend_type_core::ptr_is_present((*ce).attributes.is_null()) {
             (*ce).attributes = ((*ce).attributes as *mut ::core::ffi::c_char)
                 .offset_from((*script).mem as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as *mut ::core::ffi::c_void
                 as *mut HashTable;
         }
         ht = (*ce).attributes;
-        if !ht.is_null() {
+        if php_zend_type_core::ptr_is_present(ht.is_null()) {
             ht = (buf as *mut ::core::ffi::c_char).offset(ht as size_t as isize)
                 as *mut ::core::ffi::c_void as *mut HashTable;
         }
@@ -4249,11 +4249,11 @@ unsafe extern "C" fn zend_file_cache_serialize_class(
                 ) -> (),
         ),
     );
-    if !(*ce).properties_info_table.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).properties_info_table.is_null()) {
         let mut i: uint32_t = 0;
         let mut table: *mut *mut zend_property_info =
             ::core::ptr::null_mut::<*mut zend_property_info>();
-        if !(*ce).properties_info_table.is_null() {
+        if php_zend_type_core::ptr_is_present((*ce).properties_info_table.is_null()) {
             (*ce).properties_info_table = ((*ce).properties_info_table as *mut ::core::ffi::c_char)
                 .offset_from((*script).mem as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long
@@ -4261,7 +4261,7 @@ unsafe extern "C" fn zend_file_cache_serialize_class(
                 as *mut *mut _zend_property_info;
         }
         table = (*ce).properties_info_table as *mut *mut zend_property_info;
-        if !table.is_null() {
+        if php_zend_type_core::ptr_is_present(table.is_null()) {
             table = (buf as *mut ::core::ffi::c_char).offset(table as size_t as isize)
                 as *mut ::core::ffi::c_void as *mut *mut zend_property_info;
         }
@@ -4277,10 +4277,10 @@ unsafe extern "C" fn zend_file_cache_serialize_class(
             i = i.wrapping_add(1);
         }
     }
-    if (*ce).num_interfaces != 0 {
+    if php_zend_type_core::value_is_nonzero((*ce).num_interfaces) {
         let mut i_0: uint32_t = 0;
         let mut interface_names: *mut zend_class_name = ::core::ptr::null_mut::<zend_class_name>();
-        if !(*ce).c2rust_unnamed_1.interface_names.is_null() {
+        if php_zend_type_core::ptr_is_present((*ce).c2rust_unnamed_1.interface_names.is_null()) {
             (*ce).c2rust_unnamed_1.interface_names =
                 ((*ce).c2rust_unnamed_1.interface_names as *mut ::core::ffi::c_char)
                     .offset_from((*script).mem as *mut ::core::ffi::c_char)
@@ -4288,7 +4288,7 @@ unsafe extern "C" fn zend_file_cache_serialize_class(
                     as *mut zend_class_name;
         }
         interface_names = (*ce).c2rust_unnamed_1.interface_names;
-        if !interface_names.is_null() {
+        if php_zend_type_core::ptr_is_present(interface_names.is_null()) {
             interface_names = (buf as *mut ::core::ffi::c_char)
                 .offset(interface_names as size_t as isize)
                 as *mut ::core::ffi::c_void as *mut zend_class_name;
@@ -4339,17 +4339,17 @@ unsafe extern "C" fn zend_file_cache_serialize_class(
             i_0 = i_0.wrapping_add(1);
         }
     }
-    if (*ce).num_traits != 0 {
+    if php_zend_type_core::value_is_nonzero((*ce).num_traits) {
         let mut i_1: uint32_t = 0;
         let mut trait_names: *mut zend_class_name = ::core::ptr::null_mut::<zend_class_name>();
-        if !(*ce).trait_names.is_null() {
+        if php_zend_type_core::ptr_is_present((*ce).trait_names.is_null()) {
             (*ce).trait_names = ((*ce).trait_names as *mut ::core::ffi::c_char)
                 .offset_from((*script).mem as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as *mut ::core::ffi::c_void
                 as *mut zend_class_name;
         }
         trait_names = (*ce).trait_names;
-        if !trait_names.is_null() {
+        if php_zend_type_core::ptr_is_present(trait_names.is_null()) {
             trait_names = (buf as *mut ::core::ffi::c_char).offset(trait_names as size_t as isize)
                 as *mut ::core::ffi::c_void as *mut zend_class_name;
         }
@@ -4397,11 +4397,11 @@ unsafe extern "C" fn zend_file_cache_serialize_class(
             }
             i_1 = i_1.wrapping_add(1);
         }
-        if !(*ce).trait_aliases.is_null() {
+        if php_zend_type_core::ptr_is_present((*ce).trait_aliases.is_null()) {
             let mut p_1: *mut *mut zend_trait_alias =
                 ::core::ptr::null_mut::<*mut zend_trait_alias>();
             let mut q: *mut zend_trait_alias = ::core::ptr::null_mut::<zend_trait_alias>();
-            if !(*ce).trait_aliases.is_null() {
+            if php_zend_type_core::ptr_is_present((*ce).trait_aliases.is_null()) {
                 (*ce).trait_aliases = ((*ce).trait_aliases as *mut ::core::ffi::c_char)
                     .offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long
@@ -4409,12 +4409,12 @@ unsafe extern "C" fn zend_file_cache_serialize_class(
                     as *mut *mut zend_trait_alias;
             }
             p_1 = (*ce).trait_aliases;
-            if !p_1.is_null() {
+            if php_zend_type_core::ptr_is_present(p_1.is_null()) {
                 p_1 = (buf as *mut ::core::ffi::c_char).offset(p_1 as size_t as isize)
                     as *mut ::core::ffi::c_void as *mut *mut zend_trait_alias;
             }
-            while !(*p_1).is_null() {
-                if !(*p_1).is_null() {
+            while php_zend_type_core::ptr_is_present((*p_1).is_null()) {
+                if php_zend_type_core::ptr_is_present((*p_1).is_null()) {
                     *p_1 = (*p_1 as *mut ::core::ffi::c_char)
                         .offset_from((*script).mem as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long
@@ -4422,13 +4422,13 @@ unsafe extern "C" fn zend_file_cache_serialize_class(
                         as *mut zend_trait_alias;
                 }
                 q = *p_1;
-                if !q.is_null() {
+                if php_zend_type_core::ptr_is_present(q.is_null()) {
                     q = (buf as *mut ::core::ffi::c_char).offset(q as size_t as isize)
                         as *mut ::core::ffi::c_void
                         as *mut zend_trait_alias;
                 }
-                if !(*q).trait_method.method_name.is_null() {
-                    if !(*q).trait_method.method_name.is_null() {
+                if php_zend_type_core::ptr_is_present((*q).trait_method.method_name.is_null()) {
+                    if php_zend_type_core::ptr_is_present((*q).trait_method.method_name.is_null()) {
                         if (*q).trait_method.method_name as *mut ::core::ffi::c_char
                             >= (*accel_shared_globals).interned_strings.start
                                 as *mut ::core::ffi::c_char
@@ -4451,8 +4451,8 @@ unsafe extern "C" fn zend_file_cache_serialize_class(
                         }
                     }
                 }
-                if !(*q).trait_method.class_name.is_null() {
-                    if !(*q).trait_method.class_name.is_null() {
+                if php_zend_type_core::ptr_is_present((*q).trait_method.class_name.is_null()) {
+                    if php_zend_type_core::ptr_is_present((*q).trait_method.class_name.is_null()) {
                         if (*q).trait_method.class_name as *mut ::core::ffi::c_char
                             >= (*accel_shared_globals).interned_strings.start
                                 as *mut ::core::ffi::c_char
@@ -4475,8 +4475,8 @@ unsafe extern "C" fn zend_file_cache_serialize_class(
                         }
                     }
                 }
-                if !(*q).alias.is_null() {
-                    if !(*q).alias.is_null() {
+                if php_zend_type_core::ptr_is_present((*q).alias.is_null()) {
+                    if php_zend_type_core::ptr_is_present((*q).alias.is_null()) {
                         if (*q).alias as *mut ::core::ffi::c_char
                             >= (*accel_shared_globals).interned_strings.start
                                 as *mut ::core::ffi::c_char
@@ -4498,13 +4498,13 @@ unsafe extern "C" fn zend_file_cache_serialize_class(
                 p_1 = p_1.offset(1);
             }
         }
-        if !(*ce).trait_precedences.is_null() {
+        if php_zend_type_core::ptr_is_present((*ce).trait_precedences.is_null()) {
             let mut p_2: *mut *mut zend_trait_precedence =
                 ::core::ptr::null_mut::<*mut zend_trait_precedence>();
             let mut q_0: *mut zend_trait_precedence =
                 ::core::ptr::null_mut::<zend_trait_precedence>();
             let mut j: uint32_t = 0;
-            if !(*ce).trait_precedences.is_null() {
+            if php_zend_type_core::ptr_is_present((*ce).trait_precedences.is_null()) {
                 (*ce).trait_precedences = ((*ce).trait_precedences as *mut ::core::ffi::c_char)
                     .offset_from((*script).mem as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long
@@ -4512,13 +4512,13 @@ unsafe extern "C" fn zend_file_cache_serialize_class(
                     as *mut *mut zend_trait_precedence;
             }
             p_2 = (*ce).trait_precedences;
-            if !p_2.is_null() {
+            if php_zend_type_core::ptr_is_present(p_2.is_null()) {
                 p_2 = (buf as *mut ::core::ffi::c_char).offset(p_2 as size_t as isize)
                     as *mut ::core::ffi::c_void
                     as *mut *mut zend_trait_precedence;
             }
-            while !(*p_2).is_null() {
-                if !(*p_2).is_null() {
+            while php_zend_type_core::ptr_is_present((*p_2).is_null()) {
+                if php_zend_type_core::ptr_is_present((*p_2).is_null()) {
                     *p_2 = (*p_2 as *mut ::core::ffi::c_char)
                         .offset_from((*script).mem as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long
@@ -4526,13 +4526,13 @@ unsafe extern "C" fn zend_file_cache_serialize_class(
                         as *mut zend_trait_precedence;
                 }
                 q_0 = *p_2;
-                if !q_0.is_null() {
+                if php_zend_type_core::ptr_is_present(q_0.is_null()) {
                     q_0 = (buf as *mut ::core::ffi::c_char).offset(q_0 as size_t as isize)
                         as *mut ::core::ffi::c_void
                         as *mut zend_trait_precedence;
                 }
-                if !(*q_0).trait_method.method_name.is_null() {
-                    if !(*q_0).trait_method.method_name.is_null() {
+                if php_zend_type_core::ptr_is_present((*q_0).trait_method.method_name.is_null()) {
+                    if php_zend_type_core::ptr_is_present((*q_0).trait_method.method_name.is_null()) {
                         if (*q_0).trait_method.method_name as *mut ::core::ffi::c_char
                             >= (*accel_shared_globals).interned_strings.start
                                 as *mut ::core::ffi::c_char
@@ -4555,8 +4555,8 @@ unsafe extern "C" fn zend_file_cache_serialize_class(
                         }
                     }
                 }
-                if !(*q_0).trait_method.class_name.is_null() {
-                    if !(*q_0).trait_method.class_name.is_null() {
+                if php_zend_type_core::ptr_is_present((*q_0).trait_method.class_name.is_null()) {
+                    if php_zend_type_core::ptr_is_present((*q_0).trait_method.class_name.is_null()) {
                         if (*q_0).trait_method.class_name as *mut ::core::ffi::c_char
                             >= (*accel_shared_globals).interned_strings.start
                                 as *mut ::core::ffi::c_char
@@ -4624,85 +4624,85 @@ unsafe extern "C" fn zend_file_cache_serialize_class(
             }
         }
     }
-    if !(*ce).constructor.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).constructor.is_null()) {
         (*ce).constructor = ((*ce).constructor as *mut ::core::ffi::c_char)
             .offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void
             as *mut zend_function;
     }
-    if !(*ce).destructor.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).destructor.is_null()) {
         (*ce).destructor = ((*ce).destructor as *mut ::core::ffi::c_char)
             .offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void
             as *mut zend_function;
     }
-    if !(*ce).clone.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).clone.is_null()) {
         (*ce).clone = ((*ce).clone as *mut ::core::ffi::c_char)
             .offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void
             as *mut zend_function;
     }
-    if !(*ce).__get.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).__get.is_null()) {
         (*ce).__get = ((*ce).__get as *mut ::core::ffi::c_char)
             .offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void
             as *mut zend_function;
     }
-    if !(*ce).__set.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).__set.is_null()) {
         (*ce).__set = ((*ce).__set as *mut ::core::ffi::c_char)
             .offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void
             as *mut zend_function;
     }
-    if !(*ce).__call.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).__call.is_null()) {
         (*ce).__call = ((*ce).__call as *mut ::core::ffi::c_char)
             .offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void
             as *mut zend_function;
     }
-    if !(*ce).__serialize.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).__serialize.is_null()) {
         (*ce).__serialize = ((*ce).__serialize as *mut ::core::ffi::c_char)
             .offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void
             as *mut zend_function;
     }
-    if !(*ce).__unserialize.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).__unserialize.is_null()) {
         (*ce).__unserialize = ((*ce).__unserialize as *mut ::core::ffi::c_char)
             .offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void
             as *mut zend_function;
     }
-    if !(*ce).__isset.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).__isset.is_null()) {
         (*ce).__isset = ((*ce).__isset as *mut ::core::ffi::c_char)
             .offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void
             as *mut zend_function;
     }
-    if !(*ce).__unset.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).__unset.is_null()) {
         (*ce).__unset = ((*ce).__unset as *mut ::core::ffi::c_char)
             .offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void
             as *mut zend_function;
     }
-    if !(*ce).__tostring.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).__tostring.is_null()) {
         (*ce).__tostring = ((*ce).__tostring as *mut ::core::ffi::c_char)
             .offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void
             as *mut zend_function;
     }
-    if !(*ce).__callstatic.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).__callstatic.is_null()) {
         (*ce).__callstatic = ((*ce).__callstatic as *mut ::core::ffi::c_char)
             .offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void
             as *mut zend_function;
     }
-    if !(*ce).__debugInfo.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).__debugInfo.is_null()) {
         (*ce).__debugInfo = ((*ce).__debugInfo as *mut ::core::ffi::c_char)
             .offset_from((*script).mem as *mut ::core::ffi::c_char)
             as ::core::ffi::c_long as *mut ::core::ffi::c_void
             as *mut zend_function;
     }
-    if !(*ce).iterator_funcs_ptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).iterator_funcs_ptr.is_null()) {
         if !(*(*ce).iterator_funcs_ptr).zf_new_iterator.is_null() {
             (*(*ce).iterator_funcs_ptr).zf_new_iterator =
                 ((*(*ce).iterator_funcs_ptr).zf_new_iterator as *mut ::core::ffi::c_char)
@@ -4745,7 +4745,7 @@ unsafe extern "C" fn zend_file_cache_serialize_class(
                     as ::core::ffi::c_long as *mut ::core::ffi::c_void
                     as *mut zend_function;
         }
-        if !(*ce).iterator_funcs_ptr.is_null() {
+        if php_zend_type_core::ptr_is_present((*ce).iterator_funcs_ptr.is_null()) {
             (*ce).iterator_funcs_ptr = ((*ce).iterator_funcs_ptr as *mut ::core::ffi::c_char)
                 .offset_from((*script).mem as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long
@@ -4753,7 +4753,7 @@ unsafe extern "C" fn zend_file_cache_serialize_class(
                 as *mut zend_class_iterator_funcs;
         }
     }
-    if !(*ce).arrayaccess_funcs_ptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).arrayaccess_funcs_ptr.is_null()) {
         if !(*(*ce).arrayaccess_funcs_ptr).zf_offsetget.is_null() {
             (*(*ce).arrayaccess_funcs_ptr).zf_offsetget =
                 ((*(*ce).arrayaccess_funcs_ptr).zf_offsetget as *mut ::core::ffi::c_char)
@@ -4782,7 +4782,7 @@ unsafe extern "C" fn zend_file_cache_serialize_class(
                     as ::core::ffi::c_long as *mut ::core::ffi::c_void
                     as *mut zend_function;
         }
-        if !(*ce).arrayaccess_funcs_ptr.is_null() {
+        if php_zend_type_core::ptr_is_present((*ce).arrayaccess_funcs_ptr.is_null()) {
             (*ce).arrayaccess_funcs_ptr = ((*ce).arrayaccess_funcs_ptr as *mut ::core::ffi::c_char)
                 .offset_from((*script).mem as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long
@@ -4811,17 +4811,17 @@ unsafe extern "C" fn zend_file_cache_serialize_warnings(
     mut info: *mut zend_file_cache_metainfo,
     mut buf: *mut ::core::ffi::c_void,
 ) {
-    if !(*script).warnings.is_null() {
+    if php_zend_type_core::ptr_is_present((*script).warnings.is_null()) {
         let mut warnings: *mut *mut zend_error_info =
             ::core::ptr::null_mut::<*mut zend_error_info>();
-        if !(*script).warnings.is_null() {
+        if php_zend_type_core::ptr_is_present((*script).warnings.is_null()) {
             (*script).warnings = ((*script).warnings as *mut ::core::ffi::c_char)
                 .offset_from((*script).mem as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long as *mut ::core::ffi::c_void
                 as *mut *mut zend_error_info;
         }
         warnings = (*script).warnings;
-        if !warnings.is_null() {
+        if php_zend_type_core::ptr_is_present(warnings.is_null()) {
             warnings = (buf as *mut ::core::ffi::c_char).offset(warnings as size_t as isize)
                 as *mut ::core::ffi::c_void as *mut *mut zend_error_info;
         }
@@ -4836,11 +4836,11 @@ unsafe extern "C" fn zend_file_cache_serialize_warnings(
                     as *mut zend_error_info;
             }
             warning = *warnings.offset(i as isize);
-            if !warning.is_null() {
+            if php_zend_type_core::ptr_is_present(warning.is_null()) {
                 warning = (buf as *mut ::core::ffi::c_char).offset(warning as size_t as isize)
                     as *mut ::core::ffi::c_void as *mut zend_error_info;
             }
-            if !(*warning).filename.is_null() {
+            if php_zend_type_core::ptr_is_present((*warning).filename.is_null()) {
                 if (*warning).filename as *mut ::core::ffi::c_char
                     >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
                     && ((*warning).filename as *mut ::core::ffi::c_char)
@@ -4857,7 +4857,7 @@ unsafe extern "C" fn zend_file_cache_serialize_warnings(
                         as *mut zend_string;
                 }
             }
-            if !(*warning).message.is_null() {
+            if php_zend_type_core::ptr_is_present((*warning).message.is_null()) {
                 if (*warning).message as *mut ::core::ffi::c_char
                     >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
                     && ((*warning).message as *mut ::core::ffi::c_char)
@@ -4883,8 +4883,8 @@ unsafe extern "C" fn zend_file_cache_serialize_early_bindings(
     mut info: *mut zend_file_cache_metainfo,
     mut buf: *mut ::core::ffi::c_void,
 ) {
-    if !(*script).early_bindings.is_null() {
-        if !(*script).early_bindings.is_null() {
+    if php_zend_type_core::ptr_is_present((*script).early_bindings.is_null()) {
+        if php_zend_type_core::ptr_is_present((*script).early_bindings.is_null()) {
             (*script).early_bindings = ((*script).early_bindings as *mut ::core::ffi::c_char)
                 .offset_from((*script).mem as *mut ::core::ffi::c_char)
                 as ::core::ffi::c_long
@@ -4892,7 +4892,7 @@ unsafe extern "C" fn zend_file_cache_serialize_early_bindings(
                 as *mut zend_early_binding;
         }
         let mut early_bindings: *mut zend_early_binding = (*script).early_bindings;
-        if !early_bindings.is_null() {
+        if php_zend_type_core::ptr_is_present(early_bindings.is_null()) {
             early_bindings = (buf as *mut ::core::ffi::c_char)
                 .offset(early_bindings as size_t as isize)
                 as *mut ::core::ffi::c_void as *mut zend_early_binding;
@@ -4994,7 +4994,7 @@ unsafe extern "C" fn zend_file_cache_serialize(
     memcpy(buf, (*script).mem, (*script).size);
     new_script = (buf as *mut ::core::ffi::c_char).offset((*info).script_offset as isize)
         as *mut zend_persistent_script;
-    if !(*new_script).script.filename.is_null() {
+    if php_zend_type_core::ptr_is_present((*new_script).script.filename.is_null()) {
         if (*new_script).script.filename as *mut ::core::ffi::c_char
             >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
             && ((*new_script).script.filename as *mut ::core::ffi::c_char)
@@ -5591,7 +5591,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_hash(
     {
         return;
     }
-    if !(*ht).c2rust_unnamed.arData.is_null() {
+    if php_zend_type_core::ptr_is_present((*ht).c2rust_unnamed.arData.is_null()) {
         (*ht).c2rust_unnamed.arData = (buf as *mut ::core::ffi::c_char)
             .offset((*ht).c2rust_unnamed.arData as size_t as isize)
             as *mut ::core::ffi::c_void as *mut Bucket;
@@ -5614,7 +5614,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_hash(
         end_0 = p_0.offset((*ht).nNumUsed as isize);
         while p_0 < end_0 {
             if zval_get_type(&raw mut (*p_0).val) as ::core::ffi::c_int != IS_UNDEF {
-                if !(*p_0).key.is_null() {
+                if php_zend_type_core::ptr_is_present((*p_0).key.is_null()) {
                     if (*p_0).key as size_t & 1 as size_t != 0 {
                         (*p_0).key = zend_file_cache_unserialize_interned(
                             (*p_0).key as *mut zend_string,
@@ -5764,7 +5764,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_zval(
                 <= (*script).size as *mut ::core::ffi::c_char
                 || (*zv).value.str_0 as size_t & 1 as size_t != 0
             {
-                if !(*zv).value.str_0.is_null() {
+                if php_zend_type_core::ptr_is_present((*zv).value.str_0.is_null()) {
                     if (*zv).value.str_0 as size_t & 1 as size_t != 0 {
                         (*zv).value.str_0 = zend_file_cache_unserialize_interned(
                             (*zv).value.str_0 as *mut zend_string,
@@ -5806,7 +5806,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_zval(
                         < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char)
             {
                 let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-                if !(*zv).value.arr.is_null() {
+                if php_zend_type_core::ptr_is_present((*zv).value.arr.is_null()) {
                     (*zv).value.arr = (buf as *mut ::core::ffi::c_char)
                         .offset((*zv).value.arr as size_t as isize)
                         as *mut ::core::ffi::c_void
@@ -5839,7 +5839,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_zval(
                     && ((*zv).value.ast as *mut ::core::ffi::c_char)
                         < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char)
             {
-                if !(*zv).value.ast.is_null() {
+                if php_zend_type_core::ptr_is_present((*zv).value.ast.is_null()) {
                     (*zv).value.ast = (buf as *mut ::core::ffi::c_char)
                         .offset((*zv).value.ast as size_t as isize)
                         as *mut ::core::ffi::c_void
@@ -5857,7 +5857,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_zval(
             }
         }
         IS_INDIRECT => {
-            if !(*zv).value.zv.is_null() {
+            if php_zend_type_core::ptr_is_present((*zv).value.zv.is_null()) {
                 (*zv).value.zv = (buf as *mut ::core::ffi::c_char)
                     .offset((*zv).value.zv as size_t as isize)
                     as *mut ::core::ffi::c_void as *mut zval;
@@ -5873,13 +5873,13 @@ unsafe extern "C" fn zend_file_cache_unserialize_attribute(
 ) {
     let mut attr: *mut zend_attribute = ::core::ptr::null_mut::<zend_attribute>();
     let mut i: uint32_t = 0;
-    if !(*zv).value.ptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*zv).value.ptr.is_null()) {
         (*zv).value.ptr = (buf as *mut ::core::ffi::c_char)
             .offset((*zv).value.ptr as size_t as isize)
             as *mut ::core::ffi::c_void;
     }
     attr = (*zv).value.ptr as *mut zend_attribute;
-    if !(*attr).name.is_null() {
+    if php_zend_type_core::ptr_is_present((*attr).name.is_null()) {
         if (*attr).name as size_t & 1 as size_t != 0 {
             (*attr).name = zend_file_cache_unserialize_interned((*attr).name, !(*script).corrupted)
                 as *mut zend_string;
@@ -5904,7 +5904,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_attribute(
                 << GC_FLAGS_SHIFT) as uint32_t;
         }
     }
-    if !(*attr).lcname.is_null() {
+    if php_zend_type_core::ptr_is_present((*attr).lcname.is_null()) {
         if (*attr).lcname as size_t & 1 as size_t != 0 {
             (*attr).lcname =
                 zend_file_cache_unserialize_interned((*attr).lcname, !(*script).corrupted)
@@ -5931,7 +5931,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_attribute(
                 << GC_FLAGS_SHIFT) as uint32_t;
         }
     }
-    if !(*attr).validation_error.is_null() {
+    if php_zend_type_core::ptr_is_present((*attr).validation_error.is_null()) {
         if (*attr).validation_error as size_t & 1 as size_t != 0 {
             (*attr).validation_error = zend_file_cache_unserialize_interned(
                 (*attr).validation_error,
@@ -6029,7 +6029,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_type(
 ) {
     if (*type_0).type_mask & _ZEND_TYPE_LIST_BIT as uint32_t != 0 as uint32_t {
         let mut list: *mut zend_type_list = (*type_0).ptr as *mut zend_type_list;
-        if !list.is_null() {
+        if php_zend_type_core::ptr_is_present(list.is_null()) {
             list = (buf as *mut ::core::ffi::c_char).offset(list as size_t as isize)
                 as *mut ::core::ffi::c_void as *mut zend_type_list;
         }
@@ -6044,7 +6044,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_type(
         }
     } else if (*type_0).type_mask & _ZEND_TYPE_NAME_BIT as uint32_t != 0 as uint32_t {
         let mut type_name: *mut zend_string = (*type_0).ptr as *mut zend_string;
-        if !type_name.is_null() {
+        if php_zend_type_core::ptr_is_present(type_name.is_null()) {
             if type_name as size_t & 1 as size_t != 0 {
                 type_name = zend_file_cache_unserialize_interned(type_name, !(*script).corrupted)
                     as *mut zend_string;
@@ -6089,7 +6089,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_op_array(
         } else {
             (*op_array).run_time_cache__ptr = ::core::ptr::null_mut::<*mut ::core::ffi::c_void>();
         }
-        if !(*op_array).static_variables.is_null() {
+        if php_zend_type_core::ptr_is_present((*op_array).static_variables.is_null()) {
             (*op_array).static_variables_ptr__ptr = zend_map_ptr_new() as *mut HashTable;
         }
     } else {
@@ -6107,35 +6107,35 @@ unsafe extern "C" fn zend_file_cache_unserialize_op_array(
     {
         return;
     }
-    if !(*op_array).refcount.is_null() {
+    if php_zend_type_core::ptr_is_present((*op_array).refcount.is_null()) {
         (*op_array).refcount = ::core::ptr::null_mut::<uint32_t>();
-        if !(*op_array).static_variables.is_null() {
+        if php_zend_type_core::ptr_is_present((*op_array).static_variables.is_null()) {
             (*op_array).static_variables = (buf as *mut ::core::ffi::c_char)
                 .offset((*op_array).static_variables as size_t as isize)
                 as *mut ::core::ffi::c_void
                 as *mut HashTable;
         }
-        if !(*op_array).literals.is_null() {
+        if php_zend_type_core::ptr_is_present((*op_array).literals.is_null()) {
             (*op_array).literals = (buf as *mut ::core::ffi::c_char)
                 .offset((*op_array).literals as size_t as isize)
                 as *mut ::core::ffi::c_void as *mut zval;
         }
-        if !(*op_array).opcodes.is_null() {
+        if php_zend_type_core::ptr_is_present((*op_array).opcodes.is_null()) {
             (*op_array).opcodes = (buf as *mut ::core::ffi::c_char)
                 .offset((*op_array).opcodes as size_t as isize)
                 as *mut ::core::ffi::c_void as *mut zend_op;
         }
-        if !(*op_array).arg_info.is_null() {
+        if php_zend_type_core::ptr_is_present((*op_array).arg_info.is_null()) {
             (*op_array).arg_info =
                 (buf as *mut ::core::ffi::c_char).offset((*op_array).arg_info as size_t as isize)
                     as *mut ::core::ffi::c_void as *mut zend_arg_info;
         }
-        if !(*op_array).vars.is_null() {
+        if php_zend_type_core::ptr_is_present((*op_array).vars.is_null()) {
             (*op_array).vars = (buf as *mut ::core::ffi::c_char)
                 .offset((*op_array).vars as size_t as isize)
                 as *mut ::core::ffi::c_void as *mut *mut zend_string;
         }
-        if !(*op_array).function_name.is_null() {
+        if php_zend_type_core::ptr_is_present((*op_array).function_name.is_null()) {
             if (*op_array).function_name as size_t & 1 as size_t != 0 {
                 (*op_array).function_name = zend_file_cache_unserialize_interned(
                     (*op_array).function_name,
@@ -6164,7 +6164,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_op_array(
                         as uint32_t;
             }
         }
-        if !(*op_array).filename.is_null() {
+        if php_zend_type_core::ptr_is_present((*op_array).filename.is_null()) {
             if (*op_array).filename as size_t & 1 as size_t != 0 {
                 (*op_array).filename = zend_file_cache_unserialize_interned(
                     (*op_array).filename,
@@ -6193,17 +6193,17 @@ unsafe extern "C" fn zend_file_cache_unserialize_op_array(
                         as uint32_t;
             }
         }
-        if !(*op_array).live_range.is_null() {
+        if php_zend_type_core::ptr_is_present((*op_array).live_range.is_null()) {
             (*op_array).live_range =
                 (buf as *mut ::core::ffi::c_char).offset((*op_array).live_range as size_t as isize)
                     as *mut ::core::ffi::c_void as *mut zend_live_range;
         }
-        if !(*op_array).scope.is_null() {
+        if php_zend_type_core::ptr_is_present((*op_array).scope.is_null()) {
             (*op_array).scope =
                 (buf as *mut ::core::ffi::c_char).offset((*op_array).scope as size_t as isize)
                     as *mut ::core::ffi::c_void as *mut zend_class_entry;
         }
-        if !(*op_array).doc_comment.is_null() {
+        if php_zend_type_core::ptr_is_present((*op_array).doc_comment.is_null()) {
             if (*op_array).doc_comment as size_t & 1 as size_t != 0 {
                 (*op_array).doc_comment = zend_file_cache_unserialize_interned(
                     (*op_array).doc_comment,
@@ -6232,7 +6232,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_op_array(
                         as uint32_t;
             }
         }
-        if !(*op_array).attributes.is_null()
+        if php_zend_type_core::ptr_is_present((*op_array).attributes.is_null())
             && !((*op_array).attributes as *mut ::core::ffi::c_char
                 >= (*script).mem as *mut ::core::ffi::c_char
                 && (*op_array).attributes as *mut ::core::ffi::c_char
@@ -6243,7 +6243,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_op_array(
                         < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char)
         {
             let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-            if !(*op_array).attributes.is_null() {
+            if php_zend_type_core::ptr_is_present((*op_array).attributes.is_null()) {
                 (*op_array).attributes = (buf as *mut ::core::ffi::c_char)
                     .offset((*op_array).attributes as size_t as isize)
                     as *mut ::core::ffi::c_void
@@ -6265,27 +6265,27 @@ unsafe extern "C" fn zend_file_cache_unserialize_op_array(
                 None,
             );
         }
-        if !(*op_array).try_catch_array.is_null() {
+        if php_zend_type_core::ptr_is_present((*op_array).try_catch_array.is_null()) {
             (*op_array).try_catch_array = (buf as *mut ::core::ffi::c_char)
                 .offset((*op_array).try_catch_array as size_t as isize)
                 as *mut ::core::ffi::c_void
                 as *mut zend_try_catch_element;
         }
-        if !(*op_array).prototype.is_null() {
+        if php_zend_type_core::ptr_is_present((*op_array).prototype.is_null()) {
             (*op_array).prototype =
                 (buf as *mut ::core::ffi::c_char).offset((*op_array).prototype as size_t as isize)
                     as *mut ::core::ffi::c_void as *mut zend_function;
         }
-        if !(*op_array).prop_info.is_null() {
+        if php_zend_type_core::ptr_is_present((*op_array).prop_info.is_null()) {
             (*op_array).prop_info =
                 (buf as *mut ::core::ffi::c_char).offset((*op_array).prop_info as size_t as isize)
                     as *mut ::core::ffi::c_void as *const zend_property_info;
         }
         return;
     }
-    if !(*op_array).static_variables.is_null() {
+    if php_zend_type_core::ptr_is_present((*op_array).static_variables.is_null()) {
         let mut ht_0: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-        if !(*op_array).static_variables.is_null() {
+        if php_zend_type_core::ptr_is_present((*op_array).static_variables.is_null()) {
             (*op_array).static_variables = (buf as *mut ::core::ffi::c_char)
                 .offset((*op_array).static_variables as size_t as isize)
                 as *mut ::core::ffi::c_void
@@ -6307,10 +6307,10 @@ unsafe extern "C" fn zend_file_cache_unserialize_op_array(
             Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
         );
     }
-    if !(*op_array).literals.is_null() {
+    if php_zend_type_core::ptr_is_present((*op_array).literals.is_null()) {
         let mut p: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut end: *mut zval = ::core::ptr::null_mut::<zval>();
-        if !(*op_array).literals.is_null() {
+        if php_zend_type_core::ptr_is_present((*op_array).literals.is_null()) {
             (*op_array).literals = (buf as *mut ::core::ffi::c_char)
                 .offset((*op_array).literals as size_t as isize)
                 as *mut ::core::ffi::c_void as *mut zval;
@@ -6324,7 +6324,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_op_array(
     }
     let mut opline: *mut zend_op = ::core::ptr::null_mut::<zend_op>();
     let mut end_0: *mut zend_op = ::core::ptr::null_mut::<zend_op>();
-    if !(*op_array).opcodes.is_null() {
+    if php_zend_type_core::ptr_is_present((*op_array).opcodes.is_null()) {
         (*op_array).opcodes = (buf as *mut ::core::ffi::c_char)
             .offset((*op_array).opcodes as size_t as isize)
             as *mut ::core::ffi::c_void as *mut zend_op;
@@ -6351,7 +6351,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_op_array(
             let mut literal: *mut zval = (opline as *mut ::core::ffi::c_char)
                 .offset((*opline).op1.constant as int32_t as isize)
                 as *mut zval;
-            if !(*literal).value.ptr.is_null()
+            if php_zend_type_core::ptr_is_present((*literal).value.ptr.is_null())
                 && !((*literal).value.ptr as *mut ::core::ffi::c_char
                     >= (*script).mem as *mut ::core::ffi::c_char
                     && (*literal).value.ptr as *mut ::core::ffi::c_char
@@ -6365,7 +6365,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_op_array(
                                 as *mut ::core::ffi::c_char)
             {
                 let mut ht_1: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-                if !(*literal).value.ptr.is_null() {
+                if php_zend_type_core::ptr_is_present((*literal).value.ptr.is_null()) {
                     (*literal).value.ptr = (buf as *mut ::core::ffi::c_char)
                         .offset((*literal).value.ptr as size_t as isize)
                         as *mut ::core::ffi::c_void;
@@ -6390,15 +6390,15 @@ unsafe extern "C" fn zend_file_cache_unserialize_op_array(
         zend_deserialize_opcode_handler(opline);
         opline = opline.offset(1);
     }
-    if !(*op_array).scope.is_null() {
+    if php_zend_type_core::ptr_is_present((*op_array).scope.is_null()) {
         (*op_array).scope = (buf as *mut ::core::ffi::c_char)
             .offset((*op_array).scope as size_t as isize)
             as *mut ::core::ffi::c_void as *mut zend_class_entry;
     }
-    if !(*op_array).arg_info.is_null() {
+    if php_zend_type_core::ptr_is_present((*op_array).arg_info.is_null()) {
         let mut p_0: *mut zend_arg_info = ::core::ptr::null_mut::<zend_arg_info>();
         let mut end_1: *mut zend_arg_info = ::core::ptr::null_mut::<zend_arg_info>();
-        if !(*op_array).arg_info.is_null() {
+        if php_zend_type_core::ptr_is_present((*op_array).arg_info.is_null()) {
             (*op_array).arg_info =
                 (buf as *mut ::core::ffi::c_char).offset((*op_array).arg_info as size_t as isize)
                     as *mut ::core::ffi::c_void as *mut zend_arg_info;
@@ -6421,7 +6421,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_op_array(
                     && ((*p_0).name as *mut ::core::ffi::c_char)
                         < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char)
             {
-                if !(*p_0).name.is_null() {
+                if php_zend_type_core::ptr_is_present((*p_0).name.is_null()) {
                     if (*p_0).name as size_t & 1 as size_t != 0 {
                         (*p_0).name =
                             zend_file_cache_unserialize_interned((*p_0).name, !(*script).corrupted)
@@ -6463,10 +6463,10 @@ unsafe extern "C" fn zend_file_cache_unserialize_op_array(
             p_0 = p_0.offset(1);
         }
     }
-    if !(*op_array).vars.is_null() {
+    if php_zend_type_core::ptr_is_present((*op_array).vars.is_null()) {
         let mut p_1: *mut *mut zend_string = ::core::ptr::null_mut::<*mut zend_string>();
         let mut end_2: *mut *mut zend_string = ::core::ptr::null_mut::<*mut zend_string>();
-        if !(*op_array).vars.is_null() {
+        if php_zend_type_core::ptr_is_present((*op_array).vars.is_null()) {
             (*op_array).vars = (buf as *mut ::core::ffi::c_char)
                 .offset((*op_array).vars as size_t as isize)
                 as *mut ::core::ffi::c_void as *mut *mut zend_string;
@@ -6482,7 +6482,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_op_array(
                     && (*p_1 as *mut ::core::ffi::c_char)
                         < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char)
             {
-                if !(*p_1).is_null() {
+                if php_zend_type_core::ptr_is_present((*p_1).is_null()) {
                     if *p_1 as size_t & 1 as size_t != 0 {
                         *p_1 = zend_file_cache_unserialize_interned(*p_1, !(*script).corrupted)
                             as *mut zend_string;
@@ -6512,8 +6512,8 @@ unsafe extern "C" fn zend_file_cache_unserialize_op_array(
             p_1 = p_1.offset(1);
         }
     }
-    if (*op_array).num_dynamic_func_defs != 0 {
-        if !(*op_array).dynamic_func_defs.is_null() {
+    if php_zend_type_core::value_is_nonzero((*op_array).num_dynamic_func_defs) {
+        if php_zend_type_core::ptr_is_present((*op_array).dynamic_func_defs.is_null()) {
             (*op_array).dynamic_func_defs = (buf as *mut ::core::ffi::c_char)
                 .offset((*op_array).dynamic_func_defs as size_t as isize)
                 as *mut ::core::ffi::c_void
@@ -6535,7 +6535,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_op_array(
             i = i.wrapping_add(1);
         }
     }
-    if !(*op_array).function_name.is_null() {
+    if php_zend_type_core::ptr_is_present((*op_array).function_name.is_null()) {
         if (*op_array).function_name as size_t & 1 as size_t != 0 {
             (*op_array).function_name = zend_file_cache_unserialize_interned(
                 (*op_array).function_name,
@@ -6564,7 +6564,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_op_array(
                     as uint32_t;
         }
     }
-    if !(*op_array).filename.is_null() {
+    if php_zend_type_core::ptr_is_present((*op_array).filename.is_null()) {
         if (*op_array).filename as size_t & 1 as size_t != 0 {
             (*op_array).filename =
                 zend_file_cache_unserialize_interned((*op_array).filename, !(*script).corrupted)
@@ -6591,12 +6591,12 @@ unsafe extern "C" fn zend_file_cache_unserialize_op_array(
                     as uint32_t;
         }
     }
-    if !(*op_array).live_range.is_null() {
+    if php_zend_type_core::ptr_is_present((*op_array).live_range.is_null()) {
         (*op_array).live_range = (buf as *mut ::core::ffi::c_char)
             .offset((*op_array).live_range as size_t as isize)
             as *mut ::core::ffi::c_void as *mut zend_live_range;
     }
-    if !(*op_array).doc_comment.is_null() {
+    if php_zend_type_core::ptr_is_present((*op_array).doc_comment.is_null()) {
         if (*op_array).doc_comment as size_t & 1 as size_t != 0 {
             (*op_array).doc_comment =
                 zend_file_cache_unserialize_interned((*op_array).doc_comment, !(*script).corrupted)
@@ -6624,7 +6624,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_op_array(
                     as uint32_t;
         }
     }
-    if !(*op_array).attributes.is_null()
+    if php_zend_type_core::ptr_is_present((*op_array).attributes.is_null())
         && !((*op_array).attributes as *mut ::core::ffi::c_char
             >= (*script).mem as *mut ::core::ffi::c_char
             && (*op_array).attributes as *mut ::core::ffi::c_char
@@ -6635,7 +6635,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_op_array(
                     < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char)
     {
         let mut ht_2: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-        if !(*op_array).attributes.is_null() {
+        if php_zend_type_core::ptr_is_present((*op_array).attributes.is_null()) {
             (*op_array).attributes = (buf as *mut ::core::ffi::c_char)
                 .offset((*op_array).attributes as size_t as isize)
                 as *mut ::core::ffi::c_void as *mut HashTable;
@@ -6656,18 +6656,18 @@ unsafe extern "C" fn zend_file_cache_unserialize_op_array(
             None,
         );
     }
-    if !(*op_array).try_catch_array.is_null() {
+    if php_zend_type_core::ptr_is_present((*op_array).try_catch_array.is_null()) {
         (*op_array).try_catch_array = (buf as *mut ::core::ffi::c_char)
             .offset((*op_array).try_catch_array as size_t as isize)
             as *mut ::core::ffi::c_void
             as *mut zend_try_catch_element;
     }
-    if !(*op_array).prototype.is_null() {
+    if php_zend_type_core::ptr_is_present((*op_array).prototype.is_null()) {
         (*op_array).prototype = (buf as *mut ::core::ffi::c_char)
             .offset((*op_array).prototype as size_t as isize)
             as *mut ::core::ffi::c_void as *mut zend_function;
     }
-    if !(*op_array).prop_info.is_null() {
+    if php_zend_type_core::ptr_is_present((*op_array).prop_info.is_null()) {
         (*op_array).prop_info =
             (buf as *mut ::core::ffi::c_char).offset((*op_array).prop_info as size_t as isize)
                 as *mut ::core::ffi::c_void as *const zend_property_info;
@@ -6679,7 +6679,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_func(
     mut buf: *mut ::core::ffi::c_void,
 ) {
     let mut func: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
-    if !(*zv).value.ptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*zv).value.ptr.is_null()) {
         (*zv).value.ptr = (buf as *mut ::core::ffi::c_char)
             .offset((*zv).value.ptr as size_t as isize)
             as *mut ::core::ffi::c_void;
@@ -6701,7 +6701,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_prop_info(
                 < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char)
     {
         let mut prop: *mut zend_property_info = ::core::ptr::null_mut::<zend_property_info>();
-        if !(*zv).value.ptr.is_null() {
+        if php_zend_type_core::ptr_is_present((*zv).value.ptr.is_null()) {
             (*zv).value.ptr = (buf as *mut ::core::ffi::c_char)
                 .offset((*zv).value.ptr as size_t as isize)
                 as *mut ::core::ffi::c_void;
@@ -6715,12 +6715,12 @@ unsafe extern "C" fn zend_file_cache_unserialize_prop_info(
                 && ((*prop).ce as *mut ::core::ffi::c_char)
                     < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char)
         {
-            if !(*prop).ce.is_null() {
+            if php_zend_type_core::ptr_is_present((*prop).ce.is_null()) {
                 (*prop).ce = (buf as *mut ::core::ffi::c_char).offset((*prop).ce as size_t as isize)
                     as *mut ::core::ffi::c_void
                     as *mut zend_class_entry;
             }
-            if !(*prop).name.is_null() {
+            if php_zend_type_core::ptr_is_present((*prop).name.is_null()) {
                 if (*prop).name as size_t & 1 as size_t != 0 {
                     (*prop).name =
                         zend_file_cache_unserialize_interned((*prop).name, !(*script).corrupted)
@@ -6747,8 +6747,8 @@ unsafe extern "C" fn zend_file_cache_unserialize_prop_info(
                             as uint32_t;
                 }
             }
-            if !(*prop).doc_comment.is_null() {
-                if !(*prop).doc_comment.is_null() {
+            if php_zend_type_core::ptr_is_present((*prop).doc_comment.is_null()) {
+                if php_zend_type_core::ptr_is_present((*prop).doc_comment.is_null()) {
                     if (*prop).doc_comment as size_t & 1 as size_t != 0 {
                         (*prop).doc_comment = zend_file_cache_unserialize_interned(
                             (*prop).doc_comment,
@@ -6778,7 +6778,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_prop_info(
                     }
                 }
             }
-            if !(*prop).attributes.is_null()
+            if php_zend_type_core::ptr_is_present((*prop).attributes.is_null())
                 && !((*prop).attributes as *mut ::core::ffi::c_char
                     >= (*script).mem as *mut ::core::ffi::c_char
                     && (*prop).attributes as *mut ::core::ffi::c_char
@@ -6792,7 +6792,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_prop_info(
                                 as *mut ::core::ffi::c_char)
             {
                 let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-                if !(*prop).attributes.is_null() {
+                if php_zend_type_core::ptr_is_present((*prop).attributes.is_null()) {
                     (*prop).attributes = (buf as *mut ::core::ffi::c_char)
                         .offset((*prop).attributes as size_t as isize)
                         as *mut ::core::ffi::c_void
@@ -6814,14 +6814,14 @@ unsafe extern "C" fn zend_file_cache_unserialize_prop_info(
                     None,
                 );
             }
-            if !(*prop).prototype.is_null() {
+            if php_zend_type_core::ptr_is_present((*prop).prototype.is_null()) {
                 (*prop).prototype = (buf as *mut ::core::ffi::c_char)
                     .offset((*prop).prototype as size_t as isize)
                     as *mut ::core::ffi::c_void
                     as *const zend_property_info;
             }
-            if !(*prop).hooks.is_null() {
-                if !(*prop).hooks.is_null() {
+            if php_zend_type_core::ptr_is_present((*prop).hooks.is_null()) {
+                if php_zend_type_core::ptr_is_present((*prop).hooks.is_null()) {
                     (*prop).hooks = (buf as *mut ::core::ffi::c_char)
                         .offset((*prop).hooks as size_t as isize)
                         as *mut ::core::ffi::c_void
@@ -6864,7 +6864,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_class_constant(
                 < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char)
     {
         let mut c: *mut zend_class_constant = ::core::ptr::null_mut::<zend_class_constant>();
-        if !(*zv).value.ptr.is_null() {
+        if php_zend_type_core::ptr_is_present((*zv).value.ptr.is_null()) {
             (*zv).value.ptr = (buf as *mut ::core::ffi::c_char)
                 .offset((*zv).value.ptr as size_t as isize)
                 as *mut ::core::ffi::c_void;
@@ -6878,13 +6878,13 @@ unsafe extern "C" fn zend_file_cache_unserialize_class_constant(
                 && ((*c).ce as *mut ::core::ffi::c_char)
                     < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char)
         {
-            if !(*c).ce.is_null() {
+            if php_zend_type_core::ptr_is_present((*c).ce.is_null()) {
                 (*c).ce = (buf as *mut ::core::ffi::c_char).offset((*c).ce as size_t as isize)
                     as *mut ::core::ffi::c_void as *mut zend_class_entry;
             }
             zend_file_cache_unserialize_zval(&raw mut (*c).value, script, buf);
-            if !(*c).doc_comment.is_null() {
-                if !(*c).doc_comment.is_null() {
+            if php_zend_type_core::ptr_is_present((*c).doc_comment.is_null()) {
+                if php_zend_type_core::ptr_is_present((*c).doc_comment.is_null()) {
                     if (*c).doc_comment as size_t & 1 as size_t != 0 {
                         (*c).doc_comment = zend_file_cache_unserialize_interned(
                             (*c).doc_comment,
@@ -6914,7 +6914,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_class_constant(
                     }
                 }
             }
-            if !(*c).attributes.is_null()
+            if php_zend_type_core::ptr_is_present((*c).attributes.is_null())
                 && !((*c).attributes as *mut ::core::ffi::c_char
                     >= (*script).mem as *mut ::core::ffi::c_char
                     && (*c).attributes as *mut ::core::ffi::c_char
@@ -6928,7 +6928,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_class_constant(
                                 as *mut ::core::ffi::c_char)
             {
                 let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-                if !(*c).attributes.is_null() {
+                if php_zend_type_core::ptr_is_present((*c).attributes.is_null()) {
                     (*c).attributes = (buf as *mut ::core::ffi::c_char)
                         .offset((*c).attributes as size_t as isize)
                         as *mut ::core::ffi::c_void
@@ -6960,13 +6960,13 @@ unsafe extern "C" fn zend_file_cache_unserialize_class(
     mut buf: *mut ::core::ffi::c_void,
 ) {
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    if !(*zv).value.ptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*zv).value.ptr.is_null()) {
         (*zv).value.ptr = (buf as *mut ::core::ffi::c_char)
             .offset((*zv).value.ptr as size_t as isize)
             as *mut ::core::ffi::c_void;
     }
     ce = (*zv).value.ptr as *mut zend_class_entry;
-    if !(*ce).name.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).name.is_null()) {
         if (*ce).name as size_t & 1 as size_t != 0 {
             (*ce).name = zend_file_cache_unserialize_interned((*ce).name, !(*script).corrupted)
                 as *mut zend_string;
@@ -6998,9 +6998,9 @@ unsafe extern "C" fn zend_file_cache_unserialize_class(
             zend_alloc_ce_cache((*ce).name as *mut zend_string);
         }
     }
-    if !(*ce).c2rust_unnamed.parent.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).c2rust_unnamed.parent.is_null()) {
         if (*ce).ce_flags & ZEND_ACC_LINKED as uint32_t == 0 {
-            if !(*ce).c2rust_unnamed.parent_name.is_null() {
+            if php_zend_type_core::ptr_is_present((*ce).c2rust_unnamed.parent_name.is_null()) {
                 if (*ce).c2rust_unnamed.parent_name as size_t & 1 as size_t != 0 {
                     (*ce).c2rust_unnamed.parent_name = zend_file_cache_unserialize_interned(
                         (*ce).c2rust_unnamed.parent_name,
@@ -7029,7 +7029,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_class(
                             as uint32_t;
                 }
             }
-        } else if !(*ce).c2rust_unnamed.parent.is_null() {
+        } else if php_zend_type_core::ptr_is_present((*ce).c2rust_unnamed.parent.is_null()) {
             (*ce).c2rust_unnamed.parent = (buf as *mut ::core::ffi::c_char)
                 .offset((*ce).c2rust_unnamed.parent as size_t as isize)
                 as *mut ::core::ffi::c_void
@@ -7050,10 +7050,10 @@ unsafe extern "C" fn zend_file_cache_unserialize_class(
         ),
         Some(zend_function_dtor as unsafe extern "C" fn(*mut zval) -> ()),
     );
-    if !(*ce).default_properties_table.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).default_properties_table.is_null()) {
         let mut p: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut end: *mut zval = ::core::ptr::null_mut::<zval>();
-        if !(*ce).default_properties_table.is_null() {
+        if php_zend_type_core::ptr_is_present((*ce).default_properties_table.is_null()) {
             (*ce).default_properties_table = (buf as *mut ::core::ffi::c_char)
                 .offset((*ce).default_properties_table as size_t as isize)
                 as *mut ::core::ffi::c_void
@@ -7066,10 +7066,10 @@ unsafe extern "C" fn zend_file_cache_unserialize_class(
             p = p.offset(1);
         }
     }
-    if !(*ce).default_static_members_table.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).default_static_members_table.is_null()) {
         let mut p_0: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut end_0: *mut zval = ::core::ptr::null_mut::<zval>();
-        if !(*ce).default_static_members_table.is_null() {
+        if php_zend_type_core::ptr_is_present((*ce).default_static_members_table.is_null()) {
             (*ce).default_static_members_table = (buf as *mut ::core::ffi::c_char)
                 .offset((*ce).default_static_members_table as size_t as isize)
                 as *mut ::core::ffi::c_void
@@ -7096,7 +7096,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_class(
         ),
         None,
     );
-    if !(*ce).info.user.filename.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).info.user.filename.is_null()) {
         if (*ce).info.user.filename as size_t & 1 as size_t != 0 {
             (*ce).info.user.filename = zend_file_cache_unserialize_interned(
                 (*ce).info.user.filename,
@@ -7125,7 +7125,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_class(
                     as uint32_t;
         }
     }
-    if !(*ce).doc_comment.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).doc_comment.is_null()) {
         if (*ce).doc_comment as size_t & 1 as size_t != 0 {
             (*ce).doc_comment =
                 zend_file_cache_unserialize_interned((*ce).doc_comment, !(*script).corrupted)
@@ -7152,7 +7152,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_class(
                 << GC_FLAGS_SHIFT) as uint32_t;
         }
     }
-    if !(*ce).attributes.is_null()
+    if php_zend_type_core::ptr_is_present((*ce).attributes.is_null())
         && !((*ce).attributes as *mut ::core::ffi::c_char
             >= (*script).mem as *mut ::core::ffi::c_char
             && (*ce).attributes as *mut ::core::ffi::c_char
@@ -7163,7 +7163,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_class(
                     < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char)
     {
         let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-        if !(*ce).attributes.is_null() {
+        if php_zend_type_core::ptr_is_present((*ce).attributes.is_null()) {
             (*ce).attributes = (buf as *mut ::core::ffi::c_char)
                 .offset((*ce).attributes as size_t as isize)
                 as *mut ::core::ffi::c_void as *mut HashTable;
@@ -7198,9 +7198,9 @@ unsafe extern "C" fn zend_file_cache_unserialize_class(
         ),
         None,
     );
-    if !(*ce).properties_info_table.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).properties_info_table.is_null()) {
         let mut i: uint32_t = 0;
-        if !(*ce).properties_info_table.is_null() {
+        if php_zend_type_core::ptr_is_present((*ce).properties_info_table.is_null()) {
             (*ce).properties_info_table = (buf as *mut ::core::ffi::c_char)
                 .offset((*ce).properties_info_table as size_t as isize)
                 as *mut ::core::ffi::c_void
@@ -7218,9 +7218,9 @@ unsafe extern "C" fn zend_file_cache_unserialize_class(
             i = i.wrapping_add(1);
         }
     }
-    if (*ce).num_interfaces != 0 {
+    if php_zend_type_core::value_is_nonzero((*ce).num_interfaces) {
         let mut i_0: uint32_t = 0;
-        if !(*ce).c2rust_unnamed_1.interface_names.is_null() {
+        if php_zend_type_core::ptr_is_present((*ce).c2rust_unnamed_1.interface_names.is_null()) {
             (*ce).c2rust_unnamed_1.interface_names = (buf as *mut ::core::ffi::c_char)
                 .offset((*ce).c2rust_unnamed_1.interface_names as size_t as isize)
                 as *mut ::core::ffi::c_void
@@ -7336,9 +7336,9 @@ unsafe extern "C" fn zend_file_cache_unserialize_class(
             i_0 = i_0.wrapping_add(1);
         }
     }
-    if (*ce).num_traits != 0 {
+    if php_zend_type_core::value_is_nonzero((*ce).num_traits) {
         let mut i_1: uint32_t = 0;
-        if !(*ce).trait_names.is_null() {
+        if php_zend_type_core::ptr_is_present((*ce).trait_names.is_null()) {
             (*ce).trait_names = (buf as *mut ::core::ffi::c_char)
                 .offset((*ce).trait_names as size_t as isize)
                 as *mut ::core::ffi::c_void as *mut zend_class_name;
@@ -7431,26 +7431,26 @@ unsafe extern "C" fn zend_file_cache_unserialize_class(
             }
             i_1 = i_1.wrapping_add(1);
         }
-        if !(*ce).trait_aliases.is_null() {
+        if php_zend_type_core::ptr_is_present((*ce).trait_aliases.is_null()) {
             let mut p_1: *mut *mut zend_trait_alias =
                 ::core::ptr::null_mut::<*mut zend_trait_alias>();
             let mut q: *mut zend_trait_alias = ::core::ptr::null_mut::<zend_trait_alias>();
-            if !(*ce).trait_aliases.is_null() {
+            if php_zend_type_core::ptr_is_present((*ce).trait_aliases.is_null()) {
                 (*ce).trait_aliases = (buf as *mut ::core::ffi::c_char)
                     .offset((*ce).trait_aliases as size_t as isize)
                     as *mut ::core::ffi::c_void
                     as *mut *mut zend_trait_alias;
             }
             p_1 = (*ce).trait_aliases;
-            while !(*p_1).is_null() {
-                if !(*p_1).is_null() {
+            while php_zend_type_core::ptr_is_present((*p_1).is_null()) {
+                if php_zend_type_core::ptr_is_present((*p_1).is_null()) {
                     *p_1 = (buf as *mut ::core::ffi::c_char).offset(*p_1 as size_t as isize)
                         as *mut ::core::ffi::c_void
                         as *mut zend_trait_alias;
                 }
                 q = *p_1;
-                if !(*q).trait_method.method_name.is_null() {
-                    if !(*q).trait_method.method_name.is_null() {
+                if php_zend_type_core::ptr_is_present((*q).trait_method.method_name.is_null()) {
+                    if php_zend_type_core::ptr_is_present((*q).trait_method.method_name.is_null()) {
                         if (*q).trait_method.method_name as size_t & 1 as size_t != 0 {
                             (*q).trait_method.method_name = zend_file_cache_unserialize_interned(
                                 (*q).trait_method.method_name,
@@ -7486,8 +7486,8 @@ unsafe extern "C" fn zend_file_cache_unserialize_class(
                         }
                     }
                 }
-                if !(*q).trait_method.class_name.is_null() {
-                    if !(*q).trait_method.class_name.is_null() {
+                if php_zend_type_core::ptr_is_present((*q).trait_method.class_name.is_null()) {
+                    if php_zend_type_core::ptr_is_present((*q).trait_method.class_name.is_null()) {
                         if (*q).trait_method.class_name as size_t & 1 as size_t != 0 {
                             (*q).trait_method.class_name = zend_file_cache_unserialize_interned(
                                 (*q).trait_method.class_name,
@@ -7523,8 +7523,8 @@ unsafe extern "C" fn zend_file_cache_unserialize_class(
                         }
                     }
                 }
-                if !(*q).alias.is_null() {
-                    if !(*q).alias.is_null() {
+                if php_zend_type_core::ptr_is_present((*q).alias.is_null()) {
+                    if php_zend_type_core::ptr_is_present((*q).alias.is_null()) {
                         if (*q).alias as size_t & 1 as size_t != 0 {
                             (*q).alias = zend_file_cache_unserialize_interned(
                                 (*q).alias,
@@ -7562,28 +7562,28 @@ unsafe extern "C" fn zend_file_cache_unserialize_class(
                 p_1 = p_1.offset(1);
             }
         }
-        if !(*ce).trait_precedences.is_null() {
+        if php_zend_type_core::ptr_is_present((*ce).trait_precedences.is_null()) {
             let mut p_2: *mut *mut zend_trait_precedence =
                 ::core::ptr::null_mut::<*mut zend_trait_precedence>();
             let mut q_0: *mut zend_trait_precedence =
                 ::core::ptr::null_mut::<zend_trait_precedence>();
             let mut j: uint32_t = 0;
-            if !(*ce).trait_precedences.is_null() {
+            if php_zend_type_core::ptr_is_present((*ce).trait_precedences.is_null()) {
                 (*ce).trait_precedences = (buf as *mut ::core::ffi::c_char)
                     .offset((*ce).trait_precedences as size_t as isize)
                     as *mut ::core::ffi::c_void
                     as *mut *mut zend_trait_precedence;
             }
             p_2 = (*ce).trait_precedences;
-            while !(*p_2).is_null() {
-                if !(*p_2).is_null() {
+            while php_zend_type_core::ptr_is_present((*p_2).is_null()) {
+                if php_zend_type_core::ptr_is_present((*p_2).is_null()) {
                     *p_2 = (buf as *mut ::core::ffi::c_char).offset(*p_2 as size_t as isize)
                         as *mut ::core::ffi::c_void
                         as *mut zend_trait_precedence;
                 }
                 q_0 = *p_2;
-                if !(*q_0).trait_method.method_name.is_null() {
-                    if !(*q_0).trait_method.method_name.is_null() {
+                if php_zend_type_core::ptr_is_present((*q_0).trait_method.method_name.is_null()) {
+                    if php_zend_type_core::ptr_is_present((*q_0).trait_method.method_name.is_null()) {
                         if (*q_0).trait_method.method_name as size_t & 1 as size_t != 0 {
                             (*q_0).trait_method.method_name = zend_file_cache_unserialize_interned(
                                 (*q_0).trait_method.method_name,
@@ -7619,8 +7619,8 @@ unsafe extern "C" fn zend_file_cache_unserialize_class(
                         }
                     }
                 }
-                if !(*q_0).trait_method.class_name.is_null() {
-                    if !(*q_0).trait_method.class_name.is_null() {
+                if php_zend_type_core::ptr_is_present((*q_0).trait_method.class_name.is_null()) {
+                    if php_zend_type_core::ptr_is_present((*q_0).trait_method.class_name.is_null()) {
                         if (*q_0).trait_method.class_name as size_t & 1 as size_t != 0 {
                             (*q_0).trait_method.class_name = zend_file_cache_unserialize_interned(
                                 (*q_0).trait_method.class_name,
@@ -7733,67 +7733,67 @@ unsafe extern "C" fn zend_file_cache_unserialize_class(
             }
         }
     }
-    if !(*ce).constructor.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).constructor.is_null()) {
         (*ce).constructor = (buf as *mut ::core::ffi::c_char)
             .offset((*ce).constructor as size_t as isize)
             as *mut ::core::ffi::c_void as *mut zend_function;
     }
-    if !(*ce).destructor.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).destructor.is_null()) {
         (*ce).destructor = (buf as *mut ::core::ffi::c_char)
             .offset((*ce).destructor as size_t as isize)
             as *mut ::core::ffi::c_void as *mut zend_function;
     }
-    if !(*ce).clone.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).clone.is_null()) {
         (*ce).clone = (buf as *mut ::core::ffi::c_char).offset((*ce).clone as size_t as isize)
             as *mut ::core::ffi::c_void as *mut zend_function;
     }
-    if !(*ce).__get.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).__get.is_null()) {
         (*ce).__get = (buf as *mut ::core::ffi::c_char).offset((*ce).__get as size_t as isize)
             as *mut ::core::ffi::c_void as *mut zend_function;
     }
-    if !(*ce).__set.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).__set.is_null()) {
         (*ce).__set = (buf as *mut ::core::ffi::c_char).offset((*ce).__set as size_t as isize)
             as *mut ::core::ffi::c_void as *mut zend_function;
     }
-    if !(*ce).__call.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).__call.is_null()) {
         (*ce).__call = (buf as *mut ::core::ffi::c_char).offset((*ce).__call as size_t as isize)
             as *mut ::core::ffi::c_void as *mut zend_function;
     }
-    if !(*ce).__serialize.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).__serialize.is_null()) {
         (*ce).__serialize = (buf as *mut ::core::ffi::c_char)
             .offset((*ce).__serialize as size_t as isize)
             as *mut ::core::ffi::c_void as *mut zend_function;
     }
-    if !(*ce).__unserialize.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).__unserialize.is_null()) {
         (*ce).__unserialize = (buf as *mut ::core::ffi::c_char)
             .offset((*ce).__unserialize as size_t as isize)
             as *mut ::core::ffi::c_void as *mut zend_function;
     }
-    if !(*ce).__isset.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).__isset.is_null()) {
         (*ce).__isset = (buf as *mut ::core::ffi::c_char).offset((*ce).__isset as size_t as isize)
             as *mut ::core::ffi::c_void as *mut zend_function;
     }
-    if !(*ce).__unset.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).__unset.is_null()) {
         (*ce).__unset = (buf as *mut ::core::ffi::c_char).offset((*ce).__unset as size_t as isize)
             as *mut ::core::ffi::c_void as *mut zend_function;
     }
-    if !(*ce).__tostring.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).__tostring.is_null()) {
         (*ce).__tostring = (buf as *mut ::core::ffi::c_char)
             .offset((*ce).__tostring as size_t as isize)
             as *mut ::core::ffi::c_void as *mut zend_function;
     }
-    if !(*ce).__callstatic.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).__callstatic.is_null()) {
         (*ce).__callstatic = (buf as *mut ::core::ffi::c_char)
             .offset((*ce).__callstatic as size_t as isize)
             as *mut ::core::ffi::c_void as *mut zend_function;
     }
-    if !(*ce).__debugInfo.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).__debugInfo.is_null()) {
         (*ce).__debugInfo = (buf as *mut ::core::ffi::c_char)
             .offset((*ce).__debugInfo as size_t as isize)
             as *mut ::core::ffi::c_void as *mut zend_function;
     }
-    if !(*ce).iterator_funcs_ptr.is_null() {
-        if !(*ce).iterator_funcs_ptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).iterator_funcs_ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present((*ce).iterator_funcs_ptr.is_null()) {
             (*ce).iterator_funcs_ptr = (buf as *mut ::core::ffi::c_char)
                 .offset((*ce).iterator_funcs_ptr as size_t as isize)
                 as *mut ::core::ffi::c_void
@@ -7836,8 +7836,8 @@ unsafe extern "C" fn zend_file_cache_unserialize_class(
                 as *mut zend_function;
         }
     }
-    if !(*ce).arrayaccess_funcs_ptr.is_null() {
-        if !(*ce).arrayaccess_funcs_ptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*ce).arrayaccess_funcs_ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present((*ce).arrayaccess_funcs_ptr.is_null()) {
             (*ce).arrayaccess_funcs_ptr = (buf as *mut ::core::ffi::c_char)
                 .offset((*ce).arrayaccess_funcs_ptr as size_t as isize)
                 as *mut ::core::ffi::c_void
@@ -7872,7 +7872,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_class(
         (*ce).ce_flags |= ZEND_ACC_IMMUTABLE as uint32_t;
         (*ce).ce_flags &= !ZEND_ACC_FILE_CACHED as uint32_t;
         (*ce).mutable_data__ptr = zend_map_ptr_new() as *mut zend_class_mutable_data;
-        if (*ce).default_static_members_count != 0 {
+        if php_zend_type_core::value_is_nonzero((*ce).default_static_members_count) {
             (*ce).static_members_table__ptr = zend_map_ptr_new() as *mut zval;
         }
     } else {
@@ -7908,8 +7908,8 @@ unsafe extern "C" fn zend_file_cache_unserialize_warnings(
     mut script: *mut zend_persistent_script,
     mut buf: *mut ::core::ffi::c_void,
 ) {
-    if !(*script).warnings.is_null() {
-        if !(*script).warnings.is_null() {
+    if php_zend_type_core::ptr_is_present((*script).warnings.is_null()) {
+        if php_zend_type_core::ptr_is_present((*script).warnings.is_null()) {
             (*script).warnings =
                 (buf as *mut ::core::ffi::c_char).offset((*script).warnings as size_t as isize)
                     as *mut ::core::ffi::c_void as *mut *mut zend_error_info;
@@ -8014,8 +8014,8 @@ unsafe extern "C" fn zend_file_cache_unserialize_early_bindings(
     mut script: *mut zend_persistent_script,
     mut buf: *mut ::core::ffi::c_void,
 ) {
-    if !(*script).early_bindings.is_null() {
-        if !(*script).early_bindings.is_null() {
+    if php_zend_type_core::ptr_is_present((*script).early_bindings.is_null()) {
+        if php_zend_type_core::ptr_is_present((*script).early_bindings.is_null()) {
             (*script).early_bindings = (buf as *mut ::core::ffi::c_char)
                 .offset((*script).early_bindings as size_t as isize)
                 as *mut ::core::ffi::c_void
@@ -8177,7 +8177,7 @@ unsafe extern "C" fn zend_file_cache_unserialize(
     mut buf: *mut ::core::ffi::c_void,
 ) {
     (*script).mem = buf;
-    if !(*script).script.filename.is_null() {
+    if php_zend_type_core::ptr_is_present((*script).script.filename.is_null()) {
         if (*script).script.filename as size_t & 1 as size_t != 0 {
             (*script).script.filename = zend_file_cache_unserialize_interned(
                 (*script).script.filename,
@@ -8380,7 +8380,7 @@ pub unsafe extern "C" fn zend_file_cache_script_load_ex(
     let mut actual_checksum: ::core::ffi::c_uint = 0;
     let mut ok: bool = false;
     let mut orig_map_ptr_last: size_t = 0 as size_t;
-    if full_path.is_null() {
+    if php_zend_type_core::ptr_is_absent(full_path.is_null()) {
         return ::core::ptr::null_mut::<zend_persistent_script>();
     }
     filename = zend_file_cache_get_bin_file_path(full_path);
@@ -8551,7 +8551,7 @@ pub unsafe extern "C" fn zend_file_cache_script_load_ex(
     {
         zend_shared_alloc_lock();
         bucket = zend_accel_hash_find_entry(&raw mut (*accel_shared_globals).hash, full_path);
-        if !bucket.is_null() {
+        if php_zend_type_core::ptr_is_present(bucket.is_null()) {
             script = zend_accel_hash_entry_data(bucket) as *mut zend_persistent_script;
             if !(*script).corrupted {
                 zend_shared_alloc_unlock();
@@ -8571,7 +8571,7 @@ pub unsafe extern "C" fn zend_file_cache_script_load_ex(
             current_block = 8622135560606794815;
         } else {
             buf = zend_shared_alloc_aligned(info.mem_size);
-            if buf.is_null() {
+            if php_zend_type_core::ptr_is_absent(buf.is_null()) {
                 zend_accel_schedule_restart_if_necessary(ACCEL_RESTART_OOM);
                 zend_shared_alloc_unlock();
                 current_block = 8622135560606794815;
