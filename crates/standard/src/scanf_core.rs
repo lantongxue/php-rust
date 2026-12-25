@@ -98,7 +98,7 @@ pub fn validate_format(
                 if got_sequential {
                     return Err(ValidateError::Mix);
                 }
-                if value < 1 || (num_vars != 0 && value > num_vars) {
+                if value < 1 || (php_zend_type_core::value_is_nonzero(num_vars) && value > num_vars) {
                     return Err(ValidateError::OutOfRange { got_xpg });
                 }
                 if php_zend_type_core::value_is_zero(num_vars) {
@@ -131,7 +131,7 @@ pub fn validate_format(
             ch = byte_at(format, pos);
             pos += 1;
         }
-        if flags & SCAN_SUPPRESS == 0 && num_vars != 0 && obj_index >= num_vars {
+        if flags & SCAN_SUPPRESS == 0 && php_zend_type_core::value_is_nonzero(num_vars) && obj_index >= num_vars {
             return Err(ValidateError::OutOfRange { got_xpg });
         }
         match ch {
@@ -174,7 +174,7 @@ pub fn validate_format(
         if flags & SCAN_SUPPRESS == 0 {
             if obj_index >= nspace {
                 let old_nspace = nspace;
-                if xpg_size != 0 {
+                if php_zend_type_core::value_is_nonzero(xpg_size) {
                     nspace = xpg_size;
                 } else {
                     nspace += STATIC_LIST_SIZE;
@@ -187,7 +187,7 @@ pub fn validate_format(
         }
     }
     if php_zend_type_core::value_is_zero(num_vars) {
-        num_vars = if xpg_size != 0 { xpg_size } else { obj_index };
+        num_vars = if php_zend_type_core::value_is_nonzero(xpg_size) { xpg_size } else { obj_index };
     }
     for i in 0..num_vars {
         if nassign[i as usize] > 1 {

@@ -1679,7 +1679,7 @@ unsafe extern "C" fn zend_parse_arg_long(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_str_ex(
@@ -1712,7 +1712,7 @@ unsafe extern "C" fn zend_parse_arg_str(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_string(
@@ -2090,7 +2090,7 @@ unsafe extern "C" fn zend_string_falloc(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_alloc(mut len: size_t, mut persistent: bool) -> *mut zend_string {
-    return zend_string_falloc(len, persistent, false_0 != 0);
+    return zend_string_falloc(len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_init(
@@ -2285,7 +2285,7 @@ unsafe extern "C" fn php_info_print_stream_hash(
                     {
                         key = (*_p).key as *mut zend_string;
                         if php_zend_type_core::ptr_is_present(key.is_null()) {
-                            if first != 0 {
+                            if php_zend_type_core::value_is_nonzero(first) {
                                 first = 0 as ::core::ffi::c_int;
                             } else {
                                 php_info_print(b", \0" as *const u8 as *const ::core::ffi::c_char);
@@ -2880,7 +2880,7 @@ pub unsafe extern "C" fn php_print_info(mut flag: ::core::ffi::c_int) {
         } else {
             b"\n\0" as *const u8 as *const ::core::ffi::c_char
         });
-        if sapi_module.phpinfo_as_text != 0 {
+        if php_zend_type_core::value_is_nonzero(sapi_module.phpinfo_as_text) {
             php_info_print(zend_version);
         } else {
             zend_html_puts(zend_version, strlen(zend_version));
@@ -3297,7 +3297,7 @@ pub unsafe extern "C" fn php_info_print_table_end() {
 #[no_mangle]
 pub unsafe extern "C" fn php_info_print_box_start(mut flag: ::core::ffi::c_int) {
     php_info_print_table_start();
-    if flag != 0 {
+    if php_zend_type_core::value_is_nonzero(flag) {
         if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) {
             php_info_print(b"<tr class=\"h\"><td>\n\0" as *const u8 as *const ::core::ffi::c_char);
         }

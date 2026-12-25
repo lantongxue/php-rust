@@ -2038,7 +2038,7 @@ unsafe extern "C" fn _array_finit_ex(
     };
     if php_zend_type_core::ptr_is_absent(ht.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         (*arg).u1.type_info = IS_NULL as uint32_t;
-        return false_0 != 0;
+        return php_zend_type_core::value_is_nonzero(false_0);
     }
     if (zend_hash_real_finit(ht as *mut HashTable, packed, 1 as ::core::ffi::c_int != 0)
         as ::core::ffi::c_int
@@ -2047,13 +2047,13 @@ unsafe extern "C" fn _array_finit_ex(
     {
         _efree(ht as *mut ::core::ffi::c_void);
         (*arg).u1.type_info = IS_NULL as uint32_t;
-        return false_0 != 0;
+        return php_zend_type_core::value_is_nonzero(false_0);
     }
     let mut __arr: *mut zend_array = ht;
     let mut __z: *mut zval = arg;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    return true_0 != 0;
+    return php_zend_type_core::value_is_nonzero(true_0);
 }
 #[inline(always)]
 unsafe extern "C" fn zend_call_known_instance_method(
@@ -2089,19 +2089,19 @@ unsafe extern "C" fn ZVAL_FSTRINGL(
     mut l: size_t,
 ) -> bool {
     let mut str: *mut zend_string =
-        zend_string_finit(s, l, false_0 != 0, true_0 != 0) as *mut zend_string;
+        zend_string_finit(s, l, php_zend_type_core::value_is_nonzero(false_0), php_zend_type_core::value_is_nonzero(true_0)) as *mut zend_string;
     if php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         let mut __z: *mut zval = z;
         let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
-        return false_0 != 0;
+        return php_zend_type_core::value_is_nonzero(false_0);
     }
     let mut __z_0: *mut zval = z;
     let mut __s_0: *mut zend_string = str;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
-    return true_0 != 0;
+    return php_zend_type_core::value_is_nonzero(true_0);
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_falloc(
@@ -2456,7 +2456,7 @@ unsafe extern "C" fn zend_string_falloc(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_alloc(mut len: size_t, mut persistent: bool) -> *mut zend_string {
-    return zend_string_falloc(len, persistent, false_0 != 0);
+    return zend_string_falloc(len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_safe_falloc(
@@ -2669,7 +2669,7 @@ unsafe extern "C" fn zend_hash_index_update_ptr(
     mut h: zend_ulong,
     mut pData: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
-    return zend_hash_index_fupdate_ptr(ht, h, pData, false_0 != 0);
+    return zend_hash_index_fupdate_ptr(ht, h, pData, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_hash_find_ptr(
@@ -2758,7 +2758,7 @@ unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted) {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_ftolower(mut str: *mut zend_string) -> *mut zend_string {
-    return zend_string_ftolower_ex(str, false_0 != 0);
+    return zend_string_ftolower_ex(str, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline]
 unsafe extern "C" fn zend_get_property_info_for_slot(
@@ -2799,7 +2799,7 @@ pub const VAR_UNSERIALIZE_FLAG: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 #[no_mangle]
 pub unsafe extern "C" fn php_var_unserialize_init() -> php_unserialize_data_t {
     let mut d: php_unserialize_data_t = ::core::ptr::null_mut::<php_unserialize_data>();
-    if basic_globals.serialize_lock != 0 || php_zend_type_core::value_is_zero(basic_globals.unserialize.level) {
+    if php_zend_type_core::value_is_nonzero(basic_globals.serialize_lock) || php_zend_type_core::value_is_zero(basic_globals.unserialize.level) {
         d = (if 0 != 0 {
             if ::core::mem::size_of::<php_unserialize_data>() as usize <= 8 as usize {
                 _emalloc_8()
@@ -2878,7 +2878,7 @@ pub unsafe extern "C" fn php_var_unserialize_init() -> php_unserialize_data_t {
         (*d).ref_props = ::core::ptr::null_mut::<HashTable>();
         (*d).cur_depth = 0 as zend_long;
         (*d).max_depth = basic_globals.unserialize_max_depth;
-        (*d).incomplete_classes_only = false_0 != 0;
+        (*d).incomplete_classes_only = php_zend_type_core::value_is_nonzero(false_0);
         (*d).entries.used_slots = 0 as zend_long;
         (*d).entries.next = NULL_0;
         if php_zend_type_core::value_is_zero(basic_globals.serialize_lock) {
@@ -2893,7 +2893,7 @@ pub unsafe extern "C" fn php_var_unserialize_init() -> php_unserialize_data_t {
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_var_unserialize_destroy(mut d: php_unserialize_data_t) {
-    if basic_globals.serialize_lock != 0 {
+    if php_zend_type_core::value_is_nonzero(basic_globals.serialize_lock) {
         var_destroy(&raw mut d);
         _efree(d as *mut ::core::ffi::c_void);
     } else {
@@ -3584,7 +3584,7 @@ unsafe extern "C" fn unserialize_str(
     let mut i: size_t = 0;
     let mut j: size_t = 0;
     let mut str: *mut zend_string =
-        zend_string_falloc(len, 0 as ::core::ffi::c_int != 0, true_0 != 0) as *mut zend_string;
+        zend_string_falloc(len, 0 as ::core::ffi::c_int != 0, php_zend_type_core::value_is_nonzero(true_0)) as *mut zend_string;
     if php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -3837,7 +3837,7 @@ unsafe extern "C" fn process_nested_array_data(
                 current_block = 14358894626341511568;
                 break;
             }
-            if elements != 0
+            if php_zend_type_core::value_is_nonzero(elements)
                 && *(*p).offset(-(1 as ::core::ffi::c_int as isize)) as ::core::ffi::c_int
                     != ';' as i32
                 && *(*p).offset(-(1 as ::core::ffi::c_int as isize)) as ::core::ffi::c_int
@@ -4322,7 +4322,7 @@ unsafe extern "C" fn process_nested_object_data(
                         );
                     }
                 }
-                if elements != 0
+                if php_zend_type_core::value_is_nonzero(elements)
                     && *(*p).offset(-(1 as ::core::ffi::c_int as isize)) as ::core::ffi::c_int
                         != ';' as i32
                     && *(*p).offset(-(1 as ::core::ffi::c_int as isize)) as ::core::ffi::c_int
@@ -5028,8 +5028,8 @@ unsafe extern "C" fn php_var_unserialize_internal(
                             class_name = zend_string_finit_existing_interned(
                                 str,
                                 len,
-                                false_0 != 0,
-                                true_0 != 0,
+                                php_zend_type_core::value_is_nonzero(false_0),
+                                php_zend_type_core::value_is_nonzero(true_0),
                             ) as *mut zend_string;
                             if php_zend_type_core::ptr_is_absent(class_name.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
                                 != 0
@@ -5362,7 +5362,7 @@ unsafe extern "C" fn php_var_unserialize_internal(
                                     ce,
                                     (**var_hash).incomplete_classes_only,
                                 );
-                                if ret != 0 && incomplete_class as ::core::ffi::c_int != 0 {
+                                if php_zend_type_core::value_is_nonzero(ret) && incomplete_class as ::core::ffi::c_int != 0 {
                                     php_store_class_name(rval, class_name);
                                 }
                                 zend_string_release_ex(
@@ -6137,7 +6137,7 @@ unsafe extern "C" fn php_var_unserialize_internal(
                                 {
                                     return 0 as ::core::ffi::c_int;
                                 }
-                                if elements_0 != 0 {
+                                if php_zend_type_core::value_is_nonzero(elements_0) {
                                     if !_array_finit_ex(
                                         rval,
                                         elements_0 as size_t,
@@ -6822,12 +6822,12 @@ unsafe extern "C" fn php_var_unserialize_internal(
                                     zstr = zend_string_finit_existing_interned(
                                         str_2,
                                         len_2,
-                                        false_0 != 0,
-                                        true_0 != 0,
+                                        php_zend_type_core::value_is_nonzero(false_0),
+                                        php_zend_type_core::value_is_nonzero(true_0),
                                     )
                                         as *mut zend_string;
                                 } else {
-                                    zstr = zend_string_finit_fast(str_2, len_2, true_0 != 0)
+                                    zstr = zend_string_finit_fast(str_2, len_2, php_zend_type_core::value_is_nonzero(true_0))
                                         as *mut zend_string;
                                 }
                                 if php_zend_type_core::ptr_is_absent(zstr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0

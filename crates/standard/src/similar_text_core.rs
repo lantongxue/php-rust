@@ -32,7 +32,7 @@ fn longest(left: &[u8], right: &[u8]) -> Match {
                     left: i,
                     right: j,
                     len,
-                    improved: best.len != 0,
+                    improved: php_zend_type_core::value_is_nonzero(best.len),
                 };
             }
         }
@@ -45,7 +45,7 @@ pub fn score(mut left: &[u8], mut right: &[u8]) -> usize {
     let mut total = 0;
     loop {
         let matched = longest(left, right);
-        if matched.len != 0 {
+        if php_zend_type_core::value_is_nonzero(matched.len) {
             total += matched.len;
             let tails = (
                 &left[matched.left + matched.len..],

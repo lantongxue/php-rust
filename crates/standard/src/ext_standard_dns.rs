@@ -1509,7 +1509,7 @@ unsafe extern "C" fn zend_parse_arg_bool(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_bool_ex(arg, dest, is_null, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_bool_ex(arg, dest, is_null, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_long_ex(
@@ -1548,7 +1548,7 @@ unsafe extern "C" fn zend_parse_arg_long(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_str_ex(
@@ -1581,7 +1581,7 @@ unsafe extern "C" fn zend_parse_arg_str(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_path_str(
@@ -1990,7 +1990,7 @@ unsafe extern "C" fn zend_string_falloc(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_alloc(mut len: size_t, mut persistent: bool) -> *mut zend_string {
-    return zend_string_falloc(len, persistent, false_0 != 0);
+    return zend_string_falloc(len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_init(
@@ -4251,7 +4251,7 @@ unsafe extern "C" fn php_parserr(
                             n = (dlen as ::core::ffi::c_int - (l1 + 1 as ::core::ffi::c_int))
                                 as ::core::ffi::c_long;
                         }
-                        if n != 0 {
+                        if php_zend_type_core::value_is_nonzero(n) {
                             memcpy(
                                 (&raw mut (*tp_0).val as *mut ::core::ffi::c_char)
                                     .offset(l2 as isize)
@@ -4484,7 +4484,7 @@ unsafe extern "C" fn php_parserr(
                             }
                             i += 1;
                         }
-                        if have_v6_break != 0 && in_v6_break != 0 {
+                        if php_zend_type_core::value_is_nonzero(have_v6_break) && php_zend_type_core::value_is_nonzero(in_v6_break) {
                             *tp.offset(0 as ::core::ffi::c_int as isize) = ':' as i32 as uint8_t;
                             tp = tp.offset(1);
                         }
@@ -4627,7 +4627,7 @@ unsafe extern "C" fn php_parserr(
                         match current_block {
                             3861118923295480020 => {}
                             _ => {
-                                if have_v6_break != 0 && in_v6_break != 0 {
+                                if php_zend_type_core::value_is_nonzero(have_v6_break) && php_zend_type_core::value_is_nonzero(in_v6_break) {
                                     *tp.offset(0 as ::core::ffi::c_int as isize) =
                                         ':' as i32 as uint8_t;
                                     tp = tp.offset(1);
@@ -5273,7 +5273,7 @@ pub unsafe extern "C" fn zif_dns_get_record(
         } else {
             PHP_DNS_NUM_TYPES
         })
-        || first_query != 0
+        || php_zend_type_core::value_is_nonzero(first_query)
     {
         first_query = 0 as ::core::ffi::c_int;
         match type_0 {
@@ -5397,7 +5397,7 @@ pub unsafe extern "C" fn zif_dns_get_record(
         }
         match current_block_306 {
             7929919437805978889 => {
-                if type_to_fetch != 0 {
+                if php_zend_type_core::value_is_nonzero(type_to_fetch) {
                     memset(
                         &raw mut state as *mut ::core::ffi::c_void,
                         0 as ::core::ffi::c_int,
@@ -5552,7 +5552,7 @@ pub unsafe extern "C" fn zif_dns_get_record(
                         loop {
                             let fresh1 = an;
                             an = an - 1;
-                            if !(fresh1 != 0 && php_zend_type_core::ptr_is_present(cp.is_null()) && cp < end) {
+                            if !(php_zend_type_core::value_is_nonzero(fresh1) && php_zend_type_core::ptr_is_present(cp.is_null()) && cp < end) {
                                 break;
                             }
                             let mut retval: zval = _zval_struct {
@@ -5570,7 +5570,7 @@ pub unsafe extern "C" fn zif_dns_get_record(
                                 &raw mut retval,
                             );
                             if zval_get_type(&raw mut retval) as ::core::ffi::c_int != IS_UNDEF
-                                && store_results != 0
+                                && php_zend_type_core::value_is_nonzero(store_results)
                             {
                                 add_next_index_zval(return_value, &raw mut retval);
                             }
@@ -6890,7 +6890,7 @@ pub unsafe extern "C" fn zif_dns_get_mx(
     loop {
         let fresh4 = qdc;
         qdc = qdc - 1;
-        if !(fresh4 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh4)) {
             break;
         }
         i = dn_skipname(cp, end);

@@ -1808,7 +1808,7 @@ unsafe extern "C" fn zend_parse_arg_bool(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_bool_ex(arg, dest, is_null, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_bool_ex(arg, dest, is_null, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_long_ex(
@@ -1847,7 +1847,7 @@ unsafe extern "C" fn zend_parse_arg_long(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_str_ex(
@@ -1880,7 +1880,7 @@ unsafe extern "C" fn zend_parse_arg_str(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_string(
@@ -2324,7 +2324,7 @@ unsafe extern "C" fn zend_string_falloc(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_alloc(mut len: size_t, mut persistent: bool) -> *mut zend_string {
-    return zend_string_falloc(len, persistent, false_0 != 0);
+    return zend_string_falloc(len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_safe_falloc(
@@ -2395,7 +2395,7 @@ unsafe extern "C" fn zend_string_safe_alloc(
     mut l: size_t,
     mut persistent: bool,
 ) -> *mut zend_string {
-    return zend_string_safe_falloc(n, m, l, persistent, false_0 != 0);
+    return zend_string_safe_falloc(n, m, l, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_init(
@@ -2510,7 +2510,7 @@ unsafe extern "C" fn zend_string_truncate(
     mut len: size_t,
     mut persistent: bool,
 ) -> *mut zend_string {
-    return zend_string_ftruncate(s, len, persistent, false_0 != 0);
+    return zend_string_ftruncate(s, len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
@@ -2665,14 +2665,14 @@ unsafe extern "C" fn smart_str_extend_ex(
     mut len: size_t,
     mut persistent: bool,
 ) -> *mut ::core::ffi::c_char {
-    return smart_str_fextend_ex(dest, len, persistent, false_0 != 0);
+    return smart_str_fextend_ex(dest, len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_extend(
     mut dest: *mut smart_str,
     mut length: size_t,
 ) -> *mut ::core::ffi::c_char {
-    return smart_str_extend_ex(dest, length, false_0 != 0);
+    return smart_str_extend_ex(dest, length, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_get_len(mut str: *mut smart_str) -> size_t {
@@ -3221,7 +3221,7 @@ unsafe extern "C" fn php_url_encode_helper(
     mut raw: bool,
 ) -> *mut zend_string {
     let mut result: *mut zend_string =
-        zend_string_safe_alloc(3 as size_t, len, 0 as size_t, false_0 != 0) as *mut zend_string;
+        zend_string_safe_alloc(3 as size_t, len, 0 as size_t, php_zend_type_core::value_is_nonzero(false_0)) as *mut zend_string;
     let mut length: size_t = php_url_encode_impl(
         &raw mut (*result).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar,
         s,
@@ -3230,7 +3230,7 @@ unsafe extern "C" fn php_url_encode_helper(
     );
     *(&raw mut (*result).val as *mut ::core::ffi::c_char).offset(length as isize) =
         '\0' as i32 as ::core::ffi::c_char;
-    return zend_string_truncate(result as *mut zend_string, length, false_0 != 0)
+    return zend_string_truncate(result as *mut zend_string, length, php_zend_type_core::value_is_nonzero(false_0))
         as *mut zend_string;
 }
 #[no_mangle]
@@ -3238,7 +3238,7 @@ pub unsafe extern "C" fn php_url_encode(
     mut s: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> *mut zend_string {
-    return php_url_encode_helper(s, len, false_0 != 0);
+    return php_url_encode_helper(s, len, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[no_mangle]
 pub unsafe extern "C" fn zif_urlencode(
@@ -3379,7 +3379,7 @@ pub unsafe extern "C" fn zif_urldecode(
         }
         return;
     }
-    out_str = zend_string_alloc((*in_str).len, false_0 != 0) as *mut zend_string;
+    out_str = zend_string_alloc((*in_str).len, php_zend_type_core::value_is_nonzero(false_0)) as *mut zend_string;
     (*out_str).len = php_url_decode_ex(
         &raw mut (*out_str).val as *mut ::core::ffi::c_char,
         &raw mut (*in_str).val as *mut ::core::ffi::c_char,
@@ -3418,7 +3418,7 @@ pub unsafe extern "C" fn php_raw_url_encode(
     mut s: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> *mut zend_string {
-    return php_url_encode_helper(s, len, true_0 != 0);
+    return php_url_encode_helper(s, len, php_zend_type_core::value_is_nonzero(true_0));
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_url_encode_to_smart_str(
@@ -3572,7 +3572,7 @@ pub unsafe extern "C" fn zif_rawurldecode(
         }
         return;
     }
-    out_str = zend_string_alloc((*in_str).len, false_0 != 0) as *mut zend_string;
+    out_str = zend_string_alloc((*in_str).len, php_zend_type_core::value_is_nonzero(false_0)) as *mut zend_string;
     (*out_str).len = php_raw_url_decode_ex(
         &raw mut (*out_str).val as *mut ::core::ffi::c_char,
         &raw mut (*in_str).val as *mut ::core::ffi::c_char,

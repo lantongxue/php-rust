@@ -1105,7 +1105,7 @@ unsafe extern "C" fn zend_parse_arg_str(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_forget_hash_val(mut s: *mut zend_string) {
@@ -1466,7 +1466,7 @@ unsafe extern "C" fn zend_string_falloc(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_alloc(mut len: size_t, mut persistent: bool) -> *mut zend_string {
-    return zend_string_falloc(len, persistent, false_0 != 0);
+    return zend_string_falloc(len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_safe_falloc(
@@ -1537,7 +1537,7 @@ unsafe extern "C" fn zend_string_safe_alloc(
     mut l: size_t,
     mut persistent: bool,
 ) -> *mut zend_string {
-    return zend_string_safe_falloc(n, m, l, persistent, false_0 != 0);
+    return zend_string_safe_falloc(n, m, l, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_ftruncate(
@@ -1629,7 +1629,7 @@ unsafe extern "C" fn zend_string_truncate(
     mut len: size_t,
     mut persistent: bool,
 ) -> *mut zend_string {
-    return zend_string_ftruncate(s, len, persistent, false_0 != 0);
+    return zend_string_ftruncate(s, len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_quot_print_decode(
@@ -1648,7 +1648,7 @@ pub unsafe extern "C" fn php_quot_print_decode(
     let ret = zend_string_safe_alloc(1, length, 0, false);
     let output = (&raw mut (*ret).val).cast::<core::mem::MaybeUninit<u8>>();
     let dst = core::slice::from_raw_parts_mut(output, length + 1);
-    match php_quoted_printable::decode_strict(src, dst, replace_us_by_ws != 0) {
+    match php_quoted_printable::decode_strict(src, dst, php_zend_type_core::value_is_nonzero(replace_us_by_ws)) {
         Some(written) => {
             (*ret).len = written;
             ret

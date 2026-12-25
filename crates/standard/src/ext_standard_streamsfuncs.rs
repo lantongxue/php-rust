@@ -2344,7 +2344,7 @@ unsafe extern "C" fn zend_parse_arg_bool(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_bool_ex(arg, dest, is_null, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_bool_ex(arg, dest, is_null, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_long_ex(
@@ -2383,7 +2383,7 @@ unsafe extern "C" fn zend_parse_arg_long(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_double(
@@ -2442,7 +2442,7 @@ unsafe extern "C" fn zend_parse_arg_str(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_string(
@@ -2988,7 +2988,7 @@ unsafe extern "C" fn zend_string_falloc(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_alloc(mut len: size_t, mut persistent: bool) -> *mut zend_string {
-    return zend_string_falloc(len, persistent, false_0 != 0);
+    return zend_string_falloc(len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_init(
@@ -3117,13 +3117,13 @@ unsafe extern "C" fn php_stream_zend_parse_arg_into_stream(
             != 0
         {
             *destination_stream_ptr = (*res).ptr as *mut php_stream;
-            return true_0 != 0;
+            return php_zend_type_core::value_is_nonzero(true_0);
         } else {
             zend_argument_type_error(
                 arg_num,
                 b"must be an open stream resource\0" as *const u8 as *const ::core::ffi::c_char,
             );
-            return false_0 != 0;
+            return php_zend_type_core::value_is_nonzero(false_0);
         }
     } else if check_null as ::core::ffi::c_int != 0
         && (zval_get_type(arg) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
@@ -3132,9 +3132,9 @@ unsafe extern "C" fn php_stream_zend_parse_arg_into_stream(
     {
         *destination_stream_ptr = ::core::ptr::null_mut::<php_stream>();
     } else {
-        return false_0 != 0;
+        return php_zend_type_core::value_is_nonzero(false_0);
     }
-    return true_0 != 0;
+    return php_zend_type_core::value_is_nonzero(true_0);
 }
 pub const PHP_STREAM_OPTION_META_DATA_API: ::core::ffi::c_int = 11 as ::core::ffi::c_int;
 pub const PHP_STREAM_OPTION_RETURN_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -3154,9 +3154,9 @@ unsafe extern "C" fn _php_check_fd_setsize(
     if *max_fd >= FD_SETSIZE {
         _php_emit_fd_setsize_warning(*max_fd);
         *max_fd = (FD_SETSIZE - 1 as ::core::ffi::c_int) as php_socket_t;
-        return false_0 != 0;
+        return php_zend_type_core::value_is_nonzero(false_0);
     }
-    return true_0 != 0;
+    return php_zend_type_core::value_is_nonzero(true_0);
 }
 pub const PHP_SOCK_CHUNK_SIZE: ::core::ffi::c_int = 8192 as ::core::ffi::c_int;
 pub const PHP_TIMEOUT_ULL_MAX: ::core::ffi::c_ulonglong = ULLONG_MAX;
@@ -3674,7 +3674,7 @@ pub unsafe extern "C" fn zif_stream_socket_client(
             b"stream_socket_client__%s\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut (*escaped).val as *mut ::core::ffi::c_char,
         );
-        zend_string_release_ex(escaped as *mut zend_string, false_0 != 0);
+        zend_string_release_ex(escaped as *mut zend_string, php_zend_type_core::value_is_nonzero(false_0));
     }
     let mut tv_pointer: *mut timeval = ::core::ptr::null_mut::<timeval>();
     if timeout < 0.0f64 || timeout >= PHP_TIMEOUT_ULL_MAX as ::core::ffi::c_double / 1000000.0f64 {
@@ -4840,7 +4840,7 @@ pub unsafe extern "C" fn zif_stream_socket_sendto(
         }
         return;
     }
-    if target_addr_len != 0 {
+    if php_zend_type_core::value_is_nonzero(target_addr_len) {
         if FAILURE as ::core::ffi::c_int
             == php_network_parse_network_address_with_port(
                 target_addr,
@@ -4866,7 +4866,7 @@ pub unsafe extern "C" fn zif_stream_socket_sendto(
         data,
         datalen,
         flags as ::core::ffi::c_int,
-        (if target_addr_len != 0 {
+        (if php_zend_type_core::value_is_nonzero(target_addr_len) {
             &raw mut sa
         } else {
             ::core::ptr::null_mut::<php_sockaddr_storage>()
@@ -5914,7 +5914,7 @@ unsafe extern "C" fn stream_array_to_fd_set(
         _z = (_z as *mut ::core::ffi::c_char).offset(_size as isize) as *mut zval;
         _count = _count.wrapping_sub(1);
     }
-    return if cnt != 0 {
+    return if php_zend_type_core::value_is_nonzero(cnt) {
         1 as ::core::ffi::c_int
     } else {
         0 as ::core::ffi::c_int

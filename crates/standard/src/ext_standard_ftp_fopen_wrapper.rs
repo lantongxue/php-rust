@@ -2102,7 +2102,7 @@ unsafe extern "C" fn zend_string_falloc(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_alloc(mut len: size_t, mut persistent: bool) -> *mut zend_string {
-    return zend_string_falloc(len, persistent, false_0 != 0);
+    return zend_string_falloc(len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_efree(mut s: *mut zend_string) {
@@ -2256,7 +2256,7 @@ unsafe extern "C" fn php_stream_ftp_stream_close(
 }
 unsafe extern "C" fn php_ftp_url_decode(mut component: *const zend_string) -> *mut zend_string {
     let mut decoded: *mut zend_string =
-        zend_string_alloc((*component).len, false_0 != 0) as *mut zend_string;
+        zend_string_alloc((*component).len, php_zend_type_core::value_is_nonzero(false_0)) as *mut zend_string;
     (*decoded).len = php_raw_url_decode_ex(
         &raw mut (*decoded).val as *mut ::core::ffi::c_char,
         &raw const (*component).val as *const ::core::ffi::c_char,
@@ -2274,11 +2274,11 @@ unsafe extern "C" fn php_ftp_has_cntrl(mut str: *const zend_string) -> bool {
             & _IScntrl as ::core::ffi::c_int as ::core::ffi::c_ushort as ::core::ffi::c_int
             != 0
         {
-            return true_0 != 0;
+            return php_zend_type_core::value_is_nonzero(true_0);
         }
         i = i.wrapping_add(1);
     }
-    return false_0 != 0;
+    return php_zend_type_core::value_is_nonzero(false_0);
 }
 unsafe extern "C" fn php_ftp_fopen_connect(
     mut wrapper: *mut php_stream_wrapper,
@@ -2319,7 +2319,7 @@ unsafe extern "C" fn php_ftp_fopen_connect(
         path,
         strlen(path),
         PHP_URI_COMPONENT_READ_MODE_RAW,
-        true_0 != 0,
+        php_zend_type_core::value_is_nonzero(true_0),
     );
     if php_zend_type_core::ptr_is_absent(resource.is_null()) || php_zend_type_core::ptr_is_absent((*resource).path.is_null()) {
         if php_zend_type_core::ptr_is_present(resource.is_null()) && php_zend_type_core::ptr_is_present(presource.is_null()) {
@@ -2395,7 +2395,7 @@ unsafe extern "C" fn php_ftp_fopen_connect(
                 );
             }
         } else {
-            if use_ssl != 0 {
+            if php_zend_type_core::value_is_nonzero(use_ssl) {
                 _php_stream_write(
                     stream,
                     b"AUTH TLS\r\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2438,7 +2438,7 @@ unsafe extern "C" fn php_ftp_fopen_connect(
             match current_block {
                 1227294375169982656 => {}
                 _ => {
-                    if use_ssl != 0 {
+                    if php_zend_type_core::value_is_nonzero(use_ssl) {
                         if php_stream_xport_crypto_setup(
                             stream,
                             STREAM_CRYPTO_METHOD_SSLv23_CLIENT,
@@ -2834,7 +2834,7 @@ pub unsafe extern "C" fn php_stream_url_wrap_ftp(
         read_write = 1 as int8_t;
     }
     if !strpbrk(mode, b"wa+\0" as *const u8 as *const ::core::ffi::c_char).is_null() {
-        if read_write != 0 {
+        if php_zend_type_core::value_is_nonzero(read_write) {
             php_stream_wrapper_log_error(
                 wrapper,
                 options,
@@ -3141,7 +3141,7 @@ pub unsafe extern "C" fn php_stream_url_wrap_ftp(
                                                 );
                                             }
                                         }
-                                        if use_ssl_on_data != 0
+                                        if php_zend_type_core::value_is_nonzero(use_ssl_on_data)
                                             && (php_stream_xport_crypto_setup(
                                                 datastream,
                                                 STREAM_CRYPTO_METHOD_SSLv23_CLIENT,
@@ -3400,7 +3400,7 @@ unsafe extern "C" fn php_stream_ftp_opendir(
                         datastream = ::core::ptr::null_mut::<php_stream>();
                     } else {
                         php_stream_context_set(datastream, context);
-                        if use_ssl_on_data != 0
+                        if php_zend_type_core::value_is_nonzero(use_ssl_on_data)
                             && (php_stream_xport_crypto_setup(
                                 datastream,
                                 STREAM_CRYPTO_METHOD_SSLv23_CLIENT,
@@ -3924,7 +3924,7 @@ unsafe extern "C" fn php_stream_ftp_rename(
         url_from,
         strlen(url_from),
         PHP_URI_COMPONENT_READ_MODE_RAW,
-        true_0 != 0,
+        php_zend_type_core::value_is_nonzero(true_0),
     );
     if php_zend_type_core::ptr_is_absent(resource_from.is_null()) {
         return 0 as ::core::ffi::c_int;
@@ -3934,7 +3934,7 @@ unsafe extern "C" fn php_stream_ftp_rename(
         url_to,
         strlen(url_to),
         PHP_URI_COMPONENT_READ_MODE_RAW,
-        true_0 != 0,
+        php_zend_type_core::value_is_nonzero(true_0),
     );
     if php_zend_type_core::ptr_is_present(resource_to.is_null()) {
         if !(php_zend_type_core::ptr_is_absent((*resource_from).scheme.is_null())

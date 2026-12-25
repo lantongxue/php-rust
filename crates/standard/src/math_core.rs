@@ -40,7 +40,7 @@ pub fn write_number_format(
         }
         put(out, &[digit], &mut pos);
     }
-    if decimals != 0 {
+    if php_zend_type_core::value_is_nonzero(decimals) {
         if let Some(point) = dec_point {
             put(out, point, &mut pos);
         }
@@ -520,7 +520,7 @@ pub fn strtoll_base(s: &[u8], base: i32, isspace: impl Fn(u8) -> bool) -> i64 {
         Some(n) => &s[..n],
         None => s,
     };
-    if base != 0 && !(2..=36).contains(&base) {
+    if php_zend_type_core::value_is_nonzero(base) && !(2..=36).contains(&base) {
         return 0;
     }
     let mut i = 0usize;

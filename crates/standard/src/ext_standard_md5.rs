@@ -1530,7 +1530,7 @@ unsafe extern "C" fn zend_parse_arg_bool(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_bool_ex(arg, dest, is_null, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_bool_ex(arg, dest, is_null, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_str_ex(
@@ -1563,7 +1563,7 @@ unsafe extern "C" fn zend_parse_arg_str(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_path_str(
@@ -1956,7 +1956,7 @@ unsafe extern "C" fn zend_string_falloc(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_alloc(mut len: size_t, mut persistent: bool) -> *mut zend_string {
-    return zend_string_falloc(len, persistent, false_0 != 0);
+    return zend_string_falloc(len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_init(
@@ -2023,7 +2023,7 @@ pub unsafe extern "C" fn zif_md5(
         block: [0; 16],
     };
     let mut digest: [::core::ffi::c_uchar; 16] = [0; 16];
-    let mut raw_output: bool = false_0 != 0;
+    let mut raw_output: bool = php_zend_type_core::value_is_nonzero(false_0);
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
     let mut _max_num_args: uint32_t = 2 as ::core::ffi::c_int as uint32_t;
@@ -2160,7 +2160,7 @@ pub unsafe extern "C" fn zif_md5_file(
 ) {
     let mut arg: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut arg_len: size_t = 0;
-    let mut raw_output: bool = false_0 != 0;
+    let mut raw_output: bool = php_zend_type_core::value_is_nonzero(false_0);
     let mut buf: [::core::ffi::c_uchar; 1024] = [0; 1024];
     let mut digest: [::core::ffi::c_uchar; 16] = [0; 16];
     let mut context: PHP_MD5_CTX = PHP_MD5_CTX {
@@ -2353,7 +2353,7 @@ pub unsafe extern "C" fn PHP_MD5Update(
     data: *const ::core::ffi::c_void,
     size: size_t,
 ) {
-    if size != 0 {
+    if php_zend_type_core::value_is_nonzero(size) {
         // The input and initialized context must be disjoint valid ranges.
         unsafe { (*ctx).update(::core::slice::from_raw_parts(data.cast::<u8>(), size)) }
     }

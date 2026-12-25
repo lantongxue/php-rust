@@ -1480,7 +1480,7 @@ unsafe extern "C" fn zend_parse_arg_long(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_str_ex(
@@ -1513,7 +1513,7 @@ unsafe extern "C" fn zend_parse_arg_str(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_zval_deref(
@@ -1910,7 +1910,7 @@ unsafe extern "C" fn zend_string_falloc(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_alloc(mut len: size_t, mut persistent: bool) -> *mut zend_string {
-    return zend_string_falloc(len, persistent, false_0 != 0);
+    return zend_string_falloc(len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_init(
@@ -2007,7 +2007,7 @@ unsafe extern "C" fn OnChangeCallback(
         }
         if php_zend_type_core::ptr_is_present(new_value.is_null())
             && (zval_get_type(&raw mut assert_globals.callback) as ::core::ffi::c_int != IS_UNDEF
-                || (*new_value).len != 0)
+                || php_zend_type_core::value_is_nonzero((*new_value).len))
         {
             if php_must_emit_ini_deprecation(stage) {
                 php_error_docref(
@@ -2035,7 +2035,7 @@ unsafe extern "C" fn OnChangeCallback(
                 _efree(assert_globals.cb as *mut ::core::ffi::c_void);
             };
         }
-        if php_zend_type_core::ptr_is_present(new_value.is_null()) && (*new_value).len != 0 {
+        if php_zend_type_core::ptr_is_present(new_value.is_null()) && php_zend_type_core::value_is_nonzero((*new_value).len) {
             if php_must_emit_ini_deprecation(stage) {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),

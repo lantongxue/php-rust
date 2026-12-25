@@ -280,7 +280,7 @@ unsafe extern "C" fn AvifInfoInternalGetPrimaryItemFeatures(
     {
         return kNotFound;
     }
-    if (*f).tone_mapped_item_id != 0 {
+    if php_zend_type_core::value_is_nonzero((*f).tone_mapped_item_id) {
         let mut tile: uint32_t = 0 as uint32_t;
         while tile < (*f).num_tiles as uint32_t {
             if (*f).tiles[tile as usize].parent_item_id as ::core::ffi::c_int
@@ -326,7 +326,7 @@ unsafe extern "C" fn AvifInfoInternalGetPrimaryItemFeatures(
     {
         return status_returned;
     }
-    if (*f).has_alpha != 0 {
+    if php_zend_type_core::value_is_nonzero((*f).has_alpha) {
         (*f).primary_item_features.num_channels =
             (*f).primary_item_features.num_channels.wrapping_add(1);
     }
@@ -436,7 +436,7 @@ unsafe extern "C" fn AvifInfoInternalParseBox(
             b"infe\0" as *const u8 as *const ::core::ffi::c_char as *const ::core::ffi::c_void,
             4 as size_t,
         ) == 0) as ::core::ffi::c_int;
-    if has_fullbox_header != 0 {
+    if php_zend_type_core::value_is_nonzero(has_fullbox_header) {
         box_header_size = box_header_size.wrapping_add(4 as uint32_t);
     }
     if !((*box_0).size >= box_header_size) {
@@ -457,7 +457,7 @@ unsafe extern "C" fn AvifInfoInternalParseBox(
     }
     (*box_0).version = 0 as uint32_t;
     (*box_0).flags = 0 as uint32_t;
-    if has_fullbox_header != 0 {
+    if php_zend_type_core::value_is_nonzero(has_fullbox_header) {
         let status_returned_1: AvifInfoInternalStatus =
             AvifInfoInternalRead(stream, 4 as uint32_t, &raw mut data) as AvifInfoInternalStatus;
         if !(status_returned_1 as ::core::ffi::c_uint
@@ -727,7 +727,7 @@ unsafe extern "C" fn ParseIpco(
                 (*data_1.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                     & 0x10 as ::core::ffi::c_int
                     != 0 as ::core::ffi::c_int) as ::core::ffi::c_int;
-            if twelve_bit != 0 {
+            if php_zend_type_core::value_is_nonzero(twelve_bit) {
                 if php_zend_type_core::value_is_zero(high_bitdepth) {
                     return kInvalid;
                 }
@@ -738,8 +738,8 @@ unsafe extern "C" fn ParseIpco(
                 (*features).chan_props[(*features).num_chan_props as usize].property_index =
                     box_index as uint8_t;
                 (*features).chan_props[(*features).num_chan_props as usize].bit_depth =
-                    (if high_bitdepth != 0 {
-                        if twelve_bit != 0 {
+                    (if php_zend_type_core::value_is_nonzero(high_bitdepth) {
+                        if php_zend_type_core::value_is_nonzero(twelve_bit) {
                             12 as ::core::ffi::c_int
                         } else {
                             10 as ::core::ffi::c_int
@@ -748,7 +748,7 @@ unsafe extern "C" fn ParseIpco(
                         8 as ::core::ffi::c_int
                     }) as uint8_t;
                 (*features).chan_props[(*features).num_chan_props as usize].num_channels =
-                    (if monochrome != 0 {
+                    (if php_zend_type_core::value_is_nonzero(monochrome) {
                         1 as ::core::ffi::c_int
                     } else {
                         3 as ::core::ffi::c_int

@@ -1087,7 +1087,7 @@ pub fn blowfish_crypt(key: &[u8], setting: &[u8]) -> Option<Vec<u8>> {
             if php_zend_type_core::value_is_zero(j) {
                 sign |= tmp[1] & 0x80;
             }
-            ptr = if b != 0 { ptr + 1 } else { 0 };
+            ptr = if php_zend_type_core::value_is_nonzero(b) { ptr + 1 } else { 0 };
         }
         diff |= tmp[0] ^ tmp[1];
         expanded[i] = tmp[bug];

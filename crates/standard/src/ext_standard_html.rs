@@ -1836,7 +1836,7 @@ unsafe extern "C" fn zend_parse_arg_bool(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_bool_ex(arg, dest, is_null, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_bool_ex(arg, dest, is_null, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_long_ex(
@@ -1875,7 +1875,7 @@ unsafe extern "C" fn zend_parse_arg_long(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_str_ex(
@@ -1908,7 +1908,7 @@ unsafe extern "C" fn zend_parse_arg_str(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_string(
@@ -2292,7 +2292,7 @@ unsafe extern "C" fn zend_string_falloc(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_alloc(mut len: size_t, mut persistent: bool) -> *mut zend_string {
-    return zend_string_falloc(len, persistent, false_0 != 0);
+    return zend_string_falloc(len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_safe_falloc(
@@ -2459,7 +2459,7 @@ unsafe extern "C" fn zend_string_safe_realloc(
     mut l: size_t,
     mut persistent: bool,
 ) -> *mut zend_string {
-    return zend_string_safe_frealloc(s, n, m, l, persistent, false_0 != 0);
+    return zend_string_safe_frealloc(s, n, m, l, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_efree(mut s: *mut zend_string) {
@@ -3323,7 +3323,7 @@ unsafe extern "C" fn map_from_unicode(
                     (::core::mem::size_of::<[uni_to_enc; 27]>() as size_t)
                         .wrapping_div(::core::mem::size_of::<uni_to_enc>() as size_t),
                 );
-                if found != 0 {
+                if php_zend_type_core::value_is_nonzero(found) {
                     *res = found as ::core::ffi::c_uint;
                 } else {
                     return FAILURE;
@@ -3343,7 +3343,7 @@ unsafe extern "C" fn map_from_unicode(
                     (::core::mem::size_of::<[uni_to_enc; 27]>() as size_t)
                         .wrapping_div(::core::mem::size_of::<uni_to_enc>() as size_t),
                 );
-                if found != 0 {
+                if php_zend_type_core::value_is_nonzero(found) {
                     *res = found as ::core::ffi::c_uint;
                 } else {
                     return FAILURE;
@@ -3409,7 +3409,7 @@ unsafe extern "C" fn map_from_unicode(
                 *res = code;
             } else {
                 found = unimap_bsearch(table, code, table_size);
-                if found != 0 {
+                if php_zend_type_core::value_is_nonzero(found) {
                     *res = found as ::core::ffi::c_uint;
                 } else {
                     return FAILURE;
@@ -3512,10 +3512,10 @@ unsafe extern "C" fn process_numeric_entity(
         || **buf as ::core::ffi::c_int == 'X' as i32)
         as ::core::ffi::c_int;
     let mut endptr: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    if hexadecimal != 0 {
+    if php_zend_type_core::value_is_nonzero(hexadecimal) {
         *buf = (*buf).offset(1);
     }
-    if hexadecimal != 0
+    if php_zend_type_core::value_is_nonzero(hexadecimal)
         && *(*__ctype_b_loc()).offset(**buf as ::core::ffi::c_uchar as ::core::ffi::c_int as isize)
             as ::core::ffi::c_int
             & _ISxdigit as ::core::ffi::c_int as ::core::ffi::c_ushort as ::core::ffi::c_int
@@ -3532,7 +3532,7 @@ unsafe extern "C" fn process_numeric_entity(
     code_l = strtoll(
         *buf,
         &raw mut endptr,
-        if hexadecimal != 0 {
+        if php_zend_type_core::value_is_nonzero(hexadecimal) {
             16 as ::core::ffi::c_int
         } else {
             10 as ::core::ffi::c_int
@@ -3820,7 +3820,7 @@ unsafe extern "C" fn traverse_for_entities(
                                         code,
                                     )
                                         as isize);
-                                    if code2 != 0 {
+                                    if php_zend_type_core::value_is_nonzero(code2) {
                                         output_ptr = output_ptr.offset(write_octet_sequence(
                                             output_ptr as *mut ::core::ffi::c_uchar,
                                             charset,
@@ -3866,7 +3866,7 @@ unsafe extern "C" fn unescape_inverse_map(
     mut flags: ::core::ffi::c_int,
 ) -> *const entity_ht {
     let mut document_type: ::core::ffi::c_int = flags & ENT_HTML_DOC_TYPE_MASK;
-    if all != 0 {
+    if php_zend_type_core::value_is_nonzero(all) {
         match document_type {
             ENT_HTML_DOC_HTML401 | ENT_HTML_DOC_XHTML => return &raw const ent_ht_html4,
             ENT_HTML_DOC_HTML5 => return &raw const ent_ht_html5,
@@ -3887,7 +3887,7 @@ unsafe extern "C" fn determine_entity_table(
         ms_table: ::core::ptr::null::<entity_stage1_row>(),
         table: ::core::ptr::null::<entity_stage3_row>(),
     };
-    if all != 0 {
+    if php_zend_type_core::value_is_nonzero(all) {
         retval.ms_table = if doctype == ENT_HTML_DOC_HTML5 {
             &raw const entity_ms_table_html5 as *const entity_stage1_row
         } else {
@@ -3922,7 +3922,7 @@ pub unsafe extern "C" fn php_unescape_html_entities(
     {
         return zend_string_copy(str as *mut zend_string) as *mut zend_string;
     }
-    if all != 0 {
+    if php_zend_type_core::value_is_nonzero(all) {
         charset = determine_charset(hint_charset, 0 as ::core::ffi::c_int != 0);
     } else {
         charset = cs_8859_1;
@@ -4071,7 +4071,7 @@ pub unsafe extern "C" fn php_escape_html_entities_ex(
     let mut inv_map: *const entity_ht = ::core::ptr::null::<entity_ht>();
     let mut replacement: *const ::core::ffi::c_uchar = ::core::ptr::null::<::core::ffi::c_uchar>();
     let mut replacement_len: size_t = 0 as size_t;
-    if all != 0 {
+    if php_zend_type_core::value_is_nonzero(all) {
         if !quiet
             && charset as ::core::ffi::c_uint
                 >= cs_big5 as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -4083,13 +4083,13 @@ pub unsafe extern "C" fn php_escape_html_entities_ex(
                     as *const u8 as *const ::core::ffi::c_char,
             );
         }
-        all = (all != 0
+        all = (php_zend_type_core::value_is_nonzero(all)
             && !(charset as ::core::ffi::c_uint
                 >= cs_big5 as ::core::ffi::c_int as ::core::ffi::c_uint)
             && doctype != ENT_HTML_DOC_XML1) as ::core::ffi::c_int;
     }
     entity_table = determine_entity_table(all, doctype);
-    if all != 0
+    if php_zend_type_core::value_is_nonzero(all)
         && !(charset as ::core::ffi::c_uint
             <= cs_8859_1 as ::core::ffi::c_int as ::core::ffi::c_uint)
     {
@@ -4121,7 +4121,7 @@ pub unsafe extern "C" fn php_escape_html_entities_ex(
             b"html_entities\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    replaced = zend_string_falloc(maxlen, false_0 != 0, true_0 != 0) as *mut zend_string;
+    replaced = zend_string_falloc(maxlen, php_zend_type_core::value_is_nonzero(false_0), php_zend_type_core::value_is_nonzero(true_0)) as *mut zend_string;
     if php_zend_type_core::ptr_is_absent(replaced.is_null()) {
         return zend_empty_string as *mut zend_string;
     }
@@ -4141,8 +4141,8 @@ pub unsafe extern "C" fn php_escape_html_entities_ex(
                 maxlen,
                 1 as size_t,
                 128 as size_t,
-                false_0 != 0,
-                true_0 != 0,
+                php_zend_type_core::value_is_nonzero(false_0),
+                php_zend_type_core::value_is_nonzero(true_0),
             ) as *mut zend_string;
             if php_zend_type_core::ptr_is_absent(new_replaced.is_null()) {
                 zend_string_release(replaced as *mut zend_string);
@@ -4179,7 +4179,7 @@ pub unsafe extern "C" fn php_escape_html_entities_ex(
                     || this_char == '"' as i32 as ::core::ffi::c_uint
                         && flags & ENT_HTML_QUOTE_DOUBLE == 0)
                 {
-                    if all != 0 {
+                    if php_zend_type_core::value_is_nonzero(all) {
                         if php_zend_type_core::ptr_is_present(to_uni_table.is_null()) {
                             map_to_unicode(this_char, to_uni_table, &raw mut this_char);
                             if this_char == 0xffff as ::core::ffi::c_uint {
@@ -5247,7 +5247,7 @@ pub unsafe extern "C" fn zif_get_html_translation_table(
     }
     charset = determine_charset(charset_hint, 0 as ::core::ffi::c_int != 0);
     doctype = (flags & ENT_HTML_DOC_TYPE_MASK as zend_long) as ::core::ffi::c_int;
-    all = (all != 0
+    all = (php_zend_type_core::value_is_nonzero(all)
         && !(charset as ::core::ffi::c_uint
             >= cs_big5 as ::core::ffi::c_int as ::core::ffi::c_uint)
         && doctype != ENT_HTML_DOC_XML1) as ::core::ffi::c_int as zend_long;
@@ -5264,13 +5264,13 @@ pub unsafe extern "C" fn zif_get_html_translation_table(
     (*__z_2).value.arr = __arr_2 as *mut zend_array;
     (*__z_2).u1.type_info = IS_ARRAY_EX as uint32_t;
     entity_table = determine_entity_table(all as ::core::ffi::c_int, doctype);
-    if all != 0
+    if php_zend_type_core::value_is_nonzero(all)
         && !(charset as ::core::ffi::c_uint
             <= cs_8859_1 as ::core::ffi::c_int as ::core::ffi::c_uint)
     {
         to_uni_table = enc_to_uni_index[charset as usize];
     }
-    if all != 0 {
+    if php_zend_type_core::value_is_nonzero(all) {
         let mut ms_table: *const entity_stage1_row = entity_table.ms_table;
         if charset as ::core::ffi::c_uint <= cs_8859_1 as ::core::ffi::c_int as ::core::ffi::c_uint
         {

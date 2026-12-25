@@ -80,7 +80,7 @@ pub fn decode(input: &[u8], out: &mut [u8], outl: &mut usize, strict: bool) -> b
             if ch == -1 {
                 continue;
             }
-            if ch == -2 || padding != 0 {
+            if ch == -2 || php_zend_type_core::value_is_nonzero(padding) {
                 return false;
             }
         }
@@ -109,7 +109,7 @@ pub fn decode(input: &[u8], out: &mut [u8], outl: &mut usize, strict: bool) -> b
         return false;
     }
     if strict
-        && padding != 0
+        && php_zend_type_core::value_is_nonzero(padding)
         && (padding > 2 || (i + padding) % 4 != 0)
     {
         return false;

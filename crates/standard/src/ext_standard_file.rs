@@ -2450,7 +2450,7 @@ unsafe extern "C" fn zend_parse_arg_bool(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_bool_ex(arg, dest, is_null, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_bool_ex(arg, dest, is_null, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_long_ex(
@@ -2489,7 +2489,7 @@ unsafe extern "C" fn zend_parse_arg_long(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_str_ex(
@@ -2522,7 +2522,7 @@ unsafe extern "C" fn zend_parse_arg_str(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_string(
@@ -3009,7 +3009,7 @@ unsafe extern "C" fn zend_string_falloc(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_alloc(mut len: size_t, mut persistent: bool) -> *mut zend_string {
-    return zend_string_falloc(len, persistent, false_0 != 0);
+    return zend_string_falloc(len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_safe_falloc(
@@ -3206,7 +3206,7 @@ unsafe extern "C" fn zend_string_truncate(
     mut len: size_t,
     mut persistent: bool,
 ) -> *mut zend_string {
-    return zend_string_ftruncate(s, len, persistent, false_0 != 0);
+    return zend_string_ftruncate(s, len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_free(mut s: *mut zend_string) {
@@ -3518,7 +3518,7 @@ pub unsafe extern "C" fn php_flock_common(
             0 as ::core::ffi::c_int
         });
     if _php_stream_set_option(stream, PHP_STREAM_OPTION_LOCKING, act, NULL_1) != 0 {
-        if operation != 0 && *__errno_location() == EWOULDBLOCK && php_zend_type_core::ptr_is_present(wouldblock.is_null()) {
+        if php_zend_type_core::value_is_nonzero(operation) && *__errno_location() == EWOULDBLOCK && php_zend_type_core::ptr_is_present(wouldblock.is_null()) {
             let mut current_block_30: u64;
             let mut _zv_0: *mut zval = wouldblock;
             if 1 as ::core::ffi::c_int != 0
@@ -3870,7 +3870,7 @@ pub unsafe extern "C" fn zif_get_meta_tags(
                 ) == 0) as ::core::ffi::c_int;
             } else if tok_last as ::core::ffi::c_uint
                 == TOK_SLASH as ::core::ffi::c_int as ::core::ffi::c_uint
-                && in_tag != 0
+                && php_zend_type_core::value_is_nonzero(in_tag)
             {
                 if strcasecmp(
                     b"head\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3881,9 +3881,9 @@ pub unsafe extern "C" fn zif_get_meta_tags(
                 }
             } else if tok_last as ::core::ffi::c_uint
                 == TOK_EQUAL as ::core::ffi::c_int as ::core::ffi::c_uint
-                && looking_for_val != 0
+                && php_zend_type_core::value_is_nonzero(looking_for_val)
             {
-                if saw_name != 0 {
+                if php_zend_type_core::value_is_nonzero(saw_name) {
                     if php_zend_type_core::ptr_is_present(name.is_null()) {
                         _efree(name as *mut ::core::ffi::c_void);
                     }
@@ -3897,7 +3897,7 @@ pub unsafe extern "C" fn zif_get_meta_tags(
                         temp = temp.offset(1);
                     }
                     have_name = 1 as ::core::ffi::c_int;
-                } else if saw_content != 0 {
+                } else if php_zend_type_core::value_is_nonzero(saw_content) {
                     if php_zend_type_core::ptr_is_present(value.is_null()) {
                         _efree(value as *mut ::core::ffi::c_void);
                     }
@@ -3905,7 +3905,7 @@ pub unsafe extern "C" fn zif_get_meta_tags(
                     have_content = 1 as ::core::ffi::c_int;
                 }
                 looking_for_val = 0 as ::core::ffi::c_int;
-            } else if md.in_meta != 0 {
+            } else if php_zend_type_core::value_is_nonzero(md.in_meta) {
                 if strcasecmp(
                     b"name\0" as *const u8 as *const ::core::ffi::c_char,
                     md.token_data,
@@ -3928,9 +3928,9 @@ pub unsafe extern "C" fn zif_get_meta_tags(
             == TOK_STRING as ::core::ffi::c_int as ::core::ffi::c_uint
             && tok_last as ::core::ffi::c_uint
                 == TOK_EQUAL as ::core::ffi::c_int as ::core::ffi::c_uint
-            && looking_for_val != 0
+            && php_zend_type_core::value_is_nonzero(looking_for_val)
         {
-            if saw_name != 0 {
+            if php_zend_type_core::value_is_nonzero(saw_name) {
                 if php_zend_type_core::ptr_is_present(name.is_null()) {
                     _efree(name as *mut ::core::ffi::c_void);
                 }
@@ -3943,7 +3943,7 @@ pub unsafe extern "C" fn zif_get_meta_tags(
                     temp = temp.offset(1);
                 }
                 have_name = 1 as ::core::ffi::c_int;
-            } else if saw_content != 0 {
+            } else if php_zend_type_core::value_is_nonzero(saw_content) {
                 if php_zend_type_core::ptr_is_present(value.is_null()) {
                     _efree(value as *mut ::core::ffi::c_void);
                 }
@@ -3954,7 +3954,7 @@ pub unsafe extern "C" fn zif_get_meta_tags(
         } else if tok as ::core::ffi::c_uint
             == TOK_OPENTAG as ::core::ffi::c_int as ::core::ffi::c_uint
         {
-            if looking_for_val != 0 {
+            if php_zend_type_core::value_is_nonzero(looking_for_val) {
                 looking_for_val = 0 as ::core::ffi::c_int;
                 saw_name = 0 as ::core::ffi::c_int;
                 have_name = saw_name;
@@ -3965,9 +3965,9 @@ pub unsafe extern "C" fn zif_get_meta_tags(
         } else if tok as ::core::ffi::c_uint
             == TOK_CLOSETAG as ::core::ffi::c_int as ::core::ffi::c_uint
         {
-            if have_name != 0 {
+            if php_zend_type_core::value_is_nonzero(have_name) {
                 zend_str_tolower(name, strlen(name));
-                if have_content != 0 {
+                if php_zend_type_core::value_is_nonzero(have_content) {
                     add_assoc_string(return_value, name, value);
                 } else {
                     add_assoc_string(
@@ -4690,7 +4690,7 @@ pub unsafe extern "C" fn zif_file_put_contents(
                         let mut t: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
                         let mut str: *mut zend_string =
                             zval_get_tmp_string(tmp as *mut zval, &raw mut t);
-                        if (*str).len != 0 {
+                        if php_zend_type_core::value_is_nonzero((*str).len) {
                             numbytes =
                                 (numbytes as size_t).wrapping_add((*str).len) as ssize_t as ssize_t;
                             bytes_written = _php_stream_write(
@@ -6115,7 +6115,7 @@ pub unsafe extern "C" fn zif_fgets(
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         }
-        str = zend_string_finit(buf, line_len, false_0 != 0, true_0 != 0) as *mut zend_string;
+        str = zend_string_finit(buf, line_len, php_zend_type_core::value_is_nonzero(false_0), php_zend_type_core::value_is_nonzero(true_0)) as *mut zend_string;
         _efree(buf as *mut ::core::ffi::c_void);
         if php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             return;
@@ -6673,7 +6673,7 @@ pub unsafe extern "C" fn zif_fflush(
         return;
     }
     ret = _php_stream_flush(stream, 0 as ::core::ffi::c_int);
-    if ret != 0 {
+    if php_zend_type_core::value_is_nonzero(ret) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -9133,7 +9133,7 @@ pub unsafe extern "C" fn php_copy_file_ctx(
                                     res = (strcmp(sp, dp) == 0) as ::core::ffi::c_int;
                                     _efree(sp as *mut ::core::ffi::c_void);
                                     _efree(dp as *mut ::core::ffi::c_void);
-                                    if res != 0 {
+                                    if php_zend_type_core::value_is_nonzero(res) {
                                         return ret;
                                     }
                                 }
@@ -9182,7 +9182,7 @@ pub unsafe extern "C" fn php_copy_file_ctx(
                                     res = (strcmp(sp, dp) == 0) as ::core::ffi::c_int;
                                     _efree(sp as *mut ::core::ffi::c_void);
                                     _efree(dp as *mut ::core::ffi::c_void);
-                                    if res != 0 {
+                                    if php_zend_type_core::value_is_nonzero(res) {
                                         return ret;
                                     }
                                 }
@@ -10333,7 +10333,7 @@ pub unsafe extern "C" fn php_fgetcsv(
     let mut temp_len: size_t = 0;
     let mut line_end_len: size_t = 0;
     let mut inc_len: ::core::ffi::c_int = 0;
-    let mut first_field: bool = true_0 != 0;
+    let mut first_field: bool = php_zend_type_core::value_is_nonzero(true_0);
     ({
         let mut __x: ::core::ffi::c_int =
             mblen(::core::ptr::null::<::core::ffi::c_char>(), 0 as size_t) as ::core::ffi::c_int;
@@ -10601,7 +10601,7 @@ pub unsafe extern "C" fn php_fgetcsv(
             values = ::core::ptr::null_mut::<HashTable>();
             break;
         } else {
-            first_field = false_0 != 0;
+            first_field = php_zend_type_core::value_is_nonzero(false_0);
             if inc_len != 0 as ::core::ffi::c_int
                 && *bptr as ::core::ffi::c_int == enclosure as ::core::ffi::c_int
             {
@@ -11241,16 +11241,16 @@ pub unsafe extern "C" fn php_next_meta_token(
         0 as ::core::ffi::c_int,
         (META_DEF_BUFSIZE + 1 as ::core::ffi::c_int) as size_t,
     );
-    while (*md).ulc != 0
+    while php_zend_type_core::value_is_nonzero((*md).ulc)
         || !_php_stream_eof((*md).stream) && {
             ch = _php_stream_getc((*md).stream);
-            ch != 0
+            php_zend_type_core::value_is_nonzero(ch)
         }
     {
         if _php_stream_eof((*md).stream) {
             break;
         }
-        if (*md).ulc != 0 {
+        if php_zend_type_core::value_is_nonzero((*md).ulc) {
             ch = (*md).lc;
             (*md).ulc = 0 as ::core::ffi::c_int;
         }
@@ -11265,7 +11265,7 @@ pub unsafe extern "C" fn php_next_meta_token(
                 while !_php_stream_eof((*md).stream)
                     && {
                         ch = _php_stream_getc((*md).stream);
-                        ch != 0
+                        php_zend_type_core::value_is_nonzero(ch)
                     }
                     && ch != compliment
                     && ch != '<' as i32
@@ -11282,7 +11282,7 @@ pub unsafe extern "C" fn php_next_meta_token(
                     (*md).ulc = 1 as ::core::ffi::c_int;
                     (*md).lc = ch;
                 }
-                if (*md).in_meta != 0 {
+                if php_zend_type_core::value_is_nonzero((*md).in_meta) {
                     (*md).token_data = (if 0 != 0 {
                         if (*md).token_len + 1 as ::core::ffi::c_int <= 8 as ::core::ffi::c_int {
                             _emalloc_8()
@@ -11434,7 +11434,7 @@ pub unsafe extern "C" fn php_next_meta_token(
                     while !_php_stream_eof((*md).stream)
                         && {
                             ch = _php_stream_getc((*md).stream);
-                            ch != 0
+                            php_zend_type_core::value_is_nonzero(ch)
                         }
                         && (*(*__ctype_b_loc()).offset(ch as isize) as ::core::ffi::c_int
                             & _ISalnum as ::core::ffi::c_int as ::core::ffi::c_ushort
@@ -11819,13 +11819,13 @@ unsafe extern "C" fn php_stream_zend_parse_arg_into_stream(
             != 0
         {
             *destination_stream_ptr = (*res).ptr as *mut php_stream;
-            return true_0 != 0;
+            return php_zend_type_core::value_is_nonzero(true_0);
         } else {
             zend_argument_type_error(
                 arg_num,
                 b"must be an open stream resource\0" as *const u8 as *const ::core::ffi::c_char,
             );
-            return false_0 != 0;
+            return php_zend_type_core::value_is_nonzero(false_0);
         }
     } else if check_null as ::core::ffi::c_int != 0
         && (zval_get_type(arg) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
@@ -11834,9 +11834,9 @@ unsafe extern "C" fn php_stream_zend_parse_arg_into_stream(
     {
         *destination_stream_ptr = ::core::ptr::null_mut::<php_stream>();
     } else {
-        return false_0 != 0;
+        return php_zend_type_core::value_is_nonzero(false_0);
     }
-    return true_0 != 0;
+    return php_zend_type_core::value_is_nonzero(true_0);
 }
 pub const PHP_STREAM_FREE_CALL_DTOR: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PHP_STREAM_FREE_RELEASE_STREAM: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
@@ -11919,7 +11919,7 @@ unsafe extern "C" fn smart_str_alloc(
     mut len: size_t,
     mut persistent: bool,
 ) -> size_t {
-    let mut result: size_t = smart_str_falloc(str, len, persistent, false_0 != 0);
+    let mut result: size_t = smart_str_falloc(str, len, persistent, php_zend_type_core::value_is_nonzero(false_0));
     return result;
 }
 #[inline(always)]
@@ -11932,7 +11932,7 @@ unsafe extern "C" fn smart_str_free_ex(mut str: *mut smart_str, mut persistent: 
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_free(mut str: *mut smart_str) {
-    smart_str_free_ex(str, false_0 != 0);
+    smart_str_free_ex(str, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_0(mut str: *mut smart_str) {
@@ -11968,7 +11968,7 @@ unsafe extern "C" fn smart_str_fappendl_ex(
     }) != 0
         && new_len == -(1 as ::core::ffi::c_int) as size_t
     {
-        return false_0 != 0;
+        return php_zend_type_core::value_is_nonzero(false_0);
     }
     memcpy(
         (&raw mut (*(*dest).s).val as *mut ::core::ffi::c_char).offset((*(*dest).s).len as isize)
@@ -11977,7 +11977,7 @@ unsafe extern "C" fn smart_str_fappendl_ex(
         len,
     );
     (*(*dest).s).len = new_len;
-    return true_0 != 0;
+    return php_zend_type_core::value_is_nonzero(true_0);
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_appendl_ex(
@@ -11986,7 +11986,7 @@ unsafe extern "C" fn smart_str_appendl_ex(
     mut len: size_t,
     mut persistent: bool,
 ) {
-    smart_str_fappendl_ex(dest, str, len, persistent, false_0 != 0);
+    smart_str_fappendl_ex(dest, str, len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_append_ex(
@@ -12007,15 +12007,15 @@ unsafe extern "C" fn smart_str_appendl(
     mut src: *const ::core::ffi::c_char,
     mut length: size_t,
 ) {
-    smart_str_appendl_ex(dest, src, length, false_0 != 0);
+    smart_str_appendl_ex(dest, src, length, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_append(mut dest: *mut smart_str, mut src: *const zend_string) {
-    smart_str_append_ex(dest, src, false_0 != 0);
+    smart_str_append_ex(dest, src, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_appendc(mut dest: *mut smart_str, mut ch: ::core::ffi::c_char) {
-    smart_str_appendc_ex(dest, ch, false_0 != 0);
+    smart_str_appendc_ex(dest, ch, php_zend_type_core::value_is_nonzero(false_0));
 }
 pub const PHP_SOCK_CHUNK_SIZE: ::core::ffi::c_int = 8192 as ::core::ffi::c_int;
 pub const PHP_CSV_NO_ESCAPE: ::core::ffi::c_int = EOF;

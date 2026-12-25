@@ -575,7 +575,7 @@ pub fn dirname_levels(path: &[u8], levels: usize, out: &mut [u8]) -> usize {
         let shrunk = new_len < cur;
         cur = new_len;
         remaining -= 1;
-        if !(shrunk && remaining != 0) {
+        if !(shrunk && php_zend_type_core::value_is_nonzero(remaining)) {
             break;
         }
     }
@@ -712,7 +712,7 @@ pub fn strip_tags(buf: &mut [u8], allow: Option<&[u8]>, allow_tag_spaces: bool) 
                 match c {
                     0 => {}
                     b'<' => {
-                        if in_q != 0 {
+                        if php_zend_type_core::value_is_nonzero(in_q) {
                             // break
                         } else if is_space(at(&input, p as isize + 1)) && !allow_tag_spaces {
                             buf[rp] = c;
@@ -728,9 +728,9 @@ pub fn strip_tags(buf: &mut [u8], allow: Option<&[u8]>, allow_tag_spaces: bool) 
                         }
                     }
                     b'>' => {
-                        if depth != 0 {
+                        if php_zend_type_core::value_is_nonzero(depth) {
                             depth -= 1;
-                        } else if in_q != 0 {
+                        } else if php_zend_type_core::value_is_nonzero(in_q) {
                             // break
                         } else {
                             buf[rp] = c;
@@ -752,7 +752,7 @@ pub fn strip_tags(buf: &mut [u8], allow: Option<&[u8]>, allow_tag_spaces: bool) 
                 match c {
                     0 => {}
                     b'<' => {
-                        if in_q != 0 {
+                        if php_zend_type_core::value_is_nonzero(in_q) {
                             // break
                         } else if is_space(at(&input, p as isize + 1)) && !allow_tag_spaces {
                             if allow_lower.is_some() {
@@ -763,9 +763,9 @@ pub fn strip_tags(buf: &mut [u8], allow: Option<&[u8]>, allow_tag_spaces: bool) 
                         }
                     }
                     b'>' => {
-                        if depth != 0 {
+                        if php_zend_type_core::value_is_nonzero(depth) {
                             depth -= 1;
-                        } else if in_q != 0 {
+                        } else if php_zend_type_core::value_is_nonzero(in_q) {
                             // break
                         } else {
                             lc = b'>';
@@ -789,8 +789,8 @@ pub fn strip_tags(buf: &mut [u8], allow: Option<&[u8]>, allow_tag_spaces: bool) 
                         }
                     }
                     b'"' | b'\'' => {
-                        if p != 0 && (php_zend_type_core::value_is_zero(in_q) || c == in_q) {
-                            in_q = if in_q != 0 { 0 } else { c };
+                        if php_zend_type_core::value_is_nonzero(p) && (php_zend_type_core::value_is_zero(in_q) || c == in_q) {
+                            in_q = if php_zend_type_core::value_is_nonzero(in_q) { 0 } else { c };
                         }
                         if allow_lower.is_some() {
                             tbuf.push(c);
@@ -843,9 +843,9 @@ pub fn strip_tags(buf: &mut [u8], allow: Option<&[u8]>, allow_tag_spaces: bool) 
                         }
                     }
                     b'>' => {
-                        if depth != 0 {
+                        if php_zend_type_core::value_is_nonzero(depth) {
                             depth -= 1;
-                        } else if in_q != 0 {
+                        } else if php_zend_type_core::value_is_nonzero(in_q) {
                             // break
                         } else if php_zend_type_core::value_is_zero(br) && p >= 1 && lc != b'"' && input[p - 1] == b'?' {
                             in_q = 0;
@@ -862,8 +862,8 @@ pub fn strip_tags(buf: &mut [u8], allow: Option<&[u8]>, allow_tag_spaces: bool) 
                             } else if lc != b'\\' {
                                 lc = c;
                             }
-                            if p != 0 && (php_zend_type_core::value_is_zero(in_q) || c == in_q) {
-                                in_q = if in_q != 0 { 0 } else { c };
+                            if php_zend_type_core::value_is_nonzero(p) && (php_zend_type_core::value_is_zero(in_q) || c == in_q) {
+                                in_q = if php_zend_type_core::value_is_nonzero(in_q) { 0 } else { c };
                             }
                         }
                     }
@@ -892,9 +892,9 @@ pub fn strip_tags(buf: &mut [u8], allow: Option<&[u8]>, allow_tag_spaces: bool) 
                 let c = input[p];
                 match c {
                     b'>' => {
-                        if depth != 0 {
+                        if php_zend_type_core::value_is_nonzero(depth) {
                             depth -= 1;
-                        } else if in_q != 0 {
+                        } else if php_zend_type_core::value_is_nonzero(in_q) {
                             // break
                         } else {
                             in_q = 0;
@@ -905,8 +905,8 @@ pub fn strip_tags(buf: &mut [u8], allow: Option<&[u8]>, allow_tag_spaces: bool) 
                         }
                     }
                     b'"' | b'\'' => {
-                        if p != 0 && input[p - 1] != b'\\' && (php_zend_type_core::value_is_zero(in_q) || c == in_q) {
-                            in_q = if in_q != 0 { 0 } else { c };
+                        if php_zend_type_core::value_is_nonzero(p) && input[p - 1] != b'\\' && (php_zend_type_core::value_is_zero(in_q) || c == in_q) {
+                            in_q = if php_zend_type_core::value_is_nonzero(in_q) { 0 } else { c };
                         }
                     }
                     b'-' => {
@@ -1215,7 +1215,7 @@ pub mod stripslashes_bytes {
             }
 
             let run = next_slash(&bytes[read..]);
-            if run != 0 {
+            if php_zend_type_core::value_is_nonzero(run) {
                 bytes.copy_within(read..read + run, written);
             }
             written += run;
@@ -1236,7 +1236,7 @@ pub fn count_string_bytes(bytes: &[u8]) -> [i32; 256] {
 pub fn select_counted_bytes(counts: &[i32; 256], present: bool, output: &mut [u8; 256]) -> usize {
     let mut len = 0;
     for (byte, &count) in (0..=u8::MAX).zip(counts) {
-        if (count != 0) == present {
+        if (php_zend_type_core::value_is_nonzero(count)) == present {
             output[len] = byte;
             len += 1;
         }
@@ -1305,7 +1305,7 @@ pub fn word_count_step(
         .count();
     let stop = start + len;
     *offset = stop + usize::from(stop < end);
-    (len != 0).then_some(start..stop)
+    (php_zend_type_core::value_is_nonzero(len)).then_some(start..stop)
 }
 pub fn substr_compare_start(haystack_len: usize, offset: i64) -> Option<usize> {
     if offset < 0 {
@@ -1324,7 +1324,7 @@ pub fn substr_compare_ascii_case_insensitive(lhs: &[u8], rhs: &[u8], limit: usiz
     let byte_difference = |a: &[u8], b: &[u8]| {
         a.iter().zip(b).find_map(|(&a, &b)| {
             let diff = i32::from(a.to_ascii_lowercase()) - i32::from(b.to_ascii_lowercase());
-            (diff != 0).then_some(diff)
+            (php_zend_type_core::value_is_nonzero(diff)).then_some(diff)
         })
     };
     if let Some(diff) = byte_difference(&lhs[..prefix], &rhs[..prefix]) {
@@ -1338,7 +1338,7 @@ pub fn substr_compare_ascii_case_insensitive(lhs: &[u8], rhs: &[u8], limit: usiz
         let any = a.iter().zip(b).fold(0, |acc, (&x, &y)| {
             acc | (x.to_ascii_lowercase() ^ y.to_ascii_lowercase())
         });
-        if any != 0 {
+        if php_zend_type_core::value_is_nonzero(any) {
             return byte_difference(a, b).expect("different folded bytes");
         }
     }

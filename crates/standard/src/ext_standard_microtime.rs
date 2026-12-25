@@ -1402,7 +1402,7 @@ unsafe extern "C" fn zend_parse_arg_bool(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_bool_ex(arg, dest, is_null, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_bool_ex(arg, dest, is_null, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_long_ex(
@@ -1478,7 +1478,7 @@ unsafe extern "C" fn zend_parse_arg_long(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 pub const SEC_IN_MIN: ::core::ffi::c_int = 60 as ::core::ffi::c_int;
 unsafe extern "C" fn _php_gettimeofday(
@@ -1638,7 +1638,7 @@ unsafe extern "C" fn _php_gettimeofday(
         }
     }
     let mut current_block_82: u64;
-    if mode != 0 {
+    if php_zend_type_core::value_is_nonzero(mode) {
         current_block_82 = 3392087639489470149;
     } else {
         current_block_82 = 17075014677070940716;

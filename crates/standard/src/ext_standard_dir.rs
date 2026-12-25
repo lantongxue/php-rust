@@ -2235,7 +2235,7 @@ unsafe extern "C" fn zend_parse_arg_long(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_str_ex(
@@ -2268,7 +2268,7 @@ unsafe extern "C" fn zend_parse_arg_str(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_path_str(
@@ -2683,7 +2683,7 @@ unsafe extern "C" fn zend_string_falloc(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_alloc(mut len: size_t, mut persistent: bool) -> *mut zend_string {
-    return zend_string_falloc(len, persistent, false_0 != 0);
+    return zend_string_falloc(len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_init(
@@ -2740,13 +2740,13 @@ unsafe extern "C" fn php_stream_zend_parse_arg_into_stream(
             != 0
         {
             *destination_stream_ptr = (*res).ptr as *mut php_stream;
-            return true_0 != 0;
+            return php_zend_type_core::value_is_nonzero(true_0);
         } else {
             zend_argument_type_error(
                 arg_num,
                 b"must be an open stream resource\0" as *const u8 as *const ::core::ffi::c_char,
             );
-            return false_0 != 0;
+            return php_zend_type_core::value_is_nonzero(false_0);
         }
     } else if check_null as ::core::ffi::c_int != 0
         && (zval_get_type(arg) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
@@ -2755,9 +2755,9 @@ unsafe extern "C" fn php_stream_zend_parse_arg_into_stream(
     {
         *destination_stream_ptr = ::core::ptr::null_mut::<php_stream>();
     } else {
-        return false_0 != 0;
+        return php_zend_type_core::value_is_nonzero(false_0);
     }
-    return true_0 != 0;
+    return php_zend_type_core::value_is_nonzero(true_0);
 }
 pub const DEFAULT_SLASH: ::core::ffi::c_int = '/' as i32;
 #[no_mangle]
@@ -2978,7 +2978,7 @@ unsafe extern "C" fn _php_do_opendir(
     }
     (*dirp).flags |= PHP_STREAM_FLAG_NO_FCLOSE as uint32_t;
     php_set_default_dir((*dirp).res);
-    if createobject != 0 {
+    if php_zend_type_core::value_is_nonzero(createobject) {
         object_init_ex(return_value, dir_class_entry_ptr);
         let mut __z_1: *mut zval =
             (&raw mut (*(*return_value).value.obj).properties_table as *mut zval)
@@ -4194,7 +4194,7 @@ pub unsafe extern "C" fn zif_scandir(
         add_next_index_str(return_value, *namelist.offset(i as isize));
         i += 1;
     }
-    if n != 0 {
+    if php_zend_type_core::value_is_nonzero(n) {
         _efree(namelist as *mut ::core::ffi::c_void);
     }
 }

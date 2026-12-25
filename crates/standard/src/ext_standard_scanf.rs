@@ -1408,7 +1408,7 @@ unsafe extern "C" fn zend_string_falloc(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_alloc(mut len: size_t, mut persistent: bool) -> *mut zend_string {
-    return zend_string_falloc(len, persistent, false_0 != 0);
+    return zend_string_falloc(len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_init(
@@ -1500,7 +1500,7 @@ unsafe extern "C" fn CharInSet(
     } else {
         &[]
     };
-    crate::scanf_core::char_in_set((*cset).exclude != 0, chars, ranges, c)
+    crate::scanf_core::char_in_set(php_zend_type_core::value_is_nonzero((*cset).exclude), chars, ranges, c)
         as ::core::ffi::c_int
 }
 unsafe extern "C" fn ReleaseCharSet(mut cset: *mut CharSet) {
@@ -1625,12 +1625,12 @@ pub unsafe extern "C" fn php_sscanf_internal(
         scan_set_error_return(numVars, return_value);
         return SCAN_ERROR_INVALID_FORMAT;
     }
-    objIndex = if numVars != 0 {
+    objIndex = if php_zend_type_core::value_is_nonzero(numVars) {
         varStart
     } else {
         0 as ::core::ffi::c_int
     };
-    if numVars != 0 {
+    if php_zend_type_core::value_is_nonzero(numVars) {
         i = varStart;
         while i < argCount {
             i += 1;
@@ -1752,10 +1752,10 @@ pub unsafe extern "C" fn php_sscanf_internal(
                     match *ch as ::core::ffi::c_int {
                         110 => {
                             if flags & SCAN_SUPPRESS == 0 {
-                                if numVars != 0 && objIndex >= argCount {
+                                if php_zend_type_core::value_is_nonzero(numVars) && objIndex >= argCount {
                                     current_block = 18002345992382212654;
                                 } else {
-                                    if numVars != 0 {
+                                    if php_zend_type_core::value_is_nonzero(numVars) {
                                         let fresh17 = objIndex;
                                         objIndex = objIndex + 1;
                                         current = args.offset(fresh17 as isize);
@@ -2002,10 +2002,10 @@ pub unsafe extern "C" fn php_sscanf_internal(
                                     }
                                 }
                                 if flags & SCAN_SUPPRESS == 0 {
-                                    if numVars != 0 && objIndex >= argCount {
+                                    if php_zend_type_core::value_is_nonzero(numVars) && objIndex >= argCount {
                                         current_block = 17599097503002835108;
                                     } else {
-                                        if numVars != 0 {
+                                        if php_zend_type_core::value_is_nonzero(numVars) {
                                             let fresh19 = objIndex;
                                             objIndex = objIndex + 1;
                                             current = args.offset(fresh19 as isize);
@@ -2110,10 +2110,10 @@ pub unsafe extern "C" fn php_sscanf_internal(
                                     break;
                                 }
                                 if flags & SCAN_SUPPRESS == 0 {
-                                    if numVars != 0 && objIndex >= argCount {
+                                    if php_zend_type_core::value_is_nonzero(numVars) && objIndex >= argCount {
                                         current_block = 17599097503002835108;
                                     } else {
-                                        if numVars != 0 {
+                                        if php_zend_type_core::value_is_nonzero(numVars) {
                                             let fresh21 = objIndex;
                                             objIndex = objIndex + 1;
                                             current = args.offset(fresh21 as isize);
@@ -2326,8 +2326,8 @@ pub unsafe extern "C" fn php_sscanf_internal(
                                                 b"%lu\0" as *const u8 as *const ::core::ffi::c_char,
                                                 value,
                                             );
-                                            if !(numVars != 0 && objIndex >= argCount) {
-                                                if numVars != 0 {
+                                            if !(php_zend_type_core::value_is_nonzero(numVars) && objIndex >= argCount) {
+                                                if php_zend_type_core::value_is_nonzero(numVars) {
                                                     let fresh25 = objIndex;
                                                     objIndex = objIndex + 1;
                                                     current = args.offset(fresh25 as isize);
@@ -2394,8 +2394,8 @@ pub unsafe extern "C" fn php_sscanf_internal(
                                                     );
                                                 }
                                             }
-                                        } else if !(numVars != 0 && objIndex >= argCount) {
-                                            if numVars != 0 {
+                                        } else if !(php_zend_type_core::value_is_nonzero(numVars) && objIndex >= argCount) {
+                                            if php_zend_type_core::value_is_nonzero(numVars) {
                                                 let fresh27 = objIndex;
                                                 objIndex = objIndex + 1;
                                                 current = args.offset(fresh27 as isize);
@@ -2541,8 +2541,8 @@ pub unsafe extern "C" fn php_sscanf_internal(
                                         &raw mut buf as *mut ::core::ffi::c_char,
                                         ::core::ptr::null_mut::<*const ::core::ffi::c_char>(),
                                     );
-                                    if !(numVars != 0 && objIndex >= argCount) {
-                                        if numVars != 0 {
+                                    if !(php_zend_type_core::value_is_nonzero(numVars) && objIndex >= argCount) {
+                                        if php_zend_type_core::value_is_nonzero(numVars) {
                                             let fresh31 = objIndex;
                                             objIndex = objIndex + 1;
                                             current = args.offset(fresh31 as isize);
@@ -2612,10 +2612,10 @@ pub unsafe extern "C" fn php_sscanf_internal(
         }
     }
     result = SUCCESS as ::core::ffi::c_int;
-    if underflow != 0 && 0 as ::core::ffi::c_int == nconversions {
+    if php_zend_type_core::value_is_nonzero(underflow) && 0 as ::core::ffi::c_int == nconversions {
         scan_set_error_return(numVars, return_value);
         result = SCAN_ERROR_EOF;
-    } else if numVars != 0 {
+    } else if php_zend_type_core::value_is_nonzero(numVars) {
         zval_ptr_dtor(return_value as *mut zval);
         let mut __z_6: *mut zval = return_value;
         (*__z_6).value.lval = nconversions as zend_long;
@@ -2630,7 +2630,7 @@ unsafe extern "C" fn scan_set_error_return(
     mut numVars: ::core::ffi::c_int,
     mut return_value: *mut zval,
 ) {
-    if numVars != 0 {
+    if php_zend_type_core::value_is_nonzero(numVars) {
         let mut __z: *mut zval = return_value;
         (*__z).value.lval = -(1 as ::core::ffi::c_int) as zend_long;
         (*__z).u1.type_info = IS_LONG as uint32_t;

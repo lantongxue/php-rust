@@ -57,7 +57,7 @@ pub fn pick_indices(
     let mut picked = vec![false; num_avail as usize];
     let mut i = num_req;
     let mut failures: i32 = 0;
-    while i != 0 {
+    while php_zend_type_core::value_is_nonzero(i) {
         let randval = range(i64::from(num_avail) - 1);
         if has_exception() {
             return Err(PickError::Exception);

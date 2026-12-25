@@ -2086,7 +2086,7 @@ unsafe extern "C" fn php_stream_apply_filter_list(
     );
     while php_zend_type_core::ptr_is_present(p.is_null()) {
         php_url_decode(p, strlen(p));
-        if read_chain != 0 {
+        if php_zend_type_core::value_is_nonzero(read_chain) {
             temp_filter = php_stream_filter_create(
                 p,
                 ::core::ptr::null_mut::<zval>(),
@@ -2103,7 +2103,7 @@ unsafe extern "C" fn php_stream_apply_filter_list(
                 );
             }
         }
-        if write_chain != 0 {
+        if php_zend_type_core::value_is_nonzero(write_chain) {
             temp_filter = php_stream_filter_create(
                 p,
                 ::core::ptr::null_mut::<zval>(),
@@ -2249,7 +2249,7 @@ unsafe extern "C" fn php_stream_url_wrap_php(
         {
             static mut cli_in: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
             fd = STDIN_FILENO;
-            if cli_in != 0 {
+            if php_zend_type_core::value_is_nonzero(cli_in) {
                 fd = dup(fd);
             } else {
                 cli_in = 1 as ::core::ffi::c_int;
@@ -2268,7 +2268,7 @@ unsafe extern "C" fn php_stream_url_wrap_php(
             fd = STDOUT_FILENO;
             let fresh0 = cli_out;
             cli_out = cli_out + 1;
-            if fresh0 != 0 {
+            if php_zend_type_core::value_is_nonzero(fresh0) {
                 fd = dup(fd);
             } else {
                 cli_out = 1 as ::core::ffi::c_int;
@@ -2287,7 +2287,7 @@ unsafe extern "C" fn php_stream_url_wrap_php(
             fd = STDERR_FILENO;
             let fresh1 = cli_err;
             cli_err = cli_err + 1;
-            if fresh1 != 0 {
+            if php_zend_type_core::value_is_nonzero(fresh1) {
                 fd = dup(fd);
             } else {
                 cli_err = 1 as ::core::ffi::c_int;
@@ -2521,7 +2521,7 @@ unsafe extern "C" fn php_stream_url_wrap_php(
             fd,
             mode,
             ::core::ptr::null::<::core::ffi::c_char>(),
-            false_0 != 0,
+            php_zend_type_core::value_is_nonzero(false_0),
         );
         if php_zend_type_core::ptr_is_absent(stream.is_null()) {
             close(fd);

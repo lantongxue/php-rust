@@ -1600,7 +1600,7 @@ unsafe extern "C" fn zend_parse_arg_str(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_array_ht(
@@ -2028,7 +2028,7 @@ unsafe extern "C" fn zend_string_alloc(
     mut len: size_t,
     mut persistent: bool,
 ) -> *mut zend_string {
-    return zend_string_falloc(len, persistent, false_0 != 0);
+    return zend_string_falloc(len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_init(
@@ -2130,7 +2130,7 @@ unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
     {
         (*op).value.lval
     } else {
-        zval_get_long_func(op, false_0 != 0)
+        zval_get_long_func(op, php_zend_type_core::value_is_nonzero(false_0))
     };
 }
 static mut php_password_algos: zend_array = _zend_array {
@@ -2319,7 +2319,7 @@ unsafe extern "C" fn php_password_bcrypt_get_cost(
         || *h.offset(6 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             != '$' as i32
     {
-        return false_0 != 0;
+        return php_zend_type_core::value_is_nonzero(false_0);
     }
     *cost = ((*h.offset(4 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
         - '0' as i32) * 10 as ::core::ffi::c_int
@@ -3717,7 +3717,7 @@ unsafe extern "C" fn php_random_bytes_throw(
     mut bytes: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) -> zend_result {
-    return php_random_bytes(bytes, size, true_0 != 0);
+    return php_random_bytes(bytes, size, php_zend_type_core::value_is_nonzero(true_0));
 }
 pub unsafe extern "C" fn register_password_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_string_constant(

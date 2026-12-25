@@ -1878,7 +1878,7 @@ unsafe extern "C" fn zend_parse_arg_bool(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_bool_ex(arg, dest, is_null, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_bool_ex(arg, dest, is_null, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_long_ex(
@@ -1917,7 +1917,7 @@ unsafe extern "C" fn zend_parse_arg_long(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_str_ex(
@@ -1950,7 +1950,7 @@ unsafe extern "C" fn zend_parse_arg_str(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_path_str(
@@ -2378,7 +2378,7 @@ unsafe extern "C" fn zend_string_falloc(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_alloc(mut len: size_t, mut persistent: bool) -> *mut zend_string {
-    return zend_string_falloc(len, persistent, false_0 != 0);
+    return zend_string_falloc(len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_init(
@@ -2526,7 +2526,7 @@ unsafe extern "C" fn php_disk_total_space(
         );
         return FAILURE;
     }
-    if buf.f_frsize != 0 {
+    if php_zend_type_core::value_is_nonzero(buf.f_frsize) {
         bytestotal = buf.f_blocks as ::core::ffi::c_double * buf.f_frsize as ::core::ffi::c_double;
     } else {
         bytestotal = buf.f_blocks as ::core::ffi::c_double * buf.f_bsize as ::core::ffi::c_double;
@@ -2657,7 +2657,7 @@ unsafe extern "C" fn php_disk_free_space(
         );
         return FAILURE;
     }
-    if buf.f_frsize != 0 {
+    if php_zend_type_core::value_is_nonzero(buf.f_frsize) {
         bytesfree = buf.f_bavail as ::core::ffi::c_double * buf.f_frsize as ::core::ffi::c_double;
     } else {
         bytesfree = buf.f_bavail as ::core::ffi::c_double * buf.f_bsize as ::core::ffi::c_double;
@@ -2958,7 +2958,7 @@ unsafe extern "C" fn php_do_chgrp(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if do_lchgrp != 0 {
+    if php_zend_type_core::value_is_nonzero(do_lchgrp) {
         ret = lchown(
             filename,
             -(1 as ::core::ffi::c_int) as __uid_t,
@@ -3201,7 +3201,7 @@ unsafe extern "C" fn php_do_chown(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if do_lchown != 0 {
+    if php_zend_type_core::value_is_nonzero(do_lchown) {
         ret = lchown(
             filename,
             uid as __uid_t,
@@ -3870,7 +3870,7 @@ pub unsafe extern "C" fn php_stat(
     let mut wrapper: *mut php_stream_wrapper = ::core::ptr::null_mut::<php_stream_wrapper>();
     if type_0 == FS_IS_R || type_0 == FS_IS_W || type_0 == FS_IS_X || type_0 == FS_EXISTS {
         if php_zend_type_core::value_is_zero((*filename).len) || zend_str_has_nul_byte(filename) as ::core::ffi::c_int != 0 {
-            if (*filename).len != 0
+            if php_zend_type_core::value_is_nonzero((*filename).len)
                 && !(type_0 == FS_EXISTS
                     || type_0 == FS_IS_W
                     || type_0 == FS_IS_R
@@ -4004,7 +4004,7 @@ pub unsafe extern "C" fn php_stat(
                 if php_zend_type_core::value_is_zero((*filename).len)
                     || zend_str_has_nul_byte(filename) as ::core::ffi::c_int != 0
                 {
-                    if (*filename).len != 0
+                    if php_zend_type_core::value_is_nonzero((*filename).len)
                         && !(type_0 == FS_EXISTS
                             || type_0 == FS_IS_W
                             || type_0 == FS_IS_R

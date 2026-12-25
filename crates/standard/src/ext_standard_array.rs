@@ -2013,7 +2013,7 @@ unsafe extern "C" fn _array_finit_ex(
     };
     if php_zend_type_core::ptr_is_absent(ht.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         (*arg).u1.type_info = IS_NULL as uint32_t;
-        return false_0 != 0;
+        return php_zend_type_core::value_is_nonzero(false_0);
     }
     if (zend_hash_real_finit(ht as *mut HashTable, packed, 1 as ::core::ffi::c_int != 0)
         as ::core::ffi::c_int
@@ -2022,13 +2022,13 @@ unsafe extern "C" fn _array_finit_ex(
     {
         _efree(ht as *mut ::core::ffi::c_void);
         (*arg).u1.type_info = IS_NULL as uint32_t;
-        return false_0 != 0;
+        return php_zend_type_core::value_is_nonzero(false_0);
     }
     let mut __arr: *mut zend_array = ht;
     let mut __z: *mut zval = arg;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    return true_0 != 0;
+    return php_zend_type_core::value_is_nonzero(true_0);
 }
 #[inline(always)]
 unsafe extern "C" fn add_next_index_zval(mut arg: *mut zval, mut value: *mut zval) -> zend_result {
@@ -2157,7 +2157,7 @@ unsafe extern "C" fn zend_parse_arg_bool(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_bool_ex(arg, dest, is_null, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_bool_ex(arg, dest, is_null, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_long_ex(
@@ -2196,7 +2196,7 @@ unsafe extern "C" fn zend_parse_arg_long(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_number(
@@ -2245,7 +2245,7 @@ unsafe extern "C" fn zend_parse_arg_number_or_str(
     } else {
         return zend_parse_arg_number_or_str_slow(arg, dest, arg_num);
     }
-    return true_0 != 0;
+    return php_zend_type_core::value_is_nonzero(true_0);
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_str_ex(
@@ -2278,7 +2278,7 @@ unsafe extern "C" fn zend_parse_arg_str(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_array(
@@ -2443,7 +2443,7 @@ unsafe extern "C" fn zend_parse_arg_str_or_long(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_hash_val(mut s: *mut zend_string) -> zend_ulong {
-    return if (*s).h != 0 {
+    return if php_zend_type_core::value_is_nonzero((*s).h) {
         (*s).h
     } else {
         zend_string_hash_func(s)
@@ -2809,7 +2809,7 @@ unsafe extern "C" fn zend_string_falloc(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_alloc(mut len: size_t, mut persistent: bool) -> *mut zend_string {
-    return zend_string_falloc(len, persistent, false_0 != 0);
+    return zend_string_falloc(len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
@@ -3219,11 +3219,11 @@ unsafe extern "C" fn zend_tmp_string_release(mut tmp: *mut zend_string) {
 pub const ZEND_UNCOMPARABLE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 #[inline(always)]
 unsafe extern "C" fn zend_string_tolower(mut str: *mut zend_string) -> *mut zend_string {
-    return zend_string_tolower_ex(str, false_0 != 0);
+    return zend_string_tolower_ex(str, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_toupper(mut str: *mut zend_string) -> *mut zend_string {
-    return zend_string_toupper_ex(str, false_0 != 0);
+    return zend_string_toupper_ex(str, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_fast_equal_strings(
@@ -3785,7 +3785,7 @@ unsafe extern "C" fn php_array_key_compare_string_natural_general(
             .offset(-(1 as ::core::ffi::c_int as isize))
             .offset_from(s2) as ::core::ffi::c_long as size_t;
     }
-    return strnatcmp_ex(s1, l1, s2, l2, fold_case != 0);
+    return strnatcmp_ex(s1, l1, s2, l2, php_zend_type_core::value_is_nonzero(fold_case));
 }
 unsafe extern "C" fn php_array_key_compare_string_natural_case(
     mut a: *mut Bucket,
@@ -3793,7 +3793,7 @@ unsafe extern "C" fn php_array_key_compare_string_natural_case(
 ) -> ::core::ffi::c_int {
     let mut _result: ::core::ffi::c_int =
         php_array_key_compare_string_natural_general(a, b, 1 as ::core::ffi::c_int);
-    if (_result != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_nonzero(_result)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return _result;
     }
     return stable_sort_fallback(a, b);
@@ -3804,7 +3804,7 @@ unsafe extern "C" fn php_array_reverse_key_compare_string_natural_case(
 ) -> ::core::ffi::c_int {
     let mut _result: ::core::ffi::c_int =
         php_array_key_compare_string_natural_general(b, a, 1 as ::core::ffi::c_int);
-    if (_result != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_nonzero(_result)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return _result;
     }
     return stable_sort_fallback(a, b);
@@ -3815,7 +3815,7 @@ unsafe extern "C" fn php_array_key_compare_string_natural(
 ) -> ::core::ffi::c_int {
     let mut _result: ::core::ffi::c_int =
         php_array_key_compare_string_natural_general(a, b, 0 as ::core::ffi::c_int);
-    if (_result != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_nonzero(_result)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return _result;
     }
     return stable_sort_fallback(a, b);
@@ -3826,7 +3826,7 @@ unsafe extern "C" fn php_array_reverse_key_compare_string_natural(
 ) -> ::core::ffi::c_int {
     let mut _result: ::core::ffi::c_int =
         php_array_key_compare_string_natural_general(b, a, 0 as ::core::ffi::c_int);
-    if (_result != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_nonzero(_result)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return _result;
     }
     return stable_sort_fallback(a, b);
@@ -3941,7 +3941,7 @@ unsafe extern "C" fn php_array_natural_general_compare(
         (*str1).len,
         &raw mut (*str2).val as *mut ::core::ffi::c_char,
         (*str2).len,
-        fold_case != 0,
+        php_zend_type_core::value_is_nonzero(fold_case),
     );
     zend_tmp_string_release(tmp_str1);
     zend_tmp_string_release(tmp_str2);
@@ -3980,7 +3980,7 @@ unsafe extern "C" fn php_array_reverse_key_compare(
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
     let mut _result: ::core::ffi::c_int = php_array_reverse_key_compare_unstable(a, b);
-    if (_result != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_nonzero(_result)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return _result;
     }
     return stable_sort_fallback(a, b);
@@ -3991,7 +3991,7 @@ unsafe extern "C" fn php_array_key_compare(
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
     let mut _result: ::core::ffi::c_int = php_array_key_compare_unstable_i(a, b);
-    if (_result != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_nonzero(_result)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return _result;
     }
     return stable_sort_fallback(a, b);
@@ -4009,7 +4009,7 @@ unsafe extern "C" fn php_array_key_compare_numeric(
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
     let mut _result: ::core::ffi::c_int = php_array_key_compare_numeric_unstable_i(a, b);
-    if (_result != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_nonzero(_result)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return _result;
     }
     return stable_sort_fallback(a, b);
@@ -4020,7 +4020,7 @@ unsafe extern "C" fn php_array_reverse_key_compare_numeric(
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
     let mut _result: ::core::ffi::c_int = php_array_reverse_key_compare_numeric_unstable(a, b);
-    if (_result != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_nonzero(_result)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return _result;
     }
     return stable_sort_fallback(a, b);
@@ -4052,7 +4052,7 @@ unsafe extern "C" fn php_array_key_compare_string_case(
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
     let mut _result: ::core::ffi::c_int = php_array_key_compare_string_case_unstable_i(a, b);
-    if (_result != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_nonzero(_result)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return _result;
     }
     return stable_sort_fallback(a, b);
@@ -4070,7 +4070,7 @@ unsafe extern "C" fn php_array_reverse_key_compare_string_case(
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
     let mut _result: ::core::ffi::c_int = php_array_reverse_key_compare_string_case_unstable(a, b);
-    if (_result != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_nonzero(_result)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return _result;
     }
     return stable_sort_fallback(a, b);
@@ -4088,7 +4088,7 @@ unsafe extern "C" fn php_array_key_compare_string(
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
     let mut _result: ::core::ffi::c_int = php_array_key_compare_string_unstable_i(a, b);
-    if (_result != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_nonzero(_result)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return _result;
     }
     return stable_sort_fallback(a, b);
@@ -4099,7 +4099,7 @@ unsafe extern "C" fn php_array_reverse_key_compare_string(
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
     let mut _result: ::core::ffi::c_int = php_array_reverse_key_compare_string_unstable(a, b);
-    if (_result != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_nonzero(_result)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return _result;
     }
     return stable_sort_fallback(a, b);
@@ -4118,7 +4118,7 @@ unsafe extern "C" fn php_array_reverse_key_compare_string_locale(
 ) -> ::core::ffi::c_int {
     let mut _result: ::core::ffi::c_int =
         php_array_reverse_key_compare_string_locale_unstable(a, b);
-    if (_result != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_nonzero(_result)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return _result;
     }
     return stable_sort_fallback(a, b);
@@ -4143,7 +4143,7 @@ unsafe extern "C" fn php_array_key_compare_string_locale(
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
     let mut _result: ::core::ffi::c_int = php_array_key_compare_string_locale_unstable_i(a, b);
-    if (_result != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_nonzero(_result)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return _result;
     }
     return stable_sort_fallback(a, b);
@@ -4154,7 +4154,7 @@ unsafe extern "C" fn php_array_reverse_data_compare(
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
     let mut _result: ::core::ffi::c_int = php_array_reverse_data_compare_unstable(a, b);
-    if (_result != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_nonzero(_result)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return _result;
     }
     return stable_sort_fallback(a, b);
@@ -4172,7 +4172,7 @@ unsafe extern "C" fn php_array_data_compare(
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
     let mut _result: ::core::ffi::c_int = php_array_data_compare_unstable_i(a, b);
-    if (_result != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_nonzero(_result)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return _result;
     }
     return stable_sort_fallback(a, b);
@@ -4197,7 +4197,7 @@ unsafe extern "C" fn php_array_data_compare_numeric(
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
     let mut _result: ::core::ffi::c_int = php_array_data_compare_numeric_unstable_i(a, b);
-    if (_result != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_nonzero(_result)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return _result;
     }
     return stable_sort_fallback(a, b);
@@ -4215,7 +4215,7 @@ unsafe extern "C" fn php_array_reverse_data_compare_numeric(
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
     let mut _result: ::core::ffi::c_int = php_array_reverse_data_compare_numeric_unstable(a, b);
-    if (_result != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_nonzero(_result)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return _result;
     }
     return stable_sort_fallback(a, b);
@@ -4233,7 +4233,7 @@ unsafe extern "C" fn php_array_data_compare_string_case(
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
     let mut _result: ::core::ffi::c_int = php_array_data_compare_string_case_unstable_i(a, b);
-    if (_result != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_nonzero(_result)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return _result;
     }
     return stable_sort_fallback(a, b);
@@ -4251,7 +4251,7 @@ unsafe extern "C" fn php_array_reverse_data_compare_string_case(
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
     let mut _result: ::core::ffi::c_int = php_array_reverse_data_compare_string_case_unstable(a, b);
-    if (_result != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_nonzero(_result)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return _result;
     }
     return stable_sort_fallback(a, b);
@@ -4276,7 +4276,7 @@ unsafe extern "C" fn php_array_data_compare_string(
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
     let mut _result: ::core::ffi::c_int = php_array_data_compare_string_unstable_i(a, b);
-    if (_result != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_nonzero(_result)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return _result;
     }
     return stable_sort_fallback(a, b);
@@ -4287,7 +4287,7 @@ unsafe extern "C" fn php_array_reverse_data_compare_string(
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
     let mut _result: ::core::ffi::c_int = php_array_reverse_data_compare_string_unstable(a, b);
-    if (_result != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_nonzero(_result)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return _result;
     }
     return stable_sort_fallback(a, b);
@@ -4306,7 +4306,7 @@ unsafe extern "C" fn php_array_reverse_data_compare_string_locale(
 ) -> ::core::ffi::c_int {
     let mut _result: ::core::ffi::c_int =
         php_array_reverse_data_compare_string_locale_unstable(a, b);
-    if (_result != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_nonzero(_result)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return _result;
     }
     return stable_sort_fallback(a, b);
@@ -4324,7 +4324,7 @@ unsafe extern "C" fn php_array_data_compare_string_locale(
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
     let mut _result: ::core::ffi::c_int = php_array_data_compare_string_locale_unstable_i(a, b);
-    if (_result != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_nonzero(_result)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return _result;
     }
     return stable_sort_fallback(a, b);
@@ -4335,7 +4335,7 @@ unsafe extern "C" fn php_array_reverse_natural_compare(
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
     let mut _result: ::core::ffi::c_int = php_array_reverse_natural_compare_unstable(a, b);
-    if (_result != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_nonzero(_result)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return _result;
     }
     return stable_sort_fallback(a, b);
@@ -4360,7 +4360,7 @@ unsafe extern "C" fn php_array_natural_compare(
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
     let mut _result: ::core::ffi::c_int = php_array_natural_compare_unstable_i(a, b);
-    if (_result != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_nonzero(_result)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return _result;
     }
     return stable_sort_fallback(a, b);
@@ -4378,7 +4378,7 @@ unsafe extern "C" fn php_array_natural_case_compare(
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
     let mut _result: ::core::ffi::c_int = php_array_natural_case_compare_unstable_i(a, b);
-    if (_result != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_nonzero(_result)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return _result;
     }
     return stable_sort_fallback(a, b);
@@ -4396,7 +4396,7 @@ unsafe extern "C" fn php_array_reverse_natural_case_compare(
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
     let mut _result: ::core::ffi::c_int = php_array_reverse_natural_case_compare_unstable(a, b);
-    if (_result != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_nonzero(_result)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return _result;
     }
     return stable_sort_fallback(a, b);
@@ -4407,7 +4407,7 @@ unsafe extern "C" fn php_get_key_compare_func(
 ) -> bucket_compare_func_t {
     match sort_type & !PHP_SORT_FLAG_CASE as zend_long {
         1 => {
-            if reverse != 0 {
+            if php_zend_type_core::value_is_nonzero(reverse) {
                 return Some(
                     php_array_reverse_key_compare_numeric
                         as unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int,
@@ -4421,7 +4421,7 @@ unsafe extern "C" fn php_get_key_compare_func(
         }
         2 => {
             if sort_type & PHP_SORT_FLAG_CASE as zend_long != 0 {
-                if reverse != 0 {
+                if php_zend_type_core::value_is_nonzero(reverse) {
                     return Some(
                         php_array_reverse_key_compare_string_case
                             as unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int,
@@ -4432,7 +4432,7 @@ unsafe extern "C" fn php_get_key_compare_func(
                             as unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int,
                     );
                 }
-            } else if reverse != 0 {
+            } else if php_zend_type_core::value_is_nonzero(reverse) {
                 return Some(
                     php_array_reverse_key_compare_string
                         as unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int,
@@ -4446,7 +4446,7 @@ unsafe extern "C" fn php_get_key_compare_func(
         }
         6 => {
             if sort_type & PHP_SORT_FLAG_CASE as zend_long != 0 {
-                if reverse != 0 {
+                if php_zend_type_core::value_is_nonzero(reverse) {
                     return Some(
                         php_array_reverse_key_compare_string_natural_case
                             as unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int,
@@ -4457,7 +4457,7 @@ unsafe extern "C" fn php_get_key_compare_func(
                             as unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int,
                     );
                 }
-            } else if reverse != 0 {
+            } else if php_zend_type_core::value_is_nonzero(reverse) {
                 return Some(
                     php_array_reverse_key_compare_string_natural
                         as unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int,
@@ -4470,7 +4470,7 @@ unsafe extern "C" fn php_get_key_compare_func(
             }
         }
         5 => {
-            if reverse != 0 {
+            if php_zend_type_core::value_is_nonzero(reverse) {
                 return Some(
                     php_array_reverse_key_compare_string_locale
                         as unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int,
@@ -4483,7 +4483,7 @@ unsafe extern "C" fn php_get_key_compare_func(
             }
         }
         0 | _ => {
-            if reverse != 0 {
+            if php_zend_type_core::value_is_nonzero(reverse) {
                 return Some(
                     php_array_reverse_key_compare
                         as unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int,
@@ -4503,7 +4503,7 @@ unsafe extern "C" fn php_get_data_compare_func(
 ) -> bucket_compare_func_t {
     match sort_type & !PHP_SORT_FLAG_CASE as zend_long {
         1 => {
-            if reverse != 0 {
+            if php_zend_type_core::value_is_nonzero(reverse) {
                 return Some(
                     php_array_reverse_data_compare_numeric
                         as unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int,
@@ -4517,7 +4517,7 @@ unsafe extern "C" fn php_get_data_compare_func(
         }
         2 => {
             if sort_type & PHP_SORT_FLAG_CASE as zend_long != 0 {
-                if reverse != 0 {
+                if php_zend_type_core::value_is_nonzero(reverse) {
                     return Some(
                         php_array_reverse_data_compare_string_case
                             as unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int,
@@ -4528,7 +4528,7 @@ unsafe extern "C" fn php_get_data_compare_func(
                             as unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int,
                     );
                 }
-            } else if reverse != 0 {
+            } else if php_zend_type_core::value_is_nonzero(reverse) {
                 return Some(
                     php_array_reverse_data_compare_string
                         as unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int,
@@ -4542,7 +4542,7 @@ unsafe extern "C" fn php_get_data_compare_func(
         }
         6 => {
             if sort_type & PHP_SORT_FLAG_CASE as zend_long != 0 {
-                if reverse != 0 {
+                if php_zend_type_core::value_is_nonzero(reverse) {
                     return Some(
                         php_array_reverse_natural_case_compare
                             as unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int,
@@ -4553,7 +4553,7 @@ unsafe extern "C" fn php_get_data_compare_func(
                             as unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int,
                     );
                 }
-            } else if reverse != 0 {
+            } else if php_zend_type_core::value_is_nonzero(reverse) {
                 return Some(
                     php_array_reverse_natural_compare
                         as unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int,
@@ -4566,7 +4566,7 @@ unsafe extern "C" fn php_get_data_compare_func(
             }
         }
         5 => {
-            if reverse != 0 {
+            if php_zend_type_core::value_is_nonzero(reverse) {
                 return Some(
                     php_array_reverse_data_compare_string_locale
                         as unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int,
@@ -4579,7 +4579,7 @@ unsafe extern "C" fn php_get_data_compare_func(
             }
         }
         0 | _ => {
-            if reverse != 0 {
+            if php_zend_type_core::value_is_nonzero(reverse) {
                 return Some(
                     php_array_reverse_data_compare
                         as unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int,
@@ -4599,7 +4599,7 @@ unsafe extern "C" fn php_get_data_compare_func_unstable(
 ) -> bucket_compare_func_t {
     match sort_type & !PHP_SORT_FLAG_CASE as zend_long {
         1 => {
-            if reverse != 0 {
+            if php_zend_type_core::value_is_nonzero(reverse) {
                 return Some(
                     php_array_reverse_data_compare_numeric_unstable
                         as unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int,
@@ -4613,7 +4613,7 @@ unsafe extern "C" fn php_get_data_compare_func_unstable(
         }
         2 => {
             if sort_type & PHP_SORT_FLAG_CASE as zend_long != 0 {
-                if reverse != 0 {
+                if php_zend_type_core::value_is_nonzero(reverse) {
                     return Some(
                         php_array_reverse_data_compare_string_case_unstable
                             as unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int,
@@ -4624,7 +4624,7 @@ unsafe extern "C" fn php_get_data_compare_func_unstable(
                             as unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int,
                     );
                 }
-            } else if reverse != 0 {
+            } else if php_zend_type_core::value_is_nonzero(reverse) {
                 return Some(
                     php_array_reverse_data_compare_string_unstable
                         as unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int,
@@ -4638,7 +4638,7 @@ unsafe extern "C" fn php_get_data_compare_func_unstable(
         }
         6 => {
             if sort_type & PHP_SORT_FLAG_CASE as zend_long != 0 {
-                if reverse != 0 {
+                if php_zend_type_core::value_is_nonzero(reverse) {
                     return Some(
                         php_array_reverse_natural_case_compare_unstable
                             as unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int,
@@ -4649,7 +4649,7 @@ unsafe extern "C" fn php_get_data_compare_func_unstable(
                             as unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int,
                     );
                 }
-            } else if reverse != 0 {
+            } else if php_zend_type_core::value_is_nonzero(reverse) {
                 return Some(
                     php_array_reverse_natural_compare_unstable
                         as unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int,
@@ -4662,7 +4662,7 @@ unsafe extern "C" fn php_get_data_compare_func_unstable(
             }
         }
         5 => {
-            if reverse != 0 {
+            if php_zend_type_core::value_is_nonzero(reverse) {
                 return Some(
                     php_array_reverse_data_compare_string_locale_unstable
                         as unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int,
@@ -4675,7 +4675,7 @@ unsafe extern "C" fn php_get_data_compare_func_unstable(
             }
         }
         0 | _ => {
-            if reverse != 0 {
+            if php_zend_type_core::value_is_nonzero(reverse) {
                 return Some(
                     php_array_reverse_data_compare_unstable
                         as unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int,
@@ -5041,7 +5041,7 @@ unsafe extern "C" fn php_get_long(mut zv: *mut zval) -> zend_long {
     {
         return (*zv).value.lval;
     } else {
-        let mut ret: zend_long = zval_get_long_func(zv, false_0 != 0);
+        let mut ret: zend_long = zval_get_long_func(zv, php_zend_type_core::value_is_nonzero(false_0));
         zval_ptr_dtor(zv as *mut zval);
         return ret;
     };
@@ -5297,7 +5297,7 @@ unsafe extern "C" fn php_natsort(
         }
         return;
     }
-    if fold_case != 0 {
+    if php_zend_type_core::value_is_nonzero(fold_case) {
         zend_array_sort(
             (*array).value.arr as *mut HashTable,
             Some(
@@ -5950,7 +5950,7 @@ unsafe extern "C" fn php_array_user_compare_unstable(
                 &raw mut basic_globals.user_compare_fci_cache,
             );
             let mut ret: zend_long = php_get_long(&raw mut retval);
-            return -if ret != 0 {
+            return -if php_zend_type_core::value_is_nonzero(ret) {
                 if ret < 0 as zend_long {
                     -(1 as ::core::ffi::c_int)
                 } else {
@@ -5962,7 +5962,7 @@ unsafe extern "C" fn php_array_user_compare_unstable(
         }
     }
     let mut ret_0: zend_long = php_get_long(&raw mut retval);
-    return if ret_0 != 0 {
+    return if php_zend_type_core::value_is_nonzero(ret_0) {
         if ret_0 < 0 as zend_long {
             -(1 as ::core::ffi::c_int)
         } else {
@@ -5977,7 +5977,7 @@ unsafe extern "C" fn php_array_user_compare(
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
     let mut _result: ::core::ffi::c_int = php_array_user_compare_unstable(a, b);
-    if (_result != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_nonzero(_result)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return _result;
     }
     return stable_sort_fallback(a, b);
@@ -6303,7 +6303,7 @@ unsafe extern "C" fn php_array_user_key_compare_unstable(
                 &raw mut basic_globals.user_compare_fci_cache,
             );
             let mut ret: zend_long = php_get_long(&raw mut retval);
-            return -if ret != 0 {
+            return -if php_zend_type_core::value_is_nonzero(ret) {
                 if ret < 0 as zend_long {
                     -(1 as ::core::ffi::c_int)
                 } else {
@@ -6315,7 +6315,7 @@ unsafe extern "C" fn php_array_user_key_compare_unstable(
         }
     }
     let mut result: zend_long = php_get_long(&raw mut retval);
-    return if result != 0 {
+    return if php_zend_type_core::value_is_nonzero(result) {
         if result < 0 as zend_long {
             -(1 as ::core::ffi::c_int)
         } else {
@@ -6330,7 +6330,7 @@ unsafe extern "C" fn php_array_user_key_compare(
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
     let mut _result: ::core::ffi::c_int = php_array_user_key_compare_unstable(a, b);
-    if (_result != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_nonzero(_result)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return _result;
     }
     return stable_sort_fallback(a, b);
@@ -6538,7 +6538,7 @@ pub unsafe extern "C" fn zif_end(
         }
         return;
     }
-    let mut array: *mut HashTable = get_ht_for_iap(array_zv, true_0 != 0);
+    let mut array: *mut HashTable = get_ht_for_iap(array_zv, php_zend_type_core::value_is_nonzero(true_0));
     if zend_hash_num_elements(array) == 0 as uint32_t {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
@@ -6550,7 +6550,7 @@ pub unsafe extern "C" fn zif_end(
         || (*(*(*execute_data).prev_execute_data).opline).result_type as ::core::ffi::c_int
             != IS_UNUSED
     {
-        php_array_iter_return_current(return_value, array, false_0 != 0);
+        php_array_iter_return_current(return_value, array, php_zend_type_core::value_is_nonzero(false_0));
     }
 }
 #[no_mangle]
@@ -6643,7 +6643,7 @@ pub unsafe extern "C" fn zif_prev(
         }
         return;
     }
-    let mut array: *mut HashTable = get_ht_for_iap(array_zv, true_0 != 0);
+    let mut array: *mut HashTable = get_ht_for_iap(array_zv, php_zend_type_core::value_is_nonzero(true_0));
     if zend_hash_num_elements(array) == 0 as uint32_t {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
@@ -6655,7 +6655,7 @@ pub unsafe extern "C" fn zif_prev(
         || (*(*(*execute_data).prev_execute_data).opline).result_type as ::core::ffi::c_int
             != IS_UNUSED
     {
-        php_array_iter_return_current(return_value, array, false_0 != 0);
+        php_array_iter_return_current(return_value, array, php_zend_type_core::value_is_nonzero(false_0));
     }
 }
 #[no_mangle]
@@ -6748,7 +6748,7 @@ pub unsafe extern "C" fn zif_next(
         }
         return;
     }
-    let mut array: *mut HashTable = get_ht_for_iap(array_zv, true_0 != 0);
+    let mut array: *mut HashTable = get_ht_for_iap(array_zv, php_zend_type_core::value_is_nonzero(true_0));
     if zend_hash_num_elements(array) == 0 as uint32_t {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
@@ -6760,7 +6760,7 @@ pub unsafe extern "C" fn zif_next(
         || (*(*(*execute_data).prev_execute_data).opline).result_type as ::core::ffi::c_int
             != IS_UNUSED
     {
-        php_array_iter_return_current(return_value, array, true_0 != 0);
+        php_array_iter_return_current(return_value, array, php_zend_type_core::value_is_nonzero(true_0));
     }
 }
 #[no_mangle]
@@ -6853,7 +6853,7 @@ pub unsafe extern "C" fn zif_reset(
         }
         return;
     }
-    let mut array: *mut HashTable = get_ht_for_iap(array_zv, true_0 != 0);
+    let mut array: *mut HashTable = get_ht_for_iap(array_zv, php_zend_type_core::value_is_nonzero(true_0));
     if zend_hash_num_elements(array) == 0 as uint32_t {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
@@ -6865,7 +6865,7 @@ pub unsafe extern "C" fn zif_reset(
         || (*(*(*execute_data).prev_execute_data).opline).result_type as ::core::ffi::c_int
             != IS_UNUSED
     {
-        php_array_iter_return_current(return_value, array, true_0 != 0);
+        php_array_iter_return_current(return_value, array, php_zend_type_core::value_is_nonzero(true_0));
     }
 }
 #[no_mangle]
@@ -6937,8 +6937,8 @@ pub unsafe extern "C" fn zif_current(
         }
         return;
     }
-    let mut array: *mut HashTable = get_ht_for_iap(array_zv, false_0 != 0);
-    php_array_iter_return_current(return_value, array, true_0 != 0);
+    let mut array: *mut HashTable = get_ht_for_iap(array_zv, php_zend_type_core::value_is_nonzero(false_0));
+    php_array_iter_return_current(return_value, array, php_zend_type_core::value_is_nonzero(true_0));
 }
 #[no_mangle]
 pub unsafe extern "C" fn zif_key(
@@ -7009,8 +7009,8 @@ pub unsafe extern "C" fn zif_key(
         }
         return;
     }
-    let mut array: *mut HashTable = get_ht_for_iap(array_zv, false_0 != 0);
-    let mut entry: *mut zval = php_array_iter_seek_current(array, true_0 != 0);
+    let mut array: *mut HashTable = get_ht_for_iap(array_zv, php_zend_type_core::value_is_nonzero(false_0));
+    let mut entry: *mut zval = php_array_iter_seek_current(array, php_zend_type_core::value_is_nonzero(true_0));
     if php_zend_type_core::ptr_is_present(entry.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         zend_hash_get_current_key_zval(array, return_value as *mut zval);
     }
@@ -8341,7 +8341,7 @@ pub unsafe extern "C" fn zif_array_walk(
         }
         return;
     }
-    php_array_walk(&raw mut context, array, userdata, false_0 != 0);
+    php_array_walk(&raw mut context, array, userdata, php_zend_type_core::value_is_nonzero(false_0));
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
 #[no_mangle]
@@ -8528,7 +8528,7 @@ pub unsafe extern "C" fn zif_array_walk_recursive(
         }
         return;
     }
-    php_array_walk(&raw mut context, array, userdata, true_0 != 0);
+    php_array_walk(&raw mut context, array, userdata, php_zend_type_core::value_is_nonzero(true_0));
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
 #[inline]
@@ -9042,14 +9042,14 @@ pub unsafe extern "C" fn zflf_in_array_2(
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut array: *mut zval = ::core::ptr::null_mut::<zval>();
     value = arg1;
-    if !zend_parse_arg_array(arg2, &raw mut array, false_0 != 0, false_0 != 0) {
+    if !zend_parse_arg_array(arg2, &raw mut array, php_zend_type_core::value_is_nonzero(false_0), php_zend_type_core::value_is_nonzero(false_0)) {
         zend_wrong_parameter_type_error(2 as uint32_t, Z_EXPECTED_ARRAY, arg2);
     } else {
         _php_search_array(
             return_value,
             value,
             array,
-            false_0 != 0,
+            php_zend_type_core::value_is_nonzero(false_0),
             0 as ::core::ffi::c_int,
         );
     };
@@ -9065,15 +9065,15 @@ pub unsafe extern "C" fn zflf_in_array_3(
     let mut array: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut strict: bool = false;
     value = arg1;
-    if !zend_parse_arg_array(arg2, &raw mut array, false_0 != 0, false_0 != 0) {
+    if !zend_parse_arg_array(arg2, &raw mut array, php_zend_type_core::value_is_nonzero(false_0), php_zend_type_core::value_is_nonzero(false_0)) {
         zend_wrong_parameter_type_error(2 as uint32_t, Z_EXPECTED_ARRAY, arg2);
     } else if !zend_parse_arg_bool_ex(
         arg3,
         &raw mut strict,
         ::core::ptr::null_mut::<bool>(),
-        false_0 != 0,
+        php_zend_type_core::value_is_nonzero(false_0),
         3 as uint32_t,
-        true_0 != 0,
+        php_zend_type_core::value_is_nonzero(true_0),
     ) {
         zend_wrong_parameter_type_error(3 as uint32_t, Z_EXPECTED_BOOL, arg3);
     } else {
@@ -13375,7 +13375,7 @@ pub unsafe extern "C" fn zif_extract(
         return;
     }
     extract_refs = extract_type & PHP_EXTR_REFS as zend_long;
-    if extract_refs != 0 {
+    if php_zend_type_core::value_is_nonzero(extract_refs) {
         let mut __zv_2: *mut zval = var_array_param;
         let mut _arr_2: *mut zend_array = (*__zv_2).value.arr as *mut zend_array;
         if (zend_gc_refcount(&raw mut (*_arr_2).gc) > 1 as uint32_t) as ::core::ffi::c_int
@@ -13411,7 +13411,7 @@ pub unsafe extern "C" fn zif_extract(
         return;
     }
     if php_zend_type_core::ptr_is_present(prefix.is_null()) {
-        if (*prefix).len != 0
+        if php_zend_type_core::value_is_nonzero((*prefix).len)
             && php_valid_var_name(
                 &raw mut (*prefix).val as *mut ::core::ffi::c_char,
                 (*prefix).len,
@@ -13428,7 +13428,7 @@ pub unsafe extern "C" fn zif_extract(
         return;
     }
     symbol_table = zend_rebuild_symbol_table();
-    if extract_refs != 0 {
+    if php_zend_type_core::value_is_nonzero(extract_refs) {
         match extract_type {
             6 => {
                 count = php_extract_ref_if_exists(
@@ -13745,7 +13745,7 @@ pub unsafe extern "C" fn zif_compact(
         return;
     }
     symbol_table = zend_rebuild_symbol_table();
-    if num_args != 0
+    if php_zend_type_core::value_is_nonzero(num_args)
         && zval_get_type(args.offset(0 as ::core::ffi::c_int as isize) as *mut zval)
             as ::core::ffi::c_int
             == IS_ARRAY
@@ -13974,7 +13974,7 @@ pub unsafe extern "C" fn zif_array_fill(
             loop {
                 let fresh2 = start_key;
                 start_key = start_key - 1;
-                if !(fresh2 != 0) {
+                if !(php_zend_type_core::value_is_nonzero(fresh2)) {
                     break;
                 }
                 (*zv).u1.type_info = IS_UNDEF as uint32_t;
@@ -13983,7 +13983,7 @@ pub unsafe extern "C" fn zif_array_fill(
             loop {
                 let fresh3 = num;
                 num = num - 1;
-                if !(fresh3 != 0) {
+                if !(php_zend_type_core::value_is_nonzero(fresh3)) {
                     break;
                 }
                 let mut _z1: *mut zval = zv;
@@ -14014,7 +14014,7 @@ pub unsafe extern "C" fn zif_array_fill(
             );
             loop {
                 num -= 1;
-                if !(num != 0) {
+                if !(php_zend_type_core::value_is_nonzero(num)) {
                     break;
                 }
                 zend_hash_next_index_insert_new(
@@ -14304,8 +14304,8 @@ pub unsafe extern "C" fn zif_range(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    let mut is_step_double: bool = false_0 != 0;
-    let mut is_step_negative: bool = false_0 != 0;
+    let mut is_step_double: bool = php_zend_type_core::value_is_nonzero(false_0);
+    let mut is_step_negative: bool = php_zend_type_core::value_is_nonzero(false_0);
     let mut step_double: ::core::ffi::c_double = 1.0f64;
     let mut step: zend_long = 1 as zend_long;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -14477,12 +14477,12 @@ pub unsafe extern "C" fn zif_range(
                 return;
             }
             if step_double < 0.0f64 {
-                is_step_negative = true_0 != 0;
+                is_step_negative = php_zend_type_core::value_is_nonzero(true_0);
                 step_double *= -(1 as ::core::ffi::c_int) as ::core::ffi::c_double;
             }
             step = zend_dval_to_lval_silent(step_double);
             if !zend_is_long_compatible(step_double, step) {
-                is_step_double = true_0 != 0;
+                is_step_double = php_zend_type_core::value_is_nonzero(true_0);
             }
         } else {
             step = (*user_step).value.lval;
@@ -14498,7 +14498,7 @@ pub unsafe extern "C" fn zif_range(
                     );
                     return;
                 }
-                is_step_negative = true_0 != 0;
+                is_step_negative = php_zend_type_core::value_is_nonzero(true_0);
                 step *= -(1 as ::core::ffi::c_int) as zend_long;
             }
             step_double = step as ::core::ffi::c_double;
@@ -15155,7 +15155,7 @@ pub unsafe extern "C" fn php_array_data_shuffle(
     let mut hash: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     n_elems = zend_hash_num_elements((*array).value.arr) as int64_t;
     if n_elems < 1 as int64_t {
-        return true_0 != 0;
+        return php_zend_type_core::value_is_nonzero(true_0);
     }
     hash = (*array).value.arr as *mut HashTable;
     n_left = n_elems;
@@ -15238,7 +15238,7 @@ pub unsafe extern "C" fn php_array_data_shuffle(
                 (*_z1_2).u1.type_info = _t_2;
             },
         ) {
-            return false_0 != 0;
+            return php_zend_type_core::value_is_nonzero(false_0);
         }
     } else {
         let mut iter_pos: zend_long =
@@ -15313,10 +15313,10 @@ pub unsafe extern "C" fn php_array_data_shuffle(
                 zend_hash_iterators_update(hash, rnd_idx as HashPosition, n_left as HashPosition);
             },
         ) {
-            return false_0 != 0;
+            return php_zend_type_core::value_is_nonzero(false_0);
         }
     }
-    return true_0 != 0;
+    return php_zend_type_core::value_is_nonzero(true_0);
 }
 #[no_mangle]
 pub unsafe extern "C" fn zif_shuffle(
@@ -16293,7 +16293,7 @@ pub unsafe extern "C" fn zif_array_shift(
             idx = idx.wrapping_add(1);
         }
         (*(*stack).value.arr).nNextFreeElement = k_0 as zend_long;
-        if should_rehash != 0 {
+        if php_zend_type_core::value_is_nonzero(should_rehash) {
             zend_hash_rehash((*stack).value.arr as *mut HashTable);
         }
     }
@@ -18172,7 +18172,7 @@ unsafe extern "C" fn php_array_replace_wrapper(
     let mut __z: *mut zval = return_value;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    if recursive != 0 {
+    if php_zend_type_core::value_is_nonzero(recursive) {
         i = 1 as uint32_t;
         while i < argc {
             arg = args.offset(i as isize);
@@ -18377,13 +18377,13 @@ unsafe extern "C" fn php_array_merge_wrapper(
     }
     arg = args;
     src = (*arg).value.arr as *mut HashTable;
-    let mut in_place: bool = false_0 != 0;
+    let mut in_place: bool = php_zend_type_core::value_is_nonzero(false_0);
     if (*src).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
         if (*src).nNumUsed == (*src).nNumOfElements
             && zend_may_modify_arg_in_place(arg) as ::core::ffi::c_int != 0
         {
             dest = src;
-            in_place = true_0 != 0;
+            in_place = php_zend_type_core::value_is_nonzero(true_0);
             let mut __arr: *mut zend_array = dest as *mut zend_array;
             let mut __z_1: *mut zval = return_value;
             (*__z_1).value.arr = __arr as *mut zend_array;
@@ -18517,7 +18517,7 @@ unsafe extern "C" fn php_array_merge_wrapper(
             _p_0 = _p_0.offset(1);
         }
     }
-    if recursive != 0 {
+    if php_zend_type_core::value_is_nonzero(recursive) {
         i = 1 as uint32_t;
         while i < argc {
             arg = args.offset(i as isize);
@@ -21002,7 +21002,7 @@ pub unsafe extern "C" fn zif_array_change_key_case(
                     entry as *mut zval,
                 ) as *mut zval;
             } else {
-                if change_to_upper != 0 {
+                if php_zend_type_core::value_is_nonzero(change_to_upper) {
                     new_key = zend_string_toupper(string_key);
                 } else {
                     new_key = zend_string_tolower(string_key);
@@ -21694,7 +21694,7 @@ unsafe extern "C" fn zval_user_compare(mut a: *mut zval, mut b: *mut zval) -> ::
         &raw mut basic_globals.user_compare_fci_cache,
     );
     let mut ret: zend_long = php_get_long(&raw mut retval);
-    return if ret != 0 {
+    return if php_zend_type_core::value_is_nonzero(ret) {
         if ret < 0 as zend_long {
             -(1 as ::core::ffi::c_int)
         } else {
@@ -21988,7 +21988,7 @@ unsafe extern "C" fn php_array_intersect(
         object: ::core::ptr::null::<zend_object>() as *mut zend_object,
         closure: ::core::ptr::null::<zend_object>() as *mut zend_object,
     };
-    let mut in_place: bool = false_0 != 0;
+    let mut in_place: bool = php_zend_type_core::value_is_nonzero(false_0);
     let mut intersect_key_compare_func: bucket_compare_func_t = None;
     let mut intersect_data_compare_func: bucket_compare_func_t = None;
     if behavior == INTERSECT_NORMAL {
@@ -22506,7 +22506,7 @@ unsafe extern "C" fn php_array_intersect(
                             }
                         }
                     } else {
-                        if c != 0 {
+                        if php_zend_type_core::value_is_nonzero(c) {
                             break;
                         }
                         let ref mut fresh13 = *ptrs.offset(i as isize);
@@ -22514,7 +22514,7 @@ unsafe extern "C" fn php_array_intersect(
                         i = i.wrapping_add(1);
                     }
                 }
-                if c != 0 {
+                if php_zend_type_core::value_is_nonzero(c) {
                     loop {
                         p = *ptrs.offset(0 as ::core::ffi::c_int as isize);
                         if php_zend_type_core::ptr_is_absent((*p).key.is_null()) {
@@ -23778,7 +23778,7 @@ pub unsafe extern "C" fn zif_array_diff(
             i = i.wrapping_add(1);
         }
         zend_tmp_string_release(tmp_search_str);
-        if found != 0 {
+        if php_zend_type_core::value_is_nonzero(found) {
             let mut __z_1: *mut zval = return_value;
             (*__z_1).value.arr = &raw const zend_empty_array as *mut zend_array as *mut zend_array;
             (*__z_1).u1.type_info = IS_ARRAY as uint32_t;
@@ -24361,7 +24361,7 @@ pub unsafe extern "C" fn zif_array_multisort(
                     k = k.wrapping_add(1);
                 }
             } else {
-                let mut repack: bool = true_0 != 0;
+                let mut repack: bool = php_zend_type_core::value_is_nonzero(true_0);
                 n = 0 as uint32_t;
                 k = 0 as uint32_t;
                 while k < array_size {
@@ -24376,7 +24376,7 @@ pub unsafe extern "C" fn zif_array_multisort(
                         (*(*hash).c2rust_unnamed.arData.offset(k as isize)).h =
                             fresh30 as zend_ulong;
                     } else {
-                        repack = false_0 != 0;
+                        repack = php_zend_type_core::value_is_nonzero(false_0);
                     }
                     k = k.wrapping_add(1);
                 }
@@ -24437,7 +24437,7 @@ pub unsafe extern "C" fn php_array_pick_keys(
         if !silent {
             zend_argument_must_not_be_empty_error(1 as uint32_t);
         }
-        return false_0 != 0;
+        return php_zend_type_core::value_is_nonzero(false_0);
     }
     if num_req == 1 as zend_long {
         if num_avail
@@ -24452,7 +24452,7 @@ pub unsafe extern "C" fn php_array_pick_keys(
                 num_avail.wrapping_sub(1 as uint32_t) as zend_long,
             );
             if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
-                return false_0 != 0;
+                return php_zend_type_core::value_is_nonzero(false_0);
             }
             let mut __ht: *const HashTable = ht;
             let mut __h: zend_ulong = 0;
@@ -24510,7 +24510,7 @@ pub unsafe extern "C" fn php_array_pick_keys(
                             (*__z_1).value.lval = num_key as zend_long;
                             (*__z_1).u1.type_info = IS_LONG as uint32_t;
                         }
-                        return true_0 != 0;
+                        return php_zend_type_core::value_is_nonzero(true_0);
                     }
                     i += 1;
                 }
@@ -24525,7 +24525,7 @@ pub unsafe extern "C" fn php_array_pick_keys(
                     (*ht).nNumUsed.wrapping_sub(1 as uint32_t) as zend_long,
                 );
                 if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
-                    return false_0 != 0;
+                    return php_zend_type_core::value_is_nonzero(false_0);
                 }
                 zv = (*ht).c2rust_unnamed.arPacked.offset(randval as isize) as *mut zval
                     as *mut zval;
@@ -24533,7 +24533,7 @@ pub unsafe extern "C" fn php_array_pick_keys(
                     let mut __z_2: *mut zval = retval;
                     (*__z_2).value.lval = randval;
                     (*__z_2).u1.type_info = IS_LONG as uint32_t;
-                    return true_0 != 0;
+                    return php_zend_type_core::value_is_nonzero(true_0);
                 }
             }
         } else {
@@ -24544,7 +24544,7 @@ pub unsafe extern "C" fn php_array_pick_keys(
                     (*ht).nNumUsed.wrapping_sub(1 as uint32_t) as zend_long,
                 );
                 if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
-                    return false_0 != 0;
+                    return php_zend_type_core::value_is_nonzero(false_0);
                 }
                 b = (*ht).c2rust_unnamed.arData.offset(randval as isize) as *mut Bucket;
                 if !(zval_get_type(&raw mut (*b).val) as ::core::ffi::c_int == IS_UNDEF) {
@@ -24564,7 +24564,7 @@ pub unsafe extern "C" fn php_array_pick_keys(
                         (*__z_4).value.lval = (*b).h as zend_long;
                         (*__z_4).u1.type_info = IS_LONG as uint32_t;
                     }
-                    return true_0 != 0;
+                    return php_zend_type_core::value_is_nonzero(true_0);
                 }
             }
         }
@@ -24577,7 +24577,7 @@ pub unsafe extern "C" fn php_array_pick_keys(
                     as *const u8 as *const ::core::ffi::c_char,
             );
         }
-        return false_0 != 0;
+        return php_zend_type_core::value_is_nonzero(false_0);
     }
     let mut __arr: *mut zend_array = if 0 != 0 {
         if num_req as uint32_t <= 8 as uint32_t {
@@ -24610,7 +24610,7 @@ pub unsafe extern "C" fn php_array_pick_keys(
     ) {
         Ok(picked) => picked,
         Err(crate::array_core::PickError::Exception) => {
-            return false_0 != 0;
+            return php_zend_type_core::value_is_nonzero(false_0);
         }
         Err(crate::array_core::PickError::Attempts) => {
             if !silent {
@@ -24621,7 +24621,7 @@ pub unsafe extern "C" fn php_array_pick_keys(
                     PHP_RANDOM_RANGE_ATTEMPTS,
                 );
             }
-            return false_0 != 0;
+            return php_zend_type_core::value_is_nonzero(false_0);
         }
     };
     {
@@ -24705,7 +24705,7 @@ pub unsafe extern "C" fn php_array_pick_keys(
             (*__fill_ht).nNumUsed = __fill_idx;
             (*__fill_ht).nNextFreeElement = __fill_idx as zend_long;
             (*__fill_ht).nInternalPointer = 0 as uint32_t;
-            return true_0 != 0;
+            return php_zend_type_core::value_is_nonzero(true_0);
         }
     }
 }
@@ -24821,7 +24821,7 @@ pub unsafe extern "C" fn zif_array_rand(
         input,
         num_req,
         return_value,
-        false_0 != 0,
+        php_zend_type_core::value_is_nonzero(false_0),
     ) {
         return;
     }
@@ -25274,8 +25274,8 @@ pub unsafe extern "C" fn zif_array_reduce(
 }
 unsafe extern "C" fn php_is_true(mut zv: *mut zval) -> bool {
     match zval_get_type(zv) as ::core::ffi::c_int {
-        IS_TRUE => return true_0 != 0,
-        IS_FALSE => return false_0 != 0,
+        IS_TRUE => return php_zend_type_core::value_is_nonzero(true_0),
+        IS_FALSE => return php_zend_type_core::value_is_nonzero(false_0),
         _ => {
             let mut rv: bool = zend_is_true(zv);
             zval_ptr_dtor(zv as *mut zval);
@@ -25533,7 +25533,7 @@ pub unsafe extern "C" fn zif_array_filter(
             string_key = __key;
             operand = _z;
             if have_callback {
-                if use_type != 0 {
+                if php_zend_type_core::value_is_nonzero(use_type) {
                     if php_zend_type_core::ptr_is_absent(string_key.is_null()) {
                         let mut __z_5: *mut zval = key;
                         (*__z_5).value.lval = num_key as zend_long;
@@ -25892,7 +25892,7 @@ pub unsafe extern "C" fn zif_array_find(
         &raw mut fci_cache,
         ::core::ptr::null_mut::<zval>(),
         return_value,
-        false_0 != 0,
+        php_zend_type_core::value_is_nonzero(false_0),
     );
 }
 #[no_mangle]
@@ -26036,7 +26036,7 @@ pub unsafe extern "C" fn zif_array_find_key(
         &raw mut fci_cache,
         return_value,
         ::core::ptr::null_mut::<zval>(),
-        false_0 != 0,
+        php_zend_type_core::value_is_nonzero(false_0),
     );
 }
 #[no_mangle]

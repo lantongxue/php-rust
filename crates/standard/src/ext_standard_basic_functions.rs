@@ -4477,7 +4477,7 @@ unsafe extern "C" fn zend_parse_arg_bool(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_bool_ex(arg, dest, is_null, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_bool_ex(arg, dest, is_null, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_long_ex(
@@ -4516,7 +4516,7 @@ unsafe extern "C" fn zend_parse_arg_long(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_double(
@@ -4575,7 +4575,7 @@ unsafe extern "C" fn zend_parse_arg_str(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_string(
@@ -5124,7 +5124,7 @@ unsafe extern "C" fn zend_string_falloc(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_alloc(mut len: size_t, mut persistent: bool) -> *mut zend_string {
-    return zend_string_falloc(len, persistent, false_0 != 0);
+    return zend_string_falloc(len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_init(
@@ -9665,7 +9665,7 @@ unsafe extern "C" fn user_shutdown_function_call(mut zv: *mut zval) -> ::core::f
 }
 unsafe extern "C" fn user_tick_function_call(mut tick_fe: *mut user_tick_function_entry) {
     if !(*tick_fe).calling {
-        (*tick_fe).calling = true_0 != 0;
+        (*tick_fe).calling = php_zend_type_core::value_is_nonzero(true_0);
         zend_call_known_fcc(
             &raw mut (*tick_fe).fci_cache,
             ::core::ptr::null_mut::<zval>(),
@@ -9673,7 +9673,7 @@ unsafe extern "C" fn user_tick_function_call(mut tick_fe: *mut user_tick_functio
             (*tick_fe).params,
             ::core::ptr::null_mut::<HashTable>(),
         );
-        (*tick_fe).calling = false_0 != 0;
+        (*tick_fe).calling = php_zend_type_core::value_is_nonzero(false_0);
     }
 }
 unsafe extern "C" fn run_user_tick_functions(
@@ -10097,7 +10097,7 @@ pub unsafe extern "C" fn zif_register_shutdown_function(
         return;
     }
     zend_fcc_addref(&raw mut entry.fci_cache);
-    if entry.param_count != 0 {
+    if php_zend_type_core::value_is_nonzero(entry.param_count) {
         entry.params = _safe_emalloc(
             entry.param_count as size_t,
             ::core::mem::size_of::<zval>() as size_t,
@@ -12282,7 +12282,7 @@ pub unsafe extern "C" fn zif_register_tick_function(
         fci_cache: empty_fcall_info_cache,
         params: ::core::ptr::null_mut::<zval>(),
         param_count: 0 as uint32_t,
-        calling: false_0 != 0,
+        calling: php_zend_type_core::value_is_nonzero(false_0),
     };
     let mut fci: zend_fcall_info = _zend_fcall_info {
         size: 0,
@@ -12311,7 +12311,7 @@ pub unsafe extern "C" fn zif_register_tick_function(
         return;
     }
     zend_fcc_addref(&raw mut tick_fe.fci_cache);
-    if tick_fe.param_count != 0 {
+    if php_zend_type_core::value_is_nonzero(tick_fe.param_count) {
         tick_fe.params = _safe_emalloc(
             tick_fe.param_count as size_t,
             ::core::mem::size_of::<zval>() as size_t,
@@ -12436,7 +12436,7 @@ pub unsafe extern "C" fn zif_unregister_tick_function(
         fci_cache: empty_fcall_info_cache,
         params: ::core::ptr::null_mut::<zval>(),
         param_count: 0 as uint32_t,
-        calling: false_0 != 0,
+        calling: php_zend_type_core::value_is_nonzero(false_0),
     };
     let mut fci: zend_fcall_info = _zend_fcall_info {
         size: 0,

@@ -2312,7 +2312,7 @@ unsafe extern "C" fn zend_string_falloc(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_alloc(mut len: size_t, mut persistent: bool) -> *mut zend_string {
-    return zend_string_falloc(len, persistent, false_0 != 0);
+    return zend_string_falloc(len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_init(
@@ -2427,7 +2427,7 @@ unsafe extern "C" fn zend_string_realloc(
     mut len: size_t,
     mut persistent: bool,
 ) -> *mut zend_string {
-    return zend_string_frealloc(s, len, persistent, false_0 != 0);
+    return zend_string_frealloc(s, len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_free(mut s: *mut zend_string) {
@@ -2496,7 +2496,7 @@ unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
     {
         (*op).value.lval
     } else {
-        zval_get_long_func(op, false_0 != 0)
+        zval_get_long_func(op, php_zend_type_core::value_is_nonzero(false_0))
     };
 }
 #[inline(always)]
@@ -2590,7 +2590,7 @@ unsafe extern "C" fn smart_str_alloc(
     mut len: size_t,
     mut persistent: bool,
 ) -> size_t {
-    let mut result: size_t = smart_str_falloc(str, len, persistent, false_0 != 0);
+    let mut result: size_t = smart_str_falloc(str, len, persistent, php_zend_type_core::value_is_nonzero(false_0));
     return result;
 }
 #[inline(always)]
@@ -2603,7 +2603,7 @@ unsafe extern "C" fn smart_str_free_ex(mut str: *mut smart_str, mut persistent: 
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_free(mut str: *mut smart_str) {
-    smart_str_free_ex(str, false_0 != 0);
+    smart_str_free_ex(str, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_0(mut str: *mut smart_str) {
@@ -2638,7 +2638,7 @@ unsafe extern "C" fn smart_str_extract_ex(
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_extract(mut dest: *mut smart_str) -> *mut zend_string {
-    return smart_str_extract_ex(dest, false_0 != 0);
+    return smart_str_extract_ex(dest, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_appendc_ex(
@@ -2667,7 +2667,7 @@ unsafe extern "C" fn smart_str_fappendl_ex(
     }) != 0
         && new_len == -(1 as ::core::ffi::c_int) as size_t
     {
-        return false_0 != 0;
+        return php_zend_type_core::value_is_nonzero(false_0);
     }
     memcpy(
         (&raw mut (*(*dest).s).val as *mut ::core::ffi::c_char).offset((*(*dest).s).len as isize)
@@ -2676,7 +2676,7 @@ unsafe extern "C" fn smart_str_fappendl_ex(
         len,
     );
     (*(*dest).s).len = new_len;
-    return true_0 != 0;
+    return php_zend_type_core::value_is_nonzero(true_0);
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_appendl_ex(
@@ -2685,7 +2685,7 @@ unsafe extern "C" fn smart_str_appendl_ex(
     mut len: size_t,
     mut persistent: bool,
 ) {
-    smart_str_fappendl_ex(dest, str, len, persistent, false_0 != 0);
+    smart_str_fappendl_ex(dest, str, len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_append_ex(
@@ -2725,7 +2725,7 @@ unsafe extern "C" fn smart_str_append_unsigned_ex(
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_append_unsigned(mut dest: *mut smart_str, mut num: zend_ulong) {
-    smart_str_append_unsigned_ex(dest, num, false_0 != 0);
+    smart_str_append_unsigned_ex(dest, num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_appendl(
@@ -2733,22 +2733,22 @@ unsafe extern "C" fn smart_str_appendl(
     mut src: *const ::core::ffi::c_char,
     mut length: size_t,
 ) {
-    smart_str_appendl_ex(dest, src, length, false_0 != 0);
+    smart_str_appendl_ex(dest, src, length, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_appends(
     mut dest: *mut smart_str,
     mut src: *const ::core::ffi::c_char,
 ) {
-    smart_str_appendl_ex(dest, src, strlen(src), false_0 != 0);
+    smart_str_appendl_ex(dest, src, strlen(src), php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_append(mut dest: *mut smart_str, mut src: *const zend_string) {
-    smart_str_append_ex(dest, src, false_0 != 0);
+    smart_str_append_ex(dest, src, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_appendc(mut dest: *mut smart_str, mut ch: ::core::ffi::c_char) {
-    smart_str_appendc_ex(dest, ch, false_0 != 0);
+    smart_str_appendc_ex(dest, ch, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline]
 unsafe extern "C" fn php_base64_encode(
@@ -2871,7 +2871,7 @@ unsafe extern "C" fn php_stream_http_url_decode(
     mut component: *const zend_string,
 ) -> *mut zend_string {
     let mut decoded: *mut zend_string =
-        zend_string_alloc((*component).len, false_0 != 0) as *mut zend_string;
+        zend_string_alloc((*component).len, php_zend_type_core::value_is_nonzero(false_0)) as *mut zend_string;
     (*decoded).len = php_url_decode_ex(
         &raw mut (*decoded).val as *mut ::core::ffi::c_char,
         &raw const (*component).val as *const ::core::ffi::c_char,
@@ -2883,10 +2883,10 @@ unsafe extern "C" fn php_stream_http_url_component_has_cntrl(
     mut component: *const zend_string,
 ) -> bool {
     if php_zend_type_core::ptr_is_absent(component.is_null()) {
-        return false_0 != 0;
+        return php_zend_type_core::value_is_nonzero(false_0);
     }
     let mut decoded: *mut zend_string = php_stream_http_url_decode(component);
-    let mut has_cntrl: bool = false_0 != 0;
+    let mut has_cntrl: bool = php_zend_type_core::value_is_nonzero(false_0);
     let mut i: size_t = 0 as size_t;
     while i < (*decoded).len {
         if *(*__ctype_b_loc()).offset(
@@ -2896,7 +2896,7 @@ unsafe extern "C" fn php_stream_http_url_component_has_cntrl(
             & _IScntrl as ::core::ffi::c_int as ::core::ffi::c_ushort as ::core::ffi::c_int
             != 0
         {
-            has_cntrl = true_0 != 0;
+            has_cntrl = php_zend_type_core::value_is_nonzero(true_0);
             break;
         } else {
             i = i.wrapping_add(1);
@@ -3032,7 +3032,7 @@ unsafe extern "C" fn php_stream_http_response_headers_parse(
             != 0
             && *header_line_length == 0 as size_t
         {
-            return true_0 != 0;
+            return php_zend_type_core::value_is_nonzero(true_0);
         }
         if php_zend_type_core::ptr_is_present(header_line.is_null())
             && (*header_line as ::core::ffi::c_int == ' ' as i32
@@ -3052,7 +3052,7 @@ unsafe extern "C" fn php_stream_http_response_headers_parse(
                 http_folded_header_line,
                 http_folded_header_line_length,
             );
-            return true_0 != 0;
+            return php_zend_type_core::value_is_nonzero(true_0);
         }
     }
     let mut last_header_line_str: *mut zend_string = smart_str_extract(last_header);
@@ -3075,7 +3075,7 @@ unsafe extern "C" fn php_stream_http_response_headers_parse(
             if *last_header_name as ::core::ffi::c_int == ' ' as i32
                 || *last_header_name as ::core::ffi::c_int == '\t' as i32
             {
-                (*header_info).error = true_0 != 0;
+                (*header_info).error = php_zend_type_core::value_is_nonzero(true_0);
                 php_stream_wrapper_log_error(
                     wrapper,
                     options,
@@ -3083,7 +3083,7 @@ unsafe extern "C" fn php_stream_http_response_headers_parse(
                         as *const ::core::ffi::c_char,
                 );
                 zend_string_efree(last_header_line_str as *mut zend_string);
-                return false_0 != 0;
+                return php_zend_type_core::value_is_nonzero(false_0);
             }
             last_header_name = last_header_name.offset(1);
         }
@@ -3095,7 +3095,7 @@ unsafe extern "C" fn php_stream_http_response_headers_parse(
             last_header_value = last_header_value.offset(1);
         }
     } else {
-        (*header_info).error = true_0 != 0;
+        (*header_info).error = php_zend_type_core::value_is_nonzero(true_0);
         php_stream_wrapper_log_error(
             wrapper,
             options,
@@ -3103,9 +3103,9 @@ unsafe extern "C" fn php_stream_http_response_headers_parse(
                 as *const ::core::ffi::c_char,
         );
         zend_string_efree(last_header_line_str as *mut zend_string);
-        return false_0 != 0;
+        return php_zend_type_core::value_is_nonzero(false_0);
     }
-    let mut store_header: bool = true_0 != 0;
+    let mut store_header: bool = php_zend_type_core::value_is_nonzero(true_0);
     let mut tmpzval: *mut zval = ::core::ptr::null_mut::<zval>();
     if strncasecmp(
         last_header_line,
@@ -3131,7 +3131,7 @@ unsafe extern "C" fn php_stream_http_response_headers_parse(
         }
         let mut last_header_value_len: size_t = strlen(last_header_value);
         if last_header_value_len > HTTP_HEADER_MAX_LOCATION_SIZE as size_t {
-            (*header_info).error = true_0 != 0;
+            (*header_info).error = php_zend_type_core::value_is_nonzero(true_0);
             php_stream_wrapper_log_error(
                 wrapper,
                 options,
@@ -3140,7 +3140,7 @@ unsafe extern "C" fn php_stream_http_response_headers_parse(
                 HTTP_HEADER_MAX_LOCATION_SIZE,
             );
             zend_string_efree(last_header_line_str as *mut zend_string);
-            return false_0 != 0;
+            return php_zend_type_core::value_is_nonzero(false_0);
         }
         if php_zend_type_core::ptr_is_absent((*header_info).location.is_null()) {
             (*header_info).location = (if 0 != 0 {
@@ -3289,7 +3289,7 @@ unsafe extern "C" fn php_stream_http_response_headers_parse(
         ) == 0
     {
         if options & STREAM_ONLY_GET_HEADERS == 0 {
-            let mut decode: bool = true_0 != 0;
+            let mut decode: bool = php_zend_type_core::value_is_nonzero(true_0);
             if php_zend_type_core::ptr_is_present(context.is_null()) && {
                 tmpzval = php_stream_context_get_option(
                     context,
@@ -3310,7 +3310,7 @@ unsafe extern "C" fn php_stream_http_response_headers_parse(
                     (*stream).is_persistent() as uint8_t,
                 );
                 if php_zend_type_core::ptr_is_present((*header_info).transfer_encoding.is_null()) {
-                    store_header = false_0 != 0;
+                    store_header = php_zend_type_core::value_is_nonzero(false_0);
                 }
             }
         }
@@ -3332,7 +3332,7 @@ unsafe extern "C" fn php_stream_http_response_headers_parse(
     } else {
         zend_string_efree(last_header_line_str as *mut zend_string);
     }
-    return false_0 != 0;
+    return php_zend_type_core::value_is_nonzero(false_0);
 }
 unsafe extern "C" fn php_stream_url_wrap_http_ex(
     mut wrapper: *mut php_stream_wrapper,
@@ -3381,8 +3381,8 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
     let mut transport_string: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut errstr: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut have_header: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    let mut request_fulluri: bool = false_0 != 0;
-    let mut ignore_errors: bool = false_0 != 0;
+    let mut request_fulluri: bool = php_zend_type_core::value_is_nonzero(false_0);
+    let mut ignore_errors: bool = php_zend_type_core::value_is_nonzero(false_0);
     let mut timeout: timeval = timeval {
         tv_sec: 0,
         tv_usec: 0,
@@ -3426,7 +3426,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
         path,
         strlen(path),
         PHP_URI_COMPONENT_READ_MODE_RAW,
-        true_0 != 0,
+        php_zend_type_core::value_is_nonzero(true_0),
     );
     if php_zend_type_core::ptr_is_absent(resource.is_null()) {
         return ::core::ptr::null_mut::<php_stream>();
@@ -3472,7 +3472,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
                 context,
             );
         }
-        request_fulluri = true_0 != 0;
+        request_fulluri = php_zend_type_core::value_is_nonzero(true_0);
         use_ssl = 0 as ::core::ffi::c_int;
         use_proxy = 1 as ::core::ffi::c_int;
         transport_string =
@@ -3508,7 +3508,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
                 (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) == 0) as ::core::ffi::c_int;
-        if use_ssl != 0 && (*resource).port == 0 as zend_long {
+        if php_zend_type_core::value_is_nonzero(use_ssl) && (*resource).port == 0 as zend_long {
             (*resource).port = 443 as zend_long;
         } else if (*resource).port == 0 as zend_long {
             (*resource).port = 80 as zend_long;
@@ -3532,7 +3532,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
             transport_string = zend_strpprintf(
                 0 as size_t,
                 b"%s://%s:%ld\0" as *const u8 as *const ::core::ffi::c_char,
-                if use_ssl != 0 {
+                if php_zend_type_core::value_is_nonzero(use_ssl) {
                     b"ssl\0" as *const u8 as *const ::core::ffi::c_char
                 } else {
                     b"tcp\0" as *const u8 as *const ::core::ffi::c_char
@@ -3615,12 +3615,12 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
         errstr = ::core::ptr::null_mut::<zend_string>();
     }
     zend_string_release(transport_string as *mut zend_string);
-    if php_zend_type_core::ptr_is_present(stream.is_null()) && use_proxy != 0 && use_ssl != 0 {
+    if php_zend_type_core::ptr_is_present(stream.is_null()) && php_zend_type_core::value_is_nonzero(use_proxy) && php_zend_type_core::value_is_nonzero(use_ssl) {
         let mut header: smart_str = smart_str {
             s: ::core::ptr::null_mut::<zend_string>(),
             a: 0,
         };
-        let mut reset_ssl_peer_name: bool = false_0 != 0;
+        let mut reset_ssl_peer_name: bool = php_zend_type_core::value_is_nonzero(false_0);
         if php_zend_type_core::ptr_is_absent(context.is_null()) || {
             tmpzval = php_stream_context_get_option(
                 context,
@@ -3649,7 +3649,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
                 &raw mut ssl_proxy_peer_name,
             );
             zval_ptr_dtor(&raw mut ssl_proxy_peer_name);
-            reset_ssl_peer_name = true_0 != 0;
+            reset_ssl_peer_name = php_zend_type_core::value_is_nonzero(true_0);
         }
         smart_str_appendl(
             &raw mut header,
@@ -3834,7 +3834,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
                 NULL_1,
             );
         }
-        if header_init != 0 && php_zend_type_core::ptr_is_present(context.is_null()) && {
+        if php_zend_type_core::value_is_nonzero(header_init) && php_zend_type_core::ptr_is_present(context.is_null()) && {
             tmpzval = php_stream_context_get_option(
                 context,
                 b"http\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3857,7 +3857,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
                 && (*(*tmpzval).value.str_0).len > 0 as size_t
             {
                 if php_zend_type_core::value_is_zero(redirected)
-                    || redirect_keep_method != 0
+                    || php_zend_type_core::value_is_nonzero(redirect_keep_method)
                     || zend_string_equals_cstr(
                         (*tmpzval).value.str_0,
                         b"GET\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3995,7 +3995,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
                     3 as ::core::ffi::c_int,
                 );
             }
-            if php_zend_type_core::ptr_is_present(tmp.is_null()) && (*tmp).len != 0 {
+            if php_zend_type_core::ptr_is_present(tmp.is_null()) && php_zend_type_core::value_is_nonzero((*tmp).len) {
                 let mut s_0: *mut ::core::ffi::c_char =
                     ::core::ptr::null_mut::<::core::ffi::c_char>();
                 let mut t: *mut ::core::ffi::c_char =
@@ -4089,8 +4089,8 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
                 ) {
                     have_header |= HTTP_HEADER_CONNECTION;
                 }
-                if use_proxy != 0
-                    && use_ssl != 0
+                if php_zend_type_core::value_is_nonzero(use_proxy)
+                    && php_zend_type_core::value_is_nonzero(use_ssl)
                     && {
                         s_0 = strstr(
                             t,
@@ -4226,7 +4226,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
                 &raw mut req_buf,
                 &raw mut (*(*resource).host).val as *mut ::core::ffi::c_char,
             );
-            if use_ssl != 0
+            if php_zend_type_core::value_is_nonzero(use_ssl)
                 && (*resource).port != 443 as zend_long
                 && (*resource).port != 0 as zend_long
                 || php_zend_type_core::value_is_zero(use_ssl)
@@ -4353,7 +4353,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
             }
         }
         if php_zend_type_core::ptr_is_present(user_headers.is_null()) {
-            if (header_init != 0 || redirect_keep_method != 0)
+            if (php_zend_type_core::value_is_nonzero(header_init) || php_zend_type_core::value_is_nonzero(redirect_keep_method))
                 && php_zend_type_core::ptr_is_present(context.is_null())
                 && have_header & HTTP_HEADER_CONTENT_LENGTH == 0
                 && {
@@ -4388,7 +4388,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
             );
             _efree(user_headers as *mut ::core::ffi::c_void);
         }
-        if (header_init != 0 || redirect_keep_method != 0)
+        if (php_zend_type_core::value_is_nonzero(header_init) || php_zend_type_core::value_is_nonzero(redirect_keep_method))
             && php_zend_type_core::ptr_is_present(context.is_null())
             && {
                 tmpzval = php_stream_context_get_option(
@@ -4641,12 +4641,12 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
                         current_block = 3625391066968534952;
                         break;
                     } else {
-                        last_line = true_0 != 0;
+                        last_line = php_zend_type_core::value_is_nonzero(true_0);
                     }
                 } else if *http_header_line as ::core::ffi::c_int == '\n' as i32 {
-                    last_line = true_0 != 0;
+                    last_line = php_zend_type_core::value_is_nonzero(true_0);
                 } else {
-                    last_line = false_0 != 0;
+                    last_line = php_zend_type_core::value_is_nonzero(false_0);
                 }
                 if php_zend_type_core::ptr_is_present(last_header.s.is_null()) {
                     let mut folded: bool = php_stream_http_response_headers_parse(
@@ -4828,7 +4828,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
                                         header_info.location =
                                             ::core::ptr::null_mut::<::core::ffi::c_char>();
                                     }
-                                    if use_ssl != 0 && (*resource).port != 443 as zend_long
+                                    if php_zend_type_core::value_is_nonzero(use_ssl) && (*resource).port != 443 as zend_long
                                         || php_zend_type_core::value_is_zero(use_ssl) && (*resource).port != 80 as zend_long
                                     {
                                         zend_spprintf(
@@ -4867,7 +4867,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
                                     new_path,
                                     strlen(new_path),
                                     PHP_URI_COMPONENT_READ_MODE_RAW,
-                                    true_0 != 0,
+                                    php_zend_type_core::value_is_nonzero(true_0),
                                 );
                                 if php_zend_type_core::ptr_is_absent(new_resource.is_null()) {
                                     php_stream_wrapper_log_error(
@@ -4879,7 +4879,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
                                     );
                                     _efree(new_path as *mut ::core::ffi::c_void);
                                 } else {
-                                    let mut default_port: zend_long = (if use_ssl != 0 {
+                                    let mut default_port: zend_long = (if php_zend_type_core::value_is_nonzero(use_ssl) {
                                         443 as ::core::ffi::c_int
                                     } else {
                                         80 as ::core::ffi::c_int
@@ -4908,11 +4908,11 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
                                                     as *mut ::core::ffi::c_char,
                                                 (*(*new_resource).host).len,
                                             ) == 0)
-                                        && (if (*resource).port != 0 {
+                                        && (if php_zend_type_core::value_is_nonzero((*resource).port) {
                                             (*resource).port
                                         } else {
                                             default_port
-                                        }) == (if (*new_resource).port != 0 {
+                                        }) == (if php_zend_type_core::value_is_nonzero((*new_resource).port) {
                                             (*new_resource).port
                                         } else {
                                             default_port
@@ -5029,7 +5029,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
         php_uri_struct_free(resource);
     }
     if php_zend_type_core::ptr_is_present(stream.is_null()) {
-        if header_init != 0 {
+        if php_zend_type_core::value_is_nonzero(header_init) {
             let mut _z1: *mut zval = &raw mut (*stream).wrapperdata;
             let mut _z2: *const zval = response_header;
             let mut _gc: *mut zend_refcounted = (*_z2).value.counted;

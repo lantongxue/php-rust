@@ -1390,7 +1390,7 @@ unsafe extern "C" fn zend_parse_arg_str(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_string(
@@ -1590,7 +1590,7 @@ pub unsafe extern "C" fn php_load_extension(
             .offset(strlen(extension_dir).wrapping_sub(1 as size_t) as isize)
             as ::core::ffi::c_int
             == '/' as i32) as ::core::ffi::c_int;
-        if slash_suffix != 0 {
+        if php_zend_type_core::value_is_nonzero(slash_suffix) {
             zend_spprintf(
                 &raw mut libpath,
                 0 as size_t,
@@ -1614,7 +1614,7 @@ pub unsafe extern "C" fn php_load_extension(
     handle = php_load_shlib(libpath, &raw mut err1);
     if php_zend_type_core::ptr_is_absent(handle.is_null()) {
         let mut orig_libpath: *mut ::core::ffi::c_char = libpath;
-        if slash_suffix != 0 {
+        if php_zend_type_core::value_is_nonzero(slash_suffix) {
             zend_spprintf(
                 &raw mut libpath,
                 0 as size_t,
@@ -1753,14 +1753,14 @@ pub unsafe extern "C" fn php_load_extension(
         return FAILURE as ::core::ffi::c_int;
     }
     (*module_entry).handle = handle;
-    if (type_0 == MODULE_TEMPORARY || start_now != 0)
+    if (type_0 == MODULE_TEMPORARY || php_zend_type_core::value_is_nonzero(start_now))
         && zend_startup_module_ex(module_entry) as ::core::ffi::c_int
             == FAILURE as ::core::ffi::c_int
     {
         dlclose(handle);
         return FAILURE as ::core::ffi::c_int;
     }
-    if (type_0 == MODULE_TEMPORARY || start_now != 0)
+    if (type_0 == MODULE_TEMPORARY || php_zend_type_core::value_is_nonzero(start_now))
         && (*module_entry).request_startup_func.is_some()
     {
         if (*module_entry)

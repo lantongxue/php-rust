@@ -2801,7 +2801,7 @@ unsafe extern "C" fn _array_finit_ex(
     };
     if php_zend_type_core::ptr_is_absent(ht.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         (*arg).u1.type_info = IS_NULL as uint32_t;
-        return false_0 != 0;
+        return php_zend_type_core::value_is_nonzero(false_0);
     }
     if (zend_hash_real_finit(ht as *mut HashTable, packed, 1 as ::core::ffi::c_int != 0)
         as ::core::ffi::c_int
@@ -2810,13 +2810,13 @@ unsafe extern "C" fn _array_finit_ex(
     {
         _efree(ht as *mut ::core::ffi::c_void);
         (*arg).u1.type_info = IS_NULL as uint32_t;
-        return false_0 != 0;
+        return php_zend_type_core::value_is_nonzero(false_0);
     }
     let mut __arr: *mut zend_array = ht;
     let mut __z: *mut zval = arg;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    return true_0 != 0;
+    return php_zend_type_core::value_is_nonzero(true_0);
 }
 #[inline(always)]
 unsafe extern "C" fn add_assoc_long(
@@ -2934,7 +2934,7 @@ unsafe extern "C" fn zend_parse_arg_bool(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_bool_ex(arg, dest, is_null, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_bool_ex(arg, dest, is_null, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_long_ex(
@@ -2973,7 +2973,7 @@ unsafe extern "C" fn zend_parse_arg_long(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_str_ex(
@@ -3006,7 +3006,7 @@ unsafe extern "C" fn zend_parse_arg_str(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_string(
@@ -3566,7 +3566,7 @@ unsafe extern "C" fn zend_string_falloc(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_alloc(mut len: size_t, mut persistent: bool) -> *mut zend_string {
-    return zend_string_falloc(len, persistent, false_0 != 0);
+    return zend_string_falloc(len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_safe_falloc(
@@ -3637,7 +3637,7 @@ unsafe extern "C" fn zend_string_safe_alloc(
     mut l: size_t,
     mut persistent: bool,
 ) -> *mut zend_string {
-    return zend_string_safe_falloc(n, m, l, persistent, false_0 != 0);
+    return zend_string_safe_falloc(n, m, l, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_init(
@@ -3701,7 +3701,7 @@ unsafe extern "C" fn zend_string_init_fast(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> *mut zend_string {
-    return zend_string_finit_fast(str, len, false_0 != 0);
+    return zend_string_finit_fast(str, len, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
@@ -3800,7 +3800,7 @@ unsafe extern "C" fn zend_string_realloc(
     mut len: size_t,
     mut persistent: bool,
 ) -> *mut zend_string {
-    return zend_string_frealloc(s, len, persistent, false_0 != 0);
+    return zend_string_frealloc(s, len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_fextend(
@@ -3976,7 +3976,7 @@ unsafe extern "C" fn zend_string_truncate(
     mut len: size_t,
     mut persistent: bool,
 ) -> *mut zend_string {
-    return zend_string_ftruncate(s, len, persistent, false_0 != 0);
+    return zend_string_ftruncate(s, len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_efree(mut s: *mut zend_string) {
@@ -4252,7 +4252,7 @@ unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
     {
         (*op).value.lval
     } else {
-        zval_get_long_func(op, false_0 != 0)
+        zval_get_long_func(op, php_zend_type_core::value_is_nonzero(false_0))
     };
 }
 #[inline(always)]
@@ -4307,11 +4307,11 @@ unsafe extern "C" fn zval_try_get_tmp_string(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_tolower(mut str: *mut zend_string) -> *mut zend_string {
-    return zend_string_tolower_ex(str, false_0 != 0);
+    return zend_string_tolower_ex(str, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_toupper(mut str: *mut zend_string) -> *mut zend_string {
-    return zend_string_toupper_ex(str, false_0 != 0);
+    return zend_string_toupper_ex(str, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_print_ulong_to_buf(
@@ -4926,14 +4926,14 @@ pub unsafe extern "C" fn zif_strspn(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    php_spn_common_handler(execute_data, return_value, true_0 != 0);
+    php_spn_common_handler(execute_data, return_value, php_zend_type_core::value_is_nonzero(true_0));
 }
 #[no_mangle]
 pub unsafe extern "C" fn zif_strcspn(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    php_spn_common_handler(execute_data, return_value, false_0 != 0);
+    php_spn_common_handler(execute_data, return_value, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[no_mangle]
 pub unsafe extern "C" fn zif_nl_langinfo(
@@ -5368,7 +5368,7 @@ pub unsafe extern "C" fn zflf_trim_1(mut return_value: *mut zval, mut arg1: *mut
             zend_gc_addref(&raw mut (*_gc).gc);
         }
         arg1 = &raw mut str_tmp;
-        if !zend_parse_arg_str_ex(arg1, &raw mut str, false_0 != 0, 1 as uint32_t, true_0 != 0) {
+        if !zend_parse_arg_str_ex(arg1, &raw mut str, php_zend_type_core::value_is_nonzero(false_0), 1 as uint32_t, php_zend_type_core::value_is_nonzero(true_0)) {
             zend_wrong_parameter_type_error(1 as uint32_t, Z_EXPECTED_STRING, arg1);
             current_block = 18421233573721953304;
         } else {
@@ -5431,7 +5431,7 @@ pub unsafe extern "C" fn zflf_trim_2(
             zend_gc_addref(&raw mut (*_gc).gc);
         }
         arg1 = &raw mut str_tmp;
-        if !zend_parse_arg_str_ex(arg1, &raw mut str, false_0 != 0, 1 as uint32_t, true_0 != 0) {
+        if !zend_parse_arg_str_ex(arg1, &raw mut str, php_zend_type_core::value_is_nonzero(false_0), 1 as uint32_t, php_zend_type_core::value_is_nonzero(true_0)) {
             zend_wrong_parameter_type_error(1 as uint32_t, Z_EXPECTED_STRING, arg1);
             current_block = 12922015348807595752;
         } else {
@@ -5457,9 +5457,9 @@ pub unsafe extern "C" fn zflf_trim_2(
                 if !zend_parse_arg_str_ex(
                     arg2,
                     &raw mut what,
-                    false_0 != 0,
+                    php_zend_type_core::value_is_nonzero(false_0),
                     2 as uint32_t,
-                    true_0 != 0,
+                    php_zend_type_core::value_is_nonzero(true_0),
                 ) {
                     zend_wrong_parameter_type_error(2 as uint32_t, Z_EXPECTED_STRING, arg2);
                     current_block = 12922015348807595752;
@@ -5723,7 +5723,7 @@ pub unsafe extern "C" fn zif_wordwrap(
     let input_len = (*text).len;
     let separator = ::core::slice::from_raw_parts(breakchar.cast::<u8>(), breakchar_len);
     let width = linelength.max(0) as usize;
-    let fallible = true_0 != 0;
+    let fallible = php_zend_type_core::value_is_nonzero(true_0);
     let mut newtext;
     if separator.len() == 1 && !docut {
         newtext = zend_string_finit(input_ptr.cast(), input_len, false, fallible);
@@ -6374,7 +6374,7 @@ pub unsafe extern "C" fn php_implode(
                 if val <= 0 as zend_long {
                     len = len.wrapping_add(1);
                 }
-                while val != 0 {
+                while php_zend_type_core::value_is_nonzero(val) {
                     val /= 10 as zend_long;
                     len = len.wrapping_add(1);
                 }
@@ -6395,12 +6395,12 @@ pub unsafe extern "C" fn php_implode(
         (*glue).len,
         len,
         0 as ::core::ffi::c_int != 0,
-        true_0 != 0,
+        php_zend_type_core::value_is_nonzero(true_0),
     ) as *mut zend_string;
     if php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         while ptr > strings {
             ptr = ptr.offset(-1);
-            if php_zend_type_core::ptr_is_present((*ptr).str_0.is_null()) && (*ptr).lval != 0 {
+            if php_zend_type_core::ptr_is_present((*ptr).str_0.is_null()) && php_zend_type_core::value_is_nonzero((*ptr).lval) {
                 zend_string_release_ex(
                     (*ptr).str_0 as *mut zend_string,
                     0 as ::core::ffi::c_int != 0,
@@ -6425,7 +6425,7 @@ pub unsafe extern "C" fn php_implode(
                     as *const ::core::ffi::c_void,
                 (*(*ptr).str_0).len,
             );
-            if (*ptr).lval != 0 {
+            if php_zend_type_core::value_is_nonzero((*ptr).lval) {
                 zend_string_release_ex(
                     (*ptr).str_0 as *mut zend_string,
                     0 as ::core::ffi::c_int != 0,
@@ -6600,7 +6600,7 @@ pub unsafe extern "C" fn zif_implode(
 #[no_mangle]
 pub unsafe extern "C" fn zflf_implode_1(mut return_value: *mut zval, mut arg1: *mut zval) {
     let mut pieces: *mut zval = ::core::ptr::null_mut::<zval>();
-    if !zend_parse_arg_array(arg1, &raw mut pieces, false_0 != 0, false_0 != 0) {
+    if !zend_parse_arg_array(arg1, &raw mut pieces, php_zend_type_core::value_is_nonzero(false_0), php_zend_type_core::value_is_nonzero(false_0)) {
         zend_type_error(
             b"%s(): If argument #1 ($separator) is of type string, argument #2 ($array) must be of type array, null given\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -6639,7 +6639,7 @@ pub unsafe extern "C" fn zflf_implode_2(
             zend_gc_addref(&raw mut (*_gc).gc);
         }
         arg1 = &raw mut str_tmp;
-        if !zend_parse_arg_str_ex(arg1, &raw mut str, false_0 != 0, 1 as uint32_t, true_0 != 0) {
+        if !zend_parse_arg_str_ex(arg1, &raw mut str, php_zend_type_core::value_is_nonzero(false_0), 1 as uint32_t, php_zend_type_core::value_is_nonzero(true_0)) {
             zend_wrong_parameter_type_error(1 as uint32_t, Z_EXPECTED_STRING, arg1);
             current_block = 14576567515993809846;
         } else {
@@ -6648,7 +6648,7 @@ pub unsafe extern "C" fn zflf_implode_2(
     }
     match current_block {
         12039483399334584727 => {
-            if !zend_parse_arg_array(arg2, &raw mut pieces, true_0 != 0, false_0 != 0) {
+            if !zend_parse_arg_array(arg2, &raw mut pieces, php_zend_type_core::value_is_nonzero(true_0), php_zend_type_core::value_is_nonzero(false_0)) {
                 zend_wrong_parameter_type_error(2 as uint32_t, Z_EXPECTED_ARRAY_OR_NULL, arg2);
             } else if php_zend_type_core::ptr_is_absent(pieces.is_null()) {
                 zend_type_error(
@@ -7527,7 +7527,7 @@ pub unsafe extern "C" fn zflf_dirname_1(mut return_value: *mut zval, mut arg1: *
             zend_gc_addref(&raw mut (*_gc).gc);
         }
         arg1 = &raw mut str_tmp;
-        if !zend_parse_arg_str_ex(arg1, &raw mut str, false_0 != 0, 1 as uint32_t, true_0 != 0) {
+        if !zend_parse_arg_str_ex(arg1, &raw mut str, php_zend_type_core::value_is_nonzero(false_0), 1 as uint32_t, php_zend_type_core::value_is_nonzero(true_0)) {
             zend_wrong_parameter_type_error(1 as uint32_t, Z_EXPECTED_STRING, arg1);
             current_block = 1516880019820028820;
         } else {
@@ -7572,7 +7572,7 @@ pub unsafe extern "C" fn zflf_dirname_2(
             zend_gc_addref(&raw mut (*_gc).gc);
         }
         arg1 = &raw mut str_tmp;
-        if !zend_parse_arg_str_ex(arg1, &raw mut str, false_0 != 0, 1 as uint32_t, true_0 != 0) {
+        if !zend_parse_arg_str_ex(arg1, &raw mut str, php_zend_type_core::value_is_nonzero(false_0), 1 as uint32_t, php_zend_type_core::value_is_nonzero(true_0)) {
             zend_wrong_parameter_type_error(1 as uint32_t, Z_EXPECTED_STRING, arg1);
             current_block = 13918099807211348765;
         } else {
@@ -7585,9 +7585,9 @@ pub unsafe extern "C" fn zflf_dirname_2(
                 arg2,
                 &raw mut levels,
                 ::core::ptr::null_mut::<bool>(),
-                false_0 != 0,
+                php_zend_type_core::value_is_nonzero(false_0),
                 2 as uint32_t,
-                true_0 != 0,
+                php_zend_type_core::value_is_nonzero(true_0),
             ) {
                 zend_wrong_parameter_type_error(2 as uint32_t, Z_EXPECTED_LONG, arg2);
             } else {
@@ -7900,7 +7900,7 @@ pub unsafe extern "C" fn php_strspn(
         characters,
         haystack_end,
         characters_end,
-        true_0 != 0,
+        php_zend_type_core::value_is_nonzero(true_0),
     );
 }
 #[no_mangle]
@@ -7915,7 +7915,7 @@ pub unsafe extern "C" fn php_strcspn(
         characters,
         haystack_end,
         characters_end,
-        false_0 != 0,
+        php_zend_type_core::value_is_nonzero(false_0),
     );
 }
 #[no_mangle]
@@ -8315,9 +8315,9 @@ pub unsafe extern "C" fn zflf_strstr_2(
         if !zend_parse_arg_str_ex(
             arg1,
             &raw mut haystack,
-            false_0 != 0,
+            php_zend_type_core::value_is_nonzero(false_0),
             1 as uint32_t,
-            true_0 != 0,
+            php_zend_type_core::value_is_nonzero(true_0),
         ) {
             zend_wrong_parameter_type_error(1 as uint32_t, Z_EXPECTED_STRING, arg1);
             current_block = 637360645613319444;
@@ -8344,9 +8344,9 @@ pub unsafe extern "C" fn zflf_strstr_2(
                 if !zend_parse_arg_str_ex(
                     arg2,
                     &raw mut needle,
-                    false_0 != 0,
+                    php_zend_type_core::value_is_nonzero(false_0),
                     2 as uint32_t,
-                    true_0 != 0,
+                    php_zend_type_core::value_is_nonzero(true_0),
                 ) {
                     zend_wrong_parameter_type_error(2 as uint32_t, Z_EXPECTED_STRING, arg2);
                     current_block = 637360645613319444;
@@ -8357,7 +8357,7 @@ pub unsafe extern "C" fn zflf_strstr_2(
             match current_block {
                 637360645613319444 => {}
                 _ => {
-                    _zend_strstr(return_value, haystack, needle, false_0 != 0);
+                    _zend_strstr(return_value, haystack, needle, php_zend_type_core::value_is_nonzero(false_0));
                 }
             }
         }
@@ -8408,9 +8408,9 @@ pub unsafe extern "C" fn zflf_strstr_3(
         if !zend_parse_arg_str_ex(
             arg1,
             &raw mut haystack,
-            false_0 != 0,
+            php_zend_type_core::value_is_nonzero(false_0),
             1 as uint32_t,
-            true_0 != 0,
+            php_zend_type_core::value_is_nonzero(true_0),
         ) {
             zend_wrong_parameter_type_error(1 as uint32_t, Z_EXPECTED_STRING, arg1);
             current_block = 2625797184610303869;
@@ -8437,9 +8437,9 @@ pub unsafe extern "C" fn zflf_strstr_3(
                 if !zend_parse_arg_str_ex(
                     arg2,
                     &raw mut needle,
-                    false_0 != 0,
+                    php_zend_type_core::value_is_nonzero(false_0),
                     2 as uint32_t,
-                    true_0 != 0,
+                    php_zend_type_core::value_is_nonzero(true_0),
                 ) {
                     zend_wrong_parameter_type_error(2 as uint32_t, Z_EXPECTED_STRING, arg2);
                     current_block = 2625797184610303869;
@@ -8454,9 +8454,9 @@ pub unsafe extern "C" fn zflf_strstr_3(
                         arg3,
                         &raw mut part,
                         ::core::ptr::null_mut::<bool>(),
-                        false_0 != 0,
+                        php_zend_type_core::value_is_nonzero(false_0),
                         3 as uint32_t,
-                        true_0 != 0,
+                        php_zend_type_core::value_is_nonzero(true_0),
                     ) {
                         zend_wrong_parameter_type_error(3 as uint32_t, Z_EXPECTED_BOOL, arg3);
                     } else {
@@ -8624,9 +8624,9 @@ pub unsafe extern "C" fn zflf_str_contains_2(
         if !zend_parse_arg_str_ex(
             arg1,
             &raw mut haystack,
-            false_0 != 0,
+            php_zend_type_core::value_is_nonzero(false_0),
             1 as uint32_t,
-            true_0 != 0,
+            php_zend_type_core::value_is_nonzero(true_0),
         ) {
             zend_wrong_parameter_type_error(1 as uint32_t, Z_EXPECTED_STRING, arg1);
             current_block = 16055982119779024046;
@@ -8653,9 +8653,9 @@ pub unsafe extern "C" fn zflf_str_contains_2(
                 if !zend_parse_arg_str_ex(
                     arg2,
                     &raw mut needle,
-                    false_0 != 0,
+                    php_zend_type_core::value_is_nonzero(false_0),
                     2 as uint32_t,
-                    true_0 != 0,
+                    php_zend_type_core::value_is_nonzero(true_0),
                 ) {
                     zend_wrong_parameter_type_error(2 as uint32_t, Z_EXPECTED_STRING, arg2);
                     current_block = 16055982119779024046;
@@ -8835,9 +8835,9 @@ pub unsafe extern "C" fn zflf_str_starts_with_2(
         if !zend_parse_arg_str_ex(
             arg1,
             &raw mut haystack,
-            false_0 != 0,
+            php_zend_type_core::value_is_nonzero(false_0),
             1 as uint32_t,
-            true_0 != 0,
+            php_zend_type_core::value_is_nonzero(true_0),
         ) {
             zend_wrong_parameter_type_error(1 as uint32_t, Z_EXPECTED_STRING, arg1);
             current_block = 14988203446100952756;
@@ -8864,9 +8864,9 @@ pub unsafe extern "C" fn zflf_str_starts_with_2(
                 if !zend_parse_arg_str_ex(
                     arg2,
                     &raw mut needle,
-                    false_0 != 0,
+                    php_zend_type_core::value_is_nonzero(false_0),
                     2 as uint32_t,
-                    true_0 != 0,
+                    php_zend_type_core::value_is_nonzero(true_0),
                 ) {
                     zend_wrong_parameter_type_error(2 as uint32_t, Z_EXPECTED_STRING, arg2);
                     current_block = 14988203446100952756;
@@ -9227,9 +9227,9 @@ pub unsafe extern "C" fn zflf_strpos_2(
         if !zend_parse_arg_str_ex(
             arg1,
             &raw mut haystack,
-            false_0 != 0,
+            php_zend_type_core::value_is_nonzero(false_0),
             1 as uint32_t,
-            true_0 != 0,
+            php_zend_type_core::value_is_nonzero(true_0),
         ) {
             zend_wrong_parameter_type_error(1 as uint32_t, Z_EXPECTED_STRING, arg1);
             current_block = 6238227271353945970;
@@ -9256,9 +9256,9 @@ pub unsafe extern "C" fn zflf_strpos_2(
                 if !zend_parse_arg_str_ex(
                     arg2,
                     &raw mut needle,
-                    false_0 != 0,
+                    php_zend_type_core::value_is_nonzero(false_0),
                     2 as uint32_t,
-                    true_0 != 0,
+                    php_zend_type_core::value_is_nonzero(true_0),
                 ) {
                     zend_wrong_parameter_type_error(2 as uint32_t, Z_EXPECTED_STRING, arg2);
                     current_block = 6238227271353945970;
@@ -9320,9 +9320,9 @@ pub unsafe extern "C" fn zflf_strpos_3(
         if !zend_parse_arg_str_ex(
             arg1,
             &raw mut haystack,
-            false_0 != 0,
+            php_zend_type_core::value_is_nonzero(false_0),
             1 as uint32_t,
-            true_0 != 0,
+            php_zend_type_core::value_is_nonzero(true_0),
         ) {
             zend_wrong_parameter_type_error(1 as uint32_t, Z_EXPECTED_STRING, arg1);
             current_block = 3776450434910594436;
@@ -9349,9 +9349,9 @@ pub unsafe extern "C" fn zflf_strpos_3(
                 if !zend_parse_arg_str_ex(
                     arg2,
                     &raw mut needle,
-                    false_0 != 0,
+                    php_zend_type_core::value_is_nonzero(false_0),
                     2 as uint32_t,
-                    true_0 != 0,
+                    php_zend_type_core::value_is_nonzero(true_0),
                 ) {
                     zend_wrong_parameter_type_error(2 as uint32_t, Z_EXPECTED_STRING, arg2);
                     current_block = 3776450434910594436;
@@ -9366,9 +9366,9 @@ pub unsafe extern "C" fn zflf_strpos_3(
                         arg3,
                         &raw mut offset,
                         ::core::ptr::null_mut::<bool>(),
-                        false_0 != 0,
+                        php_zend_type_core::value_is_nonzero(false_0),
                         3 as uint32_t,
-                        true_0 != 0,
+                        php_zend_type_core::value_is_nonzero(true_0),
                     ) {
                         zend_wrong_parameter_type_error(3 as uint32_t, Z_EXPECTED_LONG, arg3);
                     } else {
@@ -10370,7 +10370,7 @@ pub unsafe extern "C" fn zif_chunk_split(
             1 as size_t,
             endlen,
             0 as ::core::ffi::c_int != 0,
-            true_0 != 0,
+            php_zend_type_core::value_is_nonzero(true_0),
         ) as *mut zend_string;
         if php_zend_type_core::ptr_is_absent(result.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             return;
@@ -10659,7 +10659,7 @@ pub unsafe extern "C" fn zflf_substr_2(
             zend_gc_addref(&raw mut (*_gc).gc);
         }
         arg1 = &raw mut str_tmp;
-        if !zend_parse_arg_str_ex(arg1, &raw mut str, false_0 != 0, 1 as uint32_t, true_0 != 0) {
+        if !zend_parse_arg_str_ex(arg1, &raw mut str, php_zend_type_core::value_is_nonzero(false_0), 1 as uint32_t, php_zend_type_core::value_is_nonzero(true_0)) {
             zend_wrong_parameter_type_error(1 as uint32_t, Z_EXPECTED_STRING, arg1);
             current_block = 16361558663399421057;
         } else {
@@ -10672,13 +10672,13 @@ pub unsafe extern "C" fn zflf_substr_2(
                 arg2,
                 &raw mut f,
                 ::core::ptr::null_mut::<bool>(),
-                false_0 != 0,
+                php_zend_type_core::value_is_nonzero(false_0),
                 2 as uint32_t,
-                true_0 != 0,
+                php_zend_type_core::value_is_nonzero(true_0),
             ) {
                 zend_wrong_parameter_type_error(2 as uint32_t, Z_EXPECTED_LONG, arg2);
             } else {
-                _zend_substr(return_value, str, f, true_0 != 0, 0 as zend_long);
+                _zend_substr(return_value, str, f, php_zend_type_core::value_is_nonzero(true_0), 0 as zend_long);
             }
         }
         _ => {}
@@ -10718,7 +10718,7 @@ pub unsafe extern "C" fn zflf_substr_3(
             zend_gc_addref(&raw mut (*_gc).gc);
         }
         arg1 = &raw mut str_tmp;
-        if !zend_parse_arg_str_ex(arg1, &raw mut str, false_0 != 0, 1 as uint32_t, true_0 != 0) {
+        if !zend_parse_arg_str_ex(arg1, &raw mut str, php_zend_type_core::value_is_nonzero(false_0), 1 as uint32_t, php_zend_type_core::value_is_nonzero(true_0)) {
             zend_wrong_parameter_type_error(1 as uint32_t, Z_EXPECTED_STRING, arg1);
             current_block = 5227983952542347190;
         } else {
@@ -10731,18 +10731,18 @@ pub unsafe extern "C" fn zflf_substr_3(
                 arg2,
                 &raw mut f,
                 ::core::ptr::null_mut::<bool>(),
-                false_0 != 0,
+                php_zend_type_core::value_is_nonzero(false_0),
                 2 as uint32_t,
-                true_0 != 0,
+                php_zend_type_core::value_is_nonzero(true_0),
             ) {
                 zend_wrong_parameter_type_error(2 as uint32_t, Z_EXPECTED_LONG, arg2);
             } else if !zend_parse_arg_long_ex(
                 arg3,
                 &raw mut l,
                 &raw mut len_is_null,
-                true_0 != 0,
+                php_zend_type_core::value_is_nonzero(true_0),
                 3 as uint32_t,
-                true_0 != 0,
+                php_zend_type_core::value_is_nonzero(true_0),
             ) {
                 zend_wrong_parameter_type_error(3 as uint32_t, Z_EXPECTED_LONG_OR_NULL, arg3);
             } else {
@@ -11997,7 +11997,7 @@ unsafe extern "C" fn php_strtr_array_ex(
     let mut len: size_t = 0;
     let mut pos: size_t = 0;
     let mut old_pos: size_t = 0;
-    let mut has_num_keys: bool = false_0 != 0;
+    let mut has_num_keys: bool = php_zend_type_core::value_is_nonzero(false_0);
     let mut minlen: size_t = (128 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t;
     let mut maxlen: size_t = 0 as size_t;
     let mut str_hash: HashTable = _zend_array {
@@ -12072,7 +12072,7 @@ unsafe extern "C" fn php_strtr_array_ex(
         {
             str_key = __key;
             if php_zend_type_core::ptr_is_absent(str_key.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-                has_num_keys = true_0 != 0;
+                has_num_keys = php_zend_type_core::value_is_nonzero(true_0);
             } else {
                 len = (*str_key).len;
                 if (len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -12372,7 +12372,7 @@ unsafe extern "C" fn php_char_to_str_ex(
             to_len.wrapping_sub(1 as size_t),
             (*str).len,
             0 as ::core::ffi::c_int != 0,
-            true_0 != 0,
+            php_zend_type_core::value_is_nonzero(true_0),
         ) as *mut zend_string;
         if php_zend_type_core::ptr_is_absent(result.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             return ::core::ptr::null_mut::<zend_string>();
@@ -12509,7 +12509,7 @@ unsafe extern "C" fn php_str_to_str_ex(
                         str_len.wrapping_sub(needle_len),
                         (*haystack).len,
                         0 as ::core::ffi::c_int != 0,
-                        true_0 != 0,
+                        php_zend_type_core::value_is_nonzero(true_0),
                     ) as *mut zend_string;
                     if php_zend_type_core::ptr_is_absent(new_str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                         return ::core::ptr::null_mut::<zend_string>();
@@ -12641,7 +12641,7 @@ unsafe extern "C" fn php_str_to_str_i_ex(
                         str_len.wrapping_sub((*lc_needle).len),
                         (*haystack).len,
                         0 as ::core::ffi::c_int != 0,
-                        true_0 != 0,
+                        php_zend_type_core::value_is_nonzero(true_0),
                     ) as *mut zend_string;
                     if php_zend_type_core::ptr_is_absent(new_str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                         zend_string_release_ex(
@@ -12873,7 +12873,7 @@ unsafe extern "C" fn php_strtr_array(
                                 .offset(0 as ::core::ffi::c_int as isize),
                             &raw mut (*replace).val as *mut ::core::ffi::c_char,
                             (*replace).len,
-                            true_0 != 0,
+                            php_zend_type_core::value_is_nonzero(true_0),
                             ::core::ptr::null_mut::<zend_long>(),
                         );
                         if php_zend_type_core::ptr_is_absent(res.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -13255,7 +13255,7 @@ pub unsafe extern "C" fn zflf_strtr_2(
             zend_gc_addref(&raw mut (*_gc).gc);
         }
         arg1 = &raw mut str_tmp;
-        if !zend_parse_arg_str_ex(arg1, &raw mut str, false_0 != 0, 1 as uint32_t, true_0 != 0) {
+        if !zend_parse_arg_str_ex(arg1, &raw mut str, php_zend_type_core::value_is_nonzero(false_0), 1 as uint32_t, php_zend_type_core::value_is_nonzero(true_0)) {
             zend_wrong_parameter_type_error(1 as uint32_t, Z_EXPECTED_STRING, arg1);
             current_block = 18148343095794601832;
         } else {
@@ -13264,7 +13264,7 @@ pub unsafe extern "C" fn zflf_strtr_2(
     }
     match current_block {
         12039483399334584727 => {
-            if !zend_parse_arg_array(arg2, &raw mut from, false_0 != 0, false_0 != 0) {
+            if !zend_parse_arg_array(arg2, &raw mut from, php_zend_type_core::value_is_nonzero(false_0), php_zend_type_core::value_is_nonzero(false_0)) {
                 zend_wrong_parameter_type_error(2 as uint32_t, Z_EXPECTED_ARRAY, arg2);
             } else if (*str).len == 0 as size_t {
                 let mut __z: *mut zval = return_value;
@@ -13321,7 +13321,7 @@ pub unsafe extern "C" fn zflf_strtr_3(
             zend_gc_addref(&raw mut (*_gc).gc);
         }
         arg1 = &raw mut str_tmp;
-        if !zend_parse_arg_str_ex(arg1, &raw mut str, false_0 != 0, 1 as uint32_t, true_0 != 0) {
+        if !zend_parse_arg_str_ex(arg1, &raw mut str, php_zend_type_core::value_is_nonzero(false_0), 1 as uint32_t, php_zend_type_core::value_is_nonzero(true_0)) {
             zend_wrong_parameter_type_error(1 as uint32_t, Z_EXPECTED_STRING, arg1);
             current_block = 2838126474612246294;
         } else {
@@ -13347,9 +13347,9 @@ pub unsafe extern "C" fn zflf_strtr_3(
                 if !zend_parse_arg_str_ex(
                     arg2,
                     &raw mut from,
-                    false_0 != 0,
+                    php_zend_type_core::value_is_nonzero(false_0),
                     2 as uint32_t,
-                    true_0 != 0,
+                    php_zend_type_core::value_is_nonzero(true_0),
                 ) {
                     zend_wrong_parameter_type_error(2 as uint32_t, Z_EXPECTED_STRING, arg2);
                     current_block = 2838126474612246294;
@@ -13377,9 +13377,9 @@ pub unsafe extern "C" fn zflf_strtr_3(
                         if !zend_parse_arg_str_ex(
                             arg3,
                             &raw mut to,
-                            false_0 != 0,
+                            php_zend_type_core::value_is_nonzero(false_0),
                             3 as uint32_t,
-                            true_0 != 0,
+                            php_zend_type_core::value_is_nonzero(true_0),
                         ) {
                             zend_wrong_parameter_type_error(3 as uint32_t, Z_EXPECTED_STRING, arg3);
                             current_block = 2838126474612246294;
@@ -14106,7 +14106,7 @@ pub unsafe extern "C" fn php_stripcslashes(str: *mut zend_string) {
     // SAFETY: Zend supplies a writable string with len initialized bytes and a NUL.
     let bytes = ::core::slice::from_raw_parts_mut((&raw mut (*str).val).cast::<u8>(), len + 1);
     let decoded_len = crate::string_codec_core::strip_c_slashes_in_place(&mut bytes[..len]);
-    if decoded_len != 0 {
+    if php_zend_type_core::value_is_nonzero(decoded_len) {
         bytes[decoded_len] = 0;
     }
     (*str).len = decoded_len;
@@ -15094,7 +15094,7 @@ pub unsafe extern "C" fn zflf_str_replace_3(
                                 subject_ht,
                                 subject_str,
                                 ::core::ptr::null_mut::<zval>(),
-                                true_0 != 0,
+                                php_zend_type_core::value_is_nonzero(true_0),
                             );
                         }
                     }
@@ -15400,7 +15400,7 @@ pub unsafe extern "C" fn zif_nl2br(
         repl_len,
         (*str).len,
         0 as ::core::ffi::c_int != 0,
-        true_0 != 0,
+        php_zend_type_core::value_is_nonzero(true_0),
     ) as *mut zend_string;
     if php_zend_type_core::ptr_is_absent(result.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return;
@@ -16699,7 +16699,7 @@ pub unsafe extern "C" fn zif_count_chars(
         (*return_value).value.arr = _zend_new_array(0);
         (*return_value).u1.type_info = IS_ARRAY_EX as uint32_t;
         for (index, count) in counts.into_iter().enumerate() {
-            if php_zend_type_core::value_is_zero(mymode) || (count != 0) == (mymode == 1) {
+            if php_zend_type_core::value_is_zero(mymode) || (php_zend_type_core::value_is_nonzero(count)) == (mymode == 1) {
                 add_index_long(return_value, index as zend_ulong, count as zend_long);
             }
         }
@@ -17238,7 +17238,7 @@ pub unsafe extern "C" fn zif_substr_count(
         return;
     }
     p = haystack;
-    if offset != 0 {
+    if php_zend_type_core::value_is_nonzero(offset) {
         if offset < 0 as zend_long {
             offset += haystack_len as zend_long;
         }
@@ -17500,7 +17500,7 @@ pub unsafe extern "C" fn zif_str_pad(
         (*input).len,
         num_pad_chars,
         0 as ::core::ffi::c_int != 0,
-        true_0 != 0,
+        php_zend_type_core::value_is_nonzero(true_0),
     ) as *mut zend_string;
     if php_zend_type_core::ptr_is_absent(result.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return;
@@ -17780,12 +17780,12 @@ pub unsafe extern "C" fn php_binary_string_shuffle(
     let mut temp: ::core::ffi::c_char = 0;
     n_elems = len as int64_t;
     if n_elems <= 1 as int64_t {
-        return true_0 != 0;
+        return php_zend_type_core::value_is_nonzero(true_0);
     }
     n_left = n_elems;
     loop {
         n_left -= 1;
-        if !(n_left != 0) {
+        if !(php_zend_type_core::value_is_nonzero(n_left)) {
             break;
         }
         rnd_idx = (*algo).range.expect("non-null function pointer")(
@@ -17794,7 +17794,7 @@ pub unsafe extern "C" fn php_binary_string_shuffle(
             n_left as zend_long,
         ) as int64_t;
         if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
-            return false_0 != 0;
+            return php_zend_type_core::value_is_nonzero(false_0);
         }
         if rnd_idx != n_left {
             temp = *str.offset(n_left as isize);
@@ -17802,7 +17802,7 @@ pub unsafe extern "C" fn php_binary_string_shuffle(
             *str.offset(rnd_idx as isize) = temp;
         }
     }
-    return true_0 != 0;
+    return php_zend_type_core::value_is_nonzero(true_0);
 }
 #[no_mangle]
 pub unsafe extern "C" fn zif_str_shuffle(
@@ -18078,7 +18078,7 @@ pub unsafe extern "C" fn zif_str_word_count(
     let (mut offset, end) = crate::string_codec_core::word_count_bounds(bytes, &mask);
     while offset < end {
         // Check at each original outer-loop iteration, including separators.
-        if type_0 != 0
+        if php_zend_type_core::value_is_nonzero(type_0)
             && executor_globals.delayed_oom.state as ::core::ffi::c_uint
                 != ZEND_OOM_STATE_NONE as ::core::ffi::c_uint
         {
@@ -19036,7 +19036,7 @@ unsafe extern "C" fn smart_str_alloc(
     mut len: size_t,
     mut persistent: bool,
 ) -> size_t {
-    let mut result: size_t = smart_str_falloc(str, len, persistent, false_0 != 0);
+    let mut result: size_t = smart_str_falloc(str, len, persistent, php_zend_type_core::value_is_nonzero(false_0));
     return result;
 }
 #[inline(always)]
@@ -19049,7 +19049,7 @@ unsafe extern "C" fn smart_str_free_ex(mut str: *mut smart_str, mut persistent: 
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_free(mut str: *mut smart_str) {
-    smart_str_free_ex(str, false_0 != 0);
+    smart_str_free_ex(str, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_0(mut str: *mut smart_str) {
@@ -19084,7 +19084,7 @@ unsafe extern "C" fn smart_str_extract_ex(
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_extract(mut dest: *mut smart_str) -> *mut zend_string {
-    return smart_str_extract_ex(dest, false_0 != 0);
+    return smart_str_extract_ex(dest, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_appendc_ex(
@@ -19113,7 +19113,7 @@ unsafe extern "C" fn smart_str_fappendl_ex(
     }) != 0
         && new_len == -(1 as ::core::ffi::c_int) as size_t
     {
-        return false_0 != 0;
+        return php_zend_type_core::value_is_nonzero(false_0);
     }
     memcpy(
         (&raw mut (*(*dest).s).val as *mut ::core::ffi::c_char).offset((*(*dest).s).len as isize)
@@ -19122,7 +19122,7 @@ unsafe extern "C" fn smart_str_fappendl_ex(
         len,
     );
     (*(*dest).s).len = new_len;
-    return true_0 != 0;
+    return php_zend_type_core::value_is_nonzero(true_0);
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_appendl_ex(
@@ -19131,7 +19131,7 @@ unsafe extern "C" fn smart_str_appendl_ex(
     mut len: size_t,
     mut persistent: bool,
 ) {
-    smart_str_fappendl_ex(dest, str, len, persistent, false_0 != 0);
+    smart_str_fappendl_ex(dest, str, len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_append_ex(
@@ -19152,15 +19152,15 @@ unsafe extern "C" fn smart_str_appendl(
     mut src: *const ::core::ffi::c_char,
     mut length: size_t,
 ) {
-    smart_str_appendl_ex(dest, src, length, false_0 != 0);
+    smart_str_appendl_ex(dest, src, length, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_append(mut dest: *mut smart_str, mut src: *const zend_string) {
-    smart_str_append_ex(dest, src, false_0 != 0);
+    smart_str_append_ex(dest, src, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_appendc(mut dest: *mut smart_str, mut ch: ::core::ffi::c_char) {
-    smart_str_appendc_ex(dest, ch, false_0 != 0);
+    smart_str_appendc_ex(dest, ch, php_zend_type_core::value_is_nonzero(false_0));
 }
 pub const PHP_CSV_ESCAPE_ERROR: ::core::ffi::c_int = -(500 as ::core::ffi::c_int);
 #[inline(always)]

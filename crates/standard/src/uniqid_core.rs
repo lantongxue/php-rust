@@ -27,7 +27,7 @@ fn push_hex(out: &mut Vec<u8>, value: u32, width: usize) {
     let mut buf = [b'0'; 8];
     let mut v = value;
     let mut i = 8;
-    while v != 0 {
+    while php_zend_type_core::value_is_nonzero(v) {
         i -= 1;
         buf[i] = DIGITS[(v & 0xf) as usize];
         v >>= 4;

@@ -1524,7 +1524,7 @@ unsafe extern "C" fn zend_parse_arg_long(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_double(
@@ -1583,7 +1583,7 @@ unsafe extern "C" fn zend_parse_arg_str(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_string(
@@ -1980,7 +1980,7 @@ unsafe extern "C" fn php_fsockopen_stream(
     if timeout_is_null {
         timeout = file_globals.default_socket_timeout as ::core::ffi::c_double;
     }
-    if persistent != 0 {
+    if php_zend_type_core::value_is_nonzero(persistent) {
         let mut escaped: *mut zend_string = php_stream_escape_persistent_key(host, host_len);
         zend_spprintf(
             &raw mut hashkey,
@@ -1989,7 +1989,7 @@ unsafe extern "C" fn php_fsockopen_stream(
             &raw mut (*escaped).val as *mut ::core::ffi::c_char,
             port,
         );
-        zend_string_release_ex(escaped as *mut zend_string, false_0 != 0);
+        zend_string_release_ex(escaped as *mut zend_string, php_zend_type_core::value_is_nonzero(false_0));
     }
     if port > 0 as zend_long {
         hostname_len = php_fsockopen_format_host_port(

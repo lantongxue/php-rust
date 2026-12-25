@@ -1195,7 +1195,7 @@ unsafe extern "C" fn zend_parse_arg_long(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_double(
@@ -1278,7 +1278,7 @@ unsafe extern "C" fn zend_parse_arg_str(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_string(
@@ -1712,7 +1712,7 @@ unsafe extern "C" fn zend_string_falloc(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_alloc(mut len: size_t, mut persistent: bool) -> *mut zend_string {
-    return zend_string_falloc(len, persistent, false_0 != 0);
+    return zend_string_falloc(len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_init(
@@ -5023,9 +5023,9 @@ pub unsafe extern "C" fn zflf_dechex_1(mut return_value: *mut zval, mut arg1: *m
         arg1,
         &raw mut arg,
         ::core::ptr::null_mut::<bool>(),
-        false_0 != 0,
+        php_zend_type_core::value_is_nonzero(false_0),
         1 as uint32_t,
-        true_0 != 0,
+        php_zend_type_core::value_is_nonzero(true_0),
     ) {
         zend_wrong_parameter_type_error(1 as uint32_t, Z_EXPECTED_LONG, arg1);
     } else {
@@ -5279,10 +5279,10 @@ pub unsafe extern "C" fn _php_math_number_format_ex(
     {
         return tmpbuf;
     }
-    if is_negative != 0 && d == 0 as ::core::ffi::c_int as ::core::ffi::c_double {
+    if php_zend_type_core::value_is_nonzero(is_negative) && d == 0 as ::core::ffi::c_int as ::core::ffi::c_double {
         is_negative = 0 as ::core::ffi::c_int;
     }
-    if dec != 0 {
+    if php_zend_type_core::value_is_nonzero(dec) {
         dp = strpbrk(
             &raw mut (*tmpbuf).val as *mut ::core::ffi::c_char,
             b".,\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5305,7 +5305,7 @@ pub unsafe extern "C" fn _php_math_number_format_ex(
         );
     }
     reslen = integral;
-    if dec != 0 {
+    if php_zend_type_core::value_is_nonzero(dec) {
         reslen = reslen.wrapping_add(dec as size_t);
         if php_zend_type_core::ptr_is_present(dec_point.is_null()) {
             reslen = zend_safe_addmult(
@@ -5316,7 +5316,7 @@ pub unsafe extern "C" fn _php_math_number_format_ex(
             );
         }
     }
-    if is_negative != 0 {
+    if php_zend_type_core::value_is_nonzero(is_negative) {
         reslen = reslen.wrapping_add(1);
     }
     res = zend_string_alloc(reslen, 0 as ::core::ffi::c_int != 0) as *mut zend_string;
@@ -5345,7 +5345,7 @@ pub unsafe extern "C" fn _php_math_number_format_ex(
             .then(|| ::core::slice::from_raw_parts(dec_point.cast::<u8>(), dec_point_len)),
         (php_zend_type_core::ptr_is_present(thousand_sep.is_null()))
             .then(|| ::core::slice::from_raw_parts(thousand_sep.cast::<u8>(), thousand_sep_len)),
-        is_negative != 0,
+        php_zend_type_core::value_is_nonzero(is_negative),
         out,
     );
     zend_string_release_ex(tmpbuf as *mut zend_string, 0 as ::core::ffi::c_int != 0);
@@ -5467,7 +5467,7 @@ pub unsafe extern "C" fn _php_math_number_format_long(
             .then(|| ::core::slice::from_raw_parts(dec_point.cast::<u8>(), dec_point_len)),
         (php_zend_type_core::ptr_is_present(thousand_sep.is_null()))
             .then(|| ::core::slice::from_raw_parts(thousand_sep.cast::<u8>(), thousand_sep_len)),
-        is_negative != 0,
+        php_zend_type_core::value_is_nonzero(is_negative),
         out,
     );
     zend_string_release_ex(tmpbuf as *mut zend_string, 0 as ::core::ffi::c_int != 0);

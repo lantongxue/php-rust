@@ -1536,7 +1536,7 @@ unsafe extern "C" fn zend_parse_arg_long(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_str_ex(
@@ -1597,7 +1597,7 @@ unsafe extern "C" fn zend_parse_arg_str(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_string(
@@ -1997,7 +1997,7 @@ unsafe extern "C" fn zend_string_alloc(
     mut len: size_t,
     mut persistent: bool,
 ) -> *mut zend_string {
-    return zend_string_falloc(len, persistent, false_0 != 0);
+    return zend_string_falloc(len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_safe_falloc(
@@ -2150,7 +2150,7 @@ unsafe extern "C" fn zend_string_init_fast(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> *mut zend_string {
-    return zend_string_finit_fast(str, len, false_0 != 0);
+    return zend_string_finit_fast(str, len, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release_ex(
@@ -2279,7 +2279,7 @@ unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
     {
         (*op).value.lval
     } else {
-        zval_get_long_func(op, false_0 != 0)
+        zval_get_long_func(op, php_zend_type_core::value_is_nonzero(false_0))
     };
 }
 #[inline(always)]
@@ -2411,7 +2411,7 @@ unsafe extern "C" fn php_pack_copy_float(
     mut f: ::core::ffi::c_float,
 ) {
     let out = ::core::slice::from_raw_parts_mut(dst as *mut u8, 4);
-    crate::pack_core::copy_float(is_little_endian != 0, out, f);
+    crate::pack_core::copy_float(php_zend_type_core::value_is_nonzero(is_little_endian), out, f);
 }
 unsafe extern "C" fn php_pack_copy_double(
     mut is_little_endian: ::core::ffi::c_int,
@@ -2419,21 +2419,21 @@ unsafe extern "C" fn php_pack_copy_double(
     mut d: ::core::ffi::c_double,
 ) {
     let out = ::core::slice::from_raw_parts_mut(dst as *mut u8, 8);
-    crate::pack_core::copy_double(is_little_endian != 0, out, d);
+    crate::pack_core::copy_double(php_zend_type_core::value_is_nonzero(is_little_endian), out, d);
 }
 unsafe extern "C" fn php_pack_parse_float(
     mut is_little_endian: ::core::ffi::c_int,
     mut src: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_float {
     let inp = ::core::slice::from_raw_parts(src as *const u8, 4);
-    crate::pack_core::parse_float(is_little_endian != 0, inp)
+    crate::pack_core::parse_float(php_zend_type_core::value_is_nonzero(is_little_endian), inp)
 }
 unsafe extern "C" fn php_pack_parse_double(
     mut is_little_endian: ::core::ffi::c_int,
     mut src: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_double {
     let inp = ::core::slice::from_raw_parts(src as *const u8, 8);
-    crate::pack_core::parse_double(is_little_endian != 0, inp)
+    crate::pack_core::parse_double(php_zend_type_core::value_is_nonzero(is_little_endian), inp)
 }
 #[no_mangle]
 pub unsafe extern "C" fn zif_pack(
@@ -3749,7 +3749,7 @@ pub unsafe extern "C" fn zif_pack(
                     let mut current_block_265: u64;
                     let fresh5 = first;
                     first = first - 1;
-                    if fresh5 != 0 {
+                    if php_zend_type_core::value_is_nonzero(fresh5) {
                         current_block_265 = 4931126274483841711;
                     } else {
                         current_block_265 = 5790442317025579086;
@@ -4855,7 +4855,7 @@ pub unsafe extern "C" fn zif_unpack(
                                                 11573789974424595537 => {
                                                     zend_string_release_ex(
                                                         real_name as *mut zend_string,
-                                                        false_0 != 0,
+                                                        php_zend_type_core::value_is_nonzero(false_0),
                                                     );
                                                 }
                                                 _ => {}
@@ -5334,7 +5334,7 @@ pub unsafe extern "C" fn zif_unpack(
                                         12092145755723610434 => {
                                             let mut current_block_294: u64;
                                             if type_0 as ::core::ffi::c_int == 'n' as i32
-                                                && MACHINE_LITTLE_ENDIAN != 0
+                                                && php_zend_type_core::value_is_nonzero(MACHINE_LITTLE_ENDIAN)
                                                 || type_0 as ::core::ffi::c_int == 'v' as i32
                                                     && php_zend_type_core::value_is_zero(MACHINE_LITTLE_ENDIAN)
                                             {
@@ -5374,7 +5374,7 @@ pub unsafe extern "C" fn zif_unpack(
                                         15462824429697920828 => {
                                             let mut current_block_315: u64;
                                             if type_0 as ::core::ffi::c_int == 'N' as i32
-                                                && MACHINE_LITTLE_ENDIAN != 0
+                                                && php_zend_type_core::value_is_nonzero(MACHINE_LITTLE_ENDIAN)
                                                 || type_0 as ::core::ffi::c_int == 'V' as i32
                                                     && php_zend_type_core::value_is_zero(MACHINE_LITTLE_ENDIAN)
                                             {
@@ -5414,7 +5414,7 @@ pub unsafe extern "C" fn zif_unpack(
                                         546940871662744802 => {
                                             let mut current_block_327: u64;
                                             if type_0 as ::core::ffi::c_int == 'J' as i32
-                                                && MACHINE_LITTLE_ENDIAN != 0
+                                                && php_zend_type_core::value_is_nonzero(MACHINE_LITTLE_ENDIAN)
                                                 || type_0 as ::core::ffi::c_int == 'P' as i32
                                                     && php_zend_type_core::value_is_zero(MACHINE_LITTLE_ENDIAN)
                                             {
@@ -5479,7 +5479,7 @@ pub unsafe extern "C" fn zif_unpack(
                                 2757691970708669645 => {
                                     zend_string_release_ex(
                                         real_name as *mut zend_string,
-                                        false_0 != 0,
+                                        php_zend_type_core::value_is_nonzero(false_0),
                                     );
                                 }
                                 _ => {}

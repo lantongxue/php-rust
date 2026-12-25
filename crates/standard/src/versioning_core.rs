@@ -151,7 +151,7 @@ pub fn version_compare(
         } else {
             compare_special_version_forms(seg1, b"#N#")
         };
-        if compare != 0 {
+        if php_zend_type_core::value_is_nonzero(compare) {
             break;
         }
         if let Some(n) = n1 {

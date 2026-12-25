@@ -1969,7 +1969,7 @@ unsafe extern "C" fn zend_parse_arg_long(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_str_ex(
@@ -2002,7 +2002,7 @@ unsafe extern "C" fn zend_parse_arg_str(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_string(
@@ -2494,7 +2494,7 @@ unsafe extern "C" fn php_array_to_envp(mut environment: *const HashTable) -> php
                 zend_string_release_ex(str as *mut zend_string, 0 as ::core::ffi::c_int != 0);
             } else {
                 sizeenv = sizeenv.wrapping_add((*str).len.wrapping_add(1 as size_t));
-                if php_zend_type_core::ptr_is_present(key.is_null()) && (*key).len != 0 {
+                if php_zend_type_core::ptr_is_present(key.is_null()) && php_zend_type_core::value_is_nonzero((*key).len) {
                     sizeenv = sizeenv.wrapping_add((*key).len.wrapping_add(1 as size_t));
                     zend_hash_add_ptr(
                         env_hash,
@@ -2676,7 +2676,7 @@ unsafe extern "C" fn waitpid_cached(
     if wait_pid > 0 as ::core::ffi::c_int
         && *wait_status & 0x7f as ::core::ffi::c_int == 0 as ::core::ffi::c_int
     {
-        (*proc_0).has_cached_exit_wait_status = true_0 != 0;
+        (*proc_0).has_cached_exit_wait_status = php_zend_type_core::value_is_nonzero(true_0);
         (*proc_0).cached_exit_wait_status_value = *wait_status;
     }
     return wait_pid;
@@ -2691,13 +2691,13 @@ unsafe extern "C" fn proc_open_rsrc_dtor(mut rsrc: *mut zend_resource) {
     let mut wstatus: ::core::ffi::c_int = 0;
     let mut waitpid_options: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut wait_pid: pid_t = 0;
-    let mut pipe_kept_open: bool = false_0 != 0;
+    let mut pipe_kept_open: bool = php_zend_type_core::value_is_nonzero(false_0);
     let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     while i < (*proc_0).npipes {
         if !(*(*proc_0).pipes.offset(i as isize)).is_null() {
             if proc_open_pipe_must_not_close(*(*proc_0).pipes.offset(i as isize)) {
                 zend_list_delete(*(*proc_0).pipes.offset(i as isize));
-                pipe_kept_open = true_0 != 0;
+                pipe_kept_open = php_zend_type_core::value_is_nonzero(true_0);
             } else {
                 zend_gc_delref(&raw mut (**(*proc_0).pipes.offset(i as isize)).gc);
                 zend_list_close(*(*proc_0).pipes.offset(i as isize));
@@ -2726,7 +2726,7 @@ unsafe extern "C" fn proc_open_rsrc_dtor(mut rsrc: *mut zend_resource) {
     }
     _php_free_envp((*proc_0).env);
     _efree((*proc_0).pipes as *mut ::core::ffi::c_void);
-    zend_string_release_ex((*proc_0).command as *mut zend_string, false_0 != 0);
+    zend_string_release_ex((*proc_0).command as *mut zend_string, php_zend_type_core::value_is_nonzero(false_0));
     _efree(proc_0 as *mut ::core::ffi::c_void);
 }
 #[no_mangle]
@@ -3188,7 +3188,7 @@ unsafe extern "C" fn get_command_from_array(
                 let ref mut fresh3 = *(*argv).offset(i as isize);
                 *fresh3 = ::core::ptr::null_mut::<::core::ffi::c_char>();
                 if php_zend_type_core::ptr_is_present(command.is_null()) {
-                    zend_string_release_ex(command as *mut zend_string, false_0 != 0);
+                    zend_string_release_ex(command as *mut zend_string, php_zend_type_core::value_is_nonzero(false_0));
                 }
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -4466,7 +4466,7 @@ pub unsafe extern "C" fn zif_proc_open(
                         (*proc_0).npipes = ndesc;
                         (*proc_0).child = child;
                         (*proc_0).env = env;
-                        (*proc_0).has_cached_exit_wait_status = false_0 != 0;
+                        (*proc_0).has_cached_exit_wait_status = php_zend_type_core::value_is_nonzero(false_0);
                         i = 0 as ::core::ffi::c_int;
                         while i < ndesc {
                             let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
@@ -4499,7 +4499,7 @@ pub unsafe extern "C" fn zif_proc_open(
                                         as ::core::ffi::c_int,
                                     mode_string,
                                     ::core::ptr::null::<::core::ffi::c_char>(),
-                                    false_0 != 0,
+                                    php_zend_type_core::value_is_nonzero(false_0),
                                 );
                             } else if (*descriptors.offset(i as isize)).type_0
                                 as ::core::ffi::c_uint
@@ -4559,7 +4559,7 @@ pub unsafe extern "C" fn zif_proc_open(
         }
         _ => {}
     }
-    zend_string_release_ex(command_str as *mut zend_string, false_0 != 0);
+    zend_string_release_ex(command_str as *mut zend_string, php_zend_type_core::value_is_nonzero(false_0));
     efree_argv(argv);
     if pty_master_fd != -(1 as ::core::ffi::c_int) {
         close(pty_master_fd);

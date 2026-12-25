@@ -1885,7 +1885,7 @@ unsafe extern "C" fn zend_parse_arg_str(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_path_str(
@@ -2065,7 +2065,7 @@ unsafe extern "C" fn smart_str_free_ex(mut str: *mut smart_str, mut persistent: 
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_free(mut str: *mut smart_str) {
-    smart_str_free_ex(str, false_0 != 0);
+    smart_str_free_ex(str, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_0(mut str: *mut smart_str) {
@@ -2090,7 +2090,7 @@ unsafe extern "C" fn smart_str_fappendl_ex(
     }) != 0
         && new_len == -(1 as ::core::ffi::c_int) as size_t
     {
-        return false_0 != 0;
+        return php_zend_type_core::value_is_nonzero(false_0);
     }
     memcpy(
         (&raw mut (*(*dest).s).val as *mut ::core::ffi::c_char).offset((*(*dest).s).len as isize)
@@ -2099,7 +2099,7 @@ unsafe extern "C" fn smart_str_fappendl_ex(
         len,
     );
     (*(*dest).s).len = new_len;
-    return true_0 != 0;
+    return php_zend_type_core::value_is_nonzero(true_0);
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_appendl_ex(
@@ -2108,7 +2108,7 @@ unsafe extern "C" fn smart_str_appendl_ex(
     mut len: size_t,
     mut persistent: bool,
 ) {
-    smart_str_fappendl_ex(dest, str, len, persistent, false_0 != 0);
+    smart_str_fappendl_ex(dest, str, len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_append_ex(
@@ -2129,18 +2129,18 @@ unsafe extern "C" fn smart_str_appendl(
     mut src: *const ::core::ffi::c_char,
     mut length: size_t,
 ) {
-    smart_str_appendl_ex(dest, src, length, false_0 != 0);
+    smart_str_appendl_ex(dest, src, length, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_appends(
     mut dest: *mut smart_str,
     mut src: *const ::core::ffi::c_char,
 ) {
-    smart_str_appendl_ex(dest, src, strlen(src), false_0 != 0);
+    smart_str_appendl_ex(dest, src, strlen(src), php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_append(mut dest: *mut smart_str, mut src: *const zend_string) {
-    smart_str_append_ex(dest, src, false_0 != 0);
+    smart_str_append_ex(dest, src, php_zend_type_core::value_is_nonzero(false_0));
 }
 unsafe fn mail_string_slice<'a>(str: *const zend_string) -> &'a [u8] {
     if php_zend_type_core::value_is_zero((*str).len) {
@@ -3083,7 +3083,7 @@ pub unsafe extern "C" fn zif_mail(
     }
     if to_len > 0 as size_t {
         to_r = _estrndup(to, to_len);
-        while to_len != 0 {
+        while php_zend_type_core::value_is_nonzero(to_len) {
             if *(*__ctype_b_loc())
                 .offset(*to_r.offset(to_len.wrapping_sub(1 as size_t) as isize)
                     as ::core::ffi::c_uchar as ::core::ffi::c_int as isize)
@@ -3132,7 +3132,7 @@ pub unsafe extern "C" fn zif_mail(
     }
     if subject_len > 0 as size_t {
         subject_r = _estrndup(subject, subject_len);
-        while subject_len != 0 {
+        while php_zend_type_core::value_is_nonzero(subject_len) {
             if *(*__ctype_b_loc()).offset(
                 *subject_r.offset(subject_len.wrapping_sub(1 as size_t) as isize)
                     as ::core::ffi::c_uchar as ::core::ffi::c_int as isize,
@@ -3185,7 +3185,7 @@ pub unsafe extern "C" fn zif_mail(
     let mut force_extra_parameters: *mut zend_string = zend_ini_str_ex(
         b"mail.force_extra_parameters\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"mail.force_extra_parameters\0" as *const u8 as *const ::core::ffi::c_char),
-        false_0 != 0,
+        php_zend_type_core::value_is_nonzero(false_0),
         ::core::ptr::null_mut::<bool>(),
     );
     if php_zend_type_core::ptr_is_present(force_extra_parameters.is_null()) {
@@ -3197,7 +3197,7 @@ pub unsafe extern "C" fn zif_mail(
         to_r,
         subject_r,
         message,
-        if php_zend_type_core::ptr_is_present(headers_str.is_null()) && (*headers_str).len != 0 {
+        if php_zend_type_core::ptr_is_present(headers_str.is_null()) && php_zend_type_core::value_is_nonzero((*headers_str).len) {
             &raw mut (*headers_str).val as *mut ::core::ffi::c_char
         } else {
             ::core::ptr::null_mut::<::core::ffi::c_char>()

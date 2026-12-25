@@ -1983,7 +1983,7 @@ unsafe extern "C" fn zend_parse_arg_bool(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_bool_ex(arg, dest, is_null, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_bool_ex(arg, dest, is_null, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_long_ex(
@@ -2022,7 +2022,7 @@ unsafe extern "C" fn zend_parse_arg_long(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_str_ex(
@@ -2055,7 +2055,7 @@ unsafe extern "C" fn zend_parse_arg_str(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_zval_deref(
@@ -2426,7 +2426,7 @@ unsafe extern "C" fn zend_string_falloc(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_alloc(mut len: size_t, mut persistent: bool) -> *mut zend_string {
-    return zend_string_falloc(len, persistent, false_0 != 0);
+    return zend_string_falloc(len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_init(
@@ -2996,7 +2996,7 @@ unsafe extern "C" fn php_next_marker(
             }
             extraneous = extraneous.wrapping_add(1);
         }
-        if extraneous != 0 {
+        if php_zend_type_core::value_is_nonzero(extraneous) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -3378,7 +3378,7 @@ unsafe extern "C" fn php_ifd_get16u(
     mut Short: *mut ::core::ffi::c_void,
     mut motorola_intel: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if motorola_intel != 0 {
+    if php_zend_type_core::value_is_nonzero(motorola_intel) {
         return (*(Short as *mut ::core::ffi::c_uchar).offset(0 as ::core::ffi::c_int as isize)
             as ::core::ffi::c_int)
             << 8 as ::core::ffi::c_int
@@ -3402,7 +3402,7 @@ unsafe extern "C" fn php_ifd_get32s(
     mut Long: *mut ::core::ffi::c_void,
     mut motorola_intel: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if motorola_intel != 0 {
+    if php_zend_type_core::value_is_nonzero(motorola_intel) {
         return ((*(Long as *mut ::core::ffi::c_uchar).offset(0 as ::core::ffi::c_int as isize)
             as ::core::ffi::c_uint)
             << 24 as ::core::ffi::c_int
@@ -3636,7 +3636,7 @@ unsafe extern "C" fn php_handle_tiff(
         i += 1;
     }
     _efree(ifd_data as *mut ::core::ffi::c_void);
-    if width != 0 && height != 0 {
+    if php_zend_type_core::value_is_nonzero(width) && php_zend_type_core::value_is_nonzero(height) {
         result = _ecalloc(1 as size_t, ::core::mem::size_of::<php_gfxinfo>() as size_t)
             as *mut php_gfxinfo;
         (*result).height = height as ::core::ffi::c_uint;
@@ -3881,7 +3881,7 @@ unsafe extern "C" fn php_get_xbm(
                     ) == 0
                     {
                         width = value as ::core::ffi::c_uint;
-                        if height != 0 {
+                        if php_zend_type_core::value_is_nonzero(height) {
                             _efree(iname as *mut ::core::ffi::c_void);
                             break;
                         }
@@ -3892,7 +3892,7 @@ unsafe extern "C" fn php_get_xbm(
                     ) == 0
                     {
                         height = value as ::core::ffi::c_uint;
-                        if width != 0 {
+                        if php_zend_type_core::value_is_nonzero(width) {
                             _efree(iname as *mut ::core::ffi::c_void);
                             break;
                         }
@@ -3906,7 +3906,7 @@ unsafe extern "C" fn php_get_xbm(
     if php_zend_type_core::ptr_is_present(fline.is_null()) {
         _efree(fline as *mut ::core::ffi::c_void);
     }
-    if width != 0 && height != 0 {
+    if php_zend_type_core::value_is_nonzero(width) && php_zend_type_core::value_is_nonzero(height) {
         if php_zend_type_core::ptr_is_present(result.is_null()) {
             *result = _ecalloc(1 as size_t, ::core::mem::size_of::<php_gfxinfo>() as size_t)
                 as *mut php_gfxinfo;
@@ -4628,7 +4628,7 @@ pub unsafe extern "C" fn php_getimagetype(
         filetype.offset(4 as ::core::ffi::c_int as isize),
         8 as size_t,
     ) == 8 as ssize_t) as ::core::ffi::c_int;
-    if twelve_bytes_read != 0
+    if php_zend_type_core::value_is_nonzero(twelve_bytes_read)
         && memcmp(
             filetype as *const ::core::ffi::c_void,
             &raw const php_sig_jp2 as *const ::core::ffi::c_char as *const ::core::ffi::c_void,
@@ -4642,7 +4642,7 @@ pub unsafe extern "C" fn php_getimagetype(
     {
         return IMAGE_FILETYPE_AVIF as ::core::ffi::c_int;
     }
-    if twelve_bytes_read != 0
+    if php_zend_type_core::value_is_nonzero(twelve_bytes_read)
         && memcmp(
             filetype.offset(4 as ::core::ffi::c_int as isize) as *const ::core::ffi::c_void,
             &raw const php_sig_ftyp as *const ::core::ffi::c_char as *const ::core::ffi::c_void,

@@ -1807,7 +1807,7 @@ unsafe extern "C" fn zend_parse_arg_long(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_long_ex(arg, dest, is_null, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_str_ex(
@@ -1840,7 +1840,7 @@ unsafe extern "C" fn zend_parse_arg_str(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, false_0 != 0);
+    return zend_parse_arg_str_ex(arg, dest, check_null, arg_num, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_path_str(
@@ -2255,7 +2255,7 @@ unsafe extern "C" fn zend_string_falloc(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_alloc(mut len: size_t, mut persistent: bool) -> *mut zend_string {
-    return zend_string_falloc(len, persistent, false_0 != 0);
+    return zend_string_falloc(len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_safe_falloc(
@@ -2326,7 +2326,7 @@ unsafe extern "C" fn zend_string_safe_alloc(
     mut l: size_t,
     mut persistent: bool,
 ) -> *mut zend_string {
-    return zend_string_safe_falloc(n, m, l, persistent, false_0 != 0);
+    return zend_string_safe_falloc(n, m, l, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_init(
@@ -2434,7 +2434,7 @@ unsafe extern "C" fn zend_string_truncate(
     mut len: size_t,
     mut persistent: bool,
 ) -> *mut zend_string {
-    return zend_string_ftruncate(s, len, persistent, false_0 != 0);
+    return zend_string_ftruncate(s, len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
@@ -2641,7 +2641,7 @@ pub unsafe extern "C" fn php_exec(
                     b = buf;
                 }
             }
-            if bufl != 0 {
+            if php_zend_type_core::value_is_nonzero(bufl) {
                 if buf != b {
                     bufl = handle_line(type_0, array, buf, bufl);
                 }
@@ -2686,7 +2686,7 @@ unsafe extern "C" fn php_exec_ex(
     let mut ret: ::core::ffi::c_int = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
-    let mut _max_num_args: uint32_t = (if mode != 0 {
+    let mut _max_num_args: uint32_t = (if php_zend_type_core::value_is_nonzero(mode) {
         2 as ::core::ffi::c_int
     } else {
         3 as ::core::ffi::c_int
@@ -3077,7 +3077,7 @@ pub unsafe extern "C" fn zif_escapeshellcmd(
         }
         return;
     }
-    if (*command).len != 0 {
+    if php_zend_type_core::value_is_nonzero((*command).len) {
         let mut __z_0: *mut zval = return_value;
         let mut __s: *mut zend_string = php_escape_shell_cmd(command);
         (*__z_0).value.str_0 = __s as *mut zend_string;
