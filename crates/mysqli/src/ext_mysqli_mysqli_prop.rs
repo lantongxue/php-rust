@@ -3256,7 +3256,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -3563,7 +3563,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -3622,7 +3622,7 @@ unsafe extern "C" fn link_client_info_read(
         b"mysqlnd 8.5.14-dev\0" as *const u8 as *const ::core::ffi::c_char;
     let mut __z: *mut zval = retval;
     let mut __s: *mut zend_string =
-        zend_string_init(_s, strlen(_s), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+        zend_string_init(_s, strlen(_s), false) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     return SUCCESS;
@@ -3646,7 +3646,7 @@ unsafe extern "C" fn link_connect_error_read(
         let mut _s: *const ::core::ffi::c_char = mysqli_globals.error_msg;
         let mut __z: *mut zval = retval;
         let mut __s: *mut zend_string =
-            zend_string_init(_s, strlen(_s), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+            zend_string_init(_s, strlen(_s), false) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     } else {
@@ -3719,7 +3719,7 @@ unsafe extern "C" fn link_error_list_read(
     }
     mysql = (*((*obj).ptr as *mut MYSQLI_RESOURCE)).ptr as *mut MY_MYSQL;
     if php_zend_type_core::ptr_is_present(mysql.is_null()) {
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -3744,7 +3744,7 @@ unsafe extern "C" fn link_error_list_read(
                 u1: C2RustUnnamed_0 { type_info: 0 },
                 u2: C2RustUnnamed { next: 0 },
             };
-            let mut __arr_0: *mut zend_array = if 0 != 0 {
+            let mut __arr_0: *mut zend_array = if false {
                 if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                     _zend_new_array_0() as *mut zend_array
                 } else {
@@ -3894,7 +3894,7 @@ unsafe extern "C" fn link_error_read(
     let mut _s: *const ::core::ffi::c_char = c;
     let mut __z: *mut zval = retval;
     let mut __s: *mut zend_string =
-        zend_string_init(_s, strlen(_s), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+        zend_string_init(_s, strlen(_s), false) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     return SUCCESS;
@@ -4003,7 +4003,7 @@ unsafe extern "C" fn link_host_info_read(
     let mut _s: *const ::core::ffi::c_char = c;
     let mut __z: *mut zval = retval;
     let mut __s: *mut zend_string =
-        zend_string_init(_s, strlen(_s), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+        zend_string_init(_s, strlen(_s), false) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     return SUCCESS;
@@ -4060,7 +4060,7 @@ unsafe extern "C" fn link_info_read(
         let mut _s: *const ::core::ffi::c_char = c;
         let mut __z: *mut zval = retval;
         let mut __s: *mut zend_string =
-            zend_string_init(_s, strlen(_s), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+            zend_string_init(_s, strlen(_s), false) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     } else {
@@ -4236,7 +4236,7 @@ unsafe extern "C" fn link_server_info_read(
     let mut _s: *const ::core::ffi::c_char = c;
     let mut __z: *mut zval = retval;
     let mut __s: *mut zend_string =
-        zend_string_init(_s, strlen(_s), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+        zend_string_init(_s, strlen(_s), false) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     return SUCCESS;
@@ -4345,7 +4345,7 @@ unsafe extern "C" fn link_sqlstate_read(
     let mut _s: *const ::core::ffi::c_char = c;
     let mut __z: *mut zval = retval;
     let mut __s: *mut zend_string =
-        zend_string_init(_s, strlen(_s), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+        zend_string_init(_s, strlen(_s), false) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     return SUCCESS;
@@ -4513,7 +4513,7 @@ unsafe extern "C" fn result_lengths_read(
         (*retval).u1.type_info = IS_NULL as uint32_t;
     } else {
         let mut i: zend_ulong = 0;
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -4747,7 +4747,7 @@ unsafe extern "C" fn stmt_error_list_read(
     }
     stmt = (*((*obj).ptr as *mut MYSQLI_RESOURCE)).ptr as *mut MY_STMT;
     if php_zend_type_core::ptr_is_present(stmt.is_null()) && php_zend_type_core::ptr_is_present((*stmt).stmt.is_null()) {
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -4773,7 +4773,7 @@ unsafe extern "C" fn stmt_error_list_read(
                     u1: C2RustUnnamed_0 { type_info: 0 },
                     u2: C2RustUnnamed { next: 0 },
                 };
-                let mut __arr_0: *mut zend_array = if 0 != 0 {
+                let mut __arr_0: *mut zend_array = if false {
                     if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                         _zend_new_array_0() as *mut zend_array
                     } else {
@@ -5074,7 +5074,7 @@ unsafe extern "C" fn stmt_error_read(
     let mut _s: *const ::core::ffi::c_char = c;
     let mut __z: *mut zval = retval;
     let mut __s: *mut zend_string =
-        zend_string_init(_s, strlen(_s), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+        zend_string_init(_s, strlen(_s), false) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     return SUCCESS;
@@ -5115,7 +5115,7 @@ unsafe extern "C" fn stmt_sqlstate_read(
     let mut _s: *const ::core::ffi::c_char = c;
     let mut __z: *mut zval = retval;
     let mut __s: *mut zend_string =
-        zend_string_init(_s, strlen(_s), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+        zend_string_init(_s, strlen(_s), false) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     return SUCCESS;

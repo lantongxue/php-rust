@@ -301,7 +301,7 @@ unsafe extern "C" fn mb_convert_buf_init(
 ) {
     (*buf).errors = 0 as uint32_t;
     (*buf).state = (*buf).errors;
-    (*buf).str_0 = (if 0 != 0 {
+    (*buf).str_0 = (if false {
         if (24 as size_t)
             .wrapping_add(initsize)
             .wrapping_add(1 as size_t)
@@ -530,7 +530,7 @@ unsafe extern "C" fn mb_convert_buf_ensure(
                 needed
             }),
         );
-        let mut newstr: *mut zend_string = (if 1 as ::core::ffi::c_int != 0 {
+        let mut newstr: *mut zend_string = (if true {
             _safe_ferealloc(
                 (*buf).str_0 as *mut ::core::ffi::c_void,
                 1 as size_t,
@@ -688,7 +688,7 @@ pub unsafe extern "C" fn mbfl_convert_filter_new(
     if php_zend_type_core::ptr_is_absent(vtbl.is_null()) {
         return ::core::ptr::null_mut::<mbfl_convert_filter>();
     }
-    let mut filter: *mut mbfl_convert_filter = (if 0 != 0 {
+    let mut filter: *mut mbfl_convert_filter = (if false {
         if ::core::mem::size_of::<mbfl_convert_filter>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<mbfl_convert_filter>() as usize <= 16 as usize {
@@ -777,7 +777,7 @@ pub unsafe extern "C" fn mbfl_convert_filter_new2(
 ) -> *mut mbfl_convert_filter {
     let mut from_encoding: *const mbfl_encoding = mbfl_no2encoding((*vtbl).from);
     let mut to_encoding: *const mbfl_encoding = mbfl_no2encoding((*vtbl).to);
-    let mut filter: *mut mbfl_convert_filter = (if 0 != 0 {
+    let mut filter: *mut mbfl_convert_filter = (if false {
         if ::core::mem::size_of::<mbfl_convert_filter>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<mbfl_convert_filter>() as usize <= 16 as usize {

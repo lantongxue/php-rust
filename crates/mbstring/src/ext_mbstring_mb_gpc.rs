@@ -2162,7 +2162,7 @@ pub unsafe extern "C" fn mbstr_treat_data(
     }
     match arg {
         PARSE_POST | PARSE_GET | PARSE_COOKIE => {
-            let mut __arr: *mut zend_array = if 0 != 0 {
+            let mut __arr: *mut zend_array = if false {
                 if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                     _zend_new_array_0() as *mut zend_array
                 } else {
@@ -2336,7 +2336,7 @@ pub unsafe extern "C" fn _php_mb_encoding_handler_ex(
             s1 = s1.offset(1);
         }
         num = num.wrapping_mul(2 as size_t);
-        val_list = (if 1 as ::core::ffi::c_int != 0 {
+        val_list = (if true {
             _fecalloc(
                 num,
                 ::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t,
@@ -2348,7 +2348,7 @@ pub unsafe extern "C" fn _php_mb_encoding_handler_ex(
             )
         }) as *mut *mut ::core::ffi::c_char;
         if php_zend_type_core::ptr_is_present(val_list.is_null()) {
-            len_list = (if 1 as ::core::ffi::c_int != 0 {
+            len_list = (if true {
                 _fecalloc(num, ::core::mem::size_of::<size_t>() as size_t)
             } else {
                 _ecalloc(num, ::core::mem::size_of::<size_t>() as size_t)
@@ -2568,7 +2568,7 @@ pub unsafe extern "C" fn php_mb_post_handler(
     post_data_str = _php_stream_copy_to_mem(
         sapi_globals.request_info.request_body as *mut php_stream,
         -(1 as ::core::ffi::c_int) as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     detected = _php_mb_encoding_handler_ex(
         &raw mut info,
@@ -2582,7 +2582,7 @@ pub unsafe extern "C" fn php_mb_post_handler(
     if php_zend_type_core::ptr_is_present(post_data_str.is_null()) {
         zend_string_release_ex(
             post_data_str as *mut zend_string,
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
     }
     mbstring_globals.http_input_identify = detected;

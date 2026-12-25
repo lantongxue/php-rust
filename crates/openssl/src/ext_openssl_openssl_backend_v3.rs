@@ -1824,7 +1824,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2131,7 +2131,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -3568,7 +3568,7 @@ unsafe extern "C" fn php_openssl_get_utf8_param(
     {
         let mut str: *mut zend_string = zend_string_alloc(
             len,
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         memcpy(
             &raw mut (*str).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
@@ -3599,7 +3599,7 @@ unsafe extern "C" fn php_openssl_copy_octet_string_param(
     {
         let mut str: *mut zend_string = zend_string_alloc(
             len,
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         memcpy(
             &raw mut (*str).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
@@ -3621,7 +3621,7 @@ unsafe extern "C" fn php_openssl_copy_curve_25519_448_params(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -3673,7 +3673,7 @@ pub unsafe extern "C" fn php_openssl_pkey_get_details(
     match base_id {
         EVP_PKEY_RSA => {
             ktype = OPENSSL_KEYTYPE_RSA as ::core::ffi::c_int as zend_long;
-            let mut __arr: *mut zend_array = if 0 != 0 {
+            let mut __arr: *mut zend_array = if false {
                 if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                     _zend_new_array_0() as *mut zend_array
                 } else {
@@ -3741,7 +3741,7 @@ pub unsafe extern "C" fn php_openssl_pkey_get_details(
         }
         EVP_PKEY_DSA => {
             ktype = OPENSSL_KEYTYPE_DSA as ::core::ffi::c_int as zend_long;
-            let mut __arr_0: *mut zend_array = if 0 != 0 {
+            let mut __arr_0: *mut zend_array = if false {
                 if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                     _zend_new_array_0() as *mut zend_array
                 } else {
@@ -3791,7 +3791,7 @@ pub unsafe extern "C" fn php_openssl_pkey_get_details(
         }
         EVP_PKEY_DH => {
             ktype = OPENSSL_KEYTYPE_DH as ::core::ffi::c_int as zend_long;
-            let mut __arr_1: *mut zend_array = if 0 != 0 {
+            let mut __arr_1: *mut zend_array = if false {
                 if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                     _zend_new_array_0() as *mut zend_array
                 } else {
@@ -3835,7 +3835,7 @@ pub unsafe extern "C" fn php_openssl_pkey_get_details(
         }
         EVP_PKEY_EC => {
             ktype = OPENSSL_KEYTYPE_EC as ::core::ffi::c_int as zend_long;
-            let mut __arr_2: *mut zend_array = if 0 != 0 {
+            let mut __arr_2: *mut zend_array = if false {
                 if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                     _zend_new_array_0() as *mut zend_array
                 } else {
@@ -4071,7 +4071,7 @@ unsafe extern "C" fn php_openssl_add_cipher_name(
     mut arg: *mut ::core::ffi::c_void,
 ) {
     let mut len: size_t = strlen(name);
-    let mut str: *mut zend_string = zend_string_alloc(len, 0 as ::core::ffi::c_int != 0)
+    let mut str: *mut zend_string = zend_string_alloc(len, false)
         as *mut zend_string;
     zend_str_tolower_copy(&raw mut (*str).val as *mut ::core::ffi::c_char, name, len);
     add_next_index_str(arg as *mut zval, str);
@@ -4109,7 +4109,7 @@ pub unsafe extern "C" fn php_openssl_get_cipher_methods(
     mut return_value: *mut zval,
     mut aliases: bool,
 ) {
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -4148,7 +4148,7 @@ pub unsafe extern "C" fn php_openssl_get_cipher_methods(
             php_openssl_compare_func
                 as unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int,
         ),
-        1 as ::core::ffi::c_int != 0,
+        true,
     );
 }
 #[no_mangle]

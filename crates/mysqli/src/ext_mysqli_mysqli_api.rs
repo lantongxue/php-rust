@@ -3597,7 +3597,7 @@ unsafe extern "C" fn add_property_stringl(
 #[inline(always)]
 unsafe extern "C" fn try_convert_to_string(mut op: *mut zval) -> bool {
     if zval_get_type(op) as ::core::ffi::c_int == IS_STRING {
-        return 1 as ::core::ffi::c_int != 0;
+        return true;
     }
     return _try_convert_to_string(op);
 }
@@ -3666,7 +3666,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -3973,7 +3973,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -4039,7 +4039,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -4141,7 +4141,7 @@ unsafe extern "C" fn zend_string_ftruncate(
                         & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
                 )
             }) as *mut zend_string;
-            if (if 0 != 0 {
+            if (if false {
                 fallible as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
@@ -4156,7 +4156,7 @@ unsafe extern "C" fn zend_string_ftruncate(
         }
     }
     ret = zend_string_falloc(len, persistent, fallible);
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -4720,7 +4720,7 @@ pub unsafe extern "C" fn zif_mysqli_change_user(
         user,
         password,
         dbname,
-        0 as ::core::ffi::c_int != 0,
+        false,
         password_len,
     );
     if php_zend_type_core::flags_any_set(mysqli_globals.report_mode, MYSQLI_REPORT_ERROR as zend_long)
@@ -4808,7 +4808,7 @@ pub unsafe extern "C" fn zif_mysqli_character_set_name(
             .expect("non-null function pointer")((*(*mysql).mysql).data);
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string =
-        zend_string_init(_s, strlen(_s), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+        zend_string_init(_s, strlen(_s), false) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
@@ -5319,7 +5319,7 @@ pub unsafe extern "C" fn zif_mysqli_error(
             .expect("non-null function pointer")((*(*mysql).mysql).data);
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string =
-        zend_string_init(_s, strlen(_s), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+        zend_string_init(_s, strlen(_s), false) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
@@ -5518,7 +5518,7 @@ pub unsafe extern "C" fn close_stmt_and_copy_errors(
     let mut affected_rows: uint64_t = (*(*(*(*mysql).mysql).data).upsert_status).affected_rows;
     (*(*(*stmt).stmt).m)
         .dtor
-        .expect("non-null function pointer")((*stmt).stmt, 0 as ::core::ffi::c_int != 0);
+        .expect("non-null function pointer")((*stmt).stmt, false);
     (*stmt).stmt = ::core::ptr::null_mut::<MYSQLND_STMT>();
     php_clear_stmt_bind(stmt);
     zend_llist_clean(&raw mut (*(*(*(*mysql).mysql).data).error_info).error_list);
@@ -5661,7 +5661,7 @@ pub unsafe extern "C" fn zif_mysqli_execute_query(
             (*(*(*stmt).stmt).m)
                 .dtor
                 .expect("non-null function pointer")(
-                (*stmt).stmt, 0 as ::core::ffi::c_int != 0
+                (*stmt).stmt, false
             );
             (*stmt).stmt = ::core::ptr::null_mut::<MYSQLND_STMT>();
             _efree(stmt as *mut ::core::ffi::c_void);
@@ -5688,7 +5688,7 @@ pub unsafe extern "C" fn zif_mysqli_execute_query(
             (*(*(*stmt).stmt).m)
                 .dtor
                 .expect("non-null function pointer")(
-                (*stmt).stmt, 0 as ::core::ffi::c_int != 0
+                (*stmt).stmt, false
             );
             (*stmt).stmt = ::core::ptr::null_mut::<MYSQLND_STMT>();
             _efree(stmt as *mut ::core::ffi::c_void);
@@ -6132,7 +6132,7 @@ pub unsafe extern "C" fn zif_mysqli_fetch_fields(
         );
         return;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -6296,7 +6296,7 @@ pub unsafe extern "C" fn zif_mysqli_fetch_lengths(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -6566,7 +6566,7 @@ pub unsafe extern "C" fn zif_mysqli_free_result(
     }
     (*result).m.free_result.expect("non-null function pointer")(
         result,
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     let mut intern_0: *mut mysqli_object =
         php_mysqli_fetch_object((*mysql_result).value.obj as *mut zend_object);
@@ -6615,7 +6615,7 @@ pub unsafe extern "C" fn zif_mysqli_get_client_info(
     let mut _s: *const ::core::ffi::c_char = mysqlnd_get_client_info();
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string =
-        zend_string_init(_s, strlen(_s), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+        zend_string_init(_s, strlen(_s), false) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
@@ -6700,7 +6700,7 @@ pub unsafe extern "C" fn zif_mysqli_get_host_info(
     };
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string =
-        zend_string_init(_s, strlen(_s), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+        zend_string_init(_s, strlen(_s), false) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
@@ -6823,7 +6823,7 @@ pub unsafe extern "C" fn zif_mysqli_get_server_info(
             .expect("non-null function pointer")((*(*mysql).mysql).data);
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string =
-        zend_string_init(_s, strlen(_s), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+        zend_string_init(_s, strlen(_s), false) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
@@ -6948,7 +6948,7 @@ pub unsafe extern "C" fn zif_mysqli_info(
         let mut _s: *const ::core::ffi::c_char = info;
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string =
-            zend_string_init(_s, strlen(_s), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+            zend_string_init(_s, strlen(_s), false) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
         return;
@@ -6982,7 +6982,7 @@ pub unsafe extern "C" fn php_mysqli_init(
     mysql = _ecalloc(1 as size_t, ::core::mem::size_of::<MY_MYSQL>() as size_t) as *mut MY_MYSQL;
     (*mysql).mysql = mysqlnd_connection_init(
         0 as size_t,
-        1 as ::core::ffi::c_int != 0,
+        true,
         ::core::ptr::null_mut::<st_mysqlnd_object_factory_methods>(),
     );
     if php_zend_type_core::ptr_is_absent((*mysql).mysql.is_null()) {
@@ -7933,7 +7933,7 @@ pub unsafe extern "C" fn zif_mysqli_prepare(
             (*(*(*stmt).stmt).m)
                 .dtor
                 .expect("non-null function pointer")(
-                (*stmt).stmt, 0 as ::core::ffi::c_int != 0
+                (*stmt).stmt, false
             );
             (*stmt).stmt = ::core::ptr::null_mut::<MYSQLND_STMT>();
             zend_llist_clean(&raw mut (*(*(*(*mysql).mysql).data).error_info).error_list);
@@ -8161,7 +8161,7 @@ pub unsafe extern "C" fn zif_mysqli_real_escape_string(
         2 as size_t,
         escapestr_len,
         0 as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*newstr).len = (*(*(*(*mysql).mysql).data).m)
         .escape_string
@@ -8174,7 +8174,7 @@ pub unsafe extern "C" fn zif_mysqli_real_escape_string(
     newstr = zend_string_truncate(
         newstr as *mut zend_string,
         (*newstr).len,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string = newstr;
@@ -8475,7 +8475,7 @@ pub unsafe extern "C" fn zif_mysqli_stmt_close(
     }
     (*(*(*stmt).stmt).m)
         .dtor
-        .expect("non-null function pointer")((*stmt).stmt, 0 as ::core::ffi::c_int != 0);
+        .expect("non-null function pointer")((*stmt).stmt, false);
     (*stmt).stmt = ::core::ptr::null_mut::<MYSQLND_STMT>();
     php_clear_stmt_bind(stmt);
     let mut intern_0: *mut mysqli_object =
@@ -9043,7 +9043,7 @@ pub unsafe extern "C" fn zif_mysqli_sqlstate(
             .expect("non-null function pointer")((*(*mysql).mysql).data);
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string =
-        zend_string_init(_s, strlen(_s), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+        zend_string_init(_s, strlen(_s), false) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
@@ -9600,7 +9600,7 @@ pub unsafe extern "C" fn zif_mysqli_stmt_error(
             .expect("non-null function pointer")((*stmt).stmt);
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string =
-        zend_string_init(_s, strlen(_s), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+        zend_string_init(_s, strlen(_s), false) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
@@ -9984,7 +9984,7 @@ pub unsafe extern "C" fn zif_mysqli_stmt_sqlstate(
             .expect("non-null function pointer")((*stmt).stmt);
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string =
-        zend_string_init(_s, strlen(_s), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+        zend_string_init(_s, strlen(_s), false) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
@@ -10182,7 +10182,7 @@ pub unsafe extern "C" fn zif_mysqli_thread_safe(
     {
         return;
     }
-    (*return_value).u1.type_info = (if 1 as ::core::ffi::c_int != 0 {
+    (*return_value).u1.type_info = (if true {
         IS_TRUE
     } else {
         IS_FALSE
@@ -10378,11 +10378,11 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
     let mut num_idx: zend_ulong = 0;
     let mut str_idx: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if zend_hash_num_elements(array as *const HashTable) == 0 as uint32_t {
-        return 1 as ::core::ffi::c_int != 0;
+        return true;
     }
     if php_zend_type_core::flags_any_set((*array).u.flags, HASH_FLAG_PACKED as uint32_t) {
         if (*array).nNumUsed == (*array).nNumOfElements {
-            return 1 as ::core::ffi::c_int != 0;
+            return true;
         }
         let mut __ht: *const HashTable = array as *const HashTable;
         let mut _idx: zend_ulong = 0 as zend_ulong;
@@ -10403,7 +10403,7 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
                 let fresh0 = expected_idx;
                 expected_idx = expected_idx.wrapping_add(1);
                 if num_idx != fresh0 {
-                    return 0 as ::core::ffi::c_int != 0;
+                    return false;
                 }
             }
             _z = _z.offset(1);
@@ -10421,7 +10421,7 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
             .offset((*__ht_0).nNumUsed as isize);
         while _p != _end_0 as *mut Bucket {
             let mut _z_0: *mut zval = &raw mut (*_p).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z_0 = (*_z_0).value.zv;
@@ -10437,13 +10437,13 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
                     expected_idx = expected_idx.wrapping_add(1);
                     num_idx != fresh1
                 } {
-                    return 0 as ::core::ffi::c_int != 0;
+                    return false;
                 }
             }
             _p = _p.offset(1);
         }
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

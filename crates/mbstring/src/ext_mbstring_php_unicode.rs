@@ -281,7 +281,7 @@ unsafe extern "C" fn mb_convert_buf_init(
 ) {
     (*buf).errors = 0 as uint32_t;
     (*buf).state = (*buf).errors;
-    (*buf).str_0 = (if 0 != 0 {
+    (*buf).str_0 = (if false {
         if (24 as size_t)
             .wrapping_add(initsize)
             .wrapping_add(1 as size_t)

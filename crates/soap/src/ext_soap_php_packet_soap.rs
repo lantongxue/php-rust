@@ -1698,7 +1698,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2005,7 +2005,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -2104,7 +2104,7 @@ unsafe extern "C" fn smart_str_falloc(
         9439422952634714499 => {
             if persistent {
                 let mut success: bool = smart_str_frealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -2114,7 +2114,7 @@ unsafe extern "C" fn smart_str_falloc(
                 }
             } else {
                 let mut success_0: bool = smart_str_ferealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -2176,7 +2176,7 @@ unsafe extern "C" fn smart_str_fappendl_ex(
     mut fallible: bool,
 ) -> bool {
     let mut new_len: size_t = smart_str_falloc(dest, len, persistent, fallible);
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && new_len == -(1 as ::core::ffi::c_int) as size_t
     {
         return false_0 != 0;
@@ -2813,13 +2813,13 @@ pub unsafe extern "C" fn parse_packet_soap(
         if php_zend_type_core::ptr_is_present(faultstring.is_null()) {
             zend_string_release_ex(
                 faultstring as *mut zend_string,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
         }
         if php_zend_type_core::ptr_is_present(faultactor.is_null()) {
             zend_string_release_ex(
                 faultactor as *mut zend_string,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
         }
         zend_string_release_ex(lang as *mut zend_string, false_0 != 0);
@@ -2829,7 +2829,7 @@ pub unsafe extern "C" fn parse_packet_soap(
         xmlFreeDoc(response);
         return false_0 != 0;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -3027,7 +3027,7 @@ pub unsafe extern "C" fn parse_packet_soap(
                                     u1: C2RustUnnamed_0 { type_info: 0 },
                                     u2: C2RustUnnamed { next: 0 },
                                 };
-                                let mut __arr_0: *mut zend_array = if 0 != 0 {
+                                let mut __arr_0: *mut zend_array = if false {
                                     if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                                         _zend_new_array_0() as *mut zend_array
                                     } else {

@@ -1071,7 +1071,7 @@ pub unsafe extern "C" fn zim_mysqli_sql_exception_getSqlState(
         (*execute_data).This.value.obj as *mut zend_object,
         b"sqlstate\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t).wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
+        true,
         &raw mut rv,
     );
     if (zval_get_type(prop) as ::core::ffi::c_int == 10 as ::core::ffi::c_int) as ::core::ffi::c_int

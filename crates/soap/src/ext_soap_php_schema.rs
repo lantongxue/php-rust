@@ -1788,7 +1788,7 @@ unsafe extern "C" fn smart_str_falloc(
         9439422952634714499 => {
             if persistent {
                 let mut success: bool = smart_str_frealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -1798,7 +1798,7 @@ unsafe extern "C" fn smart_str_falloc(
                 }
             } else {
                 let mut success_0: bool = smart_str_ferealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -1860,7 +1860,7 @@ unsafe extern "C" fn smart_str_fappendl_ex(
     mut fallible: bool,
 ) -> bool {
     let mut new_len: size_t = smart_str_falloc(dest, len, persistent, fallible);
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && new_len == -(1 as ::core::ffi::c_int) as size_t
     {
         return false_0 != 0;
@@ -1947,7 +1947,7 @@ unsafe extern "C" fn create_encoder(
     let mut enc: encodePtr = ::core::ptr::null_mut::<_encode>();
     let mut enc_ptr: encodePtr = ::core::ptr::null_mut::<_encode>();
     if php_zend_type_core::ptr_is_absent((*sdl).encoders.is_null()) {
-        (*sdl).encoders = (if 0 != 0 {
+        (*sdl).encoders = (if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -2022,7 +2022,7 @@ unsafe extern "C" fn create_encoder(
             (*sdl).encoders,
             0 as uint32_t,
             Some(delete_encoder as unsafe extern "C" fn(*mut zval) -> ()),
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
     }
     smart_str_appends(&raw mut nscat, ns as *mut ::core::ffi::c_char);
@@ -2042,12 +2042,12 @@ unsafe extern "C" fn create_encoder(
         if php_zend_type_core::ptr_is_present((*enc).details.clark_notation.is_null()) {
             zend_string_release_ex(
                 (*enc).details.clark_notation as *mut zend_string,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
         }
     } else {
         enc_ptr = ::core::ptr::null_mut::<_encode>();
-        enc = (if 0 != 0 {
+        enc = (if false {
             if ::core::mem::size_of::<encode>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<encode>() as usize <= 16 as usize {
@@ -2343,7 +2343,7 @@ pub unsafe extern "C" fn load_schema(
     let mut trav: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut tns: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
     if (*(*ctx).sdl).types.is_null() {
-        (*(*ctx).sdl).types = (if 0 != 0 {
+        (*(*ctx).sdl).types = (if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -2418,11 +2418,11 @@ pub unsafe extern "C" fn load_schema(
             (*(*ctx).sdl).types,
             0 as uint32_t,
             Some(delete_type as unsafe extern "C" fn(*mut zval) -> ()),
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
     }
     if php_zend_type_core::ptr_is_absent((*ctx).attributes.is_null()) {
-        (*ctx).attributes = (if 0 != 0 {
+        (*ctx).attributes = (if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -2497,11 +2497,11 @@ pub unsafe extern "C" fn load_schema(
             (*ctx).attributes,
             0 as uint32_t,
             Some(delete_attribute as unsafe extern "C" fn(*mut zval) -> ()),
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
     }
     if php_zend_type_core::ptr_is_absent((*ctx).attributeGroups.is_null()) {
-        (*ctx).attributeGroups = (if 0 != 0 {
+        (*ctx).attributeGroups = (if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -2576,7 +2576,7 @@ pub unsafe extern "C" fn load_schema(
             (*ctx).attributeGroups,
             0 as uint32_t,
             Some(delete_type as unsafe extern "C" fn(*mut zval) -> ()),
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
     }
     tns = get_attribute_ex(
@@ -2827,7 +2827,7 @@ unsafe extern "C" fn schema_simpleType(
     if php_zend_type_core::ptr_is_present(cur_type.is_null()) {
         let mut newType: sdlTypePtr = ::core::ptr::null_mut::<_sdlType>();
         let mut ptr: sdlTypePtr = ::core::ptr::null_mut::<_sdlType>();
-        newType = (if 0 != 0 {
+        newType = (if false {
             if ::core::mem::size_of::<sdlType>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<sdlType>() as usize <= 16 as usize {
@@ -2920,7 +2920,7 @@ unsafe extern "C" fn schema_simpleType(
             newType as *mut ::core::ffi::c_void,
         ) as sdlTypePtr;
         if php_zend_type_core::ptr_is_absent((*sdl).encoders.is_null()) {
-            (*sdl).encoders = (if 0 != 0 {
+            (*sdl).encoders = (if false {
                 if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -2995,10 +2995,10 @@ unsafe extern "C" fn schema_simpleType(
                 (*sdl).encoders,
                 0 as uint32_t,
                 Some(delete_encoder as unsafe extern "C" fn(*mut zval) -> ()),
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
         }
-        (*cur_type).encode = (if 0 != 0 {
+        (*cur_type).encode = (if false {
             if ::core::mem::size_of::<encode>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<encode>() as usize <= 16 as usize {
@@ -3120,7 +3120,7 @@ unsafe extern "C" fn schema_simpleType(
     } else if php_zend_type_core::ptr_is_present(name.is_null()) {
         let mut newType_0: sdlTypePtr = ::core::ptr::null_mut::<_sdlType>();
         let mut ptr_0: sdlTypePtr = ::core::ptr::null_mut::<_sdlType>();
-        newType_0 = (if 0 != 0 {
+        newType_0 = (if false {
             if ::core::mem::size_of::<sdlType>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<sdlType>() as usize <= 16 as usize {
@@ -3210,7 +3210,7 @@ unsafe extern "C" fn schema_simpleType(
             ) as sdlTypePtr;
         } else {
             if php_zend_type_core::ptr_is_absent((*cur_type).elements.is_null()) {
-                (*cur_type).elements = (if 0 != 0 {
+                (*cur_type).elements = (if false {
                     if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                         _emalloc_8()
                     } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize
@@ -3334,7 +3334,7 @@ unsafe extern "C" fn schema_simpleType(
                     (*cur_type).elements,
                     0 as uint32_t,
                     Some(delete_type as unsafe extern "C" fn(*mut zval) -> ()),
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 );
             }
             ptr_0 = zend_hash_str_update_ptr(
@@ -3444,7 +3444,7 @@ unsafe extern "C" fn schema_list(
         nsptr = xmlSearchNs((*listType).doc as xmlDocPtr, listType, ns as *mut xmlChar);
         if php_zend_type_core::ptr_is_present(nsptr.is_null()) {
             let mut newType: sdlTypePtr = ::core::ptr::null_mut::<_sdlType>();
-            newType = (if 0 != 0 {
+            newType = (if false {
                 if ::core::mem::size_of::<sdlType>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<sdlType>() as usize <= 16 as usize {
@@ -3529,7 +3529,7 @@ unsafe extern "C" fn schema_list(
                 type_0 as *mut xmlChar,
             );
             if php_zend_type_core::ptr_is_absent((*cur_type).elements.is_null()) {
-                (*cur_type).elements = (if 0 != 0 {
+                (*cur_type).elements = (if false {
                     if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                         _emalloc_8()
                     } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize
@@ -3653,7 +3653,7 @@ unsafe extern "C" fn schema_list(
                     (*cur_type).elements,
                     0 as uint32_t,
                     Some(delete_type as unsafe extern "C" fn(*mut zval) -> ()),
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 );
             }
             zend_hash_next_index_insert_ptr(
@@ -3688,7 +3688,7 @@ unsafe extern "C" fn schema_list(
                     as *const u8 as *const ::core::ffi::c_char,
             );
         }
-        newType_0 = (if 0 != 0 {
+        newType_0 = (if false {
             if ::core::mem::size_of::<sdlType>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<sdlType>() as usize <= 16 as usize {
@@ -3773,7 +3773,7 @@ unsafe extern "C" fn schema_list(
                 .offset(-(1 as ::core::ffi::c_int as isize)),
             zend_hash_num_elements((*sdl).types) as zend_long,
         );
-        let mut str: *mut ::core::ffi::c_char = (if 0 != 0 {
+        let mut str: *mut ::core::ffi::c_char = (if false {
             if (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as usize)
                 .wrapping_sub(1 as usize)
                 .wrapping_add(
@@ -4210,7 +4210,7 @@ unsafe extern "C" fn schema_list(
             (*(*tns).children).content as *mut ::core::ffi::c_char,
         );
         if php_zend_type_core::ptr_is_absent((*cur_type).elements.is_null()) {
-            (*cur_type).elements = (if 0 != 0 {
+            (*cur_type).elements = (if false {
                 if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -4285,7 +4285,7 @@ unsafe extern "C" fn schema_list(
                 (*cur_type).elements,
                 0 as uint32_t,
                 Some(delete_type as unsafe extern "C" fn(*mut zval) -> ()),
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
         }
         zend_hash_next_index_insert_ptr(
@@ -4357,7 +4357,7 @@ unsafe extern "C" fn schema_union(
             );
             if php_zend_type_core::ptr_is_present(nsptr.is_null()) {
                 let mut newType: sdlTypePtr = ::core::ptr::null_mut::<_sdlType>();
-                newType = (if 0 != 0 {
+                newType = (if false {
                     if ::core::mem::size_of::<sdlType>() as usize <= 8 as usize {
                         _emalloc_8()
                     } else if ::core::mem::size_of::<sdlType>() as usize <= 16 as usize {
@@ -4462,7 +4462,7 @@ unsafe extern "C" fn schema_union(
                     type_0 as *mut xmlChar,
                 );
                 if php_zend_type_core::ptr_is_absent((*cur_type).elements.is_null()) {
-                    (*cur_type).elements = (if 0 != 0 {
+                    (*cur_type).elements = (if false {
                         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                             _emalloc_8()
                         } else if ::core::mem::size_of::<HashTable>() as usize
@@ -4595,7 +4595,7 @@ unsafe extern "C" fn schema_union(
                         (*cur_type).elements,
                         0 as uint32_t,
                         Some(delete_type as unsafe extern "C" fn(*mut zval) -> ()),
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                 }
                 zend_hash_next_index_insert_ptr(
@@ -4625,7 +4625,7 @@ unsafe extern "C" fn schema_union(
             b"simpleType\0" as *const u8 as *const ::core::ffi::c_char,
         ) {
             let mut newType_0: sdlTypePtr = ::core::ptr::null_mut::<_sdlType>();
-            newType_0 = (if 0 != 0 {
+            newType_0 = (if false {
                 if ::core::mem::size_of::<sdlType>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<sdlType>() as usize <= 16 as usize {
@@ -4711,7 +4711,7 @@ unsafe extern "C" fn schema_union(
                     .offset(-(1 as ::core::ffi::c_int as isize)),
                 zend_hash_num_elements((*sdl).types) as zend_long,
             );
-            let mut str_0: *mut ::core::ffi::c_char = (if 0 != 0 {
+            let mut str_0: *mut ::core::ffi::c_char = (if false {
                 if (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as usize)
                     .wrapping_sub(1 as usize)
                     .wrapping_add(
@@ -5151,7 +5151,7 @@ unsafe extern "C" fn schema_union(
                 (*(*tns).children).content as *mut ::core::ffi::c_char,
             );
             if php_zend_type_core::ptr_is_absent((*cur_type).elements.is_null()) {
-                (*cur_type).elements = (if 0 != 0 {
+                (*cur_type).elements = (if false {
                     if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                         _emalloc_8()
                     } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize
@@ -5275,7 +5275,7 @@ unsafe extern "C" fn schema_union(
                     (*cur_type).elements,
                     0 as uint32_t,
                     Some(delete_type as unsafe extern "C" fn(*mut zval) -> ()),
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 );
             }
             zend_hash_next_index_insert_ptr(
@@ -5408,7 +5408,7 @@ unsafe extern "C" fn schema_restriction_simpleContent(
         );
     }
     if php_zend_type_core::ptr_is_absent((*cur_type).restrictions.is_null()) {
-        (*cur_type).restrictions = (if 0 != 0 {
+        (*cur_type).restrictions = (if false {
             if ::core::mem::size_of::<sdlRestrictions>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<sdlRestrictions>() as usize <= 16 as usize {
@@ -5624,7 +5624,7 @@ unsafe extern "C" fn schema_restriction_simpleContent(
             >();
             schema_restriction_var_char(trav, &raw mut enumval);
             if (*(*cur_type).restrictions).enumeration.is_null() {
-                (*(*cur_type).restrictions).enumeration = (if 0 != 0 {
+                (*(*cur_type).restrictions).enumeration = (if false {
                     if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                         _emalloc_8()
                     } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize
@@ -5751,7 +5751,7 @@ unsafe extern "C" fn schema_restriction_simpleContent(
                         delete_restriction_var_char
                             as unsafe extern "C" fn(*mut zval) -> (),
                     ),
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 );
             }
             if zend_hash_str_add_ptr(
@@ -5975,7 +5975,7 @@ unsafe extern "C" fn schema_restriction_var_int(
     let mut fixed: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
     let mut value: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
     if php_zend_type_core::ptr_is_absent((*valptr).is_null()) {
-        *valptr = (if 0 != 0 {
+        *valptr = (if false {
             if ::core::mem::size_of::<sdlRestrictionInt>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<sdlRestrictionInt>() as usize <= 16 as usize
@@ -6144,7 +6144,7 @@ unsafe extern "C" fn schema_restriction_var_char(
     let mut fixed: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
     let mut value: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
     if php_zend_type_core::ptr_is_absent((*valptr).is_null()) {
-        *valptr = (if 0 != 0 {
+        *valptr = (if false {
             if ::core::mem::size_of::<sdlRestrictionChar>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<sdlRestrictionChar>() as usize
@@ -6614,7 +6614,7 @@ unsafe extern "C" fn schema_all(
 ) -> ::core::ffi::c_int {
     let mut trav: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut newModel: sdlContentModelPtr = ::core::ptr::null_mut::<_sdlContentModel>();
-    newModel = (if 0 != 0 {
+    newModel = (if false {
         if ::core::mem::size_of::<sdlContentModel>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<sdlContentModel>() as usize <= 16 as usize {
@@ -6686,7 +6686,7 @@ unsafe extern "C" fn schema_all(
         _emalloc(::core::mem::size_of::<sdlContentModel>() as size_t)
     }) as sdlContentModelPtr;
     (*newModel).kind = XSD_CONTENT_ALL;
-    (*newModel).u.content = (if 0 != 0 {
+    (*newModel).u.content = (if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -6760,7 +6760,7 @@ unsafe extern "C" fn schema_all(
         (*newModel).u.content,
         0 as uint32_t,
         Some(delete_model as unsafe extern "C" fn(*mut zval) -> ()),
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     if php_zend_type_core::ptr_is_absent(model.is_null()) {
         (*cur_type).model = newModel;
@@ -6878,7 +6878,7 @@ unsafe extern "C" fn schema_group(
             smart_str_appendc(&raw mut key, ':' as i32 as ::core::ffi::c_char);
             smart_str_appends(&raw mut key, type_0);
             smart_str_0(&raw mut key);
-            newModel = (if 0 != 0 {
+            newModel = (if false {
                 if ::core::mem::size_of::<sdlContentModel>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<sdlContentModel>() as usize
@@ -7016,7 +7016,7 @@ unsafe extern "C" fn schema_group(
                 _efree(ns_0 as *mut ::core::ffi::c_void);
             }
         } else {
-            newModel = (if 0 != 0 {
+            newModel = (if false {
                 if ::core::mem::size_of::<sdlContentModel>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<sdlContentModel>() as usize
@@ -7146,7 +7146,7 @@ unsafe extern "C" fn schema_group(
                 _emalloc(::core::mem::size_of::<sdlContentModel>() as size_t)
             }) as sdlContentModelPtr;
             (*newModel).kind = XSD_CONTENT_SEQUENCE;
-            (*newModel).u.content = (if 0 != 0 {
+            (*newModel).u.content = (if false {
                 if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -7221,7 +7221,7 @@ unsafe extern "C" fn schema_group(
                 (*newModel).u.content,
                 0 as uint32_t,
                 Some(delete_model as unsafe extern "C" fn(*mut zval) -> ()),
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
             smart_str_appends(
                 &raw mut key,
@@ -7236,7 +7236,7 @@ unsafe extern "C" fn schema_group(
         }
         if php_zend_type_core::ptr_is_absent(cur_type.is_null()) {
             let mut newType: sdlTypePtr = ::core::ptr::null_mut::<_sdlType>();
-            newType = (if 0 != 0 {
+            newType = (if false {
                 if ::core::mem::size_of::<sdlType>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<sdlType>() as usize <= 16 as usize {
@@ -7313,7 +7313,7 @@ unsafe extern "C" fn schema_group(
                 ::core::mem::size_of::<sdlType>() as size_t,
             );
             if php_zend_type_core::ptr_is_absent((*sdl).groups.is_null()) {
-                (*sdl).groups = (if 0 != 0 {
+                (*sdl).groups = (if false {
                     if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                         _emalloc_8()
                     } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize
@@ -7437,7 +7437,7 @@ unsafe extern "C" fn schema_group(
                     (*sdl).groups,
                     0 as uint32_t,
                     Some(delete_type as unsafe extern "C" fn(*mut zval) -> ()),
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 );
             }
             if zend_hash_add_ptr(
@@ -7553,7 +7553,7 @@ unsafe extern "C" fn schema_choice(
 ) -> ::core::ffi::c_int {
     let mut trav: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut newModel: sdlContentModelPtr = ::core::ptr::null_mut::<_sdlContentModel>();
-    newModel = (if 0 != 0 {
+    newModel = (if false {
         if ::core::mem::size_of::<sdlContentModel>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<sdlContentModel>() as usize <= 16 as usize {
@@ -7625,7 +7625,7 @@ unsafe extern "C" fn schema_choice(
         _emalloc(::core::mem::size_of::<sdlContentModel>() as size_t)
     }) as sdlContentModelPtr;
     (*newModel).kind = XSD_CONTENT_CHOICE;
-    (*newModel).u.content = (if 0 != 0 {
+    (*newModel).u.content = (if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -7699,7 +7699,7 @@ unsafe extern "C" fn schema_choice(
         (*newModel).u.content,
         0 as uint32_t,
         Some(delete_model as unsafe extern "C" fn(*mut zval) -> ()),
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     if php_zend_type_core::ptr_is_absent(model.is_null()) {
         (*cur_type).model = newModel;
@@ -7766,7 +7766,7 @@ unsafe extern "C" fn schema_sequence(
 ) -> ::core::ffi::c_int {
     let mut trav: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut newModel: sdlContentModelPtr = ::core::ptr::null_mut::<_sdlContentModel>();
-    newModel = (if 0 != 0 {
+    newModel = (if false {
         if ::core::mem::size_of::<sdlContentModel>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<sdlContentModel>() as usize <= 16 as usize {
@@ -7838,7 +7838,7 @@ unsafe extern "C" fn schema_sequence(
         _emalloc(::core::mem::size_of::<sdlContentModel>() as size_t)
     }) as sdlContentModelPtr;
     (*newModel).kind = XSD_CONTENT_SEQUENCE;
-    (*newModel).u.content = (if 0 != 0 {
+    (*newModel).u.content = (if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -7912,7 +7912,7 @@ unsafe extern "C" fn schema_sequence(
         (*newModel).u.content,
         0 as uint32_t,
         Some(delete_model as unsafe extern "C" fn(*mut zval) -> ()),
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     if php_zend_type_core::ptr_is_absent(model.is_null()) {
         (*cur_type).model = newModel;
@@ -7981,7 +7981,7 @@ unsafe extern "C" fn schema_any(
         let mut newModel: sdlContentModelPtr = ::core::ptr::null_mut::<
             _sdlContentModel,
         >();
-        newModel = (if 0 != 0 {
+        newModel = (if false {
             if ::core::mem::size_of::<sdlContentModel>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<sdlContentModel>() as usize <= 16 as usize {
@@ -8164,7 +8164,7 @@ unsafe extern "C" fn schema_complexType(
     if php_zend_type_core::ptr_is_present(cur_type.is_null()) {
         let mut newType: sdlTypePtr = ::core::ptr::null_mut::<_sdlType>();
         let mut ptr: sdlTypePtr = ::core::ptr::null_mut::<_sdlType>();
-        newType = (if 0 != 0 {
+        newType = (if false {
             if ::core::mem::size_of::<sdlType>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<sdlType>() as usize <= 16 as usize {
@@ -8257,7 +8257,7 @@ unsafe extern "C" fn schema_complexType(
             newType as *mut ::core::ffi::c_void,
         ) as sdlTypePtr;
         if php_zend_type_core::ptr_is_absent((*sdl).encoders.is_null()) {
-            (*sdl).encoders = (if 0 != 0 {
+            (*sdl).encoders = (if false {
                 if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -8332,10 +8332,10 @@ unsafe extern "C" fn schema_complexType(
                 (*sdl).encoders,
                 0 as uint32_t,
                 Some(delete_encoder as unsafe extern "C" fn(*mut zval) -> ()),
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
         }
-        (*cur_type).encode = (if 0 != 0 {
+        (*cur_type).encode = (if false {
             if ::core::mem::size_of::<encode>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<encode>() as usize <= 16 as usize {
@@ -8457,7 +8457,7 @@ unsafe extern "C" fn schema_complexType(
     } else if php_zend_type_core::ptr_is_present(name.is_null()) {
         let mut newType_0: sdlTypePtr = ::core::ptr::null_mut::<_sdlType>();
         let mut ptr_0: sdlTypePtr = ::core::ptr::null_mut::<_sdlType>();
-        newType_0 = (if 0 != 0 {
+        newType_0 = (if false {
             if ::core::mem::size_of::<sdlType>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<sdlType>() as usize <= 16 as usize {
@@ -8725,7 +8725,7 @@ unsafe extern "C" fn schema_element(
             s: ::core::ptr::null_mut::<zend_string>(),
             a: 0,
         };
-        newType = (if 0 != 0 {
+        newType = (if false {
             if ::core::mem::size_of::<sdlType>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<sdlType>() as usize <= 16 as usize {
@@ -8868,7 +8868,7 @@ unsafe extern "C" fn schema_element(
         (*newType).nillable = FALSE as ::core::ffi::c_char;
         if php_zend_type_core::ptr_is_absent(cur_type.is_null()) {
             if php_zend_type_core::ptr_is_absent((*sdl).elements.is_null()) {
-                (*sdl).elements = (if 0 != 0 {
+                (*sdl).elements = (if false {
                     if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                         _emalloc_8()
                     } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize
@@ -8992,7 +8992,7 @@ unsafe extern "C" fn schema_element(
                     (*sdl).elements,
                     0 as uint32_t,
                     Some(delete_type as unsafe extern "C" fn(*mut zval) -> ()),
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 );
             }
             addHash = (*sdl).elements;
@@ -9001,7 +9001,7 @@ unsafe extern "C" fn schema_element(
             smart_str_appends(&raw mut key, (*newType).name);
         } else {
             if php_zend_type_core::ptr_is_absent((*cur_type).elements.is_null()) {
-                (*cur_type).elements = (if 0 != 0 {
+                (*cur_type).elements = (if false {
                     if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                         _emalloc_8()
                     } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize
@@ -9125,7 +9125,7 @@ unsafe extern "C" fn schema_element(
                     (*cur_type).elements,
                     0 as uint32_t,
                     Some(delete_type as unsafe extern "C" fn(*mut zval) -> ()),
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 );
             }
             addHash = (*cur_type).elements;
@@ -9155,7 +9155,7 @@ unsafe extern "C" fn schema_element(
         }
         smart_str_free(&raw mut key);
         if php_zend_type_core::ptr_is_present(model.is_null()) {
-            let mut newModel: sdlContentModelPtr = (if 0 != 0 {
+            let mut newModel: sdlContentModelPtr = (if false {
                 if ::core::mem::size_of::<sdlContentModel>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<sdlContentModel>() as usize
@@ -9571,7 +9571,7 @@ unsafe extern "C" fn schema_attribute(
             s: ::core::ptr::null_mut::<zend_string>(),
             a: 0,
         };
-        newAttr = (if 0 != 0 {
+        newAttr = (if false {
             if ::core::mem::size_of::<sdlAttribute>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<sdlAttribute>() as usize <= 16 as usize {
@@ -9727,7 +9727,7 @@ unsafe extern "C" fn schema_attribute(
             addHash = (*ctx).attributes;
         } else {
             if php_zend_type_core::ptr_is_absent((*cur_type).attributes.is_null()) {
-                (*cur_type).attributes = (if 0 != 0 {
+                (*cur_type).attributes = (if false {
                     if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                         _emalloc_8()
                     } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize
@@ -9851,7 +9851,7 @@ unsafe extern "C" fn schema_attribute(
                     (*cur_type).attributes,
                     0 as uint32_t,
                     Some(delete_attribute as unsafe extern "C" fn(*mut zval) -> ()),
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 );
             }
             addHash = (*cur_type).attributes;
@@ -10041,7 +10041,7 @@ unsafe extern "C" fn schema_attribute(
                             let mut ns_2: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
                                 ::core::ffi::c_char,
                             >();
-                            ext = (if 0 != 0 {
+                            ext = (if false {
                                 if ::core::mem::size_of::<sdlExtraAttribute>() as usize
                                     <= 8 as usize
                                 {
@@ -10207,7 +10207,7 @@ unsafe extern "C" fn schema_attribute(
                                 _efree(ns_2 as *mut ::core::ffi::c_void);
                             }
                             if php_zend_type_core::ptr_is_absent((*newAttr).extraAttributes.is_null()) {
-                                (*newAttr).extraAttributes = (if 0 != 0 {
+                                (*newAttr).extraAttributes = (if false {
                                     if ::core::mem::size_of::<HashTable>() as usize
                                         <= 8 as usize
                                     {
@@ -10347,7 +10347,7 @@ unsafe extern "C" fn schema_attribute(
                                         delete_extra_attribute
                                             as unsafe extern "C" fn(*mut zval) -> (),
                                     ),
-                                    0 as ::core::ffi::c_int != 0,
+                                    false,
                                 );
                             }
                             smart_str_appends(
@@ -10444,7 +10444,7 @@ unsafe extern "C" fn schema_attribute(
                         as *const u8 as *const ::core::ffi::c_char,
                 );
             }
-            dummy_type = (if 0 != 0 {
+            dummy_type = (if false {
                 if ::core::mem::size_of::<sdlType>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<sdlType>() as usize <= 16 as usize {
@@ -10530,7 +10530,7 @@ unsafe extern "C" fn schema_attribute(
                     .offset(-(1 as ::core::ffi::c_int as isize)),
                 zend_hash_num_elements((*sdl).types) as zend_long,
             );
-            let mut str: *mut ::core::ffi::c_char = (if 0 != 0 {
+            let mut str: *mut ::core::ffi::c_char = (if false {
                 if (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as usize)
                     .wrapping_sub(1 as usize)
                     .wrapping_add(
@@ -11026,7 +11026,7 @@ unsafe extern "C" fn schema_attributeGroup(
             if php_zend_type_core::ptr_is_absent(ns.is_null()) {
                 ns = tns;
             }
-            newType = (if 0 != 0 {
+            newType = (if false {
                 if ::core::mem::size_of::<sdlType>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<sdlType>() as usize <= 16 as usize {
@@ -11142,7 +11142,7 @@ unsafe extern "C" fn schema_attributeGroup(
             };
             let mut nsptr: xmlNsPtr = ::core::ptr::null_mut::<xmlNs>();
             if php_zend_type_core::ptr_is_absent((*cur_type).attributes.is_null()) {
-                (*cur_type).attributes = (if 0 != 0 {
+                (*cur_type).attributes = (if false {
                     if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                         _emalloc_8()
                     } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize
@@ -11266,10 +11266,10 @@ unsafe extern "C" fn schema_attributeGroup(
                     (*cur_type).attributes,
                     0 as uint32_t,
                     Some(delete_attribute as unsafe extern "C" fn(*mut zval) -> ()),
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 );
             }
-            newAttr = (if 0 != 0 {
+            newAttr = (if false {
                 if ::core::mem::size_of::<sdlAttribute>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<sdlAttribute>() as usize <= 16 as usize
@@ -11504,7 +11504,7 @@ unsafe extern "C" fn copy_extra_attribute(mut zv: *mut zval) {
     let mut new_attr: sdlExtraAttributePtr = ::core::ptr::null_mut::<
         _sdlExtraAttribute,
     >();
-    new_attr = (if 0 != 0 {
+    new_attr = (if false {
         if ::core::mem::size_of::<sdlExtraAttribute>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<sdlExtraAttribute>() as usize <= 16 as usize {
@@ -11643,7 +11643,7 @@ unsafe extern "C" fn schema_attribute_fixup(
                     (*attr).use_0 = (*tmp).use_0;
                 }
                 if php_zend_type_core::ptr_is_present((*tmp).extraAttributes.is_null()) {
-                    (*attr).extraAttributes = (if 0 != 0 {
+                    (*attr).extraAttributes = (if false {
                         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                             _emalloc_8()
                         } else if ::core::mem::size_of::<HashTable>() as usize
@@ -11779,7 +11779,7 @@ unsafe extern "C" fn schema_attribute_fixup(
                             delete_extra_attribute
                                 as unsafe extern "C" fn(*mut zval) -> (),
                         ),
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                     zend_hash_copy(
                         (*attr).extraAttributes,
@@ -11856,7 +11856,7 @@ unsafe extern "C" fn schema_attributegroup_fixup(
                                 _sdlAttribute,
                             >();
                             schema_attribute_fixup(ctx, tmp_attr);
-                            newAttr = (if 0 != 0 {
+                            newAttr = (if false {
                                 if ::core::mem::size_of::<sdlAttribute>() as usize
                                     <= 8 as usize
                                 {
@@ -12009,7 +12009,7 @@ unsafe extern "C" fn schema_attributegroup_fixup(
                                 (*newAttr).name = _estrdup((*newAttr).name);
                             }
                             if php_zend_type_core::ptr_is_present((*newAttr).extraAttributes.is_null()) {
-                                let mut ht_0: *mut HashTable = (if 0 != 0 {
+                                let mut ht_0: *mut HashTable = (if false {
                                     if ::core::mem::size_of::<HashTable>() as usize
                                         <= 8 as usize
                                     {
@@ -12149,7 +12149,7 @@ unsafe extern "C" fn schema_attributegroup_fixup(
                                         delete_extra_attribute
                                             as unsafe extern "C" fn(*mut zval) -> (),
                                     ),
-                                    0 as ::core::ffi::c_int != 0,
+                                    false,
                                 );
                                 zend_hash_copy(
                                     ht_0,
@@ -12427,7 +12427,7 @@ pub unsafe extern "C" fn schema_pass2(mut ctx: *mut sdlCtx) {
         &raw mut (*ctx).fixupInProgress,
         0 as uint32_t,
         None,
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     if php_zend_type_core::ptr_is_present((*ctx).attributes.is_null()) {
         let mut __ht: *const HashTable = (*ctx).attributes;
@@ -12465,7 +12465,7 @@ pub unsafe extern "C" fn schema_pass2(mut ctx: *mut sdlCtx) {
             .offset((*__ht_0).nNumUsed as isize);
         while _p != _end as *mut Bucket {
             let mut _z_0: *mut zval = &raw mut (*_p).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z_0 = (*_z_0).value.zv as *mut zval;
@@ -12491,7 +12491,7 @@ pub unsafe extern "C" fn schema_pass2(mut ctx: *mut sdlCtx) {
             .offset((*__ht_1).nNumUsed as isize);
         while _p_0 != _end_0 as *mut Bucket {
             let mut _z_1: *mut zval = &raw mut (*_p_0).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z_1) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z_1 = (*_z_1).value.zv as *mut zval;
@@ -12517,7 +12517,7 @@ pub unsafe extern "C" fn schema_pass2(mut ctx: *mut sdlCtx) {
             .offset((*__ht_2).nNumUsed as isize);
         while _p_1 != _end_1 as *mut Bucket {
             let mut _z_2: *mut zval = &raw mut (*_p_1).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z_2) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z_2 = (*_z_2).value.zv as *mut zval;

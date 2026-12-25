@@ -238,7 +238,7 @@ unsafe extern "C" fn mb_convert_buf_ensure(
                 needed
             }),
         );
-        let mut newstr: *mut zend_string = (if 1 as ::core::ffi::c_int != 0 {
+        let mut newstr: *mut zend_string = (if true {
             _safe_ferealloc(
                 (*buf).str_0 as *mut ::core::ffi::c_void,
                 1 as size_t,

@@ -1858,7 +1858,7 @@ unsafe extern "C" fn zend_gc_delref(mut p: *mut zend_refcounted_h) -> uint32_t {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_try_array_init_size(mut zv: *mut zval, mut size: uint32_t) -> *mut zval {
-    let mut arr: *mut zend_array = if 0 != 0 {
+    let mut arr: *mut zend_array = if false {
         if size <= HT_MIN_SIZE as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -1923,7 +1923,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2230,7 +2230,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -2320,7 +2320,7 @@ unsafe extern "C" fn zend_string_frealloc(
                         & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
                 )
             }) as *mut zend_string;
-            if (if 0 != 0 {
+            if (if false {
                 fallible as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
@@ -2335,7 +2335,7 @@ unsafe extern "C" fn zend_string_frealloc(
         }
     }
     ret = zend_string_falloc(len, persistent, fallible);
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -2428,7 +2428,7 @@ unsafe extern "C" fn smart_str_falloc(
         6382703284350472978 => {
             if persistent {
                 let mut success: bool = smart_str_frealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -2439,7 +2439,7 @@ unsafe extern "C" fn smart_str_falloc(
                 }
             } else {
                 let mut success_0: bool = smart_str_ferealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -2510,7 +2510,7 @@ unsafe extern "C" fn smart_str_fappendl_ex(
     mut fallible: bool,
 ) -> bool {
     let mut new_len: size_t = smart_str_falloc(dest, len, persistent, fallible);
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -2567,9 +2567,9 @@ unsafe extern "C" fn _php_mb_regex_globals_ctor(
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_mb_regex_globals_alloc() -> *mut zend_mb_regex_globals {
-    let mut pglobals: *mut zend_mb_regex_globals = (if 1 as ::core::ffi::c_int != 0 {
+    let mut pglobals: *mut zend_mb_regex_globals = (if true {
         __zend_malloc(::core::mem::size_of::<zend_mb_regex_globals>() as size_t)
-    } else if 0 != 0 {
+    } else if false {
         if ::core::mem::size_of::<zend_mb_regex_globals>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<zend_mb_regex_globals>() as usize <= 16 as usize {
@@ -2640,7 +2640,7 @@ pub unsafe extern "C" fn php_mb_regex_globals_alloc() -> *mut zend_mb_regex_glob
         _emalloc(::core::mem::size_of::<zend_mb_regex_globals>() as size_t)
     }) as *mut zend_mb_regex_globals;
     if SUCCESS as ::core::ffi::c_int != _php_mb_regex_globals_ctor(pglobals) {
-        if 1 as ::core::ffi::c_int != 0 {
+        if true {
             free(pglobals as *mut ::core::ffi::c_void);
         } else {
             _efree(pglobals as *mut ::core::ffi::c_void);
@@ -2654,7 +2654,7 @@ pub unsafe extern "C" fn php_mb_regex_globals_free(mut pglobals: *mut zend_mb_re
     if php_zend_type_core::ptr_is_absent(pglobals.is_null()) {
         return;
     }
-    if 1 as ::core::ffi::c_int != 0 {
+    if true {
         free(pglobals as *mut ::core::ffi::c_void);
     } else {
         _efree(pglobals as *mut ::core::ffi::c_void);
@@ -2696,7 +2696,7 @@ pub unsafe extern "C" fn zm_activate_mb_regex(
         &raw mut (*mbstring_globals.mb_regex_globals).ht_rc,
         0 as uint32_t,
         Some(php_mb_regex_free_cache as unsafe extern "C" fn(*mut zval) -> ()),
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     return SUCCESS;
 }
@@ -3254,7 +3254,7 @@ unsafe extern "C" fn mb_regex_groups_iter(
             (*args).groups,
             name as *mut ::core::ffi::c_char,
             name_end.offset_from(name) as ::core::ffi::c_long as size_t,
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
     }
     return 0 as ::core::ffi::c_int;
@@ -3493,7 +3493,7 @@ pub unsafe extern "C" fn zif_mb_regex_encoding(
         let mut _s: *const ::core::ffi::c_char = retval;
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string =
-            zend_string_init(_s, strlen(_s), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+            zend_string_init(_s, strlen(_s), false) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
         return;
@@ -3637,7 +3637,7 @@ unsafe extern "C" fn _php_mb_regex_ereg_exec(
                             (end - beg) as size_t,
                         );
                     } else {
-                        add_index_bool(array, i as zend_ulong, 0 as ::core::ffi::c_int != 0);
+                        add_index_bool(array, i as zend_ulong, false);
                     }
                     i += 1;
                 }
@@ -3866,7 +3866,7 @@ unsafe extern "C" fn _php_mb_regex_ereg_replace_exec(
                         u2: C2RustUnnamed { next: 0 },
                     };
                     let mut i: ::core::ffi::c_int = 0;
-                    let mut __arr: *mut zend_array = if 0 != 0 {
+                    let mut __arr: *mut zend_array = if false {
                         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                             _zend_new_array_0() as *mut zend_array
                         } else {
@@ -4071,7 +4071,7 @@ pub unsafe extern "C" fn zif_mb_split(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -4359,7 +4359,7 @@ unsafe extern "C" fn _php_mb_regex_ereg_search_exec(
     } else {
         match mode {
             1 => {
-                let mut __arr: *mut zend_array = if 0 != 0 {
+                let mut __arr: *mut zend_array = if false {
                     if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                         _zend_new_array_0() as *mut zend_array
                     } else {
@@ -4381,7 +4381,7 @@ unsafe extern "C" fn _php_mb_regex_ereg_search_exec(
                 add_next_index_long(return_value, (end - beg) as zend_long);
             }
             2 => {
-                let mut __arr_0: *mut zend_array = if 0 != 0 {
+                let mut __arr_0: *mut zend_array = if false {
                     if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                         _zend_new_array_0() as *mut zend_array
                     } else {
@@ -4410,7 +4410,7 @@ unsafe extern "C" fn _php_mb_regex_ereg_search_exec(
                             (end - beg) as size_t,
                         );
                     } else {
-                        add_index_bool(return_value, i as zend_ulong, 0 as ::core::ffi::c_int != 0);
+                        add_index_bool(return_value, i as zend_ulong, false);
                     }
                     i = i.wrapping_add(1);
                 }
@@ -4599,7 +4599,7 @@ pub unsafe extern "C" fn zif_mb_ereg_search_getregs(
             as ::core::ffi::c_int
             == IS_STRING
     {
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -4631,7 +4631,7 @@ pub unsafe extern "C" fn zif_mb_ereg_search_getregs(
                     (end - beg) as size_t,
                 );
             } else {
-                add_index_bool(return_value, i as zend_ulong, 0 as ::core::ffi::c_int != 0);
+                add_index_bool(return_value, i as zend_ulong, false);
             }
             i = i.wrapping_add(1);
         }
@@ -4791,7 +4791,7 @@ pub unsafe extern "C" fn zif_mb_regex_set_options(
     let mut _s: *const ::core::ffi::c_char = &raw mut buf as *mut ::core::ffi::c_char;
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string =
-        zend_string_init(_s, strlen(_s), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+        zend_string_init(_s, strlen(_s), false) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }

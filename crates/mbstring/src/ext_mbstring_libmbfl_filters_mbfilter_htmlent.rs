@@ -297,7 +297,7 @@ unsafe extern "C" fn mb_convert_buf_ensure(
                 needed
             }),
         );
-        let mut newstr: *mut zend_string = (if 1 as ::core::ffi::c_int != 0 {
+        let mut newstr: *mut zend_string = (if true {
             _safe_ferealloc(
                 (*buf).str_0 as *mut ::core::ffi::c_void,
                 1 as size_t,
@@ -835,7 +835,7 @@ static mut html_entity_chars: [::core::ffi::c_char; 64] = unsafe {
 #[no_mangle]
 pub unsafe extern "C" fn mbfl_filt_conv_html_dec_ctor(mut filter: *mut mbfl_convert_filter) {
     (*filter).status = 0 as ::core::ffi::c_int;
-    (*filter).opaque = if 0 != 0 {
+    (*filter).opaque = if false {
         if 16 as ::core::ffi::c_int + 1 as ::core::ffi::c_int <= 8 as ::core::ffi::c_int {
             _emalloc_8()
         } else if 16 as ::core::ffi::c_int + 1 as ::core::ffi::c_int <= 16 as ::core::ffi::c_int {
@@ -1185,7 +1185,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_html_dec_copy(
     mut dest: *mut mbfl_convert_filter,
 ) {
     *dest = *src;
-    (*dest).opaque = if 0 != 0 {
+    (*dest).opaque = if false {
         if 16 as ::core::ffi::c_int + 1 as ::core::ffi::c_int <= 8 as ::core::ffi::c_int {
             _emalloc_8()
         } else if 16 as ::core::ffi::c_int + 1 as ::core::ffi::c_int <= 16 as ::core::ffi::c_int {

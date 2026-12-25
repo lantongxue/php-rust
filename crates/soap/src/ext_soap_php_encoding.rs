@@ -2352,7 +2352,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2659,7 +2659,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -2748,16 +2748,16 @@ unsafe extern "C" fn _zend_handle_numeric_str(
     if (*tmp as ::core::ffi::c_int > '9' as i32) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        return 0 as ::core::ffi::c_int != 0
+        return false
     } else if (*tmp as ::core::ffi::c_int) < '0' as i32 {
         if *tmp as ::core::ffi::c_int != '-' as i32 {
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
         tmp = tmp.offset(1);
         if *tmp as ::core::ffi::c_int > '9' as i32
             || (*tmp as ::core::ffi::c_int) < '0' as i32
         {
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
     }
     return _zend_handle_numeric_str_ex(key, length, idx);
@@ -2888,11 +2888,11 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
     let mut num_idx: zend_ulong = 0;
     let mut str_idx: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if zend_hash_num_elements(array as *const HashTable) == 0 as uint32_t {
-        return 1 as ::core::ffi::c_int != 0;
+        return true;
     }
     if php_zend_type_core::flags_any_set((*array).u.flags, HASH_FLAG_PACKED as uint32_t) {
         if (*array).nNumUsed == (*array).nNumOfElements {
-            return 1 as ::core::ffi::c_int != 0;
+            return true;
         }
         let mut __ht: *const HashTable = array as *const HashTable;
         let mut _idx: zend_ulong = 0 as zend_ulong;
@@ -2912,7 +2912,7 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
                 let fresh0 = expected_idx;
                 expected_idx = expected_idx.wrapping_add(1);
                 if num_idx != fresh0 {
-                    return 0 as ::core::ffi::c_int != 0;
+                    return false;
                 }
             }
             _z = _z.offset(1);
@@ -2930,7 +2930,7 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
             .offset((*__ht_0).nNumUsed as isize);
         while _p != _end_0 as *mut Bucket {
             let mut _z_0: *mut zval = &raw mut (*_p).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z_0 = (*_z_0).value.zv;
@@ -2947,13 +2947,13 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
                         num_idx != fresh1
                     }
                 {
-                    return 0 as ::core::ffi::c_int != 0;
+                    return false;
                 }
             }
             _p = _p.offset(1);
         }
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_str(mut zval_ptr: *mut zval) {
@@ -2975,7 +2975,7 @@ unsafe extern "C" fn php_base64_decode(
     mut str: *const ::core::ffi::c_uchar,
     mut len: size_t,
 ) -> *mut zend_string {
-    return php_base64_decode_ex(str, len, 0 as ::core::ffi::c_int != 0);
+    return php_base64_decode_ex(str, len, false);
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_falloc(
@@ -2999,7 +2999,7 @@ unsafe extern "C" fn smart_str_falloc(
         9439422952634714499 => {
             if persistent {
                 let mut success: bool = smart_str_frealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -3009,7 +3009,7 @@ unsafe extern "C" fn smart_str_falloc(
                 }
             } else {
                 let mut success_0: bool = smart_str_ferealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -3071,7 +3071,7 @@ unsafe extern "C" fn smart_str_fappendl_ex(
     mut fallible: bool,
 ) -> bool {
     let mut new_len: size_t = smart_str_falloc(dest, len, persistent, fallible);
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && new_len == -(1 as ::core::ffi::c_int) as size_t
     {
         return false_0 != 0;
@@ -5581,7 +5581,7 @@ unsafe extern "C" fn soap_check_zval_ref(
                 a: 0,
             };
             if node_ptr == node {
-                return 0 as ::core::ffi::c_int != 0;
+                return false;
             }
             if soap_globals.soap_version == SOAP_1_1 {
                 attr = get_attribute_ex(
@@ -5668,7 +5668,7 @@ unsafe extern "C" fn soap_check_zval_ref(
                 );
             }
             smart_str_free(&raw mut prefix);
-            return 1 as ::core::ffi::c_int != 0;
+            return true;
         } else {
             zend_hash_index_update_ptr(
                 soap_globals.ref_map,
@@ -5677,7 +5677,7 @@ unsafe extern "C" fn soap_check_zval_ref(
             );
         }
     }
-    return 0 as ::core::ffi::c_int != 0;
+    return false;
 }
 unsafe extern "C" fn soap_check_xml_ref(
     mut data: *mut zval,
@@ -5704,11 +5704,11 @@ unsafe extern "C" fn soap_check_xml_ref(
                 if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
                     zend_gc_addref(&raw mut (*_gc).gc);
                 }
-                return 1 as ::core::ffi::c_int != 0;
+                return true;
             }
         }
     }
-    return 0 as ::core::ffi::c_int != 0;
+    return false;
 }
 unsafe extern "C" fn soap_add_xml_ref(mut data: *mut zval, mut node: xmlNodePtr) {
     if php_zend_type_core::ptr_is_present(soap_globals.ref_map.is_null()) {
@@ -5890,7 +5890,7 @@ unsafe extern "C" fn master_to_xml_int(
                 .offset((*__ht).nNumUsed as isize);
             while _p != _end as *mut Bucket {
                 let mut _z: *mut zval = &raw mut (*_p).val;
-                if 0 as ::core::ffi::c_int != 0
+                if false
                     && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
                 {
                     _z = (*_z).value.zv as *mut zval;
@@ -6229,7 +6229,7 @@ pub unsafe extern "C" fn to_zval_user(
         let mut __s: *mut zend_string = zend_string_init(
             _s,
             strlen(_s),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -6304,7 +6304,7 @@ unsafe extern "C" fn to_zval_string(
                     let mut __s: *mut zend_string = zend_string_init(
                         _s,
                         strlen(_s),
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     ) as *mut zend_string;
                     (*__z).value.str_0 = __s as *mut zend_string;
                     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -6315,7 +6315,7 @@ unsafe extern "C" fn to_zval_string(
                     let mut __s_0: *mut zend_string = zend_string_init(
                         _s_0,
                         strlen(_s_0),
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     ) as *mut zend_string;
                     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
                     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
@@ -6329,7 +6329,7 @@ unsafe extern "C" fn to_zval_string(
                 let mut __s_1: *mut zend_string = zend_string_init(
                     _s_1,
                     strlen(_s_1),
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 ) as *mut zend_string;
                 (*__z_1).value.str_0 = __s_1 as *mut zend_string;
                 (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
@@ -6344,7 +6344,7 @@ unsafe extern "C" fn to_zval_string(
             let mut __s_2: *mut zend_string = zend_string_init(
                 _s_2,
                 strlen(_s_2),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z_2).value.str_0 = __s_2 as *mut zend_string;
             (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
@@ -6410,7 +6410,7 @@ unsafe extern "C" fn to_zval_stringr(
                     let mut __s: *mut zend_string = zend_string_init(
                         _s,
                         strlen(_s),
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     ) as *mut zend_string;
                     (*__z).value.str_0 = __s as *mut zend_string;
                     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -6421,7 +6421,7 @@ unsafe extern "C" fn to_zval_stringr(
                     let mut __s_0: *mut zend_string = zend_string_init(
                         _s_0,
                         strlen(_s_0),
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     ) as *mut zend_string;
                     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
                     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
@@ -6435,7 +6435,7 @@ unsafe extern "C" fn to_zval_stringr(
                 let mut __s_1: *mut zend_string = zend_string_init(
                     _s_1,
                     strlen(_s_1),
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 ) as *mut zend_string;
                 (*__z_1).value.str_0 = __s_1 as *mut zend_string;
                 (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
@@ -6450,7 +6450,7 @@ unsafe extern "C" fn to_zval_stringr(
             let mut __s_2: *mut zend_string = zend_string_init(
                 _s_2,
                 strlen(_s_2),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z_2).value.str_0 = __s_2 as *mut zend_string;
             (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
@@ -6516,7 +6516,7 @@ unsafe extern "C" fn to_zval_stringc(
                     let mut __s: *mut zend_string = zend_string_init(
                         _s,
                         strlen(_s),
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     ) as *mut zend_string;
                     (*__z).value.str_0 = __s as *mut zend_string;
                     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -6527,7 +6527,7 @@ unsafe extern "C" fn to_zval_stringc(
                     let mut __s_0: *mut zend_string = zend_string_init(
                         _s_0,
                         strlen(_s_0),
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     ) as *mut zend_string;
                     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
                     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
@@ -6541,7 +6541,7 @@ unsafe extern "C" fn to_zval_stringc(
                 let mut __s_1: *mut zend_string = zend_string_init(
                     _s_1,
                     strlen(_s_1),
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 ) as *mut zend_string;
                 (*__z_1).value.str_0 = __s_1 as *mut zend_string;
                 (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
@@ -6556,7 +6556,7 @@ unsafe extern "C" fn to_zval_stringc(
             let mut __s_2: *mut zend_string = zend_string_init(
                 _s_2,
                 strlen(_s_2),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z_2).value.str_0 = __s_2 as *mut zend_string;
             (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
@@ -6709,7 +6709,7 @@ unsafe extern "C" fn to_zval_hexbin(
         str = zend_string_alloc(
             strlen((*(*data).children).content as *mut ::core::ffi::c_char)
                 .wrapping_div(2 as size_t),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         j = 0 as size_t;
         i = j;
@@ -6900,7 +6900,7 @@ unsafe extern "C" fn to_xml_string(
         xmlBufferFree(in_0);
     }
     if xmlCheckUTF8(str as *mut xmlChar) == 0 {
-        let mut err: *mut ::core::ffi::c_char = (if 0 != 0 {
+        let mut err: *mut ::core::ffi::c_char = (if false {
             if new_len.wrapping_add(8 as size_t) <= 8 as size_t {
                 _emalloc_8()
             } else if new_len.wrapping_add(8 as size_t) <= 16 as size_t {
@@ -7123,7 +7123,7 @@ unsafe extern "C" fn to_xml_base64(
         (*str).len as ::core::ffi::c_int,
     );
     xmlAddChild(ret, text);
-    zend_string_release_ex(str as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+    zend_string_release_ex(str as *mut zend_string, false);
     if style == SOAP_ENCODED as ::core::ffi::c_int {
         set_ns_and_type(ret, type_0);
     }
@@ -7251,7 +7251,7 @@ unsafe extern "C" fn to_zval_double(
                 strlen((*(*data).children).content as *mut ::core::ffi::c_char),
                 &raw mut lval,
                 &raw mut dval,
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as ::core::ffi::c_int
             {
                 IS_LONG => {
@@ -7352,7 +7352,7 @@ unsafe extern "C" fn to_zval_long(
                 strlen((*(*data).children).content as *mut ::core::ffi::c_char),
                 &raw mut lval,
                 &raw mut dval,
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as ::core::ffi::c_int
             {
                 IS_LONG => {
@@ -7423,7 +7423,7 @@ unsafe extern "C" fn to_xml_long(
             &raw mut (*str).val as *mut ::core::ffi::c_char as *mut xmlChar,
             (*str).len as ::core::ffi::c_int,
         );
-        zend_string_release_ex(str as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+        zend_string_release_ex(str as *mut zend_string, false);
     }
     if style == SOAP_ENCODED as ::core::ffi::c_int {
         set_ns_and_type(ret, type_0);
@@ -7632,7 +7632,7 @@ unsafe extern "C" fn get_zval_property(
             (*object).value.obj as *mut zend_object,
             name,
             strlen(name),
-            1 as ::core::ffi::c_int != 0,
+            true,
             rv,
         );
         if data == &raw mut executor_globals.uninitialized_zval {
@@ -7697,7 +7697,7 @@ unsafe extern "C" fn model_to_zval_any(mut ret: *mut zval, mut node: xmlNodePtr)
             val.u1.type_info = IS_NULL as uint32_t;
             master_to_zval(&raw mut val, get_conversion(XSD_ANYXML), node);
             if php_zend_type_core::ptr_is_present(any.is_null()) && zval_get_type(any) as ::core::ffi::c_int != IS_ARRAY {
-                let mut __arr: *mut zend_array = if 0 != 0 {
+                let mut __arr: *mut zend_array = if false {
                     if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                         _zend_new_array_0() as *mut zend_array
                     } else {
@@ -7755,7 +7755,7 @@ unsafe extern "C" fn model_to_zval_any(mut ret: *mut zval, mut node: xmlNodePtr)
             }
             if php_zend_type_core::ptr_is_absent(any.is_null()) {
                 if php_zend_type_core::ptr_is_present(name.is_null()) {
-                    let mut __arr_0: *mut zend_array = if 0 != 0 {
+                    let mut __arr_0: *mut zend_array = if false {
                         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                             _zend_new_array_0() as *mut zend_array
                         } else {
@@ -7786,7 +7786,7 @@ unsafe extern "C" fn model_to_zval_any(mut ret: *mut zval, mut node: xmlNodePtr)
                         as *mut zval;
                     if php_zend_type_core::ptr_is_present(el.is_null()) {
                         if zval_get_type(el) as ::core::ffi::c_int != IS_ARRAY {
-                            let mut __arr_1: *mut zend_array = if 0 != 0 {
+                            let mut __arr_1: *mut zend_array = if false {
                                 if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                                     _zend_new_array_0() as *mut zend_array
                                 } else {
@@ -7927,7 +7927,7 @@ unsafe extern "C" fn model_to_zval_object(
                             u1: C2RustUnnamed_0 { type_info: 0 },
                             u2: C2RustUnnamed { next: 0 },
                         };
-                        let mut __arr: *mut zend_array = if 0 != 0 {
+                        let mut __arr: *mut zend_array = if false {
                             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                                 _zend_new_array_0() as *mut zend_array
                             } else {
@@ -8037,7 +8037,7 @@ unsafe extern "C" fn model_to_zval_object(
                             u1: C2RustUnnamed_0 { type_info: 0 },
                             u2: C2RustUnnamed { next: 0 },
                         };
-                        let mut __arr_0: *mut zend_array = if 0 != 0 {
+                        let mut __arr_0: *mut zend_array = if false {
                             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                                 _zend_new_array_0() as *mut zend_array
                             } else {
@@ -8566,7 +8566,7 @@ unsafe extern "C" fn to_zval_object_ex(
                             u1: C2RustUnnamed_0 { type_info: 0 },
                             u2: C2RustUnnamed { next: 0 },
                         };
-                        let mut __arr: *mut zend_array = if 0 != 0 {
+                        let mut __arr: *mut zend_array = if false {
                             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                                 _zend_new_array_0() as *mut zend_array
                             } else {
@@ -8587,7 +8587,7 @@ unsafe extern "C" fn to_zval_object_ex(
                     }
                 } else {
                     if zval_get_type(prop) as ::core::ffi::c_int != IS_ARRAY {
-                        let mut __arr_0: *mut zend_array = if 0 != 0 {
+                        let mut __arr_0: *mut zend_array = if false {
                             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                                 _zend_new_array_0() as *mut zend_array
                             } else {
@@ -9453,7 +9453,7 @@ unsafe extern "C" fn to_xml_object(
                         as *mut zval;
                     __h = (*_p).h;
                     __key = (*_p).key as *mut zend_string;
-                    if 1 as ::core::ffi::c_int != 0
+                    if true
                         && zval_get_type(_z_1) as ::core::ffi::c_int == IS_INDIRECT
                     {
                         _z_1 = (*_z_1).value.zv as *mut zval;
@@ -9746,7 +9746,7 @@ unsafe extern "C" fn add_xml_array_elements(
                     as *mut zval;
                 __h = (*_p).h;
                 __key = (*_p).key as *mut zend_string;
-                if 1 as ::core::ffi::c_int != 0
+                if true
                     && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
                 {
                     _z = (*_z).value.zv as *mut zval;
@@ -9965,7 +9965,7 @@ unsafe extern "C" fn to_xml_array(
         let mut ce: *mut zend_class_entry = (*(*data).value.obj).ce
             as *mut zend_class_entry;
         let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -10181,7 +10181,7 @@ unsafe extern "C" fn to_xml_array(
                                 .val as *mut zval;
                             __h = (*_p).h;
                             __key = (*_p).key as *mut zend_string;
-                            if 1 as ::core::ffi::c_int != 0
+                            if true
                                 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
                             {
                                 _z = (*_z).value.zv as *mut zval;
@@ -10301,7 +10301,7 @@ unsafe extern "C" fn to_xml_array(
                     i += 1;
                 }
             } else {
-                dims = (if 0 != 0 {
+                dims = (if false {
                     if ::core::mem::size_of::<::core::ffi::c_int>() as usize
                         <= 8 as usize
                     {
@@ -10788,7 +10788,7 @@ unsafe extern "C" fn to_zval_array(
                     (*(*attr).children).content as *mut ::core::ffi::c_char,
                 );
             } else {
-                dims = (if 0 != 0 {
+                dims = (if false {
                     if ::core::mem::size_of::<::core::ffi::c_int>() as usize
                         <= 8 as usize
                     {
@@ -10978,7 +10978,7 @@ unsafe extern "C" fn to_zval_array(
                     enc = get_encoder(soap_globals.sdl, (*ext).ns, type_3);
                 }
                 _efree(type_3 as *mut ::core::ffi::c_void);
-                dims = (if 0 != 0 {
+                dims = (if false {
                     if ::core::mem::size_of::<::core::ffi::c_int>() as usize
                         <= 8 as usize
                     {
@@ -11163,7 +11163,7 @@ unsafe extern "C" fn to_zval_array(
                     dimension = calc_dimension_12((*ext).val);
                     dims = get_position_12(dimension, (*ext).val);
                 } else {
-                    dims = (if 0 != 0 {
+                    dims = (if false {
                         if ::core::mem::size_of::<::core::ffi::c_int>() as usize
                             <= 8 as usize
                         {
@@ -11359,7 +11359,7 @@ unsafe extern "C" fn to_zval_array(
     }
     if php_zend_type_core::ptr_is_absent(dims.is_null()) {
         dimension = 1 as ::core::ffi::c_int;
-        dims = (if 0 != 0 {
+        dims = (if false {
             if ::core::mem::size_of::<::core::ffi::c_int>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<::core::ffi::c_int>() as usize
@@ -11519,7 +11519,7 @@ unsafe extern "C" fn to_zval_array(
         }
         get_position_ex(dimension, tmp, &raw mut pos);
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -11577,7 +11577,7 @@ unsafe extern "C" fn to_zval_array(
                         u1: C2RustUnnamed_0 { type_info: 0 },
                         u2: C2RustUnnamed { next: 0 },
                     };
-                    let mut __arr_0: *mut zend_array = if 0 != 0 {
+                    let mut __arr_0: *mut zend_array = if false {
                         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                             _zend_new_array_0() as *mut zend_array
                         } else {
@@ -11713,7 +11713,7 @@ unsafe extern "C" fn to_xml_map(
                     as *mut zval;
                 __h = (*_p).h;
                 __key = (*_p).key as *mut zend_string;
-                if 1 as ::core::ffi::c_int != 0
+                if true
                     && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
                 {
                     _z = (*_z).value.zv as *mut zval;
@@ -11842,7 +11842,7 @@ unsafe extern "C" fn to_zval_map(
         }
     }
     if php_zend_type_core::ptr_is_present(data.is_null()) && php_zend_type_core::ptr_is_present((*data).children.is_null()) {
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -12078,7 +12078,7 @@ unsafe extern "C" fn guess_zval_convert(
         let mut __s: *mut zend_string = zend_string_init(
             _s,
             strlen(_s),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z_0).value.str_0 = __s as *mut zend_string;
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
@@ -12092,7 +12092,7 @@ unsafe extern "C" fn guess_zval_convert(
             let mut __s_0: *mut zend_string = zend_string_init(
                 _s_0,
                 strlen(_s_0),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z_1).value.str_0 = __s_0 as *mut zend_string;
             (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
@@ -12165,7 +12165,7 @@ unsafe extern "C" fn to_xml_datetime_ex(
                 (*data).value.lval,
             );
         }
-        buf = (if 0 != 0 {
+        buf = (if false {
             if buf_len <= 8 as size_t {
                 _emalloc_8()
             } else if buf_len <= 16 as size_t {
@@ -12660,7 +12660,7 @@ unsafe extern "C" fn to_xml_list(
             let mut __s_0: *mut zend_string = zend_string_init(
                 _s,
                 strlen(_s),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z_0).value.str_0 = __s_0 as *mut zend_string;
             (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
@@ -12788,7 +12788,7 @@ unsafe extern "C" fn to_zval_any(
     let mut __s: *mut zend_string = zend_string_init(
         _s,
         strlen(_s),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -12835,7 +12835,7 @@ unsafe extern "C" fn to_xml_any(
                     as *mut zval;
                 __h = (*_p).h;
                 __key = (*_p).key as *mut zend_string;
-                if 0 as ::core::ffi::c_int != 0
+                if false
                     && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
                 {
                     _z = (*_z).value.zv as *mut zval;
@@ -13243,7 +13243,7 @@ pub unsafe extern "C" fn encode_reset_ns() {
     if php_zend_type_core::ptr_is_present(soap_globals.ref_map.is_null()) {
         zend_hash_destroy(soap_globals.ref_map);
     } else {
-        soap_globals.ref_map = (if 0 != 0 {
+        soap_globals.ref_map = (if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -13319,7 +13319,7 @@ pub unsafe extern "C" fn encode_reset_ns() {
         soap_globals.ref_map,
         0 as uint32_t,
         Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
 }
 #[no_mangle]
@@ -13415,7 +13415,7 @@ unsafe extern "C" fn get_array_type(
                 as *mut zval;
             __h = (*_p).h;
             __key = (*_p).key as *mut zend_string;
-            if 1 as ::core::ffi::c_int != 0
+            if true
                 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z = (*_z).value.zv as *mut zval;
@@ -13592,7 +13592,7 @@ pub unsafe extern "C" fn delete_encoder(mut zv: *mut zval) {
     if php_zend_type_core::ptr_is_present((*t).details.clark_notation.is_null()) {
         zend_string_release_ex(
             (*t).details.clark_notation as *mut zend_string,
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
     }
     _efree(t as *mut ::core::ffi::c_void);
@@ -13609,7 +13609,7 @@ pub unsafe extern "C" fn delete_encoder_persistent(mut zv: *mut zval) {
     if php_zend_type_core::ptr_is_present((*t).details.clark_notation.is_null()) {
         zend_string_release_ex(
             (*t).details.clark_notation as *mut zend_string,
-            1 as ::core::ffi::c_int != 0,
+            true,
         );
     }
     free(t as *mut ::core::ffi::c_void);

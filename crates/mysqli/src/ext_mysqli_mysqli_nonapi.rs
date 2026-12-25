@@ -3685,7 +3685,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -3992,7 +3992,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -4117,12 +4117,12 @@ pub unsafe extern "C" fn mysqli_common_connect(
     let mut ssl: bool = false_0 != 0;
     let mut port: zend_long = 0 as zend_long;
     let mut flags: zend_long = 0 as zend_long;
-    let mut port_is_null: bool = 1 as ::core::ffi::c_int != 0;
+    let mut port_is_null: bool = true;
     let mut hash_key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut new_connection: bool = false_0 != 0;
     let mut le: *mut zend_resource = ::core::ptr::null_mut::<zend_resource>();
     let mut plist: *mut mysqli_plist_entry = ::core::ptr::null_mut::<mysqli_plist_entry>();
-    let mut self_alloced: bool = 0 as ::core::ffi::c_int != 0;
+    let mut self_alloced: bool = false;
     if (MYSQL_VERSION_ID / 100 as ::core::ffi::c_int) as ::core::ffi::c_ulong
         != mysqlnd_get_client_version().wrapping_div(100 as ::core::ffi::c_ulong)
     {
@@ -4205,7 +4205,7 @@ pub unsafe extern "C" fn mysqli_common_connect(
         if php_zend_type_core::ptr_is_absent(mysql.is_null()) {
             mysql = _ecalloc(1 as size_t, ::core::mem::size_of::<MY_MYSQL>() as size_t)
                 as *mut MY_MYSQL;
-            self_alloced = 1 as ::core::ffi::c_int != 0;
+            self_alloced = true;
         }
         flags = (flags as ::core::ffi::c_ulong | CLIENT_MULTI_RESULTS) as zend_long;
     } else {
@@ -4387,7 +4387,7 @@ pub unsafe extern "C" fn mysqli_common_connect(
                             username,
                             passwd,
                             dbname,
-                            1 as ::core::ffi::c_int != 0,
+                            true,
                             passwd_len,
                         ) as u64
                             == 0
@@ -4490,7 +4490,7 @@ pub unsafe extern "C" fn mysqli_common_connect(
                     1 as size_t,
                     ::core::mem::size_of::<mysqli_plist_entry>() as size_t,
                 ) as *mut mysqli_plist_entry;
-                zend_ptr_stack_init_ex(&raw mut (*plist).free_links, 1 as ::core::ffi::c_int != 0);
+                zend_ptr_stack_init_ex(&raw mut (*plist).free_links, true);
                 zend_register_persistent_resource(
                     &raw mut (*hash_key).val as *mut ::core::ffi::c_char,
                     (*hash_key).len,
@@ -4675,7 +4675,7 @@ pub unsafe extern "C" fn mysqli_common_connect(
                     if php_zend_type_core::ptr_is_present((*mysql).hash_key.is_null()) {
                         zend_string_release_ex(
                             (*mysql).hash_key as *mut zend_string,
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         );
                         (*mysql).hash_key = ::core::ptr::null_mut::<zend_string>();
                         (*mysql).persistent = false_0 != 0;
@@ -4791,7 +4791,7 @@ pub unsafe extern "C" fn zif_mysqli_connect_error(
         let mut _s: *const ::core::ffi::c_char = mysqli_globals.error_msg;
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string =
-            zend_string_init(_s, strlen(_s), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+            zend_string_init(_s, strlen(_s), false) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
         return;
@@ -4975,7 +4975,7 @@ pub unsafe extern "C" fn zif_mysqli_fetch_all(
         );
         return;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if (*result).m.num_rows.expect("non-null function pointer")(result) as uint32_t
             <= 8 as uint32_t
         {
@@ -5143,7 +5143,7 @@ pub unsafe extern "C" fn zif_mysqli_error_list(
     let mut message: *mut MYSQLND_ERROR_LIST_ELEMENT =
         ::core::ptr::null_mut::<MYSQLND_ERROR_LIST_ELEMENT>();
     let mut pos: zend_llist_position = ::core::ptr::null_mut::<zend_llist_element>();
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -5165,7 +5165,7 @@ pub unsafe extern "C" fn zif_mysqli_error_list(
             u1: C2RustUnnamed_0 { type_info: 0 },
             u2: C2RustUnnamed { next: 0 },
         };
-        let mut __arr_0: *mut zend_array = if 0 != 0 {
+        let mut __arr_0: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -5257,7 +5257,7 @@ pub unsafe extern "C" fn zif_mysqli_stmt_error_list(
         let mut message: *mut MYSQLND_ERROR_LIST_ELEMENT =
             ::core::ptr::null_mut::<MYSQLND_ERROR_LIST_ELEMENT>();
         let mut pos: zend_llist_position = ::core::ptr::null_mut::<zend_llist_element>();
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -5279,7 +5279,7 @@ pub unsafe extern "C" fn zif_mysqli_stmt_error_list(
                 u1: C2RustUnnamed_0 { type_info: 0 },
                 u2: C2RustUnnamed { next: 0 },
             };
-            let mut __arr_0: *mut zend_array = if 0 != 0 {
+            let mut __arr_0: *mut zend_array = if false {
                 if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                     _zend_new_array_0() as *mut zend_array
                 } else {
@@ -5777,7 +5777,7 @@ unsafe extern "C" fn mysqlnd_zval_array_from_mysqlnd_array(
     };
     let mut elem: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut dest_elem: *mut zval = ::core::ptr::null_mut::<zval>();
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if zend_hash_num_elements((*out_array).value.arr) <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -5859,7 +5859,7 @@ unsafe extern "C" fn mysqlnd_dont_poll_zval_array_from_mysqlnd_array(
     };
     let mut elem: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut dest_elem: *mut zval = ::core::ptr::null_mut::<zval>();
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -6951,7 +6951,7 @@ pub unsafe extern "C" fn zif_mysqli_get_links_stats(
     {
         return;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {

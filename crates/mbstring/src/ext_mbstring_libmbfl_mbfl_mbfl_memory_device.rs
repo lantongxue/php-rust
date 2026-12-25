@@ -262,7 +262,7 @@ pub unsafe extern "C" fn mbfl_memory_device_init(
     mut allocsz: size_t,
 ) {
     (*device).buffer = (if php_zend_type_core::value_is_positive(initsz) {
-        if 0 != 0 {
+        if false {
             if initsz <= 8 as size_t {
                 _emalloc_8()
             } else if initsz <= 16 as size_t {
@@ -402,7 +402,7 @@ pub unsafe extern "C" fn mbfl_memory_device_output(
             return -(1 as ::core::ffi::c_int);
         }
         let mut newlen: size_t = (*device).length.wrapping_add((*device).allocsz);
-        let mut newbuffer: *mut ::core::ffi::c_uchar = (if 1 as ::core::ffi::c_int != 0 {
+        let mut newbuffer: *mut ::core::ffi::c_uchar = (if true {
             _safe_ferealloc(
                 (*device).buffer as *mut ::core::ffi::c_void,
                 1 as size_t,
@@ -453,7 +453,7 @@ pub unsafe extern "C" fn mbfl_memory_device_strncat(
             .length
             .wrapping_add(len)
             .wrapping_add(MBFL_MEMORY_DEVICE_ALLOC_SIZE as size_t);
-        let mut newbuffer: *mut ::core::ffi::c_uchar = (if 1 as ::core::ffi::c_int != 0 {
+        let mut newbuffer: *mut ::core::ffi::c_uchar = (if true {
             _safe_ferealloc(
                 (*device).buffer as *mut ::core::ffi::c_void,
                 1 as size_t,
@@ -529,7 +529,7 @@ pub unsafe extern "C" fn mbfl_wchar_device_output(
         {
             return -(1 as ::core::ffi::c_int);
         }
-        let mut newbuffer: *mut ::core::ffi::c_uint = (if 1 as ::core::ffi::c_int != 0 {
+        let mut newbuffer: *mut ::core::ffi::c_uint = (if true {
             _safe_ferealloc(
                 (*device).buffer as *mut ::core::ffi::c_void,
                 newlen,
