@@ -721,7 +721,7 @@ unsafe extern "C" fn mb_wchar_to_uuencode(
         );
         (*buf).state |= 1 as uint32_t;
         current_block = 7333393191927787629;
-    } else if php_zend_type_core::value_is_zero(len) && end as ::core::ffi::c_int != 0 && php_zend_type_core::value_is_zero(bytes_encoded) && php_zend_type_core::value_is_zero(n_cached_bits)
+    } else if php_zend_type_core::value_is_zero(len) && php_zend_type_core::value_is_nonzero(end as ::core::ffi::c_int) && php_zend_type_core::value_is_zero(bytes_encoded) && php_zend_type_core::value_is_zero(n_cached_bits)
     {
         /* C: `MB_CONVERT_BUF_STORE(buf, out - 1, limit)` — remove the
          * trailing length byte the previous call left behind. The old
@@ -949,7 +949,7 @@ unsafe extern "C" fn mb_wchar_to_uuencode(
             }
         }
     }
-    if php_zend_type_core::value_is_nonzero(bytes_encoded) && end as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::value_is_nonzero(bytes_encoded) && php_zend_type_core::value_is_nonzero(end as ::core::ffi::c_int) {
         out = mb_convert_buf_add(out, '\n' as i32 as ::core::ffi::c_char);
     }
     (*buf).state = (cached_bits as uint32_t & 0xff as uint32_t) << 16 as ::core::ffi::c_int

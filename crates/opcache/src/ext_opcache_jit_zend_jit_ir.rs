@@ -41433,7 +41433,7 @@ pub unsafe fn zend_jit_trace_build_tssa(
                             trace_rec_opline(trace_rec_next(p)).sub(1);
                         if (*opline).result_type != IS_UNUSED {
                             // TRACE_FRAME_RETURN_SSA_VAR(frame)
-                            if (*frame)._info as c_int >= 0 {
+                            if php_zend_type_core::value_is_nonnegative((*frame)._info as c_int) {
                                 build_tssa_copy_var_info(
                                     ssa_var_info
                                         .add((*frame)._info as c_int as usize),

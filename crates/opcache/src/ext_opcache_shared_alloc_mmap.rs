@@ -1086,7 +1086,7 @@ unsafe extern "C" fn create_segments(
     let mut fd: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
     let mut p: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     let mut hint: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
-    if jit_globals.enabled as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(jit_globals.enabled as ::core::ffi::c_int)
         && php_zend_type_core::value_is_nonzero(jit_globals.buffer_size)
         && zend_jit_check_support() == SUCCESS as ::core::ffi::c_int
     {

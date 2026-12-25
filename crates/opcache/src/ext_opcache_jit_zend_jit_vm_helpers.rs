@@ -1835,7 +1835,7 @@ macro_rules! vmh_fetch_obj_val_info {
             if php_zend_type_core::ptr_is_present(prop_info.is_null())
                 // prop_info !=
                 // ZEND_WRONG_PROPERTY_INFO (-1)
-                && prop_info as isize != -1
+                && php_zend_type_core::value_is_not_minus_one(prop_info as isize)
                 && php_zend_type_core::ptr_is_absent((*prop_info).hooks.is_null())
                 && php_zend_type_core::flags_are_clear((*prop_info).flags, ZEND_ACC_STATIC)
             {
@@ -2356,7 +2356,7 @@ pub unsafe extern "C" fn zend_jit_trace_execute(
                             *cache_slot.add(1) as usize;
                         // IS_HOOKED_PROPERTY_OFFSET:
                         // 0 < (intptr)off < 16.
-                        if prop_offset as isize > 0
+                        if php_zend_type_core::value_is_positive(prop_offset as isize)
                             && (prop_offset as isize) < 16
                         {
                             // CACHE_PTR_EX(
@@ -3110,7 +3110,7 @@ pub unsafe extern "C" fn zend_jit_trace_execute(
         end_opline as *const c_void
     );
 
-    if halt as u32 == 0 {
+    if php_zend_type_core::value_is_zero(halt as u32) {
         vmh_set_ex_opline(execute_data, opline);
     }
 

@@ -2193,7 +2193,7 @@ pub unsafe extern "C" fn dom_html5_serialize(
     }
     if (*node).type_0 as ::core::ffi::c_uint
         == XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
-        && dom_html5_serializes_as_void(node) as ::core::ffi::c_int != 0
+        && php_zend_type_core::value_is_nonzero(dom_html5_serializes_as_void(node) as ::core::ffi::c_int)
     {
         return SUCCESS;
     }

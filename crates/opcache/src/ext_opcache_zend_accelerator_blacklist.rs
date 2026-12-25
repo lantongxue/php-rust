@@ -1195,7 +1195,7 @@ unsafe extern "C" fn zend_accel_blacklist_update_regexp(mut blacklist: *mut zend
     while i < (*blacklist).pos {
         c = (*(*blacklist).entries.offset(i as isize)).path;
         if p.offset((*(*blacklist).entries.offset(i as isize)).path_length as isize) < end {
-            while *c as ::core::ffi::c_int != 0 && p < end {
+            while php_zend_type_core::value_is_nonzero(*c as ::core::ffi::c_int) && p < end {
                 let mut current_block_32: u64;
                 match *c as ::core::ffi::c_int {
                     63 => {

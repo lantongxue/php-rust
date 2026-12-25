@@ -2224,14 +2224,14 @@ pub unsafe extern "C" fn mbstr_treat_data(
         }
         PARSE_GET => {
             c_var = sapi_globals.request_info.query_string;
-            if php_zend_type_core::ptr_is_present(c_var.is_null()) && *c_var as ::core::ffi::c_int != 0 {
+            if php_zend_type_core::ptr_is_present(c_var.is_null()) && php_zend_type_core::value_is_nonzero(*c_var as ::core::ffi::c_int) {
                 res = _estrdup(c_var);
                 free_buffer = 1 as ::core::ffi::c_int;
             }
         }
         PARSE_COOKIE => {
             c_var = sapi_globals.request_info.cookie_data;
-            if php_zend_type_core::ptr_is_present(c_var.is_null()) && *c_var as ::core::ffi::c_int != 0 {
+            if php_zend_type_core::ptr_is_present(c_var.is_null()) && php_zend_type_core::value_is_nonzero(*c_var as ::core::ffi::c_int) {
                 res = _estrdup(c_var);
                 free_buffer = 1 as ::core::ffi::c_int;
             }

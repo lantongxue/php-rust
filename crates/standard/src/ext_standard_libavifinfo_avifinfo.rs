@@ -275,8 +275,8 @@ unsafe extern "C" fn AvifInfoInternalGetPrimaryItemFeatures(
     if php_zend_type_core::value_is_zero((*f).has_primary_item) {
         return kNotFound;
     }
-    if !((*f).num_dim_props as ::core::ffi::c_int > 0 as ::core::ffi::c_int
-        && (*f).num_chan_props as ::core::ffi::c_int != 0)
+    if !(php_zend_type_core::value_is_positive((*f).num_dim_props as ::core::ffi::c_int)
+        && php_zend_type_core::value_is_nonzero((*f).num_chan_props as ::core::ffi::c_int))
     {
         return kNotFound;
     }
@@ -297,7 +297,7 @@ unsafe extern "C" fn AvifInfoInternalGetPrimaryItemFeatures(
         }
     }
     if php_zend_type_core::value_is_zero((*f).primary_item_features.has_gainmap)
-        && (*f).gainmap_property_index as ::core::ffi::c_int > 0 as ::core::ffi::c_int
+        && php_zend_type_core::value_is_positive((*f).gainmap_property_index as ::core::ffi::c_int)
     {
         let mut prop_item: uint32_t = 0 as uint32_t;
         while prop_item < (*f).num_props as uint32_t {
@@ -314,7 +314,7 @@ unsafe extern "C" fn AvifInfoInternalGetPrimaryItemFeatures(
     }
     if php_zend_type_core::value_is_zero((*f).primary_item_features.has_gainmap)
         && (php_zend_type_core::value_is_zero((*f).iinf_parsed)
-            || (*f).tone_mapped_item_id as ::core::ffi::c_int != 0 && php_zend_type_core::value_is_zero((*f).iref_parsed))
+            || php_zend_type_core::value_is_nonzero((*f).tone_mapped_item_id as ::core::ffi::c_int) && php_zend_type_core::value_is_zero((*f).iref_parsed))
     {
         return kNotFound;
     }
@@ -1433,7 +1433,7 @@ unsafe extern "C" fn ParseMeta(
             break;
         }
     }
-    return (if (*features).data_was_skipped as ::core::ffi::c_int != 0 {
+    return (if php_zend_type_core::value_is_nonzero((*features).data_was_skipped as ::core::ffi::c_int) {
         kAborted as ::core::ffi::c_int
     } else {
         kInvalid as ::core::ffi::c_int

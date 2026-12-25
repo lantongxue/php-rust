@@ -2307,7 +2307,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2316,7 +2316,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2639,7 +2639,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2890,7 +2890,7 @@ unsafe extern "C" fn lexbor_libxml2_bridge_new_text_node_fast(
     mut data_length: size_t,
     mut compact_text_nodes: bool,
 ) -> xmlNodePtr {
-    if compact_text_nodes as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(compact_text_nodes as ::core::ffi::c_int)
         && data_length < LXML_INTERNED_STRINGS_SIZE
     {
         let mut lxml_text: xmlNodePtr = xmlMalloc
@@ -3009,7 +3009,7 @@ unsafe extern "C" fn lexbor_libxml2_bridge_convert(
                 (*lxml_element).line = sanitize_line_nr((*node_0).line);
                 let mut entering_namespace: uintptr_t = (*element).node.ns;
                 let mut current_lxml_ns: xmlNsPtr = (*current_stack_item).lxml_ns;
-                if create_default_ns as ::core::ffi::c_int != 0
+                if php_zend_type_core::value_is_nonzero(create_default_ns as ::core::ffi::c_int)
                     && (entering_namespace
                         != (*current_stack_item).current_active_namespace)
                         as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -3239,7 +3239,7 @@ unsafe extern "C" fn lexbor_libxml2_bridge_convert(
                                         as ::core::ffi::c_int == 'd' as i32
                                     && php_zend_type_core::ptr_is_absent((*lxml_attr).ns.is_null())
                                 {
-                                    if in_template as ::core::ffi::c_int != 0
+                                    if php_zend_type_core::value_is_nonzero(in_template as ::core::ffi::c_int)
                                         || xmlAddID(
                                                 ::core::ptr::null_mut::<xmlValidCtxt>(),
                                                 lxml_doc,

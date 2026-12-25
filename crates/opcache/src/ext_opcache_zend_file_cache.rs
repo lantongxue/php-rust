@@ -2064,7 +2064,7 @@ unsafe extern "C" fn zend_ast_is_special(mut ast: *const zend_ast) -> bool {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_ast_is_decl(mut ast: *const zend_ast) -> bool {
-    return zend_ast_is_special(ast) as ::core::ffi::c_int != 0
+    return php_zend_type_core::value_is_nonzero(zend_ast_is_special(ast) as ::core::ffi::c_int)
         && (*ast).kind as ::core::ffi::c_int >= ZEND_AST_FUNC_DECL as ::core::ffi::c_int;
 }
 #[inline(always)]
@@ -2100,7 +2100,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2109,7 +2109,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2436,7 +2436,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2462,7 +2462,7 @@ unsafe extern "C" fn zend_string_frealloc(
             as ::core::ffi::c_long
             != 0
         {
-            ret = (if persistent as ::core::ffi::c_int != 0 {
+            ret = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
                 _safe_realloc(
                     s as *mut ::core::ffi::c_void,
                     1 as size_t,
@@ -2474,7 +2474,7 @@ unsafe extern "C" fn zend_string_frealloc(
                         .wrapping_sub(1 as size_t)
                         & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
                 )
-            } else if fallible as ::core::ffi::c_int != 0 {
+            } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
                 _safe_ferealloc(
                     s as *mut ::core::ffi::c_void,
                     1 as size_t,
@@ -8455,7 +8455,7 @@ pub unsafe extern "C" fn zend_file_cache_script_load_ex(
         _efree(filename as *mut ::core::ffi::c_void);
         return ::core::ptr::null_mut::<zend_persistent_script>();
     }
-    if accel_globals.accel_directives.validate_timestamps as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(accel_globals.accel_directives.validate_timestamps as ::core::ffi::c_int)
         && zend_get_file_handle_timestamp(file_handle, ::core::ptr::null_mut::<size_t>())
             != info.timestamp
     {
@@ -8520,7 +8520,7 @@ pub unsafe extern "C" fn zend_file_cache_script_load_ex(
         );
     }
     close(fd);
-    if accel_globals.accel_directives.file_cache_consistency_checks as ::core::ffi::c_int != 0 && {
+    if php_zend_type_core::value_is_nonzero(accel_globals.accel_directives.file_cache_consistency_checks as ::core::ffi::c_int) && {
         actual_checksum = zend_adler32(
             ADLER32_INIT as ::core::ffi::c_uint,
             mem as *mut ::core::ffi::c_uchar,

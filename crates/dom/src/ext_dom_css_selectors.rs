@@ -2538,7 +2538,7 @@ pub unsafe extern "C" fn dom_element_matches(
     {
         return
     } else {
-        (*return_value).u1.type_info = (if ctx.result as ::core::ffi::c_int != 0 {
+        (*return_value).u1.type_info = (if php_zend_type_core::value_is_nonzero(ctx.result as ::core::ffi::c_int) {
             IS_TRUE
         } else {
             IS_FALSE

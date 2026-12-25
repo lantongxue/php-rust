@@ -1965,7 +1965,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -1974,7 +1974,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2301,7 +2301,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2350,7 +2350,7 @@ unsafe extern "C" fn zend_string_frealloc(
             as ::core::ffi::c_long
             != 0
         {
-            ret = (if persistent as ::core::ffi::c_int != 0 {
+            ret = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
                 _safe_realloc(
                     s as *mut ::core::ffi::c_void,
                     1 as size_t,
@@ -2362,7 +2362,7 @@ unsafe extern "C" fn zend_string_frealloc(
                         .wrapping_sub(1 as size_t)
                         & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
                 )
-            } else if fallible as ::core::ffi::c_int != 0 {
+            } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
                 _safe_ferealloc(
                     s as *mut ::core::ffi::c_void,
                     1 as size_t,
@@ -2915,7 +2915,7 @@ unsafe extern "C" fn php_stream_handle_proxy_authorization_header(
             s = s.offset(1);
         }
         p = s;
-        while *p as ::core::ffi::c_int != 0 as ::core::ffi::c_int
+        while php_zend_type_core::value_is_nonzero(*p as ::core::ffi::c_int)
             && *p as ::core::ffi::c_int != ':' as i32
             && *p as ::core::ffi::c_int != '\r' as i32
             && *p as ::core::ffi::c_int != '\n' as i32
@@ -2936,7 +2936,7 @@ unsafe extern "C" fn php_stream_handle_proxy_authorization_header(
                         .wrapping_sub(1 as size_t),
                 ) == 0 as ::core::ffi::c_int
             {
-                while *p as ::core::ffi::c_int != 0 as ::core::ffi::c_int
+                while php_zend_type_core::value_is_nonzero(*p as ::core::ffi::c_int)
                     && *p as ::core::ffi::c_int != '\r' as i32
                     && *p as ::core::ffi::c_int != '\n' as i32
                 {
@@ -2951,7 +2951,7 @@ unsafe extern "C" fn php_stream_handle_proxy_authorization_header(
                 );
                 return SUCCESS;
             } else {
-                while *p as ::core::ffi::c_int != 0 as ::core::ffi::c_int
+                while php_zend_type_core::value_is_nonzero(*p as ::core::ffi::c_int)
                     && *p as ::core::ffi::c_int != '\r' as i32
                     && *p as ::core::ffi::c_int != '\n' as i32
                 {
@@ -2963,7 +2963,7 @@ unsafe extern "C" fn php_stream_handle_proxy_authorization_header(
         while *s as ::core::ffi::c_int == '\r' as i32 || *s as ::core::ffi::c_int == '\n' as i32 {
             s = s.offset(1);
         }
-        if !(*s as ::core::ffi::c_int != 0 as ::core::ffi::c_int) {
+        if !(php_zend_type_core::value_is_nonzero(*s as ::core::ffi::c_int)) {
             break;
         }
     }
@@ -3542,7 +3542,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
             );
         }
     }
-    if request_fulluri as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(request_fulluri as ::core::ffi::c_int)
         && (!strchr(path, '\n' as i32).is_null() || !strchr(path, '\r' as i32).is_null())
     {
         php_stream_wrapper_log_error(
@@ -3691,7 +3691,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
                 );
                 let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
                 while php_zend_type_core::value_is_positive(_count) {
-                    if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+                    if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0)
                     {
@@ -3957,7 +3957,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
                 );
                 let mut _z_0: *mut zval = (*__ht_0).c2rust_unnamed.arPacked as *mut zval;
                 while php_zend_type_core::value_is_positive(_count_0) {
-                    if !((zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+                    if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0)
                     {
@@ -4116,7 +4116,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
                     {
                         s_0 = s_0.offset(-1);
                     }
-                    while *p as ::core::ffi::c_int != 0 as ::core::ffi::c_int
+                    while php_zend_type_core::value_is_nonzero(*p as ::core::ffi::c_int)
                         && *p as ::core::ffi::c_int != '\r' as i32
                         && *p as ::core::ffi::c_int != '\n' as i32
                     {
@@ -4127,7 +4127,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
                     {
                         p = p.offset(1);
                     }
-                    if *p as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
+                    if php_zend_type_core::value_is_zero(*p as ::core::ffi::c_int) {
                         if s_0 == t {
                             _efree(user_headers as *mut ::core::ffi::c_void);
                             user_headers = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -4496,7 +4496,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
             } {
                 ignore_errors = zend_is_true(tmpzval);
             }
-            if options & STREAM_ONLY_GET_HEADERS != 0 || ignore_errors as ::core::ffi::c_int != 0 {
+            if options & STREAM_ONLY_GET_HEADERS != 0 || php_zend_type_core::value_is_nonzero(ignore_errors as ::core::ffi::c_int) {
                 reqok = 1 as ::core::ffi::c_int;
             }
             if response_code >= 100 as ::core::ffi::c_int
@@ -4721,11 +4721,11 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
                     }
                     if php_zend_type_core::value_is_zero(reqok)
                         || php_zend_type_core::ptr_is_present(header_info.location.is_null())
-                            && header_info.follow_location as ::core::ffi::c_int != 0
+                            && php_zend_type_core::value_is_nonzero(header_info.follow_location as ::core::ffi::c_int)
                     {
                         if !(!header_info.follow_location
                             || (php_zend_type_core::flags_any_set(options, STREAM_ONLY_GET_HEADERS)
-                                || ignore_errors as ::core::ffi::c_int != 0)
+                                || php_zend_type_core::value_is_nonzero(ignore_errors as ::core::ffi::c_int))
                                 && redirect_max <= 1 as ::core::ffi::c_int)
                         {
                             if php_zend_type_core::ptr_is_present(header_info.location.is_null()) {

@@ -1773,7 +1773,7 @@ unsafe extern "C" fn dom_obj_map_get_start_point(
             basep = cached_obj_xml_node;
         }
     }
-    ret.node = if restart as ::core::ffi::c_int != 0 {
+    ret.node = if php_zend_type_core::value_is_nonzero(restart as ::core::ffi::c_int) {
         ::core::ptr::null_mut::<xmlNode>()
     } else {
         basep

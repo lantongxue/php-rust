@@ -1019,7 +1019,7 @@ unsafe extern "C" fn mb_wchar_to_base64(
             bits = cache;
         }
     }
-    if end as ::core::ffi::c_int != 0 && php_zend_type_core::value_is_nonzero(bits) {
+    if php_zend_type_core::value_is_nonzero(end as ::core::ffi::c_int) && php_zend_type_core::value_is_nonzero(bits) {
         if chars_output > 72 as ::core::ffi::c_uint {
             out = mb_convert_buf_add2(
                 out,

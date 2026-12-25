@@ -1286,7 +1286,7 @@ unsafe extern "C" fn mb_htmlent_to_wchar(
         let mut c: ::core::ffi::c_uchar = *fresh4;
         if c as ::core::ffi::c_int == '&' as i32 {
             let mut terminator: *mut ::core::ffi::c_uchar = p;
-            while terminator < e && is_html_entity_char(*terminator) as ::core::ffi::c_int != 0 {
+            while terminator < e && php_zend_type_core::value_is_nonzero(is_html_entity_char(*terminator) as ::core::ffi::c_int) {
                 terminator = terminator.offset(1);
             }
             if terminator < e && *terminator as ::core::ffi::c_int == ';' as i32 {

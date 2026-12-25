@@ -836,7 +836,7 @@ pub unsafe extern "C" fn mbfl_name2encoding_ex(
                 .wrapping_div(::core::mem::size_of::<int8_t>() as usize)
         {
             let mut offset: int8_t = mbfl_encoding_ptr_list_after_hashing[key as usize];
-            if offset as ::core::ffi::c_int >= 0 as ::core::ffi::c_int {
+            if php_zend_type_core::value_is_nonnegative(offset as ::core::ffi::c_int) {
                 encoding = (&raw mut mbfl_encoding_ptr_list as *mut *const mbfl_encoding)
                     .offset(offset as ::core::ffi::c_int as isize);
                 if strlen((**encoding).name) == name_len

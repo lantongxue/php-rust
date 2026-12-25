@@ -1378,7 +1378,7 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.lval;
-    } else if check_null as ::core::ffi::c_int != 0
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
     {
         *is_null = 1 as ::core::ffi::c_int != 0;
@@ -1585,7 +1585,7 @@ pub unsafe extern "C" fn zim_DOMNamedNodeMap_getNamedItemNS(
     objmap = (*intern).ptr as *mut dom_nnodemap_object;
     if php_zend_type_core::ptr_is_present(objmap.is_null()) {
         if php_zend_type_core::value_is_zero(urilen) && php_zend_type_core::ptr_is_present((*objmap).baseobj.is_null())
-            && php_dom_follow_spec_intern((*objmap).baseobj) as ::core::ffi::c_int != 0
+            && php_zend_type_core::value_is_nonzero(php_dom_follow_spec_intern((*objmap).baseobj) as ::core::ffi::c_int)
         {
             uri = ::core::ptr::null_mut::<::core::ffi::c_char>();
         }

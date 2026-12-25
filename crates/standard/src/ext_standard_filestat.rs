@@ -1858,7 +1858,7 @@ unsafe extern "C" fn zend_parse_arg_bool_ex(
         != 0
     {
         *dest = 0 as ::core::ffi::c_int != 0;
-    } else if check_null as ::core::ffi::c_int != 0
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
     {
         *is_null = 1 as ::core::ffi::c_int != 0;
@@ -1897,7 +1897,7 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
         != 0
     {
         *dest = (*arg).value.lval;
-    } else if check_null as ::core::ffi::c_int != 0
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
     {
         *is_null = 1 as ::core::ffi::c_int != 0;
@@ -1932,7 +1932,7 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
         != 0
     {
         *dest = (*arg).value.str_0 as *mut zend_string;
-    } else if check_null as ::core::ffi::c_int != 0
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
     {
         *dest = ::core::ptr::null_mut::<zend_string>();
@@ -1979,7 +1979,7 @@ unsafe extern "C" fn zend_parse_arg_path(
     if !zend_parse_arg_path_str(arg, &raw mut str, check_null, arg_num) {
         return 0 as ::core::ffi::c_int != 0;
     }
-    if check_null as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -2013,8 +2013,8 @@ unsafe extern "C" fn zend_parse_arg_str_or_long(
     {
         *dest_str = ::core::ptr::null_mut::<zend_string>();
         *dest_long = (*arg).value.lval;
-    } else if allow_null as ::core::ffi::c_int != 0
-        && (zval_get_type(arg) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+    } else if php_zend_type_core::value_is_nonzero(allow_null as ::core::ffi::c_int)
+        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
@@ -2031,7 +2031,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2040,7 +2040,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2367,7 +2367,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2423,7 +2423,7 @@ unsafe extern "C" fn zend_string_equal_content(
     mut s1: *const zend_string,
     mut s2: *const zend_string,
 ) -> bool {
-    return (*s1).len == (*s2).len && zend_string_equal_val(s1, s2) as ::core::ffi::c_int != 0;
+    return (*s1).len == (*s2).len && php_zend_type_core::value_is_nonzero(zend_string_equal_val(s1, s2) as ::core::ffi::c_int);
 }
 pub const S_IFMT: ::core::ffi::c_int = __S_IFMT;
 pub const S_IFDIR: __mode_t = __S_IFDIR;
@@ -3583,12 +3583,12 @@ pub unsafe extern "C" fn zif_touch(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if filetime_is_null as ::core::ffi::c_int != 0 && fileatime_is_null as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::value_is_nonzero(filetime_is_null as ::core::ffi::c_int) && php_zend_type_core::value_is_nonzero(fileatime_is_null as ::core::ffi::c_int) {
         newtime = ::core::ptr::null_mut::<utimbuf>();
-    } else if !filetime_is_null && fileatime_is_null as ::core::ffi::c_int != 0 {
+    } else if !filetime_is_null && php_zend_type_core::value_is_nonzero(fileatime_is_null as ::core::ffi::c_int) {
         (*newtime).actime = filetime as __time_t;
         (*newtime).modtime = (*newtime).actime;
-    } else if filetime_is_null as ::core::ffi::c_int != 0 && !fileatime_is_null {
+    } else if php_zend_type_core::value_is_nonzero(filetime_is_null as ::core::ffi::c_int) && !fileatime_is_null {
         zend_argument_value_error(
             2 as uint32_t,
             b"cannot be null when argument #3 ($atime) is an integer\0" as *const u8
@@ -3869,7 +3869,7 @@ pub unsafe extern "C" fn php_stat(
     let mut local: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut wrapper: *mut php_stream_wrapper = ::core::ptr::null_mut::<php_stream_wrapper>();
     if type_0 == FS_IS_R || type_0 == FS_IS_W || type_0 == FS_IS_X || type_0 == FS_EXISTS {
-        if php_zend_type_core::value_is_zero((*filename).len) || zend_str_has_nul_byte(filename) as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_zero((*filename).len) || php_zend_type_core::value_is_nonzero(zend_str_has_nul_byte(filename) as ::core::ffi::c_int) {
             if php_zend_type_core::value_is_nonzero((*filename).len)
                 && !(type_0 == FS_EXISTS
                     || type_0 == FS_IS_W
@@ -4002,7 +4002,7 @@ pub unsafe extern "C" fn php_stat(
         4741994311446740739 => {
             if php_zend_type_core::ptr_is_absent(wrapper.is_null()) {
                 if php_zend_type_core::value_is_zero((*filename).len)
-                    || zend_str_has_nul_byte(filename) as ::core::ffi::c_int != 0
+                    || php_zend_type_core::value_is_nonzero(zend_str_has_nul_byte(filename) as ::core::ffi::c_int)
                 {
                     if php_zend_type_core::value_is_nonzero((*filename).len)
                         && !(type_0 == FS_EXISTS

@@ -1377,8 +1377,8 @@ unsafe extern "C" fn decode_base64(mut c: ::core::ffi::c_uchar) -> ::core::ffi::
         return 63 as ::core::ffi::c_uchar;
     } else if c as ::core::ffi::c_int == '-' as i32 {
         return DASH as ::core::ffi::c_uchar;
-    } else if can_end_base64(c as uint32_t) as ::core::ffi::c_int != 0
-        || is_optional_direct(c) as ::core::ffi::c_int != 0
+    } else if php_zend_type_core::value_is_nonzero(can_end_base64(c as uint32_t) as ::core::ffi::c_int)
+        || php_zend_type_core::value_is_nonzero(is_optional_direct(c) as ::core::ffi::c_int)
         || c as ::core::ffi::c_int == '\0' as i32
     {
         return DIRECT as ::core::ffi::c_uchar;
@@ -1440,7 +1440,7 @@ unsafe extern "C" fn handle_base64_end(
     mut abrupt: bool,
     mut surrogate1: *mut uint16_t,
 ) -> *mut uint32_t {
-    if abrupt as ::core::ffi::c_int != 0 || *surrogate1 as ::core::ffi::c_int != 0 {
+    if abrupt as ::core::ffi::c_int != 0 || php_zend_type_core::value_is_nonzero(*surrogate1 as ::core::ffi::c_int) {
         let fresh31 = out;
         out = out.offset(1);
         *fresh31 = MBFL_BAD_INPUT as uint32_t;
@@ -1533,7 +1533,7 @@ unsafe extern "C" fn mb_utf7_to_wchar(
                         );
                         if p == e {
                             if n3 as ::core::ffi::c_int & 0x3 as ::core::ffi::c_int != 0
-                                || surrogate1 as ::core::ffi::c_int != 0
+                                || php_zend_type_core::value_is_nonzero(surrogate1 as ::core::ffi::c_int)
                             {
                                 let fresh15 = out;
                                 out = out.offset(1);
@@ -1606,7 +1606,7 @@ unsafe extern "C" fn mb_utf7_to_wchar(
                                         if p == e {
                                             if n6 as ::core::ffi::c_int & 0xf as ::core::ffi::c_int
                                                 != 0
-                                                || surrogate1 as ::core::ffi::c_int != 0
+                                                || php_zend_type_core::value_is_nonzero(surrogate1 as ::core::ffi::c_int)
                                             {
                                                 let fresh19 = out;
                                                 out = out.offset(1);
@@ -1700,7 +1700,7 @@ unsafe extern "C" fn mb_utf7_to_wchar(
             }
         }
     }
-    if p == e && surrogate1 as ::core::ffi::c_int != 0 {
+    if p == e && php_zend_type_core::value_is_nonzero(surrogate1 as ::core::ffi::c_int) {
         let fresh26 = out;
         out = out.offset(1);
         *fresh26 = MBFL_BAD_INPUT as uint32_t;
@@ -1718,7 +1718,7 @@ unsafe extern "C" fn should_direct_encode(mut c: uint32_t) -> bool {
         || c == '\0' as i32 as uint32_t
         || c == '/' as i32 as uint32_t
         || c == '-' as i32 as uint32_t
-        || can_end_base64(c) as ::core::ffi::c_int != 0;
+        || php_zend_type_core::value_is_nonzero(can_end_base64(c) as ::core::ffi::c_int);
 }
 unsafe extern "C" fn mb_wchar_to_utf7(
     mut in_0: *mut uint32_t,
@@ -1937,8 +1937,8 @@ unsafe extern "C" fn is_utf16_cp_valid(mut cp: uint16_t, mut is_surrogate: bool)
     };
 }
 unsafe extern "C" fn can_encode_directly(mut c: ::core::ffi::c_uchar) -> bool {
-    return should_direct_encode(c as uint32_t) as ::core::ffi::c_int != 0
-        || is_optional_direct(c) as ::core::ffi::c_int != 0
+    return php_zend_type_core::value_is_nonzero(should_direct_encode(c as uint32_t) as ::core::ffi::c_int)
+        || php_zend_type_core::value_is_nonzero(is_optional_direct(c) as ::core::ffi::c_int)
         || c as ::core::ffi::c_int == '\0' as i32;
 }
 unsafe extern "C" fn mb_check_utf7(
@@ -1986,7 +1986,7 @@ unsafe extern "C" fn mb_check_utf7(
                 is_surrogate = has_surrogate(cp1, is_surrogate);
                 if p == e {
                     return !(n3 as ::core::ffi::c_int & 0x3 as ::core::ffi::c_int != 0
-                        || is_surrogate as ::core::ffi::c_int != 0);
+                        || php_zend_type_core::value_is_nonzero(is_surrogate as ::core::ffi::c_int));
                 }
                 let fresh4 = p;
                 p = p.offset(1);
@@ -2028,7 +2028,7 @@ unsafe extern "C" fn mb_check_utf7(
                     is_surrogate = has_surrogate(cp2, is_surrogate);
                     if p == e {
                         return !(n6 as ::core::ffi::c_int & 0xf as ::core::ffi::c_int != 0
-                            || is_surrogate as ::core::ffi::c_int != 0);
+                            || php_zend_type_core::value_is_nonzero(is_surrogate as ::core::ffi::c_int));
                     }
                     let fresh7 = p;
                     p = p.offset(1);
@@ -2100,8 +2100,8 @@ unsafe extern "C" fn is_base64_end_valid(
     mut gap: bool,
     mut is_surrogate: bool,
 ) -> bool {
-    return !(gap as ::core::ffi::c_int != 0
-        || is_surrogate as ::core::ffi::c_int != 0
+    return !(php_zend_type_core::value_is_nonzero(gap as ::core::ffi::c_int)
+        || php_zend_type_core::value_is_nonzero(is_surrogate as ::core::ffi::c_int)
         || n as ::core::ffi::c_int == ASCII
         || n as ::core::ffi::c_int == ILLEGAL);
 }

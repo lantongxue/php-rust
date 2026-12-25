@@ -3418,7 +3418,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -3427,7 +3427,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -3750,7 +3750,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -3774,7 +3774,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         _safe_malloc(
             n,
             m,
@@ -3785,7 +3785,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _safe_femalloc(
             n,
             m,
@@ -3815,7 +3815,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -4038,7 +4038,7 @@ unsafe extern "C" fn instanceof_function(
     mut ce: *const zend_class_entry,
 ) -> bool {
     return instance_ce == ce
-        || instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int != 0;
+        || php_zend_type_core::value_is_nonzero(instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int);
 }
 #[inline(always)]
 unsafe extern "C" fn zend_dval_to_lval(mut d: ::core::ffi::c_double) -> zend_long {
@@ -6278,7 +6278,7 @@ unsafe extern "C" fn dom_get_debug_info_helper(
         {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
             string_key = (*_p).key as *mut zend_string;
@@ -11343,7 +11343,7 @@ pub unsafe extern "C" fn php_dom_create_object(
         return true_0 != 0;
     }
     let mut modern: bool = php_zend_type_core::ptr_is_present(domobj.is_null())
-        && php_dom_follow_spec_intern(domobj) as ::core::ffi::c_int != 0;
+        && php_zend_type_core::value_is_nonzero(php_dom_follow_spec_intern(domobj) as ::core::ffi::c_int);
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     match (*obj).type_0 as ::core::ffi::c_uint {
         9 => {
@@ -11589,12 +11589,12 @@ pub unsafe extern "C" fn dom_get_elements_by_tag_name_ns_raw(
             && *ns.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                 == '\0' as i32;
     let mut match_qname: bool = php_zend_type_core::ptr_is_absent(ns.is_null())
-        && php_dom_follow_spec_node(basep as *const xmlNode) as ::core::ffi::c_int != 0;
+        && php_zend_type_core::value_is_nonzero(php_dom_follow_spec_node(basep as *const xmlNode) as ::core::ffi::c_int);
     while *cur <= index {
         if (*nodep).type_0 as ::core::ffi::c_uint
             == XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
         {
-            if local_match_any as ::core::ffi::c_int != 0
+            if php_zend_type_core::value_is_nonzero(local_match_any as ::core::ffi::c_int)
                 || dom_match_qualified_name_for_tag_name_equality(
                     local,
                     &raw const (*local_lower).val as *const ::core::ffi::c_char
@@ -11603,7 +11603,7 @@ pub unsafe extern "C" fn dom_get_elements_by_tag_name_ns_raw(
                     match_qname,
                 ) as ::core::ffi::c_int != 0
             {
-                if ns_match_any as ::core::ffi::c_int != 0
+                if php_zend_type_core::value_is_nonzero(ns_match_any as ::core::ffi::c_int)
                     || *ns.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                         == '\0' as i32 && php_zend_type_core::ptr_is_absent((*nodep).ns.is_null())
                     || php_zend_type_core::ptr_is_present((*nodep).ns.is_null())
@@ -12467,7 +12467,7 @@ unsafe extern "C" fn dom_modern_nodemap_has_dimension(
             (*(*member).value.str_0).len,
             &raw mut lval,
         ) {
-            return (lval as zend_long >= 0 as zend_long
+            return (php_zend_type_core::value_is_nonnegative(lval as zend_long)
                 && (lval as zend_long) < php_dom_get_namednodemap_length(obj))
                 as ::core::ffi::c_int
         } else {
@@ -12927,7 +12927,7 @@ pub const DOM_XMLNS_NS_URI: [::core::ffi::c_char; 30] = unsafe {
 unsafe extern "C" fn dom_get_html_document_ce(
     mut modern: bool,
 ) -> *mut zend_class_entry {
-    return if modern as ::core::ffi::c_int != 0 {
+    return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
         dom_html_document_class_entry
     } else {
         dom_document_class_entry
@@ -12935,7 +12935,7 @@ unsafe extern "C" fn dom_get_html_document_ce(
 }
 #[inline(always)]
 unsafe extern "C" fn dom_get_xml_document_ce(mut modern: bool) -> *mut zend_class_entry {
-    return if modern as ::core::ffi::c_int != 0 {
+    return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
         dom_xml_document_class_entry
     } else {
         dom_document_class_entry
@@ -12943,7 +12943,7 @@ unsafe extern "C" fn dom_get_xml_document_ce(mut modern: bool) -> *mut zend_clas
 }
 #[inline(always)]
 unsafe extern "C" fn dom_get_documenttype_ce(mut modern: bool) -> *mut zend_class_entry {
-    return if modern as ::core::ffi::c_int != 0 {
+    return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
         dom_modern_documenttype_class_entry
     } else {
         dom_documenttype_class_entry
@@ -12951,7 +12951,7 @@ unsafe extern "C" fn dom_get_documenttype_ce(mut modern: bool) -> *mut zend_clas
 }
 #[inline(always)]
 unsafe extern "C" fn dom_get_attr_ce(mut modern: bool) -> *mut zend_class_entry {
-    return if modern as ::core::ffi::c_int != 0 {
+    return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
         dom_modern_attr_class_entry
     } else {
         dom_attr_class_entry
@@ -12959,7 +12959,7 @@ unsafe extern "C" fn dom_get_attr_ce(mut modern: bool) -> *mut zend_class_entry 
 }
 #[inline(always)]
 unsafe extern "C" fn dom_get_entity_ce(mut modern: bool) -> *mut zend_class_entry {
-    return if modern as ::core::ffi::c_int != 0 {
+    return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
         dom_modern_entity_class_entry
     } else {
         dom_entity_class_entry
@@ -12969,7 +12969,7 @@ unsafe extern "C" fn dom_get_entity_ce(mut modern: bool) -> *mut zend_class_entr
 unsafe extern "C" fn dom_get_entityreference_ce(
     mut modern: bool,
 ) -> *mut zend_class_entry {
-    return if modern as ::core::ffi::c_int != 0 {
+    return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
         dom_modern_entityreference_class_entry
     } else {
         dom_entityreference_class_entry
@@ -12979,7 +12979,7 @@ unsafe extern "C" fn dom_get_entityreference_ce(
 unsafe extern "C" fn dom_get_processinginstruction_ce(
     mut modern: bool,
 ) -> *mut zend_class_entry {
-    return if modern as ::core::ffi::c_int != 0 {
+    return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
         dom_modern_processinginstruction_class_entry
     } else {
         dom_processinginstruction_class_entry
@@ -12987,7 +12987,7 @@ unsafe extern "C" fn dom_get_processinginstruction_ce(
 }
 #[inline(always)]
 unsafe extern "C" fn dom_get_comment_ce(mut modern: bool) -> *mut zend_class_entry {
-    return if modern as ::core::ffi::c_int != 0 {
+    return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
         dom_modern_comment_class_entry
     } else {
         dom_comment_class_entry
@@ -12995,7 +12995,7 @@ unsafe extern "C" fn dom_get_comment_ce(mut modern: bool) -> *mut zend_class_ent
 }
 #[inline(always)]
 unsafe extern "C" fn dom_get_text_ce(mut modern: bool) -> *mut zend_class_entry {
-    return if modern as ::core::ffi::c_int != 0 {
+    return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
         dom_modern_text_class_entry
     } else {
         dom_text_class_entry
@@ -13003,7 +13003,7 @@ unsafe extern "C" fn dom_get_text_ce(mut modern: bool) -> *mut zend_class_entry 
 }
 #[inline(always)]
 unsafe extern "C" fn dom_get_cdatasection_ce(mut modern: bool) -> *mut zend_class_entry {
-    return if modern as ::core::ffi::c_int != 0 {
+    return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
         dom_modern_cdatasection_class_entry
     } else {
         dom_cdatasection_class_entry
@@ -13011,7 +13011,7 @@ unsafe extern "C" fn dom_get_cdatasection_ce(mut modern: bool) -> *mut zend_clas
 }
 #[inline(always)]
 unsafe extern "C" fn dom_get_notation_ce(mut modern: bool) -> *mut zend_class_entry {
-    return if modern as ::core::ffi::c_int != 0 {
+    return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
         dom_modern_notation_class_entry
     } else {
         dom_notation_class_entry
@@ -13021,7 +13021,7 @@ unsafe extern "C" fn dom_get_notation_ce(mut modern: bool) -> *mut zend_class_en
 unsafe extern "C" fn dom_get_documentfragment_ce(
     mut modern: bool,
 ) -> *mut zend_class_entry {
-    return if modern as ::core::ffi::c_int != 0 {
+    return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
         dom_modern_documentfragment_class_entry
     } else {
         dom_documentfragment_class_entry
@@ -13031,7 +13031,7 @@ unsafe extern "C" fn dom_get_documentfragment_ce(
 unsafe extern "C" fn dom_get_domimplementation_ce(
     mut modern: bool,
 ) -> *mut zend_class_entry {
-    return if modern as ::core::ffi::c_int != 0 {
+    return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
         dom_modern_domimplementation_class_entry
     } else {
         dom_domimplementation_class_entry

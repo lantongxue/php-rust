@@ -2359,7 +2359,7 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.str_0 as *mut zend_string;
-    } else if check_null as ::core::ffi::c_int != 0
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
     {
         *dest = ::core::ptr::null_mut::<zend_string>();
@@ -2391,7 +2391,7 @@ unsafe extern "C" fn zend_parse_arg_string(
     if !zend_parse_arg_str(arg, &raw mut str, check_null, arg_num) {
         return 0 as ::core::ffi::c_int != 0;
     }
-    if check_null as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -2411,13 +2411,13 @@ unsafe extern "C" fn zend_parse_arg_array(
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 7 as ::core::ffi::c_int)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || or_object as ::core::ffi::c_int != 0
+        || php_zend_type_core::value_is_nonzero(or_object as ::core::ffi::c_int)
             && (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = arg;
-    } else if check_null as ::core::ffi::c_int != 0
-        && (zval_get_type(arg) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
+        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<zval>();
@@ -2441,8 +2441,8 @@ unsafe extern "C" fn zend_parse_arg_object(
                 != 0)
     {
         *dest = arg;
-    } else if check_null as ::core::ffi::c_int != 0
-        && (zval_get_type(arg) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
+        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<zval>();
@@ -2457,7 +2457,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2466,7 +2466,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2789,7 +2789,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2813,7 +2813,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         _safe_malloc(
             n,
             m,
@@ -2824,7 +2824,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _safe_femalloc(
             n,
             m,
@@ -2854,7 +2854,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2945,7 +2945,7 @@ unsafe extern "C" fn instanceof_function(
     mut ce: *const zend_class_entry,
 ) -> bool {
     return instance_ce == ce
-        || instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int != 0;
+        || php_zend_type_core::value_is_nonzero(instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int);
 }
 #[inline(always)]
 unsafe extern "C" fn zend_call_stack_overflowed(
@@ -3125,7 +3125,7 @@ pub unsafe extern "C" fn dom_node_node_name_read(
     let mut current_block_92: u64;
     match (*nodep).type_0 as ::core::ffi::c_uint {
         1 => {
-            uppercase = php_dom_follow_spec_intern(obj) as ::core::ffi::c_int != 0
+            uppercase = php_zend_type_core::value_is_nonzero(php_dom_follow_spec_intern(obj) as ::core::ffi::c_int)
                 && php_dom_ns_is_html_and_document_is_html(nodep as *const xmlNode)
                     as ::core::ffi::c_int != 0;
             current_block_92 = 3585469336312763142;
@@ -3434,7 +3434,7 @@ unsafe extern "C" fn dom_node_parent_get(
     }
     let mut nodeparent: xmlNodePtr = (*nodep).parent as xmlNodePtr;
     if php_zend_type_core::ptr_is_absent(nodeparent.is_null())
-        || only_element as ::core::ffi::c_int != 0
+        || php_zend_type_core::value_is_nonzero(only_element as ::core::ffi::c_int)
             && (*nodeparent).type_0 as ::core::ffi::c_uint
                 != XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -4145,7 +4145,7 @@ pub unsafe extern "C" fn dom_set_document_ref_pointers(
     let mut base: xmlNodePtr = node;
     node = (*node).children as xmlNodePtr;
     while php_zend_type_core::ptr_is_present(node.is_null())
-        && dom_set_document_ref_pointers_node(node, document) as ::core::ffi::c_int != 0
+        && php_zend_type_core::value_is_nonzero(dom_set_document_ref_pointers_node(node, document) as ::core::ffi::c_int)
     {
         node = php_dom_next_in_tree_order(
             node as *const xmlNode,
@@ -4193,9 +4193,9 @@ unsafe extern "C" fn dom_node_check_legacy_insertion_validity(
     mut stricterror: bool,
     mut warn_empty_fragment: bool,
 ) -> bool {
-    if dom_node_is_read_only(parentp as *const xmlNode) as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(dom_node_is_read_only(parentp as *const xmlNode) as ::core::ffi::c_int)
         || php_zend_type_core::ptr_is_present((*child).parent.is_null())
-            && dom_node_is_read_only((*child).parent) as ::core::ffi::c_int != 0
+            && php_zend_type_core::value_is_nonzero(dom_node_is_read_only((*child).parent) as ::core::ffi::c_int)
     {
         php_dom_throw_error(NO_MODIFICATION_ALLOWED_ERR, stricterror);
         return false_0 != 0;
@@ -4208,7 +4208,7 @@ unsafe extern "C" fn dom_node_check_legacy_insertion_validity(
         php_dom_throw_error(WRONG_DOCUMENT_ERR, stricterror);
         return false_0 != 0;
     }
-    if warn_empty_fragment as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(warn_empty_fragment as ::core::ffi::c_int)
         && (*child).type_0 as ::core::ffi::c_uint
             == XML_DOCUMENT_FRAG_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
         && php_zend_type_core::ptr_is_absent((*child).children.is_null())
@@ -4616,7 +4616,7 @@ unsafe extern "C" fn dom_replace_node_validity_checks(
         == XML_DOCUMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
         || (*parent).type_0 as ::core::ffi::c_uint
             == XML_HTML_DOCUMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint;
-    if parent_is_document as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(parent_is_document as ::core::ffi::c_int)
         && ((*node).type_0 as ::core::ffi::c_uint
             == XML_TEXT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
             || (*node).type_0 as ::core::ffi::c_uint
@@ -4820,7 +4820,7 @@ unsafe extern "C" fn dom_node_replace_child(
         if (*newchild).type_0 as ::core::ffi::c_uint
             == XML_DTD_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
         {
-            if replacedoctype as ::core::ffi::c_int != 0
+            if php_zend_type_core::value_is_nonzero(replacedoctype as ::core::ffi::c_int)
                 || nodep == (*nodep).doc as xmlNodePtr
                     && (*(*nodep).doc).intSubset.is_null()
             {
@@ -4961,9 +4961,9 @@ unsafe extern "C" fn dom_node_remove_child(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if dom_node_is_read_only(nodep as *const xmlNode) as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(dom_node_is_read_only(nodep as *const xmlNode) as ::core::ffi::c_int)
         || php_zend_type_core::ptr_is_present((*child).parent.is_null())
-            && dom_node_is_read_only((*child).parent) as ::core::ffi::c_int != 0
+            && php_zend_type_core::value_is_nonzero(dom_node_is_read_only((*child).parent) as ::core::ffi::c_int)
     {
         php_dom_throw_error(NO_MODIFICATION_ALLOWED_ERR, stricterror);
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
@@ -5431,7 +5431,7 @@ pub unsafe extern "C" fn zim_DOMNode_cloneNode(
         recursive,
     ) as *mut xmlNode;
     if php_zend_type_core::ptr_is_absent(node.is_null()) {
-        if clone_document as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present(private_data.is_null()) {
+        if php_zend_type_core::value_is_nonzero(clone_document as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(private_data.is_null()) {
             php_dom_private_data_destroy(private_data);
         }
         if instanceof_function((*intern).std.ce, dom_modern_node_class_entry) {
@@ -5971,14 +5971,14 @@ unsafe extern "C" fn php_dom_node_is_equal_node(
         == XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         return xmlStrEqual((*this).name, (*other).name) != 0
-            && php_dom_node_is_ns_prefix_equal(this, other) as ::core::ffi::c_int != 0
-            && php_dom_node_is_ns_uri_equal(this, other) as ::core::ffi::c_int != 0
+            && php_zend_type_core::value_is_nonzero(php_dom_node_is_ns_prefix_equal(this, other) as ::core::ffi::c_int)
+            && php_zend_type_core::value_is_nonzero(php_dom_node_is_ns_uri_equal(this, other) as ::core::ffi::c_int)
             && php_dom_node_list_equality_check_unordered_xmlNode(
                 (*this).properties as *const xmlNode,
                 (*other).properties as *const xmlNode,
                 spec_compliant,
             ) as ::core::ffi::c_int != 0
-            && (spec_compliant as ::core::ffi::c_int != 0
+            && (php_zend_type_core::value_is_nonzero(spec_compliant as ::core::ffi::c_int)
                 || php_dom_node_list_equality_check_unordered_xmlNs(
                     (*this).nsDef,
                     (*other).nsDef,
@@ -6034,7 +6034,7 @@ unsafe extern "C" fn php_dom_node_is_equal_node(
             && xmlStrEqual((*this_entity).name, (*other_entity).name) != 0
             && xmlStrEqual((*this_entity).ExternalID, (*other_entity).ExternalID) != 0
             && xmlStrEqual((*this_entity).SystemID, (*other_entity).SystemID) != 0
-            && php_dom_node_is_content_equal(this, other) as ::core::ffi::c_int != 0;
+            && php_zend_type_core::value_is_nonzero(php_dom_node_is_content_equal(this, other) as ::core::ffi::c_int);
     } else if (*this).type_0 as ::core::ffi::c_uint
         == XML_NAMESPACE_DECL as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -6198,7 +6198,7 @@ unsafe extern "C" fn dom_node_is_equal_node_common(
     {
         return;
     }
-    (*return_value).u1.type_info = (if result as ::core::ffi::c_int != 0 {
+    (*return_value).u1.type_info = (if php_zend_type_core::value_is_nonzero(result as ::core::ffi::c_int) {
         IS_TRUE
     } else {
         IS_FALSE
@@ -6274,7 +6274,7 @@ unsafe extern "C" fn dom_node_lookup_prefix(
     id = &raw mut (*execute_data).This;
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
-        (if modern as ::core::ffi::c_int != 0 {
+        (if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
             b"s!\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"s\0" as *const u8 as *const ::core::ffi::c_char
@@ -7923,7 +7923,7 @@ unsafe extern "C" fn dom_node_compare_document_position(
             node2_depth = node2_depth.wrapping_add(1);
         }
         if !(node1_root != node2_root) {
-            if node1_is_ancestor_of_node2 as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_absent(attr1.is_null())
+            if php_zend_type_core::value_is_nonzero(node1_is_ancestor_of_node2 as ::core::ffi::c_int) && php_zend_type_core::ptr_is_absent(attr1.is_null())
                 || node1 == node2 && php_zend_type_core::ptr_is_present(attr2.is_null())
             {
                 let mut __z_3: *mut zval = return_value;
@@ -7932,7 +7932,7 @@ unsafe extern "C" fn dom_node_compare_document_position(
                 (*__z_3).u1.type_info = IS_LONG as uint32_t;
                 return;
             }
-            if node2_is_ancestor_of_node1 as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_absent(attr2.is_null())
+            if php_zend_type_core::value_is_nonzero(node2_is_ancestor_of_node1 as ::core::ffi::c_int) && php_zend_type_core::ptr_is_absent(attr2.is_null())
                 || node1 == node2 && php_zend_type_core::ptr_is_present(attr1.is_null())
             {
                 let mut __z_4: *mut zval = return_value;
@@ -8095,7 +8095,7 @@ pub const DOM_XMLNS_NS_URI: [::core::ffi::c_char; 30] = unsafe {
 };
 #[inline(always)]
 unsafe extern "C" fn dom_get_node_ce(mut modern: bool) -> *mut zend_class_entry {
-    return if modern as ::core::ffi::c_int != 0 {
+    return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
         dom_modern_node_class_entry
     } else {
         dom_node_class_entry
@@ -8103,7 +8103,7 @@ unsafe extern "C" fn dom_get_node_ce(mut modern: bool) -> *mut zend_class_entry 
 }
 #[inline(always)]
 unsafe extern "C" fn dom_get_namednodemap_ce(mut modern: bool) -> *mut zend_class_entry {
-    return if modern as ::core::ffi::c_int != 0 {
+    return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
         dom_modern_namednodemap_class_entry
     } else {
         dom_namednodemap_class_entry
@@ -8111,7 +8111,7 @@ unsafe extern "C" fn dom_get_namednodemap_ce(mut modern: bool) -> *mut zend_clas
 }
 #[inline(always)]
 unsafe extern "C" fn dom_get_nodelist_ce(mut modern: bool) -> *mut zend_class_entry {
-    return if modern as ::core::ffi::c_int != 0 {
+    return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
         dom_modern_nodelist_class_entry
     } else {
         dom_nodelist_class_entry

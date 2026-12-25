@@ -990,7 +990,7 @@ unsafe extern "C" fn mbfl_filt_conv_output_hex(
     while shift >= 0 as ::core::ffi::c_int {
         let mut n: ::core::ffi::c_int =
             (w >> shift & 0xf as ::core::ffi::c_uint) as ::core::ffi::c_int;
-        if php_zend_type_core::value_is_nonzero(n) || nonzero as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero(n) || php_zend_type_core::value_is_nonzero(nonzero as ::core::ffi::c_int) {
             nonzero = php_zend_type_core::value_is_nonzero(true_0);
             ret = Some(
                 (*filter)
@@ -1216,7 +1216,7 @@ unsafe extern "C" fn convert_cp_to_hex(mut cp: uint32_t, mut out: *mut uint32_t)
     let mut shift: ::core::ffi::c_int = 28 as ::core::ffi::c_int;
     while shift >= 0 as ::core::ffi::c_int {
         let mut n: ::core::ffi::c_int = (cp >> shift & 0xf as uint32_t) as ::core::ffi::c_int;
-        if php_zend_type_core::value_is_nonzero(n) || nonzero as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero(n) || php_zend_type_core::value_is_nonzero(nonzero as ::core::ffi::c_int) {
             nonzero = php_zend_type_core::value_is_nonzero(true_0);
             let fresh8 = out;
             out = out.offset(1);

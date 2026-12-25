@@ -260,7 +260,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         _safe_malloc(
             n,
             m,
@@ -271,7 +271,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _safe_femalloc(
             n,
             m,
@@ -305,7 +305,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -1842,7 +1842,7 @@ unsafe extern "C" fn mb_wchar_to_iso2022jp(
             );
         }
     }
-    if end as ::core::ffi::c_int != 0 && (*buf).state != ASCII as uint32_t {
+    if php_zend_type_core::value_is_nonzero(end as ::core::ffi::c_int) && (*buf).state != ASCII as uint32_t {
         if (mb_convert_buf_ensure(buf, &raw mut out, &raw mut limit, 3 as size_t)
             as ::core::ffi::c_int
             == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int
@@ -2087,7 +2087,7 @@ unsafe extern "C" fn mb_wchar_to_jis(
             );
         }
     }
-    if end as ::core::ffi::c_int != 0 && (*buf).state != ASCII as uint32_t {
+    if php_zend_type_core::value_is_nonzero(end as ::core::ffi::c_int) && (*buf).state != ASCII as uint32_t {
         if (mb_convert_buf_ensure(buf, &raw mut out, &raw mut limit, 3 as size_t)
             as ::core::ffi::c_int
             == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int
@@ -2200,12 +2200,12 @@ unsafe extern "C" fn mb_check_jis(mut in_0: *mut ::core::ffi::c_uchar, mut in_le
                         - 0x21 as ::core::ffi::c_int) as ::core::ffi::c_uint;
                 if state == JISX_0208 as ::core::ffi::c_uint {
                     if s < jisx0208_ucs_table_size as ::core::ffi::c_uint
-                        && jisx0208_ucs_table[s as usize] as ::core::ffi::c_int != 0
+                        && php_zend_type_core::value_is_nonzero(jisx0208_ucs_table[s as usize] as ::core::ffi::c_int)
                     {
                         continue;
                     }
                 } else if s < jisx0212_ucs_table_size as ::core::ffi::c_uint
-                    && jisx0212_ucs_table[s as usize] as ::core::ffi::c_int != 0
+                    && php_zend_type_core::value_is_nonzero(jisx0212_ucs_table[s as usize] as ::core::ffi::c_int)
                 {
                     continue;
                 }
@@ -2292,7 +2292,7 @@ unsafe extern "C" fn mb_check_iso2022jp(
                         + c2_0 as ::core::ffi::c_int
                         - 0x21 as ::core::ffi::c_int) as ::core::ffi::c_uint;
                 if s < jisx0208_ucs_table_size as ::core::ffi::c_uint
-                    && jisx0208_ucs_table[s as usize] as ::core::ffi::c_int != 0
+                    && php_zend_type_core::value_is_nonzero(jisx0208_ucs_table[s as usize] as ::core::ffi::c_int)
                 {
                     continue;
                 }
@@ -3585,7 +3585,7 @@ unsafe extern "C" fn mb_wchar_to_iso2022jp_kddi(
             }
         }
     }
-    if end as ::core::ffi::c_int != 0 && (*buf).state != ASCII as uint32_t {
+    if php_zend_type_core::value_is_nonzero(end as ::core::ffi::c_int) && (*buf).state != ASCII as uint32_t {
         if (mb_convert_buf_ensure(buf, &raw mut out, &raw mut limit, 3 as size_t)
             as ::core::ffi::c_int
             == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int
@@ -5433,7 +5433,7 @@ unsafe extern "C" fn mb_wchar_to_iso2022jp2004(
             }
         }
     }
-    if end as ::core::ffi::c_int != 0 && (*buf).state != ASCII_1 as uint32_t {
+    if php_zend_type_core::value_is_nonzero(end as ::core::ffi::c_int) && (*buf).state != ASCII_1 as uint32_t {
         if (mb_convert_buf_ensure(buf, &raw mut out, &raw mut limit, 3 as size_t)
             as ::core::ffi::c_int
             == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int
@@ -6517,7 +6517,7 @@ unsafe extern "C" fn mbfl_filt_conv_wchar_cp50220(
             ::core::ptr::null_mut::<uint32_t>(),
             mode as ::core::ffi::c_uint,
         ) as ::core::ffi::c_int;
-        (*filter).cache = if consumed as ::core::ffi::c_int != 0 {
+        (*filter).cache = if php_zend_type_core::value_is_nonzero(consumed as ::core::ffi::c_int) {
             0 as ::core::ffi::c_int
         } else {
             c
@@ -7829,7 +7829,7 @@ unsafe extern "C" fn mb_wchar_to_cp50220(
             }
         }
     }
-    if end as ::core::ffi::c_int != 0 && (*buf).state != ASCII_2 as uint32_t {
+    if php_zend_type_core::value_is_nonzero(end as ::core::ffi::c_int) && (*buf).state != ASCII_2 as uint32_t {
         if (mb_convert_buf_ensure(buf, &raw mut out, &raw mut limit, 3 as size_t)
             as ::core::ffi::c_int
             == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int
@@ -8014,7 +8014,7 @@ unsafe extern "C" fn mb_wchar_to_cp50221(
             limit = (*buf).limit;
         }
     }
-    if end as ::core::ffi::c_int != 0 && (*buf).state != ASCII_2 as uint32_t {
+    if php_zend_type_core::value_is_nonzero(end as ::core::ffi::c_int) && (*buf).state != ASCII_2 as uint32_t {
         if (mb_convert_buf_ensure(buf, &raw mut out, &raw mut limit, 3 as size_t)
             as ::core::ffi::c_int
             == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int
@@ -9458,7 +9458,7 @@ unsafe extern "C" fn mb_wchar_to_iso2022jpms(
             }
         }
     }
-    if end as ::core::ffi::c_int != 0 && (*buf).state != ASCII_0 as uint32_t {
+    if php_zend_type_core::value_is_nonzero(end as ::core::ffi::c_int) && (*buf).state != ASCII_0 as uint32_t {
         if (mb_convert_buf_ensure(buf, &raw mut out, &raw mut limit, 3 as size_t)
             as ::core::ffi::c_int
             == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int
@@ -10132,7 +10132,7 @@ unsafe extern "C" fn mb_wchar_to_iso2022kr(
             );
         }
     }
-    if end as ::core::ffi::c_int != 0 && (*buf).state & 1 as uint32_t != ASCII_3 as uint32_t {
+    if php_zend_type_core::value_is_nonzero(end as ::core::ffi::c_int) && (*buf).state & 1 as uint32_t != ASCII_3 as uint32_t {
         if (mb_convert_buf_ensure(buf, &raw mut out, &raw mut limit, 1 as size_t)
             as ::core::ffi::c_int
             == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int
@@ -27787,7 +27787,7 @@ unsafe extern "C" fn step_through_gb18030_str(
         {
             p = p.offset(1);
         } else {
-            if limit.offset_from(p) as ::core::ffi::c_long == 1 as ::core::ffi::c_long {
+            if php_zend_type_core::value_is_one(limit.offset_from(p) as ::core::ffi::c_long) {
                 break;
             }
             let mut c2: ::core::ffi::c_uchar = *p.offset(1 as ::core::ffi::c_int as isize);
@@ -29857,7 +29857,7 @@ unsafe extern "C" fn mb_wchar_to_hz(
             );
         }
     }
-    if end as ::core::ffi::c_int != 0 && (*buf).state != ASCII_4 as uint32_t {
+    if php_zend_type_core::value_is_nonzero(end as ::core::ffi::c_int) && (*buf).state != ASCII_4 as uint32_t {
         if (mb_convert_buf_ensure(buf, &raw mut out, &raw mut limit, 2 as size_t)
             as ::core::ffi::c_int
             == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int

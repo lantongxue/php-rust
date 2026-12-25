@@ -590,7 +590,7 @@ unsafe extern "C" fn mph_lookup(
     let mut g: ::core::ffi::c_short = *g_table
         .offset(mph_hash(0 as ::core::ffi::c_uint, code).wrapping_rem(g_table_size) as isize);
     let mut idx: ::core::ffi::c_uint = 0;
-    if g as ::core::ffi::c_int <= 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_nonpositive(g as ::core::ffi::c_int) {
         idx = -(g as ::core::ffi::c_int) as ::core::ffi::c_uint;
     } else {
         idx = mph_hash(g as ::core::ffi::c_uint, code).wrapping_rem(table_size);

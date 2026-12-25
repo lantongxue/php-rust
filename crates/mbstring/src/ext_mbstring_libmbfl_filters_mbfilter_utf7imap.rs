@@ -1413,9 +1413,9 @@ unsafe extern "C" fn handle_base64_end(
     mut abrupt: bool,
     mut surrogate1: *mut uint16_t,
 ) -> *mut uint32_t {
-    if abrupt as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(abrupt as ::core::ffi::c_int)
         || n as ::core::ffi::c_int == ILLEGAL
-        || *surrogate1 as ::core::ffi::c_int != 0
+        || php_zend_type_core::value_is_nonzero(*surrogate1 as ::core::ffi::c_int)
     {
         let fresh34 = out;
         out = out.offset(1);
@@ -1489,7 +1489,7 @@ unsafe extern "C" fn mb_utf7imap_to_wchar(
                         );
                         if p == e {
                             if n3 as ::core::ffi::c_int & 0x3 as ::core::ffi::c_int != 0
-                                || surrogate1 as ::core::ffi::c_int != 0
+                                || php_zend_type_core::value_is_nonzero(surrogate1 as ::core::ffi::c_int)
                             {
                                 let fresh17 = out;
                                 out = out.offset(1);
@@ -1557,7 +1557,7 @@ unsafe extern "C" fn mb_utf7imap_to_wchar(
                                         if p == e {
                                             if n6 as ::core::ffi::c_int & 0xf as ::core::ffi::c_int
                                                 != 0
-                                                || surrogate1 as ::core::ffi::c_int != 0
+                                                || php_zend_type_core::value_is_nonzero(surrogate1 as ::core::ffi::c_int)
                                             {
                                                 let fresh21 = out;
                                                 out = out.offset(1);
@@ -1647,7 +1647,7 @@ unsafe extern "C" fn mb_utf7imap_to_wchar(
             }
         }
     }
-    if p == e && base64 as ::core::ffi::c_int != 0 {
+    if p == e && php_zend_type_core::value_is_nonzero(base64 as ::core::ffi::c_int) {
         let fresh28 = out;
         out = out.offset(1);
         *fresh28 = MBFL_BAD_INPUT as uint32_t;
@@ -2121,8 +2121,8 @@ unsafe extern "C" fn is_base64_end_valid(
     mut gap: bool,
     mut is_surrogate: bool,
 ) -> bool {
-    return !(gap as ::core::ffi::c_int != 0
-        || is_surrogate as ::core::ffi::c_int != 0
+    return !(php_zend_type_core::value_is_nonzero(gap as ::core::ffi::c_int)
+        || php_zend_type_core::value_is_nonzero(is_surrogate as ::core::ffi::c_int)
         || n as ::core::ffi::c_int == ASCII
         || n as ::core::ffi::c_int == ILLEGAL);
 }

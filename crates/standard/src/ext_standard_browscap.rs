@@ -1535,7 +1535,7 @@ unsafe extern "C" fn zend_parse_arg_bool_ex(
         != 0
     {
         *dest = 0 as ::core::ffi::c_int != 0;
-    } else if check_null as ::core::ffi::c_int != 0
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
     {
         *is_null = 1 as ::core::ffi::c_int != 0;
@@ -1570,7 +1570,7 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
         != 0
     {
         *dest = (*arg).value.str_0 as *mut zend_string;
-    } else if check_null as ::core::ffi::c_int != 0
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
     {
         *dest = ::core::ptr::null_mut::<zend_string>();
@@ -1603,7 +1603,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -1612,7 +1612,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -1939,7 +1939,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2007,14 +2007,14 @@ unsafe extern "C" fn zend_string_equal_content(
     mut s1: *const zend_string,
     mut s2: *const zend_string,
 ) -> bool {
-    return (*s1).len == (*s2).len && zend_string_equal_val(s1, s2) as ::core::ffi::c_int != 0;
+    return (*s1).len == (*s2).len && php_zend_type_core::value_is_nonzero(zend_string_equal_val(s1, s2) as ::core::ffi::c_int);
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_equals(
     mut s1: *const zend_string,
     mut s2: *const zend_string,
 ) -> bool {
-    return s1 == s2 || zend_string_equal_content(s1, s2) as ::core::ffi::c_int != 0;
+    return s1 == s2 || php_zend_type_core::value_is_nonzero(zend_string_equal_content(s1, s2) as ::core::ffi::c_int);
 }
 #[inline(always)]
 unsafe extern "C" fn zend_inline_hash_func(
@@ -2396,7 +2396,7 @@ unsafe extern "C" fn browscap_intern_str_ci(
         > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t)
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0;
-    lcname = (if use_heap as ::core::ffi::c_int != 0 {
+    lcname = (if php_zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
         if 0 != 0 {
             if (24 as size_t)
                 .wrapping_add((*str).len)
@@ -2729,7 +2729,7 @@ unsafe extern "C" fn browscap_add_kv(
 ) {
     if (*bdata).kv_used == (*bdata).kv_size {
         (*bdata).kv_size = (*bdata).kv_size.wrapping_mul(2 as uint32_t);
-        (*bdata).kv = (if persistent as ::core::ffi::c_int != 0 {
+        (*bdata).kv = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             _safe_realloc(
                 (*bdata).kv as *mut ::core::ffi::c_void,
                 ::core::mem::size_of::<browscap_kv>() as size_t,
@@ -3061,7 +3061,7 @@ unsafe extern "C" fn php_browscap_parser_cb(
                         zend_string_release(pattern as *mut zend_string);
                     }
                 }
-                (*ctx).current_entry = (if persistent as ::core::ffi::c_int != 0 {
+                (*ctx).current_entry = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
                     __zend_malloc(::core::mem::size_of::<browscap_entry>() as size_t)
                 } else if 0 != 0 {
                     if ::core::mem::size_of::<browscap_entry>() as usize <= 8 as usize {
@@ -3231,7 +3231,7 @@ unsafe extern "C" fn browscap_read_file(
         return FAILURE;
     }
     zend_stream_init_fp(&raw mut fh, fp, filename);
-    (*browdata).htab = (if persistent as ::core::ffi::c_int != 0 {
+    (*browdata).htab = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(::core::mem::size_of::<HashTable>() as size_t)
     } else if 0 != 0 {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
@@ -3305,7 +3305,7 @@ unsafe extern "C" fn browscap_read_file(
     _zend_hash_init(
         (*browdata).htab,
         0 as uint32_t,
-        if persistent as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             Some(browscap_entry_dtor_persistent as unsafe extern "C" fn(*mut zval) -> ())
         } else {
             Some(browscap_entry_dtor as unsafe extern "C" fn(*mut zval) -> ())
@@ -3314,7 +3314,7 @@ unsafe extern "C" fn browscap_read_file(
     );
     (*browdata).kv_size = (16 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as uint32_t;
     (*browdata).kv_used = 0 as uint32_t;
-    (*browdata).kv = (if persistent as ::core::ffi::c_int != 0 {
+    (*browdata).kv = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (::core::mem::size_of::<browscap_kv>() as size_t)
                 .wrapping_mul((*browdata).kv_size as size_t),
@@ -3532,7 +3532,7 @@ unsafe extern "C" fn browscap_bdata_dtor(mut bdata: *mut browser_data, mut persi
     if php_zend_type_core::ptr_is_present((*bdata).htab.is_null()) {
         let mut i: uint32_t = 0;
         zend_hash_destroy((*bdata).htab);
-        if persistent as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             free((*bdata).htab as *mut ::core::ffi::c_void);
         } else {
             _efree((*bdata).htab as *mut ::core::ffi::c_void);
@@ -3544,7 +3544,7 @@ unsafe extern "C" fn browscap_bdata_dtor(mut bdata: *mut browser_data, mut persi
             zend_string_release((*(*bdata).kv.offset(i as isize)).value as *mut zend_string);
             i = i.wrapping_add(1);
         }
-        if persistent as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             free((*bdata).kv as *mut ::core::ffi::c_void);
         } else {
             _efree((*bdata).kv as *mut ::core::ffi::c_void);
@@ -3594,7 +3594,7 @@ pub unsafe extern "C" fn zm_startup_browscap(
         ::core::ptr::null_mut::<bool>(),
     );
     if php_zend_type_core::ptr_is_present(browscap.is_null())
-        && *browscap.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int != 0
+        && php_zend_type_core::value_is_nonzero(*browscap.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int)
     {
         if browscap_read_file(browscap, &raw mut global_bdata, php_zend_type_core::value_is_nonzero(true_0)) as ::core::ffi::c_int
             == FAILURE as ::core::ffi::c_int
@@ -3714,7 +3714,7 @@ unsafe extern "C" fn browser_reg_compare(
         > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t)
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0;
-    pattern_lc = (if use_heap as ::core::ffi::c_int != 0 {
+    pattern_lc = (if php_zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
         if 0 != 0 {
             if (24 as size_t)
                 .wrapping_add((*(*entry).pattern).len)
@@ -4017,7 +4017,7 @@ unsafe extern "C" fn browser_reg_compare(
         .offset((*entry).prefix_len as ::core::ffi::c_int as isize);
     let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     while i < BROWSCAP_NUM_CONTAINS {
-        if (*entry).contains_len[i as usize] as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+        if php_zend_type_core::value_is_nonzero((*entry).contains_len[i as usize] as ::core::ffi::c_int) {
             cur = zend_memnstr(
                 cur,
                 (&raw mut (*pattern_lc).val as *mut ::core::ffi::c_char)
@@ -4274,7 +4274,7 @@ pub unsafe extern "C" fn zif_get_browser(
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
             {
@@ -4340,7 +4340,7 @@ pub unsafe extern "C" fn zif_get_browser(
             agent_ht,
         );
     }
-    let mut target_ht: *mut HashTable = if return_array as ::core::ffi::c_int != 0 {
+    let mut target_ht: *mut HashTable = if php_zend_type_core::value_is_nonzero(return_array as ::core::ffi::c_int) {
         (*return_value).value.arr as *mut HashTable
     } else {
         (*(*(*return_value).value.obj).handlers)

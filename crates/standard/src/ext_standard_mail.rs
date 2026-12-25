@@ -1867,7 +1867,7 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
         != 0
     {
         *dest = (*arg).value.str_0 as *mut zend_string;
-    } else if check_null as ::core::ffi::c_int != 0
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
     {
         *dest = ::core::ptr::null_mut::<zend_string>();
@@ -1914,7 +1914,7 @@ unsafe extern "C" fn zend_parse_arg_path(
     if !zend_parse_arg_path_str(arg, &raw mut str, check_null, arg_num) {
         return 0 as ::core::ffi::c_int != 0;
     }
-    if check_null as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -1945,8 +1945,8 @@ unsafe extern "C" fn zend_parse_arg_array_ht_or_str(
     {
         *dest_ht = (*arg).value.arr as *mut HashTable;
         *dest_str = ::core::ptr::null_mut::<zend_string>();
-    } else if allow_null as ::core::ffi::c_int != 0
-        && (zval_get_type(arg) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+    } else if php_zend_type_core::value_is_nonzero(allow_null as ::core::ffi::c_int)
+        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
@@ -2289,7 +2289,7 @@ unsafe extern "C" fn php_mail_build_headers_elems(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
         {
@@ -2367,7 +2367,7 @@ pub unsafe extern "C" fn php_mail_build_headers(mut headers: *mut HashTable) -> 
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
         {
@@ -3298,7 +3298,7 @@ pub unsafe extern "C" fn php_mail(
     );
     let mut hdr: *const ::core::ffi::c_char = headers;
     let mut ahdr: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    if php_zend_type_core::ptr_is_present(mail_log.is_null()) && *mail_log as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::ptr_is_present(mail_log.is_null()) && php_zend_type_core::value_is_nonzero(*mail_log as ::core::ffi::c_int) {
         let mut logline: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
         zend_spprintf(
             &raw mut logline,
@@ -3392,7 +3392,7 @@ pub unsafe extern "C" fn php_mail(
                 b"\n\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
         }
     } else {
-        line_sep = (if core_globals.mail_mixed_lf_and_crlf as ::core::ffi::c_int != 0 {
+        line_sep = (if php_zend_type_core::value_is_nonzero(core_globals.mail_mixed_lf_and_crlf as ::core::ffi::c_int) {
             b"\n\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"\r\n\0" as *const u8 as *const ::core::ffi::c_char
@@ -3407,7 +3407,7 @@ pub unsafe extern "C" fn php_mail(
             ::core::ptr::null::<::core::ffi::c_char>(),
             0 as size_t,
         );
-        if php_zend_type_core::ptr_is_present(headers.is_null()) && *headers as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::ptr_is_present(headers.is_null()) && php_zend_type_core::value_is_nonzero(*headers as ::core::ffi::c_int) {
             zend_spprintf(
                 &raw mut ahdr,
                 0 as size_t,

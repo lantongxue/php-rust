@@ -1137,7 +1137,7 @@ pub unsafe extern "C" fn zend_accel_hash_update(
     entry = zend_accel_hash_load_entry((*accel_hash).hash_table.offset(index as isize));
     while php_zend_type_core::ptr_is_present(entry.is_null()) {
         if (*entry).hash_value == hash_value
-            && zend_string_equals((*entry).key, key) as ::core::ffi::c_int != 0
+            && php_zend_type_core::value_is_nonzero(zend_string_equals((*entry).key, key) as ::core::ffi::c_int)
         {
             let mut old_data: uintptr_t = zend_accel_hash_load_data(entry);
             if php_zend_type_core::ptr_is_present(indirect_bucket.is_null()) {
@@ -1202,7 +1202,7 @@ unsafe extern "C" fn zend_accel_hash_find_ex(
     entry = zend_accel_hash_load_entry((*accel_hash).hash_table.offset(index as isize));
     while php_zend_type_core::ptr_is_present(entry.is_null()) {
         if (*entry).hash_value == hash_value
-            && zend_string_equals((*entry).key, key) as ::core::ffi::c_int != 0
+            && php_zend_type_core::value_is_nonzero(zend_string_equals((*entry).key, key) as ::core::ffi::c_int)
         {
             let mut value: uintptr_t = zend_accel_hash_load_data(entry);
             while php_zend_type_core::flags_any_set(value, ZEND_ACCEL_HASH_INDIRECT) {
@@ -1250,7 +1250,7 @@ pub unsafe extern "C" fn zend_accel_hash_unlink(
     entry = zend_accel_hash_load_entry((*accel_hash).hash_table.offset(index as isize));
     while php_zend_type_core::ptr_is_present(entry.is_null()) {
         if (*entry).hash_value == hash_value
-            && zend_string_equals((*entry).key, key) as ::core::ffi::c_int != 0
+            && php_zend_type_core::value_is_nonzero(zend_string_equals((*entry).key, key) as ::core::ffi::c_int)
         {
             if php_zend_type_core::flags_are_clear(zend_accel_hash_load_data(entry), ZEND_ACCEL_HASH_INDIRECT) {
                 (*accel_hash).num_direct_entries =
@@ -1286,14 +1286,14 @@ unsafe extern "C" fn zend_string_equal_content(
     mut s1: *const zend_string,
     mut s2: *const zend_string,
 ) -> bool {
-    return (*s1).len == (*s2).len && zend_string_equal_val(s1, s2) as ::core::ffi::c_int != 0;
+    return (*s1).len == (*s2).len && php_zend_type_core::value_is_nonzero(zend_string_equal_val(s1, s2) as ::core::ffi::c_int);
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_equals(
     mut s1: *const zend_string,
     mut s2: *const zend_string,
 ) -> bool {
-    return s1 == s2 || zend_string_equal_content(s1, s2) as ::core::ffi::c_int != 0;
+    return s1 == s2 || php_zend_type_core::value_is_nonzero(zend_string_equal_content(s1, s2) as ::core::ffi::c_int);
 }
 unsafe extern "C" fn run_static_initializers() {
     num_prime_numbers = (::core::mem::size_of::<[uint32_t; 18]>() as usize)

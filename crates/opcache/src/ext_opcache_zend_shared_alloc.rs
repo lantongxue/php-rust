@@ -1870,7 +1870,7 @@ pub unsafe extern "C" fn zend_accel_shared_protect(mut protected: bool) {
     if php_zend_type_core::ptr_is_absent(smm_shared_globals.is_null()) {
         return;
     }
-    let mode: ::core::ffi::c_int = if protected as ::core::ffi::c_int != 0 {
+    let mode: ::core::ffi::c_int = if php_zend_type_core::value_is_nonzero(protected as ::core::ffi::c_int) {
         PROT_READ
     } else {
         PROT_READ | PROT_WRITE

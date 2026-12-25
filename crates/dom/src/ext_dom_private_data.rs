@@ -1441,7 +1441,7 @@ pub unsafe extern "C" fn php_dom_private_data_destroy(
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
                 node = (*_z).value.ptr as xmlNodePtr;

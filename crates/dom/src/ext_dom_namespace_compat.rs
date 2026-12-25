@@ -1410,7 +1410,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -1419,7 +1419,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -1742,7 +1742,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2559,7 +2559,7 @@ pub unsafe extern "C" fn php_dom_libxml_reconcile_modern(
     }
     if (*node).type_0 as ::core::ffi::c_uint
         != XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
-        || dom_libxml_reconcile_fast_element_skip(node) as ::core::ffi::c_int != 0
+        || php_zend_type_core::value_is_nonzero(dom_libxml_reconcile_fast_element_skip(node) as ::core::ffi::c_int)
     {
         return;
     }
@@ -2729,7 +2729,7 @@ pub unsafe extern "C" fn php_dom_get_in_scope_ns(
         {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
             ns_0 = (*_z).value.ptr as xmlNsPtr;
@@ -2856,7 +2856,7 @@ unsafe extern "C" fn dom_relink_ns_decls_element(
                     attr as *const xmlAttr,
                     &raw mut should_free,
                 );
-                (*ns).href = if should_free as ::core::ffi::c_int != 0 {
+                (*ns).href = if php_zend_type_core::value_is_nonzero(should_free as ::core::ffi::c_int) {
                     attr_value
                 } else {
                     xmlStrdup(attr_value)
@@ -2944,7 +2944,7 @@ pub unsafe extern "C" fn dom_unlink_ns_decls(mut links: *mut HashTable) {
         {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
             let mut h: zend_ulong = (*_p).h;

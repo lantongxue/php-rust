@@ -2236,7 +2236,7 @@ unsafe extern "C" fn lxb_selectors_descendant(
     while php_zend_type_core::ptr_is_present(node.is_null()) {
         if (*node).type_0 as ::core::ffi::c_uchar as ::core::ffi::c_int
             == XML_ELEMENT_NODE as ::core::ffi::c_int
-            && lxb_selectors_match(selectors, entry, node) as ::core::ffi::c_int != 0
+            && php_zend_type_core::value_is_nonzero(lxb_selectors_match(selectors, entry, node) as ::core::ffi::c_int)
         {
             return node;
         }
@@ -2329,7 +2329,7 @@ unsafe extern "C" fn lxb_selectors_child(
     if php_zend_type_core::ptr_is_present(root.is_null())
         && (*root).type_0 as ::core::ffi::c_uchar as ::core::ffi::c_int
             == XML_ELEMENT_NODE as ::core::ffi::c_int
-        && lxb_selectors_match(selectors, entry, root) as ::core::ffi::c_int != 0
+        && php_zend_type_core::value_is_nonzero(lxb_selectors_match(selectors, entry, root) as ::core::ffi::c_int)
     {
         return root;
     }
@@ -2355,7 +2355,7 @@ unsafe extern "C" fn lxb_selectors_child_forward(
     while php_zend_type_core::ptr_is_present(root.is_null()) {
         if (*root).type_0 as ::core::ffi::c_uchar as ::core::ffi::c_int
             == XML_ELEMENT_NODE as ::core::ffi::c_int
-            && lxb_selectors_match(selectors, entry, root) as ::core::ffi::c_int != 0
+            && php_zend_type_core::value_is_nonzero(lxb_selectors_match(selectors, entry, root) as ::core::ffi::c_int)
         {
             return root;
         }
@@ -2413,7 +2413,7 @@ unsafe extern "C" fn lxb_selectors_following(
     while php_zend_type_core::ptr_is_present(node.is_null()) {
         if (*node).type_0 as ::core::ffi::c_uchar as ::core::ffi::c_int
             == XML_ELEMENT_NODE as ::core::ffi::c_int
-            && lxb_selectors_match(selectors, entry, node) as ::core::ffi::c_int != 0
+            && php_zend_type_core::value_is_nonzero(lxb_selectors_match(selectors, entry, node) as ::core::ffi::c_int)
         {
             return node;
         }
@@ -2431,7 +2431,7 @@ unsafe extern "C" fn lxb_selectors_following_forward(
     while php_zend_type_core::ptr_is_present(node.is_null()) {
         if (*node).type_0 as ::core::ffi::c_uchar as ::core::ffi::c_int
             == XML_ELEMENT_NODE as ::core::ffi::c_int
-            && lxb_selectors_match(selectors, entry, node) as ::core::ffi::c_int != 0
+            && php_zend_type_core::value_is_nonzero(lxb_selectors_match(selectors, entry, node) as ::core::ffi::c_int)
         {
             return node;
         }
@@ -3382,7 +3382,7 @@ unsafe extern "C" fn lxb_selectors_match_attribute_value(
     let mut res: bool = false;
     let mut ins: bool = (*attr).modifier as ::core::ffi::c_uint
         == LXB_CSS_SELECTOR_MODIFIER_I as ::core::ffi::c_int as ::core::ffi::c_uint
-        || force_modifier_i as ::core::ffi::c_int != 0;
+        || php_zend_type_core::value_is_nonzero(force_modifier_i as ::core::ffi::c_int);
     match (*attr).match_0 as ::core::ffi::c_uint {
         0 => {
             if (*trg).length == (*src).length {
@@ -3419,7 +3419,7 @@ unsafe extern "C" fn lxb_selectors_match_attribute_value(
                 } else {
                     res = lexbor_str_data_ncmp((*trg).data, (*src).data, (*src).length);
                 }
-                if res as ::core::ffi::c_int != 0
+                if php_zend_type_core::value_is_nonzero(res as ::core::ffi::c_int)
                     && *(*trg).data.offset((*src).length as isize) as ::core::ffi::c_int
                         == '-' as i32
                 {
@@ -3506,8 +3506,8 @@ unsafe extern "C" fn lxb_selectors_match_attribute(
     let mut trg: dom_lxb_str_wrapper = lxb_selectors_adapted_attr_value(dom_attr);
     let mut res: bool = lxb_selectors_match_attribute_value(
         attr,
-        (*entry).id.attr_case_insensitive as ::core::ffi::c_int != 0
-            && php_dom_ns_is_html_and_document_is_html(node) as ::core::ffi::c_int != 0,
+        php_zend_type_core::value_is_nonzero((*entry).id.attr_case_insensitive as ::core::ffi::c_int)
+            && php_zend_type_core::value_is_nonzero(php_dom_ns_is_html_and_document_is_html(node) as ::core::ffi::c_int),
         &raw mut trg.str_0,
         src,
     );
@@ -3656,7 +3656,7 @@ unsafe extern "C" fn lxb_selectors_pseudo_class(
         25 => {
             return lxb_selectors_pseudo_class_first_child(node) as ::core::ffi::c_int
                 != 0
-                && lxb_selectors_pseudo_class_last_child(node) as ::core::ffi::c_int != 0;
+                && php_zend_type_core::value_is_nonzero(lxb_selectors_pseudo_class_last_child(node) as ::core::ffi::c_int);
         }
         26 => {
             return lxb_selectors_pseudo_class_first_of_type(node) as ::core::ffi::c_int
@@ -4126,7 +4126,7 @@ unsafe extern "C" fn lxb_selectors_pseudo_class_first_of_type(
         if (*node).type_0 as ::core::ffi::c_uchar as ::core::ffi::c_int
             == XML_ELEMENT_NODE as ::core::ffi::c_int
             && xmlStrEqual((*node).name, (*root).name) != 0
-            && lxb_selectors_adapted_cmp_ns(node, root) as ::core::ffi::c_int != 0
+            && php_zend_type_core::value_is_nonzero(lxb_selectors_adapted_cmp_ns(node, root) as ::core::ffi::c_int)
         {
             return false_0 != 0;
         }
@@ -4157,7 +4157,7 @@ unsafe extern "C" fn lxb_selectors_pseudo_class_last_of_type(
         if (*node).type_0 as ::core::ffi::c_uchar as ::core::ffi::c_int
             == XML_ELEMENT_NODE as ::core::ffi::c_int
             && xmlStrEqual((*node).name, (*root).name) != 0
-            && lxb_selectors_adapted_cmp_ns(node, root) as ::core::ffi::c_int != 0
+            && php_zend_type_core::value_is_nonzero(lxb_selectors_adapted_cmp_ns(node, root) as ::core::ffi::c_int)
         {
             return false_0 != 0;
         }

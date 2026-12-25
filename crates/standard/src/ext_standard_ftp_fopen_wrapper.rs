@@ -1755,7 +1755,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -1764,7 +1764,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2091,7 +2091,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2140,14 +2140,14 @@ unsafe extern "C" fn zend_string_equal_content(
     mut s1: *const zend_string,
     mut s2: *const zend_string,
 ) -> bool {
-    return (*s1).len == (*s2).len && zend_string_equal_val(s1, s2) as ::core::ffi::c_int != 0;
+    return (*s1).len == (*s2).len && php_zend_type_core::value_is_nonzero(zend_string_equal_val(s1, s2) as ::core::ffi::c_int);
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_equals(
     mut s1: *const zend_string,
     mut s2: *const zend_string,
 ) -> bool {
-    return s1 == s2 || zend_string_equal_content(s1, s2) as ::core::ffi::c_int != 0;
+    return s1 == s2 || php_zend_type_core::value_is_nonzero(zend_string_equal_content(s1, s2) as ::core::ffi::c_int);
 }
 pub const PHP_STREAM_NOTIFIER_PROGRESS: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PHP_STREAM_NOTIFY_FILE_SIZE_IS: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
@@ -2717,7 +2717,7 @@ unsafe extern "C" fn php_fopen_do_pasv(
         }
         tpath = &raw mut tmp_line as *mut ::core::ffi::c_char;
         tpath = tpath.offset(4 as ::core::ffi::c_int as isize);
-        while *tpath as ::core::ffi::c_int != 0
+        while php_zend_type_core::value_is_nonzero(*tpath as ::core::ffi::c_int)
             && *(*__ctype_b_loc())
                 .offset(*tpath as ::core::ffi::c_uchar as ::core::ffi::c_int as isize)
                 as ::core::ffi::c_int
@@ -2865,7 +2865,7 @@ pub unsafe extern "C" fn php_stream_url_wrap_ftp(
         );
         php_zend_type_core::ptr_is_present(tmpzval.is_null())
     } {
-        if read_write as ::core::ffi::c_int == 1 as ::core::ffi::c_int {
+        if php_zend_type_core::value_is_one(read_write as ::core::ffi::c_int) {
             return php_stream_url_wrap_http(wrapper, path, mode, options, opened_path, context);
         } else {
             php_stream_wrapper_log_error(
@@ -2911,7 +2911,7 @@ pub unsafe extern "C" fn php_stream_url_wrap_ftp(
                 &raw mut tmp_line as *mut ::core::ffi::c_char,
                 ::core::mem::size_of::<[::core::ffi::c_char; 512]>() as size_t,
             );
-            if read_write as ::core::ffi::c_int == 1 as ::core::ffi::c_int {
+            if php_zend_type_core::value_is_one(read_write as ::core::ffi::c_int) {
                 let mut sizestr: *mut ::core::ffi::c_char =
                     ::core::ptr::null_mut::<::core::ffi::c_char>();
                 if result > 299 as ::core::ffi::c_int || result < 200 as ::core::ffi::c_int {
@@ -2993,7 +2993,7 @@ pub unsafe extern "C" fn php_stream_url_wrap_ftp(
                         &raw mut hoststart,
                     );
                     if !(php_zend_type_core::value_is_zero(portno)) {
-                        if read_write as ::core::ffi::c_int == 1 as ::core::ffi::c_int {
+                        if php_zend_type_core::value_is_one(read_write as ::core::ffi::c_int) {
                             if php_zend_type_core::ptr_is_present(context.is_null())
                                 && {
                                     tmpzval = php_stream_context_get_option(
@@ -3740,7 +3740,7 @@ unsafe extern "C" fn php_stream_ftp_url_stat(
                         };
                         let mut gmt: *mut tm = ::core::ptr::null_mut::<tm>();
                         let mut stamp: time_t = 0;
-                        while *p as ::core::ffi::c_int != 0
+                        while php_zend_type_core::value_is_nonzero(*p as ::core::ffi::c_int)
                             && *(*__ctype_b_loc())
                                 .offset(*p as ::core::ffi::c_uchar as ::core::ffi::c_int as isize)
                                 as ::core::ffi::c_int

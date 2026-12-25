@@ -1619,7 +1619,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -1628,7 +1628,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -1951,7 +1951,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2222,7 +2222,7 @@ unsafe extern "C" fn dom_xml_ns_prefix_map_destroy(mut map: *mut dom_xml_ns_pref
         {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
             list = (*_z).value.ptr as *mut HashTable;
@@ -2373,7 +2373,7 @@ unsafe extern "C" fn dom_xml_ns_prefix_map_add(
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
                 list = (*_z).value.ptr as *mut HashTable;
@@ -2480,7 +2480,7 @@ unsafe extern "C" fn dom_xml_ns_prefix_map_add(
             .arPacked
             .offset((*__ht_0).nNumUsed as isize);
         while _z_0 != _end_0 {
-            if !((zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
                 let mut val: *mut zval = _z_0;
@@ -2540,7 +2540,7 @@ unsafe extern "C" fn dom_prefix_in_candidate_list(
         .arPacked
         .offset((*__ht).nNumUsed as isize);
     while _z != _end {
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
             tmp = (*_z).value.ptr as *const ::core::ffi::c_char;
@@ -2674,7 +2674,7 @@ unsafe extern "C" fn dom_retrieve_a_preferred_prefix_string(
     while php_zend_type_core::value_is_positive(_idx) {
         _z = _z.offset(-1);
         _idx = _idx.wrapping_sub(1);
-        if (zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if (php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             continue;
@@ -3000,7 +3000,7 @@ unsafe extern "C" fn dom_xml_serialize_text_node(
     mut text: xmlNodePtr,
     mut require_well_formed: bool,
 ) -> ::core::ffi::c_int {
-    if require_well_formed as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present((*text).content.is_null()) {
+    if php_zend_type_core::value_is_nonzero(require_well_formed as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present((*text).content.is_null()) {
         if (dom_xml_check_char_production((*text).content) < 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
@@ -3392,7 +3392,7 @@ unsafe extern "C" fn dom_xml_serialize_attributes(
                 {
                     current_block = 12237857397564741460;
                 } else {
-                    if ignore_namespace_definition_attribute as ::core::ffi::c_int != 0
+                    if php_zend_type_core::value_is_nonzero(ignore_namespace_definition_attribute as ::core::ffi::c_int)
                         && (*(*attr).ns).prefix.is_null()
                     {
                         if !dom_xml_str_equals_treat_nulls_as_empty(
@@ -3699,7 +3699,7 @@ unsafe extern "C" fn dom_xml_serialize_element_node(
     }
     let mut should_format: bool = indent >= 0 as ::core::ffi::c_int
         && php_zend_type_core::ptr_is_present((*element).children.is_null())
-        && dom_xml_should_format_element(element) as ::core::ffi::c_int != 0;
+        && php_zend_type_core::value_is_nonzero(dom_xml_should_format_element(element) as ::core::ffi::c_int);
     if (xmlOutputBufferWrite(
         (*ctx).out,
         strlen(b"<\0" as *const u8 as *const ::core::ffi::c_char) as ::core::ffi::c_int,
@@ -4536,7 +4536,7 @@ pub unsafe extern "C" fn dom_xml_serialize(
     ctx.out = out;
     ctx.ctxt = ctxt;
     ctx.private_data = private_data;
-    let mut indent: ::core::ffi::c_int = if format as ::core::ffi::c_int != 0 {
+    let mut indent: ::core::ffi::c_int = if php_zend_type_core::value_is_nonzero(format as ::core::ffi::c_int) {
         0 as ::core::ffi::c_int
     } else {
         -(1 as ::core::ffi::c_int)

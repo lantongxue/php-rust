@@ -1370,7 +1370,7 @@ unsafe extern "C" fn instanceof_function(
     mut ce: *const zend_class_entry,
 ) -> bool {
     return instance_ce == ce
-        || instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int != 0;
+        || php_zend_type_core::value_is_nonzero(instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int);
 }
 #[inline(always)]
 unsafe extern "C" fn php_libxml_invalidate_cache_tag(
@@ -1724,7 +1724,7 @@ unsafe extern "C" fn dom_is_pre_insert_valid_without_step_1(
     if dom_hierarchy(parentNode, node) != SUCCESS as ::core::ffi::c_int
         || (*node).type_0 as ::core::ffi::c_uint
             == XML_ATTRIBUTE_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
-        || php_dom_follow_spec_doc_ref(document) as ::core::ffi::c_int != 0
+        || php_zend_type_core::value_is_nonzero(php_dom_follow_spec_doc_ref(document) as ::core::ffi::c_int)
             && ((*node).type_0 as ::core::ffi::c_uint
                 == XML_ENTITY_REF_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
                 || (*node).type_0 as ::core::ffi::c_uint
@@ -1743,7 +1743,7 @@ unsafe extern "C" fn dom_is_pre_insert_valid_without_step_1(
         return false_0 != 0;
     }
     if php_dom_follow_spec_doc_ref(document) {
-        if parent_is_document as ::core::ffi::c_int != 0
+        if php_zend_type_core::value_is_nonzero(parent_is_document as ::core::ffi::c_int)
             && ((*node).type_0 as ::core::ffi::c_uint
                 == XML_TEXT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
                 || (*node).type_0 as ::core::ffi::c_uint
@@ -2301,9 +2301,9 @@ unsafe extern "C" fn dom_child_removal_preconditions(
     mut child: *const xmlNode,
     mut context: *const dom_object,
 ) -> zend_result {
-    if dom_node_is_read_only(child) as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(dom_node_is_read_only(child) as ::core::ffi::c_int)
         || php_zend_type_core::ptr_is_present((*child).parent.is_null())
-            && dom_node_is_read_only((*child).parent) as ::core::ffi::c_int != 0
+            && php_zend_type_core::value_is_nonzero(dom_node_is_read_only((*child).parent) as ::core::ffi::c_int)
     {
         php_dom_throw_error(
             NO_MODIFICATION_ALLOWED_ERR,
@@ -2438,7 +2438,7 @@ pub unsafe extern "C" fn dom_parent_node_replace_children(
 }
 #[inline(always)]
 unsafe extern "C" fn dom_get_node_ce(mut modern: bool) -> *mut zend_class_entry {
-    return if modern as ::core::ffi::c_int != 0 {
+    return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
         dom_modern_node_class_entry
     } else {
         dom_node_class_entry

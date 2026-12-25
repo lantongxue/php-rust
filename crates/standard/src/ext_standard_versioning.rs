@@ -1105,7 +1105,7 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
     match current_block_10 {
         9188997750422900590 => {
             let mut current_block_9: u64;
-            if check_null as ::core::ffi::c_int != 0
+            if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
                 && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
             {
                 current_block_9 = 8258075665625361029;
@@ -1167,7 +1167,7 @@ unsafe extern "C" fn zend_parse_arg_string(
         _ => return 0 as ::core::ffi::c_int != 0,
     }
     let mut current_block_8: u64;
-    if check_null as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         current_block_8 = 14916268686031723178;
