@@ -3466,7 +3466,7 @@ unsafe extern "C" fn php_plain_files_dir_opener(
             context,
         );
     }
-    if options & STREAM_DISABLE_OPEN_BASEDIR == 0 as ::core::ffi::c_int
+    if php_zend_type_core::flags_are_clear(options, STREAM_DISABLE_OPEN_BASEDIR)
         && php_check_open_basedir(path) != 0
     {
         return ::core::ptr::null_mut::<php_stream>();
@@ -3618,7 +3618,7 @@ unsafe extern "C" fn php_plain_files_stream_opener(
     mut opened_path: *mut *mut zend_string,
     mut context: *mut php_stream_context,
 ) -> *mut php_stream {
-    if options & STREAM_DISABLE_OPEN_BASEDIR == 0 as ::core::ffi::c_int
+    if php_zend_type_core::flags_are_clear(options, STREAM_DISABLE_OPEN_BASEDIR)
         && php_check_open_basedir(path) != 0
     {
         return ::core::ptr::null_mut::<php_stream>();
@@ -4373,7 +4373,7 @@ pub unsafe extern "C" fn _php_stream_fopen_with_path(
         match current_block {
             14709561682656773267 => {}
             _ => {
-                if options & STREAM_DISABLE_OPEN_BASEDIR == 0 as ::core::ffi::c_int
+                if php_zend_type_core::flags_are_clear(options, STREAM_DISABLE_OPEN_BASEDIR)
                     && php_check_open_basedir(filename) != 0
                 {
                     return ::core::ptr::null_mut::<php_stream>();
@@ -4383,7 +4383,7 @@ pub unsafe extern "C" fn _php_stream_fopen_with_path(
         }
     }
     if *filename.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '/' as i32 {
-        if options & STREAM_DISABLE_OPEN_BASEDIR == 0 as ::core::ffi::c_int
+        if php_zend_type_core::flags_are_clear(options, STREAM_DISABLE_OPEN_BASEDIR)
             && php_check_open_basedir(filename) != 0
         {
             return ::core::ptr::null_mut::<php_stream>();
@@ -4700,7 +4700,7 @@ pub unsafe extern "C" fn _php_stream_fopen_with_path(
                     MAXPATHLEN,
                 );
             }
-            if !(options & STREAM_DISABLE_OPEN_BASEDIR == 0 as ::core::ffi::c_int
+            if !(php_zend_type_core::flags_are_clear(options, STREAM_DISABLE_OPEN_BASEDIR)
                 && php_check_open_basedir_ex(
                     &raw mut trypath as *mut ::core::ffi::c_char,
                     0 as ::core::ffi::c_int,

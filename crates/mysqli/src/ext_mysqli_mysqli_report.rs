@@ -938,9 +938,9 @@ pub unsafe extern "C" fn php_mysqli_report_index(
     mut status: ::core::ffi::c_uint,
 ) {
     let mut index: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    if status & SERVER_QUERY_NO_GOOD_INDEX_USED as ::core::ffi::c_uint != 0 {
+    if php_zend_type_core::flags_any_set(status, SERVER_QUERY_NO_GOOD_INDEX_USED as ::core::ffi::c_uint) {
         index = b"Bad index\0" as *const u8 as *const ::core::ffi::c_char;
-    } else if status & SERVER_QUERY_NO_INDEX_USED as ::core::ffi::c_uint != 0 {
+    } else if php_zend_type_core::flags_any_set(status, SERVER_QUERY_NO_INDEX_USED as ::core::ffi::c_uint) {
         index = b"No index\0" as *const u8 as *const ::core::ffi::c_char;
     } else {
         return;

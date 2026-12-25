@@ -289,21 +289,21 @@ pub unsafe extern "C" fn mbfl_strcut(
         let mut end: *const ::core::ffi::c_uchar = ::core::ptr::null::<::core::ffi::c_uchar>();
         let mut w: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
         let mut sz: size_t = 0;
-        if (*encoding).flag & MBFL_ENCTYPE_WCS2 as ::core::ffi::c_uint != 0 {
+        if php_zend_type_core::flags_any_set((*encoding).flag, MBFL_ENCTYPE_WCS2 as ::core::ffi::c_uint) {
             from &= -(2 as ::core::ffi::c_int) as size_t;
             if length >= (*string).len.wrapping_sub(from) {
                 length = (*string).len.wrapping_sub(from);
             }
             start = (*string).val.offset(from as isize);
             end = start.offset((length & -(2 as ::core::ffi::c_int) as size_t) as isize);
-        } else if (*encoding).flag & MBFL_ENCTYPE_WCS4 as ::core::ffi::c_uint != 0 {
+        } else if php_zend_type_core::flags_any_set((*encoding).flag, MBFL_ENCTYPE_WCS4 as ::core::ffi::c_uint) {
             from &= -(4 as ::core::ffi::c_int) as size_t;
             if length >= (*string).len.wrapping_sub(from) {
                 length = (*string).len.wrapping_sub(from);
             }
             start = (*string).val.offset(from as isize);
             end = start.offset((length & -(4 as ::core::ffi::c_int) as size_t) as isize);
-        } else if (*encoding).flag & MBFL_ENCTYPE_SBCS as ::core::ffi::c_uint != 0 {
+        } else if php_zend_type_core::flags_any_set((*encoding).flag, MBFL_ENCTYPE_SBCS as ::core::ffi::c_uint) {
             if length >= (*string).len.wrapping_sub(from) {
                 length = (*string).len.wrapping_sub(from);
             }

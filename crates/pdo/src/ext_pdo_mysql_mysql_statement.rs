@@ -4580,31 +4580,31 @@ unsafe extern "C" fn pdo_mysql_stmt_col_meta(
             (*F).def,
         );
     }
-    if (*F).flags & NOT_NULL_FLAG as ::core::ffi::c_uint != 0 {
+    if php_zend_type_core::flags_any_set((*F).flags, NOT_NULL_FLAG as ::core::ffi::c_uint) {
         add_next_index_string(
             &raw mut flags,
             b"not_null\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if (*F).flags & PRI_KEY_FLAG as ::core::ffi::c_uint != 0 {
+    if php_zend_type_core::flags_any_set((*F).flags, PRI_KEY_FLAG as ::core::ffi::c_uint) {
         add_next_index_string(
             &raw mut flags,
             b"primary_key\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if (*F).flags & MULTIPLE_KEY_FLAG as ::core::ffi::c_uint != 0 {
+    if php_zend_type_core::flags_any_set((*F).flags, MULTIPLE_KEY_FLAG as ::core::ffi::c_uint) {
         add_next_index_string(
             &raw mut flags,
             b"multiple_key\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if (*F).flags & UNIQUE_KEY_FLAG as ::core::ffi::c_uint != 0 {
+    if php_zend_type_core::flags_any_set((*F).flags, UNIQUE_KEY_FLAG as ::core::ffi::c_uint) {
         add_next_index_string(
             &raw mut flags,
             b"unique_key\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if (*F).flags & BLOB_FLAG as ::core::ffi::c_uint != 0 {
+    if php_zend_type_core::flags_any_set((*F).flags, BLOB_FLAG as ::core::ffi::c_uint) {
         add_next_index_string(
             &raw mut flags,
             b"blob\0" as *const u8 as *const ::core::ffi::c_char,

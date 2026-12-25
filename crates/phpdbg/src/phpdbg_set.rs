@@ -2000,7 +2000,7 @@ pub unsafe extern "C" fn phpdbg_do_set_pagination(
             P_WRITELN as ::core::ffi::c_int,
             phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
             b"Pagination %s\0" as *const u8 as *const ::core::ffi::c_char,
-            if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_HAS_PAGINATION != 0
+            if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_HAS_PAGINATION)
             {
                 b"on\0" as *const u8 as *const ::core::ffi::c_char
             } else {
@@ -2125,7 +2125,7 @@ pub unsafe extern "C" fn phpdbg_do_set_breaks(
             P_WRITELN as ::core::ffi::c_int,
             phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
             b"Breakpoints %s\0" as *const u8 as *const ::core::ffi::c_char,
-            if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_IS_BP_ENABLED != 0
+            if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IS_BP_ENABLED)
             {
                 b"on\0" as *const u8 as *const ::core::ffi::c_char
             } else {
@@ -2238,7 +2238,7 @@ pub unsafe extern "C" fn phpdbg_do_set_colors(
             P_WRITELN as ::core::ffi::c_int,
             phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
             b"Colors %s\0" as *const u8 as *const ::core::ffi::c_char,
-            if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_IS_COLOURED != 0
+            if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IS_COLOURED)
             {
                 b"on\0" as *const u8 as *const ::core::ffi::c_char
             } else {
@@ -2280,7 +2280,7 @@ pub unsafe extern "C" fn phpdbg_do_set_quiet(
             P_WRITELN as ::core::ffi::c_int,
             phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
             b"Quietness %s\0" as *const u8 as *const ::core::ffi::c_char,
-            if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_IS_QUIET != 0 {
+            if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IS_QUIET) {
                 b"on\0" as *const u8 as *const ::core::ffi::c_char
             } else {
                 b"off\0" as *const u8 as *const ::core::ffi::c_char
@@ -2322,7 +2322,7 @@ pub unsafe extern "C" fn phpdbg_do_set_stepping(
             P_WRITELN as ::core::ffi::c_int,
             phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
             b"Stepping %s\0" as *const u8 as *const ::core::ffi::c_char,
-            if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_STEP_OPCODE != 0
+            if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_STEP_OPCODE)
             {
                 b"opcode\0" as *const u8 as *const ::core::ffi::c_char
             } else {
@@ -2390,7 +2390,7 @@ pub unsafe extern "C" fn phpdbg_do_set_refcount(
             P_WRITELN as ::core::ffi::c_int,
             phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
             b"Showing refcounts %s\0" as *const u8 as *const ::core::ffi::c_char,
-            if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_IS_QUIET != 0 {
+            if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IS_QUIET) {
                 b"on\0" as *const u8 as *const ::core::ffi::c_char
             } else {
                 b"off\0" as *const u8 as *const ::core::ffi::c_char

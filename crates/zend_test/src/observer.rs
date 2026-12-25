@@ -2439,7 +2439,7 @@ unsafe extern "C" fn fiber_enter_observer(
             if (*fiber).caller != from {
                 return;
             }
-            if (*fiber).flags as ::core::ffi::c_int & ZEND_FIBER_FLAG_DESTROYED as ::core::ffi::c_int != 0
+            if php_zend_type_core::flags_any_set((*fiber).flags as ::core::ffi::c_int, ZEND_FIBER_FLAG_DESTROYED as ::core::ffi::c_int)
             {
                 php_printf(
                     b"<destroying '%p'>\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2472,14 +2472,14 @@ unsafe extern "C" fn fiber_suspend_observer(
                 ::core::ptr::null_mut::<zend_fiber>()
             };
             if php_zend_type_core::ptr_is_present(fiber.is_null())
-                && (*fiber).flags as ::core::ffi::c_int & ZEND_FIBER_FLAG_THREW as ::core::ffi::c_int != 0
+                && php_zend_type_core::flags_any_set((*fiber).flags as ::core::ffi::c_int, ZEND_FIBER_FLAG_THREW as ::core::ffi::c_int)
             {
                 php_printf(
                     b"<threw '%p'>\n\0" as *const u8 as *const ::core::ffi::c_char,
                     from,
                 );
             } else if php_zend_type_core::ptr_is_present(fiber.is_null())
-                && (*fiber).flags as ::core::ffi::c_int & ZEND_FIBER_FLAG_DESTROYED as ::core::ffi::c_int != 0
+                && php_zend_type_core::flags_any_set((*fiber).flags as ::core::ffi::c_int, ZEND_FIBER_FLAG_DESTROYED as ::core::ffi::c_int)
             {
                 php_printf(
                     b"<destroyed '%p'>\n\0" as *const u8 as *const ::core::ffi::c_char,

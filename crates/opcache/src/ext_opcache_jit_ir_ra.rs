@@ -5289,8 +5289,7 @@ unsafe fn assign_regs(ctx: *mut ir_ctx) {
                                             if (*ival_at(
                                                 ctx,
                                                 vreg_of(ctx, -(*use_pos).hint_ref),
-                                            ))
-                                            .flags & IR_LIVE_INTERVAL_SPILLED != 0
+                                            )).flags & IR_LIVE_INTERVAL_SPILLED != 0
                                             {
                                                 reg = IR_REG_NONE;
                                             }

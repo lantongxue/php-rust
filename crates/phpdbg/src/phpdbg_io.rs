@@ -2090,7 +2090,7 @@ pub unsafe extern "C" fn phpdbg_mixed_write(
     mut ptr: *const ::core::ffi::c_char,
     mut len: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_HAS_PAGINATION != 0
+    if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_HAS_PAGINATION)
         && phpdbg_globals.io[PHPDBG_STDOUT as usize].fd == fd
         && php_zend_type_core::value_is_positive(phpdbg_globals.lines)
     {

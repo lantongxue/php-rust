@@ -5076,7 +5076,7 @@ pub unsafe extern "C" fn zim_RecursiveTreeIterator_current(
         );
         return;
     }
-    if (*object).flags & RTIT_BYPASS_CURRENT as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::flags_any_set((*object).flags, RTIT_BYPASS_CURRENT as ::core::ffi::c_int) {
         let mut iterator: *mut zend_object_iterator =
             ::core::ptr::null_mut::<zend_object_iterator>();
         let mut data: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -5183,7 +5183,7 @@ pub unsafe extern "C" fn zim_RecursiveTreeIterator_key(
     } else {
         key.u1.type_info = IS_NULL as uint32_t;
     }
-    if (*object).flags & RTIT_BYPASS_KEY as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::flags_any_set((*object).flags, RTIT_BYPASS_KEY as ::core::ffi::c_int) {
         let mut _z1: *mut zval = return_value;
         let mut _z2: *const zval = &raw mut key;
         let mut _gc: *mut zend_refcounted = (*_z2).value.counted;

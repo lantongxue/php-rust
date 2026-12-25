@@ -3295,7 +3295,7 @@ unsafe extern "C" fn php_snmp_getvalue(
     >() as usize)
         .wrapping_sub(1 as usize) as ::core::ffi::c_int;
     let mut val_len: ::core::ffi::c_int = (*vars).val_len as ::core::ffi::c_int;
-    while valueretrieval & SNMP_VALUE_PLAIN == 0 as ::core::ffi::c_int {
+    while php_zend_type_core::flags_are_clear(valueretrieval, SNMP_VALUE_PLAIN) {
         *buf = '\0' as i32 as ::core::ffi::c_char;
         if !(snprint_value(
             buf,
@@ -4465,7 +4465,7 @@ unsafe extern "C" fn php_snmp_parse_oid(
     let mut tmp_type: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut tmp_value: *mut zval = ::core::ptr::null_mut::<zval>();
     (*objid_query).count = 0 as ::core::ffi::c_int;
-    (*objid_query).array_output = st & SNMP_CMD_WALK != 0 as ::core::ffi::c_int;
+    (*objid_query).array_output = php_zend_type_core::flags_any_set(st, SNMP_CMD_WALK);
     if php_zend_type_core::ptr_is_present(oid_str.is_null()) {
         (*objid_query).vars = (if 0 != 0 {
             if ::core::mem::size_of::<snmpobjarg>() as usize <= 8 as usize {
@@ -4594,7 +4594,7 @@ unsafe extern "C" fn php_snmp_parse_oid(
             (::core::mem::size_of::<snmpobjarg>() as size_t)
                 .wrapping_mul(zend_hash_num_elements(oid_ht) as size_t),
         );
-        (*objid_query).array_output = st & SNMP_CMD_SET == 0 as ::core::ffi::c_int;
+        (*objid_query).array_output = php_zend_type_core::flags_are_clear(st, SNMP_CMD_SET);
         let mut __ht: *const HashTable = oid_ht;
         let mut _count: uint32_t = (*__ht).nNumUsed;
         let mut _size: size_t = (::core::mem::size_of::<zval>() as size_t)

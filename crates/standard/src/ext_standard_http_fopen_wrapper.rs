@@ -3389,11 +3389,11 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
     };
     let mut user_headers: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut header_init: ::core::ffi::c_int =
-        (flags & HTTP_WRAPPER_HEADER_INIT != 0 as ::core::ffi::c_int) as ::core::ffi::c_int;
+        (php_zend_type_core::flags_any_set(flags, HTTP_WRAPPER_HEADER_INIT)) as ::core::ffi::c_int;
     let mut redirected: ::core::ffi::c_int =
-        (flags & HTTP_WRAPPER_REDIRECTED != 0 as ::core::ffi::c_int) as ::core::ffi::c_int;
+        (php_zend_type_core::flags_any_set(flags, HTTP_WRAPPER_REDIRECTED)) as ::core::ffi::c_int;
     let mut redirect_keep_method: ::core::ffi::c_int =
-        (flags & HTTP_WRAPPER_KEEP_METHOD != 0 as ::core::ffi::c_int) as ::core::ffi::c_int;
+        (php_zend_type_core::flags_any_set(flags, HTTP_WRAPPER_KEEP_METHOD)) as ::core::ffi::c_int;
     let mut response_code: ::core::ffi::c_int = 0;
     let mut req_buf: smart_str = smart_str {
         s: ::core::ptr::null_mut::<zend_string>(),
@@ -4161,7 +4161,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
                 zend_string_release_ex(tmp as *mut zend_string, 0 as ::core::ffi::c_int != 0);
             }
         }
-        if have_header & HTTP_HEADER_AUTH == 0 as ::core::ffi::c_int && php_zend_type_core::ptr_is_present((*resource).user.is_null())
+        if php_zend_type_core::flags_are_clear(have_header, HTTP_HEADER_AUTH) && php_zend_type_core::ptr_is_present((*resource).user.is_null())
         {
             let mut scratch: smart_str = smart_str {
                 s: ::core::ptr::null_mut::<zend_string>(),
@@ -4217,7 +4217,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
                 b"\r\n\0" as *const u8 as *const ::core::ffi::c_char,
             );
         }
-        if have_header & HTTP_HEADER_HOST == 0 as ::core::ffi::c_int {
+        if php_zend_type_core::flags_are_clear(have_header, HTTP_HEADER_HOST) {
             smart_str_appends(
                 &raw mut req_buf,
                 b"Host: \0" as *const u8 as *const ::core::ffi::c_char,
@@ -4241,7 +4241,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
                 b"\r\n\0" as *const u8 as *const ::core::ffi::c_char,
             );
         }
-        if have_header & HTTP_HEADER_CONNECTION == 0 as ::core::ffi::c_int {
+        if php_zend_type_core::flags_are_clear(have_header, HTTP_HEADER_CONNECTION) {
             smart_str_appends(
                 &raw mut req_buf,
                 b"Connection: close\r\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4262,7 +4262,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
         } else if php_zend_type_core::ptr_is_present(file_globals.user_agent.is_null()) {
             ua_str = file_globals.user_agent;
         }
-        if have_header & HTTP_HEADER_USER_AGENT == 0 as ::core::ffi::c_int && php_zend_type_core::ptr_is_present(ua_str.is_null()) {
+        if php_zend_type_core::flags_are_clear(have_header, HTTP_HEADER_USER_AGENT) && php_zend_type_core::ptr_is_present(ua_str.is_null()) {
             let mut ua: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
             let mut ua_len: size_t = 0;
             ua_len = (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as usize)

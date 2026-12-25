@@ -2643,7 +2643,7 @@ unsafe extern "C" fn php_sprintf_appenddouble(
     let mut s_len: size_t = 0 as size_t;
     let mut is_negative: bool = php_zend_type_core::value_is_nonzero(false_0);
     let mut lconv: *mut lconv = ::core::ptr::null_mut::<lconv>();
-    if adjust & ADJ_PRECISION == 0 as ::core::ffi::c_int {
+    if php_zend_type_core::flags_are_clear(adjust, ADJ_PRECISION) {
         precision = FLOAT_PRECISION;
     } else if precision > MAX_FLOAT_PRECISION {
         php_error_docref(

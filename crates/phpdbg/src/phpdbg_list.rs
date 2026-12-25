@@ -3491,7 +3491,7 @@ pub unsafe extern "C" fn phpdbg_compile_string(
     let mut endptr: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_IN_EVAL != 0 {
+    if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IN_EVAL) {
         return phpdbg_globals
             .compile_string
             .expect("non-null function pointer")(source_string, filename, position);

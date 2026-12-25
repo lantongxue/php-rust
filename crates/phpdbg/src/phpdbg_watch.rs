@@ -4488,7 +4488,7 @@ pub unsafe extern "C" fn phpdbg_add_watch_element(
         (*element).str_0 as *mut zend_string,
         element as *mut ::core::ffi::c_void,
     );
-    if (*element).flags as ::core::ffi::c_int & PHPDBG_WATCH_RECURSIVE != 0 {
+    if php_zend_type_core::flags_any_set((*element).flags as ::core::ffi::c_int, PHPDBG_WATCH_RECURSIVE) {
         phpdbg_recurse_watch_element(element);
     }
     return element;
@@ -4656,7 +4656,7 @@ pub unsafe extern "C" fn phpdbg_is_recursively_watched(
             return true_0 != 0;
         }
         next = (*element).parent as *mut phpdbg_watch_element;
-        if !((*element).flags as ::core::ffi::c_int & PHPDBG_WATCH_RECURSIVE_ROOT == 0) {
+        if !(php_zend_type_core::flags_are_clear((*element).flags as ::core::ffi::c_int, PHPDBG_WATCH_RECURSIVE_ROOT)) {
             break;
         }
     }
@@ -4786,7 +4786,7 @@ pub unsafe extern "C" fn phpdbg_add_recursive_watch_from_ht(
     if php_zend_type_core::ptr_is_present(str.is_null()) {
         (*child).str_0 = zend_strpprintf(
             0 as size_t,
-            if (*element).flags as ::core::ffi::c_int & PHPDBG_WATCH_ARRAY != 0 {
+            if php_zend_type_core::flags_any_set((*element).flags as ::core::ffi::c_int, PHPDBG_WATCH_ARRAY) {
                 b"%.*s[%s]\0" as *const u8 as *const ::core::ffi::c_char
             } else {
                 b"%.*s->%s\0" as *const u8 as *const ::core::ffi::c_char
@@ -4798,7 +4798,7 @@ pub unsafe extern "C" fn phpdbg_add_recursive_watch_from_ht(
     } else {
         (*child).str_0 = zend_strpprintf(
             0 as size_t,
-            if (*element).flags as ::core::ffi::c_int & PHPDBG_WATCH_ARRAY != 0 {
+            if php_zend_type_core::flags_any_set((*element).flags as ::core::ffi::c_int, PHPDBG_WATCH_ARRAY) {
                 b"%.*s[%ld]\0" as *const u8 as *const ::core::ffi::c_char
             } else {
                 b"%.*s->%ld\0" as *const u8 as *const ::core::ffi::c_char
@@ -5302,7 +5302,7 @@ pub unsafe extern "C" fn phpdbg_watch_parent_ht(mut element: *mut phpdbg_watch_e
 pub unsafe extern "C" fn phpdbg_unwatch_parent_ht(
     mut element: *mut phpdbg_watch_element,
 ) {
-    if (*element).flags as ::core::ffi::c_int & PHPDBG_WATCH_HT_REGISTERED != 0 {
+    if php_zend_type_core::flags_any_set((*element).flags as ::core::ffi::c_int, PHPDBG_WATCH_HT_REGISTERED) {
         let mut res: *mut phpdbg_btree_result = phpdbg_btree_find(
             &raw mut phpdbg_globals.watch_HashTables,
             (*element).parent_container as zend_ulong,
@@ -5405,7 +5405,7 @@ pub unsafe extern "C" fn phpdbg_try_re_adding_watch_element(
                 htPtr as *mut ::core::ffi::c_void,
             );
         }
-        if (*element).flags as ::core::ffi::c_int & PHPDBG_WATCH_RECURSIVE != 0
+        if php_zend_type_core::flags_any_set((*element).flags as ::core::ffi::c_int, PHPDBG_WATCH_RECURSIVE)
             && phpdbg_ht_watch_element_collides(parent, element) as ::core::ffi::c_int
                 != 0
         {
@@ -5420,7 +5420,7 @@ pub unsafe extern "C" fn phpdbg_try_re_adding_watch_element(
         zv = zend_symtable_find(ht, (*element).name_in_parent as *mut zend_string)
             as *mut zval;
         if php_zend_type_core::ptr_is_present(zv.is_null()) {
-            if (*element).flags as ::core::ffi::c_int & PHPDBG_WATCH_IMPLICIT != 0 {
+            if php_zend_type_core::flags_any_set((*element).flags as ::core::ffi::c_int, PHPDBG_WATCH_IMPLICIT) {
                 let mut next: *mut zval = zv;
                 while zval_get_type(next) as ::core::ffi::c_int == IS_INDIRECT {
                     next = (*next).value.zv as *mut zval;
@@ -5446,7 +5446,7 @@ pub unsafe extern "C" fn phpdbg_try_re_adding_watch_element(
                     zv as *mut ::core::ffi::c_void,
                 );
             }
-            if (*element).flags as ::core::ffi::c_int & PHPDBG_WATCH_RECURSIVE != 0
+            if php_zend_type_core::flags_any_set((*element).flags as ::core::ffi::c_int, PHPDBG_WATCH_RECURSIVE)
                 && phpdbg_bucket_watch_element_collides(zv, element)
                     as ::core::ffi::c_int != 0
             {
@@ -5500,7 +5500,7 @@ pub unsafe extern "C" fn phpdbg_automatic_dequeue_free(
     let mut child: *mut phpdbg_watch_element = element;
     phpdbg_dequeue_watch_element_tree(element);
     while php_zend_type_core::ptr_is_present((*child).child.is_null())
-        && (*child).flags as ::core::ffi::c_int & PHPDBG_WATCH_RECURSIVE_ROOT == 0
+        && php_zend_type_core::flags_are_clear((*child).flags as ::core::ffi::c_int, PHPDBG_WATCH_RECURSIVE_ROOT)
     {
         child = (*child).child as *mut phpdbg_watch_element;
     }
@@ -5517,7 +5517,7 @@ pub unsafe extern "C" fn phpdbg_automatic_dequeue_free(
                 as *const ::core::ffi::c_char,
             (*(*child).str_0).len as ::core::ffi::c_int,
             &raw mut (*(*child).str_0).val as *mut ::core::ffi::c_char,
-            if (*child).flags as ::core::ffi::c_int & PHPDBG_WATCH_RECURSIVE_ROOT != 0 {
+            if php_zend_type_core::flags_any_set((*child).flags as ::core::ffi::c_int, PHPDBG_WATCH_RECURSIVE_ROOT) {
                 b" recursively\0" as *const u8 as *const ::core::ffi::c_char
             } else {
                 b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -5668,7 +5668,7 @@ pub unsafe extern "C" fn phpdbg_remove_watch_element(
     while php_zend_type_core::ptr_is_present(child.is_null()) {
         let mut cur_0: *mut phpdbg_watch_element = child;
         child = (*child).child as *mut phpdbg_watch_element;
-        if (*cur_0).flags as ::core::ffi::c_int & PHPDBG_WATCH_RECURSIVE_ROOT != 0 {
+        if php_zend_type_core::flags_any_set((*cur_0).flags as ::core::ffi::c_int, PHPDBG_WATCH_RECURSIVE_ROOT) {
             phpdbg_remove_watch_element_recursively(cur_0);
             child = ::core::ptr::null_mut::<phpdbg_watch_element>();
         } else {
@@ -5676,7 +5676,7 @@ pub unsafe extern "C" fn phpdbg_remove_watch_element(
         }
         phpdbg_free_watch_element(cur_0);
     }
-    if (*element).flags as ::core::ffi::c_int & PHPDBG_WATCH_RECURSIVE_ROOT != 0 {
+    if php_zend_type_core::flags_any_set((*element).flags as ::core::ffi::c_int, PHPDBG_WATCH_RECURSIVE_ROOT) {
         phpdbg_remove_watch_element_recursively(element);
     } else {
         phpdbg_clean_watch_element(element);
@@ -5703,21 +5703,21 @@ pub unsafe extern "C" fn phpdbg_dissociate_watch_element(
     mut until: *mut phpdbg_watch_element,
 ) {
     let mut child: *mut phpdbg_watch_element = element;
-    if (*element).flags as ::core::ffi::c_int & PHPDBG_WATCH_RECURSIVE_ROOT != 0 {
+    if php_zend_type_core::flags_any_set((*element).flags as ::core::ffi::c_int, PHPDBG_WATCH_RECURSIVE_ROOT) {
         phpdbg_backup_watch_element(element);
         phpdbg_remove_watch_element_recursively(element);
         return;
     }
     while (*child).child != until {
         child = (*child).child as *mut phpdbg_watch_element;
-        if (*child).flags as ::core::ffi::c_int & PHPDBG_WATCH_RECURSIVE_ROOT != 0 {
+        if php_zend_type_core::flags_any_set((*child).flags as ::core::ffi::c_int, PHPDBG_WATCH_RECURSIVE_ROOT) {
             phpdbg_backup_watch_element(child);
             phpdbg_remove_watch_element_recursively(child);
             (*child).child = ::core::ptr::null_mut::<_phpdbg_watch_element>();
             break;
         } else {
             if php_zend_type_core::ptr_is_absent((*child).child.is_null())
-                || (*child).flags as ::core::ffi::c_int & PHPDBG_WATCH_RECURSIVE_ROOT != 0
+                || php_zend_type_core::flags_any_set((*child).flags as ::core::ffi::c_int, PHPDBG_WATCH_RECURSIVE_ROOT)
             {
                 phpdbg_backup_watch_element(child);
             }
@@ -5754,10 +5754,10 @@ pub unsafe extern "C" fn phpdbg_free_watch_element_tree(
 pub unsafe extern "C" fn phpdbg_update_watch_element_watch(
     mut element: *mut phpdbg_watch_element,
 ) {
-    if (*element).flags as ::core::ffi::c_int & PHPDBG_WATCH_IMPLICIT != 0 {
+    if php_zend_type_core::flags_any_set((*element).flags as ::core::ffi::c_int, PHPDBG_WATCH_IMPLICIT) {
         let mut child: *mut phpdbg_watch_element = (*element).child
             as *mut phpdbg_watch_element;
-        while (*child).flags as ::core::ffi::c_int & PHPDBG_WATCH_IMPLICIT != 0 {
+        while php_zend_type_core::flags_any_set((*child).flags as ::core::ffi::c_int, PHPDBG_WATCH_IMPLICIT) {
             child = (*child).child as *mut phpdbg_watch_element;
         }
         phpdbg_queue_element_for_recreation(element);
@@ -5765,7 +5765,7 @@ pub unsafe extern "C" fn phpdbg_update_watch_element_watch(
         & (PHPDBG_WATCH_RECURSIVE_ROOT | PHPDBG_WATCH_SIMPLE) != 0
     {
         phpdbg_queue_element_for_recreation(element);
-    } else if (*element).flags as ::core::ffi::c_int & PHPDBG_WATCH_RECURSIVE != 0 {
+    } else if php_zend_type_core::flags_any_set((*element).flags as ::core::ffi::c_int, PHPDBG_WATCH_RECURSIVE) {
         phpdbg_remove_watch_element_recursively(element);
         if (*(*element).parent).flags as ::core::ffi::c_int
             & (PHPDBG_WATCH_OBJECT | PHPDBG_WATCH_ARRAY) != 0
@@ -5959,7 +5959,7 @@ pub unsafe extern "C" fn phpdbg_watchpoint_change_collision_name(
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
             element = (*_z_0).value.ptr as *mut phpdbg_watch_element;
-            if (*element).flags as ::core::ffi::c_int & PHPDBG_WATCH_IMPLICIT != 0 {
+            if php_zend_type_core::flags_any_set((*element).flags as ::core::ffi::c_int, PHPDBG_WATCH_IMPLICIT) {
                 if ((*watch).type_0 as ::core::ffi::c_uint
                     == WATCH_ON_ZVAL as ::core::ffi::c_int as ::core::ffi::c_uint
                     || (*watch).type_0 as ::core::ffi::c_uint
@@ -6024,7 +6024,7 @@ pub unsafe extern "C" fn phpdbg_check_watchpoint(mut watch: *mut phpdbg_watchpoi
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
                 element = (*_z).value.ptr as *mut phpdbg_watch_element;
-                if (*element).flags as ::core::ffi::c_int & PHPDBG_WATCH_RECURSIVE != 0 {
+                if php_zend_type_core::flags_any_set((*element).flags as ::core::ffi::c_int, PHPDBG_WATCH_RECURSIVE) {
                     let mut res: *mut phpdbg_btree_result = phpdbg_btree_find(
                         &raw mut phpdbg_globals.watch_HashTables,
                         ((*watch).addr.ptr as *mut ::core::ffi::c_char)
@@ -6127,7 +6127,7 @@ pub unsafe extern "C" fn phpdbg_check_watchpoint(mut watch: *mut phpdbg_watchpoi
                                         as ::core::ffi::c_long != 0)
                                     {
                                         element = (*_z_1).value.ptr as *mut phpdbg_watch_element;
-                                        if (*element).flags as ::core::ffi::c_int & PHPDBG_WATCH_RECURSIVE != 0
+                                        if php_zend_type_core::flags_any_set((*element).flags as ::core::ffi::c_int, PHPDBG_WATCH_RECURSIVE)
                                         {
                                             phpdbg_add_recursive_watch_from_ht(element, idx, str, zv);
                                         }
@@ -6178,7 +6178,7 @@ pub unsafe extern "C" fn phpdbg_check_watchpoint(mut watch: *mut phpdbg_watchpoi
     }
     if (*watch).type_0 as ::core::ffi::c_uint
         == WATCH_ON_REFCOUNTED as ::core::ffi::c_int as ::core::ffi::c_uint
-        && phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_SHOW_REFCOUNTS == 0
+        && php_zend_type_core::flags_are_clear(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_SHOW_REFCOUNTS)
     {
         phpdbg_watch_backup_data(watch);
         return;
@@ -6279,7 +6279,7 @@ pub unsafe extern "C" fn phpdbg_check_watchpoint(mut watch: *mut phpdbg_watchpoi
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
                 element_1 = (*_z_3).value.ptr as *mut phpdbg_watch_element;
-                if (*element_1).flags as ::core::ffi::c_int & PHPDBG_WATCH_RECURSIVE != 0
+                if php_zend_type_core::flags_any_set((*element_1).flags as ::core::ffi::c_int, PHPDBG_WATCH_RECURSIVE)
                 {
                     phpdbg_recurse_watch_element(element_1);
                 }
@@ -6548,7 +6548,7 @@ pub unsafe extern "C" fn phpdbg_list_watchpoints() {
                 } else {
                     b"variable\0" as *const u8 as *const ::core::ffi::c_char
                 },
-                if (*element).flags as ::core::ffi::c_int & PHPDBG_WATCH_RECURSIVE != 0 {
+                if php_zend_type_core::flags_any_set((*element).flags as ::core::ffi::c_int, PHPDBG_WATCH_RECURSIVE) {
                     b"recursive\0" as *const u8 as *const ::core::ffi::c_char
                 } else {
                     b"simple\0" as *const u8 as *const ::core::ffi::c_char
@@ -6723,7 +6723,7 @@ unsafe extern "C" fn phpdbg_watchpoint_parse_wrapper(
             phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
             b"Added%s watchpoint #%u for %.*s\0" as *const u8
                 as *const ::core::ffi::c_char,
-            if (*element).flags as ::core::ffi::c_int & PHPDBG_WATCH_RECURSIVE_ROOT != 0
+            if php_zend_type_core::flags_any_set((*element).flags as ::core::ffi::c_int, PHPDBG_WATCH_RECURSIVE_ROOT)
             {
                 b" recursive\0" as *const u8 as *const ::core::ffi::c_char
             } else {

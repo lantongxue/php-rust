@@ -31232,8 +31232,7 @@ pub unsafe extern "C" fn ir_emit_code(
                             let mut succ =
                                 *(*ctx).cfg_edges.add((*bb).successors as usize);
                             if (*bb).successors_count == 2 {
-                                if (*(*ctx).cfg_blocks.add(succ as usize))
-                                    .flags & IR_BB_ENTRY != 0
+                                if (*(*ctx).cfg_blocks.add(succ as usize)).flags & IR_BB_ENTRY != 0
                                 {
                                     succ = *(*ctx)
                                         .cfg_edges
@@ -31244,8 +31243,7 @@ pub unsafe extern "C" fn ir_emit_code(
                                             *(*ctx).cfg_edges.add(
                                                 (*bb).successors as usize + 1,
                                             ) as usize,
-                                        ))
-                                        .flags & IR_BB_ENTRY != 0
+                                        )).flags & IR_BB_ENTRY != 0
                                     );
                                 }
                             } else {

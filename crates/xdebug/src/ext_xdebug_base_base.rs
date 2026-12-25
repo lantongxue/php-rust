@@ -4223,7 +4223,7 @@ unsafe extern "C" fn xdebug_execute_user_code_begin(
     }
     if xdebug_globals.globals.base.in_execution as ::core::ffi::c_int != 0
         && php_zend_type_core::value_is_zero((*xdebug_globals.globals.base.stack).count)
-        && executor_globals.flags as ::core::ffi::c_int & EG_FLAGS_IN_SHUTDOWN == 0 as ::core::ffi::c_int
+        && php_zend_type_core::flags_are_clear(executor_globals.flags as ::core::ffi::c_int, EG_FLAGS_IN_SHUTDOWN)
     {
         if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
             != 0

@@ -4729,13 +4729,13 @@ unsafe extern "C" fn redis_sock_is_atomic(
 }
 #[inline(always)]
 unsafe extern "C" fn redis_sock_is_multi(mut redis_sock: *const RedisSock) -> zend_bool {
-    return (*redis_sock).mode as ::core::ffi::c_int & MULTI != 0 as ::core::ffi::c_int;
+    return php_zend_type_core::flags_any_set((*redis_sock).mode as ::core::ffi::c_int, MULTI);
 }
 #[inline(always)]
 unsafe extern "C" fn redis_sock_is_pipeline(
     mut redis_sock: *const RedisSock,
 ) -> zend_bool {
-    return (*redis_sock).mode as ::core::ffi::c_int & PIPELINE != 0 as ::core::ffi::c_int;
+    return php_zend_type_core::flags_any_set((*redis_sock).mode as ::core::ffi::c_int, PIPELINE);
 }
 #[inline(always)]
 unsafe extern "C" fn redis_cmd_ctx_free(mut ctx: RedisCmdCtx) {

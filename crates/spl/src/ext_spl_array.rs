@@ -3871,7 +3871,7 @@ unsafe extern "C" fn spl_array_read_property(
     mut rv: *mut zval,
 ) -> *mut zval {
     let mut intern: *mut spl_array_object = spl_array_from_obj(object);
-    if (*intern).ar_flags & SPL_ARRAY_ARRAY_AS_PROPS != 0 as ::core::ffi::c_int
+    if php_zend_type_core::flags_any_set((*intern).ar_flags, SPL_ARRAY_ARRAY_AS_PROPS)
         && zend_std_has_property(
             object,
             name,
@@ -3904,7 +3904,7 @@ unsafe extern "C" fn spl_array_write_property(
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> *mut zval {
     let mut intern: *mut spl_array_object = spl_array_from_obj(object);
-    if (*intern).ar_flags & SPL_ARRAY_ARRAY_AS_PROPS != 0 as ::core::ffi::c_int
+    if php_zend_type_core::flags_any_set((*intern).ar_flags, SPL_ARRAY_ARRAY_AS_PROPS)
         && zend_std_has_property(
             object,
             name,
@@ -3938,7 +3938,7 @@ unsafe extern "C" fn spl_array_get_property_ptr_ptr(
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> *mut zval {
     let mut intern: *mut spl_array_object = spl_array_from_obj(object);
-    if (*intern).ar_flags & SPL_ARRAY_ARRAY_AS_PROPS != 0 as ::core::ffi::c_int
+    if php_zend_type_core::flags_any_set((*intern).ar_flags, SPL_ARRAY_ARRAY_AS_PROPS)
         && zend_std_has_property(
             object,
             name,
@@ -3988,7 +3988,7 @@ unsafe extern "C" fn spl_array_has_property(
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
     let mut intern: *mut spl_array_object = spl_array_from_obj(object);
-    if (*intern).ar_flags & SPL_ARRAY_ARRAY_AS_PROPS != 0 as ::core::ffi::c_int
+    if php_zend_type_core::flags_any_set((*intern).ar_flags, SPL_ARRAY_ARRAY_AS_PROPS)
         && zend_std_has_property(
             object,
             name,
@@ -4020,7 +4020,7 @@ unsafe extern "C" fn spl_array_unset_property(
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) {
     let mut intern: *mut spl_array_object = spl_array_from_obj(object);
-    if (*intern).ar_flags & SPL_ARRAY_ARRAY_AS_PROPS != 0 as ::core::ffi::c_int
+    if php_zend_type_core::flags_any_set((*intern).ar_flags, SPL_ARRAY_ARRAY_AS_PROPS)
         && zend_std_has_property(
             object,
             name,
@@ -6046,7 +6046,7 @@ pub unsafe extern "C" fn zim_RecursiveArrayIterator_getChildren(
         entry = &raw mut (*(*entry).value.ref_0).val as *mut zval;
     }
     if zval_get_type(entry) as ::core::ffi::c_int == IS_OBJECT {
-        if (*intern).ar_flags & SPL_ARRAY_CHILD_ARRAYS_ONLY != 0 as ::core::ffi::c_int {
+        if php_zend_type_core::flags_any_set((*intern).ar_flags, SPL_ARRAY_CHILD_ARRAYS_ONLY) {
             (*return_value).u1.type_info = IS_NULL as uint32_t;
             return;
         }

@@ -5339,7 +5339,7 @@ unsafe extern "C" fn php_mysqlnd_greet_read(
                     match current_block {
                         13781308534962375329 => {}
                         _ => {
-                            if (*packet).server_capabilities as ::core::ffi::c_ulong & CLIENT_PLUGIN_AUTH != 0
+                            if php_zend_type_core::flags_any_set((*packet).server_capabilities as ::core::ffi::c_ulong, CLIENT_PLUGIN_AUTH)
                             {
                                 if ((p.offset_from(begin) as ::core::ffi::c_long as size_t)
                                     .wrapping_add(1 as size_t)
@@ -8080,7 +8080,7 @@ pub unsafe extern "C" fn php_mysqlnd_rowp_read_text_protocol(
                 }
             } else if as_int_or_float as ::core::ffi::c_int != 0
                 && perm_bind.php_type == IS_LONG as ::core::ffi::c_uint
-                && (*fields_metadata.offset(i as isize)).flags & ZEROFILL_FLAG as ::core::ffi::c_uint == 0
+                && php_zend_type_core::flags_are_clear((*fields_metadata.offset(i as isize)).flags, ZEROFILL_FLAG as ::core::ffi::c_uint)
             {
                 let mut save: zend_uchar = *p.offset(len as isize);
                 *p.offset(len as isize) = '\0' as i32 as zend_uchar;
@@ -8095,7 +8095,7 @@ pub unsafe extern "C" fn php_mysqlnd_rowp_read_text_protocol(
                         ::core::ptr::null_mut::<*mut ::core::ffi::c_char>(),
                         10 as ::core::ffi::c_int,
                     ) as uint64_t;
-                    let mut uns: bool = if (*fields_metadata.offset(i as isize)).flags & UNSIGNED_FLAG as ::core::ffi::c_uint != 0
+                    let mut uns: bool = if php_zend_type_core::flags_any_set((*fields_metadata.offset(i as isize)).flags, UNSIGNED_FLAG as ::core::ffi::c_uint)
                     {
                         TRUE
                     } else {
@@ -8570,7 +8570,7 @@ unsafe extern "C" fn php_mysqlnd_chg_user_read(
         p = p.offset(1);
         if php_zend_type_core::value_is_one((*packet).header.size)
             && *buf.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == EODATA_MARKER
-            && (*packet).server_capabilities as ::core::ffi::c_int & CLIENT_SECURE_CONNECTION != 0
+            && php_zend_type_core::flags_any_set((*packet).server_capabilities as ::core::ffi::c_int, CLIENT_SECURE_CONNECTION)
         {
             (*packet).server_asked_323_auth = php_zend_type_core::value_is_nonzero(TRUE);
             return FAIL;

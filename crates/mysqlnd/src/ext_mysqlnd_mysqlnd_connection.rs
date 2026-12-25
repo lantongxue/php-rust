@@ -5181,7 +5181,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_conn_data_connect_pub(
         if saved_compression {
             (*(*pfc).data).compressed = php_zend_type_core::value_is_nonzero(TRUE);
         }
-        (*(*pfc).data).compressed = if mysql_flags & CLIENT_COMPRESS as ::core::ffi::c_uint != 0 {
+        (*(*pfc).data).compressed = if php_zend_type_core::flags_any_set(mysql_flags, CLIENT_COMPRESS as ::core::ffi::c_uint) {
             TRUE
         } else {
             FALSE
@@ -5789,7 +5789,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_conn_data_escape_string_pub(
         b"server_status=%u\0" as *const u8 as *const ::core::ffi::c_char,
         (*(*conn).upsert_status).server_status,
     );
-    if (*(*conn).upsert_status).server_status & SERVER_STATUS_NO_BACKSLASH_ESCAPES as ::core::ffi::c_uint != 0
+    if php_zend_type_core::flags_any_set((*(*conn).upsert_status).server_status, SERVER_STATUS_NO_BACKSLASH_ESCAPES as ::core::ffi::c_uint)
     {
         ret = mysqlnd_cset_escape_quotes((*conn).charset, newstr, escapestr, escapestr_len);
     } else {
@@ -6812,8 +6812,8 @@ unsafe extern "C" fn mysqlnd_mysqlnd_conn_data_tx_cor_options_to_string_pub(
     mut str: *mut smart_str,
     mode: ::core::ffi::c_uint,
 ) {
-    if mode & TRANS_COR_AND_CHAIN as ::core::ffi::c_uint != 0
-        && mode & TRANS_COR_AND_NO_CHAIN as ::core::ffi::c_uint == 0
+    if php_zend_type_core::flags_any_set(mode, TRANS_COR_AND_CHAIN as ::core::ffi::c_uint)
+        && php_zend_type_core::flags_are_clear(mode, TRANS_COR_AND_NO_CHAIN as ::core::ffi::c_uint)
     {
         if php_zend_type_core::ptr_is_present((*str).s.is_null()) && (*(*str).s).len != 0 {
             smart_str_appendl(
@@ -6829,8 +6829,8 @@ unsafe extern "C" fn mysqlnd_mysqlnd_conn_data_tx_cor_options_to_string_pub(
             (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                 .wrapping_sub(1 as size_t),
         );
-    } else if mode & TRANS_COR_AND_NO_CHAIN as ::core::ffi::c_uint != 0
-        && mode & TRANS_COR_AND_CHAIN as ::core::ffi::c_uint == 0
+    } else if php_zend_type_core::flags_any_set(mode, TRANS_COR_AND_NO_CHAIN as ::core::ffi::c_uint)
+        && php_zend_type_core::flags_are_clear(mode, TRANS_COR_AND_CHAIN as ::core::ffi::c_uint)
     {
         if php_zend_type_core::ptr_is_present((*str).s.is_null()) && (*(*str).s).len != 0 {
             smart_str_appendl(
@@ -6847,8 +6847,8 @@ unsafe extern "C" fn mysqlnd_mysqlnd_conn_data_tx_cor_options_to_string_pub(
                 .wrapping_sub(1 as size_t),
         );
     }
-    if mode & TRANS_COR_RELEASE as ::core::ffi::c_uint != 0
-        && mode & TRANS_COR_NO_RELEASE as ::core::ffi::c_uint == 0
+    if php_zend_type_core::flags_any_set(mode, TRANS_COR_RELEASE as ::core::ffi::c_uint)
+        && php_zend_type_core::flags_are_clear(mode, TRANS_COR_NO_RELEASE as ::core::ffi::c_uint)
     {
         if php_zend_type_core::ptr_is_present((*str).s.is_null()) && (*(*str).s).len != 0 {
             smart_str_appendl(
@@ -6864,8 +6864,8 @@ unsafe extern "C" fn mysqlnd_mysqlnd_conn_data_tx_cor_options_to_string_pub(
             (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
                 .wrapping_sub(1 as size_t),
         );
-    } else if mode & TRANS_COR_NO_RELEASE as ::core::ffi::c_uint != 0
-        && mode & TRANS_COR_RELEASE as ::core::ffi::c_uint == 0
+    } else if php_zend_type_core::flags_any_set(mode, TRANS_COR_NO_RELEASE as ::core::ffi::c_uint)
+        && php_zend_type_core::flags_are_clear(mode, TRANS_COR_RELEASE as ::core::ffi::c_uint)
     {
         if php_zend_type_core::ptr_is_present((*str).s.is_null()) && (*(*str).s).len != 0 {
             smart_str_appendl(
@@ -7032,7 +7032,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_conn_data_tx_begin_pub(
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0 as size_t,
     };
-    if mode & TRANS_START_WITH_CONSISTENT_SNAPSHOT as ::core::ffi::c_uint != 0 {
+    if php_zend_type_core::flags_any_set(mode, TRANS_START_WITH_CONSISTENT_SNAPSHOT as ::core::ffi::c_uint) {
         if php_zend_type_core::ptr_is_present(tmp_str.s.is_null()) {
             smart_str_appendl(
                 &raw mut tmp_str,
@@ -7048,7 +7048,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_conn_data_tx_begin_pub(
                 .wrapping_sub(1 as size_t),
         );
     }
-    if mode & TRANS_START_READ_WRITE as ::core::ffi::c_uint != 0 {
+    if php_zend_type_core::flags_any_set(mode, TRANS_START_READ_WRITE as ::core::ffi::c_uint) {
         if php_zend_type_core::ptr_is_present(tmp_str.s.is_null()) && php_zend_type_core::value_is_nonzero((*tmp_str.s).len) {
             smart_str_appendl(
                 &raw mut tmp_str,
@@ -7063,7 +7063,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_conn_data_tx_begin_pub(
             (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
                 .wrapping_sub(1 as size_t),
         );
-    } else if mode & TRANS_START_READ_ONLY as ::core::ffi::c_uint != 0 {
+    } else if php_zend_type_core::flags_any_set(mode, TRANS_START_READ_ONLY as ::core::ffi::c_uint) {
         if php_zend_type_core::ptr_is_present(tmp_str.s.is_null()) && php_zend_type_core::value_is_nonzero((*tmp_str.s).len) {
             smart_str_appendl(
                 &raw mut tmp_str,

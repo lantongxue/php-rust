@@ -5155,7 +5155,7 @@ unsafe extern "C" fn php_mb_zend_encoding_lexer_compatibility_checker(
     mut _encoding: *const zend_encoding,
 ) -> bool {
     let mut encoding: *const mbfl_encoding = _encoding as *const mbfl_encoding;
-    return (*encoding).flag & MBFL_ENCTYPE_GL_UNSAFE as ::core::ffi::c_uint == 0;
+    return php_zend_type_core::flags_are_clear((*encoding).flag, MBFL_ENCTYPE_GL_UNSAFE as ::core::ffi::c_uint);
 }
 unsafe extern "C" fn php_mb_zend_encoding_detector(
     mut arg_string: *const ::core::ffi::c_uchar,
@@ -13883,13 +13883,13 @@ pub unsafe extern "C" fn zif_mb_convert_kana(
                 mb_convert_kana_flags[(i_0 + 8 as ::core::ffi::c_int) as usize];
             if (flag1 as ::core::ffi::c_int == 'R' as i32
                 || flag1 as ::core::ffi::c_int == 'N' as i32)
-                && opt & MBFL_HAN2ZEN_ALL as ::core::ffi::c_uint != 0
+                && php_zend_type_core::flags_any_set(opt, MBFL_HAN2ZEN_ALL as ::core::ffi::c_uint)
             {
                 flag1 = 'A' as i32 as ::core::ffi::c_char;
             }
             if (flag2 as ::core::ffi::c_int == 'r' as i32
                 || flag2 as ::core::ffi::c_int == 'n' as i32)
-                && opt & MBFL_ZEN2HAN_ALL as ::core::ffi::c_uint != 0
+                && php_zend_type_core::flags_any_set(opt, MBFL_ZEN2HAN_ALL as ::core::ffi::c_uint)
             {
                 flag2 = 'a' as i32 as ::core::ffi::c_char;
             }
@@ -13902,8 +13902,8 @@ pub unsafe extern "C" fn zif_mb_convert_kana(
             );
             return;
         }
-        if opt & MBFL_HAN2ZEN_HIRAGANA as ::core::ffi::c_uint != 0
-            && opt & MBFL_HAN2ZEN_KATAKANA as ::core::ffi::c_uint != 0
+        if php_zend_type_core::flags_any_set(opt, MBFL_HAN2ZEN_HIRAGANA as ::core::ffi::c_uint)
+            && php_zend_type_core::flags_any_set(opt, MBFL_HAN2ZEN_KATAKANA as ::core::ffi::c_uint)
         {
             zend_argument_value_error(
                 2 as uint32_t,
@@ -13911,15 +13911,15 @@ pub unsafe extern "C" fn zif_mb_convert_kana(
             );
             return;
         }
-        if opt & MBFL_ZEN2HAN_HIRAGANA as ::core::ffi::c_uint != 0 {
-            if opt & MBFL_ZENKAKU_HIRA2KATA as ::core::ffi::c_uint != 0 {
+        if php_zend_type_core::flags_any_set(opt, MBFL_ZEN2HAN_HIRAGANA as ::core::ffi::c_uint) {
+            if php_zend_type_core::flags_any_set(opt, MBFL_ZENKAKU_HIRA2KATA as ::core::ffi::c_uint) {
                 zend_argument_value_error(
                     2 as uint32_t,
                     b"must not combine 'h' and 'C' flags\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
                 return;
-            } else if opt & MBFL_ZENKAKU_KATA2HIRA as ::core::ffi::c_uint != 0 {
+            } else if php_zend_type_core::flags_any_set(opt, MBFL_ZENKAKU_KATA2HIRA as ::core::ffi::c_uint) {
                 zend_argument_value_error(
                     2 as uint32_t,
                     b"must not combine 'h' and 'c' flags\0" as *const u8
@@ -13927,15 +13927,15 @@ pub unsafe extern "C" fn zif_mb_convert_kana(
                 );
                 return;
             }
-        } else if opt & MBFL_ZEN2HAN_KATAKANA as ::core::ffi::c_uint != 0 {
-            if opt & MBFL_ZENKAKU_HIRA2KATA as ::core::ffi::c_uint != 0 {
+        } else if php_zend_type_core::flags_any_set(opt, MBFL_ZEN2HAN_KATAKANA as ::core::ffi::c_uint) {
+            if php_zend_type_core::flags_any_set(opt, MBFL_ZENKAKU_HIRA2KATA as ::core::ffi::c_uint) {
                 zend_argument_value_error(
                     2 as uint32_t,
                     b"must not combine 'k' and 'C' flags\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
                 return;
-            } else if opt & MBFL_ZENKAKU_KATA2HIRA as ::core::ffi::c_uint != 0 {
+            } else if php_zend_type_core::flags_any_set(opt, MBFL_ZENKAKU_KATA2HIRA as ::core::ffi::c_uint) {
                 zend_argument_value_error(
                     2 as uint32_t,
                     b"must not combine 'k' and 'c' flags\0" as *const u8
@@ -18251,9 +18251,9 @@ pub unsafe extern "C" fn php_mb_mbchar_bytes(
                     .offset(*(s as *mut ::core::ffi::c_uchar) as isize)
                     as size_t;
             }
-        } else if (*enc).flag & MBFL_ENCTYPE_WCS2 as ::core::ffi::c_uint != 0 {
+        } else if php_zend_type_core::flags_any_set((*enc).flag, MBFL_ENCTYPE_WCS2 as ::core::ffi::c_uint) {
             return 2 as size_t;
-        } else if (*enc).flag & MBFL_ENCTYPE_WCS4 as ::core::ffi::c_uint != 0 {
+        } else if php_zend_type_core::flags_any_set((*enc).flag, MBFL_ENCTYPE_WCS4 as ::core::ffi::c_uint) {
             return 4 as size_t;
         }
     }

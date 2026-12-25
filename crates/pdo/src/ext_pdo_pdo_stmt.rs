@@ -5063,7 +5063,7 @@ unsafe extern "C" fn do_fetch(
         }
         8 => {
             ce = (*stmt).fetch.cls.ce;
-            if flags as ::core::ffi::c_uint & PDO_FETCH_CLASSTYPE != 0 {
+            if php_zend_type_core::flags_any_set(flags as ::core::ffi::c_uint, PDO_FETCH_CLASSTYPE) {
                 let mut ce_name_from_column: zval = _zval_struct {
                     value: _zend_value { lval: 0 },
                     u1: C2RustUnnamed_0 { type_info: 0 },
@@ -5101,7 +5101,7 @@ unsafe extern "C" fn do_fetch(
                 14960403409846511386 => {}
                 _ => {
                     ctor_arguments = (*stmt).fetch.cls.ctor_args;
-                    if flags as ::core::ffi::c_uint & PDO_FETCH_SERIALIZE != 0 {
+                    if php_zend_type_core::flags_any_set(flags as ::core::ffi::c_uint, PDO_FETCH_SERIALIZE) {
                         if (*ce).unserialize.is_none() {
                             pdo_raise_impl_error(
                                 (*stmt).dbh,
@@ -5122,7 +5122,7 @@ unsafe extern "C" fn do_fetch(
                     {
                         current_block = 14960403409846511386;
                     } else if php_zend_type_core::ptr_is_present((*ce).constructor.is_null())
-                        && flags as ::core::ffi::c_uint & PDO_FETCH_PROPS_LATE != 0
+                        && php_zend_type_core::flags_any_set(flags as ::core::ffi::c_uint, PDO_FETCH_PROPS_LATE)
                     {
                         let mut failed: bool = pdo_call_fetch_object_constructor(
                             (*ce).constructor as *mut zend_function,
@@ -5203,7 +5203,7 @@ unsafe extern "C" fn do_fetch(
             }
             if how as ::core::ffi::c_uint
                 == PDO_FETCH_CLASS as ::core::ffi::c_int as ::core::ffi::c_uint
-                && flags as ::core::ffi::c_uint & PDO_FETCH_SERIALIZE != 0
+                && php_zend_type_core::flags_any_set(flags as ::core::ffi::c_uint, PDO_FETCH_SERIALIZE)
             {
                 let mut unserialization_string: zval = _zval_struct {
                     value: _zend_value { lval: 0 },
@@ -6393,8 +6393,8 @@ pub unsafe extern "C" fn zim_PDOStatement_fetchAll(
         }
         return;
     }
-    if flags as ::core::ffi::c_uint & PDO_FETCH_GROUP != 0
-        || flags as ::core::ffi::c_uint & PDO_FETCH_UNIQUE != 0
+    if php_zend_type_core::flags_any_set(flags as ::core::ffi::c_uint, PDO_FETCH_GROUP)
+        || php_zend_type_core::flags_any_set(flags as ::core::ffi::c_uint, PDO_FETCH_UNIQUE)
     {
         while do_fetch(
             stmt,

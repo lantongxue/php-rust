@@ -4037,7 +4037,7 @@ pub unsafe extern "C" fn mysqlnd_query_read_result_set_header(
                     rset_header.info_or_local_file.s,
                     rset_header.info_or_local_file.l,
                 );
-                if (*(*conn).upsert_status).server_status & SERVER_MORE_RESULTS_EXISTS as ::core::ffi::c_uint != 0
+                if php_zend_type_core::flags_any_set((*(*conn).upsert_status).server_status, SERVER_MORE_RESULTS_EXISTS as ::core::ffi::c_uint)
                 {
                     (*(*conn).state.m).set.expect("non-null function pointer")(
                         &raw mut (*conn).state,
@@ -4230,13 +4230,13 @@ pub unsafe extern "C" fn mysqlnd_query_read_result_set_header(
                                 fields_eof.warning_count as ::core::ffi::c_uint;
                             (*(*conn).upsert_status).server_status =
                                 fields_eof.server_status as ::core::ffi::c_uint;
-                            if fields_eof.server_status as ::core::ffi::c_int & SERVER_QUERY_NO_GOOD_INDEX_USED != 0
+                            if php_zend_type_core::flags_any_set(fields_eof.server_status as ::core::ffi::c_int, SERVER_QUERY_NO_GOOD_INDEX_USED)
                             {
                                 statistic = STAT_BAD_INDEX_USED;
-                            } else if fields_eof.server_status as ::core::ffi::c_int & SERVER_QUERY_NO_INDEX_USED != 0
+                            } else if php_zend_type_core::flags_any_set(fields_eof.server_status as ::core::ffi::c_int, SERVER_QUERY_NO_INDEX_USED)
                             {
                                 statistic = STAT_NO_INDEX_USED;
-                            } else if fields_eof.server_status as ::core::ffi::c_int & SERVER_QUERY_WAS_SLOW != 0
+                            } else if php_zend_type_core::flags_any_set(fields_eof.server_status as ::core::ffi::c_int, SERVER_QUERY_WAS_SLOW)
                             {
                                 statistic = STAT_QUERY_WAS_SLOW;
                             }
@@ -4515,7 +4515,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_result_unbuffered_fetch_row_pub(
             .expect("non-null function pointer")((*conn).upsert_status);
         (*(*conn).upsert_status).warning_count = (*row_packet).warning_count as ::core::ffi::c_uint;
         (*(*conn).upsert_status).server_status = (*row_packet).server_status as ::core::ffi::c_uint;
-        if (*(*conn).upsert_status).server_status & SERVER_MORE_RESULTS_EXISTS as ::core::ffi::c_uint != 0
+        if php_zend_type_core::flags_any_set((*(*conn).upsert_status).server_status, SERVER_MORE_RESULTS_EXISTS as ::core::ffi::c_uint)
         {
             (*(*conn).state.m).set.expect("non-null function pointer")(
                 &raw mut (*conn).state,
@@ -4897,7 +4897,7 @@ pub unsafe extern "C" fn mysqlnd_mysqlnd_res_store_result_fetch_data_pub(
                 match current_block {
                     5883908657543670674 => {}
                     _ => {
-                        if (*(*conn).upsert_status).server_status & SERVER_MORE_RESULTS_EXISTS as ::core::ffi::c_uint != 0
+                        if php_zend_type_core::flags_any_set((*(*conn).upsert_status).server_status, SERVER_MORE_RESULTS_EXISTS as ::core::ffi::c_uint)
                         {
                             (*(*conn).state.m).set.expect("non-null function pointer")(
                                 &raw mut (*conn).state,

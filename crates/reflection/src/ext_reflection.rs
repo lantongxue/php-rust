@@ -5923,12 +5923,12 @@ unsafe extern "C" fn _extension_ini_string(
         if (*ini_entry).modifiable as ::core::ffi::c_int == ZEND_INI_ALL {
             smart_str_appends(str, b"ALL\0" as *const u8 as *const ::core::ffi::c_char);
         } else {
-            if (*ini_entry).modifiable as ::core::ffi::c_int & ZEND_INI_USER != 0 {
+            if php_zend_type_core::flags_any_set((*ini_entry).modifiable as ::core::ffi::c_int, ZEND_INI_USER) {
                 smart_str_appends(str, b"USER\0" as *const u8 as *const ::core::ffi::c_char);
                 comma =
                     b",\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
             }
-            if (*ini_entry).modifiable as ::core::ffi::c_int & ZEND_INI_PERDIR != 0 {
+            if php_zend_type_core::flags_any_set((*ini_entry).modifiable as ::core::ffi::c_int, ZEND_INI_PERDIR) {
                 smart_str_append_printf(
                     str,
                     b"%sPERDIR\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5937,7 +5937,7 @@ unsafe extern "C" fn _extension_ini_string(
                 comma =
                     b",\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
             }
-            if (*ini_entry).modifiable as ::core::ffi::c_int & ZEND_INI_SYSTEM != 0 {
+            if php_zend_type_core::flags_any_set((*ini_entry).modifiable as ::core::ffi::c_int, ZEND_INI_SYSTEM) {
                 smart_str_append_printf(
                     str,
                     b"%sSYSTEM\0" as *const u8 as *const ::core::ffi::c_char,

@@ -2960,7 +2960,7 @@ unsafe extern "C" fn phpdbg_arm_auto_global(mut ptrzv: *mut zval) -> ::core::ffi
     let mut auto_global: *mut zend_auto_global = (*ptrzv).value.ptr
         as *mut zend_auto_global;
     if (*auto_global).armed {
-        if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_IN_SIGNAL_HANDLER != 0
+        if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IN_SIGNAL_HANDLER)
         {
             phpdbg_print(
                 P_NOTICE as ::core::ffi::c_int,
@@ -3647,7 +3647,7 @@ pub unsafe extern "C" fn phpdbg_do_info_memory(
     let mut peak_real: size_t = 0;
     let mut orig_heap: *mut zend_mm_heap = ::core::ptr::null_mut::<zend_mm_heap>();
     let mut is_mm: bool = false;
-    if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_IN_SIGNAL_HANDLER != 0 {
+    if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IN_SIGNAL_HANDLER) {
         orig_heap = zend_mm_set_heap(phpdbg_original_heap_sigsafe_mem());
     }
     is_mm = is_zend_mm();

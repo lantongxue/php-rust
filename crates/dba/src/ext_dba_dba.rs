@@ -4858,7 +4858,7 @@ unsafe extern "C" fn php_dba_open(
                 current_block_147 = 17808209642927821499;
             }
             45 => {
-                if (*hptr).flags & DBA_LOCK_ALL == 0 as ::core::ffi::c_int {
+                if php_zend_type_core::flags_are_clear((*hptr).flags, DBA_LOCK_ALL) {
                     php_error_docref(
                         ::core::ptr::null::<::core::ffi::c_char>(),
                         E_WARNING,
@@ -4879,7 +4879,7 @@ unsafe extern "C" fn php_dba_open(
             }
             100 => {
                 is_db_lock = true_0 != 0;
-                if (*hptr).flags & DBA_LOCK_ALL == 0 as ::core::ffi::c_int {
+                if php_zend_type_core::flags_are_clear((*hptr).flags, DBA_LOCK_ALL) {
                     lock_flag = (*hptr).flags & DBA_LOCK_ALL;
                     current_block_147 = 17808209642927821499;
                 } else {
@@ -4902,7 +4902,7 @@ unsafe extern "C" fn php_dba_open(
         match current_block_147 {
             16652436926519901759 => {
                 lock_flag = DBA_LOCK_ALL;
-                if (*hptr).flags & DBA_LOCK_ALL == 0 as ::core::ffi::c_int {
+                if php_zend_type_core::flags_are_clear((*hptr).flags, DBA_LOCK_ALL) {
                     php_error_docref(
                         ::core::ptr::null::<::core::ffi::c_char>(),
                         E_NOTICE,
@@ -4991,7 +4991,7 @@ unsafe extern "C" fn php_dba_open(
             return;
         }
         if php_zend_type_core::value_is_zero(lock_mode) {
-            if (*hptr).flags & DBA_LOCK_ALL == 0 as ::core::ffi::c_int {
+            if php_zend_type_core::flags_are_clear((*hptr).flags, DBA_LOCK_ALL) {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     E_WARNING,

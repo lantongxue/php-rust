@@ -3230,7 +3230,7 @@ unsafe extern "C" fn php_new_dom_dump_doc_to_str(
     return php_new_dom_dump_node_to_str_ex(
         doc as xmlNodePtr,
         options,
-        options & XML_SAVE_FORMAT as ::core::ffi::c_int != 0,
+        php_zend_type_core::flags_any_set(options, XML_SAVE_FORMAT as ::core::ffi::c_int),
         encoding,
     );
 }

@@ -3296,7 +3296,7 @@ pub const ERR_REASON_MASK: ::core::ffi::c_int = 0x7fffff as ::core::ffi::c_int;
 unsafe extern "C" fn ERR_GET_REASON(
     mut errcode: ::core::ffi::c_ulong,
 ) -> ::core::ffi::c_int {
-    if errcode & ERR_SYSTEM_FLAG as ::core::ffi::c_ulong != 0 as ::core::ffi::c_ulong {
+    if php_zend_type_core::flags_any_set(errcode, ERR_SYSTEM_FLAG as ::core::ffi::c_ulong) {
         return (errcode & ERR_SYSTEM_MASK as ::core::ffi::c_ulong) as ::core::ffi::c_int;
     }
     return (errcode & ERR_REASON_MASK as ::core::ffi::c_ulong) as ::core::ffi::c_int;
@@ -6723,9 +6723,7 @@ unsafe extern "C" fn php_openssl_sockop_io(
                     (*(*stream).ctx).ptr
                 } else {
                     ::core::ptr::null_mut::<::core::ffi::c_void>()
-                }) as *mut php_stream_context))
-                    .notifier)
-                    .mask & PHP_STREAM_NOTIFIER_PROGRESS != 0
+                }) as *mut php_stream_context)).notifier).mask & PHP_STREAM_NOTIFIER_PROGRESS != 0
             {
                 let ref mut fresh2 = (*(*((if php_zend_type_core::ptr_is_present((*stream).ctx.is_null()) {
                     (*(*stream).ctx).ptr

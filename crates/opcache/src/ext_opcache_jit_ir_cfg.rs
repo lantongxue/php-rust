@@ -991,9 +991,7 @@ pub unsafe extern "C" fn ir_build_dominators_tree(ctx: *mut ir_ctx) -> c_int {
                     break;
                 } else if php_zend_type_core::flags_any_set((*blocks.add(succ_b as usize)).flags, IR_BB_ENTRY) {
                     succ_b = *(*ctx).cfg_edges.add(((*bb).successors + 1) as usize);
-                } else if (*blocks
-                    .add(*(*ctx).cfg_edges.add(((*bb).successors + 1) as usize) as usize))
-                .flags & IR_BB_ENTRY == 0
+                } else if (*blocks.add(*(*ctx).cfg_edges.add(((*bb).successors + 1) as usize) as usize)).flags & IR_BB_ENTRY == 0
                 {
                     complete = false;
                     break;

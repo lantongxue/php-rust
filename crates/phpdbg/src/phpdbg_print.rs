@@ -2883,7 +2883,7 @@ pub unsafe extern "C" fn phpdbg_do_print_exec(
 ) -> ::core::ffi::c_int {
     if php_zend_type_core::ptr_is_present(phpdbg_globals.exec.is_null()) {
         if php_zend_type_core::ptr_is_absent(phpdbg_globals.ops.is_null())
-            && phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_IN_SIGNAL_HANDLER == 0
+            && php_zend_type_core::flags_are_clear(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IN_SIGNAL_HANDLER)
         {
             phpdbg_compile();
         }
@@ -3515,8 +3515,8 @@ pub unsafe extern "C" fn phpdbg_print_opline(
     mut ignore_flags: bool,
 ) {
     if ignore_flags as ::core::ffi::c_int != 0
-        || phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_IS_QUIET == 0
-            && phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_IS_STEPPING != 0
+        || php_zend_type_core::flags_are_clear(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IS_QUIET)
+            && php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IS_STEPPING)
     {
         zend_dump_op_line(
             &raw mut (*(*execute_data).func).op_array,

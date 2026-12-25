@@ -3809,7 +3809,7 @@ unsafe extern "C" fn phpdbg_internal_stack_execute(
             );
             if php_zend_type_core::ptr_is_present(handler.is_null()) {
                 if !allow_async_unsafe
-                    && (*handler).flags as ::core::ffi::c_int & PHPDBG_ASYNC_SAFE == 0
+                    && php_zend_type_core::flags_are_clear((*handler).flags as ::core::ffi::c_int, PHPDBG_ASYNC_SAFE)
                 {
                     phpdbg_print(
                         P_ERROR as ::core::ffi::c_int,

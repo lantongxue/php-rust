@@ -3606,7 +3606,7 @@ pub unsafe extern "C" fn ps_fetch_from_1_to_8_bytes(
         zv,
         byte_count,
     );
-    if (*field).flags & UNSIGNED_FLAG as ::core::ffi::c_uint != 0 {
+    if php_zend_type_core::flags_any_set((*field).flags, UNSIGNED_FLAG as ::core::ffi::c_uint) {
         let mut uval: uint64_t = 0 as uint64_t;
         match byte_count {
             8 => {
@@ -3876,7 +3876,7 @@ pub unsafe extern "C" fn ps_fetch_from_1_to_8_bytes(
             }
             _ => {}
         }
-        if (*field).flags & ZEROFILL_FLAG as ::core::ffi::c_uint != 0 {
+        if php_zend_type_core::flags_any_set((*field).flags, ZEROFILL_FLAG as ::core::ffi::c_uint) {
             DBG_INF(b"stringify due to zerofill\0" as *const u8 as *const ::core::ffi::c_char);
             let mut __z: *mut zval = zv;
             let mut __s: *mut zend_string = zend_strpprintf(

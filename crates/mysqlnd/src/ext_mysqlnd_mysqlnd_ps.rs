@@ -4126,7 +4126,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_next_result_pub(
     if (*(*conn).state.m).get.expect("non-null function pointer")(&raw mut (*conn).state)
         as ::core::ffi::c_uint
         != CONN_NEXT_RESULT_PENDING as ::core::ffi::c_int as ::core::ffi::c_uint
-        || (*(*conn).upsert_status).server_status & SERVER_MORE_RESULTS_EXISTS as ::core::ffi::c_uint == 0
+        || php_zend_type_core::flags_are_clear((*(*conn).upsert_status).server_status, SERVER_MORE_RESULTS_EXISTS as ::core::ffi::c_uint)
     {
         return FAIL;
     }
@@ -4730,7 +4730,7 @@ unsafe extern "C" fn mysqlnd_stmt_execute_parse_response(
                     & SERVER_STATUS_CURSOR_EXISTS as ::core::ffi::c_uint,
             );
             if (*stmt).flags & CURSOR_TYPE_READ_ONLY as ::core::ffi::c_int as zend_ulong != 0 {
-                if (*(*stmt).upsert_status).server_status & SERVER_STATUS_CURSOR_EXISTS as ::core::ffi::c_uint != 0
+                if php_zend_type_core::flags_any_set((*(*stmt).upsert_status).server_status, SERVER_STATUS_CURSOR_EXISTS as ::core::ffi::c_uint)
                 {
                     DBG_INF(b"cursor exists\0" as *const u8 as *const ::core::ffi::c_char);
                     (*stmt).cursor_exists = php_zend_type_core::value_is_nonzero(TRUE);
@@ -4758,7 +4758,7 @@ unsafe extern "C" fn mysqlnd_stmt_execute_parse_response(
             }
         }
     }
-    if (*(*stmt).upsert_status).server_status & SERVER_PS_OUT_PARAMS as ::core::ffi::c_uint != 0 {
+    if php_zend_type_core::flags_any_set((*(*stmt).upsert_status).server_status, SERVER_PS_OUT_PARAMS as ::core::ffi::c_uint) {
         (*(*s).m)
             .free_stmt_content
             .expect("non-null function pointer")(s);

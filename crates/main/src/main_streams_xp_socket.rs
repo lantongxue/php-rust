@@ -2443,9 +2443,7 @@ unsafe extern "C" fn php_sockop_write(
                 (*(*stream).ctx).ptr
             } else {
                 ::core::ptr::null_mut::<::core::ffi::c_void>()
-            }) as *mut php_stream_context))
-                .notifier)
-                .mask & PHP_STREAM_NOTIFIER_PROGRESS != 0
+            }) as *mut php_stream_context)).notifier).mask & PHP_STREAM_NOTIFIER_PROGRESS != 0
         {
             let ref mut fresh3 = (*(*((if php_zend_type_core::ptr_is_present((*stream).ctx.is_null()) {
                 (*(*stream).ctx).ptr
@@ -2610,9 +2608,7 @@ unsafe extern "C" fn php_sockop_read(
                 (*(*stream).ctx).ptr
             } else {
                 ::core::ptr::null_mut::<::core::ffi::c_void>()
-            }) as *mut php_stream_context))
-                .notifier)
-                .mask & PHP_STREAM_NOTIFIER_PROGRESS != 0
+            }) as *mut php_stream_context)).notifier).mask & PHP_STREAM_NOTIFIER_PROGRESS != 0
         {
             let ref mut fresh1 = (*(*((if php_zend_type_core::ptr_is_present((*stream).ctx.is_null()) {
                 (*(*stream).ctx).ptr

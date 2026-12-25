@@ -1656,7 +1656,7 @@ unsafe extern "C" fn zend_test_fiber_switch_to(
         transfer.value.u1.type_info = IS_NULL as uint32_t;
     }
     zend_fiber_switch_context(&raw mut transfer);
-    if (transfer.flags as ::core::ffi::c_int & ZEND_FIBER_TRANSFER_FLAG_BAILOUT as ::core::ffi::c_int != 0)
+    if (php_zend_type_core::flags_any_set(transfer.flags as ::core::ffi::c_int, ZEND_FIBER_TRANSFER_FLAG_BAILOUT as ::core::ffi::c_int))
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         _zend_bailout(
@@ -1741,7 +1741,7 @@ unsafe extern "C" fn zend_test_fiber_execute(mut transfer: *mut zend_fiber_trans
         zval_ptr_dtor(&raw mut (*fiber).result);
         zval_ptr_dtor(&raw mut (*fiber).fci.function_name);
         if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
-            if (*fiber).flags as ::core::ffi::c_int & ZEND_FIBER_FLAG_DESTROYED as ::core::ffi::c_int == 0
+            if php_zend_type_core::flags_are_clear((*fiber).flags as ::core::ffi::c_int, ZEND_FIBER_FLAG_DESTROYED as ::core::ffi::c_int)
                 || !(zend_is_graceful_exit(executor_globals.exception)
                     as ::core::ffi::c_int != 0
                     || zend_is_unwind_exit(executor_globals.exception)
@@ -1913,7 +1913,7 @@ unsafe extern "C" fn zend_test_fiber_object_destroy(mut object: *mut zend_object
         ::core::ptr::null_mut::<zval>(),
         false_0 != 0,
     );
-    if transfer.flags as ::core::ffi::c_int & ZEND_FIBER_TRANSFER_FLAG_ERROR as ::core::ffi::c_int != 0
+    if php_zend_type_core::flags_any_set(transfer.flags as ::core::ffi::c_int, ZEND_FIBER_TRANSFER_FLAG_ERROR as ::core::ffi::c_int)
     {
         executor_globals.exception = transfer.value.value.obj as *mut zend_object;
         if php_zend_type_core::ptr_is_absent(exception.is_null()) && php_zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null())
@@ -1954,7 +1954,7 @@ unsafe extern "C" fn delegate_transfer_result(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (*transfer).flags as ::core::ffi::c_int & ZEND_FIBER_TRANSFER_FLAG_ERROR as ::core::ffi::c_int != 0
+    if php_zend_type_core::flags_any_set((*transfer).flags as ::core::ffi::c_int, ZEND_FIBER_TRANSFER_FLAG_ERROR as ::core::ffi::c_int)
     {
         zend_throw_exception_internal((*transfer).value.value.obj as *mut zend_object);
         return;
@@ -2218,7 +2218,7 @@ unsafe extern "C" fn zim__ZendTestFiber_suspend(
     }
     let mut fiber: *mut zend_test_fiber = zend_test_globals.active_fiber;
     let mut transfer: zend_fiber_transfer = zend_test_fiber_suspend(fiber, value);
-    if (*fiber).flags as ::core::ffi::c_int & ZEND_FIBER_FLAG_DESTROYED as ::core::ffi::c_int != 0
+    if php_zend_type_core::flags_any_set((*fiber).flags as ::core::ffi::c_int, ZEND_FIBER_FLAG_DESTROYED as ::core::ffi::c_int)
     {
         zval_ptr_dtor(&raw mut transfer.value);
         zend_throw_graceful_exit();

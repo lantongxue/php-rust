@@ -25007,10 +25007,10 @@ pub unsafe extern "C" fn php_pgsql_result2array(
         while (i as size_t) < num_fields {
             field_name = PQfname(pg_result, i as ::core::ffi::c_int);
             if PQgetisnull(pg_result, pg_row, i as ::core::ffi::c_int) != 0 {
-                if result_type & PGSQL_ASSOC as ::core::ffi::c_long != 0 {
+                if php_zend_type_core::flags_any_set(result_type, PGSQL_ASSOC as ::core::ffi::c_long) {
                     add_assoc_null(&raw mut row, field_name);
                 }
-                if result_type & PGSQL_NUM as ::core::ffi::c_long != 0 {
+                if php_zend_type_core::flags_any_set(result_type, PGSQL_NUM as ::core::ffi::c_long) {
                     add_next_index_null(&raw mut row);
                 }
             } else {
@@ -25021,7 +25021,7 @@ pub unsafe extern "C" fn php_pgsql_result2array(
                 );
                 if php_zend_type_core::ptr_is_present(element.is_null()) {
                     let element_len: size_t = strlen(element) as size_t;
-                    if result_type & PGSQL_ASSOC as ::core::ffi::c_long != 0 {
+                    if php_zend_type_core::flags_any_set(result_type, PGSQL_ASSOC as ::core::ffi::c_long) {
                         add_assoc_stringl(
                             &raw mut row,
                             field_name,
@@ -25029,7 +25029,7 @@ pub unsafe extern "C" fn php_pgsql_result2array(
                             element_len,
                         );
                     }
-                    if result_type & PGSQL_NUM as ::core::ffi::c_long != 0 {
+                    if php_zend_type_core::flags_any_set(result_type, PGSQL_NUM as ::core::ffi::c_long) {
                         add_next_index_stringl(&raw mut row, element, element_len);
                     }
                 }

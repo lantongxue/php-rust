@@ -3765,7 +3765,7 @@ pub unsafe extern "C" fn fcgi_accept_request(
                         }
                     }
                     if ret > 0 as ::core::ffi::c_int
-                        && fds.revents as ::core::ffi::c_int & POLLIN != 0
+                        && php_zend_type_core::flags_any_set(fds.revents as ::core::ffi::c_int, POLLIN)
                     {
                         break;
                     }

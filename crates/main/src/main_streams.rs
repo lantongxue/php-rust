@@ -3854,7 +3854,7 @@ pub unsafe extern "C" fn _php_stream_free(
         };
     let mut release_cast: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
     let mut context: *mut php_stream_context = ::core::ptr::null_mut::<php_stream_context>();
-    if executor_globals.flags as ::core::ffi::c_int & EG_FLAGS_IN_RESOURCE_SHUTDOWN != 0
+    if php_zend_type_core::flags_any_set(executor_globals.flags as ::core::ffi::c_int, EG_FLAGS_IN_RESOURCE_SHUTDOWN)
         && close_options & (PHP_STREAM_FREE_RSRC_DTOR | PHP_STREAM_FREE_IGNORE_ENCLOSING) == 0
     {
         return 1 as ::core::ffi::c_int;
@@ -3907,11 +3907,11 @@ pub unsafe extern "C" fn _php_stream_free(
     {
         _php_stream_flush(stream, 1 as ::core::ffi::c_int);
     }
-    if close_options & PHP_STREAM_FREE_RSRC_DTOR == 0 as ::core::ffi::c_int
+    if php_zend_type_core::flags_are_clear(close_options, PHP_STREAM_FREE_RSRC_DTOR)
         && php_zend_type_core::ptr_is_present((*stream).res.is_null())
     {
         zend_list_close((*stream).res);
-        if close_options & PHP_STREAM_FREE_KEEP_RSRC == 0 as ::core::ffi::c_int {
+        if php_zend_type_core::flags_are_clear(close_options, PHP_STREAM_FREE_KEEP_RSRC) {
             zend_list_delete((*stream).res);
             (*stream).res = ::core::ptr::null_mut::<zend_resource>();
         }
@@ -6305,7 +6305,7 @@ pub unsafe extern "C" fn php_stream_locate_url_wrapper(
     }
     if php_zend_type_core::ptr_is_present(wrapper.is_null())
         && php_zend_type_core::value_is_nonzero((*wrapper).is_url)
-        && options & STREAM_DISABLE_URL_PROTECTION == 0 as ::core::ffi::c_int
+        && php_zend_type_core::flags_are_clear(options, STREAM_DISABLE_URL_PROTECTION)
         && (!core_globals.allow_url_fopen
             || (php_zend_type_core::flags_any_set(options, STREAM_OPEN_FOR_INCLUDE)
                 || core_globals.in_user_include as ::core::ffi::c_int != 0)

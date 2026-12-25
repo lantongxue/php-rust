@@ -1749,7 +1749,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_log_pub(
             '|' as i32 as ::core::ffi::c_char;
         i -= 1;
     }
-    if flags & MYSQLND_DEBUG_DUMP_PID as ::core::ffi::c_uint != 0 {
+    if php_zend_type_core::flags_any_set(flags, MYSQLND_DEBUG_DUMP_PID as ::core::ffi::c_uint) {
         ap_php_snprintf(
             &raw mut pid_buffer as *mut ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
@@ -1760,7 +1760,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_log_pub(
         pid_buffer[(::core::mem::size_of::<[::core::ffi::c_char; 10]>() as usize)
             .wrapping_sub(1 as usize) as usize] = '\0' as i32 as ::core::ffi::c_char;
     }
-    if flags & MYSQLND_DEBUG_DUMP_TIME as ::core::ffi::c_uint != 0 {
+    if php_zend_type_core::flags_any_set(flags, MYSQLND_DEBUG_DUMP_TIME as ::core::ffi::c_uint) {
         let mut tv: timeval = timeval {
             tv_sec: 0,
             tv_usec: 0,
@@ -1787,7 +1787,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_log_pub(
             }
         }
     }
-    if flags & MYSQLND_DEBUG_DUMP_FILE as ::core::ffi::c_uint != 0 {
+    if php_zend_type_core::flags_any_set(flags, MYSQLND_DEBUG_DUMP_FILE as ::core::ffi::c_uint) {
         ap_php_snprintf(
             &raw mut file_buffer as *mut ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 200]>() as size_t)
@@ -1798,7 +1798,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_log_pub(
         file_buffer[(::core::mem::size_of::<[::core::ffi::c_char; 200]>() as usize)
             .wrapping_sub(1 as usize) as usize] = '\0' as i32 as ::core::ffi::c_char;
     }
-    if flags & MYSQLND_DEBUG_DUMP_LINE as ::core::ffi::c_uint != 0 {
+    if php_zend_type_core::flags_any_set(flags, MYSQLND_DEBUG_DUMP_LINE as ::core::ffi::c_uint) {
         ap_php_snprintf(
             &raw mut line_buffer as *mut ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
@@ -1809,7 +1809,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_log_pub(
         line_buffer[(::core::mem::size_of::<[::core::ffi::c_char; 6]>() as usize)
             .wrapping_sub(1 as usize) as usize] = '\0' as i32 as ::core::ffi::c_char;
     }
-    if flags & MYSQLND_DEBUG_DUMP_LEVEL as ::core::ffi::c_uint != 0 {
+    if php_zend_type_core::flags_any_set(flags, MYSQLND_DEBUG_DUMP_LEVEL as ::core::ffi::c_uint) {
         ap_php_snprintf(
             &raw mut level_buffer as *mut ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
@@ -1863,7 +1863,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_log_pub(
         FAIL as ::core::ffi::c_int
     }) as enum_func_status;
     _efree(message_line as *mut ::core::ffi::c_void);
-    if flags & MYSQLND_DEBUG_FLUSH as ::core::ffi::c_uint != 0 {
+    if php_zend_type_core::flags_any_set(flags, MYSQLND_DEBUG_FLUSH as ::core::ffi::c_uint) {
         (*(*self_0).m).close.expect("non-null function pointer")(self_0);
         (*(*self_0).m).open.expect("non-null function pointer")(self_0, php_zend_type_core::value_is_nonzero(TRUE));
     }
@@ -1920,7 +1920,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_log_va_pub(
             '|' as i32 as ::core::ffi::c_char;
         i -= 1;
     }
-    if flags & MYSQLND_DEBUG_DUMP_PID as ::core::ffi::c_uint != 0 {
+    if php_zend_type_core::flags_any_set(flags, MYSQLND_DEBUG_DUMP_PID as ::core::ffi::c_uint) {
         ap_php_snprintf(
             &raw mut pid_buffer as *mut ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
@@ -1931,7 +1931,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_log_va_pub(
         pid_buffer[(::core::mem::size_of::<[::core::ffi::c_char; 10]>() as usize)
             .wrapping_sub(1 as usize) as usize] = '\0' as i32 as ::core::ffi::c_char;
     }
-    if flags & MYSQLND_DEBUG_DUMP_TIME as ::core::ffi::c_uint != 0 {
+    if php_zend_type_core::flags_any_set(flags, MYSQLND_DEBUG_DUMP_TIME as ::core::ffi::c_uint) {
         let mut tv: timeval = timeval {
             tv_sec: 0,
             tv_usec: 0,
@@ -1958,7 +1958,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_log_va_pub(
             }
         }
     }
-    if flags & MYSQLND_DEBUG_DUMP_FILE as ::core::ffi::c_uint != 0 {
+    if php_zend_type_core::flags_any_set(flags, MYSQLND_DEBUG_DUMP_FILE as ::core::ffi::c_uint) {
         ap_php_snprintf(
             &raw mut file_buffer as *mut ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 200]>() as size_t)
@@ -1969,7 +1969,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_log_va_pub(
         file_buffer[(::core::mem::size_of::<[::core::ffi::c_char; 200]>() as usize)
             .wrapping_sub(1 as usize) as usize] = '\0' as i32 as ::core::ffi::c_char;
     }
-    if flags & MYSQLND_DEBUG_DUMP_LINE as ::core::ffi::c_uint != 0 {
+    if php_zend_type_core::flags_any_set(flags, MYSQLND_DEBUG_DUMP_LINE as ::core::ffi::c_uint) {
         ap_php_snprintf(
             &raw mut line_buffer as *mut ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
@@ -1980,7 +1980,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_log_va_pub(
         line_buffer[(::core::mem::size_of::<[::core::ffi::c_char; 6]>() as usize)
             .wrapping_sub(1 as usize) as usize] = '\0' as i32 as ::core::ffi::c_char;
     }
-    if flags & MYSQLND_DEBUG_DUMP_LEVEL as ::core::ffi::c_uint != 0 {
+    if php_zend_type_core::flags_any_set(flags, MYSQLND_DEBUG_DUMP_LEVEL as ::core::ffi::c_uint) {
         ap_php_snprintf(
             &raw mut level_buffer as *mut ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
@@ -2037,7 +2037,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_log_va_pub(
         FAIL as ::core::ffi::c_int
     }) as enum_func_status;
     _efree(message_line as *mut ::core::ffi::c_void);
-    if flags & MYSQLND_DEBUG_FLUSH as ::core::ffi::c_uint != 0 {
+    if php_zend_type_core::flags_any_set(flags, MYSQLND_DEBUG_FLUSH as ::core::ffi::c_uint) {
         (*(*self_0).m).close.expect("non-null function pointer")(self_0);
         (*(*self_0).m).open.expect("non-null function pointer")(self_0, php_zend_type_core::value_is_nonzero(TRUE));
     }
@@ -2050,7 +2050,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_func_enter_pub(
     func_name: *const ::core::ffi::c_char,
     mut func_name_len: ::core::ffi::c_uint,
 ) -> bool {
-    if (*self_0).flags & MYSQLND_DEBUG_DUMP_TRACE as ::core::ffi::c_uint == 0 as ::core::ffi::c_uint
+    if php_zend_type_core::flags_are_clear((*self_0).flags, MYSQLND_DEBUG_DUMP_TRACE as ::core::ffi::c_uint)
         || php_zend_type_core::ptr_is_absent((*self_0).file_name.is_null())
     {
         return php_zend_type_core::value_is_nonzero(FALSE);
@@ -2060,7 +2060,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_func_enter_pub(
     {
         return php_zend_type_core::value_is_nonzero(FALSE);
     }
-    if (*self_0).flags & MYSQLND_DEBUG_TRACE_MEMORY_CALLS as ::core::ffi::c_uint == 0 as ::core::ffi::c_uint
+    if php_zend_type_core::flags_are_clear((*self_0).flags, MYSQLND_DEBUG_TRACE_MEMORY_CALLS as ::core::ffi::c_uint)
         && php_zend_type_core::ptr_is_present((*self_0).skip_functions.is_null())
     {
         let mut p: *mut *const ::core::ffi::c_char = (*self_0).skip_functions;
@@ -2070,7 +2070,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_func_enter_pub(
                     &raw mut (*self_0).call_stack,
                     &raw const mysqlnd_debug_empty_string as *const ::core::ffi::c_void,
                 );
-                if (*self_0).flags & MYSQLND_DEBUG_PROFILE_CALLS as ::core::ffi::c_uint != 0 {
+                if php_zend_type_core::flags_any_set((*self_0).flags, MYSQLND_DEBUG_PROFILE_CALLS as ::core::ffi::c_uint) {
                     let mut some_time: uint64_t = 0 as uint64_t;
                     zend_stack_push(
                         &raw mut (*self_0).call_time_stack,
@@ -2086,7 +2086,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_func_enter_pub(
         &raw mut (*self_0).call_stack,
         &raw const func_name as *const ::core::ffi::c_void,
     );
-    if (*self_0).flags & MYSQLND_DEBUG_PROFILE_CALLS as ::core::ffi::c_uint != 0 {
+    if php_zend_type_core::flags_any_set((*self_0).flags, MYSQLND_DEBUG_PROFILE_CALLS as ::core::ffi::c_uint) {
         let mut some_time_0: uint64_t = 0 as uint64_t;
         zend_stack_push(
             &raw mut (*self_0).call_time_stack,
@@ -2128,12 +2128,12 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_func_leave_pub(
     let mut mine_non_own_time_ptr: *mut uint64_t = ::core::ptr::null_mut::<uint64_t>();
     let mut mine_non_own_time: uint64_t = 0 as uint64_t;
     let mut profile_calls: bool =
-        if (*self_0).flags & MYSQLND_DEBUG_PROFILE_CALLS as ::core::ffi::c_uint != 0 {
+        if php_zend_type_core::flags_any_set((*self_0).flags, MYSQLND_DEBUG_PROFILE_CALLS as ::core::ffi::c_uint) {
             TRUE
         } else {
             FALSE
         } != 0;
-    if (*self_0).flags & MYSQLND_DEBUG_DUMP_TRACE as ::core::ffi::c_uint == 0 as ::core::ffi::c_uint
+    if php_zend_type_core::flags_are_clear((*self_0).flags, MYSQLND_DEBUG_DUMP_TRACE as ::core::ffi::c_uint)
         || php_zend_type_core::ptr_is_absent((*self_0).file_name.is_null())
     {
         return PASS;
@@ -2301,8 +2301,8 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_close_pub(
     mut self_0: *mut MYSQLND_DEBUG,
 ) -> enum_func_status {
     if php_zend_type_core::ptr_is_present((*self_0).stream.is_null()) {
-        if (*self_0).flags & MYSQLND_DEBUG_FLUSH as ::core::ffi::c_uint == 0
-            && (*self_0).flags & MYSQLND_DEBUG_PROFILE_CALLS as ::core::ffi::c_uint != 0
+        if php_zend_type_core::flags_are_clear((*self_0).flags, MYSQLND_DEBUG_FLUSH as ::core::ffi::c_uint)
+            && php_zend_type_core::flags_any_set((*self_0).flags, MYSQLND_DEBUG_PROFILE_CALLS as ::core::ffi::c_uint)
         {
             let mut f_profile: *mut st_mysqlnd_dbg_function_profile =
                 ::core::ptr::null_mut::<st_mysqlnd_dbg_function_profile>();

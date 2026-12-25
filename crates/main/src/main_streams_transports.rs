@@ -2032,7 +2032,7 @@ pub unsafe extern "C" fn _php_stream_xport_create(
             } else {
                 _estrdup(orig_path)
             };
-            if flags & STREAM_XPORT_SERVER == 0 as ::core::ffi::c_int {
+            if php_zend_type_core::flags_are_clear(flags, STREAM_XPORT_SERVER) {
                 if flags & (STREAM_XPORT_CONNECT | STREAM_XPORT_CONNECT_ASYNC) != 0 {
                     if -(1 as ::core::ffi::c_int)
                         == php_stream_xport_connect(

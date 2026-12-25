@@ -3258,7 +3258,7 @@ pub unsafe extern "C" fn phpdbg_get_prompt() -> *const ::core::ffi::c_char {
         }
         pos = pos.wrapping_add(1);
     }
-    if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_IS_COLOURED != 0 {
+    if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IS_COLOURED) {
         ({
             let mut __x: ::core::ffi::c_int = asprintf(
                 (&raw mut phpdbg_globals.prompt as *mut *mut ::core::ffi::c_char)
@@ -3356,7 +3356,7 @@ pub unsafe extern "C" fn phpdbg_safe_class_lookup(
     mut name_length: ::core::ffi::c_int,
     mut ce: *mut *mut zend_class_entry,
 ) -> ::core::ffi::c_int {
-    if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_IN_SIGNAL_HANDLER != 0 {
+    if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IN_SIGNAL_HANDLER) {
         if php_zend_type_core::ptr_is_absent(name.is_null()) || php_zend_type_core::value_is_zero(name_length) {
             return FAILURE as ::core::ffi::c_int;
         }

@@ -2017,7 +2017,7 @@ unsafe extern "C" fn php_glob_stream_opener(
             return ::core::ptr::null_mut::<php_stream>();
         }
     }
-    if options & STREAM_DISABLE_OPEN_BASEDIR == 0 as ::core::ffi::c_int {
+    if php_zend_type_core::flags_are_clear(options, STREAM_DISABLE_OPEN_BASEDIR) {
         (*pglob).open_basedir_used = true_0 != 0;
         i = 0 as ::core::ffi::c_int;
         while (i as size_t) < (*pglob).glob.gl_pathc {

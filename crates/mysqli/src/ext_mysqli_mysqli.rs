@@ -5154,9 +5154,7 @@ pub unsafe extern "C" fn mysqli_write_property(
                 if !zend_verify_property_type(
                     prop,
                     &raw mut tmp,
-                    (*(*executor_globals.current_execute_data).func)
-                        .common
-                        .fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t != 0 as uint32_t,
+                    php_zend_type_core::flags_any_set((*(*executor_globals.current_execute_data).func).common.fn_flags, ZEND_ACC_STRICT_TYPES as uint32_t),
                 ) {
                     zval_ptr_dtor(&raw mut tmp);
                     return &raw mut executor_globals.error_zval;

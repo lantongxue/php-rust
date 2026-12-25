@@ -2720,26 +2720,26 @@ unsafe extern "C" fn php_firebird_get_token(
             }
         }
         _ => {
-            if php_firebird_classes(c) as ::core::ffi::c_int & CHR_DIGIT as ::core::ffi::c_int != 0
+            if php_zend_type_core::flags_any_set(php_firebird_classes(c) as ::core::ffi::c_int, CHR_DIGIT as ::core::ffi::c_int)
             {
                 while p < end
-                    && php_firebird_classes(*p) as ::core::ffi::c_int & CHR_DIGIT as ::core::ffi::c_int != 0
+                    && php_zend_type_core::flags_any_set(php_firebird_classes(*p) as ::core::ffi::c_int, CHR_DIGIT as ::core::ffi::c_int)
                 {
                     p = p.offset(1);
                 }
                 ret = ttOther;
-            } else if php_firebird_classes(c) as ::core::ffi::c_int & CHR_IDENT as ::core::ffi::c_int != 0
+            } else if php_zend_type_core::flags_any_set(php_firebird_classes(c) as ::core::ffi::c_int, CHR_IDENT as ::core::ffi::c_int)
             {
                 while p < end
-                    && php_firebird_classes(*p) as ::core::ffi::c_int & CHR_IDENT as ::core::ffi::c_int != 0
+                    && php_zend_type_core::flags_any_set(php_firebird_classes(*p) as ::core::ffi::c_int, CHR_IDENT as ::core::ffi::c_int)
                 {
                     p = p.offset(1);
                 }
                 ret = ttIdent;
-            } else if php_firebird_classes(c) as ::core::ffi::c_int & CHR_WHITE as ::core::ffi::c_int != 0
+            } else if php_zend_type_core::flags_any_set(php_firebird_classes(c) as ::core::ffi::c_int, CHR_WHITE as ::core::ffi::c_int)
             {
                 while p < end
-                    && php_firebird_classes(*p) as ::core::ffi::c_int & CHR_WHITE as ::core::ffi::c_int != 0
+                    && php_zend_type_core::flags_any_set(php_firebird_classes(*p) as ::core::ffi::c_int, CHR_WHITE as ::core::ffi::c_int)
                 {
                     p = p.offset(1);
                 }

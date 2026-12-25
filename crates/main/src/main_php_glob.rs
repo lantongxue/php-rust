@@ -969,7 +969,7 @@ unsafe extern "C" fn glob2(
         q = pathend;
         p = pattern;
         while *p as ::core::ffi::c_int != EOS && !(*p as ::core::ffi::c_int == '/' as i32) {
-            if *p as ::core::ffi::c_int & M_QUOTE != 0 as ::core::ffi::c_int {
+            if php_zend_type_core::flags_any_set(*p as ::core::ffi::c_int, M_QUOTE) {
                 anymeta = 1 as ::core::ffi::c_int;
             }
             if q.offset(1 as ::core::ffi::c_int as isize) > pathend_last {
@@ -1175,7 +1175,7 @@ unsafe extern "C" fn globextend(
                 }
             }
             (*pglob).gl_pathv = pathv;
-            if (*pglob).gl_flags & PHP_GLOB_KEEPSTAT != 0 as ::core::ffi::c_int {
+            if php_zend_type_core::flags_any_set((*pglob).gl_flags, PHP_GLOB_KEEPSTAT) {
                 statv = reallocarray(
                     (*pglob).gl_statv as *mut ::core::ffi::c_void,
                     newn,
@@ -1304,7 +1304,7 @@ unsafe extern "C" fn globextend(
         if php_zend_type_core::ptr_is_present((*pglob).gl_pathv.is_null()) && !(*(*pglob).gl_pathv.offset(i as isize)).is_null() {
             free(*(*pglob).gl_pathv.offset(i as isize) as *mut ::core::ffi::c_void);
         }
-        if (*pglob).gl_flags & PHP_GLOB_KEEPSTAT != 0 as ::core::ffi::c_int
+        if php_zend_type_core::flags_any_set((*pglob).gl_flags, PHP_GLOB_KEEPSTAT)
             && php_zend_type_core::ptr_is_present((*pglob).gl_pathv.is_null())
             && !(*(*pglob).gl_pathv.offset(i as isize)).is_null()
         {

@@ -6261,7 +6261,7 @@ pub unsafe extern "C" fn mb_convert_kana_codepoint(
     mut second: *mut uint32_t,
     mut mode: ::core::ffi::c_uint,
 ) -> uint32_t {
-    if mode & MBFL_HAN2ZEN_ALL as ::core::ffi::c_uint != 0
+    if php_zend_type_core::flags_any_set(mode, MBFL_HAN2ZEN_ALL as ::core::ffi::c_uint)
         && c >= 0x21 as uint32_t
         && c <= 0x7d as uint32_t
         && c != '"' as i32 as uint32_t
@@ -6270,24 +6270,24 @@ pub unsafe extern "C" fn mb_convert_kana_codepoint(
     {
         return c.wrapping_add(0xfee0 as uint32_t);
     }
-    if mode & MBFL_HAN2ZEN_ALPHA as ::core::ffi::c_uint != 0
+    if php_zend_type_core::flags_any_set(mode, MBFL_HAN2ZEN_ALPHA as ::core::ffi::c_uint)
         && (c >= 'A' as i32 as uint32_t && c <= 'Z' as i32 as uint32_t
             || c >= 'a' as i32 as uint32_t && c <= 'z' as i32 as uint32_t)
     {
         return c.wrapping_add(0xfee0 as uint32_t);
     }
-    if mode & MBFL_HAN2ZEN_NUMERIC as ::core::ffi::c_uint != 0
+    if php_zend_type_core::flags_any_set(mode, MBFL_HAN2ZEN_NUMERIC as ::core::ffi::c_uint)
         && c >= '0' as i32 as uint32_t
         && c <= '9' as i32 as uint32_t
     {
         return c.wrapping_add(0xfee0 as uint32_t);
     }
-    if mode & MBFL_HAN2ZEN_SPACE as ::core::ffi::c_uint != 0 && c == ' ' as i32 as uint32_t {
+    if php_zend_type_core::flags_any_set(mode, MBFL_HAN2ZEN_SPACE as ::core::ffi::c_uint) && c == ' ' as i32 as uint32_t {
         return 0x3000 as uint32_t;
     }
     if mode & (MBFL_HAN2ZEN_KATAKANA | MBFL_HAN2ZEN_HIRAGANA) as ::core::ffi::c_uint != 0 {
-        if mode & MBFL_HAN2ZEN_KATAKANA as ::core::ffi::c_uint != 0
-            && mode & MBFL_HAN2ZEN_GLUE as ::core::ffi::c_uint != 0
+        if php_zend_type_core::flags_any_set(mode, MBFL_HAN2ZEN_KATAKANA as ::core::ffi::c_uint)
+            && php_zend_type_core::flags_any_set(mode, MBFL_HAN2ZEN_GLUE as ::core::ffi::c_uint)
         {
             if c >= 0xff61 as uint32_t && c <= 0xff9f as uint32_t {
                 let mut n: ::core::ffi::c_int =
@@ -6321,8 +6321,8 @@ pub unsafe extern "C" fn mb_convert_kana_codepoint(
                     as uint32_t;
             }
         }
-        if mode & MBFL_HAN2ZEN_HIRAGANA as ::core::ffi::c_uint != 0
-            && mode & MBFL_HAN2ZEN_GLUE as ::core::ffi::c_uint != 0
+        if php_zend_type_core::flags_any_set(mode, MBFL_HAN2ZEN_HIRAGANA as ::core::ffi::c_uint)
+            && php_zend_type_core::flags_any_set(mode, MBFL_HAN2ZEN_GLUE as ::core::ffi::c_uint)
         {
             if c >= 0xff61 as uint32_t && c <= 0xff9f as uint32_t {
                 let mut n_0: ::core::ffi::c_int =
@@ -6352,7 +6352,7 @@ pub unsafe extern "C" fn mb_convert_kana_codepoint(
                     as uint32_t;
             }
         }
-        if mode & MBFL_HAN2ZEN_KATAKANA as ::core::ffi::c_uint != 0
+        if php_zend_type_core::flags_any_set(mode, MBFL_HAN2ZEN_KATAKANA as ::core::ffi::c_uint)
             && c >= 0xff61 as uint32_t
             && c <= 0xff9f as uint32_t
         {
@@ -6360,7 +6360,7 @@ pub unsafe extern "C" fn mb_convert_kana_codepoint(
                 + hankana2zenkana_table[c.wrapping_sub(0xff60 as uint32_t) as usize]
                     as ::core::ffi::c_int) as uint32_t;
         }
-        if mode & MBFL_HAN2ZEN_HIRAGANA as ::core::ffi::c_uint != 0
+        if php_zend_type_core::flags_any_set(mode, MBFL_HAN2ZEN_HIRAGANA as ::core::ffi::c_uint)
             && c >= 0xff61 as uint32_t
             && c <= 0xff9f as uint32_t
         {
@@ -6369,7 +6369,7 @@ pub unsafe extern "C" fn mb_convert_kana_codepoint(
                     as ::core::ffi::c_int) as uint32_t;
         }
     }
-    if mode & MBFL_HAN2ZEN_SPECIAL as ::core::ffi::c_uint != 0 {
+    if php_zend_type_core::flags_any_set(mode, MBFL_HAN2ZEN_SPECIAL as ::core::ffi::c_uint) {
         if c == '\\' as i32 as uint32_t || c == 0xa5 as uint32_t {
             return 0xffe5 as uint32_t;
         }
@@ -6388,7 +6388,7 @@ pub unsafe extern "C" fn mb_convert_kana_codepoint(
             as ::core::ffi::c_uint
         != 0
     {
-        if mode & MBFL_ZEN2HAN_ALL as ::core::ffi::c_uint != 0
+        if php_zend_type_core::flags_any_set(mode, MBFL_ZEN2HAN_ALL as ::core::ffi::c_uint)
             && c >= 0xff01 as uint32_t
             && c <= 0xff5d as uint32_t
             && c != 0xff02 as uint32_t
@@ -6397,26 +6397,26 @@ pub unsafe extern "C" fn mb_convert_kana_codepoint(
         {
             return c.wrapping_sub(0xfee0 as uint32_t);
         }
-        if mode & MBFL_ZEN2HAN_ALPHA as ::core::ffi::c_uint != 0
+        if php_zend_type_core::flags_any_set(mode, MBFL_ZEN2HAN_ALPHA as ::core::ffi::c_uint)
             && (c >= 0xff21 as uint32_t && c <= 0xff3a as uint32_t
                 || c >= 0xff41 as uint32_t && c <= 0xff5a as uint32_t)
         {
             return c.wrapping_sub(0xfee0 as uint32_t);
         }
-        if mode & MBFL_ZEN2HAN_NUMERIC as ::core::ffi::c_uint != 0
+        if php_zend_type_core::flags_any_set(mode, MBFL_ZEN2HAN_NUMERIC as ::core::ffi::c_uint)
             && (c >= 0xff10 as uint32_t && c <= 0xff19 as uint32_t)
         {
             return c.wrapping_sub(0xfee0 as uint32_t);
         }
-        if mode & MBFL_ZEN2HAN_SPACE as ::core::ffi::c_uint != 0 && c == 0x3000 as uint32_t {
+        if php_zend_type_core::flags_any_set(mode, MBFL_ZEN2HAN_SPACE as ::core::ffi::c_uint) && c == 0x3000 as uint32_t {
             return ' ' as i32 as uint32_t;
         }
-        if mode & MBFL_ZEN2HAN_ALL as ::core::ffi::c_uint != 0 && c == 0x2212 as uint32_t {
+        if php_zend_type_core::flags_any_set(mode, MBFL_ZEN2HAN_ALL as ::core::ffi::c_uint) && c == 0x2212 as uint32_t {
             return '-' as i32 as uint32_t;
         }
     }
     if mode & (MBFL_ZEN2HAN_KATAKANA | MBFL_ZEN2HAN_HIRAGANA) as ::core::ffi::c_uint != 0 {
-        if mode & MBFL_ZEN2HAN_KATAKANA as ::core::ffi::c_uint != 0
+        if php_zend_type_core::flags_any_set(mode, MBFL_ZEN2HAN_KATAKANA as ::core::ffi::c_uint)
             && c >= 0x30a1 as uint32_t
             && c <= 0x30f4 as uint32_t
         {
@@ -6431,7 +6431,7 @@ pub unsafe extern "C" fn mb_convert_kana_codepoint(
                 + zenkana2hankana_table[n_1 as usize][0 as ::core::ffi::c_int as usize]
                     as ::core::ffi::c_int) as uint32_t;
         }
-        if mode & MBFL_ZEN2HAN_HIRAGANA as ::core::ffi::c_uint != 0
+        if php_zend_type_core::flags_any_set(mode, MBFL_ZEN2HAN_HIRAGANA as ::core::ffi::c_uint)
             && c >= 0x3041 as uint32_t
             && c <= 0x3093 as uint32_t
         {
@@ -6472,14 +6472,14 @@ pub unsafe extern "C" fn mb_convert_kana_codepoint(
         }
     }
     if mode & (MBFL_ZENKAKU_HIRA2KATA | MBFL_ZENKAKU_KATA2HIRA) as ::core::ffi::c_uint != 0 {
-        if mode & MBFL_ZENKAKU_HIRA2KATA as ::core::ffi::c_uint != 0
+        if php_zend_type_core::flags_any_set(mode, MBFL_ZENKAKU_HIRA2KATA as ::core::ffi::c_uint)
             && (c >= 0x3041 as uint32_t && c <= 0x3093 as uint32_t
                 || c == 0x309d as uint32_t
                 || c == 0x309e as uint32_t)
         {
             return c.wrapping_add(0x60 as uint32_t);
         }
-        if mode & MBFL_ZENKAKU_KATA2HIRA as ::core::ffi::c_uint != 0
+        if php_zend_type_core::flags_any_set(mode, MBFL_ZENKAKU_KATA2HIRA as ::core::ffi::c_uint)
             && (c >= 0x30a1 as uint32_t && c <= 0x30f3 as uint32_t
                 || c == 0x30fd as uint32_t
                 || c == 0x30fe as uint32_t)
@@ -6487,7 +6487,7 @@ pub unsafe extern "C" fn mb_convert_kana_codepoint(
             return c.wrapping_sub(0x60 as uint32_t);
         }
     }
-    if mode & MBFL_ZEN2HAN_SPECIAL as ::core::ffi::c_uint != 0 {
+    if php_zend_type_core::flags_any_set(mode, MBFL_ZEN2HAN_SPECIAL as ::core::ffi::c_uint) {
         if c == 0xffe5 as uint32_t || c == 0xff3c as uint32_t {
             return '\\' as i32 as uint32_t;
         }

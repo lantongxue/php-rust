@@ -1959,7 +1959,7 @@ pub unsafe extern "C" fn phpdbg_process_print(
                 );
                 phpdbg_globals.last_was_newline = 1 as ::core::ffi::c_int != 0;
             }
-            if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_IS_COLOURED != 0
+            if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IS_COLOURED)
             {
                 msgoutlen = _phpdbg_asprintf(
                     &raw mut msgout,
@@ -1991,7 +1991,7 @@ pub unsafe extern "C" fn phpdbg_process_print(
                 );
                 phpdbg_globals.last_was_newline = 1 as ::core::ffi::c_int != 0;
             }
-            if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_IS_COLOURED != 0
+            if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IS_COLOURED)
             {
                 msgoutlen = _phpdbg_asprintf(
                     &raw mut msgout,
@@ -2141,7 +2141,7 @@ pub unsafe extern "C" fn phpdbg_output_err_buf(
     let mut args_0: crate::valist::VaListImpl;
     let mut errbuf_active: ::core::ffi::c_int = phpdbg_globals.err_buf.active
         as ::core::ffi::c_int;
-    if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_DISCARD_OUTPUT != 0 {
+    if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_DISCARD_OUTPUT) {
         return 0 as ::core::ffi::c_int;
     }
     phpdbg_globals.err_buf.active = 0 as ::core::ffi::c_int != 0;
@@ -2165,7 +2165,7 @@ pub unsafe extern "C" fn phpdbg_print(
 ) -> ::core::ffi::c_int {
     let mut args_0: crate::valist::VaListImpl;
     let mut len: ::core::ffi::c_int = 0;
-    if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_DISCARD_OUTPUT != 0 {
+    if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_DISCARD_OUTPUT) {
         return 0 as ::core::ffi::c_int;
     }
     args_0 = crate::valist::VaListImpl::from_va_list(args.clone());
@@ -2202,7 +2202,7 @@ pub unsafe extern "C" fn phpdbg_out_internal(
     >();
     let mut buflen: ::core::ffi::c_int = 0;
     let mut len: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_DISCARD_OUTPUT != 0 {
+    if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_DISCARD_OUTPUT) {
         return 0 as ::core::ffi::c_int;
     }
     args_0 = crate::valist::VaListImpl::from_va_list(args.clone());

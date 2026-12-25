@@ -1667,7 +1667,7 @@ pub unsafe extern "C" fn _php_stream_cast(
     }
     if (*stream).writepos - (*stream).readpos > 0 as zend_off_t
         && (*stream).fclose_stdiocast() as ::core::ffi::c_int != PHP_STREAM_FCLOSE_FOPENCOOKIE
-        && flags & PHP_STREAM_CAST_INTERNAL == 0 as ::core::ffi::c_int
+        && php_zend_type_core::flags_are_clear(flags, PHP_STREAM_CAST_INTERNAL)
     {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -1736,7 +1736,7 @@ pub unsafe extern "C" fn _php_stream_make_seekable(
         return PHP_STREAM_FAILED;
     }
     *newstream = ::core::ptr::null_mut::<php_stream>();
-    if flags & PHP_STREAM_FORCE_CONVERSION == 0 as ::core::ffi::c_int
+    if php_zend_type_core::flags_are_clear(flags, PHP_STREAM_FORCE_CONVERSION)
         && (*(*origstream).ops).seek.is_some()
     {
         *newstream = origstream;

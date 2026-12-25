@@ -4218,7 +4218,7 @@ unsafe extern "C" fn zm_shutdown_phpdbg(
 ) -> zend_result {
     zend_hash_destroy(&raw mut phpdbg_globals.registered);
     phpdbg_destroy_watchpoints();
-    if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_IS_QUITTING == 0 {
+    if php_zend_type_core::flags_are_clear(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IS_QUITTING) {
         phpdbg_print(
             P_NOTICE as ::core::ffi::c_int,
             phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
@@ -5366,7 +5366,7 @@ unsafe extern "C" fn php_sapi_phpdbg_log_message(
     mut syslog_type_int: ::core::ffi::c_int,
 ) {
     if phpdbg_booted {
-        if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_IN_EVAL != 0 {
+        if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IN_EVAL) {
             phpdbg_print(
                 P_ERROR as ::core::ffi::c_int,
                 phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
@@ -5381,7 +5381,7 @@ unsafe extern "C" fn php_sapi_phpdbg_log_message(
             b"%s\0" as *const u8 as *const ::core::ffi::c_char,
             message,
         );
-        if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_PREVENT_INTERACTIVE != 0
+        if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_PREVENT_INTERACTIVE)
         {
             return;
         }
@@ -5411,7 +5411,7 @@ unsafe extern "C" fn php_sapi_phpdbg_log_message(
                     PHPDBG_LEAVE | PHPDBG_FINISH | PHPDBG_UNTIL | PHPDBG_NEXT => return,
                     _ => {}
                 }
-                if !(phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_IS_STOPPING == 0)
+                if !(php_zend_type_core::flags_are_clear(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IS_STOPPING))
                 {
                     break;
                 }
@@ -6061,8 +6061,8 @@ unsafe extern "C" fn phpdbg_welcome(mut cleaning: bool) {
 }
 #[inline]
 unsafe extern "C" fn phpdbg_sigint_handler(mut signo: ::core::ffi::c_int) {
-    if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_IS_INTERACTIVE == 0 {
-        if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_IS_SIGNALED != 0 {
+    if php_zend_type_core::flags_are_clear(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IS_INTERACTIVE) {
+        if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IS_SIGNALED) {
             let mut mem: [::core::ffi::c_char; 4194305] = [0; 4194305];
             phpdbg_set_sigsafe_mem(&raw mut mem as *mut ::core::ffi::c_char);
             let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
@@ -6083,7 +6083,7 @@ unsafe extern "C" fn phpdbg_sigint_handler(mut signo: ::core::ffi::c_int) {
             phpdbg_clear_sigsafe_mem();
             phpdbg_globals.flags = (phpdbg_globals.flags as ::core::ffi::c_ulonglong
                 & !PHPDBG_IS_SIGNALED) as uint64_t;
-            if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_IS_STOPPING != 0
+            if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IS_STOPPING)
             {
                 _zend_bailout(
                     b"/home/hatch/workspace/php-src/sapi/phpdbg/phpdbg.c\0" as *const u8
@@ -6094,7 +6094,7 @@ unsafe extern "C" fn phpdbg_sigint_handler(mut signo: ::core::ffi::c_int) {
         } else {
             phpdbg_globals.flags = (phpdbg_globals.flags as ::core::ffi::c_ulonglong
                 | PHPDBG_IS_SIGNALED) as uint64_t;
-            if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_PREVENT_INTERACTIVE != 0
+            if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_PREVENT_INTERACTIVE)
             {
                 phpdbg_globals.flags = (phpdbg_globals.flags as ::core::ffi::c_ulonglong
                     | PHPDBG_HAS_PAGINATION) as uint64_t;
@@ -7040,7 +7040,7 @@ unsafe fn main_0(
                     phpdbg_globals.flags = (phpdbg_globals.flags
                         as ::core::ffi::c_ulonglong & !PHPDBG_IS_INITIALIZING)
                         as uint64_t;
-                    if !(phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_IS_QUITTING != 0)
+                    if !(php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IS_QUITTING))
                     {
                         if php_zend_type_core::ptr_is_present(read_from_stdin.is_null()) {
                             if *read_from_stdin.offset(0 as ::core::ffi::c_int as isize)
@@ -7264,7 +7264,7 @@ unsafe fn main_0(
                                             );
                                         } else {
                                             executor_globals.bailout = __orig_bailout_6;
-                                            if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_IS_CLEANING != 0
+                                            if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IS_CLEANING)
                                             {
                                                 let mut bp_tmp_str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
                                                     ::core::ffi::c_char,
@@ -7286,7 +7286,7 @@ unsafe fn main_0(
                                             }
                                         }
                                         executor_globals.bailout = __orig_bailout_6;
-                                        if !(phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_IS_STOPPING == 0)
+                                        if !(php_zend_type_core::flags_are_clear(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IS_STOPPING))
                                         {
                                             break;
                                         }
@@ -7324,7 +7324,7 @@ unsafe fn main_0(
                 if php_zend_type_core::ptr_is_present(ini_override.is_null()) {
                     free(ini_override as *mut ::core::ffi::c_void);
                 }
-                if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_IS_RUNNING == 0
+                if php_zend_type_core::flags_are_clear(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IS_RUNNING)
                 {
                     is_exit = !phpdbg_globals.in_execution;
                     compiler_globals.unclean_shutdown = is_exit as ::core::ffi::c_int
@@ -7437,7 +7437,7 @@ unsafe fn main_0(
                     exit_status = executor_globals.exit_status;
                 }
                 php_output_deactivate();
-                if phpdbg_globals.flags as ::core::ffi::c_ulonglong & PHPDBG_IS_QUITTING == 0
+                if php_zend_type_core::flags_are_clear(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IS_QUITTING)
                 {
                     phpdbg_globals.flags = (phpdbg_globals.flags
                         as ::core::ffi::c_ulonglong | PHPDBG_IS_QUITTING) as uint64_t;

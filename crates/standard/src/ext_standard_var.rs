@@ -2697,7 +2697,7 @@ unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted) {
         != 0
     {
         let mut zv: *mut zval = &raw mut (*(ref_0 as *mut zend_reference)).val;
-        if !((*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE != 0 as ::core::ffi::c_int)
+        if !(php_zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE))
         {
             return;
         }
@@ -5267,7 +5267,7 @@ unsafe extern "C" fn php_var_serialize_get_sleep_props(
                     (*(*ce).name).len,
                     &raw mut (*name).val as *mut ::core::ffi::c_char,
                     (*name).len,
-                    (*ce).type_0 as ::core::ffi::c_int & ZEND_INTERNAL_CLASS != 0,
+                    php_zend_type_core::flags_any_set((*ce).type_0 as ::core::ffi::c_int, ZEND_INTERNAL_CLASS),
                 );
                 if php_var_serialize_try_add_sleep_prop(ht, props, priv_name, name, struc)
                     == SUCCESS as ::core::ffi::c_int
@@ -5286,7 +5286,7 @@ unsafe extern "C" fn php_var_serialize_get_sleep_props(
                             1 as size_t,
                             &raw mut (*name).val as *mut ::core::ffi::c_char,
                             (*name).len,
-                            (*ce).type_0 as ::core::ffi::c_int & ZEND_INTERNAL_CLASS != 0,
+                            php_zend_type_core::flags_any_set((*ce).type_0 as ::core::ffi::c_int, ZEND_INTERNAL_CLASS),
                         );
                         if php_var_serialize_try_add_sleep_prop(ht, props, prot_name, name, struc)
                             == SUCCESS as ::core::ffi::c_int

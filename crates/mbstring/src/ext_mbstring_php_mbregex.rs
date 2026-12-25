@@ -3043,7 +3043,7 @@ unsafe extern "C" fn _php_mb_regex_get_option_string(
     let mut len_req: size_t = 0 as size_t;
     let mut p: *mut ::core::ffi::c_char = str;
     let mut c: ::core::ffi::c_char = 0;
-    if option as ::core::ffi::c_uint & ONIG_OPTION_IGNORECASE != 0 as ::core::ffi::c_uint {
+    if php_zend_type_core::flags_any_set(option as ::core::ffi::c_uint, ONIG_OPTION_IGNORECASE) {
         if php_zend_type_core::value_is_positive(len_left) {
             len_left = len_left.wrapping_sub(1);
             let fresh0 = p;
@@ -3052,7 +3052,7 @@ unsafe extern "C" fn _php_mb_regex_get_option_string(
         }
         len_req = len_req.wrapping_add(1);
     }
-    if option as ::core::ffi::c_uint & ONIG_OPTION_EXTEND != 0 as ::core::ffi::c_uint {
+    if php_zend_type_core::flags_any_set(option as ::core::ffi::c_uint, ONIG_OPTION_EXTEND) {
         if php_zend_type_core::value_is_positive(len_left) {
             len_left = len_left.wrapping_sub(1);
             let fresh1 = p;
@@ -3072,7 +3072,7 @@ unsafe extern "C" fn _php_mb_regex_get_option_string(
         }
         len_req = len_req.wrapping_add(1);
     } else {
-        if option as ::core::ffi::c_uint & ONIG_OPTION_MULTILINE != 0 as ::core::ffi::c_uint {
+        if php_zend_type_core::flags_any_set(option as ::core::ffi::c_uint, ONIG_OPTION_MULTILINE) {
             if php_zend_type_core::value_is_positive(len_left) {
                 len_left = len_left.wrapping_sub(1);
                 let fresh3 = p;
@@ -3081,7 +3081,7 @@ unsafe extern "C" fn _php_mb_regex_get_option_string(
             }
             len_req = len_req.wrapping_add(1);
         }
-        if option as ::core::ffi::c_uint & ONIG_OPTION_SINGLELINE != 0 as ::core::ffi::c_uint {
+        if php_zend_type_core::flags_any_set(option as ::core::ffi::c_uint, ONIG_OPTION_SINGLELINE) {
             if php_zend_type_core::value_is_positive(len_left) {
                 len_left = len_left.wrapping_sub(1);
                 let fresh4 = p;
@@ -3091,7 +3091,7 @@ unsafe extern "C" fn _php_mb_regex_get_option_string(
             len_req = len_req.wrapping_add(1);
         }
     }
-    if option as ::core::ffi::c_uint & ONIG_OPTION_FIND_LONGEST != 0 as ::core::ffi::c_uint {
+    if php_zend_type_core::flags_any_set(option as ::core::ffi::c_uint, ONIG_OPTION_FIND_LONGEST) {
         if php_zend_type_core::value_is_positive(len_left) {
             len_left = len_left.wrapping_sub(1);
             let fresh5 = p;
@@ -3100,7 +3100,7 @@ unsafe extern "C" fn _php_mb_regex_get_option_string(
         }
         len_req = len_req.wrapping_add(1);
     }
-    if option as ::core::ffi::c_uint & ONIG_OPTION_FIND_NOT_EMPTY != 0 as ::core::ffi::c_uint {
+    if php_zend_type_core::flags_any_set(option as ::core::ffi::c_uint, ONIG_OPTION_FIND_NOT_EMPTY) {
         if php_zend_type_core::value_is_positive(len_left) {
             len_left = len_left.wrapping_sub(1);
             let fresh6 = p;

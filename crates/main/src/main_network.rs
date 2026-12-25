@@ -2618,9 +2618,9 @@ pub unsafe extern "C" fn php_network_bind_socket_to_local_addr(
                             as *const ::core::ffi::c_void,
                         ::core::mem::size_of::<::core::ffi::c_int>() as socklen_t,
                     );
-                    if sockopts & STREAM_SOCKOP_IPV6_V6ONLY as ::core::ffi::c_long != 0 {
+                    if php_zend_type_core::flags_any_set(sockopts, STREAM_SOCKOP_IPV6_V6ONLY as ::core::ffi::c_long) {
                         let mut ipv6_val: ::core::ffi::c_int =
-                            (sockopts & STREAM_SOCKOP_IPV6_V6ONLY_ENABLED as ::core::ffi::c_long != 0) as ::core::ffi::c_int;
+                            (php_zend_type_core::flags_any_set(sockopts, STREAM_SOCKOP_IPV6_V6ONLY_ENABLED as ::core::ffi::c_long)) as ::core::ffi::c_int;
                         setsockopt(
                             sock as ::core::ffi::c_int,
                             IPPROTO_IPV6 as ::core::ffi::c_int,
@@ -2630,7 +2630,7 @@ pub unsafe extern "C" fn php_network_bind_socket_to_local_addr(
                             ::core::mem::size_of::<::core::ffi::c_int>() as socklen_t,
                         );
                     }
-                    if sockopts & STREAM_SOCKOP_SO_REUSEPORT as ::core::ffi::c_long != 0 {
+                    if php_zend_type_core::flags_any_set(sockopts, STREAM_SOCKOP_SO_REUSEPORT as ::core::ffi::c_long) {
                         setsockopt(
                             sock as ::core::ffi::c_int,
                             SOL_SOCKET,
@@ -2640,7 +2640,7 @@ pub unsafe extern "C" fn php_network_bind_socket_to_local_addr(
                             ::core::mem::size_of::<::core::ffi::c_int>() as socklen_t,
                         );
                     }
-                    if sockopts & STREAM_SOCKOP_SO_BROADCAST as ::core::ffi::c_long != 0 {
+                    if php_zend_type_core::flags_any_set(sockopts, STREAM_SOCKOP_SO_BROADCAST as ::core::ffi::c_long) {
                         setsockopt(
                             sock as ::core::ffi::c_int,
                             SOL_SOCKET,
@@ -2650,7 +2650,7 @@ pub unsafe extern "C" fn php_network_bind_socket_to_local_addr(
                             ::core::mem::size_of::<::core::ffi::c_int>() as socklen_t,
                         );
                     }
-                    if sockopts & STREAM_SOCKOP_TCP_NODELAY as ::core::ffi::c_long != 0 {
+                    if php_zend_type_core::flags_any_set(sockopts, STREAM_SOCKOP_TCP_NODELAY as ::core::ffi::c_long) {
                         setsockopt(
                             sock as ::core::ffi::c_int,
                             IPPROTO_TCP as ::core::ffi::c_int,
@@ -3257,7 +3257,7 @@ pub unsafe extern "C" fn php_network_connect_socket_to_host(
                         *error_string = ::core::ptr::null_mut::<zend_string>();
                     }
                     let mut val_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-                    if sockopts & STREAM_SOCKOP_SO_BROADCAST as ::core::ffi::c_long != 0 {
+                    if php_zend_type_core::flags_any_set(sockopts, STREAM_SOCKOP_SO_BROADCAST as ::core::ffi::c_long) {
                         setsockopt(
                             sock as ::core::ffi::c_int,
                             SOL_SOCKET,
@@ -3268,7 +3268,7 @@ pub unsafe extern "C" fn php_network_connect_socket_to_host(
                         );
                     }
                     let mut val_1: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-                    if sockopts & STREAM_SOCKOP_TCP_NODELAY as ::core::ffi::c_long != 0 {
+                    if php_zend_type_core::flags_any_set(sockopts, STREAM_SOCKOP_TCP_NODELAY as ::core::ffi::c_long) {
                         setsockopt(
                             sock as ::core::ffi::c_int,
                             IPPROTO_TCP as ::core::ffi::c_int,

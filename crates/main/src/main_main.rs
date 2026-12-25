@@ -5120,7 +5120,7 @@ pub unsafe extern "C" fn php_verror(
         if php_zend_type_core::ptr_is_present(function.is_null()) && strlen(function) != 0 {
             is_function = 1 as ::core::ffi::c_int;
             class_name = get_active_class_name(&raw mut space);
-        } else if executor_globals.flags as ::core::ffi::c_int & EG_FLAGS_IN_SHUTDOWN != 0 {
+        } else if php_zend_type_core::flags_any_set(executor_globals.flags as ::core::ffi::c_int, EG_FLAGS_IN_SHUTDOWN) {
             function = b"PHP Request Shutdown\0" as *const u8 as *const ::core::ffi::c_char;
         } else {
             function = b"Unknown\0" as *const u8 as *const ::core::ffi::c_char;

@@ -5018,7 +5018,7 @@ pub unsafe extern "C" fn lxb_url_path_slow_path(
                     current_block = 17809788131590720680;
                     break;
                 }
-                if lxb_url_map[c as usize] as ::core::ffi::c_int & LXB_URL_MAP_PATH as ::core::ffi::c_int != 0
+                if php_zend_type_core::flags_any_set(lxb_url_map[c as usize] as ::core::ffi::c_int, LXB_URL_MAP_PATH as ::core::ffi::c_int)
                 {
                     if sbuf.offset(4 as ::core::ffi::c_int as isize)
                         >= sbuf_end as *mut lxb_char_t
@@ -8717,7 +8717,7 @@ unsafe extern "C" fn lxb_url_search_params_length(
     while p < end {
         let fresh50 = p;
         p = p.offset(1);
-        if lxb_url_map[*fresh50 as usize] as ::core::ffi::c_int & LXB_URL_MAP_X_WWW_FORM as ::core::ffi::c_int != 0
+        if php_zend_type_core::flags_any_set(lxb_url_map[*fresh50 as usize] as ::core::ffi::c_int, LXB_URL_MAP_X_WWW_FORM as ::core::ffi::c_int)
         {
             length = length.wrapping_add(2 as size_t);
         }
@@ -8739,7 +8739,7 @@ unsafe extern "C" fn lxb_url_search_params_to_buf(
             let fresh45 = buf;
             buf = buf.offset(1);
             *fresh45 = '+' as i32 as lxb_char_t;
-        } else if lxb_url_map[c as usize] as ::core::ffi::c_int & LXB_URL_MAP_X_WWW_FORM as ::core::ffi::c_int != 0
+        } else if php_zend_type_core::flags_any_set(lxb_url_map[c as usize] as ::core::ffi::c_int, LXB_URL_MAP_X_WWW_FORM as ::core::ffi::c_int)
         {
             let fresh46 = buf;
             buf = buf.offset(1);
