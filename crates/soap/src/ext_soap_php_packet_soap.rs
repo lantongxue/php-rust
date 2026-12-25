@@ -2006,7 +2006,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2080,7 +2080,7 @@ unsafe extern "C" fn zend_hash_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_find(ht, key);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_falloc(
@@ -2090,7 +2090,7 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if (*str).s.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         current_block_11 = 9439422952634714499;
     } else {
         len = len.wrapping_add((*(*str).s).len);
@@ -2139,7 +2139,7 @@ unsafe extern "C" fn smart_str_alloc(
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_free_ex(mut str: *mut smart_str, mut persistent: bool) {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         zend_string_release_ex((*str).s as *mut zend_string, persistent);
         (*str).s = ::core::ptr::null_mut::<zend_string>();
     }
@@ -2151,7 +2151,7 @@ unsafe extern "C" fn smart_str_free(mut str: *mut smart_str) {
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_0(mut str: *mut smart_str) {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         *(&raw mut (*(*str).s).val as *mut ::core::ffi::c_char)
             .offset((*(*str).s).len as isize) = '\0' as i32 as ::core::ffi::c_char;
     }
@@ -2311,7 +2311,7 @@ pub unsafe extern "C" fn parse_packet_soap(
         buffer as *const ::core::ffi::c_void,
         buffer_size as size_t,
     );
-    if response.is_null() {
+    if php_zend_type_core::ptr_is_absent(response.is_null()) {
         add_soap_fault(
             this_ptr,
             b"Client\0" as *const u8 as *const ::core::ffi::c_char
@@ -2340,11 +2340,11 @@ pub unsafe extern "C" fn parse_packet_soap(
     }
     env = ::core::ptr::null_mut::<xmlNode>();
     trav = (*response).children as xmlNodePtr;
-    while !trav.is_null() {
+    while php_zend_type_core::ptr_is_present(trav.is_null()) {
         if (*trav).type_0 as ::core::ffi::c_uint
             == XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
         {
-            if env.is_null()
+            if php_zend_type_core::ptr_is_absent(env.is_null())
                 && node_is_equal_ex(
                     trav,
                     b"Envelope\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2355,7 +2355,7 @@ pub unsafe extern "C" fn parse_packet_soap(
                 envelope_ns = SOAP_1_1_ENV_NAMESPACE.as_ptr()
                     as *mut ::core::ffi::c_char;
                 soap_version = SOAP_1_1;
-            } else if env.is_null()
+            } else if php_zend_type_core::ptr_is_absent(env.is_null())
                 && node_is_equal_ex(
                     trav,
                     b"Envelope\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2383,7 +2383,7 @@ pub unsafe extern "C" fn parse_packet_soap(
         }
         trav = (*trav).next as xmlNodePtr;
     }
-    if env.is_null() {
+    if php_zend_type_core::ptr_is_absent(env.is_null()) {
         add_soap_fault(
             this_ptr,
             b"Client\0" as *const u8 as *const ::core::ffi::c_char
@@ -2398,8 +2398,8 @@ pub unsafe extern "C" fn parse_packet_soap(
         return false_0 != 0;
     }
     attr = (*env).properties as xmlAttrPtr;
-    while !attr.is_null() {
-        if (*attr).ns.is_null() {
+    while php_zend_type_core::ptr_is_present(attr.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*attr).ns.is_null()) {
             add_soap_fault(
                 this_ptr,
                 b"Client\0" as *const u8 as *const ::core::ffi::c_char
@@ -2455,13 +2455,13 @@ pub unsafe extern "C" fn parse_packet_soap(
     }
     head = ::core::ptr::null_mut::<xmlNode>();
     trav = (*env).children as xmlNodePtr;
-    while !trav.is_null()
+    while php_zend_type_core::ptr_is_present(trav.is_null())
         && (*trav).type_0 as ::core::ffi::c_uint
             != XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         trav = (*trav).next as xmlNodePtr;
     }
-    if !trav.is_null()
+    if php_zend_type_core::ptr_is_present(trav.is_null())
         && node_is_equal_ex(
             trav,
             b"Header\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2472,13 +2472,13 @@ pub unsafe extern "C" fn parse_packet_soap(
         trav = (*trav).next as xmlNodePtr;
     }
     body = ::core::ptr::null_mut::<xmlNode>();
-    while !trav.is_null()
+    while php_zend_type_core::ptr_is_present(trav.is_null())
         && (*trav).type_0 as ::core::ffi::c_uint
             != XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         trav = (*trav).next as xmlNodePtr;
     }
-    if !trav.is_null()
+    if php_zend_type_core::ptr_is_present(trav.is_null())
         && node_is_equal_ex(
             trav,
             b"Body\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2488,13 +2488,13 @@ pub unsafe extern "C" fn parse_packet_soap(
         body = trav;
         trav = (*trav).next as xmlNodePtr;
     }
-    while !trav.is_null()
+    while php_zend_type_core::ptr_is_present(trav.is_null())
         && (*trav).type_0 as ::core::ffi::c_uint
             != XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         trav = (*trav).next as xmlNodePtr;
     }
-    if body.is_null() {
+    if php_zend_type_core::ptr_is_absent(body.is_null()) {
         add_soap_fault(
             this_ptr,
             b"Client\0" as *const u8 as *const ::core::ffi::c_char
@@ -2509,8 +2509,8 @@ pub unsafe extern "C" fn parse_packet_soap(
         return false_0 != 0;
     }
     attr = (*body).properties as xmlAttrPtr;
-    while !attr.is_null() {
-        if (*attr).ns.is_null() {
+    while php_zend_type_core::ptr_is_present(attr.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*attr).ns.is_null()) {
             if soap_version == SOAP_1_2 {
                 add_soap_fault(
                     this_ptr,
@@ -2566,7 +2566,7 @@ pub unsafe extern "C" fn parse_packet_soap(
         }
         attr = (*attr).next as xmlAttrPtr;
     }
-    if !trav.is_null() && soap_version == SOAP_1_2 {
+    if php_zend_type_core::ptr_is_present(trav.is_null()) && soap_version == SOAP_1_2 {
         add_soap_fault(
             this_ptr,
             b"Client\0" as *const u8 as *const ::core::ffi::c_char
@@ -2580,10 +2580,10 @@ pub unsafe extern "C" fn parse_packet_soap(
         xmlFreeDoc(response);
         return false_0 != 0;
     }
-    if !head.is_null() {
+    if php_zend_type_core::ptr_is_present(head.is_null()) {
         attr = (*head).properties as xmlAttrPtr;
-        while !attr.is_null() {
-            if (*attr).ns.is_null() {
+        while php_zend_type_core::ptr_is_present(attr.is_null()) {
+            if php_zend_type_core::ptr_is_absent((*attr).ns.is_null()) {
                 add_soap_fault(
                     this_ptr,
                     b"Client\0" as *const u8 as *const ::core::ffi::c_char
@@ -2643,7 +2643,7 @@ pub unsafe extern "C" fn parse_packet_soap(
         b"Fault\0" as *const u8 as *const ::core::ffi::c_char,
         envelope_ns,
     );
-    if !fault.is_null() {
+    if php_zend_type_core::ptr_is_present(fault.is_null()) {
         let mut faultcode: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
             ::core::ffi::c_char,
         >();
@@ -2663,7 +2663,7 @@ pub unsafe extern "C" fn parse_packet_soap(
                 b"faultcode\0" as *const u8 as *const ::core::ffi::c_char,
                 ::core::ptr::null::<::core::ffi::c_char>(),
             );
-            if !tmp.is_null() && !(*tmp).children.is_null() {
+            if php_zend_type_core::ptr_is_present(tmp.is_null()) && php_zend_type_core::ptr_is_present((*tmp).children.is_null()) {
                 faultcode = (*(*tmp).children).content as *mut ::core::ffi::c_char;
             }
             tmp = get_node_ex(
@@ -2671,7 +2671,7 @@ pub unsafe extern "C" fn parse_packet_soap(
                 b"faultstring\0" as *const u8 as *const ::core::ffi::c_char,
                 ::core::ptr::null::<::core::ffi::c_char>(),
             );
-            if !tmp.is_null() && !(*tmp).children.is_null() {
+            if php_zend_type_core::ptr_is_present(tmp.is_null()) && php_zend_type_core::ptr_is_present((*tmp).children.is_null()) {
                 let mut zv: zval = _zval_struct {
                     value: _zend_value { lval: 0 },
                     u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2693,7 +2693,7 @@ pub unsafe extern "C" fn parse_packet_soap(
                 b"faultactor\0" as *const u8 as *const ::core::ffi::c_char,
                 ::core::ptr::null::<::core::ffi::c_char>(),
             );
-            if !tmp.is_null() && !(*tmp).children.is_null() {
+            if php_zend_type_core::ptr_is_present(tmp.is_null()) && php_zend_type_core::ptr_is_present((*tmp).children.is_null()) {
                 let mut zv_0: zval = _zval_struct {
                     value: _zend_value { lval: 0 },
                     u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2715,7 +2715,7 @@ pub unsafe extern "C" fn parse_packet_soap(
                 b"detail\0" as *const u8 as *const ::core::ffi::c_char,
                 ::core::ptr::null::<::core::ffi::c_char>(),
             );
-            if !tmp.is_null() {
+            if php_zend_type_core::ptr_is_present(tmp.is_null()) {
                 master_to_zval_with_doc_cleanup(
                     &raw mut details,
                     ::core::ptr::null_mut::<_encode>(),
@@ -2729,13 +2729,13 @@ pub unsafe extern "C" fn parse_packet_soap(
                 b"Code\0" as *const u8 as *const ::core::ffi::c_char,
                 ::core::ptr::null::<::core::ffi::c_char>(),
             );
-            if !tmp.is_null() && !(*tmp).children.is_null() {
+            if php_zend_type_core::ptr_is_present(tmp.is_null()) && php_zend_type_core::ptr_is_present((*tmp).children.is_null()) {
                 tmp = get_node_ex(
                     (*tmp).children as xmlNodePtr,
                     b"Value\0" as *const u8 as *const ::core::ffi::c_char,
                     ::core::ptr::null::<::core::ffi::c_char>(),
                 );
-                if !tmp.is_null() && !(*tmp).children.is_null() {
+                if php_zend_type_core::ptr_is_present(tmp.is_null()) && php_zend_type_core::ptr_is_present((*tmp).children.is_null()) {
                     faultcode = (*(*tmp).children).content as *mut ::core::ffi::c_char;
                 }
             }
@@ -2744,13 +2744,13 @@ pub unsafe extern "C" fn parse_packet_soap(
                 b"Reason\0" as *const u8 as *const ::core::ffi::c_char,
                 ::core::ptr::null::<::core::ffi::c_char>(),
             );
-            if !tmp.is_null() && !(*tmp).children.is_null() {
+            if php_zend_type_core::ptr_is_present(tmp.is_null()) && php_zend_type_core::ptr_is_present((*tmp).children.is_null()) {
                 tmp = get_node_ex(
                     (*tmp).children as xmlNodePtr,
                     b"Text\0" as *const u8 as *const ::core::ffi::c_char,
                     ::core::ptr::null::<::core::ffi::c_char>(),
                 );
-                if !tmp.is_null() && !(*tmp).children.is_null() {
+                if php_zend_type_core::ptr_is_present(tmp.is_null()) && php_zend_type_core::ptr_is_present((*tmp).children.is_null()) {
                     let mut zv_1: zval = _zval_struct {
                         value: _zend_value { lval: 0 },
                         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2771,7 +2771,7 @@ pub unsafe extern "C" fn parse_packet_soap(
                         b"lang\0" as *const u8 as *const ::core::ffi::c_char,
                         XML_XML_NAMESPACE as *const ::core::ffi::c_char,
                     );
-                    if !lang_attr.is_null() && !(*lang_attr).children.is_null() {
+                    if php_zend_type_core::ptr_is_present(lang_attr.is_null()) && php_zend_type_core::ptr_is_present((*lang_attr).children.is_null()) {
                         let mut lang_str: *const ::core::ffi::c_char = (*(*lang_attr)
                             .children)
                             .content as *const ::core::ffi::c_char;
@@ -2785,7 +2785,7 @@ pub unsafe extern "C" fn parse_packet_soap(
                 b"Detail\0" as *const u8 as *const ::core::ffi::c_char,
                 ::core::ptr::null::<::core::ffi::c_char>(),
             );
-            if !tmp.is_null() {
+            if php_zend_type_core::ptr_is_present(tmp.is_null()) {
                 master_to_zval_with_doc_cleanup(
                     &raw mut details,
                     ::core::ptr::null_mut::<_encode>(),
@@ -2797,12 +2797,12 @@ pub unsafe extern "C" fn parse_packet_soap(
         add_soap_fault(
             this_ptr,
             faultcode,
-            if !faultstring.is_null() {
+            if php_zend_type_core::ptr_is_present(faultstring.is_null()) {
                 &raw mut (*faultstring).val as *mut ::core::ffi::c_char
             } else {
                 ::core::ptr::null_mut::<::core::ffi::c_char>()
             },
-            if !faultactor.is_null() {
+            if php_zend_type_core::ptr_is_present(faultactor.is_null()) {
                 &raw mut (*faultactor).val as *mut ::core::ffi::c_char
             } else {
                 ::core::ptr::null_mut::<::core::ffi::c_char>()
@@ -2810,13 +2810,13 @@ pub unsafe extern "C" fn parse_packet_soap(
             &raw mut details,
             lang,
         );
-        if !faultstring.is_null() {
+        if php_zend_type_core::ptr_is_present(faultstring.is_null()) {
             zend_string_release_ex(
                 faultstring as *mut zend_string,
                 0 as ::core::ffi::c_int != 0,
             );
         }
-        if !faultactor.is_null() {
+        if php_zend_type_core::ptr_is_present(faultactor.is_null()) {
             zend_string_release_ex(
                 faultactor as *mut zend_string,
                 0 as ::core::ffi::c_int != 0,
@@ -2842,14 +2842,14 @@ pub unsafe extern "C" fn parse_packet_soap(
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     resp = (*body).children as xmlNodePtr;
-    while !resp.is_null()
+    while php_zend_type_core::ptr_is_present(resp.is_null())
         && (*resp).type_0 as ::core::ffi::c_uint
             != XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         resp = (*resp).next as xmlNodePtr;
     }
-    if !resp.is_null() {
-        if !fn_0.is_null() && !(*fn_0).binding.is_null()
+    if php_zend_type_core::ptr_is_present(resp.is_null()) {
+        if php_zend_type_core::ptr_is_present(fn_0.is_null()) && php_zend_type_core::ptr_is_present((*fn_0).binding.is_null())
             && (*(*fn_0).binding).bindingType as ::core::ffi::c_uint
                 == BINDING_SOAP as ::core::ffi::c_int as ::core::ffi::c_uint
         {
@@ -2870,7 +2870,7 @@ pub unsafe extern "C" fn parse_packet_soap(
                 as sdlSoapBindingFunctionPtr;
             let mut res_count: ::core::ffi::c_int = 0;
             hdrs = (*fnb).output.headers;
-            if !(*fn_0).responseParameters.is_null() {
+            if php_zend_type_core::ptr_is_present((*fn_0).responseParameters.is_null()) {
                 res_count = zend_hash_num_elements((*fn_0).responseParameters)
                     as ::core::ffi::c_int;
                 let mut __ht: *const HashTable = (*fn_0).responseParameters;
@@ -2894,7 +2894,7 @@ pub unsafe extern "C" fn parse_packet_soap(
                         if (*fnb).style as ::core::ffi::c_uint
                             == SOAP_DOCUMENT as ::core::ffi::c_int as ::core::ffi::c_uint
                         {
-                            if !(*param).element.is_null() {
+                            if php_zend_type_core::ptr_is_present((*param).element.is_null()) {
                                 name = (*(*param).element).name;
                                 ns = (*(*param).element).namens;
                             } else {
@@ -2904,20 +2904,20 @@ pub unsafe extern "C" fn parse_packet_soap(
                             name = (*fn_0).responseName;
                         }
                         cur = get_node_ex(resp, name, ns);
-                        if cur.is_null() {
+                        if php_zend_type_core::ptr_is_absent(cur.is_null()) {
                             cur = get_node_ex(
                                 resp,
                                 name,
                                 ::core::ptr::null::<::core::ffi::c_char>(),
                             );
                         }
-                        if cur.is_null()
+                        if php_zend_type_core::ptr_is_absent(cur.is_null())
                             && (*fnb).style as ::core::ffi::c_uint
                                 == SOAP_RPC as ::core::ffi::c_int as ::core::ffi::c_uint
                         {
                             cur = resp;
                         }
-                        if !cur.is_null() {
+                        if php_zend_type_core::ptr_is_present(cur.is_null()) {
                             if (*fnb).style as ::core::ffi::c_uint
                                 == SOAP_DOCUMENT as ::core::ffi::c_int
                                     as ::core::ffi::c_uint
@@ -2930,21 +2930,21 @@ pub unsafe extern "C" fn parse_packet_soap(
                                     ::core::ptr::null::<::core::ffi::c_char>(),
                                 );
                                 if res_count == 1 as ::core::ffi::c_int {
-                                    if val.is_null() {
+                                    if php_zend_type_core::ptr_is_absent(val.is_null()) {
                                         val = get_node_ex(
                                             (*cur).children as xmlNodePtr,
                                             b"return\0" as *const u8 as *const ::core::ffi::c_char,
                                             ::core::ptr::null::<::core::ffi::c_char>(),
                                         );
                                     }
-                                    if val.is_null() {
+                                    if php_zend_type_core::ptr_is_absent(val.is_null()) {
                                         val = get_node_ex(
                                             (*cur).children as xmlNodePtr,
                                             b"result\0" as *const u8 as *const ::core::ffi::c_char,
                                             ::core::ptr::null::<::core::ffi::c_char>(),
                                         );
                                     }
-                                    if val.is_null() && !(*cur).children.is_null()
+                                    if php_zend_type_core::ptr_is_absent(val.is_null()) && php_zend_type_core::ptr_is_present((*cur).children.is_null())
                                         && (*(*cur).children).next.is_null()
                                     {
                                         val = (*cur).children as xmlNodePtr;
@@ -2952,9 +2952,9 @@ pub unsafe extern "C" fn parse_packet_soap(
                                 }
                             }
                         }
-                        if val.is_null() {
+                        if php_zend_type_core::ptr_is_absent(val.is_null()) {
                             tmp_0.u1.type_info = IS_NULL as uint32_t;
-                        } else if !param.is_null() {
+                        } else if php_zend_type_core::ptr_is_present(param.is_null()) {
                             master_to_zval_with_doc_cleanup(
                                 &raw mut tmp_0,
                                 (*param).encode,
@@ -2980,14 +2980,14 @@ pub unsafe extern "C" fn parse_packet_soap(
         } else {
             let mut val_0: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
             val_0 = (*resp).children as xmlNodePtr;
-            while !val_0.is_null() {
-                while !val_0.is_null()
+            while php_zend_type_core::ptr_is_present(val_0.is_null()) {
+                while php_zend_type_core::ptr_is_present(val_0.is_null())
                     && (*val_0).type_0 as ::core::ffi::c_uint
                         != XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
                 {
                     val_0 = (*val_0).next as xmlNodePtr;
                 }
-                if !val_0.is_null() {
+                if php_zend_type_core::ptr_is_present(val_0.is_null()) {
                     if node_is_equal_ex(
                         val_0,
                         b"result\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3006,15 +3006,15 @@ pub unsafe extern "C" fn parse_packet_soap(
                             val_0,
                             response,
                         );
-                        if !(*val_0).name.is_null() {
+                        if php_zend_type_core::ptr_is_present((*val_0).name.is_null()) {
                             arr = zend_hash_str_find(
                                 (*return_value).value.arr,
                                 (*val_0).name as *mut ::core::ffi::c_char,
                                 strlen((*val_0).name as *mut ::core::ffi::c_char),
                             ) as *mut zval;
-                            if !arr.is_null() {
+                            if php_zend_type_core::ptr_is_present(arr.is_null()) {
                                 add_next_index_zval(arr, &raw mut tmp_1);
-                            } else if !(*val_0).next.is_null()
+                            } else if php_zend_type_core::ptr_is_present((*val_0).next.is_null())
                                 && !get_node_ex(
                                         (*val_0).next as xmlNodePtr,
                                         (*val_0).name as *mut ::core::ffi::c_char,
@@ -3099,9 +3099,9 @@ pub unsafe extern "C" fn parse_packet_soap(
             }
         }
     }
-    if !soap_headers.is_null() && !head.is_null() {
+    if php_zend_type_core::ptr_is_present(soap_headers.is_null()) && php_zend_type_core::ptr_is_present(head.is_null()) {
         trav = (*head).children as xmlNodePtr;
-        while !trav.is_null() {
+        while php_zend_type_core::ptr_is_present(trav.is_null()) {
             if (*trav).type_0 as ::core::ffi::c_uint
                 == XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
             {
@@ -3111,7 +3111,7 @@ pub unsafe extern "C" fn parse_packet_soap(
                     u1: C2RustUnnamed_0 { type_info: 0 },
                     u2: C2RustUnnamed { next: 0 },
                 };
-                if !hdrs.is_null() {
+                if php_zend_type_core::ptr_is_present(hdrs.is_null()) {
                     let mut key: smart_str = smart_str {
                         s: ::core::ptr::null_mut::<zend_string>(),
                         a: 0,
@@ -3119,7 +3119,7 @@ pub unsafe extern "C" fn parse_packet_soap(
                     let mut hdr: sdlSoapBindingFunctionHeaderPtr = ::core::ptr::null_mut::<
                         _sdlSoapBindingFunctionHeader,
                     >();
-                    if !(*trav).ns.is_null() {
+                    if php_zend_type_core::ptr_is_present((*trav).ns.is_null()) {
                         smart_str_appends(
                             &raw mut key,
                             (*(*trav).ns).href as *mut ::core::ffi::c_char,
@@ -3136,7 +3136,7 @@ pub unsafe extern "C" fn parse_packet_soap(
                     smart_str_0(&raw mut key);
                     hdr = zend_hash_find_ptr(hdrs, key.s as *mut zend_string)
                         as sdlSoapBindingFunctionHeaderPtr;
-                    if !hdr.is_null() {
+                    if php_zend_type_core::ptr_is_present(hdr.is_null()) {
                         enc = (*hdr).encode;
                     }
                     smart_str_free(&raw mut key);

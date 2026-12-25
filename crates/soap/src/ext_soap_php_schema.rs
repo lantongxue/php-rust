@@ -1617,7 +1617,7 @@ unsafe extern "C" fn zend_hash_add_ptr(
     tmp.value.ptr = pData;
     tmp.u1.type_info = IS_PTR as uint32_t;
     zv = zend_hash_add(ht, key, &raw mut tmp);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL_0 };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL_0 };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_hash_str_add_ptr(
@@ -1635,7 +1635,7 @@ unsafe extern "C" fn zend_hash_str_add_ptr(
     tmp.value.ptr = pData;
     tmp.u1.type_info = IS_PTR as uint32_t;
     zv = zend_hash_str_add(ht, str, len, &raw mut tmp);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL_0 };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL_0 };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_hash_update_ptr(
@@ -1687,7 +1687,7 @@ unsafe extern "C" fn zend_hash_index_add_ptr(
     tmp.value.ptr = pData;
     tmp.u1.type_info = IS_PTR as uint32_t;
     zv = zend_hash_index_add(ht, h, &raw mut tmp);
-    return if !zv.is_null() { (*zv).value.ptr } else { NULL_0 };
+    return if php_zend_type_core::ptr_is_present(zv.is_null()) { (*zv).value.ptr } else { NULL_0 };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_hash_next_index_insert_ptr(
@@ -1703,7 +1703,7 @@ unsafe extern "C" fn zend_hash_next_index_insert_ptr(
     tmp.value.ptr = pData;
     tmp.u1.type_info = IS_PTR as uint32_t;
     zv = zend_hash_next_index_insert(ht, &raw mut tmp);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL_0 };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL_0 };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_hash_find_ptr(
@@ -1712,7 +1712,7 @@ unsafe extern "C" fn zend_hash_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_find(ht, key);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL_0 };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL_0 };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_hash_str_find_ptr(
@@ -1722,7 +1722,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL_0 };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL_0 };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_hash_index_find_ptr(
@@ -1731,7 +1731,7 @@ unsafe extern "C" fn zend_hash_index_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_index_find(ht, h);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL_0 };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL_0 };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_hash_get_current_data_ptr_ex(
@@ -1740,7 +1740,7 @@ unsafe extern "C" fn zend_hash_get_current_data_ptr_ex(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_get_current_data_ex(ht, pos);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL_0 };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL_0 };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_print_ulong_to_buf(
@@ -1774,7 +1774,7 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if (*str).s.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         current_block_11 = 9439422952634714499;
     } else {
         len = len.wrapping_add((*(*str).s).len);
@@ -1823,7 +1823,7 @@ unsafe extern "C" fn smart_str_alloc(
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_free_ex(mut str: *mut smart_str, mut persistent: bool) {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         zend_string_release_ex((*str).s as *mut zend_string, persistent);
         (*str).s = ::core::ptr::null_mut::<zend_string>();
     }
@@ -1835,7 +1835,7 @@ unsafe extern "C" fn smart_str_free(mut str: *mut smart_str) {
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_0(mut str: *mut smart_str) {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         *(&raw mut (*(*str).s).val as *mut ::core::ffi::c_char)
             .offset((*(*str).s).len as isize) = '\0' as i32 as ::core::ffi::c_char;
     }
@@ -1946,7 +1946,7 @@ unsafe extern "C" fn create_encoder(
     };
     let mut enc: encodePtr = ::core::ptr::null_mut::<_encode>();
     let mut enc_ptr: encodePtr = ::core::ptr::null_mut::<_encode>();
-    if (*sdl).encoders.is_null() {
+    if php_zend_type_core::ptr_is_absent((*sdl).encoders.is_null()) {
         (*sdl).encoders = (if 0 != 0 {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _emalloc_8()
@@ -2031,15 +2031,15 @@ unsafe extern "C" fn create_encoder(
     smart_str_0(&raw mut nscat);
     enc_ptr = zend_hash_find_ptr((*sdl).encoders, nscat.s as *mut zend_string)
         as encodePtr;
-    if !enc_ptr.is_null() {
+    if php_zend_type_core::ptr_is_present(enc_ptr.is_null()) {
         enc = enc_ptr;
-        if !(*enc).details.ns.is_null() {
+        if php_zend_type_core::ptr_is_present((*enc).details.ns.is_null()) {
             _efree((*enc).details.ns as *mut ::core::ffi::c_void);
         }
-        if !(*enc).details.type_str.is_null() {
+        if php_zend_type_core::ptr_is_present((*enc).details.type_str.is_null()) {
             _efree((*enc).details.type_str as *mut ::core::ffi::c_void);
         }
-        if !(*enc).details.clark_notation.is_null() {
+        if php_zend_type_core::ptr_is_present((*enc).details.clark_notation.is_null()) {
             zend_string_release_ex(
                 (*enc).details.clark_notation as *mut zend_string,
                 0 as ::core::ffi::c_int != 0,
@@ -2126,7 +2126,7 @@ unsafe extern "C" fn create_encoder(
     (*enc).details.ns = _estrdup(ns as *mut ::core::ffi::c_char);
     (*enc).details.type_str = _estrdup(type_0 as *mut ::core::ffi::c_char);
     (*enc).details.sdl_type = cur_type;
-    if !(*enc).details.ns.is_null() {
+    if php_zend_type_core::ptr_is_present((*enc).details.ns.is_null()) {
         (*enc).details.clark_notation = zend_strpprintf(
             0 as size_t,
             b"{%s}%s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2155,7 +2155,7 @@ unsafe extern "C" fn create_encoder(
         sdl_guess_convert_zval
             as unsafe extern "C" fn(*mut zval, encodeTypePtr, xmlNodePtr) -> *mut zval,
     ) as Option<unsafe extern "C" fn(*mut zval, encodeTypePtr, xmlNodePtr) -> *mut zval>;
-    if enc_ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent(enc_ptr.is_null()) {
         zend_hash_update_ptr(
             (*sdl).encoders,
             nscat.s as *mut zend_string,
@@ -2176,7 +2176,7 @@ unsafe extern "C" fn get_create_encoder(
         ns as *mut ::core::ffi::c_char,
         type_0 as *mut ::core::ffi::c_char,
     );
-    if enc.is_null() {
+    if php_zend_type_core::ptr_is_absent(enc.is_null()) {
         enc = create_encoder(sdl, cur_type, ns, type_0);
     }
     return enc;
@@ -2194,7 +2194,7 @@ unsafe extern "C" fn schema_load_file(
     mut tns: xmlAttrPtr,
     mut import: ::core::ffi::c_int,
 ) {
-    if !location.is_null()
+    if php_zend_type_core::ptr_is_present(location.is_null())
         && !zend_hash_str_exists(
             &raw mut (*ctx).docs,
             location as *mut ::core::ffi::c_char,
@@ -2207,7 +2207,7 @@ unsafe extern "C" fn schema_load_file(
         sdl_set_uri_credentials(ctx, location as *mut ::core::ffi::c_char);
         doc = soap_xmlParseFile(location as *mut ::core::ffi::c_char);
         sdl_restore_uri_credentials(ctx);
-        if doc.is_null() {
+        if php_zend_type_core::ptr_is_absent(doc.is_null()) {
             requestify_string(&raw mut location);
             zend_error(
                 (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
@@ -2221,7 +2221,7 @@ unsafe extern "C" fn schema_load_file(
             b"schema\0" as *const u8 as *const ::core::ffi::c_char,
             ::core::ptr::null::<::core::ffi::c_char>(),
         );
-        if schema.is_null() {
+        if php_zend_type_core::ptr_is_absent(schema.is_null()) {
             requestify_string(&raw mut location);
             xmlFreeDoc(doc);
             zend_error(
@@ -2237,15 +2237,15 @@ unsafe extern "C" fn schema_load_file(
             ::core::ptr::null::<::core::ffi::c_char>(),
         );
         if import != 0 {
-            if !ns.is_null()
-                && (new_tns.is_null()
+            if php_zend_type_core::ptr_is_present(ns.is_null())
+                && (php_zend_type_core::ptr_is_absent(new_tns.is_null())
                     || xmlStrcmp(
                         (*(*ns).children).content,
                         (*(*new_tns).children).content,
                     ) != 0 as ::core::ffi::c_int)
             {
                 requestify_string(&raw mut location);
-                if new_tns.is_null() {
+                if php_zend_type_core::ptr_is_absent(new_tns.is_null()) {
                     xmlFreeDoc(doc);
                     zend_error(
                         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
@@ -2269,7 +2269,7 @@ unsafe extern "C" fn schema_load_file(
                     );
                 }
             }
-            if ns.is_null() && !new_tns.is_null() {
+            if php_zend_type_core::ptr_is_absent(ns.is_null()) && php_zend_type_core::ptr_is_present(new_tns.is_null()) {
                 requestify_string(&raw mut location);
                 let mut target_ns_copy_0: *const ::core::ffi::c_char = _estrdup(
                     (*(*new_tns).children).content as *const ::core::ffi::c_char,
@@ -2289,8 +2289,8 @@ unsafe extern "C" fn schema_load_file(
                 b"targetNamespace\0" as *const u8 as *const ::core::ffi::c_char,
                 ::core::ptr::null::<::core::ffi::c_char>(),
             );
-            if new_tns.is_null() {
-                if !tns.is_null() {
+            if php_zend_type_core::ptr_is_absent(new_tns.is_null()) {
+                if php_zend_type_core::ptr_is_present(tns.is_null()) {
                     xmlSetProp(
                         schema,
                         b"targetNamespace\0" as *const u8 as *const ::core::ffi::c_char
@@ -2298,7 +2298,7 @@ unsafe extern "C" fn schema_load_file(
                         (*(*tns).children).content,
                     );
                 }
-            } else if !tns.is_null()
+            } else if php_zend_type_core::ptr_is_present(tns.is_null())
                 && xmlStrcmp((*(*tns).children).content, (*(*new_tns).children).content)
                     != 0 as ::core::ffi::c_int
             {
@@ -2327,7 +2327,7 @@ pub unsafe extern "C" fn schema_location_construct_uri(
 ) -> *mut xmlChar {
     let mut uri: *mut xmlChar = ::core::ptr::null_mut::<xmlChar>();
     let mut base: *mut xmlChar = xmlNodeGetBase((*attribute).doc, (*attribute).parent);
-    if base.is_null() {
+    if php_zend_type_core::ptr_is_absent(base.is_null()) {
         uri = xmlBuildURI((*(*attribute).children).content, (*(*attribute).doc).URL);
     } else {
         uri = xmlBuildURI((*(*attribute).children).content, base);
@@ -2421,7 +2421,7 @@ pub unsafe extern "C" fn load_schema(
             0 as ::core::ffi::c_int != 0,
         );
     }
-    if (*ctx).attributes.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ctx).attributes.is_null()) {
         (*ctx).attributes = (if 0 != 0 {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _emalloc_8()
@@ -2500,7 +2500,7 @@ pub unsafe extern "C" fn load_schema(
             0 as ::core::ffi::c_int != 0,
         );
     }
-    if (*ctx).attributeGroups.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ctx).attributeGroups.is_null()) {
         (*ctx).attributeGroups = (if 0 != 0 {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _emalloc_8()
@@ -2584,7 +2584,7 @@ pub unsafe extern "C" fn load_schema(
         b"targetNamespace\0" as *const u8 as *const ::core::ffi::c_char,
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
-    if tns.is_null() {
+    if php_zend_type_core::ptr_is_absent(tns.is_null()) {
         tns = xmlSetProp(
             schema,
             b"targetNamespace\0" as *const u8 as *const ::core::ffi::c_char
@@ -2598,7 +2598,7 @@ pub unsafe extern "C" fn load_schema(
         );
     }
     trav = (*schema).children as xmlNodePtr;
-    while !trav.is_null() {
+    while php_zend_type_core::ptr_is_present(trav.is_null()) {
         if node_is_equal_xsd(
             trav,
             b"include\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2609,7 +2609,7 @@ pub unsafe extern "C" fn load_schema(
                 b"schemaLocation\0" as *const u8 as *const ::core::ffi::c_char,
                 ::core::ptr::null::<::core::ffi::c_char>(),
             );
-            if location.is_null() {
+            if php_zend_type_core::ptr_is_absent(location.is_null()) {
                 zend_error(
                     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
                     b"SOAP-ERROR: Parsing Schema: include has no 'schemaLocation' attribute\0"
@@ -2641,7 +2641,7 @@ pub unsafe extern "C" fn load_schema(
                 b"schemaLocation\0" as *const u8 as *const ::core::ffi::c_char,
                 ::core::ptr::null::<::core::ffi::c_char>(),
             );
-            if location_0.is_null() {
+            if php_zend_type_core::ptr_is_absent(location_0.is_null()) {
                 zend_error(
                     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
                     b"SOAP-ERROR: Parsing Schema: redefine has no 'schemaLocation' attribute\0"
@@ -2680,11 +2680,11 @@ pub unsafe extern "C" fn load_schema(
                 b"schemaLocation\0" as *const u8 as *const ::core::ffi::c_char,
                 ::core::ptr::null::<::core::ffi::c_char>(),
             );
-            if !ns.is_null() && !tns.is_null()
+            if php_zend_type_core::ptr_is_present(ns.is_null()) && php_zend_type_core::ptr_is_present(tns.is_null())
                 && xmlStrcmp((*(*ns).children).content, (*(*tns).children).content)
                     == 0 as ::core::ffi::c_int
             {
-                if !location_1.is_null() {
+                if php_zend_type_core::ptr_is_present(location_1.is_null()) {
                     zend_error(
                         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
                         b"SOAP-ERROR: Parsing Schema: can't import schema from '%s', namespace must not match the enclosing schema 'targetNamespace'\0"
@@ -2699,11 +2699,11 @@ pub unsafe extern "C" fn load_schema(
                     );
                 }
             }
-            if !location_1.is_null() {
+            if php_zend_type_core::ptr_is_present(location_1.is_null()) {
                 uri_1 = schema_location_construct_uri(location_1 as *const xmlAttr);
             }
             schema_load_file(ctx, ns, uri_1, tns, 1 as ::core::ffi::c_int);
-            if !uri_1.is_null() {
+            if php_zend_type_core::ptr_is_present(uri_1.is_null()) {
                 xmlFree
                     .expect(
                         "non-null function pointer",
@@ -2717,7 +2717,7 @@ pub unsafe extern "C" fn load_schema(
         }
         trav = (*trav).next as xmlNodePtr;
     }
-    while !trav.is_null() {
+    while php_zend_type_core::ptr_is_present(trav.is_null()) {
         if node_is_equal_xsd(
             trav,
             b"simpleType\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2816,7 +2816,7 @@ unsafe extern "C" fn schema_simpleType(
         b"targetNamespace\0" as *const u8 as *const ::core::ffi::c_char,
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
-    if ns.is_null() {
+    if php_zend_type_core::ptr_is_absent(ns.is_null()) {
         ns = tns;
     }
     name = get_attribute_ex(
@@ -2824,7 +2824,7 @@ unsafe extern "C" fn schema_simpleType(
         b"name\0" as *const u8 as *const ::core::ffi::c_char,
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
-    if !cur_type.is_null() {
+    if php_zend_type_core::ptr_is_present(cur_type.is_null()) {
         let mut newType: sdlTypePtr = ::core::ptr::null_mut::<_sdlType>();
         let mut ptr: sdlTypePtr = ::core::ptr::null_mut::<_sdlType>();
         newType = (if 0 != 0 {
@@ -2904,7 +2904,7 @@ unsafe extern "C" fn schema_simpleType(
             ::core::mem::size_of::<sdlType>() as size_t,
         );
         (*newType).kind = XSD_TYPEKIND_SIMPLE;
-        if !name.is_null() {
+        if php_zend_type_core::ptr_is_present(name.is_null()) {
             (*newType).name = _estrdup(
                 (*(*name).children).content as *mut ::core::ffi::c_char,
             );
@@ -2919,7 +2919,7 @@ unsafe extern "C" fn schema_simpleType(
             (*sdl).types,
             newType as *mut ::core::ffi::c_void,
         ) as sdlTypePtr;
-        if (*sdl).encoders.is_null() {
+        if php_zend_type_core::ptr_is_absent((*sdl).encoders.is_null()) {
             (*sdl).encoders = (if 0 != 0 {
                 if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                     _emalloc_8()
@@ -3117,7 +3117,7 @@ unsafe extern "C" fn schema_simpleType(
             (*cur_type).encode as *mut ::core::ffi::c_void,
         );
         cur_type = ptr;
-    } else if !name.is_null() {
+    } else if php_zend_type_core::ptr_is_present(name.is_null()) {
         let mut newType_0: sdlTypePtr = ::core::ptr::null_mut::<_sdlType>();
         let mut ptr_0: sdlTypePtr = ::core::ptr::null_mut::<_sdlType>();
         newType_0 = (if 0 != 0 {
@@ -3203,13 +3203,13 @@ unsafe extern "C" fn schema_simpleType(
         (*newType_0).namens = _estrdup(
             (*(*ns).children).content as *mut ::core::ffi::c_char,
         );
-        if cur_type.is_null() {
+        if php_zend_type_core::ptr_is_absent(cur_type.is_null()) {
             ptr_0 = zend_hash_next_index_insert_ptr(
                 (*sdl).types,
                 newType_0 as *mut ::core::ffi::c_void,
             ) as sdlTypePtr;
         } else {
-            if (*cur_type).elements.is_null() {
+            if php_zend_type_core::ptr_is_absent((*cur_type).elements.is_null()) {
                 (*cur_type).elements = (if 0 != 0 {
                     if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                         _emalloc_8()
@@ -3359,7 +3359,7 @@ unsafe extern "C" fn schema_simpleType(
         );
     }
     trav = (*simpleType).children as xmlNodePtr;
-    if !trav.is_null()
+    if php_zend_type_core::ptr_is_present(trav.is_null())
         && node_is_equal_xsd(
             trav,
             b"annotation\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3367,7 +3367,7 @@ unsafe extern "C" fn schema_simpleType(
     {
         trav = (*trav).next as xmlNodePtr;
     }
-    if !trav.is_null() {
+    if php_zend_type_core::ptr_is_present(trav.is_null()) {
         if node_is_equal_xsd(
             trav,
             b"restriction\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3409,7 +3409,7 @@ unsafe extern "C" fn schema_simpleType(
                 as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if !trav.is_null() {
+    if php_zend_type_core::ptr_is_present(trav.is_null()) {
         zend_error(
             (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
             b"SOAP-ERROR: Parsing Schema: unexpected <%s> in simpleType\0" as *const u8
@@ -3432,7 +3432,7 @@ unsafe extern "C" fn schema_list(
         b"itemType\0" as *const u8 as *const ::core::ffi::c_char,
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
-    if !itemType.is_null() {
+    if php_zend_type_core::ptr_is_present(itemType.is_null()) {
         let mut type_0: *const ::core::ffi::c_char = ::core::ptr::null::<
             ::core::ffi::c_char,
         >();
@@ -3442,7 +3442,7 @@ unsafe extern "C" fn schema_list(
         let mut nsptr: xmlNsPtr = ::core::ptr::null_mut::<xmlNs>();
         parse_namespace((*(*itemType).children).content, &raw mut type_0, &raw mut ns);
         nsptr = xmlSearchNs((*listType).doc as xmlDocPtr, listType, ns as *mut xmlChar);
-        if !nsptr.is_null() {
+        if php_zend_type_core::ptr_is_present(nsptr.is_null()) {
             let mut newType: sdlTypePtr = ::core::ptr::null_mut::<_sdlType>();
             newType = (if 0 != 0 {
                 if ::core::mem::size_of::<sdlType>() as usize <= 8 as usize {
@@ -3528,7 +3528,7 @@ unsafe extern "C" fn schema_list(
                 (*nsptr).href,
                 type_0 as *mut xmlChar,
             );
-            if (*cur_type).elements.is_null() {
+            if php_zend_type_core::ptr_is_absent((*cur_type).elements.is_null()) {
                 (*cur_type).elements = (if 0 != 0 {
                     if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                         _emalloc_8()
@@ -3661,12 +3661,12 @@ unsafe extern "C" fn schema_list(
                 newType as *mut ::core::ffi::c_void,
             );
         }
-        if !ns.is_null() {
+        if php_zend_type_core::ptr_is_present(ns.is_null()) {
             _efree(ns as *mut ::core::ffi::c_void);
         }
     }
     trav = (*listType).children as xmlNodePtr;
-    if !trav.is_null()
+    if php_zend_type_core::ptr_is_present(trav.is_null())
         && node_is_equal_xsd(
             trav,
             b"annotation\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3674,14 +3674,14 @@ unsafe extern "C" fn schema_list(
     {
         trav = (*trav).next as xmlNodePtr;
     }
-    if !trav.is_null()
+    if php_zend_type_core::ptr_is_present(trav.is_null())
         && node_is_equal_xsd(
             trav,
             b"simpleType\0" as *const u8 as *const ::core::ffi::c_char,
         ) as ::core::ffi::c_int != 0
     {
         let mut newType_0: sdlTypePtr = ::core::ptr::null_mut::<_sdlType>();
-        if !itemType.is_null() {
+        if php_zend_type_core::ptr_is_present(itemType.is_null()) {
             zend_error(
                 (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
                 b"SOAP-ERROR: Parsing Schema: element has both 'itemType' attribute and subtype\0"
@@ -4209,7 +4209,7 @@ unsafe extern "C" fn schema_list(
         (*newType_0).namens = _estrdup(
             (*(*tns).children).content as *mut ::core::ffi::c_char,
         );
-        if (*cur_type).elements.is_null() {
+        if php_zend_type_core::ptr_is_absent((*cur_type).elements.is_null()) {
             (*cur_type).elements = (if 0 != 0 {
                 if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                     _emalloc_8()
@@ -4295,7 +4295,7 @@ unsafe extern "C" fn schema_list(
         schema_simpleType(sdl, tns, trav, newType_0);
         trav = (*trav).next as xmlNodePtr;
     }
-    if !trav.is_null() {
+    if php_zend_type_core::ptr_is_present(trav.is_null()) {
         zend_error(
             (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
             b"SOAP-ERROR: Parsing Schema: unexpected <%s> in list\0" as *const u8
@@ -4318,7 +4318,7 @@ unsafe extern "C" fn schema_union(
         b"memberTypes\0" as *const u8 as *const ::core::ffi::c_char,
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
-    if !memberTypes.is_null() {
+    if php_zend_type_core::ptr_is_present(memberTypes.is_null()) {
         let mut str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
             ::core::ffi::c_char,
         >();
@@ -4341,9 +4341,9 @@ unsafe extern "C" fn schema_union(
         str = _estrdup((*(*memberTypes).children).content as *mut ::core::ffi::c_char);
         whiteSpace_collapse(str as *mut xmlChar);
         start = str;
-        while !start.is_null() && *start as ::core::ffi::c_int != '\0' as i32 {
+        while php_zend_type_core::ptr_is_present(start.is_null()) && *start as ::core::ffi::c_int != '\0' as i32 {
             end = strchr(start, ' ' as i32);
-            if end.is_null() {
+            if php_zend_type_core::ptr_is_absent(end.is_null()) {
                 next = ::core::ptr::null_mut::<::core::ffi::c_char>();
             } else {
                 *end = '\0' as i32 as ::core::ffi::c_char;
@@ -4355,7 +4355,7 @@ unsafe extern "C" fn schema_union(
                 unionType,
                 ns as *mut xmlChar,
             );
-            if !nsptr.is_null() {
+            if php_zend_type_core::ptr_is_present(nsptr.is_null()) {
                 let mut newType: sdlTypePtr = ::core::ptr::null_mut::<_sdlType>();
                 newType = (if 0 != 0 {
                     if ::core::mem::size_of::<sdlType>() as usize <= 8 as usize {
@@ -4461,7 +4461,7 @@ unsafe extern "C" fn schema_union(
                     (*nsptr).href,
                     type_0 as *mut xmlChar,
                 );
-                if (*cur_type).elements.is_null() {
+                if php_zend_type_core::ptr_is_absent((*cur_type).elements.is_null()) {
                     (*cur_type).elements = (if 0 != 0 {
                         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                             _emalloc_8()
@@ -4603,7 +4603,7 @@ unsafe extern "C" fn schema_union(
                     newType as *mut ::core::ffi::c_void,
                 );
             }
-            if !ns.is_null() {
+            if php_zend_type_core::ptr_is_present(ns.is_null()) {
                 _efree(ns as *mut ::core::ffi::c_void);
             }
             start = next;
@@ -4611,7 +4611,7 @@ unsafe extern "C" fn schema_union(
         _efree(str as *mut ::core::ffi::c_void);
     }
     trav = (*unionType).children as xmlNodePtr;
-    if !trav.is_null()
+    if php_zend_type_core::ptr_is_present(trav.is_null())
         && node_is_equal_xsd(
             trav,
             b"annotation\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4619,7 +4619,7 @@ unsafe extern "C" fn schema_union(
     {
         trav = (*trav).next as xmlNodePtr;
     }
-    while !trav.is_null() {
+    while php_zend_type_core::ptr_is_present(trav.is_null()) {
         if node_is_equal_xsd(
             trav,
             b"simpleType\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5150,7 +5150,7 @@ unsafe extern "C" fn schema_union(
             (*newType_0).namens = _estrdup(
                 (*(*tns).children).content as *mut ::core::ffi::c_char,
             );
-            if (*cur_type).elements.is_null() {
+            if php_zend_type_core::ptr_is_absent((*cur_type).elements.is_null()) {
                 (*cur_type).elements = (if 0 != 0 {
                     if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                         _emalloc_8()
@@ -5293,7 +5293,7 @@ unsafe extern "C" fn schema_union(
         }
         trav = (*trav).next as xmlNodePtr;
     }
-    if !trav.is_null() {
+    if php_zend_type_core::ptr_is_present(trav.is_null()) {
         zend_error(
             (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
             b"SOAP-ERROR: Parsing Schema: unexpected <%s> in union\0" as *const u8
@@ -5311,7 +5311,7 @@ unsafe extern "C" fn schema_simpleContent(
 ) -> ::core::ffi::c_int {
     let mut trav: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     trav = (*simpCompType).children as xmlNodePtr;
-    if !trav.is_null()
+    if php_zend_type_core::ptr_is_present(trav.is_null())
         && node_is_equal_xsd(
             trav,
             b"annotation\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5319,7 +5319,7 @@ unsafe extern "C" fn schema_simpleContent(
     {
         trav = (*trav).next as xmlNodePtr;
     }
-    if !trav.is_null() {
+    if php_zend_type_core::ptr_is_present(trav.is_null()) {
         if node_is_equal_xsd(
             trav,
             b"restriction\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5355,7 +5355,7 @@ unsafe extern "C" fn schema_simpleContent(
                 as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if !trav.is_null() {
+    if php_zend_type_core::ptr_is_present(trav.is_null()) {
         zend_error(
             (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
             b"SOAP-ERROR: Parsing Schema: unexpected <%s> in simpleContent\0"
@@ -5379,7 +5379,7 @@ unsafe extern "C" fn schema_restriction_simpleContent(
         b"base\0" as *const u8 as *const ::core::ffi::c_char,
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
-    if !base.is_null() {
+    if php_zend_type_core::ptr_is_present(base.is_null()) {
         let mut type_0: *const ::core::ffi::c_char = ::core::ptr::null::<
             ::core::ffi::c_char,
         >();
@@ -5389,7 +5389,7 @@ unsafe extern "C" fn schema_restriction_simpleContent(
         let mut nsptr: xmlNsPtr = ::core::ptr::null_mut::<xmlNs>();
         parse_namespace((*(*base).children).content, &raw mut type_0, &raw mut ns);
         nsptr = xmlSearchNs((*restType).doc as xmlDocPtr, restType, ns as *mut xmlChar);
-        if !nsptr.is_null() {
+        if php_zend_type_core::ptr_is_present(nsptr.is_null()) {
             (*cur_type).encode = get_create_encoder(
                 sdl,
                 cur_type,
@@ -5397,7 +5397,7 @@ unsafe extern "C" fn schema_restriction_simpleContent(
                 type_0 as *mut xmlChar,
             );
         }
-        if !ns.is_null() {
+        if php_zend_type_core::ptr_is_present(ns.is_null()) {
             _efree(ns as *mut ::core::ffi::c_void);
         }
     } else if simpleType == 0 {
@@ -5407,7 +5407,7 @@ unsafe extern "C" fn schema_restriction_simpleContent(
                 as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if (*cur_type).restrictions.is_null() {
+    if php_zend_type_core::ptr_is_absent((*cur_type).restrictions.is_null()) {
         (*cur_type).restrictions = (if 0 != 0 {
             if ::core::mem::size_of::<sdlRestrictions>() as usize <= 8 as usize {
                 _emalloc_8()
@@ -5506,7 +5506,7 @@ unsafe extern "C" fn schema_restriction_simpleContent(
         );
     }
     trav = (*restType).children as xmlNodePtr;
-    if !trav.is_null()
+    if php_zend_type_core::ptr_is_present(trav.is_null())
         && node_is_equal_xsd(
             trav,
             b"annotation\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5514,7 +5514,7 @@ unsafe extern "C" fn schema_restriction_simpleContent(
     {
         trav = (*trav).next as xmlNodePtr;
     }
-    if !trav.is_null()
+    if php_zend_type_core::ptr_is_present(trav.is_null())
         && node_is_equal_xsd(
             trav,
             b"simpleType\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5523,7 +5523,7 @@ unsafe extern "C" fn schema_restriction_simpleContent(
         schema_simpleType(sdl, tns, trav, cur_type);
         trav = (*trav).next as xmlNodePtr;
     }
-    while !trav.is_null() {
+    while php_zend_type_core::ptr_is_present(trav.is_null()) {
         if node_is_equal_xsd(
             trav,
             b"minExclusive\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5768,7 +5768,7 @@ unsafe extern "C" fn schema_restriction_simpleContent(
         trav = (*trav).next as xmlNodePtr;
     }
     if simpleType == 0 {
-        while !trav.is_null() {
+        while php_zend_type_core::ptr_is_present(trav.is_null()) {
             if node_is_equal_xsd(
                 trav,
                 b"attribute\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5808,7 +5808,7 @@ unsafe extern "C" fn schema_restriction_simpleContent(
             trav = (*trav).next as xmlNodePtr;
         }
     }
-    if !trav.is_null() {
+    if php_zend_type_core::ptr_is_present(trav.is_null()) {
         zend_error(
             (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
             b"SOAP-ERROR: Parsing Schema: unexpected <%s> in restriction\0" as *const u8
@@ -5831,7 +5831,7 @@ unsafe extern "C" fn schema_restriction_complexContent(
         b"base\0" as *const u8 as *const ::core::ffi::c_char,
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
-    if !base.is_null() {
+    if php_zend_type_core::ptr_is_present(base.is_null()) {
         let mut type_0: *const ::core::ffi::c_char = ::core::ptr::null::<
             ::core::ffi::c_char,
         >();
@@ -5841,7 +5841,7 @@ unsafe extern "C" fn schema_restriction_complexContent(
         let mut nsptr: xmlNsPtr = ::core::ptr::null_mut::<xmlNs>();
         parse_namespace((*(*base).children).content, &raw mut type_0, &raw mut ns);
         nsptr = xmlSearchNs((*restType).doc as xmlDocPtr, restType, ns as *mut xmlChar);
-        if !nsptr.is_null() {
+        if php_zend_type_core::ptr_is_present(nsptr.is_null()) {
             (*cur_type).encode = get_create_encoder(
                 sdl,
                 cur_type,
@@ -5849,7 +5849,7 @@ unsafe extern "C" fn schema_restriction_complexContent(
                 type_0 as *mut xmlChar,
             );
         }
-        if !ns.is_null() {
+        if php_zend_type_core::ptr_is_present(ns.is_null()) {
             _efree(ns as *mut ::core::ffi::c_void);
         }
     } else {
@@ -5860,7 +5860,7 @@ unsafe extern "C" fn schema_restriction_complexContent(
         );
     }
     trav = (*restType).children as xmlNodePtr;
-    if !trav.is_null()
+    if php_zend_type_core::ptr_is_present(trav.is_null())
         && node_is_equal_xsd(
             trav,
             b"annotation\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5868,7 +5868,7 @@ unsafe extern "C" fn schema_restriction_complexContent(
     {
         trav = (*trav).next as xmlNodePtr;
     }
-    if !trav.is_null() {
+    if php_zend_type_core::ptr_is_present(trav.is_null()) {
         if node_is_equal_xsd(
             trav,
             b"group\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5919,7 +5919,7 @@ unsafe extern "C" fn schema_restriction_complexContent(
             trav = (*trav).next as xmlNodePtr;
         }
     }
-    while !trav.is_null() {
+    while php_zend_type_core::ptr_is_present(trav.is_null()) {
         if node_is_equal_xsd(
             trav,
             b"attribute\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5958,7 +5958,7 @@ unsafe extern "C" fn schema_restriction_complexContent(
         }
         trav = (*trav).next as xmlNodePtr;
     }
-    if !trav.is_null() {
+    if php_zend_type_core::ptr_is_present(trav.is_null()) {
         zend_error(
             (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
             b"SOAP-ERROR: Parsing Schema: unexpected <%s> in restriction\0" as *const u8
@@ -5974,7 +5974,7 @@ unsafe extern "C" fn schema_restriction_var_int(
 ) -> ::core::ffi::c_int {
     let mut fixed: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
     let mut value: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
-    if (*valptr).is_null() {
+    if php_zend_type_core::ptr_is_absent((*valptr).is_null()) {
         *valptr = (if 0 != 0 {
             if ::core::mem::size_of::<sdlRestrictionInt>() as usize <= 8 as usize {
                 _emalloc_8()
@@ -6107,7 +6107,7 @@ unsafe extern "C" fn schema_restriction_var_int(
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
     (**valptr).fixed = FALSE as ::core::ffi::c_char;
-    if !fixed.is_null() {
+    if php_zend_type_core::ptr_is_present(fixed.is_null()) {
         if strncmp(
             (*(*fixed).children).content as *mut ::core::ffi::c_char,
             b"true\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6127,7 +6127,7 @@ unsafe extern "C" fn schema_restriction_var_int(
         b"value\0" as *const u8 as *const ::core::ffi::c_char,
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
-    if value.is_null() {
+    if php_zend_type_core::ptr_is_absent(value.is_null()) {
         zend_error(
             (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
             b"SOAP-ERROR: Parsing Schema: missing restriction value\0" as *const u8
@@ -6143,7 +6143,7 @@ unsafe extern "C" fn schema_restriction_var_char(
 ) -> ::core::ffi::c_int {
     let mut fixed: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
     let mut value: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
-    if (*valptr).is_null() {
+    if php_zend_type_core::ptr_is_absent((*valptr).is_null()) {
         *valptr = (if 0 != 0 {
             if ::core::mem::size_of::<sdlRestrictionChar>() as usize <= 8 as usize {
                 _emalloc_8()
@@ -6285,7 +6285,7 @@ unsafe extern "C" fn schema_restriction_var_char(
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
     (**valptr).fixed = FALSE as ::core::ffi::c_char;
-    if !fixed.is_null() {
+    if php_zend_type_core::ptr_is_present(fixed.is_null()) {
         if strncmp(
             (*(*fixed).children).content as *mut ::core::ffi::c_char,
             b"true\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6305,7 +6305,7 @@ unsafe extern "C" fn schema_restriction_var_char(
         b"value\0" as *const u8 as *const ::core::ffi::c_char,
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
-    if value.is_null() {
+    if php_zend_type_core::ptr_is_absent(value.is_null()) {
         zend_error(
             (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
             b"SOAP-ERROR: Parsing Schema: missing restriction value\0" as *const u8
@@ -6330,7 +6330,7 @@ unsafe extern "C" fn schema_extension_simpleContent(
         b"base\0" as *const u8 as *const ::core::ffi::c_char,
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
-    if !base.is_null() {
+    if php_zend_type_core::ptr_is_present(base.is_null()) {
         let mut type_0: *const ::core::ffi::c_char = ::core::ptr::null::<
             ::core::ffi::c_char,
         >();
@@ -6340,7 +6340,7 @@ unsafe extern "C" fn schema_extension_simpleContent(
         let mut nsptr: xmlNsPtr = ::core::ptr::null_mut::<xmlNs>();
         parse_namespace((*(*base).children).content, &raw mut type_0, &raw mut ns);
         nsptr = xmlSearchNs((*extType).doc as xmlDocPtr, extType, ns as *mut xmlChar);
-        if !nsptr.is_null() {
+        if php_zend_type_core::ptr_is_present(nsptr.is_null()) {
             (*cur_type).encode = get_create_encoder(
                 sdl,
                 cur_type,
@@ -6348,7 +6348,7 @@ unsafe extern "C" fn schema_extension_simpleContent(
                 type_0 as *mut xmlChar,
             );
         }
-        if !ns.is_null() {
+        if php_zend_type_core::ptr_is_present(ns.is_null()) {
             _efree(ns as *mut ::core::ffi::c_void);
         }
     } else {
@@ -6359,7 +6359,7 @@ unsafe extern "C" fn schema_extension_simpleContent(
         );
     }
     trav = (*extType).children as xmlNodePtr;
-    if !trav.is_null()
+    if php_zend_type_core::ptr_is_present(trav.is_null())
         && node_is_equal_xsd(
             trav,
             b"annotation\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6367,7 +6367,7 @@ unsafe extern "C" fn schema_extension_simpleContent(
     {
         trav = (*trav).next as xmlNodePtr;
     }
-    while !trav.is_null() {
+    while php_zend_type_core::ptr_is_present(trav.is_null()) {
         if node_is_equal_xsd(
             trav,
             b"attribute\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6406,7 +6406,7 @@ unsafe extern "C" fn schema_extension_simpleContent(
         }
         trav = (*trav).next as xmlNodePtr;
     }
-    if !trav.is_null() {
+    if php_zend_type_core::ptr_is_present(trav.is_null()) {
         zend_error(
             (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
             b"SOAP-ERROR: Parsing Schema: unexpected <%s> in extension\0" as *const u8
@@ -6429,7 +6429,7 @@ unsafe extern "C" fn schema_extension_complexContent(
         b"base\0" as *const u8 as *const ::core::ffi::c_char,
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
-    if !base.is_null() {
+    if php_zend_type_core::ptr_is_present(base.is_null()) {
         let mut type_0: *const ::core::ffi::c_char = ::core::ptr::null::<
             ::core::ffi::c_char,
         >();
@@ -6439,7 +6439,7 @@ unsafe extern "C" fn schema_extension_complexContent(
         let mut nsptr: xmlNsPtr = ::core::ptr::null_mut::<xmlNs>();
         parse_namespace((*(*base).children).content, &raw mut type_0, &raw mut ns);
         nsptr = xmlSearchNs((*extType).doc as xmlDocPtr, extType, ns as *mut xmlChar);
-        if !nsptr.is_null() {
+        if php_zend_type_core::ptr_is_present(nsptr.is_null()) {
             (*cur_type).encode = get_create_encoder(
                 sdl,
                 cur_type,
@@ -6447,7 +6447,7 @@ unsafe extern "C" fn schema_extension_complexContent(
                 type_0 as *mut xmlChar,
             );
         }
-        if !ns.is_null() {
+        if php_zend_type_core::ptr_is_present(ns.is_null()) {
             _efree(ns as *mut ::core::ffi::c_void);
         }
     } else {
@@ -6458,7 +6458,7 @@ unsafe extern "C" fn schema_extension_complexContent(
         );
     }
     trav = (*extType).children as xmlNodePtr;
-    if !trav.is_null()
+    if php_zend_type_core::ptr_is_present(trav.is_null())
         && node_is_equal_xsd(
             trav,
             b"annotation\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6466,7 +6466,7 @@ unsafe extern "C" fn schema_extension_complexContent(
     {
         trav = (*trav).next as xmlNodePtr;
     }
-    if !trav.is_null() {
+    if php_zend_type_core::ptr_is_present(trav.is_null()) {
         if node_is_equal_xsd(
             trav,
             b"group\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6517,7 +6517,7 @@ unsafe extern "C" fn schema_extension_complexContent(
             trav = (*trav).next as xmlNodePtr;
         }
     }
-    while !trav.is_null() {
+    while php_zend_type_core::ptr_is_present(trav.is_null()) {
         if node_is_equal_xsd(
             trav,
             b"attribute\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6556,7 +6556,7 @@ unsafe extern "C" fn schema_extension_complexContent(
         }
         trav = (*trav).next as xmlNodePtr;
     }
-    if !trav.is_null() {
+    if php_zend_type_core::ptr_is_present(trav.is_null()) {
         zend_error(
             (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
             b"SOAP-ERROR: Parsing Schema: unexpected <%s> in extension\0" as *const u8
@@ -6576,7 +6576,7 @@ pub unsafe extern "C" fn schema_min_max(
         b"minOccurs\0" as *const u8 as *const ::core::ffi::c_char,
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
-    if !attr.is_null() {
+    if php_zend_type_core::ptr_is_present(attr.is_null()) {
         (*model).min_occurs = atoi(
             (*(*attr).children).content as *mut ::core::ffi::c_char,
         );
@@ -6588,7 +6588,7 @@ pub unsafe extern "C" fn schema_min_max(
         b"maxOccurs\0" as *const u8 as *const ::core::ffi::c_char,
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
-    if !attr.is_null() {
+    if php_zend_type_core::ptr_is_present(attr.is_null()) {
         if strncmp(
             (*(*attr).children).content as *mut ::core::ffi::c_char,
             b"unbounded\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6762,7 +6762,7 @@ unsafe extern "C" fn schema_all(
         Some(delete_model as unsafe extern "C" fn(*mut zval) -> ()),
         0 as ::core::ffi::c_int != 0,
     );
-    if model.is_null() {
+    if php_zend_type_core::ptr_is_absent(model.is_null()) {
         (*cur_type).model = newModel;
     } else {
         zend_hash_next_index_insert_ptr(
@@ -6772,7 +6772,7 @@ unsafe extern "C" fn schema_all(
     }
     schema_min_max(all, newModel);
     trav = (*all).children as xmlNodePtr;
-    if !trav.is_null()
+    if php_zend_type_core::ptr_is_present(trav.is_null())
         && node_is_equal_xsd(
             trav,
             b"annotation\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6780,7 +6780,7 @@ unsafe extern "C" fn schema_all(
     {
         trav = (*trav).next as xmlNodePtr;
     }
-    while !trav.is_null() {
+    while php_zend_type_core::ptr_is_present(trav.is_null()) {
         if node_is_equal_xsd(
             trav,
             b"element\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6815,7 +6815,7 @@ unsafe extern "C" fn schema_group(
         b"targetNamespace\0" as *const u8 as *const ::core::ffi::c_char,
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
-    if ns.is_null() {
+    if php_zend_type_core::ptr_is_absent(ns.is_null()) {
         ns = tns;
     }
     name = get_attribute_ex(
@@ -6823,7 +6823,7 @@ unsafe extern "C" fn schema_group(
         b"name\0" as *const u8 as *const ::core::ffi::c_char,
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
-    if name.is_null() {
+    if php_zend_type_core::ptr_is_absent(name.is_null()) {
         ref_0 = get_attribute_ex(
             (*groupType).properties as xmlAttrPtr,
             b"ref\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6831,12 +6831,12 @@ unsafe extern "C" fn schema_group(
         );
         name = ref_0;
     }
-    if !name.is_null() {
+    if php_zend_type_core::ptr_is_present(name.is_null()) {
         let mut key: smart_str = smart_str {
             s: ::core::ptr::null_mut::<zend_string>(),
             a: 0,
         };
-        if !ref_0.is_null() {
+        if php_zend_type_core::ptr_is_present(ref_0.is_null()) {
             let mut type_0: *const ::core::ffi::c_char = ::core::ptr::null::<
                 ::core::ffi::c_char,
             >();
@@ -6854,7 +6854,7 @@ unsafe extern "C" fn schema_group(
                 groupType,
                 ns_0 as *mut xmlChar,
             );
-            if !nsptr.is_null() {
+            if php_zend_type_core::ptr_is_present(nsptr.is_null()) {
                 smart_str_appends(
                     &raw mut key,
                     (*nsptr).href as *mut ::core::ffi::c_char,
@@ -6865,10 +6865,10 @@ unsafe extern "C" fn schema_group(
                     b"targetNamespace\0" as *const u8 as *const ::core::ffi::c_char,
                     ::core::ptr::null::<::core::ffi::c_char>(),
                 );
-                if ns_1.is_null() {
+                if php_zend_type_core::ptr_is_absent(ns_1.is_null()) {
                     ns_1 = tns;
                 }
-                if !ns_1.is_null() {
+                if php_zend_type_core::ptr_is_present(ns_1.is_null()) {
                     smart_str_appends(
                         &raw mut key,
                         (*(*ns_1).children).content as *mut ::core::ffi::c_char,
@@ -7012,7 +7012,7 @@ unsafe extern "C" fn schema_group(
                 &raw mut (*key.s).val as *mut ::core::ffi::c_char,
                 (*key.s).len,
             );
-            if !ns_0.is_null() {
+            if php_zend_type_core::ptr_is_present(ns_0.is_null()) {
                 _efree(ns_0 as *mut ::core::ffi::c_void);
             }
         } else {
@@ -7234,7 +7234,7 @@ unsafe extern "C" fn schema_group(
             );
             smart_str_0(&raw mut key);
         }
-        if cur_type.is_null() {
+        if php_zend_type_core::ptr_is_absent(cur_type.is_null()) {
             let mut newType: sdlTypePtr = ::core::ptr::null_mut::<_sdlType>();
             newType = (if 0 != 0 {
                 if ::core::mem::size_of::<sdlType>() as usize <= 8 as usize {
@@ -7312,7 +7312,7 @@ unsafe extern "C" fn schema_group(
                 0 as ::core::ffi::c_int,
                 ::core::mem::size_of::<sdlType>() as size_t,
             );
-            if (*sdl).groups.is_null() {
+            if php_zend_type_core::ptr_is_absent((*sdl).groups.is_null()) {
                 (*sdl).groups = (if 0 != 0 {
                     if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                         _emalloc_8()
@@ -7457,7 +7457,7 @@ unsafe extern "C" fn schema_group(
             cur_type = newType;
         }
         smart_str_free(&raw mut key);
-        if model.is_null() {
+        if php_zend_type_core::ptr_is_absent(model.is_null()) {
             (*cur_type).model = newModel;
         } else {
             zend_hash_next_index_insert_ptr(
@@ -7474,7 +7474,7 @@ unsafe extern "C" fn schema_group(
     }
     schema_min_max(groupType, newModel);
     trav = (*groupType).children as xmlNodePtr;
-    if !trav.is_null()
+    if php_zend_type_core::ptr_is_present(trav.is_null())
         && node_is_equal_xsd(
             trav,
             b"annotation\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7482,12 +7482,12 @@ unsafe extern "C" fn schema_group(
     {
         trav = (*trav).next as xmlNodePtr;
     }
-    if !trav.is_null() {
+    if php_zend_type_core::ptr_is_present(trav.is_null()) {
         if node_is_equal_xsd(
             trav,
             b"choice\0" as *const u8 as *const ::core::ffi::c_char,
         ) {
-            if !ref_0.is_null() {
+            if php_zend_type_core::ptr_is_present(ref_0.is_null()) {
                 zend_error(
                     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
                     b"SOAP-ERROR: Parsing Schema: group has both 'ref' attribute and subcontent\0"
@@ -7501,7 +7501,7 @@ unsafe extern "C" fn schema_group(
             trav,
             b"sequence\0" as *const u8 as *const ::core::ffi::c_char,
         ) {
-            if !ref_0.is_null() {
+            if php_zend_type_core::ptr_is_present(ref_0.is_null()) {
                 zend_error(
                     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
                     b"SOAP-ERROR: Parsing Schema: group has both 'ref' attribute and subcontent\0"
@@ -7515,7 +7515,7 @@ unsafe extern "C" fn schema_group(
             trav,
             b"all\0" as *const u8 as *const ::core::ffi::c_char,
         ) {
-            if !ref_0.is_null() {
+            if php_zend_type_core::ptr_is_present(ref_0.is_null()) {
                 zend_error(
                     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
                     b"SOAP-ERROR: Parsing Schema: group has both 'ref' attribute and subcontent\0"
@@ -7534,7 +7534,7 @@ unsafe extern "C" fn schema_group(
             );
         }
     }
-    if !trav.is_null() {
+    if php_zend_type_core::ptr_is_present(trav.is_null()) {
         zend_error(
             (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
             b"SOAP-ERROR: Parsing Schema: unexpected <%s> in group\0" as *const u8
@@ -7701,7 +7701,7 @@ unsafe extern "C" fn schema_choice(
         Some(delete_model as unsafe extern "C" fn(*mut zval) -> ()),
         0 as ::core::ffi::c_int != 0,
     );
-    if model.is_null() {
+    if php_zend_type_core::ptr_is_absent(model.is_null()) {
         (*cur_type).model = newModel;
     } else {
         zend_hash_next_index_insert_ptr(
@@ -7711,7 +7711,7 @@ unsafe extern "C" fn schema_choice(
     }
     schema_min_max(choiceType, newModel);
     trav = (*choiceType).children as xmlNodePtr;
-    if !trav.is_null()
+    if php_zend_type_core::ptr_is_present(trav.is_null())
         && node_is_equal_xsd(
             trav,
             b"annotation\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7719,7 +7719,7 @@ unsafe extern "C" fn schema_choice(
     {
         trav = (*trav).next as xmlNodePtr;
     }
-    while !trav.is_null() {
+    while php_zend_type_core::ptr_is_present(trav.is_null()) {
         if node_is_equal_xsd(
             trav,
             b"element\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7914,7 +7914,7 @@ unsafe extern "C" fn schema_sequence(
         Some(delete_model as unsafe extern "C" fn(*mut zval) -> ()),
         0 as ::core::ffi::c_int != 0,
     );
-    if model.is_null() {
+    if php_zend_type_core::ptr_is_absent(model.is_null()) {
         (*cur_type).model = newModel;
     } else {
         zend_hash_next_index_insert_ptr(
@@ -7924,7 +7924,7 @@ unsafe extern "C" fn schema_sequence(
     }
     schema_min_max(seqType, newModel);
     trav = (*seqType).children as xmlNodePtr;
-    if !trav.is_null()
+    if php_zend_type_core::ptr_is_present(trav.is_null())
         && node_is_equal_xsd(
             trav,
             b"annotation\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7932,7 +7932,7 @@ unsafe extern "C" fn schema_sequence(
     {
         trav = (*trav).next as xmlNodePtr;
     }
-    while !trav.is_null() {
+    while php_zend_type_core::ptr_is_present(trav.is_null()) {
         if node_is_equal_xsd(
             trav,
             b"element\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7977,7 +7977,7 @@ unsafe extern "C" fn schema_any(
     mut cur_type: sdlTypePtr,
     mut model: sdlContentModelPtr,
 ) -> ::core::ffi::c_int {
-    if !model.is_null() {
+    if php_zend_type_core::ptr_is_present(model.is_null()) {
         let mut newModel: sdlContentModelPtr = ::core::ptr::null_mut::<
             _sdlContentModel,
         >();
@@ -8089,7 +8089,7 @@ unsafe extern "C" fn schema_complexContent(
 ) -> ::core::ffi::c_int {
     let mut trav: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     trav = (*compCont).children as xmlNodePtr;
-    if !trav.is_null()
+    if php_zend_type_core::ptr_is_present(trav.is_null())
         && node_is_equal_xsd(
             trav,
             b"annotation\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8097,7 +8097,7 @@ unsafe extern "C" fn schema_complexContent(
     {
         trav = (*trav).next as xmlNodePtr;
     }
-    if !trav.is_null() {
+    if php_zend_type_core::ptr_is_present(trav.is_null()) {
         if node_is_equal_xsd(
             trav,
             b"restriction\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8127,7 +8127,7 @@ unsafe extern "C" fn schema_complexContent(
                 as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if !trav.is_null() {
+    if php_zend_type_core::ptr_is_present(trav.is_null()) {
         zend_error(
             (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
             b"SOAP-ERROR: Parsing Schema: unexpected <%s> in complexContent\0"
@@ -8153,7 +8153,7 @@ unsafe extern "C" fn schema_complexType(
         b"targetNamespace\0" as *const u8 as *const ::core::ffi::c_char,
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
-    if ns.is_null() {
+    if php_zend_type_core::ptr_is_absent(ns.is_null()) {
         ns = tns;
     }
     name = get_attribute_ex(
@@ -8161,7 +8161,7 @@ unsafe extern "C" fn schema_complexType(
         b"name\0" as *const u8 as *const ::core::ffi::c_char,
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
-    if !cur_type.is_null() {
+    if php_zend_type_core::ptr_is_present(cur_type.is_null()) {
         let mut newType: sdlTypePtr = ::core::ptr::null_mut::<_sdlType>();
         let mut ptr: sdlTypePtr = ::core::ptr::null_mut::<_sdlType>();
         newType = (if 0 != 0 {
@@ -8241,7 +8241,7 @@ unsafe extern "C" fn schema_complexType(
             ::core::mem::size_of::<sdlType>() as size_t,
         );
         (*newType).kind = XSD_TYPEKIND_COMPLEX;
-        if !name.is_null() {
+        if php_zend_type_core::ptr_is_present(name.is_null()) {
             (*newType).name = _estrdup(
                 (*(*name).children).content as *mut ::core::ffi::c_char,
             );
@@ -8256,7 +8256,7 @@ unsafe extern "C" fn schema_complexType(
             (*sdl).types,
             newType as *mut ::core::ffi::c_void,
         ) as sdlTypePtr;
-        if (*sdl).encoders.is_null() {
+        if php_zend_type_core::ptr_is_absent((*sdl).encoders.is_null()) {
             (*sdl).encoders = (if 0 != 0 {
                 if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                     _emalloc_8()
@@ -8454,7 +8454,7 @@ unsafe extern "C" fn schema_complexType(
             (*cur_type).encode as *mut ::core::ffi::c_void,
         );
         cur_type = ptr;
-    } else if !name.is_null() {
+    } else if php_zend_type_core::ptr_is_present(name.is_null()) {
         let mut newType_0: sdlTypePtr = ::core::ptr::null_mut::<_sdlType>();
         let mut ptr_0: sdlTypePtr = ::core::ptr::null_mut::<_sdlType>();
         newType_0 = (if 0 != 0 {
@@ -8560,7 +8560,7 @@ unsafe extern "C" fn schema_complexType(
         return FALSE;
     }
     trav = (*compType).children as xmlNodePtr;
-    if !trav.is_null()
+    if php_zend_type_core::ptr_is_present(trav.is_null())
         && node_is_equal_xsd(
             trav,
             b"annotation\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8568,7 +8568,7 @@ unsafe extern "C" fn schema_complexType(
     {
         trav = (*trav).next as xmlNodePtr;
     }
-    if !trav.is_null() {
+    if php_zend_type_core::ptr_is_present(trav.is_null()) {
         if node_is_equal_xsd(
             trav,
             b"simpleContent\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8631,7 +8631,7 @@ unsafe extern "C" fn schema_complexType(
                 );
                 trav = (*trav).next as xmlNodePtr;
             }
-            while !trav.is_null() {
+            while php_zend_type_core::ptr_is_present(trav.is_null()) {
                 if node_is_equal_xsd(
                     trav,
                     b"attribute\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8672,7 +8672,7 @@ unsafe extern "C" fn schema_complexType(
             }
         }
     }
-    if !trav.is_null() {
+    if php_zend_type_core::ptr_is_present(trav.is_null()) {
         zend_error(
             (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
             b"SOAP-ERROR: Parsing Schema: unexpected <%s> in complexType\0" as *const u8
@@ -8702,7 +8702,7 @@ unsafe extern "C" fn schema_element(
         b"targetNamespace\0" as *const u8 as *const ::core::ffi::c_char,
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
-    if ns.is_null() {
+    if php_zend_type_core::ptr_is_absent(ns.is_null()) {
         ns = tns;
     }
     name = get_attribute_ex(
@@ -8710,7 +8710,7 @@ unsafe extern "C" fn schema_element(
         b"name\0" as *const u8 as *const ::core::ffi::c_char,
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
-    if name.is_null() {
+    if php_zend_type_core::ptr_is_absent(name.is_null()) {
         ref_0 = get_attribute_ex(
             attrs,
             b"ref\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8718,7 +8718,7 @@ unsafe extern "C" fn schema_element(
         );
         name = ref_0;
     }
-    if !name.is_null() {
+    if php_zend_type_core::ptr_is_present(name.is_null()) {
         let mut addHash: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
         let mut newType: sdlTypePtr = ::core::ptr::null_mut::<_sdlType>();
         let mut key: smart_str = smart_str {
@@ -8801,7 +8801,7 @@ unsafe extern "C" fn schema_element(
             0 as ::core::ffi::c_int,
             ::core::mem::size_of::<sdlType>() as size_t,
         );
-        if !ref_0.is_null() {
+        if php_zend_type_core::ptr_is_present(ref_0.is_null()) {
             let mut nscat: smart_str = smart_str {
                 s: ::core::ptr::null_mut::<zend_string>(),
                 a: 0,
@@ -8823,7 +8823,7 @@ unsafe extern "C" fn schema_element(
                 element,
                 ns_0 as *mut xmlChar,
             );
-            if !nsptr.is_null() {
+            if php_zend_type_core::ptr_is_present(nsptr.is_null()) {
                 smart_str_appends(
                     &raw mut nscat,
                     (*nsptr).href as *mut ::core::ffi::c_char,
@@ -8835,10 +8835,10 @@ unsafe extern "C" fn schema_element(
                     b"targetNamespace\0" as *const u8 as *const ::core::ffi::c_char,
                     ::core::ptr::null::<::core::ffi::c_char>(),
                 );
-                if ns_1.is_null() {
+                if php_zend_type_core::ptr_is_absent(ns_1.is_null()) {
                     ns_1 = tns;
                 }
-                if !ns_1.is_null() {
+                if php_zend_type_core::ptr_is_present(ns_1.is_null()) {
                     smart_str_appends(
                         &raw mut nscat,
                         (*(*ns_1).children).content as *mut ::core::ffi::c_char,
@@ -8849,7 +8849,7 @@ unsafe extern "C" fn schema_element(
             smart_str_appends(&raw mut nscat, type_1);
             (*newType).name = _estrdup(type_1);
             smart_str_0(&raw mut nscat);
-            if !ns_0.is_null() {
+            if php_zend_type_core::ptr_is_present(ns_0.is_null()) {
                 _efree(ns_0 as *mut ::core::ffi::c_void);
             }
             (*newType).ref_0 = _estrndup(
@@ -8866,8 +8866,8 @@ unsafe extern "C" fn schema_element(
             );
         }
         (*newType).nillable = FALSE as ::core::ffi::c_char;
-        if cur_type.is_null() {
-            if (*sdl).elements.is_null() {
+        if php_zend_type_core::ptr_is_absent(cur_type.is_null()) {
+            if php_zend_type_core::ptr_is_absent((*sdl).elements.is_null()) {
                 (*sdl).elements = (if 0 != 0 {
                     if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                         _emalloc_8()
@@ -9000,7 +9000,7 @@ unsafe extern "C" fn schema_element(
             smart_str_appendc(&raw mut key, ':' as i32 as ::core::ffi::c_char);
             smart_str_appends(&raw mut key, (*newType).name);
         } else {
-            if (*cur_type).elements.is_null() {
+            if php_zend_type_core::ptr_is_absent((*cur_type).elements.is_null()) {
                 (*cur_type).elements = (if 0 != 0 {
                     if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                         _emalloc_8()
@@ -9139,7 +9139,7 @@ unsafe extern "C" fn schema_element(
             )
             .is_null()
         {
-            if cur_type.is_null() {
+            if php_zend_type_core::ptr_is_absent(cur_type.is_null()) {
                 zend_error(
                     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
                     b"SOAP-ERROR: Parsing Schema: element '%s' already defined\0"
@@ -9154,7 +9154,7 @@ unsafe extern "C" fn schema_element(
             }
         }
         smart_str_free(&raw mut key);
-        if !model.is_null() {
+        if php_zend_type_core::ptr_is_present(model.is_null()) {
             let mut newModel: sdlContentModelPtr = (if 0 != 0 {
                 if ::core::mem::size_of::<sdlContentModel>() as usize <= 8 as usize {
                     _emalloc_8()
@@ -9306,8 +9306,8 @@ unsafe extern "C" fn schema_element(
         b"nillable\0" as *const u8 as *const ::core::ffi::c_char,
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
-    if !attr.is_null() {
-        if !ref_0.is_null() {
+    if php_zend_type_core::ptr_is_present(attr.is_null()) {
+        if php_zend_type_core::ptr_is_present(ref_0.is_null()) {
             zend_error(
                 (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
                 b"SOAP-ERROR: Parsing Schema: element has both 'ref' and 'nillable' attributes\0"
@@ -9335,8 +9335,8 @@ unsafe extern "C" fn schema_element(
         b"fixed\0" as *const u8 as *const ::core::ffi::c_char,
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
-    if !attr.is_null() {
-        if !ref_0.is_null() {
+    if php_zend_type_core::ptr_is_present(attr.is_null()) {
+        if php_zend_type_core::ptr_is_present(ref_0.is_null()) {
             zend_error(
                 (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
                 b"SOAP-ERROR: Parsing Schema: element has both 'ref' and 'fixed' attributes\0"
@@ -9352,8 +9352,8 @@ unsafe extern "C" fn schema_element(
         b"default\0" as *const u8 as *const ::core::ffi::c_char,
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
-    if !attr.is_null() {
-        if !ref_0.is_null() {
+    if php_zend_type_core::ptr_is_present(attr.is_null()) {
+        if php_zend_type_core::ptr_is_present(ref_0.is_null()) {
             zend_error(
                 (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
                 b"SOAP-ERROR: Parsing Schema: element has both 'default' and 'fixed' attributes\0"
@@ -9369,7 +9369,7 @@ unsafe extern "C" fn schema_element(
         b"form\0" as *const u8 as *const ::core::ffi::c_char,
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
-    if !attr.is_null() {
+    if php_zend_type_core::ptr_is_present(attr.is_null()) {
         if strncmp(
             (*(*attr).children).content as *mut ::core::ffi::c_char,
             b"qualified\0" as *const u8 as *const ::core::ffi::c_char,
@@ -9394,7 +9394,7 @@ unsafe extern "C" fn schema_element(
         == XSD_FORM_DEFAULT as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         let mut parent: xmlNodePtr = (*element).parent as xmlNodePtr;
-        while !parent.is_null() {
+        while php_zend_type_core::ptr_is_present(parent.is_null()) {
             if node_is_equal_xsd(
                 parent,
                 b"schema\0" as *const u8 as *const ::core::ffi::c_char,
@@ -9405,7 +9405,7 @@ unsafe extern "C" fn schema_element(
                     b"elementFormDefault\0" as *const u8 as *const ::core::ffi::c_char,
                     ::core::ptr::null::<::core::ffi::c_char>(),
                 );
-                if def.is_null()
+                if php_zend_type_core::ptr_is_absent(def.is_null())
                     || strncmp(
                         (*(*def).children).content as *mut ::core::ffi::c_char,
                         b"qualified\0" as *const u8 as *const ::core::ffi::c_char,
@@ -9421,7 +9421,7 @@ unsafe extern "C" fn schema_element(
                 parent = (*parent).parent as xmlNodePtr;
             }
         }
-        if parent.is_null() {
+        if php_zend_type_core::ptr_is_absent(parent.is_null()) {
             (*cur_type).form = XSD_FORM_UNQUALIFIED;
         }
     }
@@ -9430,7 +9430,7 @@ unsafe extern "C" fn schema_element(
         b"type\0" as *const u8 as *const ::core::ffi::c_char,
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
-    if !type_0.is_null() {
+    if php_zend_type_core::ptr_is_present(type_0.is_null()) {
         let mut cptype: *const ::core::ffi::c_char = ::core::ptr::null::<
             ::core::ffi::c_char,
         >();
@@ -9438,7 +9438,7 @@ unsafe extern "C" fn schema_element(
             ::core::ffi::c_char,
         >();
         let mut nsptr_0: xmlNsPtr = ::core::ptr::null_mut::<xmlNs>();
-        if !ref_0.is_null() {
+        if php_zend_type_core::ptr_is_present(ref_0.is_null()) {
             zend_error(
                 (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
                 b"SOAP-ERROR: Parsing Schema: element has both 'ref' and 'type' attributes\0"
@@ -9451,7 +9451,7 @@ unsafe extern "C" fn schema_element(
             element,
             str_ns as *mut xmlChar,
         );
-        if !nsptr_0.is_null() {
+        if php_zend_type_core::ptr_is_present(nsptr_0.is_null()) {
             (*cur_type).encode = get_create_encoder(
                 sdl,
                 cur_type,
@@ -9459,12 +9459,12 @@ unsafe extern "C" fn schema_element(
                 cptype as *mut xmlChar,
             );
         }
-        if !str_ns.is_null() {
+        if php_zend_type_core::ptr_is_present(str_ns.is_null()) {
             _efree(str_ns as *mut ::core::ffi::c_void);
         }
     }
     trav = (*element).children as xmlNodePtr;
-    if !trav.is_null()
+    if php_zend_type_core::ptr_is_present(trav.is_null())
         && node_is_equal_xsd(
             trav,
             b"annotation\0" as *const u8 as *const ::core::ffi::c_char,
@@ -9472,18 +9472,18 @@ unsafe extern "C" fn schema_element(
     {
         trav = (*trav).next as xmlNodePtr;
     }
-    if !trav.is_null() {
+    if php_zend_type_core::ptr_is_present(trav.is_null()) {
         if node_is_equal_xsd(
             trav,
             b"simpleType\0" as *const u8 as *const ::core::ffi::c_char,
         ) {
-            if !ref_0.is_null() {
+            if php_zend_type_core::ptr_is_present(ref_0.is_null()) {
                 zend_error(
                     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
                     b"SOAP-ERROR: Parsing Schema: element has both 'ref' attribute and subtype\0"
                         as *const u8 as *const ::core::ffi::c_char,
                 );
-            } else if !type_0.is_null() {
+            } else if php_zend_type_core::ptr_is_present(type_0.is_null()) {
                 zend_error(
                     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
                     b"SOAP-ERROR: Parsing Schema: element has both 'type' attribute and subtype\0"
@@ -9496,13 +9496,13 @@ unsafe extern "C" fn schema_element(
             trav,
             b"complexType\0" as *const u8 as *const ::core::ffi::c_char,
         ) {
-            if !ref_0.is_null() {
+            if php_zend_type_core::ptr_is_present(ref_0.is_null()) {
                 zend_error(
                     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
                     b"SOAP-ERROR: Parsing Schema: element has both 'ref' attribute and subtype\0"
                         as *const u8 as *const ::core::ffi::c_char,
                 );
-            } else if !type_0.is_null() {
+            } else if php_zend_type_core::ptr_is_present(type_0.is_null()) {
                 zend_error(
                     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
                     b"SOAP-ERROR: Parsing Schema: element has both 'type' attribute and subtype\0"
@@ -9513,7 +9513,7 @@ unsafe extern "C" fn schema_element(
             trav = (*trav).next as xmlNodePtr;
         }
     }
-    while !trav.is_null() {
+    while php_zend_type_core::ptr_is_present(trav.is_null()) {
         if !node_is_equal_xsd(
             trav,
             b"unique\0" as *const u8 as *const ::core::ffi::c_char,
@@ -9557,7 +9557,7 @@ unsafe extern "C" fn schema_attribute(
         b"name\0" as *const u8 as *const ::core::ffi::c_char,
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
-    if name.is_null() {
+    if php_zend_type_core::ptr_is_absent(name.is_null()) {
         ref_0 = get_attribute_ex(
             (*attrType).properties as xmlAttrPtr,
             b"ref\0" as *const u8 as *const ::core::ffi::c_char,
@@ -9565,7 +9565,7 @@ unsafe extern "C" fn schema_attribute(
         );
         name = ref_0;
     }
-    if !name.is_null() {
+    if php_zend_type_core::ptr_is_present(name.is_null()) {
         let mut addHash: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
         let mut key: smart_str = smart_str {
             s: ::core::ptr::null_mut::<zend_string>(),
@@ -9647,7 +9647,7 @@ unsafe extern "C" fn schema_attribute(
             0 as ::core::ffi::c_int,
             ::core::mem::size_of::<sdlAttribute>() as size_t,
         );
-        if !ref_0.is_null() {
+        if php_zend_type_core::ptr_is_present(ref_0.is_null()) {
             let mut attr_name: *const ::core::ffi::c_char = ::core::ptr::null::<
                 ::core::ffi::c_char,
             >();
@@ -9665,7 +9665,7 @@ unsafe extern "C" fn schema_attribute(
                 attrType,
                 ns as *mut xmlChar,
             );
-            if !nsptr.is_null() {
+            if php_zend_type_core::ptr_is_present(nsptr.is_null()) {
                 smart_str_appends(
                     &raw mut key,
                     (*nsptr).href as *mut ::core::ffi::c_char,
@@ -9677,10 +9677,10 @@ unsafe extern "C" fn schema_attribute(
                     b"targetNamespace\0" as *const u8 as *const ::core::ffi::c_char,
                     ::core::ptr::null::<::core::ffi::c_char>(),
                 );
-                if ns_0.is_null() {
+                if php_zend_type_core::ptr_is_absent(ns_0.is_null()) {
                     ns_0 = tns;
                 }
-                if !ns_0.is_null() {
+                if php_zend_type_core::ptr_is_present(ns_0.is_null()) {
                     smart_str_appends(
                         &raw mut key,
                         (*(*ns_0).children).content as *mut ::core::ffi::c_char,
@@ -9694,7 +9694,7 @@ unsafe extern "C" fn schema_attribute(
                 &raw mut (*key.s).val as *mut ::core::ffi::c_char,
                 (*key.s).len,
             );
-            if !ns.is_null() {
+            if php_zend_type_core::ptr_is_present(ns.is_null()) {
                 _efree(ns as *mut ::core::ffi::c_void);
             }
         } else {
@@ -9704,10 +9704,10 @@ unsafe extern "C" fn schema_attribute(
                 b"targetNamespace\0" as *const u8 as *const ::core::ffi::c_char,
                 ::core::ptr::null::<::core::ffi::c_char>(),
             );
-            if ns_1.is_null() {
+            if php_zend_type_core::ptr_is_absent(ns_1.is_null()) {
                 ns_1 = tns;
             }
-            if !ns_1.is_null() {
+            if php_zend_type_core::ptr_is_present(ns_1.is_null()) {
                 smart_str_appends(
                     &raw mut key,
                     (*(*ns_1).children).content as *mut ::core::ffi::c_char,
@@ -9723,10 +9723,10 @@ unsafe extern "C" fn schema_attribute(
             );
             smart_str_0(&raw mut key);
         }
-        if cur_type.is_null() {
+        if php_zend_type_core::ptr_is_absent(cur_type.is_null()) {
             addHash = (*ctx).attributes;
         } else {
-            if (*cur_type).attributes.is_null() {
+            if php_zend_type_core::ptr_is_absent((*cur_type).attributes.is_null()) {
                 (*cur_type).attributes = (if 0 != 0 {
                     if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                         _emalloc_8()
@@ -9884,7 +9884,7 @@ unsafe extern "C" fn schema_attribute(
         b"type\0" as *const u8 as *const ::core::ffi::c_char,
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
-    if !type_0.is_null() {
+    if php_zend_type_core::ptr_is_present(type_0.is_null()) {
         let mut cptype: *const ::core::ffi::c_char = ::core::ptr::null::<
             ::core::ffi::c_char,
         >();
@@ -9892,7 +9892,7 @@ unsafe extern "C" fn schema_attribute(
             ::core::ffi::c_char,
         >();
         let mut nsptr_0: xmlNsPtr = ::core::ptr::null_mut::<xmlNs>();
-        if !ref_0.is_null() {
+        if php_zend_type_core::ptr_is_present(ref_0.is_null()) {
             zend_error(
                 (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
                 b"SOAP-ERROR: Parsing Schema: attribute has both 'ref' and 'type' attributes\0"
@@ -9905,7 +9905,7 @@ unsafe extern "C" fn schema_attribute(
             attrType,
             str_ns as *mut xmlChar,
         );
-        if !nsptr_0.is_null() {
+        if php_zend_type_core::ptr_is_present(nsptr_0.is_null()) {
             (*newAttr).encode = get_create_encoder(
                 sdl,
                 cur_type,
@@ -9913,12 +9913,12 @@ unsafe extern "C" fn schema_attribute(
                 cptype as *mut xmlChar,
             );
         }
-        if !str_ns.is_null() {
+        if php_zend_type_core::ptr_is_present(str_ns.is_null()) {
             _efree(str_ns as *mut ::core::ffi::c_void);
         }
     }
     attr = (*attrType).properties as xmlAttrPtr;
-    while !attr.is_null() {
+    while php_zend_type_core::ptr_is_present(attr.is_null()) {
         if attr_is_equal_ex(
             attr,
             b"default\0" as *const u8 as *const ::core::ffi::c_char,
@@ -10019,7 +10019,7 @@ unsafe extern "C" fn schema_attribute(
                         }
                     } else {
                         let mut nsPtr: xmlNsPtr = (*attr).ns as xmlNsPtr;
-                        if !nsPtr.is_null()
+                        if php_zend_type_core::ptr_is_present(nsPtr.is_null())
                             && strncmp(
                                 (*nsPtr).href as *const ::core::ffi::c_char,
                                 XSD_NAMESPACE.as_ptr(),
@@ -10193,7 +10193,7 @@ unsafe extern "C" fn schema_attribute(
                                 (*attr).parent as xmlNodePtr,
                                 ns_2 as *mut xmlChar,
                             );
-                            if !nsptr_1.is_null() {
+                            if php_zend_type_core::ptr_is_present(nsptr_1.is_null()) {
                                 (*ext).ns = _estrdup(
                                     (*nsptr_1).href as *mut ::core::ffi::c_char,
                                 );
@@ -10203,10 +10203,10 @@ unsafe extern "C" fn schema_attribute(
                                     (*(*attr).children).content as *mut ::core::ffi::c_char,
                                 );
                             }
-                            if !ns_2.is_null() {
+                            if php_zend_type_core::ptr_is_present(ns_2.is_null()) {
                                 _efree(ns_2 as *mut ::core::ffi::c_void);
                             }
-                            if (*newAttr).extraAttributes.is_null() {
+                            if php_zend_type_core::ptr_is_absent((*newAttr).extraAttributes.is_null()) {
                                 (*newAttr).extraAttributes = (if 0 != 0 {
                                     if ::core::mem::size_of::<HashTable>() as usize
                                         <= 8 as usize
@@ -10380,7 +10380,7 @@ unsafe extern "C" fn schema_attribute(
         == XSD_FORM_DEFAULT as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         let mut parent: xmlNodePtr = (*attrType).parent as xmlNodePtr;
-        while !parent.is_null() {
+        while php_zend_type_core::ptr_is_present(parent.is_null()) {
             if node_is_equal_xsd(
                 parent,
                 b"schema\0" as *const u8 as *const ::core::ffi::c_char,
@@ -10391,7 +10391,7 @@ unsafe extern "C" fn schema_attribute(
                     b"attributeFormDefault\0" as *const u8 as *const ::core::ffi::c_char,
                     ::core::ptr::null::<::core::ffi::c_char>(),
                 );
-                if def.is_null()
+                if php_zend_type_core::ptr_is_absent(def.is_null())
                     || strncmp(
                         (*(*def).children).content as *mut ::core::ffi::c_char,
                         b"qualified\0" as *const u8 as *const ::core::ffi::c_char,
@@ -10407,12 +10407,12 @@ unsafe extern "C" fn schema_attribute(
                 parent = (*parent).parent as xmlNodePtr;
             }
         }
-        if parent.is_null() {
+        if php_zend_type_core::ptr_is_absent(parent.is_null()) {
             (*newAttr).form = XSD_FORM_UNQUALIFIED;
         }
     }
     trav = (*attrType).children as xmlNodePtr;
-    if !trav.is_null()
+    if php_zend_type_core::ptr_is_present(trav.is_null())
         && node_is_equal_xsd(
             trav,
             b"annotation\0" as *const u8 as *const ::core::ffi::c_char,
@@ -10420,7 +10420,7 @@ unsafe extern "C" fn schema_attribute(
     {
         trav = (*trav).next as xmlNodePtr;
     }
-    if !trav.is_null() {
+    if php_zend_type_core::ptr_is_present(trav.is_null()) {
         if node_is_equal_xsd(
             trav,
             b"simpleType\0" as *const u8 as *const ::core::ffi::c_char,
@@ -10431,13 +10431,13 @@ unsafe extern "C" fn schema_attribute(
                 u1: C2RustUnnamed_0 { type_info: 0 },
                 u2: C2RustUnnamed { next: 0 },
             };
-            if !ref_0.is_null() {
+            if php_zend_type_core::ptr_is_present(ref_0.is_null()) {
                 zend_error(
                     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
                     b"SOAP-ERROR: Parsing Schema: attribute has both 'ref' attribute and subtype\0"
                         as *const u8 as *const ::core::ffi::c_char,
                 );
-            } else if !type_0.is_null() {
+            } else if php_zend_type_core::ptr_is_present(type_0.is_null()) {
                 zend_error(
                     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
                     b"SOAP-ERROR: Parsing Schema: attribute has both 'type' attribute and subtype\0"
@@ -10977,7 +10977,7 @@ unsafe extern "C" fn schema_attribute(
             trav = (*trav).next as xmlNodePtr;
         }
     }
-    if !trav.is_null() {
+    if php_zend_type_core::ptr_is_present(trav.is_null()) {
         zend_error(
             (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
             b"SOAP-ERROR: Parsing Schema: unexpected <%s> in attribute\0" as *const u8
@@ -11002,7 +11002,7 @@ unsafe extern "C" fn schema_attributeGroup(
         b"name\0" as *const u8 as *const ::core::ffi::c_char,
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
-    if name.is_null() {
+    if php_zend_type_core::ptr_is_absent(name.is_null()) {
         ref_0 = get_attribute_ex(
             (*attrGroup).properties as xmlAttrPtr,
             b"ref\0" as *const u8 as *const ::core::ffi::c_char,
@@ -11010,8 +11010,8 @@ unsafe extern "C" fn schema_attributeGroup(
         );
         name = ref_0;
     }
-    if !name.is_null() {
-        if cur_type.is_null() {
+    if php_zend_type_core::ptr_is_present(name.is_null()) {
+        if php_zend_type_core::ptr_is_absent(cur_type.is_null()) {
             let mut ns: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
             let mut newType: sdlTypePtr = ::core::ptr::null_mut::<_sdlType>();
             let mut key: smart_str = smart_str {
@@ -11023,7 +11023,7 @@ unsafe extern "C" fn schema_attributeGroup(
                 b"targetNamespace\0" as *const u8 as *const ::core::ffi::c_char,
                 ::core::ptr::null::<::core::ffi::c_char>(),
             );
-            if ns.is_null() {
+            if php_zend_type_core::ptr_is_absent(ns.is_null()) {
                 ns = tns;
             }
             newType = (if 0 != 0 {
@@ -11128,7 +11128,7 @@ unsafe extern "C" fn schema_attributeGroup(
             }
             cur_type = newType;
             smart_str_free(&raw mut key);
-        } else if !ref_0.is_null() {
+        } else if php_zend_type_core::ptr_is_present(ref_0.is_null()) {
             let mut newAttr: sdlAttributePtr = ::core::ptr::null_mut::<_sdlAttribute>();
             let mut group_name: *const ::core::ffi::c_char = ::core::ptr::null::<
                 ::core::ffi::c_char,
@@ -11141,7 +11141,7 @@ unsafe extern "C" fn schema_attributeGroup(
                 a: 0,
             };
             let mut nsptr: xmlNsPtr = ::core::ptr::null_mut::<xmlNs>();
-            if (*cur_type).attributes.is_null() {
+            if php_zend_type_core::ptr_is_absent((*cur_type).attributes.is_null()) {
                 (*cur_type).attributes = (if 0 != 0 {
                     if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                         _emalloc_8()
@@ -11391,7 +11391,7 @@ unsafe extern "C" fn schema_attributeGroup(
                 attrGroup,
                 ns_0 as *mut xmlChar,
             );
-            if !nsptr.is_null() {
+            if php_zend_type_core::ptr_is_present(nsptr.is_null()) {
                 smart_str_appends(
                     &raw mut key_0,
                     (*nsptr).href as *mut ::core::ffi::c_char,
@@ -11404,7 +11404,7 @@ unsafe extern "C" fn schema_attributeGroup(
                 &raw mut (*key_0.s).val as *mut ::core::ffi::c_char,
                 (*key_0.s).len,
             );
-            if !ns_0.is_null() {
+            if php_zend_type_core::ptr_is_present(ns_0.is_null()) {
                 _efree(ns_0 as *mut ::core::ffi::c_void);
             }
             smart_str_free(&raw mut key_0);
@@ -11422,7 +11422,7 @@ unsafe extern "C" fn schema_attributeGroup(
         );
     }
     trav = (*attrGroup).children as xmlNodePtr;
-    if !trav.is_null()
+    if php_zend_type_core::ptr_is_present(trav.is_null())
         && node_is_equal_xsd(
             trav,
             b"annotation\0" as *const u8 as *const ::core::ffi::c_char,
@@ -11430,12 +11430,12 @@ unsafe extern "C" fn schema_attributeGroup(
     {
         trav = (*trav).next as xmlNodePtr;
     }
-    while !trav.is_null() {
+    while php_zend_type_core::ptr_is_present(trav.is_null()) {
         if node_is_equal_xsd(
             trav,
             b"attribute\0" as *const u8 as *const ::core::ffi::c_char,
         ) {
-            if !ref_0.is_null() {
+            if php_zend_type_core::ptr_is_present(ref_0.is_null()) {
                 zend_error(
                     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
                     b"SOAP-ERROR: Parsing Schema: attributeGroup has both 'ref' attribute and subattribute\0"
@@ -11453,7 +11453,7 @@ unsafe extern "C" fn schema_attributeGroup(
             trav,
             b"attributeGroup\0" as *const u8 as *const ::core::ffi::c_char,
         ) {
-            if !ref_0.is_null() {
+            if php_zend_type_core::ptr_is_present(ref_0.is_null()) {
                 zend_error(
                     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
                     b"SOAP-ERROR: Parsing Schema: attributeGroup has both 'ref' attribute and subattribute\0"
@@ -11471,7 +11471,7 @@ unsafe extern "C" fn schema_attributeGroup(
             trav,
             b"anyAttribute\0" as *const u8 as *const ::core::ffi::c_char,
         ) {
-            if !ref_0.is_null() {
+            if php_zend_type_core::ptr_is_present(ref_0.is_null()) {
                 zend_error(
                     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
                     b"SOAP-ERROR: Parsing Schema: attributeGroup has both 'ref' attribute and subattribute\0"
@@ -11490,7 +11490,7 @@ unsafe extern "C" fn schema_attributeGroup(
         }
         trav = (*trav).next as xmlNodePtr;
     }
-    if !trav.is_null() {
+    if php_zend_type_core::ptr_is_present(trav.is_null()) {
         zend_error(
             (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
             b"SOAP-ERROR: Parsing Schema: unexpected <%s> in attributeGroup\0"
@@ -11581,10 +11581,10 @@ unsafe extern "C" fn copy_extra_attribute(mut zv: *mut zval) {
         ::core::mem::size_of::<sdlExtraAttribute>() as size_t,
     );
     (*zv).value.ptr = new_attr as *mut ::core::ffi::c_void;
-    if !(*new_attr).ns.is_null() {
+    if php_zend_type_core::ptr_is_present((*new_attr).ns.is_null()) {
         (*new_attr).ns = _estrdup((*new_attr).ns);
     }
-    if !(*new_attr).val.is_null() {
+    if php_zend_type_core::ptr_is_present((*new_attr).val.is_null()) {
         (*new_attr).val = _estrdup((*new_attr).val);
     }
 }
@@ -11596,13 +11596,13 @@ unsafe extern "C" fn schema_find_by_ref(
         ::core::ffi::c_void,
     >();
     tmp = zend_hash_str_find_ptr(ht, ref_0, strlen(ref_0));
-    if !tmp.is_null() {
+    if php_zend_type_core::ptr_is_present(tmp.is_null()) {
         return tmp
     } else {
         ref_0 = strrchr(ref_0, ':' as i32);
-        if !ref_0.is_null() {
+        if php_zend_type_core::ptr_is_present(ref_0.is_null()) {
             tmp = zend_hash_str_find_ptr(ht, ref_0, strlen(ref_0));
-            if !tmp.is_null() {
+            if php_zend_type_core::ptr_is_present(tmp.is_null()) {
                 return tmp;
             }
         }
@@ -11614,22 +11614,22 @@ unsafe extern "C" fn schema_attribute_fixup(
     mut attr: sdlAttributePtr,
 ) {
     let mut tmp: sdlAttributePtr = ::core::ptr::null_mut::<_sdlAttribute>();
-    if !(*attr).ref_0.is_null() {
-        if !(*ctx).attributes.is_null() {
+    if php_zend_type_core::ptr_is_present((*attr).ref_0.is_null()) {
+        if php_zend_type_core::ptr_is_present((*ctx).attributes.is_null()) {
             tmp = schema_find_by_ref((*ctx).attributes, (*attr).ref_0)
                 as sdlAttributePtr;
-            if !tmp.is_null() {
+            if php_zend_type_core::ptr_is_present(tmp.is_null()) {
                 schema_attribute_fixup(ctx, tmp);
-                if !(*tmp).name.is_null() && (*attr).name.is_null() {
+                if php_zend_type_core::ptr_is_present((*tmp).name.is_null()) && php_zend_type_core::ptr_is_absent((*attr).name.is_null()) {
                     (*attr).name = _estrdup((*tmp).name);
                 }
-                if !(*tmp).namens.is_null() && (*attr).namens.is_null() {
+                if php_zend_type_core::ptr_is_present((*tmp).namens.is_null()) && php_zend_type_core::ptr_is_absent((*attr).namens.is_null()) {
                     (*attr).namens = _estrdup((*tmp).namens);
                 }
-                if !(*tmp).def.is_null() && (*attr).def.is_null() {
+                if php_zend_type_core::ptr_is_present((*tmp).def.is_null()) && php_zend_type_core::ptr_is_absent((*attr).def.is_null()) {
                     (*attr).def = _estrdup((*tmp).def);
                 }
-                if !(*tmp).fixed.is_null() && (*attr).fixed.is_null() {
+                if php_zend_type_core::ptr_is_present((*tmp).fixed.is_null()) && php_zend_type_core::ptr_is_absent((*attr).fixed.is_null()) {
                     (*attr).fixed = _estrdup((*tmp).fixed);
                 }
                 if (*attr).form as ::core::ffi::c_uint
@@ -11642,7 +11642,7 @@ unsafe extern "C" fn schema_attribute_fixup(
                 {
                     (*attr).use_0 = (*tmp).use_0;
                 }
-                if !(*tmp).extraAttributes.is_null() {
+                if php_zend_type_core::ptr_is_present((*tmp).extraAttributes.is_null()) {
                     (*attr).extraAttributes = (if 0 != 0 {
                         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                             _emalloc_8()
@@ -11792,9 +11792,9 @@ unsafe extern "C" fn schema_attribute_fixup(
                 (*attr).encode = (*tmp).encode;
             }
         }
-        if (*attr).name.is_null() && !(*attr).ref_0.is_null() {
+        if php_zend_type_core::ptr_is_absent((*attr).name.is_null()) && php_zend_type_core::ptr_is_present((*attr).ref_0.is_null()) {
             let mut name: *mut ::core::ffi::c_char = strrchr((*attr).ref_0, ':' as i32);
-            if !name.is_null() {
+            if php_zend_type_core::ptr_is_present(name.is_null()) {
                 (*attr).name = _estrdup(name.offset(1 as ::core::ffi::c_int as isize));
             } else {
                 (*attr).name = _estrdup((*attr).ref_0);
@@ -11811,11 +11811,11 @@ unsafe extern "C" fn schema_attributegroup_fixup(
 ) {
     let mut tmp: sdlTypePtr = ::core::ptr::null_mut::<_sdlType>();
     let mut tmp_attr: sdlAttributePtr = ::core::ptr::null_mut::<_sdlAttribute>();
-    if !(*attr).ref_0.is_null() {
-        if !(*ctx).attributeGroups.is_null() {
+    if php_zend_type_core::ptr_is_present((*attr).ref_0.is_null()) {
+        if php_zend_type_core::ptr_is_present((*ctx).attributeGroups.is_null()) {
             tmp = schema_find_by_ref((*ctx).attributeGroups, (*attr).ref_0)
                 as sdlTypePtr;
-            if !tmp.is_null() {
+            if php_zend_type_core::ptr_is_present(tmp.is_null()) {
                 if !zend_hash_index_find_ptr(
                         &raw mut (*ctx).fixupInProgress,
                         tmp as zend_ulong,
@@ -11834,14 +11834,14 @@ unsafe extern "C" fn schema_attributegroup_fixup(
                     tmp as zend_ulong,
                     tmp as *mut ::core::ffi::c_void,
                 );
-                if !(*tmp).attributes.is_null() {
+                if php_zend_type_core::ptr_is_present((*tmp).attributes.is_null()) {
                     zend_hash_internal_pointer_reset((*tmp).attributes);
                     loop {
                         tmp_attr = zend_hash_get_current_data_ptr_ex(
                             (*tmp).attributes,
                             &raw mut (*(*tmp).attributes).nInternalPointer,
                         ) as sdlAttributePtr;
-                        if tmp_attr.is_null() {
+                        if php_zend_type_core::ptr_is_absent(tmp_attr.is_null()) {
                             break;
                         }
                         if zend_hash_get_current_key_type((*tmp).attributes)
@@ -11996,19 +11996,19 @@ unsafe extern "C" fn schema_attributegroup_fixup(
                                 tmp_attr as *const ::core::ffi::c_void,
                                 ::core::mem::size_of::<sdlAttribute>() as size_t,
                             );
-                            if !(*newAttr).def.is_null() {
+                            if php_zend_type_core::ptr_is_present((*newAttr).def.is_null()) {
                                 (*newAttr).def = _estrdup((*newAttr).def);
                             }
-                            if !(*newAttr).fixed.is_null() {
+                            if php_zend_type_core::ptr_is_present((*newAttr).fixed.is_null()) {
                                 (*newAttr).fixed = _estrdup((*newAttr).fixed);
                             }
-                            if !(*newAttr).namens.is_null() {
+                            if php_zend_type_core::ptr_is_present((*newAttr).namens.is_null()) {
                                 (*newAttr).namens = _estrdup((*newAttr).namens);
                             }
-                            if !(*newAttr).name.is_null() {
+                            if php_zend_type_core::ptr_is_present((*newAttr).name.is_null()) {
                                 (*newAttr).name = _estrdup((*newAttr).name);
                             }
-                            if !(*newAttr).extraAttributes.is_null() {
+                            if php_zend_type_core::ptr_is_present((*newAttr).extraAttributes.is_null()) {
                                 let mut ht_0: *mut HashTable = (if 0 != 0 {
                                     if ::core::mem::size_of::<HashTable>() as usize
                                         <= 8 as usize
@@ -12206,7 +12206,7 @@ unsafe extern "C" fn schema_content_model_fixup(
                         (*model).u.group_ref,
                         strlen((*model).u.group_ref),
                     ) as sdlTypePtr;
-                    !tmp.is_null()
+                    php_zend_type_core::ptr_is_present(tmp.is_null())
                 }
             {
                 if !zend_hash_index_find_ptr(
@@ -12320,20 +12320,20 @@ unsafe extern "C" fn schema_type_fixup(mut ctx: *mut sdlCtx, mut type_0: sdlType
         type_0 as zend_ulong,
         type_0 as *mut ::core::ffi::c_void,
     );
-    if !(*type_0).ref_0.is_null() {
+    if php_zend_type_core::ptr_is_present((*type_0).ref_0.is_null()) {
         if !(*(*ctx).sdl).elements.is_null() {
             tmp = schema_find_by_ref((*(*ctx).sdl).elements, (*type_0).ref_0)
                 as sdlTypePtr;
-            if !tmp.is_null() {
+            if php_zend_type_core::ptr_is_present(tmp.is_null()) {
                 (*type_0).kind = (*tmp).kind;
                 (*type_0).encode = (*tmp).encode;
                 if (*tmp).nillable != 0 {
                     (*type_0).nillable = 1 as ::core::ffi::c_char;
                 }
-                if !(*tmp).fixed.is_null() {
+                if php_zend_type_core::ptr_is_present((*tmp).fixed.is_null()) {
                     (*type_0).fixed = _estrdup((*tmp).fixed);
                 }
-                if !(*tmp).def.is_null() {
+                if php_zend_type_core::ptr_is_present((*tmp).def.is_null()) {
                     (*type_0).def = _estrdup((*tmp).def);
                 }
                 (*type_0).form = (*tmp).form;
@@ -12356,7 +12356,7 @@ unsafe extern "C" fn schema_type_fixup(mut ctx: *mut sdlCtx, mut type_0: sdlType
         _efree((*type_0).ref_0 as *mut ::core::ffi::c_void);
         (*type_0).ref_0 = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if !(*type_0).elements.is_null() {
+    if php_zend_type_core::ptr_is_present((*type_0).elements.is_null()) {
         let mut __ht: *const HashTable = (*type_0).elements;
         let mut _count: uint32_t = (*__ht).nNumUsed;
         let mut _size: size_t = (::core::mem::size_of::<zval>() as size_t)
@@ -12380,16 +12380,16 @@ unsafe extern "C" fn schema_type_fixup(mut ctx: *mut sdlCtx, mut type_0: sdlType
             _count = _count.wrapping_sub(1);
         }
     }
-    if !(*type_0).model.is_null() {
+    if php_zend_type_core::ptr_is_present((*type_0).model.is_null()) {
         schema_content_model_fixup(ctx, (*type_0).model);
     }
-    if !(*type_0).attributes.is_null() {
+    if php_zend_type_core::ptr_is_present((*type_0).attributes.is_null()) {
         let mut pos: HashPosition = 0;
         zend_hash_internal_pointer_reset_ex((*type_0).attributes, &raw mut pos);
         loop {
             attr = zend_hash_get_current_data_ptr_ex((*type_0).attributes, &raw mut pos)
                 as sdlAttributePtr;
-            if attr.is_null() {
+            if php_zend_type_core::ptr_is_absent(attr.is_null()) {
                 break;
             }
             let mut str_key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -12429,7 +12429,7 @@ pub unsafe extern "C" fn schema_pass2(mut ctx: *mut sdlCtx) {
         None,
         0 as ::core::ffi::c_int != 0,
     );
-    if !(*ctx).attributes.is_null() {
+    if php_zend_type_core::ptr_is_present((*ctx).attributes.is_null()) {
         let mut __ht: *const HashTable = (*ctx).attributes;
         let mut _count: uint32_t = (*__ht).nNumUsed;
         let mut _size: size_t = (::core::mem::size_of::<zval>() as size_t)
@@ -12453,7 +12453,7 @@ pub unsafe extern "C" fn schema_pass2(mut ctx: *mut sdlCtx) {
             _count = _count.wrapping_sub(1);
         }
     }
-    if !(*ctx).attributeGroups.is_null() {
+    if php_zend_type_core::ptr_is_present((*ctx).attributeGroups.is_null()) {
         let mut __ht_0: *const HashTable = (*ctx).attributeGroups;
         let mut _p: *mut Bucket = (*__ht_0)
             .c2rust_unnamed
@@ -12479,7 +12479,7 @@ pub unsafe extern "C" fn schema_pass2(mut ctx: *mut sdlCtx) {
             _p = _p.offset(1);
         }
     }
-    if !(*sdl).elements.is_null() {
+    if php_zend_type_core::ptr_is_present((*sdl).elements.is_null()) {
         let mut __ht_1: *const HashTable = (*sdl).elements;
         let mut _p_0: *mut Bucket = (*__ht_1)
             .c2rust_unnamed
@@ -12505,7 +12505,7 @@ pub unsafe extern "C" fn schema_pass2(mut ctx: *mut sdlCtx) {
             _p_0 = _p_0.offset(1);
         }
     }
-    if !(*sdl).groups.is_null() {
+    if php_zend_type_core::ptr_is_present((*sdl).groups.is_null()) {
         let mut __ht_2: *const HashTable = (*sdl).groups;
         let mut _p_1: *mut Bucket = (*__ht_2)
             .c2rust_unnamed
@@ -12531,7 +12531,7 @@ pub unsafe extern "C" fn schema_pass2(mut ctx: *mut sdlCtx) {
             _p_1 = _p_1.offset(1);
         }
     }
-    if !(*sdl).types.is_null() {
+    if php_zend_type_core::ptr_is_present((*sdl).types.is_null()) {
         let mut __ht_3: *const HashTable = (*sdl).types;
         let mut _count_0: uint32_t = (*__ht_3).nNumUsed;
         let mut _size_0: size_t = (::core::mem::size_of::<zval>() as size_t)
@@ -12556,11 +12556,11 @@ pub unsafe extern "C" fn schema_pass2(mut ctx: *mut sdlCtx) {
             _count_0 = _count_0.wrapping_sub(1);
         }
     }
-    if !(*ctx).attributes.is_null() {
+    if php_zend_type_core::ptr_is_present((*ctx).attributes.is_null()) {
         zend_hash_destroy((*ctx).attributes);
         _efree((*ctx).attributes as *mut ::core::ffi::c_void);
     }
-    if !(*ctx).attributeGroups.is_null() {
+    if php_zend_type_core::ptr_is_present((*ctx).attributeGroups.is_null()) {
         zend_hash_destroy((*ctx).attributeGroups);
         _efree((*ctx).attributeGroups as *mut ::core::ffi::c_void);
     }
@@ -12601,27 +12601,27 @@ pub unsafe extern "C" fn delete_model_persistent(mut zv: *mut zval) {
 #[no_mangle]
 pub unsafe extern "C" fn delete_type(mut zv: *mut zval) {
     let mut type_0: sdlTypePtr = (*zv).value.ptr as sdlTypePtr;
-    if !(*type_0).name.is_null() {
+    if php_zend_type_core::ptr_is_present((*type_0).name.is_null()) {
         _efree((*type_0).name as *mut ::core::ffi::c_void);
     }
-    if !(*type_0).namens.is_null() {
+    if php_zend_type_core::ptr_is_present((*type_0).namens.is_null()) {
         _efree((*type_0).namens as *mut ::core::ffi::c_void);
     }
-    if !(*type_0).def.is_null() {
+    if php_zend_type_core::ptr_is_present((*type_0).def.is_null()) {
         _efree((*type_0).def as *mut ::core::ffi::c_void);
     }
-    if !(*type_0).fixed.is_null() {
+    if php_zend_type_core::ptr_is_present((*type_0).fixed.is_null()) {
         _efree((*type_0).fixed as *mut ::core::ffi::c_void);
     }
-    if !(*type_0).elements.is_null() {
+    if php_zend_type_core::ptr_is_present((*type_0).elements.is_null()) {
         zend_hash_destroy((*type_0).elements);
         _efree((*type_0).elements as *mut ::core::ffi::c_void);
     }
-    if !(*type_0).attributes.is_null() {
+    if php_zend_type_core::ptr_is_present((*type_0).attributes.is_null()) {
         zend_hash_destroy((*type_0).attributes);
         _efree((*type_0).attributes as *mut ::core::ffi::c_void);
     }
-    if !(*type_0).model.is_null() {
+    if php_zend_type_core::ptr_is_present((*type_0).model.is_null()) {
         let mut zv_0: zval = _zval_struct {
             value: _zend_value { lval: 0 },
             u1: C2RustUnnamed_0 { type_info: 0 },
@@ -12631,7 +12631,7 @@ pub unsafe extern "C" fn delete_type(mut zv: *mut zval) {
         zv_0.u1.type_info = IS_PTR as uint32_t;
         delete_model(&raw mut zv_0);
     }
-    if !(*type_0).restrictions.is_null() {
+    if php_zend_type_core::ptr_is_present((*type_0).restrictions.is_null()) {
         delete_restriction_var_int((*(*type_0).restrictions).minExclusive);
         delete_restriction_var_int((*(*type_0).restrictions).minInclusive);
         delete_restriction_var_int((*(*type_0).restrictions).maxExclusive);
@@ -12654,30 +12654,30 @@ pub unsafe extern "C" fn delete_type(mut zv: *mut zval) {
 #[no_mangle]
 pub unsafe extern "C" fn delete_type_persistent(mut zv: *mut zval) {
     let mut type_0: sdlTypePtr = (*zv).value.ptr as sdlTypePtr;
-    if !(*type_0).name.is_null() {
+    if php_zend_type_core::ptr_is_present((*type_0).name.is_null()) {
         free((*type_0).name as *mut ::core::ffi::c_void);
     }
-    if !(*type_0).namens.is_null() {
+    if php_zend_type_core::ptr_is_present((*type_0).namens.is_null()) {
         free((*type_0).namens as *mut ::core::ffi::c_void);
     }
-    if !(*type_0).def.is_null() {
+    if php_zend_type_core::ptr_is_present((*type_0).def.is_null()) {
         free((*type_0).def as *mut ::core::ffi::c_void);
     }
-    if !(*type_0).fixed.is_null() {
+    if php_zend_type_core::ptr_is_present((*type_0).fixed.is_null()) {
         free((*type_0).fixed as *mut ::core::ffi::c_void);
     }
-    if !(*type_0).elements.is_null() {
+    if php_zend_type_core::ptr_is_present((*type_0).elements.is_null()) {
         zend_hash_destroy((*type_0).elements);
         free((*type_0).elements as *mut ::core::ffi::c_void);
     }
-    if !(*type_0).attributes.is_null() {
+    if php_zend_type_core::ptr_is_present((*type_0).attributes.is_null()) {
         zend_hash_destroy((*type_0).attributes);
         free((*type_0).attributes as *mut ::core::ffi::c_void);
     }
-    if !(*type_0).model.is_null() {
+    if php_zend_type_core::ptr_is_present((*type_0).model.is_null()) {
         delete_model_persistent_int((*type_0).model);
     }
-    if !(*type_0).restrictions.is_null() {
+    if php_zend_type_core::ptr_is_present((*type_0).restrictions.is_null()) {
         delete_restriction_var_int_persistent((*(*type_0).restrictions).minExclusive);
         delete_restriction_var_int_persistent((*(*type_0).restrictions).minInclusive);
         delete_restriction_var_int_persistent((*(*type_0).restrictions).maxExclusive);
@@ -12700,10 +12700,10 @@ pub unsafe extern "C" fn delete_type_persistent(mut zv: *mut zval) {
 #[no_mangle]
 pub unsafe extern "C" fn delete_extra_attribute(mut zv: *mut zval) {
     let mut attr: sdlExtraAttributePtr = (*zv).value.ptr as sdlExtraAttributePtr;
-    if !(*attr).ns.is_null() {
+    if php_zend_type_core::ptr_is_present((*attr).ns.is_null()) {
         _efree((*attr).ns as *mut ::core::ffi::c_void);
     }
-    if !(*attr).val.is_null() {
+    if php_zend_type_core::ptr_is_present((*attr).val.is_null()) {
         _efree((*attr).val as *mut ::core::ffi::c_void);
     }
     _efree(attr as *mut ::core::ffi::c_void);
@@ -12711,10 +12711,10 @@ pub unsafe extern "C" fn delete_extra_attribute(mut zv: *mut zval) {
 #[no_mangle]
 pub unsafe extern "C" fn delete_extra_attribute_persistent(mut zv: *mut zval) {
     let mut attr: sdlExtraAttributePtr = (*zv).value.ptr as sdlExtraAttributePtr;
-    if !(*attr).ns.is_null() {
+    if php_zend_type_core::ptr_is_present((*attr).ns.is_null()) {
         free((*attr).ns as *mut ::core::ffi::c_void);
     }
-    if !(*attr).val.is_null() {
+    if php_zend_type_core::ptr_is_present((*attr).val.is_null()) {
         free((*attr).val as *mut ::core::ffi::c_void);
     }
     free(attr as *mut ::core::ffi::c_void);
@@ -12722,22 +12722,22 @@ pub unsafe extern "C" fn delete_extra_attribute_persistent(mut zv: *mut zval) {
 #[no_mangle]
 pub unsafe extern "C" fn delete_attribute(mut zv: *mut zval) {
     let mut attr: sdlAttributePtr = (*zv).value.ptr as sdlAttributePtr;
-    if !(*attr).def.is_null() {
+    if php_zend_type_core::ptr_is_present((*attr).def.is_null()) {
         _efree((*attr).def as *mut ::core::ffi::c_void);
     }
-    if !(*attr).fixed.is_null() {
+    if php_zend_type_core::ptr_is_present((*attr).fixed.is_null()) {
         _efree((*attr).fixed as *mut ::core::ffi::c_void);
     }
-    if !(*attr).name.is_null() {
+    if php_zend_type_core::ptr_is_present((*attr).name.is_null()) {
         _efree((*attr).name as *mut ::core::ffi::c_void);
     }
-    if !(*attr).namens.is_null() {
+    if php_zend_type_core::ptr_is_present((*attr).namens.is_null()) {
         _efree((*attr).namens as *mut ::core::ffi::c_void);
     }
-    if !(*attr).ref_0.is_null() {
+    if php_zend_type_core::ptr_is_present((*attr).ref_0.is_null()) {
         _efree((*attr).ref_0 as *mut ::core::ffi::c_void);
     }
-    if !(*attr).extraAttributes.is_null() {
+    if php_zend_type_core::ptr_is_present((*attr).extraAttributes.is_null()) {
         zend_hash_destroy((*attr).extraAttributes);
         _efree((*attr).extraAttributes as *mut ::core::ffi::c_void);
     }
@@ -12746,22 +12746,22 @@ pub unsafe extern "C" fn delete_attribute(mut zv: *mut zval) {
 #[no_mangle]
 pub unsafe extern "C" fn delete_attribute_persistent(mut zv: *mut zval) {
     let mut attr: sdlAttributePtr = (*zv).value.ptr as sdlAttributePtr;
-    if !(*attr).def.is_null() {
+    if php_zend_type_core::ptr_is_present((*attr).def.is_null()) {
         free((*attr).def as *mut ::core::ffi::c_void);
     }
-    if !(*attr).fixed.is_null() {
+    if php_zend_type_core::ptr_is_present((*attr).fixed.is_null()) {
         free((*attr).fixed as *mut ::core::ffi::c_void);
     }
-    if !(*attr).name.is_null() {
+    if php_zend_type_core::ptr_is_present((*attr).name.is_null()) {
         free((*attr).name as *mut ::core::ffi::c_void);
     }
-    if !(*attr).namens.is_null() {
+    if php_zend_type_core::ptr_is_present((*attr).namens.is_null()) {
         free((*attr).namens as *mut ::core::ffi::c_void);
     }
-    if !(*attr).ref_0.is_null() {
+    if php_zend_type_core::ptr_is_present((*attr).ref_0.is_null()) {
         free((*attr).ref_0 as *mut ::core::ffi::c_void);
     }
-    if !(*attr).extraAttributes.is_null() {
+    if php_zend_type_core::ptr_is_present((*attr).extraAttributes.is_null()) {
         zend_hash_destroy((*attr).extraAttributes);
         free((*attr).extraAttributes as *mut ::core::ffi::c_void);
     }
@@ -12769,7 +12769,7 @@ pub unsafe extern "C" fn delete_attribute_persistent(mut zv: *mut zval) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn delete_restriction_var_int(mut ptr: sdlRestrictionIntPtr) {
-    if !ptr.is_null() {
+    if php_zend_type_core::ptr_is_present(ptr.is_null()) {
         _efree(ptr as *mut ::core::ffi::c_void);
     }
 }
@@ -12777,7 +12777,7 @@ pub unsafe extern "C" fn delete_restriction_var_int(mut ptr: sdlRestrictionIntPt
 pub unsafe extern "C" fn delete_restriction_var_int_persistent(
     mut ptr: sdlRestrictionIntPtr,
 ) {
-    if !ptr.is_null() {
+    if php_zend_type_core::ptr_is_present(ptr.is_null()) {
         free(ptr as *mut ::core::ffi::c_void);
     }
 }
@@ -12785,8 +12785,8 @@ pub unsafe extern "C" fn delete_restriction_var_int_persistent(
 pub unsafe extern "C" fn delete_restriction_var_char_int(
     mut ptr: sdlRestrictionCharPtr,
 ) {
-    if !ptr.is_null() {
-        if !(*ptr).value.is_null() {
+    if php_zend_type_core::ptr_is_present(ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present((*ptr).value.is_null()) {
             _efree((*ptr).value as *mut ::core::ffi::c_void);
         }
         _efree(ptr as *mut ::core::ffi::c_void);
@@ -12800,8 +12800,8 @@ pub unsafe extern "C" fn delete_restriction_var_char(mut zv: *mut zval) {
 pub unsafe extern "C" fn delete_restriction_var_char_persistent_int(
     mut ptr: sdlRestrictionCharPtr,
 ) {
-    if !ptr.is_null() {
-        if !(*ptr).value.is_null() {
+    if php_zend_type_core::ptr_is_present(ptr.is_null()) {
+        if php_zend_type_core::ptr_is_present((*ptr).value.is_null()) {
             free((*ptr).value as *mut ::core::ffi::c_void);
         }
         free(ptr as *mut ::core::ffi::c_void);
