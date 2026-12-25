@@ -8,8 +8,8 @@
 //! default config (zlib compression on, control socket on).
 //! Own crate at opt-level 0 like crates/apcu. Round 610
 //! registers the module entry (observer/execute_ex/compile_file
-//! hooks from base.c wired in the harness); coverage landed round 612, tracing round 613;
-//! profiler/gcstats/debugger submodules are not yet
+//! hooks from base.c wired in the harness); coverage landed round 612, tracing round 613,
+//! profiler+gcstats round 614; debugger submodule is not yet
 //! translated: their PHP functions are loud abort stubs and
 //! lifecycle/hook stubs are recorded no-ops in deferred.rs,
 //! never claimed working. See NOTES round 610.
@@ -62,3 +62,5 @@ pub mod ext_xdebug_tracing_trace_textual;
 pub mod ext_xdebug_tracing_trace_html;
 pub mod ext_xdebug_tracing_trace_computerized;
 pub mod ext_xdebug_tracing_trace_flamegraph;
+pub mod ext_xdebug_profiler_profiler;
+pub mod ext_xdebug_gcstats_gc_stats;

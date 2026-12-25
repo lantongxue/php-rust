@@ -10,36 +10,33 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-26，第 613 轮）
+## 当前状态（2026-12-26，第 614 轮）
 
-- 第 613 轮完成：**Xdebug tracing
-  子模块落地**。tracing.c（779 行）、
-  trace_textual.c（343）、trace_html.c
-  （137）、trace_computerized.c（274）、
-  trace_flamegraph.c（281）共 1,814 行 C
-  c2rust 进 crates/xdebug（五模块
-  13,218 行 Rust），16 个 deferred 占位
-  换真身（含 save/restore trace context、
-  register_constants 真身），tracing
-  函数/生命周期/钩子真启用，tracing 组
-  .phpt 差异 141→1（余 bug01944 为
-  profiler 未译 stub，下一轮闭合）。
-  profiler/gcstats/debugger 未翻译、
+- 第 614 轮完成：**Xdebug profiler
+  + gcstats 子模块落地**。profiler.c
+  （566 行）、gc_stats.c（356 行）共
+  922 行 C c2rust 进 crates/xdebug
+  （两模块 6,821 行 Rust），25 个
+  deferred 占位换真身。harness 修
+  gc_collect_cycles 指针覆盖：gcstats
+  wrapper 不再被基础指针盖掉，报告
+  行恢复。profiler/gcstats/tracing
+  组 .phpt 差异全归零（tracing 余项
+  bug01944 闭合）。debugger 未翻译、
   函数响亮 abort 不假装可用。
   Xdebug 895 .phpt：oracle 780 过 /
-  111 跳 / 4 失败，Rust 479 / 111 /
-  305，差异 301（debugger 261、
-  profiler 28、gcstats 11、tracing 1）。
+  111 跳 / 4 失败，Rust 519 / 111 /
+  265，差异 261 全为 debugger。
   PECL 不计台账。
 - **对比口径**：php-src .phpt 与本地
   测试 Rust 侧 XDEBUG_MODE=off；
   Xdebug 套件单独真跑。
 - **构建验证在香港 VPS**：本地测试
-  首跑 1,239/1,243（失败：cli-server
-  坏地址文案、enchant provider 顺序
-  两环境差异，reflection 既有，新 e2e
-  期望未计 trace gz 压缩、修正后单跑
-  通过）。VPS 盘剩约 12G/39G。
+  1,241/1,244（A 813/816、B 339/339、
+  小目标 89/89；3 失败与上轮同名单：
+  cli-server 坏地址文案、enchant
+  provider 顺序两环境差异、reflection
+  既有）。VPS 盘剩约 11G/39G。
 - .phpt 对比组 **22,765 / 22,804**，
   未覆盖 **39**（com_dotnet 明确
   不做）。VPS 全量合并：C 版
@@ -50,11 +47,10 @@
   proc_open_array 已知抖动，与上轮
   进出全空；oracle 独有 5，
   双边同失败 370。
-- 下一步：profiler → gcstats →
-  debugger（debugger 轮加 gdb 配合
-  实测 DBGp 断点/单步/变量/eval，
-  与 C oracle 对比），再 event。
-  php-test 更新已取消。
+- 下一步：debugger（6,343 行，轮内
+  加 gdb 配合实测 DBGp 断点/单步/
+  变量/eval，与 C oracle 对比），
+  再 event。php-test 更新已取消。
 
 ## 已落地
 

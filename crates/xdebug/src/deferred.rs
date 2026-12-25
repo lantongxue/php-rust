@@ -1,6 +1,6 @@
 //! Deferred submodule symbols (round 610, develop landed 611,
-//! coverage landed 612, tracing landed 613): profiler,
-//! gcstats and debugger are not yet
+//! coverage landed 612, tracing landed 613,
+//! profiler+gcstats landed 614): debugger is not yet
 //! translated. Policy, recorded honestly in NOTES:
 //! - PHP functions (zif_xdebug_*): loud abort stubs. Calling
 //!   one fails the test visibly; never faked.
@@ -20,11 +20,7 @@ use ::core::ffi::{c_char, c_int, c_void};
 
 
 
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_get_profiler_filename() -> *mut c_char {
-    eprintln!("php-rust xdebug: xdebug_get_profiler_filename not yet translated (profiler/profiler.c, later chunk)");
-    ::std::process::abort()
-}
+
 
 
 
@@ -64,30 +60,14 @@ pub unsafe extern "C" fn zif_xdebug_connect_to_client(_execute_data: *mut c_void
 
 
 
-#[no_mangle]
-pub unsafe extern "C" fn zif_xdebug_get_gc_run_count(_execute_data: *mut c_void, _return_value: *mut c_void) {
-    eprintln!("php-rust xdebug: xdebug_get_gc_run_count not yet translated (unimplemented submodule, round 610)");
-    ::std::process::abort()
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn zif_xdebug_get_gc_total_collected_roots(_execute_data: *mut c_void, _return_value: *mut c_void) {
-    eprintln!("php-rust xdebug: xdebug_get_gc_total_collected_roots not yet translated (unimplemented submodule, round 610)");
-    ::std::process::abort()
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn zif_xdebug_get_gcstats_filename(_execute_data: *mut c_void, _return_value: *mut c_void) {
-    eprintln!("php-rust xdebug: xdebug_get_gcstats_filename not yet translated (unimplemented submodule, round 610)");
-    ::std::process::abort()
-}
 
 
-#[no_mangle]
-pub unsafe extern "C" fn zif_xdebug_get_profiler_filename(_execute_data: *mut c_void, _return_value: *mut c_void) {
-    eprintln!("php-rust xdebug: xdebug_get_profiler_filename not yet translated (unimplemented submodule, round 610)");
-    ::std::process::abort()
-}
+
+
+
+
+
+
 
 
 
@@ -109,21 +89,13 @@ pub unsafe extern "C" fn zif_xdebug_notify(_execute_data: *mut c_void, _return_v
 
 
 
-#[no_mangle]
-pub unsafe extern "C" fn zif_xdebug_start_gcstats(_execute_data: *mut c_void, _return_value: *mut c_void) {
-    eprintln!("php-rust xdebug: xdebug_start_gcstats not yet translated (unimplemented submodule, round 610)");
-    ::std::process::abort()
-}
 
 
 
 
 
-#[no_mangle]
-pub unsafe extern "C" fn zif_xdebug_stop_gcstats(_execute_data: *mut c_void, _return_value: *mut c_void) {
-    eprintln!("php-rust xdebug: xdebug_stop_gcstats not yet translated (unimplemented submodule, round 610)");
-    ::std::process::abort()
-}
+
+
 
 
 
@@ -134,11 +106,9 @@ pub unsafe extern "C" fn xdebug_init_debugger_globals(_a: *mut c_void, _b: *mut 
 
 
 
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_init_gc_stats_globals(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
 
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_init_profiler_globals(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
+
+
 
 
 
@@ -199,53 +169,37 @@ pub unsafe extern "C" fn xdebug_debugger_compile_file(_a: *mut c_void, _b: *mut 
 
 
 
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_gcstats_minit(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
 
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_gcstats_mshutdown(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
 
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_gcstats_rinit(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
 
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_gcstats_rshutdown(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
 
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_gcstats_init_if_requested(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
 
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_profiler_minit(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
 
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_profiler_mshutdown(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
 
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_profiler_rinit(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
 
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_profiler_post_deactivate(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
 
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_profiler_pcntl_exec_handler(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
 
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_profiler_exit_function_handler(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
 
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_profiler_init_if_requested(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
 
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_profiler_execute_ex(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
 
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_profiler_execute_ex_end(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
 
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_profiler_execute_internal(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
 
-#[no_mangle]
-pub unsafe extern "C" fn xdebug_profiler_execute_internal_end(_a: *mut c_void, _b: *mut c_void, _c: *mut c_void, _d: *mut c_void, _e: *mut c_void, _f: *mut c_void) {}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
