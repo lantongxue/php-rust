@@ -6394,6 +6394,12 @@ pub unsafe fn request_startup() {
         );
         assert_eq!(result, zi::SUCCESS);
         xdebug_lib::xdebug_library_zend_startup();
+        // Round 616: xdebug_zend_startup also runs
+        // xdebug_debugger_zend_startup, which hooks
+        // sapi_module.ub_write for DBGp stdout stream
+        // redirection (debugger.c); without it the stdout
+        // command had no effect (bug00790 et al).
+        php_c2rust_xdebug::ext_xdebug_debugger_debugger::xdebug_debugger_zend_startup();
         xdebug::zend_xdebug_initialised = 1;
         xdebug_base::xdebug_base_post_startup();
     });

@@ -24374,3 +24374,76 @@ DBGp breakpoint/step/variable/eval vs C oracle,
 then event. php-test refresh cancelled, not
 refreshed.
 Push scope: Rust src, README, NOTES.
+Round 616: Xdebug handler_dbgp.c (3296 C
+lines) c2rust into crates/xdebug
+(ext_xdebug_debugger_handler_dbgp, 14414
+Rust lines), debugger submodule complete,
+deferred.rs placeholder table removed (empty
+shell). Export audit vs gcc handler_dbgp.o
+exact (10 T + 5 D incl. xdebug_handler_dbgp
+table), no drops, no hand restores; one
+va_arg site converted via VaListImpl::
+from_va_list in cleanup. Harness fix:
+xdebug_debugger_zend_startup now called in
+XDEBUG_ZEND_STARTUP Once (xdebug_zend_startup
+parity), hooking sapi_module.ub_write for
+DBGp stdout stream redirection; without it
+stdout command was inert (bug00790-001/002,
+bug02326, skip-single-line). e2e round616
+no-client debugger inactive byte-parity.
+gdb DBGp acceptance (user 2026-12-25) done
+on VPS: DBGp client same scenario both
+sides, line breakpoint hit at compute:16,
+stack/context/property ($sum=15), eval
+$a+$b+$sum=30, step_over ($product=50),
+step_out, step_into helper, step_over,
+step_out, breakpoint_remove, run to
+xdebug_break pause (next statement line 40
+both sides), context $total=63
+$message=HELLO WORLD, eval
+$total+$result=128, detach; 21/21 checks
+both sides, normalized records byte-
+identical, php exit 0 both, stdout
+result=65/message/total=63/done. gdb
+15.1 launch-dbgp both sides exited
+normally with main breakpoint + bt;
+attach-dbgp to breakpoint-paused process
+both sides bt through xdebug_dbgp_cmdloop
+/ xdebug_dbgp_breakpoint (rust frames
+php_c2rust_xdebug::...handler_dbgp),
+gdb attach exit 0, session completed.
+First script run recorded honestly:
+xdebug_break lineno expectation 37 vs
+actual 40 both sides + client summary
+KeyError, script fixed and rerun clean;
+only normalized diff was breakpoint id pid
+in sent line, sanitized, rerun diff 0.
+VPS validation: r616 build 100s, local
+tests 1243/1246 (A 815/818 incl round616,
+B 339/339, small 89/89; 3 fails cli-server
+wording, enchant provider order,
+reflection), phpt 19 chunks 1155s merge
+22765/22804 oracle 20880/375/1510 rust
+20876/379 rust-only 9 (fixed 7 +
+pcntl_exec_2 + proc_open_array flake,
+in/out empty vs r615b), oracle-only 5,
+both-fail 370. Xdebug 895 then rust
+775/111/9 diff 5 (4 stdout stream +
+bug02381). After ub_write hook fix r616b
+build 94s, local tests 1242/1246 (A
+814/818; same 3 + R65 head-size flake
+first run kept; local polling killed by
+runtime restart, numbers from VPS log),
+phpt chunks 1144s merge identical
+rust-only 9 in/out empty. Xdebug 895
+final: oracle 780/111/4 (ctrl-socket env
+fails), rust 779/111/5, diff 1
+(bug02381 eval ::class disconnects,
+next Xdebug closing round). VPS disk:
+old validate-main dirs cleaned under lock
+9.6G -> 17G free, 15G after r616b.
+Next: Xdebug closing (bug02381), then
+event. php-test refresh cancelled, not
+refreshed.
+Push scope: Rust src, README, NOTES.
+
