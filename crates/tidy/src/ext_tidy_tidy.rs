@@ -2551,7 +2551,7 @@ unsafe extern "C" fn zend_parse_arg_bool_ex(
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = 0 as ::core::ffi::c_int != 0;
-    } else if check_null as ::core::ffi::c_int != 0
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
     {
         *is_null = 1 as ::core::ffi::c_int != 0;
@@ -2585,7 +2585,7 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.str_0 as *mut zend_string;
-    } else if check_null as ::core::ffi::c_int != 0
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
     {
         *dest = ::core::ptr::null_mut::<zend_string>();
@@ -2617,7 +2617,7 @@ unsafe extern "C" fn zend_parse_arg_string(
     if !zend_parse_arg_str(arg, &raw mut str, check_null, arg_num) {
         return 0 as ::core::ffi::c_int != 0;
     }
-    if check_null as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -2662,8 +2662,8 @@ unsafe extern "C" fn zend_parse_arg_array_ht_or_str(
     {
         *dest_ht = (*arg).value.arr as *mut HashTable;
         *dest_str = ::core::ptr::null_mut::<zend_string>();
-    } else if allow_null as ::core::ffi::c_int != 0
-        && (zval_get_type(arg) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+    } else if php_zend_type_core::value_is_nonzero(allow_null as ::core::ffi::c_int)
+        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest_ht = ::core::ptr::null_mut::<HashTable>();
@@ -2680,7 +2680,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2689,7 +2689,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -3012,7 +3012,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -4174,7 +4174,7 @@ unsafe extern "C" fn php_tidy_file_to_mem(
     stream = _php_stream_open_wrapper_ex(
         &raw const (*filename).val as *const ::core::ffi::c_char,
         b"rb\0" as *const u8 as *const ::core::ffi::c_char,
-        if use_include_path as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero(use_include_path as ::core::ffi::c_int) {
             0x1 as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
@@ -4951,11 +4951,11 @@ unsafe extern "C" fn php_tidy_set_tidy_opt(
             return result_0;
         } else {
             lval = zval_get_long(value);
-            return tidyOptSetInt(doc, tidyOptGetId(opt), lval as ulong) as u64 != 0;
+            return php_zend_type_core::value_is_nonzero(tidyOptSetInt(doc, tidyOptGetId(opt), lval as ulong) as u64);
         }
     } else {
         lval = zval_get_long(value);
-        return tidyOptSetBool(doc, tidyOptGetId(opt), lval as Bool) as u64 != 0;
+        return php_zend_type_core::value_is_nonzero(tidyOptSetBool(doc, tidyOptGetId(opt), lval as Bool) as u64);
     };
 }
 unsafe extern "C" fn _php_tidy_apply_config_array(
@@ -4983,7 +4983,7 @@ unsafe extern "C" fn _php_tidy_apply_config_array(
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
                 opt_name = (*_p).key as *mut zend_string;
@@ -4996,7 +4996,7 @@ unsafe extern "C" fn _php_tidy_apply_config_array(
                     );
                     return FAILURE;
                 }
-                has_failures = has_failures as ::core::ffi::c_int != 0
+                has_failures = php_zend_type_core::value_is_nonzero(has_failures as ::core::ffi::c_int)
                     || !php_tidy_set_tidy_opt(
                         doc,
                         &raw mut (*opt_name).val as *mut ::core::ffi::c_char,
@@ -5006,7 +5006,7 @@ unsafe extern "C" fn _php_tidy_apply_config_array(
             }
             _p = _p.offset(1);
         }
-        return (if has_failures as ::core::ffi::c_int != 0 {
+        return (if php_zend_type_core::value_is_nonzero(has_failures as ::core::ffi::c_int) {
             FAILURE as ::core::ffi::c_int
         } else {
             SUCCESS as ::core::ffi::c_int
@@ -5227,7 +5227,7 @@ unsafe extern "C" fn php_tidy_set_clean_output(
     value = zend_ini_parse_bool(new_value);
     if stage == PHP_INI_STAGE_RUNTIME {
         status = php_output_get_status();
-        if value as ::core::ffi::c_int != 0 && php_zend_type_core::flags_any_set(status, PHP_OUTPUT_WRITTEN) {
+        if php_zend_type_core::value_is_nonzero(value as ::core::ffi::c_int) && php_zend_type_core::flags_any_set(status, PHP_OUTPUT_WRITTEN) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -5247,7 +5247,7 @@ unsafe extern "C" fn php_tidy_set_clean_output(
         }
     }
     status = OnUpdateBool(entry, new_value, mh_arg1, mh_arg2, mh_arg3, stage);
-    if stage == PHP_INI_STAGE_RUNTIME && value as ::core::ffi::c_int != 0 {
+    if stage == PHP_INI_STAGE_RUNTIME && php_zend_type_core::value_is_nonzero(value as ::core::ffi::c_int) {
         if !php_output_handler_started(
             b"ob_tidyhandler\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
@@ -5267,7 +5267,7 @@ unsafe extern "C" fn php_tidy_clean_output_start(
     mut name_len: size_t,
 ) {
     let mut h: *mut php_output_handler = ::core::ptr::null_mut::<php_output_handler>();
-    if tidy_globals.clean_output as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(tidy_globals.clean_output as ::core::ffi::c_int)
         && {
             h = php_tidy_output_handler_init(
                 name,
@@ -5340,7 +5340,7 @@ unsafe extern "C" fn php_tidy_output_handler(
         allocated: 0,
         next: 0,
     };
-    if tidy_globals.clean_output as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(tidy_globals.clean_output as ::core::ffi::c_int)
         && php_zend_type_core::flags_any_set((*output_context).op, PHP_OUTPUT_HANDLER_START)
         && php_zend_type_core::flags_any_set((*output_context).op, PHP_OUTPUT_HANDLER_FINAL)
     {
@@ -5858,7 +5858,7 @@ pub unsafe extern "C" fn zif_tidy_parse_file(
             b"Cannot load \"%s\" into memory%s\0" as *const u8
                 as *const ::core::ffi::c_char,
             &raw mut (*inputfile).val as *mut ::core::ffi::c_char,
-            if use_include_path as ::core::ffi::c_int != 0 {
+            if php_zend_type_core::value_is_nonzero(use_include_path as ::core::ffi::c_int) {
                 b" (using include path)\0" as *const u8 as *const ::core::ffi::c_char
             } else {
                 b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -5963,7 +5963,7 @@ pub unsafe extern "C" fn zif_tidy_diagnose(
         return;
     }
     obj = php_tidy_fetch_object((*object).value.obj as *mut zend_object);
-    if (*(*obj).ptdoc).initialized as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero((*(*obj).ptdoc).initialized as ::core::ffi::c_int)
         && tidyRunDiagnostics((*(*obj).ptdoc).doc) >= 0 as ::core::ffi::c_int
     {
         tidy_doc_update_properties(obj);
@@ -6666,7 +6666,7 @@ pub unsafe extern "C" fn zim_tidy___construct(
                 b"Cannot load \"%s\" into memory%s\0" as *const u8
                     as *const ::core::ffi::c_char,
                 &raw mut (*inputfile).val as *mut ::core::ffi::c_char,
-                if use_include_path as ::core::ffi::c_int != 0 {
+                if php_zend_type_core::value_is_nonzero(use_include_path as ::core::ffi::c_int) {
                     b" (using include path)\0" as *const u8 as *const ::core::ffi::c_char
                 } else {
                     b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -6918,7 +6918,7 @@ pub unsafe extern "C" fn zim_tidy_parseFile(
             b"Cannot load \"%s\" into memory%s\0" as *const u8
                 as *const ::core::ffi::c_char,
             &raw mut (*inputfile).val as *mut ::core::ffi::c_char,
-            if use_include_path as ::core::ffi::c_int != 0 {
+            if php_zend_type_core::value_is_nonzero(use_include_path as ::core::ffi::c_int) {
                 b" (using include path)\0" as *const u8 as *const ::core::ffi::c_char
             } else {
                 b"\0" as *const u8 as *const ::core::ffi::c_char

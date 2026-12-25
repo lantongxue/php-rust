@@ -6632,7 +6632,7 @@ pub unsafe extern "C" fn lxb_css_property_state_vertical_align(
         if (*token).type_0 as ::core::ffi::c_uint
             != LXB_CSS_SYNTAX_TOKEN_IDENT as ::core::ffi::c_int as ::core::ffi::c_uint
         {
-            if maps as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+            if php_zend_type_core::value_is_nonzero(maps as ::core::ffi::c_int) {
                 return lxb_css_parser_success(parser);
             }
             return lxb_css_parser_failed(parser);

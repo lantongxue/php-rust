@@ -1057,8 +1057,8 @@ unsafe extern "C" fn zend_parse_arg_str_or_long(
     {
         *dest_str = ::core::ptr::null_mut::<zend_string>();
         *dest_long = (*arg).value.lval;
-    } else if allow_null as ::core::ffi::c_int != 0
-        && (zval_get_type(arg) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+    } else if php_zend_type_core::value_is_nonzero(allow_null as ::core::ffi::c_int)
+        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {

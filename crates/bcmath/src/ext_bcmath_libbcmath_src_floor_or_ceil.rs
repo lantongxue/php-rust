@@ -58,7 +58,7 @@ pub unsafe extern "C" fn bc_floor_or_ceil(
     );
     if !(php_zend_type_core::value_is_zero((*num).n_scale)
         || (*result).n_sign as ::core::ffi::c_uint
-            == (if is_floor as ::core::ffi::c_int != 0 {
+            == (if php_zend_type_core::value_is_nonzero(is_floor as ::core::ffi::c_int) {
                 PLUS as ::core::ffi::c_int
             } else {
                 MINUS as ::core::ffi::c_int
@@ -67,7 +67,7 @@ pub unsafe extern "C" fn bc_floor_or_ceil(
         count = (*num).n_scale;
         nptr = (*num).n_value.offset((*num).n_len as isize);
         while php_zend_type_core::value_is_positive(count)
-            && *nptr as ::core::ffi::c_int == 0 as ::core::ffi::c_int
+            && php_zend_type_core::value_is_zero(*nptr as ::core::ffi::c_int)
         {
             count = count.wrapping_sub(1);
             nptr = nptr.offset(1);

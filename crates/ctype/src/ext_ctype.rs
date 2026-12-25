@@ -1005,8 +1005,8 @@ unsafe extern "C" fn zend_parse_arg_zval_deref(
     mut dest: *mut *mut zval,
     mut check_null: bool,
 ) {
-    *dest = if check_null as ::core::ffi::c_int != 0
-        && (zval_get_type(arg) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+    *dest = if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
+        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
@@ -1092,14 +1092,14 @@ unsafe extern "C" fn ctype_fallback(
             }) as uint32_t;
             return;
         } else if php_zend_type_core::value_is_nonnegative((*c).value.lval) {
-            (*return_value).u1.type_info = (if allow_digits as ::core::ffi::c_int != 0 {
+            (*return_value).u1.type_info = (if php_zend_type_core::value_is_nonzero(allow_digits as ::core::ffi::c_int) {
                 IS_TRUE
             } else {
                 IS_FALSE
             }) as uint32_t;
             return;
         } else {
-            (*return_value).u1.type_info = (if allow_minus as ::core::ffi::c_int != 0 {
+            (*return_value).u1.type_info = (if php_zend_type_core::value_is_nonzero(allow_minus as ::core::ffi::c_int) {
                 IS_TRUE
             } else {
                 IS_FALSE

@@ -2296,7 +2296,7 @@ unsafe extern "C" fn zend_parse_arg_bool_ex(
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = 0 as ::core::ffi::c_int != 0;
-    } else if check_null as ::core::ffi::c_int != 0
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
     {
         *is_null = 1 as ::core::ffi::c_int != 0;
@@ -2334,7 +2334,7 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.lval;
-    } else if check_null as ::core::ffi::c_int != 0
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
     {
         *is_null = 1 as ::core::ffi::c_int != 0;
@@ -2368,7 +2368,7 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.str_0 as *mut zend_string;
-    } else if check_null as ::core::ffi::c_int != 0
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
     {
         *dest = ::core::ptr::null_mut::<zend_string>();
@@ -2406,8 +2406,8 @@ unsafe extern "C" fn zend_parse_arg_array_ht_or_str(
     {
         *dest_ht = (*arg).value.arr as *mut HashTable;
         *dest_str = ::core::ptr::null_mut::<zend_string>();
-    } else if allow_null as ::core::ffi::c_int != 0
-        && (zval_get_type(arg) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+    } else if php_zend_type_core::value_is_nonzero(allow_null as ::core::ffi::c_int)
+        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest_ht = ::core::ptr::null_mut::<HashTable>();
@@ -2424,7 +2424,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2433,7 +2433,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2756,7 +2756,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -4608,7 +4608,7 @@ unsafe extern "C" fn php_snmp_parse_oid(
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
                 tmp_oid = _z;
@@ -5150,7 +5150,7 @@ unsafe extern "C" fn snmp_session_init(
             break;
         }
         pptr = (*session).peername;
-        if force_ipv6 as ::core::ffi::c_int != 0
+        if php_zend_type_core::value_is_nonzero(force_ipv6 as ::core::ffi::c_int)
             && (**res).sa_family as ::core::ffi::c_int != AF_INET6
         {
             res = res.offset(1);
@@ -8551,7 +8551,7 @@ unsafe extern "C" fn php_snmp_get_properties(
         {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
             key = (*_p).key as *mut zend_string;

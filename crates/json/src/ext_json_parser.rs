@@ -1382,7 +1382,7 @@ unsafe extern "C" fn zend_symtable_fupdate(
 }
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
-    if (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int
+    if php_zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int)
         && zval_delref_p(zval_ptr) == 0
     {
         rc_dtor_func((*zval_ptr).value.counted);
@@ -1390,7 +1390,7 @@ unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
 }
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_str(mut zval_ptr: *mut zval) {
-    if (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int
+    if php_zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int)
         && zval_delref_p(zval_ptr) == 0
     {
         _efree((*zval_ptr).value.str_0 as *mut ::core::ffi::c_void);
@@ -2721,7 +2721,7 @@ unsafe extern "C" fn php_json_parser_object_update(
             ::core::ptr::null_mut::<*mut ::core::ffi::c_void>(),
         );
         let mut _pz: *mut zval = zvalue;
-        if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+        if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
             zval_delref_p(_pz as *mut zval);
         }
         if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
@@ -2810,7 +2810,7 @@ unsafe extern "C" fn php_json_yyerror(
     mut parser: *mut php_json_parser,
     mut msg: *const ::core::ffi::c_char,
 ) {
-    if (*parser).scanner.errcode as u64 == 0 {
+    if php_zend_type_core::value_is_zero((*parser).scanner.errcode as u64) {
         (*parser).scanner.errcode = PHP_JSON_ERROR_SYNTAX;
     }
 }

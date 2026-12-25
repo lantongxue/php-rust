@@ -545,7 +545,7 @@ unsafe extern "C" fn lxb_unicode_idna_processing_body(
     p = data as *const lxb_char_t;
     len = (len as ::core::ffi::c_ulong)
         .wrapping_mul(
-            (if is_cp as ::core::ffi::c_int != 0 {
+            (if php_zend_type_core::value_is_nonzero(is_cp as ::core::ffi::c_int) {
                 ::core::mem::size_of::<lxb_codepoint_t>() as usize
             } else {
                 1 as usize
@@ -1036,7 +1036,7 @@ unsafe extern "C" fn lxb_unicode_idna_validity_criteria_h(
     p = data as *const lxb_char_t;
     len = length
         .wrapping_mul(
-            (if is_cp as ::core::ffi::c_int != 0 {
+            (if php_zend_type_core::value_is_nonzero(is_cp as ::core::ffi::c_int) {
                 ::core::mem::size_of::<lxb_codepoint_t>() as size_t
             } else {
                 1 as size_t
@@ -1292,7 +1292,7 @@ unsafe extern "C" fn lxb_unicode_idna_to_unicode_cb(
         let fresh3 = p;
         p = p.offset(1);
         res = lxb_encoding_encode_utf_8_length(*fresh3);
-        if res as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
+        if php_zend_type_core::value_is_zero(res as ::core::ffi::c_int) {
             return LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int
                 as lxb_status_t;
         }

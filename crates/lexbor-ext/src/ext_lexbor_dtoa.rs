@@ -634,7 +634,7 @@ pub unsafe extern "C" fn lexbor_dtoa(
         *begin = '0' as i32 as lxb_char_t;
         return 1 as size_t;
     }
-    if value.is_sign_negative() as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::value_is_nonzero(value.is_sign_negative() as ::core::ffi::c_int) {
         *begin = '-' as i32 as lxb_char_t;
         begin = begin.offset(1 as ::core::ffi::c_int as isize);
         if begin == end {

@@ -2555,7 +2555,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2564,7 +2564,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2887,7 +2887,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2938,7 +2938,7 @@ unsafe extern "C" fn zend_string_fextend(
         if (zend_gc_refcount(&raw mut (*s).gc) == 1 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
-            ret = (if persistent as ::core::ffi::c_int != 0 {
+            ret = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
                 _safe_realloc(
                     s as *mut ::core::ffi::c_void,
                     1 as size_t,
@@ -2950,7 +2950,7 @@ unsafe extern "C" fn zend_string_fextend(
                         .wrapping_sub(1 as size_t)
                         & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
                 )
-            } else if fallible as ::core::ffi::c_int != 0 {
+            } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
                 _safe_ferealloc(
                     s as *mut ::core::ffi::c_void,
                     1 as size_t,
@@ -3024,7 +3024,7 @@ unsafe extern "C" fn zend_string_ftruncate(
         if (zend_gc_refcount(&raw mut (*s).gc) == 1 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
-            ret = (if persistent as ::core::ffi::c_int != 0 {
+            ret = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
                 _safe_realloc(
                     s as *mut ::core::ffi::c_void,
                     1 as size_t,
@@ -3036,7 +3036,7 @@ unsafe extern "C" fn zend_string_ftruncate(
                         .wrapping_sub(1 as size_t)
                         & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
                 )
-            } else if fallible as ::core::ffi::c_int != 0 {
+            } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
                 _safe_ferealloc(
                     s as *mut ::core::ffi::c_void,
                     1 as size_t,
@@ -4563,7 +4563,7 @@ unsafe extern "C" fn php_zlib_output_handler(
             ) as ::core::ffi::c_int
         {
             if php_zend_type_core::flags_are_clear(flags, PHP_OUTPUT_HANDLER_STARTED) {
-                if sapi_globals.headers_sent as ::core::ffi::c_int != 0
+                if php_zend_type_core::value_is_nonzero(sapi_globals.headers_sent as ::core::ffi::c_int)
                     || php_zend_type_core::value_is_zero(zlib_globals.output_compression)
                 {
                     deflateEnd(&raw mut (*ctx).Z);
@@ -4713,7 +4713,7 @@ unsafe extern "C" fn php_zlib_output_compression_start() {
                     == php_output_handler_start(h) as ::core::ffi::c_int
             {
                 if php_zend_type_core::ptr_is_present(zlib_globals.output_handler.is_null())
-                    && *zlib_globals.output_handler as ::core::ffi::c_int != 0
+                    && php_zend_type_core::value_is_nonzero(*zlib_globals.output_handler as ::core::ffi::c_int)
                 {
                     let mut _s: *const ::core::ffi::c_char = zlib_globals.output_handler;
                     let mut __z: *mut zval = &raw mut zoh;
@@ -5060,7 +5060,7 @@ pub unsafe extern "C" fn zif_ob_gzhandler(
         &raw mut ctx,
     );
     if SUCCESS as ::core::ffi::c_int != rv as ::core::ffi::c_int {
-        if php_zend_type_core::ptr_is_present(ctx.out.data.is_null()) && ctx.out.free() as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::ptr_is_present(ctx.out.data.is_null()) && php_zend_type_core::value_is_nonzero(ctx.out.free() as ::core::ffi::c_int) {
             _efree(ctx.out.data as *mut ::core::ffi::c_void);
         }
         php_zlib_cleanup_ob_gzhandler_mess();
@@ -13769,7 +13769,7 @@ pub unsafe extern "C" fn zif_gzencode(
     }
     if level < -(1 as ::core::ffi::c_int) as zend_long || level > 9 as zend_long {
         zend_argument_value_error(
-            (if 0x1f as ::core::ffi::c_int != 0 {
+            (if php_zend_type_core::value_is_nonzero(0x1f as ::core::ffi::c_int) {
                 2 as ::core::ffi::c_int
             } else {
                 3 as ::core::ffi::c_int
@@ -13782,7 +13782,7 @@ pub unsafe extern "C" fn zif_gzencode(
         -15 | 31 | 15 => {}
         _ => {
             zend_argument_value_error(
-                (if 0x1f as ::core::ffi::c_int != 0 {
+                (if php_zend_type_core::value_is_nonzero(0x1f as ::core::ffi::c_int) {
                     3 as ::core::ffi::c_int
                 } else {
                     2 as ::core::ffi::c_int
@@ -13835,7 +13835,7 @@ pub unsafe extern "C" fn zif_gzcompress(
     }
     if level < -(1 as ::core::ffi::c_int) as zend_long || level > 9 as zend_long {
         zend_argument_value_error(
-            (if 0xf as ::core::ffi::c_int != 0 {
+            (if php_zend_type_core::value_is_nonzero(0xf as ::core::ffi::c_int) {
                 2 as ::core::ffi::c_int
             } else {
                 3 as ::core::ffi::c_int
@@ -13848,7 +13848,7 @@ pub unsafe extern "C" fn zif_gzcompress(
         -15 | 31 | 15 => {}
         _ => {
             zend_argument_value_error(
-                (if 0xf as ::core::ffi::c_int != 0 {
+                (if php_zend_type_core::value_is_nonzero(0xf as ::core::ffi::c_int) {
                     3 as ::core::ffi::c_int
                 } else {
                     2 as ::core::ffi::c_int
@@ -15058,7 +15058,7 @@ unsafe extern "C" fn OnUpdate_zlib_output_compression(
             .wrapping_sub(1 as size_t),
         0 as ::core::ffi::c_int,
     );
-    if php_zend_type_core::ptr_is_present(ini_value.is_null()) && *ini_value as ::core::ffi::c_int != 0 && php_zend_type_core::value_is_nonzero(int_value) {
+    if php_zend_type_core::ptr_is_present(ini_value.is_null()) && php_zend_type_core::value_is_nonzero(*ini_value as ::core::ffi::c_int) && php_zend_type_core::value_is_nonzero(int_value) {
         php_error_docref(
             b"ref.outcontrol\0" as *const u8 as *const ::core::ffi::c_char,
             E_CORE_ERROR,

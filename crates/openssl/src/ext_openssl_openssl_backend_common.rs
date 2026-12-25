@@ -2176,7 +2176,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2185,7 +2185,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2508,7 +2508,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2581,7 +2581,7 @@ pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
 pub const S_IFREG: ::core::ffi::c_int = __S_IFREG;
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_str(mut zval_ptr: *mut zval) {
-    if (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int
+    if php_zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int)
         && zval_delref_p(zval_ptr) == 0
     {
         _efree((*zval_ptr).value.str_0 as *mut ::core::ffi::c_void);
@@ -4161,7 +4161,7 @@ pub unsafe extern "C" fn php_openssl_setup_verify(
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
                 item = _z;
@@ -4319,7 +4319,7 @@ pub unsafe extern "C" fn php_openssl_array_to_X509_sk(
                     current_block = 8780555277781410820;
                     break;
                 }
-                if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                     as ::core::ffi::c_int as ::core::ffi::c_long != 0)
                 {
                     zcertval = _z;
@@ -4543,7 +4543,7 @@ pub unsafe extern "C" fn php_openssl_csr_make(
                     _z = (*_z).value.zv as *mut zval;
                 }
             }
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
                 strindex = __key;
@@ -5035,7 +5035,7 @@ pub unsafe extern "C" fn php_openssl_pkey_from_zval(
             }
             return ::core::ptr::null_mut::<EVP_PKEY>();
         }
-        if php_zend_type_core::value_is_nonzero(public_key) && is_priv as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero(public_key) && php_zend_type_core::value_is_nonzero(is_priv as ::core::ffi::c_int) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -5558,7 +5558,7 @@ pub unsafe extern "C" fn php_openssl_get_md_methods(
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     OBJ_NAME_do_all_sorted(
         OBJ_NAME_TYPE_MD_METH,
-        if aliases as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero(aliases as ::core::ffi::c_int) {
             Some(
                 php_openssl_add_method_or_alias
                     as unsafe extern "C" fn(
@@ -5732,8 +5732,8 @@ pub unsafe extern "C" fn php_openssl_cipher_init(
     {
         return FAILURE;
     }
-    if (*mode).set_tag_length_always as ::core::ffi::c_int != 0
-        || php_zend_type_core::value_is_nonzero(enc) && (*mode).set_tag_length_when_encrypting as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero((*mode).set_tag_length_always as ::core::ffi::c_int)
+        || php_zend_type_core::value_is_nonzero(enc) && php_zend_type_core::value_is_nonzero((*mode).set_tag_length_when_encrypting as ::core::ffi::c_int)
     {
         if EVP_CIPHER_CTX_ctrl(cipher_ctx, (*mode).aead_set_tag_flag, tag_len, NULL_0)
             <= 0 as ::core::ffi::c_int
@@ -5909,7 +5909,7 @@ pub unsafe extern "C" fn php_openssl_cipher_update(
     let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut outlen: size_t = data_len
         .wrapping_add(EVP_CIPHER_get_block_size(cipher_type) as size_t);
-    if (*mode).is_single_run_aead as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero((*mode).is_single_run_aead as ::core::ffi::c_int)
         && EVP_CipherUpdate(
             cipher_ctx,
             ::core::ptr::null_mut::<::core::ffi::c_uchar>(),
@@ -5926,7 +5926,7 @@ pub unsafe extern "C" fn php_openssl_cipher_update(
         );
         return FAILURE;
     }
-    if (*mode).is_aead as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero((*mode).is_aead as ::core::ffi::c_int)
         && EVP_CipherUpdate(
             cipher_ctx,
             ::core::ptr::null_mut::<::core::ffi::c_uchar>(),
@@ -6109,7 +6109,7 @@ pub unsafe extern "C" fn php_openssl_encrypt(
             );
             outbuf = base64_str;
         }
-        if mode.is_aead as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present(tag.is_null()) {
+        if php_zend_type_core::value_is_nonzero(mode.is_aead as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(tag.is_null()) {
             let mut tag_str: *mut zend_string = zend_string_alloc(
                 tag_len as size_t,
                 0 as ::core::ffi::c_int != 0,
@@ -6359,7 +6359,7 @@ pub unsafe extern "C" fn php_openssl_decrypt(
         ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         outbuf = ::core::ptr::null_mut::<zend_string>();
-    } else if mode.is_single_run_aead as ::core::ffi::c_int != 0
+    } else if php_zend_type_core::value_is_nonzero(mode.is_single_run_aead as ::core::ffi::c_int)
         || EVP_DecryptFinal(
             cipher_ctx,
             (&raw mut (*outbuf).val as *mut ::core::ffi::c_char

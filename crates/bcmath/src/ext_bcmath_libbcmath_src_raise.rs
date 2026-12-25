@@ -157,7 +157,7 @@ unsafe extern "C" fn bc_standard_raise(
     mut base_len: size_t,
     mut power_scale: size_t,
 ) -> bc_num {
-    while *base_ptr as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
+    while php_zend_type_core::value_is_zero(*base_ptr as ::core::ffi::c_int) {
         base_ptr = base_ptr.offset(1);
         base_len = base_len.wrapping_sub(1);
     }

@@ -1395,7 +1395,7 @@ unsafe extern "C" fn lxb_css_selectors_state_relative_handler(
         }
         _ => {}
     }
-    back = (if list as ::core::ffi::c_int != 0 {
+    back = (if php_zend_type_core::value_is_nonzero(list as ::core::ffi::c_int) {
         Some(
             lxb_css_selectors_state_complex_end
                 as unsafe extern "C" fn(

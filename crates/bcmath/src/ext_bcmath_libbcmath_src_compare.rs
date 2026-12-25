@@ -58,7 +58,7 @@ pub unsafe extern "C" fn _bc_do_compare(
     mut scale: size_t,
     mut use_sign: bool,
 ) -> bcmath_compare_result {
-    if use_sign as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(use_sign as ::core::ffi::c_int)
         && (*n1).n_sign as ::core::ffi::c_uint != (*n2).n_sign as ::core::ffi::c_uint
     {
         if ((*n1).n_scale > scale || (*n2).n_scale > scale) && php_zend_type_core::value_is_one((*n1).n_len)
@@ -67,8 +67,8 @@ pub unsafe extern "C" fn _bc_do_compare(
                 as ::core::ffi::c_int == 0 as ::core::ffi::c_int
             && *(*n2).n_value.offset(0 as ::core::ffi::c_int as isize)
                 as ::core::ffi::c_int == 0 as ::core::ffi::c_int
-            && bc_is_zero_for_scale(n1, scale) as ::core::ffi::c_int != 0
-            && bc_is_zero_for_scale(n2, scale) as ::core::ffi::c_int != 0
+            && php_zend_type_core::value_is_nonzero(bc_is_zero_for_scale(n1, scale) as ::core::ffi::c_int)
+            && php_zend_type_core::value_is_nonzero(bc_is_zero_for_scale(n2, scale) as ::core::ffi::c_int)
         {
             return BCMATH_EQUAL;
         }
@@ -139,7 +139,7 @@ pub unsafe extern "C" fn _bc_do_compare(
             while php_zend_type_core::value_is_positive(count) {
                 let fresh0 = n1ptr;
                 n1ptr = n1ptr.offset(1);
-                if *fresh0 as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if php_zend_type_core::value_is_nonzero(*fresh0 as ::core::ffi::c_int) {
                     if !use_sign
                         || (*n1).n_sign as ::core::ffi::c_uint
                             == PLUS as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -156,7 +156,7 @@ pub unsafe extern "C" fn _bc_do_compare(
             while php_zend_type_core::value_is_positive(count) {
                 let fresh1 = n2ptr;
                 n2ptr = n2ptr.offset(1);
-                if *fresh1 as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+                if php_zend_type_core::value_is_nonzero(*fresh1 as ::core::ffi::c_int) {
                     if !use_sign
                         || (*n1).n_sign as ::core::ffi::c_uint
                             == PLUS as ::core::ffi::c_int as ::core::ffi::c_uint

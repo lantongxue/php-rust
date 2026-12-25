@@ -1298,7 +1298,7 @@ pub unsafe extern "C" fn php_random_bytes(
     );
     let mut current_block_1: u64;
     if result as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
-        && should_throw as ::core::ffi::c_int != 0
+        && php_zend_type_core::value_is_nonzero(should_throw as ::core::ffi::c_int)
     {
         current_block_1 = 11174649648027449784;
     } else {

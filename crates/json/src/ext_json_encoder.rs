@@ -1409,7 +1409,7 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
             .arPacked
             .offset((*__ht).nNumUsed as isize);
         while _z != _end {
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
             {
@@ -1440,7 +1440,7 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
             {
                 _z_0 = (*_z_0).value.zv;
             }
-            if !((zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
             {
@@ -1461,7 +1461,7 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
 }
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
-    if (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int
+    if php_zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int)
         && zval_delref_p(zval_ptr) == 0
     {
         rc_dtor_func((*zval_ptr).value.counted);
@@ -1475,7 +1475,7 @@ unsafe extern "C" fn instanceof_function(
     mut ce: *const zend_class_entry,
 ) -> bool {
     return instance_ce == ce
-        || instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int != 0;
+        || php_zend_type_core::value_is_nonzero(instanceof_function_slow(instance_ce, ce) as ::core::ffi::c_int);
 }
 #[inline(always)]
 unsafe extern "C" fn is_numeric_string_ex(
@@ -1812,7 +1812,7 @@ unsafe extern "C" fn php_json_is_valid_double(mut d: ::core::ffi::c_double) -> b
     } else {
         0
     } == 0
-        && d.is_nan() as i32 == 0;
+        && php_zend_type_core::value_is_zero(d.is_nan() as i32);
 }
 #[inline]
 unsafe extern "C" fn php_json_encode_double(
@@ -2082,7 +2082,7 @@ unsafe extern "C" fn php_json_encode_array(
                     _z = (*_z).value.zv as *mut zval;
                 }
             }
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
             {
@@ -2342,7 +2342,7 @@ pub unsafe extern "C" fn php_json_escape_string(
             if type_0 == IS_LONG {
                 smart_str_append_long(buf, p);
                 return SUCCESS;
-            } else if type_0 == IS_DOUBLE && php_json_is_valid_double(d) as ::core::ffi::c_int != 0
+            } else if type_0 == IS_DOUBLE && php_zend_type_core::value_is_nonzero(php_json_is_valid_double(d) as ::core::ffi::c_int)
             {
                 php_json_encode_double(buf, d, options);
                 return SUCCESS;

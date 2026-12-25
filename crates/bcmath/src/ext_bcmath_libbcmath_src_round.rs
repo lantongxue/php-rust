@@ -166,7 +166,7 @@ pub unsafe extern "C" fn bc_round(
                 != PLUS as ::core::ffi::c_int as ::core::ffi::c_uint
             {
                 current_block = 9885577033082796964;
-            } else if *nptr as ::core::ffi::c_int > 0 as ::core::ffi::c_int {
+            } else if php_zend_type_core::value_is_positive(*nptr as ::core::ffi::c_int) {
                 current_block = 7589470885485902583;
             } else {
                 current_block = 2500484646272006982;
@@ -177,7 +177,7 @@ pub unsafe extern "C" fn bc_round(
                 != MINUS as ::core::ffi::c_int as ::core::ffi::c_uint
             {
                 current_block = 9885577033082796964;
-            } else if *nptr as ::core::ffi::c_int > 0 as ::core::ffi::c_int {
+            } else if php_zend_type_core::value_is_positive(*nptr as ::core::ffi::c_int) {
                 current_block = 7589470885485902583;
             } else {
                 current_block = 2500484646272006982;
@@ -187,7 +187,7 @@ pub unsafe extern "C" fn bc_round(
             current_block = 9885577033082796964;
         }
         8 => {
-            if *nptr as ::core::ffi::c_int > 0 as ::core::ffi::c_int {
+            if php_zend_type_core::value_is_positive(*nptr as ::core::ffi::c_int) {
                 current_block = 7589470885485902583;
             } else {
                 current_block = 2500484646272006982;
@@ -206,7 +206,7 @@ pub unsafe extern "C" fn bc_round(
                 .wrapping_sub(1 as size_t);
             nptr = nptr.offset(1);
             while php_zend_type_core::value_is_positive(count)
-                && *nptr as ::core::ffi::c_int == 0 as ::core::ffi::c_int
+                && php_zend_type_core::value_is_zero(*nptr as ::core::ffi::c_int)
             {
                 count = count.wrapping_sub(1);
                 nptr = nptr.offset(1);

@@ -142,7 +142,7 @@ unsafe extern "C" fn _bc_new_num_nonzeroed_ex_internal(
             .wrapping_add(required_size);
         (*temp).n_refs = 2 as ::core::ffi::c_uint;
     } else {
-        temp = (if persistent as ::core::ffi::c_int != 0 {
+        temp = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             __zend_malloc(required_size)
         } else if 0 != 0 {
             if required_size <= 8 as size_t {
@@ -251,7 +251,7 @@ pub unsafe extern "C" fn _bc_free_num_ex(mut num: *mut bc_num, mut persistent: b
     }
     (**num).n_refs = (**num).n_refs.wrapping_sub(1);
     if (**num).n_refs == 0 as ::core::ffi::c_uint {
-        if persistent as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             free(*num as *mut ::core::ffi::c_void);
         } else {
             _efree(*num as *mut ::core::ffi::c_void);

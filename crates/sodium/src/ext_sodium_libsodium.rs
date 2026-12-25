@@ -2177,7 +2177,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2186,7 +2186,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2509,7 +2509,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2684,7 +2684,7 @@ unsafe extern "C" fn sodium_remove_param_values_from_backtrace(
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
                 frame = _z;
@@ -2720,7 +2720,7 @@ unsafe extern "C" fn sodium_exception_create_object(
     return obj;
 }
 unsafe extern "C" fn sodium_separate_string(mut zv: *mut zval) {
-    if !((*zv).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
+    if !(php_zend_type_core::value_is_nonzero((*zv).u1.v.type_flags as ::core::ffi::c_int))
         || zval_refcount_p(zv) > 1 as uint32_t
     {
         let mut copy: *mut zend_string = zend_string_init(
@@ -2729,7 +2729,7 @@ unsafe extern "C" fn sodium_separate_string(mut zv: *mut zval) {
             0 as ::core::ffi::c_int != 0,
         ) as *mut zend_string;
         let mut _pz: *mut zval = zv;
-        if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+        if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
             zval_delref_p(_pz as *mut zval);
         }
         let mut __z: *mut zval = zv;
@@ -2825,7 +2825,7 @@ pub unsafe extern "C" fn zif_sodium_memzero(
         );
         return;
     }
-    if (*buf_zv).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int
+    if php_zend_type_core::value_is_nonzero((*buf_zv).u1.v.type_flags as ::core::ffi::c_int)
         && zval_refcount_p(buf_zv) == 1 as uint32_t
     {
         let mut buf: *mut ::core::ffi::c_char = &raw mut (*(*buf_zv).value.str_0).val

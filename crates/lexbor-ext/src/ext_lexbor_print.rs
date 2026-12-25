@@ -232,7 +232,7 @@ pub unsafe extern "C" fn lexbor_vsprintf(
         }
         format = format.offset(1);
     }
-    if end.offset_from(dst) as ::core::ffi::c_long > 0 as ::core::ffi::c_long {
+    if php_zend_type_core::value_is_positive(end.offset_from(dst) as ::core::ffi::c_long) {
         *dst = '\0' as i32 as lxb_char_t;
     }
     return dst.offset_from(start) as ::core::ffi::c_long as size_t;

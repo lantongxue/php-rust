@@ -2274,7 +2274,7 @@ unsafe extern "C" fn zend_parse_arg_bool_ex(
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = 0 as ::core::ffi::c_int != 0;
-    } else if check_null as ::core::ffi::c_int != 0
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
     {
         *is_null = 1 as ::core::ffi::c_int != 0;
@@ -2312,7 +2312,7 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.lval;
-    } else if check_null as ::core::ffi::c_int != 0
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
     {
         *is_null = 1 as ::core::ffi::c_int != 0;
@@ -2346,7 +2346,7 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.str_0 as *mut zend_string;
-    } else if check_null as ::core::ffi::c_int != 0
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
     {
         *dest = ::core::ptr::null_mut::<zend_string>();
@@ -2394,7 +2394,7 @@ unsafe extern "C" fn zend_parse_arg_path(
     if !zend_parse_arg_path_str(arg, &raw mut str, check_null, arg_num) {
         return 0 as ::core::ffi::c_int != 0;
     }
-    if check_null as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -2414,13 +2414,13 @@ unsafe extern "C" fn zend_parse_arg_array(
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 7 as ::core::ffi::c_int)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || or_object as ::core::ffi::c_int != 0
+        || php_zend_type_core::value_is_nonzero(or_object as ::core::ffi::c_int)
             && (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = arg;
-    } else if check_null as ::core::ffi::c_int != 0
-        && (zval_get_type(arg) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
+        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<zval>();
@@ -2441,12 +2441,12 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.arr as *mut HashTable;
-    } else if or_object as ::core::ffi::c_int != 0
+    } else if php_zend_type_core::value_is_nonzero(or_object as ::core::ffi::c_int)
         && (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut zobj: *mut zend_object = (*arg).value.obj as *mut zend_object;
-        if separate as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present((*zobj).properties.is_null())
+        if php_zend_type_core::value_is_nonzero(separate as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present((*zobj).properties.is_null())
             && (zend_gc_refcount(&raw mut (*(*zobj).properties).gc) > 1 as uint32_t)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
@@ -2461,8 +2461,8 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
         *dest = (*(*zobj).handlers)
             .get_properties
             .expect("non-null function pointer")(zobj);
-    } else if check_null as ::core::ffi::c_int != 0
-        && (zval_get_type(arg) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+    } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
+        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<HashTable>();
@@ -2477,8 +2477,8 @@ unsafe extern "C" fn zend_parse_arg_zval_deref(
     mut dest: *mut *mut zval,
     mut check_null: bool,
 ) {
-    *dest = if check_null as ::core::ffi::c_int != 0
-        && (zval_get_type(arg) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+    *dest = if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
+        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         ::core::ptr::null_mut::<zval>()
@@ -2499,7 +2499,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2508,7 +2508,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2831,7 +2831,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -3159,7 +3159,7 @@ pub unsafe extern "C" fn zm_deactivate_pcntl(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
             signo = __h as zend_long;
@@ -5098,7 +5098,7 @@ pub unsafe extern "C" fn zif_pcntl_exec(
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
                 element = _z;
@@ -5396,7 +5396,7 @@ pub unsafe extern "C" fn zif_pcntl_exec(
                     _z_0 = (*_z_0).value.zv as *mut zval;
                 }
             }
-            if !((zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0)
             {
                 key_num = __h;
@@ -5863,7 +5863,7 @@ pub unsafe extern "C" fn zif_pcntl_signal(
             i = i.wrapping_add(1);
         }
     }
-    if restart_syscalls_is_null as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero(restart_syscalls_is_null as ::core::ffi::c_int)
         && signo == SIGALRM as zend_long
     {
         restart_syscalls = 0 as ::core::ffi::c_int != 0;
@@ -5952,7 +5952,7 @@ pub unsafe extern "C" fn zif_pcntl_signal(
         handle as *mut zval,
     ) as *mut zval;
     let mut _pz: *mut zval = handle;
-    if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
         zval_addref_p(_pz as *mut zval);
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
@@ -6117,7 +6117,7 @@ unsafe extern "C" fn php_pcntl_set_user_signal_infos(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
             user_signal_no = _z;
@@ -6995,7 +6995,7 @@ pub unsafe extern "C" fn zif_pcntl_getpriority(
         return;
     }
     *__errno_location() = 0 as ::core::ffi::c_int;
-    pid = if pid_is_null as ::core::ffi::c_int != 0 { 0 as zend_long } else { pid };
+    pid = if php_zend_type_core::value_is_nonzero(pid_is_null as ::core::ffi::c_int) { 0 as zend_long } else { pid };
     pri = getpriority(who as __priority_which_t, pid as id_t);
     if *__errno_location() != 0 {
         pcntl_globals.last_error = *__errno_location();
@@ -7183,7 +7183,7 @@ pub unsafe extern "C" fn zif_pcntl_setpriority(
         }
         return;
     }
-    pid = if pid_is_null as ::core::ffi::c_int != 0 { 0 as zend_long } else { pid };
+    pid = if php_zend_type_core::value_is_nonzero(pid_is_null as ::core::ffi::c_int) { 0 as zend_long } else { pid };
     if setpriority(who as __priority_which_t, pid as id_t, pri as ::core::ffi::c_int)
         != 0
     {
@@ -7395,7 +7395,7 @@ unsafe extern "C" fn pcntl_signal_dispatch() {
     sigfillset(&raw mut mask);
     sigprocmask(SIG_BLOCK, &raw mut mask, &raw mut old_mask);
     if php_zend_type_core::ptr_is_absent(pcntl_globals.head.is_null())
-        || pcntl_globals.processing_signal_queue as ::core::ffi::c_int != 0
+        || php_zend_type_core::value_is_nonzero(pcntl_globals.processing_signal_queue as ::core::ffi::c_int)
     {
         sigprocmask(SIG_SETMASK, &raw mut old_mask, ::core::ptr::null_mut::<sigset_t>());
         return;
@@ -7856,7 +7856,7 @@ pub unsafe extern "C" fn zif_pcntl_setns(
         }
         return;
     }
-    pid = if pid_is_null as ::core::ffi::c_int != 0 {
+    pid = if php_zend_type_core::value_is_nonzero(pid_is_null as ::core::ffi::c_int) {
         getpid() as zend_long
     } else {
         pid
@@ -8041,7 +8041,7 @@ pub unsafe extern "C" fn zif_pcntl_getcpuaffinity(
         }
         return;
     }
-    pid = if pid_is_null as ::core::ffi::c_int != 0 { 0 as zend_long } else { pid };
+    pid = if php_zend_type_core::value_is_nonzero(pid_is_null as ::core::ffi::c_int) { 0 as zend_long } else { pid };
     memset(
         &raw mut mask as *mut ::core::ffi::c_void,
         '\0' as i32,
@@ -8246,7 +8246,7 @@ pub unsafe extern "C" fn zif_pcntl_setcpuaffinity(
         zend_argument_must_not_be_empty_error(2 as uint32_t);
         return;
     }
-    pid = if pid_is_null as ::core::ffi::c_int != 0 { 0 as zend_long } else { pid };
+    pid = if php_zend_type_core::value_is_nonzero(pid_is_null as ::core::ffi::c_int) { 0 as zend_long } else { pid };
     let mut maxcpus: zend_long = sysconf(_SC_NPROCESSORS_CONF as ::core::ffi::c_int)
         as zend_long;
     memset(
@@ -8267,7 +8267,7 @@ pub unsafe extern "C" fn zif_pcntl_setcpuaffinity(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
             ncpu = _z;

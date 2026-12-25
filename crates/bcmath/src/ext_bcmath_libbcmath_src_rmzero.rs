@@ -31,7 +31,7 @@ pub unsafe extern "C" fn bc_rm_trailing_zeros(mut num: bc_num) {
         .offset((*num).n_len as isize)
         .offset((*num).n_scale as isize)
         .offset(-(1 as ::core::ffi::c_int as isize));
-    while *end as ::core::ffi::c_int == 0 as ::core::ffi::c_int
+    while php_zend_type_core::value_is_zero(*end as ::core::ffi::c_int)
         && php_zend_type_core::value_is_positive((*num).n_scale)
     {
         (*num).n_scale = (*num).n_scale.wrapping_sub(1);

@@ -3078,7 +3078,7 @@ unsafe extern "C" fn lxb_css_syntax_tokenizer_lookup_important_end(
                 p = p.offset(1 as ::core::ffi::c_int as isize);
             }
             _ => {
-                return stop_ch as ::core::ffi::c_int != 0 as ::core::ffi::c_int
+                return php_zend_type_core::value_is_nonzero(stop_ch as ::core::ffi::c_int)
                     && stop_ch as ::core::ffi::c_int == *p as ::core::ffi::c_int;
             }
         }
@@ -3132,7 +3132,7 @@ pub unsafe extern "C" fn lxb_css_syntax_tokenizer_lookup_declaration_ws_end(
                 );
             }
             _ => {
-                return stop_ch as ::core::ffi::c_int != 0 as ::core::ffi::c_int
+                return php_zend_type_core::value_is_nonzero(stop_ch as ::core::ffi::c_int)
                     && stop_ch as ::core::ffi::c_int == *p as ::core::ffi::c_int;
             }
         }

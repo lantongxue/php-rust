@@ -488,7 +488,7 @@ pub unsafe extern "C" fn bc_divide(
         divisor_size = (*divisor).n_len.wrapping_add((*divisor).n_scale);
         numerator_leading_zeros = 0 as size_t;
         loop {
-            if !(*numeratorptr as ::core::ffi::c_int == 0 as ::core::ffi::c_int) {
+            if !(php_zend_type_core::value_is_zero(*numeratorptr as ::core::ffi::c_int)) {
                 current_block = 15976848397966268834;
                 break;
             }
@@ -503,7 +503,7 @@ pub unsafe extern "C" fn bc_divide(
             12397897257543349221 => {}
             _ => {
                 numerator_size = numerator_size.wrapping_sub(numerator_leading_zeros);
-                while *divisorptr as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
+                while php_zend_type_core::value_is_zero(*divisorptr as ::core::ffi::c_int) {
                     divisorptr = divisorptr.offset(1);
                     divisor_size = divisor_size.wrapping_sub(1);
                 }
@@ -542,7 +542,7 @@ pub unsafe extern "C" fn bc_divide(
                         .wrapping_add((*numerator).n_scale)
                         .wrapping_sub(numerator_leading_zeros);
                     if php_zend_type_core::value_is_one(divisor_size)
-                        && *divisorptr as ::core::ffi::c_int == 1 as ::core::ffi::c_int
+                        && php_zend_type_core::value_is_one(*divisorptr as ::core::ffi::c_int)
                     {
                         bc_divide_by_pow_10(
                             numeratorptr,

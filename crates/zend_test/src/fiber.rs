@@ -1455,8 +1455,8 @@ unsafe extern "C" fn zend_parse_arg_func(
     mut error: *mut *mut ::core::ffi::c_char,
     mut free_trampoline: bool,
 ) -> bool {
-    if check_null as ::core::ffi::c_int != 0
-        && (zval_get_type(arg) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
+        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         (*dest_fci).size = 0 as size_t;
@@ -1485,8 +1485,8 @@ unsafe extern "C" fn zend_parse_arg_zval_deref(
     mut dest: *mut *mut zval,
     mut check_null: bool,
 ) {
-    *dest = if check_null as ::core::ffi::c_int != 0
-        && (zval_get_type(arg) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+    *dest = if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
+        && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         ::core::ptr::null_mut::<zval>()
@@ -1636,7 +1636,7 @@ unsafe extern "C" fn zend_test_fiber_switch_to(
             u1: C2RustUnnamed_0 { type_info: 0 },
             u2: C2RustUnnamed { next: 0 },
         },
-        flags: (if exception as ::core::ffi::c_int != 0 {
+        flags: (if php_zend_type_core::value_is_nonzero(exception as ::core::ffi::c_int) {
             ZEND_FIBER_TRANSFER_FLAG_ERROR as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
@@ -2058,7 +2058,7 @@ unsafe extern "C" fn zim__ZendTestFiber___construct(
         return;
     }
     let mut _pz: *mut zval = &raw mut (*fiber).fci.function_name;
-    if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
         zval_addref_p(_pz as *mut zval);
     }
 }
@@ -2424,7 +2424,7 @@ unsafe extern "C" fn zim__ZendTestFiber_pipeTo(
     (*target).fci = fci;
     (*target).fci_cache = fci_cache;
     let mut _pz: *mut zval = &raw mut (*target).fci.function_name;
-    if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
         zval_addref_p(_pz as *mut zval);
     }
     (*target).previous = &raw mut (*fiber).context;

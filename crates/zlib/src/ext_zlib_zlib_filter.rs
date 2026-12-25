@@ -2139,7 +2139,7 @@ unsafe extern "C" fn php_zlib_filter_create(
         php_zlib_filter_data,
     >();
     let mut status: ::core::ffi::c_int = 0;
-    data = (if persistent as ::core::ffi::c_int != 0 {
+    data = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_calloc(
             1 as size_t,
             ::core::mem::size_of::<php_zlib_filter_data>() as size_t,
@@ -2168,7 +2168,7 @@ unsafe extern "C" fn php_zlib_filter_create(
     (*data).inbuf_len = 0x8000 as size_t;
     (*data).outbuf_len = (*data).inbuf_len;
     (*data).strm.avail_out = (*data).outbuf_len as uInt;
-    (*data).inbuf = (if persistent as ::core::ffi::c_int != 0 {
+    (*data).inbuf = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc((*data).inbuf_len)
     } else if 0 != 0 {
         if (*data).inbuf_len <= 8 as size_t {
@@ -2247,7 +2247,7 @@ unsafe extern "C" fn php_zlib_filter_create(
             b"Failed allocating %zd bytes\0" as *const u8 as *const ::core::ffi::c_char,
             (*data).inbuf_len,
         );
-        if persistent as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             free(data as *mut ::core::ffi::c_void);
         } else {
             _efree(data as *mut ::core::ffi::c_void);
@@ -2255,7 +2255,7 @@ unsafe extern "C" fn php_zlib_filter_create(
         return ::core::ptr::null_mut::<php_stream_filter>();
     }
     (*data).strm.avail_in = 0 as uInt;
-    (*data).outbuf = (if persistent as ::core::ffi::c_int != 0 {
+    (*data).outbuf = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc((*data).outbuf_len)
     } else if 0 != 0 {
         if (*data).outbuf_len <= 8 as size_t {
@@ -2334,12 +2334,12 @@ unsafe extern "C" fn php_zlib_filter_create(
             b"Failed allocating %zd bytes\0" as *const u8 as *const ::core::ffi::c_char,
             (*data).outbuf_len,
         );
-        if persistent as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             free((*data).inbuf as *mut ::core::ffi::c_void);
         } else {
             _efree((*data).inbuf as *mut ::core::ffi::c_void);
         };
-        if persistent as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             free(data as *mut ::core::ffi::c_void);
         } else {
             _efree(data as *mut ::core::ffi::c_void);
@@ -2549,17 +2549,17 @@ unsafe extern "C" fn php_zlib_filter_create(
         status = Z_DATA_ERROR;
     }
     if status != Z_OK {
-        if persistent as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             free((*data).strm.next_in as *mut ::core::ffi::c_void);
         } else {
             _efree((*data).strm.next_in as *mut ::core::ffi::c_void);
         };
-        if persistent as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             free((*data).strm.next_out as *mut ::core::ffi::c_void);
         } else {
             _efree((*data).strm.next_out as *mut ::core::ffi::c_void);
         };
-        if persistent as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             free(data as *mut ::core::ffi::c_void);
         } else {
             _efree(data as *mut ::core::ffi::c_void);

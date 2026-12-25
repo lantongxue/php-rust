@@ -1146,7 +1146,7 @@ unsafe extern "C" fn lxb_css_selectors_parse_list(
         list = lxb_css_selectors_parse_process(parser, components, data, length);
         lxb_css_selectors_parse_finish(parser);
     }
-    if php_zend_type_core::ptr_is_absent(list.is_null()) && my_mem as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::ptr_is_absent(list.is_null()) && php_zend_type_core::value_is_nonzero(my_mem as ::core::ffi::c_int) {
         (*parser).memory = lxb_css_memory_destroy((*parser).memory, true_0 != 0);
     }
     if my_selectors {

@@ -2211,7 +2211,7 @@ unsafe extern "C" fn php_bz2_filter_create(
         php_bz2_filter_data,
     >();
     let mut status: ::core::ffi::c_int = BZ_OK;
-    data = (if persistent as ::core::ffi::c_int != 0 {
+    data = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_calloc(
             1 as size_t,
             ::core::mem::size_of::<php_bz2_filter_data>() as size_t,
@@ -2252,7 +2252,7 @@ unsafe extern "C" fn php_bz2_filter_create(
     (*data).inbuf_len = 2048 as size_t;
     (*data).outbuf_len = (*data).inbuf_len;
     (*data).strm.avail_out = (*data).outbuf_len as ::core::ffi::c_uint;
-    (*data).inbuf = (if persistent as ::core::ffi::c_int != 0 {
+    (*data).inbuf = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc((*data).inbuf_len)
     } else if 0 != 0 {
         if (*data).inbuf_len <= 8 as size_t {
@@ -2325,7 +2325,7 @@ unsafe extern "C" fn php_bz2_filter_create(
     }) as *mut ::core::ffi::c_char;
     (*data).strm.next_in = (*data).inbuf;
     (*data).strm.avail_in = 0 as ::core::ffi::c_uint;
-    (*data).outbuf = (if persistent as ::core::ffi::c_int != 0 {
+    (*data).outbuf = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc((*data).outbuf_len)
     } else if 0 != 0 {
         if (*data).outbuf_len <= 8 as size_t {
@@ -2536,17 +2536,17 @@ unsafe extern "C" fn php_bz2_filter_create(
         status = BZ_DATA_ERROR;
     }
     if status != BZ_OK {
-        if persistent as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             free((*data).strm.next_in as *mut ::core::ffi::c_void);
         } else {
             _efree((*data).strm.next_in as *mut ::core::ffi::c_void);
         };
-        if persistent as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             free((*data).strm.next_out as *mut ::core::ffi::c_void);
         } else {
             _efree((*data).strm.next_out as *mut ::core::ffi::c_void);
         };
-        if persistent as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             free(data as *mut ::core::ffi::c_void);
         } else {
             _efree(data as *mut ::core::ffi::c_void);

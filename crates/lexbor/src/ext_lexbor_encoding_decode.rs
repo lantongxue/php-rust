@@ -564,7 +564,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_euc_jp(
     let mut byte: lxb_char_t = 0;
     let mut lead: lxb_char_t = 0;
     (*ctx).status = LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
-    if (*ctx).u.euc_jp.lead as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_nonzero((*ctx).u.euc_jp.lead as ::core::ffi::c_int) {
         if (*ctx).have_error {
             (*ctx).have_error = false_0 != 0;
             (*ctx).u.euc_jp.lead = 0 as lxb_char_t;
@@ -1180,7 +1180,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_iso_2022_jp(
         );
         (*ctx).buffer_used = (*ctx).buffer_used.wrapping_add((*ctx).replace_len);
     }
-    if (*iso).prepand as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_nonzero((*iso).prepand as ::core::ffi::c_int) {
         if *data >= end {
             (*ctx).status = LXB_STATUS_CONTINUE as ::core::ffi::c_int as lxb_status_t;
             return LXB_STATUS_CONTINUE as ::core::ffi::c_int as lxb_status_t;
@@ -3095,7 +3095,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_utf_8(
         }
         need = (*ctx).u.utf_8.need;
         (*ctx).u.utf_8.need = 0 as ::core::ffi::c_uint;
-        if (*ctx).u.utf_8.lower as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+        if php_zend_type_core::value_is_nonzero((*ctx).u.utf_8.lower as ::core::ffi::c_int) {
             ch = *p;
             if (ch as ::core::ffi::c_int) < (*ctx).u.utf_8.lower as ::core::ffi::c_int
                 || ch as ::core::ffi::c_int > (*ctx).u.utf_8.upper as ::core::ffi::c_int
@@ -3555,7 +3555,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_gb18030(
         );
         (*ctx).buffer_used = (*ctx).buffer_used.wrapping_add((*ctx).replace_len);
     }
-    if (*ctx).u.gb18030.first as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_nonzero((*ctx).u.gb18030.first as ::core::ffi::c_int) {
         if *data >= end {
             (*ctx).status = LXB_STATUS_CONTINUE as ::core::ffi::c_int as lxb_status_t;
             return LXB_STATUS_CONTINUE as ::core::ffi::c_int as lxb_status_t;
@@ -3563,7 +3563,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_gb18030(
         if (*ctx).buffer_used >= (*ctx).buffer_length {
             return LXB_STATUS_SMALL_BUFFER as ::core::ffi::c_int as lxb_status_t;
         }
-        if (*ctx).u.gb18030.third as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+        if php_zend_type_core::value_is_nonzero((*ctx).u.gb18030.third as ::core::ffi::c_int) {
             first = (*ctx).u.gb18030.first;
             second = (*ctx).u.gb18030.second;
             third = (*ctx).u.gb18030.third;
@@ -4811,7 +4811,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_euc_jp_single(
     let mut is_jis0212: bool = false;
     let mut byte: lxb_char_t = 0;
     let mut lead: lxb_char_t = 0;
-    if (*ctx).u.euc_jp.lead as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_nonzero((*ctx).u.euc_jp.lead as ::core::ffi::c_int) {
         lead = (*ctx).u.euc_jp.lead;
         let fresh175 = *data;
         *data = (*data).offset(1);
@@ -5022,7 +5022,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_iso_2022_jp_single(
     let mut current_block: u64;
     let mut byte: lxb_char_t = 0;
     let mut iso: *mut lxb_encoding_ctx_2022_jp_t = &raw mut (*ctx).u.iso_2022_jp;
-    if (*iso).prepand as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_nonzero((*iso).prepand as ::core::ffi::c_int) {
         byte = (*iso).prepand;
         (*iso).prepand = 0 as lxb_char_t;
         current_block = 2317284509911437859;
@@ -5705,7 +5705,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_utf_8_single(
     if (*ctx).u.utf_8.need != 0 as ::core::ffi::c_uint {
         needed = (*ctx).u.utf_8.need;
         (*ctx).u.utf_8.need = 0 as ::core::ffi::c_uint;
-        if (*ctx).u.utf_8.lower as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+        if php_zend_type_core::value_is_nonzero((*ctx).u.utf_8.lower as ::core::ffi::c_int) {
             ch = **data;
             if (ch as ::core::ffi::c_int) < (*ctx).u.utf_8.lower as ::core::ffi::c_int
                 || ch as ::core::ffi::c_int > (*ctx).u.utf_8.upper as ::core::ffi::c_int
@@ -6099,8 +6099,8 @@ pub unsafe extern "C" fn lxb_encoding_decode_gb18030_single(
     let mut third: lxb_char_t = 0;
     let mut offset: lxb_char_t = 0;
     second = 0 as lxb_char_t;
-    if (*ctx).u.gb18030.first as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
-        if (*ctx).u.gb18030.third as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_nonzero((*ctx).u.gb18030.first as ::core::ffi::c_int) {
+        if php_zend_type_core::value_is_nonzero((*ctx).u.gb18030.third as ::core::ffi::c_int) {
             first = (*ctx).u.gb18030.first;
             second = (*ctx).u.gb18030.second;
             third = (*ctx).u.gb18030.third;

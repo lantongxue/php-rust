@@ -695,7 +695,7 @@ pub unsafe extern "C" fn lxb_dom_document_type_valid_name(
             || c as ::core::ffi::c_int == 0xc as ::core::ffi::c_int
             || c as ::core::ffi::c_int == 0xd as ::core::ffi::c_int
             || c as ::core::ffi::c_int == 0x20 as ::core::ffi::c_int
-            || c as ::core::ffi::c_int == 0 as ::core::ffi::c_int
+            || php_zend_type_core::value_is_zero(c as ::core::ffi::c_int)
             || c as ::core::ffi::c_int == 0x3e as ::core::ffi::c_int
         {
             return false_0 != 0;

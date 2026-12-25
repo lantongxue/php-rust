@@ -1773,13 +1773,13 @@ unsafe extern "C" fn php_sysvsem_semop(
         return;
     }
     sop.sem_num = SYSVSEM_SEM as ::core::ffi::c_ushort;
-    sop.sem_op = (if acquire as ::core::ffi::c_int != 0 {
+    sop.sem_op = (if php_zend_type_core::value_is_nonzero(acquire as ::core::ffi::c_int) {
         -(1 as ::core::ffi::c_int)
     } else {
         1 as ::core::ffi::c_int
     }) as ::core::ffi::c_short;
     sop.sem_flg = (SEM_UNDO
-        | (if nowait as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(nowait as ::core::ffi::c_int) {
             IPC_NOWAIT
         } else {
             0 as ::core::ffi::c_int
@@ -1794,7 +1794,7 @@ unsafe extern "C" fn php_sysvsem_semop(
                     E_WARNING,
                     b"Failed to %s key 0x%x: %s\0" as *const u8
                         as *const ::core::ffi::c_char,
-                    if acquire as ::core::ffi::c_int != 0 {
+                    if php_zend_type_core::value_is_nonzero(acquire as ::core::ffi::c_int) {
                         b"acquire\0" as *const u8 as *const ::core::ffi::c_char
                     } else {
                         b"release\0" as *const u8 as *const ::core::ffi::c_char
@@ -1808,7 +1808,7 @@ unsafe extern "C" fn php_sysvsem_semop(
         }
     }
     (*sem_ptr).count
-        -= if acquire as ::core::ffi::c_int != 0 {
+        -= if php_zend_type_core::value_is_nonzero(acquire as ::core::ffi::c_int) {
             -(1 as ::core::ffi::c_int)
         } else {
             1 as ::core::ffi::c_int

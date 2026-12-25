@@ -2439,7 +2439,7 @@ pub unsafe extern "C" fn lxb_css_rule_declaration_serialize(
     if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
         return status;
     }
-    if (*declaration).important as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero((*declaration).important as ::core::ffi::c_int)
         && (*declaration).type_0
             != LXB_CSS_PROPERTY__UNDEF as ::core::ffi::c_int as uintptr_t
     {

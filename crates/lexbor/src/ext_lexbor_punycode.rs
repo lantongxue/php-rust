@@ -350,7 +350,7 @@ unsafe extern "C" fn lxb_punycode_adapt(
     mut firsttime: bool,
 ) -> size_t {
     let mut k: size_t = 0;
-    delta = if firsttime as ::core::ffi::c_int != 0 {
+    delta = if php_zend_type_core::value_is_nonzero(firsttime as ::core::ffi::c_int) {
         delta.wrapping_div(LXB_PUNYCODE_DAMP as ::core::ffi::c_int as size_t)
     } else {
         delta >> 1 as ::core::ffi::c_int
@@ -605,7 +605,7 @@ pub unsafe extern "C" fn lxb_punycode_encode(
     cp_length = 0 as size_t;
     while data_p < data_end {
         len = lxb_encoding_decode_utf_8_length(*data_p);
-        if len as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
+        if php_zend_type_core::value_is_zero(len as ::core::ffi::c_int) {
             return LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int
                 as lxb_status_t;
         }
@@ -789,7 +789,7 @@ unsafe extern "C" fn lxb_punycode_callback_cp(
         let fresh9 = cps_p;
         cps_p = cps_p.offset(1);
         i = lxb_encoding_encode_utf_8_length(*fresh9) as uint8_t;
-        if i as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
+        if php_zend_type_core::value_is_zero(i as ::core::ffi::c_int) {
             return LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int
                 as lxb_status_t;
         }

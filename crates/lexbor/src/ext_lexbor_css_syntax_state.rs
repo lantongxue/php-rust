@@ -970,7 +970,7 @@ pub unsafe extern "C" fn lxb_css_syntax_state_comment(
     }
     match current_block {
         479107131381816815 => {
-            if data.offset_from(begin) as ::core::ffi::c_long > 0 as ::core::ffi::c_long
+            if php_zend_type_core::value_is_positive(data.offset_from(begin) as ::core::ffi::c_long)
             {
                 let mut status_7: lxb_status_t = lxb_css_syntax_string_append(
                     tkz,
@@ -1058,7 +1058,7 @@ pub unsafe extern "C" fn lxb_css_syntax_state_whitespace(
         }
     }
     (*token).type_0 = LXB_CSS_SYNTAX_TOKEN_WHITESPACE;
-    if data.offset_from(begin) as ::core::ffi::c_long > 0 as ::core::ffi::c_long {
+    if php_zend_type_core::value_is_positive(data.offset_from(begin) as ::core::ffi::c_long) {
         let mut status_1: lxb_status_t = lxb_css_syntax_string_append(
             tkz,
             begin,
@@ -1297,7 +1297,7 @@ pub unsafe extern "C" fn lxb_css_syntax_state_string(
         }
         _ => {}
     }
-    if data.offset_from(begin) as ::core::ffi::c_long > 0 as ::core::ffi::c_long {
+    if php_zend_type_core::value_is_positive(data.offset_from(begin) as ::core::ffi::c_long) {
         let mut status_8: lxb_status_t = lxb_css_syntax_string_append(
             tkz,
             begin,
@@ -1341,7 +1341,7 @@ pub unsafe extern "C" fn lxb_css_syntax_state_hash(
     } else if lxb_css_syntax_res_name_map[*data as usize] as ::core::ffi::c_int
         == 0 as ::core::ffi::c_int
     {
-        if !(*data as ::core::ffi::c_int == 0 as ::core::ffi::c_int) {
+        if !(php_zend_type_core::value_is_zero(*data as ::core::ffi::c_int)) {
             if *data as ::core::ffi::c_int != 0x5c as ::core::ffi::c_int {
                 if *data as ::core::ffi::c_int >= 0x80 as ::core::ffi::c_int {
                     begin = data;
@@ -1968,7 +1968,7 @@ unsafe extern "C" fn lxb_css_syntax_state_consume_ident(
                     begin = data;
                     continue;
                 } else {
-                    if !(*data as ::core::ffi::c_int == 0 as ::core::ffi::c_int) {
+                    if !(php_zend_type_core::value_is_zero(*data as ::core::ffi::c_int)) {
                         break;
                     }
                     if data.offset_from(begin) as ::core::ffi::c_long
@@ -2042,7 +2042,7 @@ unsafe extern "C" fn lxb_css_syntax_state_consume_ident(
             }
         }
     }
-    if data.offset_from(begin) as ::core::ffi::c_long > 0 as ::core::ffi::c_long {
+    if php_zend_type_core::value_is_positive(data.offset_from(begin) as ::core::ffi::c_long) {
         let mut status_4: lxb_status_t = lxb_css_syntax_string_append(
             tkz,
             begin,
@@ -2077,7 +2077,7 @@ unsafe extern "C" fn lxb_css_syntax_state_consume_unicode_range(
                 == LEXBOR_STR_RES_SLIP
             {
                 if *data as ::core::ffi::c_int == 0x3f as ::core::ffi::c_int
-                    && mq as ::core::ffi::c_int != 0
+                    && php_zend_type_core::value_is_nonzero(mq as ::core::ffi::c_int)
                 {
                     question = 0 as ::core::ffi::c_uint;
                     loop {
@@ -2143,7 +2143,7 @@ pub unsafe extern "C" fn lxb_css_syntax_state_ident_like(
     static mut url: [lxb_char_t; 4] = unsafe {
         ::core::mem::transmute::<[u8; 4], [lxb_char_t; 4]>(*b"url\0")
     };
-    if (*tkz).with_unicode_range as ::core::ffi::c_int != 0
+    if php_zend_type_core::value_is_nonzero((*tkz).with_unicode_range as ::core::ffi::c_int)
         && data.offset(3 as ::core::ffi::c_int as isize) <= end
         && *data.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == 0x2b as ::core::ffi::c_int
@@ -2451,7 +2451,7 @@ unsafe extern "C" fn lxb_css_syntax_state_url(
     }
     match current_block {
         2472048668343472511 => {
-            if data.offset_from(begin) as ::core::ffi::c_long > 0 as ::core::ffi::c_long
+            if php_zend_type_core::value_is_positive(data.offset_from(begin) as ::core::ffi::c_long)
             {
                 let mut status_6: lxb_status_t = lxb_css_syntax_string_append(
                     tkz,
@@ -2469,7 +2469,7 @@ unsafe extern "C" fn lxb_css_syntax_state_url(
             );
         }
         17109028696649545080 => {
-            if data.offset_from(begin) as ::core::ffi::c_long > 0 as ::core::ffi::c_long
+            if php_zend_type_core::value_is_positive(data.offset_from(begin) as ::core::ffi::c_long)
             {
                 let mut status_7: lxb_status_t = lxb_css_syntax_string_append(
                     tkz,
@@ -2503,7 +2503,7 @@ unsafe extern "C" fn lxb_css_syntax_state_bad_url(
     begin = data;
     while data < end {
         if *data as ::core::ffi::c_int == 0x29 as ::core::ffi::c_int {
-            if data.offset_from(begin) as ::core::ffi::c_long > 0 as ::core::ffi::c_long
+            if php_zend_type_core::value_is_positive(data.offset_from(begin) as ::core::ffi::c_long)
             {
                 let mut status: lxb_status_t = lxb_css_syntax_string_append(
                     tkz,
@@ -2567,7 +2567,7 @@ unsafe extern "C" fn lxb_css_syntax_state_bad_url(
             }
         }
     }
-    if data.offset_from(begin) as ::core::ffi::c_long > 0 as ::core::ffi::c_long {
+    if php_zend_type_core::value_is_positive(data.offset_from(begin) as ::core::ffi::c_long) {
         let mut status_2: lxb_status_t = lxb_css_syntax_string_append(
             tkz,
             begin,
@@ -2712,7 +2712,7 @@ unsafe extern "C" fn lxb_css_syntax_state_start_ident_sequence(
                     || lxb_css_syntax_res_name_map[*data as usize] as ::core::ffi::c_int
                         == LXB_CSS_SYNTAX_RES_NAME_START
                     || lxb_css_syntax_state_valid_escape(data, end) as ::core::ffi::c_int
-                        != 0 || *data as ::core::ffi::c_int == 0 as ::core::ffi::c_int
+                        != 0 || php_zend_type_core::value_is_zero(*data as ::core::ffi::c_int)
                 {
                     return true_0 != 0;
                 }
@@ -2722,7 +2722,7 @@ unsafe extern "C" fn lxb_css_syntax_state_start_ident_sequence(
         }
         return lxb_css_syntax_res_name_map[*data as usize] as ::core::ffi::c_int
             == LXB_CSS_SYNTAX_RES_NAME_START
-            || *data as ::core::ffi::c_int == 0 as ::core::ffi::c_int;
+            || php_zend_type_core::value_is_zero(*data as ::core::ffi::c_int);
     }
     return lxb_css_syntax_state_start_ident_utf_8_80(&raw mut data, end);
 }

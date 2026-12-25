@@ -1991,7 +1991,7 @@ unsafe extern "C" fn add_next_index_zval(
 }
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
-    if (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int
+    if php_zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int)
         && zval_delref_p(zval_ptr) == 0
     {
         rc_dtor_func((*zval_ptr).value.counted);
@@ -2007,7 +2007,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2016,7 +2016,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2339,7 +2339,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2526,8 +2526,8 @@ unsafe extern "C" fn apc_cache_entry_expired(
     mut entry: *mut apc_cache_entry_t,
     mut t: time_t,
 ) -> zend_bool {
-    return apc_cache_entry_hard_expired(entry, t) as ::core::ffi::c_int != 0
-        || apc_cache_entry_soft_expired(cache, entry, t) as ::core::ffi::c_int != 0;
+    return php_zend_type_core::value_is_nonzero(apc_cache_entry_hard_expired(entry, t) as ::core::ffi::c_int)
+        || php_zend_type_core::value_is_nonzero(apc_cache_entry_soft_expired(cache, entry, t) as ::core::ffi::c_int);
 }
 unsafe extern "C" fn apc_cache_wlocked_move_entry(
     mut cache: *mut apc_cache_t,
@@ -2839,7 +2839,7 @@ unsafe extern "C" fn apc_cache_wlocked_insert(
         let mut entry: *mut apc_cache_entry_t = ((*cache).header as uintptr_t)
             .wrapping_add(*entry_offset) as *mut apc_cache_entry_t;
         if apc_entry_key_equals(entry, key) {
-            if exclusive as ::core::ffi::c_int != 0
+            if php_zend_type_core::value_is_nonzero(exclusive as ::core::ffi::c_int)
                 && !apc_cache_entry_hard_expired(entry, t)
             {
                 return 0 as ::core::ffi::c_int != 0;
@@ -7217,7 +7217,7 @@ unsafe extern "C" fn apc_load_data(
     };
     p = strrchr(data_file, DEFAULT_SLASH);
     if php_zend_type_core::ptr_is_present(p.is_null())
-        && *p.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int != 0
+        && php_zend_type_core::value_is_nonzero(*p.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int)
     {
         strlcpy(
             &raw mut key as *mut ::core::ffi::c_char,

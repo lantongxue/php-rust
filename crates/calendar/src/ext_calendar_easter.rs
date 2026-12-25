@@ -1026,7 +1026,7 @@ unsafe extern "C" fn _cal_easter(
         );
         return;
     }
-    if gm as ::core::ffi::c_int != 0 && year < 1970 as zend_long {
+    if php_zend_type_core::value_is_nonzero(gm as ::core::ffi::c_int) && year < 1970 as zend_long {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be a year after 1970 (inclusive)\0" as *const u8
@@ -1034,7 +1034,7 @@ unsafe extern "C" fn _cal_easter(
         );
         return;
     }
-    if gm as ::core::ffi::c_int != 0 && year > 2000000000 as zend_long {
+    if php_zend_type_core::value_is_nonzero(gm as ::core::ffi::c_int) && year > 2000000000 as zend_long {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be a year before 2.000.000.000 (inclusive)\0" as *const u8

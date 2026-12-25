@@ -47,7 +47,7 @@ pub unsafe extern "C" fn bc_is_zero_for_scale(
         && {
             let fresh0 = nptr;
             nptr = nptr.offset(1);
-            *fresh0 as ::core::ffi::c_int == 0 as ::core::ffi::c_int
+            php_zend_type_core::value_is_zero(*fresh0 as ::core::ffi::c_int)
         }
     {
         count = count.wrapping_sub(1);

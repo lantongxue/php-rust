@@ -2374,7 +2374,7 @@ unsafe extern "C" fn zend_string_falloc(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
-    let mut ret: *mut zend_string = (if persistent as ::core::ffi::c_int != 0 {
+    let mut ret: *mut zend_string = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2383,7 +2383,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if fallible as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
         _femalloc(
             (24 as size_t)
                 .wrapping_add(len)
@@ -2706,7 +2706,7 @@ unsafe extern "C" fn zend_string_falloc(
     }
     zend_gc_set_refcount(&raw mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = (GC_STRING
-        | (if persistent as ::core::ffi::c_int != 0 {
+        | (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             IS_STR_PERSISTENT
         } else {
             0 as ::core::ffi::c_int
@@ -2750,7 +2750,7 @@ unsafe extern "C" fn zend_string_frealloc(
         if (zend_gc_refcount(&raw mut (*s).gc) == 1 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
-            ret = (if persistent as ::core::ffi::c_int != 0 {
+            ret = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
                 _safe_realloc(
                     s as *mut ::core::ffi::c_void,
                     1 as size_t,
@@ -2762,7 +2762,7 @@ unsafe extern "C" fn zend_string_frealloc(
                         .wrapping_sub(1 as size_t)
                         & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
                 )
-            } else if fallible as ::core::ffi::c_int != 0 {
+            } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
                 _safe_ferealloc(
                     s as *mut ::core::ffi::c_void,
                     1 as size_t,
@@ -2836,7 +2836,7 @@ unsafe extern "C" fn zend_string_fextend(
         if (zend_gc_refcount(&raw mut (*s).gc) == 1 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
-            ret = (if persistent as ::core::ffi::c_int != 0 {
+            ret = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
                 _safe_realloc(
                     s as *mut ::core::ffi::c_void,
                     1 as size_t,
@@ -2848,7 +2848,7 @@ unsafe extern "C" fn zend_string_fextend(
                         .wrapping_sub(1 as size_t)
                         & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
                 )
-            } else if fallible as ::core::ffi::c_int != 0 {
+            } else if php_zend_type_core::value_is_nonzero(fallible as ::core::ffi::c_int) {
                 _safe_ferealloc(
                     s as *mut ::core::ffi::c_void,
                     1 as size_t,
@@ -3606,7 +3606,7 @@ pub unsafe extern "C" fn php_iconv_string(
                     current_block = 7333393191927787629;
                     break;
                 }
-                if ignore_ilseq as ::core::ffi::c_int != 0
+                if php_zend_type_core::value_is_nonzero(ignore_ilseq as ::core::ffi::c_int)
                     && *__errno_location() == EILSEQ
                 {
                     if in_left <= 1 as size_t {
@@ -3762,12 +3762,12 @@ unsafe extern "C" fn _php_iconv_strlen(
         more = php_zend_type_core::value_is_positive(in_left);
         iconv(
             cd,
-            if more as ::core::ffi::c_int != 0 {
+            if php_zend_type_core::value_is_nonzero(more as ::core::ffi::c_int) {
                 &raw mut in_p as *mut *mut ::core::ffi::c_char
             } else {
                 ::core::ptr::null_mut::<*mut ::core::ffi::c_char>()
             },
-            if more as ::core::ffi::c_int != 0 {
+            if php_zend_type_core::value_is_nonzero(more as ::core::ffi::c_int) {
                 &raw mut in_left
             } else {
                 ::core::ptr::null_mut::<size_t>()
@@ -3896,12 +3896,12 @@ unsafe extern "C" fn _php_iconv_substr(
             more = php_zend_type_core::value_is_positive(in_left) && php_zend_type_core::value_is_positive(len);
             iconv(
                 cd1,
-                if more as ::core::ffi::c_int != 0 {
+                if php_zend_type_core::value_is_nonzero(more as ::core::ffi::c_int) {
                     &raw mut in_p as *mut *mut ::core::ffi::c_char
                 } else {
                     ::core::ptr::null_mut::<*mut ::core::ffi::c_char>()
                 },
-                if more as ::core::ffi::c_int != 0 {
+                if php_zend_type_core::value_is_nonzero(more as ::core::ffi::c_int) {
                     &raw mut in_left
                 } else {
                     ::core::ptr::null_mut::<size_t>()
@@ -4056,12 +4056,12 @@ unsafe extern "C" fn _php_iconv_strpos(
         more = php_zend_type_core::value_is_positive(in_left);
         let mut iconv_ret: size_t = iconv(
             cd,
-            if more as ::core::ffi::c_int != 0 {
+            if php_zend_type_core::value_is_nonzero(more as ::core::ffi::c_int) {
                 &raw mut in_p as *mut *mut ::core::ffi::c_char
             } else {
                 ::core::ptr::null_mut::<*mut ::core::ffi::c_char>()
             },
-            if more as ::core::ffi::c_int != 0 {
+            if php_zend_type_core::value_is_nonzero(more as ::core::ffi::c_int) {
                 &raw mut in_left
             } else {
                 ::core::ptr::null_mut::<size_t>()
@@ -7672,7 +7672,7 @@ unsafe extern "C" fn php_iconv_stream_filter_factory_create(
     {
         return ::core::ptr::null_mut::<php_stream_filter>();
     }
-    inst = (if persistent as ::core::ffi::c_int != 0 {
+    inst = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(::core::mem::size_of::<php_iconv_stream_filter>() as size_t)
     } else if 0 != 0 {
         if ::core::mem::size_of::<php_iconv_stream_filter>() as usize <= 8 as usize {
@@ -7813,7 +7813,7 @@ unsafe extern "C" fn php_iconv_stream_filter_factory_create(
     ) as ::core::ffi::c_uint
         != PHP_ICONV_ERR_SUCCESS as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        if persistent as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             free(inst as *mut ::core::ffi::c_void);
         } else {
             _efree(inst as *mut ::core::ffi::c_void);

@@ -6319,7 +6319,7 @@ unsafe extern "C" fn lxb_css_value_color_rgb_sr(
             return status;
         }
     }
-    sep = if (*rgb).old as ::core::ffi::c_int != 0 {
+    sep = if php_zend_type_core::value_is_nonzero((*rgb).old as ::core::ffi::c_int) {
         &raw const lxb_str_comma
     } else {
         &raw const lxb_css_value_str_ws
@@ -6352,7 +6352,7 @@ unsafe extern "C" fn lxb_css_value_color_rgb_sr(
                 "non-null function pointer",
             )(lxb_str_rp.data, lxb_str_rp.length, ctx);
     }
-    sep = if (*rgb).old as ::core::ffi::c_int != 0 {
+    sep = if php_zend_type_core::value_is_nonzero((*rgb).old as ::core::ffi::c_int) {
         &raw const lxb_str_comma
     } else {
         &raw const lxb_str_alpha
@@ -6396,7 +6396,7 @@ unsafe extern "C" fn lxb_css_value_color_hsl_sr(
     if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
         return status;
     }
-    sep = if (*hsl).old as ::core::ffi::c_int != 0 {
+    sep = if php_zend_type_core::value_is_nonzero((*hsl).old as ::core::ffi::c_int) {
         &raw const lxb_str_comma
     } else {
         &raw const lxb_css_value_str_ws
@@ -6429,7 +6429,7 @@ unsafe extern "C" fn lxb_css_value_color_hsl_sr(
                 "non-null function pointer",
             )(lxb_str_rp.data, lxb_str_rp.length, ctx);
     }
-    sep = if (*hsl).old as ::core::ffi::c_int != 0 {
+    sep = if php_zend_type_core::value_is_nonzero((*hsl).old as ::core::ffi::c_int) {
         &raw const lxb_str_comma
     } else {
         &raw const lxb_str_alpha

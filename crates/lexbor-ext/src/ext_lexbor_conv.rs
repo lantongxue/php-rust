@@ -185,7 +185,7 @@ pub unsafe extern "C" fn lexbor_conv_data_to_double(
                 exp = exp * 10 as ::core::ffi::c_int + c as ::core::ffi::c_int;
                 p = p.offset(1);
             }
-            exponent += if ex_minus as ::core::ffi::c_int != 0 { -exp } else { exp };
+            exponent += if php_zend_type_core::value_is_nonzero(ex_minus as ::core::ffi::c_int) { -exp } else { exp };
         }
     }
     *start = p;
@@ -277,7 +277,7 @@ pub unsafe extern "C" fn lexbor_conv_data_to_long(
         }
     }
     *data = p;
-    return (if minus as ::core::ffi::c_int != 0 {
+    return (if php_zend_type_core::value_is_nonzero(minus as ::core::ffi::c_int) {
         number.wrapping_neg()
     } else {
         number
@@ -327,7 +327,7 @@ pub unsafe extern "C" fn lexbor_conv_dec_to_hex(
     static mut map_str_u: [lxb_char_t; 17] = unsafe {
         ::core::mem::transmute::<[u8; 17], [lxb_char_t; 17]>(*b"0123456789ABCDEF\0")
     };
-    map_str = if upper as ::core::ffi::c_int != 0 {
+    map_str = if php_zend_type_core::value_is_nonzero(upper as ::core::ffi::c_int) {
         &raw const map_str_u as *const lxb_char_t
     } else {
         &raw const map_str_l as *const lxb_char_t

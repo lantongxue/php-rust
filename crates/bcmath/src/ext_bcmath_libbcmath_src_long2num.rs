@@ -95,7 +95,7 @@ pub unsafe extern "C" fn bc_long2num(mut lval: zend_long) -> bc_num {
         lval /= BASE as zend_long;
         len = len.wrapping_sub(1);
     }
-    (*num).n_sign = (if negative as ::core::ffi::c_int != 0 {
+    (*num).n_sign = (if php_zend_type_core::value_is_nonzero(negative as ::core::ffi::c_int) {
         MINUS as ::core::ffi::c_int
     } else {
         PLUS as ::core::ffi::c_int
