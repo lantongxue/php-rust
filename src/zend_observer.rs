@@ -1535,7 +1535,7 @@ pub unsafe extern "C" fn zend_observer_post_startup() {
             .offset((*__ht_0).nNumUsed as isize);
         while _p != _end as *mut Bucket {
             let mut _z_0: *mut zval = &raw mut (*_p).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z_0 = (*_z_0).value.zv as *mut zval;
@@ -1556,7 +1556,7 @@ pub unsafe extern "C" fn zend_observer_post_startup() {
                     .offset((*__ht_1).nNumUsed as isize);
                 while _p_0 != _end_0 as *mut Bucket {
                     let mut _z_1: *mut zval = &raw mut (*_p_0).val;
-                    if 0 as ::core::ffi::c_int != 0
+                    if false
                         && zval_get_type(_z_1) as ::core::ffi::c_int == IS_INDIRECT
                     {
                         _z_1 = (*_z_1).value.zv as *mut zval;

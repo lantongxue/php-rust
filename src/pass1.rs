@@ -1872,7 +1872,7 @@ pub unsafe extern "C" fn zend_optimizer_pass1(
                 if (*send1_opline).opcode as ::core::ffi::c_int != ZEND_SEND_VAL
                     || (*send1_opline).op1_type as ::core::ffi::c_int != IS_CONST
                 {
-                    collect_constants = 0 as ::core::ffi::c_int != 0;
+                    collect_constants = false;
                 } else {
                     if (*send1_opline).op2.num == 2 as uint32_t {
                         send2_opline = send1_opline;
@@ -1883,7 +1883,7 @@ pub unsafe extern "C" fn zend_optimizer_pass1(
                         if (*send1_opline).opcode as ::core::ffi::c_int != ZEND_SEND_VAL
                             || (*send1_opline).op1_type as ::core::ffi::c_int != IS_CONST
                         {
-                            collect_constants = 0 as ::core::ffi::c_int != 0;
+                            collect_constants = false;
                             current_block_253 = 15712984148872257586;
                         } else {
                             current_block_253 = 2220405792722996547;
@@ -1908,7 +1908,7 @@ pub unsafe extern "C" fn zend_optimizer_pass1(
                                 ) as ::core::ffi::c_int
                                     != IS_STRING
                             {
-                                collect_constants = 0 as ::core::ffi::c_int != 0;
+                                collect_constants = false;
                             } else {
                                 if (*(*(*op_array)
                                     .literals
@@ -2126,7 +2126,7 @@ pub unsafe extern "C" fn zend_optimizer_pass1(
                                                 &raw mut result,
                                             );
                                         } else {
-                                            collect_constants = 0 as ::core::ffi::c_int != 0;
+                                            collect_constants = false;
                                         }
                                     }
                                 }
@@ -2227,7 +2227,7 @@ pub unsafe extern "C" fn zend_optimizer_pass1(
                 match current_block_253 {
                     15712984148872257586 => {}
                     _ => {
-                        collect_constants = 0 as ::core::ffi::c_int != 0;
+                        collect_constants = false;
                         current_block_253 = 15712984148872257586;
                     }
                 }
@@ -2269,7 +2269,7 @@ pub unsafe extern "C" fn zend_optimizer_pass1(
                 match current_block_253 {
                     15712984148872257586 => {}
                     _ => {
-                        collect_constants = 0 as ::core::ffi::c_int != 0;
+                        collect_constants = false;
                         current_block_253 = 15712984148872257586;
                     }
                 }
@@ -2294,7 +2294,7 @@ pub unsafe extern "C" fn zend_optimizer_pass1(
             | ZEND_VERIFY_NEVER_TYPE
             | ZEND_BIND_INIT_STATIC_OR_JMP
             | ZEND_JMP_FRAMELESS => {
-                collect_constants = 0 as ::core::ffi::c_int != 0;
+                collect_constants = false;
                 current_block_253 = 15712984148872257586;
             }
             _ => {

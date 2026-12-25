@@ -1242,7 +1242,7 @@ pub unsafe extern "C" fn zend_analyze_calls(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0;
     call_stack = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
-        if 0 != 0 {
+        if false {
             if ((*op_array).last as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut zend_call_info>() as usize)
                 <= 8 as usize
@@ -1531,7 +1531,7 @@ pub unsafe extern "C" fn zend_analyze_calls(
             | ZEND_SEND_USER => {
                 if crate::zend_type_core::ptr_is_present(call_info.is_null()) {
                     if (*opline).op2_type as ::core::ffi::c_int == IS_CONST {
-                        (*call_info).named_args = 1 as ::core::ffi::c_int != 0;
+                        (*call_info).named_args = true;
                     } else {
                         let mut num: uint32_t = (*opline).op2.num;
                         if crate::zend_type_core::value_is_positive(num) {
@@ -1547,7 +1547,7 @@ pub unsafe extern "C" fn zend_analyze_calls(
             }
             ZEND_SEND_ARRAY | ZEND_SEND_UNPACK => {
                 if crate::zend_type_core::ptr_is_present(call_info.is_null()) {
-                    (*call_info).send_unpack = 1 as ::core::ffi::c_int != 0;
+                    (*call_info).send_unpack = true;
                 }
             }
             _ => {}
@@ -1565,20 +1565,20 @@ unsafe extern "C" fn zend_is_indirectly_recursive(
 ) -> bool {
     let mut func_info: *mut zend_func_info = ::core::ptr::null_mut::<zend_func_info>();
     let mut call_info: *mut zend_call_info = ::core::ptr::null_mut::<zend_call_info>();
-    let mut ret: bool = 0 as ::core::ffi::c_int != 0;
+    let mut ret: bool = false;
     if op_array == root {
-        return 1 as ::core::ffi::c_int != 0;
+        return true;
     }
     func_info = (*op_array).reserved[zend_func_info_rid as usize] as *mut zend_func_info;
     if zend_bitset_in(visited, (*func_info).num as uint32_t) {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     zend_bitset_incl(visited, (*func_info).num as uint32_t);
     call_info = (*func_info).caller_info;
     while crate::zend_type_core::ptr_is_present(call_info.is_null()) {
         if zend_is_indirectly_recursive(root, (*call_info).caller_op_array, visited) {
-            (*call_info).recursive = 1 as ::core::ffi::c_int != 0;
-            ret = 1 as ::core::ffi::c_int != 0;
+            (*call_info).recursive = true;
+            ret = true;
         }
         call_info = (*call_info).next_caller;
     }
@@ -1599,7 +1599,7 @@ unsafe extern "C" fn zend_analyze_recursion(mut call_graph: *mut zend_call_graph
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0;
     visited = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
-        if 0 != 0 {
+        if false {
             if (set_len as usize).wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
                 <= 8 as usize
             {
@@ -1753,7 +1753,7 @@ unsafe extern "C" fn zend_analyze_recursion(mut call_graph: *mut zend_call_graph
         while crate::zend_type_core::ptr_is_present(call_info.is_null()) {
             if !(*call_info).is_prototype {
                 if (*call_info).caller_op_array == op_array {
-                    (*call_info).recursive = 1 as ::core::ffi::c_int != 0;
+                    (*call_info).recursive = true;
                     (*func_info).flags |=
                         (ZEND_FUNC_RECURSIVE | ZEND_FUNC_RECURSIVE_DIRECTLY) as uint32_t;
                 } else {
@@ -1765,7 +1765,7 @@ unsafe extern "C" fn zend_analyze_recursion(mut call_graph: *mut zend_call_graph
                     );
                     if zend_is_indirectly_recursive(op_array, (*call_info).caller_op_array, visited)
                     {
-                        (*call_info).recursive = 1 as ::core::ffi::c_int != 0;
+                        (*call_info).recursive = true;
                         (*func_info).flags |=
                             (ZEND_FUNC_RECURSIVE | ZEND_FUNC_RECURSIVE_INDIRECTLY) as uint32_t;
                     }
@@ -1929,7 +1929,7 @@ unsafe extern "C" fn zend_arena_alloc(
                 (*arena).end.offset_from(arena as *mut ::core::ffi::c_char) as ::core::ffi::c_long
                     as size_t
             };
-        let mut new_arena: *mut zend_arena = (if 0 != 0 {
+        let mut new_arena: *mut zend_arena = (if false {
             if arena_size <= 8 as size_t {
                 _emalloc_8()
             } else if arena_size <= 16 as size_t {

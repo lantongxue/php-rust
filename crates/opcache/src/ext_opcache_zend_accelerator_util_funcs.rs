@@ -1740,12 +1740,12 @@ unsafe extern "C" fn _zend_hash_append_ptr(
     mut key: *mut zend_string,
     mut ptr: *mut ::core::ffi::c_void,
 ) -> *mut zval {
-    return _zend_hash_append_ptr_ex(ht, key, ptr, 0 as ::core::ffi::c_int != 0);
+    return _zend_hash_append_ptr_ex(ht, key, ptr, false);
 }
 pub const ADLER32_INIT: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 #[no_mangle]
 pub unsafe extern "C" fn create_persistent_script() -> *mut zend_persistent_script {
-    let mut persistent_script: *mut zend_persistent_script = (if 0 != 0 {
+    let mut persistent_script: *mut zend_persistent_script = (if false {
         if ::core::mem::size_of::<zend_persistent_script>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<zend_persistent_script>() as usize <= 16 as usize {
@@ -1825,13 +1825,13 @@ pub unsafe extern "C" fn create_persistent_script() -> *mut zend_persistent_scri
         &raw mut (*persistent_script).script.function_table,
         0 as uint32_t,
         Some(zend_function_dtor as unsafe extern "C" fn(*mut zval) -> ()),
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     _zend_hash_init(
         &raw mut (*persistent_script).script.class_table,
         0 as uint32_t,
         Some(destroy_zend_class as unsafe extern "C" fn(*mut zval) -> ()),
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     return persistent_script;
 }
@@ -1851,7 +1851,7 @@ pub unsafe extern "C" fn free_persistent_script(
     if php_zend_type_core::ptr_is_present((*persistent_script).script.filename.is_null()) {
         zend_string_release_ex(
             (*persistent_script).script.filename as *mut zend_string,
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
     }
     zend_accel_free_delayed_early_binding_list(persistent_script);
@@ -1876,7 +1876,7 @@ pub unsafe extern "C" fn zend_accel_move_user_functions(
     filename = (*script).main_op_array.filename;
     orig_dtor = (*src).pDestructor;
     (*src).pDestructor = None;
-    zend_hash_extend(dst, count, 0 as ::core::ffi::c_int != 0);
+    zend_hash_extend(dst, count, false);
     end = (*src)
         .c2rust_unnamed
         .arData
@@ -1926,7 +1926,7 @@ pub unsafe extern "C" fn zend_accel_move_user_classes(
     filename = (*script).main_op_array.filename;
     orig_dtor = (*src).pDestructor;
     (*src).pDestructor = None;
-    zend_hash_extend(dst, count, 0 as ::core::ffi::c_int != 0);
+    zend_hash_extend(dst, count, false);
     end = (*src)
         .c2rust_unnamed
         .arData
@@ -1972,7 +1972,7 @@ unsafe extern "C" fn _zend_accel_function_hash_copy(
     zend_hash_extend(
         target,
         (*target).nNumUsed.wrapping_add((*source).nNumUsed),
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     p = (*source).c2rust_unnamed.arData;
     end = p.offset((*source).nNumUsed as isize);
@@ -1990,7 +1990,7 @@ unsafe extern "C" fn _zend_accel_function_hash_copy(
             target,
             (*p).key as *mut zend_string,
             (*p).val.value.ptr,
-            1 as ::core::ffi::c_int != 0,
+            true,
         );
         if call_observers as ::core::ffi::c_int as ::core::ffi::c_long != 0
             && *(&raw mut (*(*p).key).val as *mut ::core::ffi::c_char) as ::core::ffi::c_int != 0
@@ -2006,7 +2006,7 @@ unsafe extern "C" fn _zend_accel_function_hash_copy(
         15536258503615437297 => {
             function1 = (*p).val.value.ptr as *mut zend_function;
             function2 = (*t).value.ptr as *mut zend_function;
-            compiler_globals.in_compilation = 1 as ::core::ffi::c_int != 0;
+            compiler_globals.in_compilation = true;
             zend_set_compiled_filename((*function1).op_array.filename);
             compiler_globals.zend_lineno = (*function1).op_array.line_start as ::core::ffi::c_int;
             if (*function2).type_0 as ::core::ffi::c_int == ZEND_USER_FUNCTION
@@ -2039,14 +2039,14 @@ unsafe extern "C" fn zend_accel_function_hash_copy(
     mut target: *mut HashTable,
     mut source: *mut HashTable,
 ) {
-    _zend_accel_function_hash_copy(target, source, 0 as ::core::ffi::c_int != 0);
+    _zend_accel_function_hash_copy(target, source, false);
 }
 #[inline(never)]
 unsafe extern "C" fn zend_accel_function_hash_copy_notify(
     mut target: *mut HashTable,
     mut source: *mut HashTable,
 ) {
-    _zend_accel_function_hash_copy(target, source, 1 as ::core::ffi::c_int != 0);
+    _zend_accel_function_hash_copy(target, source, true);
 }
 #[inline(always)]
 unsafe extern "C" fn _zend_accel_class_hash_copy(
@@ -2060,7 +2060,7 @@ unsafe extern "C" fn _zend_accel_class_hash_copy(
     zend_hash_extend(
         target,
         (*target).nNumUsed.wrapping_add((*source).nNumUsed),
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     p = (*source).c2rust_unnamed.arData;
     end = p.offset((*source).nNumUsed as isize);
@@ -2082,7 +2082,7 @@ unsafe extern "C" fn _zend_accel_class_hash_copy(
                     let mut ce1: *mut zend_class_entry =
                         (*p).val.value.ptr as *mut zend_class_entry;
                     if php_zend_type_core::flags_are_clear((*ce1).ce_flags, ZEND_ACC_ANON_CLASS as uint32_t) {
-                        compiler_globals.in_compilation = 1 as ::core::ffi::c_int != 0;
+                        compiler_globals.in_compilation = true;
                         zend_set_compiled_filename((*ce1).info.user.filename);
                         compiler_globals.zend_lineno =
                             (*ce1).info.user.line_start as ::core::ffi::c_int;
@@ -2100,7 +2100,7 @@ unsafe extern "C" fn _zend_accel_class_hash_copy(
                 target,
                 (*p).key as *mut zend_string,
                 (*p).val.value.ptr,
-                1 as ::core::ffi::c_int != 0,
+                true,
             );
             if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_LINKED as uint32_t)
                 && *(&raw mut (*(*p).key).val as *mut ::core::ffi::c_char)
@@ -2109,7 +2109,7 @@ unsafe extern "C" fn _zend_accel_class_hash_copy(
                     != 0
             {
                 if zstr_has_ce_cache((*ce).name) {
-                    if 0 as ::core::ffi::c_int == 0
+                    if true
                         || ((zend_gc_refcount(&raw mut (*(*ce).name).gc).wrapping_sub(1 as uint32_t)
                             as usize)
                             .wrapping_div(
@@ -2140,14 +2140,14 @@ unsafe extern "C" fn zend_accel_class_hash_copy(
     mut target: *mut HashTable,
     mut source: *mut HashTable,
 ) {
-    _zend_accel_class_hash_copy(target, source, 0 as ::core::ffi::c_int != 0);
+    _zend_accel_class_hash_copy(target, source, false);
 }
 #[inline(never)]
 unsafe extern "C" fn zend_accel_class_hash_copy_notify(
     mut target: *mut HashTable,
     mut source: *mut HashTable,
 ) {
-    _zend_accel_class_hash_copy(target, source, 1 as ::core::ffi::c_int != 0);
+    _zend_accel_class_hash_copy(target, source, true);
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_accel_build_delayed_early_binding_list(
@@ -2166,7 +2166,7 @@ pub unsafe extern "C" fn zend_accel_build_delayed_early_binding_list(
         }
         opline = opline.offset(1);
     }
-    (*persistent_script).early_bindings = (if 0 != 0 {
+    (*persistent_script).early_bindings = (if false {
         if (::core::mem::size_of::<zend_early_binding>() as usize)
             .wrapping_mul((*persistent_script).num_early_bindings as usize)
             <= 8 as usize
@@ -2423,7 +2423,7 @@ unsafe extern "C" fn zend_accel_do_delayed_early_binding(
     mut persistent_script: *mut zend_persistent_script,
     mut op_array: *mut zend_op_array,
 ) {
-    let mut run_time_cache: *mut ::core::ffi::c_void = if 0 != 0 {
+    let mut run_time_cache: *mut ::core::ffi::c_void = if false {
         if (*op_array).cache_size <= 8 as ::core::ffi::c_int {
             _emalloc_8()
         } else if (*op_array).cache_size <= 16 as ::core::ffi::c_int {
@@ -2501,7 +2501,7 @@ unsafe extern "C" fn zend_accel_do_delayed_early_binding(
     let mut orig_compiled_filename: *mut zend_string = compiler_globals.compiled_filename;
     let mut orig_in_compilation: bool = compiler_globals.in_compilation;
     compiler_globals.compiled_filename = (*persistent_script).script.filename;
-    compiler_globals.in_compilation = 1 as ::core::ffi::c_int != 0;
+    compiler_globals.in_compilation = true;
     let mut i: uint32_t = 0 as uint32_t;
     while i < (*persistent_script).num_early_bindings {
         let mut early_binding: *mut zend_early_binding =
@@ -2509,7 +2509,7 @@ unsafe extern "C" fn zend_accel_do_delayed_early_binding(
         let mut ce: *mut zend_class_entry = zend_hash_find_ex_ptr(
             executor_globals.class_table,
             (*early_binding).lcname as *mut zend_string,
-            1 as ::core::ffi::c_int != 0,
+            true,
         ) as *mut zend_class_entry;
         if php_zend_type_core::ptr_is_absent(ce.is_null()) {
             let mut zv: *mut zval =
@@ -2522,7 +2522,7 @@ unsafe extern "C" fn zend_accel_do_delayed_early_binding(
                         zend_hash_find_ex_ptr(
                             executor_globals.class_table,
                             (*early_binding).lc_parent_name as *mut zend_string,
-                            1 as ::core::ffi::c_int != 0,
+                            true,
                         )
                     } else {
                         NULL_0
@@ -2585,7 +2585,7 @@ pub unsafe extern "C" fn zend_accel_load_script(
     mut from_shared_memory: ::core::ffi::c_int,
 ) -> *mut zend_op_array {
     let mut op_array: *mut zend_op_array = ::core::ptr::null_mut::<zend_op_array>();
-    op_array = (if 0 != 0 {
+    op_array = (if false {
         if ::core::mem::size_of::<zend_op_array>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<zend_op_array>() as usize <= 16 as usize {
@@ -2674,7 +2674,7 @@ pub unsafe extern "C" fn zend_accel_load_script(
                     .wrapping_sub(1 as size_t),
                 &raw mut (*(*persistent_script).script.filename).val as *mut ::core::ffi::c_char,
                 (*(*persistent_script).script.filename).len,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
             if !zend_hash_exists(executor_globals.zend_constants, name as *mut zend_string) {
                 zend_register_long_constant(
@@ -2685,7 +2685,7 @@ pub unsafe extern "C" fn zend_accel_load_script(
                     0 as ::core::ffi::c_int,
                 );
             }
-            zend_string_release_ex(name as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+            zend_string_release_ex(name as *mut zend_string, false);
         }
     }
     if zend_hash_num_elements(&raw mut (*persistent_script).script.function_table) > 0 as uint32_t {

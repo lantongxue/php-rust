@@ -127,7 +127,7 @@ pub unsafe extern "C" fn zend_llist_add_element(
                 .wrapping_add((*l).size)
                 .wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (::core::mem::size_of::<zend_llist_element>() as usize)
             .wrapping_add((*l).size as usize)
             .wrapping_sub(1 as usize)
@@ -358,7 +358,7 @@ pub unsafe extern "C" fn zend_llist_prepend_element(
                 .wrapping_add((*l).size)
                 .wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (::core::mem::size_of::<zend_llist_element>() as usize)
             .wrapping_add((*l).size as usize)
             .wrapping_sub(1 as usize)
@@ -760,7 +760,7 @@ pub unsafe extern "C" fn zend_llist_sort(
     if crate::zend_type_core::value_is_zero((*l).count) {
         return;
     }
-    elements = (if 0 != 0 {
+    elements = (if false {
         if (*l)
             .count
             .wrapping_mul(::core::mem::size_of::<*mut zend_llist_element>() as size_t)

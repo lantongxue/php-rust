@@ -1377,7 +1377,7 @@ unsafe extern "C" fn _zend_hash_append(
     mut key: *mut zend_string,
     mut zv: *mut zval,
 ) -> *mut zval {
-    return _zend_hash_append_ex(ht, key, zv, 0 as ::core::ffi::c_int != 0);
+    return _zend_hash_append_ex(ht, key, zv, false);
 }
 #[inline(always)]
 unsafe extern "C" fn i_zval_ptr_dtor(mut zval_ptr: *mut zval) {
@@ -1597,7 +1597,7 @@ pub unsafe extern "C" fn zend_object_std_dtor(mut object: *mut zend_object) {
             let mut guards: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
             guards = (*p).value.arr as *mut HashTable;
             zend_hash_destroy(guards);
-            if 0 != 0 {
+            if false {
                 if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                     _efree_8(guards as *mut ::core::ffi::c_void);
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -1777,7 +1777,7 @@ pub unsafe extern "C" fn zend_objects_destroy_object(mut object: *mut zend_objec
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_objects_new(mut ce: *mut zend_class_entry) -> *mut zend_object {
-    let mut object: *mut zend_object = (if 0 != 0 {
+    let mut object: *mut zend_object = (if false {
         if (::core::mem::size_of::<zend_object>() as usize)
             .wrapping_add(zend_object_properties_size(ce) as usize)
             <= 8 as usize
@@ -1953,12 +1953,12 @@ pub unsafe extern "C" fn zend_objects_new(mut ce: *mut zend_class_entry) -> *mut
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_objects_fnew(mut ce: *mut zend_class_entry) -> *mut zend_object {
-    let mut object: *mut zend_object = (if 1 as ::core::ffi::c_int != 0 {
+    let mut object: *mut zend_object = (if true {
         _femalloc(
             (::core::mem::size_of::<zend_object>() as size_t)
                 .wrapping_add(zend_object_properties_size(ce)),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (::core::mem::size_of::<zend_object>() as usize)
             .wrapping_add(zend_object_properties_size(ce) as usize)
             <= 8 as usize
@@ -2200,7 +2200,7 @@ pub unsafe extern "C" fn zend_objects_clone_members(
         let mut num_key: zend_ulong = 0;
         let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         if crate::zend_type_core::ptr_is_absent((*new_object).properties.is_null()) {
-            (*new_object).properties = if 0 != 0 {
+            (*new_object).properties = if false {
                 if zend_hash_num_elements((*old_object).properties) <= HT_MIN_SIZE as uint32_t {
                     _zend_new_array_0()
                 } else {
@@ -2216,7 +2216,7 @@ pub unsafe extern "C" fn zend_objects_clone_members(
                 (*(*new_object).properties)
                     .nNumUsed
                     .wrapping_add(zend_hash_num_elements((*old_object).properties)),
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
         }
         (*(*new_object).properties).u.flags |=
@@ -2232,7 +2232,7 @@ pub unsafe extern "C" fn zend_objects_clone_members(
             .offset((*__ht).nNumUsed as isize);
         while _p != _end as *mut Bucket {
             let mut _z: *mut zval = &raw mut (*_p).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z = (*_z).value.zv as *mut zval;
@@ -2343,7 +2343,7 @@ pub unsafe extern "C" fn zend_objects_clone_obj_with(
                 __z = &raw mut (*_p.offset(1 as ::core::ffi::c_int as isize)).val as *mut zval;
                 __h = (*_p).h;
                 __key = (*_p).key as *mut zend_string;
-                if 0 as ::core::ffi::c_int != 0
+                if false
                     && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
                 {
                     _z = (*_z).value.zv as *mut zval;

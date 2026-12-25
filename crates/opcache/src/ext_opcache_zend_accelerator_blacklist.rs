@@ -1549,7 +1549,7 @@ pub unsafe extern "C" fn zend_accel_blacklist_is_blacklisted(
     let mut regexp_list_it: *mut zend_regexp_list = (*blacklist).regexp_list;
     let mut mctx: *mut pcre2_match_context_8 = php_pcre_mctx();
     if php_zend_type_core::ptr_is_absent(regexp_list_it.is_null()) {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     while php_zend_type_core::ptr_is_present(regexp_list_it.is_null()) {
         let mut match_data: *mut pcre2_match_data_8 =

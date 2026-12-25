@@ -393,7 +393,7 @@ unsafe extern "C" fn php_is_file_ok(mut state: *const cwd_state) -> ::core::ffi:
 }
 unsafe extern "C" fn cwd_globals_ctor(mut cwd_g: *mut virtual_cwd_globals) {
     (*cwd_g).cwd.cwd_length = main_cwd_state.cwd_length;
-    (*cwd_g).cwd.cwd = (if 0 != 0 {
+    (*cwd_g).cwd.cwd = (if false {
         if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 8 as size_t {
             _emalloc_8()
         } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 16 as size_t {
@@ -537,7 +537,7 @@ pub unsafe extern "C" fn virtual_cwd_shutdown() {
 pub unsafe extern "C" fn virtual_cwd_activate() {
     if crate::zend_type_core::ptr_is_absent(cwd_globals.cwd.cwd.is_null()) {
         cwd_globals.cwd.cwd_length = main_cwd_state.cwd_length;
-        cwd_globals.cwd.cwd = (if 0 != 0 {
+        cwd_globals.cwd.cwd = (if false {
             if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 8 as size_t {
                 _emalloc_8()
             } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 16 as size_t {
@@ -629,7 +629,7 @@ pub unsafe extern "C" fn virtual_getcwd_ex(mut length: *mut size_t) -> *mut ::co
     if crate::zend_type_core::value_is_zero((*state).cwd_length) {
         let mut retval: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *length = 1 as size_t;
-        retval = (if 0 != 0 {
+        retval = (if false {
             if 2 as ::core::ffi::c_int <= 8 as ::core::ffi::c_int {
                 _emalloc_8()
             } else if 2 as ::core::ffi::c_int <= 16 as ::core::ffi::c_int {
@@ -1020,14 +1020,14 @@ unsafe extern "C" fn tsrm_realpath_r(
             } else {
                 0 as size_t
             };
-            is_dir = 1 as ::core::ffi::c_int != 0;
+            is_dir = true;
         } else {
             if i.wrapping_add(2 as size_t) == len
                 && *path.offset(i as isize) as ::core::ffi::c_int == '.' as i32
                 && *path.offset(i.wrapping_add(1 as size_t) as isize) as ::core::ffi::c_int
                     == '.' as i32
             {
-                is_dir = 1 as ::core::ffi::c_int != 0;
+                is_dir = true;
                 if crate::zend_type_core::ptr_is_present(link_is_dir.is_null()) {
                     *link_is_dir = 1 as ::core::ffi::c_int;
                 }
@@ -1041,7 +1041,7 @@ unsafe extern "C" fn tsrm_realpath_r(
                     ll,
                     t,
                     use_realpath,
-                    1 as ::core::ffi::c_int != 0,
+                    true,
                     ::core::ptr::null_mut::<::core::ffi::c_int>(),
                 );
                 if j > start && j != -(1 as ::core::ffi::c_int) as size_t {
@@ -1134,7 +1134,7 @@ unsafe extern "C" fn tsrm_realpath_r(
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0;
             tmp = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
-                if 0 != 0 {
+                if false {
                     if len.wrapping_add(1 as size_t) <= 8 as size_t {
                         _emalloc_8()
                     } else if len.wrapping_add(1 as size_t) <= 16 as size_t {
@@ -1313,7 +1313,7 @@ unsafe extern "C" fn tsrm_realpath_r(
                         } else {
                             use_realpath
                         },
-                        1 as ::core::ffi::c_int != 0,
+                        true,
                         ::core::ptr::null_mut::<::core::ffi::c_int>(),
                     );
                     if j > start && j != -(1 as ::core::ffi::c_int) as size_t {
@@ -1438,7 +1438,7 @@ pub unsafe extern "C" fn virtual_file_ex(
         &raw mut ll,
         &raw mut t,
         use_realpath,
-        0 as ::core::ffi::c_int != 0,
+        false,
         ::core::ptr::null_mut::<::core::ffi::c_int>(),
     );
     if path_length == -(1 as ::core::ffi::c_int) as size_t {
@@ -1469,7 +1469,7 @@ pub unsafe extern "C" fn virtual_file_ex(
             cwd_length: 0,
         };
         old_state.cwd_length = (*state).cwd_length;
-        old_state.cwd = (if 0 != 0 {
+        old_state.cwd = (if false {
             if (*state).cwd_length.wrapping_add(1 as size_t) <= 8 as size_t {
                 _emalloc_8()
             } else if (*state).cwd_length.wrapping_add(1 as size_t) <= 16 as size_t {
@@ -1629,7 +1629,7 @@ pub unsafe extern "C" fn virtual_chdir_file(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0;
     temp = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
-        if 0 != 0 {
+        if false {
             if length.wrapping_add(1 as size_t) <= 8 as size_t {
                 _emalloc_8()
             } else if length.wrapping_add(1 as size_t) <= 16 as size_t {
@@ -1729,7 +1729,7 @@ pub unsafe extern "C" fn virtual_realpath(
     let mut retval: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut cwd: [::core::ffi::c_char; 4096] = [0; 4096];
     if *path == 0 {
-        new_state.cwd = (if 0 != 0 {
+        new_state.cwd = (if false {
             if 1 as ::core::ffi::c_int <= 8 as ::core::ffi::c_int {
                 _emalloc_8()
             } else if 1 as ::core::ffi::c_int <= 16 as ::core::ffi::c_int {
@@ -1807,7 +1807,7 @@ pub unsafe extern "C" fn virtual_realpath(
     } else if !(*path.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '/' as i32)
     {
         new_state.cwd_length = cwd_globals.cwd.cwd_length;
-        new_state.cwd = (if 0 != 0 {
+        new_state.cwd = (if false {
             if cwd_globals.cwd.cwd_length.wrapping_add(1 as size_t) <= 8 as size_t {
                 _emalloc_8()
             } else if cwd_globals.cwd.cwd_length.wrapping_add(1 as size_t) <= 16 as size_t {
@@ -1883,7 +1883,7 @@ pub unsafe extern "C" fn virtual_realpath(
             cwd_globals.cwd.cwd_length.wrapping_add(1 as size_t),
         );
     } else {
-        new_state.cwd = (if 0 != 0 {
+        new_state.cwd = (if false {
             if 1 as ::core::ffi::c_int <= 8 as ::core::ffi::c_int {
                 _emalloc_8()
             } else if 1 as ::core::ffi::c_int <= 16 as ::core::ffi::c_int {
@@ -1989,7 +1989,7 @@ pub unsafe extern "C" fn virtual_filepath_ex(
     };
     let mut retval: ::core::ffi::c_int = 0;
     new_state.cwd_length = cwd_globals.cwd.cwd_length;
-    new_state.cwd = (if 0 != 0 {
+    new_state.cwd = (if false {
         if cwd_globals.cwd.cwd_length.wrapping_add(1 as size_t) <= 8 as size_t {
             _emalloc_8()
         } else if cwd_globals.cwd.cwd_length.wrapping_add(1 as size_t) <= 16 as size_t {
@@ -2092,7 +2092,7 @@ pub unsafe extern "C" fn virtual_fopen(
         return ::core::ptr::null_mut::<FILE>();
     }
     new_state.cwd_length = cwd_globals.cwd.cwd_length;
-    new_state.cwd = (if 0 != 0 {
+    new_state.cwd = (if false {
         if cwd_globals.cwd.cwd_length.wrapping_add(1 as size_t) <= 8 as size_t {
             _emalloc_8()
         } else if cwd_globals.cwd.cwd_length.wrapping_add(1 as size_t) <= 16 as size_t {
@@ -2187,7 +2187,7 @@ pub unsafe extern "C" fn virtual_access(
     };
     let mut ret: ::core::ffi::c_int = 0;
     new_state.cwd_length = cwd_globals.cwd.cwd_length;
-    new_state.cwd = (if 0 != 0 {
+    new_state.cwd = (if false {
         if cwd_globals.cwd.cwd_length.wrapping_add(1 as size_t) <= 8 as size_t {
             _emalloc_8()
         } else if cwd_globals.cwd.cwd_length.wrapping_add(1 as size_t) <= 16 as size_t {
@@ -2282,7 +2282,7 @@ pub unsafe extern "C" fn virtual_utime(
     };
     let mut ret: ::core::ffi::c_int = 0;
     new_state.cwd_length = cwd_globals.cwd.cwd_length;
-    new_state.cwd = (if 0 != 0 {
+    new_state.cwd = (if false {
         if cwd_globals.cwd.cwd_length.wrapping_add(1 as size_t) <= 8 as size_t {
             _emalloc_8()
         } else if cwd_globals.cwd.cwd_length.wrapping_add(1 as size_t) <= 16 as size_t {
@@ -2377,7 +2377,7 @@ pub unsafe extern "C" fn virtual_chmod(
     };
     let mut ret: ::core::ffi::c_int = 0;
     new_state.cwd_length = cwd_globals.cwd.cwd_length;
-    new_state.cwd = (if 0 != 0 {
+    new_state.cwd = (if false {
         if cwd_globals.cwd.cwd_length.wrapping_add(1 as size_t) <= 8 as size_t {
             _emalloc_8()
         } else if cwd_globals.cwd.cwd_length.wrapping_add(1 as size_t) <= 16 as size_t {
@@ -2474,7 +2474,7 @@ pub unsafe extern "C" fn virtual_chown(
     };
     let mut ret: ::core::ffi::c_int = 0;
     new_state.cwd_length = cwd_globals.cwd.cwd_length;
-    new_state.cwd = (if 0 != 0 {
+    new_state.cwd = (if false {
         if cwd_globals.cwd.cwd_length.wrapping_add(1 as size_t) <= 8 as size_t {
             _emalloc_8()
         } else if cwd_globals.cwd.cwd_length.wrapping_add(1 as size_t) <= 16 as size_t {
@@ -2580,7 +2580,7 @@ pub unsafe extern "C" fn virtual_open(
     };
     let mut f: ::core::ffi::c_int = 0;
     new_state.cwd_length = cwd_globals.cwd.cwd_length;
-    new_state.cwd = (if 0 != 0 {
+    new_state.cwd = (if false {
         if cwd_globals.cwd.cwd_length.wrapping_add(1 as size_t) <= 8 as size_t {
             _emalloc_8()
         } else if cwd_globals.cwd.cwd_length.wrapping_add(1 as size_t) <= 16 as size_t {
@@ -2683,7 +2683,7 @@ pub unsafe extern "C" fn virtual_creat(
     };
     let mut f: ::core::ffi::c_int = 0;
     new_state.cwd_length = cwd_globals.cwd.cwd_length;
-    new_state.cwd = (if 0 != 0 {
+    new_state.cwd = (if false {
         if cwd_globals.cwd.cwd_length.wrapping_add(1 as size_t) <= 8 as size_t {
             _emalloc_8()
         } else if cwd_globals.cwd.cwd_length.wrapping_add(1 as size_t) <= 16 as size_t {
@@ -2782,7 +2782,7 @@ pub unsafe extern "C" fn virtual_rename(
     };
     let mut retval: ::core::ffi::c_int = 0;
     old_state.cwd_length = cwd_globals.cwd.cwd_length;
-    old_state.cwd = (if 0 != 0 {
+    old_state.cwd = (if false {
         if cwd_globals.cwd.cwd_length.wrapping_add(1 as size_t) <= 8 as size_t {
             _emalloc_8()
         } else if cwd_globals.cwd.cwd_length.wrapping_add(1 as size_t) <= 16 as size_t {
@@ -2863,7 +2863,7 @@ pub unsafe extern "C" fn virtual_rename(
     }
     oldname = old_state.cwd;
     new_state.cwd_length = cwd_globals.cwd.cwd_length;
-    new_state.cwd = (if 0 != 0 {
+    new_state.cwd = (if false {
         if cwd_globals.cwd.cwd_length.wrapping_add(1 as size_t) <= 8 as size_t {
             _emalloc_8()
         } else if cwd_globals.cwd.cwd_length.wrapping_add(1 as size_t) <= 16 as size_t {
@@ -2963,7 +2963,7 @@ pub unsafe extern "C" fn virtual_stat(
     };
     let mut retval: ::core::ffi::c_int = 0;
     new_state.cwd_length = cwd_globals.cwd.cwd_length;
-    new_state.cwd = (if 0 != 0 {
+    new_state.cwd = (if false {
         if cwd_globals.cwd.cwd_length.wrapping_add(1 as size_t) <= 8 as size_t {
             _emalloc_8()
         } else if cwd_globals.cwd.cwd_length.wrapping_add(1 as size_t) <= 16 as size_t {
@@ -3058,7 +3058,7 @@ pub unsafe extern "C" fn virtual_lstat(
     };
     let mut retval: ::core::ffi::c_int = 0;
     new_state.cwd_length = cwd_globals.cwd.cwd_length;
-    new_state.cwd = (if 0 != 0 {
+    new_state.cwd = (if false {
         if cwd_globals.cwd.cwd_length.wrapping_add(1 as size_t) <= 8 as size_t {
             _emalloc_8()
         } else if cwd_globals.cwd.cwd_length.wrapping_add(1 as size_t) <= 16 as size_t {
@@ -3152,7 +3152,7 @@ pub unsafe extern "C" fn virtual_unlink(
     };
     let mut retval: ::core::ffi::c_int = 0;
     new_state.cwd_length = cwd_globals.cwd.cwd_length;
-    new_state.cwd = (if 0 != 0 {
+    new_state.cwd = (if false {
         if cwd_globals.cwd.cwd_length.wrapping_add(1 as size_t) <= 8 as size_t {
             _emalloc_8()
         } else if cwd_globals.cwd.cwd_length.wrapping_add(1 as size_t) <= 16 as size_t {
@@ -3247,7 +3247,7 @@ pub unsafe extern "C" fn virtual_mkdir(
     };
     let mut retval: ::core::ffi::c_int = 0;
     new_state.cwd_length = cwd_globals.cwd.cwd_length;
-    new_state.cwd = (if 0 != 0 {
+    new_state.cwd = (if false {
         if cwd_globals.cwd.cwd_length.wrapping_add(1 as size_t) <= 8 as size_t {
             _emalloc_8()
         } else if cwd_globals.cwd.cwd_length.wrapping_add(1 as size_t) <= 16 as size_t {
@@ -3341,7 +3341,7 @@ pub unsafe extern "C" fn virtual_rmdir(
     };
     let mut retval: ::core::ffi::c_int = 0;
     new_state.cwd_length = cwd_globals.cwd.cwd_length;
-    new_state.cwd = (if 0 != 0 {
+    new_state.cwd = (if false {
         if cwd_globals.cwd.cwd_length.wrapping_add(1 as size_t) <= 8 as size_t {
             _emalloc_8()
         } else if cwd_globals.cwd.cwd_length.wrapping_add(1 as size_t) <= 16 as size_t {
@@ -3433,7 +3433,7 @@ pub unsafe extern "C" fn virtual_opendir(mut pathname: *const ::core::ffi::c_cha
     };
     let mut retval: *mut DIR = ::core::ptr::null_mut::<DIR>();
     new_state.cwd_length = cwd_globals.cwd.cwd_length;
-    new_state.cwd = (if 0 != 0 {
+    new_state.cwd = (if false {
         if cwd_globals.cwd.cwd_length.wrapping_add(1 as size_t) <= 8 as size_t {
             _emalloc_8()
         } else if cwd_globals.cwd.cwd_length.wrapping_add(1 as size_t) <= 16 as size_t {
@@ -3541,7 +3541,7 @@ pub unsafe extern "C" fn virtual_popen(
     }
     dir_length = cwd_globals.cwd.cwd_length as ::core::ffi::c_int;
     dir = cwd_globals.cwd.cwd;
-    command_line = (if 0 != 0 {
+    command_line = (if false {
         if command_length
             .wrapping_add(::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_add(dir_length as size_t)
@@ -3916,7 +3916,7 @@ pub unsafe extern "C" fn tsrm_realpath(
     };
     let mut cwd: [::core::ffi::c_char; 4096] = [0; 4096];
     if *path == 0 {
-        new_state.cwd = (if 0 != 0 {
+        new_state.cwd = (if false {
             if 1 as ::core::ffi::c_int <= 8 as ::core::ffi::c_int {
                 _emalloc_8()
             } else if 1 as ::core::ffi::c_int <= 16 as ::core::ffi::c_int {
@@ -3997,7 +3997,7 @@ pub unsafe extern "C" fn tsrm_realpath(
         new_state.cwd = _estrdup(&raw mut cwd as *mut ::core::ffi::c_char);
         new_state.cwd_length = strlen(&raw mut cwd as *mut ::core::ffi::c_char);
     } else {
-        new_state.cwd = (if 0 != 0 {
+        new_state.cwd = (if false {
             if 1 as ::core::ffi::c_int <= 8 as ::core::ffi::c_int {
                 _emalloc_8()
             } else if 1 as ::core::ffi::c_int <= 16 as ::core::ffi::c_int {

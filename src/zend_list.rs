@@ -1247,7 +1247,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -1554,7 +1554,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -1668,7 +1668,7 @@ pub unsafe extern "C" fn zend_list_insert(
             b"Resource ID space overflow\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    let mut _res: *mut zend_resource = (if 0 != 0 {
+    let mut _res: *mut zend_resource = (if false {
         if ::core::mem::size_of::<zend_resource>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<zend_resource>() as usize <= 16 as usize {
@@ -1938,7 +1938,7 @@ pub unsafe extern "C" fn list_entry_destructor(mut zv: *mut zval) {
     if (*res).type_0 >= 0 as ::core::ffi::c_int {
         zend_resource_dtor(res);
     }
-    if 0 != 0 {
+    if false {
         if ::core::mem::size_of::<zend_resource>() as usize <= 8 as usize {
             _efree_8(res as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<zend_resource>() as usize <= 16 as usize {
@@ -2034,7 +2034,7 @@ pub unsafe extern "C" fn zend_init_rsrc_list() {
         &raw mut executor_globals.regular_list,
         8 as uint32_t,
         Some(list_entry_destructor as unsafe extern "C" fn(*mut zval) -> ()),
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     executor_globals.regular_list.nNextFreeElement = 0 as zend_long;
 }
@@ -2044,7 +2044,7 @@ pub unsafe extern "C" fn zend_init_rsrc_plist() {
         &raw mut executor_globals.persistent_list,
         8 as uint32_t,
         Some(plist_entry_destructor as unsafe extern "C" fn(*mut zval) -> ()),
-        1 as ::core::ffi::c_int != 0,
+        true,
     );
 }
 #[no_mangle]
@@ -2230,7 +2230,7 @@ pub unsafe extern "C" fn zend_init_rsrc_list_dtors() {
         &raw mut list_destructors,
         64 as uint32_t,
         Some(list_destructors_dtor as unsafe extern "C" fn(*mut zval) -> ()),
-        1 as ::core::ffi::c_int != 0,
+        true,
     );
     list_destructors.nNextFreeElement = 1 as zend_long;
 }
@@ -2290,10 +2290,10 @@ pub unsafe extern "C" fn zend_register_persistent_resource(
     mut rsrc_type: ::core::ffi::c_int,
 ) -> *mut zend_resource {
     let mut str: *mut zend_string =
-        zend_string_init(key, key_len, 1 as ::core::ffi::c_int != 0) as *mut zend_string;
+        zend_string_init(key, key_len, true) as *mut zend_string;
     let mut ret: *mut zend_resource =
         zend_register_persistent_resource_ex(str, rsrc_pointer, rsrc_type);
-    zend_string_release_ex(str as *mut zend_string, 1 as ::core::ffi::c_int != 0);
+    zend_string_release_ex(str as *mut zend_string, true);
     return ret;
 }
 pub const ZEND_MM_CHUNK_SIZE: size_t =

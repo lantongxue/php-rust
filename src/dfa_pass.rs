@@ -1408,14 +1408,14 @@ unsafe extern "C" fn _zend_handle_numeric_str(
 ) -> bool {
     let mut tmp: *const ::core::ffi::c_char = key;
     if (*tmp as ::core::ffi::c_int > '9' as i32) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     } else if (*tmp as ::core::ffi::c_int) < '0' as i32 {
         if *tmp as ::core::ffi::c_int != '-' as i32 {
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
         tmp = tmp.offset(1);
         if *tmp as ::core::ffi::c_int > '9' as i32 || (*tmp as ::core::ffi::c_int) < '0' as i32 {
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
     }
     return _zend_handle_numeric_str_ex(key, length, idx);
@@ -1640,7 +1640,7 @@ unsafe extern "C" fn zend_ssa_remove_nops(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0;
     shiftlist = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
-        if 0 != 0 {
+        if false {
             if (::core::mem::size_of::<uint32_t>() as usize).wrapping_mul((*op_array).last as usize)
                 <= 8 as usize
             {
@@ -2025,10 +2025,10 @@ unsafe extern "C" fn safe_instanceof(
     mut ce2: *const zend_class_entry,
 ) -> bool {
     if ce1 == ce2 {
-        return 1 as ::core::ffi::c_int != 0;
+        return true;
     }
     if crate::zend_type_core::flags_are_clear((*ce1).ce_flags, ZEND_ACC_LINKED as uint32_t) {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     return instanceof_function(ce1, ce2);
 }
@@ -2091,7 +2091,7 @@ unsafe extern "C" fn can_elide_return_type_check(
         (*ssa).var_info.offset((*ssa_op).op1_use as isize) as *mut zend_ssa_var_info;
     let mut use_type: uint32_t = (*use_info).type_0 & (MAY_BE_ANY | MAY_BE_UNDEF) as uint32_t;
     if crate::zend_type_core::flags_any_set(use_type, MAY_BE_REF as uint32_t) {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     if crate::zend_type_core::flags_any_set(use_type, MAY_BE_UNDEF as uint32_t) {
         use_type &= !MAY_BE_UNDEF as uint32_t;
@@ -2118,7 +2118,7 @@ unsafe extern "C" fn opline_supports_assign_contraction(
     mut cv_var: uint32_t,
 ) -> bool {
     if (*opline).opcode as ::core::ffi::c_int == ZEND_NEW {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     's_51: {
         let mut current_block_11: u64;
@@ -2128,7 +2128,7 @@ unsafe extern "C" fn opline_supports_assign_contraction(
                     == IS_CV
                     && (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var == cv_var
                 {
-                    return 0 as ::core::ffi::c_int != 0;
+                    return false;
                 }
                 current_block_11 = 2174550201510133540;
             }
@@ -2146,15 +2146,15 @@ unsafe extern "C" fn opline_supports_assign_contraction(
             2174550201510133540 => {
                 if (*opline).op2_type as ::core::ffi::c_int == IS_CV && (*opline).op2.var == cv_var
                 {
-                    return 0 as ::core::ffi::c_int != 0;
+                    return false;
                 }
             }
             _ => {}
         }
         if (*opline).op1_type as ::core::ffi::c_int == IS_CV && (*opline).op1.var == cv_var {
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
-        return 1 as ::core::ffi::c_int != 0;
+        return true;
     }
     if (*opline).opcode as ::core::ffi::c_int == ZEND_DO_ICALL
         || (*opline).opcode as ::core::ffi::c_int == ZEND_DO_UCALL
@@ -2199,9 +2199,9 @@ unsafe extern "C" fn opline_supports_assign_contraction(
         ) as ::core::ffi::c_int
             != 0
     {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 unsafe extern "C" fn variable_defined_or_used_in_range(
     mut ssa: *mut zend_ssa,
@@ -2224,11 +2224,11 @@ unsafe extern "C" fn variable_defined_or_used_in_range(
             || (*ssa_op).result_use >= 0 as ::core::ffi::c_int
                 && (*(*ssa).vars.offset((*ssa_op).result_use as isize)).var == var
         {
-            return 1 as ::core::ffi::c_int != 0;
+            return true;
         }
         start += 1;
     }
-    return 0 as ::core::ffi::c_int != 0;
+    return false;
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_dfa_optimize_calls(
@@ -2260,14 +2260,14 @@ pub unsafe extern "C" fn zend_dfa_optimize_calls(
                             .wrapping_sub(1 as size_t),
                     ) == 0)
             {
-                let mut strict: bool = 0 as ::core::ffi::c_int != 0;
+                let mut strict: bool = false;
                 let mut has_opdata: bool =
                     (*op).opcode as ::core::ffi::c_int == ZEND_FRAMELESS_ICALL_3;
                 if has_opdata {
                     if zend_is_true((*op_array).literals.offset(
                         (*op.offset(1 as ::core::ffi::c_int as isize)).op1.constant as isize,
                     )) {
-                        strict = 1 as ::core::ffi::c_int != 0;
+                        strict = true;
                     }
                 }
                 if (*op).op2_type as ::core::ffi::c_int == IS_CONST
@@ -2275,7 +2275,7 @@ pub unsafe extern "C" fn zend_dfa_optimize_calls(
                         as ::core::ffi::c_int
                         == IS_ARRAY
                 {
-                    let mut ok: bool = 1 as ::core::ffi::c_int != 0;
+                    let mut ok: bool = true;
                     let mut src: *mut HashTable =
                         (*(*op_array).literals.offset((*op).op2.constant as isize))
                             .value
@@ -2289,7 +2289,7 @@ pub unsafe extern "C" fn zend_dfa_optimize_calls(
                     };
                     let mut idx: zend_ulong = 0;
                     tmp.u1.type_info = IS_TRUE as uint32_t;
-                    dst = if 0 != 0 {
+                    dst = if false {
                         if zend_hash_num_elements(src) <= HT_MIN_SIZE as uint32_t {
                             _zend_new_array_0()
                         } else {
@@ -2333,7 +2333,7 @@ pub unsafe extern "C" fn zend_dfa_optimize_calls(
                                     );
                                 } else {
                                     zend_array_destroy(dst);
-                                    ok = 0 as ::core::ffi::c_int != 0;
+                                    ok = false;
                                     break;
                                 }
                             }
@@ -2372,7 +2372,7 @@ pub unsafe extern "C" fn zend_dfa_optimize_calls(
                                         != 0
                                 {
                                     zend_array_destroy(dst);
-                                    ok = 0 as ::core::ffi::c_int != 0;
+                                    ok = false;
                                     break;
                                 } else {
                                     zend_hash_add(
@@ -2546,7 +2546,7 @@ unsafe extern "C" fn replace_predecessor(
                         ssa,
                         (*phi).ssa_var,
                         *(*phi).sources.offset(0 as ::core::ffi::c_int as isize),
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                     zend_ssa_remove_phi(ssa, phi);
                 }
@@ -2838,13 +2838,13 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
         let mut op_num: uint32_t = 0;
         let mut opline: *mut zend_op = ::core::ptr::null_mut::<zend_op>();
         let mut ssa_op: *mut zend_ssa_op = ::core::ptr::null_mut::<zend_ssa_op>();
-        let mut can_follow: bool = 1 as ::core::ffi::c_int != 0;
+        let mut can_follow: bool = true;
         while next_block_num < (*ssa).cfg.blocks_count
             && crate::zend_type_core::flags_are_clear((*(*ssa).cfg.blocks.offset(next_block_num as isize)).flags, ZEND_BB_REACHABLE as uint32_t)
         {
             if crate::zend_type_core::flags_any_set((*(*ssa).cfg.blocks.offset(next_block_num as isize)).flags, ZEND_BB_UNREACHABLE_FREE as uint32_t)
             {
-                can_follow = 0 as ::core::ffi::c_int != 0;
+                can_follow = false;
             }
             next_block_num += 1;
         }
@@ -7649,7 +7649,7 @@ unsafe extern "C" fn zend_dfa_try_to_replace_result(
                         || (*opline).result_type as ::core::ffi::c_int == IS_CV
                             && (*opline).result.var == cv
                     {
-                        return 0 as ::core::ffi::c_int != 0;
+                        return false;
                     }
                     opline = opline.offset(-1);
                     i -= 1;
@@ -7681,11 +7681,11 @@ unsafe extern "C" fn zend_dfa_try_to_replace_result(
                     (*(*op_array).opcodes.offset(use_0 as isize)).result_type = IS_CV as uint8_t;
                     (*(*op_array).opcodes.offset(use_0 as isize)).result.var = cv;
                 }
-                return 1 as ::core::ffi::c_int != 0;
+                return true;
             }
         }
     }
-    return 0 as ::core::ffi::c_int != 0;
+    return false;
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_dfa_optimize_op_array(
@@ -7736,7 +7736,7 @@ pub unsafe extern "C" fn zend_dfa_optimize_op_array(
             }
         }
         if ZEND_OPTIMIZER_PASS_14 as zend_long & (*ctx).optimization_level != 0 {
-            if dce_optimize_op_array(op_array, ctx, ssa, 0 as ::core::ffi::c_int != 0) != 0 {
+            if dce_optimize_op_array(op_array, ctx, ssa, false) != 0 {
                 remove_nops = 1 as ::core::ffi::c_int;
             }
             if zend_dfa_optimize_jmps(op_array, ssa) != 0 {

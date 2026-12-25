@@ -1304,7 +1304,7 @@ unsafe extern "C" fn zend_mark_reachable(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0;
     work.stack.buf = (if crate::zend_type_core::value_is_nonzero(list_use_heap as ::core::ffi::c_int) {
-        if 0 != 0 {
+        if false {
             if ((::core::mem::size_of::<::core::ffi::c_int>() as usize)
                 .wrapping_mul((*cfg).blocks_count as usize)
                 .wrapping_add(8 as ::core::ffi::c_int as usize)
@@ -2009,7 +2009,7 @@ pub unsafe extern "C" fn zend_build_cfg(
     let mut blocks_count: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut blocks: *mut zend_basic_block = ::core::ptr::null_mut::<zend_basic_block>();
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    let mut extra_entry_block: bool = 0 as ::core::ffi::c_int != 0;
+    let mut extra_entry_block: bool = false;
     (*cfg).flags = build_flags & (ZEND_CFG_STACKLESS | ZEND_CFG_RECV_ENTRY) as uint32_t;
     block_map = zend_arena_calloc(
         arena,
@@ -2432,7 +2432,7 @@ pub unsafe extern "C" fn zend_build_cfg(
         && crate::zend_type_core::value_is_positive((*op_array).last)
         && *block_map.offset(0 as ::core::ffi::c_int as isize) > 1 as uint32_t
     {
-        extra_entry_block = 1 as ::core::ffi::c_int != 0;
+        extra_entry_block = true;
     }
     if crate::zend_type_core::value_is_nonzero((*op_array).last_try_catch) {
         j = 0 as ::core::ffi::c_int;
@@ -2850,7 +2850,7 @@ pub unsafe extern "C" fn zend_cfg_compute_dominators_tree(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0;
     let mut postnum: *mut ::core::ffi::c_int = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
-        if 0 != 0 {
+        if false {
             if (::core::mem::size_of::<::core::ffi::c_int>() as usize)
                 .wrapping_mul((*cfg).blocks_count as usize)
                 <= 8 as usize
@@ -3183,7 +3183,7 @@ pub unsafe extern "C" fn zend_cfg_identify_loops(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0;
     work.stack.buf = (if crate::zend_type_core::value_is_nonzero(list_use_heap as ::core::ffi::c_int) {
-        if 0 != 0 {
+        if false {
             if ((::core::mem::size_of::<::core::ffi::c_int>() as usize)
                 .wrapping_mul((*cfg).blocks_count as usize)
                 .wrapping_add(8 as ::core::ffi::c_int as usize)
@@ -3600,7 +3600,7 @@ pub unsafe extern "C" fn zend_cfg_identify_loops(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0;
     entry_times = (if crate::zend_type_core::value_is_nonzero(tree_use_heap as ::core::ffi::c_int) {
-        if 0 != 0 {
+        if false {
             if (3 as usize)
                 .wrapping_mul(::core::mem::size_of::<::core::ffi::c_int>() as usize)
                 .wrapping_mul((*cfg).blocks_count as usize)
@@ -4033,11 +4033,11 @@ unsafe extern "C" fn zend_worklist_push(
     mut i: ::core::ffi::c_int,
 ) -> bool {
     if zend_bitset_in((*worklist).visited, i as uint32_t) {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     zend_bitset_incl((*worklist).visited, i as uint32_t);
     zend_worklist_stack_push(&raw mut (*worklist).stack, i);
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline]
 unsafe extern "C" fn zend_worklist_peek(mut worklist: *const zend_worklist) -> ::core::ffi::c_int {
@@ -4128,7 +4128,7 @@ unsafe extern "C" fn zend_arena_alloc(
                 (*arena).end.offset_from(arena as *mut ::core::ffi::c_char) as ::core::ffi::c_long
                     as size_t
             };
-        let mut new_arena: *mut zend_arena = (if 0 != 0 {
+        let mut new_arena: *mut zend_arena = (if false {
             if arena_size <= 8 as size_t {
                 _emalloc_8()
             } else if arena_size <= 16 as size_t {

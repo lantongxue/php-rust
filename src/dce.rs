@@ -1315,7 +1315,7 @@ unsafe extern "C" fn zend_arena_alloc(
                 (*arena).end.offset_from(arena as *mut ::core::ffi::c_char) as ::core::ffi::c_long
                     as size_t
             };
-        let mut new_arena: *mut zend_arena = (if 0 != 0 {
+        let mut new_arena: *mut zend_arena = (if false {
             if arena_size <= 8 as size_t {
                 _emalloc_8()
             } else if arena_size <= 16 as size_t {
@@ -1477,7 +1477,7 @@ unsafe extern "C" fn zend_ssa_is_no_val_use(
     {
         return (*ssa_op).op1_use != var && (*ssa_op).op2_use != var;
     }
-    return 0 as ::core::ffi::c_int != 0;
+    return false;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_ssa_rename_defs_of_instr(
@@ -1490,7 +1490,7 @@ unsafe extern "C" fn zend_ssa_rename_defs_of_instr(
                 ssa,
                 (*ssa_op).op1_def,
                 (*ssa_op).op1_use,
-                1 as ::core::ffi::c_int != 0,
+                true,
             );
         }
         (*(*ssa).vars.offset((*ssa_op).op1_def as isize)).definition = -(1 as ::core::ffi::c_int);
@@ -1502,7 +1502,7 @@ unsafe extern "C" fn zend_ssa_rename_defs_of_instr(
                 ssa,
                 (*ssa_op).op2_def,
                 (*ssa_op).op2_use,
-                1 as ::core::ffi::c_int != 0,
+                true,
             );
         }
         (*(*ssa).vars.offset((*ssa_op).op2_def as isize)).definition = -(1 as ::core::ffi::c_int);
@@ -1514,7 +1514,7 @@ unsafe extern "C" fn zend_ssa_rename_defs_of_instr(
                 ssa,
                 (*ssa_op).result_def,
                 (*ssa_op).result_use,
-                1 as ::core::ffi::c_int != 0,
+                true,
             );
         }
         (*(*ssa).vars.offset((*ssa_op).result_def as isize)).definition =
@@ -1573,11 +1573,11 @@ unsafe extern "C" fn zend_bitset_empty(mut set: zend_bitset, mut len: uint32_t) 
     i = 0 as uint32_t;
     while i < len {
         if *set.offset(i as isize) != 0 {
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
         i = i.wrapping_add(1);
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline]
 unsafe extern "C" fn zend_bitset_first(
@@ -1717,12 +1717,12 @@ unsafe extern "C" fn is_bad_mod(
     mut def: ::core::ffi::c_int,
 ) -> bool {
     if def < 0 as ::core::ffi::c_int {
-        return 1 as ::core::ffi::c_int != 0;
+        return true;
     }
     if crate::zend_type_core::flags_any_set((*(*ssa).var_info.offset(use_0 as isize)).type_0, MAY_BE_REF as uint32_t) {
-        return 1 as ::core::ffi::c_int != 0;
+        return true;
     }
-    return 0 as ::core::ffi::c_int != 0;
+    return false;
 }
 #[inline]
 unsafe extern "C" fn may_have_side_effects(
@@ -1780,17 +1780,17 @@ unsafe extern "C" fn may_have_side_effects(
         | ZEND_IN_ARRAY
         | ZEND_FUNC_NUM_ARGS
         | ZEND_FUNC_GET_ARGS
-        | ZEND_ARRAY_KEY_EXISTS => return 0 as ::core::ffi::c_int != 0,
+        | ZEND_ARRAY_KEY_EXISTS => return false,
         ZEND_FREE => return (*opline).extended_value == ZEND_FREE_VOID_CAST as uint32_t,
         ZEND_ADD_ARRAY_ELEMENT => {
             if (*opline).op1_type as ::core::ffi::c_int & (IS_VAR | IS_TMP_VAR) != 0
                 && (*opline).op2_type as ::core::ffi::c_int & (IS_VAR | IS_TMP_VAR) != 0
             {
-                return 1 as ::core::ffi::c_int != 0;
+                return true;
             }
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
-        ZEND_ROPE_END => return 1 as ::core::ffi::c_int != 0,
+        ZEND_ROPE_END => return true,
         ZEND_JMP
         | ZEND_JMPZ
         | ZEND_JMPNZ
@@ -1801,7 +1801,7 @@ unsafe extern "C" fn may_have_side_effects(
         | ZEND_ASSERT_CHECK
         | ZEND_JMP_NULL
         | ZEND_BIND_INIT_STATIC_OR_JMP
-        | ZEND_JMP_FRAMELESS => return 1 as ::core::ffi::c_int != 0,
+        | ZEND_JMP_FRAMELESS => return true,
         ZEND_BEGIN_SILENCE
         | ZEND_END_SILENCE
         | ZEND_ECHO
@@ -1814,7 +1814,7 @@ unsafe extern "C" fn may_have_side_effects(
         | ZEND_TICKS
         | ZEND_YIELD
         | ZEND_YIELD_FROM
-        | ZEND_VERIFY_NEVER_TYPE => return 1 as ::core::ffi::c_int != 0,
+        | ZEND_VERIFY_NEVER_TYPE => return true,
         ZEND_DO_FCALL
         | ZEND_DO_FCALL_BY_NAME
         | ZEND_DO_ICALL
@@ -1822,12 +1822,12 @@ unsafe extern "C" fn may_have_side_effects(
         | ZEND_FRAMELESS_ICALL_0
         | ZEND_FRAMELESS_ICALL_1
         | ZEND_FRAMELESS_ICALL_2
-        | ZEND_FRAMELESS_ICALL_3 => return 1 as ::core::ffi::c_int != 0,
-        ZEND_RECV | ZEND_RECV_INIT => return 1 as ::core::ffi::c_int != 0,
-        ZEND_ASSIGN_REF => return 1 as ::core::ffi::c_int != 0,
+        | ZEND_FRAMELESS_ICALL_3 => return true,
+        ZEND_RECV | ZEND_RECV_INIT => return true,
+        ZEND_ASSIGN_REF => return true,
         ZEND_ASSIGN => {
             if is_bad_mod(ssa, (*ssa_op).op1_use, (*ssa_op).op1_def) {
-                return 1 as ::core::ffi::c_int != 0;
+                return true;
             }
             if !reorder_dtor_effects {
                 if (*opline).op2_type as ::core::ffi::c_int != IS_CONST
@@ -1836,18 +1836,18 @@ unsafe extern "C" fn may_have_side_effects(
                         as ::core::ffi::c_int
                         != ESCAPE_STATE_NO_ESCAPE as ::core::ffi::c_int
                 {
-                    return 1 as ::core::ffi::c_int != 0;
+                    return true;
                 }
             }
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
-        ZEND_UNSET_VAR => return 1 as ::core::ffi::c_int != 0,
+        ZEND_UNSET_VAR => return true,
         ZEND_UNSET_CV => {
             let mut t1: uint32_t = _ssa_op1_info(op_array, ssa, opline, ssa_op);
             if crate::zend_type_core::flags_any_set(t1, MAY_BE_REF as uint32_t) {
-                return 1 as ::core::ffi::c_int != 0;
+                return true;
             }
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
         ZEND_PRE_INC | ZEND_POST_INC | ZEND_PRE_DEC | ZEND_POST_DEC => {
             return is_bad_mod(ssa, (*ssa_op).op1_use, (*ssa_op).op1_def);
@@ -1865,7 +1865,7 @@ unsafe extern "C" fn may_have_side_effects(
                     as ::core::ffi::c_int
                     != ESCAPE_STATE_NO_ESCAPE as ::core::ffi::c_int
             {
-                return 1 as ::core::ffi::c_int != 0;
+                return true;
             }
             if !reorder_dtor_effects {
                 opline = opline.offset(1);
@@ -1873,10 +1873,10 @@ unsafe extern "C" fn may_have_side_effects(
                 if (*opline).op1_type as ::core::ffi::c_int != IS_CONST
                     && crate::zend_type_core::flags_any_set(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_HAVE_DTOR as uint32_t)
                 {
-                    return 1 as ::core::ffi::c_int != 0;
+                    return true;
                 }
             }
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
         ZEND_PRE_INC_OBJ | ZEND_PRE_DEC_OBJ | ZEND_POST_INC_OBJ | ZEND_POST_DEC_OBJ => {
             if crate::zend_type_core::value_is_nonzero(is_bad_mod(ssa, (*ssa_op).op1_use, (*ssa_op).op1_def) as ::core::ffi::c_int)
@@ -1884,24 +1884,24 @@ unsafe extern "C" fn may_have_side_effects(
                     as ::core::ffi::c_int
                     != ESCAPE_STATE_NO_ESCAPE as ::core::ffi::c_int
             {
-                return 1 as ::core::ffi::c_int != 0;
+                return true;
             }
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
         ZEND_BIND_STATIC => {
             if crate::zend_type_core::ptr_is_present((*op_array).static_variables.is_null()) {
                 if (*opline).extended_value & (ZEND_BIND_IMPLICIT | ZEND_BIND_EXPLICIT) as uint32_t
                     != 0
                 {
-                    return 1 as ::core::ffi::c_int != 0;
+                    return true;
                 }
                 if crate::zend_type_core::flags_any_set((*opline).extended_value, ZEND_BIND_REF as uint32_t)
                     && (*opline).op2_type as ::core::ffi::c_int != IS_UNUSED
                 {
-                    return 1 as ::core::ffi::c_int != 0;
+                    return true;
                 }
             }
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
         ZEND_CHECK_VAR => {
             return crate::zend_type_core::flags_any_set(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_BE_UNDEF as uint32_t);
@@ -1910,7 +1910,7 @@ unsafe extern "C" fn may_have_side_effects(
             return _ssa_op1_info(op_array, ssa, opline, ssa_op) & MAY_BE_ANY as uint32_t
                 != MAY_BE_ARRAY as uint32_t;
         }
-        _ => return 1 as ::core::ffi::c_int != 0,
+        _ => return true,
     };
 }
 #[inline(always)]
@@ -2023,7 +2023,7 @@ unsafe extern "C" fn try_remove_var_def(
     mut opline: *mut zend_op,
 ) -> bool {
     if use_chain >= 0 as ::core::ffi::c_int {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     let mut var: *mut zend_ssa_var =
         (*(*ctx).ssa).vars.offset(free_var as isize) as *mut zend_ssa_var;
@@ -2066,13 +2066,13 @@ unsafe extern "C" fn try_remove_var_def(
                     (*def_opline).result.var = 0 as uint32_t;
                     (*def_op).result_def = -(1 as ::core::ffi::c_int);
                     (*var).definition = -(1 as ::core::ffi::c_int);
-                    return 1 as ::core::ffi::c_int != 0;
+                    return true;
                 }
                 _ => {}
             }
         }
     }
-    return 0 as ::core::ffi::c_int != 0;
+    return false;
 }
 #[inline(always)]
 unsafe extern "C" fn may_be_refcounted(mut type_0: uint32_t) -> bool {
@@ -2096,11 +2096,11 @@ unsafe extern "C" fn is_free_of_live_var(
                     (*(*(*ctx).ssa).var_info.offset((*ssa_op).op1_use as isize)).type_0,
                 )
             {
-                return 0 as ::core::ffi::c_int != 0;
+                return false;
             }
         }
         ZEND_FE_FREE => {}
-        _ => return 0 as ::core::ffi::c_int != 0,
+        _ => return false,
     }
     return !is_var_dead(ctx, (*ssa_op).op1_use);
 }
@@ -2113,10 +2113,10 @@ unsafe extern "C" fn dce_instr(
     let mut free_var: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
     let mut free_var_type: uint8_t = 0;
     if (*opline).opcode as ::core::ffi::c_int == ZEND_NOP {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     if is_free_of_live_var(ctx, opline, ssa_op) {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     if (*opline).op1_type as ::core::ffi::c_int & (IS_VAR | IS_TMP_VAR) != 0
         && !is_var_dead(ctx, (*ssa_op).op1_use)
@@ -2144,7 +2144,7 @@ unsafe extern "C" fn dce_instr(
                         opline.offset_from((*(*ctx).op_array).opcodes) as ::core::ffi::c_long
                             as uint32_t,
                     );
-                    return 0 as ::core::ffi::c_int != 0;
+                    return false;
                 }
                 free_var = (*ssa_op).op2_use;
                 free_var_type = (*opline).op2_type;
@@ -2164,9 +2164,9 @@ unsafe extern "C" fn dce_instr(
         (*ssa_op).op1_use_chain = (*(*ssa).vars.offset(free_var as isize)).use_chain;
         (*(*ssa).vars.offset(free_var as isize)).use_chain =
             ssa_op.offset_from((*ssa).ops) as ::core::ffi::c_long as ::core::ffi::c_int;
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline]
 unsafe extern "C" fn get_common_phi_source(
@@ -2205,7 +2205,7 @@ unsafe extern "C" fn try_remove_trivial_phi(mut ctx: *mut context, mut phi: *mut
                 ssa,
                 (*phi).ssa_var,
                 common_source,
-                1 as ::core::ffi::c_int != 0,
+                true,
             );
             zend_ssa_remove_phi(ssa, phi);
         }
@@ -2221,21 +2221,21 @@ unsafe extern "C" fn may_break_varargs(
         && ((*(*ssa).vars.offset((*ssa_op).op1_def as isize)).var as uint32_t)
             < (*op_array).num_args
     {
-        return 1 as ::core::ffi::c_int != 0;
+        return true;
     }
     if (*ssa_op).op2_def >= 0 as ::core::ffi::c_int
         && ((*(*ssa).vars.offset((*ssa_op).op2_def as isize)).var as uint32_t)
             < (*op_array).num_args
     {
-        return 1 as ::core::ffi::c_int != 0;
+        return true;
     }
     if (*ssa_op).result_def >= 0 as ::core::ffi::c_int
         && ((*(*ssa).vars.offset((*ssa_op).result_def as isize)).var as uint32_t)
             < (*op_array).num_args
     {
-        return 1 as ::core::ffi::c_int != 0;
+        return true;
     }
-    return 0 as ::core::ffi::c_int != 0;
+    return false;
 }
 #[inline]
 unsafe extern "C" fn may_throw_dce_exception(mut opline: *const zend_op) -> bool {

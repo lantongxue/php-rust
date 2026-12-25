@@ -1512,7 +1512,7 @@ pub unsafe extern "C" fn zend_finalize_system_id() {
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
         let mut current_block_23: u64;
-        if 0 as ::core::ffi::c_int != 0
+        if false
             && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
         {
             current_block_23 = 14401909646449704462;
@@ -1559,7 +1559,7 @@ pub unsafe extern "C" fn zend_finalize_system_id() {
     while _p_0 != _end_0 as *mut Bucket {
         let mut _z_0: *mut zval = &raw mut (*_p_0).val;
         let mut current_block_33: u64;
-        if 0 as ::core::ffi::c_int != 0
+        if false
             && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
         {
             current_block_33 = 2873832966593178012;

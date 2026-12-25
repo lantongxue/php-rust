@@ -1359,7 +1359,7 @@ pub unsafe extern "C" fn zend_get_func_info(
     let mut ret: uint32_t = 0 as uint32_t;
     let mut callee_func: *const zend_function = (*call_info).callee_func;
     *ce = ::core::ptr::null_mut::<zend_class_entry>();
-    *ce_is_instanceof = 0 as ::core::ffi::c_int != 0;
+    *ce_is_instanceof = false;
     if (*callee_func).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_FUNCTION {
         let mut internal_ret: uint32_t = zend_get_internal_func_info(callee_func, call_info, ssa);
         if crate::zend_type_core::value_is_nonzero(internal_ret) {
@@ -1408,7 +1408,7 @@ unsafe extern "C" fn zend_func_info_add(mut func_infos_0: *const func_info_t, mu
             .expect("non-null function pointer")(
             (*func_infos_0.offset(i as isize)).name,
             (*func_infos_0.offset(i as isize)).name_len as size_t,
-            1 as ::core::ffi::c_int != 0,
+            true,
         ) as *mut zend_string;
         if zend_hash_add_ptr(
             &raw mut func_info,
@@ -1425,7 +1425,7 @@ unsafe extern "C" fn zend_func_info_add(mut func_infos_0: *const func_info_t, mu
                 (*func_infos_0.offset(i as isize)).name,
             );
         }
-        zend_string_release_ex(key as *mut zend_string, 1 as ::core::ffi::c_int != 0);
+        zend_string_release_ex(key as *mut zend_string, true);
         i = i.wrapping_add(1);
     }
 }
@@ -1447,7 +1447,7 @@ pub unsafe extern "C" fn zend_func_info_startup() -> zend_result {
                         .wrapping_div(::core::mem::size_of::<func_info_t>() as usize),
                 ) as uint32_t,
             None,
-            1 as ::core::ffi::c_int != 0,
+            true,
         );
         zend_func_info_add(
             &raw const old_func_infos as *const func_info_t,

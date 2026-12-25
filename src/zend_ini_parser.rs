@@ -1497,7 +1497,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -1804,7 +1804,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -1894,7 +1894,7 @@ unsafe extern "C" fn zend_string_fextend(
                         & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
                 )
             }) as *mut zend_string;
-            if (if 0 != 0 {
+            if (if false {
                 fallible as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
@@ -1909,7 +1909,7 @@ unsafe extern "C" fn zend_string_fextend(
         }
     }
     ret = zend_string_falloc(len, persistent, fallible);
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -2018,7 +2018,7 @@ unsafe extern "C" fn zval_get_tmp_string(
 #[inline(always)]
 unsafe extern "C" fn zend_tmp_string_release(mut tmp: *mut zend_string) {
     if crate::zend_type_core::ptr_is_present(tmp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        zend_string_release_ex(tmp as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+        zend_string_release_ex(tmp as *mut zend_string, false);
     }
 }
 pub const INI_ZVAL_IS_NUMBER: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
@@ -2100,7 +2100,7 @@ unsafe extern "C" fn zend_ini_init_string(mut result: *mut zval) {
         let mut __s: *mut zend_string = zend_string_init(
             b"\0" as *const u8 as *const ::core::ffi::c_char,
             0 as size_t,
-            1 as ::core::ffi::c_int != 0,
+            true,
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -2127,7 +2127,7 @@ unsafe extern "C" fn zend_ini_add_string(
             let mut __s: *mut zend_string = zend_string_init(
                 &raw mut (*str).val as *mut ::core::ffi::c_char,
                 (*str).len,
-                1 as ::core::ffi::c_int != 0,
+                true,
             ) as *mut zend_string;
             (*__z).value.str_0 = __s as *mut zend_string;
             (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -2298,7 +2298,7 @@ unsafe extern "C" fn ini_error(mut msg: *const ::core::ffi::c_char) {
         error_buf_len = 128 as ::core::ffi::c_int
             + strlen(msg) as ::core::ffi::c_int
             + strlen(currently_parsed_filename) as ::core::ffi::c_int;
-        error_buf = (if 0 != 0 {
+        error_buf = (if false {
             if error_buf_len <= 8 as ::core::ffi::c_int {
                 _emalloc_8()
             } else if error_buf_len <= 16 as ::core::ffi::c_int {
@@ -2475,7 +2475,7 @@ unsafe extern "C" fn convert_to_number(
         str_len as size_t,
         &raw mut lval,
         &raw mut dval,
-        0 as ::core::ffi::c_int != 0,
+        false,
         &raw mut overflow,
         ::core::ptr::null_mut::<bool>(),
     );
@@ -3566,7 +3566,7 @@ unsafe extern "C" fn yypcontext_expected_tokens(
         while yyx < yyxend {
             if yycheck[(yyx + yyn) as usize] as ::core::ffi::c_int == yyx
                 && yyx != YYSYMBOL_YYerror as ::core::ffi::c_int
-                && 0 as ::core::ffi::c_int == 0
+                && true
             {
                 if crate::zend_type_core::ptr_is_absent(yyarg.is_null()) {
                     yycount += 1;
@@ -3883,7 +3883,7 @@ unsafe extern "C" fn ini_parse() -> ::core::ffi::c_int {
     let mut yylen: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     yychar = INI_EMPTY as ::core::ffi::c_int;
     's_60: loop {
-        (0 as ::core::ffi::c_int != 0
+        (false
             && (0 as ::core::ffi::c_int <= yystate && yystate < 76 as ::core::ffi::c_int))
             as ::core::ffi::c_int;
         *yyssp = yystate as yy_state_t;

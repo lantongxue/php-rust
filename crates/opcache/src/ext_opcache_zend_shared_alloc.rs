@@ -1366,7 +1366,7 @@ pub unsafe extern "C" fn zend_shared_alloc_startup(
         .wrapping_mul((*g_shared_alloc_handler)
             .segment_type_size
             .expect("non-null function pointer")());
-    accel_globals.locked = 1 as ::core::ffi::c_int != 0;
+    accel_globals.locked = true;
     p_tmp_shared_globals =
         zend_shared_alloc(::core::mem::size_of::<zend_smm_shared_globals>() as size_t)
             as *mut zend_smm_shared_globals;
@@ -1446,7 +1446,7 @@ pub unsafe extern "C" fn zend_shared_alloc_startup(
             );
         }
     }
-    accel_globals.locked = 0 as ::core::ffi::c_int != 0;
+    accel_globals.locked = false;
     return res;
 }
 #[no_mangle]
@@ -1560,7 +1560,7 @@ pub unsafe extern "C" fn zend_shared_alloc(mut size: size_t) -> *mut ::core::ffi
             (*smm_shared_globals).shared_free,
         );
         if zend_shared_alloc_get_largest_free_block() < MIN_FREE_MEMORY as size_t {
-            (*smm_shared_globals).memory_exhausted = 1 as ::core::ffi::c_int != 0;
+            (*smm_shared_globals).memory_exhausted = true;
         }
         return NULL_0;
     }
@@ -1593,7 +1593,7 @@ pub unsafe extern "C" fn zend_shared_alloc(mut size: size_t) -> *mut ::core::ffi
         (*smm_shared_globals).shared_free,
     );
     if zend_shared_alloc_get_largest_free_block() < MIN_FREE_MEMORY as size_t {
-        (*smm_shared_globals).memory_exhausted = 1 as ::core::ffi::c_int != 0;
+        (*smm_shared_globals).memory_exhausted = true;
     }
     return NULL_0;
 }
@@ -1752,7 +1752,7 @@ pub unsafe extern "C" fn zend_shared_alloc_lock() {
             *__errno_location(),
         );
     }
-    accel_globals.locked = 1 as ::core::ffi::c_int != 0;
+    accel_globals.locked = true;
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_shared_alloc_unlock() {
@@ -1767,7 +1767,7 @@ pub unsafe extern "C" fn zend_shared_alloc_unlock() {
     mem_write_unlock.l_whence = SEEK_SET as ::core::ffi::c_short;
     mem_write_unlock.l_start = 0 as __off_t;
     mem_write_unlock.l_len = 1 as __off_t;
-    accel_globals.locked = 0 as ::core::ffi::c_int != 0;
+    accel_globals.locked = false;
     if fcntl(lock_file, F_SETLK, &raw mut mem_write_unlock) == -(1 as ::core::ffi::c_int) {
         zend_accel_error_noreturn(
             ACCEL_LOG_ERROR,
@@ -1783,7 +1783,7 @@ pub unsafe extern "C" fn zend_shared_alloc_init_xlat_table() {
         &raw mut accel_globals.xlat_table,
         128 as uint32_t,
         None,
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
 }
 #[no_mangle]
@@ -1857,7 +1857,7 @@ pub unsafe extern "C" fn zend_shared_alloc_restore_state() {
         i += 1;
     }
     (*smm_shared_globals).shared_free = (*smm_shared_globals).shared_memory_state.shared_free;
-    (*smm_shared_globals).memory_exhausted = 0 as ::core::ffi::c_int != 0;
+    (*smm_shared_globals).memory_exhausted = false;
     (*smm_shared_globals).wasted_shared_memory = 0 as size_t;
 }
 #[no_mangle]

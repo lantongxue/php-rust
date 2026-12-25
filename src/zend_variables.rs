@@ -1062,7 +1062,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -1369,7 +1369,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -1497,7 +1497,7 @@ pub unsafe extern "C" fn rc_dtor_func(mut p: *mut zend_refcounted) {
 }
 unsafe extern "C" fn zend_reference_destroy(mut ref_0: *mut zend_reference) {
     i_zval_ptr_dtor(&raw mut (*ref_0).val);
-    if 0 != 0 {
+    if false {
         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
             _efree_8(ref_0 as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -1653,7 +1653,7 @@ pub unsafe extern "C" fn zval_copy_ctor_func(mut zvalue: *mut zval) {
         let mut __z_0: *mut zval = zvalue;
         let mut __s: *mut zend_string = zend_string_dup(
             (*zvalue).value.str_0 as *mut zend_string,
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z_0).value.str_0 = __s as *mut zend_string;
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;

@@ -1038,7 +1038,7 @@ pub unsafe extern "C" fn zend_register_iterator_wrapper() {
     zend_iterator_class_entry.name = zend_string_init_interned.expect("non-null function pointer")(
         b"__iterator_wrapper\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"__iterator_wrapper\0" as *const u8 as *const ::core::ffi::c_char),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     zend_iterator_class_entry.default_object_handlers = &raw const std_object_handlers;
     zend_iterator_class_entry.info.internal.builtin_functions =

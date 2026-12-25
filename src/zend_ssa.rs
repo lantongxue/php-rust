@@ -1352,13 +1352,13 @@ unsafe extern "C" fn will_rejoin(
                 var as uint32_t,
             ) {
                 if dominates((*cfg).blocks, other_successor, predecessor) {
-                    return 1 as ::core::ffi::c_int != 0;
+                    return true;
                 }
             }
         }
         i += 1;
     }
-    return 0 as ::core::ffi::c_int != 0;
+    return false;
 }
 unsafe extern "C" fn needs_pi(
     mut op_array: *const zend_op_array,
@@ -1377,7 +1377,7 @@ unsafe extern "C" fn needs_pi(
             .offset((to as uint32_t).wrapping_mul((*dfg).size) as isize),
         var as uint32_t,
     ) {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     from_block = (*ssa).cfg.blocks.offset(from as isize) as *mut zend_basic_block;
     if *(*from_block)
@@ -1387,11 +1387,11 @@ unsafe extern "C" fn needs_pi(
             .successors
             .offset(1 as ::core::ffi::c_int as isize)
     {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     to_block = (*ssa).cfg.blocks.offset(to as isize) as *mut zend_basic_block;
     if (*to_block).predecessors_count == 1 as ::core::ffi::c_int {
-        return 1 as ::core::ffi::c_int != 0;
+        return true;
     }
     other_successor = if *(*from_block)
         .successors
@@ -5462,7 +5462,7 @@ unsafe extern "C" fn zend_ssa_rename(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0;
     work.buf = (if crate::zend_type_core::value_is_nonzero(work_use_heap as ::core::ffi::c_int) {
-        if 0 != 0 {
+        if false {
             if (::core::mem::size_of::<::core::ffi::c_int>() as usize)
                 .wrapping_mul((*ssa).cfg.blocks_count as usize)
                 <= 8 as usize
@@ -5654,7 +5654,7 @@ unsafe extern "C" fn zend_ssa_rename(
     let mut save_vars: *mut *mut ::core::ffi::c_int = (if save_vars_use_heap as ::core::ffi::c_int
         != 0
     {
-        if 0 != 0 {
+        if false {
             if (::core::mem::size_of::<*mut ::core::ffi::c_int>() as usize)
                 .wrapping_mul(((*ssa).cfg.blocks_count + 1 as ::core::ffi::c_int) as usize)
                 <= 8 as usize
@@ -5846,7 +5846,7 @@ unsafe extern "C" fn zend_ssa_rename(
             let mut new_var: *mut ::core::ffi::c_int =
                 ::core::ptr::null_mut::<::core::ffi::c_int>();
             if (*(*ssa).cfg.blocks.offset(n as isize)).next_child >= 0 as ::core::ffi::c_int {
-                new_var = (if 0 != 0 {
+                new_var = (if false {
                     if (::core::mem::size_of::<::core::ffi::c_int>() as usize).wrapping_mul(
                         ((*op_array).last_var as uint32_t).wrapping_add((*op_array).T) as usize,
                     ) <= 8 as usize
@@ -6150,7 +6150,7 @@ pub unsafe extern "C" fn zend_build_ssa(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0;
     dfg.tmp = (if crate::zend_type_core::value_is_nonzero(dfg_use_heap as ::core::ffi::c_int) {
-        if 0 != 0 {
+        if false {
             if (set_size as usize)
                 .wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
                 .wrapping_mul(
@@ -6522,7 +6522,7 @@ pub unsafe extern "C" fn zend_build_ssa(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0;
     var = (if crate::zend_type_core::value_is_nonzero(var_use_heap as ::core::ffi::c_int) {
-        if 0 != 0 {
+        if false {
             if (::core::mem::size_of::<::core::ffi::c_int>() as usize).wrapping_mul(
                 ((*op_array).last_var as uint32_t).wrapping_add((*op_array).T) as usize,
             ) <= 8 as usize
@@ -7415,7 +7415,7 @@ pub unsafe extern "C" fn zend_ssa_remove_predecessor(
                     ssa,
                     (*phi).ssa_var,
                     *(*phi).sources.offset(0 as ::core::ffi::c_int as isize),
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 );
                 zend_ssa_remove_phi(ssa, phi);
             }
@@ -7586,15 +7586,15 @@ pub unsafe extern "C" fn zend_ssa_rename_var_uses(
     while use_0 >= 0 as ::core::ffi::c_int {
         next = zend_ssa_next_use((*ssa).ops, _var_num, use_0);
         let mut ssa_op: *mut zend_ssa_op = (*ssa).ops.offset(use_0 as isize) as *mut zend_ssa_op;
-        let mut add_to_use_chain: bool = 1 as ::core::ffi::c_int != 0;
+        let mut add_to_use_chain: bool = true;
         if (*ssa_op).result_use == new {
-            add_to_use_chain = 0 as ::core::ffi::c_int != 0;
+            add_to_use_chain = false;
         } else if (*ssa_op).op1_use == new {
             if (*ssa_op).result_use == old {
                 (*ssa_op).res_use_chain = (*ssa_op).op1_use_chain;
                 (*ssa_op).op1_use_chain = -(1 as ::core::ffi::c_int);
             }
-            add_to_use_chain = 0 as ::core::ffi::c_int != 0;
+            add_to_use_chain = false;
         } else if (*ssa_op).op2_use == new {
             if (*ssa_op).result_use == old {
                 (*ssa_op).res_use_chain = (*ssa_op).op2_use_chain;
@@ -7603,7 +7603,7 @@ pub unsafe extern "C" fn zend_ssa_rename_var_uses(
                 (*ssa_op).op1_use_chain = (*ssa_op).op2_use_chain;
                 (*ssa_op).op2_use_chain = -(1 as ::core::ffi::c_int);
             }
-            add_to_use_chain = 0 as ::core::ffi::c_int != 0;
+            add_to_use_chain = false;
         }
         if (*ssa_op).result_use == old {
             (*ssa_op).result_use = new;
@@ -7636,7 +7636,7 @@ pub unsafe extern "C" fn zend_ssa_rename_var_uses(
     while crate::zend_type_core::ptr_is_present(phi.is_null()) {
         next_phi = zend_ssa_next_use_phi(ssa, _var_num_0, phi);
         let mut j: ::core::ffi::c_int = 0;
-        let mut after_first_new_source: bool = 0 as ::core::ffi::c_int != 0;
+        let mut after_first_new_source: bool = false;
         let mut existing_use_chain_ptr: *mut *mut zend_ssa_phi =
             ::core::ptr::null_mut::<*mut zend_ssa_phi>();
         j = 0 as ::core::ffi::c_int;
@@ -7652,7 +7652,7 @@ pub unsafe extern "C" fn zend_ssa_rename_var_uses(
         j = 0 as ::core::ffi::c_int;
         while j < (*(*ssa).cfg.blocks.offset((*phi).block as isize)).predecessors_count {
             if *(*phi).sources.offset(j as isize) == new {
-                after_first_new_source = 1 as ::core::ffi::c_int != 0;
+                after_first_new_source = true;
             } else if *(*phi).sources.offset(j as isize) == old {
                 *(*phi).sources.offset(j as isize) = new;
                 if !after_first_new_source {
@@ -7665,7 +7665,7 @@ pub unsafe extern "C" fn zend_ssa_rename_var_uses(
                         *fresh25 = (*new_var).phi_use_chain;
                         (*new_var).phi_use_chain = phi;
                     }
-                    after_first_new_source = 1 as ::core::ffi::c_int != 0;
+                    after_first_new_source = true;
                 } else {
                     let ref mut fresh26 = *(*phi).use_chains.offset(j as isize);
                     *fresh26 = ::core::ptr::null_mut::<zend_ssa_phi>();
@@ -7780,11 +7780,11 @@ unsafe extern "C" fn zend_bitset_empty(mut set: zend_bitset, mut len: uint32_t) 
     i = 0 as uint32_t;
     while i < len {
         if *set.offset(i as isize) != 0 {
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
         i = i.wrapping_add(1);
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline]
 unsafe extern "C" fn zend_bitset_union(
@@ -7825,11 +7825,11 @@ unsafe extern "C" fn zend_bitset_subset(
     i = 0 as uint32_t;
     while i < len {
         if *set1.offset(i as isize) & !*set2.offset(i as isize) != 0 {
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
         i = i.wrapping_add(1);
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 pub const ZEND_FUNC_INDIRECT_VAR_ACCESS: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
@@ -7886,7 +7886,7 @@ unsafe extern "C" fn zend_arena_alloc(
                 (*arena).end.offset_from(arena as *mut ::core::ffi::c_char) as ::core::ffi::c_long
                     as size_t
             };
-        let mut new_arena: *mut zend_arena = (if 0 != 0 {
+        let mut new_arena: *mut zend_arena = (if false {
             if arena_size <= 8 as size_t {
                 _emalloc_8()
             } else if arena_size <= 16 as size_t {

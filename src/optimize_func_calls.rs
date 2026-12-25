@@ -997,7 +997,7 @@ unsafe extern "C" fn zend_check_arg_send_type(
             == 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
         arg_num = (*zf).common.num_args;
     }
@@ -1115,7 +1115,7 @@ unsafe extern "C" fn zend_arena_alloc(
                 (*arena).end.offset_from(arena as *mut ::core::ffi::c_char) as ::core::ffi::c_long
                     as size_t
             };
-        let mut new_arena: *mut zend_arena = (if 0 != 0 {
+        let mut new_arena: *mut zend_arena = (if false {
             if arena_size <= 8 as size_t {
                 _emalloc_8()
             } else if arena_size <= 16 as size_t {
@@ -1614,7 +1614,7 @@ pub unsafe extern "C" fn zend_optimize_func_calls(
                 *fresh8 = ::core::ptr::null_mut::<zend_function>();
                 let ref mut fresh9 = (*call_stack.offset(call as isize)).opline;
                 *fresh9 = ::core::ptr::null_mut::<zend_op>();
-                (*call_stack.offset(call as isize)).try_inline = 0 as ::core::ffi::c_int != 0;
+                (*call_stack.offset(call as isize)).try_inline = false;
                 (*call_stack.offset(call as isize)).func_arg_num =
                     -(1 as ::core::ffi::c_int) as uint32_t;
                 current_block_124 = 12625034345703806147;
@@ -1663,7 +1663,7 @@ pub unsafe extern "C" fn zend_optimize_func_calls(
                         && (*opline).op2_type as ::core::ffi::c_int == IS_UNUSED
                     {
                         (*call_stack.offset((call - 1 as ::core::ffi::c_int) as isize))
-                            .try_inline = 0 as ::core::ffi::c_int != 0;
+                            .try_inline = false;
                         let ref mut fresh11 = (*call_stack
                             .offset((call - 1 as ::core::ffi::c_int) as isize))
                         .last_check_func_arg_opline;
@@ -1685,7 +1685,7 @@ pub unsafe extern "C" fn zend_optimize_func_calls(
             ZEND_SEND_VAL_EX => {
                 if (*opline).op2_type as ::core::ffi::c_int == IS_CONST {
                     (*call_stack.offset((call - 1 as ::core::ffi::c_int) as isize)).try_inline =
-                        0 as ::core::ffi::c_int != 0;
+                        false;
                 } else if has_known_send_mode(
                     call_stack.offset((call - 1 as ::core::ffi::c_int) as isize)
                         as *mut optimizer_call_info,
@@ -1704,7 +1704,7 @@ pub unsafe extern "C" fn zend_optimize_func_calls(
             ZEND_CHECK_FUNC_ARG => {
                 if (*opline).op2_type as ::core::ffi::c_int == IS_CONST {
                     (*call_stack.offset((call - 1 as ::core::ffi::c_int) as isize)).try_inline =
-                        0 as ::core::ffi::c_int != 0;
+                        false;
                     (*call_stack.offset((call - 1 as ::core::ffi::c_int) as isize)).func_arg_num =
                         -(1 as ::core::ffi::c_int) as uint32_t;
                 } else if has_known_send_mode(
@@ -1728,7 +1728,7 @@ pub unsafe extern "C" fn zend_optimize_func_calls(
                 {
                     if (*opline).op2_type as ::core::ffi::c_int == IS_CONST {
                         (*call_stack.offset((call - 1 as ::core::ffi::c_int) as isize))
-                            .try_inline = 0 as ::core::ffi::c_int != 0;
+                            .try_inline = false;
                     }
                     current_block_124 = 12625034345703806147;
                 } else {
@@ -1769,7 +1769,7 @@ pub unsafe extern "C" fn zend_optimize_func_calls(
             ZEND_SEND_VAR_NO_REF_EX => {
                 if (*opline).op2_type as ::core::ffi::c_int == IS_CONST {
                     (*call_stack.offset((call - 1 as ::core::ffi::c_int) as isize)).try_inline =
-                        0 as ::core::ffi::c_int != 0;
+                        false;
                 } else if has_known_send_mode(
                     call_stack.offset((call - 1 as ::core::ffi::c_int) as isize)
                         as *mut optimizer_call_info,
@@ -1796,7 +1796,7 @@ pub unsafe extern "C" fn zend_optimize_func_calls(
             ZEND_SEND_VAL | ZEND_SEND_VAR | ZEND_SEND_REF => {
                 if (*opline).op2_type as ::core::ffi::c_int == IS_CONST {
                     (*call_stack.offset((call - 1 as ::core::ffi::c_int) as isize)).try_inline =
-                        0 as ::core::ffi::c_int != 0;
+                        false;
                     current_block_124 = 12625034345703806147;
                 } else {
                     current_block_124 = 12625034345703806147;
@@ -1804,7 +1804,7 @@ pub unsafe extern "C" fn zend_optimize_func_calls(
             }
             ZEND_SEND_UNPACK | ZEND_SEND_USER | ZEND_SEND_ARRAY => {
                 (*call_stack.offset((call - 1 as ::core::ffi::c_int) as isize)).try_inline =
-                    0 as ::core::ffi::c_int != 0;
+                    false;
                 current_block_124 = 12625034345703806147;
             }
             _ => {
@@ -1815,7 +1815,7 @@ pub unsafe extern "C" fn zend_optimize_func_calls(
             4080204487285008422 => {
                 if (*opline).op2_type as ::core::ffi::c_int == IS_CONST {
                     (*call_stack.offset((call - 1 as ::core::ffi::c_int) as isize)).try_inline =
-                        0 as ::core::ffi::c_int != 0;
+                        false;
                 } else if has_known_send_mode(
                     call_stack.offset((call - 1 as ::core::ffi::c_int) as isize)
                         as *mut optimizer_call_info,

@@ -3560,7 +3560,7 @@ pub unsafe extern "C" fn zend_oparray_context_end(mut prev_context: *mut zend_op
     }
     if crate::zend_type_core::ptr_is_present(compiler_globals.context.labels.is_null()) {
         zend_hash_destroy(compiler_globals.context.labels);
-        if 0 != 0 {
+        if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _efree_8(compiler_globals.context.labels as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -3770,7 +3770,7 @@ pub unsafe extern "C" fn shutdown_compiler() {
     zend_stack_destroy(&raw mut compiler_globals.short_circuiting_opnums);
     if crate::zend_type_core::ptr_is_present(compiler_globals.delayed_variance_obligations.is_null()) {
         zend_hash_destroy(compiler_globals.delayed_variance_obligations);
-        if 0 != 0 {
+        if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _efree_8(compiler_globals.delayed_variance_obligations as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -3907,7 +3907,7 @@ pub unsafe extern "C" fn shutdown_compiler() {
     }
     if crate::zend_type_core::ptr_is_present(compiler_globals.delayed_autoloads.is_null()) {
         zend_hash_destroy(compiler_globals.delayed_autoloads);
-        if 0 != 0 {
+        if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _efree_8(compiler_globals.delayed_autoloads as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -3986,7 +3986,7 @@ pub unsafe extern "C" fn shutdown_compiler() {
     }
     if crate::zend_type_core::ptr_is_present(compiler_globals.unlinked_uses.is_null()) {
         zend_hash_destroy(compiler_globals.unlinked_uses);
-        if 0 != 0 {
+        if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _efree_8(compiler_globals.unlinked_uses as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -5025,7 +5025,7 @@ unsafe extern "C" fn zend_resolve_class_name_ast(mut ast: *mut zend_ast) -> *mut
     );
 }
 unsafe extern "C" fn label_ptr_dtor(mut zv: *mut zval) {
-    if 0 != 0 {
+    if false {
         if ::core::mem::size_of::<zend_label>() as usize <= 8 as usize {
             _efree_8((*zv).value.ptr);
         } else if ::core::mem::size_of::<zend_label>() as usize <= 16 as usize {
@@ -10163,7 +10163,7 @@ unsafe extern "C" fn zend_compile_func_in_array(
             u2: C2RustUnnamed { next: 0 },
         };
         let mut src: *mut HashTable = array.u.constant.value.arr as *mut HashTable;
-        let mut dst: *mut HashTable = if 0 != 0 {
+        let mut dst: *mut HashTable = if false {
             if zend_hash_num_elements(src) <= HT_MIN_SIZE as uint32_t {
                 _zend_new_array_0()
             } else {
@@ -12004,7 +12004,7 @@ unsafe extern "C" fn zend_compile_static_var_common(
             (*(*compiler_globals.active_op_array).scope).ce_flags |=
                 ZEND_HAS_STATIC_IN_METHODS as uint32_t;
         }
-        (*compiler_globals.active_op_array).static_variables = if 0 != 0 {
+        (*compiler_globals.active_op_array).static_variables = if false {
             if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                 _zend_new_array_0()
             } else {
@@ -12064,7 +12064,7 @@ unsafe extern "C" fn zend_compile_static_var(mut ast: *mut zend_ast) {
             (*(*compiler_globals.active_op_array).scope).ce_flags |=
                 ZEND_HAS_STATIC_IN_METHODS as uint32_t;
         }
-        (*compiler_globals.active_op_array).static_variables = if 0 != 0 {
+        (*compiler_globals.active_op_array).static_variables = if false {
             if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                 _zend_new_array_0()
             } else {
@@ -12787,7 +12787,7 @@ unsafe extern "C" fn zend_compile_label(mut ast: *mut zend_ast) {
         opline_num: 0,
     };
     if crate::zend_type_core::ptr_is_absent(compiler_globals.context.labels.is_null()) {
-        compiler_globals.context.labels = (if 0 != 0 {
+        compiler_globals.context.labels = (if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -13351,7 +13351,7 @@ unsafe extern "C" fn zend_compile_switch(mut ast: *mut zend_ast) {
                 op: _znode_op { constant: 0 },
             },
         };
-        jumptable = (if 0 != 0 {
+        jumptable = (if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -13848,7 +13848,7 @@ unsafe extern "C" fn zend_compile_match(mut result: *mut znode, mut ast: *mut ze
                 op: _znode_op { constant: 0 },
             },
         };
-        jumptable = (if 0 != 0 {
+        jumptable = (if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -15066,7 +15066,7 @@ unsafe extern "C" fn zend_compile_typename_ex(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0;
         type_list = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
-            if 0 != 0 {
+            if false {
                 if (::core::mem::size_of::<zend_type_list>() as usize).wrapping_add(
                     ((*list).children.wrapping_sub(1 as uint32_t) as usize)
                         .wrapping_mul(::core::mem::size_of::<zend_type>() as usize),
@@ -16633,7 +16633,7 @@ unsafe extern "C" fn zend_compile_closure_binding(
         return;
     }
     if crate::zend_type_core::ptr_is_absent((*op_array).static_variables.is_null()) {
-        (*op_array).static_variables = if 0 != 0 {
+        (*op_array).static_variables = if false {
             if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                 _zend_new_array_0()
             } else {
@@ -16811,7 +16811,7 @@ unsafe extern "C" fn compile_implicit_lexical_binds(
         return;
     }
     if crate::zend_type_core::ptr_is_absent((*op_array).static_variables.is_null()) {
-        (*op_array).static_variables = if 0 != 0 {
+        (*op_array).static_variables = if false {
             if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                 _zend_new_array_0()
             } else {
@@ -18370,7 +18370,7 @@ unsafe extern "C" fn zend_compile_trait_precedence(mut ast: *mut zend_ast) {
         *(&raw mut (*ast).child as *mut *mut zend_ast).offset(1 as ::core::ffi::c_int as isize);
     let mut insteadof_list: *mut zend_ast_list = zend_ast_get_list(insteadof_ast);
     let mut i: uint32_t = 0;
-    let mut precedence: *mut zend_trait_precedence = (if 0 != 0 {
+    let mut precedence: *mut zend_trait_precedence = (if false {
         if (::core::mem::size_of::<zend_trait_precedence>() as usize).wrapping_add(
             ((*insteadof_list).children.wrapping_sub(1 as uint32_t) as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut zend_string>() as usize),
@@ -18607,7 +18607,7 @@ unsafe extern "C" fn zend_compile_trait_alias(mut ast: *mut zend_ast) {
     let mut modifiers: uint32_t = (*ast).attr as uint32_t;
     let mut alias: *mut zend_trait_alias = ::core::ptr::null_mut::<zend_trait_alias>();
     zend_check_trait_alias_modifiers(modifiers);
-    alias = (if 0 != 0 {
+    alias = (if false {
         if ::core::mem::size_of::<zend_trait_alias>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<zend_trait_alias>() as usize <= 16 as usize {
@@ -18759,7 +18759,7 @@ unsafe extern "C" fn zend_compile_implements(mut ast: *mut zend_ast) {
     let mut ce: *mut zend_class_entry = compiler_globals.active_class_entry;
     let mut interface_names: *mut zend_class_name = ::core::ptr::null_mut::<zend_class_name>();
     let mut i: uint32_t = 0;
-    interface_names = (if 0 != 0 {
+    interface_names = (if false {
         if (::core::mem::size_of::<zend_class_name>() as usize)
             .wrapping_mul((*list).children as usize)
             <= 8 as usize
@@ -19423,7 +19423,7 @@ unsafe extern "C" fn zend_get_import_ht(mut type_0: uint32_t) -> *mut HashTable 
     match type_0 {
         1 => {
             if crate::zend_type_core::ptr_is_absent(compiler_globals.file_context.imports.is_null()) {
-                compiler_globals.file_context.imports = (if 0 != 0 {
+                compiler_globals.file_context.imports = (if false {
                     if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                         _emalloc_8()
                     } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -19504,7 +19504,7 @@ unsafe extern "C" fn zend_get_import_ht(mut type_0: uint32_t) -> *mut HashTable 
         }
         2 => {
             if crate::zend_type_core::ptr_is_absent(compiler_globals.file_context.imports_function.is_null()) {
-                compiler_globals.file_context.imports_function = (if 0 != 0 {
+                compiler_globals.file_context.imports_function = (if false {
                     if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                         _emalloc_8()
                     } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -19586,7 +19586,7 @@ unsafe extern "C" fn zend_get_import_ht(mut type_0: uint32_t) -> *mut HashTable 
         }
         4 => {
             if crate::zend_type_core::ptr_is_absent(compiler_globals.file_context.imports_const.is_null()) {
-                compiler_globals.file_context.imports_const = (if 0 != 0 {
+                compiler_globals.file_context.imports_const = (if false {
                     if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                         _emalloc_8()
                     } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -20614,7 +20614,7 @@ unsafe extern "C" fn zend_try_ct_eval_array(mut result: *mut zval, mut ast: *mut
         (*__z).u1.type_info = IS_ARRAY as uint32_t;
         return crate::zend_type_core::c_bool_is_true(1);
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if (*list).children <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -21854,7 +21854,7 @@ unsafe extern "C" fn zend_compile_assign_coalesce(mut result: *mut znode, mut as
             b"Cannot re-assign $this\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    compiler_globals.memoized_exprs = (if 0 != 0 {
+    compiler_globals.memoized_exprs = (if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -22080,7 +22080,7 @@ unsafe extern "C" fn zend_compile_assign_coalesce(mut result: *mut znode, mut as
         zend_update_jump_target_to_next(coalesce_opnum);
     }
     zend_hash_destroy(compiler_globals.memoized_exprs);
-    if 0 != 0 {
+    if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
             _efree_8(compiler_globals.memoized_exprs as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -24748,7 +24748,7 @@ unsafe extern "C" fn zend_call_stack_overflowed(mut stack_limit: *mut ::core::ff
 }
 #[inline(always)]
 unsafe extern "C" fn zend_arena_create(mut size: size_t) -> *mut zend_arena {
-    let mut arena: *mut zend_arena = (if 0 != 0 {
+    let mut arena: *mut zend_arena = (if false {
         if size <= 8 as size_t {
             _emalloc_8()
         } else if size <= 16 as size_t {
@@ -24865,7 +24865,7 @@ unsafe extern "C" fn zend_arena_alloc(
                 (*arena).end.offset_from(arena as *mut ::core::ffi::c_char) as ::core::ffi::c_long
                     as size_t
             };
-        let mut new_arena: *mut zend_arena = (if 0 != 0 {
+        let mut new_arena: *mut zend_arena = (if false {
             if arena_size <= 8 as size_t {
                 _emalloc_8()
             } else if arena_size <= 16 as size_t {
@@ -25077,7 +25077,7 @@ unsafe extern "C" fn zend_hash_add_mem(
             != 0
         {
             __zend_malloc(size)
-        } else if 0 != 0 {
+        } else if false {
             if size <= 8 as size_t {
                 _emalloc_8()
             } else if size <= 16 as size_t {
@@ -25200,7 +25200,7 @@ unsafe extern "C" fn zend_hash_index_update_mem(
         != 0
     {
         __zend_malloc(size)
-    } else if 0 != 0 {
+    } else if false {
         if size <= 8 as size_t {
             _emalloc_8()
         } else if size <= 16 as size_t {
@@ -25525,7 +25525,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -25832,7 +25832,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -25929,7 +25929,7 @@ unsafe extern "C" fn zend_string_fextend(
                         & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
                 )
             }) as *mut zend_string;
-            if (if 0 != 0 {
+            if (if false {
                 fallible as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
@@ -25944,7 +25944,7 @@ unsafe extern "C" fn zend_string_fextend(
         }
     }
     ret = zend_string_falloc(len, persistent, fallible);
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int

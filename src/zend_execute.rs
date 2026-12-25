@@ -3128,7 +3128,7 @@ unsafe extern "C" fn zend_unwrap_reference(mut op: *mut zval) {
         let mut _t: uint32_t = (*_z2).u1.type_info;
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
-        if 0 != 0 {
+        if false {
             if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                 _efree_8(ref_0 as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -3254,7 +3254,7 @@ unsafe extern "C" fn zend_arena_alloc(
                 (*arena).end.offset_from(arena as *mut ::core::ffi::c_char) as ::core::ffi::c_long
                     as size_t
             };
-        let mut new_arena: *mut zend_arena = (if 0 != 0 {
+        let mut new_arena: *mut zend_arena = (if false {
             if arena_size <= 8 as size_t {
                 _emalloc_8()
             } else if arena_size <= 16 as size_t {
@@ -3382,7 +3382,7 @@ unsafe extern "C" fn zend_copy_to_variable(
         if crate::zend_type_core::refcount_reached_zero(
             zend_gc_delref(&raw mut (*ref_0).gc),
         ) {
-            if 0 != 0 {
+            if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _efree_8(ref_0 as *mut ::core::ffi::c_void);
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -3602,7 +3602,7 @@ unsafe extern "C" fn zend_cast_zval_to_object(
         ) {
             zend_nan_coerced_to_type_warning(IS_OBJECT as uint8_t);
         }
-        ht = if 0 != 0 {
+        ht = if false {
             if 1 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                 _zend_new_array_0()
             } else {
@@ -3656,7 +3656,7 @@ unsafe extern "C" fn zend_cast_zval_to_array(
             ) {
                 zend_nan_coerced_to_type_warning(IS_ARRAY as uint8_t);
             }
-            let mut __arr: *mut zend_array = if 0 != 0 {
+            let mut __arr: *mut zend_array = if false {
                 if 1 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                     _zend_new_array_0() as *mut zend_array
                 } else {
@@ -3746,7 +3746,7 @@ unsafe extern "C" fn zend_vm_stack_new_page(
     mut size: size_t,
     mut prev: zend_vm_stack,
 ) -> zend_vm_stack {
-    let mut page: zend_vm_stack = (if 0 != 0 {
+    let mut page: zend_vm_stack = (if false {
         if size <= 8 as size_t {
             _emalloc_8()
         } else if size <= 16 as size_t {
@@ -4655,7 +4655,7 @@ unsafe extern "C" fn zend_assign_to_variable_reference(
     if crate::zend_type_core::assign_ref_create(
         zval_get_type(value_ptr) as ::core::ffi::c_int,
     ) {
-        let mut _ref: *mut zend_reference = (if 0 != 0 {
+        let mut _ref: *mut zend_reference = (if false {
             if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -8355,7 +8355,7 @@ unsafe extern "C" fn zend_fetch_dimension_address_inner(
         ) == crate::zend_type_core::DimFetch::Str
         {
             offset_key = (*dim).value.str_0 as *mut zend_string;
-            if if 0 != 0 {
+            if if false {
                 (dim_type != (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int)
                     as ::core::ffi::c_int
             } else {
@@ -8524,7 +8524,7 @@ unsafe extern "C" fn zend_fetch_dimension_address_inner(
                 retval = zend_hash_find_ex(
                     ht,
                     offset_key as *mut zend_string,
-                    if 0 != 0 {
+                    if false {
                         (dim_type == (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int)
                             as ::core::ffi::c_int
                     } else {
@@ -8638,7 +8638,7 @@ unsafe extern "C" fn zend_fetch_dimension_address(
                             return;
                         }
                     }
-                    let mut __arr_0: *mut zend_array = if 0 != 0 {
+                    let mut __arr_0: *mut zend_array = if false {
                         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                             _zend_new_array_0() as *mut zend_array
                         } else {
@@ -8685,7 +8685,7 @@ unsafe extern "C" fn zend_fetch_dimension_address(
                             let mut obj: *mut zend_object =
                                 (*container).value.obj as *mut zend_object;
                             zend_gc_addref(&raw mut (*obj).gc);
-                            if (if 0 != 0 {
+                            if (if false {
                                 (dim_type == (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
                                     as ::core::ffi::c_int
                             } else {
@@ -8774,7 +8774,7 @@ unsafe extern "C" fn zend_fetch_dimension_address(
                                     let mut _t_0: uint32_t = (*_z2_0).u1.type_info;
                                     (*_z1_0).value.counted = _gc_0;
                                     (*_z1_0).u1.type_info = _t_0;
-                                    if 0 != 0 {
+                                    if false {
                                         if ::core::mem::size_of::<zend_reference>() as usize
                                             <= 8 as usize
                                         {
@@ -8939,7 +8939,7 @@ unsafe extern "C" fn zend_fetch_dimension_address(
                                 _zval_undefined_op1(execute_data);
                             }
                             if crate::zend_type_core::bp_not_unset(type_0) {
-                                let mut ht: *mut HashTable = if 0 != 0 {
+                                let mut ht: *mut HashTable = if false {
                                     if 0 as ::core::ffi::c_int as uint32_t
                                         <= HT_MIN_SIZE as uint32_t
                                     {
@@ -9003,7 +9003,7 @@ unsafe extern "C" fn zend_fetch_dimension_address(
                     _ => {
                         match current_block {
                             9238408348248708323 => {
-                                if (if 0 != 0 {
+                                if (if false {
                                     (dim_type
                                         == (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
                                         as ::core::ffi::c_int
@@ -9383,7 +9383,7 @@ unsafe extern "C" fn zend_fetch_dimension_address_read(
     {
         let mut obj: *mut zend_object = (*container).value.obj as *mut zend_object;
         zend_gc_addref(&raw mut (*obj).gc);
-        if (if 0 != 0 {
+        if (if false {
             (dim_type == (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int) as ::core::ffi::c_int
         } else {
             1 as ::core::ffi::c_int
@@ -9446,7 +9446,7 @@ unsafe extern "C" fn zend_fetch_dimension_address_read(
         {
             container = _zval_undefined_op1(execute_data);
         }
-        if (if 0 != 0 {
+        if (if false {
             (dim_type == (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int) as ::core::ffi::c_int
         } else {
             1 as ::core::ffi::c_int
@@ -9993,7 +9993,7 @@ unsafe extern "C" fn zend_handle_fetch_obj_flags(
                         }
                         (*ptr).u1.type_info = IS_NULL as uint32_t;
                     }
-                    let mut _ref: *mut zend_reference = (if 0 != 0 {
+                    let mut _ref: *mut zend_reference = (if false {
                         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                             _emalloc_8()
                         } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -10297,7 +10297,7 @@ unsafe extern "C" fn zend_fetch_property_address(
                 let mut _t_0: uint32_t = (*_z2_0).u1.type_info;
                 (*_z1_0).value.counted = _gc_0;
                 (*_z1_0).u1.type_info = _t_0;
-                if 0 != 0 {
+                if false {
                     if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                         _efree_8(ref_0 as *mut ::core::ffi::c_void);
                     } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -11201,7 +11201,7 @@ pub unsafe extern "C" fn zend_assign_to_typed_ref_ex(
                 != 0
             {
                 zval_ptr_dtor(orig_value as *mut zval);
-                if 0 != 0 {
+                if false {
                     if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                         _efree_8(ref_0 as *mut ::core::ffi::c_void);
                     } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -11411,7 +11411,7 @@ pub unsafe extern "C" fn zend_ref_add_type_source(
     list = ((*source_list).list & !(0x1 as ::core::ffi::c_int) as uintptr_t)
         as *mut zend_property_info_list;
     if (*source_list).list & 0x1 as ::core::ffi::c_int as uintptr_t == 0 {
-        list = (if 0 != 0 {
+        list = (if false {
             if (::core::mem::size_of::<zend_property_info_list>() as usize).wrapping_add(
                 ((4 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as usize)
                     .wrapping_mul(::core::mem::size_of::<*mut zend_property_info>() as usize),
@@ -12032,7 +12032,7 @@ unsafe extern "C" fn i_init_code_execute_data(
     }
     if crate::zend_type_core::ptr_is_absent((*op_array).run_time_cache__ptr.is_null()) {
         let mut ptr: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
-        ptr = if 0 != 0 {
+        ptr = if false {
             if (*op_array).cache_size <= 8 as ::core::ffi::c_int {
                 _emalloc_8()
             } else if (*op_array).cache_size <= 16 as ::core::ffi::c_int {
@@ -13719,7 +13719,7 @@ pub unsafe extern "C" fn zend_handle_named_arg(
         ) {
             (*call).This.u1.type_info |=
                 ((1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int) as uint32_t;
-            (*call).extra_named_params = (if 0 != 0 {
+            (*call).extra_named_params = (if false {
                 if 0 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                     _zend_new_array_0()
                 } else {
@@ -14009,7 +14009,7 @@ pub unsafe extern "C" fn zend_handle_undef_args(mut call: *mut zend_execute_data
                 if (*arg_info).type_0.type_mask >> _ZEND_SEND_MODE_SHIFT
                     & 3 as uint32_t & ZEND_SEND_BY_REF as uint32_t != 0
                 {
-                    let mut _ref: *mut zend_reference = (if 0 != 0 {
+                    let mut _ref: *mut zend_reference = (if false {
                         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                             _emalloc_8()
                         } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -14211,7 +14211,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -14518,7 +14518,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -14615,7 +14615,7 @@ unsafe extern "C" fn zend_string_fextend(
                         & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
                 )
             }) as *mut zend_string;
-            if (if 0 != 0 {
+            if (if false {
                 fallible as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
@@ -14630,7 +14630,7 @@ unsafe extern "C" fn zend_string_fextend(
         }
     }
     ret = zend_string_falloc(len, persistent, fallible);
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -17047,7 +17047,7 @@ unsafe extern "C" fn zend_leave_helper_SPEC(
         }
         zend_destroy_static_vars(&raw mut (*(*execute_data).func).op_array);
         destroy_op_array(&raw mut (*(*execute_data).func).op_array);
-        if 0 != 0 {
+        if false {
             if ::core::mem::size_of::<zend_op_array>() as usize <= 8 as usize {
                 _efree_8((*execute_data).func as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<zend_op_array>() as usize <= 16 as usize {
@@ -18404,7 +18404,7 @@ unsafe extern "C" fn ZEND_GENERATOR_CREATE_SPEC_HANDLER(
                     .wrapping_add((*(*execute_data).func).op_array.T) as usize)
                     .wrapping_mul(::core::mem::size_of::<zval>() as usize)
                     as uint32_t;
-            gen_execute_data = (if 0 != 0 {
+            gen_execute_data = (if false {
                 if used_stack <= 8 as uint32_t {
                     _emalloc_8()
                 } else if used_stack <= 16 as uint32_t {
@@ -18486,7 +18486,7 @@ unsafe extern "C" fn ZEND_GENERATOR_CREATE_SPEC_HANDLER(
                 as usize)
                 .wrapping_mul(::core::mem::size_of::<zval>() as usize)
                 as uint32_t;
-            gen_execute_data = (if 0 != 0 {
+            gen_execute_data = (if false {
                 if used_stack <= 8 as uint32_t {
                     _emalloc_8()
                 } else if used_stack <= 16 as uint32_t {
@@ -18858,7 +18858,7 @@ unsafe extern "C" fn ZEND_SEND_UNPACK_SPEC_HANDLER(
                             (*__z_2).u1.type_info = IS_REFERENCE_EX as uint32_t;
                         } else if crate::zend_type_core::operand_is_var_or_cv((*opline).op1_type as ::core::ffi::c_int) {
                             let mut _z_1: *mut zval = arg;
-                            let mut _ref: *mut zend_reference = (if 0 != 0 {
+                            let mut _ref: *mut zend_reference = (if false {
                                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                                     _emalloc_8()
                                 } else if ::core::mem::size_of::<zend_reference>() as usize
@@ -19011,7 +19011,7 @@ unsafe extern "C" fn ZEND_SEND_UNPACK_SPEC_HANDLER(
                             {
                                 zval_addref_p(_pz as *mut zval);
                             }
-                            let mut _ref_0: *mut zend_reference = (if 0 != 0 {
+                            let mut _ref_0: *mut zend_reference = (if false {
                                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                                     _emalloc_8()
                                 } else if ::core::mem::size_of::<zend_reference>() as usize
@@ -19334,7 +19334,7 @@ unsafe extern "C" fn ZEND_SEND_UNPACK_SPEC_HANDLER(
                                 arg_num,
                                 ZEND_SEND_BY_REF as uint32_t,
                             ) {
-                                let mut _ref_1: *mut zend_reference = (if 0 != 0 {
+                                let mut _ref_1: *mut zend_reference = (if false {
                                     if ::core::mem::size_of::<zend_reference>() as usize
                                         <= 8 as usize
                                     {
@@ -19558,7 +19558,7 @@ unsafe extern "C" fn ZEND_SEND_UNPACK_SPEC_HANDLER(
                             arg_num,
                             ZEND_SEND_BY_REF as uint32_t,
                         ) {
-                            let mut _ref_2: *mut zend_reference = (if 0 != 0 {
+                            let mut _ref_2: *mut zend_reference = (if false {
                                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                                     _emalloc_8()
                                 } else if ::core::mem::size_of::<zend_reference>() as usize
@@ -19973,7 +19973,7 @@ unsafe extern "C" fn ZEND_SEND_ARRAY_SPEC_HANDLER(
                             {
                                 zval_addref_p(_pz as *mut zval);
                             }
-                            let mut _ref: *mut zend_reference = (if 0 != 0 {
+                            let mut _ref: *mut zend_reference = (if false {
                                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                                     _emalloc_8()
                                 } else if ::core::mem::size_of::<zend_reference>() as usize
@@ -20260,7 +20260,7 @@ unsafe extern "C" fn ZEND_SEND_ARRAY_SPEC_HANDLER(
                     if crate::zend_type_core::zval_type_flags_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int) {
                         zval_addref_p(_pz_0 as *mut zval);
                     }
-                    let mut _ref_0: *mut zend_reference = (if 0 != 0 {
+                    let mut _ref_0: *mut zend_reference = (if false {
                         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                             _emalloc_8()
                         } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -21360,7 +21360,7 @@ unsafe extern "C" fn ZEND_BEGIN_SILENCE_SPEC_HANDLER(
             1917311967535052937 => {
                 if crate::zend_type_core::value_is_zero((*executor_globals.error_reporting_ini_entry).modified) {
                     if crate::zend_type_core::ptr_is_absent(executor_globals.modified_ini_directives.is_null()) {
-                        executor_globals.modified_ini_directives = (if 0 != 0 {
+                        executor_globals.modified_ini_directives = (if false {
                             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                                 _emalloc_8()
                             } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -22105,7 +22105,7 @@ unsafe extern "C" fn ZEND_CALL_TRAMPOLINE_SPEC_HANDLER(
             (ZEND_CALL_FRAME_SLOT + (1 as ::core::ffi::c_int - 1 as ::core::ffi::c_int)) as isize,
         );
         let mut end: *mut zval = p.offset(num_args as isize);
-        args = (if 0 != 0 {
+        args = (if false {
             if num_args <= HT_MIN_SIZE as uint32_t {
                 _zend_new_array_0()
             } else {
@@ -22341,7 +22341,7 @@ unsafe extern "C" fn ZEND_CALL_TRAMPOLINE_SPEC_OBSERVER_HANDLER(
             (ZEND_CALL_FRAME_SLOT + (1 as ::core::ffi::c_int - 1 as ::core::ffi::c_int)) as isize,
         );
         let mut end: *mut zval = p.offset(num_args as isize);
-        args = (if 0 != 0 {
+        args = (if false {
             if num_args <= HT_MIN_SIZE as uint32_t {
                 _zend_new_array_0()
             } else {
@@ -23628,7 +23628,7 @@ unsafe extern "C" fn ZEND_RECV_VARIADIC_SPEC_UNUSED_HANDLER(
             .arg_info
             .offset(arg_num.wrapping_sub(1 as uint32_t) as isize)
             as *mut zend_arg_info;
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if arg_count.wrapping_sub(arg_num).wrapping_add(1 as uint32_t) <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -24624,7 +24624,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_CONST_HANDLER(
             as ::core::ffi::c_long
             != 0
         {
-            if 0 != 0 {
+            if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _efree_8(ref_1 as *mut ::core::ffi::c_void);
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -24842,7 +24842,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_OBSERVER_HANDLER(
             as ::core::ffi::c_long
             != 0
         {
-            if 0 != 0 {
+            if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _efree_8(ref_1 as *mut ::core::ffi::c_void);
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -24969,7 +24969,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_CONST_HANDLER(
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
             } else {
-                let mut _ref: *mut zend_reference = (if 0 != 0 {
+                let mut _ref: *mut zend_reference = (if false {
                     if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                         _emalloc_8()
                     } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -25071,7 +25071,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_CONST_HANDLER(
                         as *const ::core::ffi::c_char,
                 );
                 if crate::zend_type_core::ptr_is_present(return_value.is_null()) {
-                    let mut _ref_0: *mut zend_reference = (if 0 != 0 {
+                    let mut _ref_0: *mut zend_reference = (if false {
                         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                             _emalloc_8()
                         } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -25190,7 +25190,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_CONST_HANDLER(
                         zval_addref_p(retval_ptr as *mut zval);
                     } else {
                         let mut _z: *mut zval = retval_ptr;
-                        let mut _ref_1: *mut zend_reference = (if 0 != 0 {
+                        let mut _ref_1: *mut zend_reference = (if false {
                             if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                                 _emalloc_8()
                             } else if ::core::mem::size_of::<zend_reference>() as usize
@@ -25394,7 +25394,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_OBSERVER_HANDLER(
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
         } else {
-            let mut _ref: *mut zend_reference = (if 0 != 0 {
+            let mut _ref: *mut zend_reference = (if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -25500,7 +25500,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_OBSERVER_HANDLER(
                         as *const ::core::ffi::c_char,
                 );
                 if crate::zend_type_core::ptr_is_present(return_value.is_null()) {
-                    let mut _ref_0: *mut zend_reference = (if 0 != 0 {
+                    let mut _ref_0: *mut zend_reference = (if false {
                         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                             _emalloc_8()
                         } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -25625,7 +25625,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_OBSERVER_HANDLER(
                         zval_addref_p(retval_ptr as *mut zval);
                     } else {
                         let mut _z: *mut zval = retval_ptr;
-                        let mut _ref_1: *mut zend_reference = (if 0 != 0 {
+                        let mut _ref_1: *mut zend_reference = (if false {
                             if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                                 _emalloc_8()
                             } else if ::core::mem::size_of::<zend_reference>() as usize
@@ -25848,7 +25848,7 @@ unsafe extern "C" fn ZEND_GENERATOR_RETURN_SPEC_CONST_HANDLER(
             as ::core::ffi::c_long
             != 0
         {
-            if 0 != 0 {
+            if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _efree_8(ref_0 as *mut ::core::ffi::c_void);
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -26007,7 +26007,7 @@ unsafe extern "C" fn ZEND_GENERATOR_RETURN_SPEC_OBSERVER_HANDLER(
             as ::core::ffi::c_long
             != 0
         {
-            if 0 != 0 {
+            if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _efree_8(ref_0 as *mut ::core::ffi::c_void);
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -26302,7 +26302,7 @@ unsafe extern "C" fn ZEND_SEND_USER_SPEC_CONST_HANDLER(
         if crate::zend_type_core::zval_type_flags_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
             zval_addref_p(_pz as *mut zval);
         }
-        let mut _ref: *mut zend_reference = (if 0 != 0 {
+        let mut _ref: *mut zend_reference = (if false {
             if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -26661,7 +26661,7 @@ unsafe extern "C" fn ZEND_INCLUDE_OR_EVAL_SPEC_CONST_HANDLER(
     if crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         if new_op_array != ZEND_FAKE_OP_ARRAY && crate::zend_type_core::ptr_is_present(new_op_array.is_null()) {
             destroy_op_array(new_op_array);
-            if 0 != 0 {
+            if false {
                 if ::core::mem::size_of::<zend_op_array>() as usize <= 8 as usize {
                     _efree_8(new_op_array as *mut ::core::ffi::c_void);
                 } else if ::core::mem::size_of::<zend_op_array>() as usize <= 16 as usize {
@@ -26797,7 +26797,7 @@ unsafe extern "C" fn ZEND_INCLUDE_OR_EVAL_SPEC_CONST_HANDLER(
         }
         zend_destroy_static_vars(new_op_array);
         destroy_op_array(new_op_array);
-        if 0 != 0 {
+        if false {
             if ::core::mem::size_of::<zend_op_array>() as usize <= 8 as usize {
                 _efree_8(new_op_array as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<zend_op_array>() as usize <= 16 as usize {
@@ -26912,7 +26912,7 @@ unsafe extern "C" fn ZEND_INCLUDE_OR_EVAL_SPEC_CONST_HANDLER(
         }
         zend_destroy_static_vars(new_op_array);
         destroy_op_array(new_op_array);
-        if 0 != 0 {
+        if false {
             if ::core::mem::size_of::<zend_op_array>() as usize <= 8 as usize {
                 _efree_8(new_op_array as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<zend_op_array>() as usize <= 16 as usize {
@@ -27036,7 +27036,7 @@ unsafe extern "C" fn ZEND_INCLUDE_OR_EVAL_SPEC_OBSERVER_HANDLER(
         }
         if new_op_array != ZEND_FAKE_OP_ARRAY && crate::zend_type_core::ptr_is_present(new_op_array.is_null()) {
             destroy_op_array(new_op_array);
-            if 0 != 0 {
+            if false {
                 if ::core::mem::size_of::<zend_op_array>() as usize <= 8 as usize {
                     _efree_8(new_op_array as *mut ::core::ffi::c_void);
                 } else if ::core::mem::size_of::<zend_op_array>() as usize <= 16 as usize {
@@ -27172,7 +27172,7 @@ unsafe extern "C" fn ZEND_INCLUDE_OR_EVAL_SPEC_OBSERVER_HANDLER(
         }
         zend_destroy_static_vars(new_op_array);
         destroy_op_array(new_op_array);
-        if 0 != 0 {
+        if false {
             if ::core::mem::size_of::<zend_op_array>() as usize <= 8 as usize {
                 _efree_8(new_op_array as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<zend_op_array>() as usize <= 16 as usize {
@@ -27295,7 +27295,7 @@ unsafe extern "C" fn ZEND_INCLUDE_OR_EVAL_SPEC_OBSERVER_HANDLER(
         }
         zend_destroy_static_vars(new_op_array);
         destroy_op_array(new_op_array);
-        if 0 != 0 {
+        if false {
             if ::core::mem::size_of::<zend_op_array>() as usize <= 8 as usize {
                 _efree_8(new_op_array as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<zend_op_array>() as usize <= 16 as usize {
@@ -27611,7 +27611,7 @@ unsafe extern "C" fn ZEND_FE_RESET_RW_SPEC_CONST_HANDLER(
     {
         if IS_CONST == IS_VAR || IS_CONST == IS_CV {
             if array_ptr == array_ref {
-                let mut _ref: *mut zend_reference = (if 0 != 0 {
+                let mut _ref: *mut zend_reference = (if false {
                     if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                         _emalloc_8()
                     } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -27708,7 +27708,7 @@ unsafe extern "C" fn ZEND_FE_RESET_RW_SPEC_CONST_HANDLER(
             array_ref = (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval;
-            let mut _ref_0: *mut zend_reference = (if 0 != 0 {
+            let mut _ref_0: *mut zend_reference = (if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -27847,7 +27847,7 @@ unsafe extern "C" fn ZEND_FE_RESET_RW_SPEC_CONST_HANDLER(
             }
             if IS_CONST == IS_VAR || IS_CONST == IS_CV {
                 if array_ptr == array_ref {
-                    let mut _ref_1: *mut zend_reference = (if 0 != 0 {
+                    let mut _ref_1: *mut zend_reference = (if false {
                         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                             _emalloc_8()
                         } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -28148,7 +28148,7 @@ unsafe extern "C" fn ZEND_JMP_SET_SPEC_CONST_HANDLER(
                 as ::core::ffi::c_long
                 != 0
             {
-                if 0 != 0 {
+                if false {
                     if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                         _efree_8(ref_0 as *mut ::core::ffi::c_void);
                     } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -28293,7 +28293,7 @@ unsafe extern "C" fn ZEND_COALESCE_SPEC_CONST_HANDLER(
                 as ::core::ffi::c_long
                 != 0
             {
-                if 0 != 0 {
+                if false {
                     if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                         _efree_8(ref_0 as *mut ::core::ffi::c_void);
                     } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -28397,7 +28397,7 @@ unsafe extern "C" fn ZEND_COALESCE_SPEC_CONST_HANDLER(
             as ::core::ffi::c_long
             != 0
         {
-            if 0 != 0 {
+            if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _efree_8(ref_0 as *mut ::core::ffi::c_void);
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -28603,7 +28603,7 @@ unsafe extern "C" fn ZEND_QM_ASSIGN_SPEC_CONST_HANDLER(
                 as ::core::ffi::c_long
                 != 0
             {
-                if 0 != 0 {
+                if false {
                     if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                         _efree_8((*value).value.ref_0 as *mut ::core::ffi::c_void);
                     } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -32271,7 +32271,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CONST_CONST_HANDLER(
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
-                            if 0 != 0 {
+                            if false {
                                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                                     _efree_8(ref_0 as *mut ::core::ffi::c_void);
                                 } else if ::core::mem::size_of::<zend_reference>() as usize
@@ -33397,7 +33397,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_CONST_HANDLER(
             zval_addref_p(expr_ptr as *mut zval);
         } else {
             let mut _z: *mut zval = expr_ptr;
-            let mut _ref: *mut zend_reference = (if 0 != 0 {
+            let mut _ref: *mut zend_reference = (if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -33517,7 +33517,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_CONST_HANDLER(
                     (*_z1_0).value.counted = _gc_0;
                     (*_z1_0).u1.type_info = _t_0;
                     expr_ptr = &raw mut new_expr;
-                    if 0 != 0 {
+                    if false {
                         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                             _efree_8(ref_0 as *mut ::core::ffi::c_void);
                         } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -33801,7 +33801,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_CONST_CONST_HANDLER(
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     if IS_CONST != IS_UNUSED {
         size = crate::zend_type_core::init_array_size((*opline).extended_value);
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if size <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -33818,7 +33818,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_CONST_CONST_HANDLER(
         }
         return ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_CONST_HANDLER(execute_data, opline);
     } else {
-        let mut __arr_0: *mut zend_array = if 0 != 0 {
+        let mut __arr_0: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -34617,7 +34617,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_CONST_HANDLER(
                             zval_addref_p(value_ptr as *mut zval);
                         } else {
                             let mut _z: *mut zval = value_ptr;
-                            let mut _ref: *mut zend_reference = (if 0 != 0 {
+                            let mut _ref: *mut zend_reference = (if false {
                                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                                     _emalloc_8()
                                 } else if ::core::mem::size_of::<zend_reference>() as usize
@@ -39165,7 +39165,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CONST_TMPVAR_HANDLER(
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
-                            if 0 != 0 {
+                            if false {
                                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                                     _efree_8(ref_0 as *mut ::core::ffi::c_void);
                                 } else if ::core::mem::size_of::<zend_reference>() as usize
@@ -39912,7 +39912,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_TMPVAR_HANDLER(
             zval_addref_p(expr_ptr as *mut zval);
         } else {
             let mut _z: *mut zval = expr_ptr;
-            let mut _ref: *mut zend_reference = (if 0 != 0 {
+            let mut _ref: *mut zend_reference = (if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -40032,7 +40032,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_TMPVAR_HANDLER(
                     (*_z1_0).value.counted = _gc_0;
                     (*_z1_0).u1.type_info = _t_0;
                     expr_ptr = &raw mut new_expr;
-                    if 0 != 0 {
+                    if false {
                         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                             _efree_8(ref_0 as *mut ::core::ffi::c_void);
                         } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -40316,7 +40316,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_CONST_TMPVAR_HANDLER(
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     if IS_CONST != IS_UNUSED {
         size = crate::zend_type_core::init_array_size((*opline).extended_value);
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if size <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -40333,7 +40333,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_CONST_TMPVAR_HANDLER(
         }
         return ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_TMPVAR_HANDLER(execute_data, opline);
     } else {
-        let mut __arr_0: *mut zend_array = if 0 != 0 {
+        let mut __arr_0: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -40985,7 +40985,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_TMPVAR_HANDLER(
                             zval_addref_p(value_ptr as *mut zval);
                         } else {
                             let mut _z: *mut zval = value_ptr;
-                            let mut _ref: *mut zend_reference = (if 0 != 0 {
+                            let mut _ref: *mut zend_reference = (if false {
                                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                                     _emalloc_8()
                                 } else if ::core::mem::size_of::<zend_reference>() as usize
@@ -41883,7 +41883,7 @@ unsafe extern "C" fn ZEND_VERIFY_RETURN_TYPE_SPEC_CONST_UNUSED_HANDLER(
                     let mut _t_0: uint32_t = (*_z2_0).u1.type_info;
                     (*_z1_0).value.counted = _gc_0;
                     (*_z1_0).u1.type_info = _t_0;
-                    if 0 != 0 {
+                    if false {
                         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                             _efree_8(ref_1 as *mut ::core::ffi::c_void);
                         } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -42371,7 +42371,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_UNUSED_HANDLER(
             zval_addref_p(expr_ptr as *mut zval);
         } else {
             let mut _z: *mut zval = expr_ptr;
-            let mut _ref: *mut zend_reference = (if 0 != 0 {
+            let mut _ref: *mut zend_reference = (if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -42491,7 +42491,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_UNUSED_HANDLER(
                     (*_z1_0).value.counted = _gc_0;
                     (*_z1_0).u1.type_info = _t_0;
                     expr_ptr = &raw mut new_expr;
-                    if 0 != 0 {
+                    if false {
                         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                             _efree_8(ref_0 as *mut ::core::ffi::c_void);
                         } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -42773,7 +42773,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_CONST_UNUSED_HANDLER(
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     if IS_CONST != IS_UNUSED {
         size = crate::zend_type_core::init_array_size((*opline).extended_value);
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if size <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -42790,7 +42790,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_CONST_UNUSED_HANDLER(
         }
         return ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_UNUSED_HANDLER(execute_data, opline);
     } else {
-        let mut __arr_0: *mut zend_array = if 0 != 0 {
+        let mut __arr_0: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -43027,7 +43027,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_UNUSED_HANDLER(
                             zval_addref_p(value_ptr as *mut zval);
                         } else {
                             let mut _z: *mut zval = value_ptr;
-                            let mut _ref: *mut zend_reference = (if 0 != 0 {
+                            let mut _ref: *mut zend_reference = (if false {
                                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                                     _emalloc_8()
                                 } else if ::core::mem::size_of::<zend_reference>() as usize
@@ -43528,7 +43528,7 @@ unsafe extern "C" fn ZEND_FUNC_GET_ARGS_SPEC_CONST_UNUSED_HANDLER(
     if crate::zend_type_core::value_is_nonzero(result_size) {
         (*execute_data).opline = opline as *const zend_op;
         let mut first_extra_arg: uint32_t = (*(*execute_data).func).op_array.num_args;
-        ht = (if 0 != 0 {
+        ht = (if false {
             if result_size <= HT_MIN_SIZE as uint32_t {
                 _zend_new_array_0()
             } else {
@@ -45368,7 +45368,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CONST_CV_HANDLER(
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
-                            if 0 != 0 {
+                            if false {
                                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                                     _efree_8(ref_0 as *mut ::core::ffi::c_void);
                                 } else if ::core::mem::size_of::<zend_reference>() as usize
@@ -46086,7 +46086,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_CV_HANDLER(
             zval_addref_p(expr_ptr as *mut zval);
         } else {
             let mut _z: *mut zval = expr_ptr;
-            let mut _ref: *mut zend_reference = (if 0 != 0 {
+            let mut _ref: *mut zend_reference = (if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -46206,7 +46206,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_CV_HANDLER(
                     (*_z1_0).value.counted = _gc_0;
                     (*_z1_0).u1.type_info = _t_0;
                     expr_ptr = &raw mut new_expr;
-                    if 0 != 0 {
+                    if false {
                         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                             _efree_8(ref_0 as *mut ::core::ffi::c_void);
                         } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -46489,7 +46489,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_CONST_CV_HANDLER(
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     if IS_CONST != IS_UNUSED {
         size = crate::zend_type_core::init_array_size((*opline).extended_value);
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if size <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -46506,7 +46506,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_CONST_CV_HANDLER(
         }
         return ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_CV_HANDLER(execute_data, opline);
     } else {
-        let mut __arr_0: *mut zend_array = if 0 != 0 {
+        let mut __arr_0: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -47139,7 +47139,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_CV_HANDLER(
                             zval_addref_p(value_ptr as *mut zval);
                         } else {
                             let mut _z: *mut zval = value_ptr;
-                            let mut _ref: *mut zend_reference = (if 0 != 0 {
+                            let mut _ref: *mut zend_reference = (if false {
                                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                                     _emalloc_8()
                                 } else if ::core::mem::size_of::<zend_reference>() as usize
@@ -52636,7 +52636,7 @@ unsafe extern "C" fn ZEND_INCLUDE_OR_EVAL_SPEC_TMPVAR_HANDLER(
         );
         if new_op_array != ZEND_FAKE_OP_ARRAY && crate::zend_type_core::ptr_is_present(new_op_array.is_null()) {
             destroy_op_array(new_op_array);
-            if 0 != 0 {
+            if false {
                 if ::core::mem::size_of::<zend_op_array>() as usize <= 8 as usize {
                     _efree_8(new_op_array as *mut ::core::ffi::c_void);
                 } else if ::core::mem::size_of::<zend_op_array>() as usize <= 16 as usize {
@@ -52772,7 +52772,7 @@ unsafe extern "C" fn ZEND_INCLUDE_OR_EVAL_SPEC_TMPVAR_HANDLER(
         }
         zend_destroy_static_vars(new_op_array);
         destroy_op_array(new_op_array);
-        if 0 != 0 {
+        if false {
             if ::core::mem::size_of::<zend_op_array>() as usize <= 8 as usize {
                 _efree_8(new_op_array as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<zend_op_array>() as usize <= 16 as usize {
@@ -52892,7 +52892,7 @@ unsafe extern "C" fn ZEND_INCLUDE_OR_EVAL_SPEC_TMPVAR_HANDLER(
         }
         zend_destroy_static_vars(new_op_array);
         destroy_op_array(new_op_array);
-        if 0 != 0 {
+        if false {
             if ::core::mem::size_of::<zend_op_array>() as usize <= 8 as usize {
                 _efree_8(new_op_array as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<zend_op_array>() as usize <= 16 as usize {
@@ -56087,7 +56087,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_CONST_HANDLER(
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
-                            if 0 != 0 {
+                            if false {
                                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                                     _efree_8(ref_0 as *mut ::core::ffi::c_void);
                                 } else if ::core::mem::size_of::<zend_reference>() as usize
@@ -60099,7 +60099,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_TMPVAR_HANDLER(
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
-                            if 0 != 0 {
+                            if false {
                                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                                     _efree_8(ref_0 as *mut ::core::ffi::c_void);
                                 } else if ::core::mem::size_of::<zend_reference>() as usize
@@ -63774,7 +63774,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_CV_HANDLER(
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
-                            if 0 != 0 {
+                            if false {
                                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                                     _efree_8(ref_0 as *mut ::core::ffi::c_void);
                                 } else if ::core::mem::size_of::<zend_reference>() as usize
@@ -64925,7 +64925,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_TMP_HANDLER(
             as ::core::ffi::c_long
             != 0
         {
-            if 0 != 0 {
+            if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _efree_8(ref_1 as *mut ::core::ffi::c_void);
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -65051,7 +65051,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_TMP_HANDLER(
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
         } else {
-            let mut _ref: *mut zend_reference = (if 0 != 0 {
+            let mut _ref: *mut zend_reference = (if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -65152,7 +65152,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_TMP_HANDLER(
                         as *const ::core::ffi::c_char,
                 );
                 if crate::zend_type_core::ptr_is_present(return_value.is_null()) {
-                    let mut _ref_0: *mut zend_reference = (if 0 != 0 {
+                    let mut _ref_0: *mut zend_reference = (if false {
                         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                             _emalloc_8()
                         } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -65277,7 +65277,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_TMP_HANDLER(
                         zval_addref_p(retval_ptr as *mut zval);
                     } else {
                         let mut _z: *mut zval = retval_ptr;
-                        let mut _ref_1: *mut zend_reference = (if 0 != 0 {
+                        let mut _ref_1: *mut zend_reference = (if false {
                             if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                                 _emalloc_8()
                             } else if ::core::mem::size_of::<zend_reference>() as usize
@@ -65493,7 +65493,7 @@ unsafe extern "C" fn ZEND_GENERATOR_RETURN_SPEC_TMP_HANDLER(
             as ::core::ffi::c_long
             != 0
         {
-            if 0 != 0 {
+            if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _efree_8(ref_0 as *mut ::core::ffi::c_void);
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -65608,7 +65608,7 @@ unsafe extern "C" fn ZEND_SEND_USER_SPEC_TMP_HANDLER(
         if crate::zend_type_core::zval_type_flags_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
             zval_addref_p(_pz as *mut zval);
         }
-        let mut _ref: *mut zend_reference = (if 0 != 0 {
+        let mut _ref: *mut zend_reference = (if false {
             if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -66002,7 +66002,7 @@ unsafe extern "C" fn ZEND_FE_RESET_RW_SPEC_TMP_HANDLER(
     {
         if IS_TMP_VAR == IS_VAR || IS_TMP_VAR == IS_CV {
             if array_ptr == array_ref {
-                let mut _ref: *mut zend_reference = (if 0 != 0 {
+                let mut _ref: *mut zend_reference = (if false {
                     if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                         _emalloc_8()
                     } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -66099,7 +66099,7 @@ unsafe extern "C" fn ZEND_FE_RESET_RW_SPEC_TMP_HANDLER(
             array_ref = (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval;
-            let mut _ref_0: *mut zend_reference = (if 0 != 0 {
+            let mut _ref_0: *mut zend_reference = (if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -66238,7 +66238,7 @@ unsafe extern "C" fn ZEND_FE_RESET_RW_SPEC_TMP_HANDLER(
             }
             if IS_TMP_VAR == IS_VAR || IS_TMP_VAR == IS_CV {
                 if array_ptr == array_ref {
-                    let mut _ref_1: *mut zend_reference = (if 0 != 0 {
+                    let mut _ref_1: *mut zend_reference = (if false {
                         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                             _emalloc_8()
                         } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -66572,7 +66572,7 @@ unsafe extern "C" fn ZEND_JMP_SET_SPEC_TMP_HANDLER(
                 as ::core::ffi::c_long
                 != 0
             {
-                if 0 != 0 {
+                if false {
                     if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                         _efree_8(ref_0 as *mut ::core::ffi::c_void);
                     } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -66720,7 +66720,7 @@ unsafe extern "C" fn ZEND_COALESCE_SPEC_TMP_HANDLER(
                 as ::core::ffi::c_long
                 != 0
             {
-                if 0 != 0 {
+                if false {
                     if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                         _efree_8(ref_0 as *mut ::core::ffi::c_void);
                     } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -66824,7 +66824,7 @@ unsafe extern "C" fn ZEND_COALESCE_SPEC_TMP_HANDLER(
             as ::core::ffi::c_long
             != 0
         {
-            if 0 != 0 {
+            if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _efree_8(ref_0 as *mut ::core::ffi::c_void);
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -67033,7 +67033,7 @@ unsafe extern "C" fn ZEND_QM_ASSIGN_SPEC_TMP_HANDLER(
                 as ::core::ffi::c_long
                 != 0
             {
-                if 0 != 0 {
+                if false {
                     if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                         _efree_8((*value).value.ref_0 as *mut ::core::ffi::c_void);
                     } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -67672,7 +67672,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_CONST_HANDLER(
             zval_addref_p(expr_ptr as *mut zval);
         } else {
             let mut _z: *mut zval = expr_ptr;
-            let mut _ref: *mut zend_reference = (if 0 != 0 {
+            let mut _ref: *mut zend_reference = (if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -67795,7 +67795,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_CONST_HANDLER(
                     (*_z1_0).value.counted = _gc_0;
                     (*_z1_0).u1.type_info = _t_0;
                     expr_ptr = &raw mut new_expr;
-                    if 0 != 0 {
+                    if false {
                         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                             _efree_8(ref_0 as *mut ::core::ffi::c_void);
                         } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -68079,7 +68079,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_TMP_CONST_HANDLER(
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     if IS_TMP_VAR != IS_UNUSED {
         size = crate::zend_type_core::init_array_size((*opline).extended_value);
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if size <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -68096,7 +68096,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_TMP_CONST_HANDLER(
         }
         return ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_CONST_HANDLER(execute_data, opline);
     } else {
-        let mut __arr_0: *mut zend_array = if 0 != 0 {
+        let mut __arr_0: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -68182,7 +68182,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_CONST_HANDLER(
                             zval_addref_p(value_ptr as *mut zval);
                         } else {
                             let mut _z: *mut zval = value_ptr;
-                            let mut _ref: *mut zend_reference = (if 0 != 0 {
+                            let mut _ref: *mut zend_reference = (if false {
                                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                                     _emalloc_8()
                                 } else if ::core::mem::size_of::<zend_reference>() as usize
@@ -69293,7 +69293,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_TMPVAR_HANDLER(
             zval_addref_p(expr_ptr as *mut zval);
         } else {
             let mut _z: *mut zval = expr_ptr;
-            let mut _ref: *mut zend_reference = (if 0 != 0 {
+            let mut _ref: *mut zend_reference = (if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -69416,7 +69416,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_TMPVAR_HANDLER(
                     (*_z1_0).value.counted = _gc_0;
                     (*_z1_0).u1.type_info = _t_0;
                     expr_ptr = &raw mut new_expr;
-                    if 0 != 0 {
+                    if false {
                         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                             _efree_8(ref_0 as *mut ::core::ffi::c_void);
                         } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -69700,7 +69700,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_TMP_TMPVAR_HANDLER(
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     if IS_TMP_VAR != IS_UNUSED {
         size = crate::zend_type_core::init_array_size((*opline).extended_value);
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if size <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -69717,7 +69717,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_TMP_TMPVAR_HANDLER(
         }
         return ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_TMPVAR_HANDLER(execute_data, opline);
     } else {
-        let mut __arr_0: *mut zend_array = if 0 != 0 {
+        let mut __arr_0: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -69803,7 +69803,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_TMPVAR_HANDLER(
                             zval_addref_p(value_ptr as *mut zval);
                         } else {
                             let mut _z: *mut zval = value_ptr;
-                            let mut _ref: *mut zend_reference = (if 0 != 0 {
+                            let mut _ref: *mut zend_reference = (if false {
                                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                                     _emalloc_8()
                                 } else if ::core::mem::size_of::<zend_reference>() as usize
@@ -70490,7 +70490,7 @@ unsafe extern "C" fn ZEND_VERIFY_RETURN_TYPE_SPEC_TMP_UNUSED_HANDLER(
                     let mut _t_0: uint32_t = (*_z2_0).u1.type_info;
                     (*_z1_0).value.counted = _gc_0;
                     (*_z1_0).u1.type_info = _t_0;
-                    if 0 != 0 {
+                    if false {
                         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                             _efree_8(ref_1 as *mut ::core::ffi::c_void);
                         } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -70810,7 +70810,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_UNUSED_HANDLER(
             zval_addref_p(expr_ptr as *mut zval);
         } else {
             let mut _z: *mut zval = expr_ptr;
-            let mut _ref: *mut zend_reference = (if 0 != 0 {
+            let mut _ref: *mut zend_reference = (if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -70933,7 +70933,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_UNUSED_HANDLER(
                     (*_z1_0).value.counted = _gc_0;
                     (*_z1_0).u1.type_info = _t_0;
                     expr_ptr = &raw mut new_expr;
-                    if 0 != 0 {
+                    if false {
                         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                             _efree_8(ref_0 as *mut ::core::ffi::c_void);
                         } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -71215,7 +71215,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_TMP_UNUSED_HANDLER(
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     if IS_TMP_VAR != IS_UNUSED {
         size = crate::zend_type_core::init_array_size((*opline).extended_value);
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if size <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -71232,7 +71232,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_TMP_UNUSED_HANDLER(
         }
         return ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_UNUSED_HANDLER(execute_data, opline);
     } else {
-        let mut __arr_0: *mut zend_array = if 0 != 0 {
+        let mut __arr_0: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -71318,7 +71318,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_UNUSED_HANDLER(
                             zval_addref_p(value_ptr as *mut zval);
                         } else {
                             let mut _z: *mut zval = value_ptr;
-                            let mut _ref: *mut zend_reference = (if 0 != 0 {
+                            let mut _ref: *mut zend_reference = (if false {
                                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                                     _emalloc_8()
                                 } else if ::core::mem::size_of::<zend_reference>() as usize
@@ -71893,7 +71893,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_CV_HANDLER(
             zval_addref_p(expr_ptr as *mut zval);
         } else {
             let mut _z: *mut zval = expr_ptr;
-            let mut _ref: *mut zend_reference = (if 0 != 0 {
+            let mut _ref: *mut zend_reference = (if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -72016,7 +72016,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_CV_HANDLER(
                     (*_z1_0).value.counted = _gc_0;
                     (*_z1_0).u1.type_info = _t_0;
                     expr_ptr = &raw mut new_expr;
-                    if 0 != 0 {
+                    if false {
                         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                             _efree_8(ref_0 as *mut ::core::ffi::c_void);
                         } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -72299,7 +72299,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_TMP_CV_HANDLER(
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     if IS_TMP_VAR != IS_UNUSED {
         size = crate::zend_type_core::init_array_size((*opline).extended_value);
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if size <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -72316,7 +72316,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_TMP_CV_HANDLER(
         }
         return ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_CV_HANDLER(execute_data, opline);
     } else {
-        let mut __arr_0: *mut zend_array = if 0 != 0 {
+        let mut __arr_0: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -72402,7 +72402,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_CV_HANDLER(
                             zval_addref_p(value_ptr as *mut zval);
                         } else {
                             let mut _z: *mut zval = value_ptr;
-                            let mut _ref: *mut zend_reference = (if 0 != 0 {
+                            let mut _ref: *mut zend_reference = (if false {
                                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                                     _emalloc_8()
                                 } else if ::core::mem::size_of::<zend_reference>() as usize
@@ -72662,7 +72662,7 @@ unsafe extern "C" fn ZEND_BIND_LEXICAL_SPEC_TMP_CV_HANDLER(
             zval_addref_p(var as *mut zval);
         } else {
             let mut _z: *mut zval = var;
-            let mut _ref: *mut zend_reference = (if 0 != 0 {
+            let mut _ref: *mut zend_reference = (if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -73297,7 +73297,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_VAR_HANDLER(
             as ::core::ffi::c_long
             != 0
         {
-            if 0 != 0 {
+            if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _efree_8(ref_1 as *mut ::core::ffi::c_void);
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -73423,7 +73423,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_VAR_HANDLER(
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
         } else {
-            let mut _ref: *mut zend_reference = (if 0 != 0 {
+            let mut _ref: *mut zend_reference = (if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -73524,7 +73524,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_VAR_HANDLER(
                         as *const ::core::ffi::c_char,
                 );
                 if crate::zend_type_core::ptr_is_present(return_value.is_null()) {
-                    let mut _ref_0: *mut zend_reference = (if 0 != 0 {
+                    let mut _ref_0: *mut zend_reference = (if false {
                         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                             _emalloc_8()
                         } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -73649,7 +73649,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_VAR_HANDLER(
                         zval_addref_p(retval_ptr as *mut zval);
                     } else {
                         let mut _z: *mut zval = retval_ptr;
-                        let mut _ref_1: *mut zend_reference = (if 0 != 0 {
+                        let mut _ref_1: *mut zend_reference = (if false {
                             if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                                 _emalloc_8()
                             } else if ::core::mem::size_of::<zend_reference>() as usize
@@ -73865,7 +73865,7 @@ unsafe extern "C" fn ZEND_GENERATOR_RETURN_SPEC_VAR_HANDLER(
             as ::core::ffi::c_long
             != 0
         {
-            if 0 != 0 {
+            if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _efree_8(ref_0 as *mut ::core::ffi::c_void);
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -73980,7 +73980,7 @@ unsafe extern "C" fn ZEND_SEND_USER_SPEC_VAR_HANDLER(
         if crate::zend_type_core::zval_type_flags_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
             zval_addref_p(_pz as *mut zval);
         }
-        let mut _ref: *mut zend_reference = (if 0 != 0 {
+        let mut _ref: *mut zend_reference = (if false {
             if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -74398,7 +74398,7 @@ unsafe extern "C" fn ZEND_FE_RESET_RW_SPEC_VAR_HANDLER(
     {
         if IS_VAR == IS_VAR || IS_VAR == IS_CV {
             if array_ptr == array_ref {
-                let mut _ref: *mut zend_reference = (if 0 != 0 {
+                let mut _ref: *mut zend_reference = (if false {
                     if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                         _emalloc_8()
                     } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -74495,7 +74495,7 @@ unsafe extern "C" fn ZEND_FE_RESET_RW_SPEC_VAR_HANDLER(
             array_ref = (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval;
-            let mut _ref_0: *mut zend_reference = (if 0 != 0 {
+            let mut _ref_0: *mut zend_reference = (if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -74643,7 +74643,7 @@ unsafe extern "C" fn ZEND_FE_RESET_RW_SPEC_VAR_HANDLER(
             }
             if IS_VAR == IS_VAR || IS_VAR == IS_CV {
                 if array_ptr == array_ref {
-                    let mut _ref_1: *mut zend_reference = (if 0 != 0 {
+                    let mut _ref_1: *mut zend_reference = (if false {
                         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                             _emalloc_8()
                         } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -75258,7 +75258,7 @@ unsafe extern "C" fn ZEND_FE_FETCH_RW_SPEC_VAR_HANDLER(
                                             & _ZEND_TYPE_MASK as uint32_t
                                             != 0 as uint32_t
                                         {
-                                            let mut _ref: *mut zend_reference = (if 0 != 0 {
+                                            let mut _ref: *mut zend_reference = (if false {
                                                 if ::core::mem::size_of::<zend_reference>() as usize
                                                     <= 8 as usize
                                                 {
@@ -75698,7 +75698,7 @@ unsafe extern "C" fn ZEND_FE_FETCH_RW_SPEC_VAR_HANDLER(
             {
                 let mut gc: *mut zend_refcounted = (*value).value.counted;
                 let mut ref_0: *mut zval = ::core::ptr::null_mut::<zval>();
-                let mut _ref_0: *mut zend_reference = (if 0 != 0 {
+                let mut _ref_0: *mut zend_reference = (if false {
                     if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                         _emalloc_8()
                     } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -75879,7 +75879,7 @@ unsafe extern "C" fn ZEND_JMP_SET_SPEC_VAR_HANDLER(
                 as ::core::ffi::c_long
                 != 0
             {
-                if 0 != 0 {
+                if false {
                     if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                         _efree_8(ref_0 as *mut ::core::ffi::c_void);
                     } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -76026,7 +76026,7 @@ unsafe extern "C" fn ZEND_COALESCE_SPEC_VAR_HANDLER(
                 as ::core::ffi::c_long
                 != 0
             {
-                if 0 != 0 {
+                if false {
                     if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                         _efree_8(ref_0 as *mut ::core::ffi::c_void);
                     } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -76130,7 +76130,7 @@ unsafe extern "C" fn ZEND_COALESCE_SPEC_VAR_HANDLER(
             as ::core::ffi::c_long
             != 0
         {
-            if 0 != 0 {
+            if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _efree_8(ref_0 as *mut ::core::ffi::c_void);
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -76339,7 +76339,7 @@ unsafe extern "C" fn ZEND_QM_ASSIGN_SPEC_VAR_HANDLER(
                 as ::core::ffi::c_long
                 != 0
             {
-                if 0 != 0 {
+                if false {
                     if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                         _efree_8((*value).value.ref_0 as *mut ::core::ffi::c_void);
                     } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -76987,7 +76987,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_VAR_CONST_HANDLER(
                     {
                         _zval_undefined_op1(execute_data);
                     }
-                    ht = if 0 != 0 {
+                    ht = if false {
                         if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                             _zend_new_array_0()
                         } else {
@@ -78137,7 +78137,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_CONST_HANDLER(
                                                                 (*_z2_0).u1.type_info;
                                                             (*_z1_0).value.counted = _gc_0;
                                                             (*_z1_0).u1.type_info = _t_0;
-                                                            if 0 != 0 {
+                                                            if false {
                                                                 if ::core::mem::size_of::<
                                                                     zend_reference,
                                                                 >(
@@ -78850,7 +78850,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_TMP_HANDLER(
                                                                 (*_z2_0).u1.type_info;
                                                             (*_z1_0).value.counted = _gc_0;
                                                             (*_z1_0).u1.type_info = _t_0;
-                                                            if 0 != 0 {
+                                                            if false {
                                                                 if ::core::mem::size_of::<
                                                                     zend_reference,
                                                                 >(
@@ -79571,7 +79571,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_VAR_HANDLER(
                                                                 (*_z2_0).u1.type_info;
                                                             (*_z1_0).value.counted = _gc_0;
                                                             (*_z1_0).u1.type_info = _t_0;
-                                                            if 0 != 0 {
+                                                            if false {
                                                                 if ::core::mem::size_of::<
                                                                     zend_reference,
                                                                 >(
@@ -80292,7 +80292,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_CV_HANDLER(
                                                                 (*_z2_0).u1.type_info;
                                                             (*_z1_0).value.counted = _gc_0;
                                                             (*_z1_0).u1.type_info = _t_0;
-                                                            if 0 != 0 {
+                                                            if false {
                                                                 if ::core::mem::size_of::<
                                                                     zend_reference,
                                                                 >(
@@ -80969,7 +80969,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_CONST_HANDLER(
                         }
                         current_block = 850175865728824115;
                     } else {
-                        let mut ht_0: *mut HashTable = if 0 != 0 {
+                        let mut ht_0: *mut HashTable = if false {
                             if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                                 _zend_new_array_0()
                             } else {
@@ -81361,7 +81361,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_TMP_HANDLER(
                         }
                         current_block = 10570719081292997246;
                     } else {
-                        let mut ht_0: *mut HashTable = if 0 != 0 {
+                        let mut ht_0: *mut HashTable = if false {
                             if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                                 _zend_new_array_0()
                             } else {
@@ -81751,7 +81751,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_VAR_HANDLER(
                         }
                         current_block = 10570719081292997246;
                     } else {
-                        let mut ht_0: *mut HashTable = if 0 != 0 {
+                        let mut ht_0: *mut HashTable = if false {
                             if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                                 _zend_new_array_0()
                             } else {
@@ -82125,7 +82125,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_CV_HANDLER(
                         }
                         current_block = 850175865728824115;
                     } else {
-                        let mut ht_0: *mut HashTable = if 0 != 0 {
+                        let mut ht_0: *mut HashTable = if false {
                             if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                                 _zend_new_array_0()
                             } else {
@@ -82956,7 +82956,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_SPEC_VAR_CONST_HANDLER(
             as ::core::ffi::c_long
             != 0
         {
-            if 0 != 0 {
+            if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _efree_8(ref_0 as *mut ::core::ffi::c_void);
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -83096,7 +83096,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_NO_REF_SPEC_VAR_CONST_HANDLER(
         return opline;
     }
     (*execute_data).opline = opline as *const zend_op;
-    let mut _ref: *mut zend_reference = (if 0 != 0 {
+    let mut _ref: *mut zend_reference = (if false {
         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -83297,7 +83297,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_NO_REF_EX_SPEC_VAR_CONST_HANDLER(
                     as ::core::ffi::c_long
                     != 0
                 {
-                    if 0 != 0 {
+                    if false {
                         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                             _efree_8(ref_0 as *mut ::core::ffi::c_void);
                         } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -83410,7 +83410,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_NO_REF_EX_SPEC_VAR_CONST_HANDLER(
         }
         _ => {
             (*execute_data).opline = opline as *const zend_op;
-            let mut _ref: *mut zend_reference = (if 0 != 0 {
+            let mut _ref: *mut zend_reference = (if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -83543,7 +83543,7 @@ unsafe extern "C" fn ZEND_SEND_REF_SPEC_VAR_CONST_HANDLER(
         zval_addref_p(varptr as *mut zval);
     } else {
         let mut _z: *mut zval = varptr;
-        let mut _ref: *mut zend_reference = (if 0 != 0 {
+        let mut _ref: *mut zend_reference = (if false {
             if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -83699,7 +83699,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_VAR_CONST_HANDLER(
                 zval_addref_p(varptr as *mut zval);
             } else {
                 let mut _z: *mut zval = varptr;
-                let mut _ref: *mut zend_reference = (if 0 != 0 {
+                let mut _ref: *mut zend_reference = (if false {
                     if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                         _emalloc_8()
                     } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -83844,7 +83844,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_VAR_CONST_HANDLER(
             as ::core::ffi::c_long
             != 0
         {
-            if 0 != 0 {
+            if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _efree_8(ref_0 as *mut ::core::ffi::c_void);
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -83977,7 +83977,7 @@ unsafe extern "C" fn ZEND_SEND_FUNC_ARG_SPEC_VAR_CONST_HANDLER(
             zval_addref_p(varptr as *mut zval);
         } else {
             let mut _z: *mut zval = varptr;
-            let mut _ref: *mut zend_reference = (if 0 != 0 {
+            let mut _ref: *mut zend_reference = (if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -84087,7 +84087,7 @@ unsafe extern "C" fn ZEND_SEND_FUNC_ARG_SPEC_VAR_CONST_HANDLER(
             as ::core::ffi::c_long
             != 0
         {
-            if 0 != 0 {
+            if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _efree_8(ref_0 as *mut ::core::ffi::c_void);
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -84514,7 +84514,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_CONST_HANDLER(
             zval_addref_p(expr_ptr as *mut zval);
         } else {
             let mut _z: *mut zval = expr_ptr;
-            let mut _ref: *mut zend_reference = (if 0 != 0 {
+            let mut _ref: *mut zend_reference = (if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -84637,7 +84637,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_CONST_HANDLER(
                     (*_z1_0).value.counted = _gc_0;
                     (*_z1_0).u1.type_info = _t_0;
                     expr_ptr = &raw mut new_expr;
-                    if 0 != 0 {
+                    if false {
                         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                             _efree_8(ref_0 as *mut ::core::ffi::c_void);
                         } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -84921,7 +84921,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_VAR_CONST_HANDLER(
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     if IS_VAR != IS_UNUSED {
         size = crate::zend_type_core::init_array_size((*opline).extended_value);
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if size <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -84938,7 +84938,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_VAR_CONST_HANDLER(
         }
         return ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_CONST_HANDLER(execute_data, opline);
     } else {
-        let mut __arr_0: *mut zend_array = if 0 != 0 {
+        let mut __arr_0: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -85325,7 +85325,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_CONST_HANDLER(
                             zval_addref_p(value_ptr as *mut zval);
                         } else {
                             let mut _z: *mut zval = value_ptr;
-                            let mut _ref: *mut zend_reference = (if 0 != 0 {
+                            let mut _ref: *mut zend_reference = (if false {
                                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                                     _emalloc_8()
                                 } else if ::core::mem::size_of::<zend_reference>() as usize
@@ -86896,7 +86896,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_VAR_TMPVAR_HANDLER(
                     {
                         _zval_undefined_op1(execute_data);
                     }
-                    ht = if 0 != 0 {
+                    ht = if false {
                         if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                             _zend_new_array_0()
                         } else {
@@ -88079,7 +88079,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CONST_HANDLER(
                                                                 (*_z2_0).u1.type_info;
                                                             (*_z1_0).value.counted = _gc_0;
                                                             (*_z1_0).u1.type_info = _t_0;
-                                                            if 0 != 0 {
+                                                            if false {
                                                                 if ::core::mem::size_of::<
                                                                     zend_reference,
                                                                 >(
@@ -88788,7 +88788,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
                                                                 (*_z2_0).u1.type_info;
                                                             (*_z1_0).value.counted = _gc_0;
                                                             (*_z1_0).u1.type_info = _t_0;
-                                                            if 0 != 0 {
+                                                            if false {
                                                                 if ::core::mem::size_of::<
                                                                     zend_reference,
                                                                 >(
@@ -89505,7 +89505,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
                                                                 (*_z2_0).u1.type_info;
                                                             (*_z1_0).value.counted = _gc_0;
                                                             (*_z1_0).u1.type_info = _t_0;
-                                                            if 0 != 0 {
+                                                            if false {
                                                                 if ::core::mem::size_of::<
                                                                     zend_reference,
                                                                 >(
@@ -90222,7 +90222,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
                                                                 (*_z2_0).u1.type_info;
                                                             (*_z1_0).value.counted = _gc_0;
                                                             (*_z1_0).u1.type_info = _t_0;
-                                                            if 0 != 0 {
+                                                            if false {
                                                                 if ::core::mem::size_of::<
                                                                     zend_reference,
                                                                 >(
@@ -90893,7 +90893,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_CONST_HANDLER(
                         }
                         current_block = 850175865728824115;
                     } else {
-                        let mut ht_0: *mut HashTable = if 0 != 0 {
+                        let mut ht_0: *mut HashTable = if false {
                             if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                                 _zend_new_array_0()
                             } else {
@@ -91280,7 +91280,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
                         }
                         current_block = 10570719081292997246;
                     } else {
-                        let mut ht_0: *mut HashTable = if 0 != 0 {
+                        let mut ht_0: *mut HashTable = if false {
                             if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                                 _zend_new_array_0()
                             } else {
@@ -91665,7 +91665,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
                         }
                         current_block = 10570719081292997246;
                     } else {
-                        let mut ht_0: *mut HashTable = if 0 != 0 {
+                        let mut ht_0: *mut HashTable = if false {
                             if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                                 _zend_new_array_0()
                             } else {
@@ -92034,7 +92034,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
                         }
                         current_block = 850175865728824115;
                     } else {
-                        let mut ht_0: *mut HashTable = if 0 != 0 {
+                        let mut ht_0: *mut HashTable = if false {
                             if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                                 _zend_new_array_0()
                             } else {
@@ -92714,7 +92714,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_TMPVAR_HANDLER(
             zval_addref_p(expr_ptr as *mut zval);
         } else {
             let mut _z: *mut zval = expr_ptr;
-            let mut _ref: *mut zend_reference = (if 0 != 0 {
+            let mut _ref: *mut zend_reference = (if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -92837,7 +92837,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_TMPVAR_HANDLER(
                     (*_z1_0).value.counted = _gc_0;
                     (*_z1_0).u1.type_info = _t_0;
                     expr_ptr = &raw mut new_expr;
-                    if 0 != 0 {
+                    if false {
                         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                             _efree_8(ref_0 as *mut ::core::ffi::c_void);
                         } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -93121,7 +93121,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_VAR_TMPVAR_HANDLER(
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     if IS_VAR != IS_UNUSED {
         size = crate::zend_type_core::init_array_size((*opline).extended_value);
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if size <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -93138,7 +93138,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_VAR_TMPVAR_HANDLER(
         }
         return ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_TMPVAR_HANDLER(execute_data, opline);
     } else {
-        let mut __arr_0: *mut zend_array = if 0 != 0 {
+        let mut __arr_0: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -93533,7 +93533,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_TMPVAR_HANDLER(
                             zval_addref_p(value_ptr as *mut zval);
                         } else {
                             let mut _z: *mut zval = value_ptr;
-                            let mut _ref: *mut zend_reference = (if 0 != 0 {
+                            let mut _ref: *mut zend_reference = (if false {
                                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                                     _emalloc_8()
                                 } else if ::core::mem::size_of::<zend_reference>() as usize
@@ -94637,7 +94637,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_VAR_UNUSED_HANDLER(
                     {
                         _zval_undefined_op1(execute_data);
                     }
-                    ht = if 0 != 0 {
+                    ht = if false {
                         if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                             _zend_new_array_0()
                         } else {
@@ -95081,7 +95081,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_CONST_HANDLER(
                         }
                         current_block = 850175865728824115;
                     } else {
-                        let mut ht_0: *mut HashTable = if 0 != 0 {
+                        let mut ht_0: *mut HashTable = if false {
                             if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                                 _zend_new_array_0()
                             } else {
@@ -95463,7 +95463,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_TMP_HANDLER(
                         }
                         current_block = 10570719081292997246;
                     } else {
-                        let mut ht_0: *mut HashTable = if 0 != 0 {
+                        let mut ht_0: *mut HashTable = if false {
                             if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                                 _zend_new_array_0()
                             } else {
@@ -95843,7 +95843,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_VAR_HANDLER(
                         }
                         current_block = 10570719081292997246;
                     } else {
-                        let mut ht_0: *mut HashTable = if 0 != 0 {
+                        let mut ht_0: *mut HashTable = if false {
                             if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                                 _zend_new_array_0()
                             } else {
@@ -96207,7 +96207,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_CV_HANDLER(
                         }
                         current_block = 850175865728824115;
                     } else {
-                        let mut ht_0: *mut HashTable = if 0 != 0 {
+                        let mut ht_0: *mut HashTable = if false {
                             if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                                 _zend_new_array_0()
                             } else {
@@ -96811,7 +96811,7 @@ unsafe extern "C" fn ZEND_VERIFY_RETURN_TYPE_SPEC_VAR_UNUSED_HANDLER(
                     let mut _t_0: uint32_t = (*_z2_0).u1.type_info;
                     (*_z1_0).value.counted = _gc_0;
                     (*_z1_0).u1.type_info = _t_0;
-                    if 0 != 0 {
+                    if false {
                         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                             _efree_8(ref_1 as *mut ::core::ffi::c_void);
                         } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -97033,7 +97033,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_SPEC_VAR_UNUSED_HANDLER(
             as ::core::ffi::c_long
             != 0
         {
-            if 0 != 0 {
+            if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _efree_8(ref_0 as *mut ::core::ffi::c_void);
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -97173,7 +97173,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_NO_REF_SPEC_VAR_UNUSED_HANDLER(
         return opline;
     }
     (*execute_data).opline = opline as *const zend_op;
-    let mut _ref: *mut zend_reference = (if 0 != 0 {
+    let mut _ref: *mut zend_reference = (if false {
         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -97374,7 +97374,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_NO_REF_EX_SPEC_VAR_UNUSED_HANDLER(
                     as ::core::ffi::c_long
                     != 0
                 {
-                    if 0 != 0 {
+                    if false {
                         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                             _efree_8(ref_0 as *mut ::core::ffi::c_void);
                         } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -97487,7 +97487,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_NO_REF_EX_SPEC_VAR_UNUSED_HANDLER(
         }
         _ => {
             (*execute_data).opline = opline as *const zend_op;
-            let mut _ref: *mut zend_reference = (if 0 != 0 {
+            let mut _ref: *mut zend_reference = (if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -97692,7 +97692,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_NO_REF_EX_SPEC_VAR_UNUSED_QUICK_HANDLER(
                     as ::core::ffi::c_long
                     != 0
                 {
-                    if 0 != 0 {
+                    if false {
                         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                             _efree_8(ref_0 as *mut ::core::ffi::c_void);
                         } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -97805,7 +97805,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_NO_REF_EX_SPEC_VAR_UNUSED_QUICK_HANDLER(
         }
         _ => {
             (*execute_data).opline = opline as *const zend_op;
-            let mut _ref: *mut zend_reference = (if 0 != 0 {
+            let mut _ref: *mut zend_reference = (if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -97938,7 +97938,7 @@ unsafe extern "C" fn ZEND_SEND_REF_SPEC_VAR_UNUSED_HANDLER(
         zval_addref_p(varptr as *mut zval);
     } else {
         let mut _z: *mut zval = varptr;
-        let mut _ref: *mut zend_reference = (if 0 != 0 {
+        let mut _ref: *mut zend_reference = (if false {
             if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -98094,7 +98094,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_VAR_UNUSED_HANDLER(
                 zval_addref_p(varptr as *mut zval);
             } else {
                 let mut _z: *mut zval = varptr;
-                let mut _ref: *mut zend_reference = (if 0 != 0 {
+                let mut _ref: *mut zend_reference = (if false {
                     if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                         _emalloc_8()
                     } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -98239,7 +98239,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_VAR_UNUSED_HANDLER(
             as ::core::ffi::c_long
             != 0
         {
-            if 0 != 0 {
+            if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _efree_8(ref_0 as *mut ::core::ffi::c_void);
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -98395,7 +98395,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_VAR_UNUSED_QUICK_HANDLER(
                 zval_addref_p(varptr as *mut zval);
             } else {
                 let mut _z: *mut zval = varptr;
-                let mut _ref: *mut zend_reference = (if 0 != 0 {
+                let mut _ref: *mut zend_reference = (if false {
                     if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                         _emalloc_8()
                     } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -98540,7 +98540,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_VAR_UNUSED_QUICK_HANDLER(
             as ::core::ffi::c_long
             != 0
         {
-            if 0 != 0 {
+            if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _efree_8(ref_0 as *mut ::core::ffi::c_void);
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -98673,7 +98673,7 @@ unsafe extern "C" fn ZEND_SEND_FUNC_ARG_SPEC_VAR_UNUSED_HANDLER(
             zval_addref_p(varptr as *mut zval);
         } else {
             let mut _z: *mut zval = varptr;
-            let mut _ref: *mut zend_reference = (if 0 != 0 {
+            let mut _ref: *mut zend_reference = (if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -98783,7 +98783,7 @@ unsafe extern "C" fn ZEND_SEND_FUNC_ARG_SPEC_VAR_UNUSED_HANDLER(
             as ::core::ffi::c_long
             != 0
         {
-            if 0 != 0 {
+            if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _efree_8(ref_0 as *mut ::core::ffi::c_void);
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -99022,7 +99022,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_UNUSED_HANDLER(
             zval_addref_p(expr_ptr as *mut zval);
         } else {
             let mut _z: *mut zval = expr_ptr;
-            let mut _ref: *mut zend_reference = (if 0 != 0 {
+            let mut _ref: *mut zend_reference = (if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -99145,7 +99145,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_UNUSED_HANDLER(
                     (*_z1_0).value.counted = _gc_0;
                     (*_z1_0).u1.type_info = _t_0;
                     expr_ptr = &raw mut new_expr;
-                    if 0 != 0 {
+                    if false {
                         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                             _efree_8(ref_0 as *mut ::core::ffi::c_void);
                         } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -99427,7 +99427,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_VAR_UNUSED_HANDLER(
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     if IS_VAR != IS_UNUSED {
         size = crate::zend_type_core::init_array_size((*opline).extended_value);
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if size <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -99444,7 +99444,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_VAR_UNUSED_HANDLER(
         }
         return ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_UNUSED_HANDLER(execute_data, opline);
     } else {
-        let mut __arr_0: *mut zend_array = if 0 != 0 {
+        let mut __arr_0: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -99483,7 +99483,7 @@ unsafe extern "C" fn ZEND_SEPARATE_SPEC_VAR_UNUSED_HANDLER(
             let mut _t: uint32_t = (*_z2).u1.type_info;
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
-            if 0 != 0 {
+            if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _efree_8(ref_0 as *mut ::core::ffi::c_void);
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -99636,7 +99636,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_UNUSED_HANDLER(
                             zval_addref_p(value_ptr as *mut zval);
                         } else {
                             let mut _z: *mut zval = value_ptr;
-                            let mut _ref: *mut zend_reference = (if 0 != 0 {
+                            let mut _ref: *mut zend_reference = (if false {
                                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                                     _emalloc_8()
                                 } else if ::core::mem::size_of::<zend_reference>() as usize
@@ -99900,7 +99900,7 @@ unsafe extern "C" fn ZEND_MAKE_REF_SPEC_VAR_UNUSED_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            let mut _ref: *mut zend_reference = (if 0 != 0 {
+            let mut _ref: *mut zend_reference = (if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -99988,7 +99988,7 @@ unsafe extern "C" fn ZEND_MAKE_REF_SPEC_VAR_UNUSED_HANDLER(
                 zval_addref_p(op1 as *mut zval);
             } else {
                 let mut _z: *mut zval = op1;
-                let mut _ref_0: *mut zend_reference = (if 0 != 0 {
+                let mut _ref_0: *mut zend_reference = (if false {
                     if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                         _emalloc_8()
                     } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -100087,7 +100087,7 @@ unsafe extern "C" fn ZEND_MAKE_REF_SPEC_VAR_UNUSED_HANDLER(
             != 0
         {
             let mut _z_0: *mut zval = op1;
-            let mut _ref_1: *mut zend_reference = (if 0 != 0 {
+            let mut _ref_1: *mut zend_reference = (if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -100619,7 +100619,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_VAR_CV_HANDLER(
                     {
                         _zval_undefined_op1(execute_data);
                     }
-                    ht = if 0 != 0 {
+                    ht = if false {
                         if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                             _zend_new_array_0()
                         } else {
@@ -101758,7 +101758,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_CONST_HANDLER(
                                                                 (*_z2_0).u1.type_info;
                                                             (*_z1_0).value.counted = _gc_0;
                                                             (*_z1_0).u1.type_info = _t_0;
-                                                            if 0 != 0 {
+                                                            if false {
                                                                 if ::core::mem::size_of::<
                                                                     zend_reference,
                                                                 >(
@@ -102463,7 +102463,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_TMP_HANDLER(
                                                                 (*_z2_0).u1.type_info;
                                                             (*_z1_0).value.counted = _gc_0;
                                                             (*_z1_0).u1.type_info = _t_0;
-                                                            if 0 != 0 {
+                                                            if false {
                                                                 if ::core::mem::size_of::<
                                                                     zend_reference,
                                                                 >(
@@ -103176,7 +103176,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_VAR_HANDLER(
                                                                 (*_z2_0).u1.type_info;
                                                             (*_z1_0).value.counted = _gc_0;
                                                             (*_z1_0).u1.type_info = _t_0;
-                                                            if 0 != 0 {
+                                                            if false {
                                                                 if ::core::mem::size_of::<
                                                                     zend_reference,
                                                                 >(
@@ -103889,7 +103889,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_CV_HANDLER(
                                                                 (*_z2_0).u1.type_info;
                                                             (*_z1_0).value.counted = _gc_0;
                                                             (*_z1_0).u1.type_info = _t_0;
-                                                            if 0 != 0 {
+                                                            if false {
                                                                 if ::core::mem::size_of::<
                                                                     zend_reference,
                                                                 >(
@@ -104558,7 +104558,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_CONST_HANDLER(
                         }
                         current_block = 850175865728824115;
                     } else {
-                        let mut ht_0: *mut HashTable = if 0 != 0 {
+                        let mut ht_0: *mut HashTable = if false {
                             if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                                 _zend_new_array_0()
                             } else {
@@ -104944,7 +104944,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_TMP_HANDLER(
                         }
                         current_block = 10570719081292997246;
                     } else {
-                        let mut ht_0: *mut HashTable = if 0 != 0 {
+                        let mut ht_0: *mut HashTable = if false {
                             if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                                 _zend_new_array_0()
                             } else {
@@ -105328,7 +105328,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_VAR_HANDLER(
                         }
                         current_block = 10570719081292997246;
                     } else {
-                        let mut ht_0: *mut HashTable = if 0 != 0 {
+                        let mut ht_0: *mut HashTable = if false {
                             if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                                 _zend_new_array_0()
                             } else {
@@ -105696,7 +105696,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_CV_HANDLER(
                         }
                         current_block = 850175865728824115;
                     } else {
-                        let mut ht_0: *mut HashTable = if 0 != 0 {
+                        let mut ht_0: *mut HashTable = if false {
                             if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                                 _zend_new_array_0()
                             } else {
@@ -106530,7 +106530,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_CV_HANDLER(
             zval_addref_p(expr_ptr as *mut zval);
         } else {
             let mut _z: *mut zval = expr_ptr;
-            let mut _ref: *mut zend_reference = (if 0 != 0 {
+            let mut _ref: *mut zend_reference = (if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -106653,7 +106653,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_CV_HANDLER(
                     (*_z1_0).value.counted = _gc_0;
                     (*_z1_0).u1.type_info = _t_0;
                     expr_ptr = &raw mut new_expr;
-                    if 0 != 0 {
+                    if false {
                         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                             _efree_8(ref_0 as *mut ::core::ffi::c_void);
                         } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -106936,7 +106936,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_VAR_CV_HANDLER(
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     if IS_VAR != IS_UNUSED {
         size = crate::zend_type_core::init_array_size((*opline).extended_value);
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if size <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -106953,7 +106953,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_VAR_CV_HANDLER(
         }
         return ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_CV_HANDLER(execute_data, opline);
     } else {
-        let mut __arr_0: *mut zend_array = if 0 != 0 {
+        let mut __arr_0: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -107339,7 +107339,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_CV_HANDLER(
                             zval_addref_p(value_ptr as *mut zval);
                         } else {
                             let mut _z: *mut zval = value_ptr;
-                            let mut _ref: *mut zend_reference = (if 0 != 0 {
+                            let mut _ref: *mut zend_reference = (if false {
                                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                                     _emalloc_8()
                                 } else if ::core::mem::size_of::<zend_reference>() as usize
@@ -109741,7 +109741,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_CONST_HANDLER(
                                                                 (*_z2_0).u1.type_info;
                                                             (*_z1_0).value.counted = _gc_0;
                                                             (*_z1_0).u1.type_info = _t_0;
-                                                            if 0 != 0 {
+                                                            if false {
                                                                 if ::core::mem::size_of::<
                                                                     zend_reference,
                                                                 >(
@@ -110450,7 +110450,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_TMP_HANDLER(
                                                                 (*_z2_0).u1.type_info;
                                                             (*_z1_0).value.counted = _gc_0;
                                                             (*_z1_0).u1.type_info = _t_0;
-                                                            if 0 != 0 {
+                                                            if false {
                                                                 if ::core::mem::size_of::<
                                                                     zend_reference,
                                                                 >(
@@ -111167,7 +111167,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_VAR_HANDLER(
                                                                 (*_z2_0).u1.type_info;
                                                             (*_z1_0).value.counted = _gc_0;
                                                             (*_z1_0).u1.type_info = _t_0;
-                                                            if 0 != 0 {
+                                                            if false {
                                                                 if ::core::mem::size_of::<
                                                                     zend_reference,
                                                                 >(
@@ -111884,7 +111884,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_CV_HANDLER(
                                                                 (*_z2_0).u1.type_info;
                                                             (*_z1_0).value.counted = _gc_0;
                                                             (*_z1_0).u1.type_info = _t_0;
-                                                            if 0 != 0 {
+                                                            if false {
                                                                 if ::core::mem::size_of::<
                                                                     zend_reference,
                                                                 >(
@@ -112771,7 +112771,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_UNUSED_CONST_HANDLER(
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
-                            if 0 != 0 {
+                            if false {
                                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                                     _efree_8(ref_0 as *mut ::core::ffi::c_void);
                                 } else if ::core::mem::size_of::<zend_reference>() as usize
@@ -113793,7 +113793,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_UNUSED_CONST_HANDLER(
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     if IS_UNUSED != IS_UNUSED {
         size = crate::zend_type_core::init_array_size((*opline).extended_value);
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if size <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -113810,7 +113810,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_UNUSED_CONST_HANDLER(
         }
         return ZEND_NULL_HANDLER(execute_data, opline);
     } else {
-        let mut __arr_0: *mut zend_array = if 0 != 0 {
+        let mut __arr_0: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -114118,7 +114118,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_CONST_HANDLER(
                             zval_addref_p(value_ptr as *mut zval);
                         } else {
                             let mut _z: *mut zval = value_ptr;
-                            let mut _ref: *mut zend_reference = (if 0 != 0 {
+                            let mut _ref: *mut zend_reference = (if false {
                                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                                     _emalloc_8()
                                 } else if ::core::mem::size_of::<zend_reference>() as usize
@@ -116473,7 +116473,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CONST_HANDLER(
                                                                 (*_z2_0).u1.type_info;
                                                             (*_z1_0).value.counted = _gc_0;
                                                             (*_z1_0).u1.type_info = _t_0;
-                                                            if 0 != 0 {
+                                                            if false {
                                                                 if ::core::mem::size_of::<
                                                                     zend_reference,
                                                                 >(
@@ -117178,7 +117178,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_TMP_HANDLER(
                                                                 (*_z2_0).u1.type_info;
                                                             (*_z1_0).value.counted = _gc_0;
                                                             (*_z1_0).u1.type_info = _t_0;
-                                                            if 0 != 0 {
+                                                            if false {
                                                                 if ::core::mem::size_of::<
                                                                     zend_reference,
                                                                 >(
@@ -117891,7 +117891,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_VAR_HANDLER(
                                                                 (*_z2_0).u1.type_info;
                                                             (*_z1_0).value.counted = _gc_0;
                                                             (*_z1_0).u1.type_info = _t_0;
-                                                            if 0 != 0 {
+                                                            if false {
                                                                 if ::core::mem::size_of::<
                                                                     zend_reference,
                                                                 >(
@@ -118604,7 +118604,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CV_HANDLER(
                                                                 (*_z2_0).u1.type_info;
                                                             (*_z1_0).value.counted = _gc_0;
                                                             (*_z1_0).u1.type_info = _t_0;
-                                                            if 0 != 0 {
+                                                            if false {
                                                                 if ::core::mem::size_of::<
                                                                     zend_reference,
                                                                 >(
@@ -119504,7 +119504,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_UNUSED_TMPVAR_HANDLER(
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
-                            if 0 != 0 {
+                            if false {
                                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                                     _efree_8(ref_0 as *mut ::core::ffi::c_void);
                                 } else if ::core::mem::size_of::<zend_reference>() as usize
@@ -120136,7 +120136,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_UNUSED_TMPVAR_HANDLER(
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     if IS_UNUSED != IS_UNUSED {
         size = crate::zend_type_core::init_array_size((*opline).extended_value);
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if size <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -120153,7 +120153,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_UNUSED_TMPVAR_HANDLER(
         }
         return ZEND_NULL_HANDLER(execute_data, opline);
     } else {
-        let mut __arr_0: *mut zend_array = if 0 != 0 {
+        let mut __arr_0: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -120467,7 +120467,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_TMPVAR_HANDLER(
                             zval_addref_p(value_ptr as *mut zval);
                         } else {
                             let mut _z: *mut zval = value_ptr;
-                            let mut _ref: *mut zend_reference = (if 0 != 0 {
+                            let mut _ref: *mut zend_reference = (if false {
                                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                                     _emalloc_8()
                                 } else if ::core::mem::size_of::<zend_reference>() as usize
@@ -121392,7 +121392,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_UNUSED_UNUSED_HANDLER(
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     if IS_UNUSED != IS_UNUSED {
         size = crate::zend_type_core::init_array_size((*opline).extended_value);
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if size <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -121409,7 +121409,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_UNUSED_UNUSED_HANDLER(
         }
         return ZEND_NULL_HANDLER(execute_data, opline);
     } else {
-        let mut __arr_0: *mut zend_array = if 0 != 0 {
+        let mut __arr_0: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -121495,7 +121495,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_UNUSED_HANDLER(
                             zval_addref_p(value_ptr as *mut zval);
                         } else {
                             let mut _z: *mut zval = value_ptr;
-                            let mut _ref: *mut zend_reference = (if 0 != 0 {
+                            let mut _ref: *mut zend_reference = (if false {
                                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                                     _emalloc_8()
                                 } else if ::core::mem::size_of::<zend_reference>() as usize
@@ -121975,7 +121975,7 @@ unsafe extern "C" fn ZEND_FUNC_GET_ARGS_SPEC_UNUSED_UNUSED_HANDLER(
     if crate::zend_type_core::value_is_nonzero(result_size) {
         (*execute_data).opline = opline as *const zend_op;
         let mut first_extra_arg: uint32_t = (*(*execute_data).func).op_array.num_args;
-        ht = (if 0 != 0 {
+        ht = (if false {
             if result_size <= HT_MIN_SIZE as uint32_t {
                 _zend_new_array_0()
             } else {
@@ -123880,7 +123880,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_CONST_HANDLER(
                                                                 (*_z2_0).u1.type_info;
                                                             (*_z1_0).value.counted = _gc_0;
                                                             (*_z1_0).u1.type_info = _t_0;
-                                                            if 0 != 0 {
+                                                            if false {
                                                                 if ::core::mem::size_of::<
                                                                     zend_reference,
                                                                 >(
@@ -124581,7 +124581,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_TMP_HANDLER(
                                                                 (*_z2_0).u1.type_info;
                                                             (*_z1_0).value.counted = _gc_0;
                                                             (*_z1_0).u1.type_info = _t_0;
-                                                            if 0 != 0 {
+                                                            if false {
                                                                 if ::core::mem::size_of::<
                                                                     zend_reference,
                                                                 >(
@@ -125290,7 +125290,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_VAR_HANDLER(
                                                                 (*_z2_0).u1.type_info;
                                                             (*_z1_0).value.counted = _gc_0;
                                                             (*_z1_0).u1.type_info = _t_0;
-                                                            if 0 != 0 {
+                                                            if false {
                                                                 if ::core::mem::size_of::<
                                                                     zend_reference,
                                                                 >(
@@ -125999,7 +125999,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_CV_HANDLER(
                                                                 (*_z2_0).u1.type_info;
                                                             (*_z1_0).value.counted = _gc_0;
                                                             (*_z1_0).u1.type_info = _t_0;
-                                                            if 0 != 0 {
+                                                            if false {
                                                                 if ::core::mem::size_of::<
                                                                     zend_reference,
                                                                 >(
@@ -126880,7 +126880,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_UNUSED_CV_HANDLER(
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
-                            if 0 != 0 {
+                            if false {
                                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                                     _efree_8(ref_0 as *mut ::core::ffi::c_void);
                                 } else if ::core::mem::size_of::<zend_reference>() as usize
@@ -127471,7 +127471,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_UNUSED_CV_HANDLER(
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     if IS_UNUSED != IS_UNUSED {
         size = crate::zend_type_core::init_array_size((*opline).extended_value);
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if size <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -127488,7 +127488,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_UNUSED_CV_HANDLER(
         }
         return ZEND_NULL_HANDLER(execute_data, opline);
     } else {
-        let mut __arr_0: *mut zend_array = if 0 != 0 {
+        let mut __arr_0: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -127794,7 +127794,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_CV_HANDLER(
                             zval_addref_p(value_ptr as *mut zval);
                         } else {
                             let mut _z: *mut zval = value_ptr;
-                            let mut _ref: *mut zend_reference = (if 0 != 0 {
+                            let mut _ref: *mut zend_reference = (if false {
                                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                                     _emalloc_8()
                                 } else if ::core::mem::size_of::<zend_reference>() as usize
@@ -128956,7 +128956,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_CV_HANDLER(
             as ::core::ffi::c_long
             != 0
         {
-            if 0 != 0 {
+            if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _efree_8(ref_1 as *mut ::core::ffi::c_void);
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -129077,7 +129077,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_CV_HANDLER(
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
             } else {
-                let mut _ref: *mut zend_reference = (if 0 != 0 {
+                let mut _ref: *mut zend_reference = (if false {
                     if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                         _emalloc_8()
                     } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -129179,7 +129179,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_CV_HANDLER(
                         as *const ::core::ffi::c_char,
                 );
                 if crate::zend_type_core::ptr_is_present(return_value.is_null()) {
-                    let mut _ref_0: *mut zend_reference = (if 0 != 0 {
+                    let mut _ref_0: *mut zend_reference = (if false {
                         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                             _emalloc_8()
                         } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -129298,7 +129298,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_CV_HANDLER(
                         zval_addref_p(retval_ptr as *mut zval);
                     } else {
                         let mut _z: *mut zval = retval_ptr;
-                        let mut _ref_1: *mut zend_reference = (if 0 != 0 {
+                        let mut _ref_1: *mut zend_reference = (if false {
                             if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                                 _emalloc_8()
                             } else if ::core::mem::size_of::<zend_reference>() as usize
@@ -129509,7 +129509,7 @@ unsafe extern "C" fn ZEND_GENERATOR_RETURN_SPEC_CV_HANDLER(
             as ::core::ffi::c_long
             != 0
         {
-            if 0 != 0 {
+            if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _efree_8(ref_0 as *mut ::core::ffi::c_void);
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -129689,7 +129689,7 @@ unsafe extern "C" fn ZEND_SEND_USER_SPEC_CV_HANDLER(
         if crate::zend_type_core::zval_type_flags_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
             zval_addref_p(_pz as *mut zval);
         }
-        let mut _ref: *mut zend_reference = (if 0 != 0 {
+        let mut _ref: *mut zend_reference = (if false {
             if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -130045,7 +130045,7 @@ unsafe extern "C" fn ZEND_INCLUDE_OR_EVAL_SPEC_CV_HANDLER(
     if crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         if new_op_array != ZEND_FAKE_OP_ARRAY && crate::zend_type_core::ptr_is_present(new_op_array.is_null()) {
             destroy_op_array(new_op_array);
-            if 0 != 0 {
+            if false {
                 if ::core::mem::size_of::<zend_op_array>() as usize <= 8 as usize {
                     _efree_8(new_op_array as *mut ::core::ffi::c_void);
                 } else if ::core::mem::size_of::<zend_op_array>() as usize <= 16 as usize {
@@ -130181,7 +130181,7 @@ unsafe extern "C" fn ZEND_INCLUDE_OR_EVAL_SPEC_CV_HANDLER(
         }
         zend_destroy_static_vars(new_op_array);
         destroy_op_array(new_op_array);
-        if 0 != 0 {
+        if false {
             if ::core::mem::size_of::<zend_op_array>() as usize <= 8 as usize {
                 _efree_8(new_op_array as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<zend_op_array>() as usize <= 16 as usize {
@@ -130296,7 +130296,7 @@ unsafe extern "C" fn ZEND_INCLUDE_OR_EVAL_SPEC_CV_HANDLER(
         }
         zend_destroy_static_vars(new_op_array);
         destroy_op_array(new_op_array);
-        if 0 != 0 {
+        if false {
             if ::core::mem::size_of::<zend_op_array>() as usize <= 8 as usize {
                 _efree_8(new_op_array as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<zend_op_array>() as usize <= 16 as usize {
@@ -130597,7 +130597,7 @@ unsafe extern "C" fn ZEND_FE_RESET_RW_SPEC_CV_HANDLER(
     {
         if IS_CV == IS_VAR || IS_CV == IS_CV {
             if array_ptr == array_ref {
-                let mut _ref: *mut zend_reference = (if 0 != 0 {
+                let mut _ref: *mut zend_reference = (if false {
                     if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                         _emalloc_8()
                     } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -130694,7 +130694,7 @@ unsafe extern "C" fn ZEND_FE_RESET_RW_SPEC_CV_HANDLER(
             array_ref = (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval;
-            let mut _ref_0: *mut zend_reference = (if 0 != 0 {
+            let mut _ref_0: *mut zend_reference = (if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -130833,7 +130833,7 @@ unsafe extern "C" fn ZEND_FE_RESET_RW_SPEC_CV_HANDLER(
             }
             if IS_CV == IS_VAR || IS_CV == IS_CV {
                 if array_ptr == array_ref {
-                    let mut _ref_1: *mut zend_reference = (if 0 != 0 {
+                    let mut _ref_1: *mut zend_reference = (if false {
                         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                             _emalloc_8()
                         } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -131133,7 +131133,7 @@ unsafe extern "C" fn ZEND_JMP_SET_SPEC_CV_HANDLER(
                 as ::core::ffi::c_long
                 != 0
             {
-                if 0 != 0 {
+                if false {
                     if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                         _efree_8(ref_0 as *mut ::core::ffi::c_void);
                     } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -131275,7 +131275,7 @@ unsafe extern "C" fn ZEND_COALESCE_SPEC_CV_HANDLER(
                 as ::core::ffi::c_long
                 != 0
             {
-                if 0 != 0 {
+                if false {
                     if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                         _efree_8(ref_0 as *mut ::core::ffi::c_void);
                     } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -131379,7 +131379,7 @@ unsafe extern "C" fn ZEND_COALESCE_SPEC_CV_HANDLER(
             as ::core::ffi::c_long
             != 0
         {
-            if 0 != 0 {
+            if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _efree_8(ref_0 as *mut ::core::ffi::c_void);
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -131585,7 +131585,7 @@ unsafe extern "C" fn ZEND_QM_ASSIGN_SPEC_CV_HANDLER(
                 as ::core::ffi::c_long
                 != 0
             {
-                if 0 != 0 {
+                if false {
                     if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                         _efree_8((*value).value.ref_0 as *mut ::core::ffi::c_void);
                     } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -132383,7 +132383,7 @@ unsafe extern "C" fn ZEND_BIND_STATIC_SPEC_CV_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            let mut ref_0: *mut zend_reference = (if 0 != 0 {
+            let mut ref_0: *mut zend_reference = (if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -134315,7 +134315,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_CV_CONST_HANDLER(
                     {
                         _zval_undefined_op1(execute_data);
                     }
-                    ht = if 0 != 0 {
+                    ht = if false {
                         if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                             _zend_new_array_0()
                         } else {
@@ -136346,7 +136346,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_CONST_HANDLER(
                                                                 (*_z2_0).u1.type_info;
                                                             (*_z1_0).value.counted = _gc_0;
                                                             (*_z1_0).u1.type_info = _t_0;
-                                                            if 0 != 0 {
+                                                            if false {
                                                                 if ::core::mem::size_of::<
                                                                     zend_reference,
                                                                 >(
@@ -137056,7 +137056,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_TMP_HANDLER(
                                                                 (*_z2_0).u1.type_info;
                                                             (*_z1_0).value.counted = _gc_0;
                                                             (*_z1_0).u1.type_info = _t_0;
-                                                            if 0 != 0 {
+                                                            if false {
                                                                 if ::core::mem::size_of::<
                                                                     zend_reference,
                                                                 >(
@@ -137774,7 +137774,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_VAR_HANDLER(
                                                                 (*_z2_0).u1.type_info;
                                                             (*_z1_0).value.counted = _gc_0;
                                                             (*_z1_0).u1.type_info = _t_0;
-                                                            if 0 != 0 {
+                                                            if false {
                                                                 if ::core::mem::size_of::<
                                                                     zend_reference,
                                                                 >(
@@ -138492,7 +138492,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_CV_HANDLER(
                                                                 (*_z2_0).u1.type_info;
                                                             (*_z1_0).value.counted = _gc_0;
                                                             (*_z1_0).u1.type_info = _t_0;
-                                                            if 0 != 0 {
+                                                            if false {
                                                                 if ::core::mem::size_of::<
                                                                     zend_reference,
                                                                 >(
@@ -139166,7 +139166,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_CONST_HANDLER(
                         }
                         current_block = 850175865728824115;
                     } else {
-                        let mut ht_0: *mut HashTable = if 0 != 0 {
+                        let mut ht_0: *mut HashTable = if false {
                             if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                                 _zend_new_array_0()
                             } else {
@@ -139555,7 +139555,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_TMP_HANDLER(
                         }
                         current_block = 10570719081292997246;
                     } else {
-                        let mut ht_0: *mut HashTable = if 0 != 0 {
+                        let mut ht_0: *mut HashTable = if false {
                             if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                                 _zend_new_array_0()
                             } else {
@@ -139942,7 +139942,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_VAR_HANDLER(
                         }
                         current_block = 10570719081292997246;
                     } else {
-                        let mut ht_0: *mut HashTable = if 0 != 0 {
+                        let mut ht_0: *mut HashTable = if false {
                             if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                                 _zend_new_array_0()
                             } else {
@@ -140313,7 +140313,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_CV_HANDLER(
                         }
                         current_block = 850175865728824115;
                     } else {
-                        let mut ht_0: *mut HashTable = if 0 != 0 {
+                        let mut ht_0: *mut HashTable = if false {
                             if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                                 _zend_new_array_0()
                             } else {
@@ -141156,7 +141156,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CV_CONST_HANDLER(
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
-                            if 0 != 0 {
+                            if false {
                                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                                     _efree_8(ref_0 as *mut ::core::ffi::c_void);
                                 } else if ::core::mem::size_of::<zend_reference>() as usize
@@ -141542,7 +141542,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_SPEC_CV_CONST_HANDLER(
             as ::core::ffi::c_long
             != 0
         {
-            if 0 != 0 {
+            if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _efree_8(ref_0 as *mut ::core::ffi::c_void);
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -141667,7 +141667,7 @@ unsafe extern "C" fn ZEND_SEND_REF_SPEC_CV_CONST_HANDLER(
         zval_addref_p(varptr as *mut zval);
     } else {
         let mut _z: *mut zval = varptr;
-        let mut _ref: *mut zend_reference = (if 0 != 0 {
+        let mut _ref: *mut zend_reference = (if false {
             if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -141814,7 +141814,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_CV_CONST_HANDLER(
                 zval_addref_p(varptr as *mut zval);
             } else {
                 let mut _z: *mut zval = varptr;
-                let mut _ref: *mut zend_reference = (if 0 != 0 {
+                let mut _ref: *mut zend_reference = (if false {
                     if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                         _emalloc_8()
                     } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -141955,7 +141955,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_CV_CONST_HANDLER(
             as ::core::ffi::c_long
             != 0
         {
-            if 0 != 0 {
+            if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _efree_8(ref_0 as *mut ::core::ffi::c_void);
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -142066,7 +142066,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_CONST_HANDLER(
             zval_addref_p(expr_ptr as *mut zval);
         } else {
             let mut _z: *mut zval = expr_ptr;
-            let mut _ref: *mut zend_reference = (if 0 != 0 {
+            let mut _ref: *mut zend_reference = (if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -142185,7 +142185,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_CONST_HANDLER(
                     (*_z1_0).value.counted = _gc_0;
                     (*_z1_0).u1.type_info = _t_0;
                     expr_ptr = &raw mut new_expr;
-                    if 0 != 0 {
+                    if false {
                         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                             _efree_8(ref_0 as *mut ::core::ffi::c_void);
                         } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -142469,7 +142469,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_CV_CONST_HANDLER(
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     if IS_CV != IS_UNUSED {
         size = crate::zend_type_core::init_array_size((*opline).extended_value);
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if size <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -142486,7 +142486,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_CV_CONST_HANDLER(
         }
         return ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_CONST_HANDLER(execute_data, opline);
     } else {
-        let mut __arr_0: *mut zend_array = if 0 != 0 {
+        let mut __arr_0: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -143555,7 +143555,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_CONST_HANDLER(
                             zval_addref_p(value_ptr as *mut zval);
                         } else {
                             let mut _z: *mut zval = value_ptr;
-                            let mut _ref: *mut zend_reference = (if 0 != 0 {
+                            let mut _ref: *mut zend_reference = (if false {
                                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                                     _emalloc_8()
                                 } else if ::core::mem::size_of::<zend_reference>() as usize
@@ -143904,7 +143904,7 @@ unsafe extern "C" fn ZEND_BIND_GLOBAL_SPEC_CV_CONST_HANDLER(
             != 0
         {
             let mut _z: *mut zval = value;
-            let mut _ref: *mut zend_reference = (if 0 != 0 {
+            let mut _ref: *mut zend_reference = (if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -146429,7 +146429,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_CV_TMPVAR_HANDLER(
                     {
                         _zval_undefined_op1(execute_data);
                     }
-                    ht = if 0 != 0 {
+                    ht = if false {
                         if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                             _zend_new_array_0()
                         } else {
@@ -148485,7 +148485,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CONST_HANDLER(
                                                                 (*_z2_0).u1.type_info;
                                                             (*_z1_0).value.counted = _gc_0;
                                                             (*_z1_0).u1.type_info = _t_0;
-                                                            if 0 != 0 {
+                                                            if false {
                                                                 if ::core::mem::size_of::<
                                                                     zend_reference,
                                                                 >(
@@ -149191,7 +149191,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
                                                                 (*_z2_0).u1.type_info;
                                                             (*_z1_0).value.counted = _gc_0;
                                                             (*_z1_0).u1.type_info = _t_0;
-                                                            if 0 != 0 {
+                                                            if false {
                                                                 if ::core::mem::size_of::<
                                                                     zend_reference,
                                                                 >(
@@ -149905,7 +149905,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
                                                                 (*_z2_0).u1.type_info;
                                                             (*_z1_0).value.counted = _gc_0;
                                                             (*_z1_0).u1.type_info = _t_0;
-                                                            if 0 != 0 {
+                                                            if false {
                                                                 if ::core::mem::size_of::<
                                                                     zend_reference,
                                                                 >(
@@ -150619,7 +150619,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
                                                                 (*_z2_0).u1.type_info;
                                                             (*_z1_0).value.counted = _gc_0;
                                                             (*_z1_0).u1.type_info = _t_0;
-                                                            if 0 != 0 {
+                                                            if false {
                                                                 if ::core::mem::size_of::<
                                                                     zend_reference,
                                                                 >(
@@ -151287,7 +151287,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_CONST_HANDLER(
                         }
                         current_block = 850175865728824115;
                     } else {
-                        let mut ht_0: *mut HashTable = if 0 != 0 {
+                        let mut ht_0: *mut HashTable = if false {
                             if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                                 _zend_new_array_0()
                             } else {
@@ -151671,7 +151671,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
                         }
                         current_block = 10570719081292997246;
                     } else {
-                        let mut ht_0: *mut HashTable = if 0 != 0 {
+                        let mut ht_0: *mut HashTable = if false {
                             if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                                 _zend_new_array_0()
                             } else {
@@ -152053,7 +152053,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
                         }
                         current_block = 10570719081292997246;
                     } else {
-                        let mut ht_0: *mut HashTable = if 0 != 0 {
+                        let mut ht_0: *mut HashTable = if false {
                             if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                                 _zend_new_array_0()
                             } else {
@@ -152419,7 +152419,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
                         }
                         current_block = 850175865728824115;
                     } else {
-                        let mut ht_0: *mut HashTable = if 0 != 0 {
+                        let mut ht_0: *mut HashTable = if false {
                             if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                                 _zend_new_array_0()
                             } else {
@@ -153163,7 +153163,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CV_TMPVAR_HANDLER(
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
-                            if 0 != 0 {
+                            if false {
                                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                                     _efree_8(ref_0 as *mut ::core::ffi::c_void);
                                 } else if ::core::mem::size_of::<zend_reference>() as usize
@@ -153506,7 +153506,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_TMPVAR_HANDLER(
             zval_addref_p(expr_ptr as *mut zval);
         } else {
             let mut _z: *mut zval = expr_ptr;
-            let mut _ref: *mut zend_reference = (if 0 != 0 {
+            let mut _ref: *mut zend_reference = (if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -153625,7 +153625,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_TMPVAR_HANDLER(
                     (*_z1_0).value.counted = _gc_0;
                     (*_z1_0).u1.type_info = _t_0;
                     expr_ptr = &raw mut new_expr;
-                    if 0 != 0 {
+                    if false {
                         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                             _efree_8(ref_0 as *mut ::core::ffi::c_void);
                         } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -153909,7 +153909,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_CV_TMPVAR_HANDLER(
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     if IS_CV != IS_UNUSED {
         size = crate::zend_type_core::init_array_size((*opline).extended_value);
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if size <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -153926,7 +153926,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_CV_TMPVAR_HANDLER(
         }
         return ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_TMPVAR_HANDLER(execute_data, opline);
     } else {
-        let mut __arr_0: *mut zend_array = if 0 != 0 {
+        let mut __arr_0: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -154878,7 +154878,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_TMPVAR_HANDLER(
                             zval_addref_p(value_ptr as *mut zval);
                         } else {
                             let mut _z: *mut zval = value_ptr;
-                            let mut _ref: *mut zend_reference = (if 0 != 0 {
+                            let mut _ref: *mut zend_reference = (if false {
                                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                                     _emalloc_8()
                                 } else if ::core::mem::size_of::<zend_reference>() as usize
@@ -155929,7 +155929,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_CV_UNUSED_HANDLER(
                     {
                         _zval_undefined_op1(execute_data);
                     }
-                    ht = if 0 != 0 {
+                    ht = if false {
                         if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                             _zend_new_array_0()
                         } else {
@@ -156630,7 +156630,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_CONST_HANDLER(
                         }
                         current_block = 850175865728824115;
                     } else {
-                        let mut ht_0: *mut HashTable = if 0 != 0 {
+                        let mut ht_0: *mut HashTable = if false {
                             if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                                 _zend_new_array_0()
                             } else {
@@ -157009,7 +157009,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_TMP_HANDLER(
                         }
                         current_block = 10570719081292997246;
                     } else {
-                        let mut ht_0: *mut HashTable = if 0 != 0 {
+                        let mut ht_0: *mut HashTable = if false {
                             if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                                 _zend_new_array_0()
                             } else {
@@ -157386,7 +157386,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_VAR_HANDLER(
                         }
                         current_block = 10570719081292997246;
                     } else {
-                        let mut ht_0: *mut HashTable = if 0 != 0 {
+                        let mut ht_0: *mut HashTable = if false {
                             if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                                 _zend_new_array_0()
                             } else {
@@ -157747,7 +157747,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_CV_HANDLER(
                         }
                         current_block = 850175865728824115;
                     } else {
-                        let mut ht_0: *mut HashTable = if 0 != 0 {
+                        let mut ht_0: *mut HashTable = if false {
                             if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                                 _zend_new_array_0()
                             } else {
@@ -158078,7 +158078,7 @@ unsafe extern "C" fn ZEND_VERIFY_RETURN_TYPE_SPEC_CV_UNUSED_HANDLER(
                     let mut _t_0: uint32_t = (*_z2_0).u1.type_info;
                     (*_z1_0).value.counted = _gc_0;
                     (*_z1_0).u1.type_info = _t_0;
-                    if 0 != 0 {
+                    if false {
                         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                             _efree_8(ref_1 as *mut ::core::ffi::c_void);
                         } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -158296,7 +158296,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_SPEC_CV_UNUSED_HANDLER(
             as ::core::ffi::c_long
             != 0
         {
-            if 0 != 0 {
+            if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _efree_8(ref_0 as *mut ::core::ffi::c_void);
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -158421,7 +158421,7 @@ unsafe extern "C" fn ZEND_SEND_REF_SPEC_CV_UNUSED_HANDLER(
         zval_addref_p(varptr as *mut zval);
     } else {
         let mut _z: *mut zval = varptr;
-        let mut _ref: *mut zend_reference = (if 0 != 0 {
+        let mut _ref: *mut zend_reference = (if false {
             if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -158568,7 +158568,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_CV_UNUSED_HANDLER(
                 zval_addref_p(varptr as *mut zval);
             } else {
                 let mut _z: *mut zval = varptr;
-                let mut _ref: *mut zend_reference = (if 0 != 0 {
+                let mut _ref: *mut zend_reference = (if false {
                     if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                         _emalloc_8()
                     } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -158709,7 +158709,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_CV_UNUSED_HANDLER(
             as ::core::ffi::c_long
             != 0
         {
-            if 0 != 0 {
+            if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _efree_8(ref_0 as *mut ::core::ffi::c_void);
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -158860,7 +158860,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_CV_UNUSED_QUICK_HANDLER(
                 zval_addref_p(varptr as *mut zval);
             } else {
                 let mut _z: *mut zval = varptr;
-                let mut _ref: *mut zend_reference = (if 0 != 0 {
+                let mut _ref: *mut zend_reference = (if false {
                     if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                         _emalloc_8()
                     } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -159001,7 +159001,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_CV_UNUSED_QUICK_HANDLER(
             as ::core::ffi::c_long
             != 0
         {
-            if 0 != 0 {
+            if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _efree_8(ref_0 as *mut ::core::ffi::c_void);
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -159112,7 +159112,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_UNUSED_HANDLER(
             zval_addref_p(expr_ptr as *mut zval);
         } else {
             let mut _z: *mut zval = expr_ptr;
-            let mut _ref: *mut zend_reference = (if 0 != 0 {
+            let mut _ref: *mut zend_reference = (if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -159231,7 +159231,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_UNUSED_HANDLER(
                     (*_z1_0).value.counted = _gc_0;
                     (*_z1_0).u1.type_info = _t_0;
                     expr_ptr = &raw mut new_expr;
-                    if 0 != 0 {
+                    if false {
                         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                             _efree_8(ref_0 as *mut ::core::ffi::c_void);
                         } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -159513,7 +159513,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_CV_UNUSED_HANDLER(
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     if IS_CV != IS_UNUSED {
         size = crate::zend_type_core::init_array_size((*opline).extended_value);
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if size <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -159530,7 +159530,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_CV_UNUSED_HANDLER(
         }
         return ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_UNUSED_HANDLER(execute_data, opline);
     } else {
-        let mut __arr_0: *mut zend_array = if 0 != 0 {
+        let mut __arr_0: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -160241,7 +160241,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_UNUSED_HANDLER(
                             zval_addref_p(value_ptr as *mut zval);
                         } else {
                             let mut _z: *mut zval = value_ptr;
-                            let mut _ref: *mut zend_reference = (if 0 != 0 {
+                            let mut _ref: *mut zend_reference = (if false {
                                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                                     _emalloc_8()
                                 } else if ::core::mem::size_of::<zend_reference>() as usize
@@ -160513,7 +160513,7 @@ unsafe extern "C" fn ZEND_MAKE_REF_SPEC_CV_UNUSED_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            let mut _ref: *mut zend_reference = (if 0 != 0 {
+            let mut _ref: *mut zend_reference = (if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -160601,7 +160601,7 @@ unsafe extern "C" fn ZEND_MAKE_REF_SPEC_CV_UNUSED_HANDLER(
                 zval_addref_p(op1 as *mut zval);
             } else {
                 let mut _z: *mut zval = op1;
-                let mut _ref_0: *mut zend_reference = (if 0 != 0 {
+                let mut _ref_0: *mut zend_reference = (if false {
                     if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                         _emalloc_8()
                     } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -160700,7 +160700,7 @@ unsafe extern "C" fn ZEND_MAKE_REF_SPEC_CV_UNUSED_HANDLER(
             != 0
         {
             let mut _z_0: *mut zval = op1;
-            let mut _ref_1: *mut zend_reference = (if 0 != 0 {
+            let mut _ref_1: *mut zend_reference = (if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -162566,7 +162566,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_CV_CV_HANDLER(
                     {
                         _zval_undefined_op1(execute_data);
                     }
-                    ht = if 0 != 0 {
+                    ht = if false {
                         if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                             _zend_new_array_0()
                         } else {
@@ -164565,7 +164565,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_CONST_HANDLER(
                                                                 (*_z2_0).u1.type_info;
                                                             (*_z1_0).value.counted = _gc_0;
                                                             (*_z1_0).u1.type_info = _t_0;
-                                                            if 0 != 0 {
+                                                            if false {
                                                                 if ::core::mem::size_of::<
                                                                     zend_reference,
                                                                 >(
@@ -165267,7 +165267,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_TMP_HANDLER(
                                                                 (*_z2_0).u1.type_info;
                                                             (*_z1_0).value.counted = _gc_0;
                                                             (*_z1_0).u1.type_info = _t_0;
-                                                            if 0 != 0 {
+                                                            if false {
                                                                 if ::core::mem::size_of::<
                                                                     zend_reference,
                                                                 >(
@@ -165977,7 +165977,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_VAR_HANDLER(
                                                                 (*_z2_0).u1.type_info;
                                                             (*_z1_0).value.counted = _gc_0;
                                                             (*_z1_0).u1.type_info = _t_0;
-                                                            if 0 != 0 {
+                                                            if false {
                                                                 if ::core::mem::size_of::<
                                                                     zend_reference,
                                                                 >(
@@ -166687,7 +166687,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_CV_HANDLER(
                                                                 (*_z2_0).u1.type_info;
                                                             (*_z1_0).value.counted = _gc_0;
                                                             (*_z1_0).u1.type_info = _t_0;
-                                                            if 0 != 0 {
+                                                            if false {
                                                                 if ::core::mem::size_of::<
                                                                     zend_reference,
                                                                 >(
@@ -167353,7 +167353,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_CONST_HANDLER(
                         }
                         current_block = 850175865728824115;
                     } else {
-                        let mut ht_0: *mut HashTable = if 0 != 0 {
+                        let mut ht_0: *mut HashTable = if false {
                             if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                                 _zend_new_array_0()
                             } else {
@@ -167736,7 +167736,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_TMP_HANDLER(
                         }
                         current_block = 10570719081292997246;
                     } else {
-                        let mut ht_0: *mut HashTable = if 0 != 0 {
+                        let mut ht_0: *mut HashTable = if false {
                             if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                                 _zend_new_array_0()
                             } else {
@@ -168117,7 +168117,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_VAR_HANDLER(
                         }
                         current_block = 10570719081292997246;
                     } else {
-                        let mut ht_0: *mut HashTable = if 0 != 0 {
+                        let mut ht_0: *mut HashTable = if false {
                             if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                                 _zend_new_array_0()
                             } else {
@@ -168482,7 +168482,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_CV_HANDLER(
                         }
                         current_block = 850175865728824115;
                     } else {
-                        let mut ht_0: *mut HashTable = if 0 != 0 {
+                        let mut ht_0: *mut HashTable = if false {
                             if 8 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                                 _zend_new_array_0()
                             } else {
@@ -169389,7 +169389,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CV_CV_HANDLER(
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
-                            if 0 != 0 {
+                            if false {
                                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                                     _efree_8(ref_0 as *mut ::core::ffi::c_void);
                                 } else if ::core::mem::size_of::<zend_reference>() as usize
@@ -169715,7 +169715,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_CV_HANDLER(
             zval_addref_p(expr_ptr as *mut zval);
         } else {
             let mut _z: *mut zval = expr_ptr;
-            let mut _ref: *mut zend_reference = (if 0 != 0 {
+            let mut _ref: *mut zend_reference = (if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -169834,7 +169834,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_CV_HANDLER(
                     (*_z1_0).value.counted = _gc_0;
                     (*_z1_0).u1.type_info = _t_0;
                     expr_ptr = &raw mut new_expr;
-                    if 0 != 0 {
+                    if false {
                         if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                             _efree_8(ref_0 as *mut ::core::ffi::c_void);
                         } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -170117,7 +170117,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_CV_CV_HANDLER(
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     if IS_CV != IS_UNUSED {
         size = crate::zend_type_core::init_array_size((*opline).extended_value);
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if size <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -170134,7 +170134,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_CV_CV_HANDLER(
         }
         return ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_CV_HANDLER(execute_data, opline);
     } else {
-        let mut __arr_0: *mut zend_array = if 0 != 0 {
+        let mut __arr_0: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -171058,7 +171058,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_CV_HANDLER(
                             zval_addref_p(value_ptr as *mut zval);
                         } else {
                             let mut _z: *mut zval = value_ptr;
-                            let mut _ref: *mut zend_reference = (if 0 != 0 {
+                            let mut _ref: *mut zend_reference = (if false {
                                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                                     _emalloc_8()
                                 } else if ::core::mem::size_of::<zend_reference>() as usize
@@ -197483,7 +197483,7 @@ unsafe extern "C" fn smart_str_falloc(
         343853674978013090 => {
             if persistent {
                 let mut success: bool = smart_str_frealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -197494,7 +197494,7 @@ unsafe extern "C" fn smart_str_falloc(
                 }
             } else {
                 let mut success_0: bool = smart_str_ferealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -197537,7 +197537,7 @@ unsafe extern "C" fn smart_str_fappendl_ex(
     mut fallible: bool,
 ) -> bool {
     let mut new_len: size_t = smart_str_falloc(dest, len, persistent, fallible);
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int

@@ -1981,7 +1981,7 @@ unsafe extern "C" fn zend_ssa_is_no_val_use(
         15240798224410183470 => {}
         _ => return (*ssa_op).op1_use != var && (*ssa_op).op2_use != var,
     }
-    return 0 as ::core::ffi::c_int != 0;
+    return false;
 }
 pub const ZEND_BITSET_ELM_SIZE: ::core::ffi::c_ulong = ::core::mem::size_of::<zend_ulong>() as ::core::ffi::c_ulong;
 #[inline(always)]
@@ -2050,11 +2050,11 @@ unsafe extern "C" fn zend_bitset_empty(mut set: zend_bitset, mut len: uint32_t) 
         }
         match current_block_2 {
             10680521327981672866 => {}
-            _ => return 0 as ::core::ffi::c_int != 0,
+            _ => return false,
         }
         i = i.wrapping_add(1);
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline]
 unsafe extern "C" fn zend_bitset_union(
@@ -3248,7 +3248,7 @@ unsafe extern "C" fn zend_ssa_check_scc_var(
         (*iterators.offset(var as isize)).state = 0 as ::core::ffi::c_int;
         (*iterators.offset(var as isize)).last = -(1 as ::core::ffi::c_int);
         let ref mut fresh22 = *(*ssa).vars.offset(var as isize);
-        (*fresh22).set_scc_entry((1 as ::core::ffi::c_int != 0) as bool);
+        (*fresh22).set_scc_entry((true) as bool);
         (*(*ssa).vars.offset(var as isize)).scc = *index;
         *index += 1;
         's_21: loop {
@@ -3283,7 +3283,7 @@ unsafe extern "C" fn zend_ssa_check_scc_var(
                                     .scc;
                                 let ref mut fresh23 = *(*ssa).vars.offset(var as isize);
                                 (*fresh23)
-                                    .set_scc_entry((0 as ::core::ffi::c_int != 0) as bool);
+                                    .set_scc_entry((false) as bool);
                             }
                             _ => {}
                         }
@@ -3362,7 +3362,7 @@ pub unsafe extern "C" fn zend_ssa_find_sccs(
         > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0;
     iterators = (if crate::zend_type_core::value_is_nonzero(iterators_use_heap as ::core::ffi::c_int) {
-        if 0 != 0 {
+        if false {
             if (::core::mem::size_of::<zend_scc_iterator>() as usize)
                 .wrapping_mul((*ssa).vars_count as usize) <= 8 as usize
             {
@@ -3518,7 +3518,7 @@ pub unsafe extern "C" fn zend_ssa_find_sccs(
         > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0;
     vstack.buf = (if crate::zend_type_core::value_is_nonzero(vstack_use_heap as ::core::ffi::c_int) {
-        if 0 != 0 {
+        if false {
             if (::core::mem::size_of::<::core::ffi::c_int>() as usize)
                 .wrapping_mul((*ssa).vars_count as usize) <= 8 as usize
             {
@@ -3676,7 +3676,7 @@ pub unsafe extern "C" fn zend_ssa_find_sccs(
         > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0;
     stack.buf = (if crate::zend_type_core::value_is_nonzero(stack_use_heap as ::core::ffi::c_int) {
-        if 0 != 0 {
+        if false {
             if (::core::mem::size_of::<::core::ffi::c_int>() as usize)
                 .wrapping_mul((*ssa).vars_count as usize) <= 8 as usize
             {
@@ -3930,7 +3930,7 @@ pub unsafe extern "C" fn zend_ssa_find_sccs(
                                             (*(*ssa).ops.offset(use_0 as isize)).op1_def as isize,
                                         );
                                     (*fresh12)
-                                        .set_scc_entry((1 as ::core::ffi::c_int != 0) as bool);
+                                        .set_scc_entry((true) as bool);
                                 }
                                 _ => {}
                             }
@@ -3967,7 +3967,7 @@ pub unsafe extern "C" fn zend_ssa_find_sccs(
                                             (*(*ssa).ops.offset(use_0 as isize)).op2_def as isize,
                                         );
                                     (*fresh13)
-                                        .set_scc_entry((1 as ::core::ffi::c_int != 0) as bool);
+                                        .set_scc_entry((true) as bool);
                                 }
                                 _ => {}
                             }
@@ -4004,7 +4004,7 @@ pub unsafe extern "C" fn zend_ssa_find_sccs(
                                             (*(*ssa).ops.offset(use_0 as isize)).result_def as isize,
                                         );
                                     (*fresh14)
-                                        .set_scc_entry((1 as ::core::ffi::c_int != 0) as bool);
+                                        .set_scc_entry((true) as bool);
                                 }
                                 _ => {}
                             }
@@ -4073,7 +4073,7 @@ pub unsafe extern "C" fn zend_ssa_find_sccs(
                                                                 .op1_def as isize,
                                                         );
                                                     (*fresh18)
-                                                        .set_scc_entry((1 as ::core::ffi::c_int != 0) as bool);
+                                                        .set_scc_entry((true) as bool);
                                                 }
                                                 _ => {}
                                             }
@@ -4118,7 +4118,7 @@ pub unsafe extern "C" fn zend_ssa_find_sccs(
                                                                 .op2_def as isize,
                                                         );
                                                     (*fresh19)
-                                                        .set_scc_entry((1 as ::core::ffi::c_int != 0) as bool);
+                                                        .set_scc_entry((true) as bool);
                                                 }
                                                 _ => {}
                                             }
@@ -4163,7 +4163,7 @@ pub unsafe extern "C" fn zend_ssa_find_sccs(
                                                                 .result_def as isize,
                                                         );
                                                     (*fresh20)
-                                                        .set_scc_entry((1 as ::core::ffi::c_int != 0) as bool);
+                                                        .set_scc_entry((true) as bool);
                                                 }
                                                 _ => {}
                                             }
@@ -4213,7 +4213,7 @@ pub unsafe extern "C" fn zend_ssa_find_sccs(
                                                         .op1_def as isize,
                                                 );
                                             (*fresh15)
-                                                .set_scc_entry((1 as ::core::ffi::c_int != 0) as bool);
+                                                .set_scc_entry((true) as bool);
                                         }
                                         _ => {}
                                     }
@@ -4258,7 +4258,7 @@ pub unsafe extern "C" fn zend_ssa_find_sccs(
                                                         .op2_def as isize,
                                                 );
                                             (*fresh16)
-                                                .set_scc_entry((1 as ::core::ffi::c_int != 0) as bool);
+                                                .set_scc_entry((true) as bool);
                                         }
                                         _ => {}
                                     }
@@ -4303,7 +4303,7 @@ pub unsafe extern "C" fn zend_ssa_find_sccs(
                                                         .result_def as isize,
                                                 );
                                             (*fresh17)
-                                                .set_scc_entry((1 as ::core::ffi::c_int != 0) as bool);
+                                                .set_scc_entry((true) as bool);
                                         }
                                         _ => {}
                                     }
@@ -4330,7 +4330,7 @@ pub unsafe extern "C" fn zend_ssa_find_sccs(
                                 .vars
                                 .offset((*p).ssa_var as isize);
                             (*fresh21)
-                                .set_scc_entry((1 as ::core::ffi::c_int != 0) as bool);
+                                .set_scc_entry((true) as bool);
                         }
                         _ => {}
                     }
@@ -4410,7 +4410,7 @@ pub unsafe extern "C" fn zend_ssa_find_false_dependencies(
         > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0;
     worklist = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
-        if 0 != 0 {
+        if false {
             if (::core::mem::size_of::<zend_ulong>() as usize)
                 .wrapping_mul(zend_bitset_len(ssa_vars_count as uint32_t) as usize)
                 <= 8 as usize
@@ -4607,7 +4607,7 @@ pub unsafe extern "C" fn zend_ssa_find_false_dependencies(
     i = 0 as ::core::ffi::c_int;
     while i < ssa_vars_count {
         let ref mut fresh8 = *ssa_vars.offset(i as isize);
-        (*fresh8).set_no_val((1 as ::core::ffi::c_int != 0) as bool);
+        (*fresh8).set_no_val((true) as bool);
         use_0 = (*(*ssa).vars.offset(i as isize)).use_chain;
         let mut current_block_11: u64;
         while use_0 >= 0 as ::core::ffi::c_int {
@@ -4626,7 +4626,7 @@ pub unsafe extern "C" fn zend_ssa_find_false_dependencies(
                 }
                 _ => {
                     let ref mut fresh9 = *ssa_vars.offset(i as isize);
-                    (*fresh9).set_no_val((0 as ::core::ffi::c_int != 0) as bool);
+                    (*fresh9).set_no_val((false) as bool);
                     zend_bitset_incl(worklist, i as uint32_t);
                     break;
                 }
@@ -4634,9 +4634,9 @@ pub unsafe extern "C" fn zend_ssa_find_false_dependencies(
         }
         i += 1;
     }
-    let mut _done: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _done: bool = false;
     while !_done {
-        _done = 1 as ::core::ffi::c_int != 0;
+        _done = true;
         let mut _set: zend_bitset = worklist;
         let mut _i: uint32_t = 0;
         let mut _len: uint32_t = zend_bitset_len(ssa_vars_count as uint32_t);
@@ -4664,7 +4664,7 @@ pub unsafe extern "C" fn zend_ssa_find_false_dependencies(
                         match current_block_39 {
                             16203760046146113240 => {
                                 zend_bitset_excl(worklist, i as uint32_t);
-                                _done = 0 as ::core::ffi::c_int != 0;
+                                _done = false;
                                 let mut current_block_36: u64;
                                 if !(*ssa_vars.offset(i as isize)).definition_phi.is_null()
                                 {
@@ -4703,7 +4703,7 @@ pub unsafe extern "C" fn zend_ssa_find_false_dependencies(
                                                             let ref mut fresh11 = *ssa_vars
                                                                 .offset(*(*p).sources.offset(j as isize) as isize);
                                                             (*fresh11)
-                                                                .set_no_val((0 as ::core::ffi::c_int != 0) as bool);
+                                                                .set_no_val((false) as bool);
                                                             zend_bitset_incl(
                                                                 worklist,
                                                                 *(*p).sources.offset(j as isize) as uint32_t,
@@ -4735,7 +4735,7 @@ pub unsafe extern "C" fn zend_ssa_find_false_dependencies(
                                                                     as isize,
                                                             );
                                                         (*fresh10)
-                                                            .set_no_val((0 as ::core::ffi::c_int != 0) as bool);
+                                                            .set_no_val((false) as bool);
                                                         zend_bitset_incl(
                                                             worklist,
                                                             *(*p).sources.offset(0 as ::core::ffi::c_int as isize)
@@ -5275,7 +5275,7 @@ unsafe extern "C" fn zend_abs_range(
     }
     match current_block_1 {
         16668937799742929182 => {}
-        _ => return 0 as ::core::ffi::c_int != 0,
+        _ => return false,
     }
     let mut current_block_12: u64;
     if crate::zend_type_core::value_is_nonnegative(min) {
@@ -5307,7 +5307,7 @@ unsafe extern "C" fn zend_abs_range(
             *abs_max = max;
         }
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline]
 unsafe extern "C" fn safe_shift_left(mut n: zend_long, mut s: zend_long) -> zend_long {
@@ -5566,7 +5566,7 @@ unsafe extern "C" fn zend_inference_calc_binary_op_range(
                     }
                     match current_block_207 {
                         9240481512215375588 => {}
-                        _ => return 1 as ::core::ffi::c_int != 0,
+                        _ => return true,
                     }
                 }
             }
@@ -5606,7 +5606,7 @@ unsafe extern "C" fn zend_inference_calc_binary_op_range(
                             (*tmp).min = op1_min + op2_min;
                         }
                         _ => {
-                            (*tmp).underflow = 1 as ::core::ffi::c_int != 0;
+                            (*tmp).underflow = true;
                             (*tmp).min = ZEND_LONG_MIN as zend_long;
                         }
                     }
@@ -5627,11 +5627,11 @@ unsafe extern "C" fn zend_inference_calc_binary_op_range(
                             (*tmp).max = op1_max + op2_max;
                         }
                         _ => {
-                            (*tmp).overflow = 1 as ::core::ffi::c_int != 0;
+                            (*tmp).overflow = true;
                             (*tmp).max = ZEND_LONG_MAX as zend_long;
                         }
                     }
-                    return 1 as ::core::ffi::c_int != 0;
+                    return true;
                 }
             }
         }
@@ -5670,7 +5670,7 @@ unsafe extern "C" fn zend_inference_calc_binary_op_range(
                             (*tmp).min = op1_min - op2_max;
                         }
                         _ => {
-                            (*tmp).underflow = 1 as ::core::ffi::c_int != 0;
+                            (*tmp).underflow = true;
                             (*tmp).min = ZEND_LONG_MIN as zend_long;
                         }
                     }
@@ -5691,11 +5691,11 @@ unsafe extern "C" fn zend_inference_calc_binary_op_range(
                             (*tmp).max = op1_max - op2_min;
                         }
                         _ => {
-                            (*tmp).overflow = 1 as ::core::ffi::c_int != 0;
+                            (*tmp).overflow = true;
                             (*tmp).max = ZEND_LONG_MAX as zend_long;
                         }
                     }
-                    return 1 as ::core::ffi::c_int != 0;
+                    return true;
                 }
             }
         }
@@ -5839,13 +5839,13 @@ unsafe extern "C" fn zend_inference_calc_binary_op_range(
                             };
                         }
                         _ => {
-                            (*tmp).underflow = 1 as ::core::ffi::c_int != 0;
-                            (*tmp).overflow = 1 as ::core::ffi::c_int != 0;
+                            (*tmp).underflow = true;
+                            (*tmp).overflow = true;
                             (*tmp).min = ZEND_LONG_MIN as zend_long;
                             (*tmp).max = ZEND_LONG_MAX as zend_long;
                         }
                     }
-                    return 1 as ::core::ffi::c_int != 0;
+                    return true;
                 }
             }
         }
@@ -5962,13 +5962,13 @@ unsafe extern "C" fn zend_inference_calc_binary_op_range(
                             };
                         }
                         _ => {
-                            (*tmp).underflow = 1 as ::core::ffi::c_int != 0;
-                            (*tmp).overflow = 1 as ::core::ffi::c_int != 0;
+                            (*tmp).underflow = true;
+                            (*tmp).overflow = true;
                             (*tmp).min = ZEND_LONG_MIN as zend_long;
                             (*tmp).max = ZEND_LONG_MAX as zend_long;
                         }
                     }
-                    return 1 as ::core::ffi::c_int != 0;
+                    return true;
                 }
             }
         }
@@ -6076,7 +6076,7 @@ unsafe extern "C" fn zend_inference_calc_binary_op_range(
                             (*tmp).max = ZEND_LONG_MAX as zend_long;
                         }
                     }
-                    return 1 as ::core::ffi::c_int != 0;
+                    return true;
                 }
             }
         }
@@ -6196,7 +6196,7 @@ unsafe extern "C" fn zend_inference_calc_binary_op_range(
                             (*tmp).max = ZEND_LONG_MAX as zend_long;
                         }
                     }
-                    return 1 as ::core::ffi::c_int != 0;
+                    return true;
                 }
             }
         }
@@ -6241,7 +6241,7 @@ unsafe extern "C" fn zend_inference_calc_binary_op_range(
                             (*tmp).max = ZEND_LONG_MAX as zend_long;
                         }
                     }
-                    return 1 as ::core::ffi::c_int != 0;
+                    return true;
                 }
             }
         }
@@ -6286,7 +6286,7 @@ unsafe extern "C" fn zend_inference_calc_binary_op_range(
                             (*tmp).max = ZEND_LONG_MAX as zend_long;
                         }
                     }
-                    return 1 as ::core::ffi::c_int != 0;
+                    return true;
                 }
             }
         }
@@ -6295,7 +6295,7 @@ unsafe extern "C" fn zend_inference_calc_binary_op_range(
         }
         _ => {}
     }
-    return 0 as ::core::ffi::c_int != 0;
+    return false;
 }
 unsafe extern "C" fn zend_inference_calc_range(
     mut op_array: *const zend_op_array,
@@ -6319,10 +6319,10 @@ unsafe extern "C" fn zend_inference_calc_range(
             let mut p: *const zend_ssa_phi = (*(*ssa).vars.offset(var as isize))
                 .definition_phi;
             let mut i: ::core::ffi::c_int = 0;
-            (*tmp).underflow = 0 as ::core::ffi::c_int != 0;
+            (*tmp).underflow = false;
             (*tmp).min = ZEND_LONG_MAX as zend_long;
             (*tmp).max = ZEND_LONG_MIN as zend_long;
-            (*tmp).overflow = 0 as ::core::ffi::c_int != 0;
+            (*tmp).overflow = false;
             let mut current_block_104: u64;
             if (*p).pi >= 0 as ::core::ffi::c_int
                 && crate::zend_type_core::value_is_nonzero((*p).has_range_constraint as ::core::ffi::c_int)
@@ -6358,10 +6358,10 @@ unsafe extern "C" fn zend_inference_calc_range(
                                 }
                                 match current_block_99 {
                                     8716029205547827362 => {
-                                        (*tmp).underflow = 1 as ::core::ffi::c_int != 0;
+                                        (*tmp).underflow = true;
                                         (*tmp).min = ZEND_LONG_MIN as zend_long;
                                         (*tmp).max = ZEND_LONG_MAX as zend_long;
-                                        (*tmp).overflow = 1 as ::core::ffi::c_int != 0;
+                                        (*tmp).overflow = true;
                                     }
                                     _ => {}
                                 }
@@ -6470,7 +6470,7 @@ unsafe extern "C" fn zend_inference_calc_range(
                                                     }
                                                     match current_block_64 {
                                                         2516253395664191498 => {
-                                                            (*tmp).underflow = 1 as ::core::ffi::c_int != 0;
+                                                            (*tmp).underflow = true;
                                                             (*tmp).min = ZEND_LONG_MIN as zend_long;
                                                         }
                                                         _ => {
@@ -6501,7 +6501,7 @@ unsafe extern "C" fn zend_inference_calc_range(
                                                                         .min + (*constraint).range.min;
                                                                 }
                                                                 _ => {
-                                                                    (*tmp).underflow = 1 as ::core::ffi::c_int != 0;
+                                                                    (*tmp).underflow = true;
                                                                     (*tmp).min = ZEND_LONG_MIN as zend_long;
                                                                 }
                                                             }
@@ -6535,7 +6535,7 @@ unsafe extern "C" fn zend_inference_calc_range(
                                                     match current_block_80 {
                                                         1134115459065347084 => {
                                                             (*tmp).max = ZEND_LONG_MAX as zend_long;
-                                                            (*tmp).overflow = 1 as ::core::ffi::c_int != 0;
+                                                            (*tmp).overflow = true;
                                                         }
                                                         _ => {
                                                             let mut current_block_75: u64;
@@ -6565,7 +6565,7 @@ unsafe extern "C" fn zend_inference_calc_range(
                                                                         .overflow;
                                                                 }
                                                                 _ => {
-                                                                    (*tmp).overflow = 1 as ::core::ffi::c_int != 0;
+                                                                    (*tmp).overflow = true;
                                                                     (*tmp).max = ZEND_LONG_MAX as zend_long;
                                                                 }
                                                             }
@@ -6760,10 +6760,10 @@ unsafe extern "C" fn zend_inference_calc_range(
                                     }
                                     match current_block_25 {
                                         7172762164747879670 => {
-                                            (*tmp).underflow = 1 as ::core::ffi::c_int != 0;
+                                            (*tmp).underflow = true;
                                             (*tmp).min = ZEND_LONG_MIN as zend_long;
                                             (*tmp).max = ZEND_LONG_MAX as zend_long;
-                                            (*tmp).overflow = 1 as ::core::ffi::c_int != 0;
+                                            (*tmp).overflow = true;
                                         }
                                         _ => {}
                                     }
@@ -6933,7 +6933,7 @@ unsafe extern "C" fn zend_inference_calc_range(
             }
             match current_block_109 {
                 11071260907632769126 => {}
-                _ => return 0 as ::core::ffi::c_int != 0,
+                _ => return false,
             }
         }
     }
@@ -6951,8 +6951,8 @@ pub unsafe extern "C" fn zend_inference_propagate_range(
     mut var: ::core::ffi::c_int,
     mut tmp: *mut zend_ssa_range,
 ) -> bool {
-    (*tmp).underflow = 0 as ::core::ffi::c_int != 0;
-    (*tmp).overflow = 0 as ::core::ffi::c_int != 0;
+    (*tmp).underflow = false;
+    (*tmp).overflow = false;
     let mut current_block_218: u64;
     match (*opline).opcode as ::core::ffi::c_int {
         ZEND_ADD => {
@@ -7148,7 +7148,7 @@ pub unsafe extern "C" fn zend_inference_propagate_range(
                                                 16512738885216853798 => {}
                                                 _ => {
                                                     *tmp = (*func_info).return_info.range;
-                                                    return 1 as ::core::ffi::c_int != 0;
+                                                    return true;
                                                 }
                                             }
                                         }
@@ -7164,12 +7164,12 @@ pub unsafe extern "C" fn zend_inference_propagate_range(
         16403765260041583304 => {
             (*tmp).min = ZEND_LONG_MIN as zend_long;
             (*tmp).max = ZEND_LONG_MAX as zend_long;
-            return 1 as ::core::ffi::c_int != 0;
+            return true;
         }
         4825233699889031299 => {
             (*tmp).min = 0 as zend_long;
             (*tmp).max = ZEND_LONG_MAX as zend_long;
-            return 1 as ::core::ffi::c_int != 0;
+            return true;
         }
         146699454029412901 => {
             if (*ssa_op).op1_def == var {
@@ -7233,7 +7233,7 @@ pub unsafe extern "C" fn zend_inference_propagate_range(
                                         opline,
                                         ssa_op,
                                     ) != 0;
-                                    return 1 as ::core::ffi::c_int != 0;
+                                    return true;
                                 }
                             }
                         }
@@ -7292,7 +7292,7 @@ pub unsafe extern "C" fn zend_inference_propagate_range(
                                         opline,
                                         ssa_op,
                                     ) != 0;
-                                    return 1 as ::core::ffi::c_int != 0;
+                                    return true;
                                 }
                             }
                         }
@@ -7342,7 +7342,7 @@ pub unsafe extern "C" fn zend_inference_propagate_range(
                                 opline,
                                 ssa_op,
                             ) != 0;
-                            return 1 as ::core::ffi::c_int != 0;
+                            return true;
                         }
                     }
                 }
@@ -7420,7 +7420,7 @@ pub unsafe extern "C" fn zend_inference_propagate_range(
                                     (*tmp).max = ZEND_LONG_MAX as zend_long;
                                 }
                             }
-                            return 1 as ::core::ffi::c_int != 0;
+                            return true;
                         }
                     }
                 }
@@ -7463,7 +7463,7 @@ pub unsafe extern "C" fn zend_inference_propagate_range(
                                         15345278821338558188 => {
                                             (*tmp).min = ZEND_LONG_MIN as zend_long;
                                             (*tmp).max = ZEND_LONG_MAX as zend_long;
-                                            return 1 as ::core::ffi::c_int != 0;
+                                            return true;
                                         }
                                         _ => {
                                             (*tmp).min = _ssa_op1_min_range(
@@ -7478,7 +7478,7 @@ pub unsafe extern "C" fn zend_inference_propagate_range(
                                                 opline,
                                                 ssa_op,
                                             );
-                                            return 1 as ::core::ffi::c_int != 0;
+                                            return true;
                                         }
                                     }
                                 }
@@ -7529,7 +7529,7 @@ pub unsafe extern "C" fn zend_inference_propagate_range(
                                         opline,
                                         ssa_op,
                                     ) != 0;
-                                    return 1 as ::core::ffi::c_int != 0;
+                                    return true;
                                 }
                             }
                         }
@@ -7588,7 +7588,7 @@ pub unsafe extern "C" fn zend_inference_propagate_range(
                                         opline,
                                         ssa_op,
                                     ) != 0;
-                                    return 1 as ::core::ffi::c_int != 0;
+                                    return true;
                                 }
                             }
                         }
@@ -7648,7 +7648,7 @@ pub unsafe extern "C" fn zend_inference_propagate_range(
                             }
                             match current_block_79 {
                                 981995395831942902 => {
-                                    (*tmp).overflow = 1 as ::core::ffi::c_int != 0;
+                                    (*tmp).overflow = true;
                                 }
                                 _ => {
                                     (*tmp).max += 1;
@@ -7668,7 +7668,7 @@ pub unsafe extern "C" fn zend_inference_propagate_range(
                                 }
                                 _ => {}
                             }
-                            return 1 as ::core::ffi::c_int != 0;
+                            return true;
                         }
                     }
                 }
@@ -7725,7 +7725,7 @@ pub unsafe extern "C" fn zend_inference_propagate_range(
                             }
                             match current_block_96 {
                                 6033931424626438518 => {
-                                    (*tmp).underflow = 1 as ::core::ffi::c_int != 0;
+                                    (*tmp).underflow = true;
                                 }
                                 _ => {
                                     (*tmp).min -= 1;
@@ -7745,7 +7745,7 @@ pub unsafe extern "C" fn zend_inference_propagate_range(
                                 }
                                 _ => {}
                             }
-                            return 1 as ::core::ffi::c_int != 0;
+                            return true;
                         }
                     }
                 }
@@ -7802,7 +7802,7 @@ pub unsafe extern "C" fn zend_inference_propagate_range(
                             }
                             match current_block_111 {
                                 8723848109087415604 => {}
-                                _ => return 1 as ::core::ffi::c_int != 0,
+                                _ => return true,
                             }
                             let mut current_block_116: u64;
                             if (*tmp).max < ZEND_LONG_MAX as zend_long {
@@ -7812,7 +7812,7 @@ pub unsafe extern "C" fn zend_inference_propagate_range(
                             }
                             match current_block_116 {
                                 10411727741569490626 => {
-                                    (*tmp).overflow = 1 as ::core::ffi::c_int != 0;
+                                    (*tmp).overflow = true;
                                 }
                                 _ => {
                                     (*tmp).max += 1;
@@ -7832,7 +7832,7 @@ pub unsafe extern "C" fn zend_inference_propagate_range(
                                 }
                                 _ => {}
                             }
-                            return 1 as ::core::ffi::c_int != 0;
+                            return true;
                         }
                     }
                 }
@@ -7889,7 +7889,7 @@ pub unsafe extern "C" fn zend_inference_propagate_range(
                             }
                             match current_block_131 {
                                 2432552683059077439 => {}
-                                _ => return 1 as ::core::ffi::c_int != 0,
+                                _ => return true,
                             }
                             let mut current_block_136: u64;
                             if (*tmp).min > ZEND_LONG_MIN as zend_long {
@@ -7899,7 +7899,7 @@ pub unsafe extern "C" fn zend_inference_propagate_range(
                             }
                             match current_block_136 {
                                 5706227035632243100 => {
-                                    (*tmp).underflow = 1 as ::core::ffi::c_int != 0;
+                                    (*tmp).underflow = true;
                                 }
                                 _ => {
                                     (*tmp).min -= 1;
@@ -7919,7 +7919,7 @@ pub unsafe extern "C" fn zend_inference_propagate_range(
                                 }
                                 _ => {}
                             }
-                            return 1 as ::core::ffi::c_int != 0;
+                            return true;
                         }
                     }
                 }
@@ -7968,7 +7968,7 @@ pub unsafe extern "C" fn zend_inference_propagate_range(
                                 opline,
                                 ssa_op,
                             ) != 0;
-                            return 1 as ::core::ffi::c_int != 0;
+                            return true;
                         }
                     }
                 }
@@ -8019,7 +8019,7 @@ pub unsafe extern "C" fn zend_inference_propagate_range(
                                 opline,
                                 ssa_op,
                             ) != 0;
-                            return 1 as ::core::ffi::c_int != 0;
+                            return true;
                         }
                     }
                 }
@@ -8073,7 +8073,7 @@ pub unsafe extern "C" fn zend_inference_propagate_range(
                         }
                         _ => {}
                     }
-                    return 1 as ::core::ffi::c_int != 0;
+                    return true;
                 }
             }
         }
@@ -8148,11 +8148,11 @@ pub unsafe extern "C" fn zend_inference_propagate_range(
                             match current_block_194 {
                                 11359721434352816539 => {}
                                 _ => {
-                                    (*tmp).underflow = 0 as ::core::ffi::c_int != 0;
+                                    (*tmp).underflow = false;
                                     (*tmp).min = ZEND_LONG_MIN as zend_long;
                                     (*tmp).max = ZEND_LONG_MAX as zend_long;
-                                    (*tmp).overflow = 0 as ::core::ffi::c_int != 0;
-                                    return 1 as ::core::ffi::c_int != 0;
+                                    (*tmp).overflow = false;
+                                    return true;
                                 }
                             }
                         }
@@ -8174,13 +8174,13 @@ pub unsafe extern "C" fn zend_inference_propagate_range(
                 _ => {
                     (*tmp).min = 0 as zend_long;
                     (*tmp).max = ZEND_LONG_MAX as zend_long;
-                    return 1 as ::core::ffi::c_int != 0;
+                    return true;
                 }
             }
         }
         _ => {}
     }
-    return 0 as ::core::ffi::c_int != 0;
+    return false;
 }
 unsafe extern "C" fn zend_inference_init_range(
     mut op_array: *const zend_op_array,
@@ -8216,7 +8216,7 @@ unsafe extern "C" fn zend_inference_init_range(
         _ => {}
     }
     let ref mut fresh179 = *(*ssa).var_info.offset(var as isize);
-    (*fresh179).set_has_range((1 as ::core::ffi::c_int != 0) as bool);
+    (*fresh179).set_has_range((true) as bool);
     (*(*ssa).var_info.offset(var as isize)).range.underflow = underflow;
     (*(*ssa).var_info.offset(var as isize)).range.min = min;
     (*(*ssa).var_info.offset(var as isize)).range.max = max;
@@ -8248,7 +8248,7 @@ unsafe extern "C" fn zend_inference_widening_meet(
                     (*r).min = (*var_info).range.min;
                 }
                 _ => {
-                    (*r).underflow = 1 as ::core::ffi::c_int != 0;
+                    (*r).underflow = true;
                     (*r).min = ZEND_LONG_MIN as zend_long;
                 }
             }
@@ -8266,7 +8266,7 @@ unsafe extern "C" fn zend_inference_widening_meet(
                     (*r).max = (*var_info).range.max;
                 }
                 _ => {
-                    (*r).overflow = 1 as ::core::ffi::c_int != 0;
+                    (*r).overflow = true;
                     (*r).max = ZEND_LONG_MAX as zend_long;
                 }
             }
@@ -8283,15 +8283,15 @@ unsafe extern "C" fn zend_inference_widening_meet(
             }
             match current_block_15 {
                 2979737022853876585 => {}
-                _ => return 0 as ::core::ffi::c_int != 0,
+                _ => return false,
             }
         }
         _ => {
-            (*var_info).set_has_range((1 as ::core::ffi::c_int != 0) as bool);
+            (*var_info).set_has_range((true) as bool);
         }
     }
     (*var_info).range = *r;
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 unsafe extern "C" fn zend_ssa_range_widening(
     mut op_array: *const zend_op_array,
@@ -8331,12 +8331,12 @@ unsafe extern "C" fn zend_ssa_range_widening(
             }
             match current_block_2 {
                 12517898123489920830 => {}
-                _ => return 1 as ::core::ffi::c_int != 0,
+                _ => return true,
             }
         }
         _ => {}
     }
-    return 0 as ::core::ffi::c_int != 0;
+    return false;
 }
 unsafe extern "C" fn zend_inference_narrowing_meet(
     mut var_info: *mut zend_ssa_var_info,
@@ -8415,15 +8415,15 @@ unsafe extern "C" fn zend_inference_narrowing_meet(
             }
             match current_block_15 {
                 13586036798005543211 => {}
-                _ => return 0 as ::core::ffi::c_int != 0,
+                _ => return false,
             }
         }
         _ => {
-            (*var_info).set_has_range((1 as ::core::ffi::c_int != 0) as bool);
+            (*var_info).set_has_range((true) as bool);
         }
     }
     (*var_info).range = *r;
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 unsafe extern "C" fn zend_ssa_range_narrowing(
     mut op_array: *const zend_op_array,
@@ -8463,12 +8463,12 @@ unsafe extern "C" fn zend_ssa_range_narrowing(
             }
             match current_block_2 {
                 12517898123489920830 => {}
-                _ => return 1 as ::core::ffi::c_int != 0,
+                _ => return true,
             }
         }
         _ => {}
     }
-    return 0 as ::core::ffi::c_int != 0;
+    return false;
 }
 unsafe extern "C" fn zend_infer_ranges_warmup(
     mut op_array: *const zend_op_array,
@@ -8496,7 +8496,7 @@ unsafe extern "C" fn zend_infer_ranges_warmup(
         > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0;
     let mut worklist: zend_bitset = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
-        if 0 != 0 {
+        if false {
             if (::core::mem::size_of::<zend_ulong>() as usize)
                 .wrapping_mul(worklist_len as usize)
                 .wrapping_mul(2 as usize) <= 8 as usize
@@ -8715,9 +8715,9 @@ unsafe extern "C" fn zend_infer_ranges_warmup(
             (::core::mem::size_of::<zend_ulong>() as size_t)
                 .wrapping_mul(worklist_len as size_t),
         );
-        let mut _done: bool = 0 as ::core::ffi::c_int != 0;
+        let mut _done: bool = false;
         while !_done {
-            _done = 1 as ::core::ffi::c_int != 0;
+            _done = true;
             let mut _set: zend_bitset = worklist;
             let mut _i: uint32_t = 0;
             let mut _len: uint32_t = worklist_len as uint32_t;
@@ -8745,7 +8745,7 @@ unsafe extern "C" fn zend_infer_ranges_warmup(
                             match current_block_105 {
                                 11584701595673473500 => {
                                     zend_bitset_excl(worklist, j as uint32_t);
-                                    _done = 0 as ::core::ffi::c_int != 0;
+                                    _done = false;
                                     let mut current_block_102: u64;
                                     if zend_inference_calc_range(
                                         op_array,
@@ -9382,7 +9382,7 @@ unsafe extern "C" fn zend_infer_ranges(
         ) > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0;
     worklist = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
-        if 0 != 0 {
+        if false {
             if ((::core::mem::size_of::<zend_ulong>() as usize)
                 .wrapping_mul(worklist_len as usize)
                 .wrapping_add(8 as ::core::ffi::c_int as usize)
@@ -10124,9 +10124,9 @@ unsafe extern "C" fn zend_infer_ranges(
                         break;
                     }
                 }
-                let mut _done: bool = 0 as ::core::ffi::c_int != 0;
+                let mut _done: bool = false;
                 while !_done {
-                    _done = 1 as ::core::ffi::c_int != 0;
+                    _done = true;
                     let mut _set: zend_bitset = worklist;
                     let mut _i: uint32_t = 0;
                     let mut _len: uint32_t = worklist_len as uint32_t;
@@ -10154,7 +10154,7 @@ unsafe extern "C" fn zend_infer_ranges(
                                     match current_block_129 {
                                         3938820862080741272 => {
                                             zend_bitset_excl(worklist, j as uint32_t);
-                                            _done = 0 as ::core::ffi::c_int != 0;
+                                            _done = false;
                                             let mut current_block_126: u64;
                                             if zend_ssa_range_widening(op_array, ssa, j, scc) {
                                                 current_block_126 = 2122094917359643297;
@@ -10671,10 +10671,10 @@ unsafe extern "C" fn zend_infer_ranges(
                                 op_array,
                                 ssa,
                                 j,
-                                1 as ::core::ffi::c_int != 0,
+                                true,
                                 ZEND_LONG_MIN as zend_long,
                                 ZEND_LONG_MAX as zend_long,
-                                1 as ::core::ffi::c_int != 0,
+                                true,
                             );
                             let mut p_1: *mut zend_ssa_phi = (*(*ssa)
                                 .vars
@@ -11158,9 +11158,9 @@ unsafe extern "C" fn zend_infer_ranges(
                     }
                     j = *next_scc_var.offset(j as isize);
                 }
-                let mut _done_0: bool = 0 as ::core::ffi::c_int != 0;
+                let mut _done_0: bool = false;
                 while !_done_0 {
-                    _done_0 = 1 as ::core::ffi::c_int != 0;
+                    _done_0 = true;
                     let mut _set_0: zend_bitset = worklist;
                     let mut _i_0: uint32_t = 0;
                     let mut _len_0: uint32_t = worklist_len as uint32_t;
@@ -11188,7 +11188,7 @@ unsafe extern "C" fn zend_infer_ranges(
                                     match current_block_321 {
                                         8115217508953982058 => {
                                             zend_bitset_excl(worklist, j as uint32_t);
-                                            _done_0 = 0 as ::core::ffi::c_int != 0;
+                                            _done_0 = false;
                                             let mut current_block_318: u64;
                                             if zend_ssa_range_widening(op_array, ssa, j, scc) {
                                                 current_block_318 = 17723783950272744135;
@@ -11710,9 +11710,9 @@ unsafe extern "C" fn zend_infer_ranges(
                     zend_bitset_incl(worklist, j as uint32_t);
                     j = *next_scc_var.offset(j as isize);
                 }
-                let mut _done_1: bool = 0 as ::core::ffi::c_int != 0;
+                let mut _done_1: bool = false;
                 while !_done_1 {
-                    _done_1 = 1 as ::core::ffi::c_int != 0;
+                    _done_1 = true;
                     let mut _set_1: zend_bitset = worklist;
                     let mut _i_1: uint32_t = 0;
                     let mut _len_1: uint32_t = worklist_len as uint32_t;
@@ -11740,7 +11740,7 @@ unsafe extern "C" fn zend_infer_ranges(
                                     match current_block_440 {
                                         3790734079518302164 => {
                                             zend_bitset_excl(worklist, j as uint32_t);
-                                            _done_1 = 0 as ::core::ffi::c_int != 0;
+                                            _done_1 = false;
                                             let mut current_block_437: u64;
                                             if zend_ssa_range_narrowing(op_array, ssa, j, scc) {
                                                 current_block_437 = 16832022279197466268;
@@ -12289,10 +12289,10 @@ unsafe extern "C" fn zend_infer_ranges(
                                     op_array,
                                     ssa,
                                     j,
-                                    1 as ::core::ffi::c_int != 0,
+                                    true,
                                     ZEND_LONG_MIN as zend_long,
                                     ZEND_LONG_MAX as zend_long,
-                                    1 as ::core::ffi::c_int != 0,
+                                    true,
                                 );
                             }
                             _ => {
@@ -12619,7 +12619,7 @@ pub unsafe extern "C" fn zend_array_type_info(mut zv: *const zval) -> uint32_t {
                     while _p != _end_0 as *mut Bucket {
                         let mut _z_0: *mut zval = &raw mut (*_p).val;
                         let mut current_block_20: u64;
-                        if 0 as ::core::ffi::c_int != 0
+                        if false
                             && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
                         {
                             current_block_20 = 2719512138335094285;
@@ -13650,7 +13650,7 @@ unsafe extern "C" fn zend_convert_type(
                             );
                             zend_string_release_ex(
                                 lcname as *mut zend_string,
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                             );
                         }
                         _ => {}
@@ -14049,7 +14049,7 @@ unsafe extern "C" fn result_may_be_separated(
                     }
                     match current_block_1 {
                         16658872821858055392 => {}
-                        _ => return 0 as ::core::ffi::c_int != 0,
+                        _ => return false,
                     }
                 }
                 _ => {}
@@ -14057,7 +14057,7 @@ unsafe extern "C" fn result_may_be_separated(
         }
         _ => {}
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn _zend_update_type_info(
@@ -15720,7 +15720,7 @@ unsafe extern "C" fn _zend_update_type_info(
             match current_block_5395 {
                 17126110731109109422 => {
                     let mut __ce_66: *mut zend_class_entry = zend_ce_closure;
-                    let mut __is_instanceof_66: bool = 0 as ::core::ffi::c_int != 0;
+                    let mut __is_instanceof_66: bool = false;
                     let mut current_block_5386: u64;
                     if crate::zend_type_core::ptr_is_present(__ce_66.is_null())
                         && crate::zend_type_core::flags_any_set((*__ce_66).ce_flags, ZEND_ACC_FINAL as uint32_t)
@@ -17680,7 +17680,7 @@ unsafe extern "C" fn _zend_update_type_info(
             match current_block_4678 {
                 11154635541655631421 => {
                     let mut __ce_60: *mut zend_class_entry = zend_ce_closure;
-                    let mut __is_instanceof_60: bool = 0 as ::core::ffi::c_int != 0;
+                    let mut __is_instanceof_60: bool = false;
                     let mut current_block_4669: u64;
                     if crate::zend_type_core::ptr_is_present(__ce_60.is_null())
                         && crate::zend_type_core::flags_any_set((*__ce_60).ce_flags, ZEND_ACC_FINAL as uint32_t)
@@ -40785,7 +40785,7 @@ pub unsafe extern "C" fn zend_update_type_info(
         ssa_op,
         ssa_opcodes,
         optimization_level,
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
 }
 unsafe extern "C" fn get_class_entry_rank(mut ce: *mut zend_class_entry) -> uint32_t {
@@ -40900,7 +40900,7 @@ unsafe extern "C" fn safe_instanceof(
     }
     match current_block_1 {
         16668937799742929182 => {}
-        _ => return 1 as ::core::ffi::c_int != 0,
+        _ => return true,
     }
     let mut current_block_4: u64;
     if crate::zend_type_core::flags_are_clear((*ce1).ce_flags, ZEND_ACC_LINKED as uint32_t) {
@@ -40910,7 +40910,7 @@ unsafe extern "C" fn safe_instanceof(
     }
     match current_block_4 {
         16658872821858055392 => {}
-        _ => return 0 as ::core::ffi::c_int != 0,
+        _ => return false,
     }
     return instanceof_function(ce1, ce2);
 }
@@ -40929,7 +40929,7 @@ unsafe extern "C" fn zend_infer_types_ex(
     let mut j: ::core::ffi::c_int = 0;
     let mut tmp: uint32_t = 0;
     let mut worklist_len: uint32_t = zend_bitset_len(ssa_vars_count as uint32_t);
-    let mut update_worklist: bool = 1 as ::core::ffi::c_int != 0;
+    let mut update_worklist: bool = true;
     let mut ssa_opcodes: *mut *const zend_op = ::core::ptr::null_mut::<*const zend_op>();
     while !zend_bitset_empty(worklist, worklist_len) {
         j = zend_bitset_first(worklist, worklist_len);
@@ -40961,7 +40961,7 @@ unsafe extern "C" fn zend_infer_types_ex(
                             (*ssa).ops.offset(i as isize),
                             ::core::ptr::null_mut::<*const zend_op>(),
                             optimization_level,
-                            1 as ::core::ffi::c_int != 0,
+                            true,
                         ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
                         {
                             current_block_164 = 4338462691184853296;
@@ -41726,7 +41726,7 @@ unsafe extern "C" fn can_convert_to_double(
     }
     match current_block_1 {
         12517898123489920830 => {}
-        _ => return 1 as ::core::ffi::c_int != 0,
+        _ => return true,
     }
     zend_bitset_incl(visited, var_num as uint32_t);
     let mut current_block_130: u64;
@@ -41751,7 +41751,7 @@ unsafe extern "C" fn can_convert_to_double(
                 }
                 match current_block_6 {
                     1394248824506584008 => {}
-                    _ => return 0 as ::core::ffi::c_int != 0,
+                    _ => return false,
                 }
                 type_0 = (*(*ssa).var_info.offset((*ssa_op).result_def as isize)).type_0;
                 if type_0 & MAY_BE_ANY as uint32_t == MAY_BE_DOUBLE as uint32_t {
@@ -41770,7 +41770,7 @@ unsafe extern "C" fn can_convert_to_double(
                         }
                         match current_block_10 {
                             10599921512955367680 => {}
-                            _ => return 0 as ::core::ffi::c_int != 0,
+                            _ => return false,
                         }
                         let mut current_block_13: u64;
                         if type_0 & MAY_BE_ANY as uint32_t
@@ -41782,7 +41782,7 @@ unsafe extern "C" fn can_convert_to_double(
                         }
                         match current_block_13 {
                             17407779659766490442 => {}
-                            _ => return 0 as ::core::ffi::c_int != 0,
+                            _ => return false,
                         }
                         let mut orig_op1: zval = _zval_struct {
                             value: _zend_value { lval: 0 },
@@ -42003,7 +42003,7 @@ unsafe extern "C" fn can_convert_to_double(
                                         }
                                         match current_block_116 {
                                             8225018548522317130 => {}
-                                            _ => return 0 as ::core::ffi::c_int != 0,
+                                            _ => return false,
                                         }
                                         get_binary_op(opcode as ::core::ffi::c_int)
                                             .expect(
@@ -42031,7 +42031,7 @@ unsafe extern "C" fn can_convert_to_double(
                                         }
                                         match current_block_122 {
                                             11162283542402356847 => {}
-                                            _ => return 0 as ::core::ffi::c_int != 0,
+                                            _ => return false,
                                         }
                                     }
                                     _ => {
@@ -42052,7 +42052,7 @@ unsafe extern "C" fn can_convert_to_double(
                                                     current_block_108 = 11865390570819897086;
                                                 }
                                                 match current_block_108 {
-                                                    11865390570819897086 => return 0 as ::core::ffi::c_int != 0,
+                                                    11865390570819897086 => return false,
                                                     _ => {
                                                         orig_result.u1.type_info = IS_UNDEF as uint32_t;
                                                     }
@@ -42085,7 +42085,7 @@ unsafe extern "C" fn can_convert_to_double(
                                             current_block_94 = 10411727741569490626;
                                         }
                                         match current_block_94 {
-                                            10411727741569490626 => return 0 as ::core::ffi::c_int != 0,
+                                            10411727741569490626 => return false,
                                             _ => {
                                                 orig_result.u1.type_info = IS_UNDEF as uint32_t;
                                             }
@@ -42113,7 +42113,7 @@ unsafe extern "C" fn can_convert_to_double(
                         }
                         match current_block_128 {
                             16910810822589621899 => {}
-                            _ => return 0 as ::core::ffi::c_int != 0,
+                            _ => return false,
                         }
                     }
                 }
@@ -42135,7 +42135,7 @@ unsafe extern "C" fn can_convert_to_double(
         }
         match current_block_135 {
             17392506108461345148 => {}
-            _ => return 0 as ::core::ffi::c_int != 0,
+            _ => return false,
         }
         let mut current_block_138: u64;
         if !can_convert_to_double(op_array, ssa, (*phi).ssa_var, value, visited) {
@@ -42145,11 +42145,11 @@ unsafe extern "C" fn can_convert_to_double(
         }
         match current_block_138 {
             8507773468922410051 => {}
-            _ => return 0 as ::core::ffi::c_int != 0,
+            _ => return false,
         }
         phi = zend_ssa_next_use_phi(ssa, var_num, phi);
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 unsafe extern "C" fn zend_type_narrowing(
     mut op_array: *const zend_op_array,
@@ -42164,14 +42164,14 @@ unsafe extern "C" fn zend_type_narrowing(
     let mut i: ::core::ffi::c_int = 0;
     let mut v: ::core::ffi::c_int = 0;
     let mut opline: *mut zend_op = ::core::ptr::null_mut::<zend_op>();
-    let mut narrowed: bool = 0 as ::core::ffi::c_int != 0;
+    let mut narrowed: bool = false;
     let mut use_heap: bool = false;
     use_heap = (((2 as uint32_t).wrapping_mul(bitset_len) as usize)
         .wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
         > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0;
     visited = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
-        if 0 != 0 {
+        if false {
             if ((2 as uint32_t).wrapping_mul(bitset_len) as usize)
                 .wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
                 <= 8 as usize
@@ -42420,10 +42420,10 @@ unsafe extern "C" fn zend_type_narrowing(
                                         }
                                         match current_block_20 {
                                             7746791466490516765 => {
-                                                narrowed = 1 as ::core::ffi::c_int != 0;
+                                                narrowed = true;
                                                 let ref mut fresh28 = *(*ssa).var_info.offset(v as isize);
                                                 (*fresh28)
-                                                    .set_use_as_double((1 as ::core::ffi::c_int != 0) as bool);
+                                                    .set_use_as_double((true) as bool);
                                                 let mut _set: zend_bitset = visited;
                                                 let mut _i: uint32_t = 0;
                                                 let mut _len: uint32_t = bitset_len;
@@ -42624,7 +42624,7 @@ unsafe extern "C" fn is_recursive_tail_call(
                     }
                     match current_block_1 {
                         4644295000439058019 => {}
-                        _ => return 1 as ::core::ffi::c_int != 0,
+                        _ => return true,
                     }
                 }
                 _ => {}
@@ -42632,7 +42632,7 @@ unsafe extern "C" fn is_recursive_tail_call(
         }
         _ => {}
     }
-    return 0 as ::core::ffi::c_int != 0;
+    return false;
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_get_return_info_from_signature_only(
@@ -42683,7 +42683,7 @@ pub unsafe extern "C" fn zend_get_return_info_from_signature_only(
         4906268039856690917 => {
             type_0 |= MAY_BE_REF as uint32_t;
             *ce = ::core::ptr::null_mut::<zend_class_entry>();
-            *ce_is_instanceof = 0 as ::core::ffi::c_int != 0;
+            *ce_is_instanceof = false;
         }
         _ => {}
     }
@@ -42698,8 +42698,8 @@ pub unsafe extern "C" fn zend_init_func_return_info(
     let mut tmp_range: zend_ssa_range = _zend_ssa_range {
         min: 0 as zend_long,
         max: 0 as zend_long,
-        underflow: 0 as ::core::ffi::c_int != 0,
-        overflow: 0 as ::core::ffi::c_int != 0,
+        underflow: false,
+        overflow: false,
     };
     let mut is_instanceof: bool = false_0 != 0;
     (*ret).type_0 = zend_get_return_info_from_signature_only(
@@ -42707,11 +42707,11 @@ pub unsafe extern "C" fn zend_init_func_return_info(
         script,
         &raw mut (*ret).ce,
         &raw mut is_instanceof,
-        1 as ::core::ffi::c_int != 0,
+        true,
     );
     (*ret).set_is_instanceof(is_instanceof as bool);
     (*ret).range = tmp_range;
-    (*ret).set_has_range((0 as ::core::ffi::c_int != 0) as bool);
+    (*ret).set_has_range((false) as bool);
 }
 unsafe extern "C" fn zend_func_return_info(
     mut op_array: *const zend_op_array,
@@ -42735,8 +42735,8 @@ unsafe extern "C" fn zend_func_return_info(
     let mut tmp_range: zend_ssa_range = _zend_ssa_range {
         min: 0 as zend_long,
         max: 0 as zend_long,
-        underflow: 0 as ::core::ffi::c_int != 0,
-        overflow: 0 as ::core::ffi::c_int != 0,
+        underflow: false,
+        overflow: false,
     };
     let mut tmp_has_range: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
     let mut current_block_6: u64;
@@ -42751,9 +42751,9 @@ unsafe extern "C" fn zend_func_return_info(
             (*ret).type_0 = ((MAY_BE_OBJECT | MAY_BE_RC1) as ::core::ffi::c_uint
                 | MAY_BE_RCN) as uint32_t;
             (*ret).ce = zend_ce_generator;
-            (*ret).set_is_instanceof((0 as ::core::ffi::c_int != 0) as bool);
+            (*ret).set_is_instanceof((false) as bool);
             (*ret).range = tmp_range;
-            (*ret).set_has_range((0 as ::core::ffi::c_int != 0) as bool);
+            (*ret).set_has_range((false) as bool);
             return;
         }
     }
@@ -42988,10 +42988,10 @@ unsafe extern "C" fn zend_func_return_info(
                                                                 match current_block_89 {
                                                                     15514718523126015390 => {
                                                                         tmp_has_range = 1 as ::core::ffi::c_int;
-                                                                        tmp_range.underflow = 1 as ::core::ffi::c_int != 0;
+                                                                        tmp_range.underflow = true;
                                                                         tmp_range.min = ZEND_LONG_MIN as zend_long;
                                                                         tmp_range.max = ZEND_LONG_MAX as zend_long;
-                                                                        tmp_range.overflow = 1 as ::core::ffi::c_int != 0;
+                                                                        tmp_range.overflow = true;
                                                                     }
                                                                     _ => {}
                                                                 }
@@ -43040,7 +43040,7 @@ unsafe extern "C" fn zend_func_return_info(
                                                                                         };
                                                                                     }
                                                                                     _ => {
-                                                                                        tmp_range.underflow = 1 as ::core::ffi::c_int != 0;
+                                                                                        tmp_range.underflow = true;
                                                                                         tmp_range.min = ZEND_LONG_MIN as zend_long;
                                                                                     }
                                                                                 }
@@ -43071,7 +43071,7 @@ unsafe extern "C" fn zend_func_return_info(
                                                                                         };
                                                                                     }
                                                                                     _ => {
-                                                                                        tmp_range.overflow = 1 as ::core::ffi::c_int != 0;
+                                                                                        tmp_range.overflow = true;
                                                                                         tmp_range.max = ZEND_LONG_MAX as zend_long;
                                                                                     }
                                                                                 }
@@ -43167,10 +43167,10 @@ unsafe extern "C" fn zend_func_return_info(
                                                             }
                                                             _ => {
                                                                 tmp_has_range = 1 as ::core::ffi::c_int;
-                                                                tmp_range.underflow = 0 as ::core::ffi::c_int != 0;
+                                                                tmp_range.underflow = false;
                                                                 tmp_range.min = (*zv).value.lval;
                                                                 tmp_range.max = (*zv).value.lval;
-                                                                tmp_range.overflow = 0 as ::core::ffi::c_int != 0;
+                                                                tmp_range.overflow = false;
                                                             }
                                                         }
                                                     }
@@ -43246,7 +43246,7 @@ unsafe extern "C" fn zend_infer_types(
         > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0;
     worklist = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
-        if 0 != 0 {
+        if false {
             if (::core::mem::size_of::<zend_ulong>() as usize)
                 .wrapping_mul(zend_bitset_len(ssa_vars_count as uint32_t) as usize)
                 <= 8 as usize
@@ -43538,7 +43538,7 @@ unsafe extern "C" fn zend_mark_cv_references(
         > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0;
     worklist = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
-        if 0 != 0 {
+        if false {
             if (::core::mem::size_of::<zend_ulong>() as usize)
                 .wrapping_mul(worklist_len as usize) <= 8 as usize
             {
@@ -43943,9 +43943,9 @@ unsafe extern "C" fn zend_mark_cv_references(
             }
         }
     }
-    let mut _done: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _done: bool = false;
     while !_done {
-        _done = 1 as ::core::ffi::c_int != 0;
+        _done = true;
         let mut _set: zend_bitset = worklist;
         let mut _i: uint32_t = 0;
         let mut _len: uint32_t = worklist_len;
@@ -43973,7 +43973,7 @@ unsafe extern "C" fn zend_mark_cv_references(
                         match current_block_50 {
                             13281731871476506071 => {
                                 zend_bitset_excl(worklist, var as uint32_t);
-                                _done = 0 as ::core::ffi::c_int != 0;
+                                _done = false;
                                 let ref mut fresh180 = (*(*ssa)
                                     .var_info
                                     .offset(var as isize))
@@ -44215,7 +44215,7 @@ pub unsafe extern "C" fn zend_ssa_inference(
             while i < (*op_array).last_var {
                 (*ssa_var_info.offset(i as isize)).type_0 = MAY_BE_UNDEF as uint32_t;
                 let ref mut fresh26 = *ssa_var_info.offset(i as isize);
-                (*fresh26).set_has_range((0 as ::core::ffi::c_int != 0) as bool);
+                (*fresh26).set_has_range((false) as bool);
                 let mut current_block_14: u64;
                 if (*(*ssa).vars.offset(i as isize)).alias() != 0 {
                     current_block_14 = 2979737022853876585;
@@ -44246,7 +44246,7 @@ pub unsafe extern "C" fn zend_ssa_inference(
                     | MAY_BE_ARRAY_OF_ANY as ::core::ffi::c_uint
                     | MAY_BE_ARRAY_OF_REF as ::core::ffi::c_uint) as uint32_t;
                 let ref mut fresh25 = *ssa_var_info.offset(i as isize);
-                (*fresh25).set_has_range((0 as ::core::ffi::c_int != 0) as bool);
+                (*fresh25).set_has_range((false) as bool);
                 i += 1;
             }
         }
@@ -44255,7 +44255,7 @@ pub unsafe extern "C" fn zend_ssa_inference(
     while i < (*ssa).vars_count {
         (*ssa_var_info.offset(i as isize)).type_0 = 0 as uint32_t;
         let ref mut fresh27 = *ssa_var_info.offset(i as isize);
-        (*fresh27).set_has_range((0 as ::core::ffi::c_int != 0) as bool);
+        (*fresh27).set_has_range((false) as bool);
         i += 1;
     }
     zend_mark_cv_references(op_array, script, ssa);
@@ -44372,7 +44372,7 @@ pub unsafe extern "C" fn zend_may_throw_ex(
                                 }
                             }
                             match current_block_6 {
-                                16536374758568667353 => return 1 as ::core::ffi::c_int != 0,
+                                16536374758568667353 => return true,
                                 _ => {}
                             }
                         }
@@ -44449,9 +44449,9 @@ pub unsafe extern "C" fn zend_may_throw_ex(
                         }
                     }
                     match current_block_1 {
-                        6596559492710606612 => return 1 as ::core::ffi::c_int != 0,
+                        6596559492710606612 => return true,
                         11006700562992250127 => {}
-                        _ => return 1 as ::core::ffi::c_int != 0,
+                        _ => return true,
                     }
                 }
                 _ => {}
@@ -44503,7 +44503,7 @@ pub unsafe extern "C" fn zend_may_throw_ex(
                                 }
                             }
                             match current_block_18 {
-                                9730943284472603554 => return 1 as ::core::ffi::c_int != 0,
+                                9730943284472603554 => return true,
                                 _ => {}
                             }
                         }
@@ -44538,7 +44538,7 @@ pub unsafe extern "C" fn zend_may_throw_ex(
                         }
                     }
                     match current_block_13 {
-                        16083322868281487223 => return 1 as ::core::ffi::c_int != 0,
+                        16083322868281487223 => return true,
                         _ => {}
                     }
                 }
@@ -44842,7 +44842,7 @@ pub unsafe extern "C" fn zend_may_throw_ex(
             }
             match current_block_191 {
                 10517665100358322178 => {}
-                _ => return 1 as ::core::ffi::c_int != 0,
+                _ => return true,
             }
             let mut current_block_194: u64;
             if crate::zend_type_core::flags_any_set(t2, MAY_BE_THROWING_KEY as uint32_t) {
@@ -44852,7 +44852,7 @@ pub unsafe extern "C" fn zend_may_throw_ex(
             }
             match current_block_194 {
                 9235179519944561532 => {}
-                _ => return 1 as ::core::ffi::c_int != 0,
+                _ => return true,
             }
             let mut current_block_197: u64;
             if (*opline).op2_type as ::core::ffi::c_int == IS_UNUSED {
@@ -44862,9 +44862,9 @@ pub unsafe extern "C" fn zend_may_throw_ex(
             }
             match current_block_197 {
                 13598848910332274892 => {}
-                _ => return 1 as ::core::ffi::c_int != 0,
+                _ => return true,
             }
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
         1193175948220822429 => {
             let mut current_block_184: u64;
@@ -44875,7 +44875,7 @@ pub unsafe extern "C" fn zend_may_throw_ex(
             }
             match current_block_184 {
                 2942604368452602584 => {}
-                _ => return 1 as ::core::ffi::c_int != 0,
+                _ => return true,
             }
             let mut current_block_187: u64;
             if (*opline).op2_type as ::core::ffi::c_int == IS_CV
@@ -44891,9 +44891,9 @@ pub unsafe extern "C" fn zend_may_throw_ex(
             }
             match current_block_187 {
                 13161952823003036500 => {}
-                _ => return 1 as ::core::ffi::c_int != 0,
+                _ => return true,
             }
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
         3737679254012250450 => {
             let mut current_block_180: u64;
@@ -44904,9 +44904,9 @@ pub unsafe extern "C" fn zend_may_throw_ex(
             }
             match current_block_180 {
                 17100064147490331435 => {}
-                _ => return 1 as ::core::ffi::c_int != 0,
+                _ => return true,
             }
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
         10311028616755683524 => {
             let mut current_block_173: u64;
@@ -44917,7 +44917,7 @@ pub unsafe extern "C" fn zend_may_throw_ex(
             }
             match current_block_173 {
                 13331918191865804447 => {}
-                _ => return 1 as ::core::ffi::c_int != 0,
+                _ => return true,
             }
             let mut current_block_176: u64;
             if crate::zend_type_core::flags_any_set(t1, MAY_BE_THROWING_KEY as uint32_t) {
@@ -44927,9 +44927,9 @@ pub unsafe extern "C" fn zend_may_throw_ex(
             }
             match current_block_176 {
                 7198204517578597543 => {}
-                _ => return 1 as ::core::ffi::c_int != 0,
+                _ => return true,
             }
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
         16408887829146285172 => {
             let mut current_block_146: u64;
@@ -44951,7 +44951,7 @@ pub unsafe extern "C" fn zend_may_throw_ex(
             }
             match current_block_146 {
                 16835199615365683821 => {}
-                _ => return 1 as ::core::ffi::c_int != 0,
+                _ => return true,
             }
             let mut current_block_159: u64;
             if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_HAS_TYPE_HINTS as uint32_t) {
@@ -44960,7 +44960,7 @@ pub unsafe extern "C" fn zend_may_throw_ex(
                 current_block_159 = 5431927413890720344;
             }
             match current_block_159 {
-                5431927413890720344 => return 0 as ::core::ffi::c_int != 0,
+                5431927413890720344 => return false,
                 _ => {
                     let mut arg_num: uint32_t = (*opline).op1.num;
                     let mut cur_arg_info: *const zend_arg_info = ::core::ptr::null::<
@@ -44987,7 +44987,7 @@ pub unsafe extern "C" fn zend_may_throw_ex(
                                 current_block_153 = 16077153431071379266;
                             }
                             match current_block_153 {
-                                16077153431071379266 => return 0 as ::core::ffi::c_int != 0,
+                                16077153431071379266 => return false,
                                 _ => {
                                     cur_arg_info = (*op_array)
                                         .arg_info
@@ -45017,7 +45017,7 @@ pub unsafe extern "C" fn zend_may_throw_ex(
             }
             match current_block_113 {
                 11674240781755647963 => {}
-                _ => return 1 as ::core::ffi::c_int != 0,
+                _ => return true,
             }
             let mut current_block_118: u64;
             if (*opline.offset(1 as ::core::ffi::c_int as isize)).op1_type
@@ -45047,7 +45047,7 @@ pub unsafe extern "C" fn zend_may_throw_ex(
                     }
                     match current_block_116 {
                         6478348674394853609 => {}
-                        _ => return 1 as ::core::ffi::c_int != 0,
+                        _ => return true,
                     }
                 }
                 _ => {}
@@ -45096,7 +45096,7 @@ pub unsafe extern "C" fn zend_may_throw_ex(
                     }
                     match current_block_121 {
                         8533724845731836612 => {}
-                        _ => return 1 as ::core::ffi::c_int != 0,
+                        _ => return true,
                     }
                     let mut current_block_124: u64;
                     if (*opline).op2_type as ::core::ffi::c_int != IS_CONST {
@@ -45106,7 +45106,7 @@ pub unsafe extern "C" fn zend_may_throw_ex(
                     }
                     match current_block_124 {
                         10248984122780841972 => {}
-                        _ => return 1 as ::core::ffi::c_int != 0,
+                        _ => return true,
                     }
                     let mut prop_name: *mut zend_string = (*if (*op_array).fn_flags
                         & ((1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int)
@@ -45132,7 +45132,7 @@ pub unsafe extern "C" fn zend_may_throw_ex(
                     }
                     match current_block_127 {
                         15456862084301247793 => {}
-                        _ => return 1 as ::core::ffi::c_int != 0,
+                        _ => return true,
                     }
                     let mut prop_info: *mut zend_property_info = zend_hash_find_ptr(
                         &raw const (*ce).properties_info,
@@ -45159,7 +45159,7 @@ pub unsafe extern "C" fn zend_may_throw_ex(
                             }
                             match current_block_130 {
                                 17736998403848444560 => {}
-                                _ => return 1 as ::core::ffi::c_int != 0,
+                                _ => return true,
                             }
                             return crate::zend_type_core::flags_are_clear((*prop_info).flags, ZEND_ACC_PUBLIC as uint32_t)
                                 && (*prop_info).ce != (*op_array).scope;
@@ -45167,7 +45167,7 @@ pub unsafe extern "C" fn zend_may_throw_ex(
                     }
                 }
             }
-            return 1 as ::core::ffi::c_int != 0;
+            return true;
         }
         16901550501569164947 => {
             let mut current_block_106: u64;
@@ -45198,7 +45198,7 @@ pub unsafe extern "C" fn zend_may_throw_ex(
                     }
                     match current_block_104 {
                         9521147444787763968 => {}
-                        _ => return 1 as ::core::ffi::c_int != 0,
+                        _ => return true,
                     }
                 }
                 _ => {}
@@ -45214,7 +45214,7 @@ pub unsafe extern "C" fn zend_may_throw_ex(
             }
             match current_block_109 {
                 16593409533420678784 => {}
-                _ => return 1 as ::core::ffi::c_int != 0,
+                _ => return true,
             }
             return t1
                 & (MAY_BE_OBJECT | MAY_BE_RESOURCE | MAY_BE_TRUE | MAY_BE_FALSE
@@ -45234,9 +45234,9 @@ pub unsafe extern "C" fn zend_may_throw_ex(
             }
             match current_block_100 {
                 10301740260014665685 => {}
-                _ => return 1 as ::core::ffi::c_int != 0,
+                _ => return true,
             }
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
         14045378835087628241 => {
             let mut current_block_91: u64;
@@ -45257,7 +45257,7 @@ pub unsafe extern "C" fn zend_may_throw_ex(
                     }
                     match current_block_67 {
                         15514718523126015390 => {}
-                        _ => return 0 as ::core::ffi::c_int != 0,
+                        _ => return false,
                     }
                     return t1
                         & (MAY_BE_STRING | MAY_BE_ARRAY | MAY_BE_OBJECT
@@ -45290,7 +45290,7 @@ pub unsafe extern "C" fn zend_may_throw_ex(
                             }
                             match current_block_72 {
                                 576355610076403033 => {}
-                                _ => return 1 as ::core::ffi::c_int != 0,
+                                _ => return true,
                             }
                             return t1
                                 & (MAY_BE_STRING | MAY_BE_ARRAY | MAY_BE_OBJECT
@@ -45374,7 +45374,7 @@ pub unsafe extern "C" fn zend_may_throw_ex(
                                                             }
                                                             match current_block_83 {
                                                                 11869735117417356968 => {}
-                                                                _ => return 0 as ::core::ffi::c_int != 0,
+                                                                _ => return false,
                                                             }
                                                             return t1
                                                                 & (MAY_BE_STRING | MAY_BE_ARRAY | MAY_BE_OBJECT
@@ -45394,7 +45394,7 @@ pub unsafe extern "C" fn zend_may_throw_ex(
                     }
                 }
             }
-            return 1 as ::core::ffi::c_int != 0;
+            return true;
         }
         16044468799679951109 => {
             let mut current_block_63: u64;
@@ -45407,7 +45407,7 @@ pub unsafe extern "C" fn zend_may_throw_ex(
             }
             match current_block_63 {
                 777662472977924419 => {}
-                _ => return 0 as ::core::ffi::c_int != 0,
+                _ => return false,
             }
             return t1
                 & (MAY_BE_OBJECT | MAY_BE_ARRAY_OF_ARRAY | MAY_BE_ARRAY_OF_OBJECT)
@@ -45425,7 +45425,7 @@ pub unsafe extern "C" fn zend_may_throw_ex(
             }
             match current_block_57 {
                 2631791190359682872 => {}
-                _ => return 0 as ::core::ffi::c_int != 0,
+                _ => return false,
             }
             return t1 & (MAY_BE_OBJECT | MAY_BE_DOUBLE) as uint32_t != 0;
         }
@@ -45440,7 +45440,7 @@ pub unsafe extern "C" fn zend_may_throw_ex(
             }
             match current_block_49 {
                 2116367355679836638 => {}
-                _ => return 0 as ::core::ffi::c_int != 0,
+                _ => return false,
             }
             return t1
                 & (MAY_BE_STRING | MAY_BE_DOUBLE | MAY_BE_ARRAY | MAY_BE_OBJECT
@@ -45460,7 +45460,7 @@ pub unsafe extern "C" fn zend_may_throw_ex(
             }
             match current_block_34 {
                 6174974146017752131 => {}
-                _ => return 0 as ::core::ffi::c_int != 0,
+                _ => return false,
             }
             return t1
                 & (MAY_BE_STRING | MAY_BE_ARRAY | MAY_BE_OBJECT | MAY_BE_RESOURCE)
@@ -45493,14 +45493,14 @@ pub unsafe extern "C" fn zend_may_throw_ex(
                     );
                 }
             }
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
-        10918221212690700354 => return 0 as ::core::ffi::c_int != 0,
+        10918221212690700354 => return false,
         6738765986889420642 => return crate::zend_type_core::flags_any_set(t1 & t2, MAY_BE_ARRAY_OF_ARRAY as uint32_t),
         10013443690695723708 => {
             return (*opline).op2_type as ::core::ffi::c_int == IS_CONST;
         }
-        4421881089328705935 => return 0 as ::core::ffi::c_int != 0,
+        4421881089328705935 => return false,
         16154743454947791589 => {
             let mut current_block_38: u64;
             if !_ssa_op2_has_range(op_array, ssa, opline, ssa_op)
@@ -45514,7 +45514,7 @@ pub unsafe extern "C" fn zend_may_throw_ex(
             }
             match current_block_38 {
                 13678349939556791712 => {}
-                _ => return 1 as ::core::ffi::c_int != 0,
+                _ => return true,
             }
             current_block_200 = 12566091688203867899;
         }
@@ -45531,7 +45531,7 @@ pub unsafe extern "C" fn zend_may_throw_ex(
             }
             match current_block_43 {
                 7018308795614528254 => {}
-                _ => return 1 as ::core::ffi::c_int != 0,
+                _ => return true,
             }
             current_block_200 = 13063131483693077458;
         }
@@ -45575,7 +45575,7 @@ pub unsafe extern "C" fn zend_may_throw_ex(
             }
             match current_block_95 {
                 15734707049249739970 => {}
-                _ => return 1 as ::core::ffi::c_int != 0,
+                _ => return true,
             }
             current_block_200 = 16135952325782516584;
         }
@@ -45640,7 +45640,7 @@ pub unsafe extern "C" fn zend_may_throw_ex(
                     return t1 & (MAY_BE_ARRAY | MAY_BE_OBJECT) as uint32_t != 0;
                 }
                 1725316873571920019 => return crate::zend_type_core::flags_any_set(t1, MAY_BE_OBJECT as uint32_t),
-                1577045098946304266 => return 0 as ::core::ffi::c_int != 0,
+                1577045098946304266 => return false,
                 _ => {
                     return t1
                         & (MAY_BE_DOUBLE | MAY_BE_STRING | MAY_BE_OBJECT) as uint32_t
@@ -45648,7 +45648,7 @@ pub unsafe extern "C" fn zend_may_throw_ex(
                 }
             }
         }
-        17352638531365752039 => return 1 as ::core::ffi::c_int != 0,
+        17352638531365752039 => return true,
         _ => {}
     }
     match current_block_200 {
@@ -45800,7 +45800,7 @@ unsafe extern "C" fn zend_arena_alloc(
                 (*arena).end.offset_from(arena as *mut ::core::ffi::c_char)
                     as ::core::ffi::c_long as size_t
             };
-            let mut new_arena: *mut zend_arena = (if 0 != 0 {
+            let mut new_arena: *mut zend_arena = (if false {
                 if arena_size <= 8 as size_t {
                     _emalloc_8()
                 } else if arena_size <= 16 as size_t {

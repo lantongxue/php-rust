@@ -104,7 +104,7 @@ pub unsafe extern "C" fn zend_gdb_register_code(
     entry = malloc((::core::mem::size_of::<zend_gdbjit_code_entry>() as size_t).wrapping_add(size))
         as *mut zend_gdbjit_code_entry;
     if crate::zend_type_core::ptr_is_absent(entry.is_null()) {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     (*entry).symfile_addr = (entry as *mut ::core::ffi::c_char)
         .offset(::core::mem::size_of::<zend_gdbjit_code_entry>() as usize as isize);
@@ -123,7 +123,7 @@ pub unsafe extern "C" fn zend_gdb_register_code(
     __jit_debug_descriptor.relevant_entry = entry as *mut _zend_gdbjit_code_entry;
     __jit_debug_descriptor.action_flag = ZEND_GDBJIT_REGISTER as ::core::ffi::c_int as uint32_t;
     __jit_debug_register_code();
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_gdb_unregister_all() {
@@ -145,7 +145,7 @@ pub unsafe extern "C" fn zend_gdb_unregister_all() {
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_gdb_present() -> bool {
-    let mut ret: bool = 0 as ::core::ffi::c_int != 0;
+    let mut ret: bool = false;
     let mut fd: ::core::ffi::c_int = open(
         b"/proc/self/status\0" as *const u8 as *const ::core::ffi::c_char,
         O_RDONLY,
@@ -198,7 +198,7 @@ pub unsafe extern "C" fn zend_gdb_present() -> bool {
                         )
                         .is_null()
                         {
-                            ret = 1 as ::core::ffi::c_int != 0;
+                            ret = true;
                         }
                     }
                 }

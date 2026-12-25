@@ -1113,7 +1113,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -1420,7 +1420,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -1552,7 +1552,7 @@ unsafe extern "C" fn zend_arena_alloc(
                 (*arena).end.offset_from(arena as *mut ::core::ffi::c_char) as ::core::ffi::c_long
                     as size_t
             };
-        let mut new_arena: *mut zend_arena = (if 0 != 0 {
+        let mut new_arena: *mut zend_arena = (if false {
             if arena_size <= 8 as size_t {
                 _emalloc_8()
             } else if arena_size <= 16 as size_t {
@@ -1735,7 +1735,7 @@ unsafe extern "C" fn add_static_slot(
         (*__z).u1.type_info = IS_LONG as uint32_t;
         zend_hash_add(hash, key as *mut zend_string, &raw mut tmp);
     }
-    zend_string_release_ex(key as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+    zend_string_release_ex(key as *mut zend_string, false);
     return ret;
 }
 #[inline]
@@ -1986,7 +1986,7 @@ pub unsafe extern "C" fn zend_optimizer_compact_literals(
             &raw mut hash,
             (*op_array).last_literal as uint32_t,
             None,
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
         map = zend_arena_alloc(
             &raw mut (*ctx).arena,
@@ -2090,7 +2090,7 @@ pub unsafe extern "C" fn zend_optimizer_compact_literals(
                                 .value
                                 .str_0)
                                     .len,
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                             ) as *mut zend_string;
                             bias_key(
                                 key,
@@ -2136,7 +2136,7 @@ pub unsafe extern "C" fn zend_optimizer_compact_literals(
                             }
                             zend_string_release_ex(
                                 key as *mut zend_string,
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                             );
                             i += 1;
                         }
@@ -2147,7 +2147,7 @@ pub unsafe extern "C" fn zend_optimizer_compact_literals(
                             &raw mut (*(*op_array).literals.offset(i as isize)).value.dval
                                 as *mut ::core::ffi::c_char,
                             ::core::mem::size_of::<::core::ffi::c_double>() as size_t,
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         ) as *mut zend_string;
                         bias_key(key, 200 as uint32_t);
                         pos = zend_hash_find(&raw mut hash, key as *mut zend_string) as *mut zval;
@@ -2168,7 +2168,7 @@ pub unsafe extern "C" fn zend_optimizer_compact_literals(
                         }
                         zend_string_release_ex(
                             key as *mut zend_string,
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         );
                         current_block_265 = 4050268373526174;
                     }
@@ -2181,7 +2181,7 @@ pub unsafe extern "C" fn zend_optimizer_compact_literals(
                         if crate::zend_type_core::ptr_is_present(pos.is_null()) {
                             zend_string_release_ex(
                                 key as *mut zend_string,
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                             );
                             *map.offset(i as isize) = (*pos).value.lval as ::core::ffi::c_int;
                             zval_ptr_dtor_nogc((*op_array).literals.offset(i as isize) as *mut zval);
@@ -2201,7 +2201,7 @@ pub unsafe extern "C" fn zend_optimizer_compact_literals(
                             zend_hash_add_new(&raw mut hash, key as *mut zend_string, &raw mut zv);
                             zend_string_release_ex(
                                 key as *mut zend_string,
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                             );
                             if i != j {
                                 *(*op_array).literals.offset(j as isize) =

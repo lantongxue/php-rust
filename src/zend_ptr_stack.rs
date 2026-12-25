@@ -50,7 +50,7 @@ pub unsafe extern "C" fn zend_ptr_stack_init_ex(
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_ptr_stack_init(mut stack: *mut zend_ptr_stack) {
-    zend_ptr_stack_init_ex(stack, 0 as ::core::ffi::c_int != 0);
+    zend_ptr_stack_init_ex(stack, false);
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_ptr_stack_n_push(

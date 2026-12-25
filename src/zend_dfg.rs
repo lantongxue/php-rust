@@ -1388,7 +1388,7 @@ pub unsafe extern "C" fn zend_build_dfg(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0;
     worklist = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
-        if 0 != 0 {
+        if false {
             if (worklist_len as usize).wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
                 <= 8 as usize
             {
@@ -1693,11 +1693,11 @@ unsafe extern "C" fn zend_bitset_empty(mut set: zend_bitset, mut len: uint32_t) 
     i = 0 as uint32_t;
     while i < len {
         if *set.offset(i as isize) != 0 {
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
         i = i.wrapping_add(1);
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline]
 unsafe extern "C" fn zend_bitset_equal(

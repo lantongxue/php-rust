@@ -2368,7 +2368,7 @@ unsafe extern "C" fn zend_persist_zval(mut z: *mut zval) {
                 if php_zend_type_core::ptr_is_present(new_str.is_null()) {
                     zend_string_release_ex(
                         (*z).value.str_0 as *mut zend_string,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                     (*z).value.str_0 = new_str as *mut zend_string;
                 } else {
@@ -2380,7 +2380,7 @@ unsafe extern "C" fn zend_persist_zval(mut z: *mut zval) {
                     ) as *mut zend_string;
                     zend_string_release_ex(
                         (*z).value.str_0 as *mut zend_string,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                     (*z).value.str_0 = new_str as *mut zend_string;
                     zend_string_hash_val((*z).value.str_0 as *mut zend_string);
@@ -2476,7 +2476,7 @@ unsafe extern "C" fn zend_persist_zval(mut z: *mut zval) {
                         .offset((*__ht_0).nNumUsed as isize);
                     while _p_0 != _end_0 as *mut Bucket {
                         let mut _z_0: *mut zval = &raw mut (*_p_0).val;
-                        if 0 as ::core::ffi::c_int != 0
+                        if false
                             && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
                         {
                             _z_0 = (*_z_0).value.zv as *mut zval;
@@ -2503,7 +2503,7 @@ unsafe extern "C" fn zend_persist_zval(mut z: *mut zval) {
                                     if php_zend_type_core::ptr_is_present(new_str_0.is_null()) {
                                         zend_string_release_ex(
                                             (*p).key as *mut zend_string,
-                                            0 as ::core::ffi::c_int != 0,
+                                            false,
                                         );
                                         (*p).key = new_str_0 as *mut zend_string;
                                     } else {
@@ -2516,7 +2516,7 @@ unsafe extern "C" fn zend_persist_zval(mut z: *mut zval) {
                                             as *mut zend_string;
                                         zend_string_release_ex(
                                             (*p).key as *mut zend_string,
-                                            0 as ::core::ffi::c_int != 0,
+                                            false,
                                         );
                                         (*p).key = new_str_0 as *mut zend_string;
                                         zend_string_hash_val((*p).key as *mut zend_string);
@@ -2648,7 +2648,7 @@ unsafe extern "C" fn zend_persist_attributes(mut attributes: *mut HashTable) -> 
                 if php_zend_type_core::ptr_is_present(new_str.is_null()) {
                     zend_string_release_ex(
                         (*copy).name as *mut zend_string,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                     (*copy).name = new_str;
                 } else {
@@ -2660,7 +2660,7 @@ unsafe extern "C" fn zend_persist_attributes(mut attributes: *mut HashTable) -> 
                     ) as *mut zend_string;
                     zend_string_release_ex(
                         (*copy).name as *mut zend_string,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                     (*copy).name = new_str;
                     zend_string_hash_val((*copy).name as *mut zend_string);
@@ -2699,7 +2699,7 @@ unsafe extern "C" fn zend_persist_attributes(mut attributes: *mut HashTable) -> 
                 if php_zend_type_core::ptr_is_present(new_str_0.is_null()) {
                     zend_string_release_ex(
                         (*copy).lcname as *mut zend_string,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                     (*copy).lcname = new_str_0;
                 } else {
@@ -2711,7 +2711,7 @@ unsafe extern "C" fn zend_persist_attributes(mut attributes: *mut HashTable) -> 
                     ) as *mut zend_string;
                     zend_string_release_ex(
                         (*copy).lcname as *mut zend_string,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                     (*copy).lcname = new_str_0;
                     zend_string_hash_val((*copy).lcname as *mut zend_string);
@@ -2751,7 +2751,7 @@ unsafe extern "C" fn zend_persist_attributes(mut attributes: *mut HashTable) -> 
                     if php_zend_type_core::ptr_is_present(new_str_1.is_null()) {
                         zend_string_release_ex(
                             (*copy).validation_error as *mut zend_string,
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         );
                         (*copy).validation_error = new_str_1;
                     } else {
@@ -2763,7 +2763,7 @@ unsafe extern "C" fn zend_persist_attributes(mut attributes: *mut HashTable) -> 
                         ) as *mut zend_string;
                         zend_string_release_ex(
                             (*copy).validation_error as *mut zend_string,
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         );
                         (*copy).validation_error = new_str_1;
                         zend_string_hash_val((*copy).validation_error as *mut zend_string);
@@ -2820,7 +2820,7 @@ unsafe extern "C" fn zend_persist_attributes(mut attributes: *mut HashTable) -> 
                                 (*(&raw mut (*copy).args as *mut zend_attribute_arg)
                                     .offset(i as isize))
                                 .name as *mut zend_string,
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                             );
                             let ref mut fresh16 = (*(&raw mut (*copy).args
                                 as *mut zend_attribute_arg)
@@ -2845,7 +2845,7 @@ unsafe extern "C" fn zend_persist_attributes(mut attributes: *mut HashTable) -> 
                                 (*(&raw mut (*copy).args as *mut zend_attribute_arg)
                                     .offset(i as isize))
                                 .name as *mut zend_string,
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                             );
                             let ref mut fresh17 = (*(&raw mut (*copy).args
                                 as *mut zend_attribute_arg)
@@ -2931,7 +2931,7 @@ unsafe extern "C" fn zend_persist_attributes(mut attributes: *mut HashTable) -> 
 #[no_mangle]
 pub unsafe extern "C" fn zend_accel_pending_ce_cache_begin() {
     zend_accel_pending_ce_cache_discard();
-    accel_globals.pending_ce_cache = (if 0 != 0 {
+    accel_globals.pending_ce_cache = (if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -3004,7 +3004,7 @@ pub unsafe extern "C" fn zend_accel_pending_ce_cache_begin() {
         accel_globals.pending_ce_cache,
         8 as uint32_t,
         None,
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
 }
 #[no_mangle]
@@ -3119,7 +3119,7 @@ unsafe extern "C" fn zend_persist_type(mut type_0: *mut zend_type) {
                 if php_zend_type_core::ptr_is_present(new_str.is_null()) {
                     zend_string_release_ex(
                         type_name as *mut zend_string,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                     type_name = new_str;
                 } else {
@@ -3131,7 +3131,7 @@ unsafe extern "C" fn zend_persist_type(mut type_0: *mut zend_type) {
                     ) as *mut zend_string;
                     zend_string_release_ex(
                         type_name as *mut zend_string,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                     type_name = new_str;
                     zend_string_hash_val(type_name as *mut zend_string);
@@ -3233,7 +3233,7 @@ unsafe extern "C" fn zend_persist_op_array_ex(
             if php_zend_type_core::ptr_is_present(new_str.is_null()) {
                 zend_string_release_ex(
                     (*op_array).function_name as *mut zend_string,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 );
                 (*op_array).function_name = new_str;
             } else {
@@ -3245,7 +3245,7 @@ unsafe extern "C" fn zend_persist_op_array_ex(
                 ) as *mut zend_string;
                 zend_string_release_ex(
                     (*op_array).function_name as *mut zend_string,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 );
                 (*op_array).function_name = new_str;
                 zend_string_hash_val((*op_array).function_name as *mut zend_string);
@@ -3407,7 +3407,7 @@ unsafe extern "C" fn zend_persist_op_array_ex(
             .offset((*__ht).nNumUsed as isize);
         while _p != _end as *mut Bucket {
             let mut _z: *mut zval = &raw mut (*_p).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z = (*_z).value.zv as *mut zval;
@@ -3428,7 +3428,7 @@ unsafe extern "C" fn zend_persist_op_array_ex(
                     if php_zend_type_core::ptr_is_present(new_str_0.is_null()) {
                         zend_string_release_ex(
                             (*p).key as *mut zend_string,
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         );
                         (*p).key = new_str_0 as *mut zend_string;
                     } else {
@@ -3440,7 +3440,7 @@ unsafe extern "C" fn zend_persist_op_array_ex(
                         ) as *mut zend_string;
                         zend_string_release_ex(
                             (*p).key as *mut zend_string,
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         );
                         (*p).key = new_str_0 as *mut zend_string;
                         zend_string_hash_val((*p).key as *mut zend_string);
@@ -3558,7 +3558,7 @@ unsafe extern "C" fn zend_persist_op_array_ex(
         if php_zend_type_core::ptr_is_present(new_str_1.is_null()) {
             zend_string_release_ex(
                 (*op_array).filename as *mut zend_string,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
             (*op_array).filename = new_str_1;
         } else {
@@ -3570,7 +3570,7 @@ unsafe extern "C" fn zend_persist_op_array_ex(
             ) as *mut zend_string;
             zend_string_release_ex(
                 (*op_array).filename as *mut zend_string,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
             (*op_array).filename = new_str_1;
             zend_string_hash_val((*op_array).filename as *mut zend_string);
@@ -3625,7 +3625,7 @@ unsafe extern "C" fn zend_persist_op_array_ex(
                     if php_zend_type_core::ptr_is_present(new_str_2.is_null()) {
                         zend_string_release_ex(
                             (*arg_info_0.offset(i as isize)).name as *mut zend_string,
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         );
                         let ref mut fresh11 = (*arg_info_0.offset(i as isize)).name;
                         *fresh11 = new_str_2;
@@ -3638,7 +3638,7 @@ unsafe extern "C" fn zend_persist_op_array_ex(
                         ) as *mut zend_string;
                         zend_string_release_ex(
                             (*arg_info_0.offset(i as isize)).name as *mut zend_string,
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         );
                         let ref mut fresh12 = (*arg_info_0.offset(i as isize)).name;
                         *fresh12 = new_str_2;
@@ -3703,7 +3703,7 @@ unsafe extern "C" fn zend_persist_op_array_ex(
                 if php_zend_type_core::ptr_is_present(new_str_3.is_null()) {
                     zend_string_release_ex(
                         (*op_array).doc_comment as *mut zend_string,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                     (*op_array).doc_comment = new_str_3;
                 } else {
@@ -3715,7 +3715,7 @@ unsafe extern "C" fn zend_persist_op_array_ex(
                     ) as *mut zend_string;
                     zend_string_release_ex(
                         (*op_array).doc_comment as *mut zend_string,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                     (*op_array).doc_comment = new_str_3;
                     zend_string_hash_val((*op_array).doc_comment as *mut zend_string);
@@ -3746,7 +3746,7 @@ unsafe extern "C" fn zend_persist_op_array_ex(
         } else {
             zend_string_release_ex(
                 (*op_array).doc_comment as *mut zend_string,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
             (*op_array).doc_comment = ::core::ptr::null_mut::<zend_string>();
         }
@@ -3781,7 +3781,7 @@ unsafe extern "C" fn zend_persist_op_array_ex(
                 if php_zend_type_core::ptr_is_present(new_str_4.is_null()) {
                     zend_string_release_ex(
                         *(*op_array).vars.offset(i_0 as isize) as *mut zend_string,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                     let ref mut fresh13 = *(*op_array).vars.offset(i_0 as isize);
                     *fresh13 = new_str_4;
@@ -3794,7 +3794,7 @@ unsafe extern "C" fn zend_persist_op_array_ex(
                     ) as *mut zend_string;
                     zend_string_release_ex(
                         *(*op_array).vars.offset(i_0 as isize) as *mut zend_string,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                     let ref mut fresh14 = *(*op_array).vars.offset(i_0 as isize);
                     *fresh14 = new_str_4;
@@ -3981,7 +3981,7 @@ unsafe extern "C" fn zend_persist_class_method(
         if php_zend_type_core::ptr_is_present(old_function_name.is_null()) {
             zend_string_release_ex(
                 old_function_name as *mut zend_string,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
         }
         return old_op_array;
@@ -4029,7 +4029,7 @@ unsafe extern "C" fn zend_persist_property_info(
         if php_zend_type_core::ptr_is_present(new_str.is_null()) {
             zend_string_release_ex(
                 (*prop).name as *mut zend_string,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
             (*prop).name = new_str;
         } else {
@@ -4041,7 +4041,7 @@ unsafe extern "C" fn zend_persist_property_info(
             ) as *mut zend_string;
             zend_string_release_ex(
                 (*prop).name as *mut zend_string,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
             (*prop).name = new_str;
             zend_string_hash_val((*prop).name as *mut zend_string);
@@ -4080,7 +4080,7 @@ unsafe extern "C" fn zend_persist_property_info(
                 if php_zend_type_core::ptr_is_present(new_str_0.is_null()) {
                     zend_string_release_ex(
                         (*prop).doc_comment as *mut zend_string,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                     (*prop).doc_comment = new_str_0;
                 } else {
@@ -4092,7 +4092,7 @@ unsafe extern "C" fn zend_persist_property_info(
                     ) as *mut zend_string;
                     zend_string_release_ex(
                         (*prop).doc_comment as *mut zend_string,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                     (*prop).doc_comment = new_str_0;
                     zend_string_hash_val((*prop).doc_comment as *mut zend_string);
@@ -4131,7 +4131,7 @@ unsafe extern "C" fn zend_persist_property_info(
             }
             zend_string_release_ex(
                 (*prop).doc_comment as *mut zend_string,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
             (*prop).doc_comment = ::core::ptr::null_mut::<zend_string>();
         }
@@ -4241,7 +4241,7 @@ unsafe extern "C" fn zend_persist_class_constant(mut zv: *mut zval) {
                 if php_zend_type_core::ptr_is_present(new_str.is_null()) {
                     zend_string_release_ex(
                         (*c).doc_comment as *mut zend_string,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                     (*c).doc_comment = new_str;
                 } else {
@@ -4253,7 +4253,7 @@ unsafe extern "C" fn zend_persist_class_constant(mut zv: *mut zval) {
                     ) as *mut zend_string;
                     zend_string_release_ex(
                         (*c).doc_comment as *mut zend_string,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                     (*c).doc_comment = new_str;
                     zend_string_hash_val((*c).doc_comment as *mut zend_string);
@@ -4292,7 +4292,7 @@ unsafe extern "C" fn zend_persist_class_constant(mut zv: *mut zval) {
                 );
                 zend_string_release_ex(
                     (*c).doc_comment as *mut zend_string,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 );
             }
             (*c).doc_comment = ::core::ptr::null_mut::<zend_string>();
@@ -4338,7 +4338,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
         (*ce).inheritance_cache = ::core::ptr::null_mut::<zend_inheritance_cache_entry>();
         if php_zend_type_core::flags_are_clear((*ce).ce_flags, ZEND_ACC_CACHED as uint32_t) {
             if zstr_has_ce_cache((*ce).name) {
-                if 0 as ::core::ffi::c_int == 0
+                if true
                     || ((zend_gc_refcount(&raw mut (*(*ce).name).gc).wrapping_sub(1 as uint32_t)
                         as usize)
                         .wrapping_div(::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
@@ -4365,7 +4365,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                 if php_zend_type_core::ptr_is_present(new_str.is_null()) {
                     zend_string_release_ex(
                         (*ce).name as *mut zend_string,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                     (*ce).name = new_str;
                 } else {
@@ -4377,7 +4377,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                     ) as *mut zend_string;
                     zend_string_release_ex(
                         (*ce).name as *mut zend_string,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                     (*ce).name = new_str;
                     zend_string_hash_val((*ce).name as *mut zend_string);
@@ -4424,7 +4424,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                     if php_zend_type_core::ptr_is_present(new_str_0.is_null()) {
                         zend_string_release_ex(
                             (*ce).c2rust_unnamed.parent_name as *mut zend_string,
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         );
                         (*ce).c2rust_unnamed.parent_name = new_str_0;
                     } else {
@@ -4436,7 +4436,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                         ) as *mut zend_string;
                         zend_string_release_ex(
                             (*ce).c2rust_unnamed.parent_name as *mut zend_string,
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         );
                         (*ce).c2rust_unnamed.parent_name = new_str_0;
                         zend_string_hash_val((*ce).c2rust_unnamed.parent_name as *mut zend_string);
@@ -4481,7 +4481,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
             .offset((*__ht).nNumUsed as isize);
         while _p != _end as *mut Bucket {
             let mut _z: *mut zval = &raw mut (*_p).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z = (*_z).value.zv as *mut zval;
@@ -4502,7 +4502,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                     if php_zend_type_core::ptr_is_present(new_str_1.is_null()) {
                         zend_string_release_ex(
                             (*p).key as *mut zend_string,
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         );
                         (*p).key = new_str_1 as *mut zend_string;
                     } else {
@@ -4514,7 +4514,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                         ) as *mut zend_string;
                         zend_string_release_ex(
                             (*p).key as *mut zend_string,
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         );
                         (*p).key = new_str_1 as *mut zend_string;
                         zend_string_hash_val((*p).key as *mut zend_string);
@@ -4603,7 +4603,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
             .offset((*__ht_0).nNumUsed as isize);
         while _p_0 != _end_0 as *mut Bucket {
             let mut _z_0: *mut zval = &raw mut (*_p_0).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z_0 = (*_z_0).value.zv as *mut zval;
@@ -4624,7 +4624,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                     if php_zend_type_core::ptr_is_present(new_str_2.is_null()) {
                         zend_string_release_ex(
                             (*p).key as *mut zend_string,
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         );
                         (*p).key = new_str_2 as *mut zend_string;
                     } else {
@@ -4636,7 +4636,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                         ) as *mut zend_string;
                         zend_string_release_ex(
                             (*p).key as *mut zend_string,
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         );
                         (*p).key = new_str_2 as *mut zend_string;
                         zend_string_hash_val((*p).key as *mut zend_string);
@@ -4682,7 +4682,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
             .offset((*__ht_1).nNumUsed as isize);
         while _p_1 != _end_1 as *mut Bucket {
             let mut _z_1: *mut zval = &raw mut (*_p_1).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z_1) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z_1 = (*_z_1).value.zv as *mut zval;
@@ -4705,7 +4705,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                     if php_zend_type_core::ptr_is_present(new_str_3.is_null()) {
                         zend_string_release_ex(
                             (*p).key as *mut zend_string,
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         );
                         (*p).key = new_str_3 as *mut zend_string;
                     } else {
@@ -4717,7 +4717,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                         ) as *mut zend_string;
                         zend_string_release_ex(
                             (*p).key as *mut zend_string,
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         );
                         (*p).key = new_str_3 as *mut zend_string;
                         zend_string_hash_val((*p).key as *mut zend_string);
@@ -4807,7 +4807,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
             if php_zend_type_core::ptr_is_present(new_str_4.is_null()) {
                 zend_string_release_ex(
                     (*ce).info.user.filename as *mut zend_string,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 );
                 (*ce).info.user.filename = new_str_4;
             } else {
@@ -4819,7 +4819,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                 ) as *mut zend_string;
                 zend_string_release_ex(
                     (*ce).info.user.filename as *mut zend_string,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 );
                 (*ce).info.user.filename = new_str_4;
                 zend_string_hash_val((*ce).info.user.filename as *mut zend_string);
@@ -4859,7 +4859,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                     if php_zend_type_core::ptr_is_present(new_str_5.is_null()) {
                         zend_string_release_ex(
                             (*ce).doc_comment as *mut zend_string,
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         );
                         (*ce).doc_comment = new_str_5;
                     } else {
@@ -4871,7 +4871,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                         ) as *mut zend_string;
                         zend_string_release_ex(
                             (*ce).doc_comment as *mut zend_string,
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         );
                         (*ce).doc_comment = new_str_5;
                         zend_string_hash_val((*ce).doc_comment as *mut zend_string);
@@ -4909,7 +4909,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                     );
                     zend_string_release_ex(
                         (*ce).doc_comment as *mut zend_string,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                 }
                 (*ce).doc_comment = ::core::ptr::null_mut::<zend_string>();
@@ -4937,7 +4937,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                         zend_string_release_ex(
                             (*(*ce).c2rust_unnamed_1.interface_names.offset(i_2 as isize)).name
                                 as *mut zend_string,
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         );
                         let ref mut fresh23 =
                             (*(*ce).c2rust_unnamed_1.interface_names.offset(i_2 as isize)).name;
@@ -4960,7 +4960,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                         zend_string_release_ex(
                             (*(*ce).c2rust_unnamed_1.interface_names.offset(i_2 as isize)).name
                                 as *mut zend_string,
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         );
                         let ref mut fresh24 =
                             (*(*ce).c2rust_unnamed_1.interface_names.offset(i_2 as isize)).name;
@@ -5029,7 +5029,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                         zend_string_release_ex(
                             (*(*ce).c2rust_unnamed_1.interface_names.offset(i_2 as isize)).lc_name
                                 as *mut zend_string,
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         );
                         let ref mut fresh25 =
                             (*(*ce).c2rust_unnamed_1.interface_names.offset(i_2 as isize)).lc_name;
@@ -5052,7 +5052,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                         zend_string_release_ex(
                             (*(*ce).c2rust_unnamed_1.interface_names.offset(i_2 as isize)).lc_name
                                 as *mut zend_string,
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         );
                         let ref mut fresh26 =
                             (*(*ce).c2rust_unnamed_1.interface_names.offset(i_2 as isize)).lc_name;
@@ -5130,7 +5130,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                     if php_zend_type_core::ptr_is_present(new_str_8.is_null()) {
                         zend_string_release_ex(
                             (*(*ce).trait_names.offset(i_3 as isize)).name as *mut zend_string,
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         );
                         let ref mut fresh27 = (*(*ce).trait_names.offset(i_3 as isize)).name;
                         *fresh27 = new_str_8;
@@ -5144,7 +5144,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                         ) as *mut zend_string;
                         zend_string_release_ex(
                             (*(*ce).trait_names.offset(i_3 as isize)).name as *mut zend_string,
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         );
                         let ref mut fresh28 = (*(*ce).trait_names.offset(i_3 as isize)).name;
                         *fresh28 = new_str_8;
@@ -5202,7 +5202,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                     if php_zend_type_core::ptr_is_present(new_str_9.is_null()) {
                         zend_string_release_ex(
                             (*(*ce).trait_names.offset(i_3 as isize)).lc_name as *mut zend_string,
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         );
                         let ref mut fresh29 = (*(*ce).trait_names.offset(i_3 as isize)).lc_name;
                         *fresh29 = new_str_9;
@@ -5218,7 +5218,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                         ) as *mut zend_string;
                         zend_string_release_ex(
                             (*(*ce).trait_names.offset(i_3 as isize)).lc_name as *mut zend_string,
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         );
                         let ref mut fresh30 = (*(*ce).trait_names.offset(i_3 as isize)).lc_name;
                         *fresh30 = new_str_9;
@@ -5303,7 +5303,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                                         .trait_method
                                         .method_name
                                         as *mut zend_string,
-                                    0 as ::core::ffi::c_int != 0,
+                                    false,
                                 );
                                 let ref mut fresh31 = (**(*ce).trait_aliases.offset(i_3 as isize))
                                     .trait_method
@@ -5329,7 +5329,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                                         .trait_method
                                         .method_name
                                         as *mut zend_string,
-                                    0 as ::core::ffi::c_int != 0,
+                                    false,
                                 );
                                 let ref mut fresh32 = (**(*ce).trait_aliases.offset(i_3 as isize))
                                     .trait_method
@@ -5421,7 +5421,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                                         .trait_method
                                         .class_name
                                         as *mut zend_string,
-                                    0 as ::core::ffi::c_int != 0,
+                                    false,
                                 );
                                 let ref mut fresh33 = (**(*ce).trait_aliases.offset(i_3 as isize))
                                     .trait_method
@@ -5447,7 +5447,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                                         .trait_method
                                         .class_name
                                         as *mut zend_string,
-                                    0 as ::core::ffi::c_int != 0,
+                                    false,
                                 );
                                 let ref mut fresh34 = (**(*ce).trait_aliases.offset(i_3 as isize))
                                     .trait_method
@@ -5528,7 +5528,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                                 zend_string_release_ex(
                                     (**(*ce).trait_aliases.offset(i_3 as isize)).alias
                                         as *mut zend_string,
-                                    0 as ::core::ffi::c_int != 0,
+                                    false,
                                 );
                                 let ref mut fresh35 =
                                     (**(*ce).trait_aliases.offset(i_3 as isize)).alias;
@@ -5547,7 +5547,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                                 zend_string_release_ex(
                                     (**(*ce).trait_aliases.offset(i_3 as isize)).alias
                                         as *mut zend_string,
-                                    0 as ::core::ffi::c_int != 0,
+                                    false,
                                 );
                                 let ref mut fresh36 =
                                     (**(*ce).trait_aliases.offset(i_3 as isize)).alias;
@@ -5639,7 +5639,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                                     .trait_method
                                     .method_name
                                     as *mut zend_string,
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                             );
                             let ref mut fresh38 = (**(*ce).trait_precedences.offset(i_3 as isize))
                                 .trait_method
@@ -5665,7 +5665,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                                     .trait_method
                                     .method_name
                                     as *mut zend_string,
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                             );
                             let ref mut fresh39 = (**(*ce).trait_precedences.offset(i_3 as isize))
                                 .trait_method
@@ -5748,7 +5748,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                                 (**(*ce).trait_precedences.offset(i_3 as isize))
                                     .trait_method
                                     .class_name as *mut zend_string,
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                             );
                             let ref mut fresh40 = (**(*ce).trait_precedences.offset(i_3 as isize))
                                 .trait_method
@@ -5773,7 +5773,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                                 (**(*ce).trait_precedences.offset(i_3 as isize))
                                     .trait_method
                                     .class_name as *mut zend_string,
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                             );
                             let ref mut fresh41 = (**(*ce).trait_precedences.offset(i_3 as isize))
                                 .trait_method
@@ -5864,7 +5864,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                                         as *mut *mut zend_string)
                                         .offset(j as isize)
                                         as *mut zend_string,
-                                    0 as ::core::ffi::c_int != 0,
+                                    false,
                                 );
                                 let ref mut fresh42 =
                                     *(&raw mut (**(*ce).trait_precedences.offset(i_3 as isize))
@@ -5897,7 +5897,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
                                         as *mut *mut zend_string)
                                         .offset(j as isize)
                                         as *mut zend_string,
-                                    0 as ::core::ffi::c_int != 0,
+                                    false,
                                 );
                                 let ref mut fresh43 =
                                     *(&raw mut (**(*ce).trait_precedences.offset(i_3 as isize))
@@ -6299,7 +6299,7 @@ unsafe extern "C" fn zend_accel_persist_class_table(mut class_table: *mut HashTa
     let mut p: *mut Bucket = ::core::ptr::null_mut::<Bucket>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut orig_jit_on: bool = jit_globals.on;
-    jit_globals.on = 0 as ::core::ffi::c_int != 0;
+    jit_globals.on = false;
     zend_hash_persist(class_table);
     let mut __ht: *const HashTable = class_table;
     let mut _p: *mut Bucket = (*__ht)
@@ -6312,7 +6312,7 @@ unsafe extern "C" fn zend_accel_persist_class_table(mut class_table: *mut HashTa
         .offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
-        if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
+        if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
         if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
@@ -6331,7 +6331,7 @@ unsafe extern "C" fn zend_accel_persist_class_table(mut class_table: *mut HashTa
                 if php_zend_type_core::ptr_is_present(new_str.is_null()) {
                     zend_string_release_ex(
                         (*p).key as *mut zend_string,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                     (*p).key = new_str as *mut zend_string;
                 } else {
@@ -6343,7 +6343,7 @@ unsafe extern "C" fn zend_accel_persist_class_table(mut class_table: *mut HashTa
                     ) as *mut zend_string;
                     zend_string_release_ex(
                         (*p).key as *mut zend_string,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                     (*p).key = new_str as *mut zend_string;
                     zend_string_hash_val((*p).key as *mut zend_string);
@@ -6387,7 +6387,7 @@ unsafe extern "C" fn zend_accel_persist_class_table(mut class_table: *mut HashTa
         .offset((*__ht_0).nNumUsed as isize);
     while _p_0 != _end_0 as *mut Bucket {
         let mut _z_0: *mut zval = &raw mut (*_p_0).val;
-        if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
+        if false && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z_0 = (*_z_0).value.zv as *mut zval;
         }
@@ -6424,7 +6424,7 @@ unsafe extern "C" fn zend_accel_persist_class_table(mut class_table: *mut HashTa
             .offset((*__ht_1).nNumUsed as isize);
         while _p_1 != _end_1 as *mut Bucket {
             let mut _z_1: *mut zval = &raw mut (*_p_1).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z_1) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z_1 = (*_z_1).value.zv as *mut zval;
@@ -6451,7 +6451,7 @@ unsafe extern "C" fn zend_accel_persist_class_table(mut class_table: *mut HashTa
                         .offset((*__ht_2).nNumUsed as isize);
                     while _p_2 != _end_2 as *mut Bucket {
                         let mut _z_2: *mut zval = &raw mut (*_p_2).val;
-                        if 0 as ::core::ffi::c_int != 0
+                        if false
                             && zval_get_type(_z_2) as ::core::ffi::c_int == IS_INDIRECT
                         {
                             _z_2 = (*_z_2).value.zv as *mut zval;
@@ -6478,7 +6478,7 @@ unsafe extern "C" fn zend_accel_persist_class_table(mut class_table: *mut HashTa
                             .offset((*__ht_3).nNumUsed as isize);
                         while _p_3 != _end_3 as *mut Bucket {
                             let mut _z_3: *mut zval = &raw mut (*_p_3).val;
-                            if 0 as ::core::ffi::c_int != 0
+                            if false
                                 && zval_get_type(_z_3) as ::core::ffi::c_int == IS_INDIRECT
                             {
                                 _z_3 = (*_z_3).value.zv as *mut zval;
@@ -6521,7 +6521,7 @@ unsafe extern "C" fn zend_accel_persist_class_table(mut class_table: *mut HashTa
             .offset((*__ht_4).nNumUsed as isize);
         while _p_4 != _end_4 as *mut Bucket {
             let mut _z_4: *mut zval = &raw mut (*_p_4).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z_4) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z_4 = (*_z_4).value.zv as *mut zval;
@@ -6548,7 +6548,7 @@ unsafe extern "C" fn zend_accel_persist_class_table(mut class_table: *mut HashTa
                         .offset((*__ht_5).nNumUsed as isize);
                     while _p_5 != _end_5 as *mut Bucket {
                         let mut _z_5: *mut zval = &raw mut (*_p_5).val;
-                        if 0 as ::core::ffi::c_int != 0
+                        if false
                             && zval_get_type(_z_5) as ::core::ffi::c_int == IS_INDIRECT
                         {
                             _z_5 = (*_z_5).value.zv as *mut zval;
@@ -6575,7 +6575,7 @@ unsafe extern "C" fn zend_accel_persist_class_table(mut class_table: *mut HashTa
                             .offset((*__ht_6).nNumUsed as isize);
                         while _p_6 != _end_6 as *mut Bucket {
                             let mut _z_6: *mut zval = &raw mut (*_p_6).val;
-                            if 0 as ::core::ffi::c_int != 0
+                            if false
                                 && zval_get_type(_z_6) as ::core::ffi::c_int == IS_INDIRECT
                             {
                                 _z_6 = (*_z_6).value.zv as *mut zval;
@@ -6628,7 +6628,7 @@ pub unsafe extern "C" fn zend_persist_warnings(
             if php_zend_type_core::ptr_is_present(new_str.is_null()) {
                 zend_string_release_ex(
                     (**warnings.offset(i as isize)).filename as *mut zend_string,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 );
                 let ref mut fresh6 = (**warnings.offset(i as isize)).filename;
                 *fresh6 = new_str;
@@ -6641,7 +6641,7 @@ pub unsafe extern "C" fn zend_persist_warnings(
                 ) as *mut zend_string;
                 zend_string_release_ex(
                     (**warnings.offset(i as isize)).filename as *mut zend_string,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 );
                 let ref mut fresh7 = (**warnings.offset(i as isize)).filename;
                 *fresh7 = new_str;
@@ -6677,7 +6677,7 @@ pub unsafe extern "C" fn zend_persist_warnings(
             if php_zend_type_core::ptr_is_present(new_str_0.is_null()) {
                 zend_string_release_ex(
                     (**warnings.offset(i as isize)).message as *mut zend_string,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 );
                 let ref mut fresh8 = (**warnings.offset(i as isize)).message;
                 *fresh8 = new_str_0;
@@ -6690,7 +6690,7 @@ pub unsafe extern "C" fn zend_persist_warnings(
                 ) as *mut zend_string;
                 zend_string_release_ex(
                     (**warnings.offset(i as isize)).message as *mut zend_string,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 );
                 let ref mut fresh9 = (**warnings.offset(i as isize)).message;
                 *fresh9 = new_str_0;
@@ -6753,7 +6753,7 @@ unsafe extern "C" fn zend_persist_early_bindings(
                 if php_zend_type_core::ptr_is_present(new_str.is_null()) {
                     zend_string_release_ex(
                         (*early_bindings.offset(i as isize)).lcname as *mut zend_string,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                     let ref mut fresh0 = (*early_bindings.offset(i as isize)).lcname;
                     *fresh0 = new_str;
@@ -6766,7 +6766,7 @@ unsafe extern "C" fn zend_persist_early_bindings(
                     ) as *mut zend_string;
                     zend_string_release_ex(
                         (*early_bindings.offset(i as isize)).lcname as *mut zend_string,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                     let ref mut fresh1 = (*early_bindings.offset(i as isize)).lcname;
                     *fresh1 = new_str;
@@ -6822,7 +6822,7 @@ unsafe extern "C" fn zend_persist_early_bindings(
                 if php_zend_type_core::ptr_is_present(new_str_0.is_null()) {
                     zend_string_release_ex(
                         (*early_bindings.offset(i as isize)).rtd_key as *mut zend_string,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                     let ref mut fresh2 = (*early_bindings.offset(i as isize)).rtd_key;
                     *fresh2 = new_str_0;
@@ -6835,7 +6835,7 @@ unsafe extern "C" fn zend_persist_early_bindings(
                     ) as *mut zend_string;
                     zend_string_release_ex(
                         (*early_bindings.offset(i as isize)).rtd_key as *mut zend_string,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                     let ref mut fresh3 = (*early_bindings.offset(i as isize)).rtd_key;
                     *fresh3 = new_str_0;
@@ -6893,7 +6893,7 @@ unsafe extern "C" fn zend_persist_early_bindings(
                 if php_zend_type_core::ptr_is_present(new_str_1.is_null()) {
                     zend_string_release_ex(
                         (*early_bindings.offset(i as isize)).lc_parent_name as *mut zend_string,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                     let ref mut fresh4 = (*early_bindings.offset(i as isize)).lc_parent_name;
                     *fresh4 = new_str_1;
@@ -6909,7 +6909,7 @@ unsafe extern "C" fn zend_persist_early_bindings(
                     ) as *mut zend_string;
                     zend_string_release_ex(
                         (*early_bindings.offset(i as isize)).lc_parent_name as *mut zend_string,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                     let ref mut fresh5 = (*early_bindings.offset(i as isize)).lc_parent_name;
                     *fresh5 = new_str_1;
@@ -6986,7 +6986,7 @@ pub unsafe extern "C" fn zend_accel_script_persist(
         if php_zend_type_core::ptr_is_present(new_str.is_null()) {
             zend_string_release_ex(
                 (*script).script.filename as *mut zend_string,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
             (*script).script.filename = new_str;
         } else {
@@ -6998,7 +6998,7 @@ pub unsafe extern "C" fn zend_accel_script_persist(
             ) as *mut zend_string;
             zend_string_release_ex(
                 (*script).script.filename as *mut zend_string,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
             (*script).script.filename = new_str;
             zend_string_hash_val((*script).script.filename as *mut zend_string);
@@ -7047,7 +7047,7 @@ pub unsafe extern "C" fn zend_accel_script_persist(
         .offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
-        if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
+        if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
         if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
@@ -7066,7 +7066,7 @@ pub unsafe extern "C" fn zend_accel_script_persist(
                 if php_zend_type_core::ptr_is_present(new_str_0.is_null()) {
                     zend_string_release_ex(
                         (*p).key as *mut zend_string,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                     (*p).key = new_str_0 as *mut zend_string;
                 } else {
@@ -7078,7 +7078,7 @@ pub unsafe extern "C" fn zend_accel_script_persist(
                     ) as *mut zend_string;
                     zend_string_release_ex(
                         (*p).key as *mut zend_string,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                     (*p).key = new_str_0 as *mut zend_string;
                     zend_string_hash_val((*p).key as *mut zend_string);
@@ -7286,7 +7286,7 @@ pub unsafe extern "C" fn zend_accel_pending_ce_cache_commit() {
         .offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
-        if 0 as ::core::ffi::c_int != 0
+        if false
             && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z = (*_z).value.zv as *mut zval;

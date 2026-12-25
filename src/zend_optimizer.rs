@@ -2054,7 +2054,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2361,7 +2361,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -2436,14 +2436,14 @@ unsafe extern "C" fn _zend_handle_numeric_str(
 ) -> bool {
     let mut tmp: *const ::core::ffi::c_char = key;
     if (*tmp as ::core::ffi::c_int > '9' as i32) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     } else if (*tmp as ::core::ffi::c_int) < '0' as i32 {
         if *tmp as ::core::ffi::c_int != '-' as i32 {
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
         tmp = tmp.offset(1);
         if *tmp as ::core::ffi::c_int > '9' as i32 || (*tmp as ::core::ffi::c_int) < '0' as i32 {
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
     }
     return _zend_handle_numeric_str_ex(key, length, idx);
@@ -2483,7 +2483,7 @@ unsafe extern "C" fn zend_string_tolower(mut str: *mut zend_string) -> *mut zend
 }
 #[inline(always)]
 unsafe extern "C" fn zend_arena_create(mut size: size_t) -> *mut zend_arena {
-    let mut arena: *mut zend_arena = (if 0 != 0 {
+    let mut arena: *mut zend_arena = (if false {
         if size <= 8 as size_t {
             _emalloc_8()
         } else if size <= 16 as size_t {
@@ -2611,7 +2611,7 @@ unsafe extern "C" fn zend_arena_alloc(
                 (*arena).end.offset_from(arena as *mut ::core::ffi::c_char) as ::core::ffi::c_long
                     as size_t
             };
-        let mut new_arena: *mut zend_arena = (if 0 != 0 {
+        let mut new_arena: *mut zend_arena = (if false {
             if arena_size <= 8 as size_t {
                 _emalloc_8()
             } else if arena_size <= 16 as size_t {
@@ -2783,7 +2783,7 @@ pub unsafe extern "C" fn zend_optimizer_collect_constant(
             (*ctx).constants,
             16 as uint32_t,
             Some(zval_ptr_dtor_nogc as unsafe extern "C" fn(*mut zval) -> ()),
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
     }
     if !zend_hash_add(
@@ -2886,7 +2886,7 @@ pub unsafe extern "C" fn zend_optimizer_eval_special_func_call(
         let mut func: *mut zend_internal_function =
             zend_hash_find_ptr(executor_globals.function_table, lc_name as *mut zend_string)
                 as *mut zend_internal_function;
-        zend_string_release_ex(lc_name as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+        zend_string_release_ex(lc_name as *mut zend_string, false);
         if crate::zend_type_core::ptr_is_present(func.is_null())
             && (*func).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_FUNCTION
             && (*(*func).module).type_0 as ::core::ffi::c_int == MODULE_PERSISTENT
@@ -2905,7 +2905,7 @@ pub unsafe extern "C" fn zend_optimizer_eval_special_func_call(
         let mut m: *mut zend_module_entry =
             zend_hash_find_ptr(&raw mut module_registry, lc_name_0 as *mut zend_string)
                 as *mut zend_module_entry;
-        zend_string_release_ex(lc_name_0 as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+        zend_string_release_ex(lc_name_0 as *mut zend_string, false);
         if crate::zend_type_core::ptr_is_absent(m.is_null()) {
             if core_globals.enable_dl {
                 return FAILURE;
@@ -2947,7 +2947,7 @@ pub unsafe extern "C" fn zend_optimizer_eval_special_func_call(
         let mut dirname: *mut zend_string = zend_string_init(
             &raw mut (*arg).val as *mut ::core::ffi::c_char,
             (*arg).len,
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*dirname).len = zend_dirname(
             &raw mut (*dirname).val as *mut ::core::ffi::c_char,
@@ -2968,7 +2968,7 @@ pub unsafe extern "C" fn zend_optimizer_eval_special_func_call(
                 }) as uint32_t;
             return SUCCESS;
         }
-        zend_string_release_ex(dirname as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+        zend_string_release_ex(dirname as *mut zend_string, false);
         return FAILURE;
     }
     if zend_string_equals_cstr(
@@ -3024,9 +3024,9 @@ pub unsafe extern "C" fn zend_optimizer_get_collected_constant(
         if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc).gc);
         }
-        return 1 as ::core::ffi::c_int != 0;
+        return true;
     }
-    return 0 as ::core::ffi::c_int != 0;
+    return false;
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_optimizer_convert_to_free_op1(
@@ -3115,7 +3115,7 @@ unsafe extern "C" fn drop_leading_backslash(mut val: *mut zval) {
             (&raw mut (*(*val).value.str_0).val as *mut ::core::ffi::c_char)
                 .offset(1 as ::core::ffi::c_int as isize),
             (*(*val).value.str_0).len.wrapping_sub(1 as size_t),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         zval_ptr_dtor_nogc(val as *mut zval);
         let mut __z: *mut zval = val;
@@ -3153,7 +3153,7 @@ pub unsafe extern "C" fn zend_optimizer_update_op1_const(
             match (*opline.offset(-(1 as ::core::ffi::c_int as isize))).opcode as ::core::ffi::c_int
             {
                 ZEND_ASSIGN_OBJ_REF | ZEND_ASSIGN_STATIC_PROP_REF => {
-                    return 0 as ::core::ffi::c_int != 0;
+                    return false;
                 }
                 _ => {}
             }
@@ -3169,7 +3169,7 @@ pub unsafe extern "C" fn zend_optimizer_update_op1_const(
             (*opline).result_type = IS_UNUSED as uint8_t;
             (*opline).result.num = -(1 as ::core::ffi::c_int) as uint32_t;
             zval_ptr_dtor_nogc(val as *mut zval);
-            return 1 as ::core::ffi::c_int != 0;
+            return true;
         }
         ZEND_SEND_VAR_EX
         | ZEND_SEND_FUNC_ARG
@@ -3184,10 +3184,10 @@ pub unsafe extern "C" fn zend_optimizer_update_op1_const(
         | ZEND_MAKE_REF
         | ZEND_SEPARATE
         | ZEND_SEND_VAR_NO_REF
-        | ZEND_SEND_VAR_NO_REF_EX => return 0 as ::core::ffi::c_int != 0,
+        | ZEND_SEND_VAR_NO_REF_EX => return false,
         ZEND_CATCH => {
             if zval_get_type(val) as ::core::ffi::c_int != IS_STRING {
-                return 0 as ::core::ffi::c_int != 0;
+                return false;
             }
             drop_leading_backslash(val);
             (*opline).op1.constant = zend_optimizer_add_literal(op_array, val) as uint32_t;
@@ -3201,7 +3201,7 @@ pub unsafe extern "C" fn zend_optimizer_update_op1_const(
         }
         ZEND_DEFINED => {
             if zval_get_type(val) as ::core::ffi::c_int != IS_STRING {
-                return 0 as ::core::ffi::c_int != 0;
+                return false;
             }
             drop_leading_backslash(val);
             (*opline).op1.constant = zend_optimizer_add_literal(op_array, val) as uint32_t;
@@ -3214,7 +3214,7 @@ pub unsafe extern "C" fn zend_optimizer_update_op1_const(
         }
         ZEND_NEW => {
             if zval_get_type(val) as ::core::ffi::c_int != IS_STRING {
-                return 0 as ::core::ffi::c_int != 0;
+                return false;
             }
             drop_leading_backslash(val);
             (*opline).op1.constant = zend_optimizer_add_literal(op_array, val) as uint32_t;
@@ -3227,7 +3227,7 @@ pub unsafe extern "C" fn zend_optimizer_update_op1_const(
         }
         ZEND_INIT_STATIC_METHOD_CALL => {
             if zval_get_type(val) as ::core::ffi::c_int != IS_STRING {
-                return 0 as ::core::ffi::c_int != 0;
+                return false;
             }
             drop_leading_backslash(val);
             (*opline).op1.constant = zend_optimizer_add_literal(op_array, val) as uint32_t;
@@ -3242,7 +3242,7 @@ pub unsafe extern "C" fn zend_optimizer_update_op1_const(
         }
         ZEND_FETCH_CLASS_CONSTANT => {
             if zval_get_type(val) as ::core::ffi::c_int != IS_STRING {
-                return 0 as ::core::ffi::c_int != 0;
+                return false;
             }
             drop_leading_backslash(val);
             (*opline).op1.constant = zend_optimizer_add_literal(op_array, val) as uint32_t;
@@ -3274,7 +3274,7 @@ pub unsafe extern "C" fn zend_optimizer_update_op1_const(
         | ZEND_POST_INC_STATIC_PROP
         | ZEND_POST_DEC_STATIC_PROP => {
             if zval_get_type(val) as ::core::ffi::c_int >= IS_ARRAY {
-                return 0 as ::core::ffi::c_int != 0;
+                return false;
             }
             if zval_get_type(val) as ::core::ffi::c_int != IS_STRING {
                 _convert_to_string(val as *mut zval);
@@ -3311,8 +3311,8 @@ pub unsafe extern "C" fn zend_optimizer_update_op1_const(
             (*opline).op1.constant = zend_optimizer_add_literal(op_array, val) as uint32_t;
             current_block_129 = 15417752026496523887;
         }
-        ZEND_VERIFY_RETURN_TYPE => return 0 as ::core::ffi::c_int != 0,
-        ZEND_COPY_TMP | ZEND_FETCH_CLASS_NAME => return 0 as ::core::ffi::c_int != 0,
+        ZEND_VERIFY_RETURN_TYPE => return false,
+        ZEND_COPY_TMP | ZEND_FETCH_CLASS_NAME => return false,
         ZEND_ECHO => {
             let mut zv: zval = _zval_struct {
                 value: _zend_value { lval: 0 },
@@ -3338,7 +3338,7 @@ pub unsafe extern "C" fn zend_optimizer_update_op1_const(
                 (*opline).op2.num = -(1 as ::core::ffi::c_int) as uint32_t;
                 (*opline).result_type = IS_UNUSED as uint8_t;
                 (*opline).result.num = -(1 as ::core::ffi::c_int) as uint32_t;
-                return 1 as ::core::ffi::c_int != 0;
+                return true;
             }
             current_block_129 = 15417752026496523887;
         }
@@ -3353,7 +3353,7 @@ pub unsafe extern "C" fn zend_optimizer_update_op1_const(
         | ZEND_ISSET_ISEMPTY_VAR
         | ZEND_UNSET_VAR => {
             if zval_get_type(val) as ::core::ffi::c_int >= IS_ARRAY {
-                return 0 as ::core::ffi::c_int != 0;
+                return false;
             }
             if zval_get_type(val) as ::core::ffi::c_int != IS_STRING {
                 _convert_to_string(val as *mut zval);
@@ -3386,7 +3386,7 @@ pub unsafe extern "C" fn zend_optimizer_update_op1_const(
                 .str_0 as *mut zend_string,
         );
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_optimizer_update_op2_const(
@@ -3401,10 +3401,10 @@ pub unsafe extern "C" fn zend_optimizer_update_op2_const(
     };
     let mut current_block_146: u64;
     match (*opline).opcode as ::core::ffi::c_int {
-        ZEND_ASSIGN_REF | ZEND_FAST_CALL => return 0 as ::core::ffi::c_int != 0,
+        ZEND_ASSIGN_REF | ZEND_FAST_CALL => return false,
         ZEND_FETCH_CLASS | ZEND_INSTANCEOF => {
             if zval_get_type(val) as ::core::ffi::c_int != IS_STRING {
-                return 0 as ::core::ffi::c_int != 0;
+                return false;
             }
             drop_leading_backslash(val);
             (*opline).op2.constant = zend_optimizer_add_literal(op_array, val) as uint32_t;
@@ -3417,7 +3417,7 @@ pub unsafe extern "C" fn zend_optimizer_update_op2_const(
         }
         ZEND_INIT_FCALL_BY_NAME => {
             if zval_get_type(val) as ::core::ffi::c_int != IS_STRING {
-                return 0 as ::core::ffi::c_int != 0;
+                return false;
             }
             drop_leading_backslash(val);
             (*opline).op2.constant = zend_optimizer_add_literal(op_array, val) as uint32_t;
@@ -3444,7 +3444,7 @@ pub unsafe extern "C" fn zend_optimizer_update_op2_const(
         | ZEND_POST_DEC_STATIC_PROP
         | ZEND_ASSIGN_STATIC_PROP_OP => {
             if zval_get_type(val) as ::core::ffi::c_int != IS_STRING {
-                return 0 as ::core::ffi::c_int != 0;
+                return false;
             }
             drop_leading_backslash(val);
             (*opline).op2.constant = zend_optimizer_add_literal(op_array, val) as uint32_t;
@@ -3461,7 +3461,7 @@ pub unsafe extern "C" fn zend_optimizer_update_op2_const(
         }
         ZEND_INIT_FCALL => {
             if zval_get_type(val) as ::core::ffi::c_int != IS_STRING {
-                return 0 as ::core::ffi::c_int != 0;
+                return false;
             }
             if zval_refcount_p(val) == 1 as uint32_t {
                 zend_str_tolower(
@@ -3496,14 +3496,14 @@ pub unsafe extern "C" fn zend_optimizer_update_op2_const(
                 )
                 .is_null()
                 {
-                    return 0 as ::core::ffi::c_int != 0;
+                    return false;
                 }
                 if zend_optimizer_classify_function(
                     (*val).value.str_0 as *mut zend_string,
                     (*opline).extended_value,
                 ) != 0
                 {
-                    return 0 as ::core::ffi::c_int != 0;
+                    return false;
                 }
                 (*opline).opcode = ZEND_INIT_FCALL_BY_NAME as uint8_t;
                 drop_leading_backslash(val);
@@ -3520,7 +3520,7 @@ pub unsafe extern "C" fn zend_optimizer_update_op2_const(
         }
         ZEND_INIT_METHOD_CALL => {
             if zval_get_type(val) as ::core::ffi::c_int != IS_STRING {
-                return 0 as ::core::ffi::c_int != 0;
+                return false;
             }
             (*opline).op2.constant = zend_optimizer_add_literal(op_array, val) as uint32_t;
             zend_optimizer_add_literal_string(
@@ -3532,7 +3532,7 @@ pub unsafe extern "C" fn zend_optimizer_update_op2_const(
         }
         ZEND_INIT_STATIC_METHOD_CALL => {
             if zval_get_type(val) as ::core::ffi::c_int != IS_STRING {
-                return 0 as ::core::ffi::c_int != 0;
+                return false;
             }
             (*opline).op2.constant = zend_optimizer_add_literal(op_array, val) as uint32_t;
             zend_optimizer_add_literal_string(
@@ -3558,7 +3558,7 @@ pub unsafe extern "C" fn zend_optimizer_update_op2_const(
         | ZEND_POST_INC_OBJ
         | ZEND_POST_DEC_OBJ => {
             if zval_get_type(val) as ::core::ffi::c_int >= IS_ARRAY {
-                return 0 as ::core::ffi::c_int != 0;
+                return false;
             }
             if zval_get_type(val) as ::core::ffi::c_int != IS_STRING {
                 _convert_to_string(val as *mut zval);
@@ -3569,7 +3569,7 @@ pub unsafe extern "C" fn zend_optimizer_update_op2_const(
         }
         ZEND_ASSIGN_OBJ_OP => {
             if zval_get_type(val) as ::core::ffi::c_int >= IS_ARRAY {
-                return 0 as ::core::ffi::c_int != 0;
+                return false;
             }
             if zval_get_type(val) as ::core::ffi::c_int != IS_STRING {
                 _convert_to_string(val as *mut zval);
@@ -3581,7 +3581,7 @@ pub unsafe extern "C" fn zend_optimizer_update_op2_const(
         }
         ZEND_ISSET_ISEMPTY_PROP_OBJ => {
             if zval_get_type(val) as ::core::ffi::c_int >= IS_ARRAY {
-                return 0 as ::core::ffi::c_int != 0;
+                return false;
             }
             if zval_get_type(val) as ::core::ffi::c_int != IS_STRING {
                 _convert_to_string(val as *mut zval);
@@ -3654,7 +3654,7 @@ pub unsafe extern "C" fn zend_optimizer_update_op2_const(
         }
         ZEND_ROPE_INIT | ZEND_ROPE_ADD | ZEND_ROPE_END | ZEND_CONCAT | ZEND_FAST_CONCAT => {
             if zval_get_type(val) as ::core::ffi::c_int >= IS_ARRAY {
-                return 0 as ::core::ffi::c_int != 0;
+                return false;
             }
             if zval_get_type(val) as ::core::ffi::c_int != IS_STRING {
                 _convert_to_string(val as *mut zval);
@@ -3687,7 +3687,7 @@ pub unsafe extern "C" fn zend_optimizer_update_op2_const(
                 .str_0 as *mut zend_string,
         );
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_optimizer_replace_by_const(
@@ -3730,7 +3730,7 @@ pub unsafe extern "C" fn zend_optimizer_replace_by_const(
                             }
                             if !zend_optimizer_update_op1_const(op_array, opline, val) {
                                 zval_ptr_dtor(val as *mut zval);
-                                return 0 as ::core::ffi::c_int != 0;
+                                return false;
                             }
                             if is_last {
                                 break;
@@ -3739,7 +3739,7 @@ pub unsafe extern "C" fn zend_optimizer_replace_by_const(
                         opline = opline.offset(1);
                     }
                     zval_ptr_dtor_nogc(val as *mut zval);
-                    return 1 as ::core::ffi::c_int != 0;
+                    return true;
                 }
                 ZEND_VERIFY_RETURN_TYPE => {
                     let mut ret_info: *mut zend_arg_info = (*op_array)
@@ -3750,7 +3750,7 @@ pub unsafe extern "C" fn zend_optimizer_replace_by_const(
                         != 0 as uint32_t)
                         || crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_RETURN_REFERENCE as uint32_t)
                     {
-                        return 0 as ::core::ffi::c_int != 0;
+                        return false;
                     }
                     (*opline).opcode = ZEND_NOP as uint8_t;
                     (*opline).op1_type = IS_UNUSED as uint8_t;
@@ -3779,7 +3779,7 @@ pub unsafe extern "C" fn zend_optimizer_replace_by_const(
         }
         opline = opline.offset(1);
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_optimizer_migrate_jump(
@@ -4265,7 +4265,7 @@ pub unsafe extern "C" fn zend_optimizer_get_called_func(
     mut opline: *mut zend_op,
     mut is_prototype: *mut bool,
 ) -> *mut zend_function {
-    *is_prototype = 0 as ::core::ffi::c_int != 0;
+    *is_prototype = false;
     match (*opline).opcode as ::core::ffi::c_int {
         ZEND_INIT_FCALL => {
             let mut function_name: *mut zend_string = (*if (*op_array).fn_flags
@@ -4739,7 +4739,7 @@ unsafe extern "C" fn zend_revert_pass_two(mut op_array: *mut zend_op_array) {
         opline = opline.offset(1);
     }
     if crate::zend_type_core::ptr_is_present((*op_array).literals.is_null()) {
-        let mut literals: *mut zval = (if 0 != 0 {
+        let mut literals: *mut zval = (if false {
             if (::core::mem::size_of::<zval>() as usize)
                 .wrapping_mul((*op_array).last_literal as usize)
                 <= 8 as usize
@@ -5261,7 +5261,7 @@ unsafe extern "C" fn needs_live_range(
         as *mut zend_ssa_op;
     let mut ssa_var: ::core::ffi::c_int = (*ssa_op).result_def;
     if ssa_var < 0 as ::core::ffi::c_int {
-        return 1 as ::core::ffi::c_int != 0;
+        return true;
     }
     if !(*(*func_info).ssa.vars.offset(ssa_var as isize))
         .phi_use_chain
@@ -5311,7 +5311,7 @@ pub unsafe extern "C" fn zend_foreach_op_array(
         .offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
-        if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
+        if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
         if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
@@ -5334,7 +5334,7 @@ pub unsafe extern "C" fn zend_foreach_op_array(
         .offset((*__ht_0).nNumUsed as isize);
     while _p_0 != _end_0 as *mut Bucket {
         let mut _z_0: *mut zval = &raw mut (*_p_0).val;
-        if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
+        if false && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z_0 = (*_z_0).value.zv as *mut zval;
         }
@@ -5356,7 +5356,7 @@ pub unsafe extern "C" fn zend_foreach_op_array(
                     .offset((*__ht_1).nNumUsed as isize);
                 while _p_1 != _end_1 as *mut Bucket {
                     let mut _z_1: *mut zval = &raw mut (*_p_1).val;
-                    if 0 as ::core::ffi::c_int != 0
+                    if false
                         && zval_get_type(_z_1) as ::core::ffi::c_int == IS_INDIRECT
                     {
                         _z_1 = (*_z_1).value.zv as *mut zval;
@@ -5389,7 +5389,7 @@ pub unsafe extern "C" fn zend_foreach_op_array(
                     .offset((*__ht_2).nNumUsed as isize);
                 while _p_2 != _end_2 as *mut Bucket {
                     let mut _z_2: *mut zval = &raw mut (*_p_2).val;
-                    if 0 as ::core::ffi::c_int != 0
+                    if false
                         && zval_get_type(_z_2) as ::core::ffi::c_int == IS_INDIRECT
                     {
                         _z_2 = (*_z_2).value.zv as *mut zval;
@@ -5696,7 +5696,7 @@ pub unsafe extern "C" fn zend_optimize_script(
         .offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
-        if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
+        if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
         if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
@@ -5717,7 +5717,7 @@ pub unsafe extern "C" fn zend_optimize_script(
                     .offset((*__ht_0).nNumUsed as isize);
                 while _p_0 != _end_0 as *mut Bucket {
                     let mut _z_0: *mut zval = &raw mut (*_p_0).val;
-                    if 0 as ::core::ffi::c_int != 0
+                    if false
                         && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
                     {
                         _z_0 = (*_z_0).value.zv as *mut zval;

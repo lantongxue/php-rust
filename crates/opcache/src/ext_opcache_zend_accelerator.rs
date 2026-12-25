@@ -3520,7 +3520,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -3827,7 +3827,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -3893,7 +3893,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -3938,7 +3938,7 @@ unsafe extern "C" fn zend_string_finit(
 ) -> *mut zend_string {
     let mut ret: *mut zend_string =
         zend_string_safe_falloc(len, 1 as size_t, 0 as size_t, persistent, fallible);
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -4285,7 +4285,7 @@ unsafe extern "C" fn _zend_hash_append(
     mut key: *mut zend_string,
     mut zv: *mut zval,
 ) -> *mut zval {
-    return _zend_hash_append_ex(ht, key, zv, 0 as ::core::ffi::c_int != 0);
+    return _zend_hash_append_ex(ht, key, zv, false);
 }
 #[inline(always)]
 unsafe extern "C" fn _zend_hash_append_ptr_ex(
@@ -4328,7 +4328,7 @@ unsafe extern "C" fn _zend_hash_append_ptr(
     mut key: *mut zend_string,
     mut ptr: *mut ::core::ffi::c_void,
 ) -> *mut zval {
-    return _zend_hash_append_ptr_ex(ht, key, ptr, 0 as ::core::ffi::c_int != 0);
+    return _zend_hash_append_ptr_ex(ht, key, ptr, false);
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_tolower(mut str: *mut zend_string) -> *mut zend_string {
@@ -4396,7 +4396,7 @@ unsafe extern "C" fn zend_arena_alloc(
                 (*arena).end.offset_from(arena as *mut ::core::ffi::c_char) as ::core::ffi::c_long
                     as size_t
             };
-        let mut new_arena: *mut zend_arena = (if 0 != 0 {
+        let mut new_arena: *mut zend_arena = (if false {
             if arena_size <= 8 as size_t {
                 _emalloc_8()
             } else if arena_size <= 16 as size_t {
@@ -4512,9 +4512,9 @@ unsafe extern "C" fn zend_arena_release(
 #[inline]
 unsafe extern "C" fn zend_accel_hash_is_full(mut accel_hash: *mut zend_accel_hash) -> bool {
     if (*accel_hash).num_entries == (*accel_hash).max_num_entries {
-        return 1 as ::core::ffi::c_int != 0;
+        return true;
     } else {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     };
 }
 pub const ACCEL_LOG_FATAL: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -4699,18 +4699,18 @@ unsafe extern "C" fn zif_accel_chdir(
         if php_zend_type_core::ptr_is_present(accel_globals.cwd.is_null()) {
             zend_string_release_ex(
                 accel_globals.cwd as *mut zend_string,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
         }
         accel_globals.cwd = zend_string_init(
             &raw mut cwd as *mut ::core::ffi::c_char,
             strlen(&raw mut cwd as *mut ::core::ffi::c_char),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
     } else if php_zend_type_core::ptr_is_present(accel_globals.cwd.is_null()) {
         zend_string_release_ex(
             accel_globals.cwd as *mut zend_string,
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
         accel_globals.cwd = ::core::ptr::null_mut::<zend_string>();
     }
@@ -4729,7 +4729,7 @@ unsafe extern "C" fn accel_getcwd() -> *mut zend_string {
         accel_globals.cwd = zend_string_init(
             &raw mut cwd as *mut ::core::ffi::c_char,
             strlen(&raw mut cwd as *mut ::core::ffi::c_char),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         accel_globals.cwd_key_len = 0 as ::core::ffi::c_int;
         accel_globals.cwd_check = true_0 != 0;
@@ -5121,7 +5121,7 @@ unsafe extern "C" fn accel_copy_permanent_strings(
         .offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
-        if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
+        if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
         if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
@@ -5180,7 +5180,7 @@ unsafe extern "C" fn accel_copy_permanent_strings(
         .offset((*__ht_0).nNumUsed as isize);
     while _p_0 != _end_0 as *mut Bucket {
         let mut _z_0: *mut zval = &raw mut (*_p_0).val;
-        if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
+        if false && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z_0 = (*_z_0).value.zv as *mut zval;
         }
@@ -5212,7 +5212,7 @@ unsafe extern "C" fn accel_copy_permanent_strings(
                 .offset((*__ht_1).nNumUsed as isize);
             while _p_1 != _end_1 as *mut Bucket {
                 let mut _z_1: *mut zval = &raw mut (*_p_1).val;
-                if 0 as ::core::ffi::c_int != 0
+                if false
                     && zval_get_type(_z_1) as ::core::ffi::c_int == IS_INDIRECT
                 {
                     _z_1 = (*_z_1).value.zv as *mut zval;
@@ -5249,7 +5249,7 @@ unsafe extern "C" fn accel_copy_permanent_strings(
                 .offset((*__ht_2).nNumUsed as isize);
             while _p_2 != _end_2 as *mut Bucket {
                 let mut _z_2: *mut zval = &raw mut (*_p_2).val;
-                if 0 as ::core::ffi::c_int != 0
+                if false
                     && zval_get_type(_z_2) as ::core::ffi::c_int == IS_INDIRECT
                 {
                     _z_2 = (*_z_2).value.zv as *mut zval;
@@ -5284,7 +5284,7 @@ unsafe extern "C" fn accel_copy_permanent_strings(
                 .offset((*__ht_3).nNumUsed as isize);
             while _p_3 != _end_3 as *mut Bucket {
                 let mut _z_3: *mut zval = &raw mut (*_p_3).val;
-                if 0 as ::core::ffi::c_int != 0
+                if false
                     && zval_get_type(_z_3) as ::core::ffi::c_int == IS_INDIRECT
                 {
                     _z_3 = (*_z_3).value.zv as *mut zval;
@@ -5333,7 +5333,7 @@ unsafe extern "C" fn accel_copy_permanent_strings(
         .offset((*__ht_4).nNumUsed as isize);
     while _p_4 != _end_4 as *mut Bucket {
         let mut _z_4: *mut zval = &raw mut (*_p_4).val;
-        if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z_4) as ::core::ffi::c_int == IS_INDIRECT
+        if false && zval_get_type(_z_4) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z_4 = (*_z_4).value.zv as *mut zval;
         }
@@ -5382,7 +5382,7 @@ unsafe extern "C" fn accel_copy_permanent_strings(
         .offset((*__ht_5).nNumUsed as isize);
     while _p_5 != _end_5 as *mut Bucket {
         let mut _z_5: *mut zval = &raw mut (*_p_5).val;
-        if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z_5) as ::core::ffi::c_int == IS_INDIRECT
+        if false && zval_get_type(_z_5) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z_5 = (*_z_5).value.zv as *mut zval;
         }
@@ -5417,7 +5417,7 @@ unsafe extern "C" fn accel_copy_permanent_strings(
         .offset((*__ht_6).nNumUsed as isize);
     while _p_6 != _end_6 as *mut Bucket {
         let mut _z_6: *mut zval = &raw mut (*_p_6).val;
-        if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z_6) as ::core::ffi::c_int == IS_INDIRECT
+        if false && zval_get_type(_z_6) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z_6 = (*_z_6).value.zv as *mut zval;
         }
@@ -5445,7 +5445,7 @@ unsafe extern "C" fn accel_copy_permanent_strings(
         .offset((*__ht_7).nNumUsed as isize);
     while _p_7 != _end_7 as *mut Bucket {
         let mut _z_7: *mut zval = &raw mut (*_p_7).val;
-        if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z_7) as ::core::ffi::c_int == IS_INDIRECT
+        if false && zval_get_type(_z_7) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z_7 = (*_z_7).value.zv as *mut zval;
         }
@@ -5490,7 +5490,7 @@ unsafe extern "C" fn accel_copy_permanent_strings(
         .offset((*__ht_8).nNumUsed as isize);
     while _p_8 != _end_8 as *mut Bucket {
         let mut _z_8: *mut zval = &raw mut (*_p_8).val;
-        if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z_8) as ::core::ffi::c_int == IS_INDIRECT
+        if false && zval_get_type(_z_8) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z_8 = (*_z_8).value.zv as *mut zval;
         }
@@ -5519,7 +5519,7 @@ unsafe extern "C" fn accel_copy_permanent_strings(
         .offset((*__ht_9).nNumUsed as isize);
     while _p_9 != _end_9 as *mut Bucket {
         let mut _z_9: *mut zval = &raw mut (*_p_9).val;
-        if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z_9) as ::core::ffi::c_int == IS_INDIRECT
+        if false && zval_get_type(_z_9) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z_9 = (*_z_9).value.zv as *mut zval;
         }
@@ -5548,7 +5548,7 @@ unsafe extern "C" fn accel_copy_permanent_strings(
         .offset((*__ht_10).nNumUsed as isize);
     while _p_10 != _end_10 as *mut Bucket {
         let mut _z_10: *mut zval = &raw mut (*_p_10).val;
-        if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z_10) as ::core::ffi::c_int == IS_INDIRECT
+        if false && zval_get_type(_z_10) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z_10 = (*_z_10).value.zv as *mut zval;
         }
@@ -6044,7 +6044,7 @@ unsafe extern "C" fn do_validate_timestamps(
         {
             zend_string_release_ex(
                 full_path_ptr as *mut zend_string,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
             return FAILURE as ::core::ffi::c_int;
         }
@@ -6054,7 +6054,7 @@ unsafe extern "C" fn do_validate_timestamps(
         if php_zend_type_core::ptr_is_present(full_path_ptr.is_null()) {
             zend_string_release_ex(
                 full_path_ptr as *mut zend_string,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
             (*file_handle).opened_path = ::core::ptr::null_mut::<zend_string>();
         }
@@ -6066,7 +6066,7 @@ unsafe extern "C" fn do_validate_timestamps(
         if php_zend_type_core::ptr_is_present(full_path_ptr.is_null()) {
             zend_string_release_ex(
                 full_path_ptr as *mut zend_string,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
             (*file_handle).opened_path = ::core::ptr::null_mut::<zend_string>();
         }
@@ -6075,7 +6075,7 @@ unsafe extern "C" fn do_validate_timestamps(
     if php_zend_type_core::ptr_is_present(full_path_ptr.is_null()) {
         zend_string_release_ex(
             full_path_ptr as *mut zend_string,
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
         (*file_handle).opened_path = ::core::ptr::null_mut::<zend_string>();
     }
@@ -6189,7 +6189,7 @@ pub unsafe extern "C" fn accel_make_persistent_key(mut str: *mut zend_string) ->
                             if str_0 == cwd_str {
                                 zend_string_release_ex(
                                     str_0 as *mut zend_string,
-                                    0 as ::core::ffi::c_int != 0,
+                                    false,
                                 );
                                 str_0 = ::core::ptr::null_mut::<zend_string>();
                             }
@@ -6503,7 +6503,7 @@ pub unsafe extern "C" fn zend_accel_invalidate(
         file_found = true_0 != 0;
     }
     accelerator_shm_read_unlock();
-    zend_string_release_ex(realpath as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+    zend_string_release_ex(realpath as *mut zend_string, false);
     return (if php_zend_type_core::value_is_nonzero(file_found as ::core::ffi::c_int) {
         SUCCESS as ::core::ffi::c_int
     } else {
@@ -6558,7 +6558,7 @@ unsafe extern "C" fn zend_accel_add_key(
                 if !zend_accel_hash_update(
                     &raw mut (*accel_shared_globals).hash,
                     new_key,
-                    1 as ::core::ffi::c_int != 0,
+                    true,
                     bucket as *mut ::core::ffi::c_void,
                 )
                 .is_null()
@@ -6750,7 +6750,7 @@ unsafe extern "C" fn cache_script_in_shared_memory(
     bucket = zend_accel_hash_update(
         &raw mut (*accel_shared_globals).hash,
         (*new_persistent_script).script.filename,
-        0 as ::core::ffi::c_int != 0,
+        false,
         new_persistent_script as *mut ::core::ffi::c_void,
     );
     if php_zend_type_core::ptr_is_present(bucket.is_null()) {
@@ -6772,7 +6772,7 @@ unsafe extern "C" fn cache_script_in_shared_memory(
                 if !zend_accel_hash_update(
                     &raw mut (*accel_shared_globals).hash,
                     new_key,
-                    1 as ::core::ffi::c_int != 0,
+                    true,
                     bucket as *mut ::core::ffi::c_void,
                 )
                 .is_null()
@@ -7174,7 +7174,7 @@ unsafe extern "C" fn file_cache_compile_file(
                                 __glibc_reserved: [0; 3],
                             },
                         };
-                        let mut fname: *mut ::core::ffi::c_char = (if 0 != 0 {
+                        let mut fname: *mut ::core::ffi::c_char = (if false {
                             if (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as usize)
                                 .wrapping_add((*(*persistent_script).script.filename).len as usize)
                                 <= 8 as usize
@@ -7787,7 +7787,7 @@ pub unsafe extern "C" fn persistent_compile_file(
                                 __glibc_reserved: [0; 3],
                             },
                         };
-                        let mut fname: *mut ::core::ffi::c_char = (if 0 != 0 {
+                        let mut fname: *mut ::core::ffi::c_char = (if false {
                             if (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as usize)
                                 .wrapping_add((*(*persistent_script).script.filename).len as usize)
                                 <= 8 as usize
@@ -8217,7 +8217,7 @@ unsafe extern "C" fn accel_reset_pcre_cache() {
         .offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
-        if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
+        if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
         if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
@@ -8297,7 +8297,7 @@ pub unsafe extern "C" fn zm_activate_zend_accelerator(
                     let mut key: *mut zend_string = zend_string_init(
                         b"opcache.enable\0" as *const u8 as *const ::core::ffi::c_char,
                         strlen(b"opcache.enable\0" as *const u8 as *const ::core::ffi::c_char),
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     ) as *mut zend_string;
                     zend_alter_ini_entry_chars(
                         key,
@@ -8306,7 +8306,7 @@ pub unsafe extern "C" fn zm_activate_zend_accelerator(
                         ZEND_INI_SYSTEM,
                         ZEND_INI_STAGE_RUNTIME,
                     );
-                    zend_string_release_ex(key as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+                    zend_string_release_ex(key as *mut zend_string, false);
                     zend_accel_error(
                         ACCEL_LOG_WARNING,
                         b"Can't cache files in chroot() directory with too big inode\0" as *const u8
@@ -8424,7 +8424,7 @@ pub unsafe extern "C" fn accel_post_deactivate() -> zend_result {
     if php_zend_type_core::ptr_is_present(accel_globals.cwd.is_null()) {
         zend_string_release_ex(
             accel_globals.cwd as *mut zend_string,
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
         accel_globals.cwd = ::core::ptr::null_mut::<zend_string>();
     }
@@ -8635,7 +8635,7 @@ unsafe extern "C" fn accel_globals_dtor(mut accel_globals_0: *mut zend_accel_glo
         .preloaded_internal_run_time_cache
         .is_null()
     {
-        if 1 as ::core::ffi::c_int != 0 {
+        if true {
             free((*accel_globals_0).preloaded_internal_run_time_cache);
         } else {
             _efree((*accel_globals_0).preloaded_internal_run_time_cache);
@@ -9460,7 +9460,7 @@ unsafe extern "C" fn preload_shutdown() {
         while php_zend_type_core::value_is_positive(_idx) {
             _p = _p.offset(-1);
             _z = &raw mut (*_p).val as *mut zval;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z = (*_z).value.zv as *mut zval;
@@ -9508,7 +9508,7 @@ unsafe extern "C" fn preload_shutdown() {
         while php_zend_type_core::value_is_positive(_idx_0) {
             _p_0 = _p_0.offset(-1);
             _z_0 = &raw mut (*_p_0).val as *mut zval;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z_0 = (*_z_0).value.zv as *mut zval;
@@ -9567,7 +9567,7 @@ unsafe extern "C" fn preload_restart() {
     zend_accel_hash_update(
         &raw mut (*accel_shared_globals).hash,
         (*(*accel_shared_globals).preload_script).script.filename,
-        0 as ::core::ffi::c_int != 0,
+        false,
         (*accel_shared_globals).preload_script as *mut ::core::ffi::c_void,
     );
     if php_zend_type_core::ptr_is_present((*accel_shared_globals).saved_scripts.is_null()) {
@@ -9576,7 +9576,7 @@ unsafe extern "C" fn preload_restart() {
             zend_accel_hash_update(
                 &raw mut (*accel_shared_globals).hash,
                 (**p).script.filename,
-                0 as ::core::ffi::c_int != 0,
+                false,
                 *p as *mut ::core::ffi::c_void,
             );
             p = p.offset(1);
@@ -9614,7 +9614,7 @@ unsafe extern "C" fn preload_move_user_functions(mut src: *mut HashTable, mut ds
     zend_hash_extend(
         dst,
         (*dst).nNumUsed.wrapping_add((*src).nNumUsed),
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     let mut __ht: *mut HashTable = src;
     let mut _idx: uint32_t = (*__ht).nNumUsed;
@@ -9624,7 +9624,7 @@ unsafe extern "C" fn preload_move_user_functions(mut src: *mut HashTable, mut ds
     while php_zend_type_core::value_is_positive(_idx) {
         _p = _p.offset(-1);
         _z = &raw mut (*_p).val as *mut zval;
-        if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
+        if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
         if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
@@ -9681,7 +9681,7 @@ unsafe extern "C" fn preload_move_user_classes(mut src: *mut HashTable, mut dst:
     zend_hash_extend(
         dst,
         (*dst).nNumUsed.wrapping_add((*src).nNumUsed),
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     let mut __ht: *const HashTable = src;
     let mut _p: *mut Bucket = (*__ht)
@@ -9694,7 +9694,7 @@ unsafe extern "C" fn preload_move_user_classes(mut src: *mut HashTable, mut dst:
         .offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
-        if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
+        if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
         if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
@@ -9912,7 +9912,7 @@ unsafe extern "C" fn preload_try_resolve_constants(mut ce: *mut zend_class_entry
             .offset((*__ht).nNumUsed as isize);
         while _p != _end as *mut Bucket {
             let mut _z: *mut zval = &raw mut (*_p).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z = (*_z).value.zv as *mut zval;
@@ -10082,7 +10082,7 @@ unsafe extern "C" fn preload_remove_declares(mut op_array: *mut zend_op_array) {
                     if php_zend_type_core::value_is_zero((*op_array).num_dynamic_func_defs) {
                         dynamic_func_defs = ::core::ptr::null_mut::<*mut zend_op_array>();
                     } else {
-                        dynamic_func_defs = (if 0 != 0 {
+                        dynamic_func_defs = (if false {
                             if (::core::mem::size_of::<*mut zend_op_array>() as usize)
                                 .wrapping_mul((*op_array).num_dynamic_func_defs as usize)
                                 <= 8 as usize
@@ -10337,7 +10337,7 @@ unsafe extern "C" fn preload_link() {
         &raw mut errors,
         0 as uint32_t,
         None,
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     loop {
         changed = false_0 != 0;
@@ -10353,7 +10353,7 @@ unsafe extern "C" fn preload_link() {
         let mut current_block_60: u64;
         while _p != _end as *mut Bucket {
             let mut _z: *mut zval = &raw mut (*_p).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z = (*_z).value.zv as *mut zval;
@@ -10526,7 +10526,7 @@ unsafe extern "C" fn preload_link() {
         while php_zend_type_core::value_is_positive(_idx) {
             _p_0 = _p_0.offset(-1);
             _z_0 = &raw mut (*_p_0).val as *mut zval;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z_0 = (*_z_0).value.zv as *mut zval;
@@ -10570,7 +10570,7 @@ unsafe extern "C" fn preload_link() {
         .offset((*__ht_1).nNumUsed as isize);
     while _p_1 != _end_0 as *mut Bucket {
         let mut _z_1: *mut zval = &raw mut (*_p_1).val;
-        if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z_1) as ::core::ffi::c_int == IS_INDIRECT
+        if false && zval_get_type(_z_1) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z_1 = (*_z_1).value.zv as *mut zval;
         }
@@ -10650,7 +10650,7 @@ unsafe extern "C" fn preload_link() {
         .offset((*__ht_2).nNumUsed as isize);
     while _p_2 != _end_1 as *mut Bucket {
         let mut _z_2: *mut zval = &raw mut (*_p_2).val;
-        if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z_2) as ::core::ffi::c_int == IS_INDIRECT
+        if false && zval_get_type(_z_2) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z_2 = (*_z_2).value.zv as *mut zval;
         }
@@ -10683,7 +10683,7 @@ unsafe extern "C" fn preload_link() {
         .offset((*__ht_3).nNumUsed as isize);
     while _p_3 != _end_2 as *mut Bucket {
         let mut _z_3: *mut zval = &raw mut (*_p_3).val;
-        if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z_3) as ::core::ffi::c_int == IS_INDIRECT
+        if false && zval_get_type(_z_3) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z_3 = (*_z_3).value.zv as *mut zval;
         }
@@ -10707,7 +10707,7 @@ unsafe extern "C" fn preload_link() {
         .offset((*__ht_4).nNumUsed as isize);
     while _p_4 != _end_3 as *mut Bucket {
         let mut _z_4: *mut zval = &raw mut (*_p_4).val;
-        if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z_4) as ::core::ffi::c_int == IS_INDIRECT
+        if false && zval_get_type(_z_4) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z_4 = (*_z_4).value.zv as *mut zval;
         }
@@ -10727,7 +10727,7 @@ unsafe extern "C" fn preload_link() {
                 .offset((*__ht_5).nNumUsed as isize);
             while _p_5 != _end_4 as *mut Bucket {
                 let mut _z_5: *mut zval = &raw mut (*_p_5).val;
-                if 0 as ::core::ffi::c_int != 0
+                if false
                     && zval_get_type(_z_5) as ::core::ffi::c_int == IS_INDIRECT
                 {
                     _z_5 = (*_z_5).value.zv as *mut zval;
@@ -10757,7 +10757,7 @@ unsafe extern "C" fn preload_link() {
                     .offset((*__ht_6).nNumUsed as isize);
                 while _p_6 != _end_5 as *mut Bucket {
                     let mut _z_6: *mut zval = &raw mut (*_p_6).val;
-                    if 0 as ::core::ffi::c_int != 0
+                    if false
                         && zval_get_type(_z_6) as ::core::ffi::c_int == IS_INDIRECT
                     {
                         _z_6 = (*_z_6).value.zv as *mut zval;
@@ -10809,7 +10809,7 @@ unsafe extern "C" fn preload_remove_empty_includes() {
         .offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
-        if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
+        if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
         if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
@@ -10834,7 +10834,7 @@ unsafe extern "C" fn preload_remove_empty_includes() {
             .offset((*__ht_0).nNumUsed as isize);
         while _p_0 != _end_0 as *mut Bucket {
             let mut _z_0: *mut zval = &raw mut (*_p_0).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z_0 = (*_z_0).value.zv as *mut zval;
@@ -10916,7 +10916,7 @@ unsafe extern "C" fn preload_remove_empty_includes() {
         .offset((*__ht_1).nNumUsed as isize);
     while _p_1 != _end_1 as *mut Bucket {
         let mut _z_1: *mut zval = &raw mut (*_p_1).val;
-        if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z_1) as ::core::ffi::c_int == IS_INDIRECT
+        if false && zval_get_type(_z_1) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z_1 = (*_z_1).value.zv as *mut zval;
         }
@@ -11016,7 +11016,7 @@ unsafe extern "C" fn preload_register_trait_methods(mut ce: *mut zend_class_entr
         .offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
-        if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
+        if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
         if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
@@ -11045,7 +11045,7 @@ unsafe extern "C" fn preload_register_trait_methods(mut ce: *mut zend_class_entr
             .offset((*__ht_0).nNumUsed as isize);
         while _p_0 != _end_0 as *mut Bucket {
             let mut _z_0: *mut zval = &raw mut (*_p_0).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z_0 = (*_z_0).value.zv as *mut zval;
@@ -11109,7 +11109,7 @@ unsafe extern "C" fn preload_fix_trait_methods(mut ce: *mut zend_class_entry) {
         .offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
-        if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
+        if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
         if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
@@ -11134,7 +11134,7 @@ unsafe extern "C" fn preload_fix_trait_methods(mut ce: *mut zend_class_entry) {
             .offset((*__ht_0).nNumUsed as isize);
         while _p_0 != _end_0 as *mut Bucket {
             let mut _z_0: *mut zval = &raw mut (*_p_0).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z_0 = (*_z_0).value.zv as *mut zval;
@@ -11175,7 +11175,7 @@ unsafe extern "C" fn preload_optimize(mut script: *mut zend_persistent_script) {
         .offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
-        if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
+        if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
         if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
@@ -11200,7 +11200,7 @@ unsafe extern "C" fn preload_optimize(mut script: *mut zend_persistent_script) {
         .offset((*__ht_0).nNumUsed as isize);
     while _p_0 != _end_0 as *mut Bucket {
         let mut _z_0: *mut zval = &raw mut (*_p_0).val;
-        if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
+        if false && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z_0 = (*_z_0).value.zv as *mut zval;
         }
@@ -11220,7 +11220,7 @@ unsafe extern "C" fn preload_optimize(mut script: *mut zend_persistent_script) {
                 .offset((*__ht_1).nNumUsed as isize);
             while _p_1 != _end_1 as *mut Bucket {
                 let mut _z_1: *mut zval = &raw mut (*_p_1).val;
-                if 0 as ::core::ffi::c_int != 0
+                if false
                     && zval_get_type(_z_1) as ::core::ffi::c_int == IS_INDIRECT
                 {
                     _z_1 = (*_z_1).value.zv as *mut zval;
@@ -11256,7 +11256,7 @@ unsafe extern "C" fn preload_optimize(mut script: *mut zend_persistent_script) {
         .offset((*__ht_2).nNumUsed as isize);
     while _p_2 != _end_2 as *mut Bucket {
         let mut _z_2: *mut zval = &raw mut (*_p_2).val;
-        if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z_2) as ::core::ffi::c_int == IS_INDIRECT
+        if false && zval_get_type(_z_2) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z_2 = (*_z_2).value.zv as *mut zval;
         }
@@ -11280,7 +11280,7 @@ unsafe extern "C" fn preload_optimize(mut script: *mut zend_persistent_script) {
         .offset((*__ht_3).nNumUsed as isize);
     while _p_3 != _end_3 as *mut Bucket {
         let mut _z_3: *mut zval = &raw mut (*_p_3).val;
-        if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z_3) as ::core::ffi::c_int == IS_INDIRECT
+        if false && zval_get_type(_z_3) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z_3 = (*_z_3).value.zv as *mut zval;
         }
@@ -11300,7 +11300,7 @@ unsafe extern "C" fn preload_optimize(mut script: *mut zend_persistent_script) {
                 .offset((*__ht_4).nNumUsed as isize);
             while _p_4 != _end_4 as *mut Bucket {
                 let mut _z_4: *mut zval = &raw mut (*_p_4).val;
-                if 0 as ::core::ffi::c_int != 0
+                if false
                     && zval_get_type(_z_4) as ::core::ffi::c_int == IS_INDIRECT
                 {
                     _z_4 = (*_z_4).value.zv as *mut zval;
@@ -11329,7 +11329,7 @@ unsafe extern "C" fn preload_optimize(mut script: *mut zend_persistent_script) {
         .offset((*__ht_5).nNumUsed as isize);
     while _p_5 != _end_5 as *mut Bucket {
         let mut _z_5: *mut zval = &raw mut (*_p_5).val;
-        if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z_5) as ::core::ffi::c_int == IS_INDIRECT
+        if false && zval_get_type(_z_5) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z_5 = (*_z_5).value.zv as *mut zval;
         }
@@ -11402,7 +11402,7 @@ unsafe extern "C" fn preload_script_in_shared_memory(
     bucket = zend_accel_hash_update(
         &raw mut (*accel_shared_globals).hash,
         (*new_persistent_script).script.filename,
-        0 as ::core::ffi::c_int != 0,
+        false,
         new_persistent_script as *mut ::core::ffi::c_void,
     );
     if php_zend_type_core::ptr_is_present(bucket.is_null()) {
@@ -11438,14 +11438,14 @@ unsafe extern "C" fn preload_load(mut orig_map_ptr_static_last: size_t) {
             (*compiler_globals.function_table)
                 .nNumUsed
                 .wrapping_add((*script).function_table.nNumUsed),
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
         while p != end {
             _zend_hash_append_ptr_ex(
                 compiler_globals.function_table,
                 (*p).key as *mut zend_string,
                 (*p).val.value.ptr,
-                1 as ::core::ffi::c_int != 0,
+                true,
             );
             p = p.offset(1);
         }
@@ -11458,14 +11458,14 @@ unsafe extern "C" fn preload_load(mut orig_map_ptr_static_last: size_t) {
             (*compiler_globals.class_table)
                 .nNumUsed
                 .wrapping_add((*script).class_table.nNumUsed),
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
         while p_0 != end_0 {
             _zend_hash_append_ex(
                 compiler_globals.class_table,
                 (*p_0).key as *mut zend_string,
                 &raw mut (*p_0).val,
-                1 as ::core::ffi::c_int != 0,
+                true,
             );
             p_0 = p_0.offset(1);
         }
@@ -11485,13 +11485,13 @@ unsafe extern "C" fn preload_load(mut orig_map_ptr_static_last: size_t) {
             .wrapping_add((4096 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as size_t)
             & !(4096 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as size_t;
         if zend_map_ptr_static_size != new_static_size {
-            let mut new_base: *mut ::core::ffi::c_void = if 1 as ::core::ffi::c_int != 0 {
+            let mut new_base: *mut ::core::ffi::c_void = if true {
                 __zend_malloc(
                     new_static_size
                         .wrapping_add(compiler_globals.map_ptr_size)
                         .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t),
                 )
-            } else if 0 != 0 {
+            } else if false {
                 if new_static_size
                     .wrapping_add(compiler_globals.map_ptr_size)
                     .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t)
@@ -11711,7 +11711,7 @@ unsafe extern "C" fn preload_load(mut orig_map_ptr_static_last: size_t) {
                         .wrapping_add(zend_map_ptr_static_size)
                         .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t),
                 );
-                if 1 as ::core::ffi::c_int != 0 {
+                if true {
                     free(compiler_globals.map_ptr_real_base);
                 } else {
                     _efree(compiler_globals.map_ptr_real_base);
@@ -11720,7 +11720,7 @@ unsafe extern "C" fn preload_load(mut orig_map_ptr_static_last: size_t) {
             compiler_globals.map_ptr_real_base = new_base;
             zend_map_ptr_static_size = new_static_size;
         } else {
-            compiler_globals.map_ptr_real_base = if 1 as ::core::ffi::c_int != 0 {
+            compiler_globals.map_ptr_real_base = if true {
                 __zend_realloc(
                     compiler_globals.map_ptr_real_base,
                     zend_map_ptr_static_size
@@ -11759,9 +11759,9 @@ unsafe extern "C" fn preload_load(mut orig_map_ptr_static_last: size_t) {
         accel_globals.preloaded_internal_run_time_cache_size = zend_map_ptr_static_last
             .wrapping_sub(orig_map_ptr_static_last)
             .wrapping_mul(runtime_cache_size);
-        let mut cache: *mut ::core::ffi::c_char = (if 1 as ::core::ffi::c_int != 0 {
+        let mut cache: *mut ::core::ffi::c_char = (if true {
             __zend_malloc(accel_globals.preloaded_internal_run_time_cache_size)
-        } else if 0 != 0 {
+        } else if false {
             if accel_globals.preloaded_internal_run_time_cache_size <= 8 as size_t {
                 _emalloc_8()
             } else if accel_globals.preloaded_internal_run_time_cache_size <= 16 as size_t {
@@ -11873,7 +11873,7 @@ unsafe extern "C" fn accel_reset_arena_info(mut script: *mut zend_persistent_scr
         .offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
-        if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
+        if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
         if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
@@ -11896,7 +11896,7 @@ unsafe extern "C" fn accel_reset_arena_info(mut script: *mut zend_persistent_scr
         .offset((*__ht_0).nNumUsed as isize);
     while _p_0 != _end_0 as *mut Bucket {
         let mut _z_0: *mut zval = &raw mut (*_p_0).val;
-        if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
+        if false && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z_0 = (*_z_0).value.zv as *mut zval;
         }
@@ -11916,7 +11916,7 @@ unsafe extern "C" fn accel_reset_arena_info(mut script: *mut zend_persistent_scr
                 .offset((*__ht_1).nNumUsed as isize);
             while _p_1 != _end_1 as *mut Bucket {
                 let mut _z_1: *mut zval = &raw mut (*_p_1).val;
-                if 0 as ::core::ffi::c_int != 0
+                if false
                     && zval_get_type(_z_1) as ::core::ffi::c_int == IS_INDIRECT
                 {
                     _z_1 = (*_z_1).value.zv as *mut zval;
@@ -11980,7 +11980,7 @@ unsafe extern "C" fn accel_preload(
     orig_map_ptr_last = compiler_globals.map_ptr_last;
     orig_map_ptr_static_last = zend_map_ptr_static_last;
     zend_stream_init_filename(&raw mut file_handle, config as *mut ::core::ffi::c_char);
-    preload_scripts = (if 0 != 0 {
+    preload_scripts = (if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -12053,7 +12053,7 @@ unsafe extern "C" fn accel_preload(
         preload_scripts,
         0 as uint32_t,
         None,
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     orig_compiler_options = compiler_globals.compiler_options;
     if in_child {
@@ -12110,7 +12110,7 @@ unsafe extern "C" fn accel_preload(
                 }
             }
             destroy_op_array(op_array);
-            if 0 != 0 {
+            if false {
                 if ::core::mem::size_of::<zend_op_array>() as usize <= 8 as usize {
                     _efree_8(op_array as *mut ::core::ffi::c_void);
                 } else if ::core::mem::size_of::<zend_op_array>() as usize <= 16 as usize {
@@ -12224,7 +12224,7 @@ unsafe extern "C" fn accel_preload(
                 .offset((*__ht).nNumUsed as isize);
             while _p != _end as *mut Bucket {
                 let mut _z: *mut zval = &raw mut (*_p).val;
-                if 0 as ::core::ffi::c_int != 0
+                if false
                     && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
                 {
                     _z = (*_z).value.zv as *mut zval;
@@ -12286,7 +12286,7 @@ unsafe extern "C" fn accel_preload(
             &raw mut executor_globals.symbol_table,
             0 as uint32_t,
             Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
         compiler_globals.map_ptr_last = orig_map_ptr_last;
         if executor_globals.full_tables_cleanup {
@@ -12316,7 +12316,7 @@ unsafe extern "C" fn accel_preload(
                 compiler_globals.compiled_filename = zend_string_init(
                     b"$PRELOAD$\0" as *const u8 as *const ::core::ffi::c_char,
                     strlen(b"$PRELOAD$\0" as *const u8 as *const ::core::ffi::c_char),
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 ) as *mut zend_string;
                 init_op_array(
                     &raw mut (*script).script.main_op_array,
@@ -12401,7 +12401,7 @@ unsafe extern "C" fn accel_preload(
                             ) -> (),
                     ),
                     None,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 );
                 preload_optimize(script);
                 zend_shared_alloc_init_xlat_table();
@@ -12446,7 +12446,7 @@ unsafe extern "C" fn accel_preload(
                     .offset((*__ht_0).nNumUsed as isize);
                 while _p_0 != _end_0 as *mut Bucket {
                     let mut _z_0: *mut zval = &raw mut (*_p_0).val;
-                    if 0 as ::core::ffi::c_int != 0
+                    if false
                         && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
                     {
                         _z_0 = (*_z_0).value.zv as *mut zval;
@@ -12473,7 +12473,7 @@ unsafe extern "C" fn accel_preload(
                                             -> (),
                                 ),
                                 None,
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                             );
                         }
                         let fresh7 = i;
@@ -12619,7 +12619,7 @@ unsafe extern "C" fn accel_finish_startup_preload(mut in_child: bool) -> zend_re
         as Option<unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> size_t>;
     sapi_module.flush = Some(preload_flush as unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ())
         as Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
-    zend_interned_strings_switch_storage(1 as ::core::ffi::c_int != 0);
+    zend_interned_strings_switch_storage(true);
     zend_signal_globals.reset = false_0 != 0;
     orig_error_reporting = executor_globals.error_reporting;
     executor_globals.error_reporting = 0 as ::core::ffi::c_int;
@@ -13663,7 +13663,7 @@ unsafe extern "C" fn zend_accel_inheritance_cache_add(
             .offset((*__ht).nNumUsed as isize);
         while _p != _end as *mut Bucket {
             let mut _z: *mut zval = &raw mut (*_p).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z = (*_z).value.zv as *mut zval;

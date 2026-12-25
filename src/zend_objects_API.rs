@@ -1212,7 +1212,7 @@ pub unsafe extern "C" fn zend_objects_store_init(
     mut objects: *mut zend_objects_store,
     mut init_size: uint32_t,
 ) {
-    (*objects).object_buckets = (if 0 != 0 {
+    (*objects).object_buckets = (if false {
         if (init_size as usize).wrapping_mul(::core::mem::size_of::<*mut zend_object>() as usize)
             <= 8 as usize
         {
@@ -1642,7 +1642,7 @@ pub unsafe extern "C" fn zend_get_property_info_for_slot_slow(
         .offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
-        if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
+        if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
         if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))

@@ -1322,7 +1322,7 @@ unsafe extern "C" fn dummy_encoding_name_getter(
 unsafe extern "C" fn dummy_encoding_lexer_compatibility_checker(
     mut encoding: *const zend_encoding,
 ) -> bool {
-    return 0 as ::core::ffi::c_int != 0;
+    return false;
 }
 unsafe extern "C" fn dummy_encoding_detector(
     mut string: *const ::core::ffi::c_uchar,
@@ -1351,7 +1351,7 @@ unsafe extern "C" fn dummy_encoding_list_parser(
 ) -> zend_result {
     *return_list = (if crate::zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(0 as size_t)
-    } else if 0 != 0 {
+    } else if false {
         if 0 as ::core::ffi::c_int <= 8 as ::core::ffi::c_int {
             _emalloc_8()
         } else if 0 as ::core::ffi::c_int <= 16 as ::core::ffi::c_int {
@@ -1703,13 +1703,13 @@ pub unsafe extern "C" fn zend_multibyte_set_script_encoding_by_string(
             new_value_length,
             &raw mut list,
             &raw mut size,
-            1 as ::core::ffi::c_int != 0,
+            true,
         ) as ::core::ffi::c_int
     {
         return FAILURE;
     }
     if crate::zend_type_core::value_is_zero(size) {
-        if 1 as ::core::ffi::c_int != 0 {
+        if true {
             free(list as *mut ::core::ffi::c_void);
         } else {
             _efree(list as *mut ::core::ffi::c_void);

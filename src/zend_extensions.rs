@@ -1664,7 +1664,7 @@ pub unsafe extern "C" fn zend_init_internal_run_time_cache() {
             .offset((*__ht).nNumUsed as isize);
         while _p != _end as *mut Bucket {
             let mut _z: *mut zval = &raw mut (*_p).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z = (*_z).value.zv as *mut zval;
@@ -1680,9 +1680,9 @@ pub unsafe extern "C" fn zend_init_internal_run_time_cache() {
             _p = _p.offset(1);
         }
         let mut alloc_size: size_t = functions.wrapping_mul(rt_size);
-        let mut ptr: *mut ::core::ffi::c_char = (if 1 as ::core::ffi::c_int != 0 {
+        let mut ptr: *mut ::core::ffi::c_char = (if true {
             __zend_malloc(alloc_size)
-        } else if 0 != 0 {
+        } else if false {
             if alloc_size <= 8 as size_t {
                 _emalloc_8()
             } else if alloc_size <= 16 as size_t {
@@ -1766,7 +1766,7 @@ pub unsafe extern "C" fn zend_init_internal_run_time_cache() {
             .offset((*__ht_0).nNumUsed as isize);
         while _p_0 != _end_0 as *mut Bucket {
             let mut _z_0: *mut zval = &raw mut (*_p_0).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z_0 = (*_z_0).value.zv as *mut zval;
@@ -1818,7 +1818,7 @@ pub unsafe extern "C" fn zend_init_internal_run_time_cache() {
             .offset((*__ht_1).nNumUsed as isize);
         while _p_1 != _end_1 as *mut Bucket {
             let mut _z_1: *mut zval = &raw mut (*_p_1).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z_1) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z_1 = (*_z_1).value.zv as *mut zval;
@@ -1839,7 +1839,7 @@ pub unsafe extern "C" fn zend_init_internal_run_time_cache() {
                     .offset((*__ht_2).nNumUsed as isize);
                 while _p_2 != _end_2 as *mut Bucket {
                     let mut _z_2: *mut zval = &raw mut (*_p_2).val;
-                    if 0 as ::core::ffi::c_int != 0
+                    if false
                         && zval_get_type(_z_2) as ::core::ffi::c_int == IS_INDIRECT
                     {
                         _z_2 = (*_z_2).value.zv as *mut zval;

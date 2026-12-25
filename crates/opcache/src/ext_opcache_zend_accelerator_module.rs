@@ -2603,7 +2603,7 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
     } else {
         return zend_parse_arg_str_slow(arg, dest, arg_num);
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_str(
@@ -2638,7 +2638,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2945,7 +2945,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -3445,8 +3445,8 @@ unsafe extern "C" fn OnEnable(
             }
             return FAILURE as ::core::ffi::c_int;
         } else {
-            *p = 0 as ::core::ffi::c_int != 0;
-            accel_globals.accelerator_enabled = 0 as ::core::ffi::c_int != 0;
+            *p = false;
+            accel_globals.accelerator_enabled = false;
             return SUCCESS as ::core::ffi::c_int;
         }
     };
@@ -4148,7 +4148,7 @@ pub unsafe extern "C" fn zend_accel_info(mut zend_module: *mut zend_module_entry
                 &raw mut (*(*date_ISO8601).value.str_0).val as *mut ::core::ffi::c_char,
                 (*(*date_ISO8601).value.str_0).len,
                 (*accel_shared_globals).start_time,
-                1 as ::core::ffi::c_int != 0,
+                true,
             );
             php_info_print_table_row(
                 2 as ::core::ffi::c_int,
@@ -4161,7 +4161,7 @@ pub unsafe extern "C" fn zend_accel_info(mut zend_module: *mut zend_module_entry
                     &raw mut (*(*date_ISO8601).value.str_0).val as *mut ::core::ffi::c_char,
                     (*(*date_ISO8601).value.str_0).len,
                     (*accel_shared_globals).last_restart_time,
-                    1 as ::core::ffi::c_int != 0,
+                    true,
                 );
                 php_info_print_table_row(
                     2 as ::core::ffi::c_int,
@@ -4181,7 +4181,7 @@ pub unsafe extern "C" fn zend_accel_info(mut zend_module: *mut zend_module_entry
                     &raw mut (*(*date_ISO8601).value.str_0).val as *mut ::core::ffi::c_char,
                     (*(*date_ISO8601).value.str_0).len,
                     (*accel_shared_globals).force_restart_time,
-                    1 as ::core::ffi::c_int != 0,
+                    true,
                 );
                 php_info_print_table_row(
                     2 as ::core::ffi::c_int,
@@ -4254,7 +4254,7 @@ unsafe extern "C" fn accelerator_get_scripts(mut return_value: *mut zval) -> ::c
     {
         return 0 as ::core::ffi::c_int;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -4279,7 +4279,7 @@ unsafe extern "C" fn accelerator_get_scripts(mut return_value: *mut zval) -> ::c
             script = zend_accel_hash_direct_data(cache_entry)
                 as *mut zend_persistent_script;
             if php_zend_type_core::ptr_is_present(script.is_null()) {
-                let mut __arr_0: *mut zend_array = if 0 != 0 {
+                let mut __arr_0: *mut zend_array = if false {
                     if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                         _zend_new_array_0() as *mut zend_array
                     } else {
@@ -4296,7 +4296,7 @@ unsafe extern "C" fn accelerator_get_scripts(mut return_value: *mut zval) -> ::c
                     b"full_path\0" as *const u8 as *const ::core::ffi::c_char,
                     zend_string_dup(
                         (*script).script.filename as *mut zend_string,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     ) as *mut zend_string,
                 );
                 add_assoc_long(
@@ -4375,7 +4375,7 @@ pub unsafe extern "C" fn zif_opcache_get_status(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    let mut fetch_scripts: bool = 1 as ::core::ffi::c_int != 0;
+    let mut fetch_scripts: bool = true;
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
         b"|b\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4393,7 +4393,7 @@ pub unsafe extern "C" fn zif_opcache_get_status(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -4421,7 +4421,7 @@ pub unsafe extern "C" fn zif_opcache_get_status(
         add_assoc_bool(
             return_value,
             b"file_cache_only\0" as *const u8 as *const ::core::ffi::c_char,
-            1 as ::core::ffi::c_int != 0,
+            true,
         );
         return;
     }
@@ -4440,7 +4440,7 @@ pub unsafe extern "C" fn zif_opcache_get_status(
         b"restart_in_progress\0" as *const u8 as *const ::core::ffi::c_char,
         (*accel_shared_globals).restart_in_progress,
     );
-    let mut __arr_0: *mut zend_array = if 0 != 0 {
+    let mut __arr_0: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -4489,7 +4489,7 @@ pub unsafe extern "C" fn zif_opcache_get_status(
             u1: C2RustUnnamed_0 { type_info: 0 },
             u2: C2RustUnnamed { next: 0 },
         };
-        let mut __arr_1: *mut zend_array = if 0 != 0 {
+        let mut __arr_1: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -4535,7 +4535,7 @@ pub unsafe extern "C" fn zif_opcache_get_status(
             &raw mut interned_strings_usage,
         );
     }
-    let mut __arr_2: *mut zend_array = if 0 != 0 {
+    let mut __arr_2: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -4638,7 +4638,7 @@ pub unsafe extern "C" fn zif_opcache_get_status(
         &raw mut statistics,
     );
     if php_zend_type_core::ptr_is_present((*accel_shared_globals).preload_script.is_null()) {
-        let mut __arr_3: *mut zend_array = if 0 != 0 {
+        let mut __arr_3: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -4664,7 +4664,7 @@ pub unsafe extern "C" fn zif_opcache_get_status(
         ) != 0
         {
             let mut op_array: *mut zend_op_array = ::core::ptr::null_mut::<zend_op_array>();
-            let mut __arr_4: *mut zend_array = if 0 != 0 {
+            let mut __arr_4: *mut zend_array = if false {
                 if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                     _zend_new_array_0() as *mut zend_array
                 } else {
@@ -4689,7 +4689,7 @@ pub unsafe extern "C" fn zif_opcache_get_status(
                 .offset((*__ht).nNumUsed as isize);
             while _p != _end as *mut Bucket {
                 let mut _z: *mut zval = &raw mut (*_p).val;
-                if 0 as ::core::ffi::c_int != 0
+                if false
                     && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
                 {
                     _z = (*_z).value.zv as *mut zval;
@@ -4715,7 +4715,7 @@ pub unsafe extern "C" fn zif_opcache_get_status(
         {
             let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
             let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-            let mut __arr_5: *mut zend_array = if 0 != 0 {
+            let mut __arr_5: *mut zend_array = if false {
                 if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                     _zend_new_array_0() as *mut zend_array
                 } else {
@@ -4739,7 +4739,7 @@ pub unsafe extern "C" fn zif_opcache_get_status(
                 .offset((*__ht_0).nNumUsed as isize);
             while _p_0 != _end_0 as *mut Bucket {
                 let mut _z_0: *mut zval = &raw mut (*_p_0).val;
-                if 0 as ::core::ffi::c_int != 0
+                if false
                     && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
                 {
                     _z_0 = (*_z_0).value.zv as *mut zval;
@@ -4766,7 +4766,7 @@ pub unsafe extern "C" fn zif_opcache_get_status(
         }
         if php_zend_type_core::ptr_is_present((*accel_shared_globals).saved_scripts.is_null()) {
             let mut p: *mut *mut zend_persistent_script = (*accel_shared_globals).saved_scripts;
-            let mut __arr_6: *mut zend_array = if 0 != 0 {
+            let mut __arr_6: *mut zend_array = if false {
                 if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                     _zend_new_array_0() as *mut zend_array
                 } else {
@@ -4848,7 +4848,7 @@ pub unsafe extern "C" fn zif_opcache_get_configuration(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -4860,7 +4860,7 @@ pub unsafe extern "C" fn zif_opcache_get_configuration(
     let mut __z: *mut zval = return_value;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    let mut __arr_0: *mut zend_array = if 0 != 0 {
+    let mut __arr_0: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -5183,7 +5183,7 @@ pub unsafe extern "C" fn zif_opcache_get_configuration(
         b"directives\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut directives,
     );
-    let mut __arr_1: *mut zend_array = if 0 != 0 {
+    let mut __arr_1: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -5210,7 +5210,7 @@ pub unsafe extern "C" fn zif_opcache_get_configuration(
         b"version\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut version,
     );
-    let mut __arr_2: *mut zend_array = if 0 != 0 {
+    let mut __arr_2: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -5272,7 +5272,7 @@ pub unsafe extern "C" fn zif_opcache_invalidate(
     mut return_value: *mut zval,
 ) {
     let mut script_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    let mut force: bool = 0 as ::core::ffi::c_int != 0;
+    let mut force: bool = false;
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
         b"S|b\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5394,8 +5394,8 @@ pub unsafe extern "C" fn zif_opcache_is_script_cached(
     let mut _arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut _expected_type: zend_expected_type = Z_EXPECTED_LONG;
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -5427,12 +5427,12 @@ pub unsafe extern "C" fn zif_opcache_is_script_cached(
                 if !zend_parse_arg_str(
                     _arg,
                     &raw mut script_name,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                     _i as uint32_t,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                    _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
                     } else {
                         Z_EXPECTED_STRING as ::core::ffi::c_int
@@ -5477,8 +5477,8 @@ pub unsafe extern "C" fn zif_opcache_is_script_cached_in_file_cache(
     let mut _arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut _expected_type: zend_expected_type = Z_EXPECTED_LONG;
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -5510,12 +5510,12 @@ pub unsafe extern "C" fn zif_opcache_is_script_cached_in_file_cache(
                 if !zend_parse_arg_str(
                     _arg,
                     &raw mut script_name,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                     _i as uint32_t,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                    _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
                     } else {
                         Z_EXPECTED_STRING as ::core::ffi::c_int
@@ -5599,17 +5599,17 @@ unsafe extern "C" fn run_static_initializers() {
                         (1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int
                     }) as uint32_t
                 })
-            }) | (if 0 as ::core::ffi::c_int != 0 {
+            }) | (if false {
                 0x2 as uint32_t
             } else {
                 0 as uint32_t
             }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                | (if 0 as ::core::ffi::c_int != 0 {
+                | (if false {
                     (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                 } else {
                     0 as ::core::ffi::c_int
                 })
-                | (if 0 as ::core::ffi::c_int != 0 {
+                | (if false {
                     (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                 } else {
                     0 as ::core::ffi::c_int
@@ -5625,13 +5625,13 @@ unsafe extern "C" fn run_static_initializers() {
                 type_mask: ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
                     | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {
@@ -5666,18 +5666,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 0 as ::core::ffi::c_int != 0 {
+                }) | (if false {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -5714,18 +5714,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 0 as ::core::ffi::c_int != 0 {
+                }) | (if false {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -5760,18 +5760,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 0 as ::core::ffi::c_int != 0 {
+                }) | (if false {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -5808,18 +5808,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 0 as ::core::ffi::c_int != 0 {
+                }) | (if false {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -5854,18 +5854,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 0 as ::core::ffi::c_int != 0 {
+                }) | (if false {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -5900,18 +5900,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 0 as ::core::ffi::c_int != 0 {
+                }) | (if false {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -5948,18 +5948,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 14 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 0 as ::core::ffi::c_int != 0 {
+                }) | (if false {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -5974,19 +5974,19 @@ unsafe extern "C" fn run_static_initializers() {
                 ptr: b"Closure\0" as *const u8 as *const ::core::ffi::c_char
                     as *mut ::core::ffi::c_void,
                 type_mask: (1 as uint32_t) << 23 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         _ZEND_TYPE_NULLABLE_BIT as uint32_t
                     } else {
                         0 as uint32_t
                     })
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {
@@ -6003,13 +6003,13 @@ unsafe extern "C" fn run_static_initializers() {
             type_mask: ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
                 | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
                 | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {

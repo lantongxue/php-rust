@@ -1348,7 +1348,7 @@ pub unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -1655,7 +1655,7 @@ pub unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -1898,14 +1898,14 @@ pub unsafe extern "C" fn _zend_handle_numeric_str(
 ) -> bool {
     let mut tmp: *const ::core::ffi::c_char = key;
     if (*tmp as ::core::ffi::c_int > '9' as i32) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     } else if (*tmp as ::core::ffi::c_int) < '0' as i32 {
         if *tmp as ::core::ffi::c_int != '-' as i32 {
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
         tmp = tmp.offset(1);
         if *tmp as ::core::ffi::c_int > '9' as i32 || (*tmp as ::core::ffi::c_int) < '0' as i32 {
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
     }
     return _zend_handle_numeric_str_ex(key, length, idx);
@@ -1966,7 +1966,7 @@ pub unsafe extern "C" fn zend_hash_str_find_ptr_lc(
         != 0;
     lc_str = zend_str_tolower_copy(
         (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
-            if 0 != 0 {
+            if false {
                 if len.wrapping_add(1 as size_t) <= 8 as size_t {
                     _emalloc_8()
                 } else if len.wrapping_add(1 as size_t) <= 16 as size_t {
@@ -2097,7 +2097,7 @@ pub unsafe extern "C" fn zend_hash_real_finit_packed_ex(
         != 0) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        data = if 1 as ::core::ffi::c_int != 0 {
+        data = if true {
             __zend_malloc(
                 ((*ht).nTableSize as size_t)
                     .wrapping_mul(::core::mem::size_of::<zval>() as size_t)
@@ -2115,7 +2115,7 @@ pub unsafe extern "C" fn zend_hash_real_finit_packed_ex(
                             .wrapping_mul(::core::mem::size_of::<uint32_t>() as size_t),
                     ),
             )
-        } else if 0 != 0 {
+        } else if false {
             if ((*ht).nTableSize as size_t)
                 .wrapping_mul(::core::mem::size_of::<zval>() as size_t)
                 .wrapping_add(
@@ -2433,7 +2433,7 @@ pub unsafe extern "C" fn zend_hash_real_finit_packed_ex(
                             .wrapping_mul(::core::mem::size_of::<uint32_t>() as size_t),
                     ),
             )
-        } else if 0 != 0 {
+        } else if false {
             if (8 as ::core::ffi::c_int as size_t)
                 .wrapping_mul(::core::mem::size_of::<zval>() as size_t)
                 .wrapping_add(
@@ -2750,7 +2750,7 @@ pub unsafe extern "C" fn zend_hash_real_finit_packed_ex(
                             .wrapping_mul(::core::mem::size_of::<uint32_t>() as size_t),
                     ),
             )
-        } else if 0 != 0 {
+        } else if false {
             if ((*ht).nTableSize as size_t)
                 .wrapping_mul(::core::mem::size_of::<zval>() as size_t)
                 .wrapping_add(
@@ -3058,7 +3058,7 @@ pub unsafe extern "C" fn zend_hash_real_finit_packed_ex(
             )
         };
     }
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -3098,7 +3098,7 @@ pub unsafe extern "C" fn zend_hash_real_finit_mixed_ex(
         != 0) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        data = if 1 as ::core::ffi::c_int != 0 {
+        data = if true {
             __zend_malloc(
                 (nSize as size_t)
                     .wrapping_mul(::core::mem::size_of::<Bucket>() as size_t)
@@ -3116,7 +3116,7 @@ pub unsafe extern "C" fn zend_hash_real_finit_mixed_ex(
                             .wrapping_mul(::core::mem::size_of::<uint32_t>() as size_t),
                     ),
             )
-        } else if 0 != 0 {
+        } else if false {
             if (nSize as size_t)
                 .wrapping_mul(::core::mem::size_of::<Bucket>() as size_t)
                 .wrapping_add(
@@ -3423,7 +3423,7 @@ pub unsafe extern "C" fn zend_hash_real_finit_mixed_ex(
                     ),
             )
         };
-        if (if 0 != 0 {
+        if (if false {
             fallible as ::core::ffi::c_int
         } else {
             1 as ::core::ffi::c_int
@@ -3443,7 +3443,7 @@ pub unsafe extern "C" fn zend_hash_real_finit_mixed_ex(
                             .wrapping_mul(::core::mem::size_of::<uint32_t>() as size_t),
                     ),
             )
-        } else if 0 != 0 {
+        } else if false {
             if (8 as ::core::ffi::c_int as size_t)
                 .wrapping_mul(::core::mem::size_of::<Bucket>() as size_t)
                 .wrapping_add(
@@ -3784,7 +3784,7 @@ pub unsafe extern "C" fn zend_hash_real_finit_mixed_ex(
                     ),
             )
         };
-        if (if 0 != 0 {
+        if (if false {
             fallible as ::core::ffi::c_int
         } else {
             1 as ::core::ffi::c_int
@@ -3832,7 +3832,7 @@ pub unsafe extern "C" fn zend_hash_real_finit_mixed_ex(
                             .wrapping_mul(::core::mem::size_of::<uint32_t>() as size_t),
                     ),
             )
-        } else if 0 != 0 {
+        } else if false {
             if (nSize as size_t)
                 .wrapping_mul(::core::mem::size_of::<Bucket>() as size_t)
                 .wrapping_add(
@@ -4139,7 +4139,7 @@ pub unsafe extern "C" fn zend_hash_real_finit_mixed_ex(
                     ),
             )
         };
-        if (if 0 != 0 {
+        if (if false {
             fallible as ::core::ffi::c_int
         } else {
             1 as ::core::ffi::c_int
@@ -4268,7 +4268,7 @@ pub unsafe extern "C" fn _zend_hash_finit_int(
     (*ht).nNextFreeElement = ZEND_LONG_MIN as zend_long;
     (*ht).pDestructor = pDestructor;
     (*ht).nTableSize = zend_hash_check_size(nSize, fallible);
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -4299,7 +4299,7 @@ pub unsafe extern "C" fn _zend_hash_init(
 }
 #[no_mangle]
 pub unsafe extern "C" fn _zend_new_array_0() -> *mut HashTable {
-    let mut ht: *mut HashTable = (if 0 != 0 {
+    let mut ht: *mut HashTable = (if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -4372,15 +4372,15 @@ pub unsafe extern "C" fn _zend_new_array_0() -> *mut HashTable {
         ht,
         HT_MIN_SIZE as uint32_t,
         Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     return ht;
 }
 #[no_mangle]
 pub unsafe extern "C" fn _zend_fnew_array_0() -> *mut HashTable {
-    let mut ht: *mut HashTable = (if 1 as ::core::ffi::c_int != 0 {
+    let mut ht: *mut HashTable = (if true {
         _femalloc(::core::mem::size_of::<HashTable>() as size_t)
-    } else if 0 != 0 {
+    } else if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -4456,8 +4456,8 @@ pub unsafe extern "C" fn _zend_fnew_array_0() -> *mut HashTable {
         ht,
         8 as uint32_t,
         Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
-        0 as ::core::ffi::c_int != 0,
-        1 as ::core::ffi::c_int != 0,
+        false,
+        true,
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
@@ -4475,7 +4475,7 @@ pub unsafe extern "C" fn zend_new_array_singleton() -> *mut HashTable {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _zend_new_array(mut nSize: uint32_t) -> *mut HashTable {
-    let mut ht: *mut HashTable = (if 0 != 0 {
+    let mut ht: *mut HashTable = (if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -4548,15 +4548,15 @@ pub unsafe extern "C" fn _zend_new_array(mut nSize: uint32_t) -> *mut HashTable 
         ht,
         nSize,
         Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     return ht;
 }
 #[no_mangle]
 pub unsafe extern "C" fn _zend_fnew_array(mut nSize: uint32_t) -> *mut HashTable {
-    let mut ht: *mut HashTable = (if 1 as ::core::ffi::c_int != 0 {
+    let mut ht: *mut HashTable = (if true {
         _femalloc(::core::mem::size_of::<HashTable>() as size_t)
-    } else if 0 != 0 {
+    } else if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -4632,8 +4632,8 @@ pub unsafe extern "C" fn _zend_fnew_array(mut nSize: uint32_t) -> *mut HashTable
         ht,
         nSize,
         Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
-        0 as ::core::ffi::c_int != 0,
-        1 as ::core::ffi::c_int != 0,
+        false,
+        true,
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
@@ -4649,7 +4649,7 @@ pub unsafe extern "C" fn zend_new_pair(
     mut val2: *const zval,
 ) -> *mut HashTable {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    let mut ht: *mut HashTable = (if 0 != 0 {
+    let mut ht: *mut HashTable = (if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -4722,7 +4722,7 @@ pub unsafe extern "C" fn zend_new_pair(
         ht,
         HT_MIN_SIZE as uint32_t,
         Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()),
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     (*ht).nNextFreeElement = 2 as zend_long;
     (*ht).nNumOfElements = (*ht).nNextFreeElement as uint32_t;
@@ -4825,7 +4825,7 @@ pub unsafe extern "C" fn zend_hash_packed_fgrow(
                 ),
         )
     };
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -4915,7 +4915,7 @@ pub unsafe extern "C" fn zend_hash_fconvert_packed_to_hash(
                         .wrapping_mul(::core::mem::size_of::<uint32_t>() as size_t),
                 ),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (nSize as size_t)
             .wrapping_mul(::core::mem::size_of::<Bucket>() as size_t)
             .wrapping_add(
@@ -5222,7 +5222,7 @@ pub unsafe extern "C" fn zend_hash_fconvert_packed_to_hash(
                 ),
         )
     };
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -5293,7 +5293,7 @@ pub unsafe extern "C" fn zend_hash_to_packed(mut ht: *mut HashTable) {
                         .wrapping_mul(::core::mem::size_of::<uint32_t>() as size_t),
                 ),
         )
-    } else if 0 != 0 {
+    } else if false {
         if ((*ht).nTableSize as size_t)
             .wrapping_mul(::core::mem::size_of::<zval>() as size_t)
             .wrapping_add(
@@ -5652,7 +5652,7 @@ pub unsafe extern "C" fn _zend_hash_fextend(
     {
         if nSize > (*ht).nTableSize {
             let mut newTableSize: uint32_t = zend_hash_check_size(nSize, fallible);
-            if (if 0 != 0 {
+            if (if false {
                 fallible as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
@@ -5664,7 +5664,7 @@ pub unsafe extern "C" fn _zend_hash_fextend(
             (*ht).nTableSize = newTableSize;
         }
         let mut status: zend_result = zend_hash_real_finit(ht, packed, fallible);
-        if (if 0 != 0 {
+        if (if false {
             fallible as ::core::ffi::c_int
         } else {
             1 as ::core::ffi::c_int
@@ -5678,7 +5678,7 @@ pub unsafe extern "C" fn _zend_hash_fextend(
     } else if packed {
         if nSize > (*ht).nTableSize {
             let mut newTableSize_0: uint32_t = zend_hash_check_size(nSize, fallible);
-            if (if 0 != 0 {
+            if (if false {
                 fallible as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
@@ -5745,7 +5745,7 @@ pub unsafe extern "C" fn _zend_hash_fextend(
                         ),
                 )
             };
-            if (if 0 != 0 {
+            if (if false {
                 fallible as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
@@ -5772,7 +5772,7 @@ pub unsafe extern "C" fn _zend_hash_fextend(
             ) as *mut ::core::ffi::c_void;
         let mut old_buckets: *mut Bucket = (*ht).c2rust_unnamed.arData;
         nSize = zend_hash_check_size(nSize, fallible);
-        if (if 0 != 0 {
+        if (if false {
             fallible as ::core::ffi::c_int
         } else {
             1 as ::core::ffi::c_int
@@ -5802,7 +5802,7 @@ pub unsafe extern "C" fn _zend_hash_fextend(
                             .wrapping_mul(::core::mem::size_of::<uint32_t>() as size_t),
                     ),
             )
-        } else if 0 != 0 {
+        } else if false {
             if (nSize as size_t)
                 .wrapping_mul(::core::mem::size_of::<Bucket>() as size_t)
                 .wrapping_add(
@@ -6109,7 +6109,7 @@ pub unsafe extern "C" fn _zend_hash_fextend(
                     ),
             )
         };
-        if (if 0 != 0 {
+        if (if false {
             fallible as ::core::ffi::c_int
         } else {
             1 as ::core::ffi::c_int
@@ -6197,7 +6197,7 @@ pub unsafe extern "C" fn zend_array_recalc_elements(mut ht: *const HashTable) ->
         .offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
-        if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
+        if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
         if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
@@ -6323,7 +6323,7 @@ pub unsafe extern "C" fn zend_hash_iterator_add(
     if executor_globals.ht_iterators
         == &raw mut executor_globals.ht_iterators_slots as *mut HashTableIterator
     {
-        executor_globals.ht_iterators = (if 0 != 0 {
+        executor_globals.ht_iterators = (if false {
             if (::core::mem::size_of::<HashTableIterator>() as usize).wrapping_mul(
                 executor_globals
                     .ht_iterators_count
@@ -6943,7 +6943,7 @@ pub unsafe extern "C" fn _zend_hash_add_or_update_i(
         {
             let mut status: zend_result =
                 zend_hash_real_finit_mixed(ht, crate::zend_type_core::flags_any_set(flag, HASH_FALLIBLE as uint32_t));
-            if (if 0 != 0 {
+            if (if false {
                 flag & ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
             } else {
                 1 as uint32_t
@@ -6958,7 +6958,7 @@ pub unsafe extern "C" fn _zend_hash_add_or_update_i(
         } else {
             let mut status_0: zend_result =
                 zend_hash_fconvert_packed_to_hash(ht, crate::zend_type_core::flags_any_set(flag, HASH_FALLIBLE as uint32_t));
-            if (if 0 != 0 {
+            if (if false {
                 flag & ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
             } else {
                 1 as uint32_t
@@ -7018,7 +7018,7 @@ pub unsafe extern "C" fn _zend_hash_add_or_update_i(
             if (*ht).nNumUsed >= (*ht).nTableSize {
                 let mut _resize_status: zend_result =
                     zend_hash_do_fresize(ht, crate::zend_type_core::flags_any_set(flag, HASH_FALLIBLE as uint32_t));
-                if (if 0 != 0 {
+                if (if false {
                     flag & ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
                 } else {
                     1 as uint32_t
@@ -7138,7 +7138,7 @@ pub unsafe extern "C" fn _zend_hash_str_add_or_update_i(
             if (*ht).nNumUsed >= (*ht).nTableSize {
                 let mut _resize_status: zend_result =
                     zend_hash_do_fresize(ht, crate::zend_type_core::flags_any_set(flag, HASH_FALLIBLE as uint32_t));
-                if (if 0 != 0 {
+                if (if false {
                     flag & ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
                 } else {
                     1 as uint32_t
@@ -7421,7 +7421,7 @@ pub unsafe extern "C" fn _zend_hash_index_add_or_update_i(
             } else {
                 let mut status: zend_result =
                     zend_hash_fconvert_packed_to_hash(ht, crate::zend_type_core::flags_any_set(flag, HASH_FALLIBLE as uint32_t));
-                if (if 0 != 0 {
+                if (if false {
                     flag & ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
                 } else {
                     1 as uint32_t
@@ -7443,7 +7443,7 @@ pub unsafe extern "C" fn _zend_hash_index_add_or_update_i(
         {
             let mut status_0: zend_result =
                 zend_hash_packed_fgrow(ht, crate::zend_type_core::flags_any_set(flag, HASH_FALLIBLE as uint32_t));
-            if (if 0 != 0 {
+            if (if false {
                 flag & ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
             } else {
                 1 as uint32_t
@@ -7462,7 +7462,7 @@ pub unsafe extern "C" fn _zend_hash_index_add_or_update_i(
             }
             let mut status_1: zend_result =
                 zend_hash_fconvert_packed_to_hash(ht, crate::zend_type_core::flags_any_set(flag, HASH_FALLIBLE as uint32_t));
-            if (if 0 != 0 {
+            if (if false {
                 flag & ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
             } else {
                 1 as uint32_t
@@ -7480,7 +7480,7 @@ pub unsafe extern "C" fn _zend_hash_index_add_or_update_i(
         if h < (*ht).nTableSize as zend_ulong {
             let mut status_2: zend_result =
                 zend_hash_real_finit_packed_ex(ht, crate::zend_type_core::flags_any_set(flag, HASH_FALLIBLE as uint32_t));
-            if (if 0 != 0 {
+            if (if false {
                 flag & ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
             } else {
                 1 as uint32_t
@@ -7495,7 +7495,7 @@ pub unsafe extern "C" fn _zend_hash_index_add_or_update_i(
         } else {
             let mut status_3: zend_result =
                 zend_hash_real_finit_mixed(ht, crate::zend_type_core::flags_any_set(flag, HASH_FALLIBLE as uint32_t));
-            if (if 0 != 0 {
+            if (if false {
                 flag & ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
             } else {
                 1 as uint32_t
@@ -7529,7 +7529,7 @@ pub unsafe extern "C" fn _zend_hash_index_add_or_update_i(
                 if (*ht).nNumUsed >= (*ht).nTableSize {
                     let mut _resize_status: zend_result =
                         zend_hash_do_fresize(ht, crate::zend_type_core::flags_any_set(flag, HASH_FALLIBLE as uint32_t));
-                    if (if 0 != 0 {
+                    if (if false {
                         flag & ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
                     } else {
                         1 as uint32_t
@@ -7855,7 +7855,7 @@ pub unsafe extern "C" fn zend_hash_do_fresize(
                             .wrapping_mul(::core::mem::size_of::<uint32_t>() as size_t),
                     ),
             )
-        } else if 0 != 0 {
+        } else if false {
             if (nSize as size_t)
                 .wrapping_mul(::core::mem::size_of::<Bucket>() as size_t)
                 .wrapping_add(
@@ -8162,7 +8162,7 @@ pub unsafe extern "C" fn zend_hash_do_fresize(
                     ),
             )
         };
-        if (if 0 != 0 {
+        if (if false {
             fallible as ::core::ffi::c_int
         } else {
             1 as ::core::ffi::c_int
@@ -9049,7 +9049,7 @@ pub unsafe extern "C" fn zend_array_destroy(mut ht: *mut HashTable) {
                         if crate::zend_type_core::ptr_is_present((*p).key.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                             zend_string_release_ex(
                                 (*p).key as *mut zend_string,
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                             );
                         }
                         p = p.offset(1);
@@ -9069,7 +9069,7 @@ pub unsafe extern "C" fn zend_array_destroy(mut ht: *mut HashTable) {
                             {
                                 zend_string_release_ex(
                                     (*p).key as *mut zend_string,
-                                    0 as ::core::ffi::c_int != 0,
+                                    false,
                                 );
                             }
                         }
@@ -9103,7 +9103,7 @@ pub unsafe extern "C" fn zend_array_destroy(mut ht: *mut HashTable) {
         _ => {}
     }
     zend_hash_iterators_remove(ht);
-    if 0 != 0 {
+    if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
             _efree_8(ht as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -9826,7 +9826,7 @@ pub unsafe extern "C" fn zend_array_dup_value(
         }
         if (crate::zend_type_core::value_is_zero((*data).u1.type_info)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
     } else if !packed {
         if (*data).u1.type_info == IS_INDIRECT as uint32_t {
@@ -9834,7 +9834,7 @@ pub unsafe extern "C" fn zend_array_dup_value(
             if (crate::zend_type_core::value_is_zero((*data).u1.type_info)) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
-                return 0 as ::core::ffi::c_int != 0;
+                return false;
             }
         }
     }
@@ -9868,7 +9868,7 @@ pub unsafe extern "C" fn zend_array_dup_value(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 pub unsafe extern "C" fn zend_array_dup_element(
@@ -9888,7 +9888,7 @@ pub unsafe extern "C" fn zend_array_dup_element(
         packed,
         with_holes,
     ) {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     if !packed {
         let mut nIndex: uint32_t = 0;
@@ -9907,7 +9907,7 @@ pub unsafe extern "C" fn zend_array_dup_element(
             .arHash
             .offset(nIndex as int32_t as isize) = idx;
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 pub unsafe extern "C" fn zend_array_dup_ht_iterators(
     mut source: *const HashTable,
@@ -9940,7 +9940,7 @@ pub unsafe extern "C" fn zend_array_dup_packed_elements(
     let mut q: *mut zval = (*target).c2rust_unnamed.arPacked as *mut zval;
     let mut end: *const zval = p.offset((*source).nNumUsed as isize);
     loop {
-        if !zend_array_dup_value(source, p, q, 1 as ::core::ffi::c_int != 0, with_holes) {
+        if !zend_array_dup_value(source, p, q, true, with_holes) {
             if with_holes {
                 (*q).u1.type_info = IS_UNDEF as uint32_t;
             }
@@ -9982,7 +9982,7 @@ pub unsafe extern "C" fn zend_array_dup_elements(
             idx,
             p,
             q,
-            0 as ::core::ffi::c_int != 0,
+            false,
             static_keys,
             with_holes,
         ) {
@@ -10000,7 +10000,7 @@ pub unsafe extern "C" fn zend_array_dup_elements(
                         target_idx,
                         p,
                         q,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                         static_keys,
                         with_holes,
                     ) {
@@ -10024,7 +10024,7 @@ pub unsafe extern "C" fn zend_array_dup_elements(
                         target_idx,
                         p,
                         q,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                         static_keys,
                         with_holes,
                     ) {
@@ -10069,7 +10069,7 @@ pub unsafe extern "C" fn zend_array_dup_elements(
 pub unsafe extern "C" fn zend_array_dup(mut source: *const HashTable) -> *mut HashTable {
     let mut idx: uint32_t = 0;
     let mut target: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-    target = (if 0 != 0 {
+    target = (if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -10164,7 +10164,7 @@ pub unsafe extern "C" fn zend_array_dup(mut source: *const HashTable) -> *mut Ha
         (*target).nNextFreeElement = (*source).nNextFreeElement;
         (*target).nTableSize = (*source).nTableSize;
         if crate::zend_type_core::flags_any_set((*source).u.flags, HASH_FLAG_PACKED as uint32_t) {
-            (*target).c2rust_unnamed.arData = ((if 0 != 0 {
+            (*target).c2rust_unnamed.arData = ((if false {
                 (if ((*target).nTableSize as size_t)
                     .wrapping_mul(::core::mem::size_of::<zval>() as size_t)
                     .wrapping_add(
@@ -10531,7 +10531,7 @@ pub unsafe extern "C" fn zend_array_dup(mut source: *const HashTable) -> *mut Ha
                     ),
             );
         } else {
-            (*target).c2rust_unnamed.arData = ((if 0 != 0 {
+            (*target).c2rust_unnamed.arData = ((if false {
                 (if ((*target).nTableSize as size_t)
                     .wrapping_mul(::core::mem::size_of::<Bucket>() as size_t)
                     .wrapping_add(
@@ -10905,7 +10905,7 @@ pub unsafe extern "C" fn zend_array_dup(mut source: *const HashTable) -> *mut Ha
         (*target).nNumOfElements = (*source).nNumOfElements;
         (*target).nNextFreeElement = (*source).nNextFreeElement;
         (*target).nTableSize = (*source).nTableSize;
-        (*target).c2rust_unnamed.arData = ((if 0 != 0 {
+        (*target).c2rust_unnamed.arData = ((if false {
             (if ((*target).nTableSize as size_t)
                 .wrapping_mul(::core::mem::size_of::<zval>() as size_t)
                 .wrapping_add(
@@ -11298,9 +11298,9 @@ pub unsafe extern "C" fn zend_array_dup(mut source: *const HashTable) -> *mut Ha
             .arHash
             .offset(-(1 as ::core::ffi::c_int) as int32_t as isize) = HT_INVALID_IDX;
         if (*target).nNumUsed == (*target).nNumOfElements {
-            zend_array_dup_packed_elements(source, target, 0 as ::core::ffi::c_int != 0);
+            zend_array_dup_packed_elements(source, target, false);
         } else {
-            zend_array_dup_packed_elements(source, target, 1 as ::core::ffi::c_int != 0);
+            zend_array_dup_packed_elements(source, target, true);
         }
     } else {
         (*target).u.flags =
@@ -11313,7 +11313,7 @@ pub unsafe extern "C" fn zend_array_dup(mut source: *const HashTable) -> *mut Ha
             0 as uint32_t
         };
         (*target).nTableSize = (*source).nTableSize;
-        (*target).c2rust_unnamed.arData = ((if 0 != 0 {
+        (*target).c2rust_unnamed.arData = ((if false {
             (if ((*target).nTableSize as size_t)
                 .wrapping_mul(::core::mem::size_of::<Bucket>() as size_t)
                 .wrapping_add(
@@ -11704,30 +11704,30 @@ pub unsafe extern "C" fn zend_array_dup(mut source: *const HashTable) -> *mut Ha
                 idx = zend_array_dup_elements(
                     source,
                     target,
-                    1 as ::core::ffi::c_int != 0,
-                    0 as ::core::ffi::c_int != 0,
+                    true,
+                    false,
                 );
             } else {
                 idx = zend_array_dup_elements(
                     source,
                     target,
-                    1 as ::core::ffi::c_int != 0,
-                    1 as ::core::ffi::c_int != 0,
+                    true,
+                    true,
                 );
             }
         } else if (*source).nNumUsed == (*source).nNumOfElements {
             idx = zend_array_dup_elements(
                 source,
                 target,
-                0 as ::core::ffi::c_int != 0,
-                0 as ::core::ffi::c_int != 0,
+                false,
+                false,
             );
         } else {
             idx = zend_array_dup_elements(
                 source,
                 target,
-                0 as ::core::ffi::c_int != 0,
-                1 as ::core::ffi::c_int != 0,
+                false,
+                true,
             );
         }
         (*target).nNumUsed = idx;
@@ -12456,7 +12456,7 @@ pub unsafe extern "C" fn zend_hash_sort_internal(
                             .wrapping_mul(::core::mem::size_of::<uint32_t>() as size_t),
                     ),
             )
-        } else if 0 != 0 {
+        } else if false {
             if ((*ht).nTableSize as size_t)
                 .wrapping_mul(::core::mem::size_of::<zval>() as size_t)
                 .wrapping_add(
@@ -13123,7 +13123,7 @@ pub unsafe extern "C" fn _zend_handle_numeric_str_ex(
                 == (MAX_LENGTH_OF_LONG - 1 as ::core::ffi::c_int) as ::core::ffi::c_long
             && *tmp as ::core::ffi::c_int > '2' as i32
     {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     *idx = (*tmp as ::core::ffi::c_int - '0' as i32) as zend_ulong;
     loop {
@@ -13131,20 +13131,20 @@ pub unsafe extern "C" fn _zend_handle_numeric_str_ex(
         if tmp == end {
             if *key as ::core::ffi::c_int == '-' as i32 {
                 if (*idx).wrapping_sub(1 as zend_ulong) > ZEND_LONG_MAX as zend_ulong {
-                    return 0 as ::core::ffi::c_int != 0;
+                    return false;
                 }
                 *idx = (0 as zend_ulong).wrapping_sub(*idx);
             } else if *idx > ZEND_LONG_MAX as zend_ulong {
-                return 0 as ::core::ffi::c_int != 0;
+                return false;
             }
-            return 1 as ::core::ffi::c_int != 0;
+            return true;
         }
         if *tmp as ::core::ffi::c_int <= '9' as i32 && *tmp as ::core::ffi::c_int >= '0' as i32 {
             *idx = (*idx)
                 .wrapping_mul(10 as zend_ulong)
                 .wrapping_add((*tmp as ::core::ffi::c_int - '0' as i32) as zend_ulong);
         } else {
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
     }
 }
@@ -13173,7 +13173,7 @@ pub unsafe extern "C" fn zend_symtable_to_proptable(mut ht: *mut HashTable) -> *
                 break;
             }
             let mut _z: *mut zval = &raw mut (*_p).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z = (*_z).value.zv as *mut zval;
@@ -13200,7 +13200,7 @@ pub unsafe extern "C" fn zend_symtable_to_proptable(mut ht: *mut HashTable) -> *
             }
         }
     }
-    let mut new_ht: *mut HashTable = if 0 != 0 {
+    let mut new_ht: *mut HashTable = if false {
         if zend_hash_num_elements(ht) <= HT_MIN_SIZE as uint32_t {
             _zend_new_array_0()
         } else {
@@ -13235,7 +13235,7 @@ pub unsafe extern "C" fn zend_symtable_to_proptable(mut ht: *mut HashTable) -> *
             __z = &raw mut (*_p_0.offset(1 as ::core::ffi::c_int as isize)).val as *mut zval;
             __h = (*_p_0).h;
             __key = (*_p_0).key as *mut zend_string;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z_0 = (*_z_0).value.zv as *mut zval;
@@ -13304,7 +13304,7 @@ pub unsafe extern "C" fn zend_proptable_to_symtable(
                 break;
             }
             let mut _z: *mut zval = &raw mut (*_p).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z = (*_z).value.zv as *mut zval;
@@ -13331,7 +13331,7 @@ pub unsafe extern "C" fn zend_proptable_to_symtable(
         match current_block {
             8236137900636309791 => {}
             _ => {
-                let mut new_ht: *mut HashTable = if 0 != 0 {
+                let mut new_ht: *mut HashTable = if false {
                     if zend_hash_num_elements(ht) <= HT_MIN_SIZE as uint32_t {
                         _zend_new_array_0()
                     } else {
@@ -13351,7 +13351,7 @@ pub unsafe extern "C" fn zend_proptable_to_symtable(
                     .offset((*__ht_0).nNumUsed as isize);
                 while _p_0 != _end_0 as *mut Bucket {
                     let mut _z_0: *mut zval = &raw mut (*_p_0).val;
-                    if 1 as ::core::ffi::c_int != 0
+                    if true
                         && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
                     {
                         _z_0 = (*_z_0).value.zv as *mut zval;

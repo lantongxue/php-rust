@@ -1197,7 +1197,7 @@ unsafe extern "C" fn zend_build_equi_escape_sets(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0;
     size = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
-        if 0 != 0 {
+        if false {
             if (::core::mem::size_of::<::core::ffi::c_int>() as usize)
                 .wrapping_mul(ssa_vars_count as usize)
                 <= 8 as usize
@@ -1465,7 +1465,7 @@ unsafe extern "C" fn is_allocation_def(
     let mut opline: *mut zend_op = (*op_array).opcodes.offset(def as isize);
     if (*ssa_op).result_def == var {
         match (*opline).opcode as ::core::ffi::c_int {
-            ZEND_INIT_ARRAY => return 1 as ::core::ffi::c_int != 0,
+            ZEND_INIT_ARRAY => return true,
             ZEND_NEW => {
                 let mut ce: *mut zend_class_entry =
                     zend_optimizer_get_class_entry_from_op1(script, op_array, opline);
@@ -1496,7 +1496,7 @@ unsafe extern "C" fn is_allocation_def(
                     && (*ce).ce_flags & forbidden_flags == 0
                     && crate::zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_CONSTANTS_UPDATED as uint32_t)
                 {
-                    return 1 as ::core::ffi::c_int != 0;
+                    return true;
                 }
             }
             ZEND_QM_ASSIGN => {
@@ -1515,19 +1515,19 @@ unsafe extern "C" fn is_allocation_def(
                     ) as ::core::ffi::c_int
                         == IS_ARRAY
                 {
-                    return 1 as ::core::ffi::c_int != 0;
+                    return true;
                 }
                 if (*opline).op1_type as ::core::ffi::c_int == IS_CV
                     && crate::zend_type_core::flags_any_set(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_BE_ARRAY as uint32_t)
                 {
-                    return 1 as ::core::ffi::c_int != 0;
+                    return true;
                 }
             }
             ZEND_ASSIGN => {
                 if (*opline).op1_type as ::core::ffi::c_int == IS_CV
                     && crate::zend_type_core::flags_any_set(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_BE_ARRAY as uint32_t)
                 {
-                    return 1 as ::core::ffi::c_int != 0;
+                    return true;
                 }
             }
             _ => {}
@@ -1550,12 +1550,12 @@ unsafe extern "C" fn is_allocation_def(
                     ) as ::core::ffi::c_int
                         == IS_ARRAY
                 {
-                    return 1 as ::core::ffi::c_int != 0;
+                    return true;
                 }
                 if (*opline).op2_type as ::core::ffi::c_int == IS_CV
                     && crate::zend_type_core::flags_any_set(_ssa_op2_info(op_array, ssa, opline, ssa_op), MAY_BE_ARRAY as uint32_t)
                 {
-                    return 1 as ::core::ffi::c_int != 0;
+                    return true;
                 }
             }
             ZEND_ASSIGN_DIM => {
@@ -1563,13 +1563,13 @@ unsafe extern "C" fn is_allocation_def(
                     & (MAY_BE_UNDEF | MAY_BE_NULL | MAY_BE_FALSE) as uint32_t
                     != 0
                 {
-                    return 1 as ::core::ffi::c_int != 0;
+                    return true;
                 }
             }
             _ => {}
         }
     }
-    return 0 as ::core::ffi::c_int != 0;
+    return false;
 }
 unsafe extern "C" fn is_local_def(
     mut op_array: *mut zend_op_array,
@@ -1583,7 +1583,7 @@ unsafe extern "C" fn is_local_def(
     if (*op).result_def == var {
         match (*opline).opcode as ::core::ffi::c_int {
             ZEND_INIT_ARRAY | ZEND_ADD_ARRAY_ELEMENT | ZEND_QM_ASSIGN | ZEND_ASSIGN => {
-                return 1 as ::core::ffi::c_int != 0;
+                return true;
             }
             ZEND_NEW => {
                 let mut ce: *mut zend_class_entry =
@@ -1608,7 +1608,7 @@ unsafe extern "C" fn is_local_def(
                     && crate::zend_type_core::value_is_zero((*ce).num_hooked_props)
                     && crate::zend_type_core::ptr_is_absent((*ce).c2rust_unnamed.parent.is_null())
                 {
-                    return 1 as ::core::ffi::c_int != 0;
+                    return true;
                 }
             }
             _ => {}
@@ -1617,19 +1617,19 @@ unsafe extern "C" fn is_local_def(
         match (*opline).opcode as ::core::ffi::c_int {
             ZEND_ASSIGN | ZEND_ASSIGN_DIM | ZEND_ASSIGN_OBJ | ZEND_ASSIGN_OBJ_REF
             | ZEND_ASSIGN_DIM_OP | ZEND_ASSIGN_OBJ_OP | ZEND_PRE_INC_OBJ | ZEND_PRE_DEC_OBJ
-            | ZEND_POST_INC_OBJ | ZEND_POST_DEC_OBJ => return 1 as ::core::ffi::c_int != 0,
+            | ZEND_POST_INC_OBJ | ZEND_POST_DEC_OBJ => return true,
             _ => {}
         }
     }
-    return 0 as ::core::ffi::c_int != 0;
+    return false;
 }
 unsafe extern "C" fn may_be_array_access(mut info: *const zend_ssa_var_info) -> bool {
     if crate::zend_type_core::flags_are_clear((*info).type_0, MAY_BE_OBJECT as uint32_t) {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     let mut ce: *const zend_class_entry = (*info).ce;
     if crate::zend_type_core::ptr_is_absent(ce.is_null()) || crate::zend_type_core::value_is_nonzero((*info).is_instanceof() as ::core::ffi::c_int) {
-        return 1 as ::core::ffi::c_int != 0;
+        return true;
     }
     if crate::zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_LINKED as uint32_t) {
         return crate::zend_type_core::ptr_is_present((*ce).arrayaccess_funcs_ptr.is_null());
@@ -1650,7 +1650,7 @@ unsafe extern "C" fn is_escape_use(
                 if (*opline).op1_type as ::core::ffi::c_int == IS_CV {
                     if crate::zend_type_core::flags_any_set(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_BE_OBJECT as uint32_t)
                     {
-                        return 1 as ::core::ffi::c_int != 0;
+                        return true;
                     }
                 }
             }
@@ -1662,10 +1662,10 @@ unsafe extern "C" fn is_escape_use(
                 if may_be_array_access(
                     (*ssa).var_info.offset((*ssa_op).op1_use as isize) as *mut zend_ssa_var_info
                 ) {
-                    return 1 as ::core::ffi::c_int != 0;
+                    return true;
                 }
             }
-            ZEND_ASSIGN_OP => return 1 as ::core::ffi::c_int != 0,
+            ZEND_ASSIGN_OP => return true,
             ZEND_ASSIGN_OBJ_REF => return true_0 != 0,
             ZEND_ASSIGN
             | ZEND_ISSET_ISEMPTY_PROP_OBJ
@@ -1680,10 +1680,10 @@ unsafe extern "C" fn is_escape_use(
             | ZEND_POST_DEC_OBJ => {}
             ZEND_INIT_ARRAY | ZEND_ADD_ARRAY_ELEMENT => {
                 if crate::zend_type_core::flags_any_set((*opline).extended_value, ZEND_ARRAY_ELEMENT_REF as uint32_t) {
-                    return 1 as ::core::ffi::c_int != 0;
+                    return true;
                 }
                 if crate::zend_type_core::flags_any_set(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_BE_OBJECT as uint32_t) {
-                    return 1 as ::core::ffi::c_int != 0;
+                    return true;
                 }
             }
             ZEND_OP_DATA => {
@@ -1694,10 +1694,10 @@ unsafe extern "C" fn is_escape_use(
                         as ::core::ffi::c_int
                         != ZEND_ASSIGN_OBJ
                 {
-                    return 1 as ::core::ffi::c_int != 0;
+                    return true;
                 }
                 if crate::zend_type_core::flags_any_set(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_BE_OBJECT as uint32_t) {
-                    return 1 as ::core::ffi::c_int != 0;
+                    return true;
                 }
                 opline = opline.offset(-1);
                 ssa_op = ssa_op.offset(-1);
@@ -1708,10 +1708,10 @@ unsafe extern "C" fn is_escape_use(
                             as ::core::ffi::c_int
                             != 0
                 {
-                    return 1 as ::core::ffi::c_int != 0;
+                    return true;
                 }
             }
-            _ => return 1 as ::core::ffi::c_int != 0,
+            _ => return true,
         }
     }
     if (*ssa_op).op2_use == var {
@@ -1724,27 +1724,27 @@ unsafe extern "C" fn is_escape_use(
                             as ::core::ffi::c_int
                             != 0
                 {
-                    return 1 as ::core::ffi::c_int != 0;
+                    return true;
                 }
                 if (*opline).op2_type as ::core::ffi::c_int == IS_CV
                     || (*opline).result_type as ::core::ffi::c_int != IS_UNUSED
                 {
                     if crate::zend_type_core::flags_any_set(_ssa_op2_info(op_array, ssa, opline, ssa_op), MAY_BE_OBJECT as uint32_t)
                     {
-                        return 1 as ::core::ffi::c_int != 0;
+                        return true;
                     }
                 }
             }
-            _ => return 1 as ::core::ffi::c_int != 0,
+            _ => return true,
         }
     }
     if (*ssa_op).result_use == var {
         match (*opline).opcode as ::core::ffi::c_int {
             ZEND_ASSIGN | ZEND_QM_ASSIGN | ZEND_INIT_ARRAY | ZEND_ADD_ARRAY_ELEMENT => {}
-            _ => return 1 as ::core::ffi::c_int != 0,
+            _ => return true,
         }
     }
-    return 0 as ::core::ffi::c_int != 0;
+    return false;
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_ssa_escape_analysis(
@@ -1765,7 +1765,7 @@ pub unsafe extern "C" fn zend_ssa_escape_analysis(
     if crate::zend_type_core::ptr_is_absent(ssa_vars.is_null()) {
         return SUCCESS;
     }
-    has_allocations = 0 as ::core::ffi::c_int != 0;
+    has_allocations = false;
     i = (*op_array).last_var;
     while i < ssa_vars_count {
         if (*ssa_vars.offset(i as isize)).definition >= 0 as ::core::ffi::c_int
@@ -1781,7 +1781,7 @@ pub unsafe extern "C" fn zend_ssa_escape_analysis(
             ) as ::core::ffi::c_int
                 != 0
         {
-            has_allocations = 1 as ::core::ffi::c_int != 0;
+            has_allocations = true;
             break;
         } else {
             i += 1;
@@ -1796,7 +1796,7 @@ pub unsafe extern "C" fn zend_ssa_escape_analysis(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0;
     ees = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
-        if 0 != 0 {
+        if false {
             if (::core::mem::size_of::<::core::ffi::c_int>() as usize)
                 .wrapping_mul(ssa_vars_count as usize)
                 <= 8 as usize
@@ -2089,7 +2089,7 @@ pub unsafe extern "C" fn zend_ssa_escape_analysis(
     if crate::zend_type_core::value_is_nonzero(num_non_escaped) {
         let mut changed: bool = false;
         loop {
-            changed = 0 as ::core::ffi::c_int != 0;
+            changed = false;
             i = 0 as ::core::ffi::c_int;
             while i < ssa_vars_count {
                 if (*ssa_vars.offset(i as isize)).use_chain >= 0 as ::core::ffi::c_int {
@@ -2175,13 +2175,13 @@ pub unsafe extern "C" fn zend_ssa_escape_analysis(
                                         {
                                             num_non_escaped -= 1;
                                             if num_non_escaped == 0 as ::core::ffi::c_int {
-                                                changed = 0 as ::core::ffi::c_int != 0;
+                                                changed = false;
                                             } else {
-                                                changed = 1 as ::core::ffi::c_int != 0;
+                                                changed = true;
                                             }
                                             break;
                                         } else {
-                                            changed = 1 as ::core::ffi::c_int != 0;
+                                            changed = true;
                                         }
                                     }
                                 }

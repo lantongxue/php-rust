@@ -1692,7 +1692,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -1999,7 +1999,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -2073,7 +2073,7 @@ unsafe extern "C" fn zend_string_fextend(
                         & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
                 )
             }) as *mut zend_string;
-            if (if 0 != 0 {
+            if (if false {
                 fallible as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
@@ -2088,7 +2088,7 @@ unsafe extern "C" fn zend_string_fextend(
         }
     }
     ret = zend_string_falloc(len, persistent, fallible);
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -2207,7 +2207,7 @@ unsafe extern "C" fn zend_arena_alloc(
                 (*arena).end.offset_from(arena as *mut ::core::ffi::c_char) as ::core::ffi::c_long
                     as size_t
             };
-        let mut new_arena: *mut zend_arena = (if 0 != 0 {
+        let mut new_arena: *mut zend_arena = (if false {
             if arena_size <= 8 as size_t {
                 _emalloc_8()
             } else if arena_size <= 16 as size_t {
@@ -2499,9 +2499,9 @@ pub unsafe extern "C" fn zend_optimizer_get_persistent_constant(
                     zval_addref_p(_pz as *mut zval);
                 }
             }
-            return 1 as ::core::ffi::c_int != 0;
+            return true;
         } else {
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
     }
     c = zend_get_special_const(
@@ -2515,9 +2515,9 @@ pub unsafe extern "C" fn zend_optimizer_get_persistent_constant(
         let mut _t_0: uint32_t = (*_z2_0).u1.type_info;
         (*_z1_0).value.counted = _gc_0;
         (*_z1_0).u1.type_info = _t_0;
-        return 1 as ::core::ffi::c_int != 0;
+        return true;
     }
-    return 0 as ::core::ffi::c_int != 0;
+    return false;
 }
 unsafe extern "C" fn strip_leading_nops(
     mut op_array: *mut zend_op_array,
@@ -2921,7 +2921,7 @@ unsafe extern "C" fn zend_optimize_block(
                             != 0 as ::core::ffi::c_int)
                         {
                             let mut tmp: *mut zend_string =
-                                zend_string_alloc(l, 0 as ::core::ffi::c_int != 0)
+                                zend_string_alloc(l, false)
                                     as *mut zend_string;
                             memcpy(
                                 &raw mut (*tmp).val as *mut ::core::ffi::c_char
@@ -2954,7 +2954,7 @@ unsafe extern "C" fn zend_optimize_block(
                                 .value
                                 .str_0 as *mut zend_string,
                                 l,
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                             ) as *mut zend_string;
                         }
                         (*(*op_array)
@@ -3668,7 +3668,7 @@ unsafe extern "C" fn zend_optimize_block(
                                 != 0 as ::core::ffi::c_int)
                             {
                                 let mut tmp_2: *mut zend_string =
-                                    zend_string_alloc(l_0, 0 as ::core::ffi::c_int != 0)
+                                    zend_string_alloc(l_0, false)
                                         as *mut zend_string;
                                 memcpy(
                                     &raw mut (*tmp_2).val as *mut ::core::ffi::c_char
@@ -3699,7 +3699,7 @@ unsafe extern "C" fn zend_optimize_block(
                                         .str_0
                                         as *mut zend_string,
                                     l_0,
-                                    0 as ::core::ffi::c_int != 0,
+                                    false,
                                 ) as *mut zend_string;
                             }
                             (*(*op_array).literals.offset((*src).op2.constant as isize))
@@ -4101,7 +4101,7 @@ unsafe extern "C" fn zend_optimize_block(
                     );
                     if crate::zend_type_core::ptr_is_present(src.is_null()) && (*src).opcode as ::core::ffi::c_int == ZEND_QM_ASSIGN {
                         let mut op: *mut zend_op = src.offset(1 as ::core::ffi::c_int as isize);
-                        let mut optimize: bool = 1 as ::core::ffi::c_int != 0;
+                        let mut optimize: bool = true;
                         while op < opline {
                             if (*op).op1_type as ::core::ffi::c_int
                                 == (*opline).op1_type as ::core::ffi::c_int
@@ -4110,7 +4110,7 @@ unsafe extern "C" fn zend_optimize_block(
                                     == (*opline).op1_type as ::core::ffi::c_int
                                     && (*op).op2.var == (*opline).op1.var
                             {
-                                optimize = 0 as ::core::ffi::c_int != 0;
+                                optimize = false;
                                 break;
                             } else {
                                 op = op.offset(1);
@@ -4700,7 +4700,7 @@ unsafe extern "C" fn assemble_code_blocks(
         }
         b = b.offset(1);
     }
-    new_opcodes = (if 0 != 0 {
+    new_opcodes = (if false {
         if (len as usize).wrapping_mul(::core::mem::size_of::<zend_op>() as usize) <= 8 as usize {
             _emalloc_8()
         } else if (len as usize).wrapping_mul(::core::mem::size_of::<zend_op>() as usize)
@@ -4982,7 +4982,7 @@ unsafe extern "C" fn assemble_code_blocks(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0;
         map = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
-            if 0 != 0 {
+            if false {
                 if (::core::mem::size_of::<uint32_t>() as usize)
                     .wrapping_mul((*op_array).last_try_catch as usize)
                     <= 8 as usize
@@ -5351,11 +5351,11 @@ unsafe extern "C" fn in_hitlist(
     i = 0 as ::core::ffi::c_int;
     while i < jmp_hitlist_count {
         if *jmp_hitlist.offset(i as isize) == target {
-            return 1 as ::core::ffi::c_int != 0;
+            return true;
         }
         i += 1;
     }
-    return 0 as ::core::ffi::c_int != 0;
+    return false;
 }
 unsafe extern "C" fn zend_jmp_optimization(
     mut block: *mut zend_basic_block,
@@ -5786,7 +5786,7 @@ unsafe extern "C" fn zend_t_usage(
         n += 1;
     }
     if crate::zend_type_core::flags_any_set((*ctx).debug_level, ZEND_DUMP_BLOCK_PASS_VARS as zend_long) {
-        let mut printed: bool = 0 as ::core::ffi::c_int != 0;
+        let mut printed: bool = false;
         let mut i: uint32_t = 0;
         i = (*op_array).last_var as uint32_t;
         while i < (*op_array).T {
@@ -5797,7 +5797,7 @@ unsafe extern "C" fn zend_t_usage(
                         b"NON-LOCAL-VARS: %d\0" as *const u8 as *const ::core::ffi::c_char,
                         i,
                     );
-                    printed = 1 as ::core::ffi::c_int != 0;
+                    printed = true;
                 } else {
                     fprintf(
                         stderr,

@@ -3104,7 +3104,7 @@ unsafe extern "C" fn print_hash(
             __z = &raw mut (*_p.offset(1 as ::core::ffi::c_int as isize)).val as *mut zval;
             __h = (*_p).h;
             __key = (*_p).key as *mut zend_string;
-            if 1 as ::core::ffi::c_int != 0
+            if true
                 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z = (*_z).value.zv as *mut zval;
@@ -3230,7 +3230,7 @@ unsafe extern "C" fn print_flat_hash(mut buf: *mut smart_str, mut ht: *mut HashT
             __z = &raw mut (*_p.offset(1 as ::core::ffi::c_int as isize)).val as *mut zval;
             __h = (*_p).h;
             __key = (*_p).key as *mut zend_string;
-            if 1 as ::core::ffi::c_int != 0
+            if true
                 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z = (*_z).value.zv as *mut zval;
@@ -3270,7 +3270,7 @@ pub unsafe extern "C" fn zend_make_printable_zval(
     mut expr_copy: *mut zval,
 ) -> bool {
     if !crate::zend_print_core::printable_needs_copy(zval_get_type(expr) as i32) {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     } else {
         let mut __z: *mut zval = expr_copy;
         let mut __s: *mut zend_string = zval_get_string_func(expr as *mut zval);
@@ -3283,7 +3283,7 @@ pub unsafe extern "C" fn zend_make_printable_zval(
             } else {
                 IS_STRING_EX
             }) as uint32_t;
-        return 1 as ::core::ffi::c_int != 0;
+        return true;
     };
 }
 #[no_mangle]
@@ -3349,7 +3349,7 @@ pub unsafe extern "C" fn zend_print_flat_zval_r_to_buf(
                 crate::zend_print_core::print_flat_object_suffix().as_ptr()
                     as *const ::core::ffi::c_char,
             );
-            zend_string_release_ex(class_name as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+            zend_string_release_ex(class_name as *mut zend_string, false);
             if crate::zend_type_core::flags_any_set(zval_gc_flags((*(*expr).value.counted).gc.u.type_info), GC_PROTECTED as uint32_t)
             {
                 smart_str_appends(
@@ -3384,7 +3384,7 @@ pub unsafe extern "C" fn zend_print_flat_zval_r_to_buf(
         crate::zend_print_core::PrintFlatKind::Other => {
             let mut str: *mut zend_string = zval_get_string_func(expr as *mut zval);
             smart_str_append(buf, str);
-            zend_string_release_ex(str as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+            zend_string_release_ex(str as *mut zend_string, false);
         }
     };
 }
@@ -3432,7 +3432,7 @@ unsafe extern "C" fn zend_print_zval_r_to_buf(
                 buf,
                 (*expr).value.arr as *mut HashTable,
                 indent,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
             if crate::zend_type_core::flags_are_clear(zval_gc_flags((*(*expr).value.arr).gc.u.type_info), GC_IMMUTABLE as uint32_t) {
                 (*(*expr).value.arr).gc.u.type_info &=
@@ -3449,7 +3449,7 @@ unsafe extern "C" fn zend_print_zval_r_to_buf(
                     .get_class_name
                     .expect("non-null function pointer")(zobj);
             smart_str_appends(buf, &raw mut (*class_name).val as *mut ::core::ffi::c_char);
-            zend_string_release_ex(class_name as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+            zend_string_release_ex(class_name as *mut zend_string, false);
             let suffix = crate::zend_print_core::print_object_suffix(
                 crate::zend_type_core::flags_any_set((*(*zobj).ce).ce_flags, ZEND_ACC_ENUM as uint32_t),
                 (*(*zobj).ce).enum_backing_type,
@@ -3497,7 +3497,7 @@ unsafe extern "C" fn zend_print_zval_r_to_buf(
                     buf,
                     &raw const zend_empty_array as *mut HashTable,
                     indent,
-                    1 as ::core::ffi::c_int != 0,
+                    true,
                 );
             } else {
                 if crate::zend_type_core::ptr_is_present(guard.is_null()) {
@@ -3507,7 +3507,7 @@ unsafe extern "C" fn zend_print_zval_r_to_buf(
                         (((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
                             as uint32_t;
                 }
-                print_hash(buf, properties, indent, 1 as ::core::ffi::c_int != 0);
+                print_hash(buf, properties, indent, true);
                 if crate::zend_type_core::ptr_is_present(guard.is_null()) {
                     *guard &= !ZEND_GUARD_RECURSION_DEBUG as uint32_t;
                 } else {
@@ -3540,7 +3540,7 @@ unsafe extern "C" fn zend_print_zval_r_to_buf(
         crate::zend_print_core::PrintKind::Other => {
             let mut str: *mut zend_string = zval_get_string_func(expr as *mut zval);
             smart_str_append(buf, str);
-            zend_string_release_ex(str as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+            zend_string_release_ex(str as *mut zend_string, false);
         }
     };
 }
@@ -3564,7 +3564,7 @@ pub unsafe extern "C" fn zend_print_zval_r(mut expr: *mut zval, mut indent: ::co
         &raw mut (*str).val as *mut ::core::ffi::c_char,
         (*str).len,
     );
-    zend_string_release_ex(str as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+    zend_string_release_ex(str as *mut zend_string, false);
 }
 unsafe extern "C" fn zend_fopen_wrapper(
     mut filename: *mut zend_string,
@@ -3643,7 +3643,7 @@ unsafe extern "C" fn module_destructor_zval(mut zv: *mut zval) {
     module_destructor(module);
 }
 unsafe extern "C" fn php_auto_globals_create_globals(mut name: *mut zend_string) -> bool {
-    return 0 as ::core::ffi::c_int != 0;
+    return false;
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_startup(mut utility_functions: *mut zend_utility_functions) {
@@ -3731,31 +3731,31 @@ pub unsafe extern "C" fn zend_startup(mut utility_functions: *mut zend_utility_f
         compiler_globals.function_table,
         1024 as uint32_t,
         Some(zend_function_dtor as unsafe extern "C" fn(*mut zval) -> ()),
-        1 as ::core::ffi::c_int != 0,
+        true,
     );
     _zend_hash_init(
         compiler_globals.class_table,
         64 as uint32_t,
         Some(destroy_zend_class as unsafe extern "C" fn(*mut zval) -> ()),
-        1 as ::core::ffi::c_int != 0,
+        true,
     );
     _zend_hash_init(
         compiler_globals.auto_globals,
         8 as uint32_t,
         Some(auto_global_dtor as unsafe extern "C" fn(*mut zval) -> ()),
-        1 as ::core::ffi::c_int != 0,
+        true,
     );
     _zend_hash_init(
         executor_globals.zend_constants,
         128 as uint32_t,
         Some(free_zend_constant as unsafe extern "C" fn(*mut zval) -> ()),
-        1 as ::core::ffi::c_int != 0,
+        true,
     );
     _zend_hash_init(
         &raw mut module_registry,
         32 as uint32_t,
         Some(module_destructor_zval as unsafe extern "C" fn(*mut zval) -> ()),
-        1 as ::core::ffi::c_int != 0,
+        true,
     );
     zend_init_rsrc_list_dtors();
     ini_scanner_globals_ctor(&raw mut ini_scanner_globals);
@@ -3782,9 +3782,9 @@ pub unsafe extern "C" fn zend_startup(mut utility_functions: *mut zend_utility_f
             b"GLOBALS\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
                 .wrapping_sub(1 as size_t),
-            1 as ::core::ffi::c_int != 0,
+            true,
         ) as *mut zend_string,
-        1 as ::core::ffi::c_int != 0,
+        true,
         Some(php_auto_globals_create_globals as unsafe extern "C" fn(*mut zend_string) -> bool),
     );
     zend_init_rsrc_plist();
@@ -3891,7 +3891,7 @@ pub unsafe extern "C" fn zend_shutdown() {
         compiler_globals.script_encoding_list_size = 0 as size_t;
     }
     if crate::zend_type_core::ptr_is_present(compiler_globals.internal_run_time_cache.is_null()) {
-        if 1 as ::core::ffi::c_int != 0 {
+        if true {
             free(compiler_globals.internal_run_time_cache);
         } else {
             _efree(compiler_globals.internal_run_time_cache);
@@ -3929,7 +3929,7 @@ pub unsafe extern "C" fn _zend_bailout(
         crate::zend_type_core::ptr_is_present(executor_globals.bailout.is_null()),
     ) {
         zend_output_debug_string(
-            1 as ::core::ffi::c_int != 0,
+            true,
             crate::zend_type_core::bailout_no_address_format().as_ptr()
                 as *const ::core::ffi::c_char,
             filename,
@@ -3937,10 +3937,10 @@ pub unsafe extern "C" fn _zend_bailout(
         );
         exit(crate::zend_type_core::bailout_exit_code());
     }
-    gc_protect(1 as ::core::ffi::c_int != 0);
-    compiler_globals.unclean_shutdown = 1 as ::core::ffi::c_int != 0;
+    gc_protect(true);
+    compiler_globals.unclean_shutdown = true;
     compiler_globals.active_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    compiler_globals.in_compilation = 0 as ::core::ffi::c_int != 0;
+    compiler_globals.in_compilation = false;
     compiler_globals.memoize_mode = ZEND_MEMOIZE_NONE;
     executor_globals.current_execute_data = ::core::ptr::null_mut::<_zend_execute_data>();
     siglongjmp(
@@ -4169,7 +4169,7 @@ pub unsafe extern "C" fn zend_error_zstr_at(
         executor_globals.errors = errors;
     }
     if executor_globals.record_errors {
-        let mut info: *mut zend_error_info = (if 0 != 0 {
+        let mut info: *mut zend_error_info = (if false {
             if ::core::mem::size_of::<zend_error_info>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<zend_error_info>() as usize <= 16 as usize {
@@ -4405,7 +4405,7 @@ pub unsafe extern "C" fn zend_error_zstr_at(
                     } else {
                         delayed_oplines_stack.top = 0 as ::core::ffi::c_int;
                     }
-                    compiler_globals.in_compilation = 0 as ::core::ffi::c_int != 0;
+                    compiler_globals.in_compilation = false;
                 }
                 orig_record_errors = executor_globals.record_errors;
                 orig_num_errors = executor_globals.num_errors;
@@ -4467,7 +4467,7 @@ pub unsafe extern "C" fn zend_error_zstr_at(
                             ::core::mem::size_of::<zend_stack>() as size_t,
                         );
                     }
-                    compiler_globals.in_compilation = 1 as ::core::ffi::c_int != 0;
+                    compiler_globals.in_compilation = true;
                 }
                 zval_ptr_dtor(
                     (&raw mut params as *mut zval).offset(2 as ::core::ffi::c_int as isize)
@@ -5017,7 +5017,7 @@ pub unsafe extern "C" fn zend_execute_script(
         }
         zend_destroy_static_vars(op_array);
         destroy_op_array(op_array);
-        if 0 != 0 {
+        if false {
             if ::core::mem::size_of::<zend_op_array>() as usize <= 8 as usize {
                 _efree_8(op_array as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<zend_op_array>() as usize <= 16 as usize {
@@ -5166,7 +5166,7 @@ pub unsafe extern "C" fn zend_map_ptr_new() -> *mut ::core::ffi::c_void {
             .wrapping_add(1 as size_t)
             .wrapping_add((4096 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as size_t)
             & !(4096 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as size_t;
-        compiler_globals.map_ptr_real_base = if 1 as ::core::ffi::c_int != 0 {
+        compiler_globals.map_ptr_real_base = if true {
             __zend_realloc(
                 compiler_globals.map_ptr_real_base,
                 zend_map_ptr_static_size
@@ -5204,13 +5204,13 @@ pub unsafe extern "C" fn zend_map_ptr_new_static() -> *mut ::core::ffi::c_void {
         ::core::ptr::null_mut::<*mut ::core::ffi::c_void>();
     if zend_map_ptr_static_last >= zend_map_ptr_static_size {
         zend_map_ptr_static_size = zend_map_ptr_static_size.wrapping_add(4096 as size_t);
-        let mut new_base: *mut ::core::ffi::c_void = if 1 as ::core::ffi::c_int != 0 {
+        let mut new_base: *mut ::core::ffi::c_void = if true {
             __zend_malloc(
                 zend_map_ptr_static_size
                     .wrapping_add(compiler_globals.map_ptr_size)
                     .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t),
             )
-        } else if 0 != 0 {
+        } else if false {
             if zend_map_ptr_static_size
                 .wrapping_add(compiler_globals.map_ptr_size)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t)
@@ -5427,7 +5427,7 @@ pub unsafe extern "C" fn zend_map_ptr_new_static() -> *mut ::core::ffi::c_void {
                     .wrapping_sub(4096 as size_t)
                     .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t),
             );
-            if 1 as ::core::ffi::c_int != 0 {
+            if true {
                 free(compiler_globals.map_ptr_real_base);
             } else {
                 _efree(compiler_globals.map_ptr_real_base);
@@ -5459,7 +5459,7 @@ pub unsafe extern "C" fn zend_map_ptr_extend(mut last: size_t) {
             compiler_globals.map_ptr_size = last
                 .wrapping_add((4096 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as size_t)
                 & !(4096 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as size_t;
-            compiler_globals.map_ptr_real_base = if 1 as ::core::ffi::c_int != 0 {
+            compiler_globals.map_ptr_real_base = if true {
                 __zend_realloc(
                     compiler_globals.map_ptr_real_base,
                     zend_map_ptr_static_size
@@ -5527,7 +5527,7 @@ unsafe extern "C" fn zval_get_tmp_string(
 #[inline(always)]
 unsafe extern "C" fn zend_tmp_string_release(mut tmp: *mut zend_string) {
     if crate::zend_type_core::ptr_is_present(tmp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        zend_string_release_ex(tmp as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+        zend_string_release_ex(tmp as *mut zend_string, false);
     }
 }
 #[inline(always)]
@@ -5596,7 +5596,7 @@ unsafe extern "C" fn smart_str_falloc(
         6497933093201310745 => {
             if persistent {
                 let mut success: bool = smart_str_frealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -5607,7 +5607,7 @@ unsafe extern "C" fn smart_str_falloc(
                 }
             } else {
                 let mut success_0: bool = smart_str_ferealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -5698,7 +5698,7 @@ unsafe extern "C" fn smart_str_fappendl_ex(
     mut fallible: bool,
 ) -> bool {
     let mut new_len: size_t = smart_str_falloc(dest, len, persistent, fallible);
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -5906,7 +5906,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -6213,7 +6213,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -6290,7 +6290,7 @@ unsafe extern "C" fn zend_string_frealloc(
                         & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
                 )
             }) as *mut zend_string;
-            if (if 0 != 0 {
+            if (if false {
                 fallible as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
@@ -6305,7 +6305,7 @@ unsafe extern "C" fn zend_string_frealloc(
         }
     }
     ret = zend_string_falloc(len, persistent, fallible);
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -6765,7 +6765,7 @@ static INIT_ARRAY: [unsafe extern "C" fn(); 1] = [run_static_initializers];
 unsafe extern "C" fn zend_raw_format_string(
     mut format: *const ::core::ffi::c_char,
 ) -> *mut zend_string {
-    zend_string_init(format, strlen(format), 0 as ::core::ffi::c_int != 0)
+    zend_string_init(format, strlen(format), false)
 }
 
 // zend_string_equals_ci, from the zend_string.h macro: length equality

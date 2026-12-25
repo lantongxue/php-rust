@@ -1383,7 +1383,7 @@ pub const GC_STACK_SEGMENT_SIZE: usize = ((4096 as ::core::ffi::c_int - ZEND_MM_
 #[inline(never)]
 unsafe extern "C" fn gc_stack_next(mut stack: *mut gc_stack) -> *mut gc_stack {
     if crate::zend_type_core::ptr_is_absent((*stack).next.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        let mut segment: *mut gc_stack = (if 0 != 0 {
+        let mut segment: *mut gc_stack = (if false {
             if ::core::mem::size_of::<gc_stack>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<gc_stack>() as usize <= 16 as usize {
@@ -1574,10 +1574,10 @@ unsafe extern "C" fn root_buffer_dtor(mut gc_globals_0: *mut zend_gc_globals) {
     }
 }
 unsafe extern "C" fn gc_globals_ctor_ex(mut gc_globals_0: *mut zend_gc_globals) {
-    (*gc_globals_0).gc_enabled = 0 as ::core::ffi::c_int != 0;
-    (*gc_globals_0).gc_active = 0 as ::core::ffi::c_int != 0;
-    (*gc_globals_0).gc_protected = 1 as ::core::ffi::c_int != 0;
-    (*gc_globals_0).gc_full = 0 as ::core::ffi::c_int != 0;
+    (*gc_globals_0).gc_enabled = false;
+    (*gc_globals_0).gc_active = false;
+    (*gc_globals_0).gc_protected = true;
+    (*gc_globals_0).gc_full = false;
     (*gc_globals_0).buf = ::core::ptr::null_mut::<gc_root_buffer>();
     (*gc_globals_0).unused = GC_INVALID as uint32_t;
     (*gc_globals_0).first_unused = GC_INVALID as uint32_t;
@@ -1606,9 +1606,9 @@ pub unsafe extern "C" fn gc_globals_dtor() {
 #[no_mangle]
 pub unsafe extern "C" fn gc_reset() {
     if crate::zend_type_core::ptr_is_present(gc_globals.buf.is_null()) {
-        gc_globals.gc_active = 0 as ::core::ffi::c_int != 0;
-        gc_globals.gc_protected = 0 as ::core::ffi::c_int != 0;
-        gc_globals.gc_full = 0 as ::core::ffi::c_int != 0;
+        gc_globals.gc_active = false;
+        gc_globals.gc_protected = false;
+        gc_globals.gc_full = false;
         gc_globals.unused = GC_INVALID as uint32_t;
         gc_globals.first_unused = GC_FIRST_ROOT as uint32_t;
         gc_globals.num_roots = 0 as uint32_t;
@@ -1629,13 +1629,13 @@ pub unsafe extern "C" fn gc_enable(mut enable: bool) -> bool {
     let mut old_enabled: bool = gc_globals.gc_enabled;
     gc_globals.gc_enabled = enable;
     if crate::zend_type_core::value_is_nonzero(enable as ::core::ffi::c_int) && !old_enabled && crate::zend_type_core::ptr_is_absent(gc_globals.buf.is_null()) {
-        gc_globals.buf = (if 1 as ::core::ffi::c_int != 0 {
+        gc_globals.buf = (if true {
             __zend_malloc(
                 (::core::mem::size_of::<gc_root_buffer>() as size_t).wrapping_mul(
                     (16 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t,
                 ),
             )
-        } else if 0 != 0 {
+        } else if false {
             if (::core::mem::size_of::<gc_root_buffer>() as usize)
                 .wrapping_mul((16 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
                 <= 8 as usize
@@ -1839,9 +1839,9 @@ unsafe extern "C" fn gc_grow_root_buffer() {
                 E_WARNING,
                 b"GC buffer overflow (GC disabled)\n\0" as *const u8 as *const ::core::ffi::c_char,
             );
-            gc_globals.gc_active = 1 as ::core::ffi::c_int != 0;
-            gc_globals.gc_protected = 1 as ::core::ffi::c_int != 0;
-            gc_globals.gc_full = 1 as ::core::ffi::c_int != 0;
+            gc_globals.gc_active = true;
+            gc_globals.gc_protected = true;
+            gc_globals.gc_full = true;
             return;
         }
     }
@@ -1855,7 +1855,7 @@ unsafe extern "C" fn gc_grow_root_buffer() {
     if new_size > GC_MAX_BUF_SIZE as size_t {
         new_size = GC_MAX_BUF_SIZE as size_t;
     }
-    gc_globals.buf = (if 1 as ::core::ffi::c_int != 0 {
+    gc_globals.buf = (if true {
         __zend_realloc(
             gc_globals.buf as *mut ::core::ffi::c_void,
             (::core::mem::size_of::<gc_root_buffer>() as size_t).wrapping_mul(new_size),
@@ -3738,8 +3738,8 @@ unsafe extern "C" fn gc_call_destructors_in_fiber(mut end: uint32_t) {
 #[no_mangle]
 pub unsafe extern "C" fn zend_gc_collect_cycles() -> ::core::ffi::c_int {
     let mut total_count: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    let mut should_rerun_gc: bool = 0 as ::core::ffi::c_int != 0;
-    let mut did_rerun_gc: bool = 0 as ::core::ffi::c_int != 0;
+    let mut should_rerun_gc: bool = false;
+    let mut did_rerun_gc: bool = false;
     let mut start_time: zend_hrtime_t = zend_hrtime();
     if crate::zend_type_core::value_is_nonzero(gc_globals.num_roots) && !gc_globals.gc_active {
         zend_gc_remove_root_tmpvars();
@@ -3767,18 +3767,18 @@ pub unsafe extern "C" fn zend_gc_collect_cycles() -> ::core::ffi::c_int {
                 return 0 as ::core::ffi::c_int;
             }
             gc_globals.gc_runs = gc_globals.gc_runs.wrapping_add(1);
-            gc_globals.gc_active = 1 as ::core::ffi::c_int != 0;
+            gc_globals.gc_active = true;
             gc_mark_roots(&raw mut stack);
             gc_scan_roots(&raw mut stack);
             count = gc_collect_roots(&raw mut gc_flags, &raw mut stack);
             if crate::zend_type_core::value_is_zero(gc_globals.num_roots) {
                 gc_stack_free(&raw mut stack);
-                gc_globals.gc_active = 0 as ::core::ffi::c_int != 0;
+                gc_globals.gc_active = false;
                 break;
             } else {
                 end = gc_globals.first_unused;
                 if crate::zend_type_core::flags_any_set(gc_flags, GC_HAS_DESTRUCTORS as uint32_t) {
-                    should_rerun_gc = 1 as ::core::ffi::c_int != 0;
+                    should_rerun_gc = true;
                     idx = GC_FIRST_ROOT as uint32_t;
                     current = gc_globals.buf.offset(1 as ::core::ffi::c_int as isize);
                     while idx != end {
@@ -3937,19 +3937,19 @@ pub unsafe extern "C" fn zend_gc_collect_cycles() -> ::core::ffi::c_int {
                     .wrapping_add(zend_hrtime().wrapping_sub(free_start_time));
                 gc_globals.collected = gc_globals.collected.wrapping_add(count as uint32_t);
                 total_count += count;
-                gc_globals.gc_active = 0 as ::core::ffi::c_int != 0;
+                gc_globals.gc_active = false;
             }
         }
         gc_compact();
         if !(crate::zend_type_core::value_is_nonzero(should_rerun_gc as ::core::ffi::c_int) && !did_rerun_gc) {
             break;
         }
-        did_rerun_gc = 1 as ::core::ffi::c_int != 0;
+        did_rerun_gc = true;
     }
     zend_get_gc_buffer_release();
-    gc_globals.gc_active = 1 as ::core::ffi::c_int != 0;
+    gc_globals.gc_active = true;
     zend_gc_check_root_tmpvars();
-    gc_globals.gc_active = 0 as ::core::ffi::c_int != 0;
+    gc_globals.gc_active = false;
     gc_globals.collector_time = gc_globals
         .collector_time
         .wrapping_add(zend_hrtime().wrapping_sub(start_time));

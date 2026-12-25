@@ -1135,7 +1135,7 @@ pub unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -1442,7 +1442,7 @@ pub unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -1508,7 +1508,7 @@ pub unsafe extern "C" fn zend_string_safe_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -1554,7 +1554,7 @@ pub unsafe extern "C" fn zend_string_finit(
 ) -> *mut zend_string {
     let mut ret: *mut zend_string =
         zend_string_safe_falloc(len, 1 as size_t, 0 as size_t, persistent, fallible);
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -1829,7 +1829,7 @@ pub unsafe extern "C" fn zend_interned_strings_init() {
     zend_known_strings = ::core::ptr::null_mut::<*mut zend_string>();
     zend_init_interned_strings_ht(
         &raw mut interned_strings_permanent,
-        1 as ::core::ffi::c_int != 0,
+        true,
     );
     zend_new_interned_string = Some(
         zend_new_interned_string_permanent
@@ -1866,7 +1866,7 @@ pub unsafe extern "C" fn zend_interned_strings_init() {
         }
         i = i.wrapping_add(1);
     }
-    zend_known_strings = (if 1 as ::core::ffi::c_int != 0 {
+    zend_known_strings = (if true {
         __zend_malloc(
             (::core::mem::size_of::<*mut zend_string>() as size_t).wrapping_mul(
                 (::core::mem::size_of::<[*const ::core::ffi::c_char; 89]>() as size_t)
@@ -1874,7 +1874,7 @@ pub unsafe extern "C" fn zend_interned_strings_init() {
                     .wrapping_sub(1 as size_t),
             ),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (::core::mem::size_of::<*mut zend_string>() as usize).wrapping_mul(
             (::core::mem::size_of::<[*const ::core::ffi::c_char; 89]>() as usize)
                 .wrapping_div(::core::mem::size_of::<*const ::core::ffi::c_char>() as usize)
@@ -2412,7 +2412,7 @@ pub unsafe extern "C" fn zend_string_init_existing_interned_request(
 pub unsafe extern "C" fn zend_interned_strings_activate() {
     zend_init_interned_strings_ht(
         &raw mut compiler_globals.interned_strings,
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
 }
 #[no_mangle]
@@ -2494,7 +2494,7 @@ pub unsafe extern "C" fn zend_string_concat2(
 ) -> *mut zend_string {
     let mut len: size_t = str1_len.wrapping_add(str2_len);
     let mut res: *mut zend_string =
-        zend_string_alloc(len, 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+        zend_string_alloc(len, false) as *mut zend_string;
     memcpy(
         &raw mut (*res).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
         str1 as *const ::core::ffi::c_void,
@@ -2521,7 +2521,7 @@ pub unsafe extern "C" fn zend_string_concat3(
 ) -> *mut zend_string {
     let mut len: size_t = str1_len.wrapping_add(str2_len).wrapping_add(str3_len);
     let mut res: *mut zend_string =
-        zend_string_alloc(len, 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+        zend_string_alloc(len, false) as *mut zend_string;
     memcpy(
         &raw mut (*res).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
         str1 as *const ::core::ffi::c_void,

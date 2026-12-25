@@ -3488,11 +3488,11 @@ pub unsafe extern "C" fn zend_dtoa(
     }
     u.d = dd;
     if u.L[1 as ::core::ffi::c_int as usize] & Sign_bit as uint32_t != 0 {
-        *sign = 1 as ::core::ffi::c_int != 0;
+        *sign = true;
         u.L[1 as ::core::ffi::c_int as usize] = (u.L[1 as ::core::ffi::c_int as usize]
             as ::core::ffi::c_uint & !Sign_bit) as uint32_t;
     } else {
-        *sign = 0 as ::core::ffi::c_int != 0;
+        *sign = false;
     }
     if u.L[1 as ::core::ffi::c_int as usize] & Exp_mask as uint32_t
         == Exp_mask as uint32_t
@@ -4443,10 +4443,10 @@ pub unsafe extern "C" fn zend_gcvt(
     {
         decpt -= 1;
         if decpt < 0 as ::core::ffi::c_int {
-            sign = 1 as ::core::ffi::c_int != 0;
+            sign = true;
             decpt = -decpt;
         } else {
-            sign = 0 as ::core::ffi::c_int != 0;
+            sign = false;
         }
         src = digits;
         let fresh36 = src;

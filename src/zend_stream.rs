@@ -1290,7 +1290,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -1597,7 +1597,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -1763,7 +1763,7 @@ pub unsafe extern "C" fn zend_stream_init_fp(
     (*handle).type_0 = ZEND_HANDLE_FP as ::core::ffi::c_int as uint8_t;
     (*handle).handle.fp = fp;
     (*handle).filename = if crate::zend_type_core::ptr_is_present(filename.is_null()) {
-        zend_string_init(filename, strlen(filename), 0 as ::core::ffi::c_int != 0)
+        zend_string_init(filename, strlen(filename), false)
     } else {
         ::core::ptr::null_mut::<zend_string>()
     };
@@ -1780,7 +1780,7 @@ pub unsafe extern "C" fn zend_stream_init_filename(
     );
     (*handle).type_0 = ZEND_HANDLE_FILENAME as ::core::ffi::c_int as uint8_t;
     (*handle).filename = if crate::zend_type_core::ptr_is_present(filename.is_null()) {
-        zend_string_init(filename, strlen(filename), 0 as ::core::ffi::c_int != 0)
+        zend_string_init(filename, strlen(filename), false)
     } else {
         ::core::ptr::null_mut::<zend_string>()
     };
@@ -1970,7 +1970,7 @@ pub unsafe extern "C" fn zend_stream_fixup(
         let mut size_0: size_t = 0 as size_t;
         let mut remain: size_t = (4 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t;
         let mut read_0: ssize_t = 0;
-        *buf = (if 0 != 0 {
+        *buf = (if false {
             if remain <= 8 as size_t {
                 _emalloc_8()
             } else if remain <= 16 as size_t {
@@ -2106,7 +2106,7 @@ unsafe extern "C" fn zend_file_handle_dtor(mut fh: *mut zend_file_handle) {
         0 | _ => {}
     }
     if crate::zend_type_core::ptr_is_present((*fh).opened_path.is_null()) {
-        zend_string_release_ex((*fh).opened_path, 0 as ::core::ffi::c_int != 0);
+        zend_string_release_ex((*fh).opened_path, false);
         (*fh).opened_path = ::core::ptr::null_mut::<zend_string>();
     }
     if crate::zend_type_core::ptr_is_present((*fh).buf.is_null()) {

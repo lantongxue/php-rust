@@ -1635,7 +1635,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -1942,7 +1942,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -2147,12 +2147,12 @@ pub unsafe extern "C" fn free_zend_constant(mut zv: *mut zval) {
     if !crate::zend_type_core::const_is_persistent((*c).value.u2.constant_flags) {
         zval_ptr_dtor_nogc(&raw mut (*c).value);
         if crate::zend_type_core::ptr_is_present((*c).name.is_null()) {
-            zend_string_release_ex((*c).name as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+            zend_string_release_ex((*c).name as *mut zend_string, false);
         }
         if crate::zend_type_core::ptr_is_present((*c).filename.is_null()) {
             zend_string_release_ex(
                 (*c).filename as *mut zend_string,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
         }
         if crate::zend_type_core::ptr_is_present((*c).attributes.is_null()) {
@@ -2162,12 +2162,12 @@ pub unsafe extern "C" fn free_zend_constant(mut zv: *mut zval) {
     } else {
         zval_internal_ptr_dtor(&raw mut (*c).value);
         if crate::zend_type_core::ptr_is_present((*c).name.is_null()) {
-            zend_string_release_ex((*c).name as *mut zend_string, 1 as ::core::ffi::c_int != 0);
+            zend_string_release_ex((*c).name as *mut zend_string, true);
         }
         if crate::zend_type_core::ptr_is_present((*c).filename.is_null()) {
             zend_string_release_ex(
                 (*c).filename as *mut zend_string,
-                1 as ::core::ffi::c_int != 0,
+                true,
             );
         }
         if crate::zend_type_core::ptr_is_present((*c).attributes.is_null()) {
@@ -2207,7 +2207,7 @@ pub unsafe extern "C" fn zend_startup_constants() {
         executor_globals.zend_constants,
         128 as uint32_t,
         Some(free_zend_constant as unsafe extern "C" fn(*mut zval) -> ()),
-        1 as ::core::ffi::c_int != 0,
+        true,
     );
 }
 #[no_mangle]
@@ -2424,7 +2424,7 @@ unsafe extern "C" fn zend_get_halt_offset_constant(
                 .wrapping_sub(1 as size_t),
             cfilename,
             clen,
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
         c = zend_hash_find_ptr(
             executor_globals.zend_constants,
@@ -2461,7 +2461,7 @@ pub unsafe extern "C" fn zend_verify_const_access(
 ) -> bool {
     // pure-Rust line: access decision in forbid zend_type_core.
     match crate::zend_type_core::const_access_decision((*c).value.u2.constant_flags) {
-        crate::zend_type_core::ConstAccess::Public => 1 as ::core::ffi::c_int != 0,
+        crate::zend_type_core::ConstAccess::Public => true,
         crate::zend_type_core::ConstAccess::Private => (*c).ce == scope,
         crate::zend_type_core::ConstAccess::Protected => zend_check_protected((*c).ce, scope),
     }
@@ -2534,7 +2534,7 @@ pub unsafe extern "C" fn zend_get_class_constant_ex(
     let mut c: *mut zend_class_constant = ::core::ptr::null_mut::<zend_class_constant>();
     let mut ret_constant: *mut zval = ::core::ptr::null_mut::<zval>();
     if zstr_has_ce_cache(class_name) {
-        ce = if 1 as ::core::ffi::c_int == 0
+        ce = if false
             || ((zend_gc_refcount(&raw mut (*class_name).gc).wrapping_sub(1 as uint32_t) as usize)
                 .wrapping_div(::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
                 < compiler_globals.map_ptr_last) as ::core::ffi::c_int
@@ -2830,17 +2830,17 @@ pub unsafe extern "C" fn zend_get_constant_ex(
         let mut constant_name: *mut zend_string = zend_string_init(
             colon.offset(1 as ::core::ffi::c_int as isize),
             const_name_len,
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         let mut class_name: *mut zend_string = zend_string_init_interned
             .expect("non-null function pointer")(
             name,
             class_name_len as size_t,
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         let mut ret_constant: *mut zval =
             zend_get_class_constant_ex(class_name, constant_name, scope, flags);
-        zend_string_release_ex(class_name as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+        zend_string_release_ex(class_name as *mut zend_string, false);
         zend_string_efree(constant_name as *mut zend_string);
         return ret_constant;
     }
@@ -2863,7 +2863,7 @@ pub unsafe extern "C" fn zend_get_constant_ex(
         lcname_len = lcname_len_0 as size_t;
         use_heap = use_heap_0;
         lcname = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
-            if 0 != 0 {
+            if false {
                 if lcname_len.wrapping_add(1 as size_t) <= 8 as size_t {
                     _emalloc_8()
                 } else if lcname_len.wrapping_add(1 as size_t) <= 16 as size_t {
@@ -3000,7 +3000,7 @@ unsafe extern "C" fn zend_hash_add_constant(
         (*c).value.u2.constant_flags,
     ) {
         __zend_malloc(::core::mem::size_of::<zend_constant>() as size_t)
-    } else if 0 != 0 {
+    } else if false {
         if ::core::mem::size_of::<zend_constant>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<zend_constant>() as usize <= 16 as usize {
@@ -3351,14 +3351,14 @@ unsafe extern "C" fn register_zend_constants_symbols(mut module_number: ::core::
     zend_register_bool_constant(
         b"ZEND_THREAD_SAFE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t).wrapping_sub(1 as size_t),
-        0 as ::core::ffi::c_int != 0,
+        false,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
         module_number,
     );
     zend_register_bool_constant(
         b"ZEND_DEBUG_BUILD\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t).wrapping_sub(1 as size_t),
-        0 as ::core::ffi::c_int != 0,
+        false,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
         module_number,
     );
@@ -3372,14 +3372,14 @@ unsafe extern "C" fn register_zend_constants_symbols(mut module_number: ::core::
     zend_register_bool_constant(
         b"TRUE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t).wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
+        true,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
         module_number,
     );
     zend_register_bool_constant(
         b"FALSE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t).wrapping_sub(1 as size_t),
-        0 as ::core::ffi::c_int != 0,
+        false,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
         module_number,
     );
@@ -3420,7 +3420,7 @@ unsafe extern "C" fn register_zend_constants_symbols(mut module_number: ::core::
     let mut attribute_Deprecated_const_E_STRICT_0_arg1_str: *mut zend_string = zend_string_init(
         b"the error level was removed\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"the error level was removed\0" as *const u8 as *const ::core::ffi::c_char),
-        1 as ::core::ffi::c_int != 0,
+        true,
     )
         as *mut zend_string;
     let mut __z_0: *mut zval = &raw mut (*(&raw mut (*attribute_Deprecated_const_E_STRICT_0).args

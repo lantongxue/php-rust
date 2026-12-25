@@ -2118,7 +2118,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2425,7 +2425,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -2499,7 +2499,7 @@ unsafe extern "C" fn zend_string_frealloc(
                         & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
                 )
             }) as *mut zend_string;
-            if (if 0 != 0 {
+            if (if false {
                 fallible as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
@@ -2514,7 +2514,7 @@ unsafe extern "C" fn zend_string_frealloc(
         }
     }
     ret = zend_string_falloc(len, persistent, fallible);
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -2595,7 +2595,7 @@ unsafe extern "C" fn zend_arena_alloc(
                 (*arena).end.offset_from(arena as *mut ::core::ffi::c_char) as ::core::ffi::c_long
                     as size_t
             };
-        let mut new_arena: *mut zend_arena = (if 0 != 0 {
+        let mut new_arena: *mut zend_arena = (if false {
             if arena_size <= 8 as size_t {
                 _emalloc_8()
             } else if arena_size <= 16 as size_t {
@@ -2711,9 +2711,9 @@ unsafe extern "C" fn zend_arena_release(
 #[inline]
 unsafe extern "C" fn zend_accel_hash_is_full(mut accel_hash: *mut zend_accel_hash) -> bool {
     if (*accel_hash).num_entries == (*accel_hash).max_num_entries {
-        return 1 as ::core::ffi::c_int != 0;
+        return true;
     } else {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     };
 }
 pub const ACCEL_LOG_WARNING: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
@@ -2775,7 +2775,7 @@ unsafe extern "C" fn zend_file_cache_serialize_interned(
                 .wrapping_add(4095 as size_t)
                 & !(0xfff as ::core::ffi::c_int) as size_t)
                 .wrapping_sub((_ZSTR_HEADER_SIZE as size_t).wrapping_add(1 as size_t)),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         accel_globals.mem = s as *mut ::core::ffi::c_void;
     }
@@ -5057,7 +5057,7 @@ unsafe extern "C" fn zend_file_cache_get_bin_file_path(
     let mut len: size_t = 0;
     let mut filename: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     len = strlen(accel_globals.accel_directives.file_cache);
-    filename = (if 0 != 0 {
+    filename = (if false {
         if len
             .wrapping_add(33 as size_t)
             .wrapping_add((*script_path).len)
@@ -5425,7 +5425,7 @@ pub unsafe extern "C" fn zend_file_cache_script_store(
         _efree(filename as *mut ::core::ffi::c_void);
         return FAILURE as ::core::ffi::c_int;
     }
-    mem = if 0 != 0 {
+    mem = if false {
         if (*script).size.wrapping_add(64 as size_t) <= 8 as size_t {
             _emalloc_8()
         } else if (*script).size.wrapping_add(64 as size_t) <= 16 as size_t {
@@ -5498,7 +5498,7 @@ pub unsafe extern "C" fn zend_file_cache_script_store(
         & !(63 as ::core::ffi::c_long) as uintptr_t) as *mut ::core::ffi::c_void;
     accel_globals.mem = zend_string_alloc(
         (4096 as size_t).wrapping_sub((_ZSTR_HEADER_SIZE as size_t).wrapping_add(1 as size_t)),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut ::core::ffi::c_void;
     zend_shared_alloc_init_xlat_table();
     if !in_shm {
@@ -5532,14 +5532,14 @@ pub unsafe extern "C" fn zend_file_cache_script_store(
             filename,
             strerror(*__errno_location()),
         );
-        zend_string_release_ex(s as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+        zend_string_release_ex(s as *mut zend_string, false);
         close(fd);
         _efree(mem);
         unlink(filename);
         _efree(filename as *mut ::core::ffi::c_void);
         return FAILURE as ::core::ffi::c_int;
     }
-    zend_string_release_ex(s as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+    zend_string_release_ex(s as *mut zend_string, false);
     _efree(mem);
     if flock(fd, LOCK_UN) != 0 as ::core::ffi::c_int {
         zend_accel_error(
@@ -8565,7 +8565,7 @@ pub unsafe extern "C" fn zend_file_cache_script_load_ex(
                 ACCEL_LOG_DEBUG,
                 b"No more entries in hash table!\0" as *const u8 as *const ::core::ffi::c_char,
             );
-            (*smm_shared_globals).memory_exhausted = 1 as ::core::ffi::c_int != 0;
+            (*smm_shared_globals).memory_exhausted = true;
             zend_accel_schedule_restart_if_necessary(ACCEL_RESTART_HASH);
             zend_shared_alloc_unlock();
             current_block = 8622135560606794815;
@@ -8638,7 +8638,7 @@ pub unsafe extern "C" fn zend_file_cache_script_load_ex(
                         zend_accel_hash_update(
                             &raw mut (*accel_shared_globals).hash,
                             (*script).script.filename,
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                             script as *mut ::core::ffi::c_void,
                         );
                         zend_shared_alloc_unlock();

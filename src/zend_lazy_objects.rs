@@ -1496,7 +1496,7 @@ unsafe extern "C" fn zend_fcc_addref(mut fcc: *mut zend_fcall_info_cache) {
         as ::core::ffi::c_long
         != 0
     {
-        let mut copy: *mut zend_function = (if 0 != 0 {
+        let mut copy: *mut zend_function = (if false {
             if ::core::mem::size_of::<zend_function>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<zend_function>() as usize <= 16 as usize {
@@ -1617,7 +1617,7 @@ unsafe extern "C" fn zend_call_known_fcc(
         != 0) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        func = (if 0 != 0 {
+        func = (if false {
             if ::core::mem::size_of::<zend_function>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<zend_function>() as usize <= 16 as usize {
@@ -1850,7 +1850,7 @@ pub unsafe extern "C" fn zend_lazy_objects_init(mut store: *mut zend_lazy_object
         &raw mut (*store).infos,
         8 as uint32_t,
         Some(zend_lazy_object_info_dtor_func as unsafe extern "C" fn(*mut zval) -> ()),
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
 }
 #[no_mangle]
@@ -2175,7 +2175,7 @@ pub unsafe extern "C" fn zend_object_make_lazy(
         (*obj).extra_flags =
             ((*obj).extra_flags as ::core::ffi::c_uint | IS_OBJ_LAZY_PROXY) as uint32_t;
     }
-    let mut info: *mut zend_lazy_object_info = (if 0 != 0 {
+    let mut info: *mut zend_lazy_object_info = (if false {
         if ::core::mem::size_of::<zend_lazy_object_info>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<zend_lazy_object_info>() as usize <= 16 as usize {
@@ -2512,7 +2512,7 @@ pub unsafe extern "C" fn zend_lazy_object_init(mut obj: *mut zend_object) -> *mu
     if crate::zend_type_core::value_is_nonzero((*ce).default_properties_count) {
         let mut default_properties_table: *mut zval = zend_class_default_properties_table(ce);
         let mut properties_table: *mut zval = &raw mut (*obj).properties_table as *mut zval;
-        properties_table_snapshot = (if 0 != 0 {
+        properties_table_snapshot = (if false {
             if (::core::mem::size_of::<zval>() as usize)
                 .wrapping_mul((*ce).default_properties_count as usize)
                 <= 8 as usize
@@ -2794,7 +2794,7 @@ pub unsafe extern "C" fn zend_lazy_object_get_properties(
         if crate::zend_type_core::ptr_is_present((*object).properties.is_null()) {
             return (*object).properties;
         }
-        (*object).properties = if 0 != 0 {
+        (*object).properties = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                 _zend_new_array_0()
             } else {
@@ -2849,7 +2849,7 @@ pub unsafe extern "C" fn zend_lazy_object_clone(mut old_obj: *mut zend_object) -
         }
         i -= 1;
     }
-    let mut new_info: *mut zend_lazy_object_info = (if 0 != 0 {
+    let mut new_info: *mut zend_lazy_object_info = (if false {
         if ::core::mem::size_of::<zend_lazy_object_info>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<zend_lazy_object_info>() as usize <= 16 as usize {
@@ -2932,7 +2932,7 @@ pub unsafe extern "C" fn zend_lazy_object_debug_info(
 ) -> *mut HashTable {
     if zend_object_is_lazy_proxy(object) {
         if zend_lazy_object_initialized(object) {
-            let mut properties: *mut HashTable = if 0 != 0 {
+            let mut properties: *mut HashTable = if false {
                 if 0 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                     _zend_new_array_0()
                 } else {

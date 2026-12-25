@@ -716,7 +716,7 @@ unsafe extern "C" fn zend_signal_globals_ctor(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_signal_globals_t>() as size_t,
     );
-    (*zend_signal_globals_0).reset = 1 as ::core::ffi::c_int != 0;
+    (*zend_signal_globals_0).reset = true;
     x = 0 as size_t;
     while x
         < (::core::mem::size_of::<[zend_signal_queue_t; 64]>() as usize)

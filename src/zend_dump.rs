@@ -1301,7 +1301,7 @@ pub unsafe extern "C" fn zend_dump_ht(mut ht: *mut HashTable) {
     let mut index: zend_ulong = 0;
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
-    let mut first: bool = 1 as ::core::ffi::c_int != 0;
+    let mut first: bool = true;
     let mut __ht: *const HashTable = ht;
     let mut __h: zend_ulong = 0;
     let mut __key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -1328,7 +1328,7 @@ pub unsafe extern "C" fn zend_dump_ht(mut ht: *mut HashTable) {
             __z = &raw mut (*_p.offset(1 as ::core::ffi::c_int as isize)).val as *mut zval;
             __h = (*_p).h;
             __key = (*_p).key as *mut zend_string;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z = (*_z).value.zv as *mut zval;
@@ -1342,7 +1342,7 @@ pub unsafe extern "C" fn zend_dump_ht(mut ht: *mut HashTable) {
             key = __key;
             val = _z;
             if first {
-                first = 0 as ::core::ffi::c_int != 0;
+                first = false;
             } else {
                 fprintf(stderr, b", \0" as *const u8 as *const ::core::ffi::c_char);
             }
@@ -1634,14 +1634,14 @@ unsafe extern "C" fn zend_dump_type_info(
     mut is_instanceof: ::core::ffi::c_int,
     mut dump_flags: uint32_t,
 ) {
-    let mut first: bool = 1 as ::core::ffi::c_int != 0;
+    let mut first: bool = true;
     fprintf(stderr, b" [\0" as *const u8 as *const ::core::ffi::c_char);
     if crate::zend_type_core::flags_any_set(info, MAY_BE_GUARD as uint32_t) {
         fprintf(stderr, b"!\0" as *const u8 as *const ::core::ffi::c_char);
     }
     if crate::zend_type_core::flags_any_set(info, MAY_BE_UNDEF as uint32_t) {
         if first {
-            first = 0 as ::core::ffi::c_int != 0;
+            first = false;
         } else {
             fprintf(stderr, b", \0" as *const u8 as *const ::core::ffi::c_char);
         }
@@ -1652,7 +1652,7 @@ unsafe extern "C" fn zend_dump_type_info(
     }
     if crate::zend_type_core::flags_any_set(info, MAY_BE_INDIRECT as uint32_t) {
         if first {
-            first = 0 as ::core::ffi::c_int != 0;
+            first = false;
         } else {
             fprintf(stderr, b", \0" as *const u8 as *const ::core::ffi::c_char);
         }
@@ -1660,7 +1660,7 @@ unsafe extern "C" fn zend_dump_type_info(
     }
     if crate::zend_type_core::flags_any_set(info, MAY_BE_REF as uint32_t) {
         if first {
-            first = 0 as ::core::ffi::c_int != 0;
+            first = false;
         } else {
             fprintf(stderr, b", \0" as *const u8 as *const ::core::ffi::c_char);
         }
@@ -1669,7 +1669,7 @@ unsafe extern "C" fn zend_dump_type_info(
     if crate::zend_type_core::flags_any_set(dump_flags, ZEND_DUMP_RC_INFERENCE as uint32_t) {
         if crate::zend_type_core::flags_any_set(info, MAY_BE_RC1 as uint32_t) {
             if first {
-                first = 0 as ::core::ffi::c_int != 0;
+                first = false;
             } else {
                 fprintf(stderr, b", \0" as *const u8 as *const ::core::ffi::c_char);
             }
@@ -1677,7 +1677,7 @@ unsafe extern "C" fn zend_dump_type_info(
         }
         if crate::zend_type_core::flags_any_set(info, MAY_BE_RCN as uint32_t) {
             if first {
-                first = 0 as ::core::ffi::c_int != 0;
+                first = false;
             } else {
                 fprintf(stderr, b", \0" as *const u8 as *const ::core::ffi::c_char);
             }
@@ -1686,7 +1686,7 @@ unsafe extern "C" fn zend_dump_type_info(
     }
     if crate::zend_type_core::flags_any_set(info, MAY_BE_CLASS as uint32_t) {
         if first {
-            first = 0 as ::core::ffi::c_int != 0;
+            first = false;
         } else {
             fprintf(stderr, b", \0" as *const u8 as *const ::core::ffi::c_char);
         }
@@ -1711,7 +1711,7 @@ unsafe extern "C" fn zend_dump_type_info(
         }
     } else if info & MAY_BE_ANY as uint32_t == MAY_BE_ANY as uint32_t {
         if first {
-            first = 0 as ::core::ffi::c_int != 0;
+            first = false;
         } else {
             fprintf(stderr, b", \0" as *const u8 as *const ::core::ffi::c_char);
         }
@@ -1719,7 +1719,7 @@ unsafe extern "C" fn zend_dump_type_info(
     } else {
         if crate::zend_type_core::flags_any_set(info, MAY_BE_NULL as uint32_t) {
             if first {
-                first = 0 as ::core::ffi::c_int != 0;
+                first = false;
             } else {
                 fprintf(stderr, b", \0" as *const u8 as *const ::core::ffi::c_char);
             }
@@ -1727,14 +1727,14 @@ unsafe extern "C" fn zend_dump_type_info(
         }
         if crate::zend_type_core::flags_any_set(info, MAY_BE_FALSE as uint32_t) && crate::zend_type_core::flags_any_set(info, MAY_BE_TRUE as uint32_t) {
             if first {
-                first = 0 as ::core::ffi::c_int != 0;
+                first = false;
             } else {
                 fprintf(stderr, b", \0" as *const u8 as *const ::core::ffi::c_char);
             }
             fprintf(stderr, b"bool\0" as *const u8 as *const ::core::ffi::c_char);
         } else if crate::zend_type_core::flags_any_set(info, MAY_BE_FALSE as uint32_t) {
             if first {
-                first = 0 as ::core::ffi::c_int != 0;
+                first = false;
             } else {
                 fprintf(stderr, b", \0" as *const u8 as *const ::core::ffi::c_char);
             }
@@ -1744,7 +1744,7 @@ unsafe extern "C" fn zend_dump_type_info(
             );
         } else if crate::zend_type_core::flags_any_set(info, MAY_BE_TRUE as uint32_t) {
             if first {
-                first = 0 as ::core::ffi::c_int != 0;
+                first = false;
             } else {
                 fprintf(stderr, b", \0" as *const u8 as *const ::core::ffi::c_char);
             }
@@ -1752,7 +1752,7 @@ unsafe extern "C" fn zend_dump_type_info(
         }
         if crate::zend_type_core::flags_any_set(info, MAY_BE_LONG as uint32_t) {
             if first {
-                first = 0 as ::core::ffi::c_int != 0;
+                first = false;
             } else {
                 fprintf(stderr, b", \0" as *const u8 as *const ::core::ffi::c_char);
             }
@@ -1760,7 +1760,7 @@ unsafe extern "C" fn zend_dump_type_info(
         }
         if crate::zend_type_core::flags_any_set(info, MAY_BE_DOUBLE as uint32_t) {
             if first {
-                first = 0 as ::core::ffi::c_int != 0;
+                first = false;
             } else {
                 fprintf(stderr, b", \0" as *const u8 as *const ::core::ffi::c_char);
             }
@@ -1771,7 +1771,7 @@ unsafe extern "C" fn zend_dump_type_info(
         }
         if crate::zend_type_core::flags_any_set(info, MAY_BE_STRING as uint32_t) {
             if first {
-                first = 0 as ::core::ffi::c_int != 0;
+                first = false;
             } else {
                 fprintf(stderr, b", \0" as *const u8 as *const ::core::ffi::c_char);
             }
@@ -1782,7 +1782,7 @@ unsafe extern "C" fn zend_dump_type_info(
         }
         if crate::zend_type_core::flags_any_set(info, MAY_BE_ARRAY as uint32_t) {
             if first {
-                first = 0 as ::core::ffi::c_int != 0;
+                first = false;
             } else {
                 fprintf(stderr, b", \0" as *const u8 as *const ::core::ffi::c_char);
             }
@@ -1809,11 +1809,11 @@ unsafe extern "C" fn zend_dump_type_info(
             } else if info & MAY_BE_ARRAY_KEY_ANY as uint32_t != MAY_BE_ARRAY_KEY_ANY as uint32_t
                 && crate::zend_type_core::flags_any_set(info, MAY_BE_ARRAY_KEY_ANY as uint32_t)
             {
-                let mut afirst: bool = 1 as ::core::ffi::c_int != 0;
+                let mut afirst: bool = true;
                 fprintf(stderr, b"[\0" as *const u8 as *const ::core::ffi::c_char);
                 if crate::zend_type_core::flags_any_set(info, MAY_BE_ARRAY_EMPTY as uint32_t) {
                     if afirst {
-                        afirst = 0 as ::core::ffi::c_int != 0;
+                        afirst = false;
                     } else {
                         fprintf(stderr, b", \0" as *const u8 as *const ::core::ffi::c_char);
                     }
@@ -1824,7 +1824,7 @@ unsafe extern "C" fn zend_dump_type_info(
                 }
                 if crate::zend_type_core::flags_any_set(info, MAY_BE_ARRAY_PACKED as uint32_t) {
                     if afirst {
-                        afirst = 0 as ::core::ffi::c_int != 0;
+                        afirst = false;
                     } else {
                         fprintf(stderr, b", \0" as *const u8 as *const ::core::ffi::c_char);
                     }
@@ -1835,7 +1835,7 @@ unsafe extern "C" fn zend_dump_type_info(
                 }
                 if info & (MAY_BE_ARRAY_NUMERIC_HASH | MAY_BE_ARRAY_KEY_STRING) as uint32_t != 0 {
                     if afirst {
-                        afirst = 0 as ::core::ffi::c_int != 0;
+                        afirst = false;
                     } else {
                         fprintf(stderr, b", \0" as *const u8 as *const ::core::ffi::c_char);
                     }
@@ -1851,11 +1851,11 @@ unsafe extern "C" fn zend_dump_type_info(
                 && (crate::zend_type_core::flags_are_clear(info, MAY_BE_ARRAY_KEY_LONG as uint32_t)
                     || crate::zend_type_core::flags_are_clear(info, MAY_BE_ARRAY_KEY_STRING as uint32_t))
             {
-                let mut afirst_0: bool = 1 as ::core::ffi::c_int != 0;
+                let mut afirst_0: bool = true;
                 fprintf(stderr, b" [\0" as *const u8 as *const ::core::ffi::c_char);
                 if crate::zend_type_core::flags_any_set(info, MAY_BE_ARRAY_KEY_LONG as uint32_t) {
                     if afirst_0 {
-                        afirst_0 = 0 as ::core::ffi::c_int != 0;
+                        afirst_0 = false;
                     } else {
                         fprintf(stderr, b", \0" as *const u8 as *const ::core::ffi::c_char);
                     }
@@ -1863,7 +1863,7 @@ unsafe extern "C" fn zend_dump_type_info(
                 }
                 if crate::zend_type_core::flags_any_set(info, MAY_BE_ARRAY_KEY_STRING as uint32_t) {
                     if afirst_0 {
-                        afirst_0 = 0 as ::core::ffi::c_int != 0;
+                        afirst_0 = false;
                     } else {
                         fprintf(stderr, b", \0" as *const u8 as *const ::core::ffi::c_char);
                     }
@@ -1875,14 +1875,14 @@ unsafe extern "C" fn zend_dump_type_info(
                 fprintf(stderr, b"]\0" as *const u8 as *const ::core::ffi::c_char);
             }
             if info & (MAY_BE_ARRAY_OF_ANY | MAY_BE_ARRAY_OF_REF) as uint32_t != 0 {
-                let mut afirst_1: bool = 1 as ::core::ffi::c_int != 0;
+                let mut afirst_1: bool = true;
                 fprintf(
                     stderr,
                     b" of [\0" as *const u8 as *const ::core::ffi::c_char,
                 );
                 if info & MAY_BE_ARRAY_OF_ANY as uint32_t == MAY_BE_ARRAY_OF_ANY as uint32_t {
                     if afirst_1 {
-                        afirst_1 = 0 as ::core::ffi::c_int != 0;
+                        afirst_1 = false;
                     } else {
                         fprintf(stderr, b", \0" as *const u8 as *const ::core::ffi::c_char);
                     }
@@ -1890,7 +1890,7 @@ unsafe extern "C" fn zend_dump_type_info(
                 } else {
                     if crate::zend_type_core::flags_any_set(info, MAY_BE_ARRAY_OF_NULL as uint32_t) {
                         if afirst_1 {
-                            afirst_1 = 0 as ::core::ffi::c_int != 0;
+                            afirst_1 = false;
                         } else {
                             fprintf(stderr, b", \0" as *const u8 as *const ::core::ffi::c_char);
                         }
@@ -1898,7 +1898,7 @@ unsafe extern "C" fn zend_dump_type_info(
                     }
                     if crate::zend_type_core::flags_any_set(info, MAY_BE_ARRAY_OF_FALSE as uint32_t) {
                         if afirst_1 {
-                            afirst_1 = 0 as ::core::ffi::c_int != 0;
+                            afirst_1 = false;
                         } else {
                             fprintf(stderr, b", \0" as *const u8 as *const ::core::ffi::c_char);
                         }
@@ -1909,7 +1909,7 @@ unsafe extern "C" fn zend_dump_type_info(
                     }
                     if crate::zend_type_core::flags_any_set(info, MAY_BE_ARRAY_OF_TRUE as uint32_t) {
                         if afirst_1 {
-                            afirst_1 = 0 as ::core::ffi::c_int != 0;
+                            afirst_1 = false;
                         } else {
                             fprintf(stderr, b", \0" as *const u8 as *const ::core::ffi::c_char);
                         }
@@ -1917,7 +1917,7 @@ unsafe extern "C" fn zend_dump_type_info(
                     }
                     if crate::zend_type_core::flags_any_set(info, MAY_BE_ARRAY_OF_LONG as uint32_t) {
                         if afirst_1 {
-                            afirst_1 = 0 as ::core::ffi::c_int != 0;
+                            afirst_1 = false;
                         } else {
                             fprintf(stderr, b", \0" as *const u8 as *const ::core::ffi::c_char);
                         }
@@ -1925,7 +1925,7 @@ unsafe extern "C" fn zend_dump_type_info(
                     }
                     if crate::zend_type_core::flags_any_set(info, MAY_BE_ARRAY_OF_DOUBLE as uint32_t) {
                         if afirst_1 {
-                            afirst_1 = 0 as ::core::ffi::c_int != 0;
+                            afirst_1 = false;
                         } else {
                             fprintf(stderr, b", \0" as *const u8 as *const ::core::ffi::c_char);
                         }
@@ -1936,7 +1936,7 @@ unsafe extern "C" fn zend_dump_type_info(
                     }
                     if crate::zend_type_core::flags_any_set(info, MAY_BE_ARRAY_OF_STRING as uint32_t) {
                         if afirst_1 {
-                            afirst_1 = 0 as ::core::ffi::c_int != 0;
+                            afirst_1 = false;
                         } else {
                             fprintf(stderr, b", \0" as *const u8 as *const ::core::ffi::c_char);
                         }
@@ -1947,7 +1947,7 @@ unsafe extern "C" fn zend_dump_type_info(
                     }
                     if crate::zend_type_core::flags_any_set(info, MAY_BE_ARRAY_OF_ARRAY as uint32_t) {
                         if afirst_1 {
-                            afirst_1 = 0 as ::core::ffi::c_int != 0;
+                            afirst_1 = false;
                         } else {
                             fprintf(stderr, b", \0" as *const u8 as *const ::core::ffi::c_char);
                         }
@@ -1958,7 +1958,7 @@ unsafe extern "C" fn zend_dump_type_info(
                     }
                     if crate::zend_type_core::flags_any_set(info, MAY_BE_ARRAY_OF_OBJECT as uint32_t) {
                         if afirst_1 {
-                            afirst_1 = 0 as ::core::ffi::c_int != 0;
+                            afirst_1 = false;
                         } else {
                             fprintf(stderr, b", \0" as *const u8 as *const ::core::ffi::c_char);
                         }
@@ -1969,7 +1969,7 @@ unsafe extern "C" fn zend_dump_type_info(
                     }
                     if crate::zend_type_core::flags_any_set(info, MAY_BE_ARRAY_OF_RESOURCE as uint32_t) {
                         if afirst_1 {
-                            afirst_1 = 0 as ::core::ffi::c_int != 0;
+                            afirst_1 = false;
                         } else {
                             fprintf(stderr, b", \0" as *const u8 as *const ::core::ffi::c_char);
                         }
@@ -1981,7 +1981,7 @@ unsafe extern "C" fn zend_dump_type_info(
                 }
                 if crate::zend_type_core::flags_any_set(info, MAY_BE_ARRAY_OF_REF as uint32_t) {
                     if afirst_1 {
-                        afirst_1 = 0 as ::core::ffi::c_int != 0;
+                        afirst_1 = false;
                     } else {
                         fprintf(stderr, b", \0" as *const u8 as *const ::core::ffi::c_char);
                     }
@@ -1992,7 +1992,7 @@ unsafe extern "C" fn zend_dump_type_info(
         }
         if crate::zend_type_core::flags_any_set(info, MAY_BE_OBJECT as uint32_t) {
             if first {
-                first = 0 as ::core::ffi::c_int != 0;
+                first = false;
             } else {
                 fprintf(stderr, b", \0" as *const u8 as *const ::core::ffi::c_char);
             }
@@ -2018,7 +2018,7 @@ unsafe extern "C" fn zend_dump_type_info(
         }
         if crate::zend_type_core::flags_any_set(info, MAY_BE_RESOURCE as uint32_t) {
             if first {
-                first = 0 as ::core::ffi::c_int != 0;
+                first = false;
             } else {
                 fprintf(stderr, b", \0" as *const u8 as *const ::core::ffi::c_char);
             }
@@ -2697,7 +2697,7 @@ pub unsafe extern "C" fn zend_dump_op(
                     __z = &raw mut (*_p.offset(1 as ::core::ffi::c_int as isize)).val as *mut zval;
                     __h = (*_p).h;
                     __key = (*_p).key as *mut zend_string;
-                    if 0 as ::core::ffi::c_int != 0
+                    if false
                         && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
                     {
                         _z = (*_z).value.zv as *mut zval;
@@ -3717,7 +3717,7 @@ unsafe extern "C" fn zend_dump_var_set(
     mut name: *const ::core::ffi::c_char,
     mut set: zend_bitset,
 ) {
-    let mut first: bool = 1 as ::core::ffi::c_int != 0;
+    let mut first: bool = true;
     let mut i: uint32_t = 0;
     fprintf(
         stderr,
@@ -3728,7 +3728,7 @@ unsafe extern "C" fn zend_dump_var_set(
     while i < ((*op_array).last_var as uint32_t).wrapping_add((*op_array).T) {
         if zend_bitset_in(set, i) {
             if first {
-                first = 0 as ::core::ffi::c_int != 0;
+                first = false;
             } else {
                 fprintf(stderr, b", \0" as *const u8 as *const ::core::ffi::c_char);
             }

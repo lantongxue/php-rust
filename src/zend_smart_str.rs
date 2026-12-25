@@ -1233,7 +1233,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -1540,7 +1540,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -1610,7 +1610,7 @@ unsafe extern "C" fn i_smart_str_erealloc(
                 .wrapping_sub(SMART_STR_OVERHEAD as size_t)
         };
         (*str).s = zend_string_falloc(a, false_0 != 0, fallible) as *mut zend_string;
-        if (if 0 != 0 {
+        if (if false {
             fallible as ::core::ffi::c_int
         } else {
             1 as ::core::ffi::c_int
@@ -1644,7 +1644,7 @@ unsafe extern "C" fn i_smart_str_erealloc(
                 (24 as size_t).wrapping_add((*(*str).s).len),
             )
         }) as *mut zend_string;
-        if (if 0 != 0 {
+        if (if false {
             fallible as ::core::ffi::c_int
         } else {
             1 as ::core::ffi::c_int
@@ -1690,7 +1690,7 @@ unsafe extern "C" fn i_smart_str_realloc(
                 .wrapping_sub(SMART_STR_OVERHEAD as size_t)
         };
         (*str).s = zend_string_falloc(a, true_0 != 0, fallible) as *mut zend_string;
-        if (if 0 != 0 {
+        if (if false {
             fallible as ::core::ffi::c_int
         } else {
             1 as ::core::ffi::c_int
@@ -1711,7 +1711,7 @@ unsafe extern "C" fn i_smart_str_realloc(
             .wrapping_add((4096 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as size_t)
             & !(4096 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as size_t)
             .wrapping_sub(SMART_STR_OVERHEAD as size_t);
-        let mut s: *mut zend_string = (if 1 as ::core::ffi::c_int != 0 {
+        let mut s: *mut zend_string = (if true {
             _safe_realloc(
                 (*str).s as *mut ::core::ffi::c_void,
                 1 as size_t,
@@ -1733,7 +1733,7 @@ unsafe extern "C" fn i_smart_str_realloc(
                 (24 as size_t).wrapping_add(1 as size_t),
             )
         }) as *mut zend_string;
-        if (if 0 != 0 {
+        if (if false {
             fallible as ::core::ffi::c_int
         } else {
             1 as ::core::ffi::c_int
@@ -1861,9 +1861,9 @@ pub unsafe extern "C" fn _smart_string_alloc_persistent(
                 & !(4096 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as size_t)
                 .wrapping_sub(SMART_STRING_OVERHEAD as size_t);
         }
-        (*str).c = (if 1 as ::core::ffi::c_int != 0 {
+        (*str).c = (if true {
             __zend_malloc((*str).a.wrapping_add(1 as size_t))
-        } else if 0 != 0 {
+        } else if false {
             if (*str).a.wrapping_add(1 as size_t) <= 8 as size_t {
                 _emalloc_8()
             } else if (*str).a.wrapping_add(1 as size_t) <= 16 as size_t {
@@ -1948,7 +1948,7 @@ pub unsafe extern "C" fn _smart_string_alloc_persistent(
             .wrapping_add((4096 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as size_t)
             & !(4096 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as size_t)
             .wrapping_sub(SMART_STRING_OVERHEAD as size_t);
-        (*str).c = (if 1 as ::core::ffi::c_int != 0 {
+        (*str).c = (if true {
             __zend_realloc(
                 (*str).c as *mut ::core::ffi::c_void,
                 (*str).a.wrapping_add(1 as size_t),
@@ -1967,7 +1967,7 @@ pub unsafe extern "C" fn _smart_string_alloc(mut str: *mut smart_string, mut len
         (*str).len = 0 as size_t;
         if len <= SMART_STRING_START_LEN as size_t {
             (*str).a = SMART_STRING_START_LEN as size_t;
-            (*str).c = (if 0 != 0 {
+            (*str).c = (if false {
                 if 256 as ::core::ffi::c_int - (0 as ::core::ffi::c_int + 1 as ::core::ffi::c_int)
                     + 1 as ::core::ffi::c_int
                     <= 8 as ::core::ffi::c_int
@@ -2188,7 +2188,7 @@ pub unsafe extern "C" fn _smart_string_alloc(mut str: *mut smart_string, mut len
                 (*str).c =
                     _emalloc_large((*str).a.wrapping_add(1 as size_t)) as *mut ::core::ffi::c_char;
             } else {
-                (*str).c = (if 0 != 0 {
+                (*str).c = (if false {
                     if (*str).a.wrapping_add(1 as size_t) <= 8 as size_t {
                         _emalloc_8()
                     } else if (*str).a.wrapping_add(1 as size_t) <= 16 as size_t {
@@ -2398,7 +2398,7 @@ unsafe extern "C" fn smart_str_falloc(
         5458826125410066005 => {
             if persistent {
                 let mut success: bool = smart_str_frealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -2409,7 +2409,7 @@ unsafe extern "C" fn smart_str_falloc(
                 }
             } else {
                 let mut success_0: bool = smart_str_ferealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -2453,7 +2453,7 @@ unsafe extern "C" fn smart_str_fappendl_ex(
     mut fallible: bool,
 ) -> bool {
     let mut new_len: size_t = smart_str_falloc(dest, len, persistent, fallible);
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int

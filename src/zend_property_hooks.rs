@@ -1279,7 +1279,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -1586,7 +1586,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -1759,7 +1759,7 @@ unsafe extern "C" fn zho_find_dynamic_prop_offset(mut properties: *mut zend_arra
         .offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
-        if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
+        if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
         if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
@@ -1783,7 +1783,7 @@ unsafe extern "C" fn zho_build_properties_ex(
     mut include_dynamic_props: bool,
 ) -> *mut zend_array {
     let mut ce: *mut zend_class_entry = (*zobj).ce as *mut zend_class_entry;
-    let mut properties: *mut zend_array = if 0 != 0 {
+    let mut properties: *mut zend_array = if false {
         if (if crate::zend_type_core::value_is_nonzero(include_dynamic_props as ::core::ffi::c_int) && crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) {
             zend_hash_num_elements((*zobj).properties)
         } else {
@@ -1817,7 +1817,7 @@ unsafe extern "C" fn zho_build_properties_ex(
         parent_count += 1;
         pce = (*pce).c2rust_unnamed.parent as *mut zend_class_entry;
     }
-    let mut parents: *mut *mut zend_class_entry = (if 0 != 0 {
+    let mut parents: *mut *mut zend_class_entry = (if false {
         if (::core::mem::size_of::<*mut zend_class_entry>() as usize)
             .wrapping_mul(parent_count as usize)
             <= 8 as usize
@@ -2012,7 +2012,7 @@ unsafe extern "C" fn zho_build_properties_ex(
             .offset((*__ht).nNumUsed as isize);
         while _p != _end as *mut Bucket {
             let mut _z: *mut zval = &raw mut (*_p).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z = (*_z).value.zv as *mut zval;
@@ -2123,7 +2123,7 @@ unsafe extern "C" fn zho_build_properties_ex(
                 __z = &raw mut (*_p_0.offset(1 as ::core::ffi::c_int as isize)).val as *mut zval;
                 __h = (*_p_0).h;
                 __key = (*_p_0).key as *mut zend_string;
-                if 0 as ::core::ffi::c_int != 0
+                if false
                     && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
                 {
                     _z_0 = (*_z_0).value.zv as *mut zval;
@@ -2270,7 +2270,7 @@ unsafe extern "C" fn zho_declared_it_fetch_current(mut iter: *mut zend_object_it
             }
             let mut __zv: *mut zval = property;
             if !(zval_get_type(__zv) as ::core::ffi::c_int == IS_REFERENCE) {
-                let mut _ref: *mut zend_reference = (if 0 != 0 {
+                let mut _ref: *mut zend_reference = (if false {
                     if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                         _emalloc_8()
                     } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -2375,7 +2375,7 @@ unsafe extern "C" fn zho_declared_it_fetch_current(mut iter: *mut zend_object_it
             zend_get_unmangled_property_name((*prop_info).name);
         let mut __z: *mut zval = &raw mut (*hooked_iter).current_key;
         let mut __s: *mut zend_string =
-            zend_string_init(tmp_0, strlen(tmp_0), 0 as ::core::ffi::c_int != 0)
+            zend_string_init(tmp_0, strlen(tmp_0), false)
                 as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info =
@@ -2426,7 +2426,7 @@ unsafe extern "C" fn zho_dynamic_it_fetch_current(mut iter: *mut zend_object_ite
     {
         let mut __zv: *mut zval = &raw mut (*bucket).val;
         if !(zval_get_type(__zv) as ::core::ffi::c_int == IS_REFERENCE) {
-            let mut _ref: *mut zend_reference = (if 0 != 0 {
+            let mut _ref: *mut zend_reference = (if false {
                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                     _emalloc_8()
                 } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -2701,7 +2701,7 @@ pub unsafe extern "C" fn zend_hooked_object_get_iterator(
             return ::core::ptr::null_mut::<zend_object_iterator>();
         }
     }
-    let mut iterator: *mut zend_hooked_object_iterator = (if 0 != 0 {
+    let mut iterator: *mut zend_hooked_object_iterator = (if false {
         if ::core::mem::size_of::<zend_hooked_object_iterator>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<zend_hooked_object_iterator>() as usize <= 16 as usize {

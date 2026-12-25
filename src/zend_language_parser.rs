@@ -31842,7 +31842,7 @@ unsafe extern "C" fn yydestruct(
             if crate::zend_type_core::ptr_is_present((*yyvaluep).str_0.is_null()) {
                 zend_string_release_ex(
                     (*yyvaluep).str_0 as *mut zend_string,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 );
             }
         }
@@ -31984,7 +31984,7 @@ pub unsafe extern "C" fn zendparse() -> ::core::ffi::c_int {
     let mut yylen: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     yychar = ZENDEMPTY as ::core::ffi::c_int;
     's_60: loop {
-        (0 as ::core::ffi::c_int != 0
+        (false
             && (0 as ::core::ffi::c_int <= yystate && yystate < 1205 as ::core::ffi::c_int))
             as ::core::ffi::c_int;
         *yyssp = yystate as yy_state_t;
@@ -32395,7 +32395,7 @@ pub unsafe extern "C" fn zendparse() -> ::core::ffi::c_int {
                             if crate::zend_type_core::ptr_is_present(compiler_globals.doc_comment.is_null()) {
                                 zend_string_release_ex(
                                     compiler_globals.doc_comment as *mut zend_string,
-                                    0 as ::core::ffi::c_int != 0,
+                                    false,
                                 );
                                 compiler_globals.doc_comment =
                                     ::core::ptr::null_mut::<zend_string>();
@@ -32406,7 +32406,7 @@ pub unsafe extern "C" fn zendparse() -> ::core::ffi::c_int {
                             if crate::zend_type_core::ptr_is_present(compiler_globals.doc_comment.is_null()) {
                                 zend_string_release_ex(
                                     compiler_globals.doc_comment as *mut zend_string,
-                                    0 as ::core::ffi::c_int != 0,
+                                    false,
                                 );
                                 compiler_globals.doc_comment =
                                     ::core::ptr::null_mut::<zend_string>();
@@ -32425,7 +32425,7 @@ pub unsafe extern "C" fn zendparse() -> ::core::ffi::c_int {
                             if crate::zend_type_core::ptr_is_present(compiler_globals.doc_comment.is_null()) {
                                 zend_string_release_ex(
                                     compiler_globals.doc_comment as *mut zend_string,
-                                    0 as ::core::ffi::c_int != 0,
+                                    false,
                                 );
                                 compiler_globals.doc_comment =
                                     ::core::ptr::null_mut::<zend_string>();
