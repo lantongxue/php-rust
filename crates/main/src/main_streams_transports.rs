@@ -1854,14 +1854,14 @@ pub unsafe extern "C" fn php_stream_xport_register(
     let mut str: *mut zend_string = zend_string_init_interned.expect("non-null function pointer")(
         protocol,
         strlen(protocol),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     zend_hash_update_ptr(
         &raw mut xport_hash,
         str as *mut zend_string,
         ::core::mem::transmute::<php_stream_transport_factory, *mut ::core::ffi::c_void>(factory),
     );
-    zend_string_release_ex(str as *mut zend_string, 1 as ::core::ffi::c_int != 0);
+    zend_string_release_ex(str as *mut zend_string, true);
     return SUCCESS as ::core::ffi::c_int;
 }
 #[no_mangle]
@@ -2068,7 +2068,7 @@ pub unsafe extern "C" fn _php_stream_xport_create(
                             if php_zend_type_core::ptr_is_present(error_text.is_null()) {
                                 zend_string_release_ex(
                                     error_text as *mut zend_string,
-                                    0 as ::core::ffi::c_int != 0,
+                                    false,
                                 );
                                 error_text = ::core::ptr::null_mut::<zend_string>();
                             }
@@ -2097,7 +2097,7 @@ pub unsafe extern "C" fn _php_stream_xport_create(
                         if php_zend_type_core::ptr_is_present(error_text.is_null()) {
                             zend_string_release_ex(
                                 error_text as *mut zend_string,
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                             );
                             error_text = ::core::ptr::null_mut::<zend_string>();
                         }
@@ -2148,7 +2148,7 @@ pub unsafe extern "C" fn _php_stream_xport_create(
                             if php_zend_type_core::ptr_is_present(error_text.is_null()) {
                                 zend_string_release_ex(
                                     error_text as *mut zend_string,
-                                    0 as ::core::ffi::c_int != 0,
+                                    false,
                                 );
                                 error_text = ::core::ptr::null_mut::<zend_string>();
                             }

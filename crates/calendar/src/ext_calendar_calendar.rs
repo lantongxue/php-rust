@@ -1230,7 +1230,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -1537,7 +1537,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -1697,7 +1697,7 @@ unsafe extern "C" fn _php_cal_info(mut cal: ::core::ffi::c_int, mut ret: *mut zv
     let mut calendar: *const CalendarEntry = ::core::ptr::null::<CalendarEntry>();
     calendar = (&raw const cal_conversion_table as *const CalendarEntry)
         .offset(cal as isize) as *const CalendarEntry;
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -1709,7 +1709,7 @@ unsafe extern "C" fn _php_cal_info(mut cal: ::core::ffi::c_int, mut ret: *mut zv
     let mut __z: *mut zval = ret;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    let mut __arr_0: *mut zend_array = if 0 != 0 {
+    let mut __arr_0: *mut zend_array = if false {
         if ((*calendar).num_months + 1 as ::core::ffi::c_int) as uint32_t
             <= 8 as uint32_t
         {
@@ -1726,7 +1726,7 @@ unsafe extern "C" fn _php_cal_info(mut cal: ::core::ffi::c_int, mut ret: *mut zv
     let mut __z_0: *mut zval = &raw mut months;
     (*__z_0).value.arr = __arr_0 as *mut zend_array;
     (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
-    let mut __arr_1: *mut zend_array = if 0 != 0 {
+    let mut __arr_1: *mut zend_array = if false {
         if ((*calendar).num_months + 1 as ::core::ffi::c_int) as uint32_t
             <= 8 as uint32_t
         {
@@ -1806,7 +1806,7 @@ pub unsafe extern "C" fn zif_cal_info(
             u1: C2RustUnnamed_0 { type_info: 0 },
             u2: C2RustUnnamed { next: 0 },
         };
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if CAL_NUM_CALS as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -2036,7 +2036,7 @@ pub unsafe extern "C" fn zif_cal_from_jd(
     }
     calendar = (&raw const cal_conversion_table as *const CalendarEntry)
         .offset(cal as isize) as *const CalendarEntry;
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -2273,7 +2273,7 @@ pub unsafe extern "C" fn zif_jdtojewish(
 ) {
     let mut julday: zend_long = 0;
     let mut fl: zend_long = 0 as zend_long;
-    let mut heb: bool = 0 as ::core::ffi::c_int != 0;
+    let mut heb: bool = false;
     let mut year: ::core::ffi::c_int = 0;
     let mut month: ::core::ffi::c_int = 0;
     let mut day: ::core::ffi::c_int = 0;
@@ -2462,7 +2462,7 @@ pub unsafe extern "C" fn zif_jddayofweek(
             let mut __s: *mut zend_string = zend_string_init(
                 _s,
                 strlen(_s),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z).value.str_0 = __s as *mut zend_string;
             (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -2474,7 +2474,7 @@ pub unsafe extern "C" fn zif_jddayofweek(
             let mut __s_0: *mut zend_string = zend_string_init(
                 _s_0,
                 strlen(_s_0),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z_0).value.str_0 = __s_0 as *mut zend_string;
             (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
@@ -2552,7 +2552,7 @@ pub unsafe extern "C" fn zif_jdmonthname(
     let mut __s: *mut zend_string = zend_string_init(
         _s,
         strlen(_s),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3162,13 +3162,13 @@ unsafe extern "C" fn run_static_initializers() {
                 type_mask: ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
                     | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {
@@ -3204,19 +3204,19 @@ unsafe extern "C" fn run_static_initializers() {
                         }) as uint32_t
                     })
                 })
-                    | (if 1 as ::core::ffi::c_int != 0 {
+                    | (if true {
                         0x2 as uint32_t
                     } else {
                         0 as uint32_t
                     })
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {
@@ -3254,19 +3254,19 @@ unsafe extern "C" fn run_static_initializers() {
                         }) as uint32_t
                     })
                 })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         0x2 as uint32_t
                     } else {
                         0 as uint32_t
                     })
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {
@@ -3302,19 +3302,19 @@ unsafe extern "C" fn run_static_initializers() {
                         }) as uint32_t
                     })
                 })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         0x2 as uint32_t
                     } else {
                         0 as uint32_t
                     })
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {
@@ -3350,19 +3350,19 @@ unsafe extern "C" fn run_static_initializers() {
                         }) as uint32_t
                     })
                 })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         0x2 as uint32_t
                     } else {
                         0 as uint32_t
                     })
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {
@@ -3398,19 +3398,19 @@ unsafe extern "C" fn run_static_initializers() {
                         }) as uint32_t
                     })
                 })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         0x2 as uint32_t
                     } else {
                         0 as uint32_t
                     })
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {
@@ -3448,19 +3448,19 @@ unsafe extern "C" fn run_static_initializers() {
                         }) as uint32_t
                     })
                 })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         0x2 as uint32_t
                     } else {
                         0 as uint32_t
                     })
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {
@@ -3496,19 +3496,19 @@ unsafe extern "C" fn run_static_initializers() {
                         }) as uint32_t
                     })
                 })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         0x2 as uint32_t
                     } else {
                         0 as uint32_t
                     })
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {
@@ -3546,19 +3546,19 @@ unsafe extern "C" fn run_static_initializers() {
                         }) as uint32_t
                     })
                 })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         0x2 as uint32_t
                     } else {
                         0 as uint32_t
                     })
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {
@@ -3594,19 +3594,19 @@ unsafe extern "C" fn run_static_initializers() {
                         }) as uint32_t
                     })
                 })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         0x2 as uint32_t
                     } else {
                         0 as uint32_t
                     })
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {
@@ -3644,19 +3644,19 @@ unsafe extern "C" fn run_static_initializers() {
                         }) as uint32_t
                     })
                 })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         0x2 as uint32_t
                     } else {
                         0 as uint32_t
                     })
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {
@@ -3692,19 +3692,19 @@ unsafe extern "C" fn run_static_initializers() {
                         }) as uint32_t
                     })
                 })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         0x2 as uint32_t
                     } else {
                         0 as uint32_t
                     })
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {
@@ -3740,19 +3740,19 @@ unsafe extern "C" fn run_static_initializers() {
                         }) as uint32_t
                     })
                 })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         0x2 as uint32_t
                     } else {
                         0 as uint32_t
                     })
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {
@@ -3788,19 +3788,19 @@ unsafe extern "C" fn run_static_initializers() {
                         }) as uint32_t
                     })
                 })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         0x2 as uint32_t
                     } else {
                         0 as uint32_t
                     })
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {
@@ -3838,19 +3838,19 @@ unsafe extern "C" fn run_static_initializers() {
                         }) as uint32_t
                     })
                 })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         0x2 as uint32_t
                     } else {
                         0 as uint32_t
                     })
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {
@@ -3886,19 +3886,19 @@ unsafe extern "C" fn run_static_initializers() {
                         }) as uint32_t
                     })
                 })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         0x2 as uint32_t
                     } else {
                         0 as uint32_t
                     })
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {
@@ -3934,19 +3934,19 @@ unsafe extern "C" fn run_static_initializers() {
                         }) as uint32_t
                     })
                 })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         0x2 as uint32_t
                     } else {
                         0 as uint32_t
                     })
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {
@@ -3964,13 +3964,13 @@ unsafe extern "C" fn run_static_initializers() {
                 type_mask: ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
                     | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {
@@ -4006,19 +4006,19 @@ unsafe extern "C" fn run_static_initializers() {
                         }) as uint32_t
                     })
                 })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         0x2 as uint32_t
                     } else {
                         0 as uint32_t
                     })
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {
@@ -4054,19 +4054,19 @@ unsafe extern "C" fn run_static_initializers() {
                         }) as uint32_t
                     })
                 })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         0x2 as uint32_t
                     } else {
                         0 as uint32_t
                     })
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {
@@ -4104,19 +4104,19 @@ unsafe extern "C" fn run_static_initializers() {
                         }) as uint32_t
                     })
                 })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         0x2 as uint32_t
                     } else {
                         0 as uint32_t
                     })
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {
@@ -4152,19 +4152,19 @@ unsafe extern "C" fn run_static_initializers() {
                         }) as uint32_t
                     })
                 })
-                    | (if 1 as ::core::ffi::c_int != 0 {
+                    | (if true {
                         0x2 as uint32_t
                     } else {
                         0 as uint32_t
                     })
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {
@@ -4200,19 +4200,19 @@ unsafe extern "C" fn run_static_initializers() {
                         }) as uint32_t
                     })
                 })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         0x2 as uint32_t
                     } else {
                         0 as uint32_t
                     })
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {
@@ -4251,19 +4251,19 @@ unsafe extern "C" fn run_static_initializers() {
                         }) as uint32_t
                     })
                 })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         0x2 as uint32_t
                     } else {
                         0 as uint32_t
                     })
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {
@@ -4299,19 +4299,19 @@ unsafe extern "C" fn run_static_initializers() {
                         }) as uint32_t
                     })
                 })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         0x2 as uint32_t
                     } else {
                         0 as uint32_t
                     })
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {
@@ -4347,19 +4347,19 @@ unsafe extern "C" fn run_static_initializers() {
                         }) as uint32_t
                     })
                 })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         0x2 as uint32_t
                     } else {
                         0 as uint32_t
                     })
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {
@@ -4395,19 +4395,19 @@ unsafe extern "C" fn run_static_initializers() {
                         }) as uint32_t
                     })
                 })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         0x2 as uint32_t
                     } else {
                         0 as uint32_t
                     })
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {
@@ -4443,19 +4443,19 @@ unsafe extern "C" fn run_static_initializers() {
                         }) as uint32_t
                     })
                 })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         0x2 as uint32_t
                     } else {
                         0 as uint32_t
                     })
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {
@@ -4493,19 +4493,19 @@ unsafe extern "C" fn run_static_initializers() {
                         }) as uint32_t
                     })
                 })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         0x2 as uint32_t
                     } else {
                         0 as uint32_t
                     })
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {
@@ -4541,19 +4541,19 @@ unsafe extern "C" fn run_static_initializers() {
                         }) as uint32_t
                     })
                 })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         0x2 as uint32_t
                     } else {
                         0 as uint32_t
                     })
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {
@@ -4591,19 +4591,19 @@ unsafe extern "C" fn run_static_initializers() {
                         }) as uint32_t
                     })
                 })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         0x2 as uint32_t
                     } else {
                         0 as uint32_t
                     })
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {
@@ -4639,19 +4639,19 @@ unsafe extern "C" fn run_static_initializers() {
                         }) as uint32_t
                     })
                 })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         0x2 as uint32_t
                     } else {
                         0 as uint32_t
                     })
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {
@@ -4687,19 +4687,19 @@ unsafe extern "C" fn run_static_initializers() {
                         }) as uint32_t
                     })
                 })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         0x2 as uint32_t
                     } else {
                         0 as uint32_t
                     })
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {
@@ -4737,19 +4737,19 @@ unsafe extern "C" fn run_static_initializers() {
                         }) as uint32_t
                     })
                 })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         0x2 as uint32_t
                     } else {
                         0 as uint32_t
                     })
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {
@@ -4785,19 +4785,19 @@ unsafe extern "C" fn run_static_initializers() {
                         }) as uint32_t
                     })
                 })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         0x2 as uint32_t
                     } else {
                         0 as uint32_t
                     })
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {
@@ -4833,19 +4833,19 @@ unsafe extern "C" fn run_static_initializers() {
                         }) as uint32_t
                     })
                 })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         0x2 as uint32_t
                     } else {
                         0 as uint32_t
                     })
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {
@@ -4881,19 +4881,19 @@ unsafe extern "C" fn run_static_initializers() {
                         }) as uint32_t
                     })
                 })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         0x2 as uint32_t
                     } else {
                         0 as uint32_t
                     })
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {

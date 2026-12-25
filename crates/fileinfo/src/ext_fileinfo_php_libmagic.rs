@@ -103,7 +103,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -410,7 +410,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -460,7 +460,7 @@ pub unsafe extern "C" fn convert_libmagic_pattern(
         }
         i = i.wrapping_add(1);
     }
-    t = zend_string_alloc(j.wrapping_add(4 as size_t), 0 as ::core::ffi::c_int != 0)
+    t = zend_string_alloc(j.wrapping_add(4 as size_t), false)
         as *mut zend_string;
     j = 0 as size_t;
     let fresh0 = j;

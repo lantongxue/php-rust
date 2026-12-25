@@ -1834,7 +1834,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2141,7 +2141,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -2229,7 +2229,7 @@ unsafe extern "C" fn zend_string_frealloc(
                         & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
                 )
             }) as *mut zend_string;
-            if (if 0 != 0 {
+            if (if false {
                 fallible as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
@@ -2243,7 +2243,7 @@ unsafe extern "C" fn zend_string_frealloc(
         }
     }
     ret = zend_string_falloc(len, persistent, fallible);
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
@@ -2352,7 +2352,7 @@ unsafe extern "C" fn smart_str_falloc(
         11134633272703239884 => {
             if persistent {
                 let mut success: bool = smart_str_frealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -2362,7 +2362,7 @@ unsafe extern "C" fn smart_str_falloc(
                 }
             } else {
                 let mut success_0: bool = smart_str_ferealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -2446,7 +2446,7 @@ unsafe extern "C" fn smart_str_fappendl_ex(
     mut fallible: bool,
 ) -> bool {
     let mut new_len: size_t = smart_str_falloc(dest, len, persistent, fallible);
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && new_len == -(1 as ::core::ffi::c_int) as size_t
     {
         return false_0 != 0;
@@ -3190,7 +3190,7 @@ unsafe extern "C" fn cli_completion_generator(
         if php_zend_type_core::ptr_is_present(class_name_end.is_null()) {
             let mut class_name_len: size_t = class_name_end.offset_from(text)
                 as ::core::ffi::c_long as size_t;
-            class_name = zend_string_alloc(class_name_len, 0 as ::core::ffi::c_int != 0)
+            class_name = zend_string_alloc(class_name_len, false)
                 as *mut zend_string;
             zend_str_tolower_copy(
                 &raw mut (*class_name).val as *mut ::core::ffi::c_char,
@@ -3201,7 +3201,7 @@ unsafe extern "C" fn cli_completion_generator(
             if php_zend_type_core::ptr_is_absent(ce.is_null()) {
                 zend_string_release_ex(
                     class_name as *mut zend_string,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 );
                 return ::core::ptr::null_mut::<::core::ffi::c_char>();
             }
@@ -3277,7 +3277,7 @@ unsafe extern "C" fn cli_completion_generator(
         if php_zend_type_core::ptr_is_present(class_name.is_null()) {
             zend_string_release_ex(
                 class_name as *mut zend_string,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
         }
         if php_zend_type_core::ptr_is_present(ce.is_null()) && php_zend_type_core::ptr_is_present(retval.is_null()) {
@@ -3324,7 +3324,7 @@ unsafe extern "C" fn readline_shell_run() -> ::core::ffi::c_int {
     let mut size: size_t = 4096 as size_t;
     let mut pos: size_t = 0 as size_t;
     let mut len: size_t = 0;
-    let mut code: *mut ::core::ffi::c_char = (if 0 != 0 {
+    let mut code: *mut ::core::ffi::c_char = (if false {
         if size <= 8 as size_t {
             _emalloc_8()
         } else if size <= 16 as size_t {
@@ -3505,7 +3505,7 @@ unsafe extern "C" fn readline_shell_run() -> ::core::ffi::c_int {
                                     as *mut ::core::ffi::c_char,
                             ) as ::core::ffi::c_long - 1 as ::core::ffi::c_long)
                             as size_t,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     ) as *mut zend_string;
                     zend_alter_ini_entry_chars_ex(
                         cmd,
@@ -3517,12 +3517,12 @@ unsafe extern "C" fn readline_shell_run() -> ::core::ffi::c_int {
                     );
                     zend_string_release_ex(
                         cmd as *mut zend_string,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                     add_history(line);
                     zend_string_release_ex(
                         prompt as *mut zend_string,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     );
                     prompt = cli_get_prompt(
                         b"php\0" as *const u8 as *const ::core::ffi::c_char
@@ -3555,7 +3555,7 @@ unsafe extern "C" fn readline_shell_run() -> ::core::ffi::c_int {
             free(line as *mut ::core::ffi::c_void);
             zend_string_release_ex(
                 prompt as *mut zend_string,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
             if cli_is_valid_code(code, pos, &raw mut prompt) == 0 {
                 continue;
@@ -3606,7 +3606,7 @@ unsafe extern "C" fn readline_shell_run() -> ::core::ffi::c_int {
     }
     _efree(history_file as *mut ::core::ffi::c_void);
     _efree(code as *mut ::core::ffi::c_void);
-    zend_string_release_ex(prompt as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+    zend_string_release_ex(prompt as *mut zend_string, false);
     return executor_globals.exit_status;
 }
 #[no_mangle]

@@ -2053,7 +2053,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2360,7 +2360,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -2477,7 +2477,7 @@ unsafe extern "C" fn zend_hash_update_mem(
         != 0
     {
         __zend_malloc(size)
-    } else if 0 != 0 {
+    } else if false {
         if size <= 8 as size_t {
             _emalloc_8()
         } else if size <= 16 as size_t {
@@ -2785,19 +2785,19 @@ pub unsafe extern "C" fn php_output_startup() {
         &raw mut php_output_handler_aliases,
         8 as uint32_t,
         None,
-        1 as ::core::ffi::c_int != 0,
+        true,
     );
     _zend_hash_init(
         &raw mut php_output_handler_conflicts,
         8 as uint32_t,
         None,
-        1 as ::core::ffi::c_int != 0,
+        true,
     );
     _zend_hash_init(
         &raw mut php_output_handler_reverse_conflicts,
         8 as uint32_t,
         Some(reverse_conflict_dtor as unsafe extern "C" fn(*mut zval) -> ()),
-        1 as ::core::ffi::c_int != 0,
+        true,
     );
     php_output_direct = Some(
         php_output_stdout as unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> size_t,
@@ -3051,7 +3051,7 @@ pub unsafe extern "C" fn php_output_get_contents(mut p: *mut zval) -> zend_resul
             let mut __s: *mut zend_string = zend_string_init(
                 (*output_globals.active).buffer.data,
                 (*output_globals.active).buffer.used,
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z).value.str_0 = __s as *mut zend_string;
             (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3293,7 +3293,7 @@ pub unsafe extern "C" fn php_output_handler_create_user(
             if php_zend_type_core::ptr_is_present(handler_name.is_null()) {
                 zend_string_release_ex(
                     handler_name as *mut zend_string,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 );
             }
         }
@@ -3311,14 +3311,14 @@ pub unsafe extern "C" fn php_output_handler_create_internal(
 ) -> *mut php_output_handler {
     let mut handler: *mut php_output_handler = ::core::ptr::null_mut::<php_output_handler>();
     let mut str: *mut zend_string =
-        zend_string_init(name, name_len, 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+        zend_string_init(name, name_len, false) as *mut zend_string;
     handler = php_output_handler_init(
         str,
         chunk_size,
         flags & !(0xf00f as ::core::ffi::c_int) | PHP_OUTPUT_HANDLER_INTERNAL,
     );
     (*handler).func.internal = output_handler;
-    zend_string_release_ex(str as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+    zend_string_release_ex(str as *mut zend_string, false);
     return handler;
 }
 #[no_mangle]
@@ -3483,7 +3483,7 @@ pub unsafe extern "C" fn php_output_handler_conflict_register(
     str = zend_string_init_interned.expect("non-null function pointer")(
         name,
         name_len,
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     zend_hash_update_ptr(
         &raw mut php_output_handler_conflicts,
@@ -3492,7 +3492,7 @@ pub unsafe extern "C" fn php_output_handler_conflict_register(
             check_func,
         ),
     );
-    zend_string_release_ex(str as *mut zend_string, 1 as ::core::ffi::c_int != 0);
+    zend_string_release_ex(str as *mut zend_string, true);
     return SUCCESS;
 }
 #[no_mangle]
@@ -3557,7 +3557,7 @@ pub unsafe extern "C" fn php_output_handler_reverse_conflict_register(
             &raw mut rev,
             8 as uint32_t,
             None,
-            1 as ::core::ffi::c_int != 0,
+            true,
         );
         if zend_hash_next_index_insert_ptr(
             &raw mut rev,
@@ -3573,7 +3573,7 @@ pub unsafe extern "C" fn php_output_handler_reverse_conflict_register(
         str = zend_string_init_interned.expect("non-null function pointer")(
             name,
             name_len,
-            1 as ::core::ffi::c_int != 0,
+            true,
         ) as *mut zend_string;
         zend_hash_update_mem(
             &raw mut php_output_handler_reverse_conflicts,
@@ -3581,7 +3581,7 @@ pub unsafe extern "C" fn php_output_handler_reverse_conflict_register(
             &raw mut rev as *mut ::core::ffi::c_void,
             ::core::mem::size_of::<HashTable>() as size_t,
         );
-        zend_string_release_ex(str as *mut zend_string, 1 as ::core::ffi::c_int != 0);
+        zend_string_release_ex(str as *mut zend_string, true);
         return SUCCESS;
     };
 }
@@ -3611,14 +3611,14 @@ pub unsafe extern "C" fn php_output_handler_alias_register(
     str = zend_string_init_interned.expect("non-null function pointer")(
         name,
         name_len,
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     zend_hash_update_ptr(
         &raw mut php_output_handler_aliases,
         str as *mut zend_string,
         ::core::mem::transmute::<php_output_handler_alias_ctor_t, *mut ::core::ffi::c_void>(func),
     );
-    zend_string_release_ex(str as *mut zend_string, 1 as ::core::ffi::c_int != 0);
+    zend_string_release_ex(str as *mut zend_string, true);
     return SUCCESS;
 }
 #[no_mangle]
@@ -3660,7 +3660,7 @@ pub unsafe extern "C" fn php_output_handler_dtor(mut handler: *mut php_output_ha
     if php_zend_type_core::ptr_is_present((*handler).name.is_null()) {
         zend_string_release_ex(
             (*handler).name as *mut zend_string,
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
     }
     if php_zend_type_core::ptr_is_present((*handler).buffer.data.is_null()) {
@@ -3817,7 +3817,7 @@ unsafe extern "C" fn php_output_handler_init(
     } else {
         PHP_OUTPUT_HANDLER_DEFAULT_SIZE as size_t
     };
-    (*handler).buffer.data = (if 0 != 0 {
+    (*handler).buffer.data = (if false {
         if (*handler).buffer.size <= 8 as size_t {
             _emalloc_8()
         } else if (*handler).buffer.size <= 16 as size_t {
@@ -3997,7 +3997,7 @@ unsafe extern "C" fn php_output_handler_op(
             let mut __s: *mut zend_string = zend_string_init(
                 (*handler).buffer.data,
                 (*handler).buffer.used,
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z).value.str_0 = __s as *mut zend_string;
             (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -4088,7 +4088,7 @@ unsafe extern "C" fn php_output_handler_op(
                 (*handler).buffer.data,
                 (*handler).buffer.size,
                 (*handler).buffer.used,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
             if SUCCESS as ::core::ffi::c_int
                 == (*handler).func.internal.expect("non-null function pointer")(
@@ -4302,7 +4302,7 @@ unsafe extern "C" fn php_output_handler_status(
     mut handler: *mut php_output_handler,
     mut entry: *mut zval,
 ) -> *mut zval {
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -4847,7 +4847,7 @@ pub unsafe extern "C" fn zif_ob_list_handlers(
     {
         return;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -4880,7 +4880,7 @@ pub unsafe extern "C" fn zif_ob_get_status(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    let mut full_status: bool = 0 as ::core::ffi::c_int != 0;
+    let mut full_status: bool = false;
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
         b"|b\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4891,7 +4891,7 @@ pub unsafe extern "C" fn zif_ob_get_status(
         return;
     }
     if php_zend_type_core::ptr_is_absent(output_globals.active.is_null()) {
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -4906,7 +4906,7 @@ pub unsafe extern "C" fn zif_ob_get_status(
         return;
     }
     if full_status {
-        let mut __arr_0: *mut zend_array = if 0 != 0 {
+        let mut __arr_0: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -5002,7 +5002,7 @@ pub unsafe extern "C" fn zif_output_add_rewrite_var(
         name_len,
         value,
         value_len,
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as ::core::ffi::c_int
         == SUCCESS as ::core::ffi::c_int
     {

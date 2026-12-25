@@ -1736,7 +1736,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2043,7 +2043,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -2146,14 +2146,14 @@ unsafe extern "C" fn _zend_handle_numeric_str(
 ) -> bool {
     let mut tmp: *const ::core::ffi::c_char = key;
     if (*tmp as ::core::ffi::c_int > '9' as i32) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     } else if (*tmp as ::core::ffi::c_int) < '0' as i32 {
         if *tmp as ::core::ffi::c_int != '-' as i32 {
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
         tmp = tmp.offset(1);
         if *tmp as ::core::ffi::c_int > '9' as i32 || (*tmp as ::core::ffi::c_int) < '0' as i32 {
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
     }
     return _zend_handle_numeric_str_ex(key, length, idx);
@@ -2326,7 +2326,7 @@ unsafe extern "C" fn php_ini_displayer_cb(
 pub unsafe extern "C" fn display_ini_entries(mut module: *mut zend_module_entry) {
     let mut module_number: ::core::ffi::c_int = 0;
     let mut ini_entry: *mut zend_ini_entry = ::core::ptr::null_mut::<zend_ini_entry>();
-    let mut first: bool = 1 as ::core::ffi::c_int != 0;
+    let mut first: bool = true;
     if php_zend_type_core::ptr_is_present(module.is_null()) {
         module_number = (*module).module_number;
     } else {
@@ -2343,7 +2343,7 @@ pub unsafe extern "C" fn display_ini_entries(mut module: *mut zend_module_entry)
         .offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
-        if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
+        if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
         if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
@@ -2360,7 +2360,7 @@ pub unsafe extern "C" fn display_ini_entries(mut module: *mut zend_module_entry)
                         b"Local Value\0" as *const u8 as *const ::core::ffi::c_char,
                         b"Master Value\0" as *const u8 as *const ::core::ffi::c_char,
                     );
-                    first = 0 as ::core::ffi::c_int != 0;
+                    first = false;
                 }
                 if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) {
                     let mut __str: *const ::core::ffi::c_char =
@@ -2417,7 +2417,7 @@ pub unsafe extern "C" fn config_zval_dtor(mut zvalue: *mut zval) {
     } else if zval_get_type(zvalue) as ::core::ffi::c_int == IS_STRING {
         zend_string_release_ex(
             (*zvalue).value.str_0 as *mut zend_string,
-            1 as ::core::ffi::c_int != 0,
+            true,
         );
     }
 }
@@ -2512,7 +2512,7 @@ unsafe extern "C" fn php_ini_parser_cb(
                         option_arr.value.arr as *mut HashTable,
                         8 as uint32_t,
                         Some(config_zval_dtor as unsafe extern "C" fn(*mut zval) -> ()),
-                        1 as ::core::ffi::c_int != 0,
+                        true,
                     );
                     find_arr = zend_hash_update(
                         active_hash,
@@ -2615,7 +2615,7 @@ unsafe extern "C" fn php_ini_parser_cb(
                         >(Some(
                             config_zval_dtor as unsafe extern "C" fn(*mut zval) -> (),
                         )),
-                        1 as ::core::ffi::c_int != 0,
+                        true,
                     );
                     entry = zend_hash_str_update(target_hash, key, key_len, &raw mut section_arr)
                         as *mut zval;
@@ -2776,7 +2776,7 @@ pub unsafe extern "C" fn php_init_config() {
         &raw mut configuration_hash,
         8 as uint32_t,
         Some(config_zval_dtor as unsafe extern "C" fn(*mut zval) -> ()),
-        1 as ::core::ffi::c_int != 0,
+        true,
     );
     if sapi_module.ini_defaults.is_some() {
         sapi_module.ini_defaults.expect("non-null function pointer")(&raw mut configuration_hash);
@@ -2823,7 +2823,7 @@ pub unsafe extern "C" fn php_init_config() {
             .wrapping_add(strlen(env_location))
             .wrapping_add(3 as size_t)
             .wrapping_add(1 as size_t);
-        php_ini_search_path = (if 0 != 0 {
+        php_ini_search_path = (if false {
             if search_path_size <= 8 as size_t {
                 _emalloc_8()
             } else if search_path_size <= 16 as size_t {
@@ -3060,7 +3060,7 @@ pub unsafe extern "C" fn php_init_config() {
         };
         let mut __z: *mut zval = &raw mut tmp;
         let mut __s: *mut zend_string =
-            zend_string_init(filename, strlen(filename), 1 as ::core::ffi::c_int != 0)
+            zend_string_init(filename, strlen(filename), true)
                 as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3518,7 +3518,7 @@ pub unsafe extern "C" fn php_ini_activate_config(
         .offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
-        if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
+        if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
         if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))

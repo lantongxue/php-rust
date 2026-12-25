@@ -1974,7 +1974,7 @@ pub unsafe extern "C" fn php_stream_gzopen(
             if let Some(reader) = try_open_rust_gzip(gz_fd, mode, innerstream, context) {
                 return reader;
             }
-            self_0 = (if 0 != 0 {
+            self_0 = (if false {
                 if ::core::mem::size_of::<php_gz_stream_data_t>() as usize <= 8 as usize
                 {
                     _emalloc_8()

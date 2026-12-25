@@ -1311,7 +1311,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -1618,7 +1618,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -1683,7 +1683,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -1764,7 +1764,7 @@ unsafe extern "C" fn zend_string_frealloc(
                         & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
                 )
             }) as *mut zend_string;
-            if (if 0 != 0 {
+            if (if false {
                 fallible as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
@@ -1778,7 +1778,7 @@ unsafe extern "C" fn zend_string_frealloc(
         }
     }
     ret = zend_string_falloc(len, persistent, fallible);
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
@@ -1926,7 +1926,7 @@ unsafe extern "C" fn php_filter_strip(mut value: *mut zval, mut flags: zend_long
         (*(*value).value.str_0).len,
     );
     let mut buf: *mut zend_string =
-        zend_string_alloc((*(*value).value.str_0).len, 0 as ::core::ffi::c_int != 0)
+        zend_string_alloc((*(*value).value.str_0).len, false)
             as *mut zend_string;
     let out = ::core::slice::from_raw_parts_mut(
         &raw mut (*buf).val as *mut u8,
@@ -1976,7 +1976,7 @@ unsafe extern "C" fn filter_map_apply(mut value: *mut zval, mut map: *const filt
         (*(*value).value.str_0).len,
     );
     let mut buf: *mut zend_string =
-        zend_string_alloc((*(*value).value.str_0).len, 0 as ::core::ffi::c_int != 0)
+        zend_string_alloc((*(*value).value.str_0).len, false)
             as *mut zend_string;
     let out = ::core::slice::from_raw_parts_mut(
         &raw mut (*buf).val as *mut u8,
@@ -2267,7 +2267,7 @@ pub unsafe extern "C" fn php_filter_string(
         let mut __s: *mut zend_string = zend_string_init(
             &raw mut (*(*value).value.str_0).val as *mut ::core::ffi::c_char,
             (*(*value).value.str_0).len,
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -2304,7 +2304,7 @@ pub unsafe extern "C" fn php_filter_string(
         (*(*value).value.str_0).len,
         ::core::ptr::null::<::core::ffi::c_char>(),
         0 as size_t,
-        1 as ::core::ffi::c_int != 0,
+        true,
     );
     (*(*value).value.str_0).len = new_len;
     if php_zend_type_core::value_is_zero(new_len) {
@@ -2647,8 +2647,8 @@ pub unsafe extern "C" fn php_filter_full_special_chars(
         1 as ::core::ffi::c_int,
         quotes,
         ::core::ptr::null::<::core::ffi::c_char>(),
-        0 as ::core::ffi::c_int != 0,
-        0 as ::core::ffi::c_int != 0,
+        false,
+        false,
     );
     zval_ptr_dtor(value as *mut zval);
     let mut __z: *mut zval = value;
@@ -3119,7 +3119,7 @@ unsafe extern "C" fn smart_str_falloc(
         1000444500607192899 => {
             if persistent {
                 let mut success: bool = smart_str_frealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -3129,7 +3129,7 @@ unsafe extern "C" fn smart_str_falloc(
                 }
             } else {
                 let mut success_0: bool = smart_str_ferealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -3225,7 +3225,7 @@ unsafe extern "C" fn smart_str_fappendl_ex(
     mut fallible: bool,
 ) -> bool {
     let mut new_len: size_t = smart_str_falloc(dest, len, persistent, fallible);
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && new_len == -(1 as ::core::ffi::c_int) as size_t
     {
         return false_0 != 0;

@@ -3327,7 +3327,7 @@ unsafe extern "C" fn print_modules() {
         &raw mut sorted_registry,
         50 as uint32_t,
         None,
-        1 as ::core::ffi::c_int != 0,
+        true,
     );
     zend_hash_copy(&raw mut sorted_registry, &raw mut module_registry, None);
     zend_hash_sort(
@@ -3336,7 +3336,7 @@ unsafe extern "C" fn print_modules() {
             module_name_cmp
                 as unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int,
         ),
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     let mut __ht: *const HashTable = &raw mut sorted_registry;
     let mut _p: *mut Bucket = (*__ht)
@@ -3349,7 +3349,7 @@ unsafe extern "C" fn print_modules() {
         .offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
-        if 0 as ::core::ffi::c_int != 0
+        if false
             && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z = (*_z).value.zv as *mut zval;
@@ -3474,7 +3474,7 @@ unsafe extern "C" fn sapi_cgi_send_headers(
     let mut buf: [::core::ffi::c_char; 1024] = [0; 1024];
     let mut h: *mut sapi_header_struct = ::core::ptr::null_mut::<sapi_header_struct>();
     let mut pos: zend_llist_position = ::core::ptr::null_mut::<zend_llist_element>();
-    let mut ignore_status: bool = 0 as ::core::ffi::c_int != 0;
+    let mut ignore_status: bool = false;
     let mut response_status: ::core::ffi::c_int = sapi_globals
         .sapi_headers
         .http_response_code;
@@ -3487,7 +3487,7 @@ unsafe extern "C" fn sapi_cgi_send_headers(
         || sapi_globals.sapi_headers.http_response_code != 200 as ::core::ffi::c_int
     {
         let mut len: ::core::ffi::c_int = 0;
-        let mut has_status: bool = 0 as ::core::ffi::c_int != 0;
+        let mut has_status: bool = false;
         if php_zend_type_core::value_is_nonzero(php_cgi_globals.rfc2616_headers as ::core::ffi::c_int)
             && php_zend_type_core::ptr_is_present(sapi_globals.sapi_headers.http_status_line.is_null())
         {
@@ -3548,7 +3548,7 @@ unsafe extern "C" fn sapi_cgi_send_headers(
                                 .wrapping_sub(1 as size_t),
                         ) == 0 as ::core::ffi::c_int
                     {
-                        has_status = 1 as ::core::ffi::c_int != 0;
+                        has_status = true;
                         break;
                     } else {
                         h = zend_llist_get_next_ex(
@@ -3598,7 +3598,7 @@ unsafe extern "C" fn sapi_cgi_send_headers(
                 b"\r\n\0" as *const u8 as *const ::core::ffi::c_char,
                 2 as size_t,
             );
-            ignore_status = 1 as ::core::ffi::c_int != 0;
+            ignore_status = true;
         }
     }
     h = zend_llist_get_first_ex(&raw mut (*sapi_headers).headers, &raw mut pos)
@@ -3616,7 +3616,7 @@ unsafe extern "C" fn sapi_cgi_send_headers(
                 ) == 0 as ::core::ffi::c_int
             {
                 if !ignore_status {
-                    ignore_status = 1 as ::core::ffi::c_int != 0;
+                    ignore_status = true;
                     php_output_write_unbuffered((*h).header, (*h).header_len);
                     php_output_write_unbuffered(
                         b"\r\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3963,7 +3963,7 @@ unsafe extern "C" fn sapi_cgi_register_variables(mut track_vars_array: *mut zval
             0 as size_t
         }) as ::core::ffi::c_uint;
         php_self_len = script_name_len.wrapping_add(path_info_len) as size_t;
-        php_self = (if 0 != 0 {
+        php_self = (if false {
             if php_self_len.wrapping_add(1 as size_t) <= 8 as size_t {
                 _emalloc_8()
             } else if php_self_len.wrapping_add(1 as size_t) <= 16 as size_t {
@@ -4149,9 +4149,9 @@ unsafe extern "C" fn php_cgi_ini_activate_user_config(
         path_len as size_t,
     ) as *mut user_config_cache_entry;
     if php_zend_type_core::ptr_is_absent(entry.is_null()) {
-        entry = (if 1 as ::core::ffi::c_int != 0 {
+        entry = (if true {
             __zend_malloc(::core::mem::size_of::<user_config_cache_entry>() as size_t)
-        } else if 0 != 0 {
+        } else if false {
             if ::core::mem::size_of::<user_config_cache_entry>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<user_config_cache_entry>() as usize
@@ -4285,9 +4285,9 @@ unsafe extern "C" fn php_cgi_ini_activate_user_config(
             _emalloc(::core::mem::size_of::<user_config_cache_entry>() as size_t)
         }) as *mut user_config_cache_entry;
         (*entry).expires = 0 as time_t;
-        (*entry).user_config = (if 1 as ::core::ffi::c_int != 0 {
+        (*entry).user_config = (if true {
             __zend_malloc(::core::mem::size_of::<HashTable>() as size_t)
-        } else if 0 != 0 {
+        } else if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -4362,7 +4362,7 @@ unsafe extern "C" fn php_cgi_ini_activate_user_config(
             (*entry).user_config,
             0 as uint32_t,
             Some(config_zval_dtor as unsafe extern "C" fn(*mut zval) -> ()),
-            1 as ::core::ffi::c_int != 0,
+            true,
         );
         zend_hash_str_update_ptr(
             &raw mut php_cgi_globals.user_config_cache,
@@ -4520,7 +4520,7 @@ unsafe extern "C" fn sapi_cgi_pre_request_init() -> ::core::ffi::c_int {
         if !(*sapi_globals.request_info.path_translated.offset(path_len as isize)
             as ::core::ffi::c_int == '/' as i32)
         {
-            path = (if 0 != 0 {
+            path = (if false {
                 if path_len.wrapping_add(2 as uint32_t) <= 8 as uint32_t {
                     _emalloc_8()
                 } else if path_len.wrapping_add(2 as uint32_t) <= 16 as uint32_t {
@@ -6244,7 +6244,7 @@ unsafe extern "C" fn init_request_info() {
                                         0 as size_t
                                     }),
                                 ) as ::core::ffi::c_int;
-                            path_translated = (if 0 != 0 {
+                            path_translated = (if false {
                                 if path_translated_len + 1 as ::core::ffi::c_int
                                     <= 8 as ::core::ffi::c_int
                                 {
@@ -6523,7 +6523,7 @@ unsafe extern "C" fn init_request_info() {
                             let mut path_translated_0: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
                                 ::core::ffi::c_char,
                             >();
-                            path_translated_0 = (if 0 != 0 {
+                            path_translated_0 = (if false {
                                 if path_translated_len_0 + 1 as ::core::ffi::c_int
                                     <= 8 as ::core::ffi::c_int
                                 {
@@ -7635,7 +7635,7 @@ unsafe extern "C" fn init_request_info() {
         );
         zend_parse_ini_string(
             tmp,
-            1 as ::core::ffi::c_int != 0,
+            true,
             ZEND_INI_SCANNER_NORMAL,
             ::core::mem::transmute::<
                 Option<
@@ -7722,7 +7722,7 @@ unsafe extern "C" fn init_request_info() {
         );
         zend_parse_ini_string(
             tmp_0,
-            1 as ::core::ffi::c_int != 0,
+            true,
             ZEND_INI_SCANNER_NORMAL,
             ::core::mem::transmute::<
                 Option<
@@ -7858,18 +7858,18 @@ static mut ini_entries: [zend_ini_entry_def; 9] = [_zend_ini_entry_def {
 unsafe extern "C" fn php_cgi_globals_ctor(
     mut php_cgi_globals_0: *mut php_cgi_globals_struct,
 ) {
-    (*php_cgi_globals_0).rfc2616_headers = 0 as ::core::ffi::c_int != 0;
-    (*php_cgi_globals_0).nph = 0 as ::core::ffi::c_int != 0;
-    (*php_cgi_globals_0).fix_pathinfo = 1 as ::core::ffi::c_int != 0;
-    (*php_cgi_globals_0).discard_path = 0 as ::core::ffi::c_int != 0;
-    (*php_cgi_globals_0).fcgi_script_path_encoded = 1 as ::core::ffi::c_int != 0;
-    (*php_cgi_globals_0).fcgi_logging = 1 as ::core::ffi::c_int != 0;
+    (*php_cgi_globals_0).rfc2616_headers = false;
+    (*php_cgi_globals_0).nph = false;
+    (*php_cgi_globals_0).fix_pathinfo = true;
+    (*php_cgi_globals_0).discard_path = false;
+    (*php_cgi_globals_0).fcgi_script_path_encoded = true;
+    (*php_cgi_globals_0).fcgi_logging = true;
     (*php_cgi_globals_0).fcgi_logging_request_started = false_0 != 0;
     _zend_hash_init(
         &raw mut (*php_cgi_globals_0).user_config_cache,
         0 as uint32_t,
         Some(user_config_cache_entry_dtor as unsafe extern "C" fn(*mut zval) -> ()),
-        1 as ::core::ffi::c_int != 0,
+        true,
     );
     (*php_cgi_globals_0).error_header = ::core::ptr::null_mut::<::core::ffi::c_char>();
     (*php_cgi_globals_0).fpm_config = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -7949,7 +7949,7 @@ pub unsafe extern "C" fn zif_apache_request_headers(
     {
         return;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -8218,7 +8218,7 @@ unsafe fn main_0(
                     return FPM_EXIT_SOFTWARE;
                 }
                 sapi_globals.headers_sent = 1 as ::core::ffi::c_uchar;
-                sapi_globals.request_info.no_headers = 1 as ::core::ffi::c_int != 0;
+                sapi_globals.request_info.no_headers = true;
                 php_print_version(&raw mut sapi_module);
                 php_request_shutdown(::core::ptr::null_mut::<::core::ffi::c_void>());
                 fcgi_shutdown();
@@ -8262,7 +8262,7 @@ unsafe fn main_0(
                     return FPM_EXIT_SOFTWARE;
                 }
                 sapi_globals.headers_sent = 1 as ::core::ffi::c_uchar;
-                sapi_globals.request_info.no_headers = 1 as ::core::ffi::c_int != 0;
+                sapi_globals.request_info.no_headers = true;
                 php_print_info(0xffffffff as ::core::ffi::c_uint as ::core::ffi::c_int);
                 php_request_shutdown(::core::ptr::null_mut::<::core::ffi::c_void>());
                 fcgi_shutdown();
@@ -8698,19 +8698,19 @@ unsafe extern "C" fn run_static_initializers() {
                         }) as uint32_t
                     })
                 })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         0x2 as uint32_t
                     } else {
                         0 as uint32_t
                     })
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {
@@ -8748,19 +8748,19 @@ unsafe extern "C" fn run_static_initializers() {
                         }) as uint32_t
                     })
                 })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         0x2 as uint32_t
                     } else {
                         0 as uint32_t
                     })
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {
@@ -8778,13 +8778,13 @@ unsafe extern "C" fn run_static_initializers() {
                 type_mask: ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int
                     | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
                     | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                         } else {
                             0 as ::core::ffi::c_int
                         })
-                        | (if 0 as ::core::ffi::c_int != 0 {
+                        | (if false {
                             (1 as ::core::ffi::c_int)
                                 << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                         } else {

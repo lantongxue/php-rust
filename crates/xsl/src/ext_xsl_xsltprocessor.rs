@@ -2573,7 +2573,7 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
     } else {
         return zend_parse_arg_str_slow(arg, dest, arg_num)
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_str(
@@ -2596,9 +2596,9 @@ unsafe extern "C" fn zend_parse_arg_path_str(
             && zend_str_has_nul_byte(*dest) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
     {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_func(
@@ -2626,12 +2626,12 @@ unsafe extern "C" fn zend_parse_arg_func(
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        return 0 as ::core::ffi::c_int != 0
+        return false
     }
     if free_trampoline {
         zend_release_fcall_info_cache(dest_fcc);
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_parse_arg_array_ht_or_str(
@@ -2661,7 +2661,7 @@ unsafe extern "C" fn zend_parse_arg_array_ht_or_str(
         *dest_ht = ::core::ptr::null_mut::<HashTable>();
         return zend_parse_arg_str_slow(arg, dest_str, arg_num);
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_falloc(
@@ -2687,7 +2687,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2994,7 +2994,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -3059,7 +3059,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -3259,7 +3259,7 @@ unsafe extern "C" fn php_xsl_xslt_apply_params(
         .offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
-        if 0 as ::core::ffi::c_int != 0
+        if false
             && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
         {
             _z = (*_z).value.zv as *mut zval;
@@ -3639,7 +3639,7 @@ pub unsafe extern "C" fn zim_XSLTProcessor_importStylesheet(
     member = zend_string_init(
         b"cloneDocument\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"cloneDocument\0" as *const u8 as *const ::core::ffi::c_char),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     cloneDocu = zend_std_read_property(
         (*id).value.obj as *mut zend_object,
@@ -3649,7 +3649,7 @@ pub unsafe extern "C" fn zim_XSLTProcessor_importStylesheet(
         &raw mut rv,
     ) as *mut zval;
     clone_docu = zend_is_true(cloneDocu);
-    zend_string_release_ex(member as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+    zend_string_release_ex(member as *mut zend_string, false);
     if !clone_docu {
         nodep = xmlDocGetRootElement((*sheetp).doc as *const xmlDoc) as *mut xmlNode;
         if php_zend_type_core::ptr_is_present(nodep.is_null())
@@ -3769,7 +3769,7 @@ unsafe extern "C" fn php_xsl_apply_stylesheet(
     } else {
         f = ::core::ptr::null_mut::<FILE>();
     }
-    (*intern).doc = (if 0 != 0 {
+    (*intern).doc = (if false {
         if ::core::mem::size_of::<php_libxml_node_object>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<php_libxml_node_object>() as usize
@@ -3933,7 +3933,7 @@ unsafe extern "C" fn php_xsl_apply_stylesheet(
             member = zend_string_init(
                 b"doXInclude\0" as *const u8 as *const ::core::ffi::c_char,
                 strlen(b"doXInclude\0" as *const u8 as *const ::core::ffi::c_char),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             doXInclude = zend_std_read_property(
                 (*id).value.obj as *mut zend_object,
@@ -3945,7 +3945,7 @@ unsafe extern "C" fn php_xsl_apply_stylesheet(
             (*ctxt).xinclude = zend_is_true(doXInclude) as ::core::ffi::c_int;
             zend_string_release_ex(
                 member as *mut zend_string,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
             max_template_depth = xsl_prop_max_template_depth(
                 (*id).value.obj as *mut zend_object,
@@ -4262,7 +4262,7 @@ pub unsafe extern "C" fn zim_XSLTProcessor_transformToXml(
             let mut __s: *mut zend_string = zend_string_init(
                 doc_txt_ptr as *mut ::core::ffi::c_char,
                 doc_txt_len as size_t,
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z).value.str_0 = __s as *mut zend_string;
             (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -4364,8 +4364,8 @@ pub unsafe extern "C" fn zim_XSLTProcessor_setParameter(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_101: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -4399,11 +4399,11 @@ pub unsafe extern "C" fn zim_XSLTProcessor_setParameter(
                 if !zend_parse_arg_path_str(
                     _arg,
                     &raw mut namespace,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                     _i,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                    _expected_type = (if false {
                         Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
                     } else {
                         Z_EXPECTED_PATH as ::core::ffi::c_int
@@ -4431,18 +4431,18 @@ pub unsafe extern "C" fn zim_XSLTProcessor_setParameter(
                                 _arg,
                                 &raw mut array_value,
                                 &raw mut name,
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                                 _i,
                             ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
-                                _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                                _expected_type = (if false {
                                     Z_EXPECTED_ARRAY_OR_STRING_OR_NULL as ::core::ffi::c_int
                                 } else {
                                     Z_EXPECTED_ARRAY_OR_STRING as ::core::ffi::c_int
                                 }) as zend_expected_type;
                                 _error_code = ZPP_ERROR_WRONG_ARG;
                             } else {
-                                _optional = 1 as ::core::ffi::c_int != 0;
+                                _optional = true;
                                 _i = _i.wrapping_add(1);
                                 if _optional {
                                     if (_i > _num_args) as ::core::ffi::c_int
@@ -4463,11 +4463,11 @@ pub unsafe extern "C" fn zim_XSLTProcessor_setParameter(
                                         if !zend_parse_arg_path_str(
                                             _arg,
                                             &raw mut value,
-                                            1 as ::core::ffi::c_int != 0,
+                                            true,
                                             _i,
                                         ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                                         {
-                                            _expected_type = (if 1 as ::core::ffi::c_int != 0 {
+                                            _expected_type = (if true {
                                                 Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
                                             } else {
                                                 Z_EXPECTED_PATH as ::core::ffi::c_int
@@ -4530,7 +4530,7 @@ pub unsafe extern "C" fn zim_XSLTProcessor_setParameter(
                     as *mut zval;
                 __h = (*_p).h;
                 __key = (*_p).key as *mut zend_string;
-                if 0 as ::core::ffi::c_int != 0
+                if false
                     && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
                 {
                     _z = (*_z).value.zv as *mut zval;
@@ -4758,8 +4758,8 @@ pub unsafe extern "C" fn zim_XSLTProcessor_registerPHPFunctions(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_43: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -4775,7 +4775,7 @@ pub unsafe extern "C" fn zim_XSLTProcessor_registerPHPFunctions(
                 (ZEND_CALL_FRAME_SLOT
                     + (0 as ::core::ffi::c_int - 1 as ::core::ffi::c_int)) as isize,
             );
-        _optional = 1 as ::core::ffi::c_int != 0;
+        _optional = true;
         _i = _i.wrapping_add(1);
         if _optional {
             if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -4795,11 +4795,11 @@ pub unsafe extern "C" fn zim_XSLTProcessor_registerPHPFunctions(
                     _arg,
                     &raw mut callable_ht,
                     &raw mut name,
-                    1 as ::core::ffi::c_int != 0,
+                    true,
                     _i,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    _expected_type = (if 1 as ::core::ffi::c_int != 0 {
+                    _expected_type = (if true {
                         Z_EXPECTED_ARRAY_OR_STRING_OR_NULL as ::core::ffi::c_int
                     } else {
                         Z_EXPECTED_ARRAY_OR_STRING as ::core::ffi::c_int
@@ -4868,8 +4868,8 @@ pub unsafe extern "C" fn zim_XSLTProcessor_registerPHPFunctionNS(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_103: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -4903,11 +4903,11 @@ pub unsafe extern "C" fn zim_XSLTProcessor_registerPHPFunctionNS(
                 if !zend_parse_arg_path_str(
                     _arg,
                     &raw mut namespace,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                     _i,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                    _expected_type = (if false {
                         Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
                     } else {
                         Z_EXPECTED_PATH as ::core::ffi::c_int
@@ -4934,11 +4934,11 @@ pub unsafe extern "C" fn zim_XSLTProcessor_registerPHPFunctionNS(
                             if !zend_parse_arg_path_str(
                                 _arg,
                                 &raw mut name,
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                                 _i,
                             ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
-                                _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                                _expected_type = (if false {
                                     Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
                                 } else {
                                     Z_EXPECTED_PATH as ::core::ffi::c_int
@@ -4966,20 +4966,20 @@ pub unsafe extern "C" fn zim_XSLTProcessor_registerPHPFunctionNS(
                                             _arg,
                                             &raw mut fci,
                                             &raw mut fcc,
-                                            0 as ::core::ffi::c_int != 0,
+                                            false,
                                             &raw mut _error,
-                                            0 as ::core::ffi::c_int != 0,
+                                            false,
                                         ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                                         {
                                             if php_zend_type_core::ptr_is_absent(_error.is_null()) {
-                                                _expected_type = (if 0 as ::core::ffi::c_int != 0 {
+                                                _expected_type = (if false {
                                                     Z_EXPECTED_FUNC_OR_NULL as ::core::ffi::c_int
                                                 } else {
                                                     Z_EXPECTED_FUNC as ::core::ffi::c_int
                                                 }) as zend_expected_type;
                                                 _error_code = ZPP_ERROR_WRONG_ARG;
                                             } else {
-                                                _error_code = if 0 as ::core::ffi::c_int != 0 {
+                                                _error_code = if false {
                                                     ZPP_ERROR_WRONG_CALLBACK_OR_NULL
                                                 } else {
                                                     ZPP_ERROR_WRONG_CALLBACK

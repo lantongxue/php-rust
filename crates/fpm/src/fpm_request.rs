@@ -680,7 +680,7 @@ pub unsafe extern "C" fn fpm_request_end() {
         tms_cutime: 0,
         tms_cstime: 0,
     };
-    let mut memory: size_t = zend_memory_peak_usage(1 as ::core::ffi::c_int != 0);
+    let mut memory: size_t = zend_memory_peak_usage(true);
     fpm_clock_get(&raw mut now);
     times(&raw mut cpu);
     proc_0 = fpm_scoreboard_proc_acquire(

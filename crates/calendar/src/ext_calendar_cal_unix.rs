@@ -963,7 +963,7 @@ pub unsafe extern "C" fn zif_unixtojd(
 ) {
     let mut ts: time_t = 0;
     let mut tl: zend_long = 0 as zend_long;
-    let mut tl_is_null: bool = 1 as ::core::ffi::c_int != 0;
+    let mut tl_is_null: bool = true;
     let mut ta: *mut tm = ::core::ptr::null_mut::<tm>();
     let mut tmbuf: tm = tm {
         tm_sec: 0,

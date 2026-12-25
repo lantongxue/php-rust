@@ -1126,8 +1126,8 @@ pub unsafe extern "C" fn zif_ctype_alnum(
     let mut _arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut _expected_type: zend_expected_type = Z_EXPECTED_LONG;
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -1156,7 +1156,7 @@ pub unsafe extern "C" fn zif_ctype_alnum(
             _ => {
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
-                zend_parse_arg_zval_deref(_arg, &raw mut c, 0 as ::core::ffi::c_int != 0);
+                zend_parse_arg_zval_deref(_arg, &raw mut c, false);
             }
         }
     }
@@ -1196,8 +1196,8 @@ pub unsafe extern "C" fn zif_ctype_alnum(
         c,
         return_value,
         Some(isalnum as unsafe extern "C" fn(::core::ffi::c_int) -> ::core::ffi::c_int),
-        1 as ::core::ffi::c_int != 0,
-        0 as ::core::ffi::c_int != 0,
+        true,
+        false,
     );
 }
 #[no_mangle]
@@ -1215,8 +1215,8 @@ pub unsafe extern "C" fn zif_ctype_alpha(
     let mut _arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut _expected_type: zend_expected_type = Z_EXPECTED_LONG;
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -1245,7 +1245,7 @@ pub unsafe extern "C" fn zif_ctype_alpha(
             _ => {
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
-                zend_parse_arg_zval_deref(_arg, &raw mut c, 0 as ::core::ffi::c_int != 0);
+                zend_parse_arg_zval_deref(_arg, &raw mut c, false);
             }
         }
     }
@@ -1285,8 +1285,8 @@ pub unsafe extern "C" fn zif_ctype_alpha(
         c,
         return_value,
         Some(isalpha as unsafe extern "C" fn(::core::ffi::c_int) -> ::core::ffi::c_int),
-        0 as ::core::ffi::c_int != 0,
-        0 as ::core::ffi::c_int != 0,
+        false,
+        false,
     );
 }
 #[no_mangle]
@@ -1304,8 +1304,8 @@ pub unsafe extern "C" fn zif_ctype_cntrl(
     let mut _arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut _expected_type: zend_expected_type = Z_EXPECTED_LONG;
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -1334,7 +1334,7 @@ pub unsafe extern "C" fn zif_ctype_cntrl(
             _ => {
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
-                zend_parse_arg_zval_deref(_arg, &raw mut c, 0 as ::core::ffi::c_int != 0);
+                zend_parse_arg_zval_deref(_arg, &raw mut c, false);
             }
         }
     }
@@ -1374,8 +1374,8 @@ pub unsafe extern "C" fn zif_ctype_cntrl(
         c,
         return_value,
         Some(iscntrl as unsafe extern "C" fn(::core::ffi::c_int) -> ::core::ffi::c_int),
-        0 as ::core::ffi::c_int != 0,
-        0 as ::core::ffi::c_int != 0,
+        false,
+        false,
     );
 }
 #[no_mangle]
@@ -1393,8 +1393,8 @@ pub unsafe extern "C" fn zif_ctype_digit(
     let mut _arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut _expected_type: zend_expected_type = Z_EXPECTED_LONG;
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -1423,7 +1423,7 @@ pub unsafe extern "C" fn zif_ctype_digit(
             _ => {
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
-                zend_parse_arg_zval_deref(_arg, &raw mut c, 0 as ::core::ffi::c_int != 0);
+                zend_parse_arg_zval_deref(_arg, &raw mut c, false);
             }
         }
     }
@@ -1463,8 +1463,8 @@ pub unsafe extern "C" fn zif_ctype_digit(
         c,
         return_value,
         Some(isdigit as unsafe extern "C" fn(::core::ffi::c_int) -> ::core::ffi::c_int),
-        1 as ::core::ffi::c_int != 0,
-        0 as ::core::ffi::c_int != 0,
+        true,
+        false,
     );
 }
 #[no_mangle]
@@ -1482,8 +1482,8 @@ pub unsafe extern "C" fn zif_ctype_lower(
     let mut _arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut _expected_type: zend_expected_type = Z_EXPECTED_LONG;
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -1512,7 +1512,7 @@ pub unsafe extern "C" fn zif_ctype_lower(
             _ => {
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
-                zend_parse_arg_zval_deref(_arg, &raw mut c, 0 as ::core::ffi::c_int != 0);
+                zend_parse_arg_zval_deref(_arg, &raw mut c, false);
             }
         }
     }
@@ -1552,8 +1552,8 @@ pub unsafe extern "C" fn zif_ctype_lower(
         c,
         return_value,
         Some(islower as unsafe extern "C" fn(::core::ffi::c_int) -> ::core::ffi::c_int),
-        0 as ::core::ffi::c_int != 0,
-        0 as ::core::ffi::c_int != 0,
+        false,
+        false,
     );
 }
 #[no_mangle]
@@ -1571,8 +1571,8 @@ pub unsafe extern "C" fn zif_ctype_graph(
     let mut _arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut _expected_type: zend_expected_type = Z_EXPECTED_LONG;
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -1601,7 +1601,7 @@ pub unsafe extern "C" fn zif_ctype_graph(
             _ => {
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
-                zend_parse_arg_zval_deref(_arg, &raw mut c, 0 as ::core::ffi::c_int != 0);
+                zend_parse_arg_zval_deref(_arg, &raw mut c, false);
             }
         }
     }
@@ -1641,8 +1641,8 @@ pub unsafe extern "C" fn zif_ctype_graph(
         c,
         return_value,
         Some(isgraph as unsafe extern "C" fn(::core::ffi::c_int) -> ::core::ffi::c_int),
-        1 as ::core::ffi::c_int != 0,
-        1 as ::core::ffi::c_int != 0,
+        true,
+        true,
     );
 }
 #[no_mangle]
@@ -1660,8 +1660,8 @@ pub unsafe extern "C" fn zif_ctype_print(
     let mut _arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut _expected_type: zend_expected_type = Z_EXPECTED_LONG;
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -1690,7 +1690,7 @@ pub unsafe extern "C" fn zif_ctype_print(
             _ => {
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
-                zend_parse_arg_zval_deref(_arg, &raw mut c, 0 as ::core::ffi::c_int != 0);
+                zend_parse_arg_zval_deref(_arg, &raw mut c, false);
             }
         }
     }
@@ -1730,8 +1730,8 @@ pub unsafe extern "C" fn zif_ctype_print(
         c,
         return_value,
         Some(isprint as unsafe extern "C" fn(::core::ffi::c_int) -> ::core::ffi::c_int),
-        1 as ::core::ffi::c_int != 0,
-        1 as ::core::ffi::c_int != 0,
+        true,
+        true,
     );
 }
 #[no_mangle]
@@ -1749,8 +1749,8 @@ pub unsafe extern "C" fn zif_ctype_punct(
     let mut _arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut _expected_type: zend_expected_type = Z_EXPECTED_LONG;
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -1779,7 +1779,7 @@ pub unsafe extern "C" fn zif_ctype_punct(
             _ => {
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
-                zend_parse_arg_zval_deref(_arg, &raw mut c, 0 as ::core::ffi::c_int != 0);
+                zend_parse_arg_zval_deref(_arg, &raw mut c, false);
             }
         }
     }
@@ -1819,8 +1819,8 @@ pub unsafe extern "C" fn zif_ctype_punct(
         c,
         return_value,
         Some(ispunct as unsafe extern "C" fn(::core::ffi::c_int) -> ::core::ffi::c_int),
-        0 as ::core::ffi::c_int != 0,
-        0 as ::core::ffi::c_int != 0,
+        false,
+        false,
     );
 }
 #[no_mangle]
@@ -1838,8 +1838,8 @@ pub unsafe extern "C" fn zif_ctype_space(
     let mut _arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut _expected_type: zend_expected_type = Z_EXPECTED_LONG;
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -1868,7 +1868,7 @@ pub unsafe extern "C" fn zif_ctype_space(
             _ => {
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
-                zend_parse_arg_zval_deref(_arg, &raw mut c, 0 as ::core::ffi::c_int != 0);
+                zend_parse_arg_zval_deref(_arg, &raw mut c, false);
             }
         }
     }
@@ -1908,8 +1908,8 @@ pub unsafe extern "C" fn zif_ctype_space(
         c,
         return_value,
         Some(isspace as unsafe extern "C" fn(::core::ffi::c_int) -> ::core::ffi::c_int),
-        0 as ::core::ffi::c_int != 0,
-        0 as ::core::ffi::c_int != 0,
+        false,
+        false,
     );
 }
 #[no_mangle]
@@ -1927,8 +1927,8 @@ pub unsafe extern "C" fn zif_ctype_upper(
     let mut _arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut _expected_type: zend_expected_type = Z_EXPECTED_LONG;
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -1957,7 +1957,7 @@ pub unsafe extern "C" fn zif_ctype_upper(
             _ => {
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
-                zend_parse_arg_zval_deref(_arg, &raw mut c, 0 as ::core::ffi::c_int != 0);
+                zend_parse_arg_zval_deref(_arg, &raw mut c, false);
             }
         }
     }
@@ -1997,8 +1997,8 @@ pub unsafe extern "C" fn zif_ctype_upper(
         c,
         return_value,
         Some(isupper as unsafe extern "C" fn(::core::ffi::c_int) -> ::core::ffi::c_int),
-        0 as ::core::ffi::c_int != 0,
-        0 as ::core::ffi::c_int != 0,
+        false,
+        false,
     );
 }
 #[no_mangle]
@@ -2016,8 +2016,8 @@ pub unsafe extern "C" fn zif_ctype_xdigit(
     let mut _arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut _expected_type: zend_expected_type = Z_EXPECTED_LONG;
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -2046,7 +2046,7 @@ pub unsafe extern "C" fn zif_ctype_xdigit(
             _ => {
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
-                zend_parse_arg_zval_deref(_arg, &raw mut c, 0 as ::core::ffi::c_int != 0);
+                zend_parse_arg_zval_deref(_arg, &raw mut c, false);
             }
         }
     }
@@ -2086,8 +2086,8 @@ pub unsafe extern "C" fn zif_ctype_xdigit(
         c,
         return_value,
         Some(isxdigit as unsafe extern "C" fn(::core::ffi::c_int) -> ::core::ffi::c_int),
-        1 as ::core::ffi::c_int != 0,
-        0 as ::core::ffi::c_int != 0,
+        true,
+        false,
     );
 }
 static mut arginfo_ctype_alnum: [zend_internal_arg_info; 2] = [_zend_internal_arg_info {
@@ -2296,18 +2296,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 0 as ::core::ffi::c_int != 0 {
+                }) | (if false {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {
@@ -2342,18 +2342,18 @@ unsafe extern "C" fn run_static_initializers() {
                             (1 as ::core::ffi::c_int) << 16 as ::core::ffi::c_int
                         }) as uint32_t
                     })
-                }) | (if 0 as ::core::ffi::c_int != 0 {
+                }) | (if false {
                     0x2 as uint32_t
                 } else {
                     0 as uint32_t
                 }) | ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
                     } else {
                         0 as ::core::ffi::c_int
                     })
-                    | (if 0 as ::core::ffi::c_int != 0 {
+                    | (if false {
                         (1 as ::core::ffi::c_int)
                             << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
                     } else {

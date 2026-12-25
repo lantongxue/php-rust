@@ -1959,7 +1959,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2266,7 +2266,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -2371,7 +2371,7 @@ unsafe extern "C" fn fpm_php_zend_ini_alter_master(
     duplicate = zend_string_init(
         new_value,
         new_value_length as size_t,
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     if (*ini_entry).on_modify.is_none()
         || (*ini_entry)
@@ -2394,7 +2394,7 @@ unsafe extern "C" fn fpm_php_zend_ini_alter_master(
     } else {
         zend_string_release_ex(
             duplicate as *mut zend_string,
-            1 as ::core::ffi::c_int != 0,
+            true,
         );
     }
     return SUCCESS as ::core::ffi::c_int;
@@ -2420,9 +2420,9 @@ pub unsafe extern "C" fn fpm_php_apply_defines_ex(
             u1: C2RustUnnamed_0 { type_info: 0 },
             u2: C2RustUnnamed { next: 0 },
         };
-        zend_interned_strings_switch_storage(0 as ::core::ffi::c_int != 0);
+        zend_interned_strings_switch_storage(false);
         php_dl(value, MODULE_PERSISTENT, &raw mut zv, 1 as ::core::ffi::c_int);
-        zend_interned_strings_switch_storage(1 as ::core::ffi::c_int != 0);
+        zend_interned_strings_switch_storage(true);
         return if zval_get_type(&raw mut zv) as ::core::ffi::c_int == IS_TRUE {
             FPM_PHP_INI_EXTENSION_LOADED
         } else {
@@ -2656,7 +2656,7 @@ pub unsafe extern "C" fn fpm_php_is_key_in_table(
                 as *mut zval;
             __h = (*_p).h;
             __key = (*_p).key as *mut zend_string;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z = (*_z).value.zv as *mut zval;

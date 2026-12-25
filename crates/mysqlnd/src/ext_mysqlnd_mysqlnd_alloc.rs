@@ -1640,7 +1640,7 @@ unsafe extern "C" fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_v
     let mut ret: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     let mut collect_memory_statistics: bool = mysqlnd_globals.collect_memory_statistics;
     TRACE_ALLOC_ENTER(&raw const mysqlnd_emalloc_name as *const ::core::ffi::c_char);
-    ret = if 0 != 0 {
+    ret = if false {
         if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
@@ -2101,7 +2101,7 @@ unsafe extern "C" fn _mysqlnd_pemalloc(
         } else {
             size
         })
-    } else if 0 != 0 {
+    } else if false {
         if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             size.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
@@ -3055,7 +3055,7 @@ unsafe extern "C" fn _mysqlnd_pememdup(
         } else {
             length.wrapping_add(1 as size_t)
         })
-    } else if 0 != 0 {
+    } else if false {
         if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
@@ -3520,7 +3520,7 @@ unsafe extern "C" fn _mysqlnd_pestrndup(
         } else {
             length.wrapping_add(1 as size_t)
         })
-    } else if 0 != 0 {
+    } else if false {
         if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             length.wrapping_add(1 as size_t).wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
@@ -4006,7 +4006,7 @@ unsafe extern "C" fn _mysqlnd_pestrdup(
         } else {
             (*tmp_str.s).len
         })
-    } else if 0 != 0 {
+    } else if false {
         if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
             (*tmp_str.s).len.wrapping_add(
                 (::core::mem::size_of::<size_t>() as size_t)
@@ -4537,7 +4537,7 @@ unsafe extern "C" fn smart_str_falloc(
         563262337568702815 => {
             if persistent {
                 let mut success: bool = smart_str_frealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -4548,7 +4548,7 @@ unsafe extern "C" fn smart_str_falloc(
                 }
             } else {
                 let mut success_0: bool = smart_str_ferealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int

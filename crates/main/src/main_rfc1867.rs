@@ -2220,7 +2220,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2527,7 +2527,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -2800,7 +2800,7 @@ unsafe extern "C" fn register_http_post_files_variable_ex(
 }
 unsafe extern "C" fn free_filename(mut el: *mut zval) {
     let mut filename: *mut zend_string = (*el).value.str_0 as *mut zend_string;
-    zend_string_release_ex(filename as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+    zend_string_release_ex(filename as *mut zend_string, false);
 }
 #[no_mangle]
 pub unsafe extern "C" fn destroy_uploaded_files_hash() {
@@ -2816,7 +2816,7 @@ pub unsafe extern "C" fn destroy_uploaded_files_hash() {
         .offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
-        if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
+        if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
         if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
@@ -2830,7 +2830,7 @@ pub unsafe extern "C" fn destroy_uploaded_files_hash() {
         _p = _p.offset(1);
     }
     zend_hash_destroy(sapi_globals.rfc1867_uploaded_files);
-    if 0 != 0 {
+    if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
             _efree_8(sapi_globals.rfc1867_uploaded_files as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -3142,7 +3142,7 @@ unsafe extern "C" fn multipart_buffer_headers(
                     &raw mut buf_value,
                     value,
                     strlen(value),
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 );
             }
         } else {
@@ -3153,7 +3153,7 @@ unsafe extern "C" fn multipart_buffer_headers(
                 &raw mut buf_value,
                 line,
                 strlen(line),
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
         }
         if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
@@ -3170,7 +3170,7 @@ unsafe extern "C" fn multipart_buffer_headers(
             if php_zend_type_core::ptr_is_present(key.is_null()) {
                 _efree(key as *mut ::core::ffi::c_void);
             }
-            smart_string_free_ex(&raw mut buf_value, 0 as ::core::ffi::c_int != 0);
+            smart_string_free_ex(&raw mut buf_value, false);
             return 0 as ::core::ffi::c_int;
         }
         _ => {
@@ -3255,7 +3255,7 @@ unsafe extern "C" fn substring_conf(
     mut len: size_t,
     mut quote: ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
-    let mut result: *mut ::core::ffi::c_char = (if 0 != 0 {
+    let mut result: *mut ::core::ffi::c_char = (if false {
         if len.wrapping_add(1 as size_t) <= 8 as size_t {
             _emalloc_8()
         } else if len.wrapping_add(1 as size_t) <= 16 as size_t {
@@ -3523,7 +3523,7 @@ unsafe extern "C" fn multipart_buffer_read_body(
         if !(php_zend_type_core::value_is_nonzero(read_bytes)) {
             break;
         }
-        let mut new_out: *mut ::core::ffi::c_char = (if 1 as ::core::ffi::c_int != 0 {
+        let mut new_out: *mut ::core::ffi::c_char = (if true {
             _safe_ferealloc(
                 out as *mut ::core::ffi::c_void,
                 1 as size_t,
@@ -3806,10 +3806,10 @@ pub unsafe extern "C" fn rfc1867_post_handler(
         &raw mut core_globals.rfc1867_protected_variables,
         8 as uint32_t,
         None,
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     if php_zend_type_core::ptr_is_absent(sapi_globals.rfc1867_uploaded_files.is_null()) {
-        sapi_globals.rfc1867_uploaded_files = (if 0 != 0 {
+        sapi_globals.rfc1867_uploaded_files = (if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -3882,7 +3882,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
             sapi_globals.rfc1867_uploaded_files,
             8 as uint32_t,
             Some(free_filename as unsafe extern "C" fn(*mut zval) -> ()),
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
     }
     if zval_get_type(
@@ -3891,7 +3891,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
     ) as ::core::ffi::c_int
         != IS_ARRAY
     {
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -4279,7 +4279,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                         value,
                                         new_val_len,
                                         array_ptr,
-                                        0 as ::core::ffi::c_int != 0,
+                                        false,
                                     ) {
                                         _efree(param as *mut ::core::ffi::c_void);
                                         _efree(value as *mut ::core::ffi::c_void);
@@ -4400,7 +4400,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                             current_block = 3918111823007403713;
                         } else {
                             if php_zend_type_core::ptr_is_absent(param.is_null()) {
-                                param = (if 0 != 0 {
+                                param = (if false {
                                     if 33 as ::core::ffi::c_int <= 8 as ::core::ffi::c_int {
                                         _emalloc_8()
                                     } else if 33 as ::core::ffi::c_int <= 16 as ::core::ffi::c_int {
@@ -4748,7 +4748,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                         }
                                         zend_string_release_ex(
                                             temp_filename as *mut zend_string,
-                                            0 as ::core::ffi::c_int != 0,
+                                            false,
                                         );
                                     }
                                     temp_filename = ::core::ptr::null_mut::<zend_string>();
@@ -4811,7 +4811,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                             as ::core::ffi::c_int
                                             as ::core::ffi::c_uint;
                                         let mut new_lbuf: *mut ::core::ffi::c_char =
-                                            (if 1 as ::core::ffi::c_int != 0 {
+                                            (if true {
                                                 _safe_ferealloc(
                                                 lbuf as *mut ::core::ffi::c_void,
                                                 new_llen as size_t,
@@ -4914,7 +4914,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                         (&raw mut core_globals.http_globals as *mut zval)
                                             .offset(TRACK_VARS_FILES as isize)
                                             as *mut zval,
-                                        0 as ::core::ffi::c_int != 0,
+                                        false,
                                     ) {
                                         current_block = 14903338694991711737;
                                     } else {
@@ -4943,7 +4943,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                             (&raw mut core_globals.http_globals as *mut zval)
                                                 .offset(TRACK_VARS_FILES as isize)
                                                 as *mut zval,
-                                            0 as ::core::ffi::c_int != 0,
+                                            false,
                                         ) {
                                             current_block = 14903338694991711737;
                                         } else {
@@ -4990,7 +4990,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                                 (&raw mut core_globals.http_globals as *mut zval)
                                                     .offset(TRACK_VARS_FILES as isize)
                                                     as *mut zval,
-                                                0 as ::core::ffi::c_int != 0,
+                                                false,
                                             ) {
                                                 current_block = 16865856787015282923;
                                             } else {
@@ -5063,7 +5063,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                                                 as *mut zval)
                                                                 .offset(TRACK_VARS_FILES as isize)
                                                                 as *mut zval,
-                                                            1 as ::core::ffi::c_int != 0,
+                                                            true,
                                                         ) {
                                                             current_block = 16865856787015282923;
                                                         } else {
@@ -5147,7 +5147,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                                                         TRACK_VARS_FILES as isize,
                                                                     )
                                                                     as *mut zval,
-                                                                0 as ::core::ffi::c_int != 0,
+                                                                false,
                                                             ) {
                                                                 current_block =
                                                                     16865856787015282923;
@@ -5177,7 +5177,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                                                     let mut __s_1: *mut zend_string = zend_string_init(
                                                                         _s,
                                                                         strlen(_s),
-                                                                        0 as ::core::ffi::c_int != 0,
+                                                                        false,
                                                                     ) as *mut zend_string;
                                                                     (*__z_5).value.str_0 =
                                                                         __s_1 as *mut zend_string;

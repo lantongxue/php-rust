@@ -967,7 +967,7 @@ pub unsafe extern "C" fn mysqlnd_fill_stats_hash(
     mut return_value: *mut zval,
 ) {
     let mut i: ::core::ffi::c_uint = 0;
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if (*stats).count as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -1036,7 +1036,7 @@ pub unsafe extern "C" fn _mysqlnd_get_client_stats(
             return_value,
         );
     } else {
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {

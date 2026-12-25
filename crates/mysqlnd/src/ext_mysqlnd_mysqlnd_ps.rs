@@ -3773,7 +3773,7 @@ unsafe extern "C" fn mysqlnd_stmt_check_state(mut stmt: *const MYSQLND_STMT_DATA
     if (*stmt).state as ::core::ffi::c_uint
         != MYSQLND_STMT_WAITING_USE_OR_STORE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     if (*stmt).cursor_exists {
         return (*(*conn).state.m).get.expect("non-null function pointer")(&raw const (*conn).state)
@@ -5332,7 +5332,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_fetch_pub(
                     );
                     let mut current_block_26: u64;
                     let mut _zv: *mut zval = resultzv;
-                    if 0 as ::core::ffi::c_int != 0
+                    if false
                         || (zval_get_type(_zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
@@ -5345,7 +5345,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_fetch_pub(
                             zend_try_assign_typed_ref_zval_ex(
                                 ref_0,
                                 row_data.offset(i as isize) as *mut zval,
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                             );
                             current_block_26 = 15897653523371991391;
                         } else {

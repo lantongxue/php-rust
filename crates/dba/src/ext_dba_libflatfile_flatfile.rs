@@ -1581,7 +1581,7 @@ pub unsafe extern "C" fn flatfile_delete(
     let mut key: *mut ::core::ffi::c_char = key_datum.dptr;
     let mut size: size_t = key_datum.dsize;
     let mut buf_size: size_t = FLATFILE_BLOCK_SIZE as size_t;
-    let mut buf: *mut ::core::ffi::c_char = (if 0 != 0 {
+    let mut buf: *mut ::core::ffi::c_char = (if false {
         if buf_size <= 8 as size_t {
             _emalloc_8()
         } else if buf_size <= 16 as size_t {
@@ -1671,7 +1671,7 @@ pub unsafe extern "C" fn flatfile_delete(
                     buf_size = num.wrapping_add(1024 as size_t);
                     buf = _erealloc(buf as *mut ::core::ffi::c_void, buf_size)
                         as *mut ::core::ffi::c_char;
-                    0 as ::core::ffi::c_int != 0
+                    false
                 })
         {
             break;
@@ -1709,7 +1709,7 @@ pub unsafe extern "C" fn flatfile_delete(
                     buf_size = num.wrapping_add(1024 as size_t);
                     buf = _erealloc(buf as *mut ::core::ffi::c_void, buf_size)
                         as *mut ::core::ffi::c_char;
-                    0 as ::core::ffi::c_int != 0
+                    false
                 })
         {
             break;
@@ -1725,7 +1725,7 @@ pub unsafe extern "C" fn flatfile_findkey(
     mut key_datum: datum,
 ) -> ::core::ffi::c_int {
     let mut buf_size: size_t = FLATFILE_BLOCK_SIZE as size_t;
-    let mut buf: *mut ::core::ffi::c_char = (if 0 != 0 {
+    let mut buf: *mut ::core::ffi::c_char = (if false {
         if buf_size <= 8 as size_t {
             _emalloc_8()
         } else if buf_size <= 16 as size_t {
@@ -1817,7 +1817,7 @@ pub unsafe extern "C" fn flatfile_findkey(
                     buf_size = num.wrapping_add(1024 as size_t);
                     buf = _erealloc(buf as *mut ::core::ffi::c_void, buf_size)
                         as *mut ::core::ffi::c_char;
-                    0 as ::core::ffi::c_int != 0
+                    false
                 })
         {
             break;
@@ -1846,7 +1846,7 @@ pub unsafe extern "C" fn flatfile_findkey(
                     buf_size = num.wrapping_add(1024 as size_t);
                     buf = _erealloc(buf as *mut ::core::ffi::c_void, buf_size)
                         as *mut ::core::ffi::c_char;
-                    0 as ::core::ffi::c_int != 0
+                    false
                 })
         {
             break;
@@ -1864,7 +1864,7 @@ pub unsafe extern "C" fn flatfile_firstkey(mut dba: *mut flatfile) -> datum {
     };
     let mut num: size_t = 0;
     let mut buf_size: size_t = FLATFILE_BLOCK_SIZE as size_t;
-    let mut buf: *mut ::core::ffi::c_char = (if 0 != 0 {
+    let mut buf: *mut ::core::ffi::c_char = (if false {
         if buf_size <= 8 as size_t {
             _emalloc_8()
         } else if buf_size <= 16 as size_t {
@@ -1952,7 +1952,7 @@ pub unsafe extern "C" fn flatfile_firstkey(mut dba: *mut flatfile) -> datum {
                     buf_size = num.wrapping_add(1024 as size_t);
                     buf = _erealloc(buf as *mut ::core::ffi::c_void, buf_size)
                         as *mut ::core::ffi::c_char;
-                    0 as ::core::ffi::c_int != 0
+                    false
                 })
         {
             break;
@@ -1981,7 +1981,7 @@ pub unsafe extern "C" fn flatfile_firstkey(mut dba: *mut flatfile) -> datum {
                     buf_size = num.wrapping_add(1024 as size_t);
                     buf = _erealloc(buf as *mut ::core::ffi::c_void, buf_size)
                         as *mut ::core::ffi::c_char;
-                    0 as ::core::ffi::c_int != 0
+                    false
                 })
         {
             break;
@@ -2001,7 +2001,7 @@ pub unsafe extern "C" fn flatfile_nextkey(mut dba: *mut flatfile) -> datum {
     };
     let mut num: size_t = 0;
     let mut buf_size: size_t = FLATFILE_BLOCK_SIZE as size_t;
-    let mut buf: *mut ::core::ffi::c_char = (if 0 != 0 {
+    let mut buf: *mut ::core::ffi::c_char = (if false {
         if buf_size <= 8 as size_t {
             _emalloc_8()
         } else if buf_size <= 16 as size_t {
@@ -2093,7 +2093,7 @@ pub unsafe extern "C" fn flatfile_nextkey(mut dba: *mut flatfile) -> datum {
                     buf_size = num.wrapping_add(1024 as size_t);
                     buf = _erealloc(buf as *mut ::core::ffi::c_void, buf_size)
                         as *mut ::core::ffi::c_char;
-                    0 as ::core::ffi::c_int != 0
+                    false
                 })
         {
             break;
@@ -2116,7 +2116,7 @@ pub unsafe extern "C" fn flatfile_nextkey(mut dba: *mut flatfile) -> datum {
                     buf_size = num.wrapping_add(1024 as size_t);
                     buf = _erealloc(buf as *mut ::core::ffi::c_void, buf_size)
                         as *mut ::core::ffi::c_char;
-                    0 as ::core::ffi::c_int != 0
+                    false
                 })
         {
             break;

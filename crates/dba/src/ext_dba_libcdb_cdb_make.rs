@@ -1510,7 +1510,7 @@ pub unsafe extern "C" fn cdb_make_addend(
     let mut head: *mut cdb_hplist = ::core::ptr::null_mut::<cdb_hplist>();
     head = (*c).head;
     if php_zend_type_core::ptr_is_absent(head.is_null()) || (*head).num >= CDB_HPLIST {
-        head = (if 0 != 0 {
+        head = (if false {
             if ::core::mem::size_of::<cdb_hplist>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<cdb_hplist>() as usize <= 16 as usize {

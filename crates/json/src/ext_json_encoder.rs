@@ -1392,11 +1392,11 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
     let mut num_idx: zend_ulong = 0;
     let mut str_idx: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if zend_hash_num_elements(array as *const HashTable) == 0 as uint32_t {
-        return 1 as ::core::ffi::c_int != 0;
+        return true;
     }
     if php_zend_type_core::flags_any_set((*array).u.flags, HASH_FLAG_PACKED as uint32_t) {
         if (*array).nNumUsed == (*array).nNumOfElements {
-            return 1 as ::core::ffi::c_int != 0;
+            return true;
         }
         let mut __ht: *const HashTable = array as *const HashTable;
         let mut _idx: zend_ulong = 0 as zend_ulong;
@@ -1417,7 +1417,7 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
                 let fresh0 = expected_idx;
                 expected_idx = expected_idx.wrapping_add(1);
                 if num_idx != fresh0 {
-                    return 0 as ::core::ffi::c_int != 0;
+                    return false;
                 }
             }
             _z = _z.offset(1);
@@ -1435,7 +1435,7 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
             .offset((*__ht_0).nNumUsed as isize);
         while _p != _end_0 as *mut Bucket {
             let mut _z_0: *mut zval = &raw mut (*_p).val;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z_0 = (*_z_0).value.zv;
@@ -1451,13 +1451,13 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
                     expected_idx = expected_idx.wrapping_add(1);
                     num_idx != fresh1
                 } {
-                    return 0 as ::core::ffi::c_int != 0;
+                    return false;
                 }
             }
             _p = _p.offset(1);
         }
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
@@ -1580,7 +1580,7 @@ unsafe extern "C" fn smart_str_falloc(
         12747584562864207647 => {
             if persistent {
                 let mut success: bool = smart_str_frealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -1591,7 +1591,7 @@ unsafe extern "C" fn smart_str_falloc(
                 }
             } else {
                 let mut success_0: bool = smart_str_ferealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -1623,7 +1623,7 @@ unsafe extern "C" fn smart_str_fextend_ex(
     mut fallible: bool,
 ) -> *mut ::core::ffi::c_char {
     let mut new_len: size_t = smart_str_falloc(dest, len, persistent, fallible);
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -1672,7 +1672,7 @@ unsafe extern "C" fn smart_str_fappendl_ex(
     mut fallible: bool,
 ) -> bool {
     let mut new_len: size_t = smart_str_falloc(dest, len, persistent, fallible);
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -1917,7 +1917,7 @@ unsafe extern "C" fn php_json_encode_array(
                         if need_comma {
                             smart_str_appendc(buf, ',' as i32 as ::core::ffi::c_char);
                         } else {
-                            need_comma = 1 as ::core::ffi::c_int != 0;
+                            need_comma = true;
                         }
                         php_json_pretty_print_char(
                             buf,
@@ -2076,7 +2076,7 @@ unsafe extern "C" fn php_json_encode_array(
                 __z = &raw mut (*_p.offset(1 as ::core::ffi::c_int as isize)).val as *mut zval;
                 __h = (*_p).h;
                 __key = (*_p).key as *mut zend_string;
-                if 1 as ::core::ffi::c_int != 0
+                if true
                     && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
                 {
                     _z = (*_z).value.zv as *mut zval;
@@ -2099,7 +2099,7 @@ unsafe extern "C" fn php_json_encode_array(
                     if need_comma {
                         smart_str_appendc(buf, ',' as i32 as ::core::ffi::c_char);
                     } else {
-                        need_comma = 1 as ::core::ffi::c_int != 0;
+                        need_comma = true;
                     }
                     php_json_pretty_print_char(buf, options, '\n' as i32 as ::core::ffi::c_char);
                     php_json_pretty_print_indent(buf, options, encoder);
@@ -2166,7 +2166,7 @@ unsafe extern "C" fn php_json_encode_array(
                                     if need_comma {
                                         smart_str_appendc(buf, ',' as i32 as ::core::ffi::c_char);
                                     } else {
-                                        need_comma = 1 as ::core::ffi::c_int != 0;
+                                        need_comma = true;
                                     }
                                     php_json_pretty_print_char(
                                         buf,
@@ -2227,7 +2227,7 @@ unsafe extern "C" fn php_json_encode_array(
                         if need_comma {
                             smart_str_appendc(buf, ',' as i32 as ::core::ffi::c_char);
                         } else {
-                            need_comma = 1 as ::core::ffi::c_int != 0;
+                            need_comma = true;
                         }
                         php_json_pretty_print_char(
                             buf,
@@ -2336,7 +2336,7 @@ pub unsafe extern "C" fn php_json_escape_string(
         let mut d: ::core::ffi::c_double = 0.;
         let mut type_0: ::core::ffi::c_int = 0;
         let mut p: zend_long = 0;
-        type_0 = is_numeric_string(s, len, &raw mut p, &raw mut d, 0 as ::core::ffi::c_int != 0)
+        type_0 = is_numeric_string(s, len, &raw mut p, &raw mut d, false)
             as ::core::ffi::c_int;
         if type_0 != 0 as ::core::ffi::c_int {
             if type_0 == IS_LONG {
@@ -2357,8 +2357,8 @@ pub unsafe extern "C" fn php_json_escape_string(
     if (smart_str_falloc(
         buf,
         len.wrapping_add(2 as size_t),
-        0 as ::core::ffi::c_int != 0,
-        1 as ::core::ffi::c_int != 0,
+        false,
+        true,
     ) == -(1 as ::core::ffi::c_int) as size_t) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {

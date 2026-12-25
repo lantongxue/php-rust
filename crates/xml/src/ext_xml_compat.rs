@@ -1687,7 +1687,7 @@ pub unsafe extern "C" fn php_XML_ParserCreate_MM(
     mut sep: *const XML_Char,
 ) -> XML_Parser {
     let mut parser: XML_Parser = ::core::ptr::null_mut::<XML_Parser_Struct>();
-    parser = (if 0 != 0 {
+    parser = (if false {
         if ::core::mem::size_of::<XML_Parser_Struct>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<XML_Parser_Struct>() as usize <= 16 as usize {

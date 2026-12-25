@@ -1587,7 +1587,7 @@ pub unsafe extern "C" fn php_stream_filter_register_factory_volatile(
     mut factory: *const php_stream_filter_factory,
 ) -> zend_result {
     if php_zend_type_core::ptr_is_absent(file_globals.stream_filters.is_null()) {
-        file_globals.stream_filters = (if 0 != 0 {
+        file_globals.stream_filters = (if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -1660,7 +1660,7 @@ pub unsafe extern "C" fn php_stream_filter_register_factory_volatile(
             file_globals.stream_filters,
             zend_hash_num_elements(&raw mut stream_filters_hash).wrapping_add(1 as uint32_t),
             None,
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
         zend_hash_copy(
             file_globals.stream_filters,
@@ -1692,7 +1692,7 @@ pub unsafe extern "C" fn php_stream_bucket_new(
     let mut bucket: *mut php_stream_bucket = ::core::ptr::null_mut::<php_stream_bucket>();
     bucket = (if php_zend_type_core::value_is_nonzero(is_persistent as ::core::ffi::c_int) {
         __zend_malloc(::core::mem::size_of::<php_stream_bucket>() as size_t)
-    } else if 0 != 0 {
+    } else if false {
         if ::core::mem::size_of::<php_stream_bucket>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<php_stream_bucket>() as usize <= 16 as usize {
@@ -1764,9 +1764,9 @@ pub unsafe extern "C" fn php_stream_bucket_new(
     (*bucket).prev = ::core::ptr::null_mut::<php_stream_bucket>();
     (*bucket).next = (*bucket).prev;
     if php_zend_type_core::value_is_nonzero(is_persistent as ::core::ffi::c_int) && php_zend_type_core::value_is_zero(buf_persistent) {
-        (*bucket).buf = (if 1 as ::core::ffi::c_int != 0 {
+        (*bucket).buf = (if true {
             __zend_malloc(buflen)
-        } else if 0 != 0 {
+        } else if false {
             if buflen <= 8 as size_t {
                 _emalloc_8()
             } else if buflen <= 16 as size_t {
@@ -1864,7 +1864,7 @@ pub unsafe extern "C" fn php_stream_bucket_make_writeable(
     }
     retval = (if php_zend_type_core::value_is_nonzero((*bucket).is_persistent as ::core::ffi::c_int) {
         __zend_malloc(::core::mem::size_of::<php_stream_bucket>() as size_t)
-    } else if 0 != 0 {
+    } else if false {
         if ::core::mem::size_of::<php_stream_bucket>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<php_stream_bucket>() as usize <= 16 as usize {
@@ -1940,7 +1940,7 @@ pub unsafe extern "C" fn php_stream_bucket_make_writeable(
     );
     (*retval).buf = (if php_zend_type_core::value_is_nonzero((*retval).is_persistent as ::core::ffi::c_int) {
         __zend_malloc((*retval).buflen)
-    } else if 0 != 0 {
+    } else if false {
         if (*retval).buflen <= 8 as size_t {
             _emalloc_8()
         } else if (*retval).buflen <= 16 as size_t {
@@ -2050,7 +2050,7 @@ pub unsafe extern "C" fn php_stream_bucket_split(
     }) as *mut php_stream_bucket;
     (**left).buf = (if php_zend_type_core::value_is_nonzero((*in_0).is_persistent as ::core::ffi::c_int) {
         __zend_malloc(length)
-    } else if 0 != 0 {
+    } else if false {
         if length <= 8 as size_t {
             _emalloc_8()
         } else if length <= 16 as size_t {
@@ -2131,7 +2131,7 @@ pub unsafe extern "C" fn php_stream_bucket_split(
     (**right).buflen = (*in_0).buflen.wrapping_sub(length);
     (**right).buf = (if php_zend_type_core::value_is_nonzero((*in_0).is_persistent as ::core::ffi::c_int) {
         __zend_malloc((**right).buflen)
-    } else if 0 != 0 {
+    } else if false {
         if (**right).buflen <= 8 as size_t {
             _emalloc_8()
         } else if (**right).buflen <= 16 as size_t {
@@ -2364,7 +2364,7 @@ pub unsafe extern "C" fn _php_stream_filter_alloc(
     let mut filter: *mut php_stream_filter = ::core::ptr::null_mut::<php_stream_filter>();
     filter = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(::core::mem::size_of::<php_stream_filter>() as size_t)
-    } else if 0 != 0 {
+    } else if false {
         if ::core::mem::size_of::<php_stream_filter>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<php_stream_filter>() as usize <= 16 as usize {

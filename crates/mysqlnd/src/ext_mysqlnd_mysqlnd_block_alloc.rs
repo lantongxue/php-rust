@@ -55,7 +55,7 @@ pub type MYSQLND_MEMORY_POOL = st_mysqlnd_memory_pool;
 pub const ZEND_MM_ALIGNMENT_MASK: size_t = !ZEND_MM_ALIGNMENT.wrapping_sub(1 as size_t);
 #[inline(always)]
 unsafe extern "C" fn zend_arena_create(mut size: size_t) -> *mut zend_arena {
-    let mut arena: *mut zend_arena = (if 0 != 0 {
+    let mut arena: *mut zend_arena = (if false {
         if size <= 8 as size_t {
             _emalloc_8()
         } else if size <= 16 as size_t {
@@ -183,7 +183,7 @@ unsafe extern "C" fn zend_arena_alloc(
                 (*arena).end.offset_from(arena as *mut ::core::ffi::c_char) as ::core::ffi::c_long
                     as size_t
             };
-        let mut new_arena: *mut zend_arena = (if 0 != 0 {
+        let mut new_arena: *mut zend_arena = (if false {
             if arena_size <= 8 as size_t {
                 _emalloc_8()
             } else if arena_size <= 16 as size_t {

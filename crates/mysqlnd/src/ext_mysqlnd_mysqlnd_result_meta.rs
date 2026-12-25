@@ -3301,14 +3301,14 @@ unsafe extern "C" fn _zend_handle_numeric_str(
 ) -> bool {
     let mut tmp: *const ::core::ffi::c_char = key;
     if (*tmp as ::core::ffi::c_int > '9' as i32) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     } else if (*tmp as ::core::ffi::c_int) < '0' as i32 {
         if *tmp as ::core::ffi::c_int != '-' as i32 {
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
         tmp = tmp.offset(1);
         if *tmp as ::core::ffi::c_int > '9' as i32 || (*tmp as ::core::ffi::c_int) < '0' as i32 {
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
     }
     return _zend_handle_numeric_str_ex(key, length, idx);
@@ -3328,7 +3328,7 @@ unsafe extern "C" fn php_mysqlnd_free_field_metadata(mut meta: *mut MYSQLND_FIEL
         if php_zend_type_core::ptr_is_present((*meta).sname.is_null()) {
             zend_string_release_ex(
                 (*meta).sname as *mut zend_string,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
         }
     }

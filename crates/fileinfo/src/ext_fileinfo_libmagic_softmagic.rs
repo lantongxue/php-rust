@@ -1471,7 +1471,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -1778,7 +1778,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -2516,9 +2516,9 @@ unsafe extern "C" fn check_fmt(
     pattern = zend_string_init(
         b"~%[-0-9\\.]*s~\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"~%[-0-9\\.]*s~\0" as *const u8 as *const ::core::ffi::c_char),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
-    pce = pcre_get_compiled_regex_cache_ex(pattern, 0 as ::core::ffi::c_int != 0);
+    pce = pcre_get_compiled_regex_cache_ex(pattern, false);
     if php_zend_type_core::ptr_is_absent(pce.is_null()) {
         rv = -(1 as ::core::ffi::c_int);
     } else {
@@ -2540,7 +2540,7 @@ unsafe extern "C" fn check_fmt(
             php_pcre_free_match_data(match_data);
         }
     }
-    zend_string_release_ex(pattern as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+    zend_string_release_ex(pattern as *mut zend_string, false);
     return rv;
 }
 unsafe extern "C" fn varexpand(
@@ -4250,7 +4250,7 @@ unsafe extern "C" fn save_cont(
     let mut len: size_t = 0;
     *c = (*ms).c;
     len = (*c).len.wrapping_mul(::core::mem::size_of::<level_info>() as size_t);
-    (*ms).c.li = (if 0 != 0 {
+    (*ms).c.li = (if false {
         if len <= 8 as size_t {
             _emalloc_8()
         } else if len <= 16 as size_t {
@@ -5480,7 +5480,7 @@ unsafe extern "C" fn file_strncmp(
                     if ::core::mem::size_of::<::core::ffi::c_uchar>() as usize
                         > 1 as usize
                     {
-                        if 0 != 0 {
+                        if false {
                             let fresh2 = b;
                             b = b.offset(1);
                             let mut __c: ::core::ffi::c_int = *fresh2
@@ -5522,7 +5522,7 @@ unsafe extern "C" fn file_strncmp(
                     if ::core::mem::size_of::<::core::ffi::c_uchar>() as usize
                         > 1 as usize
                     {
-                        if 0 != 0 {
+                        if false {
                             let fresh6 = b;
                             b = b.offset(1);
                             let mut __c: ::core::ffi::c_int = *fresh6
@@ -5906,14 +5906,14 @@ unsafe extern "C" fn magiccheck(
                 haystack = zend_string_init(
                     (*ms).search.s,
                     (*ms).search.s_len,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 ) as *mut zend_string;
                 php_pcre_match_impl(
                     pce,
                     haystack,
                     &raw mut retval,
                     &raw mut subpats,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                     PREG_OFFSET_CAPTURE as zend_long,
                     0 as zend_off_t,
                 );

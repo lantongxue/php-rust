@@ -1073,7 +1073,7 @@ unsafe extern "C" fn zval_get_tmp_string(
 #[inline(always)]
 unsafe extern "C" fn zend_tmp_string_release(mut tmp: *mut zend_string) {
     if php_zend_type_core::ptr_is_present(tmp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        zend_string_release_ex(tmp as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+        zend_string_release_ex(tmp as *mut zend_string, false);
     }
 }
 pub const NUL: ::core::ffi::c_int = '\0' as i32;
@@ -1117,7 +1117,7 @@ unsafe extern "C" fn xbuf_format_converter(
                 smart_string_appendc_ex(
                     xbuf as *mut smart_string,
                     *fmt,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 );
             } else {
                 smart_str_appendc(xbuf as *mut smart_str, *fmt);
@@ -2703,7 +2703,7 @@ unsafe extern "C" fn xbuf_format_converter(
                                 smart_string_appendc_ex(
                                     xbuf as *mut smart_string,
                                     *s,
-                                    0 as ::core::ffi::c_int != 0,
+                                    false,
                                 );
                             } else {
                                 smart_str_appendc(xbuf as *mut smart_str, *s);
@@ -2716,7 +2716,7 @@ unsafe extern "C" fn xbuf_format_converter(
                             smart_string_alloc(
                                 xbuf as *mut smart_string,
                                 (min_width as size_t).wrapping_sub(s_len),
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                             );
                             memset(
                                 (*(xbuf as *mut smart_string))
@@ -2733,7 +2733,7 @@ unsafe extern "C" fn xbuf_format_converter(
                             smart_str_alloc(
                                 xbuf as *mut smart_str,
                                 (min_width as size_t).wrapping_sub(s_len),
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                             );
                             memset(
                                 (&raw mut (*(*(xbuf as *mut smart_str)).s).val
@@ -2753,7 +2753,7 @@ unsafe extern "C" fn xbuf_format_converter(
                             xbuf as *mut smart_string,
                             s,
                             s_len,
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         );
                     } else {
                         smart_str_appendl(xbuf as *mut smart_str, s, s_len);
@@ -2767,7 +2767,7 @@ unsafe extern "C" fn xbuf_format_converter(
                             smart_string_alloc(
                                 xbuf as *mut smart_string,
                                 (min_width as size_t).wrapping_sub(s_len),
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                             );
                             memset(
                                 (*(xbuf as *mut smart_string))
@@ -2784,7 +2784,7 @@ unsafe extern "C" fn xbuf_format_converter(
                             smart_str_alloc(
                                 xbuf as *mut smart_str,
                                 (min_width as size_t).wrapping_sub(s_len),
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                             );
                             memset(
                                 (&raw mut (*(*(xbuf as *mut smart_str)).s).val
@@ -2816,7 +2816,7 @@ pub unsafe extern "C" fn php_printf_to_smart_string(
 
     xbuf_format_converter(
         buf as *mut ::core::ffi::c_void,
-        1 as ::core::ffi::c_int != 0,
+        true,
         format,
         ap.as_va_list(),
     );
@@ -2831,7 +2831,7 @@ pub unsafe extern "C" fn php_printf_to_smart_str(
 
     xbuf_format_converter(
         buf as *mut ::core::ffi::c_void,
-        0 as ::core::ffi::c_int != 0,
+        false,
         format,
         ap.as_va_list(),
     );
@@ -2858,7 +2858,7 @@ unsafe extern "C" fn smart_str_falloc(
         3939132795098822283 => {
             if persistent {
                 let mut success: bool = smart_str_frealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -2869,7 +2869,7 @@ unsafe extern "C" fn smart_str_falloc(
                 }
             } else {
                 let mut success_0: bool = smart_str_ferealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -2913,7 +2913,7 @@ unsafe extern "C" fn smart_str_fappendl_ex(
     mut fallible: bool,
 ) -> bool {
     let mut new_len: size_t = smart_str_falloc(dest, len, persistent, fallible);
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int

@@ -1751,7 +1751,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2058,7 +2058,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -2936,7 +2936,7 @@ pub unsafe extern "C" fn file_check_mem(
         (*ms).c.len = (20 as ::core::ffi::c_uint).wrapping_add(level) as size_t;
         len = (*ms).c.len.wrapping_mul(::core::mem::size_of::<level_info>() as size_t);
         (*ms).c.li = (if php_zend_type_core::ptr_is_absent((*ms).c.li.is_null()) {
-            if 0 != 0 {
+            if false {
                 if len <= 8 as size_t {
                     _emalloc_8()
                 } else if len <= 16 as size_t {
@@ -3043,12 +3043,12 @@ pub unsafe extern "C" fn file_replace(
     let mut rep_cnt: size_t = 0 as size_t;
     opts = (opts as ::core::ffi::c_uint | PCRE2_MULTILINE) as uint32_t;
     pattern = convert_libmagic_pattern(pat, strlen(pat), opts);
-    pce = pcre_get_compiled_regex_cache_ex(pattern, 0 as ::core::ffi::c_int != 0);
-    zend_string_release_ex(pattern as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+    pce = pcre_get_compiled_regex_cache_ex(pattern, false);
+    zend_string_release_ex(pattern as *mut zend_string, false);
     if php_zend_type_core::ptr_is_absent(pce.is_null()) {
         rep_cnt = -(1 as ::core::ffi::c_int) as size_t;
     } else {
-        repl = zend_string_init(rep, strlen(rep), 0 as ::core::ffi::c_int != 0)
+        repl = zend_string_init(rep, strlen(rep), false)
             as *mut zend_string;
         res = php_pcre_replace_impl(
             pce,
@@ -3059,7 +3059,7 @@ pub unsafe extern "C" fn file_replace(
             -(1 as ::core::ffi::c_int) as size_t,
             &raw mut rep_cnt,
         );
-        zend_string_release_ex(repl as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+        zend_string_release_ex(repl as *mut zend_string, false);
         if php_zend_type_core::ptr_is_absent(res.is_null()) {
             rep_cnt = -(1 as ::core::ffi::c_int) as size_t;
         } else {
@@ -3073,7 +3073,7 @@ pub unsafe extern "C" fn file_replace(
                 as ::core::ffi::c_char;
             zend_string_release_ex(
                 res as *mut zend_string,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
         }
     }
@@ -3087,7 +3087,7 @@ pub unsafe extern "C" fn file_push_buffer(
     if php_zend_type_core::flags_any_set((*ms).event_flags, EVENT_HAD_ERR) {
         return ::core::ptr::null_mut::<file_pushbuf_t>();
     }
-    pb = (if 0 != 0 {
+    pb = (if false {
         if ::core::mem::size_of::<file_pushbuf_t>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<file_pushbuf_t>() as usize <= 16 as usize {

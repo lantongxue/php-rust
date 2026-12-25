@@ -3579,7 +3579,7 @@ static mut mysqlnd_plugin_core: st_mysqlnd_plugin_core = unsafe {
 pub unsafe extern "C" fn mysqlnd_library_end() {
     if mysqlnd_library_initted as ::core::ffi::c_int == TRUE {
         mysqlnd_plugin_subsystem_end();
-        mysqlnd_stats_end(mysqlnd_global_stats, 1 as ::core::ffi::c_int != 0);
+        mysqlnd_stats_end(mysqlnd_global_stats, true);
         mysqlnd_global_stats = ::core::ptr::null_mut::<MYSQLND_STATS>();
         mysqlnd_library_initted = php_zend_type_core::value_is_nonzero(FALSE);
         mysqlnd_reverse_api_end();
@@ -3601,7 +3601,7 @@ pub unsafe extern "C" fn mysqlnd_library_init() {
         mysqlnd_stats_init(
             &raw mut mysqlnd_global_stats,
             STAT_LAST as ::core::ffi::c_int as size_t,
-            1 as ::core::ffi::c_int != 0,
+            true,
         );
         mysqlnd_plugin_subsystem_init();
         mysqlnd_plugin_core.plugin_header.plugin_stats.values = mysqlnd_global_stats;
@@ -3776,7 +3776,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_object_factory_get_prepared_statement_pub(
     );
     mysqlnd_error_info_init(
         &raw mut (*stmt).error_info_impl,
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     (*stmt).error_info = &raw mut (*stmt).error_info_impl;
     mysqlnd_upsert_status_init(&raw mut (*stmt).upsert_status_impl);

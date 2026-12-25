@@ -994,9 +994,9 @@ pub type lexbor_memory_free_f = Option<
 pub const ZEND_MODULE_API_NO: ::core::ffi::c_int = 20250925 as ::core::ffi::c_int;
 pub const USING_ZTS: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 unsafe extern "C" fn php_lexbor_malloc(mut size: size_t) -> *mut ::core::ffi::c_void {
-    return if 1 as ::core::ffi::c_int != 0 {
+    return if true {
         _femalloc(size)
-    } else if 0 != 0 {
+    } else if false {
         if size <= 8 as size_t {
             _emalloc_8()
         } else if size <= 16 as size_t {
@@ -1070,7 +1070,7 @@ unsafe extern "C" fn php_lexbor_realloc(
     mut dst: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
-    return if 1 as ::core::ffi::c_int != 0 {
+    return if true {
         _safe_ferealloc(dst, 1 as size_t, size, 0 as size_t)
     } else {
         _safe_erealloc(dst, 1 as size_t, size, 0 as size_t)
@@ -1080,7 +1080,7 @@ unsafe extern "C" fn php_lexbor_calloc(
     mut num: size_t,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
-    return if 1 as ::core::ffi::c_int != 0 {
+    return if true {
         _fecalloc(num, size)
     } else {
         _ecalloc(num, size)

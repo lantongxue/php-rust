@@ -2963,7 +2963,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -3270,7 +3270,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -3625,7 +3625,7 @@ pub unsafe extern "C" fn php_get_version(
         &raw mut version_info,
         b"Copyright (c) The PHP Group\n\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"Copyright (c) The PHP Group\n\0" as *const u8 as *const ::core::ffi::c_char),
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     if !php_build_provider().is_null() {
         smart_string_append_printf(
@@ -3638,7 +3638,7 @@ pub unsafe extern "C" fn php_get_version(
         &raw mut version_info,
         get_zend_version(),
         strlen(get_zend_version()),
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     smart_string_0(&raw mut version_info);
     return version_info.c;
@@ -4208,9 +4208,9 @@ unsafe extern "C" fn php_binary_init() {
     let mut binary_location: *mut ::core::ffi::c_char =
         ::core::ptr::null_mut::<::core::ffi::c_char>();
     if php_zend_type_core::ptr_is_present(sapi_module.executable_location.is_null()) {
-        binary_location = (if 1 as ::core::ffi::c_int != 0 {
+        binary_location = (if true {
             __zend_malloc(4096 as size_t)
-        } else if 0 != 0 {
+        } else if false {
             if 4096 as ::core::ffi::c_int <= 8 as ::core::ffi::c_int {
                 _emalloc_8()
             } else if 4096 as ::core::ffi::c_int <= 16 as ::core::ffi::c_int {
@@ -4353,7 +4353,7 @@ unsafe extern "C" fn php_binary_init() {
                 _efree(path as *mut ::core::ffi::c_void);
             }
             if !found {
-                if 1 as ::core::ffi::c_int != 0 {
+                if true {
                     free(binary_location as *mut ::core::ffi::c_void);
                 } else {
                     _efree(binary_location as *mut ::core::ffi::c_void);
@@ -4363,7 +4363,7 @@ unsafe extern "C" fn php_binary_init() {
         } else if tsrm_realpath(sapi_module.executable_location, binary_location).is_null()
             || access(binary_location, 1 as ::core::ffi::c_int) != 0
         {
-            if 1 as ::core::ffi::c_int != 0 {
+            if true {
                 free(binary_location as *mut ::core::ffi::c_void);
             } else {
                 _efree(binary_location as *mut ::core::ffi::c_void);
@@ -4392,7 +4392,7 @@ unsafe extern "C" fn OnUpdateTimeout(
     if stage != PHP_INI_STAGE_DEACTIVATE {
         zend_set_timeout(
             executor_globals.timeout_seconds,
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
     }
     return SUCCESS as ::core::ffi::c_int;
@@ -4932,7 +4932,7 @@ pub unsafe extern "C" fn php_log_err_with_severity(
     if core_globals.in_error_log {
         return;
     }
-    core_globals.in_error_log = 1 as ::core::ffi::c_int != 0;
+    core_globals.in_error_log = true;
     if php_zend_type_core::ptr_is_present(core_globals.error_log.is_null()) {
         let mut error_log_mode: ::core::ffi::c_int = 0;
         if strcmp(
@@ -4945,7 +4945,7 @@ pub unsafe extern "C" fn php_log_err_with_severity(
                 b"%s\0" as *const u8 as *const ::core::ffi::c_char,
                 log_message,
             );
-            core_globals.in_error_log = 0 as ::core::ffi::c_int != 0;
+            core_globals.in_error_log = false;
             return;
         }
         error_log_mode = 0o644 as ::core::ffi::c_int;
@@ -4985,14 +4985,14 @@ pub unsafe extern "C" fn php_log_err_with_severity(
             _efree(tmp as *mut ::core::ffi::c_void);
             zend_string_free(error_time_str as *mut zend_string);
             close(fd);
-            core_globals.in_error_log = 0 as ::core::ffi::c_int != 0;
+            core_globals.in_error_log = false;
             return;
         }
     }
     if sapi_module.log_message.is_some() {
         sapi_module.log_message.expect("non-null function pointer")(log_message, syslog_type_int);
     }
-    core_globals.in_error_log = 0 as ::core::ffi::c_int != 0;
+    core_globals.in_error_log = false;
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_write(mut buf: *mut ::core::ffi::c_void, mut size: size_t) -> size_t {
@@ -5013,8 +5013,8 @@ unsafe extern "C" fn escape_html(
         0 as ::core::ffi::c_int,
         ENT_COMPAT,
         ::core::ptr::null::<::core::ffi::c_char>(),
-        1 as ::core::ffi::c_int != 0,
-        1 as ::core::ffi::c_int != 0,
+        true,
+        true,
     );
     if php_zend_type_core::ptr_is_absent(result.is_null()) || php_zend_type_core::value_is_zero((*result).len) {
         result = php_escape_html_entities_ex(
@@ -5023,8 +5023,8 @@ unsafe extern "C" fn escape_html(
             0 as ::core::ffi::c_int,
             ENT_COMPAT | ENT_HTML_SUBSTITUTE_ERRORS,
             ::core::ptr::null::<::core::ffi::c_char>(),
-            1 as ::core::ffi::c_int != 0,
-            1 as ::core::ffi::c_int != 0,
+            true,
+            true,
         );
     }
     return result;
@@ -5377,12 +5377,12 @@ unsafe extern "C" fn php_error_cb(
                 && (core_globals.last_error_lineno != error_lineno as ::core::ffi::c_int
                     || !zend_string_equals(core_globals.last_error_file, error_filename))
         {
-            display = 1 as ::core::ffi::c_int != 0;
+            display = true;
         } else {
-            display = 0 as ::core::ffi::c_int != 0;
+            display = false;
         }
     } else {
-        display = 1 as ::core::ffi::c_int != 0;
+        display = true;
     }
     if executor_globals.error_handling as ::core::ffi::c_uint
         == EH_THROW as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -5761,14 +5761,14 @@ pub unsafe extern "C" fn zif_set_time_limit(
     let mut key: *mut zend_string = zend_string_init(
         b"max_execution_time\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"max_execution_time\0" as *const u8 as *const ::core::ffi::c_char),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*return_value).u1.type_info = (if zend_alter_ini_entry_ex(
         key,
         time_0,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as ::core::ffi::c_int
         == SUCCESS as ::core::ffi::c_int
     {
@@ -6066,13 +6066,13 @@ pub unsafe extern "C" fn php_request_startup() -> zend_result {
         0 as ::core::ffi::c_int,
     ) == 0 as ::core::ffi::c_int
     {
-        core_globals.in_error_log = 0 as ::core::ffi::c_int != 0;
-        core_globals.during_request_startup = 1 as ::core::ffi::c_int != 0;
+        core_globals.in_error_log = false;
+        core_globals.during_request_startup = true;
         php_output_activate();
-        core_globals.modules_activated = 0 as ::core::ffi::c_int != 0;
+        core_globals.modules_activated = false;
         core_globals.header_is_being_sent = 0 as ::core::ffi::c_uchar;
         core_globals.connection_status = PHP_CONNECTION_NORMAL as ::core::ffi::c_short;
-        core_globals.in_user_include = 0 as ::core::ffi::c_int != 0;
+        core_globals.in_user_include = false;
         zend_activate();
         php_basic_early_rinit();
         sapi_activate();
@@ -6080,10 +6080,10 @@ pub unsafe extern "C" fn php_request_startup() -> zend_result {
         if core_globals.max_input_time == -(1 as ::core::ffi::c_int) as zend_long {
             zend_set_timeout(
                 executor_globals.timeout_seconds,
-                1 as ::core::ffi::c_int != 0,
+                true,
             );
         } else {
-            zend_set_timeout(core_globals.max_input_time, 1 as ::core::ffi::c_int != 0);
+            zend_set_timeout(core_globals.max_input_time, true);
         }
         if php_zend_type_core::ptr_is_present(core_globals.open_basedir.is_null())
             && php_zend_type_core::value_is_nonzero(*core_globals.open_basedir as ::core::ffi::c_int)
@@ -6095,8 +6095,8 @@ pub unsafe extern "C" fn php_request_startup() -> zend_result {
                 b"X-Powered-By: PHP/8.5.14-dev\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 29]>() as size_t)
                     .wrapping_sub(1 as size_t),
-                1 as ::core::ffi::c_int != 0,
-                1 as ::core::ffi::c_int != 0,
+                true,
+                true,
             );
         }
         if php_zend_type_core::ptr_is_present(core_globals.output_handler.is_null())
@@ -6113,7 +6113,7 @@ pub unsafe extern "C" fn php_request_startup() -> zend_result {
             let mut _s: *const ::core::ffi::c_char = core_globals.output_handler;
             let mut __z: *mut zval = &raw mut oh;
             let mut __s: *mut zend_string =
-                zend_string_init(_s, strlen(_s), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+                zend_string_init(_s, strlen(_s), false) as *mut zend_string;
             (*__z).value.str_0 = __s as *mut zend_string;
             (*__z).u1.type_info = IS_STRING_EX as uint32_t;
             php_output_start_user(&raw mut oh, 0 as size_t, PHP_OUTPUT_HANDLER_STDFLAGS);
@@ -6133,13 +6133,13 @@ pub unsafe extern "C" fn php_request_startup() -> zend_result {
         }
         php_hash_environment();
         zend_activate_modules();
-        core_globals.modules_activated = 1 as ::core::ffi::c_int != 0;
+        core_globals.modules_activated = true;
     } else {
         executor_globals.bailout = __orig_bailout;
         retval = FAILURE;
     }
     executor_globals.bailout = __orig_bailout;
-    sapi_globals.sapi_started = 1 as ::core::ffi::c_int != 0;
+    sapi_globals.sapi_started = true;
     let mut max: *mut ::core::ffi::c_char =
         getenv(b"ZEND_MM_MAX_ALLOCS\0" as *const u8 as *const ::core::ffi::c_char);
     if php_zend_type_core::ptr_is_present(max.is_null()) {
@@ -6317,14 +6317,14 @@ pub unsafe extern "C" fn php_request_shutdown(mut dummy: *mut ::core::ffi::c_voi
     {
         shutdown_memory_manager(
             compiler_globals.unclean_shutdown as ::core::ffi::c_int != 0 || !report_memleaks,
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
     }
     executor_globals.bailout = __orig_bailout_7;
     executor_globals.delayed_oom.state = ZEND_OOM_STATE_NONE;
     zend_set_memory_limit(core_globals.memory_limit as size_t);
     zend_signal_deactivate();
-    core_globals.modules_activated = 0 as ::core::ffi::c_int != 0;
+    core_globals.modules_activated = false;
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_com_initialize() {}
@@ -6551,7 +6551,7 @@ pub unsafe extern "C" fn php_module_startup(
     {
         cwd_globals.realpath_cache_size_limit = 0 as zend_long;
     }
-    core_globals.have_called_openlog = 0 as ::core::ffi::c_int != 0;
+    core_globals.have_called_openlog = false;
     if php_init_stream_wrappers(module_number) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -6562,7 +6562,7 @@ pub unsafe extern "C" fn php_module_startup(
         );
         return FAILURE;
     }
-    zuv.html_errors = 1 as ::core::ffi::c_int != 0;
+    zuv.html_errors = true;
     php_startup_auto_globals();
     zend_set_utility_values(&raw mut zuv);
     php_startup_sapi_content_types();
@@ -6722,9 +6722,9 @@ pub unsafe extern "C" fn php_module_startup(
     sapi_deactivate();
     module_startup = false_0 != 0;
     clear_last_error();
-    shutdown_memory_manager(1 as ::core::ffi::c_int != 0, 0 as ::core::ffi::c_int != 0);
+    shutdown_memory_manager(true, false);
     virtual_cwd_activate();
-    zend_interned_strings_switch_storage(1 as ::core::ffi::c_int != 0);
+    zend_interned_strings_switch_storage(true);
     return retval;
 }
 #[no_mangle]
@@ -6741,7 +6741,7 @@ pub unsafe extern "C" fn php_module_shutdown() {
     if !module_initialized {
         return;
     }
-    zend_interned_strings_switch_storage(0 as ::core::ffi::c_int != 0);
+    zend_interned_strings_switch_storage(false);
     sapi_flush();
     zend_shutdown();
     php_shutdown_stream_wrappers(module_number);
@@ -6751,7 +6751,7 @@ pub unsafe extern "C" fn php_module_shutdown() {
     zend_ini_shutdown();
     shutdown_memory_manager(
         compiler_globals.unclean_shutdown,
-        1 as ::core::ffi::c_int != 0,
+        true,
     );
     php_output_shutdown();
     zend_interned_strings_dtor();
@@ -6804,7 +6804,7 @@ pub unsafe extern "C" fn php_execute_script_ex(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0;
     old_cwd = (if php_zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
-        if 0 != 0 {
+        if false {
             if 4096 as ::core::ffi::c_int <= 8 as ::core::ffi::c_int {
                 _emalloc_8()
             } else if 4096 as ::core::ffi::c_int <= 16 as ::core::ffi::c_int {
@@ -6894,7 +6894,7 @@ pub unsafe extern "C" fn php_execute_script_ex(
     ) == 0 as ::core::ffi::c_int
     {
         let mut realfile: [::core::ffi::c_char; 4096] = [0; 4096];
-        core_globals.during_request_startup = 0 as ::core::ffi::c_int != 0;
+        core_globals.during_request_startup = false;
         if php_zend_type_core::ptr_is_present((*primary_file).filename.is_null()) && php_zend_type_core::flags_are_clear(sapi_globals.options, SAPI_OPTION_NO_CHDIR) {
             ({
                 let mut __x: *mut ::core::ffi::c_char = getcwd(
@@ -6930,7 +6930,7 @@ pub unsafe extern "C" fn php_execute_script_ex(
                 (*primary_file).opened_path = zend_string_init(
                     &raw mut realfile as *mut ::core::ffi::c_char,
                     strlen(&raw mut realfile as *mut ::core::ffi::c_char),
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 );
                 zend_hash_add_empty_element(
                     &raw mut executor_globals.included_files,
@@ -6963,7 +6963,7 @@ pub unsafe extern "C" fn php_execute_script_ex(
                     strlen(b"max_execution_time\0" as *const u8 as *const ::core::ffi::c_char),
                     0 as ::core::ffi::c_int,
                 ),
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
         }
         if php_zend_type_core::ptr_is_present(prepend_file_p.is_null()) && php_zend_type_core::value_is_nonzero(result as ::core::ffi::c_int) {
@@ -7039,7 +7039,7 @@ pub unsafe extern "C" fn php_execute_simple_script(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0;
     old_cwd = (if php_zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
-        if 0 != 0 {
+        if false {
             if 4096 as ::core::ffi::c_int <= 8 as ::core::ffi::c_int {
                 _emalloc_8()
             } else if 4096 as ::core::ffi::c_int <= 16 as ::core::ffi::c_int {
@@ -7128,7 +7128,7 @@ pub unsafe extern "C" fn php_execute_simple_script(
         0 as ::core::ffi::c_int,
     ) == 0 as ::core::ffi::c_int
     {
-        core_globals.during_request_startup = 0 as ::core::ffi::c_int != 0;
+        core_globals.during_request_startup = false;
         if php_zend_type_core::ptr_is_present((*primary_file).filename.is_null()) && php_zend_type_core::flags_are_clear(sapi_globals.options, SAPI_OPTION_NO_CHDIR) {
             ({
                 let mut __x: *mut ::core::ffi::c_char = getcwd(
@@ -7302,7 +7302,7 @@ unsafe extern "C" fn php_base64_decode(
     mut str: *const ::core::ffi::c_uchar,
     mut len: size_t,
 ) -> *mut zend_string {
-    return php_base64_decode_ex(str, len, 0 as ::core::ffi::c_int != 0);
+    return php_base64_decode_ex(str, len, false);
 }
 pub const ENT_HTML_QUOTE_DOUBLE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const ENT_HTML_SUBSTITUTE_ERRORS: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
@@ -7400,14 +7400,14 @@ pub unsafe extern "C" fn register_main_symbols(mut module_number: ::core::ffi::c
     zend_register_bool_constant(
         b"PHP_ZTS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t).wrapping_sub(1 as size_t),
-        0 as ::core::ffi::c_int != 0,
+        false,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
         module_number,
     );
     zend_register_bool_constant(
         b"PHP_DEBUG\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t).wrapping_sub(1 as size_t),
-        0 as ::core::ffi::c_int != 0,
+        false,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
         module_number,
     );

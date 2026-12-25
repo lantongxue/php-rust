@@ -3762,7 +3762,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -4069,7 +4069,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -4327,7 +4327,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_open_pipe_pub(
         while php_zend_type_core::value_is_positive(_idx) {
             _p = _p.offset(-1);
             _z = &raw mut (*_p).val as *mut zval;
-            if 0 as ::core::ffi::c_int != 0
+            if false
                 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z = (*_z).value.zv as *mut zval;
@@ -4343,7 +4343,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_open_pipe_pub(
                     executor_globals.persistent_list.pDestructor = None;
                     zend_hash_del_bucket(&raw mut executor_globals.persistent_list, bucket);
                     executor_globals.persistent_list.pDestructor = origin_dtor;
-                    if 1 as ::core::ffi::c_int != 0 {
+                    if true {
                         free(current_res as *mut ::core::ffi::c_void);
                     } else {
                         _efree(current_res as *mut ::core::ffi::c_void);
@@ -4435,7 +4435,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_open_tcp_or_unix_pub(
             (*(*error_info).m).reset.expect("non-null function pointer")(error_info);
         };
         if php_zend_type_core::ptr_is_present(errstr.is_null()) {
-            zend_string_release_ex(errstr as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+            zend_string_release_ex(errstr as *mut zend_string, false);
         }
         return ::core::ptr::null_mut::<php_stream>();
     }
@@ -4455,7 +4455,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_open_tcp_or_unix_pub(
                 hashed_details_len as size_t,
             );
             executor_globals.persistent_list.pDestructor = origin_dtor;
-            if 1 as ::core::ffi::c_int != 0 {
+            if true {
                 free(le as *mut ::core::ffi::c_void);
             } else {
                 _efree(le as *mut ::core::ffi::c_void);
@@ -4800,7 +4800,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_enable_ssl_pub(net: *mut MYSQLND_VIO) -
         let mut _s: *const ::core::ffi::c_char = (*(*net).data).options.ssl_key;
         let mut __z: *mut zval = &raw mut key_zval;
         let mut __s: *mut zend_string =
-            zend_string_init(_s, strlen(_s), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+            zend_string_init(_s, strlen(_s), false) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
         php_stream_context_set_option(
@@ -4821,7 +4821,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_enable_ssl_pub(net: *mut MYSQLND_VIO) -
         let mut _s_0: *const ::core::ffi::c_char = (*(*net).data).options.ssl_cert;
         let mut __z_0: *mut zval = &raw mut cert_zval;
         let mut __s_0: *mut zend_string =
-            zend_string_init(_s_0, strlen(_s_0), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+            zend_string_init(_s_0, strlen(_s_0), false) as *mut zend_string;
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
         php_stream_context_set_option(
@@ -4850,7 +4850,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_enable_ssl_pub(net: *mut MYSQLND_VIO) -
         let mut _s_1: *const ::core::ffi::c_char = (*(*net).data).options.ssl_ca;
         let mut __z_1: *mut zval = &raw mut cafile_zval;
         let mut __s_1: *mut zend_string =
-            zend_string_init(_s_1, strlen(_s_1), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+            zend_string_init(_s_1, strlen(_s_1), false) as *mut zend_string;
         (*__z_1).value.str_0 = __s_1 as *mut zend_string;
         (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
         php_stream_context_set_option(
@@ -4871,7 +4871,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_enable_ssl_pub(net: *mut MYSQLND_VIO) -
         let mut _s_2: *const ::core::ffi::c_char = (*(*net).data).options.ssl_capath;
         let mut __z_2: *mut zval = &raw mut capath_zval;
         let mut __s_2: *mut zend_string =
-            zend_string_init(_s_2, strlen(_s_2), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+            zend_string_init(_s_2, strlen(_s_2), false) as *mut zend_string;
         (*__z_2).value.str_0 = __s_2 as *mut zend_string;
         (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
         php_stream_context_set_option(
@@ -4892,7 +4892,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_enable_ssl_pub(net: *mut MYSQLND_VIO) -
         let mut _s_3: *const ::core::ffi::c_char = (*(*net).data).options.ssl_passphrase;
         let mut __z_3: *mut zval = &raw mut passphrase_zval;
         let mut __s_3: *mut zend_string =
-            zend_string_init(_s_3, strlen(_s_3), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+            zend_string_init(_s_3, strlen(_s_3), false) as *mut zend_string;
         (*__z_3).value.str_0 = __s_3 as *mut zend_string;
         (*__z_3).u1.type_info = IS_STRING_EX as uint32_t;
         php_stream_context_set_option(
@@ -4913,7 +4913,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_enable_ssl_pub(net: *mut MYSQLND_VIO) -
         let mut _s_4: *const ::core::ffi::c_char = (*(*net).data).options.ssl_cipher;
         let mut __z_4: *mut zval = &raw mut cipher_zval;
         let mut __s_4: *mut zend_string =
-            zend_string_init(_s_4, strlen(_s_4), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+            zend_string_init(_s_4, strlen(_s_4), false) as *mut zend_string;
         (*__z_4).value.str_0 = __s_4 as *mut zend_string;
         (*__z_4).u1.type_info = IS_STRING_EX as uint32_t;
         php_stream_context_set_option(

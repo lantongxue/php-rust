@@ -279,9 +279,9 @@ unsafe extern "C" fn cdf_malloc(
     mut line: size_t,
     mut n: size_t,
 ) -> *mut ::core::ffi::c_void {
-    return if 1 as ::core::ffi::c_int != 0 {
+    return if true {
         _femalloc(n)
-    } else if 0 != 0 {
+    } else if false {
         if n <= 8 as size_t {
             _emalloc_8()
         } else if n <= 16 as size_t {
@@ -357,7 +357,7 @@ unsafe extern "C" fn cdf_realloc(
     mut p: *mut ::core::ffi::c_void,
     mut n: size_t,
 ) -> *mut ::core::ffi::c_void {
-    return if 1 as ::core::ffi::c_int != 0 {
+    return if true {
         _safe_ferealloc(p, 1 as size_t, n, 0 as size_t)
     } else {
         _safe_erealloc(p, 1 as size_t, n, 0 as size_t)
@@ -369,7 +369,7 @@ unsafe extern "C" fn cdf_calloc(
     mut n: size_t,
     mut u: size_t,
 ) -> *mut ::core::ffi::c_void {
-    let mut data: *mut ::core::ffi::c_void = if 1 as ::core::ffi::c_int != 0 {
+    let mut data: *mut ::core::ffi::c_void = if true {
         _safe_femalloc(n, u, 0 as size_t)
     } else {
         _safe_emalloc(n, u, 0 as size_t)

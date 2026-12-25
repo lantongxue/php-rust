@@ -1860,7 +1860,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2167,7 +2167,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -2335,7 +2335,7 @@ unsafe extern "C" fn _php_stream_fopen_from_fd_int(
     let mut self_0: *mut php_stdio_stream_data = ::core::ptr::null_mut::<php_stdio_stream_data>();
     self_0 = (if php_zend_type_core::ptr_is_present(persistent_id.is_null()) {
         __zend_malloc(::core::mem::size_of::<php_stdio_stream_data>() as size_t)
-    } else if 0 != 0 {
+    } else if false {
         if ::core::mem::size_of::<php_stdio_stream_data>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<php_stdio_stream_data>() as usize <= 16 as usize {
@@ -2429,7 +2429,7 @@ unsafe extern "C" fn _php_stream_fopen_from_file_int(
     mut mode: *const ::core::ffi::c_char,
 ) -> *mut php_stream {
     let mut self_0: *mut php_stdio_stream_data = ::core::ptr::null_mut::<php_stdio_stream_data>();
-    self_0 = (if 0 != 0 {
+    self_0 = (if false {
         if ::core::mem::size_of::<php_stdio_stream_data>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<php_stdio_stream_data>() as usize <= 16 as usize {
@@ -2656,7 +2656,7 @@ pub unsafe extern "C" fn _php_stream_fopen_from_pipe(
 ) -> *mut php_stream {
     let mut self_0: *mut php_stdio_stream_data = ::core::ptr::null_mut::<php_stdio_stream_data>();
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
-    self_0 = (if 0 != 0 {
+    self_0 = (if false {
         if ::core::mem::size_of::<php_stdio_stream_data>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<php_stdio_stream_data>() as usize <= 16 as usize {
@@ -2790,7 +2790,7 @@ unsafe extern "C" fn php_stdiop_write(
     }
     if executor_globals.active {
         php_clear_stat_cache(
-            0 as ::core::ffi::c_int != 0,
+            false,
             ::core::ptr::null::<::core::ffi::c_char>(),
             0 as size_t,
         );
@@ -2847,7 +2847,7 @@ unsafe extern "C" fn php_stdiop_read(
     }
     if executor_globals.active {
         php_clear_stat_cache(
-            0 as ::core::ffi::c_int != 0,
+            false,
             ::core::ptr::null::<::core::ffi::c_char>(),
             0 as size_t,
         );
@@ -2889,7 +2889,7 @@ unsafe extern "C" fn php_stdiop_close(
             unlink(&raw mut (*(*data).temp_name).val as *mut ::core::ffi::c_char);
             zend_string_release_ex(
                 (*data).temp_name as *mut zend_string,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
             (*data).temp_name = ::core::ptr::null_mut::<zend_string>();
         }
@@ -2910,7 +2910,7 @@ unsafe extern "C" fn php_stdiop_flush(mut stream: *mut php_stream) -> ::core::ff
     if php_zend_type_core::ptr_is_present((*data).file.is_null()) {
         if executor_globals.active {
             php_clear_stat_cache(
-                0 as ::core::ffi::c_int != 0,
+                false,
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 0 as size_t,
             );
@@ -3232,7 +3232,7 @@ unsafe extern "C" fn php_stdiop_set_option(
                     };
                 }
                 PHP_STREAM_SYNC_FSYNC => {
-                    return if php_stdiop_sync(stream, 0 as ::core::ffi::c_int != 0)
+                    return if php_stdiop_sync(stream, false)
                         == 0 as ::core::ffi::c_int
                     {
                         PHP_STREAM_OPTION_RETURN_OK
@@ -3241,7 +3241,7 @@ unsafe extern "C" fn php_stdiop_set_option(
                     };
                 }
                 PHP_STREAM_SYNC_FDSYNC => {
-                    return if php_stdiop_sync(stream, 1 as ::core::ffi::c_int != 0)
+                    return if php_stdiop_sync(stream, true)
                         == 0 as ::core::ffi::c_int
                     {
                         PHP_STREAM_OPTION_RETURN_OK
@@ -3285,7 +3285,7 @@ unsafe extern "C" fn php_stdiop_set_option(
             add_assoc_bool(
                 ptrparam as *mut zval,
                 b"timed_out\0" as *const u8 as *const ::core::ffi::c_char,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
             add_assoc_bool(
                 ptrparam as *mut zval,
@@ -3532,7 +3532,7 @@ pub unsafe extern "C" fn _php_stream_fopen(
                         *opened_path = zend_string_init(
                             &raw mut realpath as *mut ::core::ffi::c_char,
                             strlen(&raw mut realpath as *mut ::core::ffi::c_char),
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         ) as *mut zend_string;
                     }
                 }
@@ -3563,7 +3563,7 @@ pub unsafe extern "C" fn _php_stream_fopen(
         }
         if executor_globals.active {
             php_clear_stat_cache(
-                0 as ::core::ffi::c_int != 0,
+                false,
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 0 as size_t,
             );
@@ -3573,7 +3573,7 @@ pub unsafe extern "C" fn _php_stream_fopen(
                 *opened_path = zend_string_init(
                     &raw mut realpath as *mut ::core::ffi::c_char,
                     strlen(&raw mut realpath as *mut ::core::ffi::c_char),
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 ) as *mut zend_string;
             }
             if php_zend_type_core::ptr_is_present(persistent_id.is_null()) {
@@ -3588,7 +3588,7 @@ pub unsafe extern "C" fn _php_stream_fopen(
                     && !((*self_0).sb.st_mode & __S_IFMT as __mode_t == 0o100000 as __mode_t)
                 {
                     if php_zend_type_core::ptr_is_present(opened_path.is_null()) {
-                        zend_string_release_ex(*opened_path, 0 as ::core::ffi::c_int != 0);
+                        zend_string_release_ex(*opened_path, false);
                         *opened_path = ::core::ptr::null_mut::<zend_string>();
                     }
                     _php_stream_free(ret, PHP_STREAM_FREE_CLOSE);
@@ -3703,7 +3703,7 @@ unsafe extern "C" fn php_plain_files_unlink(
         return 0 as ::core::ffi::c_int;
     }
     php_clear_stat_cache(
-        1 as ::core::ffi::c_int != 0,
+        true,
         ::core::ptr::null::<::core::ffi::c_char>(),
         0 as size_t,
     );
@@ -3867,7 +3867,7 @@ unsafe extern "C" fn php_plain_files_rename(
         return 0 as ::core::ffi::c_int;
     }
     php_clear_stat_cache(
-        1 as ::core::ffi::c_int != 0,
+        true,
         ::core::ptr::null::<::core::ffi::c_char>(),
         0 as size_t,
     );
@@ -4100,7 +4100,7 @@ unsafe extern "C" fn php_plain_files_rmdir(
         return 0 as ::core::ffi::c_int;
     }
     php_clear_stat_cache(
-        1 as ::core::ffi::c_int != 0,
+        true,
         ::core::ptr::null::<::core::ffi::c_char>(),
         0 as size_t,
     );
@@ -4225,7 +4225,7 @@ unsafe extern "C" fn php_plain_files_metadata(
         return 0 as ::core::ffi::c_int;
     }
     php_clear_stat_cache(
-        0 as ::core::ffi::c_int != 0,
+        false,
         ::core::ptr::null::<::core::ffi::c_char>(),
         0 as size_t,
     );
@@ -4413,7 +4413,7 @@ pub unsafe extern "C" fn _php_stream_fopen_with_path(
             pathbuf = _estrdup(path);
         } else {
             let mut path_length: size_t = strlen(path);
-            pathbuf = (if 0 != 0 {
+            pathbuf = (if false {
                 if exec_fname_length
                     .wrapping_add(path_length)
                     .wrapping_add(1 as size_t)

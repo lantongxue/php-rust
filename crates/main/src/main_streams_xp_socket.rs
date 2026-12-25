@@ -1864,7 +1864,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2171,7 +2171,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -3310,7 +3310,7 @@ unsafe extern "C" fn parse_ip_address_ex(
                 b"The hostname must not contain null bytes\0" as *const u8
                     as *const ::core::ffi::c_char,
             ),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
@@ -3751,7 +3751,7 @@ unsafe extern "C" fn php_tcp_sockop_accept(
     mut sock: *mut php_netstream_data_t,
     mut xparam: *mut php_stream_xport_param,
 ) -> ::core::ffi::c_int {
-    let mut nodelay: bool = 0 as ::core::ffi::c_int != 0;
+    let mut nodelay: bool = false;
     let mut tmpzval: *mut zval = ::core::ptr::null_mut::<zval>();
     (*xparam).outputs.client = ::core::ptr::null_mut::<php_stream>();
     if !((if php_zend_type_core::ptr_is_present((*stream).ctx.is_null()) {
@@ -3774,7 +3774,7 @@ unsafe extern "C" fn php_tcp_sockop_accept(
         }
         && php_zend_type_core::value_is_nonzero(zend_is_true(tmpzval) as ::core::ffi::c_int)
     {
-        nodelay = 1 as ::core::ffi::c_int != 0;
+        nodelay = true;
     }
     let mut clisock: php_socket_t = php_network_accept_incoming(
         (*sock).socket,
@@ -3803,7 +3803,7 @@ unsafe extern "C" fn php_tcp_sockop_accept(
         nodelay as ::core::ffi::c_int,
     );
     if clisock != SOCK_ERR {
-        let mut clisockdata: *mut php_netstream_data_t = (if 0 != 0 {
+        let mut clisockdata: *mut php_netstream_data_t = (if false {
             if ::core::mem::size_of::<php_netstream_data_t>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<php_netstream_data_t>() as usize <= 16 as usize {
@@ -3984,7 +3984,7 @@ pub unsafe extern "C" fn php_stream_generic_socket_factory(
     } != 0
     {
         __zend_malloc(::core::mem::size_of::<php_netstream_data_t>() as size_t)
-    } else if 0 != 0 {
+    } else if false {
         if ::core::mem::size_of::<php_netstream_data_t>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<php_netstream_data_t>() as usize <= 16 as usize {

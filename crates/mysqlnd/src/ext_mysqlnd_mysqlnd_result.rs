@@ -3744,7 +3744,7 @@ unsafe extern "C" fn mysqlnd_result_free_prev_data(mut result: *mut MYSQLND_RES)
             zval_ptr_dtor_nogc((*result).row_data.offset(i as isize) as *mut zval);
             i = i.wrapping_add(1);
         }
-        (*result).free_row_data = 0 as ::core::ffi::c_int != 0;
+        (*result).free_row_data = false;
     }
 }
 unsafe extern "C" fn mysqlnd_mysqlnd_result_buffered_free_result_pub(
@@ -5323,7 +5323,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_res_fetch_into_pub(
     {
         array_size = array_size.wrapping_mul(2 as ::core::ffi::c_uint);
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if array_size as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -5409,7 +5409,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_res_fetch_row_c_pub(
             }
             i = i.wrapping_add(1);
         }
-        (*result).free_row_data = 1 as ::core::ffi::c_int != 0;
+        (*result).free_row_data = true;
     }
     return ret;
 }
@@ -5618,7 +5618,7 @@ pub unsafe extern "C" fn mysqlnd_result_init(field_count: ::core::ffi::c_uint) -
         pool,
         (field_count as size_t).wrapping_mul(::core::mem::size_of::<zval>() as size_t),
     ) as *mut zval;
-    (*ret).free_row_data = 0 as ::core::ffi::c_int != 0;
+    (*ret).free_row_data = false;
     (*ret).memory_pool = pool;
     (*ret).field_count = field_count;
     (*ret).m = *mysqlnd_plugin_methods_xetters
@@ -5715,7 +5715,7 @@ pub unsafe extern "C" fn mysqlnd_result_buffered_init(
         0 as ::core::ffi::c_int,
         alloc_size,
     );
-    mysqlnd_error_info_init(&raw mut (*ret).error_info, 0 as ::core::ffi::c_int != 0);
+    mysqlnd_error_info_init(&raw mut (*ret).error_info, false);
     (*ret).result_set_memory_pool = pool;
     (*ret).field_count = field_count;
     (*ret).stmt = stmt;
@@ -5778,7 +5778,7 @@ unsafe extern "C" fn mysqlnd_set_string(
         (*buf).s = mysqlnd_allocator
             .m_pestrndup
             .expect("non-null function pointer")(
-            string, len, 0 as ::core::ffi::c_int != 0
+            string, len, false
         );
         (*buf).l = len;
     }

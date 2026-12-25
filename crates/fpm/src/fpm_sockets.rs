@@ -701,7 +701,7 @@ unsafe extern "C" fn fpm_array_push(
         } else {
             20 as size_t
         };
-        let mut new_ptr: *mut ::core::ffi::c_void = if 1 as ::core::ffi::c_int != 0 {
+        let mut new_ptr: *mut ::core::ffi::c_void = if true {
             _safe_realloc((*a).data, (*a).sz, new_allocated, 0 as size_t)
         } else {
             _safe_erealloc((*a).data, (*a).sz, new_allocated, 0 as size_t)

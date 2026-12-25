@@ -1451,7 +1451,7 @@ pub unsafe extern "C" fn zim_SessionHandler_open(
     }
     executor_globals.bailout = __orig_bailout;
     if SUCCESS as ::core::ffi::c_int == ret as ::core::ffi::c_int {
-        ps_globals.mod_user_is_open = 1 as ::core::ffi::c_int != 0;
+        ps_globals.mod_user_is_open = true;
     }
     (*return_value).u1.type_info = (if SUCCESS as ::core::ffi::c_int
         == ret as ::core::ffi::c_int
@@ -1499,7 +1499,7 @@ pub unsafe extern "C" fn zim_SessionHandler_close(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    ps_globals.mod_user_is_open = 0 as ::core::ffi::c_int != 0;
+    ps_globals.mod_user_is_open = false;
     let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
     let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
         __jmpbuf: [0; 8],

@@ -2062,7 +2062,7 @@ unsafe extern "C" fn php_zlib_deflate_filter(
                 &raw mut (*data).strm,
                 if php_zend_type_core::flags_any_set(flags, PSFS_FLAG_FLUSH_CLOSE) { Z_FINISH } else { Z_SYNC_FLUSH },
             );
-            (*data).finished = 1 as ::core::ffi::c_int != 0;
+            (*data).finished = true;
             if ((*data).strm.avail_out as size_t) < (*data).outbuf_len {
                 let mut bucketlen_0: size_t = (*data)
                     .outbuf_len
@@ -2170,7 +2170,7 @@ unsafe extern "C" fn php_zlib_filter_create(
     (*data).strm.avail_out = (*data).outbuf_len as uInt;
     (*data).inbuf = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc((*data).inbuf_len)
-    } else if 0 != 0 {
+    } else if false {
         if (*data).inbuf_len <= 8 as size_t {
             _emalloc_8()
         } else if (*data).inbuf_len <= 16 as size_t {
@@ -2257,7 +2257,7 @@ unsafe extern "C" fn php_zlib_filter_create(
     (*data).strm.avail_in = 0 as uInt;
     (*data).outbuf = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc((*data).outbuf_len)
-    } else if 0 != 0 {
+    } else if false {
         if (*data).outbuf_len <= 8 as size_t {
             _emalloc_8()
         } else if (*data).outbuf_len <= 16 as size_t {
@@ -2543,7 +2543,7 @@ unsafe extern "C" fn php_zlib_filter_create(
             ZLIB_VERSION.as_ptr(),
             ::core::mem::size_of::<z_stream>() as ::core::ffi::c_int,
         );
-        (*data).finished = 1 as ::core::ffi::c_int != 0;
+        (*data).finished = true;
         fops = &raw const php_zlib_deflate_ops;
     } else {
         status = Z_DATA_ERROR;

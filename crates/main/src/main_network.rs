@@ -1780,7 +1780,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2087,7 +2087,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -2227,7 +2227,7 @@ pub unsafe extern "C" fn php_network_getaddresses(
         let mut gai_error: *const ::core::ffi::c_char = gai_strerror(n);
         if php_zend_type_core::ptr_is_present(error_string.is_null()) {
             if php_zend_type_core::ptr_is_present((*error_string).is_null()) {
-                zend_string_release_ex(*error_string, 0 as ::core::ffi::c_int != 0);
+                zend_string_release_ex(*error_string, false);
             }
             *error_string = zend_strpprintf(
                 0 as size_t,
@@ -2256,7 +2256,7 @@ pub unsafe extern "C" fn php_network_getaddresses(
     } else if php_zend_type_core::ptr_is_absent(res.is_null()) {
         if php_zend_type_core::ptr_is_present(error_string.is_null()) {
             if php_zend_type_core::ptr_is_present((*error_string).is_null()) {
-                zend_string_release_ex(*error_string, 0 as ::core::ffi::c_int != 0);
+                zend_string_release_ex(*error_string, false);
             }
             *error_string = zend_strpprintf(
                 0 as size_t,
@@ -2299,7 +2299,7 @@ pub unsafe extern "C" fn php_network_getaddresses(
     sai = res;
     sap = *sal;
     loop {
-        *sap = (if 0 != 0 {
+        *sap = (if false {
             if (*sai).ai_addrlen <= 8 as socklen_t {
                 _emalloc_8()
             } else if (*sai).ai_addrlen <= 16 as socklen_t {
@@ -2785,7 +2785,7 @@ pub unsafe extern "C" fn php_network_parse_network_address_with_port(
                     tmp,
                     &raw mut (*errstr).val as *mut ::core::ffi::c_char,
                 );
-                zend_string_release_ex(errstr as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+                zend_string_release_ex(errstr as *mut zend_string, false);
             }
         } else {
             match (**psal).sa_family as ::core::ffi::c_int {
@@ -2818,7 +2818,7 @@ pub unsafe extern "C" fn php_network_populate_name_from_sockaddr(
     mut addrlen: *mut socklen_t,
 ) {
     if php_zend_type_core::ptr_is_present(addr.is_null()) {
-        *addr = (if 0 != 0 {
+        *addr = (if false {
             if sl <= 8 as socklen_t {
                 _emalloc_8()
             } else if sl <= 16 as socklen_t {
@@ -2943,7 +2943,7 @@ pub unsafe extern "C" fn php_network_populate_name_from_sockaddr(
                     *textaddr = zend_string_init(
                         &raw mut (*ua).sun_path as *mut ::core::ffi::c_char,
                         len as size_t,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     ) as *mut zend_string;
                 } else {
                     let mut len_0: ::core::ffi::c_int =
@@ -2952,7 +2952,7 @@ pub unsafe extern "C" fn php_network_populate_name_from_sockaddr(
                     *textaddr = zend_string_init(
                         &raw mut (*ua).sun_path as *mut ::core::ffi::c_char,
                         len_0 as size_t,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                     ) as *mut zend_string;
                 }
             }
@@ -3253,7 +3253,7 @@ pub unsafe extern "C" fn php_network_connect_socket_to_host(
                         }
                     }
                     if php_zend_type_core::ptr_is_present(error_string.is_null()) && php_zend_type_core::ptr_is_present((*error_string).is_null()) {
-                        zend_string_release_ex(*error_string, 0 as ::core::ffi::c_int != 0);
+                        zend_string_release_ex(*error_string, false);
                         *error_string = ::core::ptr::null_mut::<zend_string>();
                     }
                     let mut val_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
@@ -3387,7 +3387,7 @@ pub unsafe extern "C" fn php_socket_error_str(mut err: ::core::ffi::c_long) -> *
         &raw mut ebuf as *mut ::core::ffi::c_char,
         ::core::mem::size_of::<[::core::ffi::c_char; 1024]>() as size_t,
     );
-    return zend_string_init(errstr, strlen(errstr), 0 as ::core::ffi::c_int != 0)
+    return zend_string_init(errstr, strlen(errstr), false)
         as *mut zend_string;
 }
 #[no_mangle]
@@ -3404,7 +3404,7 @@ pub unsafe extern "C" fn _php_stream_sock_open_from_socket(
     } != 0
     {
         __zend_malloc(::core::mem::size_of::<php_netstream_data_t>() as size_t)
-    } else if 0 != 0 {
+    } else if false {
         if ::core::mem::size_of::<php_netstream_data_t>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<php_netstream_data_t>() as usize <= 16 as usize {

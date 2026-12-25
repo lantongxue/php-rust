@@ -1828,7 +1828,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2135,7 +2135,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -2201,7 +2201,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -2246,7 +2246,7 @@ unsafe extern "C" fn zend_string_finit(
 ) -> *mut zend_string {
     let mut ret: *mut zend_string =
         zend_string_safe_falloc(len, 1 as size_t, 0 as size_t, persistent, fallible);
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -2271,7 +2271,7 @@ unsafe extern "C" fn zend_string_finit_fast(
     mut fallible: bool,
 ) -> *mut zend_string {
     if len > 1 as size_t {
-        return zend_string_finit(str, len, 0 as ::core::ffi::c_int != 0, fallible);
+        return zend_string_finit(str, len, false, fallible);
     } else if php_zend_type_core::value_is_zero(len) {
         return zend_empty_string;
     } else {
@@ -2335,7 +2335,7 @@ unsafe extern "C" fn zend_string_frealloc(
                         & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
                 )
             }) as *mut zend_string;
-            if (if 0 != 0 {
+            if (if false {
                 fallible as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
@@ -2350,7 +2350,7 @@ unsafe extern "C" fn zend_string_frealloc(
         }
     }
     ret = zend_string_falloc(len, persistent, fallible);
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -2491,7 +2491,7 @@ unsafe extern "C" fn fill_errors(mut errors: *mut zval) -> *const ::core::ffi::c
         (*__z).u1.type_info = IS_ARRAY as uint32_t;
         return ::core::ptr::null::<::core::ffi::c_char>();
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -2785,7 +2785,7 @@ unsafe extern "C" fn php_uri_parser_whatwg_scheme_read(
     let mut __s: *mut zend_string = zend_string_init(
         (*lexbor_uri).scheme.name.data as *const ::core::ffi::c_char,
         (*lexbor_uri).scheme.name.length,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3035,7 +3035,7 @@ unsafe extern "C" fn php_uri_parser_whatwg_host_read(
                 let mut __s_3: *mut zend_string = zend_string_init(
                     (*lexbor_uri).host.u.domain.data as *const ::core::ffi::c_char,
                     (*lexbor_uri).host.u.domain.length,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 ) as *mut zend_string;
                 (*__z_3).value.str_0 = __s_3 as *mut zend_string;
                 (*__z_3).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3127,7 +3127,7 @@ unsafe extern "C" fn php_uri_parser_whatwg_path_read(
         let mut __s: *mut zend_string = zend_string_init(
             (*lexbor_uri).path.str_0.data as *const ::core::ffi::c_char,
             (*lexbor_uri).path.str_0.length,
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3173,7 +3173,7 @@ unsafe extern "C" fn php_uri_parser_whatwg_query_read(
         let mut __s: *mut zend_string = zend_string_init(
             (*lexbor_uri).query.data as *const ::core::ffi::c_char,
             (*lexbor_uri).query.length,
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3216,7 +3216,7 @@ unsafe extern "C" fn php_uri_parser_whatwg_fragment_read(
         let mut __s: *mut zend_string = zend_string_init(
             (*lexbor_uri).fragment.data as *const ::core::ffi::c_char,
             (*lexbor_uri).fragment.length,
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3671,7 +3671,7 @@ unsafe extern "C" fn smart_str_falloc(
         12324347975379282865 => {
             if persistent {
                 let mut success: bool = smart_str_frealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -3682,7 +3682,7 @@ unsafe extern "C" fn smart_str_falloc(
                 }
             } else {
                 let mut success_0: bool = smart_str_ferealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -3773,7 +3773,7 @@ unsafe extern "C" fn smart_str_fappendl_ex(
     mut fallible: bool,
 ) -> bool {
     let mut new_len: size_t = smart_str_falloc(dest, len, persistent, fallible);
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int

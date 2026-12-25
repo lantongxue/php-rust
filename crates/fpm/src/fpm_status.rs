@@ -1935,7 +1935,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2242,7 +2242,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -2373,8 +2373,8 @@ unsafe extern "C" fn fpm_status_escape(
             1 as ::core::ffi::c_int,
             ENT_DISALLOWED | ENT_HTML_DOC_XML1 | ENT_COMPAT,
             ::core::ptr::null::<::core::ffi::c_char>(),
-            1 as ::core::ffi::c_int != 0,
-            0 as ::core::ffi::c_int != 0,
+            true,
+            false,
         );
         return &raw mut (**tmp).val as *mut ::core::ffi::c_char;
     }
@@ -2424,7 +2424,7 @@ pub unsafe extern "C" fn fpm_status_export_to_zval(
     }
     now_epoch = time(::core::ptr::null_mut::<time_t>());
     fpm_clock_get(&raw mut now);
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -2517,7 +2517,7 @@ pub unsafe extern "C" fn fpm_status_export_to_zval(
         b"memory-peak\0" as *const u8 as *const ::core::ffi::c_char,
         (*scoreboard_p).memory_peak as zend_long,
     );
-    let mut __arr_0: *mut zend_array = if 0 != 0 {
+    let mut __arr_0: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -2548,7 +2548,7 @@ pub unsafe extern "C" fn fpm_status_export_to_zval(
                         + (*proc_p).cpu_duration.tv_usec as ::core::ffi::c_double
                             / 1000000.0f64) * 100.0f64;
             }
-            let mut __arr_1: *mut zend_array = if 0 != 0 {
+            let mut __arr_1: *mut zend_array = if false {
                 if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                     _zend_new_array_0() as *mut zend_array
                 } else {
@@ -2738,24 +2738,24 @@ pub unsafe extern "C" fn fpm_status_handle_request() -> ::core::ffi::c_int {
             b"Content-Type: text/plain\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)
                 .wrapping_sub(1 as size_t),
-            1 as ::core::ffi::c_int != 0,
-            1 as ::core::ffi::c_int != 0,
+            true,
+            true,
         );
         sapi_add_header_ex(
             b"Expires: Thu, 01 Jan 1970 00:00:00 GMT\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 39]>() as size_t)
                 .wrapping_sub(1 as size_t),
-            1 as ::core::ffi::c_int != 0,
-            1 as ::core::ffi::c_int != 0,
+            true,
+            true,
         );
         sapi_add_header_ex(
             b"Cache-Control: no-cache, no-store, must-revalidate, max-age=0\0"
                 as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 62]>() as size_t)
                 .wrapping_sub(1 as size_t),
-            1 as ::core::ffi::c_int != 0,
-            1 as ::core::ffi::c_int != 0,
+            true,
+            true,
         );
         sapi_globals.sapi_headers.http_response_code = 200 as ::core::ffi::c_int;
         if sapi_globals.request_info.headers_only {
@@ -2773,7 +2773,7 @@ pub unsafe extern "C" fn fpm_status_handle_request() -> ::core::ffi::c_int {
         _GET_str = zend_string_init(
             b"_GET\0" as *const u8 as *const ::core::ffi::c_char,
             strlen(b"_GET\0" as *const u8 as *const ::core::ffi::c_char),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         full = fpm_php_is_key_in_table(
             _GET_str,
@@ -2815,31 +2815,31 @@ pub unsafe extern "C" fn fpm_status_handle_request() -> ::core::ffi::c_int {
                 b"Content-Type: text/plain\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)
                     .wrapping_sub(1 as size_t),
-                1 as ::core::ffi::c_int != 0,
-                1 as ::core::ffi::c_int != 0,
+                true,
+                true,
             );
             sapi_add_header_ex(
                 b"Expires: Thu, 01 Jan 1970 00:00:00 GMT\0" as *const u8
                     as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 39]>() as size_t)
                     .wrapping_sub(1 as size_t),
-                1 as ::core::ffi::c_int != 0,
-                1 as ::core::ffi::c_int != 0,
+                true,
+                true,
             );
             sapi_add_header_ex(
                 b"Cache-Control: no-cache, no-store, must-revalidate, max-age=0\0"
                     as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 62]>() as size_t)
                     .wrapping_sub(1 as size_t),
-                1 as ::core::ffi::c_int != 0,
-                1 as ::core::ffi::c_int != 0,
+                true,
+                true,
             );
             let mut __str_0: *const ::core::ffi::c_char = b"Internal error. Please review log file for errors.\0"
                 as *const u8 as *const ::core::ffi::c_char;
             php_output_write(__str_0, strlen(__str_0));
             zend_string_release_ex(
                 _GET_str as *mut zend_string,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
             return 1 as ::core::ffi::c_int;
         }
@@ -2860,31 +2860,31 @@ pub unsafe extern "C" fn fpm_status_handle_request() -> ::core::ffi::c_int {
                 b"Content-Type: text/plain\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)
                     .wrapping_sub(1 as size_t),
-                1 as ::core::ffi::c_int != 0,
-                1 as ::core::ffi::c_int != 0,
+                true,
+                true,
             );
             sapi_add_header_ex(
                 b"Expires: Thu, 01 Jan 1970 00:00:00 GMT\0" as *const u8
                     as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 39]>() as size_t)
                     .wrapping_sub(1 as size_t),
-                1 as ::core::ffi::c_int != 0,
-                1 as ::core::ffi::c_int != 0,
+                true,
+                true,
             );
             sapi_add_header_ex(
                 b"Cache-Control: no-cache, no-store, must-revalidate, max-age=0\0"
                     as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 62]>() as size_t)
                     .wrapping_sub(1 as size_t),
-                1 as ::core::ffi::c_int != 0,
-                1 as ::core::ffi::c_int != 0,
+                true,
+                true,
             );
             let mut __str_1: *const ::core::ffi::c_char = b"Internal error. Please review log file for errors.\0"
                 as *const u8 as *const ::core::ffi::c_char;
             php_output_write(__str_1, strlen(__str_1));
             zend_string_release_ex(
                 _GET_str as *mut zend_string,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
             fpm_scoreboard_free_copy(scoreboard_p);
             return 1 as ::core::ffi::c_int;
@@ -2894,22 +2894,22 @@ pub unsafe extern "C" fn fpm_status_handle_request() -> ::core::ffi::c_int {
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 39]>() as size_t)
                 .wrapping_sub(1 as size_t),
-            1 as ::core::ffi::c_int != 0,
-            1 as ::core::ffi::c_int != 0,
+            true,
+            true,
         );
         sapi_add_header_ex(
             b"Cache-Control: no-cache, no-store, must-revalidate, max-age=0\0"
                 as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 62]>() as size_t)
                 .wrapping_sub(1 as size_t),
-            1 as ::core::ffi::c_int != 0,
-            1 as ::core::ffi::c_int != 0,
+            true,
+            true,
         );
         sapi_globals.sapi_headers.http_response_code = 200 as ::core::ffi::c_int;
         if sapi_globals.request_info.headers_only {
             zend_string_release_ex(
                 _GET_str as *mut zend_string,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
             fpm_scoreboard_free_copy(scoreboard_p);
             return 1 as ::core::ffi::c_int;
@@ -2924,8 +2924,8 @@ pub unsafe extern "C" fn fpm_status_handle_request() -> ::core::ffi::c_int {
                 b"Content-Type: text/html\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as size_t)
                     .wrapping_sub(1 as size_t),
-                1 as ::core::ffi::c_int != 0,
-                1 as ::core::ffi::c_int != 0,
+                true,
+                true,
             );
             time_format = b"%d/%b/%Y:%H:%M:%S %z\0" as *const u8
                 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
@@ -2955,8 +2955,8 @@ pub unsafe extern "C" fn fpm_status_handle_request() -> ::core::ffi::c_int {
                 b"Content-Type: text/xml\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
                     .wrapping_sub(1 as size_t),
-                1 as ::core::ffi::c_int != 0,
-                1 as ::core::ffi::c_int != 0,
+                true,
+                true,
             );
             time_format = b"%s\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char;
@@ -2986,8 +2986,8 @@ pub unsafe extern "C" fn fpm_status_handle_request() -> ::core::ffi::c_int {
                     as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 31]>() as size_t)
                     .wrapping_sub(1 as size_t),
-                1 as ::core::ffi::c_int != 0,
-                1 as ::core::ffi::c_int != 0,
+                true,
+                true,
             );
             time_format = b"%s\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char;
@@ -3019,8 +3019,8 @@ pub unsafe extern "C" fn fpm_status_handle_request() -> ::core::ffi::c_int {
                     as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 73]>() as size_t)
                     .wrapping_sub(1 as size_t),
-                1 as ::core::ffi::c_int != 0,
-                1 as ::core::ffi::c_int != 0,
+                true,
+                true,
             );
             time_format = b"%s\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char;
@@ -3045,8 +3045,8 @@ pub unsafe extern "C" fn fpm_status_handle_request() -> ::core::ffi::c_int {
                 b"Content-Type: text/plain\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)
                     .wrapping_sub(1 as size_t),
-                1 as ::core::ffi::c_int != 0,
-                1 as ::core::ffi::c_int != 0,
+                true,
+                true,
             );
             time_format = b"%d/%b/%Y:%H:%M:%S %z\0" as *const u8
                 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
@@ -3125,7 +3125,7 @@ pub unsafe extern "C" fn fpm_status_handle_request() -> ::core::ffi::c_int {
         _efree(buffer as *mut ::core::ffi::c_void);
         zend_string_release_ex(
             _GET_str as *mut zend_string,
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
         if php_zend_type_core::ptr_is_present(short_post.is_null()) {
             let mut __str_3: *const ::core::ffi::c_char = short_post;

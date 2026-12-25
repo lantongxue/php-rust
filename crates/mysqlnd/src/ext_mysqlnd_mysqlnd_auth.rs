@@ -3347,7 +3347,7 @@ pub unsafe extern "C" fn mysqlnd_run_authentication(
             } else {
                 b"mysql_native_password\0" as *const u8 as *const ::core::ffi::c_char
             },
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
         if php_zend_type_core::ptr_is_present(requested_protocol.is_null()) {
             loop {
@@ -3362,13 +3362,13 @@ pub unsafe extern "C" fn mysqlnd_run_authentication(
                             .m_pefree
                             .expect("non-null function pointer")(
                             requested_protocol as *mut ::core::ffi::c_void,
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         );
                         requested_protocol = mysqlnd_allocator
                             .m_pestrdup
                             .expect("non-null function pointer")(
                             b"mysql_native_password\0" as *const u8 as *const ::core::ffi::c_char,
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         );
                     } else {
                         let mut msg: *mut ::core::ffi::c_char =
@@ -3918,7 +3918,7 @@ pub unsafe extern "C" fn mysqlnd_auth_handshake(
                                     .expect("non-null function pointer")(
                                     auth_resp_packet.new_auth_protocol,
                                     auth_resp_packet.new_auth_protocol_len,
-                                    0 as ::core::ffi::c_int != 0,
+                                    false,
                                 );
                                 *switch_to_auth_protocol_len =
                                     auth_resp_packet.new_auth_protocol_len;
@@ -4305,7 +4305,7 @@ pub unsafe extern "C" fn mysqlnd_auth_change_user(
                                 .expect("non-null function pointer")(
                                 chg_user_resp.new_auth_protocol,
                                 chg_user_resp.new_auth_protocol_len,
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                             );
                             *switch_to_auth_protocol_len = chg_user_resp.new_auth_protocol_len;
                             if php_zend_type_core::ptr_is_present(chg_user_resp.new_auth_protocol_data.is_null()) {
@@ -4696,7 +4696,7 @@ unsafe extern "C" fn mysqlnd_set_string(
         (*buf).s = mysqlnd_allocator
             .m_pestrndup
             .expect("non-null function pointer")(
-            string, len, 0 as ::core::ffi::c_int != 0
+            string, len, false
         );
         (*buf).l = len;
     }

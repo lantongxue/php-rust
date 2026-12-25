@@ -345,7 +345,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -652,7 +652,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -1313,7 +1313,7 @@ pub unsafe extern "C" fn ps_read_files(
         *val = zend_empty_string as *mut zend_string;
         return SUCCESS;
     }
-    *val = zend_string_alloc(sbuf.st_size as size_t, 0 as ::core::ffi::c_int != 0)
+    *val = zend_string_alloc(sbuf.st_size as size_t, false)
         as *mut zend_string;
     n = pread(
         (*data).fd,
@@ -1338,7 +1338,7 @@ pub unsafe extern "C" fn ps_read_files(
                     as *const ::core::ffi::c_char,
             );
         }
-        zend_string_release_ex(*val, 0 as ::core::ffi::c_int != 0);
+        zend_string_release_ex(*val, false);
         *val = zend_empty_string as *mut zend_string;
         return FAILURE;
     }
@@ -1449,7 +1449,7 @@ pub unsafe extern "C" fn ps_create_sid_files(
         {
             zend_string_release_ex(
                 sid as *mut zend_string,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
             sid = ::core::ptr::null_mut::<zend_string>();
             maxfail -= 1;

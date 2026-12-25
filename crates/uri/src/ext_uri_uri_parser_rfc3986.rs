@@ -1518,7 +1518,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -1825,7 +1825,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -1915,7 +1915,7 @@ unsafe extern "C" fn zend_string_frealloc(
                         & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
                 )
             }) as *mut zend_string;
-            if (if 0 != 0 {
+            if (if false {
                 fallible as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
@@ -1930,7 +1930,7 @@ unsafe extern "C" fn zend_string_frealloc(
         }
     }
     ret = zend_string_falloc(len, persistent, fallible);
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -2007,7 +2007,7 @@ unsafe extern "C" fn zend_string_ftruncate(
                         & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
                 )
             }) as *mut zend_string;
-            if (if 0 != 0 {
+            if (if false {
                 fallible as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
@@ -2022,7 +2022,7 @@ unsafe extern "C" fn zend_string_ftruncate(
         }
     }
     ret = zend_string_falloc(len, persistent, fallible);
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -2097,9 +2097,9 @@ unsafe extern "C" fn php_uri_parser_rfc3986_memory_manager_malloc(
     mut memory_manager: *mut UriMemoryManager,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
-    return if 1 as ::core::ffi::c_int != 0 {
+    return if true {
         _femalloc(size)
-    } else if 0 != 0 {
+    } else if false {
         if size <= 8 as size_t {
             _emalloc_8()
         } else if size <= 16 as size_t {
@@ -2174,7 +2174,7 @@ unsafe extern "C" fn php_uri_parser_rfc3986_memory_manager_calloc(
     mut nmemb: size_t,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
-    return if 1 as ::core::ffi::c_int != 0 {
+    return if true {
         _fecalloc(nmemb, size)
     } else {
         _ecalloc(nmemb, size)
@@ -2185,7 +2185,7 @@ unsafe extern "C" fn php_uri_parser_rfc3986_memory_manager_realloc(
     mut ptr: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
-    return if 1 as ::core::ffi::c_int != 0 {
+    return if true {
         _safe_ferealloc(ptr, 1 as size_t, size, 0 as size_t)
     } else {
         _safe_erealloc(ptr, 1 as size_t, size, 0 as size_t)
@@ -2197,7 +2197,7 @@ unsafe extern "C" fn php_uri_parser_rfc3986_memory_manager_reallocarray(
     mut nmemb: size_t,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
-    return if 1 as ::core::ffi::c_int != 0 {
+    return if true {
         _safe_ferealloc(ptr, nmemb, size, 0 as size_t)
     } else {
         _safe_erealloc(ptr, nmemb, size, 0 as size_t)
@@ -2337,7 +2337,7 @@ unsafe extern "C" fn php_uri_parser_rfc3986_scheme_read(
         let mut __s: *mut zend_string = zend_string_init(
             (*uriparser_uri).scheme.first,
             get_text_range_length(&raw const (*uriparser_uri).scheme),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -2409,7 +2409,7 @@ pub unsafe extern "C" fn php_uri_parser_rfc3986_userinfo_read(
         let mut __s: *mut zend_string = zend_string_init(
             (*uriparser_uri).userInfo.first,
             get_text_range_length(&raw const (*uriparser_uri).userInfo),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -2497,7 +2497,7 @@ unsafe extern "C" fn php_uri_parser_rfc3986_username_read(
             let mut __s: *mut zend_string = zend_string_init(
                 (*uriparser_uri).userInfo.first,
                 length,
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z).value.str_0 = __s as *mut zend_string;
             (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -2509,7 +2509,7 @@ unsafe extern "C" fn php_uri_parser_rfc3986_username_read(
             let mut __s_0: *mut zend_string = zend_string_init(
                 (*uriparser_uri).userInfo.first,
                 c.offset_from((*uriparser_uri).userInfo.first) as ::core::ffi::c_long as size_t,
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z_0).value.str_0 = __s_0 as *mut zend_string;
             (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
@@ -2550,7 +2550,7 @@ unsafe extern "C" fn php_uri_parser_rfc3986_password_read(
                 c.offset(1 as ::core::ffi::c_int as isize),
                 ((*uriparser_uri).userInfo.afterLast.offset_from(c) as ::core::ffi::c_long
                     - 1 as ::core::ffi::c_long) as size_t,
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z).value.str_0 = __s as *mut zend_string;
             (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -2599,7 +2599,7 @@ unsafe extern "C" fn php_uri_parser_rfc3986_host_read(
             let mut __s_0: *mut zend_string = zend_string_init(
                 (*uriparser_uri).hostText.first,
                 get_text_range_length(&raw const (*uriparser_uri).hostText),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z_0).value.str_0 = __s_0 as *mut zend_string;
             (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
@@ -2892,7 +2892,7 @@ unsafe extern "C" fn php_uri_parser_rfc3986_query_read(
         let mut __s: *mut zend_string = zend_string_init(
             (*uriparser_uri).query.first,
             get_text_range_length(&raw const (*uriparser_uri).query),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -2963,7 +2963,7 @@ unsafe extern "C" fn php_uri_parser_rfc3986_fragment_read(
         let mut __s: *mut zend_string = zend_string_init(
             (*uriparser_uri).fragment.first,
             get_text_range_length(&raw const (*uriparser_uri).fragment),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3559,7 +3559,7 @@ unsafe extern "C" fn smart_str_falloc(
         7827225483719254306 => {
             if persistent {
                 let mut success: bool = smart_str_frealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -3570,7 +3570,7 @@ unsafe extern "C" fn smart_str_falloc(
                 }
             } else {
                 let mut success_0: bool = smart_str_ferealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -3649,7 +3649,7 @@ unsafe extern "C" fn smart_str_fappendl_ex(
     mut fallible: bool,
 ) -> bool {
     let mut new_len: size_t = smart_str_falloc(dest, len, persistent, fallible);
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int

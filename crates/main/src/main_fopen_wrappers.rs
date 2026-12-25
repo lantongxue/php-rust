@@ -1973,7 +1973,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2280,7 +2280,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -2370,7 +2370,7 @@ unsafe extern "C" fn zend_string_frealloc(
                         & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
                 )
             }) as *mut zend_string;
-            if (if 0 != 0 {
+            if (if false {
                 fallible as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
@@ -2385,7 +2385,7 @@ unsafe extern "C" fn zend_string_frealloc(
         }
     }
     ret = zend_string_falloc(len, persistent, fallible);
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -2764,7 +2764,7 @@ unsafe extern "C" fn php_fopen_and_set_opened_path(
             return ::core::ptr::null_mut::<FILE>();
         }
         *opened_path =
-            zend_string_init(tmp, strlen(tmp), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+            zend_string_init(tmp, strlen(tmp), false) as *mut zend_string;
         _efree(tmp as *mut ::core::ffi::c_void);
     }
     return fp;
@@ -2827,7 +2827,7 @@ pub unsafe extern "C" fn php_fopen_primary_script(
                 filename = zend_string_init(
                     sapi_globals.request_info.path_translated,
                     strlen(sapi_globals.request_info.path_translated),
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 ) as *mut zend_string;
             }
         }
@@ -2845,7 +2845,7 @@ pub unsafe extern "C" fn php_fopen_primary_script(
         let mut path_len: size_t = strlen(path_info);
         filename = zend_string_alloc(
             length.wrapping_add(path_len).wrapping_add(2 as size_t),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         memcpy(
             &raw mut (*filename).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
@@ -2874,7 +2874,7 @@ pub unsafe extern "C" fn php_fopen_primary_script(
         filename = zend_string_init(
             sapi_globals.request_info.path_translated,
             strlen(sapi_globals.request_info.path_translated),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
     }
     if php_zend_type_core::ptr_is_present(filename.is_null()) {
@@ -2893,12 +2893,12 @@ pub unsafe extern "C" fn php_fopen_primary_script(
     }
     zend_string_release_ex(
         resolved_path as *mut zend_string,
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     orig_display_errors = php_zend_type_core::value_is_nonzero(core_globals.display_errors);
     core_globals.display_errors = 0 as uint8_t;
     zend_stream_init_filename_ex(file_handle, filename as *mut zend_string);
-    (*file_handle).primary_script = 1 as ::core::ffi::c_int != 0;
+    (*file_handle).primary_script = true;
     if php_zend_type_core::ptr_is_present(filename.is_null()) {
         zend_string_delref(filename as *mut zend_string);
     }
@@ -2921,7 +2921,7 @@ unsafe extern "C" fn tsrm_realpath_str(mut path: *const ::core::ffi::c_char) -> 
         return ::core::ptr::null_mut::<zend_string>();
     }
     let mut realpath_str: *mut zend_string =
-        zend_string_init(realpath, strlen(realpath), 0 as ::core::ffi::c_int != 0)
+        zend_string_init(realpath, strlen(realpath), false)
             as *mut zend_string;
     _efree(realpath as *mut ::core::ffi::c_void);
     return realpath_str;
@@ -3123,7 +3123,7 @@ pub unsafe extern "C" fn php_resolve_path(
                         return zend_string_init(
                             &raw mut trypath as *mut ::core::ffi::c_char,
                             strlen(&raw mut trypath as *mut ::core::ffi::c_char),
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         ) as *mut zend_string;
                     }
                     if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
@@ -3243,7 +3243,7 @@ pub unsafe extern "C" fn php_resolve_path(
                             return zend_string_init(
                                 &raw mut trypath as *mut ::core::ffi::c_char,
                                 strlen(&raw mut trypath as *mut ::core::ffi::c_char),
-                                0 as ::core::ffi::c_int != 0,
+                                false,
                             ) as *mut zend_string;
                         }
                         if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
@@ -3309,7 +3309,7 @@ pub unsafe extern "C" fn php_fopen_with_path(
             pathbuf = _estrdup(path);
         } else {
             let mut path_length: size_t = strlen(path);
-            pathbuf = (if 0 != 0 {
+            pathbuf = (if false {
                 if exec_fname_length
                     .wrapping_add(path_length)
                     .wrapping_add(1 as size_t)
@@ -3798,7 +3798,7 @@ unsafe extern "C" fn smart_str_falloc(
         6981048012819159658 => {
             if persistent {
                 let mut success: bool = smart_str_frealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -3809,7 +3809,7 @@ unsafe extern "C" fn smart_str_falloc(
                 }
             } else {
                 let mut success_0: bool = smart_str_ferealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -3908,7 +3908,7 @@ unsafe extern "C" fn smart_str_fappendl_ex(
     mut fallible: bool,
 ) -> bool {
     let mut new_len: size_t = smart_str_falloc(dest, len, persistent, fallible);
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int

@@ -983,7 +983,7 @@ unsafe extern "C" fn _cal_easter(
     let mut method: zend_long = CAL_EASTER_DEFAULT as zend_long;
     let max_year: zend_long = (ZEND_LONG_MAX / 5 as ::core::ffi::c_long) as zend_long
         * 4 as zend_long;
-    let mut year_is_null: bool = 1 as ::core::ffi::c_int != 0;
+    let mut year_is_null: bool = true;
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
         b"|l!l\0" as *const u8 as *const ::core::ffi::c_char,

@@ -1486,7 +1486,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -1793,7 +1793,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -1920,7 +1920,7 @@ unsafe extern "C" fn ps_call_handler(
 ) {
     let mut i: ::core::ffi::c_int = 0;
     if ps_globals.in_save_handler {
-        ps_globals.in_save_handler = 0 as ::core::ffi::c_int != 0;
+        ps_globals.in_save_handler = false;
         (*retval).u1.type_info = IS_UNDEF as uint32_t;
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -1929,7 +1929,7 @@ unsafe extern "C" fn ps_call_handler(
                 as *const ::core::ffi::c_char,
         );
     } else {
-        ps_globals.in_save_handler = 1 as ::core::ffi::c_int != 0;
+        ps_globals.in_save_handler = true;
         if _call_user_function_impl(
             ::core::ptr::null_mut::<zval>(),
             func,
@@ -1944,7 +1944,7 @@ unsafe extern "C" fn ps_call_handler(
         } else if zval_get_type(retval) as ::core::ffi::c_int == IS_UNDEF {
             (*retval).u1.type_info = IS_NULL as uint32_t;
         }
-        ps_globals.in_save_handler = 0 as ::core::ffi::c_int != 0;
+        ps_globals.in_save_handler = false;
     }
     i = 0 as ::core::ffi::c_int;
     while i < argc {
@@ -2024,7 +2024,7 @@ pub unsafe extern "C" fn ps_open_user(
     let mut __s: *mut zend_string = zend_string_init(
         _s,
         strlen(_s),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -2034,7 +2034,7 @@ pub unsafe extern "C" fn ps_open_user(
     let mut __s_0: *mut zend_string = zend_string_init(
         _s_0,
         strlen(_s_0),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
@@ -2067,7 +2067,7 @@ pub unsafe extern "C" fn ps_open_user(
         );
     }
     executor_globals.bailout = __orig_bailout;
-    ps_globals.mod_user_implemented = 1 as ::core::ffi::c_int != 0;
+    ps_globals.mod_user_implemented = true;
     ret = verify_bool_return_type_userland_calls(&raw mut retval);
     zval_ptr_dtor(&raw mut retval);
     return ret;
@@ -2076,7 +2076,7 @@ pub unsafe extern "C" fn ps_open_user(
 pub unsafe extern "C" fn ps_close_user(
     mut mod_data: *mut *mut ::core::ffi::c_void,
 ) -> zend_result {
-    let mut bailout: bool = 0 as ::core::ffi::c_int != 0;
+    let mut bailout: bool = false;
     let mut retval: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2104,10 +2104,10 @@ pub unsafe extern "C" fn ps_close_user(
         );
     } else {
         executor_globals.bailout = __orig_bailout;
-        bailout = 1 as ::core::ffi::c_int != 0;
+        bailout = true;
     }
     executor_globals.bailout = __orig_bailout;
-    ps_globals.mod_user_implemented = 0 as ::core::ffi::c_int != 0;
+    ps_globals.mod_user_implemented = false;
     if bailout {
         if !(zval_get_type(&raw mut retval) as ::core::ffi::c_int == IS_UNDEF) {
             zval_ptr_dtor(&raw mut retval);

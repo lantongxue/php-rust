@@ -1045,7 +1045,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -1352,7 +1352,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -3274,7 +3274,7 @@ pub unsafe extern "C" fn php_json_scan(mut s: *mut php_json_scanner) -> ::core::
             return PHP_JSON_T_ERROR as ::core::ffi::c_int;
         }
         3280263033405448702 => {
-            let mut bigint: bool = 0 as ::core::ffi::c_int != 0;
+            let mut bigint: bool = false;
             let mut negative: bool = *(*s).token.offset(0 as ::core::ffi::c_int as isize)
                 as ::core::ffi::c_int
                 == '-' as i32;
@@ -3291,10 +3291,10 @@ pub unsafe extern "C" fn php_json_scan(mut s: *mut php_json_scanner) -> ::core::
                     if !(cmp < 0 as ::core::ffi::c_int
                         || cmp == 0 as ::core::ffi::c_int && php_zend_type_core::value_is_nonzero(negative as ::core::ffi::c_int))
                     {
-                        bigint = 1 as ::core::ffi::c_int != 0;
+                        bigint = true;
                     }
                 } else {
-                    bigint = 1 as ::core::ffi::c_int != 0;
+                    bigint = true;
                 }
             }
             if !bigint {
@@ -3311,7 +3311,7 @@ pub unsafe extern "C" fn php_json_scan(mut s: *mut php_json_scanner) -> ::core::
                 let mut __s: *mut zend_string = zend_string_init(
                     (*s).token as *mut ::core::ffi::c_char,
                     (*s).cursor.offset_from((*s).token) as ::core::ffi::c_long as size_t,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 ) as *mut zend_string;
                 (*__z_0).value.str_0 = __s as *mut zend_string;
                 (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;

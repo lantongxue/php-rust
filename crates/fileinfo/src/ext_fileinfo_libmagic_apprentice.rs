@@ -2195,7 +2195,7 @@ unsafe extern "C" fn add_mlist(
 ) -> ::core::ffi::c_int {
     let mut ml: *mut mlist = ::core::ptr::null_mut::<mlist>();
     (*mlp).map = NULL;
-    ml = (if 0 != 0 {
+    ml = (if false {
         if ::core::mem::size_of::<mlist>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<mlist>() as usize <= 16 as usize {
@@ -2392,7 +2392,7 @@ pub unsafe extern "C" fn file_ms_alloc(mut flags: ::core::ffi::c_int) -> *mut ma
         (*ms).o.blen = 0 as size_t;
         (*ms).c.len = 10 as size_t;
         len = (*ms).c.len.wrapping_mul(::core::mem::size_of::<level_info>() as size_t);
-        (*ms).c.li = (if 0 != 0 {
+        (*ms).c.li = (if false {
             if len <= 8 as size_t {
                 _emalloc_8()
             } else if len <= 16 as size_t {
@@ -3571,7 +3571,7 @@ unsafe extern "C" fn coalesce_entries(
     }
     slen = (::core::mem::size_of::<magic>() as usize).wrapping_mul(mentrycount as usize)
         as size_t;
-    *ma = (if 0 != 0 {
+    *ma = (if false {
         if slen <= 8 as size_t {
             _emalloc_8()
         } else if slen <= 16 as size_t {
@@ -4560,7 +4560,7 @@ unsafe extern "C" fn parse(
         if php_zend_type_core::ptr_is_present((*me).mp.is_null()) {
             return 1 as ::core::ffi::c_int;
         }
-        m = (if 0 != 0 {
+        m = (if false {
             if apprentice_len <= 8 as size_t {
                 _emalloc_8()
             } else if apprentice_len <= 16 as size_t {
@@ -6297,7 +6297,7 @@ unsafe extern "C" fn eatsize(mut p: *mut *const ::core::ffi::c_char) {
         ({
             let mut __res: ::core::ffi::c_int = 0;
             if ::core::mem::size_of::<::core::ffi::c_uchar>() as usize > 1 as usize {
-                if 0 != 0 {
+                if false {
                     let mut __c: ::core::ffi::c_int = *l as ::core::ffi::c_uchar
                         as ::core::ffi::c_int;
                     __res = (if __c < -(128 as ::core::ffi::c_int)
@@ -6333,7 +6333,7 @@ unsafe extern "C" fn eatsize(mut p: *mut *const ::core::ffi::c_char) {
         ({
             let mut __res: ::core::ffi::c_int = 0;
             if ::core::mem::size_of::<::core::ffi::c_uchar>() as usize > 1 as usize {
-                if 0 != 0 {
+                if false {
                     let mut __c: ::core::ffi::c_int = *l as ::core::ffi::c_uchar
                         as ::core::ffi::c_int;
                     __res = (if __c < -(128 as ::core::ffi::c_int)
@@ -6470,7 +6470,7 @@ unsafe extern "C" fn apprentice_map(
             } else {
                 (*map).type_0 = MAP_TYPE_MALLOC;
                 (*map).len = st.sb.st_size as size_t;
-                (*map).p = if 0 != 0 {
+                (*map).p = if false {
                     if (*map).len <= 8 as size_t {
                         _emalloc_8()
                     } else if (*map).len <= 16 as size_t {
@@ -6604,7 +6604,7 @@ unsafe extern "C" fn apprentice_map(
                         );
                     } else {
                         if php_zend_type_core::value_is_nonzero(needsbyteswap) && php_zend_type_core::ptr_is_absent(fn_0.is_null()) {
-                            (*map).p = if 0 != 0 {
+                            (*map).p = if false {
                                 if ::core::mem::size_of::<
                                     [[::core::ffi::c_uchar; 1024]; 10113],
                                 >() as usize <= 8 as usize

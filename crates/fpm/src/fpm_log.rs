@@ -2723,7 +2723,7 @@ pub unsafe extern "C" fn fpm_log_write(
                     }
                 }
                 123 => {
-                    token = 1 as ::core::ffi::c_int != 0;
+                    token = true;
                     let mut start: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
                         ::core::ffi::c_char,
                     >();

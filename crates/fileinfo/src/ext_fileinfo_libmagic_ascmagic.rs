@@ -423,7 +423,7 @@ pub unsafe extern "C" fn file_ascmagic_with_encoding(
             && php_zend_type_core::flags_are_clear((*ms).flags, MAGIC_NO_CHECK_SOFT)
         {
             mlen = ulen.wrapping_mul(6 as size_t);
-            utf8_buf = (if 0 != 0 {
+            utf8_buf = (if false {
                 if mlen <= 8 as size_t {
                     _emalloc_8()
                 } else if mlen <= 16 as size_t {

@@ -325,7 +325,7 @@ pub unsafe extern "C" fn file_encoding(
                     .wrapping_mul(
                         ::core::mem::size_of::<::core::ffi::c_uchar>() as size_t,
                     );
-                nbuf = (if 0 != 0 {
+                nbuf = (if false {
                     if mlen <= 8 as size_t {
                         _emalloc_8()
                     } else if mlen <= 16 as size_t {

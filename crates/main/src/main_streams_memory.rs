@@ -1550,7 +1550,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -1857,7 +1857,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -1974,7 +1974,7 @@ unsafe extern "C" fn zend_string_frealloc(
                         & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
                 )
             }) as *mut zend_string;
-            if (if 0 != 0 {
+            if (if false {
                 fallible as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
@@ -1989,7 +1989,7 @@ unsafe extern "C" fn zend_string_frealloc(
         }
     }
     ret = zend_string_falloc(len, persistent, fallible);
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -2058,7 +2058,7 @@ unsafe extern "C" fn zend_string_ftruncate(
                         & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
                 )
             }) as *mut zend_string;
-            if (if 0 != 0 {
+            if (if false {
                 fallible as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
@@ -2073,7 +2073,7 @@ unsafe extern "C" fn zend_string_ftruncate(
         }
     }
     ret = zend_string_falloc(len, persistent, fallible);
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -2147,7 +2147,7 @@ unsafe extern "C" fn php_stream_memory_write(
         let mut grown: *mut zend_string = zend_string_frealloc(
             (*ms).data as *mut zend_string,
             (*ms).fpos.wrapping_add(count),
-            0 as ::core::ffi::c_int != 0,
+            false,
             true_0 != 0,
         ) as *mut zend_string;
         if php_zend_type_core::ptr_is_absent(grown.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -2164,7 +2164,7 @@ unsafe extern "C" fn php_stream_memory_write(
         }
     } else {
         (*ms).data =
-            zend_string_separate((*ms).data as *mut zend_string, 0 as ::core::ffi::c_int != 0)
+            zend_string_separate((*ms).data as *mut zend_string, false)
                 as *mut zend_string;
     }
     if php_zend_type_core::value_is_nonzero(count) {
@@ -2340,7 +2340,7 @@ unsafe extern "C" fn php_stream_memory_set_option(
                     let mut new_data: *mut zend_string = zend_string_ftruncate(
                         (*ms).data as *mut zend_string,
                         newsize,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                         true_0 != 0,
                     ) as *mut zend_string;
                     if php_zend_type_core::ptr_is_absent(new_data.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -2355,7 +2355,7 @@ unsafe extern "C" fn php_stream_memory_set_option(
                     let mut new_data_0: *mut zend_string = zend_string_frealloc(
                         (*ms).data as *mut zend_string,
                         newsize,
-                        0 as ::core::ffi::c_int != 0,
+                        false,
                         true_0 != 0,
                     )
                         as *mut zend_string;
@@ -2471,7 +2471,7 @@ pub unsafe extern "C" fn _php_stream_memory_create(
 ) -> *mut php_stream {
     let mut self_0: *mut php_stream_memory_data = ::core::ptr::null_mut::<php_stream_memory_data>();
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
-    self_0 = (if 0 != 0 {
+    self_0 = (if false {
         if ::core::mem::size_of::<php_stream_memory_data>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<php_stream_memory_data>() as usize <= 16 as usize {
@@ -3015,7 +3015,7 @@ unsafe extern "C" fn php_stream_url_wrap_rfc2397(
             );
             return ::core::ptr::null_mut::<php_stream>();
         }
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -3144,7 +3144,7 @@ unsafe extern "C" fn php_stream_url_wrap_rfc2397(
             return ::core::ptr::null_mut::<php_stream>();
         }
     } else {
-        let mut __arr_0: *mut zend_array = if 0 != 0 {
+        let mut __arr_0: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -3168,7 +3168,7 @@ unsafe extern "C" fn php_stream_url_wrap_rfc2397(
         base64_comma = php_base64_decode_ex(
             comma as *const ::core::ffi::c_uchar,
             dlen,
-            1 as ::core::ffi::c_int != 0,
+            true,
         );
         if php_zend_type_core::ptr_is_absent(base64_comma.is_null()) {
             zval_ptr_dtor(&raw mut meta);

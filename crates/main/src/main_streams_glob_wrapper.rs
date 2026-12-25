@@ -1417,7 +1417,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -1724,7 +1724,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -1999,7 +1999,7 @@ unsafe extern "C" fn php_glob_stream_opener(
                 as isize,
         );
         if php_zend_type_core::ptr_is_present(opened_path.is_null()) {
-            *opened_path = zend_string_init(path, strlen(path), 0 as ::core::ffi::c_int != 0)
+            *opened_path = zend_string_init(path, strlen(path), false)
                 as *mut zend_string;
         }
     }

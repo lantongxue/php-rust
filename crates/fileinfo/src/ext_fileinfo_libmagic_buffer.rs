@@ -175,7 +175,7 @@ pub unsafe extern "C" fn buffer_fill(mut bb: *const buffer) -> ::core::ffi::c_in
             (*b).ebuf = NULL;
             return 0 as ::core::ffi::c_int;
         }
-        (*b).ebuf = if 0 != 0 {
+        (*b).ebuf = if false {
             if (*b).elen <= 8 as size_t {
                 _emalloc_8()
             } else if (*b).elen <= 16 as size_t {

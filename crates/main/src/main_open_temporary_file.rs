@@ -1157,7 +1157,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -1464,7 +1464,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -1561,7 +1561,7 @@ unsafe extern "C" fn php_do_open_temporary_file(
     len = strlen(pfx)
         .wrapping_add(13 as size_t)
         .wrapping_add(1 as size_t);
-    random_prefix = (if 0 != 0 {
+    random_prefix = (if false {
         if len <= 8 as size_t {
             _emalloc_8()
         } else if len <= 16 as size_t {
@@ -1675,7 +1675,7 @@ unsafe extern "C" fn php_do_open_temporary_file(
         *opened_path_p = zend_string_init(
             &raw mut opened_path as *mut ::core::ffi::c_char,
             strlen(&raw mut opened_path as *mut ::core::ffi::c_char),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
     }
     _efree(new_state.cwd as *mut ::core::ffi::c_void);

@@ -3101,7 +3101,7 @@ pub unsafe extern "C" fn mysqlnd_reverse_api_init() {
         &raw mut mysqlnd_api_ext_ht,
         3 as uint32_t,
         None,
-        1 as ::core::ffi::c_int != 0,
+        true,
     );
 }
 #[no_mangle]
@@ -3139,7 +3139,7 @@ pub unsafe extern "C" fn zval_to_mysqlnd(
         .offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
-        if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
+        if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
         if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))

@@ -1712,7 +1712,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2019,7 +2019,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -2438,7 +2438,7 @@ pub unsafe extern "C" fn fcgi_init() -> ::core::ffi::c_int {
             &raw mut fcgi_mgmt_vars,
             8 as uint32_t,
             Some(fcgi_free_mgmt_var_cb as unsafe extern "C" fn(*mut zval) -> ()),
-            1 as ::core::ffi::c_int != 0,
+            true,
         );
         fcgi_set_mgmt_var(
             b"FCGI_MPXS_CONNS\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4180,22 +4180,22 @@ pub unsafe extern "C" fn fcgi_set_mgmt_var(
     let mut key: *mut zend_string = zend_string_init(
         name,
         name_len,
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     let mut __z: *mut zval = &raw mut zvalue;
     let mut __s: *mut zend_string = zend_string_init(
         value,
         value_len,
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     zend_hash_add(&raw mut fcgi_mgmt_vars, key as *mut zend_string, &raw mut zvalue);
-    zend_string_release_ex(key as *mut zend_string, 1 as ::core::ffi::c_int != 0);
+    zend_string_release_ex(key as *mut zend_string, true);
 }
 #[no_mangle]
 pub unsafe extern "C" fn fcgi_free_mgmt_var_cb(mut zv: *mut zval) {
-    if 1 as ::core::ffi::c_int != 0 {
+    if true {
         free((*zv).value.str_0 as *mut ::core::ffi::c_void);
     } else {
         _efree((*zv).value.str_0 as *mut ::core::ffi::c_void);

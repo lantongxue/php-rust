@@ -1720,7 +1720,7 @@ pub unsafe extern "C" fn _php_stream_open_wrapper_as_file(
     {
         _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
         if php_zend_type_core::ptr_is_present(opened_path.is_null()) && php_zend_type_core::ptr_is_present((*opened_path).is_null()) {
-            zend_string_release_ex(*opened_path, 0 as ::core::ffi::c_int != 0);
+            zend_string_release_ex(*opened_path, false);
         }
         return ::core::ptr::null_mut::<FILE>();
     }

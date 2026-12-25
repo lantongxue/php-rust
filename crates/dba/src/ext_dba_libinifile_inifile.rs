@@ -1582,7 +1582,7 @@ pub unsafe extern "C" fn inifile_alloc(
     }
     dba = (if php_zend_type_core::value_is_nonzero(persistent) {
         __zend_malloc(::core::mem::size_of::<inifile>() as size_t)
-    } else if 0 != 0 {
+    } else if false {
         if ::core::mem::size_of::<inifile>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<inifile>() as usize <= 16 as usize {
@@ -2104,7 +2104,7 @@ unsafe extern "C" fn inifile_filter(
         match inifile_key_cmp(&raw mut ln.key, key) {
             0 => {
                 if php_zend_type_core::ptr_is_present(found.is_null()) {
-                    *found = 1 as ::core::ffi::c_int != 0;
+                    *found = true;
                 }
                 pos_curr = _php_stream_tell((*from).fp) as size_t;
                 if pos_start != pos_next {

@@ -1507,7 +1507,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -1814,7 +1814,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -2377,7 +2377,7 @@ pub unsafe extern "C" fn php_filter_float(
             max_range_set = 1 as ::core::ffi::c_int;
         }
     }
-    p = (if 0 != 0 {
+    p = (if false {
         if len.wrapping_add(1 as size_t) <= 8 as size_t {
             _emalloc_8()
         } else if len.wrapping_add(1 as size_t) <= 16 as size_t {
@@ -2485,7 +2485,7 @@ pub unsafe extern "C" fn php_filter_float(
                     p.offset_from(num) as ::core::ffi::c_long as size_t,
                     &raw mut lval,
                     &raw mut dval,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 ) as ::core::ffi::c_int
                 {
                     IS_LONG => {
@@ -2985,10 +2985,10 @@ pub unsafe extern "C" fn php_filter_validate_email(
         }
         return SUCCESS;
     }
-    sregexp = zend_string_init(regexp.as_ptr() as *const ::core::ffi::c_char, regexp.len(), 0 as ::core::ffi::c_int != 0)
+    sregexp = zend_string_init(regexp.as_ptr() as *const ::core::ffi::c_char, regexp.len(), false)
         as *mut zend_string;
     re = pcre_get_compiled_regex(sregexp, &raw mut capture_count);
-    zend_string_release_ex(sregexp as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+    zend_string_release_ex(sregexp as *mut zend_string, false);
     if php_zend_type_core::ptr_is_absent(re.is_null()) {
         if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
             return SUCCESS

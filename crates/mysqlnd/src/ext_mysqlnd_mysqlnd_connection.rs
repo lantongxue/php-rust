@@ -3848,7 +3848,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -4155,7 +4155,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -4323,7 +4323,7 @@ unsafe extern "C" fn mysqlnd_error_list_pdtor(mut pDest: *mut ::core::ffi::c_voi
             .m_pefree
             .expect("non-null function pointer")(
             (*element).error as *mut ::core::ffi::c_void,
-            1 as ::core::ffi::c_int != 0,
+            true,
         );
     }
 }
@@ -4371,7 +4371,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_error_info_set_client_error_pub(
         error_for_the_list.error = mysqlnd_allocator
             .m_pestrdup
             .expect("non-null function pointer")(
-            error, 1 as ::core::ffi::c_int != 0
+            error, true
         );
         if php_zend_type_core::ptr_is_present(error_for_the_list.error.is_null()) {
             DBG_INF_FMT(
@@ -8194,7 +8194,7 @@ unsafe extern "C" fn mysqlnd_set_string(
         (*buf).s = mysqlnd_allocator
             .m_pestrndup
             .expect("non-null function pointer")(
-            string, len, 0 as ::core::ffi::c_int != 0
+            string, len, false
         );
         (*buf).l = len;
     }
@@ -8244,7 +8244,7 @@ unsafe extern "C" fn smart_str_falloc(
         11872476502807746375 => {
             if persistent {
                 let mut success: bool = smart_str_frealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -8255,7 +8255,7 @@ unsafe extern "C" fn smart_str_falloc(
                 }
             } else {
                 let mut success_0: bool = smart_str_ferealloc(str, len, fallible);
-                if (if 0 != 0 {
+                if (if false {
                     fallible as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
@@ -8298,7 +8298,7 @@ unsafe extern "C" fn smart_str_fappendl_ex(
     mut fallible: bool,
 ) -> bool {
     let mut new_len: size_t = smart_str_falloc(dest, len, persistent, fallible);
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int

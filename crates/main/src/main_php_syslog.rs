@@ -1092,7 +1092,7 @@ pub unsafe extern "C" fn php_syslog_str(
             smart_string_appendc_ex(
                 &raw mut sbuf,
                 c as ::core::ffi::c_char,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
         } else if c as ::core::ffi::c_int >= 0x80 as ::core::ffi::c_int
             && core_globals.syslog_filter != PHP_SYSLOG_FILTER_ASCII as zend_long
@@ -1100,7 +1100,7 @@ pub unsafe extern "C" fn php_syslog_str(
             smart_string_appendc_ex(
                 &raw mut sbuf,
                 c as ::core::ffi::c_char,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
         } else if c as ::core::ffi::c_int == '\n' as i32 {
             syslog(
@@ -1116,7 +1116,7 @@ pub unsafe extern "C" fn php_syslog_str(
             smart_string_appendc_ex(
                 &raw mut sbuf,
                 c as ::core::ffi::c_char,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
         } else {
             static mut xdigits: [::core::ffi::c_char; 17] = unsafe {
@@ -1128,17 +1128,17 @@ pub unsafe extern "C" fn php_syslog_str(
                 &raw mut sbuf,
                 b"\\x\0" as *const u8 as *const ::core::ffi::c_char,
                 2 as size_t,
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
             smart_string_appendc_ex(
                 &raw mut sbuf,
                 xdigits[(c as ::core::ffi::c_int >> 4 as ::core::ffi::c_int) as usize],
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
             smart_string_appendc_ex(
                 &raw mut sbuf,
                 xdigits[(c as ::core::ffi::c_int & 0xf as ::core::ffi::c_int) as usize],
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
         }
         i = i.wrapping_add(1);
@@ -1149,7 +1149,7 @@ pub unsafe extern "C" fn php_syslog_str(
         sbuf.len as ::core::ffi::c_int,
         sbuf.c,
     );
-    smart_string_free_ex(&raw mut sbuf, 0 as ::core::ffi::c_int != 0);
+    smart_string_free_ex(&raw mut sbuf, false);
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_openlog(
@@ -1158,12 +1158,12 @@ pub unsafe extern "C" fn php_openlog(
     mut facility: ::core::ffi::c_int,
 ) {
     openlog(ident, option, facility);
-    core_globals.have_called_openlog = 1 as ::core::ffi::c_int != 0;
+    core_globals.have_called_openlog = true;
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_closelog() {
     closelog();
-    core_globals.have_called_openlog = 0 as ::core::ffi::c_int != 0;
+    core_globals.have_called_openlog = false;
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_syslog(

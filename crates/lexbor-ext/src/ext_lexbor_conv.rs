@@ -164,11 +164,11 @@ pub unsafe extern "C" fn lexbor_conv_data_to_double(
         && (*p as ::core::ffi::c_int == 'e' as i32
             || *p as ::core::ffi::c_int == 'E' as i32)
     {
-        ex_minus = 0 as ::core::ffi::c_int != 0;
+        ex_minus = false;
         if e.offset(1 as ::core::ffi::c_int as isize) < end {
             if *e as ::core::ffi::c_int == '-' as i32 {
                 e = e.offset(1);
-                ex_minus = 1 as ::core::ffi::c_int != 0;
+                ex_minus = true;
             } else if *e as ::core::ffi::c_int == '+' as i32 {
                 e = e.offset(1);
             }

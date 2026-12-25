@@ -1565,7 +1565,7 @@ unsafe extern "C" fn zend_hash_str_add_mem(
             != 0
         {
             __zend_malloc(size)
-        } else if 0 != 0 {
+        } else if false {
             if size <= 8 as size_t {
                 _emalloc_8()
             } else if size <= 16 as size_t {
@@ -2328,7 +2328,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_close_pub(
                 .offset((*__ht).nNumUsed as isize);
             while _p != _end as *mut Bucket {
                 let mut _z: *mut zval = &raw mut (*_p).val;
-                if 0 as ::core::ffi::c_int != 0
+                if false
                     && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
                 {
                     _z = (*_z).value.zv as *mut zval;
@@ -2418,7 +2418,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_set_mode_pub(
             &raw mut (*self_0).not_filtered_functions,
             0 as uint32_t,
             None,
-            0 as ::core::ffi::c_int != 0,
+            false,
         );
     }
     i = 0 as ::core::ffi::c_uint;
@@ -2769,13 +2769,13 @@ pub unsafe extern "C" fn mysqlnd_debug_init(
         &raw mut (*ret).not_filtered_functions,
         0 as uint32_t,
         None,
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     _zend_hash_init(
         &raw mut (*ret).function_profiles,
         0 as uint32_t,
         Some(free_ptr as unsafe extern "C" fn(*mut zval) -> ()),
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     (*ret).m = &raw mut mysqlnd_mysqlnd_debug_methods;
     (*ret).skip_functions = skip_functions as *mut *const ::core::ffi::c_char;

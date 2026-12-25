@@ -1781,7 +1781,7 @@ unsafe extern "C" fn file_or_stream(
     let mut nbytes: ssize_t = 0 as ssize_t;
     let mut no_in_stream: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if !(file_reset(ms, 1 as ::core::ffi::c_int) == -(1 as ::core::ffi::c_int)) {
-        buf = (if 0 != 0 {
+        buf = (if false {
             if (*ms)
                 .bytes_max
                 .wrapping_add(

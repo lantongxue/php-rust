@@ -1312,7 +1312,7 @@ unsafe extern "C" fn zval_delref_p(mut pz: *mut zval) -> uint32_t {
 }
 #[inline(always)]
 unsafe extern "C" fn _array_finit(mut arg: *mut zval, mut size: size_t) -> bool {
-    let mut ht: *mut zend_array = if 0 != 0 {
+    let mut ht: *mut zend_array = if false {
         if size as uint32_t <= HT_MIN_SIZE as uint32_t {
             _zend_fnew_array_0() as *mut zend_array
         } else {
@@ -1351,14 +1351,14 @@ unsafe extern "C" fn _zend_handle_numeric_str(
 ) -> bool {
     let mut tmp: *const ::core::ffi::c_char = key;
     if (*tmp as ::core::ffi::c_int > '9' as i32) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     } else if (*tmp as ::core::ffi::c_int) < '0' as i32 {
         if *tmp as ::core::ffi::c_int != '-' as i32 {
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
         tmp = tmp.offset(1);
         if *tmp as ::core::ffi::c_int > '9' as i32 || (*tmp as ::core::ffi::c_int) < '0' as i32 {
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
     }
     return _zend_handle_numeric_str_ex(key, length, idx);
@@ -2058,7 +2058,7 @@ pub unsafe extern "C" fn php_json_yyparse(mut parser: *mut php_json_parser) -> :
     let mut yylen: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     yychar = PHP_JSON_YYEMPTY as ::core::ffi::c_int;
     's_54: loop {
-        (0 as ::core::ffi::c_int != 0
+        (false
             && (0 as ::core::ffi::c_int <= yystate && yystate < 40 as ::core::ffi::c_int))
             as ::core::ffi::c_int;
         *yyssp = yystate as yy_state_t;
@@ -2709,7 +2709,7 @@ unsafe extern "C" fn php_json_parser_object_update(
                 == '\0' as i32
         {
             (*parser).scanner.errcode = PHP_JSON_ERROR_INVALID_PROPERTY_NAME;
-            zend_string_release_ex(key as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+            zend_string_release_ex(key as *mut zend_string, false);
             zval_ptr_dtor_nogc(zvalue as *mut zval);
             zval_ptr_dtor_nogc(object as *mut zval);
             return FAILURE as ::core::ffi::c_int;
@@ -2732,7 +2732,7 @@ unsafe extern "C" fn php_json_parser_object_update(
             return FAILURE as ::core::ffi::c_int;
         }
     }
-    zend_string_release_ex(key as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+    zend_string_release_ex(key as *mut zend_string, false);
     return SUCCESS as ::core::ffi::c_int;
 }
 unsafe extern "C" fn php_json_parser_array_create_validate(

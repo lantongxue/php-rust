@@ -1975,7 +1975,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2282,7 +2282,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 {
+    if (if false {
         fallible as ::core::ffi::c_int
     } else {
         1 as ::core::ffi::c_int
@@ -2372,7 +2372,7 @@ unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
 #[inline(always)]
 unsafe extern "C" fn try_convert_to_string(mut op: *mut zval) -> bool {
     if zval_get_type(op) as ::core::ffi::c_int == IS_STRING {
-        return 1 as ::core::ffi::c_int != 0;
+        return true;
     }
     return _try_convert_to_string(op);
 }
@@ -2600,9 +2600,9 @@ unsafe extern "C" fn user_wrapper_opener(
         && php_zend_type_core::flags_any_set(options, STREAM_OPEN_FOR_INCLUDE)
         && !core_globals.allow_url_include
     {
-        core_globals.in_user_include = 1 as ::core::ffi::c_int != 0;
+        core_globals.in_user_include = true;
     }
-    us = (if 0 != 0 {
+    us = (if false {
         if ::core::mem::size_of::<php_userstream_data_t>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<php_userstream_data_t>() as usize <= 16 as usize {
@@ -2680,21 +2680,21 @@ unsafe extern "C" fn user_wrapper_opener(
         let mut __z: *mut zval =
             (&raw mut args as *mut zval).offset(0 as ::core::ffi::c_int as isize) as *mut zval;
         let mut __s: *mut zend_string =
-            zend_string_init(_s, strlen(_s), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+            zend_string_init(_s, strlen(_s), false) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
         let mut _s_0: *const ::core::ffi::c_char = mode;
         let mut __z_0: *mut zval =
             (&raw mut args as *mut zval).offset(1 as ::core::ffi::c_int as isize) as *mut zval;
         let mut __s_0: *mut zend_string =
-            zend_string_init(_s_0, strlen(_s_0), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+            zend_string_init(_s_0, strlen(_s_0), false) as *mut zend_string;
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
         let mut __z_1: *mut zval =
             (&raw mut args as *mut zval).offset(2 as ::core::ffi::c_int as isize) as *mut zval;
         (*__z_1).value.lval = options as zend_long;
         (*__z_1).u1.type_info = IS_LONG as uint32_t;
-        let mut _ref: *mut zend_reference = (if 0 != 0 {
+        let mut _ref: *mut zend_reference = (if false {
             if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
@@ -2777,7 +2777,7 @@ unsafe extern "C" fn user_wrapper_opener(
         func_name = zend_string_init(
             b"stream_open\0" as *const u8 as *const ::core::ffi::c_char,
             strlen(b"stream_open\0" as *const u8 as *const ::core::ffi::c_char),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         call_result = zend_call_method_if_exists(
             (*us).object.value.obj as *mut zend_object,
@@ -2920,7 +2920,7 @@ unsafe extern "C" fn user_wrapper_opendir(
         return ::core::ptr::null_mut::<php_stream>();
     }
     file_globals.user_stream_current_filename = filename;
-    us = (if 0 != 0 {
+    us = (if false {
         if ::core::mem::size_of::<php_userstream_data_t>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<php_userstream_data_t>() as usize <= 16 as usize {
@@ -2998,7 +2998,7 @@ unsafe extern "C" fn user_wrapper_opendir(
         let mut __z: *mut zval =
             (&raw mut args as *mut zval).offset(0 as ::core::ffi::c_int as isize) as *mut zval;
         let mut __s: *mut zend_string =
-            zend_string_init(_s, strlen(_s), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+            zend_string_init(_s, strlen(_s), false) as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
         let mut __z_0: *mut zval =
@@ -3008,7 +3008,7 @@ unsafe extern "C" fn user_wrapper_opendir(
         func_name = zend_string_init(
             b"dir_opendir\0" as *const u8 as *const ::core::ffi::c_char,
             strlen(b"dir_opendir\0" as *const u8 as *const ::core::ffi::c_char),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         call_result = zend_call_method_if_exists(
             (*us).object.value.obj as *mut zend_object,
@@ -3260,7 +3260,7 @@ unsafe extern "C" fn php_userstreamop_write(
     let mut __s: *mut zend_string = zend_string_init(
         buf as *mut ::core::ffi::c_char,
         count,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3269,7 +3269,7 @@ unsafe extern "C" fn php_userstreamop_write(
     let mut func_name: *mut zend_string = zend_string_init(
         b"stream_write\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"stream_write\0" as *const u8 as *const ::core::ffi::c_char),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     let mut call_result: zend_result = zend_call_method_if_exists(
         (*us).object.value.obj as *mut zend_object,
@@ -3346,7 +3346,7 @@ unsafe extern "C" fn php_userstreamop_read(
     let mut func_name: *mut zend_string = zend_string_init(
         b"stream_read\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"stream_read\0" as *const u8 as *const ::core::ffi::c_char),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     let mut call_result: zend_result = zend_call_method_if_exists(
         (*us).object.value.obj as *mut zend_object,
@@ -3402,7 +3402,7 @@ unsafe extern "C" fn php_userstreamop_read(
                 func_name = zend_string_init(
                     b"stream_eof\0" as *const u8 as *const ::core::ffi::c_char,
                     strlen(b"stream_eof\0" as *const u8 as *const ::core::ffi::c_char),
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 ) as *mut zend_string;
                 call_result = zend_call_method_if_exists(
                     (*us).object.value.obj as *mut zend_object,
@@ -3459,7 +3459,7 @@ unsafe extern "C" fn php_userstreamop_close(
     let mut func_name: *mut zend_string = zend_string_init(
         b"stream_close\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"stream_close\0" as *const u8 as *const ::core::ffi::c_char),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     zend_call_method_if_exists(
         (*us).object.value.obj as *mut zend_object,
@@ -3487,7 +3487,7 @@ unsafe extern "C" fn php_userstreamop_flush(mut stream: *mut php_stream) -> ::co
     let mut func_name: *mut zend_string = zend_string_init(
         b"stream_flush\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"stream_flush\0" as *const u8 as *const ::core::ffi::c_char),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     let mut call_result: zend_result = zend_call_method_if_exists(
         (*us).object.value.obj as *mut zend_object,
@@ -3542,7 +3542,7 @@ unsafe extern "C" fn php_userstreamop_seek(
     let mut func_name: *mut zend_string = zend_string_init(
         b"stream_seek\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"stream_seek\0" as *const u8 as *const ::core::ffi::c_char),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     let mut call_result: zend_result = zend_call_method_if_exists(
         (*us).object.value.obj as *mut zend_object,
@@ -3571,7 +3571,7 @@ unsafe extern "C" fn php_userstreamop_seek(
             func_name = zend_string_init(
                 b"stream_tell\0" as *const u8 as *const ::core::ffi::c_char,
                 strlen(b"stream_tell\0" as *const u8 as *const ::core::ffi::c_char),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             call_result = zend_call_method_if_exists(
                 (*us).object.value.obj as *mut zend_object,
@@ -3737,7 +3737,7 @@ unsafe extern "C" fn php_userstreamop_stat(
     let mut func_name: *mut zend_string = zend_string_init(
         b"stream_stat\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"stream_stat\0" as *const u8 as *const ::core::ffi::c_char),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     let mut call_result: zend_result = zend_call_method_if_exists(
         (*us).object.value.obj as *mut zend_object,
@@ -3786,7 +3786,7 @@ unsafe extern "C" fn user_stream_set_check_liveliness(
     let mut func_name: *mut zend_string = zend_string_init(
         b"stream_eof\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"stream_eof\0" as *const u8 as *const ::core::ffi::c_char),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     let mut call_result: zend_result = zend_call_method_if_exists(
         (*us).object.value.obj as *mut zend_object,
@@ -3874,7 +3874,7 @@ unsafe extern "C" fn user_stream_set_locking(
     let mut func_name: *mut zend_string = zend_string_init(
         b"stream_lock\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"stream_lock\0" as *const u8 as *const ::core::ffi::c_char),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     let mut call_result: zend_result = zend_call_method_if_exists(
         (*us).object.value.obj as *mut zend_object,
@@ -3924,7 +3924,7 @@ unsafe extern "C" fn user_stream_set_truncation(
     let mut func_name: *mut zend_string = zend_string_init(
         b"stream_truncate\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"stream_truncate\0" as *const u8 as *const ::core::ffi::c_char),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     if value == PHP_STREAM_TRUNCATE_SUPPORTED {
         let mut zstr: zval = _zval_struct {
@@ -4078,7 +4078,7 @@ unsafe extern "C" fn user_stream_set_option(
     let mut func_name: *mut zend_string = zend_string_init(
         b"stream_set_option\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"stream_set_option\0" as *const u8 as *const ::core::ffi::c_char),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     let mut call_result: zend_result = zend_call_method_if_exists(
         (*us).object.value.obj as *mut zend_object,
@@ -4170,13 +4170,13 @@ unsafe extern "C" fn user_wrapper_unlink(
     let mut __z: *mut zval =
         (&raw mut args as *mut zval).offset(0 as ::core::ffi::c_int as isize) as *mut zval;
     let mut __s: *mut zend_string =
-        zend_string_init(_s, strlen(_s), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+        zend_string_init(_s, strlen(_s), false) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     let mut func_name: *mut zend_string = zend_string_init(
         b"unlink\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"unlink\0" as *const u8 as *const ::core::ffi::c_char),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     let mut call_result: zend_result = zend_call_method_if_exists(
         object.value.obj as *mut zend_object,
@@ -4242,20 +4242,20 @@ unsafe extern "C" fn user_wrapper_rename(
     let mut __z: *mut zval =
         (&raw mut args as *mut zval).offset(0 as ::core::ffi::c_int as isize) as *mut zval;
     let mut __s: *mut zend_string =
-        zend_string_init(_s, strlen(_s), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+        zend_string_init(_s, strlen(_s), false) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     let mut _s_0: *const ::core::ffi::c_char = url_to;
     let mut __z_0: *mut zval =
         (&raw mut args as *mut zval).offset(1 as ::core::ffi::c_int as isize) as *mut zval;
     let mut __s_0: *mut zend_string =
-        zend_string_init(_s_0, strlen(_s_0), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+        zend_string_init(_s_0, strlen(_s_0), false) as *mut zend_string;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     let mut func_name: *mut zend_string = zend_string_init(
         b"rename\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"rename\0" as *const u8 as *const ::core::ffi::c_char),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     let mut call_result: zend_result = zend_call_method_if_exists(
         object.value.obj as *mut zend_object,
@@ -4324,7 +4324,7 @@ unsafe extern "C" fn user_wrapper_mkdir(
     let mut __z: *mut zval =
         (&raw mut args as *mut zval).offset(0 as ::core::ffi::c_int as isize) as *mut zval;
     let mut __s: *mut zend_string =
-        zend_string_init(_s, strlen(_s), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+        zend_string_init(_s, strlen(_s), false) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     let mut __z_0: *mut zval =
@@ -4338,7 +4338,7 @@ unsafe extern "C" fn user_wrapper_mkdir(
     let mut func_name: *mut zend_string = zend_string_init(
         b"mkdir\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"mkdir\0" as *const u8 as *const ::core::ffi::c_char),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     let mut call_result: zend_result = zend_call_method_if_exists(
         object.value.obj as *mut zend_object,
@@ -4403,7 +4403,7 @@ unsafe extern "C" fn user_wrapper_rmdir(
     let mut __z: *mut zval =
         (&raw mut args as *mut zval).offset(0 as ::core::ffi::c_int as isize) as *mut zval;
     let mut __s: *mut zend_string =
-        zend_string_init(_s, strlen(_s), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+        zend_string_init(_s, strlen(_s), false) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     let mut __z_0: *mut zval =
@@ -4413,7 +4413,7 @@ unsafe extern "C" fn user_wrapper_rmdir(
     let mut func_name: *mut zend_string = zend_string_init(
         b"rmdir\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"rmdir\0" as *const u8 as *const ::core::ffi::c_char),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     let mut call_result: zend_result = zend_call_method_if_exists(
         object.value.obj as *mut zend_object,
@@ -4473,7 +4473,7 @@ unsafe extern "C" fn user_wrapper_metadata(
     let mut ret: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     match option {
         PHP_STREAM_META_TOUCH => {
-            let mut __arr: *mut zend_array = if 0 != 0 {
+            let mut __arr: *mut zend_array = if false {
                 if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                     _zend_new_array_0() as *mut zend_array
                 } else {
@@ -4513,7 +4513,7 @@ unsafe extern "C" fn user_wrapper_metadata(
             let mut __z_1: *mut zval =
                 (&raw mut args as *mut zval).offset(2 as ::core::ffi::c_int as isize) as *mut zval;
             let mut __s: *mut zend_string =
-                zend_string_init(_s, strlen(_s), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+                zend_string_init(_s, strlen(_s), false) as *mut zend_string;
             (*__z_1).value.str_0 = __s as *mut zend_string;
             (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
         }
@@ -4539,7 +4539,7 @@ unsafe extern "C" fn user_wrapper_metadata(
     let mut __z_2: *mut zval =
         (&raw mut args as *mut zval).offset(0 as ::core::ffi::c_int as isize) as *mut zval;
     let mut __s_0: *mut zend_string =
-        zend_string_init(_s_0, strlen(_s_0), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+        zend_string_init(_s_0, strlen(_s_0), false) as *mut zend_string;
     (*__z_2).value.str_0 = __s_0 as *mut zend_string;
     (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
     let mut __z_3: *mut zval =
@@ -4549,7 +4549,7 @@ unsafe extern "C" fn user_wrapper_metadata(
     let mut func_name: *mut zend_string = zend_string_init(
         b"stream_metadata\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"stream_metadata\0" as *const u8 as *const ::core::ffi::c_char),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     let mut call_result: zend_result = zend_call_method_if_exists(
         object.value.obj as *mut zend_object,
@@ -4618,7 +4618,7 @@ unsafe extern "C" fn user_wrapper_stat_url(
     let mut __z: *mut zval =
         (&raw mut args as *mut zval).offset(0 as ::core::ffi::c_int as isize) as *mut zval;
     let mut __s: *mut zend_string =
-        zend_string_init(_s, strlen(_s), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+        zend_string_init(_s, strlen(_s), false) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     let mut __z_0: *mut zval =
@@ -4628,7 +4628,7 @@ unsafe extern "C" fn user_wrapper_stat_url(
     let mut func_name: *mut zend_string = zend_string_init(
         b"url_stat\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"url_stat\0" as *const u8 as *const ::core::ffi::c_char),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     let mut call_result: zend_result = zend_call_method_if_exists(
         object.value.obj as *mut zend_object,
@@ -4689,7 +4689,7 @@ unsafe extern "C" fn php_userstreamop_readdir(
     let mut func_name: *mut zend_string = zend_string_init(
         b"dir_readdir\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"dir_readdir\0" as *const u8 as *const ::core::ffi::c_char),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     let mut call_result: zend_result = zend_call_method_if_exists(
         (*us).object.value.obj as *mut zend_object,
@@ -4760,7 +4760,7 @@ unsafe extern "C" fn php_userstreamop_closedir(
     let mut func_name: *mut zend_string = zend_string_init(
         b"dir_closedir\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"dir_closedir\0" as *const u8 as *const ::core::ffi::c_char),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     zend_call_method_if_exists(
         (*us).object.value.obj as *mut zend_object,
@@ -4791,7 +4791,7 @@ unsafe extern "C" fn php_userstreamop_rewinddir(
     let mut func_name: *mut zend_string = zend_string_init(
         b"dir_rewinddir\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"dir_rewinddir\0" as *const u8 as *const ::core::ffi::c_char),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     zend_call_method_if_exists(
         (*us).object.value.obj as *mut zend_object,
@@ -4842,7 +4842,7 @@ unsafe extern "C" fn php_userstreamop_cast(
     let mut func_name: *mut zend_string = zend_string_init(
         b"stream_cast\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"stream_cast\0" as *const u8 as *const ::core::ffi::c_char),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     let mut call_result: zend_result = zend_call_method_if_exists(
         (*us).object.value.obj as *mut zend_object,
