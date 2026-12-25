@@ -2499,7 +2499,7 @@ pub unsafe extern "C" fn dce_optimize_op_array(
             i = (ZEND_BITSET_ELM_SIZE as usize)
                 .wrapping_mul(8 as usize)
                 .wrapping_mul(_i_0 as usize) as ::core::ffi::c_int;
-            while _x != 0 as zend_ulong {
+            while crate::zend_type_core::value_is_nonzero(_x) {
                 if !(_x & 1 as zend_ulong == 0) {
                     removed_ops += dce_instr(
                         &raw mut ctx,

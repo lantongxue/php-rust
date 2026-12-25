@@ -1955,7 +1955,7 @@ unsafe extern "C" fn zend_ssa_remove_nops(
         }
         b = blocks;
         while b < blocks_end {
-            if (*b).flags & ZEND_BB_REACHABLE as uint32_t != 0 && (*b).len != 0 as uint32_t {
+            if (*b).flags & ZEND_BB_REACHABLE as uint32_t != 0 && crate::zend_type_core::value_is_nonzero((*b).len) {
                 let mut opline_0: *mut zend_op = (*op_array)
                     .opcodes
                     .offset((*b).start as isize)
@@ -2311,7 +2311,7 @@ pub unsafe extern "C" fn zend_dfa_optimize_calls(
                                     ),
                             );
                         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-                        while _count > 0 as uint32_t {
+                        while crate::zend_type_core::value_is_positive(_count) {
                             if !((zval_get_type(_z) as ::core::ffi::c_int
                                 == 0 as ::core::ffi::c_int)
                                 as ::core::ffi::c_int
@@ -2354,7 +2354,7 @@ pub unsafe extern "C" fn zend_dfa_optimize_calls(
                                     ),
                             );
                         let mut _z_0: *mut zval = (*__ht_0).c2rust_unnamed.arPacked as *mut zval;
-                        while _count_0 > 0 as uint32_t {
+                        while crate::zend_type_core::value_is_positive(_count_0) {
                             if !((zval_get_type(_z_0) as ::core::ffi::c_int
                                 == 0 as ::core::ffi::c_int)
                                 as ::core::ffi::c_int
@@ -2486,7 +2486,7 @@ unsafe extern "C" fn compress_block(
     mut op_array: *mut zend_op_array,
     mut block: *mut zend_basic_block,
 ) {
-    while (*block).len > 0 as uint32_t {
+    while crate::zend_type_core::value_is_positive((*block).len) {
         let mut opline: *mut zend_op = (*op_array).opcodes.offset(
             (*block)
                 .start
@@ -2591,7 +2591,7 @@ unsafe extern "C" fn zend_ssa_replace_control_link(
         }
         i += 1;
     }
-    if (*src).len > 0 as uint32_t {
+    if crate::zend_type_core::value_is_positive((*src).len) {
         opline = (*op_array)
             .opcodes
             .offset((*src).start as isize)
@@ -2673,7 +2673,7 @@ unsafe extern "C" fn zend_ssa_replace_control_link(
                     ),
                 );
                 let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-                while _count > 0 as uint32_t {
+                while crate::zend_type_core::value_is_positive(_count) {
                     if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0)
@@ -2741,7 +2741,7 @@ unsafe extern "C" fn zend_ssa_unlink_block(
                 .blocks
                 .offset(*predecessors.offset(0 as ::core::ffi::c_int as isize) as isize)
                 as *mut zend_basic_block;
-            if (*pred_block).len > 0 as uint32_t
+            if crate::zend_type_core::value_is_positive((*pred_block).len)
                 && (*pred_block).flags & ZEND_BB_REACHABLE as uint32_t != 0
             {
                 if ((*(*op_array).opcodes.offset(
@@ -2819,7 +2819,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
             (*ssa).cfg.blocks.offset(block_num as isize) as *mut zend_basic_block;
         if !((*block).flags & ZEND_BB_REACHABLE as uint32_t == 0) {
             compress_block(op_array, block);
-            if (*block).len == 0 as uint32_t {
+            if crate::zend_type_core::value_is_zero((*block).len) {
                 zend_ssa_unlink_block(op_array, ssa, block, block_num);
             }
         }
@@ -3314,7 +3314,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                         3334301343165654039 => {}
                                         _ => {
                                             compress_block(op_array, block_0);
-                                            if (*block_0).len == 0 as uint32_t {
+                                            if crate::zend_type_core::value_is_zero((*block_0).len) {
                                                 if block_num > 0 as ::core::ffi::c_int {
                                                     zend_ssa_unlink_block(
                                                         op_array, ssa, block_0, block_num,
@@ -3798,7 +3798,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                         3334301343165654039 => {}
                                         _ => {
                                             compress_block(op_array, block_0);
-                                            if (*block_0).len == 0 as uint32_t {
+                                            if crate::zend_type_core::value_is_zero((*block_0).len) {
                                                 if block_num > 0 as ::core::ffi::c_int {
                                                     zend_ssa_unlink_block(
                                                         op_array, ssa, block_0, block_num,
@@ -4282,7 +4282,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                         3334301343165654039 => {}
                                         _ => {
                                             compress_block(op_array, block_0);
-                                            if (*block_0).len == 0 as uint32_t {
+                                            if crate::zend_type_core::value_is_zero((*block_0).len) {
                                                 if block_num > 0 as ::core::ffi::c_int {
                                                     zend_ssa_unlink_block(
                                                         op_array, ssa, block_0, block_num,
@@ -4766,7 +4766,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                         3334301343165654039 => {}
                                         _ => {
                                             compress_block(op_array, block_0);
-                                            if (*block_0).len == 0 as uint32_t {
+                                            if crate::zend_type_core::value_is_zero((*block_0).len) {
                                                 if block_num > 0 as ::core::ffi::c_int {
                                                     zend_ssa_unlink_block(
                                                         op_array, ssa, block_0, block_num,
@@ -5250,7 +5250,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                         3334301343165654039 => {}
                                         _ => {
                                             compress_block(op_array, block_0);
-                                            if (*block_0).len == 0 as uint32_t {
+                                            if crate::zend_type_core::value_is_zero((*block_0).len) {
                                                 if block_num > 0 as ::core::ffi::c_int {
                                                     zend_ssa_unlink_block(
                                                         op_array, ssa, block_0, block_num,
@@ -5734,7 +5734,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                         3334301343165654039 => {}
                                         _ => {
                                             compress_block(op_array, block_0);
-                                            if (*block_0).len == 0 as uint32_t {
+                                            if crate::zend_type_core::value_is_zero((*block_0).len) {
                                                 if block_num > 0 as ::core::ffi::c_int {
                                                     zend_ssa_unlink_block(
                                                         op_array, ssa, block_0, block_num,
@@ -6218,7 +6218,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                         3334301343165654039 => {}
                                         _ => {
                                             compress_block(op_array, block_0);
-                                            if (*block_0).len == 0 as uint32_t {
+                                            if crate::zend_type_core::value_is_zero((*block_0).len) {
                                                 if block_num > 0 as ::core::ffi::c_int {
                                                     zend_ssa_unlink_block(
                                                         op_array, ssa, block_0, block_num,
@@ -6702,7 +6702,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                         3334301343165654039 => {}
                                         _ => {
                                             compress_block(op_array, block_0);
-                                            if (*block_0).len == 0 as uint32_t {
+                                            if crate::zend_type_core::value_is_zero((*block_0).len) {
                                                 if block_num > 0 as ::core::ffi::c_int {
                                                     zend_ssa_unlink_block(
                                                         op_array, ssa, block_0, block_num,
@@ -7186,7 +7186,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                         3334301343165654039 => {}
                                         _ => {
                                             compress_block(op_array, block_0);
-                                            if (*block_0).len == 0 as uint32_t {
+                                            if crate::zend_type_core::value_is_zero((*block_0).len) {
                                                 if block_num > 0 as ::core::ffi::c_int {
                                                     zend_ssa_unlink_block(
                                                         op_array, ssa, block_0, block_num,
@@ -7670,7 +7670,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                         3334301343165654039 => {}
                                         _ => {
                                             compress_block(op_array, block_0);
-                                            if (*block_0).len == 0 as uint32_t {
+                                            if crate::zend_type_core::value_is_zero((*block_0).len) {
                                                 if block_num > 0 as ::core::ffi::c_int {
                                                     zend_ssa_unlink_block(
                                                         op_array, ssa, block_0, block_num,
@@ -7916,7 +7916,7 @@ pub unsafe extern "C" fn zend_dfa_optimize_op_array(
                                 & (MAY_BE_ANY | MAY_BE_UNDEF) as uint32_t
                                 == MAY_BE_LONG as uint32_t
                                 && (*zv_1).u1.type_info == IS_LONG as uint32_t
-                                && (*zv_1).value.lval == 0 as zend_long
+                                && crate::zend_type_core::value_is_zero((*zv_1).value.lval)
                                 || _ssa_op2_info(op_array, ssa, opline, ssa_op)
                                     & (MAY_BE_ANY | MAY_BE_UNDEF) as uint32_t
                                     == MAY_BE_DOUBLE as uint32_t
@@ -7987,7 +7987,7 @@ pub unsafe extern "C" fn zend_dfa_optimize_op_array(
                                 & (MAY_BE_ANY | MAY_BE_UNDEF) as uint32_t
                                 == MAY_BE_LONG as uint32_t
                                 && (*zv_2).u1.type_info == IS_LONG as uint32_t
-                                && (*zv_2).value.lval == 0 as zend_long
+                                && crate::zend_type_core::value_is_zero((*zv_2).value.lval)
                                 || _ssa_op1_info(op_array, ssa, opline, ssa_op)
                                     & (MAY_BE_ANY | MAY_BE_UNDEF) as uint32_t
                                     == MAY_BE_DOUBLE as uint32_t

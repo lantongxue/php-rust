@@ -1454,13 +1454,13 @@ unsafe extern "C" fn zend_memnstr(
 ) -> *const ::core::ffi::c_char {
     let mut p: *const ::core::ffi::c_char = haystack;
     let mut off_s: size_t = 0;
-    if needle_len == 1 as size_t {
+    if crate::zend_type_core::value_is_one(needle_len) {
         return memchr(
             p as *const ::core::ffi::c_void,
             *needle as ::core::ffi::c_int,
             end.offset_from(p) as ::core::ffi::c_long as size_t,
         ) as *const ::core::ffi::c_char;
-    } else if (needle_len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    } else if (crate::zend_type_core::value_is_zero(needle_len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return p;
     }
     off_s = end.offset_from(p) as ::core::ffi::c_long as size_t;

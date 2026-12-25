@@ -757,7 +757,7 @@ pub unsafe extern "C" fn zend_llist_sort(
         ::core::ptr::null_mut::<*mut zend_llist_element>();
     let mut element: *mut zend_llist_element = ::core::ptr::null_mut::<zend_llist_element>();
     let mut ptr: *mut *mut zend_llist_element = ::core::ptr::null_mut::<*mut zend_llist_element>();
-    if (*l).count == 0 as size_t {
+    if crate::zend_type_core::value_is_zero((*l).count) {
         return;
     }
     elements = (if 0 != 0 {

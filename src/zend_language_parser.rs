@@ -17282,7 +17282,7 @@ unsafe extern "C" fn zend_yytnamerr(
             toktype = toktype.offset(1);
             toktype_len = toktype_len.wrapping_sub(2 as size_t);
         }
-        if toktype_len > 0 as size_t && *toktype as ::core::ffi::c_int == '\'' as i32 {
+        if crate::zend_type_core::value_is_positive(toktype_len) && *toktype as ::core::ffi::c_int == '\'' as i32 {
             if crate::zend_type_core::ptr_is_present(yyres.is_null()) {
                 snprintf(
                     &raw mut buffer as *mut ::core::ffi::c_char,
@@ -17299,7 +17299,7 @@ unsafe extern "C" fn zend_yytnamerr(
         }
         tokcontent = language_scanner_globals.yy_text;
         tokcontent_len = language_scanner_globals.yy_leng as size_t;
-        if tokcontent_len == 1 as size_t
+        if crate::zend_type_core::value_is_one(tokcontent_len)
             && strcmp(
                 yystr,
                 b"\"invalid character\"\0" as *const u8 as *const ::core::ffi::c_char,
@@ -17326,7 +17326,7 @@ unsafe extern "C" fn zend_yytnamerr(
             tokcontent_len =
                 tokcontent_end.offset_from(tokcontent) as ::core::ffi::c_long as size_t;
         }
-        if tokcontent_len > 0 as size_t
+        if crate::zend_type_core::value_is_positive(tokcontent_len)
             && strcmp(
                 yystr,
                 b"\"quoted string\"\0" as *const u8 as *const ::core::ffi::c_char,
@@ -17342,14 +17342,14 @@ unsafe extern "C" fn zend_yytnamerr(
                     .wrapping_sub(1 as usize) as size_t;
             }
         }
-        if tokcontent_len > 0 as size_t
+        if crate::zend_type_core::value_is_positive(tokcontent_len)
             && (*tokcontent as ::core::ffi::c_int == '\'' as i32
                 || *tokcontent as ::core::ffi::c_int == '"' as i32)
         {
             tokcontent = tokcontent.offset(1);
             tokcontent_len = tokcontent_len.wrapping_sub(1);
         }
-        if tokcontent_len > 0 as size_t
+        if crate::zend_type_core::value_is_positive(tokcontent_len)
             && (*tokcontent.offset(tokcontent_len.wrapping_sub(1 as size_t) as isize)
                 as ::core::ffi::c_int
                 == '\'' as i32

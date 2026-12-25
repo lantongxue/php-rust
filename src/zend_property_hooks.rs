@@ -1998,7 +1998,7 @@ unsafe extern "C" fn zho_build_properties_ex(
         pce_0 = (*pce_0).c2rust_unnamed.parent as *mut zend_class_entry;
     }
     i -= 1;
-    while i >= 0 as int32_t {
+    while crate::zend_type_core::value_is_nonnegative(i) {
         let mut pce_1: *mut zend_class_entry = *parents.offset(i as isize);
         let mut prop_info: *mut zend_property_info = ::core::ptr::null_mut::<zend_property_info>();
         let mut __ht: *const HashTable = &raw mut (*pce_1).properties_info;
@@ -2112,7 +2112,7 @@ unsafe extern "C" fn zho_build_properties_ex(
             .offset((_idx as size_t).wrapping_mul(_size) as isize)
             as *mut zval;
         let mut _count: uint32_t = (*__ht_0).nNumUsed.wrapping_sub(_idx);
-        while _count > 0 as uint32_t {
+        while crate::zend_type_core::value_is_positive(_count) {
             let mut _z_0: *mut zval = __z;
             if (*__ht_0).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z = __z.offset(1);

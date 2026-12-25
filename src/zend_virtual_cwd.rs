@@ -626,7 +626,7 @@ pub unsafe extern "C" fn virtual_cwd_deactivate() {
 pub unsafe extern "C" fn virtual_getcwd_ex(mut length: *mut size_t) -> *mut ::core::ffi::c_char {
     let mut state: *mut cwd_state = ::core::ptr::null_mut::<cwd_state>();
     state = &raw mut cwd_globals.cwd;
-    if (*state).cwd_length == 0 as size_t {
+    if crate::zend_type_core::value_is_zero((*state).cwd_length) {
         let mut retval: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *length = 1 as size_t;
         retval = (if 0 != 0 {
@@ -1015,7 +1015,7 @@ unsafe extern "C" fn tsrm_realpath_r(
             || i.wrapping_add(1 as size_t) == len
                 && *path.offset(i as isize) as ::core::ffi::c_int == '.' as i32
         {
-            len = if (i > 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            len = if (crate::zend_type_core::value_is_positive(i)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 i.wrapping_sub(1 as size_t)
             } else {
                 0 as size_t
@@ -1052,7 +1052,7 @@ unsafe extern "C" fn tsrm_realpath_r(
                         j = j.wrapping_sub(1);
                     }
                     if crate::zend_type_core::value_is_zero(start) {
-                        if j == 0 as size_t
+                        if crate::zend_type_core::value_is_zero(j)
                             && *path.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                                 == '.' as i32
                             && *path.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
@@ -1067,7 +1067,7 @@ unsafe extern "C" fn tsrm_realpath_r(
                             *path.offset(5 as ::core::ffi::c_int as isize) =
                                 DEFAULT_SLASH as ::core::ffi::c_char;
                             j = 5 as size_t;
-                        } else if j > 0 as size_t
+                        } else if crate::zend_type_core::value_is_positive(j)
                             && *path.offset(j.wrapping_add(1 as size_t) as isize)
                                 as ::core::ffi::c_int
                                 == '.' as i32
@@ -1368,7 +1368,7 @@ pub unsafe extern "C" fn virtual_file_ex(
         return 1 as ::core::ffi::c_int;
     }
     if !(*path.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '/' as i32) {
-        if (*state).cwd_length == 0 as size_t {
+        if crate::zend_type_core::value_is_zero((*state).cwd_length) {
             start = 0 as size_t;
             memcpy(
                 &raw mut resolved_path as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
@@ -1423,7 +1423,7 @@ pub unsafe extern "C" fn virtual_file_ex(
         );
     }
     add_slash = use_realpath != CWD_REALPATH
-        && path_length > 0 as size_t
+        && crate::zend_type_core::value_is_positive(path_length)
         && resolved_path[path_length.wrapping_sub(1 as size_t) as usize] as ::core::ffi::c_int
             == '/' as i32;
     t = (if crate::zend_type_core::value_is_nonzero(cwd_globals.realpath_cache_ttl) {
@@ -1604,7 +1604,7 @@ pub unsafe extern "C" fn virtual_chdir_file(
     let mut temp: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut retval: ::core::ffi::c_int = 0;
     let mut use_heap: bool = false;
-    if length == 0 as size_t {
+    if crate::zend_type_core::value_is_zero(length) {
         return 1 as ::core::ffi::c_int;
     }
     loop {
@@ -1619,7 +1619,7 @@ pub unsafe extern "C" fn virtual_chdir_file(
         *__errno_location() = ENOENT;
         return -(1 as ::core::ffi::c_int);
     }
-    if length == 0 as size_t
+    if crate::zend_type_core::value_is_zero(length)
         && *path.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '/' as i32
     {
         length = length.wrapping_add(1);
@@ -3854,7 +3854,7 @@ pub unsafe extern "C" fn virtual_popen(
         b"cd \0" as *const u8 as *const ::core::ffi::c_char as *const ::core::ffi::c_void,
         (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t).wrapping_sub(1 as size_t),
     ) as *mut ::core::ffi::c_char;
-    if cwd_globals.cwd.cwd_length == 0 as size_t {
+    if crate::zend_type_core::value_is_zero(cwd_globals.cwd.cwd_length) {
         let fresh7 = ptr;
         ptr = ptr.offset(1);
         *fresh7 = DEFAULT_SLASH as ::core::ffi::c_char;

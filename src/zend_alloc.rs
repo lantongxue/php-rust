@@ -2403,7 +2403,7 @@ unsafe extern "C" fn zend_mm_chunk_alloc_int(
             return NULL_0;
         }
         offset = ptr as size_t & alignment.wrapping_sub(1 as size_t);
-        if offset != 0 as size_t {
+        if crate::zend_type_core::value_is_nonzero(offset) {
             offset = alignment.wrapping_sub(offset);
             zend_mm_munmap(ptr, offset);
             ptr = (ptr as *mut ::core::ffi::c_char).offset(offset as isize)
@@ -2564,7 +2564,7 @@ unsafe extern "C" fn zend_mm_alloc_pages(
                 } else {
                     page_num = i.wrapping_add(zend_mm_bitset_nts(tmp) as uint32_t);
                     tmp &= tmp.wrapping_add(1 as zend_mm_bitset);
-                    while tmp == 0 as zend_mm_bitset {
+                    while crate::zend_type_core::value_is_zero(tmp) {
                         i = (i as ::core::ffi::c_ulong)
                             .wrapping_add(ZEND_MM_BITSET_LEN as ::core::ffi::c_ulong)
                             as uint32_t as uint32_t;
@@ -3085,7 +3085,7 @@ unsafe extern "C" fn zend_mm_free_heap(
         & ((2 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int
             * 1024 as ::core::ffi::c_int) as size_t)
             .wrapping_sub(1 as size_t);
-    if (page_offset == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (crate::zend_type_core::value_is_zero(page_offset)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         if crate::zend_type_core::ptr_is_present(ptr.is_null()) {
             zend_mm_free_huge(heap, ptr);
         }
@@ -3137,7 +3137,7 @@ unsafe extern "C" fn zend_mm_size(
         & ((2 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int
             * 1024 as ::core::ffi::c_int) as size_t)
             .wrapping_sub(1 as size_t);
-    if (page_offset == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (crate::zend_type_core::value_is_zero(page_offset)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return zend_mm_get_huge_block_size(heap, ptr)
     } else {
         let mut chunk: *mut zend_mm_chunk = ::core::ptr::null_mut::<zend_mm_chunk>();
@@ -3274,7 +3274,7 @@ unsafe extern "C" fn zend_mm_realloc_heap(
         & ((2 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int
             * 1024 as ::core::ffi::c_int) as size_t)
             .wrapping_sub(1 as size_t);
-    if (page_offset == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (crate::zend_type_core::value_is_zero(page_offset)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         if crate::zend_type_core::ptr_is_absent(ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             return _zend_mm_alloc(heap, size)
         } else {
@@ -5917,7 +5917,7 @@ unsafe extern "C" fn scale_by_percent(
     mut value: size_t,
     mut percent: zend_long,
 ) -> size_t {
-    if percent <= 0 as zend_long {
+    if crate::zend_type_core::value_is_nonpositive(percent) {
         return 0 as size_t;
     }
     let mut p: size_t = percent as size_t;
@@ -6294,7 +6294,7 @@ unsafe extern "C" fn tracked_free_all(mut heap: *mut zend_mm_heap) {
         as *mut ::core::ffi::c_char)
         .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
     let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-    while _count > 0 as uint32_t {
+    while crate::zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z;
         if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
             __z = __z.offset(1);

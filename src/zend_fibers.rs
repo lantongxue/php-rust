@@ -2593,7 +2593,7 @@ unsafe extern "C" fn zend_fiber_object_gc(
                                     ),
                             );
                         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-                        while _count > 0 as uint32_t {
+                        while crate::zend_type_core::value_is_positive(_count) {
                             if !((zval_get_type(_z) as ::core::ffi::c_int
                                 == 0 as ::core::ffi::c_int)
                                 as ::core::ffi::c_int
@@ -2771,7 +2771,7 @@ pub unsafe extern "C" fn zim_Fiber_start(
             (ZEND_CALL_FRAME_SLOT + (0 as ::core::ffi::c_int - 1 as ::core::ffi::c_int)) as isize,
         );
         let mut _num_varargs: uint32_t = _num_args.wrapping_sub(_i);
-        if (_num_varargs > 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if (crate::zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             (*fiber).fci.params = _real_arg.offset(1 as ::core::ffi::c_int as isize) as *mut zval;
             (*fiber).fci.param_count = _num_varargs;
         } else {
@@ -3113,7 +3113,7 @@ pub unsafe extern "C" fn zim_Fiber_isStarted(
     mut return_value: *mut zval,
 ) {
     let mut fiber: *mut zend_fiber = ::core::ptr::null_mut::<zend_fiber>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3135,7 +3135,7 @@ pub unsafe extern "C" fn zim_Fiber_isSuspended(
     mut return_value: *mut zval,
 ) {
     let mut fiber: *mut zend_fiber = ::core::ptr::null_mut::<zend_fiber>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3158,7 +3158,7 @@ pub unsafe extern "C" fn zim_Fiber_isRunning(
     mut return_value: *mut zval,
 ) {
     let mut fiber: *mut zend_fiber = ::core::ptr::null_mut::<zend_fiber>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3181,7 +3181,7 @@ pub unsafe extern "C" fn zim_Fiber_isTerminated(
     mut return_value: *mut zval,
 ) {
     let mut fiber: *mut zend_fiber = ::core::ptr::null_mut::<zend_fiber>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3204,7 +3204,7 @@ pub unsafe extern "C" fn zim_Fiber_getReturn(
 ) {
     let mut fiber: *mut zend_fiber = ::core::ptr::null_mut::<zend_fiber>();
     let mut message: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3264,7 +3264,7 @@ pub unsafe extern "C" fn zim_Fiber_getCurrent(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {

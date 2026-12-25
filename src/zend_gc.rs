@@ -1946,7 +1946,7 @@ pub unsafe extern "C" fn gc_possible_root(mut ref_0: *mut zend_refcounted) {
     if gc_globals.gc_protected as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return;
     }
-    if (gc_globals.unused != 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (crate::zend_type_core::value_is_nonzero(gc_globals.unused)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         idx = gc_fetch_unused();
     } else if (gc_globals.first_unused < gc_globals.gc_threshold) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -1967,7 +1967,7 @@ pub unsafe extern "C" fn gc_possible_root(mut ref_0: *mut zend_refcounted) {
 unsafe extern "C" fn gc_extra_root(mut ref_0: *mut zend_refcounted) {
     let mut idx: uint32_t = 0;
     let mut newRoot: *mut gc_root_buffer = ::core::ptr::null_mut::<gc_root_buffer>();
-    if (gc_globals.unused != 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (crate::zend_type_core::value_is_nonzero(gc_globals.unused)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         idx = gc_fetch_unused();
     } else if (gc_globals.first_unused != gc_globals.buf_size) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -2048,7 +2048,7 @@ unsafe extern "C" fn gc_scan_black(mut ref_0: *mut zend_refcounted, mut stack: *
                     zend_weakmap_get_object_key_entry_gc(obj, &raw mut table, &raw mut len);
                     n = len as uint32_t;
                     zv = table;
-                    while n != 0 as uint32_t {
+                    while crate::zend_type_core::value_is_nonzero(n) {
                         let mut entry: *mut zval = (*zv).value.ptr as *mut zval;
                         let mut weakmap: *mut zval = zv.offset(1 as ::core::ffi::c_int as isize);
                         if (*entry).u1.type_info
@@ -2105,7 +2105,7 @@ unsafe extern "C" fn gc_scan_black(mut ref_0: *mut zend_refcounted, mut stack: *
                     zend_weakmap_get_key_entry_gc(obj, &raw mut table, &raw mut len);
                     n = len as uint32_t;
                     zv = table;
-                    while n != 0 as uint32_t {
+                    while crate::zend_type_core::value_is_nonzero(n) {
                         let mut key: *mut zval = zv;
                         let mut entry_0: *mut zval =
                             (*zv.offset(1 as ::core::ffi::c_int as isize)).value.ptr as *mut zval;
@@ -2165,7 +2165,7 @@ unsafe extern "C" fn gc_scan_black(mut ref_0: *mut zend_refcounted, mut stack: *
                             (*ht).gc.u.type_info = ((*ht).gc.u.type_info as ::core::ffi::c_uint
                                 & !(GC_COLOR << GC_INFO_SHIFT))
                                 as uint32_t;
-                            while n != 0 as uint32_t {
+                            while crate::zend_type_core::value_is_nonzero(n) {
                                 if (*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE
                                     != 0 as ::core::ffi::c_int
                                 {
@@ -2230,7 +2230,7 @@ unsafe extern "C" fn gc_scan_black(mut ref_0: *mut zend_refcounted, mut stack: *
                     current_block = 993425571616822999;
                 } else {
                     p = zv as *mut Bucket;
-                    while n != 0 as uint32_t {
+                    while crate::zend_type_core::value_is_nonzero(n) {
                         zv = &raw mut (*p).val as *mut zval;
                         if zval_get_type(zv) as ::core::ffi::c_int == IS_INDIRECT {
                             zv = (*zv).value.zv as *mut zval;
@@ -2298,7 +2298,7 @@ unsafe extern "C" fn gc_scan_black(mut ref_0: *mut zend_refcounted, mut stack: *
                     }
                 }
                 _ => {
-                    if !(n != 0 as uint32_t) {
+                    if !(crate::zend_type_core::value_is_nonzero(n)) {
                         current_block = 6552733771315600448;
                         continue;
                     }
@@ -2378,7 +2378,7 @@ unsafe extern "C" fn gc_mark_grey(mut ref_0: *mut zend_refcounted, mut stack: *m
                     zend_weakmap_get_object_key_entry_gc(obj, &raw mut table, &raw mut len);
                     n = len as uint32_t;
                     zv = table;
-                    while n != 0 as uint32_t {
+                    while crate::zend_type_core::value_is_nonzero(n) {
                         let mut entry: *mut zval = (*zv).value.ptr as *mut zval;
                         let mut weakmap: *mut zval = zv.offset(1 as ::core::ffi::c_int as isize);
                         if (*entry).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE
@@ -2421,7 +2421,7 @@ unsafe extern "C" fn gc_mark_grey(mut ref_0: *mut zend_refcounted, mut stack: *m
                     zend_weakmap_get_entry_gc(obj, &raw mut table, &raw mut len);
                     n = len as uint32_t;
                     zv = table;
-                    while n != 0 as uint32_t {
+                    while crate::zend_type_core::value_is_nonzero(n) {
                         let mut entry_0: *mut zval = (*zv).value.ptr as *mut zval;
                         if (*entry_0).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE
                             != 0 as ::core::ffi::c_int
@@ -2465,7 +2465,7 @@ unsafe extern "C" fn gc_mark_grey(mut ref_0: *mut zend_refcounted, mut stack: *m
                             (*ht).gc.u.type_info = (*ht).gc.u.type_info
                                 & !((GC_COLOR as uint32_t) << GC_INFO_SHIFT)
                                 | (0x200000 as uint32_t) << GC_INFO_SHIFT;
-                            while n != 0 as uint32_t {
+                            while crate::zend_type_core::value_is_nonzero(n) {
                                 if (*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE
                                     != 0 as ::core::ffi::c_int
                                 {
@@ -2529,7 +2529,7 @@ unsafe extern "C" fn gc_mark_grey(mut ref_0: *mut zend_refcounted, mut stack: *m
                     current_block = 15462640364611497761;
                 } else {
                     p = (*ht).c2rust_unnamed.arData;
-                    while n != 0 as uint32_t {
+                    while crate::zend_type_core::value_is_nonzero(n) {
                         zv = &raw mut (*p).val as *mut zval;
                         if zval_get_type(zv) as ::core::ffi::c_int == IS_INDIRECT {
                             zv = (*zv).value.zv as *mut zval;
@@ -2595,7 +2595,7 @@ unsafe extern "C" fn gc_mark_grey(mut ref_0: *mut zend_refcounted, mut stack: *m
                     }
                 }
                 _ => {
-                    if !(n != 0 as uint32_t) {
+                    if !(crate::zend_type_core::value_is_nonzero(n)) {
                         current_block = 682285036536613779;
                         continue;
                     }
@@ -2760,7 +2760,7 @@ unsafe extern "C" fn gc_scan(mut ref_0: *mut zend_refcounted, mut stack: *mut gc
                             zend_weakmap_get_object_entry_gc(obj, &raw mut table, &raw mut len);
                             n = len as uint32_t;
                             zv = table;
-                            while n != 0 as uint32_t {
+                            while crate::zend_type_core::value_is_nonzero(n) {
                                 let mut entry: *mut zval = (*zv).value.ptr as *mut zval;
                                 if (*entry).u1.type_info
                                     & (IS_TYPE_COLLECTABLE << Z_TYPE_FLAGS_SHIFT) as uint32_t
@@ -2800,7 +2800,7 @@ unsafe extern "C" fn gc_scan(mut ref_0: *mut zend_refcounted, mut stack: *mut gc
                                     &raw mut _top,
                                     ht as *mut zend_refcounted,
                                 );
-                                while n != 0 as uint32_t {
+                                while crate::zend_type_core::value_is_nonzero(n) {
                                     if (*zv).u1.v.type_flags as ::core::ffi::c_int
                                         & IS_TYPE_COLLECTABLE
                                         != 0 as ::core::ffi::c_int
@@ -2867,7 +2867,7 @@ unsafe extern "C" fn gc_scan(mut ref_0: *mut zend_refcounted, mut stack: *mut gc
                                     current_block = 9353995356876505083;
                                 } else {
                                     p = (*ht).c2rust_unnamed.arData;
-                                    while n != 0 as uint32_t {
+                                    while crate::zend_type_core::value_is_nonzero(n) {
                                         zv = &raw mut (*p).val as *mut zval;
                                         if zval_get_type(zv) as ::core::ffi::c_int == IS_INDIRECT {
                                             zv = (*zv).value.zv as *mut zval;
@@ -2937,7 +2937,7 @@ unsafe extern "C" fn gc_scan(mut ref_0: *mut zend_refcounted, mut stack: *mut gc
                         match current_block {
                             12400209336519961529 => {}
                             _ => {
-                                while n != 0 as uint32_t {
+                                while crate::zend_type_core::value_is_nonzero(n) {
                                     if (*zv).u1.v.type_flags as ::core::ffi::c_int
                                         & IS_TYPE_COLLECTABLE
                                         != 0 as ::core::ffi::c_int
@@ -3109,7 +3109,7 @@ unsafe extern "C" fn gc_collect_white(
                     zend_weakmap_get_object_entry_gc(obj, &raw mut table, &raw mut len);
                     n = len as uint32_t;
                     zv = table;
-                    while n != 0 as uint32_t {
+                    while crate::zend_type_core::value_is_nonzero(n) {
                         let mut entry: *mut zval = (*zv).value.ptr as *mut zval;
                         if (*entry).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE
                             != 0 as ::core::ffi::c_int
@@ -3153,7 +3153,7 @@ unsafe extern "C" fn gc_collect_white(
                     zend_weakmap_get_entry_gc(obj, &raw mut table, &raw mut len);
                     n = len as uint32_t;
                     zv = table;
-                    while n != 0 as uint32_t {
+                    while crate::zend_type_core::value_is_nonzero(n) {
                         let mut entry_0: *mut zval = (*zv).value.ptr as *mut zval;
                         if (*entry_0).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE
                             != 0 as ::core::ffi::c_int
@@ -3202,7 +3202,7 @@ unsafe extern "C" fn gc_collect_white(
                             if zval_gc_info((*ht).gc.u.type_info) == 0 {
                                 gc_add_garbage(ht as *mut zend_refcounted);
                             }
-                            while n != 0 as uint32_t {
+                            while crate::zend_type_core::value_is_nonzero(n) {
                                 if (*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE
                                     != 0 as ::core::ffi::c_int
                                 {
@@ -3270,7 +3270,7 @@ unsafe extern "C" fn gc_collect_white(
                     current_block = 9705665520141849625;
                 } else {
                     p = (*ht).c2rust_unnamed.arData;
-                    while n != 0 as uint32_t {
+                    while crate::zend_type_core::value_is_nonzero(n) {
                         zv = &raw mut (*p).val as *mut zval;
                         if zval_get_type(zv) as ::core::ffi::c_int == IS_INDIRECT {
                             zv = (*zv).value.zv as *mut zval;
@@ -3338,7 +3338,7 @@ unsafe extern "C" fn gc_collect_white(
                     }
                 }
                 _ => {
-                    if !(n != 0 as uint32_t) {
+                    if !(crate::zend_type_core::value_is_nonzero(n)) {
                         current_block = 4336400920984000997;
                         continue;
                     }
@@ -3498,7 +3498,7 @@ unsafe extern "C" fn gc_remove_nested_data_from_buffer(
                             zend_weakmap_get_object_entry_gc(obj, &raw mut table, &raw mut len);
                             n = len as uint32_t;
                             zv = table;
-                            while n != 0 as uint32_t {
+                            while crate::zend_type_core::value_is_nonzero(n) {
                                 let mut entry: *mut zval = (*zv).value.ptr as *mut zval;
                                 if (*entry).u1.type_info
                                     & (IS_TYPE_COLLECTABLE << Z_TYPE_FLAGS_SHIFT) as uint32_t
@@ -3519,7 +3519,7 @@ unsafe extern "C" fn gc_remove_nested_data_from_buffer(
                         n = len as uint32_t;
                         zv = table;
                         if crate::zend_type_core::ptr_is_present(ht.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-                            while n != 0 as uint32_t {
+                            while crate::zend_type_core::value_is_nonzero(n) {
                                 if (*zv).u1.v.type_flags as ::core::ffi::c_int & IS_TYPE_COLLECTABLE
                                     != 0 as ::core::ffi::c_int
                                 {
@@ -3564,7 +3564,7 @@ unsafe extern "C" fn gc_remove_nested_data_from_buffer(
                                     current_block = 3689906465960840878;
                                 } else {
                                     p = (*ht).c2rust_unnamed.arData;
-                                    while n != 0 as uint32_t {
+                                    while crate::zend_type_core::value_is_nonzero(n) {
                                         zv = &raw mut (*p).val as *mut zval;
                                         if zval_get_type(zv) as ::core::ffi::c_int == IS_INDIRECT {
                                             zv = (*zv).value.zv as *mut zval;
@@ -3614,7 +3614,7 @@ unsafe extern "C" fn gc_remove_nested_data_from_buffer(
                         match current_block {
                             5025420249633243896 => {}
                             _ => {
-                                while n != 0 as uint32_t {
+                                while crate::zend_type_core::value_is_nonzero(n) {
                                     if (*zv).u1.v.type_flags as ::core::ffi::c_int
                                         & IS_TYPE_COLLECTABLE
                                         != 0 as ::core::ffi::c_int
@@ -4035,7 +4035,7 @@ pub unsafe extern "C" fn zend_get_gc_buffer_create() -> *mut zend_get_gc_buffer 
 pub unsafe extern "C" fn zend_get_gc_buffer_grow(mut gc_buffer: *mut zend_get_gc_buffer) {
     let mut old_capacity: size_t =
         (*gc_buffer).end.offset_from((*gc_buffer).start) as ::core::ffi::c_long as size_t;
-    let mut new_capacity: size_t = if old_capacity == 0 as size_t {
+    let mut new_capacity: size_t = if crate::zend_type_core::value_is_zero(old_capacity) {
         64 as size_t
     } else {
         old_capacity.wrapping_mul(2 as size_t)

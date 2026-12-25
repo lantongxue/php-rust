@@ -1708,7 +1708,7 @@ pub unsafe extern "C" fn zend_multibyte_set_script_encoding_by_string(
     {
         return FAILURE;
     }
-    if size == 0 as size_t {
+    if crate::zend_type_core::value_is_zero(size) {
         if 1 as ::core::ffi::c_int != 0 {
             free(list as *mut ::core::ffi::c_void);
         } else {

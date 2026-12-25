@@ -160,7 +160,7 @@ pub unsafe extern "C" fn zend_gdb_present() -> bool {
         );
         let mut s: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
         let mut pid: pid_t = 0;
-        if n > 0 as ssize_t {
+        if crate::zend_type_core::value_is_positive(n) {
             buf[n as usize] = 0 as ::core::ffi::c_char;
             s = strstr(
                 &raw mut buf as *mut ::core::ffi::c_char,

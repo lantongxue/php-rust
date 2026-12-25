@@ -2997,7 +2997,7 @@ unsafe extern "C" fn zend_get_property_offset(
             .offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == '\0' as i32) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
-            && (*member).len != 0 as size_t
+            && crate::zend_type_core::value_is_nonzero((*member).len)
         {
             if crate::zend_type_core::value_is_zero(silent) {
                 zend_bad_property_name();
@@ -3171,7 +3171,7 @@ pub unsafe extern "C" fn zend_get_property_info(
             .offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == '\0' as i32) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
-            && (*member).len != 0 as size_t
+            && crate::zend_type_core::value_is_nonzero((*member).len)
         {
             if crate::zend_type_core::value_is_zero(silent) {
                 zend_bad_property_name();
@@ -3446,7 +3446,7 @@ pub unsafe extern "C" fn zend_get_property_guard(
                 != 0
         {
             return &raw mut (*zv).u2.guard;
-        } else if ((*zv).u2.guard == 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+        } else if (crate::zend_type_core::value_is_zero((*zv).u2.guard)) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
             zval_ptr_dtor_str(zv as *mut zval);
@@ -5695,7 +5695,7 @@ unsafe extern "C" fn zif_zend_parent_hook_get_trampoline(
     let mut prop_name: *mut zend_string = (*(*execute_data).func).internal_function.reserved
         [0 as ::core::ffi::c_int as usize]
         as *mut zend_string;
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {

@@ -3131,7 +3131,7 @@ pub unsafe extern "C" fn zend_shutdown_executor_values(mut fast_shutdown: bool) 
             let mut _p: *mut Bucket = (*__ht).c2rust_unnamed.arData.offset(_idx as isize);
             let mut _z: *mut zval = ::core::ptr::null_mut::<zval>();
             _idx = (*__ht).nNumUsed;
-            while _idx > 0 as uint32_t {
+            while crate::zend_type_core::value_is_positive(_idx) {
                 _p = _p.offset(-1);
                 _z = &raw mut (*_p).val as *mut zval;
                 if 0 as ::core::ffi::c_int != 0
@@ -3204,7 +3204,7 @@ pub unsafe extern "C" fn zend_shutdown_executor_values(mut fast_shutdown: bool) 
         let mut _p_0: *mut Bucket = (*__ht_0).c2rust_unnamed.arData.offset(_idx_0 as isize);
         let mut _z_0: *mut zval = ::core::ptr::null_mut::<zval>();
         _idx_0 = (*__ht_0).nNumUsed;
-        while _idx_0 > 0 as uint32_t {
+        while crate::zend_type_core::value_is_positive(_idx_0) {
             _p_0 = _p_0.offset(-1);
             _z_0 = &raw mut (*_p_0).val as *mut zval;
             if 0 as ::core::ffi::c_int != 0
@@ -3258,7 +3258,7 @@ pub unsafe extern "C" fn zend_shutdown_executor_values(mut fast_shutdown: bool) 
         let mut _p_1: *mut Bucket = (*__ht_1).c2rust_unnamed.arData.offset(_idx_1 as isize);
         let mut _z_1: *mut zval = ::core::ptr::null_mut::<zval>();
         _idx_1 = (*__ht_1).nNumUsed;
-        while _idx_1 > 0 as uint32_t {
+        while crate::zend_type_core::value_is_positive(_idx_1) {
             _p_1 = _p_1.offset(-1);
             _z_1 = &raw mut (*_p_1).val as *mut zval;
             if 0 as ::core::ffi::c_int != 0
@@ -3650,7 +3650,7 @@ pub unsafe extern "C" fn shutdown_executor() {
             let mut _p: *mut Bucket = (*__ht).c2rust_unnamed.arData.offset(_idx as isize);
             let mut _z: *mut zval = ::core::ptr::null_mut::<zval>();
             _idx = (*__ht).nNumUsed;
-            while _idx > 0 as uint32_t {
+            while crate::zend_type_core::value_is_positive(_idx) {
                 _p = _p.offset(-1);
                 _z = &raw mut (*_p).val as *mut zval;
                 if 0 as ::core::ffi::c_int != 0
@@ -3704,7 +3704,7 @@ pub unsafe extern "C" fn shutdown_executor() {
             let mut _p_0: *mut Bucket = (*__ht_0).c2rust_unnamed.arData.offset(_idx_0 as isize);
             let mut _z_0: *mut zval = ::core::ptr::null_mut::<zval>();
             _idx_0 = (*__ht_0).nNumUsed;
-            while _idx_0 > 0 as uint32_t {
+            while crate::zend_type_core::value_is_positive(_idx_0) {
                 _p_0 = _p_0.offset(-1);
                 _z_0 = &raw mut (*_p_0).val as *mut zval;
                 if 0 as ::core::ffi::c_int != 0
@@ -4668,7 +4668,7 @@ pub unsafe extern "C" fn zend_call_function(
                 as *mut zval;
             let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
             loop {
-                if !(_count > 0 as uint32_t) {
+                if !(crate::zend_type_core::value_is_positive(_count)) {
                     current_block = 4127803603908737533;
                     break;
                 }
@@ -5993,7 +5993,7 @@ unsafe extern "C" fn zend_timeout_handler(mut dummy: ::core::ffi::c_int) {
     }
     zend_atomic_bool_store_ex(&raw mut executor_globals.timed_out, true_0 != 0);
     zend_atomic_bool_store_ex(&raw mut executor_globals.vm_interrupt, true_0 != 0);
-    if executor_globals.hard_timeout > 0 as zend_long {
+    if crate::zend_type_core::value_is_positive(executor_globals.hard_timeout) {
         zend_set_timeout_ex(executor_globals.hard_timeout, 1 as ::core::ffi::c_int != 0);
     }
 }
@@ -6009,7 +6009,7 @@ unsafe extern "C" fn zend_set_timeout_ex(mut seconds: zend_long, mut reset_signa
         },
     };
     let mut signo: ::core::ffi::c_int = 0;
-    if seconds < 0 as zend_long || seconds > 999999999 as zend_long {
+    if crate::zend_type_core::value_is_negative(seconds) || seconds > 999999999 as zend_long {
         seconds = 0 as zend_long;
     }
     if crate::zend_type_core::value_is_nonzero(seconds) {
@@ -6155,7 +6155,7 @@ pub unsafe extern "C" fn zend_fetch_class(
             }
             4 => {
                 fetch_sub_type = zend_get_class_fetch_type(class_name);
-                if !((fetch_sub_type != 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+                if !((crate::zend_type_core::value_is_nonzero(fetch_sub_type)) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0)
                 {
                     break;

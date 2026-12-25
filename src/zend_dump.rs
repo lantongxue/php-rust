@@ -1317,7 +1317,7 @@ pub unsafe extern "C" fn zend_dump_ht(mut ht: *mut HashTable) {
         .offset((_idx as size_t).wrapping_mul(_size) as isize)
         as *mut zval;
     let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-    while _count > 0 as uint32_t {
+    while crate::zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z;
         if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
             __z = __z.offset(1);
@@ -2150,13 +2150,13 @@ unsafe extern "C" fn zend_dump_range_constraint(
             (*r).min_var as uint32_t,
             dump_flags,
         );
-        if (*r).range.min > 0 as zend_long {
+        if crate::zend_type_core::value_is_positive((*r).range.min) {
             fprintf(
                 stderr,
                 b" + %ld\0" as *const u8 as *const ::core::ffi::c_char,
                 (*r).range.min,
             );
-        } else if (*r).range.min < 0 as zend_long {
+        } else if crate::zend_type_core::value_is_negative((*r).range.min) {
             fprintf(
                 stderr,
                 b" - %ld\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2186,13 +2186,13 @@ unsafe extern "C" fn zend_dump_range_constraint(
             (*r).max_var as uint32_t,
             dump_flags,
         );
-        if (*r).range.max > 0 as zend_long {
+        if crate::zend_type_core::value_is_positive((*r).range.max) {
             fprintf(
                 stderr,
                 b" + %ld\0" as *const u8 as *const ::core::ffi::c_char,
                 (*r).range.max,
             );
-        } else if (*r).range.max < 0 as zend_long {
+        } else if crate::zend_type_core::value_is_negative((*r).range.max) {
             fprintf(
                 stderr,
                 b" - %ld\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2686,7 +2686,7 @@ pub unsafe extern "C" fn zend_dump_op(
                 .offset((_idx as size_t).wrapping_mul(_size) as isize)
                 as *mut zval;
             let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-            while _count > 0 as uint32_t {
+            while crate::zend_type_core::value_is_positive(_count) {
                 let mut _z: *mut zval = __z;
                 if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                     __z = __z.offset(1);
@@ -3056,7 +3056,7 @@ unsafe extern "C" fn zend_dump_block_info(
             b" irreducible\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if (*b).len != 0 as uint32_t {
+    if crate::zend_type_core::value_is_nonzero((*b).len) {
         fprintf(
             stderr,
             b" lines=[%d-%d]\0" as *const u8 as *const ::core::ffi::c_char,

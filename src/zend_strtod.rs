@@ -3150,7 +3150,7 @@ pub unsafe extern "C" fn zend_strtod(
                                                                     <= 0x7fffffff as ::core::ffi::c_int as ::core::ffi::c_double
                                                                 {
                                                                     z = aadj as uint32_t;
-                                                                    if z <= 0 as uint32_t {
+                                                                    if crate::zend_type_core::value_is_nonpositive(z) {
                                                                         z = 1 as uint32_t;
                                                                     }
                                                                     ::core::ptr::write_volatile(
@@ -3289,7 +3289,7 @@ pub unsafe extern "C" fn zend_strtod(
                                                                 & Exp_mask as uint32_t;
                                                             if y == Exp_mask as uint32_t {
                                                                 current_block = 2395852607639144691;
-                                                            } else if y == 0 as uint32_t && rv.d == 0.0f64 {
+                                                            } else if crate::zend_type_core::value_is_zero(y) && rv.d == 0.0f64 {
                                                                 current_block = 10045522243039434087;
                                                             } else {
                                                                 current_block = 10313911150873838611;

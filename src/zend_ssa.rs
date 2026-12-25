@@ -6762,7 +6762,7 @@ pub unsafe extern "C" fn zend_build_ssa(
                 loop {
                     let fresh7 = _i;
                     _i = _i.wrapping_sub(1);
-                    if !(fresh7 > 0 as uint32_t) {
+                    if !(crate::zend_type_core::value_is_positive(fresh7)) {
                         break;
                     }
                     let mut _x: zend_ulong = *_set.offset(_i as isize);
@@ -6772,7 +6772,7 @@ pub unsafe extern "C" fn zend_build_ssa(
                             .wrapping_mul(_i.wrapping_add(1 as uint32_t) as usize)
                             .wrapping_sub(1 as usize)
                             as ::core::ffi::c_int;
-                        while _x != 0 as zend_ulong {
+                        while crate::zend_type_core::value_is_nonzero(_x) {
                             if !(_x & _test == 0) {
                                 let mut phi_0: *mut zend_ssa_phi = zend_arena_calloc(
                                     arena,
@@ -7744,13 +7744,13 @@ unsafe extern "C" fn _const_op_type(mut zv: *const zval) -> uint32_t {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_add_will_overflow(mut a: zend_long, mut b: zend_long) -> bool {
-    return b > 0 as zend_long && a > ZEND_LONG_MAX as zend_long - b
-        || b < 0 as zend_long && a < ZEND_LONG_MIN as zend_long - b;
+    return crate::zend_type_core::value_is_positive(b) && a > ZEND_LONG_MAX as zend_long - b
+        || crate::zend_type_core::value_is_negative(b) && a < ZEND_LONG_MIN as zend_long - b;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_sub_will_overflow(mut a: zend_long, mut b: zend_long) -> bool {
-    return b > 0 as zend_long && a < ZEND_LONG_MIN as zend_long + b
-        || b < 0 as zend_long && a > ZEND_LONG_MAX as zend_long + b;
+    return crate::zend_type_core::value_is_positive(b) && a < ZEND_LONG_MIN as zend_long + b
+        || crate::zend_type_core::value_is_negative(b) && a > ZEND_LONG_MAX as zend_long + b;
 }
 #[inline]
 unsafe extern "C" fn zend_worklist_stack_push(

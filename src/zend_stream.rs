@@ -1955,12 +1955,12 @@ pub unsafe extern "C" fn zend_stream_fixup(
                 (*buf).offset(size as isize),
                 file_size.wrapping_sub(size),
             );
-            if !(read > 0 as ssize_t) {
+            if !(crate::zend_type_core::value_is_positive(read)) {
                 break;
             }
             size = size.wrapping_add(read as size_t);
         }
-        if read < 0 as ssize_t {
+        if crate::zend_type_core::value_is_negative(read) {
             _efree(*buf as *mut ::core::ffi::c_void);
             return FAILURE;
         }
@@ -2041,12 +2041,12 @@ pub unsafe extern "C" fn zend_stream_fixup(
         }) as *mut ::core::ffi::c_char;
         loop {
             read_0 = zend_stream_read(file_handle, (*buf).offset(size_0 as isize), remain);
-            if !(read_0 > 0 as ssize_t) {
+            if !(crate::zend_type_core::value_is_positive(read_0)) {
                 break;
             }
             size_0 = size_0.wrapping_add(read_0 as size_t);
             remain = remain.wrapping_sub(read_0 as size_t);
-            if remain == 0 as size_t {
+            if crate::zend_type_core::value_is_zero(remain) {
                 *buf = _safe_erealloc(
                     *buf as *mut ::core::ffi::c_void,
                     size_0,
@@ -2056,7 +2056,7 @@ pub unsafe extern "C" fn zend_stream_fixup(
                 remain = size_0;
             }
         }
-        if read_0 < 0 as ssize_t {
+        if crate::zend_type_core::value_is_negative(read_0) {
             _efree(*buf as *mut ::core::ffi::c_void);
             return FAILURE;
         }
@@ -2071,7 +2071,7 @@ pub unsafe extern "C" fn zend_stream_fixup(
         }
         (*file_handle).buf = *buf;
     }
-    if (*file_handle).len == 0 as size_t {
+    if crate::zend_type_core::value_is_zero((*file_handle).len) {
         *buf =
             _erealloc(*buf as *mut ::core::ffi::c_void, 32 as size_t) as *mut ::core::ffi::c_char;
         (*file_handle).buf = *buf;

@@ -3009,7 +3009,7 @@ pub unsafe extern "C" fn zend_lazy_object_get_property_info_for_slot(
         (*(*obj).ce).properties_info_table as *mut *mut zend_property_info;
     let mut prop_num: intptr_t =
         slot.offset_from(&raw mut (*obj).properties_table as *mut zval) as intptr_t;
-    if prop_num >= 0 as intptr_t && prop_num < (*(*obj).ce).default_properties_count as intptr_t {
+    if crate::zend_type_core::value_is_nonnegative(prop_num) && prop_num < (*(*obj).ce).default_properties_count as intptr_t {
         if !(*table.offset(prop_num as isize)).is_null() {
             return *table.offset(prop_num as isize) as *mut zend_property_info;
         } else {

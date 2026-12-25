@@ -2255,7 +2255,7 @@ pub unsafe extern "C" fn zim_Closure___invoke(
             (ZEND_CALL_FRAME_SLOT + (0 as ::core::ffi::c_int - 1 as ::core::ffi::c_int)) as isize,
         );
         let mut _num_varargs: uint32_t = _num_args.wrapping_sub(_i);
-        if (_num_varargs > 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if (crate::zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             args = _real_arg.offset(1 as ::core::ffi::c_int as isize);
             num_args = _num_varargs;
         } else {
@@ -2471,7 +2471,7 @@ pub unsafe extern "C" fn zim_Closure_call(
                     _error_code = ZPP_ERROR_WRONG_ARG;
                 } else {
                     let mut _num_varargs: uint32_t = _num_args.wrapping_sub(_i);
-                    if (_num_varargs > 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+                    if (crate::zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
                         fci.params = _real_arg.offset(1 as ::core::ffi::c_int as isize);
@@ -3147,7 +3147,7 @@ pub unsafe extern "C" fn zim_Closure_getCurrent(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {

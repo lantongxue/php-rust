@@ -1534,7 +1534,7 @@ pub unsafe extern "C" fn zend_analyze_calls(
                         (*call_info).named_args = 1 as ::core::ffi::c_int != 0;
                     } else {
                         let mut num: uint32_t = (*opline).op2.num;
-                        if num > 0 as uint32_t {
+                        if crate::zend_type_core::value_is_positive(num) {
                             num = num.wrapping_sub(1);
                         }
                         let ref mut fresh10 = (*(&raw mut (*call_info).arg_info

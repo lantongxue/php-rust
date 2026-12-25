@@ -2814,7 +2814,7 @@ unsafe extern "C" fn OnUpdateAssertions(
     if stage != ZEND_INI_STAGE_STARTUP
         && stage != ZEND_INI_STAGE_SHUTDOWN
         && *p != val
-        && (*p < 0 as zend_long || val < 0 as zend_long)
+        && (*p < 0 as zend_long || crate::zend_type_core::value_is_negative(val))
     {
         zend_error(
             E_WARNING,
@@ -2836,7 +2836,7 @@ unsafe extern "C" fn OnSetExceptionStringParamMaxLen(
 ) -> ::core::ffi::c_int {
     let mut i: zend_long =
         atoll(&raw mut (*new_value).val as *mut ::core::ffi::c_char) as zend_long;
-    if i >= 0 as zend_long && i <= 1000000 as zend_long {
+    if crate::zend_type_core::value_is_nonnegative(i) && i <= 1000000 as zend_long {
         executor_globals.exception_string_param_max_len = i;
         return SUCCESS as ::core::ffi::c_int;
     } else {
@@ -2885,7 +2885,7 @@ unsafe extern "C" fn OnUpdateReservedStackSize(
     // instrumented, so the production value applies: min = 48 KiB,
     // matching the oracle's 8339456-byte stack limit (8 MiB - 48 KiB).
     // With the *10 the limit would be 7897088 instead.
-    if size == 0 as zend_ulong {
+    if crate::zend_type_core::value_is_zero(size) {
         size = min;
     } else if size < min {
         zend_error(
@@ -2911,7 +2911,7 @@ unsafe extern "C" fn OnUpdateFiberStackSize(
 ) -> ::core::ffi::c_int {
     if crate::zend_type_core::ptr_is_present(new_value.is_null()) {
         let mut tmp: zend_long = zend_ini_parse_quantity_warn(new_value, (*entry).name);
-        if tmp < 0 as zend_long {
+        if crate::zend_type_core::value_is_negative(tmp) {
             zend_error(
                 E_WARNING,
                 b"fiber.stack_size must be a positive number\0" as *const u8
@@ -3093,7 +3093,7 @@ unsafe extern "C" fn print_hash(
         .offset((_idx as size_t).wrapping_mul(_size) as isize)
         as *mut zval;
     let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-    while _count > 0 as uint32_t {
+    while crate::zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z;
         if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
             __z = __z.offset(1);
@@ -3219,7 +3219,7 @@ unsafe extern "C" fn print_flat_hash(mut buf: *mut smart_str, mut ht: *mut HashT
         .offset((_idx as size_t).wrapping_mul(_size) as isize)
         as *mut zval;
     let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-    while _count > 0 as uint32_t {
+    while crate::zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z;
         if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
             __z = __z.offset(1);
@@ -3294,7 +3294,7 @@ pub unsafe extern "C" fn zend_print_zval(
     let mut tmp_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut str: *mut zend_string = zval_get_tmp_string(expr as *mut zval, &raw mut tmp_str);
     let mut len: size_t = (*str).len;
-    if len != 0 as size_t {
+    if crate::zend_type_core::value_is_nonzero(len) {
         zend_write.expect("non-null function pointer")(
             &raw mut (*str).val as *mut ::core::ffi::c_char,
             len,

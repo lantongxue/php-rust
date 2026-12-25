@@ -1660,7 +1660,7 @@ pub unsafe extern "C" fn zend_list_insert(
         u2: C2RustUnnamed { next: 0 },
     };
     let mut index: zend_long = zend_hash_next_free_element(&raw mut executor_globals.regular_list);
-    if index == 0 as zend_long {
+    if crate::zend_type_core::value_is_zero(index) {
         index = 1 as zend_long;
     } else if index == ZEND_LONG_MAX as zend_long {
         zend_error_noreturn(
@@ -2081,7 +2081,7 @@ pub unsafe extern "C" fn zend_close_rsrc_list(mut ht: *mut HashTable) {
     loop {
         let fresh0 = i;
         i = i.wrapping_sub(1);
-        if !(fresh0 > 0 as uint32_t) {
+        if !(crate::zend_type_core::value_is_positive(fresh0)) {
             break;
         }
         let mut p: *mut zval = ((*ht).c2rust_unnamed.arPacked as *mut ::core::ffi::c_char).offset(

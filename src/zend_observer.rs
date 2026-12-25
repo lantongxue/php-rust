@@ -1512,7 +1512,7 @@ pub unsafe extern "C" fn zend_observer_post_startup() {
             ),
         );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-        while _count > 0 as uint32_t {
+        while crate::zend_type_core::value_is_positive(_count) {
             if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
@@ -1674,7 +1674,7 @@ unsafe extern "C" fn zend_observer_remove_handler(
     let mut cur_handler: *mut *mut ::core::ffi::c_void = first_handler;
     while cur_handler <= last_handler {
         if *cur_handler == old_handler {
-            if registered_observers == 1 as size_t
+            if crate::zend_type_core::value_is_one(registered_observers)
                 || cur_handler == first_handler
                     && (*cur_handler.offset(1 as ::core::ffi::c_int as isize)).is_null()
             {

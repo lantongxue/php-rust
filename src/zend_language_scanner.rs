@@ -2893,7 +2893,7 @@ pub unsafe extern "C" fn zend_lex_tstring(
         end = end.offset(1);
     }
     let mut length: size_t = end.offset_from(ident) as ::core::ffi::c_long as size_t;
-    if length == 0 as size_t {
+    if crate::zend_type_core::value_is_zero(length) {
         zend_throw_exception(
             zend_ce_parse_error,
             b"Cannot use \"<?=\" as an identifier\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3858,7 +3858,7 @@ pub unsafe extern "C" fn compile_string(
         u2: C2RustUnnamed { next: 0 },
     };
     let mut filename_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if (*source_string).len == 0 as size_t {
+    if crate::zend_type_core::value_is_zero((*source_string).len) {
         return ::core::ptr::null_mut::<zend_op_array>();
     }
     let mut __z: *mut zval = &raw mut tmp;
@@ -97590,7 +97590,7 @@ pub unsafe extern "C" fn lex_scan(
                 as *mut ::core::ffi::c_char)
                 .offset(2 as ::core::ffi::c_int as isize);
             let mut contains_underscores_3: bool = false;
-            while len_3 > 0 as size_t
+            while crate::zend_type_core::value_is_positive(len_3)
                 && (*hex as ::core::ffi::c_int == '0' as i32
                     || *hex as ::core::ffi::c_int == '_' as i32)
             {
@@ -97607,7 +97607,7 @@ pub unsafe extern "C" fn lex_scan(
                 || len_3 == (SIZEOF_ZEND_LONG * 2 as ::core::ffi::c_int) as size_t
                     && *hex as ::core::ffi::c_int <= '7' as i32
             {
-                if len_3 == 0 as size_t {
+                if crate::zend_type_core::value_is_zero(len_3) {
                     let mut __z_14: *mut zval = zendlval;
                     (*__z_14).value.lval = 0 as zend_long;
                     (*__z_14).u1.type_info = IS_LONG as uint32_t;
@@ -97651,14 +97651,14 @@ pub unsafe extern "C" fn lex_scan(
                 .offset(2 as ::core::ffi::c_int as isize);
             let mut contains_underscores_2: bool =
                 !memchr(octal as *const ::core::ffi::c_void, '_' as i32, len_2).is_null();
-            while len_2 > 0 as size_t
+            while crate::zend_type_core::value_is_positive(len_2)
                 && (*octal as ::core::ffi::c_int == '0' as i32
                     || *octal as ::core::ffi::c_int == '_' as i32)
             {
                 octal = octal.offset(1);
                 len_2 = len_2.wrapping_sub(1);
             }
-            if len_2 == 0 as size_t {
+            if crate::zend_type_core::value_is_zero(len_2) {
                 let mut __z_11: *mut zval = zendlval;
                 (*__z_11).value.lval = 0 as zend_long;
                 (*__z_11).u1.type_info = IS_LONG as uint32_t;
@@ -97708,7 +97708,7 @@ pub unsafe extern "C" fn lex_scan(
                 as *mut ::core::ffi::c_char)
                 .offset(2 as ::core::ffi::c_int as isize);
             let mut contains_underscores_1: bool = false;
-            while len_1 > 0 as size_t
+            while crate::zend_type_core::value_is_positive(len_1)
                 && (*bin as ::core::ffi::c_int == '0' as i32
                     || *bin as ::core::ffi::c_int == '_' as i32)
             {
@@ -97722,7 +97722,7 @@ pub unsafe extern "C" fn lex_scan(
                 strip_underscores(bin, &raw mut len_1);
             }
             if len_1 < (SIZEOF_ZEND_LONG * 8 as ::core::ffi::c_int) as size_t {
-                if len_1 == 0 as size_t {
+                if crate::zend_type_core::value_is_zero(len_1) {
                     let mut __z_8: *mut zval = zendlval;
                     (*__z_8).value.lval = 0 as zend_long;
                     (*__z_8).u1.type_info = IS_LONG as uint32_t;

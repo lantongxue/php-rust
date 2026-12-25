@@ -2282,7 +2282,7 @@ pub unsafe extern "C" fn zend_register_ini_entries(
     let mut _z: *mut zval = ((*__ht).c2rust_unnamed.arPacked as *mut ::core::ffi::c_char)
         .offset((_idx as size_t).wrapping_mul(_size) as isize)
         as *mut zval;
-    while _idx > 0 as uint32_t {
+    while crate::zend_type_core::value_is_positive(_idx) {
         _z = (_z as *mut ::core::ffi::c_char).offset(-(_size as isize)) as *mut zval;
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long
@@ -2336,7 +2336,7 @@ pub unsafe extern "C" fn zend_unregister_ini_entries(mut module_number: ::core::
     let mut _z: *mut zval = ((*__ht).c2rust_unnamed.arPacked as *mut ::core::ffi::c_char)
         .offset((_idx as size_t).wrapping_mul(_size) as isize)
         as *mut zval;
-    while _idx > 0 as uint32_t {
+    while crate::zend_type_core::value_is_positive(_idx) {
         _z = (_z as *mut ::core::ffi::c_char).offset(-(_size as isize)) as *mut zval;
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long
@@ -2991,7 +2991,7 @@ pub unsafe extern "C" fn OnUpdateLongGEZero(
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     let mut tmp: zend_long = zend_ini_parse_quantity_warn(new_value, (*entry).name);
-    if tmp < 0 as zend_long {
+    if crate::zend_type_core::value_is_negative(tmp) {
         return FAILURE as ::core::ffi::c_int;
     }
     let mut p: *mut zend_long =
@@ -3086,7 +3086,7 @@ pub unsafe extern "C" fn OnUpdateStrNotEmpty(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if crate::zend_type_core::ptr_is_present(new_value.is_null()) && (*new_value).len == 0 as size_t {
+    if crate::zend_type_core::ptr_is_present(new_value.is_null()) && crate::zend_type_core::value_is_zero((*new_value).len) {
         return FAILURE as ::core::ffi::c_int;
     }
     let mut p: *mut *mut zend_string = (mh_arg2 as *mut ::core::ffi::c_char)

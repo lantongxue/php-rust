@@ -7284,7 +7284,7 @@ unsafe extern "C" fn do_interface_implementation(
         .offset((_idx as size_t).wrapping_mul(_size) as isize)
         as *mut zval;
     let mut _count: uint32_t = (*__ht_1).nNumUsed.wrapping_sub(_idx);
-    while _count > 0 as uint32_t {
+    while crate::zend_type_core::value_is_positive(_count) {
         let mut _z_1: *mut zval = __z;
         if (*__ht_1).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
             __z = __z.offset(1);
@@ -7848,7 +7848,7 @@ unsafe extern "C" fn zend_traits_copy_functions(
             i = 0 as ::core::ffi::c_int;
             while crate::zend_type_core::ptr_is_present(alias.is_null()) {
                 if crate::zend_type_core::ptr_is_absent((*alias).alias.is_null())
-                    && (*alias).modifiers != 0 as uint32_t
+                    && crate::zend_type_core::value_is_nonzero((*alias).modifiers)
                     && (*fn_0).common.scope == *aliases.offset(i as isize)
                     && ((*(*alias).trait_method.method_name).len == (*fnname).len
                         && zend_binary_strcasecmp(
@@ -9131,7 +9131,7 @@ pub unsafe extern "C" fn zend_verify_abstract_class(mut ce: *mut zend_class_entr
             ),
         );
         let mut _z_0: *mut zval = (*__ht_0).c2rust_unnamed.arPacked as *mut zval;
-        while _count > 0 as uint32_t {
+        while crate::zend_type_core::value_is_positive(_count) {
             if !((zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
@@ -10284,7 +10284,7 @@ unsafe extern "C" fn resolve_delayed_variance_obligations(mut ce: *mut zend_clas
         ),
     );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while crate::zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)

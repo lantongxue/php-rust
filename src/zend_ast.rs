@@ -2712,7 +2712,7 @@ pub unsafe extern "C" fn zend_ast_create_concat_op(
 }
 #[inline]
 unsafe extern "C" fn is_power_of_two(mut n: uint32_t) -> bool {
-    return n != 0 as uint32_t && n == n & (!n).wrapping_add(1 as uint32_t);
+    return crate::zend_type_core::value_is_nonzero(n) && n == n & (!n).wrapping_add(1 as uint32_t);
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_ast_list_add(
@@ -2788,7 +2788,7 @@ unsafe extern "C" fn zend_ast_add_unpacked_element(
             .offset((_idx as size_t).wrapping_mul(_size) as isize)
             as *mut zval;
         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-        while _count > 0 as uint32_t {
+        while crate::zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z;
             if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z = __z.offset(1);
@@ -4906,7 +4906,7 @@ unsafe extern "C" fn zend_ast_valid_var_name(
 ) -> bool {
     let mut c: ::core::ffi::c_uchar = 0;
     let mut i: size_t = 0;
-    if len == 0 as size_t {
+    if crate::zend_type_core::value_is_zero(len) {
         return 0 as ::core::ffi::c_int != 0;
     }
     c = *s.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_uchar;
@@ -5005,7 +5005,7 @@ unsafe extern "C" fn zend_ast_export_list_ex(
 ) {
     let mut i: uint32_t = 0 as uint32_t;
     while i < children {
-        if i != 0 as uint32_t && separator as ::core::ffi::c_int != 0 {
+        if crate::zend_type_core::value_is_nonzero(i) && separator as ::core::ffi::c_int != 0 {
             smart_str_appends(str, b", \0" as *const u8 as *const ::core::ffi::c_char);
         }
         zend_ast_export_ex(
@@ -5077,7 +5077,7 @@ unsafe extern "C" fn zend_ast_export_name_list_ex(
 ) {
     let mut i: uint32_t = 0 as uint32_t;
     while i < (*list).children {
-        if i != 0 as uint32_t {
+        if crate::zend_type_core::value_is_nonzero(i) {
             smart_str_appends(str, separator);
         }
         zend_ast_export_ns_name(
@@ -5096,7 +5096,7 @@ unsafe extern "C" fn zend_ast_export_var_list(
 ) {
     let mut i: uint32_t = 0 as uint32_t;
     while i < (*list).children {
-        if i != 0 as uint32_t {
+        if crate::zend_type_core::value_is_nonzero(i) {
             smart_str_appends(str, b", \0" as *const u8 as *const ::core::ffi::c_char);
         }
         if (**(&raw const (*list).child as *const *mut zend_ast).offset(i as isize)).attr
@@ -5180,7 +5180,7 @@ unsafe extern "C" fn zend_ast_export_if_stmt(
                 .offset(0 as ::core::ffi::c_int as isize))
             .is_null()
             {
-                if i == 0 as uint32_t {
+                if crate::zend_type_core::value_is_zero(i) {
                     smart_str_appends(str, b"if (\0" as *const u8 as *const ::core::ffi::c_char);
                 } else {
                     zend_ast_export_indent(str, indent);
@@ -5291,7 +5291,7 @@ unsafe extern "C" fn zend_ast_export_zval(
                 .offset((_idx as size_t).wrapping_mul(_size) as isize)
                 as *mut zval;
             let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-            while _count > 0 as uint32_t {
+            while crate::zend_type_core::value_is_positive(_count) {
                 let mut _z: *mut zval = __z;
                 if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                     __z = __z.offset(1);
@@ -5509,7 +5509,7 @@ unsafe extern "C" fn zend_ast_export_type(
         let mut list: *const zend_ast_list = zend_ast_get_list(ast);
         let mut i: uint32_t = 0 as uint32_t;
         while i < (*list).children {
-            if i != 0 as uint32_t {
+            if crate::zend_type_core::value_is_nonzero(i) {
                 smart_str_appendc(str, '|' as i32 as ::core::ffi::c_char);
             }
             zend_ast_export_type(
@@ -5525,7 +5525,7 @@ unsafe extern "C" fn zend_ast_export_type(
         let mut list_0: *const zend_ast_list = zend_ast_get_list(ast);
         let mut i_0: uint32_t = 0 as uint32_t;
         while i_0 < (*list_0).children {
-            if i_0 != 0 as uint32_t {
+            if crate::zend_type_core::value_is_nonzero(i_0) {
                 smart_str_appendc(str, '&' as i32 as ::core::ffi::c_char);
             }
             zend_ast_export_type(

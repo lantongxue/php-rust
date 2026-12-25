@@ -1527,7 +1527,7 @@ pub unsafe extern "C" fn scdf_solve(mut scdf: *mut scdf_ctx, mut name: *const ::
                 );
                 phi_0 = (*phi_0).next;
             }
-            if (*block_0).len == 0 as uint32_t {
+            if crate::zend_type_core::value_is_zero((*block_0).len) {
                 scdf_mark_edge_feasible(
                     scdf,
                     i,

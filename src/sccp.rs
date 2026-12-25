@@ -3216,7 +3216,7 @@ unsafe extern "C" fn ct_eval_fetch_dim(
         {
             return FAILURE;
         }
-        if index >= 0 as zend_long && (index as size_t) < (*(*op1).value.str_0).len {
+        if crate::zend_type_core::value_is_nonnegative(index) && (index as size_t) < (*(*op1).value.str_0).len {
             let mut __z: *mut zval = result;
             let mut __s: *mut zend_string = zend_string_init(
                 (&raw mut (*(*op1).value.str_0).val as *mut ::core::ffi::c_char)
@@ -3550,7 +3550,7 @@ unsafe extern "C" fn ct_eval_add_array_unpack(
         as *mut zval;
     let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
     let mut current_block_41: u64;
-    while _count > 0 as uint32_t {
+    while crate::zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z_0;
         if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
             __z_0 = __z_0.offset(1);
@@ -4008,7 +4008,7 @@ unsafe extern "C" fn ct_eval_func_call_ex(
 ) -> zend_result {
     let mut i: uint32_t = 0;
     let mut name: *mut zend_string = (*func).common.function_name;
-    if num_args == 1 as uint32_t
+    if crate::zend_type_core::value_is_one(num_args)
         && zval_get_type(*args.offset(0 as ::core::ffi::c_int as isize)) as ::core::ffi::c_int
             == IS_STRING
         && zend_optimizer_eval_special_func_call(
@@ -5999,7 +5999,7 @@ unsafe extern "C" fn join_hash_tables(
         .offset((_idx as size_t).wrapping_mul(_size) as isize)
         as *mut zval;
     let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-    while _count > 0 as uint32_t {
+    while crate::zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z;
         if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
             __z = __z.offset(1);

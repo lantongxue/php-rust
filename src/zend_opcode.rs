@@ -2250,7 +2250,7 @@ pub unsafe extern "C" fn destroy_zend_class(mut zv: *mut zval) {
                 if crate::zend_type_core::ptr_is_present((*ce).attributes.is_null()) {
                     zend_hash_release((*ce).attributes as *mut zend_array);
                 }
-                if (*ce).num_interfaces > 0 as uint32_t
+                if crate::zend_type_core::value_is_positive((*ce).num_interfaces)
                     && (*ce).ce_flags & ZEND_ACC_RESOLVED_INTERFACES as uint32_t == 0
                 {
                     let mut i: uint32_t = 0;
@@ -2270,7 +2270,7 @@ pub unsafe extern "C" fn destroy_zend_class(mut zv: *mut zval) {
                     }
                     _efree((*ce).c2rust_unnamed_1.interface_names as *mut ::core::ffi::c_void);
                 }
-                if (*ce).num_traits > 0 as uint32_t {
+                if crate::zend_type_core::value_is_positive((*ce).num_traits) {
                     _destroy_zend_class_traits_info(ce);
                 }
             }
@@ -2389,7 +2389,7 @@ pub unsafe extern "C" fn destroy_zend_class(mut zv: *mut zval) {
                 }
             }
             zend_hash_destroy(&raw mut (*ce).constants_table);
-            if (*ce).num_interfaces > 0 as uint32_t
+            if crate::zend_type_core::value_is_positive((*ce).num_interfaces)
                 && (*ce).ce_flags & ZEND_ACC_RESOLVED_INTERFACES as uint32_t != 0
             {
                 _efree((*ce).c2rust_unnamed_1.interfaces as *mut ::core::ffi::c_void);
@@ -2551,7 +2551,7 @@ pub unsafe extern "C" fn destroy_zend_class(mut zv: *mut zval) {
             if crate::zend_type_core::ptr_is_present((*ce).arrayaccess_funcs_ptr.is_null()) {
                 free((*ce).arrayaccess_funcs_ptr as *mut ::core::ffi::c_void);
             }
-            if (*ce).num_interfaces > 0 as uint32_t {
+            if crate::zend_type_core::value_is_positive((*ce).num_interfaces) {
                 free((*ce).c2rust_unnamed_1.interfaces as *mut ::core::ffi::c_void);
             }
             if crate::zend_type_core::ptr_is_present((*ce).properties_info_table.is_null()) {
@@ -2701,7 +2701,7 @@ pub unsafe extern "C" fn destroy_op_array(mut op_array: *mut zend_op_array) {
     }
     if crate::zend_type_core::ptr_is_present((*op_array).vars.is_null()) {
         i = (*op_array).last_var as uint32_t;
-        while i > 0 as uint32_t {
+        while crate::zend_type_core::value_is_positive(i) {
             i = i.wrapping_sub(1);
             zend_string_release_ex(
                 *(*op_array).vars.offset(i as isize) as *mut zend_string,
@@ -3335,7 +3335,7 @@ unsafe extern "C" fn zend_calc_live_ranges(
         -(1 as ::core::ffi::c_int),
         (::core::mem::size_of::<uint32_t>() as size_t).wrapping_mul((*op_array).T as size_t),
     );
-    while opnum > 0 as uint32_t {
+    while crate::zend_type_core::value_is_positive(opnum) {
         opnum = opnum.wrapping_sub(1);
         opline = opline.offset(-1);
         if (*opline).opcode as ::core::ffi::c_int == ZEND_SEPARATE {
@@ -3766,7 +3766,7 @@ pub unsafe extern "C" fn pass_two(mut op_array: *mut zend_op_array) {
                     ),
                 );
                 let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-                while _count > 0 as uint32_t {
+                while crate::zend_type_core::value_is_positive(_count) {
                     if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0)

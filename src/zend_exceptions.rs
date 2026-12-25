@@ -3651,7 +3651,7 @@ unsafe extern "C" fn _build_trace_string(
                 .offset((_idx as size_t).wrapping_mul(_size) as isize)
                 as *mut zval;
             let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-            while _count > 0 as uint32_t {
+            while crate::zend_type_core::value_is_positive(_count) {
                 let mut _z: *mut zval = __z;
                 if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                     __z = __z.offset(1);
@@ -3721,7 +3721,7 @@ pub unsafe extern "C" fn zend_trace_to_string(
         .offset((_idx as size_t).wrapping_mul(_size) as isize)
         as *mut zval;
     let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-    while _count > 0 as uint32_t {
+    while crate::zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z;
         if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
             __z = __z.offset(1);
@@ -4004,7 +4004,7 @@ pub unsafe extern "C" fn zim_Exception___toString(
             ) as *mut zend_string
         };
         let mut name: *mut zend_string = (*(*(*exception).value.obj).ce).name;
-        if (*message).len > 0 as size_t {
+        if crate::zend_type_core::value_is_positive((*message).len) {
             let mut message_zv: zval = _zval_struct {
                 value: _zend_value { lval: 0 },
                 u1: C2RustUnnamed_0 { type_info: 0 },

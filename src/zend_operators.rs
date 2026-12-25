@@ -3283,7 +3283,7 @@ unsafe extern "C" fn zend_atol_internal(
         ::core::ptr::null_mut::<*mut ::core::ffi::c_char>(),
         0 as ::core::ffi::c_int,
     ) as zend_ulong;
-    let last = if str_len > 0 as size_t {
+    let last = if crate::zend_type_core::value_is_positive(str_len) {
         Some(*str.offset(str_len.wrapping_sub(1 as size_t) as isize) as u8)
     } else {
         None
@@ -3323,7 +3323,7 @@ pub unsafe extern "C" fn convert_scalar_to_number(mut op: *mut zval) {
                     &raw mut (*op).value.dval,
                     1 as ::core::ffi::c_int != 0,
                 ) as uint32_t;
-                if (*op).u1.type_info == 0 as uint32_t {
+                if crate::zend_type_core::value_is_zero((*op).u1.type_info) {
                     let mut __z: *mut zval = op;
                     (*__z).value.lval = 0 as zend_long;
                     (*__z).u1.type_info = IS_LONG as uint32_t;
@@ -3430,7 +3430,7 @@ unsafe extern "C" fn _zendi_convert_scalar_to_number_silent(
                 &raw mut (*holder).value.dval,
                 1 as ::core::ffi::c_int != 0,
             ) as uint32_t;
-            if (*holder).u1.type_info == 0 as uint32_t {
+            if crate::zend_type_core::value_is_zero((*holder).u1.type_info) {
                 let mut __z_1: *mut zval = holder;
                 (*__z_1).value.lval = 0 as zend_long;
                 (*__z_1).u1.type_info = IS_LONG as uint32_t;
@@ -5624,7 +5624,7 @@ pub unsafe extern "C" fn mod_function(
             }
         }
     }
-    if op2_lval == 0 as zend_long {
+    if crate::zend_type_core::value_is_zero(op2_lval) {
         if crate::zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null())
             && !compiler_globals.in_compilation
         {
@@ -9198,7 +9198,7 @@ unsafe extern "C" fn zend_print_i64_to_buf(
     mut buf: *mut ::core::ffi::c_char,
     mut num: int64_t,
 ) -> *mut ::core::ffi::c_char {
-    if num < 0 as int64_t {
+    if crate::zend_type_core::value_is_negative(num) {
         let mut result: *mut ::core::ffi::c_char = zend_print_u64_to_buf(
             buf,
             (!(num as uint64_t)).wrapping_add(1 as uint64_t),

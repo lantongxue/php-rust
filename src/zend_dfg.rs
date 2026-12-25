@@ -1758,7 +1758,7 @@ unsafe extern "C" fn zend_bitset_last(
     mut len: uint32_t,
 ) -> ::core::ffi::c_int {
     let mut i: uint32_t = len;
-    while i > 0 as uint32_t {
+    while crate::zend_type_core::value_is_positive(i) {
         i = i.wrapping_sub(1);
         if *set.offset(i as isize) != 0 {
             let mut j: ::core::ffi::c_int = (ZEND_BITSET_ELM_SIZE as usize)
@@ -1767,7 +1767,7 @@ unsafe extern "C" fn zend_bitset_last(
                 .wrapping_sub(1 as usize)
                 as ::core::ffi::c_int;
             let mut x: zend_ulong = *set.offset(i as isize);
-            while x != 0 as zend_ulong {
+            while crate::zend_type_core::value_is_nonzero(x) {
                 x = x >> 1 as ::core::ffi::c_ulong;
                 j += 1;
             }

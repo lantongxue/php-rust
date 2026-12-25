@@ -3585,7 +3585,7 @@ unsafe extern "C" fn zend_enum_cases_func(
 ) {
     let mut ce: *mut zend_class_entry = (*(*execute_data).func).common.scope;
     let mut c: *mut zend_class_constant = ::core::ptr::null_mut::<zend_class_constant>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {

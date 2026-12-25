@@ -3513,7 +3513,7 @@ pub unsafe extern "C" fn zend_get_parameters_array_ex(
     loop {
         let fresh7 = param_count;
         param_count = param_count.wrapping_sub(1);
-        if !(fresh7 > 0 as uint32_t) {
+        if !(crate::zend_type_core::value_is_positive(fresh7)) {
             break;
         }
         let mut _z1: *mut zval = argument_array;
@@ -3544,7 +3544,7 @@ pub unsafe extern "C" fn zend_copy_parameters_array(
     loop {
         let fresh8 = param_count;
         param_count = param_count.wrapping_sub(1);
-        if !(fresh8 > 0 as uint32_t) {
+        if !(crate::zend_type_core::value_is_positive(fresh8)) {
             break;
         }
         let mut _pz: *mut zval = param_ptr;
@@ -5119,7 +5119,7 @@ unsafe extern "C" fn zend_parse_va_args(
     loop {
         let fresh9 = num_args;
         num_args = num_args.wrapping_sub(1);
-        if !(fresh9 > 0 as uint32_t) {
+        if !(crate::zend_type_core::value_is_positive(fresh9)) {
             break;
         }
         if crate::zend_type_core::parse_loop_is_optional(*type_spec as ::core::ffi::c_int) {
@@ -5979,7 +5979,7 @@ pub unsafe extern "C" fn object_properties_load(
         .offset((_idx as size_t).wrapping_mul(_size) as isize)
         as *mut zval;
     let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-    while _count > 0 as uint32_t {
+    while crate::zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z;
         if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
             __z = __z.offset(1);
@@ -6323,7 +6323,7 @@ pub unsafe extern "C" fn object_init_with_constructor(
                 .offset((_idx as size_t).wrapping_mul(_size) as isize)
                 as *mut zval;
             let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-            while _count > 0 as uint32_t {
+            while crate::zend_type_core::value_is_positive(_count) {
                 let mut _z: *mut zval = __z;
                 if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                     __z = __z.offset(1);
@@ -7849,7 +7849,7 @@ unsafe extern "C" fn zend_check_magic_method_args(
     mut error_type: ::core::ffi::c_int,
 ) {
     if (*fptr).common.num_args != num_args {
-        if num_args == 0 as uint32_t {
+        if crate::zend_type_core::value_is_zero(num_args) {
             zend_error(
                 error_type,
                 b"Method %s::%s() cannot take arguments\0" as *const u8
@@ -7857,7 +7857,7 @@ unsafe extern "C" fn zend_check_magic_method_args(
                 &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char,
                 &raw mut (*(*fptr).common.function_name).val as *mut ::core::ffi::c_char,
             );
-        } else if num_args == 1 as uint32_t {
+        } else if crate::zend_type_core::value_is_one(num_args) {
             zend_error(
                 error_type,
                 b"Method %s::%s() must take exactly 1 argument\0" as *const u8
@@ -8802,7 +8802,7 @@ pub unsafe extern "C" fn zend_register_functions(
                             num_types = num_types.wrapping_add(1);
                             p = p.offset(1);
                         }
-                        if num_types == 1 as size_t {
+                        if crate::zend_type_core::value_is_one(num_types) {
                             let mut str: *mut zend_string =
                                 zend_string_init_interned.expect("non-null function pointer")(
                                     class_name,
@@ -9010,7 +9010,7 @@ unsafe extern "C" fn clean_module_classes(mut module_number: ::core::ffi::c_int)
     let mut _p: *mut Bucket = (*__ht).c2rust_unnamed.arData.offset(_idx as isize);
     let mut _z: *mut zval = ::core::ptr::null_mut::<zval>();
     _idx = (*__ht).nNumUsed;
-    while _idx > 0 as uint32_t {
+    while crate::zend_type_core::value_is_positive(_idx) {
         _p = _p.offset(-1);
         _z = &raw mut (*_p).val as *mut zval;
         if 0 as ::core::ffi::c_int != 0 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
@@ -9135,7 +9135,7 @@ pub unsafe extern "C" fn zend_deactivate_modules() {
         let mut _p: *mut Bucket = (*__ht).c2rust_unnamed.arData.offset(_idx as isize);
         let mut _z: *mut zval = ::core::ptr::null_mut::<zval>();
         _idx = (*__ht).nNumUsed;
-        while _idx > 0 as uint32_t {
+        while crate::zend_type_core::value_is_positive(_idx) {
             _p = _p.offset(-1);
             _z = &raw mut (*_p).val as *mut zval;
             if 0 as ::core::ffi::c_int != 0
@@ -9338,7 +9338,7 @@ pub unsafe extern "C" fn zend_post_deactivate_modules() {
         let mut _p_0: *mut Bucket = (*__ht_0).c2rust_unnamed.arData.offset(_idx as isize);
         let mut _z_0: *mut zval = ::core::ptr::null_mut::<zval>();
         _idx = (*__ht_0).nNumUsed;
-        while _idx > 0 as uint32_t {
+        while crate::zend_type_core::value_is_positive(_idx) {
             _p_0 = _p_0.offset(-1);
             _z_0 = &raw mut (*_p_0).val as *mut zval;
             if 0 as ::core::ffi::c_int != 0
@@ -11803,7 +11803,7 @@ pub unsafe extern "C" fn zend_fcall_info_args_ex(
         ),
     );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while crate::zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
@@ -13823,7 +13823,7 @@ unsafe extern "C" fn try_parse_string(
     mut len: size_t,
     mut quote: ::core::ffi::c_char,
 ) -> *mut zend_string {
-    if len == 0 as size_t {
+    if crate::zend_type_core::value_is_zero(len) {
         return zend_empty_string as *mut zend_string;
     }
     let mut i: size_t = 0 as size_t;

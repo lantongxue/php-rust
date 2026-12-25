@@ -3134,13 +3134,13 @@ unsafe extern "C" fn zend_memnstr(
 ) -> *const ::core::ffi::c_char {
     let mut p: *const ::core::ffi::c_char = haystack;
     let mut off_s: size_t = 0;
-    if needle_len == 1 as size_t {
+    if crate::zend_type_core::value_is_one(needle_len) {
         return memchr(
             p as *const ::core::ffi::c_void,
             *needle as ::core::ffi::c_int,
             end.offset_from(p) as ::core::ffi::c_long as size_t,
         ) as *const ::core::ffi::c_char;
-    } else if (needle_len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    } else if (crate::zend_type_core::value_is_zero(needle_len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return p;
     }
     off_s = end.offset_from(p) as ::core::ffi::c_long as size_t;
@@ -3510,7 +3510,7 @@ pub unsafe extern "C" fn zif_exit(
     }
     if crate::zend_type_core::ptr_is_present(str.is_null()) {
         let mut len: size_t = (*str).len;
-        if len != 0 as size_t {
+        if crate::zend_type_core::value_is_nonzero(len) {
             zend_write.expect("non-null function pointer")(
                 &raw mut (*str).val as *mut ::core::ffi::c_char,
                 len,
@@ -3529,7 +3529,7 @@ pub unsafe extern "C" fn zif_zend_version(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3550,7 +3550,7 @@ pub unsafe extern "C" fn zif_gc_mem_caches(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3566,7 +3566,7 @@ pub unsafe extern "C" fn zif_gc_collect_cycles(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3582,7 +3582,7 @@ pub unsafe extern "C" fn zif_gc_enabled(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3601,7 +3601,7 @@ pub unsafe extern "C" fn zif_gc_enable(
     mut return_value: *mut zval,
 ) {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3628,7 +3628,7 @@ pub unsafe extern "C" fn zif_gc_disable(
     mut return_value: *mut zval,
 ) {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3668,7 +3668,7 @@ pub unsafe extern "C" fn zif_gc_status(
         dtor_time: 0,
         free_time: 0,
     };
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3771,7 +3771,7 @@ pub unsafe extern "C" fn zif_func_num_args(
     mut return_value: *mut zval,
 ) {
     let mut ex: *mut zend_execute_data = (*execute_data).prev_execute_data;
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3914,7 +3914,7 @@ pub unsafe extern "C" fn zif_func_get_args(
     let mut first_extra_arg: uint32_t = 0;
     let mut i: uint32_t = 0;
     let mut ex: *mut zend_execute_data = (*execute_data).prev_execute_data;
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3965,7 +3965,7 @@ pub unsafe extern "C" fn zif_func_get_args(
         if crate::zend_type_core::func_args_has_extra(arg_count, first_extra_arg) {
             while i < first_extra_arg {
                 q = p;
-                if ((*q).u1.type_info != 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+                if (crate::zend_type_core::value_is_nonzero((*q).u1.type_info)) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
                     if (zval_get_type(q) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
@@ -4000,7 +4000,7 @@ pub unsafe extern "C" fn zif_func_get_args(
         }
         while i < arg_count {
             q = p;
-            if ((*q).u1.type_info != 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if (crate::zend_type_core::value_is_nonzero((*q).u1.type_info)) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 if (zval_get_type(q) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
@@ -4878,7 +4878,7 @@ unsafe extern "C" fn validate_constant_array_argument(
         ),
     );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while crate::zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
@@ -4950,7 +4950,7 @@ unsafe extern "C" fn copy_constant_array(mut dst: *mut zval, mut src: *mut zval)
         .offset((_idx as size_t).wrapping_mul(_size) as isize)
         as *mut zval;
     let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-    while _count > 0 as uint32_t {
+    while crate::zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z_0;
         if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
             __z_0 = __z_0.offset(1);
@@ -5380,7 +5380,7 @@ pub unsafe extern "C" fn zif_get_called_class(
     mut return_value: *mut zval,
 ) {
     let mut called_scope: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5990,7 +5990,7 @@ pub unsafe extern "C" fn zif_get_object_vars(
             as *mut zval;
         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
         let mut current_block_136: u64;
-        while _count > 0 as uint32_t {
+        while crate::zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z_4;
             if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z_4 = __z_4.offset(1);
@@ -7173,7 +7173,7 @@ pub unsafe extern "C" fn zif_get_included_files(
     mut return_value: *mut zval,
 ) {
     let mut entry: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -7973,7 +7973,7 @@ pub unsafe extern "C" fn zif_get_defined_vars(
     mut return_value: *mut zval,
 ) {
     let mut symbol_table: *mut zend_array = ::core::ptr::null_mut::<zend_array>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -8164,7 +8164,7 @@ pub unsafe extern "C" fn zif_get_resources(
             .offset((_idx as size_t).wrapping_mul(_size) as isize)
             as *mut zval;
         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-        while _count > 0 as uint32_t {
+        while crate::zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z_0;
             if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z_0 = __z_0.offset(1);
@@ -8227,7 +8227,7 @@ pub unsafe extern "C" fn zif_get_resources(
             .offset((_idx_0 as size_t).wrapping_mul(_size_0) as isize)
             as *mut zval;
         let mut _count_0: uint32_t = (*__ht_0).nNumUsed.wrapping_sub(_idx_0);
-        while _count_0 > 0 as uint32_t {
+        while crate::zend_type_core::value_is_positive(_count_0) {
             let mut _z_0: *mut zval = __z_2;
             if (*__ht_0).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z_2 = __z_2.offset(1);
@@ -8299,7 +8299,7 @@ pub unsafe extern "C" fn zif_get_resources(
             .offset((_idx_1 as size_t).wrapping_mul(_size_1) as isize)
             as *mut zval;
         let mut _count_1: uint32_t = (*__ht_1).nNumUsed.wrapping_sub(_idx_1);
-        while _count_1 > 0 as uint32_t {
+        while crate::zend_type_core::value_is_positive(_count_1) {
             let mut _z_1: *mut zval = __z_4;
             if (*__ht_1).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z_4 = __z_4.offset(1);
@@ -8989,7 +8989,7 @@ unsafe extern "C" fn debug_backtrace_get_args(
                         i,
                     );
                     let mut is_sensitive_0: bool = crate::zend_type_core::ptr_is_present(attribute_0.is_null());
-                    if ((*p).u1.type_info != 0 as uint32_t) as ::core::ffi::c_int
+                    if (crate::zend_type_core::value_is_nonzero((*p).u1.type_info)) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -9106,7 +9106,7 @@ unsafe extern "C" fn debug_backtrace_get_args(
                         );
                         is_sensitive_1 = crate::zend_type_core::ptr_is_present(attribute_1.is_null());
                     }
-                    if ((*p).u1.type_info != 0 as uint32_t) as ::core::ffi::c_int
+                    if (crate::zend_type_core::value_is_nonzero((*p).u1.type_info)) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {

@@ -1731,7 +1731,7 @@ unsafe extern "C" fn zend_mark_reachable(
             while i < (*b).successors_count {
                 let mut succ: *mut zend_basic_block =
                     blocks.offset(*(*b).successors.offset(i as isize) as isize);
-                if (*b).len != 0 as uint32_t {
+                if crate::zend_type_core::value_is_nonzero((*b).len) {
                     let mut opcode: uint8_t = (*opcodes.offset(
                         (*b).start
                             .wrapping_add((*b).len)
@@ -2311,7 +2311,7 @@ pub unsafe extern "C" fn zend_build_cfg(
                     ),
                 );
                 let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-                while _count > 0 as uint32_t {
+                while crate::zend_type_core::value_is_positive(_count) {
                     if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0)
@@ -2431,7 +2431,7 @@ pub unsafe extern "C" fn zend_build_cfg(
         i = i.wrapping_add(1);
     }
     if build_flags & ZEND_CFG_NO_ENTRY_PREDECESSORS as uint32_t != 0
-        && (*op_array).last > 0 as uint32_t
+        && crate::zend_type_core::value_is_positive((*op_array).last)
         && *block_map.offset(0 as ::core::ffi::c_int as isize) > 1 as uint32_t
     {
         extra_entry_block = 1 as ::core::ffi::c_int != 0;
@@ -2519,7 +2519,7 @@ pub unsafe extern "C" fn zend_build_cfg(
     while j < blocks_count {
         let mut block: *mut zend_basic_block = blocks.offset(j as isize) as *mut zend_basic_block;
         let mut opline_0: *mut zend_op = ::core::ptr::null_mut::<zend_op>();
-        if (*block).len == 0 as uint32_t {
+        if crate::zend_type_core::value_is_zero((*block).len) {
             (*block).successors_count = 1 as ::core::ffi::c_int;
             *(*block).successors.offset(0 as ::core::ffi::c_int as isize) =
                 j + 1 as ::core::ffi::c_int;
@@ -2671,7 +2671,7 @@ pub unsafe extern "C" fn zend_build_cfg(
                                 ),
                         );
                     let mut _z_0: *mut zval = (*__ht_0).c2rust_unnamed.arPacked as *mut zval;
-                    while _count_0 > 0 as uint32_t {
+                    while crate::zend_type_core::value_is_positive(_count_0) {
                         if !((zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                             as ::core::ffi::c_int
                             as ::core::ffi::c_long
