@@ -51,7 +51,7 @@ pub unsafe extern "C" fn ir_dump(ctx: *const ir_ctx, f: *mut libc::FILE) {
     while i < (*ctx).insns_count {
         let flags = ir_op_flags[(*insn).op as usize];
         fprintf(f, c"%05d %s".as_ptr(), i, ir_op_name.0[(*insn).op as usize]);
-        if flags & IR_OP_FLAG_DATA != 0
+        if php_zend_type_core::flags_any_set(flags, IR_OP_FLAG_DATA)
             || (php_zend_type_core::flags_any_set(flags, IR_OP_FLAG_MEM) && (*insn).type_ != IR_VOID)
         {
             fprintf(f, c" %s".as_ptr(), ir_type_name.0[(*insn).type_ as usize]);
@@ -508,7 +508,7 @@ pub unsafe extern "C" fn ir_dump_live_ranges(ctx: *const ir_ctx, f: *mut libc::F
                 }
                 fprintf(f, c")".as_ptr());
                 if (*ival).stack_spill_pos() != -1 {
-                    if (*ival).flags as u32 & IR_LIVE_INTERVAL_SPILL_SPECIAL != 0 {
+                    if php_zend_type_core::flags_any_set((*ival).flags as u32, IR_LIVE_INTERVAL_SPILL_SPECIAL) {
                         debug_assert!(php_zend_type_core::value_is_nonnegative((*ctx).spill_base));
                         fprintf(
                             f,
@@ -566,7 +566,7 @@ pub unsafe extern "C" fn ir_dump_live_ranges(ctx: *const ir_ctx, f: *mut libc::F
                 }
                 let mut use_pos = (*ival).use_pos;
                 while php_zend_type_core::ptr_is_present(use_pos.is_null()) {
-                    if (*use_pos).flags as u32 & IR_PHI_USE != 0 {
+                    if php_zend_type_core::flags_any_set((*use_pos).flags as u32, IR_PHI_USE) {
                         debug_assert!(php_zend_type_core::value_is_positive((*use_pos).op_num));
                         fprintf(
                             f,
@@ -576,7 +576,7 @@ pub unsafe extern "C" fn ir_dump_live_ranges(ctx: *const ir_ctx, f: *mut libc::F
                             -(*use_pos).hint_ref,
                             (*use_pos).op_num as c_int,
                         );
-                    } else if (*use_pos).flags as u32 & IR_FUSED_USE != 0 {
+                    } else if php_zend_type_core::flags_any_set((*use_pos).flags as u32, IR_FUSED_USE) {
                         fprintf(
                             f,
                             c", USE(%d.%d/%d.%d".as_ptr(),
@@ -593,7 +593,7 @@ pub unsafe extern "C" fn ir_dump_live_ranges(ctx: *const ir_ctx, f: *mut libc::F
                             );
                         }
                         fprintf(f, c")".as_ptr());
-                        if (*use_pos).flags as u32 & IR_USE_MUST_BE_IN_REG != 0 {
+                        if php_zend_type_core::flags_any_set((*use_pos).flags as u32, IR_USE_MUST_BE_IN_REG) {
                             fprintf(f, c"!".as_ptr());
                         }
                     } else {
@@ -628,7 +628,7 @@ pub unsafe extern "C" fn ir_dump_live_ranges(ctx: *const ir_ctx, f: *mut libc::F
                             );
                         }
                         fprintf(f, c")".as_ptr());
-                        if (*use_pos).flags as u32 & IR_USE_MUST_BE_IN_REG != 0 {
+                        if php_zend_type_core::flags_any_set((*use_pos).flags as u32, IR_USE_MUST_BE_IN_REG) {
                             fprintf(f, c"!".as_ptr());
                         }
                     }
@@ -1035,7 +1035,7 @@ pub unsafe extern "C" fn ir_dump_codegen(ctx: *const ir_ctx, f: *mut libc::FILE)
             } else {
                 fprintf(f, c");".as_ptr());
             }
-            if (flags & IR_OP_FLAG_DATA != 0
+            if (php_zend_type_core::flags_any_set(flags, IR_OP_FLAG_DATA)
                 || (php_zend_type_core::flags_any_set(flags, IR_OP_FLAG_MEM) && (*insn).type_ != IR_VOID))
                 && php_zend_type_core::ptr_is_present((*ctx).binding.is_null())
             {

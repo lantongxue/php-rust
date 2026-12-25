@@ -2552,9 +2552,7 @@ unsafe extern "C" fn zend_accel_do_delayed_early_binding(
                         as *mut zval;
                     let mut __s_0: *mut zend_string = (*early_binding).rtd_key;
                     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
-                    (*__z_0).u1.type_info = (if zval_gc_flags((*__s_0).gc.u.type_info)
-                        & IS_STR_INTERNED as uint32_t
-                        != 0
+                    (*__z_0).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                     {
                         IS_INTERNED_STRING_EX
                     } else {

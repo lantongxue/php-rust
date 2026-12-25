@@ -2845,7 +2845,7 @@ unsafe extern "C" fn zend_file_cache_serialize_hash(
     {
         return;
     }
-    if (*ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+    if php_zend_type_core::flags_any_set((*ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
         let mut p: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut end: *mut zval = ::core::ptr::null_mut::<zval>();
         if php_zend_type_core::ptr_is_present((*ht).c2rust_unnamed.arPacked.is_null()) {
@@ -5596,7 +5596,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_hash(
             .offset((*ht).c2rust_unnamed.arData as size_t as isize)
             as *mut ::core::ffi::c_void as *mut Bucket;
     }
-    if (*ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+    if php_zend_type_core::flags_any_set((*ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
         let mut p: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut end: *mut zval = ::core::ptr::null_mut::<zval>();
         p = (*ht).c2rust_unnamed.arPacked as *mut zval;

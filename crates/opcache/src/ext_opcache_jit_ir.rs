@@ -1925,13 +1925,13 @@ pub unsafe fn ir_next_control(ctx: *const ir_ctx, ref_: ir_ref) -> ir_ref {
     let use_list = (*ctx).use_lists.offset(ref_ as isize);
     let mut n = (*use_list).count;
     debug_assert!(
-        ir_op_flags[(*(*ctx).ir_base.offset(ref_ as isize)).op as usize] & IR_OP_FLAG_CONTROL != 0
+        php_zend_type_core::flags_any_set(ir_op_flags[(*(*ctx).ir_base.offset(ref_ as isize)).op as usize], IR_OP_FLAG_CONTROL)
     );
     let mut p = (*ctx).use_edges.offset((*use_list).refs as isize);
     while php_zend_type_core::value_is_positive(n) {
         let next = *p;
         let insn = (*ctx).ir_base.offset(next as isize);
-        if ir_op_flags[(*insn).op as usize] & IR_OP_FLAG_CONTROL != 0 && (*insn).op1 == ref_ {
+        if php_zend_type_core::flags_any_set(ir_op_flags[(*insn).op as usize], IR_OP_FLAG_CONTROL) && (*insn).op1 == ref_ {
             return next;
         }
         p = p.add(1);
@@ -3844,7 +3844,7 @@ pub unsafe extern "C" fn _ir_start(ctx: *mut ir_ctx) {
 pub unsafe extern "C" fn _ir_entry(ctx: *mut ir_ctx, src: ir_ref, num: ir_ref) {
     debug_assert!(ctx_control(ctx) == 0);
     debug_assert!(
-        ir_op_flags[(*base_insn(ctx, src)).op as usize] & IR_OP_FLAG_TERMINATOR != 0
+        php_zend_type_core::flags_any_set(ir_op_flags[(*base_insn(ctx, src)).op as usize], IR_OP_FLAG_TERMINATOR)
             || (*base_insn(ctx, src)).op == IR_END
             || (*base_insn(ctx, src)).op == IR_LOOP_END
     );

@@ -98,7 +98,7 @@ unsafe fn ir_is_reachable_ctrl(
     ref_: ir_ref,
 ) -> bool {
     debug_assert!(!is_const_ref(ref_));
-    debug_assert!(ir_op_flags[(*base(ctx, ref_)).op as usize] & IR_OP_FLAG_CONTROL != 0);
+    debug_assert!(php_zend_type_core::flags_any_set(ir_op_flags[(*base(ctx, ref_)).op as usize], IR_OP_FLAG_CONTROL));
     (*val_at(values, ref_)).op != IR_TOP
 }
 macro_rules! is_reachable {
@@ -1020,7 +1020,7 @@ unsafe fn ir_sccp_replace_insn(
 
     let mut insn = base(ctx, ref_);
 
-    if ir_op_flags[(*insn).op as usize] & IR_OP_FLAG_MEM != 0
+    if php_zend_type_core::flags_any_set(ir_op_flags[(*insn).op as usize], IR_OP_FLAG_MEM)
         && is_reachable!(ctx, values, (*insn).op1)
     {
         let prev = (*insn).op1;
@@ -1273,7 +1273,7 @@ unsafe fn ir_sccp_transform(
                     ir_sccp_remove_insn(ctx, values, i, iter_worklist);
                 }
             } else {
-                if ir_op_flags[(*insn).op as usize] & IR_OP_FLAG_TERMINATOR != 0 {
+                if php_zend_type_core::flags_any_set(ir_op_flags[(*insn).op as usize], IR_OP_FLAG_TERMINATOR) {
                     let mut prev = (*base(ctx, 1)).op1;
                     if prev == i {
                         (*base(ctx, 1)).op1 = (*insn).op3;
@@ -1658,8 +1658,7 @@ unsafe fn ir_iter_fold(ctx: *mut ir_ctx, ref_: ir_ref, worklist: *mut ir_bitqueu
                     set_optx(insn, opt_of(&(*ctx).fold_insn));
                     debug_assert!(
                         ir_op_flags[(opt & IR_OPT_OP_MASK) as usize]
-                            & IR_OP_FLAG_VAR_INPUTS
-                            == 0
+                            & IR_OP_FLAG_VAR_INPUTS == 0
                     );
                     (*insn).inputs_count = (ir_op_flags
                         [(opt & IR_OPT_OP_MASK) as usize]
@@ -2269,7 +2268,7 @@ unsafe fn _ir_estimated_control(ctx: *const ir_ctx, val: ir_ref, loop_: ir_ref) 
     if ir_op_flags[(*insn).op as usize] & (IR_OP_FLAG_CONTROL | IR_OP_FLAG_MEM) != 0 {
         return val as u32;
     }
-    debug_assert!(ir_op_flags[(*insn).op as usize] & IR_OP_FLAG_DATA != 0);
+    debug_assert!(php_zend_type_core::flags_any_set(ir_op_flags[(*insn).op as usize], IR_OP_FLAG_DATA));
     if ir_opnd_kind(ir_op_flags[(*insn).op as usize], 1) == IR_OPND_CONTROL_DEP {
         return (*insn).op1 as u32;
     }
@@ -4110,7 +4109,7 @@ pub unsafe extern "C" fn ir_iter_opt(ctx: *mut ir_ctx, worklist: *mut ir_bitqueu
                     ir_iter_fold(ctx, i, worklist);
                 }
             }
-        } else if ir_op_flags[(*insn).op as usize] & IR_OP_FLAG_BB_START != 0 {
+        } else if php_zend_type_core::flags_any_set(ir_op_flags[(*insn).op as usize], IR_OP_FLAG_BB_START) {
             if php_zend_type_core::flags_are_clear((*ctx).flags, IR_OPT_CFG) {
                 // pass
             } else if (*insn).op == IR_BEGIN {

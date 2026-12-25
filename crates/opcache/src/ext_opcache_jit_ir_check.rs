@@ -303,12 +303,8 @@ pub unsafe extern "C" fn ir_check(ctx: *const ir_ctx) -> bool {
                     let use_insn = (*ctx).ir_base.add(use_ as usize);
                     match ir_opnd_kind(flags, j) {
                         IR_OPND_DATA => {
-                            if ir_op_flags_of((*use_insn).op)
-                                & IR_OP_FLAG_DATA
-                                == 0
-                                && (ir_op_flags_of((*use_insn).op)
-                                    & IR_OP_FLAG_MEM
-                                    == 0
+                            if php_zend_type_core::flags_are_clear(ir_op_flags_of((*use_insn).op), IR_OP_FLAG_DATA)
+                                && (php_zend_type_core::flags_are_clear(ir_op_flags_of((*use_insn).op), IR_OP_FLAG_MEM)
                                     || (*use_insn).type_ == IR_VOID)
                             {
                                 fprintf(
@@ -412,9 +408,7 @@ pub unsafe extern "C" fn ir_check(ctx: *const ir_ctx) -> bool {
                         }
                         IR_OPND_CONTROL => {
                             if php_zend_type_core::flags_any_set(flags, IR_OP_FLAG_BB_START) {
-                                if ir_op_flags_of((*use_insn).op)
-                                    & IR_OP_FLAG_BB_END
-                                    == 0
+                                if php_zend_type_core::flags_are_clear(ir_op_flags_of((*use_insn).op), IR_OP_FLAG_BB_END)
                                 {
                                     fprintf(
                                         stderr,
@@ -426,9 +420,7 @@ pub unsafe extern "C" fn ir_check(ctx: *const ir_ctx) -> bool {
                                     );
                                     ok = false;
                                 }
-                            } else if ir_op_flags_of((*use_insn).op)
-                                & IR_OP_FLAG_BB_END
-                                != 0
+                            } else if php_zend_type_core::flags_any_set(ir_op_flags_of((*use_insn).op), IR_OP_FLAG_BB_END)
                             {
                                 fprintf(
                                     stderr,
@@ -485,9 +477,7 @@ pub unsafe extern "C" fn ir_check(ctx: *const ir_ctx) -> bool {
                             }
                         }
                         IR_OPND_CONTROL_REF => {
-                            if ir_op_flags_of((*use_insn).op)
-                                & IR_OP_FLAG_CONTROL
-                                == 0
+                            if php_zend_type_core::flags_are_clear(ir_op_flags_of((*use_insn).op), IR_OP_FLAG_CONTROL)
                             {
                                 fprintf(
                                     stderr,
@@ -501,9 +491,7 @@ pub unsafe extern "C" fn ir_check(ctx: *const ir_ctx) -> bool {
                             }
                         }
                         IR_OPND_CONTROL_GUARD => {
-                            if ir_op_flags_of((*use_insn).op)
-                                & IR_OP_FLAG_BB_START
-                                == 0
+                            if php_zend_type_core::flags_are_clear(ir_op_flags_of((*use_insn).op), IR_OP_FLAG_BB_START)
                                 && (*use_insn).op != IR_GUARD
                                 && (*use_insn).op != IR_GUARD_NOT
                             {
@@ -742,9 +730,7 @@ pub unsafe extern "C" fn ir_check(ctx: *const ir_ctx) -> bool {
                             (*ctx).use_edges.add((*use_list).refs as usize);
                         while php_zend_type_core::value_is_positive(cnt) {
                             let use_ = *p;
-                            if ir_op_flags_of((*(*ctx).ir_base.add(use_ as usize)).op)
-                                & IR_OP_FLAG_CONTROL
-                                == 0
+                            if php_zend_type_core::flags_are_clear(ir_op_flags_of((*(*ctx).ir_base.add(use_ as usize)).op), IR_OP_FLAG_CONTROL)
                             {
                                 count -= 1;
                             }

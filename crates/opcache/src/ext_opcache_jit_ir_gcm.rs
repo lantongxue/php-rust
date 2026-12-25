@@ -791,7 +791,7 @@ pub unsafe extern "C" fn ir_gcm(ctx: *mut ir_ctx) -> c_int {
             }
             if (*insn).type_ != IR_VOID {
                 debug_assert!(
-                    ir_op_flags[(*insn).op as usize] & IR_OP_FLAG_MEM != 0
+                    php_zend_type_core::flags_any_set(ir_op_flags[(*insn).op as usize], IR_OP_FLAG_MEM)
                 );
             }
             ref_ = (*insn).op1; /* control predecessor */
@@ -988,9 +988,7 @@ unsafe fn ir_fix_bb_order(ctx: *mut ir_ctx, _prev: *mut ir_ref, _next: *mut ir_r
                 let succ = *(*ctx).cfg_edges.add((*bb).successors as usize);
                 if ir_bitset_in((*worklist).visited, succ) {
                     /* already processed */
-                } else if (*(*ctx).cfg_blocks.add(succ as usize)).flags
-                    & IR_BB_IRREDUCIBLE_LOOP
-                    != 0
+                } else if (*(*ctx).cfg_blocks.add(succ as usize)).flags & IR_BB_IRREDUCIBLE_LOOP != 0
                     && if (*(*ctx).cfg_blocks.add(b as usize)).flags & IR_BB_LOOP_HEADER != 0 {
                         (*(*ctx).cfg_blocks.add(succ as usize)).loop_header != b
                     } else {
@@ -1014,12 +1012,8 @@ unsafe fn ir_fix_bb_order(ctx: *mut ir_ctx, _prev: *mut ir_ref, _next: *mut ir_r
                     let succ = *q;
                     if ir_bitset_in((*worklist).visited, succ) {
                         /* already processed */
-                    } else if (*(*ctx).cfg_blocks.add(succ as usize)).flags
-                        & IR_BB_IRREDUCIBLE_LOOP
-                        != 0
-                        && if (*(*ctx).cfg_blocks.add(b as usize)).flags
-                            & IR_BB_LOOP_HEADER
-                            != 0
+                    } else if (*(*ctx).cfg_blocks.add(succ as usize)).flags & IR_BB_IRREDUCIBLE_LOOP != 0
+                        && if (*(*ctx).cfg_blocks.add(b as usize)).flags & IR_BB_LOOP_HEADER != 0
                         {
                             (*(*ctx).cfg_blocks.add(succ as usize)).loop_header != b
                         } else {
@@ -1135,8 +1129,7 @@ unsafe fn ir_schedule_topsort(
                 && *_xlat.offset(input as isize) == 0
                 && *_prev.offset(j as isize) != input
                 && (ir_op_flags[(*(*ctx).ir_base.offset(input as isize)).op as usize]
-                    & IR_OP_FLAG_CONTROL
-                    == 0
+                    & IR_OP_FLAG_CONTROL == 0
                     || (*end_insn).op1 == input)
             {
                 if input == i {

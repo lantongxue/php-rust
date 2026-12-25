@@ -1801,7 +1801,7 @@ pub unsafe extern "C" fn ir_assign_virtual_registers(ctx: *mut ir_ctx) -> c_int 
         let mut v: u32 = 0;
         if rule_of(ctx, i) != 0 && rule_of(ctx, i) & (IR_FUSED | IR_SKIPPED) == 0 {
             let flags = op_flags((*insn).op);
-            if flags & IR_OP_FLAG_DATA != 0
+            if php_zend_type_core::flags_any_set(flags, IR_OP_FLAG_DATA)
                 || (php_zend_type_core::flags_any_set(flags, IR_OP_FLAG_MEM)
                     && (*(*ctx).use_lists.offset(i as isize)).count > 1)
             {
@@ -4788,7 +4788,7 @@ unsafe fn ir_linear_scan(ctx: *mut ir_ctx, mut vars: ir_ref) -> c_int {
     while php_zend_type_core::value_is_nonzero(j) {
         let ival = ival_at(ctx, j as u32);
         if php_zend_type_core::ptr_is_present(ival.is_null())
-            && ((*ival).flags & IR_LIVE_INTERVAL_MEM_PARAM == 0
+            && (php_zend_type_core::flags_are_clear((*ival).flags, IR_LIVE_INTERVAL_MEM_PARAM)
                 || !ir_ival_spill_for_fuse_load(ctx, ival))
         {
             ir_add_to_unhandled(&mut unhandled, ival);
@@ -5290,17 +5290,13 @@ unsafe fn assign_regs(ctx: *mut ir_ctx) {
                                                 ctx,
                                                 vreg_of(ctx, -(*use_pos).hint_ref),
                                             ))
-                                            .flags
-                                                & IR_LIVE_INTERVAL_SPILLED
-                                                != 0
+                                            .flags & IR_LIVE_INTERVAL_SPILLED != 0
                                             {
                                                 reg = IR_REG_NONE;
                                             }
                                         } else {
                                             debug_assert!(
-                                                rule_of(ctx, -(*use_pos).hint_ref)
-                                                    & IR_FUSED
-                                                    != 0
+                                                php_zend_type_core::flags_any_set(rule_of(ctx, -(*use_pos).hint_ref), IR_FUSED)
                                             );
                                             let old_reg = ir_get_alocated_reg(
                                                 ctx,

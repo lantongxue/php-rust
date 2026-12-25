@@ -1119,7 +1119,7 @@ pub unsafe extern "C" fn zend_accel_hash_update(
     let mut indirect_bucket: *mut zend_accel_hash_entry =
         ::core::ptr::null_mut::<zend_accel_hash_entry>();
     debug_assert!(
-        php_zend_type_core::ptr_is_present(data.is_null()) && data as uintptr_t & ZEND_ACCEL_HASH_INDIRECT == 0
+        php_zend_type_core::ptr_is_present(data.is_null()) && php_zend_type_core::flags_are_clear(data as uintptr_t, ZEND_ACCEL_HASH_INDIRECT)
     );
     if indirect {
         let mut target: uintptr_t = 0;

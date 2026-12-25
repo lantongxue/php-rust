@@ -1340,7 +1340,7 @@ unsafe extern "C" fn zend_hash_persist_calc(mut ht: *mut HashTable) {
     if (*ht).u.flags & HASH_FLAG_UNINITIALIZED as uint32_t != 0 || php_zend_type_core::value_is_zero((*ht).nNumUsed) {
         return;
     }
-    if (*ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+    if php_zend_type_core::flags_any_set((*ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
         (*accel_globals.current_persistent_script).size =
             ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
                 (((*ht).nTableMask.wrapping_neg() as size_t)
@@ -1585,7 +1585,7 @@ unsafe extern "C" fn zend_persist_zval_calc(mut z: *mut zval) {
                         ) as size_t);
                 }
             }
-            if zval_gc_flags((*(*z).value.str_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0
+            if php_zend_type_core::flags_any_set(zval_gc_flags((*(*z).value.str_0).gc.u.type_info), IS_STR_INTERNED as uint32_t)
             {
                 (*z).u1.v.type_flags = 0 as uint8_t;
             }
@@ -1623,7 +1623,7 @@ unsafe extern "C" fn zend_persist_zval_calc(mut z: *mut zval) {
                                 as ::core::ffi::c_ulong,
                         ) as size_t as size_t;
                 zend_hash_persist_calc(ht);
-                if (*ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+                if php_zend_type_core::flags_any_set((*ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
                     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
                     let mut __ht: *const HashTable = (*z).value.arr;
                     let mut _idx: zend_ulong = 0 as zend_ulong;
@@ -2172,7 +2172,7 @@ unsafe extern "C" fn zend_persist_op_array_calc_ex(mut op_array: *mut zend_op_ar
     }
     if php_zend_type_core::ptr_is_present((*op_array).scope.is_null())
         && php_zend_type_core::flags_are_clear((*op_array).fn_flags, ZEND_ACC_CLOSURE as uint32_t)
-        && (*(*op_array).scope).ce_flags & ZEND_ACC_CACHED as uint32_t != 0
+        && php_zend_type_core::flags_any_set((*(*op_array).scope).ce_flags, ZEND_ACC_CACHED as uint32_t)
     {
         return;
     }
@@ -2803,8 +2803,8 @@ unsafe extern "C" fn zend_persist_property_info_calc(mut prop: *mut zend_propert
 unsafe extern "C" fn zend_persist_class_constant_calc(mut zv: *mut zval) {
     let mut c: *mut zend_class_constant = (*zv).value.ptr as *mut zend_class_constant;
     if zend_shared_alloc_get_xlat_entry(c as *const ::core::ffi::c_void).is_null() {
-        if (*(*c).ce).ce_flags & ZEND_ACC_IMMUTABLE as uint32_t != 0
-            && (*c).value.u2.constant_flags & CONST_OWNED as uint32_t == 0
+        if php_zend_type_core::flags_any_set((*(*c).ce).ce_flags, ZEND_ACC_IMMUTABLE as uint32_t)
+            && php_zend_type_core::flags_are_clear((*c).value.u2.constant_flags, CONST_OWNED as uint32_t)
             || (*(*c).ce).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_CLASS
         {
             return;

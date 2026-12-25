@@ -5154,7 +5154,7 @@ unsafe extern "C" fn accel_copy_permanent_strings(
                     .common
                     .arg_info
                     .offset(-(1 as ::core::ffi::c_int as isize));
-                if (*(*p).val.value.func).common.fn_flags & ZEND_ACC_VARIADIC as uint32_t != 0 {
+                if php_zend_type_core::flags_any_set((*(*p).val.value.func).common.fn_flags, ZEND_ACC_VARIADIC as uint32_t) {
                     num_args = num_args.wrapping_add(1);
                 }
                 i = 0 as uint32_t;
@@ -5309,9 +5309,7 @@ unsafe extern "C" fn accel_copy_permanent_strings(
                                 (*c).value.value.str_0 as *mut zend_string,
                             ) as *mut zend_string;
                         (*__z).value.str_0 = __s as *mut zend_string;
-                        (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-                            & IS_STR_INTERNED as uint32_t
-                            != 0
+                        (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                         {
                             IS_INTERNED_STRING_EX
                         } else {
@@ -10775,8 +10773,7 @@ unsafe extern "C" fn preload_link() {
                                 if !(*(*info).hooks.offset(i as isize)).is_null() {
                                     op_array_0 =
                                         &raw mut (**(*info).hooks.offset(i as isize)).op_array;
-                                    if (*op_array_0).fn_flags & ZEND_ACC_TRAIT_CLONE as uint32_t
-                                        == 0
+                                    if php_zend_type_core::flags_are_clear((*op_array_0).fn_flags, ZEND_ACC_TRAIT_CLONE as uint32_t)
                                     {
                                         preload_remove_declares(op_array_0);
                                     }
@@ -10988,8 +10985,7 @@ unsafe extern "C" fn preload_remove_empty_includes() {
                                 as *mut zval;
                             let mut __s: *mut zend_string = resolved_path_0;
                             (*__z).value.str_0 = __s as *mut zend_string;
-                            if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t
-                                != 0
+                            if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                             {
                                 (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                             } else {

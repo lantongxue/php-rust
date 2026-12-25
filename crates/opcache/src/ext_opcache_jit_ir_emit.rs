@@ -502,7 +502,7 @@ pub unsafe fn ir_emit_osr_entry_loads(ctx: *mut ir_ctx, b: c_int, _bb: *mut ir_b
         let ival = *(*ctx)
             .live_intervals
             .add(*(*ctx).vregs.offset(ref_ as isize) as usize);
-        if (*ival).flags as u32 & IR_LIVE_INTERVAL_SPILLED as u32 == 0 {
+        if php_zend_type_core::flags_are_clear((*ival).flags as u32, IR_LIVE_INTERVAL_SPILLED as u32) {
             // not spilled
             let reg = (*ival).reg;
             let type_ = (*(*ctx).ir_base.offset(ref_ as isize)).type_ as ir_type;
@@ -516,7 +516,7 @@ pub unsafe fn ir_emit_osr_entry_loads(ctx: *mut ir_ctx, b: c_int, _bb: *mut ir_b
             );
         } else {
             debug_assert!(
-                (*ival).flags as u32 & IR_LIVE_INTERVAL_SPILL_SPECIAL != 0
+                php_zend_type_core::flags_any_set((*ival).flags as u32, IR_LIVE_INTERVAL_SPILL_SPECIAL)
             );
         }
         i += 1;
@@ -1803,7 +1803,7 @@ unsafe fn all_usages_are_fusable(ctx: *mut ir_ctx, ref_: ir_ref) -> bool {
 /// The binop_int label of ir_match_insn
 /// (ir_emit_x86.h:3871-3879).
 unsafe fn match_binop_int(ctx: *mut ir_ctx, insn: *mut ir_insn, ref_: ir_ref) -> u32 {
-    if ir_op_flags[(*insn).op as usize] & IR_OP_FLAG_COMMUTATIVE != 0 {
+    if php_zend_type_core::flags_any_set(ir_op_flags[(*insn).op as usize], IR_OP_FLAG_COMMUTATIVE) {
         ir_match_fuse_load_commutative_int(ctx, insn, ref_);
         IR_BINOP_INT | IR_MAY_SWAP
     } else {
@@ -1815,7 +1815,7 @@ unsafe fn match_binop_int(ctx: *mut ir_ctx, insn: *mut ir_insn, ref_: ir_ref) ->
 /// The binop_fp label of ir_match_insn
 /// (ir_emit_x86.h:3881-3897).
 unsafe fn match_binop_fp(ctx: *mut ir_ctx, insn: *mut ir_insn, ref_: ir_ref) -> u32 {
-    if ir_op_flags[(*insn).op as usize] & IR_OP_FLAG_COMMUTATIVE != 0 {
+    if php_zend_type_core::flags_any_set(ir_op_flags[(*insn).op as usize], IR_OP_FLAG_COMMUTATIVE) {
         ir_match_fuse_load_commutative_fp(ctx, insn, ref_);
         if php_zend_type_core::flags_any_set((*ctx).mflags, IR_X86_AVX) {
             IR_BINOP_AVX
@@ -1878,8 +1878,7 @@ unsafe fn match_store_int(
                 }
                 return IR_MEM_BINOP_INT;
             } else if (ir_op_flags[(*op_insn).op as usize]
-                & IR_OP_FLAG_COMMUTATIVE
-                != 0)
+                & IR_OP_FLAG_COMMUTATIVE != 0)
                 && (*insn).op1 == (*op_insn).op2
                 && (*base_m(ctx, (*op_insn).op2)).op == load_op
                 && (*base_m(ctx, (*op_insn).op2)).op2 == (*insn).op2
@@ -2030,8 +2029,7 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
                         // v = BINOP(_, _); CMP(v, 0) =>
                         // BINOP; SETCC
                         if ir_op_flags[(*op1_insn).op as usize]
-                            & IR_OP_FLAG_COMMUTATIVE
-                            != 0
+                            & IR_OP_FLAG_COMMUTATIVE != 0
                         {
                             ir_match_fuse_load_commutative_int(
                                 ctx, op1_insn, ref_,
@@ -2620,9 +2618,7 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
                             (*base_m(ctx, (*insn).op2)).op1,
                             ref_,
                         );
-                        if rule_at(ctx, (*base_m(ctx, (*insn).op2)).op1)
-                            & IR_FUSED
-                            != 0
+                        if rule_at(ctx, (*base_m(ctx, (*insn).op2)).op1) & IR_FUSED != 0
                         {
                             set_rule(
                                 ctx,
@@ -2775,8 +2771,7 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
                             );
                             return IR_REG_BINOP_INT;
                         } else if (ir_op_flags[(*op_insn).op as usize]
-                            & IR_OP_FLAG_COMMUTATIVE
-                            != 0)
+                            & IR_OP_FLAG_COMMUTATIVE != 0)
                             && (*insn).op1 == (*op_insn).op2
                             && (*base_m(ctx, (*op_insn).op2)).op == IR_RLOAD
                             && (*base_m(ctx, (*op_insn).op2)).op2
@@ -2873,8 +2868,7 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
                                 // CMP(v, 0) ... IF(c) =>
                                 // BINOP; SKIP_CMP ... JCC
                                 if ir_op_flags[(*op1_insn).op as usize]
-                                    & IR_OP_FLAG_COMMUTATIVE
-                                    != 0
+                                    & IR_OP_FLAG_COMMUTATIVE != 0
                                 {
                                     if use_count(ctx, (*insn).op2) == 1 {
                                         ir_match_fuse_load_commutative_int(
@@ -2959,8 +2953,7 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
                         // v = BINOP(_, _); IF(v) =>
                         // BINOP; JCC
                         if ir_op_flags[(*op2_insn).op as usize]
-                            & IR_OP_FLAG_COMMUTATIVE
-                            != 0
+                            & IR_OP_FLAG_COMMUTATIVE != 0
                         {
                             ir_match_fuse_load_commutative_int(
                                 ctx, op2_insn, ref_,
@@ -3026,8 +3019,7 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
                                     return IR_JCC_INT;
                                 }
                             } else if (ir_op_flags[(*op_insn).op as usize]
-                                & IR_OP_FLAG_COMMUTATIVE
-                                != 0)
+                                & IR_OP_FLAG_COMMUTATIVE != 0)
                                 && (*base_m(ctx, (*op_insn).op2)).op
                                     == IR_LOAD
                                 && (*base_m(ctx, (*op_insn).op2)).op2
@@ -3144,8 +3136,7 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
                                             || (*op2_insn).op == IR_GE))
                                 {
                                     if ir_op_flags[(*op1_insn).op as usize]
-                                        & IR_OP_FLAG_COMMUTATIVE
-                                        != 0
+                                        & IR_OP_FLAG_COMMUTATIVE != 0
                                     {
                                         if use_count(ctx, (*insn).op2)
                                             == 1
@@ -3266,8 +3257,7 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
                                             }
                                         } else if (ir_op_flags
                                             [(*op_insn).op as usize]
-                                            & IR_OP_FLAG_COMMUTATIVE
-                                            != 0)
+                                            & IR_OP_FLAG_COMMUTATIVE != 0)
                                             && (*base_m(
                                                 ctx,
                                                 (*op_insn).op2,
@@ -28517,7 +28507,7 @@ pub unsafe fn ir_emit_arguments(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
     }
 
     /* WIN64 calling convention requires duplcation of parameters passed in FP register into GP ones */
-    if php_zend_type_core::ptr_is_present(proto.is_null()) && ((*proto).flags as u32 & IR_VARARG_FUNC != 0) && (*cc).shadow_param_regs() {
+    if php_zend_type_core::ptr_is_present(proto.is_null()) && (php_zend_type_core::flags_any_set((*proto).flags as u32, IR_VARARG_FUNC)) && (*cc).shadow_param_regs() {
         n = core::cmp::min(n, core::cmp::min((*cc).int_param_regs_count as i32, (*cc).fp_param_regs_count as i32) + 2);
         for j in 3..=n {
             arg = ir_insn_op(insn, j);
@@ -28541,7 +28531,7 @@ pub unsafe fn ir_emit_arguments(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
         used_stack = 0;
     }
 
-    if php_zend_type_core::ptr_is_present(proto.is_null()) && ((*proto).flags as u32 & IR_VARARG_FUNC != 0) && (*cc).fp_varargs_reg != IR_REG_NONE {
+    if php_zend_type_core::ptr_is_present(proto.is_null()) && (php_zend_type_core::flags_any_set((*proto).flags as u32, IR_VARARG_FUNC)) && (*cc).fp_varargs_reg != IR_REG_NONE {
         /* set hidden argument to specify the number of vector registers used */
         fp_param = core::cmp::min(fp_param, (*cc).fp_param_regs_count as i32);
         if php_zend_type_core::value_is_nonzero(fp_param) {
@@ -28576,7 +28566,7 @@ pub unsafe fn ir_emit_call_ex(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn,
         } else {
             let mut tmp_reg: ir_reg = (*cc).int_ret_reg;
 
-            if php_zend_type_core::ptr_is_present(proto.is_null()) && ((*proto).flags as u32 & IR_VARARG_FUNC != 0) && tmp_reg == (*cc).fp_varargs_reg {
+            if php_zend_type_core::ptr_is_present(proto.is_null()) && (php_zend_type_core::flags_any_set((*proto).flags as u32, IR_VARARG_FUNC)) && tmp_reg == (*cc).fp_varargs_reg {
                 tmp_reg = IR_REG_R11; // TODO: avoid usage of hardcoded temporary register ???
             }
             if ir_is_signed_32bit_m(addr as i64) {
@@ -28840,7 +28830,7 @@ pub unsafe fn ir_emit_tailcall(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn
         } else {
             let mut tmp_reg: ir_reg = (*cc).int_ret_reg;
 
-            if php_zend_type_core::ptr_is_present(proto.is_null()) && ((*proto).flags as u32 & IR_VARARG_FUNC != 0) && tmp_reg == (*cc).fp_varargs_reg {
+            if php_zend_type_core::ptr_is_present(proto.is_null()) && (php_zend_type_core::flags_any_set((*proto).flags as u32, IR_VARARG_FUNC)) && tmp_reg == (*cc).fp_varargs_reg {
                 tmp_reg = IR_REG_R11; // TODO: avoid usage of hardcoded temporary register ???
             }
             if ir_is_signed_32bit_m(addr as i64) {
@@ -30486,7 +30476,7 @@ pub unsafe fn ir_allocate_unique_spill_slots(ctx: *mut ir_ctx)
                         if reg != IR_REG_NONE && ir_regset_in(available, reg as i32) {
                             available &= !ir_regset_of(reg as i32);
                             (*(*ctx).regs.offset(i as isize))[0] = reg | IR_REG_SPILL_STORE as ir_reg;
-                        } else if def_flags as u32 & IR_USE_MUST_BE_IN_REG != 0 {
+                        } else if php_zend_type_core::flags_any_set(def_flags as u32, IR_USE_MUST_BE_IN_REG) {
                             if (((*insn).op == IR_VLOAD || (*insn).op == IR_VLOAD_v)
                              && !(*(*ctx).live_intervals.offset(*(*ctx).vregs.offset(i as isize) as isize)).is_null()
                              && (*(*(*ctx).live_intervals.offset(*(*ctx).vregs.offset(i as isize) as isize))).stack_spill_pos != -1
@@ -30593,7 +30583,7 @@ pub unsafe fn ir_allocate_unique_spill_slots(ctx: *mut ir_ctx)
                     { j = 1; p = (insn as *mut ir_ref).add(1); while j <= n {
                         let input: ir_ref = *p;
                         if ir_opnd_kind(insn_flags, j) == IR_OPND_DATA && php_zend_type_core::value_is_positive(input) && *(*ctx).vregs.offset(input as isize) != 0 {
-                            if (def_flags as u32 & IR_DEF_REUSES_OP1_REG != 0) && php_zend_type_core::value_is_one(j) {
+                            if (php_zend_type_core::flags_any_set(def_flags as u32, IR_DEF_REUSES_OP1_REG)) && php_zend_type_core::value_is_one(j) {
                                 let reg: ir_reg = ir_reg_num((*(*ctx).regs.offset(i as isize))[0]);
                                 (*(*ctx).regs.offset(i as isize))[1] = reg | IR_REG_SPILL_LOAD as ir_reg;
                             } else {
@@ -30630,7 +30620,7 @@ pub unsafe fn ir_allocate_unique_spill_slots(ctx: *mut ir_ctx)
                         if reg != IR_REG_NONE && ir_regset_in(available, reg as i32) {
                             available &= !ir_regset_of(reg as i32);
                             (*(*ctx).regs.offset(i as isize))[0] = reg | IR_REG_SPILL_STORE as ir_reg;
-                        } else if def_flags as u32 & IR_USE_MUST_BE_IN_REG != 0 {
+                        } else if php_zend_type_core::flags_any_set(def_flags as u32, IR_USE_MUST_BE_IN_REG) {
                             if (((*insn).op == IR_VLOAD || (*insn).op == IR_VLOAD_v)
                              && !(*(*ctx).live_intervals.offset(*(*ctx).vregs.offset(i as isize) as isize)).is_null()
                              && (*(*(*ctx).live_intervals.offset(*(*ctx).vregs.offset(i as isize) as isize))).stack_spill_pos != -1
@@ -30733,7 +30723,7 @@ pub unsafe fn ir_allocate_unique_spill_slots(ctx: *mut ir_ctx)
                     { j = 1; p = (insn as *mut ir_ref).add(1); while j <= n {
                         let input: ir_ref = *p;
                         if ir_opnd_kind(insn_flags, j) == IR_OPND_DATA && php_zend_type_core::value_is_positive(input) && *(*ctx).vregs.offset(input as isize) != 0 {
-                            if (def_flags as u32 & IR_DEF_REUSES_OP1_REG != 0) && php_zend_type_core::value_is_one(j) {
+                            if (php_zend_type_core::flags_any_set(def_flags as u32, IR_DEF_REUSES_OP1_REG)) && php_zend_type_core::value_is_one(j) {
                                 let reg: ir_reg = ir_reg_num((*(*ctx).regs.offset(i as isize))[0]);
                                 (*(*ctx).regs.offset(i as isize))[1] = reg | IR_REG_SPILL_LOAD as ir_reg;
                             } else {
@@ -31243,9 +31233,7 @@ pub unsafe extern "C" fn ir_emit_code(
                                 *(*ctx).cfg_edges.add((*bb).successors as usize);
                             if (*bb).successors_count == 2 {
                                 if (*(*ctx).cfg_blocks.add(succ as usize))
-                                    .flags
-                                    & IR_BB_ENTRY
-                                    != 0
+                                    .flags & IR_BB_ENTRY != 0
                                 {
                                     succ = *(*ctx)
                                         .cfg_edges
@@ -31257,9 +31245,7 @@ pub unsafe extern "C" fn ir_emit_code(
                                                 (*bb).successors as usize + 1,
                                             ) as usize,
                                         ))
-                                        .flags
-                                            & IR_BB_ENTRY
-                                            != 0
+                                        .flags & IR_BB_ENTRY != 0
                                     );
                                 }
                             } else {

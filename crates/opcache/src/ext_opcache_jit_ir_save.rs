@@ -82,17 +82,17 @@ pub unsafe extern "C" fn ir_print_proto_ex(
             );
             j += 1;
         }
-        if flags as u32 & IR_VARARG_FUNC != 0 {
+        if php_zend_type_core::flags_any_set(flags as u32, IR_VARARG_FUNC) {
             fprintf(f, c", ...".as_ptr());
         }
-    } else if flags as u32 & IR_VARARG_FUNC != 0 {
+    } else if php_zend_type_core::flags_any_set(flags as u32, IR_VARARG_FUNC) {
         fprintf(f, c"...".as_ptr());
     }
     fprintf(f, c"): %s".as_ptr(), ir_type_cname.0[ret_type as usize]);
     ir_print_call_conv(flags as u32, f);
-    if flags as u32 & IR_CONST_FUNC != 0 {
+    if php_zend_type_core::flags_any_set(flags as u32, IR_CONST_FUNC) {
         fprintf(f, c" __const".as_ptr());
-    } else if flags as u32 & IR_PURE_FUNC != 0 {
+    } else if php_zend_type_core::flags_any_set(flags as u32, IR_PURE_FUNC) {
         fprintf(f, c" __pure".as_ptr());
     }
 }
@@ -679,7 +679,7 @@ pub unsafe extern "C" fn ir_save(
             fprintf(f, c");".as_ptr());
         }
         first = true;
-        if (flags & IR_OP_FLAG_DATA != 0
+        if (php_zend_type_core::flags_any_set(flags, IR_OP_FLAG_DATA)
             || (php_zend_type_core::flags_any_set(flags, IR_OP_FLAG_MEM) && (*insn).type_ != IR_VOID))
             && php_zend_type_core::ptr_is_present((*ctx).binding.is_null())
         {

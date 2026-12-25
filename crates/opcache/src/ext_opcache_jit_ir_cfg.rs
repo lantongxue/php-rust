@@ -32,8 +32,7 @@ unsafe fn _ir_add_successors(ctx: *const ir_ctx, ref_: ir_ref, worklist: *mut ir
             let use_ = *(*ctx).use_edges.offset((*use_list).refs as isize);
             debug_assert!(
                 ir_op_flags[(*(*ctx).ir_base.offset(use_ as isize)).op as usize]
-                    & IR_OP_FLAG_CONTROL
-                    != 0
+                    & IR_OP_FLAG_CONTROL != 0
             );
             ir_worklist_push(worklist, use_);
         }
@@ -43,15 +42,13 @@ unsafe fn _ir_add_successors(ctx: *const ir_ctx, ref_: ir_ref, worklist: *mut ir
             let mut use_ = *p;
             debug_assert!(
                 ir_op_flags[(*(*ctx).ir_base.offset(use_ as isize)).op as usize]
-                    & IR_OP_FLAG_CONTROL
-                    != 0
+                    & IR_OP_FLAG_CONTROL != 0
             );
             ir_worklist_push(worklist, use_);
             use_ = *p.add(1);
             debug_assert!(
                 ir_op_flags[(*(*ctx).ir_base.offset(use_ as isize)).op as usize]
-                    & IR_OP_FLAG_CONTROL
-                    != 0
+                    & IR_OP_FLAG_CONTROL != 0
             );
             ir_worklist_push(worklist, use_);
         } else {
@@ -59,8 +56,7 @@ unsafe fn _ir_add_successors(ctx: *const ir_ctx, ref_: ir_ref, worklist: *mut ir
                 let use_ = *p;
                 debug_assert!(
                     ir_op_flags[(*(*ctx).ir_base.offset(use_ as isize)).op as usize]
-                        & IR_OP_FLAG_CONTROL
-                        != 0
+                        & IR_OP_FLAG_CONTROL != 0
                 );
                 ir_worklist_push(worklist, use_);
                 p = p.add(1);
@@ -320,7 +316,7 @@ pub unsafe extern "C" fn ir_build_cfg(ctx: *mut ir_ctx) -> c_int {
         /* Some successors of IF and SWITCH nodes may be inaccessible by backward DFS */
         let use_list = (*ctx).use_lists.offset(end as isize);
         let mut n = (*use_list).count;
-        if n > 1 || (php_zend_type_core::value_is_one(n) && ir_op_flags[(*insn).op as usize] & IR_OP_FLAG_TERMINATOR != 0) {
+        if n > 1 || (php_zend_type_core::value_is_one(n) && php_zend_type_core::flags_any_set(ir_op_flags[(*insn).op as usize], IR_OP_FLAG_TERMINATOR)) {
             let mut p = (*ctx).use_edges.offset((*use_list).refs as isize);
             while php_zend_type_core::value_is_positive(n) {
                 /* Remember possible inaccessible successors */
@@ -652,7 +648,7 @@ unsafe fn ir_remove_unreachable_blocks(ctx: *mut ir_ctx) -> c_int {
             } else {
                 let ref_ = (*bb).end;
                 let insn = (*ctx).ir_base.offset(ref_ as isize);
-                debug_assert!(ir_op_flags[(*insn).op as usize] & IR_OP_FLAG_TERMINATOR != 0);
+                debug_assert!(php_zend_type_core::flags_any_set(ir_op_flags[(*insn).op as usize], IR_OP_FLAG_TERMINATOR));
                 /* remove from terminators list */
                 let mut prev = (*(*ctx).ir_base.offset(1)).op1;
                 if prev == ref_ {
@@ -993,13 +989,11 @@ pub unsafe extern "C" fn ir_build_dominators_tree(ctx: *mut ir_ctx) -> c_int {
                 if (*bb).successors_count != 2 {
                     complete = false;
                     break;
-                } else if (*blocks.add(succ_b as usize)).flags & IR_BB_ENTRY != 0 {
+                } else if php_zend_type_core::flags_any_set((*blocks.add(succ_b as usize)).flags, IR_BB_ENTRY) {
                     succ_b = *(*ctx).cfg_edges.add(((*bb).successors + 1) as usize);
                 } else if (*blocks
                     .add(*(*ctx).cfg_edges.add(((*bb).successors + 1) as usize) as usize))
-                .flags
-                    & IR_BB_ENTRY
-                    == 0
+                .flags & IR_BB_ENTRY == 0
                 {
                     complete = false;
                     break;

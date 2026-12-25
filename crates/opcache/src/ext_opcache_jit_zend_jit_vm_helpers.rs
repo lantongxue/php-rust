@@ -729,16 +729,14 @@ pub unsafe extern "C" fn zend_jit_deprecated_nodiscard_helper_impl(
     // (the first helper may have run user error
     // handlers; if it returned false the frame is gone
     // and we have already returned).
-    if *((fbc as *const u8).add(FUNC_FN_FLAGS_OFFSET) as *const u32) & ZEND_ACC_DEPRECATED
-        != 0
+    if *((fbc as *const u8).add(FUNC_FN_FLAGS_OFFSET) as *const u32) & ZEND_ACC_DEPRECATED != 0
     {
         if !zend_jit_deprecated_helper_impl(execute_data, opline) {
             return false;
         }
     }
 
-    if *((fbc as *const u8).add(FUNC_FN_FLAGS_OFFSET) as *const u32) & ZEND_ACC_NODISCARD
-        != 0
+    if *((fbc as *const u8).add(FUNC_FN_FLAGS_OFFSET) as *const u32) & ZEND_ACC_NODISCARD != 0
     {
         if !zend_jit_nodiscard_helper_impl(execute_data, opline) {
             return false;
@@ -1011,7 +1009,7 @@ pub unsafe extern "C" fn zend_quick_get_constant_impl(
         if *constant_flags & 0xff & CONST_DEPRECATED != 0 {
             // CONST_IS_RECURSIVE(c): unmasked flags &
             // CONST_RECURSIVE.
-            if *constant_flags & CONST_RECURSIVE == 0 {
+            if php_zend_type_core::flags_are_clear(*constant_flags, CONST_RECURSIVE) {
                 *constant_flags |= CONST_RECURSIVE; // CONST_PROTECT_RECURSION
                 // c->name at offset 16 (measured).
                 zend_deprecated_constant(
@@ -1387,9 +1385,7 @@ pub(crate) unsafe fn zend_jit_trace_record_fake_init_call_ex(
             if (php_zend_type_core::ptr_is_absent(jit_extension.is_null())
                 && php_zend_type_core::flags_any_set(func_fn_flags(func), ZEND_ACC_CLOSURE))
                 || (php_zend_type_core::ptr_is_present(jit_extension.is_null())
-                    && (*(jit_extension as *mut zend_func_info)).flags
-                        & ZEND_FUNC_JIT_ON_HOT_TRACE
-                        == 0)
+                    && (*(jit_extension as *mut zend_func_info)).flags & ZEND_FUNC_JIT_ON_HOT_TRACE == 0)
                 || php_zend_type_core::flags_any_set(func_fn_flags(func), ZEND_ACC_FAKE_CLOSURE)
             {
                 func = ::core::ptr::null_mut();
@@ -1402,8 +1398,8 @@ pub(crate) unsafe fn zend_jit_trace_record_fake_init_call_ex(
         }
 
         if php_zend_type_core::ptr_is_absent(func.is_null())
-            || func_fn_flags(func) & ZEND_ACC_CALL_VIA_TRAMPOLINE != 0
-            || func_fn_flags(func) & ZEND_ACC_NEVER_CACHE != 0
+            || php_zend_type_core::flags_any_set(func_fn_flags(func), ZEND_ACC_CALL_VIA_TRAMPOLINE)
+            || php_zend_type_core::flags_any_set(func_fn_flags(func), ZEND_ACC_NEVER_CACHE)
             || !(*((func as *const u8).add(FUNC_PROP_INFO_OFFSET)
                 as *const *const c_void))
                 .is_null()
@@ -1412,7 +1408,7 @@ pub(crate) unsafe fn zend_jit_trace_record_fake_init_call_ex(
             func = ::core::ptr::null_mut();
         } else if is_megamorphic == ZEND_JIT_EXIT_POLYMORPHISM
             /* TODO: use more accurate check ??? */
-            && (vmh_call_info(call) & ZEND_CALL_DYNAMIC != 0
+            && (php_zend_type_core::flags_any_set(vmh_call_info(call), ZEND_CALL_DYNAMIC)
                 || !func_scope(func).is_null())
         {
             func = ::core::ptr::null_mut();
@@ -1675,9 +1671,7 @@ unsafe fn vmh_z_objce_p(zv: *const zval) -> *mut zend_class_entry {
 // HT_IS_PACKED(ht): (ht->u.flags & HASH_FLAG_PACKED)
 unsafe fn vmh_ht_is_packed(ht: *const HashTable) -> bool {
     *((ht as *const u8).add(HASH_TABLE_U_FLAGS_OFFSET)
-        as *const u32)
-        & HASH_FLAG_PACKED
-        != 0
+        as *const u32) & HASH_FLAG_PACKED != 0
 }
 // Z_INDIRECT_P(zv) / Z_REFVAL_P(zv)
 // (zend_reference.val@8, module-measured).
@@ -1843,8 +1837,7 @@ macro_rules! vmh_fetch_obj_val_info {
                 // ZEND_WRONG_PROPERTY_INFO (-1)
                 && prop_info as isize != -1
                 && php_zend_type_core::ptr_is_absent((*prop_info).hooks.is_null())
-                && (*prop_info).flags & ZEND_ACC_STATIC
-                    == 0
+                && php_zend_type_core::flags_are_clear((*prop_info).flags, ZEND_ACC_STATIC)
             {
                 // val = OBJ_PROP(Z_OBJ_P(obj),
                 //   prop_info->offset)
@@ -1954,8 +1947,7 @@ pub unsafe extern "C" fn zend_jit_trace_execute(
         as *mut zend_jit_op_array_trace_extension;
     offset = (*jit_extension).offset;
     if op_array_function_name(op_array).is_null()
-        || op_array_fn_flags(op_array) & ZEND_ACC_CLOSURE
-            != 0
+        || php_zend_type_core::flags_any_set(op_array_fn_flags(op_array), ZEND_ACC_CLOSURE)
     {
         op_array =
             vmh_trace_extension_op_array(jit_extension);
@@ -2077,9 +2069,7 @@ pub unsafe extern "C" fn zend_jit_trace_execute(
             }
             op1_type |= flags;
         } else if (*opline).op1_type == IS_UNUSED
-            && op_array_fn_flags(op_array)
-                & ZEND_ACC_CLOSURE
-                != 0
+            && php_zend_type_core::flags_any_set(op_array_fn_flags(op_array), ZEND_ACC_CLOSURE)
         {
             // ZEND_VM_OP1_FLAGS(flags) is flags
             // & 0xff.
@@ -2418,9 +2408,7 @@ pub unsafe extern "C" fn zend_jit_trace_execute(
             || (*opline).opcode
                 == ZEND_DO_FCALL_BY_NAME
         {
-            if vmh_call_info(vmh_ex_call(execute_data))
-                & ZEND_CALL_MEGAMORPHIC
-                != 0
+            if php_zend_type_core::flags_any_set(vmh_call_info(vmh_ex_call(execute_data)), ZEND_CALL_MEGAMORPHIC)
             {
                 stop = zend_jit_trace_stop::ZEND_JIT_TRACE_STOP_INTERPRETER;
                 break 'trace_loop;
@@ -2432,12 +2420,8 @@ pub unsafe extern "C" fn zend_jit_trace_execute(
                 let mut func: *mut zend_function =
                     vmh_ex_func(vmh_ex_call(execute_data));
 
-                if func_fn_flags(func)
-                    & ZEND_ACC_CALL_VIA_TRAMPOLINE
-                    != 0
-                    || func_fn_flags(func)
-                        & ZEND_ACC_NEVER_CACHE
-                        != 0
+                if php_zend_type_core::flags_any_set(func_fn_flags(func), ZEND_ACC_CALL_VIA_TRAMPOLINE)
+                    || php_zend_type_core::flags_any_set(func_fn_flags(func), ZEND_ACC_NEVER_CACHE)
                     || !vmh_func_prop_info(func).is_null()
                 {
                     // continue recording
@@ -2507,7 +2491,7 @@ pub unsafe extern "C" fn zend_jit_trace_execute(
             halt = zend_jit_trace_stop::ZEND_JIT_TRACE_HALT;
             break 'trace_loop;
         }
-        if opline as usize & VMH_VM_ENTER_BIT != 0 {
+        if php_zend_type_core::flags_any_set(opline as usize, VMH_VM_ENTER_BIT) {
             opline = (opline as usize
                 & !VMH_VM_ENTER_BIT)
                 as *const zend_op;
@@ -2520,9 +2504,7 @@ pub unsafe extern "C" fn zend_jit_trace_execute(
             jit_extension = zend_func_info_of(op_array)
                 as *mut zend_jit_op_array_trace_extension;
             if php_zend_type_core::ptr_is_absent(jit_extension.is_null())
-                || vmh_func_info_flags(jit_extension)
-                    & ZEND_FUNC_JIT_ON_HOT_TRACE
-                    == 0
+                || php_zend_type_core::flags_are_clear(vmh_func_info_flags(jit_extension), ZEND_FUNC_JIT_ON_HOT_TRACE)
             {
                 if vmh_ex_prev_execute_data(execute_data)
                     != prev_execute_data
@@ -2535,9 +2517,7 @@ pub unsafe extern "C" fn zend_jit_trace_execute(
             }
             offset = (*jit_extension).offset;
             if op_array_function_name(op_array).is_null()
-                || op_array_fn_flags(op_array)
-                    & ZEND_ACC_CLOSURE
-                    != 0
+                || php_zend_type_core::flags_any_set(op_array_fn_flags(op_array), ZEND_ACC_CLOSURE)
             {
                 op_array = vmh_trace_extension_op_array(
                     jit_extension,
@@ -2559,8 +2539,7 @@ pub unsafe extern "C" fn zend_jit_trace_execute(
                 if op_array_fn_flags(
                     vmh_ex_func(execute_data)
                         as *const zend_op_array,
-                ) & ZEND_ACC_CALL_VIA_TRAMPOLINE
-                    != 0
+                ) & ZEND_ACC_CALL_VIA_TRAMPOLINE != 0
                 {
                     stop = zend_jit_trace_stop::ZEND_JIT_TRACE_STOP_TRAMPOLINE;
                     break 'trace_loop;
@@ -2579,8 +2558,7 @@ pub unsafe extern "C" fn zend_jit_trace_execute(
                 if op_array_fn_flags(
                     vmh_ex_func(execute_data)
                         as *const zend_op_array,
-                ) & ZEND_ACC_FAKE_CLOSURE
-                    != 0
+                ) & ZEND_ACC_FAKE_CLOSURE != 0
                 {
                     stop = zend_jit_trace_stop::ZEND_JIT_TRACE_STOP_INTERPRETER;
                     break 'trace_loop;
@@ -2727,9 +2705,7 @@ pub unsafe extern "C" fn zend_jit_trace_execute(
                             }
                             idx = ret;
                         }
-                    } else if start
-                        & ZEND_JIT_TRACE_START_LOOP
-                        != 0
+                    } else if php_zend_type_core::flags_any_set(start, ZEND_JIT_TRACE_START_LOOP)
                         && zend_jit_trace_bad_stop_event(
                             orig_opline,
                             // JIT_G(blacklist_root_
@@ -2748,9 +2724,7 @@ pub unsafe extern "C" fn zend_jit_trace_execute(
                         // work terminate it.
                         stop = zend_jit_trace_stop::ZEND_JIT_TRACE_STOP_LOOP_EXIT;
                         break 'trace_loop;
-                    } else if start
-                        & ZEND_JIT_TRACE_START_ENTER
-                        != 0
+                    } else if php_zend_type_core::flags_any_set(start, ZEND_JIT_TRACE_START_ENTER)
                         && !vmh_ex_prev_execute_data(
                             execute_data,
                         )
@@ -2772,9 +2746,7 @@ pub unsafe extern "C" fn zend_jit_trace_execute(
                     {
                         stop = zend_jit_trace_stop::ZEND_JIT_TRACE_STOP_RECURSION_EXIT;
                         break 'trace_loop;
-                    } else if start
-                        & ZEND_JIT_TRACE_START_SIDE
-                        != 0
+                    } else if php_zend_type_core::flags_any_set(start, ZEND_JIT_TRACE_START_SIDE)
                         && ret_level < ret_depth
                     {
                         trace_record!(
@@ -2854,22 +2826,15 @@ pub unsafe extern "C" fn zend_jit_trace_execute(
                         func as *const zend_op_array,
                     ) as *mut zend_jit_op_array_trace_extension;
                     if (php_zend_type_core::ptr_is_absent(jit_extension.is_null())
-                        && func_fn_flags(func)
-                            & ZEND_ACC_CLOSURE
-                            != 0)
+                        && php_zend_type_core::flags_any_set(func_fn_flags(func), ZEND_ACC_CLOSURE))
                         || (php_zend_type_core::ptr_is_present(jit_extension.is_null())
                             && vmh_func_info_flags(
                                 jit_extension,
-                            ) & ZEND_FUNC_JIT_ON_HOT_TRACE
-                                == 0)
-                        || func_fn_flags(func)
-                            & ZEND_ACC_FAKE_CLOSURE
-                            != 0
+                            ) & ZEND_FUNC_JIT_ON_HOT_TRACE == 0)
+                        || php_zend_type_core::flags_any_set(func_fn_flags(func), ZEND_ACC_FAKE_CLOSURE)
                     {
                         func = ::core::ptr::null_mut();
-                    } else if func_fn_flags(func)
-                        & ZEND_ACC_CLOSURE
-                        != 0
+                    } else if php_zend_type_core::flags_any_set(func_fn_flags(func), ZEND_ACC_CLOSURE)
                     {
                         func = vmh_trace_extension_op_array(
                             jit_extension,
@@ -2878,12 +2843,8 @@ pub unsafe extern "C" fn zend_jit_trace_execute(
                 }
 
                 if php_zend_type_core::ptr_is_absent(func.is_null())
-                    || func_fn_flags(func)
-                        & ZEND_ACC_CALL_VIA_TRAMPOLINE
-                        != 0
-                    || func_fn_flags(func)
-                        & ZEND_ACC_NEVER_CACHE
-                        != 0
+                    || php_zend_type_core::flags_any_set(func_fn_flags(func), ZEND_ACC_CALL_VIA_TRAMPOLINE)
+                    || php_zend_type_core::flags_any_set(func_fn_flags(func), ZEND_ACC_NEVER_CACHE)
                     || !vmh_func_prop_info(func).is_null()
                 {
                     // continue recording
@@ -2949,12 +2910,9 @@ pub unsafe extern "C" fn zend_jit_trace_execute(
             (*vmh_op_trace_info(opline, offset)).trace_flags;
         if php_zend_type_core::value_is_nonzero(trace_flags) {
             if php_zend_type_core::flags_any_set(trace_flags, ZEND_JIT_TRACE_JITED) {
-                if trace_flags
-                    & ZEND_JIT_TRACE_START_LOOP
-                    != 0
+                if php_zend_type_core::flags_any_set(trace_flags, ZEND_JIT_TRACE_START_LOOP)
                 {
-                    if start & ZEND_JIT_TRACE_START_LOOP
-                        != 0
+                    if php_zend_type_core::flags_any_set(start, ZEND_JIT_TRACE_START_LOOP)
                         && level + ret_level == 0
                         && zend_jit_trace_bad_stop_event(
                             orig_opline,
@@ -2975,9 +2933,7 @@ pub unsafe extern "C" fn zend_jit_trace_execute(
                         stop = zend_jit_trace_stop::ZEND_JIT_TRACE_STOP_LINK;
                         break 'trace_loop;
                     }
-                } else if trace_flags
-                    & ZEND_JIT_TRACE_START_ENTER
-                    != 0
+                } else if php_zend_type_core::flags_any_set(trace_flags, ZEND_JIT_TRACE_START_ENTER)
                 {
                     if start
                         != ZEND_JIT_TRACE_START_RETURN
@@ -2995,15 +2951,11 @@ pub unsafe extern "C" fn zend_jit_trace_execute(
                     stop = zend_jit_trace_stop::ZEND_JIT_TRACE_STOP_LINK;
                     break 'trace_loop;
                 }
-            } else if trace_flags
-                & ZEND_JIT_TRACE_BLACKLISTED
-                != 0
+            } else if php_zend_type_core::flags_any_set(trace_flags, ZEND_JIT_TRACE_BLACKLISTED)
             {
                 stop = zend_jit_trace_stop::ZEND_JIT_TRACE_STOP_BLACK_LIST;
                 break 'trace_loop;
-            } else if trace_flags
-                & ZEND_JIT_TRACE_START_LOOP
-                != 0
+            } else if php_zend_type_core::flags_any_set(trace_flags, ZEND_JIT_TRACE_START_LOOP)
             {
                 let bad_stop: u8;
 
@@ -3083,9 +3035,7 @@ pub unsafe extern "C" fn zend_jit_trace_execute(
                     stop = zend_jit_trace_stop::ZEND_JIT_TRACE_STOP_LOOP_UNROLL;
                     break 'trace_loop;
                 }
-            } else if trace_flags
-                & ZEND_JIT_TRACE_UNSUPPORTED
-                != 0
+            } else if php_zend_type_core::flags_any_set(trace_flags, ZEND_JIT_TRACE_UNSUPPORTED)
             {
                 trace_record!(
                     'trace_loop,
@@ -3145,9 +3095,7 @@ pub unsafe extern "C" fn zend_jit_trace_execute(
         )) == ZEND_JIT_TRACE_INIT_CALL
             && *((trace_buffer as *const u8).offset(
                 (idx as isize - 1) * 16,
-            ) as *const u32)
-                & ZEND_JIT_TRACE_FAKE_INIT_CALL
-                != 0
+            ) as *const u32) & ZEND_JIT_TRACE_FAKE_INIT_CALL != 0
         {
             idx -= 1;
         }
