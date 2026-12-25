@@ -3065,7 +3065,7 @@ unsafe extern "C" fn zend_hash_str_add_ptr(
     tmp.value.ptr = pData;
     tmp.u1.type_info = IS_PTR as uint32_t;
     zv = zend_hash_str_add(ht, str, len, &raw mut tmp);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -3150,8 +3150,8 @@ pub unsafe extern "C" fn zval_to_mysqlnd(
             if (*api).conversion_cb.is_some() {
                 let mut retval: *mut MYSQLND =
                     (*api).conversion_cb.expect("non-null function pointer")(zv);
-                if !retval.is_null() {
-                    if !(*retval).data.is_null() {
+                if php_zend_type_core::ptr_is_present(retval.is_null()) {
+                    if php_zend_type_core::ptr_is_present((*retval).data.is_null()) {
                         *save_client_api_capabilities = (*(*(*retval).data).m)
                             .negotiate_client_api_capabilities
                             .expect("non-null function pointer")(

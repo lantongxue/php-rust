@@ -4528,7 +4528,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -4955,7 +4955,7 @@ pub unsafe extern "C" fn php_mysqli_dtor_p_elements(mut data: *mut ::core::ffi::
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_mysqli_dtor(mut res: *mut zend_resource) {
-    if !(*res).ptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*res).ptr.is_null()) {
         let mut plist: *mut mysqli_plist_entry = (*res).ptr as *mut mysqli_plist_entry;
         zend_ptr_stack_clean(
             &raw mut (*plist).free_links,
@@ -4974,7 +4974,7 @@ pub unsafe extern "C" fn php_le_pmysqli() -> ::core::ffi::c_int {
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_clear_stmt_bind(mut stmt: *mut MY_STMT) {
-    if !(*stmt).stmt.is_null() {
+    if php_zend_type_core::ptr_is_present((*stmt).stmt.is_null()) {
         if (*(*(*stmt).stmt).m)
             .dtor
             .expect("non-null function pointer")(
@@ -4990,14 +4990,14 @@ pub unsafe extern "C" fn php_clear_stmt_bind(mut stmt: *mut MY_STMT) {
             );
         }
     }
-    if !(*stmt).query.is_null() {
+    if php_zend_type_core::ptr_is_present((*stmt).query.is_null()) {
         _efree((*stmt).query as *mut ::core::ffi::c_void);
     }
     _efree(stmt as *mut ::core::ffi::c_void);
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_clear_mysql(mut mysql: *mut MY_MYSQL) {
-    if !(*mysql).hash_key.is_null() {
+    if php_zend_type_core::ptr_is_present((*mysql).hash_key.is_null()) {
         zend_string_release_ex(
             (*mysql).hash_key as *mut zend_string,
             0 as ::core::ffi::c_int != 0,
@@ -5012,7 +5012,7 @@ pub unsafe extern "C" fn php_clear_mysql(mut mysql: *mut MY_MYSQL) {
 unsafe extern "C" fn mysqli_objects_free_storage(mut object: *mut zend_object) {
     let mut intern: *mut mysqli_object = php_mysqli_fetch_object(object);
     let mut my_res: *mut MYSQLI_RESOURCE = (*intern).ptr as *mut MYSQLI_RESOURCE;
-    if !my_res.is_null() {
+    if php_zend_type_core::ptr_is_present(my_res.is_null()) {
         _efree(my_res as *mut ::core::ffi::c_void);
     }
     zend_object_std_dtor(&raw mut (*intern).zo);
@@ -5020,9 +5020,9 @@ unsafe extern "C" fn mysqli_objects_free_storage(mut object: *mut zend_object) {
 unsafe extern "C" fn mysqli_link_free_storage(mut object: *mut zend_object) {
     let mut intern: *mut mysqli_object = php_mysqli_fetch_object(object);
     let mut my_res: *mut MYSQLI_RESOURCE = (*intern).ptr as *mut MYSQLI_RESOURCE;
-    if !my_res.is_null() && !(*my_res).ptr.is_null() {
+    if php_zend_type_core::ptr_is_present(my_res.is_null()) && php_zend_type_core::ptr_is_present((*my_res).ptr.is_null()) {
         let mut mysql: *mut MY_MYSQL = (*my_res).ptr as *mut MY_MYSQL;
-        if !(*mysql).mysql.is_null() {
+        if php_zend_type_core::ptr_is_present((*mysql).mysql.is_null()) {
             php_mysqli_close(
                 mysql,
                 MYSQLND_CLOSE_EXPLICIT as ::core::ffi::c_int,
@@ -5041,7 +5041,7 @@ unsafe extern "C" fn mysqli_driver_free_storage(mut object: *mut zend_object) {
 unsafe extern "C" fn mysqli_stmt_free_storage(mut object: *mut zend_object) {
     let mut intern: *mut mysqli_object = php_mysqli_fetch_object(object);
     let mut my_res: *mut MYSQLI_RESOURCE = (*intern).ptr as *mut MYSQLI_RESOURCE;
-    if !my_res.is_null() && !(*my_res).ptr.is_null() {
+    if php_zend_type_core::ptr_is_present(my_res.is_null()) && php_zend_type_core::ptr_is_present((*my_res).ptr.is_null()) {
         let mut stmt: *mut MY_STMT = (*my_res).ptr as *mut MY_STMT;
         php_clear_stmt_bind(stmt);
     }
@@ -5050,7 +5050,7 @@ unsafe extern "C" fn mysqli_stmt_free_storage(mut object: *mut zend_object) {
 unsafe extern "C" fn mysqli_result_free_storage(mut object: *mut zend_object) {
     let mut intern: *mut mysqli_object = php_mysqli_fetch_object(object);
     let mut my_res: *mut MYSQLI_RESOURCE = (*intern).ptr as *mut MYSQLI_RESOURCE;
-    if !my_res.is_null() && !(*my_res).ptr.is_null() {
+    if php_zend_type_core::ptr_is_present(my_res.is_null()) && php_zend_type_core::ptr_is_present((*my_res).ptr.is_null()) {
         (*((*my_res).ptr as *mut MYSQLND_RES))
             .m
             .free_result
@@ -5064,7 +5064,7 @@ unsafe extern "C" fn mysqli_result_free_storage(mut object: *mut zend_object) {
 unsafe extern "C" fn mysqli_warning_free_storage(mut object: *mut zend_object) {
     let mut intern: *mut mysqli_object = php_mysqli_fetch_object(object);
     let mut my_res: *mut MYSQLI_RESOURCE = (*intern).ptr as *mut MYSQLI_RESOURCE;
-    if !my_res.is_null() && !(*my_res).ptr.is_null() {
+    if php_zend_type_core::ptr_is_present(my_res.is_null()) && php_zend_type_core::ptr_is_present((*my_res).ptr.is_null()) {
         php_clear_warnings((*my_res).info as *mut MYSQLI_WARNING);
         (*my_res).ptr = NULL_0;
     }
@@ -5092,11 +5092,11 @@ pub unsafe extern "C" fn mysqli_read_property(
     mut rv: *mut zval,
 ) -> *mut zval {
     let mut obj: *mut mysqli_object = php_mysqli_fetch_object(object);
-    if !(*obj).prop_handler.is_null() {
+    if php_zend_type_core::ptr_is_present((*obj).prop_handler.is_null()) {
         let mut hnd: *mut mysqli_prop_handler =
             zend_hash_find_ptr((*obj).prop_handler, name as *mut zend_string)
                 as *mut mysqli_prop_handler;
-        if !hnd.is_null() {
+        if php_zend_type_core::ptr_is_present(hnd.is_null()) {
             if (*hnd).read_func.expect("non-null function pointer")(obj, rv, type_0 == BP_VAR_IS)
                 as ::core::ffi::c_int
                 == SUCCESS as ::core::ffi::c_int
@@ -5117,11 +5117,11 @@ pub unsafe extern "C" fn mysqli_write_property(
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> *mut zval {
     let mut obj: *mut mysqli_object = php_mysqli_fetch_object(object);
-    if !(*obj).prop_handler.is_null() {
+    if php_zend_type_core::ptr_is_present((*obj).prop_handler.is_null()) {
         let mut hnd: *const mysqli_prop_handler =
             zend_hash_find_ptr((*obj).prop_handler, name as *mut zend_string)
                 as *const mysqli_prop_handler;
-        if !hnd.is_null() {
+        if php_zend_type_core::ptr_is_present(hnd.is_null()) {
             if (*hnd).write_func.is_none() {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
@@ -5134,7 +5134,7 @@ pub unsafe extern "C" fn mysqli_write_property(
             }
             let mut prop: *mut zend_property_info =
                 zend_get_property_info((*object).ce, name, true_0) as *mut zend_property_info;
-            if !prop.is_null()
+            if php_zend_type_core::ptr_is_present(prop.is_null())
                 && (*prop).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t != 0 as uint32_t
             {
                 let mut tmp: zval = _zval_struct {
@@ -5218,7 +5218,7 @@ unsafe extern "C" fn mysqli_object_has_property(
     let mut has_property: bool = false_0 != 0;
     p = zend_hash_find_ptr((*obj).prop_handler, name as *mut zend_string)
         as *mut mysqli_prop_handler;
-    if !p.is_null() {
+    if php_zend_type_core::ptr_is_present(p.is_null()) {
         match has_set_exists {
             ZEND_PROPERTY_EXISTS => {
                 has_property = true_0 != 0;
@@ -5330,7 +5330,7 @@ pub unsafe extern "C" fn mysqli_objects_new(
     ) as *mut mysqli_object;
     mysqli_base_class = class_type;
     while (*mysqli_base_class).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_CLASS
-        && !(*mysqli_base_class).c2rust_unnamed.parent.is_null()
+        && php_zend_type_core::ptr_is_present((*mysqli_base_class).c2rust_unnamed.parent.is_null())
     {
         mysqli_base_class = (*mysqli_base_class).c2rust_unnamed.parent as *mut zend_class_entry;
     }
@@ -5366,7 +5366,7 @@ unsafe extern "C" fn mysqli_convert_zv_to_mysqlnd(mut zv: *mut zval) -> *mut MYS
         let mut intern: *mut mysqli_object =
             php_mysqli_fetch_object((*zv).value.obj as *mut zend_object);
         my_res = (*intern).ptr as *mut MYSQLI_RESOURCE;
-        if my_res.is_null() {
+        if php_zend_type_core::ptr_is_absent(my_res.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"%s object is already closed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5375,7 +5375,7 @@ unsafe extern "C" fn mysqli_convert_zv_to_mysqlnd(mut zv: *mut zval) -> *mut MYS
             return ::core::ptr::null_mut::<MYSQLND>();
         }
         mysql = (*my_res).ptr as *mut MY_MYSQL;
-        return if !mysql.is_null() {
+        return if php_zend_type_core::ptr_is_present(mysql.is_null()) {
             (*mysql).mysql
         } else {
             ::core::ptr::null_mut::<MYSQLND>()
@@ -5773,7 +5773,7 @@ pub unsafe extern "C" fn zm_deactivate_mysqli(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    if !mysqli_globals.error_msg.is_null() {
+    if php_zend_type_core::ptr_is_present(mysqli_globals.error_msg.is_null()) {
         _efree(mysqli_globals.error_msg as *mut ::core::ffi::c_void);
     }
     return SUCCESS;
@@ -5922,7 +5922,7 @@ pub unsafe extern "C" fn zim_mysqli_stmt___construct(
     let mut intern: *mut mysqli_object =
         php_mysqli_fetch_object((*mysql_link).value.obj as *mut zend_object);
     my_res = (*intern).ptr as *mut MYSQLI_RESOURCE;
-    if my_res.is_null() {
+    if php_zend_type_core::ptr_is_absent(my_res.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"%s object is already closed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5941,7 +5941,7 @@ pub unsafe extern "C" fn zim_mysqli_stmt___construct(
         );
         return;
     }
-    if (*mysql).mysql.is_null() {
+    if php_zend_type_core::ptr_is_absent((*mysql).mysql.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"%s object is not fully initialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5953,7 +5953,7 @@ pub unsafe extern "C" fn zim_mysqli_stmt___construct(
     (*stmt).stmt = (*(*(*(*mysql).mysql).data).m)
         .stmt_init
         .expect("non-null function pointer")((*(*mysql).mysql).data);
-    if (*stmt).stmt.is_null() {
+    if php_zend_type_core::ptr_is_absent((*stmt).stmt.is_null()) {
         _efree(stmt as *mut ::core::ffi::c_void);
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
@@ -5977,7 +5977,7 @@ pub unsafe extern "C" fn zim_mysqli_stmt___construct(
     ))
     .ptr;
     *fresh44 = mysqli_resource as *mut ::core::ffi::c_void;
-    if !statement.is_null() {
+    if php_zend_type_core::ptr_is_present(statement.is_null()) {
         if (*(*(*stmt).stmt).m)
             .prepare
             .expect("non-null function pointer")((*stmt).stmt, statement, statement_len)
@@ -6034,7 +6034,7 @@ pub unsafe extern "C" fn zim_mysqli_result___construct(
     let mut intern: *mut mysqli_object =
         php_mysqli_fetch_object((*mysql_link).value.obj as *mut zend_object);
     my_res = (*intern).ptr as *mut MYSQLI_RESOURCE;
-    if my_res.is_null() {
+    if php_zend_type_core::ptr_is_absent(my_res.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"%s object is already closed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6053,7 +6053,7 @@ pub unsafe extern "C" fn zim_mysqli_result___construct(
         );
         return;
     }
-    if (*mysql).mysql.is_null() {
+    if php_zend_type_core::ptr_is_absent((*mysql).mysql.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"%s object is not fully initialized\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6081,7 +6081,7 @@ pub unsafe extern "C" fn zim_mysqli_result___construct(
             return;
         }
     }
-    if result.is_null() {
+    if php_zend_type_core::ptr_is_absent(result.is_null()) {
         if mysqli_globals.report_mode & MYSQLI_REPORT_ERROR as zend_long != 0
             && (*(*(*(*mysql).mysql).data).m)
                 .get_error_no
@@ -6171,7 +6171,7 @@ pub unsafe extern "C" fn php_mysqli_fetch_into_hash_aux(
         return_value,
     );
     if mysqli_globals.report_mode & MYSQLI_REPORT_ERROR as zend_long != 0
-        && !(*result).conn.is_null()
+        && php_zend_type_core::ptr_is_present((*result).conn.is_null())
     {
         let mut conn: *mut MYSQLND_CONN_DATA = (*result).conn;
         let mut error_no: ::core::ffi::c_uint =
@@ -6221,7 +6221,7 @@ pub unsafe extern "C" fn php_mysqli_fetch_into_hash(
         {
             return;
         }
-        if ce.is_null() {
+        if php_zend_type_core::ptr_is_absent(ce.is_null()) {
             ce = zend_standard_class_def as *mut zend_class_entry;
         }
         if ((*ce).ce_flags
@@ -6280,7 +6280,7 @@ pub unsafe extern "C" fn php_mysqli_fetch_into_hash(
     let mut intern: *mut mysqli_object =
         php_mysqli_fetch_object((*mysql_result).value.obj as *mut zend_object);
     my_res = (*intern).ptr as *mut MYSQLI_RESOURCE;
-    if my_res.is_null() {
+    if php_zend_type_core::ptr_is_absent(my_res.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"%s object is already closed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6328,13 +6328,13 @@ pub unsafe extern "C" fn php_mysqli_fetch_into_hash(
         let mut prop_table: *mut HashTable =
             zend_symtable_to_proptable(dataset.value.arr as *mut HashTable);
         zval_ptr_dtor(&raw mut dataset);
-        if (*ce).default_properties_count == 0 && (*ce).__set.is_null() {
+        if (*ce).default_properties_count == 0 && php_zend_type_core::ptr_is_absent((*ce).__set.is_null()) {
             (*(*return_value).value.obj).properties = prop_table;
         } else {
             zend_merge_properties(return_value, prop_table);
             zend_array_release(prop_table as *mut zend_array);
         }
-        if !(*ce).constructor.is_null() {
+        if php_zend_type_core::ptr_is_present((*ce).constructor.is_null()) {
             zend_call_known_function(
                 (*ce).constructor as *mut zend_function,
                 (*return_value).value.obj as *mut zend_object,
@@ -6344,7 +6344,7 @@ pub unsafe extern "C" fn php_mysqli_fetch_into_hash(
                 ::core::ptr::null_mut::<zval>(),
                 ctor_params,
             );
-        } else if !ctor_params.is_null() && zend_hash_num_elements(ctor_params) > 0 as uint32_t {
+        } else if php_zend_type_core::ptr_is_present(ctor_params.is_null()) && zend_hash_num_elements(ctor_params) > 0 as uint32_t {
             zend_argument_value_error(
                 (if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
                 {
@@ -6465,7 +6465,7 @@ unsafe extern "C" fn zend_hash_add_ptr(
     tmp.value.ptr = pData;
     tmp.u1.type_info = IS_PTR as uint32_t;
     zv = zend_hash_add(ht, key, &raw mut tmp);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -6487,7 +6487,7 @@ unsafe extern "C" fn zend_hash_add_mem(
     tmp.value.ptr = ::core::ptr::null_mut::<::core::ffi::c_void>();
     tmp.u1.type_info = IS_PTR as uint32_t;
     zv = zend_hash_add(ht, key, &raw mut tmp);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         (*zv).value.ptr = if zval_gc_flags((*ht).gc.u.type_info)
             & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
             != 0
@@ -6574,7 +6574,7 @@ unsafe extern "C" fn zend_hash_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_find(ht, key);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -6588,7 +6588,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;

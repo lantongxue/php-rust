@@ -3202,7 +3202,7 @@ unsafe extern "C" fn mysqlnd_plugin__get_plugin_connection_data(
         b"plugin_id=%u\0" as *const u8 as *const ::core::ffi::c_char,
         plugin_id,
     );
-    if conn.is_null() || plugin_id >= mysqlnd_plugin_count() {
+    if php_zend_type_core::ptr_is_absent(conn.is_null()) || plugin_id >= mysqlnd_plugin_count() {
         return ::core::ptr::null_mut::<*mut ::core::ffi::c_void>();
     }
     return (conn as *mut ::core::ffi::c_char)
@@ -3225,7 +3225,7 @@ unsafe extern "C" fn mysqlnd_plugin__get_plugin_connection_data_data(
         b"plugin_id=%u\0" as *const u8 as *const ::core::ffi::c_char,
         plugin_id,
     );
-    if conn.is_null() || plugin_id >= mysqlnd_plugin_count() {
+    if php_zend_type_core::ptr_is_absent(conn.is_null()) || plugin_id >= mysqlnd_plugin_count() {
         return ::core::ptr::null_mut::<*mut ::core::ffi::c_void>();
     }
     return (conn as *mut ::core::ffi::c_char)
@@ -3247,7 +3247,7 @@ unsafe extern "C" fn mysqlnd_plugin__get_plugin_result_data(
         b"plugin_id=%u\0" as *const u8 as *const ::core::ffi::c_char,
         plugin_id,
     );
-    if result.is_null() || plugin_id >= mysqlnd_plugin_count() {
+    if php_zend_type_core::ptr_is_absent(result.is_null()) || plugin_id >= mysqlnd_plugin_count() {
         return ::core::ptr::null_mut::<*mut ::core::ffi::c_void>();
     }
     return (result as *mut ::core::ffi::c_char)
@@ -3270,7 +3270,7 @@ unsafe extern "C" fn mysqlnd_plugin__get_plugin_result_unbuffered_data(
         b"plugin_id=%u\0" as *const u8 as *const ::core::ffi::c_char,
         plugin_id,
     );
-    if result.is_null() || plugin_id >= mysqlnd_plugin_count() {
+    if php_zend_type_core::ptr_is_absent(result.is_null()) || plugin_id >= mysqlnd_plugin_count() {
         return ::core::ptr::null_mut::<*mut ::core::ffi::c_void>();
     }
     return (result as *mut ::core::ffi::c_char)
@@ -3293,7 +3293,7 @@ unsafe extern "C" fn mysqlnd_plugin__get_plugin_result_buffered_data(
         b"plugin_id=%u\0" as *const u8 as *const ::core::ffi::c_char,
         plugin_id,
     );
-    if result.is_null() || plugin_id >= mysqlnd_plugin_count() {
+    if php_zend_type_core::ptr_is_absent(result.is_null()) || plugin_id >= mysqlnd_plugin_count() {
         return ::core::ptr::null_mut::<*mut ::core::ffi::c_void>();
     }
     return (result as *mut ::core::ffi::c_char)
@@ -3315,7 +3315,7 @@ unsafe extern "C" fn mysqlnd_plugin__get_plugin_protocol_data(
         b"plugin_id=%u\0" as *const u8 as *const ::core::ffi::c_char,
         plugin_id,
     );
-    if factory.is_null() || plugin_id >= mysqlnd_plugin_count() {
+    if php_zend_type_core::ptr_is_absent(factory.is_null()) || plugin_id >= mysqlnd_plugin_count() {
         return ::core::ptr::null_mut::<*mut ::core::ffi::c_void>();
     }
     return (factory as *mut ::core::ffi::c_char)
@@ -3337,7 +3337,7 @@ unsafe extern "C" fn mysqlnd_plugin__get_plugin_stmt_data(
         b"plugin_id=%u\0" as *const u8 as *const ::core::ffi::c_char,
         plugin_id,
     );
-    if stmt.is_null() || plugin_id >= mysqlnd_plugin_count() {
+    if php_zend_type_core::ptr_is_absent(stmt.is_null()) || plugin_id >= mysqlnd_plugin_count() {
         return ::core::ptr::null_mut::<*mut ::core::ffi::c_void>();
     }
     return (stmt as *mut ::core::ffi::c_char)
@@ -3357,7 +3357,7 @@ unsafe extern "C" fn mysqlnd_plugin__get_plugin_pfc_data(
         b"plugin_id=%u\0" as *const u8 as *const ::core::ffi::c_char,
         plugin_id,
     );
-    if pfc.is_null() || plugin_id >= mysqlnd_plugin_count() {
+    if php_zend_type_core::ptr_is_absent(pfc.is_null()) || plugin_id >= mysqlnd_plugin_count() {
         return ::core::ptr::null_mut::<*mut ::core::ffi::c_void>();
     }
     return (pfc as *mut ::core::ffi::c_char)
@@ -3377,7 +3377,7 @@ unsafe extern "C" fn mysqlnd_plugin__get_plugin_vio_data(
         b"plugin_id=%u\0" as *const u8 as *const ::core::ffi::c_char,
         plugin_id,
     );
-    if vio.is_null() || plugin_id >= mysqlnd_plugin_count() {
+    if php_zend_type_core::ptr_is_absent(vio.is_null()) || plugin_id >= mysqlnd_plugin_count() {
         return ::core::ptr::null_mut::<*mut ::core::ffi::c_void>();
     }
     return (vio as *mut ::core::ffi::c_char)

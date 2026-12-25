@@ -74,7 +74,7 @@ unsafe extern "C" fn mysqlnd_read_buffer_bytes_left(buffer: *const MYSQLND_READ_
 }
 unsafe extern "C" fn mysqlnd_read_buffer_free(mut buffer: *mut *mut MYSQLND_READ_BUFFER) {
     DBG_ENTER(b"mysqlnd_read_buffer_free\0" as *const u8 as *const ::core::ffi::c_char);
-    if !(*buffer).is_null() {
+    if php_zend_type_core::ptr_is_present((*buffer).is_null()) {
         mysqlnd_allocator
             .m_efree
             .expect("non-null function pointer")(

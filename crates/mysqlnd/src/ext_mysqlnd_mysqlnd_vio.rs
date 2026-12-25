@@ -4074,7 +4074,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -4129,7 +4129,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -4225,7 +4225,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_network_read_pub(
     let mut _s: enum_mysqlnd_collected_stats = STAT_BYTES_RECEIVED;
     let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats;
     if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
-        && !_p_s.is_null()
+        && php_zend_type_core::ptr_is_present(_p_s.is_null())
         && _s as size_t != (*_p_s).count
     {
         let mut v: uint64_t = count.wrapping_sub(to_read) as uint64_t;
@@ -4235,7 +4235,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_network_read_pub(
     let mut _s_0: enum_mysqlnd_collected_stats = STAT_BYTES_RECEIVED;
     let mut _p_s_0: *mut MYSQLND_STATS = stats;
     if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
-        && !_p_s_0.is_null()
+        && php_zend_type_core::ptr_is_present(_p_s_0.is_null())
         && _s_0 as size_t != (*_p_s_0).count
     {
         let mut v_0: uint64_t = count.wrapping_sub(to_read) as uint64_t;
@@ -4302,7 +4302,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_open_pipe_pub(
         ::core::ptr::null_mut::<*mut zend_string>(),
         ::core::ptr::null_mut::<php_stream_context>(),
     );
-    if net_stream.is_null() {
+    if php_zend_type_core::ptr_is_absent(net_stream.is_null()) {
         if 2002 as ::core::ffi::c_int != 0 {
             (*(*error_info).m)
                 .set_client_error
@@ -4412,9 +4412,9 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_open_tcp_or_unix_pub(
         &raw mut errstr,
         &raw mut errcode,
     );
-    if !errstr.is_null() || net_stream.is_null() {
+    if php_zend_type_core::ptr_is_present(errstr.is_null()) || php_zend_type_core::ptr_is_absent(net_stream.is_null()) {
         DBG_ERR(b"Error\0" as *const u8 as *const ::core::ffi::c_char);
-        if !hashed_details.is_null() {
+        if php_zend_type_core::ptr_is_present(hashed_details.is_null()) {
             _efree(hashed_details as *mut ::core::ffi::c_void);
         }
         errcode = CR_CONNECTION_ERROR;
@@ -4425,7 +4425,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_open_tcp_or_unix_pub(
                 error_info,
                 2002 as ::core::ffi::c_uint,
                 b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                if !errstr.is_null() {
+                if php_zend_type_core::ptr_is_present(errstr.is_null()) {
                     &raw mut (*errstr).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_char
                 } else {
                     b"Unknown error while connecting\0" as *const u8 as *const ::core::ffi::c_char
@@ -4434,19 +4434,19 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_open_tcp_or_unix_pub(
         } else {
             (*(*error_info).m).reset.expect("non-null function pointer")(error_info);
         };
-        if !errstr.is_null() {
+        if php_zend_type_core::ptr_is_present(errstr.is_null()) {
             zend_string_release_ex(errstr as *mut zend_string, 0 as ::core::ffi::c_int != 0);
         }
         return ::core::ptr::null_mut::<php_stream>();
     }
-    if !hashed_details.is_null() {
+    if php_zend_type_core::ptr_is_present(hashed_details.is_null()) {
         let mut le: *mut zend_resource = ::core::ptr::null_mut::<zend_resource>();
         le = zend_hash_str_find_ptr(
             &raw mut executor_globals.persistent_list,
             hashed_details,
             hashed_details_len as size_t,
         ) as *mut zend_resource;
-        if !le.is_null() {
+        if php_zend_type_core::ptr_is_present(le.is_null()) {
             origin_dtor = executor_globals.persistent_list.pDestructor;
             executor_globals.persistent_list.pDestructor = None;
             zend_hash_str_del(
@@ -4477,7 +4477,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_post_connect_set_opt_pub(
         .get_stream
         .expect("non-null function pointer")(vio);
     DBG_ENTER(b"mysqlnd_vio::post_connect_set_opt\0" as *const u8 as *const ::core::ffi::c_char);
-    if !net_stream.is_null() {
+    if php_zend_type_core::ptr_is_present(net_stream.is_null()) {
         if (*(*vio).data).options.timeout_read != 0 {
             let mut tv: timeval = timeval {
                 tv_sec: 0,
@@ -4586,7 +4586,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_connect_pub(
         let mut net_stream: *mut php_stream = open_stream.expect("non-null function pointer")(
             vio, scheme, persistent, conn_stats, error_info,
         );
-        if !net_stream.is_null()
+        if php_zend_type_core::ptr_is_present(net_stream.is_null())
             && PASS as ::core::ffi::c_int as ::core::ffi::c_uint
                 == (*(*vio).data)
                     .m
@@ -4641,7 +4641,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_set_client_option_pub(
                     pers,
                 );
             }
-            (*(*net).data).options.ssl_key = if !value.is_null() {
+            (*(*net).data).options.ssl_key = if php_zend_type_core::ptr_is_present(value.is_null()) {
                 mysqlnd_allocator
                     .m_pestrdup
                     .expect("non-null function pointer")(value, pers)
@@ -4659,7 +4659,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_set_client_option_pub(
                     pers_0,
                 );
             }
-            (*(*net).data).options.ssl_cert = if !value.is_null() {
+            (*(*net).data).options.ssl_cert = if php_zend_type_core::ptr_is_present(value.is_null()) {
                 mysqlnd_allocator
                     .m_pestrdup
                     .expect("non-null function pointer")(value, pers_0)
@@ -4677,7 +4677,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_set_client_option_pub(
                     pers_1,
                 );
             }
-            (*(*net).data).options.ssl_ca = if !value.is_null() {
+            (*(*net).data).options.ssl_ca = if php_zend_type_core::ptr_is_present(value.is_null()) {
                 mysqlnd_allocator
                     .m_pestrdup
                     .expect("non-null function pointer")(value, pers_1)
@@ -4695,7 +4695,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_set_client_option_pub(
                     pers_2,
                 );
             }
-            (*(*net).data).options.ssl_capath = if !value.is_null() {
+            (*(*net).data).options.ssl_capath = if php_zend_type_core::ptr_is_present(value.is_null()) {
                 mysqlnd_allocator
                     .m_pestrdup
                     .expect("non-null function pointer")(value, pers_2)
@@ -4713,7 +4713,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_set_client_option_pub(
                     pers_3,
                 );
             }
-            (*(*net).data).options.ssl_cipher = if !value.is_null() {
+            (*(*net).data).options.ssl_cipher = if php_zend_type_core::ptr_is_present(value.is_null()) {
                 mysqlnd_allocator
                     .m_pestrdup
                     .expect("non-null function pointer")(value, pers_3)
@@ -4731,7 +4731,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_set_client_option_pub(
                     pers_4,
                 );
             }
-            (*(*net).data).options.ssl_passphrase = if !value.is_null() {
+            (*(*net).data).options.ssl_passphrase = if php_zend_type_core::ptr_is_present(value.is_null()) {
                 mysqlnd_allocator
                     .m_pestrdup
                     .expect("non-null function pointer")(value, pers_4)
@@ -5079,12 +5079,12 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_close_stream_pub(
 ) {
     let mut net_stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     DBG_ENTER(b"mysqlnd_vio::close_stream\0" as *const u8 as *const ::core::ffi::c_char);
-    if !net.is_null() && {
+    if php_zend_type_core::ptr_is_present(net.is_null()) && {
         net_stream = (*(*net).data)
             .m
             .get_stream
             .expect("non-null function pointer")(net);
-        !net_stream.is_null()
+        php_zend_type_core::ptr_is_present(net_stream.is_null())
     } {
         let mut pers: bool = (*net).persistent;
         DBG_INF_FMT(
@@ -5143,7 +5143,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_dtor_pub(
     error_info: *mut MYSQLND_ERROR_INFO,
 ) {
     DBG_ENTER(b"mysqlnd_vio::dtor\0" as *const u8 as *const ::core::ffi::c_char);
-    if !vio.is_null() {
+    if php_zend_type_core::ptr_is_present(vio.is_null()) {
         (*(*vio).data)
             .m
             .free_contents
@@ -5166,13 +5166,13 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_get_stream_pub(
     DBG_ENTER(b"mysqlnd_vio::get_stream\0" as *const u8 as *const ::core::ffi::c_char);
     DBG_INF_FMT(
         b"%p\0" as *const u8 as *const ::core::ffi::c_char,
-        if !net.is_null() {
+        if php_zend_type_core::ptr_is_present(net.is_null()) {
             (*(*net).data).stream
         } else {
             ::core::ptr::null_mut::<php_stream>()
         },
     );
-    return if !net.is_null() {
+    return if php_zend_type_core::ptr_is_present(net.is_null()) {
         (*(*net).data).stream
     } else {
         ::core::ptr::null_mut::<php_stream>()
@@ -5183,7 +5183,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_set_stream_pub(
     mut net_stream: *mut php_stream,
 ) -> enum_func_status {
     DBG_ENTER(b"mysqlnd_vio::set_stream\0" as *const u8 as *const ::core::ffi::c_char);
-    if !vio.is_null() {
+    if php_zend_type_core::ptr_is_present(vio.is_null()) {
         (*(*vio).data).stream = net_stream;
         return PASS;
     }
@@ -5194,13 +5194,13 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_has_valid_stream_pub(vio: *const MYSQLN
     DBG_INF_FMT(
         b"%p %p\0" as *const u8 as *const ::core::ffi::c_char,
         vio,
-        if !vio.is_null() {
+        if php_zend_type_core::ptr_is_present(vio.is_null()) {
             (*(*vio).data).stream
         } else {
             ::core::ptr::null_mut::<php_stream>()
         },
     );
-    return if !vio.is_null() && !(*(*vio).data).stream.is_null() {
+    return if php_zend_type_core::ptr_is_present(vio.is_null()) && !(*(*vio).data).stream.is_null() {
         1 as ::core::ffi::c_int
     } else {
         0 as ::core::ffi::c_int
@@ -5344,7 +5344,7 @@ pub unsafe extern "C" fn mysqlnd_vio_init(
     mut stats: *mut MYSQLND_STATS,
     mut error_info: *mut MYSQLND_ERROR_INFO,
 ) -> *mut MYSQLND_VIO {
-    let mut factory: *mut st_mysqlnd_object_factory_methods = if !object_factory.is_null() {
+    let mut factory: *mut st_mysqlnd_object_factory_methods = if php_zend_type_core::ptr_is_present(object_factory.is_null()) {
         object_factory
     } else {
         &raw mut mysqlnd_mysqlnd_object_factory_methods
@@ -5361,7 +5361,7 @@ pub unsafe extern "C" fn mysqlnd_vio_free(
     mut error_info: *mut MYSQLND_ERROR_INFO,
 ) {
     DBG_ENTER(b"mysqlnd_vio_free\0" as *const u8 as *const ::core::ffi::c_char);
-    if !vio.is_null() {
+    if php_zend_type_core::ptr_is_present(vio.is_null()) {
         (*(*vio).data).m.dtor.expect("non-null function pointer")(vio, stats, error_info);
     }
 }

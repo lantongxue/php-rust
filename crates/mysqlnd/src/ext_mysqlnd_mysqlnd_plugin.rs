@@ -970,7 +970,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -1041,7 +1041,7 @@ pub unsafe extern "C" fn mysqlnd_plugin_register() -> ::core::ffi::c_uint {
 pub unsafe extern "C" fn mysqlnd_plugin_register_ex(
     mut plugin: *mut st_mysqlnd_plugin_header,
 ) -> ::core::ffi::c_uint {
-    if !plugin.is_null() {
+    if php_zend_type_core::ptr_is_present(plugin.is_null()) {
         if (*plugin).plugin_api_version == MYSQLND_PLUGIN_API_VERSION as ::core::ffi::c_uint {
             zend_hash_str_update_ptr(
                 &raw mut mysqlnd_registered_plugins,
@@ -1072,7 +1072,7 @@ pub unsafe extern "C" fn mysqlnd_plugin_find(
 ) -> *mut ::core::ffi::c_void {
     let mut plugin: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     plugin = zend_hash_str_find_ptr(&raw mut mysqlnd_registered_plugins, name, strlen(name));
-    if !plugin.is_null() {
+    if php_zend_type_core::ptr_is_present(plugin.is_null()) {
         return plugin;
     }
     return NULL_0;

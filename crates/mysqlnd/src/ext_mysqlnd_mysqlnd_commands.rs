@@ -3668,7 +3668,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -4862,7 +4862,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_handshake_pub(
             greet_packet.server_version, (*conn).persistent
         );
         read_charset = mysqlnd_find_charset_nr(greet_packet.charset_no as ::core::ffi::c_uint);
-        if read_charset.is_null() {
+        if php_zend_type_core::ptr_is_absent(read_charset.is_null()) {
             greet_packet.charset_no = (if (*(*conn).m)
                 .get_server_version
                 .expect("non-null function pointer")(conn)

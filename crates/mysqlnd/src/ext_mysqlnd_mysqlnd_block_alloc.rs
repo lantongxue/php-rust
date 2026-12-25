@@ -140,7 +140,7 @@ unsafe extern "C" fn zend_arena_destroy(mut arena: *mut zend_arena) {
         let mut prev: *mut zend_arena = (*arena).prev;
         _efree(arena as *mut ::core::ffi::c_void);
         arena = prev;
-        if arena.is_null() {
+        if php_zend_type_core::ptr_is_absent(arena.is_null()) {
             break;
         }
     }
@@ -355,7 +355,7 @@ pub unsafe extern "C" fn mysqlnd_mempool_save_state(mut pool: *mut MYSQLND_MEMOR
 #[no_mangle]
 pub unsafe extern "C" fn mysqlnd_mempool_restore_state(mut pool: *mut MYSQLND_MEMORY_POOL) {
     DBG_ENTER(b"mysqlnd_mempool_restore_state\0" as *const u8 as *const ::core::ffi::c_char);
-    if !(*pool).checkpoint.is_null() {
+    if php_zend_type_core::ptr_is_present((*pool).checkpoint.is_null()) {
         zend_arena_release(&raw mut (*pool).arena, (*pool).checkpoint);
         (*pool).checkpoint = NULL_0;
     }

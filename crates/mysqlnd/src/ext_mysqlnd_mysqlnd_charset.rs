@@ -3597,7 +3597,7 @@ pub unsafe extern "C" fn mysqlnd_find_charset_nr(
 pub unsafe extern "C" fn mysqlnd_find_charset_name(
     name: *const ::core::ffi::c_char,
 ) -> *const MYSQLND_CHARSET {
-    if !name.is_null() {
+    if php_zend_type_core::ptr_is_present(name.is_null()) {
         let mut c: *const MYSQLND_CHARSET = &raw const mysqlnd_charsets as *const MYSQLND_CHARSET;
         loop {
             if strcasecmp((*c).name, name) == 0 {

@@ -3508,7 +3508,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -3559,7 +3559,7 @@ unsafe extern "C" fn php_mysqli_fetch_object(mut obj: *mut zend_object) -> *mut 
 #[no_mangle]
 pub unsafe extern "C" fn php_clear_warnings(mut w: *mut MYSQLI_WARNING) {
     let mut n: *mut MYSQLI_WARNING = ::core::ptr::null_mut::<MYSQLI_WARNING>();
-    while !w.is_null() {
+    while php_zend_type_core::ptr_is_present(w.is_null()) {
         n = w;
         zval_ptr_dtor_str(&raw mut (*w).reason);
         zval_ptr_dtor_str(&raw mut (*w).sqlstate);
@@ -3641,10 +3641,10 @@ pub unsafe extern "C" fn php_get_warnings(
             zend_hash_move_forward(row.value.arr as *mut HashTable);
             entry = zend_hash_get_current_data(row.value.arr) as *mut zval;
             w = php_new_warning(entry, mysqli_errno);
-            if first.is_null() {
+            if php_zend_type_core::ptr_is_absent(first.is_null()) {
                 first = w;
             }
-            if !prev.is_null() {
+            if php_zend_type_core::ptr_is_present(prev.is_null()) {
                 (*prev).next = w as *mut ::core::ffi::c_void as *mut MYSQLI_WARNING;
             }
             prev = w;
@@ -3677,12 +3677,12 @@ pub unsafe extern "C" fn zim_mysqli_warning_next(
     {
         return;
     }
-    if !(*obj).ptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*obj).ptr.is_null()) {
         let mut my_res: *mut MYSQLI_RESOURCE = ::core::ptr::null_mut::<MYSQLI_RESOURCE>();
         let mut intern: *mut mysqli_object =
             php_mysqli_fetch_object((*execute_data).This.value.obj as *mut zend_object);
         my_res = (*intern).ptr as *mut MYSQLI_RESOURCE;
-        if my_res.is_null() {
+        if php_zend_type_core::ptr_is_absent(my_res.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"%s object is already closed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3701,7 +3701,7 @@ pub unsafe extern "C" fn zim_mysqli_warning_next(
             );
             return;
         }
-        if !w.is_null() && !(*w).next.is_null() {
+        if php_zend_type_core::ptr_is_present(w.is_null()) && php_zend_type_core::ptr_is_present((*w).next.is_null()) {
             w = (*w).next;
             let ref mut fresh0 = (*((*obj).ptr as *mut MYSQLI_RESOURCE)).ptr;
             *fresh0 = w as *mut ::core::ffi::c_void;
@@ -3717,7 +3717,7 @@ unsafe extern "C" fn mysqli_warning_message(
     mut quiet: bool,
 ) -> zend_result {
     let mut w: *mut MYSQLI_WARNING = ::core::ptr::null_mut::<MYSQLI_WARNING>();
-    if (*obj).ptr.is_null() || (*((*obj).ptr as *mut MYSQLI_RESOURCE)).ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null()) || (*((*obj).ptr as *mut MYSQLI_RESOURCE)).ptr.is_null() {
         if !quiet {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
@@ -3745,7 +3745,7 @@ unsafe extern "C" fn mysqli_warning_sqlstate(
     mut quiet: bool,
 ) -> zend_result {
     let mut w: *mut MYSQLI_WARNING = ::core::ptr::null_mut::<MYSQLI_WARNING>();
-    if (*obj).ptr.is_null() || (*((*obj).ptr as *mut MYSQLI_RESOURCE)).ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null()) || (*((*obj).ptr as *mut MYSQLI_RESOURCE)).ptr.is_null() {
         if !quiet {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
@@ -3773,7 +3773,7 @@ unsafe extern "C" fn mysqli_warning_errno(
     mut quiet: bool,
 ) -> zend_result {
     let mut w: *mut MYSQLI_WARNING = ::core::ptr::null_mut::<MYSQLI_WARNING>();
-    if (*obj).ptr.is_null() || (*((*obj).ptr as *mut MYSQLI_RESOURCE)).ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null()) || (*((*obj).ptr as *mut MYSQLI_RESOURCE)).ptr.is_null() {
         if !quiet {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),

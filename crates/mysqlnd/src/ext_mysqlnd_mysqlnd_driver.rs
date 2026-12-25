@@ -3636,7 +3636,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_object_factory_get_connection_pub(
         .expect("non-null function pointer")(
         1 as ::core::ffi::c_uint, alloc_size_ret, persistent
     ) as *mut MYSQLND;
-    if new_object.is_null() {
+    if php_zend_type_core::ptr_is_absent(new_object.is_null()) {
         return ::core::ptr::null_mut::<MYSQLND>();
     }
     (*new_object).data = mysqlnd_allocator
@@ -3646,7 +3646,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_object_factory_get_connection_pub(
         alloc_size_ret_data,
         persistent,
     ) as *mut MYSQLND_CONN_DATA;
-    if (*new_object).data.is_null() {
+    if php_zend_type_core::ptr_is_absent((*new_object).data.is_null()) {
         mysqlnd_allocator
             .m_pefree
             .expect("non-null function pointer")(
@@ -3693,10 +3693,10 @@ unsafe extern "C" fn mysqlnd_mysqlnd_object_factory_get_connection_pub(
         .command
         .get
         .expect("non-null function pointer")();
-    if (*data).protocol_frame_codec.is_null()
-        || (*data).vio.is_null()
-        || (*data).payload_decoder_factory.is_null()
-        || (*data).command.is_null()
+    if php_zend_type_core::ptr_is_absent((*data).protocol_frame_codec.is_null())
+        || php_zend_type_core::ptr_is_absent((*data).vio.is_null())
+        || php_zend_type_core::ptr_is_absent((*data).payload_decoder_factory.is_null())
+        || php_zend_type_core::ptr_is_absent((*data).command.is_null())
     {
         (*(*new_object).m).dtor.expect("non-null function pointer")(new_object);
         return ::core::ptr::null_mut::<MYSQLND>();
@@ -3718,7 +3718,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_object_factory_clone_connection_object_pub(
         b"persistent=%u\0" as *const u8 as *const ::core::ffi::c_char,
         (*to_be_cloned).persistent as ::core::ffi::c_int,
     );
-    if to_be_cloned.is_null() || (*to_be_cloned).data.is_null() {
+    if php_zend_type_core::ptr_is_absent(to_be_cloned.is_null()) || php_zend_type_core::ptr_is_absent((*to_be_cloned).data.is_null()) {
         return ::core::ptr::null_mut::<MYSQLND>();
     }
     new_object = mysqlnd_allocator
@@ -3728,7 +3728,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_object_factory_clone_connection_object_pub(
         alloc_size_ret,
         (*to_be_cloned).persistent,
     ) as *mut MYSQLND;
-    if new_object.is_null() {
+    if php_zend_type_core::ptr_is_absent(new_object.is_null()) {
         return ::core::ptr::null_mut::<MYSQLND>();
     }
     (*new_object).persistent = (*to_be_cloned).persistent;
@@ -3736,7 +3736,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_object_factory_clone_connection_object_pub(
     (*new_object).data = (*(*(*to_be_cloned).data).m)
         .get_reference
         .expect("non-null function pointer")((*to_be_cloned).data);
-    if (*new_object).data.is_null() {
+    if php_zend_type_core::ptr_is_absent((*new_object).data.is_null()) {
         (*(*new_object).m).dtor.expect("non-null function pointer")(new_object);
         new_object = ::core::ptr::null_mut::<MYSQLND>();
     }
@@ -3823,7 +3823,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_object_factory_get_pfc_pub(
         b"persistent=%u\0" as *const u8 as *const ::core::ffi::c_char,
         persistent as ::core::ffi::c_int,
     );
-    if !pfc.is_null() {
+    if php_zend_type_core::ptr_is_present(pfc.is_null()) {
         (*pfc).data = (pfc as *mut ::core::ffi::c_char).offset(pfc_alloc_size as isize)
             as *mut MYSQLND_PFC_DATA
             as *mut st_mysqlnd_protocol_frame_codec_data;
@@ -3867,7 +3867,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_object_factory_get_vio_pub(
         b"persistent=%u\0" as *const u8 as *const ::core::ffi::c_char,
         persistent as ::core::ffi::c_int,
     );
-    if !vio.is_null() {
+    if php_zend_type_core::ptr_is_present(vio.is_null()) {
         (*vio).data = (vio as *mut ::core::ffi::c_char).offset(vio_alloc_size as isize)
             as *mut MYSQLND_VIO_DATA as *mut st_mysqlnd_vio_data;
         (*(*vio).data).persistent = persistent;
@@ -3904,7 +3904,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_object_factory_get_protocol_payload_decoder
         b"persistent=%u\0" as *const u8 as *const ::core::ffi::c_char,
         persistent as ::core::ffi::c_int,
     );
-    if !ret.is_null() {
+    if php_zend_type_core::ptr_is_present(ret.is_null()) {
         (*ret).persistent = persistent;
         (*ret).conn = conn;
         (*ret).m = mysqlnd_mysqlnd_protocol_payload_decoder_factory_methods;

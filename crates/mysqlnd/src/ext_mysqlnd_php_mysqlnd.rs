@@ -3277,8 +3277,8 @@ unsafe extern "C" fn mysqlnd_minfo_dump_loaded_plugins(
     let mut buffer: *mut smart_str = buf as *mut smart_str;
     let mut plugin_header: *mut st_mysqlnd_plugin_header =
         (*el).value.ptr as *mut st_mysqlnd_plugin_header;
-    if !(*plugin_header).plugin_name.is_null() {
-        if !(*buffer).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*plugin_header).plugin_name.is_null()) {
+        if php_zend_type_core::ptr_is_present((*buffer).s.is_null()) {
             smart_str_appendc(buffer, ',' as i32 as ::core::ffi::c_char);
         }
         smart_str_appends(buffer, (*plugin_header).plugin_name);
@@ -3307,7 +3307,7 @@ unsafe extern "C" fn mysqlnd_minfo_dump_api_plugins(mut buffer: *mut smart_str) 
             != 0)
         {
             ext = (*_z).value.ptr as *mut MYSQLND_REVERSE_API;
-            if !(*buffer).s.is_null() {
+            if php_zend_type_core::ptr_is_present((*buffer).s.is_null()) {
                 smart_str_appendc(buffer, ',' as i32 as ::core::ffi::c_char);
             }
             smart_str_appends(buffer, (*(*ext).module).name);
@@ -3398,7 +3398,7 @@ pub unsafe extern "C" fn zm_info_mysqlnd(mut zend_module: *mut zend_module_entry
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
         b"Tracing\0" as *const u8 as *const ::core::ffi::c_char,
-        if !mysqlnd_globals.debug.is_null() {
+        if php_zend_type_core::ptr_is_present(mysqlnd_globals.debug.is_null()) {
             mysqlnd_globals.debug as *const ::core::ffi::c_char
         } else {
             b"n/a\0" as *const u8 as *const ::core::ffi::c_char
@@ -3419,7 +3419,7 @@ pub unsafe extern "C" fn zm_info_mysqlnd(mut zend_module: *mut zend_module_entry
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
         b"Loaded plugins\0" as *const u8 as *const ::core::ffi::c_char,
-        if !tmp_str.s.is_null() {
+        if php_zend_type_core::ptr_is_present(tmp_str.s.is_null()) {
             &raw mut (*tmp_str.s).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -3431,7 +3431,7 @@ pub unsafe extern "C" fn zm_info_mysqlnd(mut zend_module: *mut zend_module_entry
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
         b"API Extensions\0" as *const u8 as *const ::core::ffi::c_char,
-        if !tmp_str.s.is_null() {
+        if php_zend_type_core::ptr_is_present(tmp_str.s.is_null()) {
             &raw mut (*tmp_str.s).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -3591,7 +3591,7 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if (*str).s.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         current_block_11 = 3710710637741628773;
     } else {
         len = len.wrapping_add((*(*str).s).len);
@@ -3642,7 +3642,7 @@ unsafe extern "C" fn smart_str_alloc(
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_free_ex(mut str: *mut smart_str, mut persistent: bool) {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         zend_string_release_ex((*str).s as *mut zend_string, persistent);
         (*str).s = ::core::ptr::null_mut::<zend_string>();
     }
@@ -3654,7 +3654,7 @@ unsafe extern "C" fn smart_str_free(mut str: *mut smart_str) {
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_0(mut str: *mut smart_str) {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         *(&raw mut (*(*str).s).val as *mut ::core::ffi::c_char).offset((*(*str).s).len as isize) =
             '\0' as i32 as ::core::ffi::c_char;
     }

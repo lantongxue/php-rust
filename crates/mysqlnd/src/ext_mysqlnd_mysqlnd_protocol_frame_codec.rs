@@ -3816,7 +3816,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_pfc_send_pub(
         (*(*pfc).data).packet_no as ::core::ffi::c_int,
     );
     let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats;
-    if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0 && !_p_s.is_null() {
+    if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
         let mut v1: uint64_t =
             count.wrapping_add(packets_sent.wrapping_mul(4 as size_t)) as uint64_t;
         let mut v2: uint64_t = packets_sent.wrapping_mul(4 as size_t) as uint64_t;
@@ -3838,7 +3838,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_pfc_send_pub(
         }
     }
     let mut _p_s_0: *mut MYSQLND_STATS = conn_stats;
-    if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0 && !_p_s_0.is_null() {
+    if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present(_p_s_0.is_null()) {
         let mut v1_0: uint64_t =
             count.wrapping_add(packets_sent.wrapping_mul(4 as size_t)) as uint64_t;
         let mut v2_0: uint64_t = packets_sent.wrapping_mul(4 as size_t) as uint64_t;
@@ -3862,7 +3862,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_pfc_send_pub(
             *fresh5 = (*fresh5).wrapping_add(v3_0);
         }
     }
-    if !compress_buf.is_null() {
+    if php_zend_type_core::ptr_is_present(compress_buf.is_null()) {
         mysqlnd_allocator
             .m_efree
             .expect("non-null function pointer")(compress_buf as *mut ::core::ffi::c_void);
@@ -3974,7 +3974,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_pfc_read_compressed_packet_from_stream_and_
             retval = FAIL;
         }
     }
-    if !compressed_data.is_null() {
+    if php_zend_type_core::ptr_is_present(compressed_data.is_null()) {
         mysqlnd_allocator
             .m_efree
             .expect("non-null function pointer")(
@@ -3996,8 +3996,8 @@ unsafe extern "C" fn mysqlnd_mysqlnd_pfc_decode_pub(
     let input_len = compressed_data_len as uLong as usize;
     if output_len > isize::MAX as usize
         || input_len > isize::MAX as usize
-        || (output_len != 0 && uncompressed_data.is_null())
-        || (input_len != 0 && compressed_data.is_null())
+        || (output_len != 0 && php_zend_type_core::ptr_is_absent(uncompressed_data.is_null()))
+        || (input_len != 0 && php_zend_type_core::ptr_is_absent(compressed_data.is_null()))
     {
         return FAIL;
     }
@@ -4241,7 +4241,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_pfc_set_client_option_pub(
                     pers,
                 );
             }
-            (*(*pfc).data).sha256_server_public_key = if !value.is_null() {
+            (*(*pfc).data).sha256_server_public_key = if php_zend_type_core::ptr_is_present(value.is_null()) {
                 mysqlnd_allocator
                     .m_pestrdup
                     .expect("non-null function pointer")(value, pers)
@@ -4263,7 +4263,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_pfc_set_client_option_pub(
                 b"new_length=%zu\0" as *const u8 as *const ::core::ffi::c_char,
                 (*pfc).cmd_buffer.length,
             );
-            if (*pfc).cmd_buffer.buffer.is_null() {
+            if php_zend_type_core::ptr_is_absent((*pfc).cmd_buffer.buffer.is_null()) {
                 (*pfc).cmd_buffer.buffer = mysqlnd_allocator
                     .m_pemalloc
                     .expect("non-null function pointer")(
@@ -4324,12 +4324,12 @@ unsafe extern "C" fn mysqlnd_mysqlnd_pfc_dtor_pub(
     error_info: *mut MYSQLND_ERROR_INFO,
 ) {
     DBG_ENTER(b"mysqlnd_pfc::dtor\0" as *const u8 as *const ::core::ffi::c_char);
-    if !pfc.is_null() {
+    if php_zend_type_core::ptr_is_present(pfc.is_null()) {
         (*(*pfc).data)
             .m
             .free_contents
             .expect("non-null function pointer")(pfc);
-        if !(*pfc).cmd_buffer.buffer.is_null() {
+        if php_zend_type_core::ptr_is_present((*pfc).cmd_buffer.buffer.is_null()) {
             DBG_INF(b"Freeing cmd buffer\0" as *const u8 as *const ::core::ffi::c_char);
             mysqlnd_allocator
                 .m_pefree
@@ -4445,7 +4445,7 @@ pub unsafe extern "C" fn mysqlnd_pfc_init(
     mut stats: *mut MYSQLND_STATS,
     mut error_info: *mut MYSQLND_ERROR_INFO,
 ) -> *mut MYSQLND_PFC {
-    let mut factory: *mut st_mysqlnd_object_factory_methods = if !object_factory.is_null() {
+    let mut factory: *mut st_mysqlnd_object_factory_methods = if php_zend_type_core::ptr_is_present(object_factory.is_null()) {
         object_factory
     } else {
         &raw mut mysqlnd_mysqlnd_object_factory_methods
@@ -4464,7 +4464,7 @@ pub unsafe extern "C" fn mysqlnd_pfc_free(
     mut error_info: *mut MYSQLND_ERROR_INFO,
 ) {
     DBG_ENTER(b"mysqlnd_pfc_free\0" as *const u8 as *const ::core::ffi::c_char);
-    if !pfc.is_null() {
+    if php_zend_type_core::ptr_is_present(pfc.is_null()) {
         (*(*pfc).data).m.dtor.expect("non-null function pointer")(pfc, stats, error_info);
     }
 }

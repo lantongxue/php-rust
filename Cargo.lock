@@ -382,11 +382,15 @@ version = "0.1.0"
 [[package]]
 name = "php-c2rust-mysqli"
 version = "0.1.0"
+dependencies = [
+ "php-zend-type-core",
+]
 
 [[package]]
 name = "php-c2rust-mysqlnd"
 version = "0.1.0"
 dependencies = [
+ "php-zend-type-core",
  "zlib-rs",
 ]
 

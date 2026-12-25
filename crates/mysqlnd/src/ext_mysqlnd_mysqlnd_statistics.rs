@@ -1029,7 +1029,7 @@ pub unsafe extern "C" fn _mysqlnd_get_client_stats(
     mut return_value: *mut zval,
 ) {
     DBG_ENTER(b"_mysqlnd_get_client_stats\0" as *const u8 as *const ::core::ffi::c_char);
-    if !stats_ptr.is_null() {
+    if php_zend_type_core::ptr_is_present(stats_ptr.is_null()) {
         mysqlnd_fill_stats_hash(
             stats_ptr,
             &raw const mysqlnd_stats_values_names as *const MYSQLND_STRING,

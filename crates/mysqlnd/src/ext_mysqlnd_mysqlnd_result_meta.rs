@@ -3322,10 +3322,10 @@ unsafe extern "C" fn DBG_ERR_FMT(format: *const ::core::ffi::c_char, mut args: .
 #[inline]
 unsafe extern "C" fn DBG_ENTER(func_name: *const ::core::ffi::c_char) {}
 unsafe extern "C" fn php_mysqlnd_free_field_metadata(mut meta: *mut MYSQLND_FIELD) {
-    if !meta.is_null() {
+    if php_zend_type_core::ptr_is_present(meta.is_null()) {
         (*meta).root = ::core::ptr::null_mut::<::core::ffi::c_char>();
         (*meta).def = ::core::ptr::null_mut::<::core::ffi::c_char>();
-        if !(*meta).sname.is_null() {
+        if php_zend_type_core::ptr_is_present((*meta).sname.is_null()) {
             zend_string_release_ex(
                 (*meta).sname as *mut zend_string,
                 0 as ::core::ffi::c_int != 0,
@@ -3483,7 +3483,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_res_meta_free_pub(mut meta: *mut MYSQLND_RE
     let mut fields: *mut MYSQLND_FIELD = ::core::ptr::null_mut::<MYSQLND_FIELD>();
     DBG_ENTER(b"mysqlnd_res_meta::free\0" as *const u8 as *const ::core::ffi::c_char);
     fields = (*meta).fields;
-    if !fields.is_null() {
+    if php_zend_type_core::ptr_is_present(fields.is_null()) {
         DBG_INF(b"Freeing fields metadata\0" as *const u8 as *const ::core::ffi::c_char);
         i = (*meta).field_count as ::core::ffi::c_int;
         loop {
@@ -3516,7 +3516,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_res_meta_clone_metadata_pub(
         (*result).memory_pool,
         ::core::mem::size_of::<MYSQLND_RES_METADATA>() as size_t,
     ) as *mut MYSQLND_RES_METADATA;
-    if !new_meta.is_null() {
+    if php_zend_type_core::ptr_is_present(new_meta.is_null()) {
         memset(
             new_meta as *mut ::core::ffi::c_void,
             0 as ::core::ffi::c_int,
@@ -3530,7 +3530,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_res_meta_clone_metadata_pub(
             ((*meta).field_count.wrapping_add(1 as ::core::ffi::c_uint) as size_t)
                 .wrapping_mul(::core::mem::size_of::<MYSQLND_FIELD>() as size_t),
         ) as *mut MYSQLND_FIELD;
-        if !new_fields.is_null() {
+        if php_zend_type_core::ptr_is_present(new_fields.is_null()) {
             memset(
                 new_fields as *mut ::core::ffi::c_void,
                 0 as ::core::ffi::c_int,
@@ -3672,7 +3672,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_res_meta_clone_metadata_pub(
             }
         }
     }
-    if !new_meta.is_null() {
+    if php_zend_type_core::ptr_is_present(new_meta.is_null()) {
         (*(*new_meta).m)
             .free_metadata
             .expect("non-null function pointer")(new_meta);
@@ -3849,7 +3849,7 @@ pub unsafe extern "C" fn _mysqlnd_plugin_get_plugin_result_metadata_data(
         b"plugin_id=%u\0" as *const u8 as *const ::core::ffi::c_char,
         plugin_id,
     );
-    if meta.is_null() || plugin_id >= mysqlnd_plugin_count() {
+    if php_zend_type_core::ptr_is_absent(meta.is_null()) || plugin_id >= mysqlnd_plugin_count() {
         return ::core::ptr::null_mut::<*mut ::core::ffi::c_void>();
     }
     return (meta as *mut ::core::ffi::c_char)

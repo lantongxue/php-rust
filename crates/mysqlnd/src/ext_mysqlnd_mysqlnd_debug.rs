@@ -1559,7 +1559,7 @@ unsafe extern "C" fn zend_hash_str_add_mem(
     tmp.value.ptr = ::core::ptr::null_mut::<::core::ffi::c_void>();
     tmp.u1.type_info = IS_PTR as uint32_t;
     zv = zend_hash_str_add(ht, str, len, &raw mut tmp);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         (*zv).value.ptr = if zval_gc_flags((*ht).gc.u.type_info)
             & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
             != 0
@@ -1647,7 +1647,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL_0;
@@ -1679,7 +1679,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_open_pub(
     mut self_0: *mut MYSQLND_DEBUG,
     mut reopen: bool,
 ) -> enum_func_status {
-    if (*self_0).file_name.is_null() {
+    if php_zend_type_core::ptr_is_absent((*self_0).file_name.is_null()) {
         return FAIL;
     }
     (*self_0).stream = _php_stream_open_wrapper_ex(
@@ -1695,7 +1695,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_open_pub(
         ::core::ptr::null_mut::<*mut zend_string>(),
         ::core::ptr::null_mut::<php_stream_context>(),
     );
-    return (if !(*self_0).stream.is_null() {
+    return (if php_zend_type_core::ptr_is_present((*self_0).stream.is_null()) {
         PASS as ::core::ffi::c_int
     } else {
         FAIL as ::core::ffi::c_int
@@ -1720,7 +1720,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_log_pub(
     let mut file_buffer: [::core::ffi::c_char; 200] = [0; 200];
     let mut line_buffer: [::core::ffi::c_char; 6] = [0; 6];
     let mut level_buffer: [::core::ffi::c_char; 7] = [0; 7];
-    if (*self_0).stream.is_null()
+    if php_zend_type_core::ptr_is_absent((*self_0).stream.is_null())
         && FAIL as ::core::ffi::c_int as ::core::ffi::c_uint
             == (*(*self_0).m).open.expect("non-null function pointer")(self_0, FALSE != 0)
                 as ::core::ffi::c_uint
@@ -1769,7 +1769,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_log_pub(
         if gettimeofday(&raw mut tv, NULL_1) != -(1 as ::core::ffi::c_int) {
             let sec: time_t = tv.tv_sec as time_t;
             tm_p = localtime(&raw const sec);
-            if !tm_p.is_null() {
+            if php_zend_type_core::ptr_is_present(tm_p.is_null()) {
                 ap_php_snprintf(
                     &raw mut time_buffer as *mut ::core::ffi::c_char,
                     (::core::mem::size_of::<[::core::ffi::c_char; 30]>() as size_t)
@@ -1850,7 +1850,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_log_pub(
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
         &raw mut pipe_buffer as *mut ::core::ffi::c_char,
-        if !type_0.is_null() {
+        if php_zend_type_core::ptr_is_present(type_0.is_null()) {
             type_0
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -1891,7 +1891,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_log_va_pub(
     let mut file_buffer: [::core::ffi::c_char; 200] = [0; 200];
     let mut line_buffer: [::core::ffi::c_char; 6] = [0; 6];
     let mut level_buffer: [::core::ffi::c_char; 7] = [0; 7];
-    if (*self_0).stream.is_null()
+    if php_zend_type_core::ptr_is_absent((*self_0).stream.is_null())
         && FAIL as ::core::ffi::c_int as ::core::ffi::c_uint
             == (*(*self_0).m).open.expect("non-null function pointer")(self_0, FALSE != 0)
                 as ::core::ffi::c_uint
@@ -1940,7 +1940,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_log_va_pub(
         if gettimeofday(&raw mut tv, NULL_1) != -(1 as ::core::ffi::c_int) {
             let sec: time_t = tv.tv_sec as time_t;
             tm_p = localtime(&raw const sec);
-            if !tm_p.is_null() {
+            if php_zend_type_core::ptr_is_present(tm_p.is_null()) {
                 ap_php_snprintf(
                     &raw mut time_buffer as *mut ::core::ffi::c_char,
                     (::core::mem::size_of::<[::core::ffi::c_char; 30]>() as size_t)
@@ -2023,7 +2023,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_log_va_pub(
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
         &raw mut pipe_buffer as *mut ::core::ffi::c_char,
-        if !type_0.is_null() {
+        if php_zend_type_core::ptr_is_present(type_0.is_null()) {
             type_0
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -2051,7 +2051,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_func_enter_pub(
     mut func_name_len: ::core::ffi::c_uint,
 ) -> bool {
     if (*self_0).flags & MYSQLND_DEBUG_DUMP_TRACE as ::core::ffi::c_uint == 0 as ::core::ffi::c_uint
-        || (*self_0).file_name.is_null()
+        || php_zend_type_core::ptr_is_absent((*self_0).file_name.is_null())
     {
         return FALSE != 0;
     }
@@ -2062,10 +2062,10 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_func_enter_pub(
     }
     if (*self_0).flags & MYSQLND_DEBUG_TRACE_MEMORY_CALLS as ::core::ffi::c_uint
         == 0 as ::core::ffi::c_uint
-        && !(*self_0).skip_functions.is_null()
+        && php_zend_type_core::ptr_is_present((*self_0).skip_functions.is_null())
     {
         let mut p: *mut *const ::core::ffi::c_char = (*self_0).skip_functions;
-        while !(*p).is_null() {
+        while php_zend_type_core::ptr_is_present((*p).is_null()) {
             if *p == func_name {
                 zend_stack_push(
                     &raw mut (*self_0).call_stack,
@@ -2135,7 +2135,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_func_leave_pub(
             FALSE
         } != 0;
     if (*self_0).flags & MYSQLND_DEBUG_DUMP_TRACE as ::core::ffi::c_uint == 0 as ::core::ffi::c_uint
-        || (*self_0).file_name.is_null()
+        || php_zend_type_core::ptr_is_absent((*self_0).file_name.is_null())
     {
         return PASS;
     }
@@ -2212,8 +2212,8 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_func_leave_pub(
                     *func_name,
                     func_name_len as size_t,
                 ) as *mut st_mysqlnd_dbg_function_profile;
-                if !f_profile.is_null() {
-                    if !f_profile.is_null() {
+                if php_zend_type_core::ptr_is_present(f_profile.is_null()) {
+                    if php_zend_type_core::ptr_is_present(f_profile.is_null()) {
                         if mine_non_own_time < (*f_profile).min_in_calls {
                             (*f_profile).min_in_calls = mine_non_own_time;
                         } else if mine_non_own_time > (*f_profile).max_in_calls {
@@ -2301,7 +2301,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_func_leave_pub(
 unsafe extern "C" fn mysqlnd_mysqlnd_debug_close_pub(
     mut self_0: *mut MYSQLND_DEBUG,
 ) -> enum_func_status {
-    if !(*self_0).stream.is_null() {
+    if php_zend_type_core::ptr_is_present((*self_0).stream.is_null()) {
         if (*self_0).flags & MYSQLND_DEBUG_FLUSH as ::core::ffi::c_uint == 0
             && (*self_0).flags & MYSQLND_DEBUG_PROFILE_CALLS as ::core::ffi::c_uint != 0
         {
@@ -2380,7 +2380,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_close_pub(
 unsafe extern "C" fn mysqlnd_mysqlnd_debug_free_pub(
     mut self_0: *mut MYSQLND_DEBUG,
 ) -> enum_func_status {
-    if !(*self_0).file_name.is_null()
+    if php_zend_type_core::ptr_is_present((*self_0).file_name.is_null())
         && (*self_0).file_name != mysqlnd_debug_default_trace_file as *mut ::core::ffi::c_char
     {
         _efree((*self_0).file_name as *mut ::core::ffi::c_void);
@@ -2400,14 +2400,14 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_set_mode_pub(
     let mut mode_len: ::core::ffi::c_uint = 0;
     let mut i: ::core::ffi::c_uint = 0;
     let mut state: mysqlnd_debug_parser_state = PARSER_WAIT_MODIFIER;
-    mode_len = (if !mode.is_null() {
+    mode_len = (if php_zend_type_core::ptr_is_present(mode.is_null()) {
         strlen(mode)
     } else {
         0 as size_t
     }) as ::core::ffi::c_uint;
     (*self_0).flags = 0 as ::core::ffi::c_uint;
     (*self_0).nest_level_limit = 0 as ::core::ffi::c_uint;
-    if !(*self_0).file_name.is_null()
+    if php_zend_type_core::ptr_is_present((*self_0).file_name.is_null())
         && (*self_0).file_name != mysqlnd_debug_default_trace_file as *mut ::core::ffi::c_char
     {
         _efree((*self_0).file_name as *mut ::core::ffi::c_void);
@@ -2671,7 +2671,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_set_mode_pub(
                         );
                     }
                     i = j;
-                } else if (*self_0).file_name.is_null() {
+                } else if php_zend_type_core::ptr_is_absent((*self_0).file_name.is_null()) {
                     (*self_0).file_name =
                         mysqlnd_debug_default_trace_file as *mut ::core::ffi::c_char;
                 }

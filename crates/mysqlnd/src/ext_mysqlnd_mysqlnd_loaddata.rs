@@ -3416,11 +3416,11 @@ unsafe extern "C" fn mysqlnd_local_infile_init(
         1 as ::core::ffi::c_uint,
         ::core::mem::size_of::<MYSQLND_INFILE_INFO>() as size_t,
     ) as *mut MYSQLND_INFILE_INFO;
-    if info.is_null() {
+    if php_zend_type_core::ptr_is_absent(info.is_null()) {
         return 1 as ::core::ffi::c_int;
     }
     *ptr = info as *mut ::core::ffi::c_void;
-    if !core_globals.open_basedir.is_null() {
+    if php_zend_type_core::ptr_is_present(core_globals.open_basedir.is_null()) {
         if php_check_open_basedir_ex(filename, 0 as ::core::ffi::c_int)
             == -(1 as ::core::ffi::c_int)
         {
@@ -3441,7 +3441,7 @@ unsafe extern "C" fn mysqlnd_local_infile_init(
         ::core::ptr::null_mut::<*mut zend_string>(),
         context,
     );
-    if (*info).fd.is_null() {
+    if php_zend_type_core::ptr_is_absent((*info).fd.is_null()) {
         ap_php_snprintf(
             &raw mut (*info).error_msg as *mut ::core::ffi::c_char,
             ::core::mem::size_of::<[::core::ffi::c_char; 513]>() as size_t,
@@ -3481,7 +3481,7 @@ unsafe extern "C" fn mysqlnd_local_infile_error(
 ) -> ::core::ffi::c_int {
     let mut info: *mut MYSQLND_INFILE_INFO = ptr as *mut MYSQLND_INFILE_INFO;
     DBG_ENTER(b"mysqlnd_local_infile_error\0" as *const u8 as *const ::core::ffi::c_char);
-    if !info.is_null() {
+    if php_zend_type_core::ptr_is_present(info.is_null()) {
         let mut error_msg_len_with_null_byte: size_t =
             strlen(&raw mut (*info).error_msg as *mut ::core::ffi::c_char)
                 .wrapping_add(1 as size_t);
@@ -3508,8 +3508,8 @@ unsafe extern "C" fn mysqlnd_local_infile_error(
 }
 unsafe extern "C" fn mysqlnd_local_infile_end(mut ptr: *mut ::core::ffi::c_void) {
     let mut info: *mut MYSQLND_INFILE_INFO = ptr as *mut MYSQLND_INFILE_INFO;
-    if !info.is_null() {
-        if !(*info).fd.is_null() {
+    if php_zend_type_core::ptr_is_present(info.is_null()) {
+        if php_zend_type_core::ptr_is_present((*info).fd.is_null()) {
             _php_stream_free((*info).fd, PHP_STREAM_FREE_CLOSE);
             (*info).fd = ::core::ptr::null_mut::<php_stream>();
         }
@@ -3577,7 +3577,7 @@ pub unsafe extern "C" fn mysqlnd_handle_local_infile(
         == CLIENT_LOCAL_FILES as ::core::ffi::c_uint;
     let mut local_infile_directory: *const ::core::ffi::c_char =
         (*(*conn).options).local_infile_directory;
-    let mut is_local_infile_dir_set: bool = !local_infile_directory.is_null();
+    let mut is_local_infile_dir_set: bool = php_zend_type_core::ptr_is_present(local_infile_directory.is_null());
     let mut prerequisities_ok: bool = TRUE != 0;
     DBG_ENTER(b"mysqlnd_handle_local_infile\0" as *const u8 as *const ::core::ffi::c_char);
     if !is_local_infile_enabled && !is_local_infile_dir_set {
@@ -3606,7 +3606,7 @@ pub unsafe extern "C" fn mysqlnd_handle_local_infile(
             0x8 as ::core::ffi::c_int,
             ::core::ptr::null_mut::<php_stream_context>(),
         );
-        if !stream.is_null() {
+        if php_zend_type_core::ptr_is_present(stream.is_null()) {
             _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
         } else {
             if 2068 as ::core::ffi::c_int != 0 {
@@ -3846,7 +3846,7 @@ pub unsafe extern "C" fn mysqlnd_handle_local_infile(
             .expect("non-null function pointer"),
     )
     .expect("non-null function pointer")(info);
-    if !buf.is_null() {
+    if php_zend_type_core::ptr_is_present(buf.is_null()) {
         mysqlnd_allocator
             .m_efree
             .expect("non-null function pointer")(buf as *mut ::core::ffi::c_void);

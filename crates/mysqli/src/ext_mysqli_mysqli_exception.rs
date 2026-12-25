@@ -1009,7 +1009,7 @@ pub unsafe extern "C" fn php_mysqli_throw_sql_exception(
         return;
     }
     object_init_ex(&raw mut sql_ex, mysqli_exception_class_entry);
-    if !message.is_null() {
+    if php_zend_type_core::ptr_is_present(message.is_null()) {
         zend_update_property_string(
             mysqli_exception_class_entry,
             sql_ex.value.obj as *mut zend_object,
@@ -1019,7 +1019,7 @@ pub unsafe extern "C" fn php_mysqli_throw_sql_exception(
             message,
         );
     }
-    if !sqlstate.is_null() {
+    if php_zend_type_core::ptr_is_present(sqlstate.is_null()) {
         zend_update_property_string(
             mysqli_exception_class_entry,
             sql_ex.value.obj as *mut zend_object,

@@ -3151,7 +3151,7 @@ unsafe extern "C" fn php_mysqli_result_iterator_move_forward(mut iter: *mut zend
     let mut result: *mut MYSQLND_RES = ::core::ptr::null_mut::<MYSQLND_RES>();
     let mut my_res: *mut MYSQLI_RESOURCE = ::core::ptr::null_mut::<MYSQLI_RESOURCE>();
     my_res = (*intern).ptr as *mut MYSQLI_RESOURCE;
-    if my_res.is_null() {
+    if php_zend_type_core::ptr_is_absent(my_res.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"%s object is already closed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3186,7 +3186,7 @@ unsafe extern "C" fn php_mysqli_result_iterator_rewind(mut iter: *mut zend_objec
     let mut result: *mut MYSQLND_RES = ::core::ptr::null_mut::<MYSQLND_RES>();
     let mut my_res: *mut MYSQLI_RESOURCE = ::core::ptr::null_mut::<MYSQLI_RESOURCE>();
     my_res = (*intern).ptr as *mut MYSQLI_RESOURCE;
-    if my_res.is_null() {
+    if php_zend_type_core::ptr_is_absent(my_res.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"%s object is already closed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3205,7 +3205,7 @@ unsafe extern "C" fn php_mysqli_result_iterator_rewind(mut iter: *mut zend_objec
         );
         return;
     }
-    if !(*result).unbuf.is_null() {
+    if php_zend_type_core::ptr_is_present((*result).unbuf.is_null()) {
         if (*(*result).unbuf).eof_reached {
             zend_error(
                 E_WARNING,

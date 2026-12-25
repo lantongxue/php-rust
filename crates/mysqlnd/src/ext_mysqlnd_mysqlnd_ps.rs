@@ -3789,19 +3789,19 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_store_result_pub(
     s: *mut MYSQLND_STMT,
 ) -> *mut MYSQLND_RES {
     let mut ret: enum_func_status = PASS;
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
-    let mut conn: *mut MYSQLND_CONN_DATA = if !stmt.is_null() {
+    let mut conn: *mut MYSQLND_CONN_DATA = if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         (*stmt).conn
     } else {
         ::core::ptr::null_mut::<MYSQLND_CONN_DATA>()
     };
     let mut result: *mut MYSQLND_RES = ::core::ptr::null_mut::<MYSQLND_RES>();
     DBG_ENTER(b"mysqlnd_stmt::store_result\0" as *const u8 as *const ::core::ffi::c_char);
-    if stmt.is_null() || conn.is_null() || (*stmt).result.is_null() {
+    if php_zend_type_core::ptr_is_absent(stmt.is_null()) || php_zend_type_core::ptr_is_absent(conn.is_null()) || php_zend_type_core::ptr_is_absent((*stmt).result.is_null()) {
         return ::core::ptr::null_mut::<MYSQLND_RES>();
     }
     DBG_INF_FMT(
@@ -3838,7 +3838,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_store_result_pub(
     let mut _s: enum_mysqlnd_collected_stats = STAT_PS_BUFFERED_SETS;
     let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats;
     if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
-        && !_p_s.is_null()
+        && php_zend_type_core::ptr_is_present(_p_s.is_null())
         && _s as size_t != (*_p_s).count
     {
         let ref mut fresh14 = *(&raw mut (*_p_s).values as *mut uint64_t).offset(_s as isize);
@@ -3847,7 +3847,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_store_result_pub(
     let mut _s_0: enum_mysqlnd_collected_stats = STAT_PS_BUFFERED_SETS;
     let mut _p_s_0: *mut MYSQLND_STATS = (*conn).stats;
     if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
-        && !_p_s_0.is_null()
+        && php_zend_type_core::ptr_is_present(_p_s_0.is_null())
         && _s_0 as size_t != (*_p_s_0).count
     {
         let ref mut fresh15 = *(&raw mut (*_p_s_0).values as *mut uint64_t).offset(_s_0 as isize);
@@ -3866,7 +3866,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_store_result_pub(
     result = (*stmt).result;
     (*result).type_0 = MYSQLND_RES_PS_BUF;
     (*result).stored_data = mysqlnd_result_buffered_init(result, (*result).field_count, stmt);
-    if (*result).stored_data.is_null() {
+    if php_zend_type_core::ptr_is_absent((*result).stored_data.is_null()) {
         if 2008 as ::core::ffi::c_int != 0 {
             (*(*(*conn).error_info).m)
                 .set_client_error
@@ -3937,19 +3937,19 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_store_result_pub(
     return result;
 }
 unsafe extern "C" fn mysqlnd_mysqlnd_stmt_get_result_pub(s: *mut MYSQLND_STMT) -> *mut MYSQLND_RES {
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
-    let mut conn: *mut MYSQLND_CONN_DATA = if !stmt.is_null() {
+    let mut conn: *mut MYSQLND_CONN_DATA = if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         (*stmt).conn
     } else {
         ::core::ptr::null_mut::<MYSQLND_CONN_DATA>()
     };
     let mut result: *mut MYSQLND_RES = ::core::ptr::null_mut::<MYSQLND_RES>();
     DBG_ENTER(b"mysqlnd_stmt::get_result\0" as *const u8 as *const ::core::ffi::c_char);
-    if stmt.is_null() || conn.is_null() || (*stmt).result.is_null() {
+    if php_zend_type_core::ptr_is_absent(stmt.is_null()) || php_zend_type_core::ptr_is_absent(conn.is_null()) || php_zend_type_core::ptr_is_absent((*stmt).result.is_null()) {
         return ::core::ptr::null_mut::<MYSQLND_RES>();
     }
     DBG_INF_FMT(
@@ -3985,7 +3985,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_get_result_pub(s: *mut MYSQLND_STMT) -
     let mut _s: enum_mysqlnd_collected_stats = STAT_BUFFERED_SETS;
     let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats;
     if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
-        && !_p_s.is_null()
+        && php_zend_type_core::ptr_is_present(_p_s.is_null())
         && _s as size_t != (*_p_s).count
     {
         let ref mut fresh12 = *(&raw mut (*_p_s).values as *mut uint64_t).offset(_s as isize);
@@ -3994,7 +3994,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_get_result_pub(s: *mut MYSQLND_STMT) -
     let mut _s_0: enum_mysqlnd_collected_stats = STAT_BUFFERED_SETS;
     let mut _p_s_0: *mut MYSQLND_STATS = (*conn).stats;
     if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
-        && !_p_s_0.is_null()
+        && php_zend_type_core::ptr_is_present(_p_s_0.is_null())
         && _s_0 as size_t != (*_p_s_0).count
     {
         let ref mut fresh13 = *(&raw mut (*_p_s_0).values as *mut uint64_t).offset(_s_0 as isize);
@@ -4012,7 +4012,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_get_result_pub(s: *mut MYSQLND_STMT) -
     }
     result =
         (*(*conn).m).result_init.expect("non-null function pointer")((*(*stmt).result).field_count);
-    if result.is_null() {
+    if php_zend_type_core::ptr_is_absent(result.is_null()) {
         if 2008 as ::core::ffi::c_int != 0 {
             (*(*(*conn).error_info).m)
                 .set_client_error
@@ -4032,7 +4032,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_get_result_pub(s: *mut MYSQLND_STMT) -
             (*(*(*(*stmt).result).meta).m)
                 .clone_metadata
                 .expect("non-null function pointer")(result, (*(*stmt).result).meta);
-        if (*result).meta.is_null() {
+        if php_zend_type_core::ptr_is_absent((*result).meta.is_null()) {
             if 2008 as ::core::ffi::c_int != 0 {
                 (*(*(*conn).error_info).m)
                     .set_client_error
@@ -4072,25 +4072,25 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_get_result_pub(s: *mut MYSQLND_STMT) -
             (*stmt).state = MYSQLND_STMT_PREPARED;
         }
     }
-    if !result.is_null() {
+    if php_zend_type_core::ptr_is_present(result.is_null()) {
         (*result).m.free_result.expect("non-null function pointer")(result, TRUE != 0);
     }
     return ::core::ptr::null_mut::<MYSQLND_RES>();
 }
 unsafe extern "C" fn mysqlnd_mysqlnd_stmt_more_results_pub(mut s: *const MYSQLND_STMT) -> bool {
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
-    let mut conn: *mut MYSQLND_CONN_DATA = if !stmt.is_null() {
+    let mut conn: *mut MYSQLND_CONN_DATA = if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         (*stmt).conn
     } else {
         ::core::ptr::null_mut::<MYSQLND_CONN_DATA>()
     };
     DBG_ENTER(b"mysqlnd_stmt::more_results\0" as *const u8 as *const ::core::ffi::c_char);
-    return if !stmt.is_null()
-        && !conn.is_null()
+    return if php_zend_type_core::ptr_is_present(stmt.is_null())
+        && php_zend_type_core::ptr_is_present(conn.is_null())
         && (*(*conn).m)
             .get_server_status
             .expect("non-null function pointer")(conn)
@@ -4105,18 +4105,18 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_more_results_pub(mut s: *const MYSQLND
 unsafe extern "C" fn mysqlnd_mysqlnd_stmt_next_result_pub(
     mut s: *mut MYSQLND_STMT,
 ) -> enum_func_status {
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
-    let mut conn: *mut MYSQLND_CONN_DATA = if !stmt.is_null() {
+    let mut conn: *mut MYSQLND_CONN_DATA = if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         (*stmt).conn
     } else {
         ::core::ptr::null_mut::<MYSQLND_CONN_DATA>()
     };
     DBG_ENTER(b"mysqlnd_stmt::next_result\0" as *const u8 as *const ::core::ffi::c_char);
-    if stmt.is_null() || conn.is_null() || (*stmt).result.is_null() {
+    if php_zend_type_core::ptr_is_absent(stmt.is_null()) || php_zend_type_core::ptr_is_absent(conn.is_null()) || php_zend_type_core::ptr_is_absent((*stmt).result.is_null()) {
         return FAIL;
     }
     DBG_INF_FMT(
@@ -4148,12 +4148,12 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_next_result_pub(
     return ret;
 }
 unsafe extern "C" fn mysqlnd_stmt_skip_metadata(mut s: *mut MYSQLND_STMT) -> enum_func_status {
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
-    let mut conn: *mut MYSQLND_CONN_DATA = if !stmt.is_null() {
+    let mut conn: *mut MYSQLND_CONN_DATA = if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         (*stmt).conn
     } else {
         ::core::ptr::null_mut::<MYSQLND_CONN_DATA>()
@@ -4188,11 +4188,11 @@ unsafe extern "C" fn mysqlnd_stmt_skip_metadata(mut s: *mut MYSQLND_STMT) -> enu
     };
     let mut pool: *mut MYSQLND_MEMORY_POOL = ::core::ptr::null_mut::<MYSQLND_MEMORY_POOL>();
     DBG_ENTER(b"mysqlnd_stmt_skip_metadata\0" as *const u8 as *const ::core::ffi::c_char);
-    if stmt.is_null() || conn.is_null() {
+    if php_zend_type_core::ptr_is_absent(stmt.is_null()) || php_zend_type_core::ptr_is_absent(conn.is_null()) {
         return FAIL;
     }
     pool = mysqlnd_mempool_create(mysqlnd_globals.mempool_default_size as size_t);
-    if pool.is_null() {
+    if php_zend_type_core::ptr_is_absent(pool.is_null()) {
         return FAIL;
     }
     DBG_INF_FMT(
@@ -4238,12 +4238,12 @@ unsafe extern "C" fn mysqlnd_stmt_skip_metadata(mut s: *mut MYSQLND_STMT) -> enu
 unsafe extern "C" fn mysqlnd_stmt_read_prepare_response(
     mut s: *mut MYSQLND_STMT,
 ) -> enum_func_status {
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
-    let mut conn: *mut MYSQLND_CONN_DATA = if !stmt.is_null() {
+    let mut conn: *mut MYSQLND_CONN_DATA = if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         (*stmt).conn
     } else {
         ::core::ptr::null_mut::<MYSQLND_CONN_DATA>()
@@ -4278,7 +4278,7 @@ unsafe extern "C" fn mysqlnd_stmt_read_prepare_response(
     };
     let mut ret: enum_func_status = FAIL;
     DBG_ENTER(b"mysqlnd_stmt_read_prepare_response\0" as *const u8 as *const ::core::ffi::c_char);
-    if stmt.is_null() || conn.is_null() {
+    if php_zend_type_core::ptr_is_absent(stmt.is_null()) || php_zend_type_core::ptr_is_absent(conn.is_null()) {
         return FAIL;
     }
     DBG_INF_FMT(
@@ -4350,12 +4350,12 @@ unsafe extern "C" fn mysqlnd_stmt_read_prepare_response(
     return ret;
 }
 unsafe extern "C" fn mysqlnd_stmt_prepare_read_eof(mut s: *mut MYSQLND_STMT) -> enum_func_status {
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
-    let mut conn: *mut MYSQLND_CONN_DATA = if !stmt.is_null() {
+    let mut conn: *mut MYSQLND_CONN_DATA = if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         (*stmt).conn
     } else {
         ::core::ptr::null_mut::<MYSQLND_CONN_DATA>()
@@ -4375,7 +4375,7 @@ unsafe extern "C" fn mysqlnd_stmt_prepare_read_eof(mut s: *mut MYSQLND_STMT) -> 
     };
     let mut ret: enum_func_status = FAIL;
     DBG_ENTER(b"mysqlnd_stmt_prepare_read_eof\0" as *const u8 as *const ::core::ffi::c_char);
-    if stmt.is_null() || conn.is_null() {
+    if php_zend_type_core::ptr_is_absent(stmt.is_null()) || php_zend_type_core::ptr_is_absent(conn.is_null()) {
         return FAIL;
     }
     DBG_INF_FMT(
@@ -4392,7 +4392,7 @@ unsafe extern "C" fn mysqlnd_stmt_prepare_read_eof(mut s: *mut MYSQLND_STMT) -> 
         conn, &raw mut fields_eof as *mut ::core::ffi::c_void
     );
     if FAIL as ::core::ffi::c_int as ::core::ffi::c_uint == ret as ::core::ffi::c_uint {
-        if !(*stmt).result.is_null() {
+        if php_zend_type_core::ptr_is_present((*stmt).result.is_null()) {
             (*(*stmt).result)
                 .m
                 .free_result_contents
@@ -4425,18 +4425,18 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_prepare_pub(
     query_len: size_t,
 ) -> enum_func_status {
     let mut current_block: u64;
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
-    let mut conn: *mut MYSQLND_CONN_DATA = if !stmt.is_null() {
+    let mut conn: *mut MYSQLND_CONN_DATA = if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         (*stmt).conn
     } else {
         ::core::ptr::null_mut::<MYSQLND_CONN_DATA>()
     };
     DBG_ENTER(b"mysqlnd_stmt::prepare\0" as *const u8 as *const ::core::ffi::c_char);
-    if stmt.is_null() || conn.is_null() {
+    if php_zend_type_core::ptr_is_absent(stmt.is_null()) || php_zend_type_core::ptr_is_absent(conn.is_null()) {
         return FAIL;
     }
     DBG_INF_FMT(
@@ -4464,7 +4464,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_prepare_pub(
     {
         let mut s_to_prepare: *mut MYSQLND_STMT =
             (*(*conn).m).stmt_init.expect("non-null function pointer")(conn);
-        if s_to_prepare.is_null() {
+        if php_zend_type_core::ptr_is_absent(s_to_prepare.is_null()) {
             current_block = 10426113612851065900;
         } else {
             let mut stmt_to_prepare: *mut MYSQLND_STMT_DATA = (*s_to_prepare).data;
@@ -4558,7 +4558,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_prepare_pub(
                                 (*(*conn).m).result_init.expect("non-null function pointer")(
                                     (*stmt).field_count,
                                 );
-                            if result.is_null() {
+                            if php_zend_type_core::ptr_is_absent(result.is_null()) {
                                 if 2008 as ::core::ffi::c_int != 0 {
                                     (*(*(*conn).error_info).m)
                                         .set_client_error
@@ -4623,19 +4623,19 @@ unsafe extern "C" fn mysqlnd_stmt_execute_parse_response(
     s: *mut MYSQLND_STMT,
     mut type_0: enum_mysqlnd_parse_exec_response_type,
 ) -> enum_func_status {
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
-    let mut conn: *mut MYSQLND_CONN_DATA = if !stmt.is_null() {
+    let mut conn: *mut MYSQLND_CONN_DATA = if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         (*stmt).conn
     } else {
         ::core::ptr::null_mut::<MYSQLND_CONN_DATA>()
     };
     let mut ret: enum_func_status = PASS;
     DBG_ENTER(b"mysqlnd_stmt_execute_parse_response\0" as *const u8 as *const ::core::ffi::c_char);
-    if stmt.is_null() || conn.is_null() {
+    if php_zend_type_core::ptr_is_absent(stmt.is_null()) || php_zend_type_core::ptr_is_absent(conn.is_null()) {
         return FAIL;
     }
     (*(*conn).state.m).set.expect("non-null function pointer")(
@@ -4696,7 +4696,7 @@ unsafe extern "C" fn mysqlnd_stmt_execute_parse_response(
                 .get_reference
                 .expect("non-null function pointer")(conn);
         }
-        if !(*stmt).result_bind.is_null() && (*conn).field_count != (*stmt).field_count {
+        if php_zend_type_core::ptr_is_present((*stmt).result_bind.is_null()) && (*conn).field_count != (*stmt).field_count {
             if (*conn).field_count < (*stmt).field_count {
                 let mut i: ::core::ffi::c_uint = (*conn).field_count;
                 while i < (*stmt).field_count {
@@ -4785,7 +4785,7 @@ unsafe extern "C" fn mysqlnd_stmt_execute_parse_response(
         let mut _s: enum_mysqlnd_collected_stats = STAT_ROWS_AFFECTED_PS;
         let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats;
         if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
-            && !_p_s.is_null()
+            && php_zend_type_core::ptr_is_present(_p_s.is_null())
             && _s as size_t != (*_p_s).count
         {
             let mut v: uint64_t = (*(*stmt).upsert_status).affected_rows;
@@ -4795,7 +4795,7 @@ unsafe extern "C" fn mysqlnd_stmt_execute_parse_response(
         let mut _s_0: enum_mysqlnd_collected_stats = STAT_ROWS_AFFECTED_PS;
         let mut _p_s_0: *mut MYSQLND_STATS = (*conn).stats;
         if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
-            && !_p_s_0.is_null()
+            && php_zend_type_core::ptr_is_present(_p_s_0.is_null())
             && _s_0 as size_t != (*_p_s_0).count
         {
             let mut v_0: uint64_t = (*(*stmt).upsert_status).affected_rows;
@@ -4839,12 +4839,12 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_send_execute_pub(
     mut read_cb: *mut zval,
     mut err_cb: *mut zval,
 ) -> enum_func_status {
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
-    let mut conn: *mut MYSQLND_CONN_DATA = if !stmt.is_null() {
+    let mut conn: *mut MYSQLND_CONN_DATA = if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         (*stmt).conn
     } else {
         ::core::ptr::null_mut::<MYSQLND_CONN_DATA>()
@@ -4854,7 +4854,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_send_execute_pub(
     let mut request_len: size_t = 0;
     let mut free_request: bool = false;
     DBG_ENTER(b"mysqlnd_stmt::send_execute\0" as *const u8 as *const ::core::ffi::c_char);
-    if stmt.is_null() || conn.is_null() {
+    if php_zend_type_core::ptr_is_absent(stmt.is_null()) || php_zend_type_core::ptr_is_absent(conn.is_null()) {
         return FAIL;
     }
     DBG_INF_FMT(
@@ -4867,13 +4867,13 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_send_execute_pub(
     (*(*(*conn).upsert_status).m)
         .set_affected_rows_to_error
         .expect("non-null function pointer")((*conn).upsert_status);
-    if !(*stmt).result.is_null()
+    if php_zend_type_core::ptr_is_present((*stmt).result.is_null())
         && (*stmt).state as ::core::ffi::c_uint
             >= MYSQLND_STMT_PREPARED as ::core::ffi::c_int as ::core::ffi::c_uint
         && (*stmt).field_count != 0
     {
         (*(*s).m).flush.expect("non-null function pointer")(s);
-        if !(*stmt).result.is_null() {
+        if php_zend_type_core::ptr_is_present((*stmt).result.is_null()) {
             (*(*stmt).result)
                 .m
                 .free_result_buffers
@@ -4903,7 +4903,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_send_execute_pub(
     if (*stmt).param_count != 0 {
         let mut i: ::core::ffi::c_uint = 0;
         let mut not_bound: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
-        if (*stmt).param_bind.is_null() {
+        if php_zend_type_core::ptr_is_absent((*stmt).param_bind.is_null()) {
             if 2031 as ::core::ffi::c_int != 0 {
                 (*(*(*stmt).error_info).m)
                     .set_client_error
@@ -4960,7 +4960,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_send_execute_pub(
                     .reset
                     .expect("non-null function pointer")((*stmt).error_info);
             };
-            if !msg.is_null() {
+            if php_zend_type_core::ptr_is_present(msg.is_null()) {
                 _efree(msg as *mut ::core::ffi::c_void);
             }
             DBG_INF(b"FAIL\0" as *const u8 as *const ::core::ffi::c_char);
@@ -5029,19 +5029,19 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_send_execute_pub(
 unsafe extern "C" fn mysqlnd_mysqlnd_stmt_use_result_pub(
     mut s: *mut MYSQLND_STMT,
 ) -> *mut MYSQLND_RES {
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
-    let mut conn: *mut MYSQLND_CONN_DATA = if !stmt.is_null() {
+    let mut conn: *mut MYSQLND_CONN_DATA = if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         (*stmt).conn
     } else {
         ::core::ptr::null_mut::<MYSQLND_CONN_DATA>()
     };
     let mut result: *mut MYSQLND_RES = ::core::ptr::null_mut::<MYSQLND_RES>();
     DBG_ENTER(b"mysqlnd_stmt::use_result\0" as *const u8 as *const ::core::ffi::c_char);
-    if stmt.is_null() || conn.is_null() || (*stmt).result.is_null() {
+    if php_zend_type_core::ptr_is_absent(stmt.is_null()) || php_zend_type_core::ptr_is_absent(conn.is_null()) || php_zend_type_core::ptr_is_absent((*stmt).result.is_null()) {
         return ::core::ptr::null_mut::<MYSQLND_RES>();
     }
     DBG_INF_FMT(
@@ -5072,7 +5072,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_use_result_pub(
     let mut _s: enum_mysqlnd_collected_stats = STAT_PS_UNBUFFERED_SETS;
     let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats;
     if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
-        && !_p_s.is_null()
+        && php_zend_type_core::ptr_is_present(_p_s.is_null())
         && _s as size_t != (*_p_s).count
     {
         let ref mut fresh16 = *(&raw mut (*_p_s).values as *mut uint64_t).offset(_s as isize);
@@ -5081,7 +5081,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_use_result_pub(
     let mut _s_0: enum_mysqlnd_collected_stats = STAT_PS_UNBUFFERED_SETS;
     let mut _p_s_0: *mut MYSQLND_STATS = (*conn).stats;
     if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
-        && !_p_s_0.is_null()
+        && php_zend_type_core::ptr_is_present(_p_s_0.is_null())
         && _s_0 as size_t != (*_p_s_0).count
     {
         let ref mut fresh17 = *(&raw mut (*_p_s_0).values as *mut uint64_t).offset(_s_0 as isize);
@@ -5117,7 +5117,7 @@ pub unsafe extern "C" fn mysqlnd_fetch_stmt_row_cursor(
     let mut row_packet: *mut MYSQLND_PACKET_ROW = ::core::ptr::null_mut::<MYSQLND_PACKET_ROW>();
     let mut checkpoint: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     DBG_ENTER(b"mysqlnd_fetch_stmt_row_cursor\0" as *const u8 as *const ::core::ffi::c_char);
-    if (*stmt).conn.is_null() || (*result).conn.is_null() {
+    if php_zend_type_core::ptr_is_absent((*stmt).conn.is_null()) || php_zend_type_core::ptr_is_absent((*result).conn.is_null()) {
         DBG_ERR(b"no statement\0" as *const u8 as *const ::core::ffi::c_char);
         return FAIL;
     }
@@ -5147,7 +5147,7 @@ pub unsafe extern "C" fn mysqlnd_fetch_stmt_row_cursor(
         return FAIL;
     }
     row_packet = (*(*result).unbuf).row_packet as *mut MYSQLND_PACKET_ROW;
-    if row_packet.is_null() {
+    if php_zend_type_core::ptr_is_absent(row_packet.is_null()) {
         return FAIL;
     }
     (*(*(*stmt).error_info).m)
@@ -5172,7 +5172,7 @@ pub unsafe extern "C" fn mysqlnd_fetch_stmt_row_cursor(
     if PASS as ::core::ffi::c_int as ::core::ffi::c_uint == ret as ::core::ffi::c_uint
         && !(*row_packet).eof
     {
-        if !row_ptr.is_null() {
+        if php_zend_type_core::ptr_is_present(row_ptr.is_null()) {
             (*(*result).unbuf).last_row_buffer = (*row_packet).row_buffer;
             (*row_packet).row_buffer.ptr = NULL;
             *row_ptr = (*result).row_data;
@@ -5205,7 +5205,7 @@ pub unsafe extern "C" fn mysqlnd_fetch_stmt_row_cursor(
         let mut _s: enum_mysqlnd_collected_stats = STAT_ROWS_FETCHED_FROM_CLIENT_PS_CURSOR;
         let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats;
         if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
-            && !_p_s.is_null()
+            && php_zend_type_core::ptr_is_present(_p_s.is_null())
             && _s as size_t != (*_p_s).count
         {
             let ref mut fresh0 = *(&raw mut (*_p_s).values as *mut uint64_t).offset(_s as isize);
@@ -5214,7 +5214,7 @@ pub unsafe extern "C" fn mysqlnd_fetch_stmt_row_cursor(
         let mut _s_0: enum_mysqlnd_collected_stats = STAT_ROWS_FETCHED_FROM_CLIENT_PS_CURSOR;
         let mut _p_s_0: *mut MYSQLND_STATS = (*conn).stats;
         if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
-            && !_p_s_0.is_null()
+            && php_zend_type_core::ptr_is_present(_p_s_0.is_null())
             && _s_0 as size_t != (*_p_s_0).count
         {
             let ref mut fresh1 =
@@ -5256,26 +5256,26 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_fetch_pub(
     s: *mut MYSQLND_STMT,
     fetched_anything: *mut bool,
 ) -> enum_func_status {
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
-    let mut conn: *mut MYSQLND_CONN_DATA = if !stmt.is_null() {
+    let mut conn: *mut MYSQLND_CONN_DATA = if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         (*stmt).conn
     } else {
         ::core::ptr::null_mut::<MYSQLND_CONN_DATA>()
     };
     let mut ret: enum_func_status = PASS;
     DBG_ENTER(b"mysqlnd_stmt::fetch\0" as *const u8 as *const ::core::ffi::c_char);
-    if stmt.is_null() || (*stmt).conn.is_null() {
+    if php_zend_type_core::ptr_is_absent(stmt.is_null()) || php_zend_type_core::ptr_is_absent((*stmt).conn.is_null()) {
         return FAIL;
     }
     DBG_INF_FMT(
         b"stmt=%lu\0" as *const u8 as *const ::core::ffi::c_char,
         (*stmt).stmt_id,
     );
-    if (*stmt).result.is_null()
+    if php_zend_type_core::ptr_is_absent((*stmt).result.is_null())
         || ((*stmt).state as ::core::ffi::c_uint)
             < MYSQLND_STMT_WAITING_USE_OR_STORE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -5309,7 +5309,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_fetch_pub(
     (*(*(*conn).error_info).m)
         .reset
         .expect("non-null function pointer")((*conn).error_info);
-    if !(*stmt).result_bind.is_null() {
+    if php_zend_type_core::ptr_is_present((*stmt).result_bind.is_null()) {
         let mut row_data: *mut zval = ::core::ptr::null_mut::<zval>();
         ret = (*(*stmt).result)
             .m
@@ -5342,7 +5342,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_fetch_pub(
                             != 0
                     {
                         let mut ref_0: *mut zend_reference = (*_zv).value.ref_0;
-                        if !(*ref_0).sources.ptr.is_null() as ::core::ffi::c_int
+                        if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int
                             as ::core::ffi::c_long
                             != 0
                         {
@@ -5392,18 +5392,18 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_fetch_pub(
 }
 unsafe extern "C" fn mysqlnd_mysqlnd_stmt_reset_pub(s: *mut MYSQLND_STMT) -> enum_func_status {
     let mut ret: enum_func_status = PASS;
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
-    let mut conn: *mut MYSQLND_CONN_DATA = if !stmt.is_null() {
+    let mut conn: *mut MYSQLND_CONN_DATA = if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         (*stmt).conn
     } else {
         ::core::ptr::null_mut::<MYSQLND_CONN_DATA>()
     };
     DBG_ENTER(b"mysqlnd_stmt::reset\0" as *const u8 as *const ::core::ffi::c_char);
-    if stmt.is_null() || conn.is_null() {
+    if php_zend_type_core::ptr_is_absent(stmt.is_null()) || php_zend_type_core::ptr_is_absent(conn.is_null()) {
         return FAIL;
     }
     DBG_INF_FMT(
@@ -5418,7 +5418,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_reset_pub(s: *mut MYSQLND_STMT) -> enu
         .expect("non-null function pointer")((*conn).error_info);
     if (*stmt).stmt_id != 0 {
         let mut conn_0: *mut MYSQLND_CONN_DATA = (*stmt).conn;
-        if !(*stmt).param_bind.is_null() {
+        if php_zend_type_core::ptr_is_present((*stmt).param_bind.is_null()) {
             let mut i: ::core::ffi::c_uint = 0;
             DBG_INF(b"resetting long data\0" as *const u8 as *const ::core::ffi::c_char);
             i = 0 as ::core::ffi::c_uint;
@@ -5478,18 +5478,18 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_reset_pub(s: *mut MYSQLND_STMT) -> enu
 }
 unsafe extern "C" fn mysqlnd_mysqlnd_stmt_flush_pub(s: *mut MYSQLND_STMT) -> enum_func_status {
     let mut ret: enum_func_status = PASS;
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
-    let mut conn: *mut MYSQLND_CONN_DATA = if !stmt.is_null() {
+    let mut conn: *mut MYSQLND_CONN_DATA = if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         (*stmt).conn
     } else {
         ::core::ptr::null_mut::<MYSQLND_CONN_DATA>()
     };
     DBG_ENTER(b"mysqlnd_stmt::flush\0" as *const u8 as *const ::core::ffi::c_char);
-    if stmt.is_null() || conn.is_null() {
+    if php_zend_type_core::ptr_is_absent(stmt.is_null()) || php_zend_type_core::ptr_is_absent(conn.is_null()) {
         return FAIL;
     }
     DBG_INF_FMT(
@@ -5507,7 +5507,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_flush_pub(s: *mut MYSQLND_STMT) -> enu
                     .expect("non-null function pointer")(s);
                 (*stmt).state = MYSQLND_STMT_USER_FETCHING;
             }
-            if !(*stmt).result.is_null() {
+            if php_zend_type_core::ptr_is_present((*stmt).result.is_null()) {
                 DBG_INF(b"skipping result\0" as *const u8 as *const ::core::ffi::c_char);
                 (*(*stmt).result)
                     .m
@@ -5541,19 +5541,19 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_send_long_data_pub(
     mut data_length: zend_ulong,
 ) -> enum_func_status {
     let mut ret: enum_func_status = FAIL;
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
-    let mut conn: *mut MYSQLND_CONN_DATA = if !stmt.is_null() {
+    let mut conn: *mut MYSQLND_CONN_DATA = if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         (*stmt).conn
     } else {
         ::core::ptr::null_mut::<MYSQLND_CONN_DATA>()
     };
     let mut cmd_buf: *mut zend_uchar = ::core::ptr::null_mut::<zend_uchar>();
     DBG_ENTER(b"mysqlnd_stmt::send_long_data\0" as *const u8 as *const ::core::ffi::c_char);
-    if stmt.is_null() || conn.is_null() {
+    if php_zend_type_core::ptr_is_absent(stmt.is_null()) || php_zend_type_core::ptr_is_absent(conn.is_null()) {
         return FAIL;
     }
     DBG_INF_FMT(
@@ -5588,7 +5588,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_send_long_data_pub(
         DBG_ERR(b"not prepared\0" as *const u8 as *const ::core::ffi::c_char);
         return FAIL;
     }
-    if (*stmt).param_bind.is_null() {
+    if php_zend_type_core::ptr_is_absent((*stmt).param_bind.is_null()) {
         if 2014 as ::core::ffi::c_int != 0 {
             (*(*(*stmt).error_info).m)
                 .set_client_error
@@ -5653,7 +5653,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_send_long_data_pub(
         cmd_buf = mysqlnd_allocator
             .m_emalloc
             .expect("non-null function pointer")(packet_len) as *mut zend_uchar;
-        if !cmd_buf.is_null() {
+        if php_zend_type_core::ptr_is_present(cmd_buf.is_null()) {
             let ref mut fresh4 = (*(*stmt).param_bind.offset(param_no as isize)).flags;
             *fresh4 = ::core::mem::transmute::<::core::ffi::c_uint, enum_param_bind_flags>(
                 *fresh4 as ::core::ffi::c_uint
@@ -5753,18 +5753,18 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_bind_parameters_pub(
     s: *mut MYSQLND_STMT,
     param_bind: *mut MYSQLND_PARAM_BIND,
 ) -> enum_func_status {
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
-    let mut conn: *mut MYSQLND_CONN_DATA = if !stmt.is_null() {
+    let mut conn: *mut MYSQLND_CONN_DATA = if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         (*stmt).conn
     } else {
         ::core::ptr::null_mut::<MYSQLND_CONN_DATA>()
     };
     DBG_ENTER(b"mysqlnd_stmt::bind_param\0" as *const u8 as *const ::core::ffi::c_char);
-    if stmt.is_null() || conn.is_null() {
+    if php_zend_type_core::ptr_is_absent(stmt.is_null()) || php_zend_type_core::ptr_is_absent(conn.is_null()) {
         return FAIL;
     }
     DBG_INF_FMT(
@@ -5790,7 +5790,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_bind_parameters_pub(
                 .expect("non-null function pointer")((*stmt).error_info);
         };
         DBG_ERR(b"not prepared\0" as *const u8 as *const ::core::ffi::c_char);
-        if !param_bind.is_null() {
+        if php_zend_type_core::ptr_is_present(param_bind.is_null()) {
             (*(*s).m)
                 .free_parameter_bind
                 .expect("non-null function pointer")(s, param_bind);
@@ -5805,7 +5805,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_bind_parameters_pub(
         .expect("non-null function pointer")((*conn).error_info);
     if (*stmt).param_count != 0 {
         let mut i: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
-        if param_bind.is_null() {
+        if php_zend_type_core::ptr_is_absent(param_bind.is_null()) {
             if 2014 as ::core::ffi::c_int != 0 {
                 (*(*(*stmt).error_info).m)
                     .set_client_error
@@ -5825,7 +5825,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_bind_parameters_pub(
                 b"Re-binding (still) not supported\0" as *const u8 as *const ::core::ffi::c_char,
             );
             return FAIL;
-        } else if !(*stmt).param_bind.is_null() {
+        } else if php_zend_type_core::ptr_is_present((*stmt).param_bind.is_null()) {
             DBG_INF(b"Binding\0" as *const u8 as *const ::core::ffi::c_char);
             i = 0 as ::core::ffi::c_uint;
             while i < (*stmt).param_count {
@@ -5864,7 +5864,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_bind_parameters_pub(
             i = i.wrapping_add(1);
         }
         (*stmt).send_types_to_server = 1 as ::core::ffi::c_uchar;
-    } else if !param_bind.is_null() && param_bind != (*stmt).param_bind {
+    } else if php_zend_type_core::ptr_is_present(param_bind.is_null()) && param_bind != (*stmt).param_bind {
         (*(*s).m)
             .free_parameter_bind
             .expect("non-null function pointer")(s, param_bind);
@@ -5878,18 +5878,18 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_bind_one_parameter_pub(
     zv: *mut zval,
     mut type_0: zend_uchar,
 ) -> enum_func_status {
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
-    let mut conn: *mut MYSQLND_CONN_DATA = if !stmt.is_null() {
+    let mut conn: *mut MYSQLND_CONN_DATA = if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         (*stmt).conn
     } else {
         ::core::ptr::null_mut::<MYSQLND_CONN_DATA>()
     };
     DBG_ENTER(b"mysqlnd_stmt::bind_one_parameter\0" as *const u8 as *const ::core::ffi::c_char);
-    if stmt.is_null() || conn.is_null() {
+    if php_zend_type_core::ptr_is_absent(stmt.is_null()) || php_zend_type_core::ptr_is_absent(conn.is_null()) {
         return FAIL;
     }
     DBG_INF_FMT(
@@ -5944,14 +5944,14 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_bind_one_parameter_pub(
         .reset
         .expect("non-null function pointer")((*conn).error_info);
     if (*stmt).param_count != 0 {
-        if (*stmt).param_bind.is_null() {
+        if php_zend_type_core::ptr_is_absent((*stmt).param_bind.is_null()) {
             (*stmt).param_bind = mysqlnd_allocator
                 .m_ecalloc
                 .expect("non-null function pointer")(
                 (*stmt).param_count,
                 ::core::mem::size_of::<MYSQLND_PARAM_BIND>() as size_t,
             ) as *mut MYSQLND_PARAM_BIND;
-            if (*stmt).param_bind.is_null() {
+            if php_zend_type_core::ptr_is_absent((*stmt).param_bind.is_null()) {
                 return FAIL;
             }
         }
@@ -5983,18 +5983,18 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_bind_one_parameter_pub(
 unsafe extern "C" fn mysqlnd_mysqlnd_stmt_refresh_bind_param_pub(
     s: *mut MYSQLND_STMT,
 ) -> enum_func_status {
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
-    let mut conn: *mut MYSQLND_CONN_DATA = if !stmt.is_null() {
+    let mut conn: *mut MYSQLND_CONN_DATA = if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         (*stmt).conn
     } else {
         ::core::ptr::null_mut::<MYSQLND_CONN_DATA>()
     };
     DBG_ENTER(b"mysqlnd_stmt::refresh_bind_param\0" as *const u8 as *const ::core::ffi::c_char);
-    if stmt.is_null() || conn.is_null() {
+    if php_zend_type_core::ptr_is_absent(stmt.is_null()) || php_zend_type_core::ptr_is_absent(conn.is_null()) {
         return FAIL;
     }
     DBG_INF_FMT(
@@ -6037,18 +6037,18 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_bind_result_pub(
     s: *mut MYSQLND_STMT,
     result_bind: *mut MYSQLND_RESULT_BIND,
 ) -> enum_func_status {
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
-    let mut conn: *mut MYSQLND_CONN_DATA = if !stmt.is_null() {
+    let mut conn: *mut MYSQLND_CONN_DATA = if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         (*stmt).conn
     } else {
         ::core::ptr::null_mut::<MYSQLND_CONN_DATA>()
     };
     DBG_ENTER(b"mysqlnd_stmt::bind_result\0" as *const u8 as *const ::core::ffi::c_char);
-    if stmt.is_null() || conn.is_null() {
+    if php_zend_type_core::ptr_is_absent(stmt.is_null()) || php_zend_type_core::ptr_is_absent(conn.is_null()) {
         return FAIL;
     }
     DBG_INF_FMT(
@@ -6073,7 +6073,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_bind_result_pub(
                 .reset
                 .expect("non-null function pointer")((*stmt).error_info);
         };
-        if !result_bind.is_null() {
+        if php_zend_type_core::ptr_is_present(result_bind.is_null()) {
             (*(*s).m)
                 .free_result_bind
                 .expect("non-null function pointer")(s, result_bind);
@@ -6089,7 +6089,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_bind_result_pub(
         .expect("non-null function pointer")((*conn).error_info);
     if (*stmt).field_count != 0 {
         let mut i: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
-        if result_bind.is_null() {
+        if php_zend_type_core::ptr_is_absent(result_bind.is_null()) {
             DBG_ERR(b"no result bind passed\0" as *const u8 as *const ::core::ffi::c_char);
             return FAIL;
         }
@@ -6116,7 +6116,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_bind_result_pub(
             (*(*stmt).result_bind.offset(i as isize)).bound = TRUE != 0;
             i = i.wrapping_add(1);
         }
-    } else if !result_bind.is_null() {
+    } else if php_zend_type_core::ptr_is_present(result_bind.is_null()) {
         (*(*s).m)
             .free_result_bind
             .expect("non-null function pointer")(s, result_bind);
@@ -6128,18 +6128,18 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_bind_one_result_pub(
     s: *mut MYSQLND_STMT,
     mut param_no: ::core::ffi::c_uint,
 ) -> enum_func_status {
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
-    let mut conn: *mut MYSQLND_CONN_DATA = if !stmt.is_null() {
+    let mut conn: *mut MYSQLND_CONN_DATA = if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         (*stmt).conn
     } else {
         ::core::ptr::null_mut::<MYSQLND_CONN_DATA>()
     };
     DBG_ENTER(b"mysqlnd_stmt::bind_one_result\0" as *const u8 as *const ::core::ffi::c_char);
-    if stmt.is_null() || conn.is_null() {
+    if php_zend_type_core::ptr_is_absent(stmt.is_null()) || php_zend_type_core::ptr_is_absent(conn.is_null()) {
         return FAIL;
     }
     DBG_INF_FMT(
@@ -6192,7 +6192,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_bind_one_result_pub(
         .reset
         .expect("non-null function pointer")((*conn).error_info);
     if (*stmt).field_count != 0 {
-        if (*stmt).result_bind.is_null() {
+        if php_zend_type_core::ptr_is_absent((*stmt).result_bind.is_null()) {
             (*stmt).result_bind = mysqlnd_allocator
                 .m_ecalloc
                 .expect("non-null function pointer")(
@@ -6213,36 +6213,36 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_bind_one_result_pub(
     return PASS;
 }
 unsafe extern "C" fn mysqlnd_mysqlnd_stmt_insert_id_pub(s: *const MYSQLND_STMT) -> uint64_t {
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
-    return if !stmt.is_null() {
+    return if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         (*(*stmt).upsert_status).last_insert_id
     } else {
         0 as uint64_t
     };
 }
 unsafe extern "C" fn mysqlnd_mysqlnd_stmt_affected_rows_pub(s: *const MYSQLND_STMT) -> uint64_t {
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
-    return if !stmt.is_null() {
+    return if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         (*(*stmt).upsert_status).affected_rows
     } else {
         0 as uint64_t
     };
 }
 unsafe extern "C" fn mysqlnd_mysqlnd_stmt_num_rows_pub(s: *const MYSQLND_STMT) -> uint64_t {
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
-    return if !stmt.is_null() && !(*stmt).result.is_null() {
+    return if php_zend_type_core::ptr_is_present(stmt.is_null()) && php_zend_type_core::ptr_is_present((*stmt).result.is_null()) {
         (*(*stmt).result)
             .m
             .num_rows
@@ -6254,12 +6254,12 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_num_rows_pub(s: *const MYSQLND_STMT) -
 unsafe extern "C" fn mysqlnd_mysqlnd_stmt_warning_count_pub(
     s: *const MYSQLND_STMT,
 ) -> ::core::ffi::c_uint {
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
-    return if !stmt.is_null() {
+    return if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         (*(*stmt).upsert_status).warning_count
     } else {
         0 as ::core::ffi::c_uint
@@ -6268,12 +6268,12 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_warning_count_pub(
 unsafe extern "C" fn mysqlnd_mysqlnd_stmt_server_status_pub(
     s: *const MYSQLND_STMT,
 ) -> ::core::ffi::c_uint {
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
-    return if !stmt.is_null() {
+    return if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         (*(*stmt).upsert_status).server_status
     } else {
         0 as ::core::ffi::c_uint
@@ -6282,12 +6282,12 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_server_status_pub(
 unsafe extern "C" fn mysqlnd_mysqlnd_stmt_field_count_pub(
     s: *const MYSQLND_STMT,
 ) -> ::core::ffi::c_uint {
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
-    return if !stmt.is_null() {
+    return if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         (*stmt).field_count
     } else {
         0 as ::core::ffi::c_uint
@@ -6296,24 +6296,24 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_field_count_pub(
 unsafe extern "C" fn mysqlnd_mysqlnd_stmt_param_count_pub(
     s: *const MYSQLND_STMT,
 ) -> ::core::ffi::c_uint {
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
-    return if !stmt.is_null() {
+    return if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         (*stmt).param_count
     } else {
         0 as ::core::ffi::c_uint
     };
 }
 unsafe extern "C" fn mysqlnd_mysqlnd_stmt_errno_pub(s: *const MYSQLND_STMT) -> ::core::ffi::c_uint {
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
-    return if !stmt.is_null() {
+    return if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         (*(*stmt).error_info).error_no
     } else {
         0 as ::core::ffi::c_uint
@@ -6322,12 +6322,12 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_errno_pub(s: *const MYSQLND_STMT) -> :
 unsafe extern "C" fn mysqlnd_mysqlnd_stmt_error_pub(
     s: *const MYSQLND_STMT,
 ) -> *const ::core::ffi::c_char {
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
-    return if !stmt.is_null() {
+    return if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         &raw mut (*(*stmt).error_info).error as *mut ::core::ffi::c_char
     } else {
         ::core::ptr::null_mut::<::core::ffi::c_char>()
@@ -6336,12 +6336,12 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_error_pub(
 unsafe extern "C" fn mysqlnd_mysqlnd_stmt_sqlstate_pub(
     s: *const MYSQLND_STMT,
 ) -> *const ::core::ffi::c_char {
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
-    return if !stmt.is_null()
+    return if php_zend_type_core::ptr_is_present(stmt.is_null())
         && (*(*stmt).error_info).sqlstate[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int
             != 0
     {
@@ -6355,12 +6355,12 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_data_seek_pub(
     s: *const MYSQLND_STMT,
     mut row: uint64_t,
 ) -> enum_func_status {
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
-    return (if !stmt.is_null() && !(*stmt).result.is_null() {
+    return (if php_zend_type_core::ptr_is_present(stmt.is_null()) && php_zend_type_core::ptr_is_present((*stmt).result.is_null()) {
         (*(*stmt).result)
             .m
             .seek_data
@@ -6372,19 +6372,19 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_data_seek_pub(
 unsafe extern "C" fn mysqlnd_mysqlnd_stmt_result_metadata_pub(
     s: *mut MYSQLND_STMT,
 ) -> *mut MYSQLND_RES {
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
-    let mut conn: *mut MYSQLND_CONN_DATA = if !stmt.is_null() {
+    let mut conn: *mut MYSQLND_CONN_DATA = if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         (*stmt).conn
     } else {
         ::core::ptr::null_mut::<MYSQLND_CONN_DATA>()
     };
     let mut result_meta: *mut MYSQLND_RES = ::core::ptr::null_mut::<MYSQLND_RES>();
     DBG_ENTER(b"mysqlnd_stmt::result_metadata\0" as *const u8 as *const ::core::ffi::c_char);
-    if stmt.is_null() || conn.is_null() {
+    if php_zend_type_core::ptr_is_absent(stmt.is_null()) || php_zend_type_core::ptr_is_absent(conn.is_null()) {
         return ::core::ptr::null_mut::<MYSQLND_RES>();
     }
     DBG_INF_FMT(
@@ -6392,23 +6392,23 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_result_metadata_pub(
         (*stmt).stmt_id,
         (*stmt).field_count,
     );
-    if (*stmt).field_count == 0 || (*stmt).result.is_null() || (*(*stmt).result).meta.is_null() {
+    if (*stmt).field_count == 0 || php_zend_type_core::ptr_is_absent((*stmt).result.is_null()) || (*(*stmt).result).meta.is_null() {
         DBG_INF(b"NULL\0" as *const u8 as *const ::core::ffi::c_char);
         return ::core::ptr::null_mut::<MYSQLND_RES>();
     }
     result_meta = (*(*conn).m).result_init.expect("non-null function pointer")((*stmt).field_count);
-    if !result_meta.is_null() {
+    if php_zend_type_core::ptr_is_present(result_meta.is_null()) {
         (*result_meta).type_0 = MYSQLND_RES_NORMAL;
         (*result_meta).unbuf =
             mysqlnd_result_unbuffered_init(result_meta, (*stmt).field_count, stmt);
-        if !(*result_meta).unbuf.is_null() {
+        if php_zend_type_core::ptr_is_present((*result_meta).unbuf.is_null()) {
             (*(*result_meta).unbuf).eof_reached = TRUE != 0;
             (*result_meta).meta = (*(*(*(*stmt).result).meta).m)
                 .clone_metadata
                 .expect("non-null function pointer")(
                 result_meta, (*(*stmt).result).meta
             );
-            if !(*result_meta).meta.is_null() {
+            if php_zend_type_core::ptr_is_present((*result_meta).meta.is_null()) {
                 DBG_INF_FMT(
                     b"result_meta=%p\0" as *const u8 as *const ::core::ffi::c_char,
                     result_meta,
@@ -6431,7 +6431,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_result_metadata_pub(
             .reset
             .expect("non-null function pointer")((*conn).error_info);
     };
-    if !result_meta.is_null() {
+    if php_zend_type_core::ptr_is_present(result_meta.is_null()) {
         (*result_meta)
             .m
             .free_result
@@ -6444,13 +6444,13 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_attr_set_pub(
     mut attr_type: mysqlnd_stmt_attr,
     value: *const ::core::ffi::c_void,
 ) -> enum_func_status {
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
     DBG_ENTER(b"mysqlnd_stmt::attr_set\0" as *const u8 as *const ::core::ffi::c_char);
-    if stmt.is_null() {
+    if php_zend_type_core::ptr_is_absent(stmt.is_null()) {
         return FAIL;
     }
     DBG_INF_FMT(
@@ -6515,13 +6515,13 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_attr_get_pub(
     mut attr_type: mysqlnd_stmt_attr,
     value: *mut ::core::ffi::c_void,
 ) -> enum_func_status {
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
     DBG_ENTER(b"mysqlnd_stmt::attr_get\0" as *const u8 as *const ::core::ffi::c_char);
-    if stmt.is_null() {
+    if php_zend_type_core::ptr_is_absent(stmt.is_null()) {
         return FAIL;
     }
     DBG_INF_FMT(
@@ -6551,25 +6551,25 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_attr_get_pub(
 unsafe extern "C" fn mysqlnd_mysqlnd_stmt_free_result_pub(
     s: *mut MYSQLND_STMT,
 ) -> enum_func_status {
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
-    let mut conn: *mut MYSQLND_CONN_DATA = if !stmt.is_null() {
+    let mut conn: *mut MYSQLND_CONN_DATA = if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         (*stmt).conn
     } else {
         ::core::ptr::null_mut::<MYSQLND_CONN_DATA>()
     };
     DBG_ENTER(b"mysqlnd_stmt::free_result\0" as *const u8 as *const ::core::ffi::c_char);
-    if stmt.is_null() || conn.is_null() {
+    if php_zend_type_core::ptr_is_absent(stmt.is_null()) || php_zend_type_core::ptr_is_absent(conn.is_null()) {
         return FAIL;
     }
     DBG_INF_FMT(
         b"stmt=%lu\0" as *const u8 as *const ::core::ffi::c_char,
         (*stmt).stmt_id,
     );
-    if (*stmt).result.is_null() {
+    if php_zend_type_core::ptr_is_absent((*stmt).result.is_null()) {
         DBG_INF(b"no result\0" as *const u8 as *const ::core::ffi::c_char);
         return PASS;
     }
@@ -6604,14 +6604,14 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_free_result_pub(
     return PASS;
 }
 unsafe extern "C" fn mysqlnd_stmt_separate_result_bind(s: *mut MYSQLND_STMT) {
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
     let mut i: ::core::ffi::c_uint = 0;
     DBG_ENTER(b"mysqlnd_stmt_separate_result_bind\0" as *const u8 as *const ::core::ffi::c_char);
-    if stmt.is_null() {
+    if php_zend_type_core::ptr_is_absent(stmt.is_null()) {
         return;
     }
     DBG_INF_FMT(
@@ -6620,7 +6620,7 @@ unsafe extern "C" fn mysqlnd_stmt_separate_result_bind(s: *mut MYSQLND_STMT) {
         (*stmt).result_bind,
         (*stmt).field_count,
     );
-    if (*stmt).result_bind.is_null() {
+    if php_zend_type_core::ptr_is_absent((*stmt).result_bind.is_null()) {
         return;
     }
     i = 0 as ::core::ffi::c_uint;
@@ -6648,17 +6648,17 @@ unsafe extern "C" fn mysqlnd_stmt_separate_result_bind(s: *mut MYSQLND_STMT) {
     (*stmt).result_bind = ::core::ptr::null_mut::<MYSQLND_RESULT_BIND>();
 }
 unsafe extern "C" fn mysqlnd_mysqlnd_stmt_free_stmt_result_pub(s: *mut MYSQLND_STMT) {
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
     DBG_ENTER(b"mysqlnd_stmt::free_stmt_result\0" as *const u8 as *const ::core::ffi::c_char);
-    if stmt.is_null() {
+    if php_zend_type_core::ptr_is_absent(stmt.is_null()) {
         return;
     }
     mysqlnd_stmt_separate_result_bind(s);
-    if !(*stmt).result.is_null() {
+    if php_zend_type_core::ptr_is_present((*stmt).result.is_null()) {
         (*(*stmt).result)
             .m
             .free_result
@@ -6668,13 +6668,13 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_free_stmt_result_pub(s: *mut MYSQLND_S
     zend_llist_clean(&raw mut (*(*stmt).error_info).error_list);
 }
 unsafe extern "C" fn mysqlnd_mysqlnd_stmt_free_stmt_content_pub(s: *mut MYSQLND_STMT) {
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
     DBG_ENTER(b"mysqlnd_stmt::free_stmt_content\0" as *const u8 as *const ::core::ffi::c_char);
-    if stmt.is_null() {
+    if php_zend_type_core::ptr_is_absent(stmt.is_null()) {
         return;
     }
     DBG_INF_FMT(
@@ -6683,7 +6683,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_free_stmt_content_pub(s: *mut MYSQLND_
         (*stmt).param_bind,
         (*stmt).param_count,
     );
-    if !(*stmt).param_bind.is_null() {
+    if php_zend_type_core::ptr_is_present((*stmt).param_bind.is_null()) {
         let mut i: ::core::ffi::c_uint = 0;
         i = 0 as ::core::ffi::c_uint;
         while i < (*stmt).param_count {
@@ -6703,12 +6703,12 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_close_on_server_priv(
     s: *mut MYSQLND_STMT,
     mut implicit: bool,
 ) -> enum_func_status {
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
-    let mut conn: *mut MYSQLND_CONN_DATA = if !stmt.is_null() {
+    let mut conn: *mut MYSQLND_CONN_DATA = if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         (*stmt).conn
     } else {
         ::core::ptr::null_mut::<MYSQLND_CONN_DATA>()
@@ -6716,7 +6716,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_close_on_server_priv(
     let mut statistic: enum_mysqlnd_collected_stats = STAT_LAST;
     let mut ret: enum_func_status = PASS;
     DBG_ENTER(b"mysqlnd_stmt::close_on_server\0" as *const u8 as *const ::core::ffi::c_char);
-    if stmt.is_null() || conn.is_null() {
+    if php_zend_type_core::ptr_is_absent(stmt.is_null()) || php_zend_type_core::ptr_is_absent(conn.is_null()) {
         return FAIL;
     }
     DBG_INF_FMT(
@@ -6739,7 +6739,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_close_on_server_priv(
                 .expect("non-null function pointer")(s);
             (*stmt).state = MYSQLND_STMT_USER_FETCHING;
         }
-        if !(*stmt).result.is_null() {
+        if php_zend_type_core::ptr_is_present((*stmt).result.is_null()) {
             DBG_INF(b"skipping result\0" as *const u8 as *const ::core::ffi::c_char);
             (*(*stmt).result)
                 .m
@@ -6763,7 +6763,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_close_on_server_priv(
             }) as enum_mysqlnd_collected_stats;
         let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats;
         if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
-            && !_p_s.is_null()
+            && php_zend_type_core::ptr_is_present(_p_s.is_null())
             && _s as size_t != (*_p_s).count
         {
             let ref mut fresh8 = *(&raw mut (*_p_s).values as *mut uint64_t).offset(_s as isize);
@@ -6791,7 +6791,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_close_on_server_priv(
         let mut _s_0: enum_mysqlnd_collected_stats = statistic;
         let mut _p_s_0: *mut MYSQLND_STATS = mysqlnd_global_stats;
         if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
-            && !_p_s_0.is_null()
+            && php_zend_type_core::ptr_is_present(_p_s_0.is_null())
             && _s_0 as size_t != (*_p_s_0).count
         {
             let ref mut fresh9 =
@@ -6801,7 +6801,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_close_on_server_priv(
         let mut _s_1: enum_mysqlnd_collected_stats = statistic;
         let mut _p_s_1: *mut MYSQLND_STATS = (*conn).stats;
         if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
-            && !_p_s_1.is_null()
+            && php_zend_type_core::ptr_is_present(_p_s_1.is_null())
             && _s_1 as size_t != (*_p_s_1).count
         {
             let ref mut fresh10 =
@@ -6809,7 +6809,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_close_on_server_priv(
             *fresh10 = (*fresh10).wrapping_add(1 as uint64_t);
         }
     }
-    if !(*stmt).execute_cmd_buffer.buffer.is_null() {
+    if php_zend_type_core::ptr_is_present((*stmt).execute_cmd_buffer.buffer.is_null()) {
         mysqlnd_allocator
             .m_efree
             .expect("non-null function pointer")(
@@ -6820,7 +6820,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_close_on_server_priv(
     (*(*s).m)
         .free_stmt_content
         .expect("non-null function pointer")(s);
-    if !conn.is_null() {
+    if php_zend_type_core::ptr_is_present(conn.is_null()) {
         (*(*conn).m)
             .free_reference
             .expect("non-null function pointer")(conn);
@@ -6832,14 +6832,14 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_dtor_pub(
     s: *mut MYSQLND_STMT,
     mut implicit: bool,
 ) -> enum_func_status {
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
     let mut ret: enum_func_status = FAIL;
     DBG_ENTER(b"mysqlnd_stmt::dtor\0" as *const u8 as *const ::core::ffi::c_char);
-    if !stmt.is_null() {
+    if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         DBG_INF_FMT(
             b"stmt=%p\0" as *const u8 as *const ::core::ffi::c_char,
             stmt,
@@ -6852,7 +6852,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_dtor_pub(
             }) as enum_mysqlnd_collected_stats;
         let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats;
         if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
-            && !_p_s.is_null()
+            && php_zend_type_core::ptr_is_present(_p_s.is_null())
             && _s as size_t != (*_p_s).count
         {
             let ref mut fresh7 = *(&raw mut (*_p_s).values as *mut uint64_t).offset(_s as isize);
@@ -6880,13 +6880,13 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_dtor_pub(
 unsafe extern "C" fn mysqlnd_mysqlnd_stmt_alloc_param_bind_pub(
     s: *mut MYSQLND_STMT,
 ) -> *mut MYSQLND_PARAM_BIND {
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
     DBG_ENTER(b"mysqlnd_stmt::alloc_param_bind\0" as *const u8 as *const ::core::ffi::c_char);
-    if stmt.is_null() {
+    if php_zend_type_core::ptr_is_absent(stmt.is_null()) {
         return ::core::ptr::null_mut::<MYSQLND_PARAM_BIND>();
     }
     return mysqlnd_allocator
@@ -6899,13 +6899,13 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_alloc_param_bind_pub(
 unsafe extern "C" fn mysqlnd_mysqlnd_stmt_alloc_result_bind_pub(
     s: *mut MYSQLND_STMT,
 ) -> *mut MYSQLND_RESULT_BIND {
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
     DBG_ENTER(b"mysqlnd_stmt::alloc_result_bind\0" as *const u8 as *const ::core::ffi::c_char);
-    if stmt.is_null() {
+    if php_zend_type_core::ptr_is_absent(stmt.is_null()) {
         return ::core::ptr::null_mut::<MYSQLND_RESULT_BIND>();
     }
     return mysqlnd_allocator
@@ -6920,12 +6920,12 @@ pub unsafe extern "C" fn mysqlnd_mysqlnd_stmt_free_parameter_bind_pub(
     s: *mut MYSQLND_STMT,
     mut param_bind: *mut MYSQLND_PARAM_BIND,
 ) {
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
-    if !stmt.is_null() {
+    if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         mysqlnd_allocator
             .m_efree
             .expect("non-null function pointer")(param_bind as *mut ::core::ffi::c_void);
@@ -6936,12 +6936,12 @@ pub unsafe extern "C" fn mysqlnd_mysqlnd_stmt_free_result_bind_pub(
     s: *mut MYSQLND_STMT,
     mut result_bind: *mut MYSQLND_RESULT_BIND,
 ) {
-    let mut stmt: *mut MYSQLND_STMT_DATA = if !s.is_null() {
+    let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
         ::core::ptr::null_mut::<MYSQLND_STMT_DATA>()
     };
-    if !stmt.is_null() {
+    if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         mysqlnd_allocator
             .m_efree
             .expect("non-null function pointer")(result_bind as *mut ::core::ffi::c_void);

@@ -3568,7 +3568,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -3642,7 +3642,7 @@ unsafe extern "C" fn link_connect_error_read(
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
-    if !mysqli_globals.error_msg.is_null() {
+    if php_zend_type_core::ptr_is_present(mysqli_globals.error_msg.is_null()) {
         let mut _s: *const ::core::ffi::c_char = mysqli_globals.error_msg;
         let mut __z: *mut zval = retval;
         let mut __s: *mut zend_string =
@@ -3661,7 +3661,7 @@ unsafe extern "C" fn link_affected_rows_read(
 ) -> zend_result {
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
     let mut rc: uint64_t = 0;
-    if (*obj).ptr.is_null()
+    if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
         || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).status as ::core::ffi::c_uint)
             < MYSQLI_STATUS_VALID as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -3705,7 +3705,7 @@ unsafe extern "C" fn link_error_list_read(
     mut quiet: bool,
 ) -> zend_result {
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
-    if (*obj).ptr.is_null()
+    if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
         || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).status as ::core::ffi::c_uint)
             < MYSQLI_STATUS_VALID as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -3718,7 +3718,7 @@ unsafe extern "C" fn link_error_list_read(
         return FAILURE;
     }
     mysql = (*((*obj).ptr as *mut MYSQLI_RESOURCE)).ptr as *mut MY_MYSQL;
-    if !mysql.is_null() {
+    if php_zend_type_core::ptr_is_present(mysql.is_null()) {
         let mut __arr: *mut zend_array = if 0 != 0 {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
@@ -3738,7 +3738,7 @@ unsafe extern "C" fn link_error_list_read(
             &raw mut (*(*(*(*mysql).mysql).data).error_info).error_list,
             &raw mut pos,
         ) as *mut MYSQLND_ERROR_LIST_ELEMENT;
-        while !message.is_null() {
+        while php_zend_type_core::ptr_is_present(message.is_null()) {
             let mut single_error: zval = _zval_struct {
                 value: _zend_value { lval: 0 },
                 u1: C2RustUnnamed_0 { type_info: 0 },
@@ -3797,7 +3797,7 @@ unsafe extern "C" fn link_errno_read(
 ) -> zend_result {
     let mut l: zend_ulong = 0;
     let mut p: *mut MYSQLND = ::core::ptr::null_mut::<MYSQLND>();
-    if (*obj).ptr.is_null()
+    if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
         || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).ptr as *mut MY_MYSQL).is_null()
     {
         if !quiet {
@@ -3809,7 +3809,7 @@ unsafe extern "C" fn link_errno_read(
         }
         return FAILURE;
     } else {
-        if (*obj).ptr.is_null()
+        if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
             || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).status as ::core::ffi::c_uint)
                 < MYSQLI_STATUS_INITIALIZED as ::core::ffi::c_int as ::core::ffi::c_uint
         {
@@ -3823,7 +3823,7 @@ unsafe extern "C" fn link_errno_read(
             return FAILURE;
         }
         p = (*((*((*obj).ptr as *mut MYSQLI_RESOURCE)).ptr as *mut MY_MYSQL)).mysql;
-        if p.is_null() {
+        if php_zend_type_core::ptr_is_absent(p.is_null()) {
             if !quiet {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
@@ -3850,7 +3850,7 @@ unsafe extern "C" fn link_error_read(
 ) -> zend_result {
     let mut c: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut p: *mut MYSQLND = ::core::ptr::null_mut::<MYSQLND>();
-    if (*obj).ptr.is_null()
+    if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
         || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).ptr as *mut MY_MYSQL).is_null()
     {
         if !quiet {
@@ -3862,7 +3862,7 @@ unsafe extern "C" fn link_error_read(
         }
         return FAILURE;
     } else {
-        if (*obj).ptr.is_null()
+        if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
             || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).status as ::core::ffi::c_uint)
                 < MYSQLI_STATUS_INITIALIZED as ::core::ffi::c_int as ::core::ffi::c_uint
         {
@@ -3876,7 +3876,7 @@ unsafe extern "C" fn link_error_read(
             return FAILURE;
         }
         p = (*((*((*obj).ptr as *mut MYSQLI_RESOURCE)).ptr as *mut MY_MYSQL)).mysql;
-        if p.is_null() {
+        if php_zend_type_core::ptr_is_absent(p.is_null()) {
             if !quiet {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
@@ -3906,7 +3906,7 @@ unsafe extern "C" fn link_field_count_read(
 ) -> zend_result {
     let mut l: zend_ulong = 0;
     let mut p: *mut MYSQLND = ::core::ptr::null_mut::<MYSQLND>();
-    if (*obj).ptr.is_null()
+    if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
         || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).ptr as *mut MY_MYSQL).is_null()
     {
         if !quiet {
@@ -3918,7 +3918,7 @@ unsafe extern "C" fn link_field_count_read(
         }
         return FAILURE;
     } else {
-        if (*obj).ptr.is_null()
+        if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
             || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).status as ::core::ffi::c_uint)
                 < MYSQLI_STATUS_VALID as ::core::ffi::c_int as ::core::ffi::c_uint
         {
@@ -3932,7 +3932,7 @@ unsafe extern "C" fn link_field_count_read(
             return FAILURE;
         }
         p = (*((*((*obj).ptr as *mut MYSQLI_RESOURCE)).ptr as *mut MY_MYSQL)).mysql;
-        if p.is_null() {
+        if php_zend_type_core::ptr_is_absent(p.is_null()) {
             if !quiet {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
@@ -3959,7 +3959,7 @@ unsafe extern "C" fn link_host_info_read(
 ) -> zend_result {
     let mut c: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut p: *mut MYSQLND = ::core::ptr::null_mut::<MYSQLND>();
-    if (*obj).ptr.is_null()
+    if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
         || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).ptr as *mut MY_MYSQL).is_null()
     {
         if !quiet {
@@ -3971,7 +3971,7 @@ unsafe extern "C" fn link_host_info_read(
         }
         return FAILURE;
     } else {
-        if (*obj).ptr.is_null()
+        if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
             || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).status as ::core::ffi::c_uint)
                 < MYSQLI_STATUS_VALID as ::core::ffi::c_int as ::core::ffi::c_uint
         {
@@ -3985,7 +3985,7 @@ unsafe extern "C" fn link_host_info_read(
             return FAILURE;
         }
         p = (*((*((*obj).ptr as *mut MYSQLI_RESOURCE)).ptr as *mut MY_MYSQL)).mysql;
-        if p.is_null() {
+        if php_zend_type_core::ptr_is_absent(p.is_null()) {
             if !quiet {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
@@ -4015,7 +4015,7 @@ unsafe extern "C" fn link_info_read(
 ) -> zend_result {
     let mut c: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut p: *mut MYSQLND = ::core::ptr::null_mut::<MYSQLND>();
-    if (*obj).ptr.is_null()
+    if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
         || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).ptr as *mut MY_MYSQL).is_null()
     {
         if !quiet {
@@ -4027,7 +4027,7 @@ unsafe extern "C" fn link_info_read(
         }
         return FAILURE;
     } else {
-        if (*obj).ptr.is_null()
+        if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
             || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).status as ::core::ffi::c_uint)
                 < MYSQLI_STATUS_VALID as ::core::ffi::c_int as ::core::ffi::c_uint
         {
@@ -4041,7 +4041,7 @@ unsafe extern "C" fn link_info_read(
             return FAILURE;
         }
         p = (*((*((*obj).ptr as *mut MYSQLI_RESOURCE)).ptr as *mut MY_MYSQL)).mysql;
-        if p.is_null() {
+        if php_zend_type_core::ptr_is_absent(p.is_null()) {
             if !quiet {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
@@ -4056,7 +4056,7 @@ unsafe extern "C" fn link_info_read(
     c = (*(*(*p).data).m)
         .get_last_message
         .expect("non-null function pointer")((*p).data) as *mut ::core::ffi::c_char;
-    if !c.is_null() {
+    if php_zend_type_core::ptr_is_present(c.is_null()) {
         let mut _s: *const ::core::ffi::c_char = c;
         let mut __z: *mut zval = retval;
         let mut __s: *mut zend_string =
@@ -4075,7 +4075,7 @@ unsafe extern "C" fn link_insert_id_read(
 ) -> zend_result {
     let mut l: uint64_t = 0;
     let mut p: *mut MYSQLND = ::core::ptr::null_mut::<MYSQLND>();
-    if (*obj).ptr.is_null()
+    if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
         || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).ptr as *mut MY_MYSQL).is_null()
     {
         if !quiet {
@@ -4087,7 +4087,7 @@ unsafe extern "C" fn link_insert_id_read(
         }
         return FAILURE;
     } else {
-        if (*obj).ptr.is_null()
+        if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
             || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).status as ::core::ffi::c_uint)
                 < MYSQLI_STATUS_VALID as ::core::ffi::c_int as ::core::ffi::c_uint
         {
@@ -4101,7 +4101,7 @@ unsafe extern "C" fn link_insert_id_read(
             return FAILURE;
         }
         p = (*((*((*obj).ptr as *mut MYSQLI_RESOURCE)).ptr as *mut MY_MYSQL)).mysql;
-        if p.is_null() {
+        if php_zend_type_core::ptr_is_absent(p.is_null()) {
             if !quiet {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
@@ -4139,7 +4139,7 @@ unsafe extern "C" fn link_protocol_version_read(
 ) -> zend_result {
     let mut l: zend_ulong = 0;
     let mut p: *mut MYSQLND = ::core::ptr::null_mut::<MYSQLND>();
-    if (*obj).ptr.is_null()
+    if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
         || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).ptr as *mut MY_MYSQL).is_null()
     {
         if !quiet {
@@ -4151,7 +4151,7 @@ unsafe extern "C" fn link_protocol_version_read(
         }
         return FAILURE;
     } else {
-        if (*obj).ptr.is_null()
+        if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
             || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).status as ::core::ffi::c_uint)
                 < MYSQLI_STATUS_VALID as ::core::ffi::c_int as ::core::ffi::c_uint
         {
@@ -4165,7 +4165,7 @@ unsafe extern "C" fn link_protocol_version_read(
             return FAILURE;
         }
         p = (*((*((*obj).ptr as *mut MYSQLI_RESOURCE)).ptr as *mut MY_MYSQL)).mysql;
-        if p.is_null() {
+        if php_zend_type_core::ptr_is_absent(p.is_null()) {
             if !quiet {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
@@ -4192,7 +4192,7 @@ unsafe extern "C" fn link_server_info_read(
 ) -> zend_result {
     let mut c: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut p: *mut MYSQLND = ::core::ptr::null_mut::<MYSQLND>();
-    if (*obj).ptr.is_null()
+    if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
         || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).ptr as *mut MY_MYSQL).is_null()
     {
         if !quiet {
@@ -4204,7 +4204,7 @@ unsafe extern "C" fn link_server_info_read(
         }
         return FAILURE;
     } else {
-        if (*obj).ptr.is_null()
+        if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
             || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).status as ::core::ffi::c_uint)
                 < MYSQLI_STATUS_VALID as ::core::ffi::c_int as ::core::ffi::c_uint
         {
@@ -4218,7 +4218,7 @@ unsafe extern "C" fn link_server_info_read(
             return FAILURE;
         }
         p = (*((*((*obj).ptr as *mut MYSQLI_RESOURCE)).ptr as *mut MY_MYSQL)).mysql;
-        if p.is_null() {
+        if php_zend_type_core::ptr_is_absent(p.is_null()) {
             if !quiet {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
@@ -4248,7 +4248,7 @@ unsafe extern "C" fn link_server_version_read(
 ) -> zend_result {
     let mut l: zend_ulong = 0;
     let mut p: *mut MYSQLND = ::core::ptr::null_mut::<MYSQLND>();
-    if (*obj).ptr.is_null()
+    if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
         || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).ptr as *mut MY_MYSQL).is_null()
     {
         if !quiet {
@@ -4260,7 +4260,7 @@ unsafe extern "C" fn link_server_version_read(
         }
         return FAILURE;
     } else {
-        if (*obj).ptr.is_null()
+        if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
             || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).status as ::core::ffi::c_uint)
                 < MYSQLI_STATUS_VALID as ::core::ffi::c_int as ::core::ffi::c_uint
         {
@@ -4274,7 +4274,7 @@ unsafe extern "C" fn link_server_version_read(
             return FAILURE;
         }
         p = (*((*((*obj).ptr as *mut MYSQLI_RESOURCE)).ptr as *mut MY_MYSQL)).mysql;
-        if p.is_null() {
+        if php_zend_type_core::ptr_is_absent(p.is_null()) {
             if !quiet {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
@@ -4301,7 +4301,7 @@ unsafe extern "C" fn link_sqlstate_read(
 ) -> zend_result {
     let mut c: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut p: *mut MYSQLND = ::core::ptr::null_mut::<MYSQLND>();
-    if (*obj).ptr.is_null()
+    if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
         || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).ptr as *mut MY_MYSQL).is_null()
     {
         if !quiet {
@@ -4313,7 +4313,7 @@ unsafe extern "C" fn link_sqlstate_read(
         }
         return FAILURE;
     } else {
-        if (*obj).ptr.is_null()
+        if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
             || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).status as ::core::ffi::c_uint)
                 < MYSQLI_STATUS_VALID as ::core::ffi::c_int as ::core::ffi::c_uint
         {
@@ -4327,7 +4327,7 @@ unsafe extern "C" fn link_sqlstate_read(
             return FAILURE;
         }
         p = (*((*((*obj).ptr as *mut MYSQLI_RESOURCE)).ptr as *mut MY_MYSQL)).mysql;
-        if p.is_null() {
+        if php_zend_type_core::ptr_is_absent(p.is_null()) {
             if !quiet {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
@@ -4357,7 +4357,7 @@ unsafe extern "C" fn link_thread_id_read(
 ) -> zend_result {
     let mut l: zend_ulong = 0;
     let mut p: *mut MYSQLND = ::core::ptr::null_mut::<MYSQLND>();
-    if (*obj).ptr.is_null()
+    if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
         || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).ptr as *mut MY_MYSQL).is_null()
     {
         if !quiet {
@@ -4369,7 +4369,7 @@ unsafe extern "C" fn link_thread_id_read(
         }
         return FAILURE;
     } else {
-        if (*obj).ptr.is_null()
+        if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
             || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).status as ::core::ffi::c_uint)
                 < MYSQLI_STATUS_VALID as ::core::ffi::c_int as ::core::ffi::c_uint
         {
@@ -4383,7 +4383,7 @@ unsafe extern "C" fn link_thread_id_read(
             return FAILURE;
         }
         p = (*((*((*obj).ptr as *mut MYSQLI_RESOURCE)).ptr as *mut MY_MYSQL)).mysql;
-        if p.is_null() {
+        if php_zend_type_core::ptr_is_absent(p.is_null()) {
             if !quiet {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
@@ -4410,7 +4410,7 @@ unsafe extern "C" fn link_warning_count_read(
 ) -> zend_result {
     let mut l: zend_ulong = 0;
     let mut p: *mut MYSQLND = ::core::ptr::null_mut::<MYSQLND>();
-    if (*obj).ptr.is_null()
+    if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
         || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).ptr as *mut MY_MYSQL).is_null()
     {
         if !quiet {
@@ -4422,7 +4422,7 @@ unsafe extern "C" fn link_warning_count_read(
         }
         return FAILURE;
     } else {
-        if (*obj).ptr.is_null()
+        if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
             || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).status as ::core::ffi::c_uint)
                 < MYSQLI_STATUS_VALID as ::core::ffi::c_int as ::core::ffi::c_uint
         {
@@ -4436,7 +4436,7 @@ unsafe extern "C" fn link_warning_count_read(
             return FAILURE;
         }
         p = (*((*((*obj).ptr as *mut MYSQLI_RESOURCE)).ptr as *mut MY_MYSQL)).mysql;
-        if p.is_null() {
+        if php_zend_type_core::ptr_is_absent(p.is_null()) {
             if !quiet {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
@@ -4462,7 +4462,7 @@ unsafe extern "C" fn result_type_read(
     mut quiet: bool,
 ) -> zend_result {
     let mut p: *mut MYSQLND_RES = ::core::ptr::null_mut::<MYSQLND_RES>();
-    if (*obj).ptr.is_null()
+    if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
         || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).status as ::core::ffi::c_uint)
             < MYSQLI_STATUS_VALID as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -4476,7 +4476,7 @@ unsafe extern "C" fn result_type_read(
     }
     p = (*((*obj).ptr as *mut MYSQLI_RESOURCE)).ptr as *mut MYSQLND_RES;
     let mut __z: *mut zval = retval;
-    (*__z).value.lval = (if !(*p).unbuf.is_null() {
+    (*__z).value.lval = (if php_zend_type_core::ptr_is_present((*p).unbuf.is_null()) {
         1 as ::core::ffi::c_int
     } else {
         0 as ::core::ffi::c_int
@@ -4492,7 +4492,7 @@ unsafe extern "C" fn result_lengths_read(
     let mut p: *mut MYSQLND_RES = ::core::ptr::null_mut::<MYSQLND_RES>();
     let mut ret: *const size_t = ::core::ptr::null::<size_t>();
     let mut field_count: uint32_t = 0;
-    if (*obj).ptr.is_null()
+    if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
         || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).status as ::core::ffi::c_uint)
             < MYSQLI_STATUS_VALID as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -4506,9 +4506,9 @@ unsafe extern "C" fn result_lengths_read(
     }
     p = (*((*obj).ptr as *mut MYSQLI_RESOURCE)).ptr as *mut MYSQLND_RES;
     field_count = (*p).m.num_fields.expect("non-null function pointer")(p) as uint32_t;
-    if p.is_null() || field_count == 0 || {
+    if php_zend_type_core::ptr_is_absent(p.is_null()) || field_count == 0 || {
         ret = (*p).m.fetch_lengths.expect("non-null function pointer")(p);
-        ret.is_null()
+        php_zend_type_core::ptr_is_absent(ret.is_null())
     } {
         (*retval).u1.type_info = IS_NULL as uint32_t;
     } else {
@@ -4540,7 +4540,7 @@ unsafe extern "C" fn result_current_field_read(
 ) -> zend_result {
     let mut l: zend_ulong = 0;
     let mut p: *mut MYSQLND_RES = ::core::ptr::null_mut::<MYSQLND_RES>();
-    if (*obj).ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null()) {
         if !quiet {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
@@ -4550,7 +4550,7 @@ unsafe extern "C" fn result_current_field_read(
         }
         return FAILURE;
     } else {
-        if (*obj).ptr.is_null()
+        if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
             || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).status as ::core::ffi::c_uint)
                 < MYSQLI_STATUS_VALID as ::core::ffi::c_int as ::core::ffi::c_uint
         {
@@ -4578,7 +4578,7 @@ unsafe extern "C" fn result_field_count_read(
 ) -> zend_result {
     let mut l: zend_ulong = 0;
     let mut p: *mut MYSQLND_RES = ::core::ptr::null_mut::<MYSQLND_RES>();
-    if (*obj).ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null()) {
         if !quiet {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
@@ -4588,7 +4588,7 @@ unsafe extern "C" fn result_field_count_read(
         }
         return FAILURE;
     } else {
-        if (*obj).ptr.is_null()
+        if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
             || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).status as ::core::ffi::c_uint)
                 < MYSQLI_STATUS_VALID as ::core::ffi::c_int as ::core::ffi::c_uint
         {
@@ -4616,7 +4616,7 @@ unsafe extern "C" fn result_num_rows_read(
 ) -> zend_result {
     let mut l: uint64_t = 0;
     let mut p: *mut MYSQLND_RES = ::core::ptr::null_mut::<MYSQLND_RES>();
-    if (*obj).ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null()) {
         if !quiet {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
@@ -4626,7 +4626,7 @@ unsafe extern "C" fn result_num_rows_read(
         }
         return FAILURE;
     } else {
-        if (*obj).ptr.is_null()
+        if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
             || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).status as ::core::ffi::c_uint)
                 < MYSQLI_STATUS_VALID as ::core::ffi::c_int as ::core::ffi::c_uint
         {
@@ -4664,7 +4664,7 @@ unsafe extern "C" fn stmt_id_read(
     mut quiet: bool,
 ) -> zend_result {
     let mut p: *mut MY_STMT = ::core::ptr::null_mut::<MY_STMT>();
-    if (*obj).ptr.is_null()
+    if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
         || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).status as ::core::ffi::c_uint)
             < MYSQLI_STATUS_VALID as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -4689,7 +4689,7 @@ unsafe extern "C" fn stmt_affected_rows_read(
 ) -> zend_result {
     let mut p: *mut MY_STMT = ::core::ptr::null_mut::<MY_STMT>();
     let mut rc: uint64_t = 0;
-    if (*obj).ptr.is_null()
+    if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
         || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).status as ::core::ffi::c_uint)
             < MYSQLI_STATUS_VALID as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -4733,7 +4733,7 @@ unsafe extern "C" fn stmt_error_list_read(
     mut quiet: bool,
 ) -> zend_result {
     let mut stmt: *mut MY_STMT = ::core::ptr::null_mut::<MY_STMT>();
-    if (*obj).ptr.is_null()
+    if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
         || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).status as ::core::ffi::c_uint)
             < MYSQLI_STATUS_INITIALIZED as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -4746,7 +4746,7 @@ unsafe extern "C" fn stmt_error_list_read(
         return FAILURE;
     }
     stmt = (*((*obj).ptr as *mut MYSQLI_RESOURCE)).ptr as *mut MY_STMT;
-    if !stmt.is_null() && !(*stmt).stmt.is_null() {
+    if php_zend_type_core::ptr_is_present(stmt.is_null()) && php_zend_type_core::ptr_is_present((*stmt).stmt.is_null()) {
         let mut __arr: *mut zend_array = if 0 != 0 {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
@@ -4767,7 +4767,7 @@ unsafe extern "C" fn stmt_error_list_read(
                 &raw mut (*(*(*(*stmt).stmt).data).error_info).error_list,
                 &raw mut pos,
             ) as *mut MYSQLND_ERROR_LIST_ELEMENT;
-            while !message.is_null() {
+            while php_zend_type_core::ptr_is_present(message.is_null()) {
                 let mut single_error: zval = _zval_struct {
                     value: _zend_value { lval: 0 },
                     u1: C2RustUnnamed_0 { type_info: 0 },
@@ -4827,7 +4827,7 @@ unsafe extern "C" fn stmt_insert_id_read(
 ) -> zend_result {
     let mut l: uint64_t = 0;
     let mut p: *mut MYSQLND_STMT = ::core::ptr::null_mut::<MYSQLND_STMT>();
-    if (*obj).ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null()) {
         if !quiet {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
@@ -4837,7 +4837,7 @@ unsafe extern "C" fn stmt_insert_id_read(
         }
         return FAILURE;
     } else {
-        if (*obj).ptr.is_null()
+        if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
             || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).status as ::core::ffi::c_uint)
                 < MYSQLI_STATUS_VALID as ::core::ffi::c_int as ::core::ffi::c_uint
         {
@@ -4878,7 +4878,7 @@ unsafe extern "C" fn stmt_num_rows_read(
 ) -> zend_result {
     let mut l: uint64_t = 0;
     let mut p: *mut MYSQLND_STMT = ::core::ptr::null_mut::<MYSQLND_STMT>();
-    if (*obj).ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null()) {
         if !quiet {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
@@ -4888,7 +4888,7 @@ unsafe extern "C" fn stmt_num_rows_read(
         }
         return FAILURE;
     } else {
-        if (*obj).ptr.is_null()
+        if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
             || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).status as ::core::ffi::c_uint)
                 < MYSQLI_STATUS_VALID as ::core::ffi::c_int as ::core::ffi::c_uint
         {
@@ -4927,7 +4927,7 @@ unsafe extern "C" fn stmt_param_count_read(
 ) -> zend_result {
     let mut l: zend_ulong = 0;
     let mut p: *mut MYSQLND_STMT = ::core::ptr::null_mut::<MYSQLND_STMT>();
-    if (*obj).ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null()) {
         if !quiet {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
@@ -4937,7 +4937,7 @@ unsafe extern "C" fn stmt_param_count_read(
         }
         return FAILURE;
     } else {
-        if (*obj).ptr.is_null()
+        if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
             || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).status as ::core::ffi::c_uint)
                 < MYSQLI_STATUS_VALID as ::core::ffi::c_int as ::core::ffi::c_uint
         {
@@ -4967,7 +4967,7 @@ unsafe extern "C" fn stmt_field_count_read(
 ) -> zend_result {
     let mut l: zend_ulong = 0;
     let mut p: *mut MYSQLND_STMT = ::core::ptr::null_mut::<MYSQLND_STMT>();
-    if (*obj).ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null()) {
         if !quiet {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
@@ -4977,7 +4977,7 @@ unsafe extern "C" fn stmt_field_count_read(
         }
         return FAILURE;
     } else {
-        if (*obj).ptr.is_null()
+        if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
             || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).status as ::core::ffi::c_uint)
                 < MYSQLI_STATUS_VALID as ::core::ffi::c_int as ::core::ffi::c_uint
         {
@@ -5007,7 +5007,7 @@ unsafe extern "C" fn stmt_errno_read(
 ) -> zend_result {
     let mut l: zend_ulong = 0;
     let mut p: *mut MYSQLND_STMT = ::core::ptr::null_mut::<MYSQLND_STMT>();
-    if (*obj).ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null()) {
         if !quiet {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
@@ -5017,7 +5017,7 @@ unsafe extern "C" fn stmt_errno_read(
         }
         return FAILURE;
     } else {
-        if (*obj).ptr.is_null()
+        if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
             || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).status as ::core::ffi::c_uint)
                 < MYSQLI_STATUS_INITIALIZED as ::core::ffi::c_int as ::core::ffi::c_uint
         {
@@ -5045,7 +5045,7 @@ unsafe extern "C" fn stmt_error_read(
 ) -> zend_result {
     let mut c: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut p: *mut MYSQLND_STMT = ::core::ptr::null_mut::<MYSQLND_STMT>();
-    if (*obj).ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null()) {
         if !quiet {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
@@ -5055,7 +5055,7 @@ unsafe extern "C" fn stmt_error_read(
         }
         return FAILURE;
     } else {
-        if (*obj).ptr.is_null()
+        if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
             || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).status as ::core::ffi::c_uint)
                 < MYSQLI_STATUS_INITIALIZED as ::core::ffi::c_int as ::core::ffi::c_uint
         {
@@ -5086,7 +5086,7 @@ unsafe extern "C" fn stmt_sqlstate_read(
 ) -> zend_result {
     let mut c: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut p: *mut MYSQLND_STMT = ::core::ptr::null_mut::<MYSQLND_STMT>();
-    if (*obj).ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null()) {
         if !quiet {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
@@ -5096,7 +5096,7 @@ unsafe extern "C" fn stmt_sqlstate_read(
         }
         return FAILURE;
     } else {
-        if (*obj).ptr.is_null()
+        if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
             || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).status as ::core::ffi::c_uint)
                 < MYSQLI_STATUS_INITIALIZED as ::core::ffi::c_int as ::core::ffi::c_uint
         {

@@ -4036,7 +4036,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -4102,7 +4102,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -4147,7 +4147,7 @@ unsafe extern "C" fn zend_string_finit(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -4703,7 +4703,7 @@ unsafe extern "C" fn mysqlnd_read_header(
         (*header).size,
     );
     let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats;
-    if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0 && !_p_s.is_null() {
+    if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
         let mut v1: uint64_t = 4 as ::core::ffi::c_int as uint64_t;
         let mut v2: uint64_t = 1 as ::core::ffi::c_int as uint64_t;
         let mut _s1: enum_mysqlnd_collected_stats = STAT_PROTOCOL_OVERHEAD_IN;
@@ -4718,7 +4718,7 @@ unsafe extern "C" fn mysqlnd_read_header(
         }
     }
     let mut _p_s_0: *mut MYSQLND_STATS = conn_stats;
-    if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0 && !_p_s_0.is_null() {
+    if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present(_p_s_0.is_null()) {
         let mut v1_0: uint64_t = 4 as ::core::ffi::c_int as uint64_t;
         let mut v2_0: uint64_t = 1 as ::core::ffi::c_int as uint64_t;
         let mut _s1_0: enum_mysqlnd_collected_stats = STAT_PROTOCOL_OVERHEAD_IN;
@@ -4892,7 +4892,7 @@ unsafe extern "C" fn mysqlnd_read_packet_header_and_body(
         return FAIL;
     }
     let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats;
-    if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0 && !_p_s.is_null() {
+    if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
         let mut v1: uint64_t = (4 as size_t).wrapping_add((*packet_header).size) as uint64_t;
         let mut v2: uint64_t = 1 as ::core::ffi::c_int as uint64_t;
         let mut _s1: enum_mysqlnd_collected_stats =
@@ -4909,7 +4909,7 @@ unsafe extern "C" fn mysqlnd_read_packet_header_and_body(
         }
     }
     let mut _p_s_0: *mut MYSQLND_STATS = stats;
-    if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0 && !_p_s_0.is_null() {
+    if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present(_p_s_0.is_null()) {
         let mut v1_0: uint64_t = (4 as size_t).wrapping_add((*packet_header).size) as uint64_t;
         let mut v2_0: uint64_t = 1 as ::core::ffi::c_int as uint64_t;
         let mut _s1_0: enum_mysqlnd_collected_stats =
@@ -5040,7 +5040,7 @@ unsafe extern "C" fn php_mysqlnd_greet_read(
                     .size
                     .wrapping_sub(p.offset_from(begin) as ::core::ffi::c_long as size_t),
             ) as *const ::core::ffi::c_char;
-            if version_nul_byte.is_null() {
+            if php_zend_type_core::ptr_is_absent(version_nul_byte.is_null()) {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     E_WARNING,
@@ -5376,7 +5376,7 @@ unsafe extern "C" fn php_mysqlnd_greet_read(
                                         )
                                             as *const ::core::ffi::c_char;
                                         let mut auth_protocol_len: size_t = 0;
-                                        if !null_terminator.is_null() {
+                                        if php_zend_type_core::ptr_is_present(null_terminator.is_null()) {
                                             auth_protocol_len = null_terminator
                                                 .offset_from(p as *mut ::core::ffi::c_char)
                                                 as ::core::ffi::c_long
@@ -5530,7 +5530,7 @@ unsafe extern "C" fn php_mysqlnd_greet_read(
                                             '\0' as i32 as ::core::ffi::c_char;
                                         (*packet).auth_protocol = auth_protocol;
                                         p = p.offset(auth_protocol_len as isize);
-                                        if !null_terminator.is_null() {
+                                        if php_zend_type_core::ptr_is_present(null_terminator.is_null()) {
                                             p = p.offset(1);
                                         }
                                     }
@@ -5555,7 +5555,7 @@ unsafe extern "C" fn php_mysqlnd_greet_read(
                                         (*packet).server_capabilities,
                                         (*packet).charset_no as ::core::ffi::c_int,
                                         (*packet).server_status as ::core::ffi::c_int,
-                                        if !(*packet).auth_protocol.is_null() {
+                                        if php_zend_type_core::ptr_is_present((*packet).auth_protocol.is_null()) {
                                             (*packet).auth_protocol as *const ::core::ffi::c_char
                                         } else {
                                             b"n/a\0" as *const u8 as *const ::core::ffi::c_char
@@ -5581,18 +5581,18 @@ unsafe extern "C" fn php_mysqlnd_greet_read(
 }
 unsafe extern "C" fn php_mysqlnd_greet_free_mem(mut _packet: *mut ::core::ffi::c_void) {
     let mut p: *mut MYSQLND_PACKET_GREET = _packet as *mut MYSQLND_PACKET_GREET;
-    if !(*p).server_version.is_null() {
+    if php_zend_type_core::ptr_is_present((*p).server_version.is_null()) {
         _efree((*p).server_version as *mut ::core::ffi::c_void);
         (*p).server_version = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if !(*p).authentication_plugin_data.s.is_null()
+    if php_zend_type_core::ptr_is_present((*p).authentication_plugin_data.s.is_null())
         && (*p).authentication_plugin_data.s
             != &raw mut (*p).intern_auth_plugin_data as *mut ::core::ffi::c_char
     {
         _efree((*p).authentication_plugin_data.s as *mut ::core::ffi::c_void);
         (*p).authentication_plugin_data.s = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if !(*p).auth_protocol.is_null() {
+    if php_zend_type_core::ptr_is_present((*p).auth_protocol.is_null()) {
         _efree((*p).auth_protocol as *mut ::core::ffi::c_void);
         (*p).auth_protocol = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
@@ -5654,7 +5654,7 @@ unsafe extern "C" fn php_mysqlnd_auth_write(
         let fresh20 = p;
         p = p.offset(1);
         *fresh20 = '\0' as i32 as zend_uchar;
-        if (*packet).auth_data.is_null() {
+        if php_zend_type_core::ptr_is_absent((*packet).auth_data.is_null()) {
             (*packet).auth_data_len = 0 as size_t;
         }
         if (*packet).auth_data_len > 0xff as size_t {
@@ -5728,7 +5728,7 @@ unsafe extern "C" fn php_mysqlnd_auth_write(
                 p = p.offset(2 as ::core::ffi::c_int as isize);
             }
         }
-        if !(*packet).auth_plugin_name.is_null() {
+        if php_zend_type_core::ptr_is_present((*packet).auth_plugin_name.is_null()) {
             len = if strlen((*packet).auth_plugin_name)
                 < (::core::mem::size_of::<[zend_uchar; 5397]>() as usize)
                     .wrapping_sub(p.offset_from(&raw mut buffer as *mut zend_uchar)
@@ -5751,7 +5751,7 @@ unsafe extern "C" fn php_mysqlnd_auth_write(
             p = p.offset(1);
             *fresh23 = '\0' as i32 as zend_uchar;
         }
-        if !(*packet).connect_attr.is_null() && zend_hash_num_elements((*packet).connect_attr) != 0
+        if php_zend_type_core::ptr_is_present((*packet).connect_attr.is_null()) && zend_hash_num_elements((*packet).connect_attr) != 0
         {
             let mut ca_payload_len: size_t = 0 as size_t;
             let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -5778,7 +5778,7 @@ unsafe extern "C" fn php_mysqlnd_auth_write(
                 {
                     key = (*_p).key as *mut zend_string;
                     entry_value = _z;
-                    if !key.is_null() {
+                    if php_zend_type_core::ptr_is_present(key.is_null()) {
                         let mut value_len: size_t = (*(*entry_value).value.str_0).len;
                         ca_payload_len = ca_payload_len.wrapping_add(
                             php_mysqlnd_net_store_length_size((*key).len as uint64_t),
@@ -5824,7 +5824,7 @@ unsafe extern "C" fn php_mysqlnd_auth_write(
                     {
                         key_0 = (*_p_0).key as *mut zend_string;
                         entry_value_0 = _z_0;
-                        if !key_0.is_null() {
+                        if php_zend_type_core::ptr_is_present(key_0.is_null()) {
                             let mut value_len_0: size_t = (*(*entry_value_0).value.str_0).len;
                             p = php_mysqlnd_net_store_length(p, (*key_0).len as uint64_t);
                             p = zend_mempcpy(
@@ -5966,7 +5966,7 @@ unsafe extern "C" fn php_mysqlnd_auth_response_read(
                             .wrapping_sub(p.offset_from(buf) as ::core::ffi::c_long as size_t),
                     )
                         as *const ::core::ffi::c_char;
-                    if auth_protocol_nul_byte.is_null() {
+                    if php_zend_type_core::ptr_is_absent(auth_protocol_nul_byte.is_null()) {
                         php_error_docref(
                             ::core::ptr::null::<::core::ffi::c_char>(),
                             E_WARNING,
@@ -6167,13 +6167,13 @@ unsafe extern "C" fn php_mysqlnd_auth_response_read(
 }
 unsafe extern "C" fn php_mysqlnd_auth_response_free_mem(mut _packet: *mut ::core::ffi::c_void) {
     let mut p: *mut MYSQLND_PACKET_AUTH_RESPONSE = _packet as *mut MYSQLND_PACKET_AUTH_RESPONSE;
-    if !(*p).message.is_null() {
+    if php_zend_type_core::ptr_is_present((*p).message.is_null()) {
         mysqlnd_allocator
             .m_efree
             .expect("non-null function pointer")((*p).message as *mut ::core::ffi::c_void);
         (*p).message = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if !(*p).new_auth_protocol.is_null() {
+    if php_zend_type_core::ptr_is_present((*p).new_auth_protocol.is_null()) {
         mysqlnd_allocator
             .m_efree
             .expect("non-null function pointer")(
@@ -6182,7 +6182,7 @@ unsafe extern "C" fn php_mysqlnd_auth_response_free_mem(mut _packet: *mut ::core
         (*p).new_auth_protocol = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     (*p).new_auth_protocol_len = 0 as size_t;
-    if !(*p).new_auth_protocol_data.is_null() {
+    if php_zend_type_core::ptr_is_present((*p).new_auth_protocol_data.is_null()) {
         mysqlnd_allocator
             .m_efree
             .expect("non-null function pointer")(
@@ -6469,7 +6469,7 @@ unsafe extern "C" fn php_mysqlnd_ok_read(
 }
 unsafe extern "C" fn php_mysqlnd_ok_free_mem(mut _packet: *mut ::core::ffi::c_void) {
     let mut p: *mut MYSQLND_PACKET_OK = _packet as *mut MYSQLND_PACKET_OK;
-    if !(*p).message.is_null() {
+    if php_zend_type_core::ptr_is_present((*p).message.is_null()) {
         mysqlnd_allocator
             .m_efree
             .expect("non-null function pointer")((*p).message as *mut ::core::ffi::c_void);
@@ -6622,7 +6622,7 @@ pub unsafe extern "C" fn php_mysqlnd_cmd_write(
     let mut _s: enum_mysqlnd_collected_stats = STAT_PACKETS_SENT_CMD;
     let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats;
     if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
-        && !_p_s.is_null()
+        && php_zend_type_core::ptr_is_present(_p_s.is_null())
         && _s as size_t != (*_p_s).count
     {
         let ref mut fresh16 = *(&raw mut (*_p_s).values as *mut uint64_t).offset(_s as isize);
@@ -6631,13 +6631,13 @@ pub unsafe extern "C" fn php_mysqlnd_cmd_write(
     let mut _s_0: enum_mysqlnd_collected_stats = STAT_PACKETS_SENT_CMD;
     let mut _p_s_0: *mut MYSQLND_STATS = stats;
     if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
-        && !_p_s_0.is_null()
+        && php_zend_type_core::ptr_is_present(_p_s_0.is_null())
         && _s_0 as size_t != (*_p_s_0).count
     {
         let ref mut fresh17 = *(&raw mut (*_p_s_0).values as *mut uint64_t).offset(_s_0 as isize);
         *fresh17 = (*fresh17).wrapping_add(1 as uint64_t);
     }
-    if (*packet).argument.s.is_null() || (*packet).argument.l == 0 {
+    if php_zend_type_core::ptr_is_absent((*packet).argument.s.is_null()) || (*packet).argument.l == 0 {
         let mut buffer: [zend_uchar; 5] = [0; 5];
         *((&raw mut buffer as *mut zend_uchar).offset(4 as ::core::ffi::c_int as isize)
             as *mut int8_t) = (*packet).command as int8_t;
@@ -6664,7 +6664,7 @@ pub unsafe extern "C" fn php_mysqlnd_cmd_write(
         } else {
             (*pfc).cmd_buffer.buffer as *mut ::core::ffi::c_void
         }) as *mut zend_uchar;
-        if !tmp.is_null() {
+        if php_zend_type_core::ptr_is_present(tmp.is_null()) {
             p = tmp.offset(MYSQLND_HEADER_SIZE as isize);
             *(p as *mut int8_t) = (*packet).command as int8_t;
             p = p.offset(1);
@@ -6685,7 +6685,7 @@ pub unsafe extern "C" fn php_mysqlnd_cmd_write(
                 let mut _s_1: enum_mysqlnd_collected_stats = STAT_CMD_BUFFER_TOO_SMALL;
                 let mut _p_s_1: *mut MYSQLND_STATS = mysqlnd_global_stats;
                 if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
-                    && !_p_s_1.is_null()
+                    && php_zend_type_core::ptr_is_present(_p_s_1.is_null())
                     && _s_1 as size_t != (*_p_s_1).count
                 {
                     let ref mut fresh18 =
@@ -6695,7 +6695,7 @@ pub unsafe extern "C" fn php_mysqlnd_cmd_write(
                 let mut _s_2: enum_mysqlnd_collected_stats = STAT_CMD_BUFFER_TOO_SMALL;
                 let mut _p_s_2: *mut MYSQLND_STATS = stats;
                 if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
-                    && !_p_s_2.is_null()
+                    && php_zend_type_core::ptr_is_present(_p_s_2.is_null())
                     && _s_2 as size_t != (*_p_s_2).count
                 {
                     let ref mut fresh19 =
@@ -7433,17 +7433,17 @@ unsafe extern "C" fn php_mysqlnd_rset_field_read(
                                     DBG_INF_FMT(
                                         b"FIELD=[%s.%s.%s]\0" as *const u8
                                             as *const ::core::ffi::c_char,
-                                        if !(*meta).db.is_null() {
+                                        if php_zend_type_core::ptr_is_present((*meta).db.is_null()) {
                                             (*meta).db
                                         } else {
                                             b"*NA*\0" as *const u8 as *const ::core::ffi::c_char
                                         },
-                                        if !(*meta).table.is_null() {
+                                        if php_zend_type_core::ptr_is_present((*meta).table.is_null()) {
                                             (*meta).table
                                         } else {
                                             b"*NA*\0" as *const u8 as *const ::core::ffi::c_char
                                         },
-                                        if !(*meta).name.is_null() {
+                                        if php_zend_type_core::ptr_is_present((*meta).name.is_null()) {
                                             (*meta).name
                                         } else {
                                             b"*NA*\0" as *const u8 as *const ::core::ffi::c_char
@@ -7590,7 +7590,7 @@ unsafe extern "C" fn php_mysqlnd_read_row_ex(
                 .wrapping_add(header.size)
                 .wrapping_add(prealloc_more_bytes),
         );
-        if !buf.is_null() {
+        if php_zend_type_core::ptr_is_present(buf.is_null()) {
             memcpy((*buffer).ptr, buf as *const ::core::ffi::c_void, *data_size);
             _efree(buf as *mut ::core::ffi::c_void);
         }
@@ -7644,7 +7644,7 @@ pub unsafe extern "C" fn php_mysqlnd_rowp_read_binary_protocol(
     DBG_ENTER(
         b"php_mysqlnd_rowp_read_binary_protocol\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    if fields.is_null() {
+    if php_zend_type_core::ptr_is_absent(fields.is_null()) {
         return FAIL;
     }
     start_field = fields;
@@ -7710,7 +7710,7 @@ pub unsafe extern "C" fn php_mysqlnd_rowp_read_binary_protocol(
                 rbs.wrapping_sub(row_position) as ::core::ffi::c_uint,
                 &raw mut p,
             );
-            if p.is_null() {
+            if php_zend_type_core::ptr_is_absent(p.is_null()) {
                 j = 0 as ::core::ffi::c_uint;
                 current_field = start_field;
                 while j < i {
@@ -7813,7 +7813,7 @@ pub unsafe extern "C" fn php_mysqlnd_rowp_read_binary_protocol(
             }
         }
         let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats;
-        if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0 && !_p_s.is_null() {
+        if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
             let mut v1: uint64_t = 1 as ::core::ffi::c_int as uint64_t;
             let mut v2: uint64_t =
                 (if zval_get_type(current_field) as ::core::ffi::c_int == 6 as ::core::ffi::c_int {
@@ -7835,7 +7835,7 @@ pub unsafe extern "C" fn php_mysqlnd_rowp_read_binary_protocol(
             }
         }
         let mut _p_s_0: *mut MYSQLND_STATS = stats;
-        if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0 && !_p_s_0.is_null() {
+        if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present(_p_s_0.is_null()) {
             let mut v1_0: uint64_t = 1 as ::core::ffi::c_int as uint64_t;
             let mut v2_0: uint64_t =
                 (if zval_get_type(current_field) as ::core::ffi::c_int == 6 as ::core::ffi::c_int {
@@ -7884,7 +7884,7 @@ pub unsafe extern "C" fn php_mysqlnd_rowp_read_text_protocol(
     let data_size: size_t = (*row_buffer).size;
     let packet_end: *const zend_uchar = p.offset(data_size as isize);
     DBG_ENTER(b"php_mysqlnd_rowp_read_text_protocol\0" as *const u8 as *const ::core::ffi::c_char);
-    if fields.is_null() {
+    if php_zend_type_core::ptr_is_absent(fields.is_null()) {
         return FAIL;
     }
     start_field = fields;
@@ -8011,7 +8011,7 @@ pub unsafe extern "C" fn php_mysqlnd_rowp_read_text_protocol(
                     }
                 }
                 let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats;
-                if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0 && !_p_s.is_null()
+                if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present(_p_s.is_null())
                 {
                     let mut v1: uint64_t = 1 as ::core::ffi::c_int as uint64_t;
                     let mut v2: uint64_t = len;
@@ -8030,7 +8030,7 @@ pub unsafe extern "C" fn php_mysqlnd_rowp_read_text_protocol(
                 }
                 let mut _p_s_0: *mut MYSQLND_STATS = stats;
                 if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
-                    && !_p_s_0.is_null()
+                    && php_zend_type_core::ptr_is_present(_p_s_0.is_null())
                 {
                     let mut v1_0: uint64_t = 1 as ::core::ffi::c_int as uint64_t;
                     let mut v2_0: uint64_t = len;
@@ -8181,7 +8181,7 @@ unsafe extern "C" fn php_mysqlnd_rowp_read(
     );
     if !(FAIL as ::core::ffi::c_int as ::core::ffi::c_uint == ret as ::core::ffi::c_uint) {
         let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats;
-        if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0 && !_p_s.is_null() {
+        if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
             let mut v1: uint64_t = (4 as size_t).wrapping_add((*packet).header.size) as uint64_t;
             let mut v2: uint64_t = 1 as ::core::ffi::c_int as uint64_t;
             let mut _s1: enum_mysqlnd_collected_stats =
@@ -8200,7 +8200,7 @@ unsafe extern "C" fn php_mysqlnd_rowp_read(
             }
         }
         let mut _p_s_0: *mut MYSQLND_STATS = stats;
-        if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0 && !_p_s_0.is_null() {
+        if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present(_p_s_0.is_null()) {
             let mut v1_0: uint64_t = (4 as size_t).wrapping_add((*packet).header.size) as uint64_t;
             let mut v2_0: uint64_t = 1 as ::core::ffi::c_int as uint64_t;
             let mut _s1_0: enum_mysqlnd_collected_stats =
@@ -8263,7 +8263,7 @@ unsafe extern "C" fn php_mysqlnd_rowp_read(
                 }) as enum_mysqlnd_collected_stats;
             let mut _p_s_1: *mut MYSQLND_STATS = mysqlnd_global_stats;
             if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
-                && !_p_s_1.is_null()
+                && php_zend_type_core::ptr_is_present(_p_s_1.is_null())
                 && _s as size_t != (*_p_s_1).count
             {
                 let ref mut fresh14 =
@@ -8278,7 +8278,7 @@ unsafe extern "C" fn php_mysqlnd_rowp_read(
                 }) as enum_mysqlnd_collected_stats;
             let mut _p_s_2: *mut MYSQLND_STATS = stats;
             if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
-                && !_p_s_2.is_null()
+                && php_zend_type_core::ptr_is_present(_p_s_2.is_null())
                 && _s_0 as size_t != (*_p_s_2).count
             {
                 let ref mut fresh15 =
@@ -8615,7 +8615,7 @@ unsafe extern "C" fn php_mysqlnd_chg_user_read(
                         .wrapping_sub(p.offset_from(buf) as ::core::ffi::c_long as size_t),
                 )
                     as *const ::core::ffi::c_char;
-                if auth_protocol_nul_byte.is_null() {
+                if php_zend_type_core::ptr_is_absent(auth_protocol_nul_byte.is_null()) {
                     php_error_docref(
                         ::core::ptr::null::<::core::ffi::c_char>(),
                         E_WARNING,
@@ -8688,7 +8688,7 @@ unsafe extern "C" fn php_mysqlnd_chg_user_read(
 unsafe extern "C" fn php_mysqlnd_chg_user_free_mem(mut _packet: *mut ::core::ffi::c_void) {
     let mut p: *mut MYSQLND_PACKET_CHG_USER_RESPONSE =
         _packet as *mut MYSQLND_PACKET_CHG_USER_RESPONSE;
-    if !(*p).new_auth_protocol.is_null() {
+    if php_zend_type_core::ptr_is_present((*p).new_auth_protocol.is_null()) {
         mysqlnd_allocator
             .m_efree
             .expect("non-null function pointer")(
@@ -8697,7 +8697,7 @@ unsafe extern "C" fn php_mysqlnd_chg_user_free_mem(mut _packet: *mut ::core::ffi
         (*p).new_auth_protocol = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     (*p).new_auth_protocol_len = 0 as size_t;
-    if !(*p).new_auth_protocol_data.is_null() {
+    if php_zend_type_core::ptr_is_present((*p).new_auth_protocol_data.is_null()) {
         mysqlnd_allocator
             .m_efree
             .expect("non-null function pointer")(
@@ -8823,7 +8823,7 @@ unsafe extern "C" fn php_mysqlnd_sha256_pk_request_response_free_mem(
 ) {
     let mut p: *mut MYSQLND_PACKET_SHA256_PK_REQUEST_RESPONSE =
         _packet as *mut MYSQLND_PACKET_SHA256_PK_REQUEST_RESPONSE;
-    if !(*p).public_key.is_null() {
+    if php_zend_type_core::ptr_is_present((*p).public_key.is_null()) {
         mysqlnd_allocator
             .m_efree
             .expect("non-null function pointer")(
@@ -9182,7 +9182,7 @@ unsafe extern "C" fn php_mysqlnd_cached_sha2_result_read(
                             .wrapping_sub(p.offset_from(buf) as ::core::ffi::c_long as size_t),
                     )
                         as *const ::core::ffi::c_char;
-                    if auth_protocol_nul_byte.is_null() {
+                    if php_zend_type_core::ptr_is_absent(auth_protocol_nul_byte.is_null()) {
                         php_error_docref(
                             ::core::ptr::null::<::core::ffi::c_char>(),
                             E_WARNING,
@@ -9818,7 +9818,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_protocol_send_command_pub(
         .init_command_packet
         .expect("non-null function pointer")(&raw mut cmd_packet);
     cmd_packet.command = command;
-    if !arg.is_null() && arg_len != 0 {
+    if php_zend_type_core::ptr_is_present(arg.is_null()) && arg_len != 0 {
         cmd_packet.argument.s = arg as *mut ::core::ffi::c_char;
         cmd_packet.argument.l = arg_len;
     }
@@ -9828,7 +9828,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_protocol_send_command_pub(
             .wrapping_sub(1 as ::core::ffi::c_uint) as enum_mysqlnd_collected_stats;
     let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats;
     if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
-        && !_p_s.is_null()
+        && php_zend_type_core::ptr_is_present(_p_s.is_null())
         && _s as size_t != (*_p_s).count
     {
         let ref mut fresh0 = *(&raw mut (*_p_s).values as *mut uint64_t).offset(_s as isize);
@@ -9840,7 +9840,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_protocol_send_command_pub(
             .wrapping_sub(1 as ::core::ffi::c_uint) as enum_mysqlnd_collected_stats;
     let mut _p_s_0: *mut MYSQLND_STATS = stats;
     if mysqlnd_globals.collect_statistics as ::core::ffi::c_int != 0
-        && !_p_s_0.is_null()
+        && php_zend_type_core::ptr_is_present(_p_s_0.is_null())
         && _s_0 as size_t != (*_p_s_0).count
     {
         let ref mut fresh1 = *(&raw mut (*_p_s_0).values as *mut uint64_t).offset(_s_0 as isize);
@@ -10338,7 +10338,7 @@ pub unsafe extern "C" fn mysqlnd_protocol_payload_decoder_factory_free(
         b"mysqlnd_protocol_payload_decoder_factory_free\0" as *const u8
             as *const ::core::ffi::c_char,
     );
-    if !factory.is_null() {
+    if php_zend_type_core::ptr_is_present(factory.is_null()) {
         let mut pers: bool = (*factory).persistent;
         mysqlnd_allocator
             .m_pefree
@@ -10351,14 +10351,14 @@ unsafe extern "C" fn mysqlnd_set_string(
     mut string: *const ::core::ffi::c_char,
     mut len: size_t,
 ) {
-    if !(*buf).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*buf).s.is_null()) {
         mysqlnd_allocator
             .m_efree
             .expect("non-null function pointer")((*buf).s as *mut ::core::ffi::c_void);
         (*buf).s = ::core::ptr::null_mut::<::core::ffi::c_char>();
         (*buf).l = 0 as size_t;
     }
-    if !string.is_null() {
+    if php_zend_type_core::ptr_is_present(string.is_null()) {
         (*buf).s = mysqlnd_allocator
             .m_pestrndup
             .expect("non-null function pointer")(
