@@ -1719,7 +1719,7 @@ unsafe extern "C" fn is_bad_mod(
     if def < 0 as ::core::ffi::c_int {
         return 1 as ::core::ffi::c_int != 0;
     }
-    if (*(*ssa).var_info.offset(use_0 as isize)).type_0 & MAY_BE_REF as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set((*(*ssa).var_info.offset(use_0 as isize)).type_0, MAY_BE_REF as uint32_t) {
         return 1 as ::core::ffi::c_int != 0;
     }
     return 0 as ::core::ffi::c_int != 0;
@@ -1964,7 +1964,7 @@ unsafe extern "C" fn add_operands_to_worklists(
     if (*ssa_op).op1_use >= 0 as ::core::ffi::c_int {
         if !zend_ssa_is_no_val_use(opline, ssa_op, (*ssa_op).op1_use)
             || (*opline).opcode as ::core::ffi::c_int == ZEND_ASSIGN
-                && (*(*ssa).var_info.offset((*ssa_op).op1_use as isize)).type_0 & MAY_BE_REF as uint32_t != 0 as uint32_t
+                && crate::zend_type_core::flags_any_set((*(*ssa).var_info.offset((*ssa_op).op1_use as isize)).type_0, MAY_BE_REF as uint32_t)
         {
             add_to_worklists(ctx, (*ssa_op).op1_use, check);
         } else {
@@ -1974,7 +1974,7 @@ unsafe extern "C" fn add_operands_to_worklists(
     if (*ssa_op).op2_use >= 0 as ::core::ffi::c_int {
         if !zend_ssa_is_no_val_use(opline, ssa_op, (*ssa_op).op2_use)
             || (*opline).opcode as ::core::ffi::c_int == ZEND_FE_FETCH_R
-                && (*(*ssa).var_info.offset((*ssa_op).op2_use as isize)).type_0 & MAY_BE_REF as uint32_t != 0 as uint32_t
+                && crate::zend_type_core::flags_any_set((*(*ssa).var_info.offset((*ssa_op).op2_use as isize)).type_0, MAY_BE_REF as uint32_t)
         {
             add_to_worklists(ctx, (*ssa_op).op2_use, check);
         } else {

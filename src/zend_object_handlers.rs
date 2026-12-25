@@ -5188,7 +5188,7 @@ pub unsafe extern "C" fn zend_std_get_property_ptr_ptr(
                         != 0
                     {
                         let mut guarded: bool = !(*(*zobj).ce).__get.is_null()
-                            && *zend_get_property_guard(zobj, name) & IN_GET as uint32_t != 0;
+                            && crate::zend_type_core::flags_any_set(*zend_get_property_guard(zobj, name), IN_GET as uint32_t);
                         let mut instance: *mut zend_object = zend_lazy_object_init(zobj);
                         if crate::zend_type_core::ptr_is_absent(instance.is_null()) {
                             return &raw mut executor_globals.error_zval;

@@ -1994,7 +1994,7 @@ pub unsafe extern "C" fn zend_ssa_escape_analysis(
             > ESCAPE_STATE_NO_ESCAPE as ::core::ffi::c_int)
         {
             if (*ssa_vars.offset(i as isize)).alias() as ::core::ffi::c_int != 0
-                && (*(*ssa).var_info.offset(i as isize)).type_0 & MAY_BE_REF as uint32_t != 0
+                && crate::zend_type_core::flags_any_set((*(*ssa).var_info.offset(i as isize)).type_0, MAY_BE_REF as uint32_t)
             {
                 if (*ssa_vars.offset(root as isize)).escape_state() as ::core::ffi::c_int
                     == ESCAPE_STATE_NO_ESCAPE as ::core::ffi::c_int

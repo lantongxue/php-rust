@@ -29037,7 +29037,7 @@ pub unsafe fn ir_emit_guard_jcc(ctx: *mut ir_ctx, b: u32, def: ir_ref, next_bloc
         if php_zend_type_core::flags_are_clear((*bb).flags, IR_BB_DESSA_MOVES) {
             target = *(*ctx).cfg_edges.add((*bb).successors as usize);
             if (*bb).successors_count == 2 {
-                if (*(*ctx).cfg_blocks.add(target as usize)).flags & IR_BB_ENTRY != 0 {
+                if php_zend_type_core::flags_any_set((*(*ctx).cfg_blocks.add(target as usize)).flags, IR_BB_ENTRY) {
                     target = *(*ctx).cfg_edges.add(((*bb).successors + 1) as usize);
                 } else {
                     debug_assert!((*(*ctx).cfg_blocks.add(*(*ctx).cfg_edges.add(((*bb).successors + 1) as usize) as usize)).flags & IR_BB_ENTRY != 0);
@@ -31232,7 +31232,7 @@ pub unsafe extern "C" fn ir_emit_code(
                             let mut succ =
                                 *(*ctx).cfg_edges.add((*bb).successors as usize);
                             if (*bb).successors_count == 2 {
-                                if (*(*ctx).cfg_blocks.add(succ as usize)).flags & IR_BB_ENTRY != 0
+                                if php_zend_type_core::flags_any_set((*(*ctx).cfg_blocks.add(succ as usize)).flags, IR_BB_ENTRY)
                                 {
                                     succ = *(*ctx)
                                         .cfg_edges

@@ -2038,7 +2038,7 @@ unsafe fn ir_schedule_blocks_bottom_up(ctx: *mut ir_ctx) -> c_int {
         let mut i: u32 = 0;
         while i < (*ctx).entries_count {
             let b = *(*ctx).entries.add(i as usize);
-            debug_assert!((*(*ctx).cfg_blocks.add(b as usize)).flags & IR_BB_ENTRY != 0);
+            debug_assert!(php_zend_type_core::flags_any_set((*(*ctx).cfg_blocks.add(b as usize)).flags, IR_BB_ENTRY));
             if php_zend_type_core::value_is_nonzero(b)
                 && (*chains.add(b as usize)).head == b
                 && (*chains.add(b as usize)).prev == b

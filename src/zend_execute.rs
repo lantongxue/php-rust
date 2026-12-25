@@ -196706,7 +196706,7 @@ unsafe extern "C" fn zend_vm_get_opcode_handler(
 #[no_mangle]
 pub unsafe extern "C" fn zend_vm_set_opcode_handler(mut op: *mut zend_op) {
     let mut opcode: uint8_t = zend_user_opcodes[(*op).opcode as usize];
-    if *zend_spec_handlers.offset((*op).opcode as isize) & SPEC_RULE_COMMUTATIVE as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(*zend_spec_handlers.offset((*op).opcode as isize), SPEC_RULE_COMMUTATIVE as uint32_t) {
         if ((*op).op1_type as ::core::ffi::c_int) < (*op).op2_type as ::core::ffi::c_int {
             zend_swap_operands(op);
         }
@@ -197202,7 +197202,7 @@ pub unsafe extern "C" fn zend_vm_set_opcode_handler_ex(
             }
         }
         ZEND_USER_OPCODE => {
-            if *zend_spec_handlers.offset((*op).opcode as isize) & SPEC_RULE_COMMUTATIVE as uint32_t != 0
+            if crate::zend_type_core::flags_any_set(*zend_spec_handlers.offset((*op).opcode as isize), SPEC_RULE_COMMUTATIVE as uint32_t)
             {
                 if ((*op).op1_type as ::core::ffi::c_int) < (*op).op2_type as ::core::ffi::c_int {
                     zend_swap_operands(op);

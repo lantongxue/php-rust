@@ -988,8 +988,8 @@ unsafe fn ir_fix_bb_order(ctx: *mut ir_ctx, _prev: *mut ir_ref, _next: *mut ir_r
                 let succ = *(*ctx).cfg_edges.add((*bb).successors as usize);
                 if ir_bitset_in((*worklist).visited, succ) {
                     /* already processed */
-                } else if (*(*ctx).cfg_blocks.add(succ as usize)).flags & IR_BB_IRREDUCIBLE_LOOP != 0
-                    && if (*(*ctx).cfg_blocks.add(b as usize)).flags & IR_BB_LOOP_HEADER != 0 {
+                } else if php_zend_type_core::flags_any_set((*(*ctx).cfg_blocks.add(succ as usize)).flags, IR_BB_IRREDUCIBLE_LOOP)
+                    && if php_zend_type_core::flags_any_set((*(*ctx).cfg_blocks.add(b as usize)).flags, IR_BB_LOOP_HEADER) {
                         (*(*ctx).cfg_blocks.add(succ as usize)).loop_header != b
                     } else {
                         (*(*ctx).cfg_blocks.add(succ as usize)).loop_header
@@ -1012,8 +1012,8 @@ unsafe fn ir_fix_bb_order(ctx: *mut ir_ctx, _prev: *mut ir_ref, _next: *mut ir_r
                     let succ = *q;
                     if ir_bitset_in((*worklist).visited, succ) {
                         /* already processed */
-                    } else if (*(*ctx).cfg_blocks.add(succ as usize)).flags & IR_BB_IRREDUCIBLE_LOOP != 0
-                        && if (*(*ctx).cfg_blocks.add(b as usize)).flags & IR_BB_LOOP_HEADER != 0
+                    } else if php_zend_type_core::flags_any_set((*(*ctx).cfg_blocks.add(succ as usize)).flags, IR_BB_IRREDUCIBLE_LOOP)
+                        && if php_zend_type_core::flags_any_set((*(*ctx).cfg_blocks.add(b as usize)).flags, IR_BB_LOOP_HEADER)
                         {
                             (*(*ctx).cfg_blocks.add(succ as usize)).loop_header != b
                         } else {

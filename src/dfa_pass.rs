@@ -2827,7 +2827,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
     }
     block_num = 0 as ::core::ffi::c_int;
     while block_num < (*ssa).cfg.blocks_count
-        && (*(*ssa).cfg.blocks.offset(block_num as isize)).flags & ZEND_BB_REACHABLE as uint32_t == 0
+        && crate::zend_type_core::flags_are_clear((*(*ssa).cfg.blocks.offset(block_num as isize)).flags, ZEND_BB_REACHABLE as uint32_t)
     {
         block_num += 1;
     }
@@ -2840,9 +2840,9 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
         let mut ssa_op: *mut zend_ssa_op = ::core::ptr::null_mut::<zend_ssa_op>();
         let mut can_follow: bool = 1 as ::core::ffi::c_int != 0;
         while next_block_num < (*ssa).cfg.blocks_count
-            && (*(*ssa).cfg.blocks.offset(next_block_num as isize)).flags & ZEND_BB_REACHABLE as uint32_t == 0
+            && crate::zend_type_core::flags_are_clear((*(*ssa).cfg.blocks.offset(next_block_num as isize)).flags, ZEND_BB_REACHABLE as uint32_t)
         {
-            if (*(*ssa).cfg.blocks.offset(next_block_num as isize)).flags & ZEND_BB_UNREACHABLE_FREE as uint32_t != 0
+            if crate::zend_type_core::flags_any_set((*(*ssa).cfg.blocks.offset(next_block_num as isize)).flags, ZEND_BB_UNREACHABLE_FREE as uint32_t)
             {
                 can_follow = 0 as ::core::ffi::c_int != 0;
             }
@@ -3313,8 +3313,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                     loop {
                                                         block_num -= 1;
                                                         if !(block_num >= 0 as ::core::ffi::c_int
-                                                            && (*(*ssa)
-                                                                .cfg.blocks.offset(block_num as isize)).flags & ZEND_BB_REACHABLE as uint32_t == 0)
+                                                            && crate::zend_type_core::flags_are_clear((*(*ssa).cfg.blocks.offset(block_num as isize)).flags, ZEND_BB_REACHABLE as uint32_t))
                                                         {
                                                             break;
                                                         }
@@ -3788,8 +3787,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                     loop {
                                                         block_num -= 1;
                                                         if !(block_num >= 0 as ::core::ffi::c_int
-                                                            && (*(*ssa)
-                                                                .cfg.blocks.offset(block_num as isize)).flags & ZEND_BB_REACHABLE as uint32_t == 0)
+                                                            && crate::zend_type_core::flags_are_clear((*(*ssa).cfg.blocks.offset(block_num as isize)).flags, ZEND_BB_REACHABLE as uint32_t))
                                                         {
                                                             break;
                                                         }
@@ -4263,8 +4261,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                     loop {
                                                         block_num -= 1;
                                                         if !(block_num >= 0 as ::core::ffi::c_int
-                                                            && (*(*ssa)
-                                                                .cfg.blocks.offset(block_num as isize)).flags & ZEND_BB_REACHABLE as uint32_t == 0)
+                                                            && crate::zend_type_core::flags_are_clear((*(*ssa).cfg.blocks.offset(block_num as isize)).flags, ZEND_BB_REACHABLE as uint32_t))
                                                         {
                                                             break;
                                                         }
@@ -4738,8 +4735,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                     loop {
                                                         block_num -= 1;
                                                         if !(block_num >= 0 as ::core::ffi::c_int
-                                                            && (*(*ssa)
-                                                                .cfg.blocks.offset(block_num as isize)).flags & ZEND_BB_REACHABLE as uint32_t == 0)
+                                                            && crate::zend_type_core::flags_are_clear((*(*ssa).cfg.blocks.offset(block_num as isize)).flags, ZEND_BB_REACHABLE as uint32_t))
                                                         {
                                                             break;
                                                         }
@@ -5213,8 +5209,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                     loop {
                                                         block_num -= 1;
                                                         if !(block_num >= 0 as ::core::ffi::c_int
-                                                            && (*(*ssa)
-                                                                .cfg.blocks.offset(block_num as isize)).flags & ZEND_BB_REACHABLE as uint32_t == 0)
+                                                            && crate::zend_type_core::flags_are_clear((*(*ssa).cfg.blocks.offset(block_num as isize)).flags, ZEND_BB_REACHABLE as uint32_t))
                                                         {
                                                             break;
                                                         }
@@ -5688,8 +5683,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                     loop {
                                                         block_num -= 1;
                                                         if !(block_num >= 0 as ::core::ffi::c_int
-                                                            && (*(*ssa)
-                                                                .cfg.blocks.offset(block_num as isize)).flags & ZEND_BB_REACHABLE as uint32_t == 0)
+                                                            && crate::zend_type_core::flags_are_clear((*(*ssa).cfg.blocks.offset(block_num as isize)).flags, ZEND_BB_REACHABLE as uint32_t))
                                                         {
                                                             break;
                                                         }
@@ -6163,8 +6157,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                     loop {
                                                         block_num -= 1;
                                                         if !(block_num >= 0 as ::core::ffi::c_int
-                                                            && (*(*ssa)
-                                                                .cfg.blocks.offset(block_num as isize)).flags & ZEND_BB_REACHABLE as uint32_t == 0)
+                                                            && crate::zend_type_core::flags_are_clear((*(*ssa).cfg.blocks.offset(block_num as isize)).flags, ZEND_BB_REACHABLE as uint32_t))
                                                         {
                                                             break;
                                                         }
@@ -6638,8 +6631,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                     loop {
                                                         block_num -= 1;
                                                         if !(block_num >= 0 as ::core::ffi::c_int
-                                                            && (*(*ssa)
-                                                                .cfg.blocks.offset(block_num as isize)).flags & ZEND_BB_REACHABLE as uint32_t == 0)
+                                                            && crate::zend_type_core::flags_are_clear((*(*ssa).cfg.blocks.offset(block_num as isize)).flags, ZEND_BB_REACHABLE as uint32_t))
                                                         {
                                                             break;
                                                         }
@@ -7113,8 +7105,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                     loop {
                                                         block_num -= 1;
                                                         if !(block_num >= 0 as ::core::ffi::c_int
-                                                            && (*(*ssa)
-                                                                .cfg.blocks.offset(block_num as isize)).flags & ZEND_BB_REACHABLE as uint32_t == 0)
+                                                            && crate::zend_type_core::flags_are_clear((*(*ssa).cfg.blocks.offset(block_num as isize)).flags, ZEND_BB_REACHABLE as uint32_t))
                                                         {
                                                             break;
                                                         }
@@ -7588,8 +7579,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                     loop {
                                                         block_num -= 1;
                                                         if !(block_num >= 0 as ::core::ffi::c_int
-                                                            && (*(*ssa)
-                                                                .cfg.blocks.offset(block_num as isize)).flags & ZEND_BB_REACHABLE as uint32_t == 0)
+                                                            && crate::zend_type_core::flags_are_clear((*(*ssa).cfg.blocks.offset(block_num as isize)).flags, ZEND_BB_REACHABLE as uint32_t))
                                                         {
                                                             break;
                                                         }
@@ -7624,7 +7614,7 @@ unsafe extern "C" fn zend_dfa_try_to_replace_result(
         (((*(*ssa).vars.offset(cv_var as isize)).var + ZEND_CALL_FRAME_SLOT) as usize)
             .wrapping_mul(::core::mem::size_of::<zval>() as usize) as uint32_t;
     if result_var >= 0 as ::core::ffi::c_int
-        && (*(*ssa).var_info.offset(cv_var as isize)).type_0 & MAY_BE_REF as uint32_t == 0
+        && crate::zend_type_core::flags_are_clear((*(*ssa).var_info.offset(cv_var as isize)).type_0, MAY_BE_REF as uint32_t)
         && (*(*ssa).vars.offset(cv_var as isize)).alias() as ::core::ffi::c_int
             == NO_ALIAS as ::core::ffi::c_int
         && (*(*ssa).vars.offset(result_var as isize))
@@ -8011,7 +8001,7 @@ pub unsafe extern "C" fn zend_dfa_optimize_op_array(
                     let mut src_var: ::core::ffi::c_int =
                         (*(*ssa).ops.offset(op_1 as isize)).op1_use;
                     if src_var >= 0 as ::core::ffi::c_int
-                        && (*(*ssa).var_info.offset(src_var as isize)).type_0 & MAY_BE_REF as uint32_t == 0
+                        && crate::zend_type_core::flags_are_clear((*(*ssa).var_info.offset(src_var as isize)).type_0, MAY_BE_REF as uint32_t)
                         && (*(*ssa).var_info.offset(src_var as isize)).type_0
                             & (MAY_BE_UNDEF | MAY_BE_ANY) as uint32_t
                             != 0
@@ -8340,7 +8330,7 @@ pub unsafe extern "C" fn zend_dfa_optimize_op_array(
                                 (*(*ssa).ops.offset(op_1 as isize)).op2_use;
                             if (*opline).op2_type as ::core::ffi::c_int & (IS_TMP_VAR | IS_VAR) != 0
                                 && src_var_0 >= 0 as ::core::ffi::c_int
-                                && (*(*ssa).var_info.offset(src_var_0 as isize)).type_0 & MAY_BE_REF as uint32_t == 0
+                                && crate::zend_type_core::flags_are_clear((*(*ssa).var_info.offset(src_var_0 as isize)).type_0, MAY_BE_REF as uint32_t)
                                 && (*(*ssa).var_info.offset(src_var_0 as isize)).type_0
                                     & (MAY_BE_UNDEF | MAY_BE_ANY) as uint32_t
                                     != 0
