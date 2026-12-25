@@ -218,7 +218,7 @@ fn fcgi_request() -> *mut crate::main_fastcgi::fcgi_request {
 /// plain-CGI stdout/capture handling.
 pub fn fcgi_ub_write(bytes: &[u8]) -> bool {
     let request = fcgi_request();
-    if request.is_null() {
+    if crate::zend_type_core::ptr_is_absent(request.is_null()) {
         return false;
     }
     let mut remaining = bytes.len();
@@ -249,7 +249,7 @@ pub unsafe extern "C" fn sapi_fcgi_flush(
 ) {
     let request =
         server_context as *mut crate::main_fastcgi::fcgi_request;
-    if !FCGI_PARENT && !request.is_null() {
+    if !FCGI_PARENT && crate::zend_type_core::ptr_is_present(request.is_null()) {
         crate::zend_alloc_shim::sapi_send_headers();
         if crate::main_fastcgi::fcgi_flush(request, 0) == 0 {
             crate::main_main::php_handle_aborted_connection();
@@ -300,7 +300,7 @@ pub unsafe extern "C" fn sapi_fcgi_getenv(
         name,
         name_len as c_int,
     );
-    if !ret.is_null() {
+    if crate::zend_type_core::ptr_is_present(ret.is_null()) {
         return ret;
     }
     libc::getenv(name)
@@ -418,7 +418,7 @@ pub unsafe extern "C" fn sapi_cgi_send_headers(
         // buf[SAPI_CGI_MAX_HEADER_LENGTH], len from slprintf.
         let mut buf: Vec<u8> = Vec::new();
         if CGI_GLOBALS.rfc2616_headers
-            && !(*sg).sapi_headers.http_status_line.is_null()
+            && crate::zend_type_core::ptr_is_present((*sg).sapi_headers.http_status_line.is_null())
         {
             let line = std::ffi::CStr::from_ptr(
                 (*sg).sapi_headers.http_status_line,
@@ -435,7 +435,7 @@ pub unsafe extern "C" fn sapi_cgi_send_headers(
             }
         } else {
             let status_line = (*sg).sapi_headers.http_status_line;
-            let sp = if status_line.is_null() {
+            let sp = if crate::zend_type_core::ptr_is_absent(status_line.is_null()) {
                 None
             } else {
                 let line = std::ffi::CStr::from_ptr(status_line).to_bytes();
@@ -464,7 +464,7 @@ pub unsafe extern "C" fn sapi_cgi_send_headers(
                     list,
                     &raw mut pos,
                 ) as *mut sapi_header_struct;
-                while !h.is_null() {
+                while crate::zend_type_core::ptr_is_present(h.is_null()) {
                     if (*h).header_len > 7
                         && std::slice::from_raw_parts(
                             (*h).header as *const u8,
@@ -510,7 +510,7 @@ pub unsafe extern "C" fn sapi_cgi_send_headers(
         list,
         &raw mut pos,
     ) as *mut sapi_header_struct;
-    while !h.is_null() {
+    while crate::zend_type_core::ptr_is_present(h.is_null()) {
         // prevent CRLFCRLF
         if (*h).header_len > 0 {
             let header = std::slice::from_raw_parts(
@@ -617,14 +617,14 @@ pub unsafe extern "C" fn sapi_cgi_log_message(
     message: *const c_char,
     _syslog_type: c_int,
 ) {
-    if message.is_null() {
+    if crate::zend_type_core::ptr_is_absent(message.is_null()) {
         return;
     }
     if is_fastcgi() && CGI_GLOBALS.fcgi_logging {
         let sg = &raw mut sapi_globals;
         let request = (*sg).server_context
             as *mut crate::main_fastcgi::fcgi_request;
-        if !request.is_null() {
+        if crate::zend_type_core::ptr_is_present(request.is_null()) {
             let bytes = std::ffi::CStr::from_ptr(message).to_bytes();
             let mut buf = bytes.to_vec();
             buf.push(b'\n');
@@ -660,7 +660,7 @@ unsafe extern "C" fn cgi_import_environment_variables(
 ) {
     let pg = &raw mut crate::main_main::core_globals;
     let order = (*pg).variables_order;
-    if !order.is_null() {
+    if crate::zend_type_core::ptr_is_present(order.is_null()) {
         let order_bytes = std::ffi::CStr::from_ptr(order).to_bytes();
         if order_bytes.contains(&b'E') || order_bytes.contains(&b'e') {
             let env_zval = (&raw mut (*pg).http_globals
@@ -803,9 +803,9 @@ pub unsafe extern "C" fn sapi_cgi_register_variables(
         } else {
             libc::getenv(b"PATH_INFO\0".as_ptr() as *const c_char)
         };
-        if !path_info.is_null() {
+        if crate::zend_type_core::ptr_is_present(path_info.is_null()) {
             let pi = std::ffi::CStr::from_ptr(path_info).to_bytes();
-            if !script_name.is_null() {
+            if crate::zend_type_core::ptr_is_present(script_name.is_null()) {
                 let sn =
                     std::ffi::CStr::from_ptr(script_name).to_bytes();
                 let mut v = sn.to_vec();
@@ -814,14 +814,14 @@ pub unsafe extern "C" fn sapi_cgi_register_variables(
             } else {
                 pi.to_vec()
             }
-        } else if !script_name.is_null() {
+        } else if crate::zend_type_core::ptr_is_present(script_name.is_null()) {
             std::ffi::CStr::from_ptr(script_name).to_bytes().to_vec()
         } else {
             Vec::new()
         }
     } else {
         let uri = (*sg).request_info.request_uri;
-        if uri.is_null() {
+        if crate::zend_type_core::ptr_is_absent(uri.is_null()) {
             Vec::new()
         } else {
             std::ffi::CStr::from_ptr(uri).to_bytes().to_vec()
@@ -871,7 +871,7 @@ unsafe fn php_cgi_ini_activate_user_config(
         path.as_ptr() as *const c_char,
         path.len(),
     ) as *mut UserConfigCacheEntry;
-    if entry.is_null() {
+    if crate::zend_type_core::ptr_is_absent(entry.is_null()) {
         let new_entry = libc::malloc(
             std::mem::size_of::<UserConfigCacheEntry>(),
         ) as *mut UserConfigCacheEntry;
@@ -910,7 +910,7 @@ unsafe fn php_cgi_ini_activate_user_config(
         if !(path_buf.first() == Some(&b'/')) {
             let cpath = CString::new(path_buf.clone()).unwrap();
             let real = libc::realpath(cpath.as_ptr(), std::ptr::null_mut());
-            if real.is_null() {
+            if crate::zend_type_core::ptr_is_absent(real.is_null()) {
                 return;
             }
             path_buf =
@@ -973,7 +973,7 @@ unsafe fn php_cgi_ini_activate_user_config(
 /// path_translated is NULL (sapi_activate ignores the result).
 pub unsafe extern "C" fn sapi_cgi_activate() -> c_int {
     let sg = &raw mut sapi_globals;
-    if (*sg).request_info.path_translated.is_null() {
+    if crate::zend_type_core::ptr_is_absent((*sg).request_info.path_translated.is_null()) {
         return -1;
     }
     if crate::main_php_ini::php_ini_has_per_host_config() {
@@ -989,7 +989,7 @@ pub unsafe extern "C" fn sapi_cgi_activate() -> c_int {
         } else {
             libc::getenv(b"SERVER_NAME\0".as_ptr() as *const c_char)
         };
-        if !server_name.is_null() {
+        if crate::zend_type_core::ptr_is_present(server_name.is_null()) {
             let mut name =
                 std::ffi::CStr::from_ptr(server_name).to_bytes().to_vec();
             name.make_ascii_lowercase();
@@ -1001,7 +1001,7 @@ pub unsafe extern "C" fn sapi_cgi_activate() -> c_int {
     }
     let pg = &raw mut crate::main_main::core_globals;
     if crate::main_php_ini::php_ini_has_per_dir_config()
-        || (!(*pg).user_ini_filename.is_null()
+        || (crate::zend_type_core::ptr_is_present((*pg).user_ini_filename.is_null())
             && *(*pg).user_ini_filename != 0)
     {
         // Prepare search path: dirname(path_translated) + '/'.
@@ -1027,7 +1027,7 @@ pub unsafe extern "C" fn sapi_cgi_activate() -> c_int {
             path_c.as_mut_ptr() as *mut c_char,
             path_len,
         );
-        if !(*pg).user_ini_filename.is_null()
+        if crate::zend_type_core::ptr_is_present((*pg).user_ini_filename.is_null())
             && *(*pg).user_ini_filename != 0
         {
             // cgi_main.c:918-924.
@@ -1044,7 +1044,7 @@ pub unsafe extern "C" fn sapi_cgi_activate() -> c_int {
                     b"DOCUMENT_ROOT\0".as_ptr() as *const c_char,
                 )
             };
-            if !doc_root.is_null() {
+            if crate::zend_type_core::ptr_is_present(doc_root.is_null()) {
                 let mut dr =
                     std::ffi::CStr::from_ptr(doc_root).to_bytes().to_vec();
                 if dr.last() == Some(&b'/') {
@@ -1087,7 +1087,7 @@ pub unsafe extern "C" fn sapi_cgi_deactivate() -> c_int {
 
 /// is_valid_path (cgi_main.c:1120-1148): refuse ".." components.
 fn is_valid_path(path: *const c_char) -> bool {
-    if path.is_null() {
+    if crate::zend_type_core::ptr_is_absent(path.is_null()) {
         return false;
     }
     let p = unsafe { std::ffi::CStr::from_ptr(path) }.to_bytes();
@@ -1147,7 +1147,7 @@ unsafe fn putenv_c(
     // CGI_PUTENV(name, NULL) unsets (cgi_main.c _sapi_cgi_putenv
     // with a NULL value); callers pass env pointers that may be
     // NULL (e.g. SCRIPT_NAME unset in 009.phpt).
-    let value = value.filter(|v| !v.is_null());
+    let value = value.filter(|v| crate::zend_type_core::ptr_is_present(v.is_null()));
     if has_env {
         crate::main_fastcgi::fcgi_putenv(
             request,
@@ -1178,7 +1178,7 @@ pub unsafe fn init_request_info(
     let mut env_path_translated =
         getenv_c(request, has_env, b"PATH_TRANSLATED\0");
     let mut script_path_translated = env_script_filename;
-    if script_path_translated.is_null() && !env_path_translated.is_null() {
+    if crate::zend_type_core::ptr_is_absent(script_path_translated.is_null()) && crate::zend_type_core::ptr_is_present(env_path_translated.is_null()) {
         script_path_translated = env_path_translated;
     }
 
@@ -1191,7 +1191,7 @@ pub unsafe fn init_request_info(
     (*sg).request_info.content_length = 0;
     (*sg).sapi_headers.http_response_code = 200;
 
-    if script_path_translated.is_null() {
+    if crate::zend_type_core::ptr_is_absent(script_path_translated.is_null()) {
         return;
     }
     let content_length = getenv_c(request, has_env, b"CONTENT_LENGTH\0");
@@ -1207,16 +1207,16 @@ pub unsafe fn init_request_info(
         let orig_script_name = env_script_name;
         let orig_script_filename = env_script_filename;
 
-        if env_document_root.is_null()
-            && !crate::main_main::core_globals.doc_root.is_null()
+        if crate::zend_type_core::ptr_is_absent(env_document_root.is_null())
+            && crate::zend_type_core::ptr_is_present(crate::main_main::core_globals.doc_root.is_null())
         {
             env_document_root = putenv_c(request, has_env, b"DOCUMENT_ROOT\0",
                 Some(crate::main_main::core_globals.doc_root),
             );
         }
 
-        if !env_path_translated.is_null()
-            && !env_redirect_url.is_null()
+        if crate::zend_type_core::ptr_is_present(env_path_translated.is_null())
+            && crate::zend_type_core::ptr_is_present(env_redirect_url.is_null())
             && env_path_translated != script_path_translated
             && libc::strcmp(env_path_translated, script_path_translated)
                 != 0
@@ -1233,7 +1233,7 @@ pub unsafe fn init_request_info(
         };
         let needs_fix = spt_len > 0
             && (*script_path_translated.add(spt_len - 1) == b'/' as c_char
-                || real_path.is_null());
+                || crate::zend_type_core::ptr_is_absent(real_path.is_null()));
         if needs_fix {
             // Stat back through the '/'s for the base script.
             let mut pt = std::ffi::CStr::from_ptr(script_path_translated)
@@ -1255,32 +1255,32 @@ pub unsafe fn init_request_info(
                 {
                     found = true;
                     let slen = len - pt.len();
-                    let pilen = if env_path_info.is_null() {
+                    let pilen = if crate::zend_type_core::ptr_is_absent(env_path_info.is_null()) {
                         0
                     } else {
                         libc::strlen(env_path_info)
                     };
-                    let path_info = if !env_path_info.is_null()
+                    let path_info = if crate::zend_type_core::ptr_is_present(env_path_info.is_null())
                         && pilen > slen
                     {
                         env_path_info.add(pilen - slen)
                     } else {
                         std::ptr::null_mut()
                     };
-                    if !path_info.is_null() && orig_path_info != path_info {
-                        if !orig_path_info.is_null() {
+                    if crate::zend_type_core::ptr_is_present(path_info.is_null()) && orig_path_info != path_info {
+                        if crate::zend_type_core::ptr_is_present(orig_path_info.is_null()) {
                             putenv_c(request, has_env, b"ORIG_PATH_INFO\0",
                                 Some(orig_path_info),
                             );
                             let old = *path_info;
                             *path_info = 0;
-                            if orig_script_name.is_null()
+                            if crate::zend_type_core::ptr_is_absent(orig_script_name.is_null())
                                 || libc::strcmp(
                                     orig_script_name,
                                     env_path_info,
                                 ) != 0
                             {
-                                if !orig_script_name.is_null() {
+                                if crate::zend_type_core::ptr_is_present(orig_script_name.is_null()) {
                                     putenv_c(request, has_env, b"ORIG_SCRIPT_NAME\0",
                                         Some(orig_script_name),
                                     );
@@ -1298,11 +1298,11 @@ pub unsafe fn init_request_info(
                         env_path_info =
                             putenv_c(request, has_env, b"PATH_INFO\0", Some(path_info));
                     }
-                    if orig_script_filename.is_null()
+                    if crate::zend_type_core::ptr_is_absent(orig_script_filename.is_null())
                         || libc::strcmp(orig_script_filename, pt_c.as_ptr())
                             != 0
                     {
-                        if !orig_script_filename.is_null() {
+                        if crate::zend_type_core::ptr_is_present(orig_script_filename.is_null()) {
                             putenv_c(request, has_env, b"ORIG_SCRIPT_FILENAME\0",
                                 Some(orig_script_filename),
                             );
@@ -1312,7 +1312,7 @@ pub unsafe fn init_request_info(
                         );
                     }
                     // Figure out docroot / PATH_TRANSLATED.
-                    if !env_document_root.is_null() {
+                    if crate::zend_type_core::ptr_is_present(env_document_root.is_null()) {
                         let mut l = libc::strlen(env_document_root);
                         if l > 0
                             && *env_document_root.add(l - 1)
@@ -1326,13 +1326,13 @@ pub unsafe fn init_request_info(
                                 l,
                             )
                             .to_vec();
-                        if !env_path_info.is_null() {
+                        if crate::zend_type_core::ptr_is_present(env_path_info.is_null()) {
                             path_translated.extend_from_slice(
                                 std::ffi::CStr::from_ptr(env_path_info)
                                     .to_bytes(),
                             );
                         }
-                        if !orig_path_translated.is_null() {
+                        if crate::zend_type_core::ptr_is_present(orig_path_translated.is_null()) {
                             putenv_c(request, has_env, b"ORIG_PATH_TRANSLATED\0",
                                 Some(orig_path_translated),
                             );
@@ -1342,20 +1342,20 @@ pub unsafe fn init_request_info(
                         env_path_translated = putenv_c(request, has_env, b"PATH_TRANSLATED\0",
                             Some(pt_new.as_ptr()),
                         );
-                    } else if !env_script_name.is_null()
+                    } else if crate::zend_type_core::ptr_is_present(env_script_name.is_null())
                         && !libc::strstr(pt_c.as_ptr(), env_script_name)
                             .is_null()
                     {
                         let ptlen =
                             pt.len() - libc::strlen(env_script_name);
                         let mut path_translated = pt[..ptlen].to_vec();
-                        if !env_path_info.is_null() {
+                        if crate::zend_type_core::ptr_is_present(env_path_info.is_null()) {
                             path_translated.extend_from_slice(
                                 std::ffi::CStr::from_ptr(env_path_info)
                                     .to_bytes(),
                             );
                         }
-                        if !orig_path_translated.is_null() {
+                        if crate::zend_type_core::ptr_is_present(orig_path_translated.is_null()) {
                             putenv_c(request, has_env, b"ORIG_PATH_TRANSLATED\0",
                                 Some(orig_path_translated),
                             );
@@ -1370,7 +1370,7 @@ pub unsafe fn init_request_info(
                 }
             }
             if !found {
-                if !orig_script_filename.is_null() {
+                if crate::zend_type_core::ptr_is_present(orig_script_filename.is_null()) {
                     putenv_c(request, has_env, b"ORIG_SCRIPT_FILENAME\0",
                         Some(orig_script_filename),
                     );
@@ -1379,11 +1379,11 @@ pub unsafe fn init_request_info(
                     putenv_c(request, has_env, b"SCRIPT_FILENAME\0", None);
                 (*sg).sapi_headers.http_response_code = 404;
             }
-            if (*sg).request_info.request_uri.is_null() {
-                if orig_script_name.is_null()
+            if crate::zend_type_core::ptr_is_absent((*sg).request_info.request_uri.is_null()) {
+                if crate::zend_type_core::ptr_is_absent(orig_script_name.is_null())
                     || libc::strcmp(orig_script_name, env_script_name) != 0
                 {
-                    if !orig_script_name.is_null() {
+                    if crate::zend_type_core::ptr_is_present(orig_script_name.is_null()) {
                         putenv_c(request, has_env, b"ORIG_SCRIPT_NAME\0",
                             Some(orig_script_name),
                         );
@@ -1395,14 +1395,14 @@ pub unsafe fn init_request_info(
                 }
             }
         } else {
-            if orig_script_filename.is_null()
+            if crate::zend_type_core::ptr_is_absent(orig_script_filename.is_null())
                 || (script_path_translated != orig_script_filename
                     && libc::strcmp(
                         script_path_translated,
                         orig_script_filename,
                     ) != 0)
             {
-                if !orig_script_filename.is_null() {
+                if crate::zend_type_core::ptr_is_present(orig_script_filename.is_null()) {
                     putenv_c(request, has_env, b"ORIG_SCRIPT_FILENAME\0",
                         Some(orig_script_filename),
                     );
@@ -1411,12 +1411,12 @@ pub unsafe fn init_request_info(
                     Some(script_path_translated),
                 );
             }
-            if !env_redirect_url.is_null() {
-                if !orig_path_info.is_null() {
+            if crate::zend_type_core::ptr_is_present(env_redirect_url.is_null()) {
+                if crate::zend_type_core::ptr_is_present(orig_path_info.is_null()) {
                     putenv_c(request, has_env, b"ORIG_PATH_INFO\0", Some(orig_path_info));
                     putenv_c(request, has_env, b"PATH_INFO\0", None);
                 }
-                if !orig_path_translated.is_null() {
+                if crate::zend_type_core::ptr_is_present(orig_path_translated.is_null()) {
                     putenv_c(request, has_env, b"ORIG_PATH_TRANSLATED\0",
                         Some(orig_path_translated),
                     );
@@ -1424,7 +1424,7 @@ pub unsafe fn init_request_info(
                 }
             }
             if env_script_name != orig_script_name {
-                if !orig_script_name.is_null() {
+                if crate::zend_type_core::ptr_is_present(orig_script_name.is_null()) {
                     putenv_c(request, has_env, b"ORIG_SCRIPT_NAME\0",
                         Some(orig_script_name),
                     );
@@ -1434,18 +1434,18 @@ pub unsafe fn init_request_info(
             } else {
                 (*sg).request_info.request_uri = env_script_name;
             }
-            if !real_path.is_null() {
+            if crate::zend_type_core::ptr_is_present(real_path.is_null()) {
                 libc::free(real_path as *mut c_void);
             }
         }
     } else {
         // Pre-4.3 behaviour.
-        if !env_path_info.is_null() {
+        if crate::zend_type_core::ptr_is_present(env_path_info.is_null()) {
             (*sg).request_info.request_uri = env_path_info;
         } else {
             (*sg).request_info.request_uri = env_script_name;
         }
-        if !CGI_GLOBALS.discard_path && !env_path_translated.is_null() {
+        if !CGI_GLOBALS.discard_path && crate::zend_type_core::ptr_is_present(env_path_translated.is_null()) {
             script_path_translated = env_path_translated;
         }
     }
@@ -1462,12 +1462,12 @@ pub unsafe fn init_request_info(
 
     (*sg).request_info.request_method = getenv_c(request, has_env, b"REQUEST_METHOD\0");
     (*sg).request_info.query_string = getenv_c(request, has_env, b"QUERY_STRING\0");
-    (*sg).request_info.content_type = if content_type.is_null() {
+    (*sg).request_info.content_type = if crate::zend_type_core::ptr_is_absent(content_type.is_null()) {
         b"\0".as_ptr() as *const c_char
     } else {
         content_type
     };
-    (*sg).request_info.content_length = if content_length.is_null() {
+    (*sg).request_info.content_length = if crate::zend_type_core::ptr_is_absent(content_length.is_null()) {
         0
     } else {
         libc::atol(content_length)
@@ -1547,7 +1547,7 @@ pub unsafe extern "C" fn zif_apache_request_headers_cgi(
         static mut environ: *mut *mut c_char;
     }
     let mut env = environ;
-    while !env.is_null() && !(*env).is_null() {
+    while crate::zend_type_core::ptr_is_present(env.is_null()) && crate::zend_type_core::ptr_is_present((*env).is_null()) {
         let entry = std::ffi::CStr::from_ptr(*env).to_bytes();
         env = env.add(1);
         let Some(eq) = entry.iter().position(|&b| b == b'=') else {
