@@ -1779,7 +1779,7 @@ unsafe extern "C" fn zend_gc_addref(mut p: *mut zend_refcounted_h) -> uint32_t {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_gc_try_delref(mut p: *mut zend_refcounted_h) {
-    if (*p).u.type_info & GC_IMMUTABLE as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear((*p).u.type_info, GC_IMMUTABLE as uint32_t) {
         (*p).refcount = (*p).refcount.wrapping_sub(1);
     }
 }
@@ -1839,7 +1839,7 @@ pub const ZEND_PARSE_PARAMS_QUIET: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
 #[inline(always)]
 unsafe extern "C" fn zend_class_constants_table(mut ce: *mut zend_class_entry) -> *mut HashTable {
-    if (*ce).ce_flags & ZEND_ACC_HAS_AST_CONSTANTS as uint32_t != 0
+    if crate::zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_HAS_AST_CONSTANTS as uint32_t)
         && crate::zend_type_core::ptr_is_present((*ce).mutable_data__ptr.is_null())
     {
         let mut mutable_data: *mut zend_class_mutable_data =
@@ -2366,14 +2366,14 @@ unsafe extern "C" fn zend_string_init(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_addref(&raw mut (*s).gc);
     }
     return s;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
@@ -2410,7 +2410,7 @@ unsafe extern "C" fn zend_hash_str_exists(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_hash_release(mut array: *mut zend_array) {
-    if zval_gc_flags((*array).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*array).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
         if zend_gc_delref(&raw mut (*array).gc) == 0 as uint32_t {
             zend_hash_destroy(array as *mut HashTable);
             if zval_gc_flags((*array).gc.u.type_info)
@@ -3048,7 +3048,7 @@ pub unsafe extern "C" fn zend_enum_new(
     let mut __z_0: *mut zval = zname;
     let mut __s: *mut zend_string = case_name;
     (*__z_0).value.str_0 = __s as *mut zend_string;
-    if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
         zend_gc_addref(&raw mut (*__s).gc);
@@ -3253,7 +3253,7 @@ unsafe extern "C" fn zend_implement_unit_enum(
     mut interface: *mut zend_class_entry,
     mut class_type: *mut zend_class_entry,
 ) -> ::core::ffi::c_int {
-    if (*class_type).ce_flags & ZEND_ACC_ENUM as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set((*class_type).ce_flags, ZEND_ACC_ENUM as uint32_t) {
         return SUCCESS as ::core::ffi::c_int;
     }
     zend_error_noreturn(
@@ -3268,7 +3268,7 @@ unsafe extern "C" fn zend_implement_backed_enum(
     mut interface: *mut zend_class_entry,
     mut class_type: *mut zend_class_entry,
 ) -> ::core::ffi::c_int {
-    if (*class_type).ce_flags & ZEND_ACC_ENUM as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear((*class_type).ce_flags, ZEND_ACC_ENUM as uint32_t) {
         zend_error_noreturn(
             E_ERROR,
             b"Non-enum class %s cannot implement interface %s\0" as *const u8
@@ -3623,7 +3623,7 @@ unsafe extern "C" fn zend_enum_cases_func(
             != 0)
         {
             c = (*_z).value.ptr as *mut zend_class_constant;
-            if !((*c).value.u2.constant_flags & ZEND_CLASS_CONST_IS_CASE as uint32_t == 0) {
+            if !(crate::zend_type_core::flags_are_clear((*c).value.u2.constant_flags, ZEND_CLASS_CONST_IS_CASE as uint32_t)) {
                 let mut zv: *mut zval = &raw mut (*c).value;
                 if zval_get_type(zv) as ::core::ffi::c_int == IS_CONSTANT_AST {
                     if zval_update_constant_ex(zv, (*c).ce) as ::core::ffi::c_int
@@ -3652,7 +3652,7 @@ pub unsafe extern "C" fn zend_enum_get_case_by_value(
 ) -> zend_result {
     let mut case_name_zv: *mut zval = ::core::ptr::null_mut::<zval>();
     if (*ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS
-        && (*ce).ce_flags & ZEND_ACC_CONSTANTS_UPDATED as uint32_t == 0
+        && crate::zend_type_core::flags_are_clear((*ce).ce_flags, ZEND_ACC_CONSTANTS_UPDATED as uint32_t)
     {
         if zend_update_class_constants(ce) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int {
             return FAILURE;
@@ -3732,7 +3732,7 @@ unsafe extern "C" fn zend_enum_from_base(
         if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
             || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if crate::zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
             }
             _error_code = ZPP_ERROR_FAILURE;
@@ -3778,7 +3778,7 @@ unsafe extern "C" fn zend_enum_from_base(
         if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if crate::zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
             }
             return;
@@ -3811,7 +3811,7 @@ unsafe extern "C" fn zend_enum_from_base(
         if (_num_args_0 < _min_num_args_0) as ::core::ffi::c_int as ::core::ffi::c_long != 0
             || (_num_args_0 > _max_num_args_0) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if _flags_0 & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if crate::zend_type_core::flags_are_clear(_flags_0, ZEND_PARSE_PARAMS_QUIET) {
                 zend_wrong_parameters_count_error(_min_num_args_0, _max_num_args_0);
             }
             _error_code_0 = ZPP_ERROR_FAILURE;
@@ -3856,7 +3856,7 @@ unsafe extern "C" fn zend_enum_from_base(
         if (_error_code_0 != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if _flags_0 & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if crate::zend_type_core::flags_are_clear(_flags_0, ZEND_PARSE_PARAMS_QUIET) {
                 zend_wrong_parameter_error(_error_code_0, _i_0, _error_0, _expected_type_0, _arg_0);
             }
             return;
@@ -3878,7 +3878,7 @@ unsafe extern "C" fn zend_enum_from_base(
         if (_num_args_1 < _min_num_args_1) as ::core::ffi::c_int as ::core::ffi::c_long != 0
             || (_num_args_1 > _max_num_args_1) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
-            if _flags_1 & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if crate::zend_type_core::flags_are_clear(_flags_1, ZEND_PARSE_PARAMS_QUIET) {
                 zend_wrong_parameters_count_error(_min_num_args_1, _max_num_args_1);
             }
             _error_code_1 = ZPP_ERROR_FAILURE;
@@ -3925,7 +3925,7 @@ unsafe extern "C" fn zend_enum_from_base(
         if (_error_code_1 != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if _flags_1 & ZEND_PARSE_PARAMS_QUIET == 0 {
+            if crate::zend_type_core::flags_are_clear(_flags_1, ZEND_PARSE_PARAMS_QUIET) {
                 zend_wrong_parameter_error(_error_code_1, _i_1, _error_1, _expected_type_1, _arg_1);
             }
             return;
@@ -3987,7 +3987,7 @@ unsafe extern "C" fn zend_enum_register_func(
     (*zif).T = (zend_observer_fcall_op_array_extension != -(1 as ::core::ffi::c_int))
         as ::core::ffi::c_int as uint32_t;
     if executor_globals.active {
-        if compiler_globals.compiler_options & ZEND_COMPILE_PRELOAD as uint32_t != 0 {
+        if crate::zend_type_core::flags_any_set(compiler_globals.compiler_options, ZEND_COMPILE_PRELOAD as uint32_t) {
             (*zif).fn_flags |= ZEND_ACC_PRELOADED as uint32_t;
         }
         (*zif).run_time_cache__ptr = zend_arena_calloc(
@@ -4558,7 +4558,7 @@ unsafe extern "C" fn create_enum_case_ast(
     let mut __s: *mut zend_string = class_name;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info =
-        (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -4582,7 +4582,7 @@ unsafe extern "C" fn create_enum_case_ast(
     let mut __s_0: *mut zend_string = case_name;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
     (*__z_0).u1.type_info =
-        (if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -4646,7 +4646,7 @@ pub unsafe extern "C" fn zend_enum_add_case(
         let mut __s: *mut zend_string = case_name;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info =
-            (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+            (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 IS_INTERNED_STRING_EX
             } else {
                 IS_STRING_EX

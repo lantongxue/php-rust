@@ -131,9 +131,9 @@ pub extern "C" fn zend_cpu_supports(feature: zend_cpu_feature) -> ::core::ffi::c
     let Some(bits) = CPU_INFO.get() else {
         return 0;
     };
-    let value = if feature & ZEND_CPU_EDX_MASK != 0 {
+    let value = if crate::zend_type_core::flags_any_set(feature, ZEND_CPU_EDX_MASK) {
         bits.edx & (feature & !ZEND_CPU_EDX_MASK)
-    } else if feature & ZEND_CPU_EBX_MASK as u32 != 0 {
+    } else if crate::zend_type_core::flags_any_set(feature, ZEND_CPU_EBX_MASK as u32) {
         bits.ebx & (feature & !(ZEND_CPU_EBX_MASK as u32))
     } else {
         bits.ecx & feature

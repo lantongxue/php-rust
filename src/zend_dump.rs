@@ -1489,19 +1489,19 @@ unsafe extern "C" fn zend_dump_class_fetch_type(mut fetch_type: uint32_t) {
         }
         _ => {}
     }
-    if fetch_type & ZEND_FETCH_CLASS_NO_AUTOLOAD as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(fetch_type, ZEND_FETCH_CLASS_NO_AUTOLOAD as uint32_t) {
         fprintf(
             stderr,
             b" (no-autoload)\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if fetch_type & ZEND_FETCH_CLASS_SILENT as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(fetch_type, ZEND_FETCH_CLASS_SILENT as uint32_t) {
         fprintf(
             stderr,
             b" (silent)\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if fetch_type & ZEND_FETCH_CLASS_EXCEPTION as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(fetch_type, ZEND_FETCH_CLASS_EXCEPTION as uint32_t) {
         fprintf(
             stderr,
             b" (exception)\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1528,7 +1528,7 @@ unsafe extern "C" fn zend_dump_unused_op(
             );
         }
     } else if ZEND_VM_OP_LOOP_END as uint32_t == flags & ZEND_VM_OP_MASK as uint32_t {
-        if (*opline).extended_value & ZEND_FREE_ON_RETURN as uint32_t != 0 {
+        if crate::zend_type_core::flags_any_set((*opline).extended_value, ZEND_FREE_ON_RETURN as uint32_t) {
             fprintf(
                 stderr,
                 b" loop-end(+%u)\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1553,7 +1553,7 @@ unsafe extern "C" fn zend_dump_unused_op(
             b" CONSTRUCTOR\0" as *const u8 as *const ::core::ffi::c_char,
         );
     } else if ZEND_VM_OP_CONST_FETCH as uint32_t == flags & ZEND_VM_OP_MASK as uint32_t {
-        if op.num & IS_CONSTANT_UNQUALIFIED_IN_NAMESPACE as uint32_t != 0 {
+        if crate::zend_type_core::flags_any_set(op.num, IS_CONSTANT_UNQUALIFIED_IN_NAMESPACE as uint32_t) {
             fprintf(
                 stderr,
                 b" (unqualified-in-namespace)\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1636,10 +1636,10 @@ unsafe extern "C" fn zend_dump_type_info(
 ) {
     let mut first: bool = 1 as ::core::ffi::c_int != 0;
     fprintf(stderr, b" [\0" as *const u8 as *const ::core::ffi::c_char);
-    if info & MAY_BE_GUARD as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(info, MAY_BE_GUARD as uint32_t) {
         fprintf(stderr, b"!\0" as *const u8 as *const ::core::ffi::c_char);
     }
-    if info & MAY_BE_UNDEF as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(info, MAY_BE_UNDEF as uint32_t) {
         if first {
             first = 0 as ::core::ffi::c_int != 0;
         } else {
@@ -1650,7 +1650,7 @@ unsafe extern "C" fn zend_dump_type_info(
             b"undef\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if info & MAY_BE_INDIRECT as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(info, MAY_BE_INDIRECT as uint32_t) {
         if first {
             first = 0 as ::core::ffi::c_int != 0;
         } else {
@@ -1658,7 +1658,7 @@ unsafe extern "C" fn zend_dump_type_info(
         }
         fprintf(stderr, b"ind\0" as *const u8 as *const ::core::ffi::c_char);
     }
-    if info & MAY_BE_REF as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(info, MAY_BE_REF as uint32_t) {
         if first {
             first = 0 as ::core::ffi::c_int != 0;
         } else {
@@ -1666,8 +1666,8 @@ unsafe extern "C" fn zend_dump_type_info(
         }
         fprintf(stderr, b"ref\0" as *const u8 as *const ::core::ffi::c_char);
     }
-    if dump_flags & ZEND_DUMP_RC_INFERENCE as uint32_t != 0 {
-        if info & MAY_BE_RC1 as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(dump_flags, ZEND_DUMP_RC_INFERENCE as uint32_t) {
+        if crate::zend_type_core::flags_any_set(info, MAY_BE_RC1 as uint32_t) {
             if first {
                 first = 0 as ::core::ffi::c_int != 0;
             } else {
@@ -1675,7 +1675,7 @@ unsafe extern "C" fn zend_dump_type_info(
             }
             fprintf(stderr, b"rc1\0" as *const u8 as *const ::core::ffi::c_char);
         }
-        if info & MAY_BE_RCN as uint32_t != 0 {
+        if crate::zend_type_core::flags_any_set(info, MAY_BE_RCN as uint32_t) {
             if first {
                 first = 0 as ::core::ffi::c_int != 0;
             } else {
@@ -1684,7 +1684,7 @@ unsafe extern "C" fn zend_dump_type_info(
             fprintf(stderr, b"rcn\0" as *const u8 as *const ::core::ffi::c_char);
         }
     }
-    if info & MAY_BE_CLASS as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(info, MAY_BE_CLASS as uint32_t) {
         if first {
             first = 0 as ::core::ffi::c_int != 0;
         } else {
@@ -1717,7 +1717,7 @@ unsafe extern "C" fn zend_dump_type_info(
         }
         fprintf(stderr, b"any\0" as *const u8 as *const ::core::ffi::c_char);
     } else {
-        if info & MAY_BE_NULL as uint32_t != 0 {
+        if crate::zend_type_core::flags_any_set(info, MAY_BE_NULL as uint32_t) {
             if first {
                 first = 0 as ::core::ffi::c_int != 0;
             } else {
@@ -1725,14 +1725,14 @@ unsafe extern "C" fn zend_dump_type_info(
             }
             fprintf(stderr, b"null\0" as *const u8 as *const ::core::ffi::c_char);
         }
-        if info & MAY_BE_FALSE as uint32_t != 0 && info & MAY_BE_TRUE as uint32_t != 0 {
+        if crate::zend_type_core::flags_any_set(info, MAY_BE_FALSE as uint32_t) && crate::zend_type_core::flags_any_set(info, MAY_BE_TRUE as uint32_t) {
             if first {
                 first = 0 as ::core::ffi::c_int != 0;
             } else {
                 fprintf(stderr, b", \0" as *const u8 as *const ::core::ffi::c_char);
             }
             fprintf(stderr, b"bool\0" as *const u8 as *const ::core::ffi::c_char);
-        } else if info & MAY_BE_FALSE as uint32_t != 0 {
+        } else if crate::zend_type_core::flags_any_set(info, MAY_BE_FALSE as uint32_t) {
             if first {
                 first = 0 as ::core::ffi::c_int != 0;
             } else {
@@ -1742,7 +1742,7 @@ unsafe extern "C" fn zend_dump_type_info(
                 stderr,
                 b"false\0" as *const u8 as *const ::core::ffi::c_char,
             );
-        } else if info & MAY_BE_TRUE as uint32_t != 0 {
+        } else if crate::zend_type_core::flags_any_set(info, MAY_BE_TRUE as uint32_t) {
             if first {
                 first = 0 as ::core::ffi::c_int != 0;
             } else {
@@ -1750,7 +1750,7 @@ unsafe extern "C" fn zend_dump_type_info(
             }
             fprintf(stderr, b"true\0" as *const u8 as *const ::core::ffi::c_char);
         }
-        if info & MAY_BE_LONG as uint32_t != 0 {
+        if crate::zend_type_core::flags_any_set(info, MAY_BE_LONG as uint32_t) {
             if first {
                 first = 0 as ::core::ffi::c_int != 0;
             } else {
@@ -1758,7 +1758,7 @@ unsafe extern "C" fn zend_dump_type_info(
             }
             fprintf(stderr, b"long\0" as *const u8 as *const ::core::ffi::c_char);
         }
-        if info & MAY_BE_DOUBLE as uint32_t != 0 {
+        if crate::zend_type_core::flags_any_set(info, MAY_BE_DOUBLE as uint32_t) {
             if first {
                 first = 0 as ::core::ffi::c_int != 0;
             } else {
@@ -1769,7 +1769,7 @@ unsafe extern "C" fn zend_dump_type_info(
                 b"double\0" as *const u8 as *const ::core::ffi::c_char,
             );
         }
-        if info & MAY_BE_STRING as uint32_t != 0 {
+        if crate::zend_type_core::flags_any_set(info, MAY_BE_STRING as uint32_t) {
             if first {
                 first = 0 as ::core::ffi::c_int != 0;
             } else {
@@ -1780,13 +1780,13 @@ unsafe extern "C" fn zend_dump_type_info(
                 b"string\0" as *const u8 as *const ::core::ffi::c_char,
             );
         }
-        if info & MAY_BE_ARRAY as uint32_t != 0 {
+        if crate::zend_type_core::flags_any_set(info, MAY_BE_ARRAY as uint32_t) {
             if first {
                 first = 0 as ::core::ffi::c_int != 0;
             } else {
                 fprintf(stderr, b", \0" as *const u8 as *const ::core::ffi::c_char);
             }
-            if info & MAY_BE_PACKED_GUARD as uint32_t != 0 {
+            if crate::zend_type_core::flags_any_set(info, MAY_BE_PACKED_GUARD as uint32_t) {
                 fprintf(stderr, b"!\0" as *const u8 as *const ::core::ffi::c_char);
             }
             if info & MAY_BE_ARRAY_KEY_ANY as uint32_t == MAY_BE_ARRAY_EMPTY as uint32_t {
@@ -1811,7 +1811,7 @@ unsafe extern "C" fn zend_dump_type_info(
             {
                 let mut afirst: bool = 1 as ::core::ffi::c_int != 0;
                 fprintf(stderr, b"[\0" as *const u8 as *const ::core::ffi::c_char);
-                if info & MAY_BE_ARRAY_EMPTY as uint32_t != 0 {
+                if crate::zend_type_core::flags_any_set(info, MAY_BE_ARRAY_EMPTY as uint32_t) {
                     if afirst {
                         afirst = 0 as ::core::ffi::c_int != 0;
                     } else {
@@ -1822,7 +1822,7 @@ unsafe extern "C" fn zend_dump_type_info(
                         b"empty\0" as *const u8 as *const ::core::ffi::c_char,
                     );
                 }
-                if info & MAY_BE_ARRAY_PACKED as uint32_t != 0 {
+                if crate::zend_type_core::flags_any_set(info, MAY_BE_ARRAY_PACKED as uint32_t) {
                     if afirst {
                         afirst = 0 as ::core::ffi::c_int != 0;
                     } else {
@@ -1853,7 +1853,7 @@ unsafe extern "C" fn zend_dump_type_info(
             {
                 let mut afirst_0: bool = 1 as ::core::ffi::c_int != 0;
                 fprintf(stderr, b" [\0" as *const u8 as *const ::core::ffi::c_char);
-                if info & MAY_BE_ARRAY_KEY_LONG as uint32_t != 0 {
+                if crate::zend_type_core::flags_any_set(info, MAY_BE_ARRAY_KEY_LONG as uint32_t) {
                     if afirst_0 {
                         afirst_0 = 0 as ::core::ffi::c_int != 0;
                     } else {
@@ -1861,7 +1861,7 @@ unsafe extern "C" fn zend_dump_type_info(
                     }
                     fprintf(stderr, b"long\0" as *const u8 as *const ::core::ffi::c_char);
                 }
-                if info & MAY_BE_ARRAY_KEY_STRING as uint32_t != 0 {
+                if crate::zend_type_core::flags_any_set(info, MAY_BE_ARRAY_KEY_STRING as uint32_t) {
                     if afirst_0 {
                         afirst_0 = 0 as ::core::ffi::c_int != 0;
                     } else {
@@ -1888,7 +1888,7 @@ unsafe extern "C" fn zend_dump_type_info(
                     }
                     fprintf(stderr, b"any\0" as *const u8 as *const ::core::ffi::c_char);
                 } else {
-                    if info & MAY_BE_ARRAY_OF_NULL as uint32_t != 0 {
+                    if crate::zend_type_core::flags_any_set(info, MAY_BE_ARRAY_OF_NULL as uint32_t) {
                         if afirst_1 {
                             afirst_1 = 0 as ::core::ffi::c_int != 0;
                         } else {
@@ -1896,7 +1896,7 @@ unsafe extern "C" fn zend_dump_type_info(
                         }
                         fprintf(stderr, b"null\0" as *const u8 as *const ::core::ffi::c_char);
                     }
-                    if info & MAY_BE_ARRAY_OF_FALSE as uint32_t != 0 {
+                    if crate::zend_type_core::flags_any_set(info, MAY_BE_ARRAY_OF_FALSE as uint32_t) {
                         if afirst_1 {
                             afirst_1 = 0 as ::core::ffi::c_int != 0;
                         } else {
@@ -1907,7 +1907,7 @@ unsafe extern "C" fn zend_dump_type_info(
                             b"false\0" as *const u8 as *const ::core::ffi::c_char,
                         );
                     }
-                    if info & MAY_BE_ARRAY_OF_TRUE as uint32_t != 0 {
+                    if crate::zend_type_core::flags_any_set(info, MAY_BE_ARRAY_OF_TRUE as uint32_t) {
                         if afirst_1 {
                             afirst_1 = 0 as ::core::ffi::c_int != 0;
                         } else {
@@ -1915,7 +1915,7 @@ unsafe extern "C" fn zend_dump_type_info(
                         }
                         fprintf(stderr, b"true\0" as *const u8 as *const ::core::ffi::c_char);
                     }
-                    if info & MAY_BE_ARRAY_OF_LONG as uint32_t != 0 {
+                    if crate::zend_type_core::flags_any_set(info, MAY_BE_ARRAY_OF_LONG as uint32_t) {
                         if afirst_1 {
                             afirst_1 = 0 as ::core::ffi::c_int != 0;
                         } else {
@@ -1923,7 +1923,7 @@ unsafe extern "C" fn zend_dump_type_info(
                         }
                         fprintf(stderr, b"long\0" as *const u8 as *const ::core::ffi::c_char);
                     }
-                    if info & MAY_BE_ARRAY_OF_DOUBLE as uint32_t != 0 {
+                    if crate::zend_type_core::flags_any_set(info, MAY_BE_ARRAY_OF_DOUBLE as uint32_t) {
                         if afirst_1 {
                             afirst_1 = 0 as ::core::ffi::c_int != 0;
                         } else {
@@ -1934,7 +1934,7 @@ unsafe extern "C" fn zend_dump_type_info(
                             b"double\0" as *const u8 as *const ::core::ffi::c_char,
                         );
                     }
-                    if info & MAY_BE_ARRAY_OF_STRING as uint32_t != 0 {
+                    if crate::zend_type_core::flags_any_set(info, MAY_BE_ARRAY_OF_STRING as uint32_t) {
                         if afirst_1 {
                             afirst_1 = 0 as ::core::ffi::c_int != 0;
                         } else {
@@ -1945,7 +1945,7 @@ unsafe extern "C" fn zend_dump_type_info(
                             b"string\0" as *const u8 as *const ::core::ffi::c_char,
                         );
                     }
-                    if info & MAY_BE_ARRAY_OF_ARRAY as uint32_t != 0 {
+                    if crate::zend_type_core::flags_any_set(info, MAY_BE_ARRAY_OF_ARRAY as uint32_t) {
                         if afirst_1 {
                             afirst_1 = 0 as ::core::ffi::c_int != 0;
                         } else {
@@ -1956,7 +1956,7 @@ unsafe extern "C" fn zend_dump_type_info(
                             b"array\0" as *const u8 as *const ::core::ffi::c_char,
                         );
                     }
-                    if info & MAY_BE_ARRAY_OF_OBJECT as uint32_t != 0 {
+                    if crate::zend_type_core::flags_any_set(info, MAY_BE_ARRAY_OF_OBJECT as uint32_t) {
                         if afirst_1 {
                             afirst_1 = 0 as ::core::ffi::c_int != 0;
                         } else {
@@ -1967,7 +1967,7 @@ unsafe extern "C" fn zend_dump_type_info(
                             b"object\0" as *const u8 as *const ::core::ffi::c_char,
                         );
                     }
-                    if info & MAY_BE_ARRAY_OF_RESOURCE as uint32_t != 0 {
+                    if crate::zend_type_core::flags_any_set(info, MAY_BE_ARRAY_OF_RESOURCE as uint32_t) {
                         if afirst_1 {
                             afirst_1 = 0 as ::core::ffi::c_int != 0;
                         } else {
@@ -1979,7 +1979,7 @@ unsafe extern "C" fn zend_dump_type_info(
                         );
                     }
                 }
-                if info & MAY_BE_ARRAY_OF_REF as uint32_t != 0 {
+                if crate::zend_type_core::flags_any_set(info, MAY_BE_ARRAY_OF_REF as uint32_t) {
                     if afirst_1 {
                         afirst_1 = 0 as ::core::ffi::c_int != 0;
                     } else {
@@ -1990,7 +1990,7 @@ unsafe extern "C" fn zend_dump_type_info(
                 fprintf(stderr, b"]\0" as *const u8 as *const ::core::ffi::c_char);
             }
         }
-        if info & MAY_BE_OBJECT as uint32_t != 0 {
+        if crate::zend_type_core::flags_any_set(info, MAY_BE_OBJECT as uint32_t) {
             if first {
                 first = 0 as ::core::ffi::c_int != 0;
             } else {
@@ -2016,7 +2016,7 @@ unsafe extern "C" fn zend_dump_type_info(
                 }
             }
         }
-        if info & MAY_BE_RESOURCE as uint32_t != 0 {
+        if crate::zend_type_core::flags_any_set(info, MAY_BE_RESOURCE as uint32_t) {
             if first {
                 first = 0 as ::core::ffi::c_int != 0;
             } else {
@@ -2492,7 +2492,7 @@ pub unsafe extern "C" fn zend_dump_op(
                 stderr,
                 b" (value)\0" as *const u8 as *const ::core::ffi::c_char,
             );
-        } else if (*opline).extended_value & ZEND_RETURNS_FUNCTION as uint32_t != 0 {
+        } else if crate::zend_type_core::flags_any_set((*opline).extended_value, ZEND_RETURNS_FUNCTION as uint32_t) {
             fprintf(
                 stderr,
                 b" (function)\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2500,17 +2500,17 @@ pub unsafe extern "C" fn zend_dump_op(
         }
     } else {
         if ZEND_VM_EXT_VAR_FETCH as uint32_t & flags != 0 {
-            if (*opline).extended_value & ZEND_FETCH_GLOBAL as uint32_t != 0 {
+            if crate::zend_type_core::flags_any_set((*opline).extended_value, ZEND_FETCH_GLOBAL as uint32_t) {
                 fprintf(
                     stderr,
                     b" (global)\0" as *const u8 as *const ::core::ffi::c_char,
                 );
-            } else if (*opline).extended_value & ZEND_FETCH_LOCAL as uint32_t != 0 {
+            } else if crate::zend_type_core::flags_any_set((*opline).extended_value, ZEND_FETCH_LOCAL as uint32_t) {
                 fprintf(
                     stderr,
                     b" (local)\0" as *const u8 as *const ::core::ffi::c_char,
                 );
-            } else if (*opline).extended_value & ZEND_FETCH_GLOBAL_LOCK as uint32_t != 0 {
+            } else if crate::zend_type_core::flags_any_set((*opline).extended_value, ZEND_FETCH_GLOBAL_LOCK as uint32_t) {
                 fprintf(
                     stderr,
                     b" (global+lock)\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2518,7 +2518,7 @@ pub unsafe extern "C" fn zend_dump_op(
             }
         }
         if ZEND_VM_EXT_ISSET as uint32_t & flags != 0 {
-            if (*opline).extended_value & ZEND_ISEMPTY as uint32_t == 0 {
+            if crate::zend_type_core::flags_are_clear((*opline).extended_value, ZEND_ISEMPTY as uint32_t) {
                 fprintf(
                     stderr,
                     b" (isset)\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2536,7 +2536,7 @@ pub unsafe extern "C" fn zend_dump_op(
                 b" %u\0" as *const u8 as *const ::core::ffi::c_char,
                 (*opline).extended_value >> ZEND_ARRAY_SIZE_SHIFT,
             );
-            if (*opline).extended_value & ZEND_ARRAY_NOT_PACKED as uint32_t == 0 {
+            if crate::zend_type_core::flags_are_clear((*opline).extended_value, ZEND_ARRAY_NOT_PACKED as uint32_t) {
                 fprintf(
                     stderr,
                     b" (packed)\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2544,7 +2544,7 @@ pub unsafe extern "C" fn zend_dump_op(
             }
         }
         if ZEND_VM_EXT_REF as uint32_t & flags != 0 {
-            if (*opline).extended_value & ZEND_ARRAY_ELEMENT_REF as uint32_t != 0 {
+            if crate::zend_type_core::flags_any_set((*opline).extended_value, ZEND_ARRAY_ELEMENT_REF as uint32_t) {
                 fprintf(
                     stderr,
                     b" (ref)\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2569,7 +2569,7 @@ pub unsafe extern "C" fn zend_dump_op(
     }
     if (*opline).op1_type as ::core::ffi::c_int == IS_CONST {
         zend_dump_const(
-            if (*op_array).fn_flags & ZEND_ACC_DONE_PASS_TWO as uint32_t != 0 {
+            if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_DONE_PASS_TWO as uint32_t) {
                 (opline as *mut ::core::ffi::c_char)
                     .offset((*opline).op1.constant as int32_t as isize) as *mut zval
             } else {
@@ -2657,7 +2657,7 @@ pub unsafe extern "C" fn zend_dump_op(
         }
     }
     if (*opline).op2_type as ::core::ffi::c_int == IS_CONST {
-        let mut op: *mut zval = if (*op_array).fn_flags & ZEND_ACC_DONE_PASS_TWO as uint32_t != 0 {
+        let mut op: *mut zval = if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_DONE_PASS_TWO as uint32_t) {
             (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
                 as *mut zval
         } else {
@@ -2810,7 +2810,7 @@ pub unsafe extern "C" fn zend_dump_op(
         let mut op2_flags: uint32_t = flags >> 8 as ::core::ffi::c_int & 0xff as uint32_t;
         if ZEND_VM_OP_JMP_ADDR as uint32_t == op2_flags & ZEND_VM_OP_MASK as uint32_t {
             if (*opline).opcode as ::core::ffi::c_int != ZEND_CATCH
-                || (*opline).extended_value & ZEND_LAST_CATCH as uint32_t == 0
+                || crate::zend_type_core::flags_are_clear((*opline).extended_value, ZEND_LAST_CATCH as uint32_t)
             {
                 if crate::zend_type_core::ptr_is_present(b.is_null()) {
                     let fresh2 = n;
@@ -2859,7 +2859,7 @@ pub unsafe extern "C" fn zend_dump_op(
     }
     if (*opline).result_type as ::core::ffi::c_int == IS_CONST {
         zend_dump_const(
-            if (*op_array).fn_flags & ZEND_ACC_DONE_PASS_TWO as uint32_t != 0 {
+            if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_DONE_PASS_TWO as uint32_t) {
                 (opline as *mut ::core::ffi::c_char)
                     .offset((*opline).result.constant as int32_t as isize)
                     as *mut zval
@@ -2929,7 +2929,7 @@ pub unsafe extern "C" fn zend_dump_op_line(
     let mut len: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut ssa: *const zend_ssa = ::core::ptr::null::<zend_ssa>();
     let mut ssa_op: *mut zend_ssa_op = ::core::ptr::null_mut::<zend_ssa_op>();
-    if dump_flags & ZEND_DUMP_LINE_NUMBERS as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(dump_flags, ZEND_DUMP_LINE_NUMBERS as uint32_t) {
         fprintf(
             stderr,
             b"L%04u \0" as *const u8 as *const ::core::ffi::c_char,
@@ -2947,7 +2947,7 @@ pub unsafe extern "C" fn zend_dump_op_line(
         5 as ::core::ffi::c_int - len,
         ' ' as i32,
     );
-    if dump_flags & ZEND_DUMP_SSA as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(dump_flags, ZEND_DUMP_SSA as uint32_t) {
         ssa = data as *const zend_ssa;
         if crate::zend_type_core::ptr_is_present(ssa.is_null()) && crate::zend_type_core::ptr_is_present((*ssa).ops.is_null()) {
             ssa_op = (*ssa)
@@ -2973,31 +2973,31 @@ unsafe extern "C" fn zend_dump_block_info(
         b"BB%d:\n     ;\0" as *const u8 as *const ::core::ffi::c_char,
         n,
     );
-    if (*b).flags & ZEND_BB_START as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set((*b).flags, ZEND_BB_START as uint32_t) {
         fprintf(
             stderr,
             b" start\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if (*b).flags & ZEND_BB_RECV_ENTRY as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set((*b).flags, ZEND_BB_RECV_ENTRY as uint32_t) {
         fprintf(
             stderr,
             b" recv\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if (*b).flags & ZEND_BB_FOLLOW as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set((*b).flags, ZEND_BB_FOLLOW as uint32_t) {
         fprintf(
             stderr,
             b" follow\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if (*b).flags & ZEND_BB_TARGET as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set((*b).flags, ZEND_BB_TARGET as uint32_t) {
         fprintf(
             stderr,
             b" target\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if (*b).flags & ZEND_BB_EXIT as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set((*b).flags, ZEND_BB_EXIT as uint32_t) {
         fprintf(
             stderr,
             b" exit\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3009,48 +3009,48 @@ unsafe extern "C" fn zend_dump_block_info(
             b" entry\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if (*b).flags & ZEND_BB_TRY as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set((*b).flags, ZEND_BB_TRY as uint32_t) {
         fprintf(stderr, b" try\0" as *const u8 as *const ::core::ffi::c_char);
     }
-    if (*b).flags & ZEND_BB_CATCH as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set((*b).flags, ZEND_BB_CATCH as uint32_t) {
         fprintf(
             stderr,
             b" catch\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if (*b).flags & ZEND_BB_FINALLY as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set((*b).flags, ZEND_BB_FINALLY as uint32_t) {
         fprintf(
             stderr,
             b" finally\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if (*b).flags & ZEND_BB_FINALLY_END as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set((*b).flags, ZEND_BB_FINALLY_END as uint32_t) {
         fprintf(
             stderr,
             b" finally_end\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if dump_flags & ZEND_DUMP_HIDE_UNREACHABLE as uint32_t == 0
-        && (*b).flags & ZEND_BB_REACHABLE as uint32_t == 0
+    if crate::zend_type_core::flags_are_clear(dump_flags, ZEND_DUMP_HIDE_UNREACHABLE as uint32_t)
+        && crate::zend_type_core::flags_are_clear((*b).flags, ZEND_BB_REACHABLE as uint32_t)
     {
         fprintf(
             stderr,
             b" unreachable\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if (*b).flags & ZEND_BB_UNREACHABLE_FREE as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set((*b).flags, ZEND_BB_UNREACHABLE_FREE as uint32_t) {
         fprintf(
             stderr,
             b" unreachable_free\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if (*b).flags & ZEND_BB_LOOP_HEADER as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set((*b).flags, ZEND_BB_LOOP_HEADER as uint32_t) {
         fprintf(
             stderr,
             b" loop_header\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if (*b).flags & ZEND_BB_IRREDUCIBLE_LOOP as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set((*b).flags, ZEND_BB_IRREDUCIBLE_LOOP as uint32_t) {
         fprintf(
             stderr,
             b" irreducible\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3280,7 +3280,7 @@ pub unsafe extern "C" fn zend_dump_op_array(
             cfg = data as *const zend_cfg;
         }
     }
-    if dump_flags & ZEND_DUMP_SSA as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(dump_flags, ZEND_DUMP_SSA as uint32_t) {
         ssa = data as *const zend_ssa;
     }
     func_info = (*op_array).reserved[zend_func_info_rid as usize] as *mut zend_func_info;
@@ -3308,49 +3308,49 @@ pub unsafe extern "C" fn zend_dump_op_array(
             (*ssa).vars_count,
         );
     }
-    if func_flags & ZEND_FUNC_INDIRECT_VAR_ACCESS as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(func_flags, ZEND_FUNC_INDIRECT_VAR_ACCESS as uint32_t) {
         fprintf(
             stderr,
             b", dynamic\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if func_flags & ZEND_FUNC_RECURSIVE as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(func_flags, ZEND_FUNC_RECURSIVE as uint32_t) {
         fprintf(
             stderr,
             b", recursive\0" as *const u8 as *const ::core::ffi::c_char,
         );
-        if func_flags & ZEND_FUNC_RECURSIVE_DIRECTLY as uint32_t != 0 {
+        if crate::zend_type_core::flags_any_set(func_flags, ZEND_FUNC_RECURSIVE_DIRECTLY as uint32_t) {
             fprintf(
                 stderr,
                 b" directly\0" as *const u8 as *const ::core::ffi::c_char,
             );
         }
-        if func_flags & ZEND_FUNC_RECURSIVE_INDIRECTLY as uint32_t != 0 {
+        if crate::zend_type_core::flags_any_set(func_flags, ZEND_FUNC_RECURSIVE_INDIRECTLY as uint32_t) {
             fprintf(
                 stderr,
                 b" indirectly\0" as *const u8 as *const ::core::ffi::c_char,
             );
         }
     }
-    if func_flags & ZEND_FUNC_IRREDUCIBLE as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(func_flags, ZEND_FUNC_IRREDUCIBLE as uint32_t) {
         fprintf(
             stderr,
             b", irreducible\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if func_flags & ZEND_FUNC_NO_LOOPS as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(func_flags, ZEND_FUNC_NO_LOOPS as uint32_t) {
         fprintf(
             stderr,
             b", no_loops\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if func_flags & ZEND_FUNC_HAS_EXTENDED_STMT as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(func_flags, ZEND_FUNC_HAS_EXTENDED_STMT as uint32_t) {
         fprintf(
             stderr,
             b", extended_stmt\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if func_flags & ZEND_FUNC_HAS_EXTENDED_FCALL as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(func_flags, ZEND_FUNC_HAS_EXTENDED_FCALL as uint32_t) {
         fprintf(
             stderr,
             b", extended_fcall\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3411,7 +3411,7 @@ pub unsafe extern "C" fn zend_dump_op_array(
         while n < (*cfg).blocks_count {
             b = (*cfg).blocks.offset(n as isize);
             if dump_flags & ZEND_DUMP_HIDE_UNREACHABLE as uint32_t == 0
-                || (*b).flags & ZEND_BB_REACHABLE as uint32_t != 0
+                || crate::zend_type_core::flags_any_set((*b).flags, ZEND_BB_REACHABLE as uint32_t)
             {
                 let mut opline: *const zend_op = ::core::ptr::null::<zend_op>();
                 let mut end: *const zend_op = ::core::ptr::null::<zend_op>();
@@ -3425,7 +3425,7 @@ pub unsafe extern "C" fn zend_dump_op_array(
             }
             n += 1;
         }
-        if crate::zend_type_core::value_is_nonzero((*op_array).last_live_range) && dump_flags & ZEND_DUMP_LIVE_RANGES as uint32_t != 0 {
+        if crate::zend_type_core::value_is_nonzero((*op_array).last_live_range) && crate::zend_type_core::flags_any_set(dump_flags, ZEND_DUMP_LIVE_RANGES as uint32_t) {
             fprintf(
                 stderr,
                 b"LIVE RANGES:\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3548,7 +3548,7 @@ pub unsafe extern "C" fn zend_dump_op_array(
             );
             opline_0 = opline_0.offset(1);
         }
-        if crate::zend_type_core::value_is_nonzero((*op_array).last_live_range) && dump_flags & ZEND_DUMP_LIVE_RANGES as uint32_t != 0 {
+        if crate::zend_type_core::value_is_nonzero((*op_array).last_live_range) && crate::zend_type_core::flags_any_set(dump_flags, ZEND_DUMP_LIVE_RANGES as uint32_t) {
             fprintf(
                 stderr,
                 b"LIVE RANGES:\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3666,7 +3666,7 @@ pub unsafe extern "C" fn zend_dump_dominators(
     j = 0 as ::core::ffi::c_int;
     while j < (*cfg).blocks_count {
         let mut b: *mut zend_basic_block = (*cfg).blocks.offset(j as isize);
-        if (*b).flags & ZEND_BB_REACHABLE as uint32_t != 0 {
+        if crate::zend_type_core::flags_any_set((*b).flags, ZEND_BB_REACHABLE as uint32_t) {
             zend_dump_block_info(cfg, j, 0 as uint32_t);
         }
         j += 1;
@@ -3892,7 +3892,7 @@ unsafe extern "C" fn smart_str_0(mut str: *mut smart_str) {
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 #[inline(always)]
 unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);

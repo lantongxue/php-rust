@@ -1381,7 +1381,7 @@ pub const ZEND_FRAMELESS_ICALL_3: ::core::ffi::c_int = 207;
 pub const ZEND_JMP_FRAMELESS: ::core::ffi::c_int = 208;
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
@@ -1552,11 +1552,11 @@ pub unsafe extern "C" fn zend_dfa_analyze_op_array(
         ZEND_CFG_NO_ENTRY_PREDECESSORS as uint32_t,
         &raw mut (*ssa).cfg,
     );
-    if (*ssa).cfg.flags & ZEND_FUNC_INDIRECT_VAR_ACCESS as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set((*ssa).cfg.flags, ZEND_FUNC_INDIRECT_VAR_ACCESS as uint32_t) {
         return FAILURE;
     }
     zend_cfg_build_predecessors(&raw mut (*ctx).arena, &raw mut (*ssa).cfg);
-    if (*ctx).debug_level & ZEND_DUMP_DFA_CFG as zend_long != 0 {
+    if crate::zend_type_core::flags_any_set((*ctx).debug_level, ZEND_DUMP_DFA_CFG as zend_long) {
         zend_dump_op_array(
             op_array,
             ZEND_DUMP_CFG as uint32_t,
@@ -1566,14 +1566,14 @@ pub unsafe extern "C" fn zend_dfa_analyze_op_array(
     }
     zend_cfg_compute_dominators_tree(op_array, &raw mut (*ssa).cfg);
     zend_cfg_identify_loops(op_array, &raw mut (*ssa).cfg);
-    if (*ctx).debug_level & ZEND_DUMP_DFA_DOMINATORS as zend_long != 0 {
+    if crate::zend_type_core::flags_any_set((*ctx).debug_level, ZEND_DUMP_DFA_DOMINATORS as zend_long) {
         zend_dump_dominators(op_array, &raw mut (*ssa).cfg);
     }
     build_flags = 0 as uint32_t;
-    if (*ctx).debug_level & ZEND_DUMP_DFA_LIVENESS as zend_long != 0 {
+    if crate::zend_type_core::flags_any_set((*ctx).debug_level, ZEND_DUMP_DFA_LIVENESS as zend_long) {
         build_flags |= ZEND_SSA_DEBUG_LIVENESS as uint32_t;
     }
-    if (*ctx).debug_level & ZEND_DUMP_DFA_PHI as zend_long != 0 {
+    if crate::zend_type_core::flags_any_set((*ctx).debug_level, ZEND_DUMP_DFA_PHI as zend_long) {
         build_flags |= ZEND_SSA_DEBUG_PHI_PLACEMENT as uint32_t;
     }
     if zend_build_ssa(
@@ -1587,7 +1587,7 @@ pub unsafe extern "C" fn zend_dfa_analyze_op_array(
     {
         return FAILURE;
     }
-    if (*ctx).debug_level & ZEND_DUMP_DFA_SSA as zend_long != 0 {
+    if crate::zend_type_core::flags_any_set((*ctx).debug_level, ZEND_DUMP_DFA_SSA as zend_long) {
         zend_dump_op_array(
             op_array,
             ZEND_DUMP_SSA as uint32_t,
@@ -1614,7 +1614,7 @@ pub unsafe extern "C" fn zend_dfa_analyze_op_array(
     {
         return FAILURE;
     }
-    if (*ctx).debug_level & ZEND_DUMP_DFA_SSA_VARS as zend_long != 0 {
+    if crate::zend_type_core::flags_any_set((*ctx).debug_level, ZEND_DUMP_DFA_SSA_VARS as zend_long) {
         zend_dump_ssa_variables(op_array, ssa, 0 as uint32_t);
     }
     return SUCCESS;
@@ -1845,7 +1845,7 @@ unsafe extern "C" fn zend_ssa_remove_nops(
                     *shiftlist.offset(i as isize) = i.wrapping_sub(target);
                     i = i.wrapping_add(1);
                 }
-                if (*b).flags & ZEND_BB_UNREACHABLE_FREE as uint32_t != 0 {
+                if crate::zend_type_core::flags_any_set((*b).flags, ZEND_BB_UNREACHABLE_FREE as uint32_t) {
                     (*b).len = 1 as uint32_t;
                 }
                 new_start = target;
@@ -1955,7 +1955,7 @@ unsafe extern "C" fn zend_ssa_remove_nops(
         }
         b = blocks;
         while b < blocks_end {
-            if (*b).flags & ZEND_BB_REACHABLE as uint32_t != 0 && crate::zend_type_core::value_is_nonzero((*b).len) {
+            if crate::zend_type_core::flags_any_set((*b).flags, ZEND_BB_REACHABLE as uint32_t) && crate::zend_type_core::value_is_nonzero((*b).len) {
                 let mut opline_0: *mut zend_op = (*op_array)
                     .opcodes
                     .offset((*b).start as isize)
@@ -2027,7 +2027,7 @@ unsafe extern "C" fn safe_instanceof(
     if ce1 == ce2 {
         return 1 as ::core::ffi::c_int != 0;
     }
-    if (*ce1).ce_flags & ZEND_ACC_LINKED as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear((*ce1).ce_flags, ZEND_ACC_LINKED as uint32_t) {
         return 0 as ::core::ffi::c_int != 0;
     }
     return instanceof_function(ce1, ce2);
@@ -2090,10 +2090,10 @@ unsafe extern "C" fn can_elide_return_type_check(
     let mut use_info: *mut zend_ssa_var_info =
         (*ssa).var_info.offset((*ssa_op).op1_use as isize) as *mut zend_ssa_var_info;
     let mut use_type: uint32_t = (*use_info).type_0 & (MAY_BE_ANY | MAY_BE_UNDEF) as uint32_t;
-    if use_type & MAY_BE_REF as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(use_type, MAY_BE_REF as uint32_t) {
         return 0 as ::core::ffi::c_int != 0;
     }
-    if use_type & MAY_BE_UNDEF as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(use_type, MAY_BE_UNDEF as uint32_t) {
         use_type &= !MAY_BE_UNDEF as uint32_t;
         use_type |= MAY_BE_NULL as uint32_t;
     }
@@ -2629,7 +2629,7 @@ unsafe extern "C" fn zend_ssa_replace_control_link(
                 }
             }
             ZEND_CATCH => {
-                if (*opline).extended_value & ZEND_LAST_CATCH as uint32_t == 0 {
+                if crate::zend_type_core::flags_are_clear((*opline).extended_value, ZEND_LAST_CATCH as uint32_t) {
                     if (opline as *mut ::core::ffi::c_char)
                         .offset((*opline).op2.jmp_offset as ::core::ffi::c_int as isize)
                         as *mut zend_op
@@ -2734,7 +2734,7 @@ unsafe extern "C" fn zend_ssa_unlink_block(
             .offset((*block).predecessor_offset as isize)
             as *mut ::core::ffi::c_int;
         if (*block).predecessors_count == 1 as ::core::ffi::c_int
-            && (*block).flags & ZEND_BB_FOLLOW as uint32_t != 0
+            && crate::zend_type_core::flags_any_set((*block).flags, ZEND_BB_FOLLOW as uint32_t)
         {
             let mut pred_block: *mut zend_basic_block = (*ssa)
                 .cfg
@@ -2742,7 +2742,7 @@ unsafe extern "C" fn zend_ssa_unlink_block(
                 .offset(*predecessors.offset(0 as ::core::ffi::c_int as isize) as isize)
                 as *mut zend_basic_block;
             if crate::zend_type_core::value_is_positive((*pred_block).len)
-                && (*pred_block).flags & ZEND_BB_REACHABLE as uint32_t != 0
+                && crate::zend_type_core::flags_any_set((*pred_block).flags, ZEND_BB_REACHABLE as uint32_t)
             {
                 if ((*(*op_array).opcodes.offset(
                     (*pred_block)
@@ -2817,7 +2817,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
     while block_num < (*ssa).cfg.blocks_count {
         let mut block: *mut zend_basic_block =
             (*ssa).cfg.blocks.offset(block_num as isize) as *mut zend_basic_block;
-        if !((*block).flags & ZEND_BB_REACHABLE as uint32_t == 0) {
+        if !(crate::zend_type_core::flags_are_clear((*block).flags, ZEND_BB_REACHABLE as uint32_t)) {
             compress_block(op_array, block);
             if crate::zend_type_core::value_is_zero((*block).len) {
                 zend_ssa_unlink_block(op_array, ssa, block, block_num);
@@ -7799,7 +7799,7 @@ pub unsafe extern "C" fn zend_dfa_optimize_op_array(
     mut ssa: *mut zend_ssa,
     mut call_map: *mut *mut zend_call_info,
 ) {
-    if (*ctx).debug_level & ZEND_DUMP_BEFORE_DFA_PASS as zend_long != 0 {
+    if crate::zend_type_core::flags_any_set((*ctx).debug_level, ZEND_DUMP_BEFORE_DFA_PASS as zend_long) {
         zend_dump_op_array(
             op_array,
             ZEND_DUMP_SSA as uint32_t,
@@ -7831,7 +7831,7 @@ pub unsafe extern "C" fn zend_dfa_optimize_op_array(
                     remove_nops = 1 as ::core::ffi::c_int;
                 }
             }
-            if (*ctx).debug_level & ZEND_DUMP_AFTER_PASS_8 as zend_long != 0 {
+            if crate::zend_type_core::flags_any_set((*ctx).debug_level, ZEND_DUMP_AFTER_PASS_8 as zend_long) {
                 zend_dump_op_array(
                     op_array,
                     ZEND_DUMP_SSA as uint32_t,
@@ -7847,7 +7847,7 @@ pub unsafe extern "C" fn zend_dfa_optimize_op_array(
             if zend_dfa_optimize_jmps(op_array, ssa) != 0 {
                 remove_nops = 1 as ::core::ffi::c_int;
             }
-            if (*ctx).debug_level & ZEND_DUMP_AFTER_PASS_14 as zend_long != 0 {
+            if crate::zend_type_core::flags_any_set((*ctx).debug_level, ZEND_DUMP_AFTER_PASS_14 as zend_long) {
                 zend_dump_op_array(
                     op_array,
                     ZEND_DUMP_SSA as uint32_t,
@@ -8024,7 +8024,7 @@ pub unsafe extern "C" fn zend_dfa_optimize_op_array(
                         }
                     }
                 } else if (*opline).opcode as ::core::ffi::c_int == ZEND_CONCAT {
-                    if _ssa_op1_info(op_array, ssa, opline, ssa_op) & MAY_BE_OBJECT as uint32_t == 0
+                    if crate::zend_type_core::flags_are_clear(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_BE_OBJECT as uint32_t)
                         && _ssa_op2_info(op_array, ssa, opline, ssa_op) & MAY_BE_OBJECT as uint32_t
                             == 0
                     {
@@ -8829,7 +8829,7 @@ pub unsafe extern "C" fn zend_dfa_optimize_op_array(
             zend_ssa_remove_nops(op_array, ssa, ctx);
         }
     }
-    if (*ctx).debug_level & ZEND_DUMP_AFTER_DFA_PASS as zend_long != 0 {
+    if crate::zend_type_core::flags_any_set((*ctx).debug_level, ZEND_DUMP_AFTER_DFA_PASS as zend_long) {
         zend_dump_op_array(
             op_array,
             ZEND_DUMP_SSA as uint32_t,
@@ -8925,7 +8925,7 @@ unsafe extern "C" fn _ssa_op1_info(
 ) -> uint32_t {
     if (*opline).op1_type as ::core::ffi::c_int == IS_CONST {
         return _const_op_type(
-            if (*op_array).fn_flags & ZEND_ACC_DONE_PASS_TWO as uint32_t != 0 {
+            if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_DONE_PASS_TWO as uint32_t) {
                 (opline as *mut ::core::ffi::c_char)
                     .offset((*opline).op1.constant as int32_t as isize) as *mut zval
             } else {
@@ -8952,7 +8952,7 @@ unsafe extern "C" fn _ssa_op2_info(
 ) -> uint32_t {
     if (*opline).op2_type as ::core::ffi::c_int == IS_CONST {
         return _const_op_type(
-            if (*op_array).fn_flags & ZEND_ACC_DONE_PASS_TWO as uint32_t != 0 {
+            if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_DONE_PASS_TWO as uint32_t) {
                 (opline as *mut ::core::ffi::c_char)
                     .offset((*opline).op2.constant as int32_t as isize) as *mut zval
             } else {

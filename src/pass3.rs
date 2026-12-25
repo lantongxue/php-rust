@@ -1183,7 +1183,7 @@ pub unsafe extern "C" fn zend_optimizer_pass3(
                 } else if ((*target).opcode as ::core::ffi::c_int == ZEND_RETURN
                     || (*target).opcode as ::core::ffi::c_int == ZEND_RETURN_BY_REF
                     || (*target).opcode as ::core::ffi::c_int == ZEND_GENERATOR_RETURN)
-                    && (*op_array).fn_flags & ZEND_ACC_HAS_FINALLY_BLOCK as uint32_t == 0
+                    && crate::zend_type_core::flags_are_clear((*op_array).fn_flags, ZEND_ACC_HAS_FINALLY_BLOCK as uint32_t)
                 {
                     *opline = *target;
                     if (*opline).op1_type as ::core::ffi::c_int == IS_CONST {

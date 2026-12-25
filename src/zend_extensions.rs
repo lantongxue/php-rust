@@ -1945,7 +1945,7 @@ unsafe extern "C" fn zend_extension_op_array_persist_handler(
 pub unsafe extern "C" fn zend_extensions_op_array_persist_calc(
     mut op_array: *mut zend_op_array,
 ) -> size_t {
-    if zend_extension_flags & ZEND_EXTENSIONS_HAVE_OP_ARRAY_PERSIST_CALC as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(zend_extension_flags, ZEND_EXTENSIONS_HAVE_OP_ARRAY_PERSIST_CALC as uint32_t) {
         let mut data: zend_extension_persist_data = _zend_extension_persist_data {
             op_array: ::core::ptr::null_mut::<zend_op_array>(),
             size: 0,
@@ -1982,7 +1982,7 @@ pub unsafe extern "C" fn zend_extensions_op_array_persist(
     mut op_array: *mut zend_op_array,
     mut mem: *mut ::core::ffi::c_void,
 ) -> size_t {
-    if zend_extension_flags & ZEND_EXTENSIONS_HAVE_OP_ARRAY_PERSIST as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(zend_extension_flags, ZEND_EXTENSIONS_HAVE_OP_ARRAY_PERSIST as uint32_t) {
         let mut data: zend_extension_persist_data = _zend_extension_persist_data {
             op_array: ::core::ptr::null_mut::<zend_op_array>(),
             size: 0,

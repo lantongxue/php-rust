@@ -1167,7 +1167,7 @@ pub unsafe extern "C" fn zend_optimize_temporary_variables(
             } else {
                 if *map_T.offset(currT as isize) as uint32_t == INVALID_VAR {
                     let mut use_new_var: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-                    if (*op_array).fn_flags & ZEND_ACC_HAS_FINALLY_BLOCK as uint32_t != 0
+                    if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_HAS_FINALLY_BLOCK as uint32_t)
                         && ((*opline).opcode as ::core::ffi::c_int == ZEND_RETURN
                             || (*opline).opcode as ::core::ffi::c_int == ZEND_GENERATOR_RETURN
                             || (*opline).opcode as ::core::ffi::c_int == ZEND_RETURN_BY_REF

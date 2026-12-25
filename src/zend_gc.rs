@@ -3091,7 +3091,7 @@ unsafe extern "C" fn gc_collect_white(
                 if zval_gc_info((*ref_0).gc.u.type_info) == 0 {
                     gc_add_garbage(ref_0);
                 }
-                if zval_gc_flags((*obj).gc.u.type_info) & IS_OBJ_DESTRUCTOR_CALLED as uint32_t == 0
+                if crate::zend_type_core::flags_are_clear(zval_gc_flags((*obj).gc.u.type_info), IS_OBJ_DESTRUCTOR_CALLED as uint32_t)
                     && ((*(*obj).handlers).dtor_obj
                         != Some(
                             zend_objects_destroy_object
@@ -3460,7 +3460,7 @@ unsafe extern "C" fn gc_remove_nested_data_from_buffer(
                 == (0 as uint32_t) << GC_INFO_SHIFT
         {
             let mut _p: *mut zend_refcounted = ref_0;
-            if (*_p).gc.u.type_info & GC_INFO_MASK as uint32_t != 0 {
+            if crate::zend_type_core::flags_any_set((*_p).gc.u.type_info, GC_INFO_MASK as uint32_t) {
                 gc_remove_from_buffer(_p);
             }
             count += 1;
@@ -3536,7 +3536,7 @@ unsafe extern "C" fn gc_remove_nested_data_from_buffer(
                                     == (0 as uint32_t) << GC_INFO_SHIFT
                             {
                                 let mut _p_0: *mut zend_refcounted = ht as *mut zend_refcounted;
-                                if (*_p_0).gc.u.type_info & GC_INFO_MASK as uint32_t != 0 {
+                                if crate::zend_type_core::flags_any_set((*_p_0).gc.u.type_info, GC_INFO_MASK as uint32_t) {
                                     gc_remove_from_buffer(_p_0);
                                 }
                             }
@@ -3686,7 +3686,7 @@ unsafe extern "C" fn gc_call_destructors(
             p = ((*current).ref_0 as uintptr_t & !GC_BITS as uintptr_t) as *mut ::core::ffi::c_void
                 as *mut zend_refcounted;
             (*current).ref_0 = p;
-            if zval_gc_flags((*p).gc.u.type_info) & IS_OBJ_DESTRUCTOR_CALLED as uint32_t == 0 {
+            if crate::zend_type_core::flags_are_clear(zval_gc_flags((*p).gc.u.type_info), IS_OBJ_DESTRUCTOR_CALLED as uint32_t) {
                 if crate::zend_type_core::ptr_is_present(fiber.is_null()) {
                     gc_globals.dtor_idx = idx;
                 }
@@ -3828,7 +3828,7 @@ pub unsafe extern "C" fn zend_gc_collect_cycles() -> ::core::ffi::c_int {
                 break;
             } else {
                 end = gc_globals.first_unused;
-                if gc_flags & GC_HAS_DESTRUCTORS as uint32_t != 0 {
+                if crate::zend_type_core::flags_any_set(gc_flags, GC_HAS_DESTRUCTORS as uint32_t) {
                     should_rerun_gc = 1 as ::core::ffi::c_int != 0;
                     idx = GC_FIRST_ROOT as uint32_t;
                     current = gc_globals.buf.offset(1 as ::core::ffi::c_int as isize);
@@ -4145,7 +4145,7 @@ unsafe extern "C" fn zend_gc_remove_root_tmpvars() {
                             != 0 as ::core::ffi::c_int
                         {
                             let mut _p: *mut zend_refcounted = (*var).value.counted;
-                            if (*_p).gc.u.type_info & GC_INFO_MASK as uint32_t != 0 {
+                            if crate::zend_type_core::flags_any_set((*_p).gc.u.type_info, GC_INFO_MASK as uint32_t) {
                                 gc_remove_from_buffer(_p);
                             }
                         }

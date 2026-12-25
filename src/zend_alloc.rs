@@ -3296,7 +3296,7 @@ unsafe extern "C" fn zend_mm_realloc_heap(
                 b"zend_mm_heap corrupted\0" as *const u8 as *const ::core::ffi::c_char,
             );
         }
-        if info & ZEND_MM_IS_SRUN as zend_mm_page_info != 0 {
+        if crate::zend_type_core::flags_any_set(info, ZEND_MM_IS_SRUN as zend_mm_page_info) {
             let mut old_bin_num: ::core::ffi::c_int = ((info
                 & ZEND_MM_SRUN_BIN_NUM_MASK as zend_mm_page_info)
                 >> ZEND_MM_SRUN_BIN_NUM_OFFSET) as ::core::ffi::c_int;
@@ -3747,7 +3747,7 @@ pub unsafe extern "C" fn zend_mm_gc(mut heap: *mut zend_mm_heap) -> size_t {
             page_num = page_offset.wrapping_div(ZEND_MM_PAGE_SIZE as size_t)
                 as ::core::ffi::c_int;
             info = (*chunk).map[page_num as usize];
-            if info & ZEND_MM_IS_LRUN as zend_mm_page_info != 0 {
+            if crate::zend_type_core::flags_any_set(info, ZEND_MM_IS_LRUN as zend_mm_page_info) {
                 page_num = (page_num as zend_mm_page_info)
                     .wrapping_sub(
                         (info & ZEND_MM_NRUN_OFFSET_MASK as zend_mm_page_info)
@@ -3791,7 +3791,7 @@ pub unsafe extern "C" fn zend_mm_gc(mut heap: *mut zend_mm_heap) -> size_t {
                 page_num = page_offset.wrapping_div(ZEND_MM_PAGE_SIZE as size_t)
                     as ::core::ffi::c_int;
                 info = (*chunk).map[page_num as usize];
-                if info & ZEND_MM_IS_LRUN as zend_mm_page_info != 0 {
+                if crate::zend_type_core::flags_any_set(info, ZEND_MM_IS_LRUN as zend_mm_page_info) {
                     page_num = (page_num as zend_mm_page_info)
                         .wrapping_sub(
                             (info & ZEND_MM_NRUN_OFFSET_MASK as zend_mm_page_info)
@@ -3838,7 +3838,7 @@ pub unsafe extern "C" fn zend_mm_gc(mut heap: *mut zend_mm_heap) -> size_t {
             ) != 0
             {
                 info = (*chunk).map[i as usize];
-                if info & ZEND_MM_IS_SRUN as zend_mm_page_info != 0 {
+                if crate::zend_type_core::flags_any_set(info, ZEND_MM_IS_SRUN as zend_mm_page_info) {
                     let mut bin_num: ::core::ffi::c_int = ((info
                         & ZEND_MM_SRUN_BIN_NUM_MASK as zend_mm_page_info)
                         >> ZEND_MM_SRUN_BIN_NUM_OFFSET) as ::core::ffi::c_int;
@@ -7072,7 +7072,7 @@ pub const ZEND_MM_CUSTOM_HEAP_NONE: ::core::ffi::c_int = 0 as ::core::ffi::c_int
 pub const ZEND_MM_CUSTOM_HEAP_STD: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 #[inline(always)]
 unsafe extern "C" fn zend_string_addref(mut s: *mut zend_string) -> uint32_t {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         return zend_gc_addref(&raw mut (*s).gc);
     }
     return 1 as uint32_t;
@@ -7449,7 +7449,7 @@ unsafe extern "C" fn zend_string_init(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0

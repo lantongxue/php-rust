@@ -1373,7 +1373,7 @@ unsafe extern "C" fn zend_try_inline_call(
                     as ::core::ffi::c_int as uint32_t,
             );
             if (*fcall).opcode as ::core::ffi::c_int == ZEND_INIT_STATIC_METHOD_CALL
-                && (*func).op_array.fn_flags & ZEND_ACC_STATIC as uint32_t == 0
+                && crate::zend_type_core::flags_are_clear((*func).op_array.fn_flags, ZEND_ACC_STATIC as uint32_t)
             {
                 return;
             }

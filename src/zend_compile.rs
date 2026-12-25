@@ -4189,7 +4189,7 @@ unsafe extern "C" fn zend_add_literal_string(mut str: *mut *mut zend_string) -> 
     let mut __s: *mut zend_string = *str;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info =
-        (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -4644,8 +4644,8 @@ pub unsafe extern "C" fn zend_add_class_modifier(
     mut new_flag: uint32_t,
 ) -> uint32_t {
     let mut new_flags: uint32_t = flags | new_flag;
-    if flags & ZEND_ACC_EXPLICIT_ABSTRACT_CLASS as uint32_t != 0
-        && new_flag & ZEND_ACC_EXPLICIT_ABSTRACT_CLASS as uint32_t != 0
+    if crate::zend_type_core::flags_any_set(flags, ZEND_ACC_EXPLICIT_ABSTRACT_CLASS as uint32_t)
+        && crate::zend_type_core::flags_any_set(new_flag, ZEND_ACC_EXPLICIT_ABSTRACT_CLASS as uint32_t)
     {
         zend_throw_exception(
             zend_ce_compile_error,
@@ -4655,7 +4655,7 @@ pub unsafe extern "C" fn zend_add_class_modifier(
         );
         return 0 as uint32_t;
     }
-    if flags & ZEND_ACC_FINAL as uint32_t != 0 && new_flag & ZEND_ACC_FINAL as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(flags, ZEND_ACC_FINAL as uint32_t) && crate::zend_type_core::flags_any_set(new_flag, ZEND_ACC_FINAL as uint32_t) {
         zend_throw_exception(
             zend_ce_compile_error,
             b"Multiple final modifiers are not allowed\0" as *const u8
@@ -4664,8 +4664,8 @@ pub unsafe extern "C" fn zend_add_class_modifier(
         );
         return 0 as uint32_t;
     }
-    if flags & ZEND_ACC_READONLY_CLASS as uint32_t != 0
-        && new_flag & ZEND_ACC_READONLY_CLASS as uint32_t != 0
+    if crate::zend_type_core::flags_any_set(flags, ZEND_ACC_READONLY_CLASS as uint32_t)
+        && crate::zend_type_core::flags_any_set(new_flag, ZEND_ACC_READONLY_CLASS as uint32_t)
     {
         zend_throw_exception(
             zend_ce_compile_error,
@@ -4675,8 +4675,8 @@ pub unsafe extern "C" fn zend_add_class_modifier(
         );
         return 0 as uint32_t;
     }
-    if new_flags & ZEND_ACC_EXPLICIT_ABSTRACT_CLASS as uint32_t != 0
-        && new_flags & ZEND_ACC_FINAL as uint32_t != 0
+    if crate::zend_type_core::flags_any_set(new_flags, ZEND_ACC_EXPLICIT_ABSTRACT_CLASS as uint32_t)
+        && crate::zend_type_core::flags_any_set(new_flags, ZEND_ACC_FINAL as uint32_t)
     {
         zend_throw_exception(
             zend_ce_compile_error,
@@ -4694,7 +4694,7 @@ pub unsafe extern "C" fn zend_add_anonymous_class_modifier(
     mut new_flag: uint32_t,
 ) -> uint32_t {
     let mut new_flags: uint32_t = flags | new_flag;
-    if new_flag & ZEND_ACC_EXPLICIT_ABSTRACT_CLASS as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(new_flag, ZEND_ACC_EXPLICIT_ABSTRACT_CLASS as uint32_t) {
         zend_throw_exception(
             zend_ce_compile_error,
             b"Cannot use the abstract modifier on an anonymous class\0" as *const u8
@@ -4703,7 +4703,7 @@ pub unsafe extern "C" fn zend_add_anonymous_class_modifier(
         );
         return 0 as uint32_t;
     }
-    if new_flag & ZEND_ACC_FINAL as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(new_flag, ZEND_ACC_FINAL as uint32_t) {
         zend_throw_exception(
             zend_ce_compile_error,
             b"Cannot use the final modifier on an anonymous class\0" as *const u8
@@ -4712,8 +4712,8 @@ pub unsafe extern "C" fn zend_add_anonymous_class_modifier(
         );
         return 0 as uint32_t;
     }
-    if flags & ZEND_ACC_READONLY_CLASS as uint32_t != 0
-        && new_flag & ZEND_ACC_READONLY_CLASS as uint32_t != 0
+    if crate::zend_type_core::flags_any_set(flags, ZEND_ACC_READONLY_CLASS as uint32_t)
+        && crate::zend_type_core::flags_any_set(new_flag, ZEND_ACC_READONLY_CLASS as uint32_t)
     {
         zend_throw_exception(
             zend_ce_compile_error,
@@ -4732,7 +4732,7 @@ pub unsafe extern "C" fn zend_add_member_modifier(
     mut target: zend_modifier_target,
 ) -> uint32_t {
     let mut new_flags: uint32_t = flags | new_flag;
-    if flags & ZEND_ACC_PPP_MASK as uint32_t != 0 && new_flag & ZEND_ACC_PPP_MASK as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(flags, ZEND_ACC_PPP_MASK as uint32_t) && crate::zend_type_core::flags_any_set(new_flag, ZEND_ACC_PPP_MASK as uint32_t) {
         zend_throw_exception(
             zend_ce_compile_error,
             b"Multiple access type modifiers are not allowed\0" as *const u8
@@ -4741,7 +4741,7 @@ pub unsafe extern "C" fn zend_add_member_modifier(
         );
         return 0 as uint32_t;
     }
-    if new_flags & ZEND_ACC_ABSTRACT as uint32_t != 0 && new_flags & ZEND_ACC_FINAL as uint32_t != 0
+    if crate::zend_type_core::flags_any_set(new_flags, ZEND_ACC_ABSTRACT as uint32_t) && crate::zend_type_core::flags_any_set(new_flags, ZEND_ACC_FINAL as uint32_t)
     {
         if target as ::core::ffi::c_uint
             == ZEND_MODIFIER_TARGET_METHOD as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -4771,8 +4771,8 @@ pub unsafe extern "C" fn zend_add_member_modifier(
         || target as ::core::ffi::c_uint
             == ZEND_MODIFIER_TARGET_CPP as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        if flags & ZEND_ACC_PPP_SET_MASK as uint32_t != 0
-            && new_flag & ZEND_ACC_PPP_SET_MASK as uint32_t != 0
+        if crate::zend_type_core::flags_any_set(flags, ZEND_ACC_PPP_SET_MASK as uint32_t)
+            && crate::zend_type_core::flags_any_set(new_flag, ZEND_ACC_PPP_SET_MASK as uint32_t)
         {
             zend_throw_exception(
                 zend_ce_compile_error,
@@ -5226,8 +5226,8 @@ pub unsafe extern "C" fn zend_bind_class_in_slot(
     mut lc_parent_name: *mut zend_string,
 ) -> *mut zend_class_entry {
     let mut ce: *mut zend_class_entry = (*class_table_slot).value.ptr as *mut zend_class_entry;
-    let mut is_preloaded: bool = (*ce).ce_flags & ZEND_ACC_PRELOADED as uint32_t != 0
-        && compiler_globals.compiler_options & ZEND_COMPILE_PRELOAD as uint32_t == 0;
+    let mut is_preloaded: bool = crate::zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_PRELOADED as uint32_t)
+        && crate::zend_type_core::flags_are_clear(compiler_globals.compiler_options, ZEND_COMPILE_PRELOAD as uint32_t);
     let mut success: bool = false;
     if !is_preloaded as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         success = !zend_hash_set_bucket_key(
@@ -5252,7 +5252,7 @@ pub unsafe extern "C" fn zend_bind_class_in_slot(
         zend_class_redeclaration_error(E_COMPILE_ERROR, old_class);
         return ::core::ptr::null_mut::<zend_class_entry>();
     }
-    if (*ce).ce_flags & ZEND_ACC_LINKED as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_LINKED as uint32_t) {
         zend_observer_class_linked_notify(ce, (*lcname).value.str_0 as *mut zend_string);
         return ce;
     }
@@ -5458,7 +5458,7 @@ pub unsafe extern "C" fn zend_type_to_string_resolved(
         );
         return str;
     }
-    if type_mask & MAY_BE_STATIC as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(type_mask, MAY_BE_STATIC as uint32_t) {
         let mut name_0: *mut zend_string = *zend_known_strings
             .offset(ZEND_STR_STATIC as ::core::ffi::c_int as isize)
             as *mut zend_string;
@@ -5472,7 +5472,7 @@ pub unsafe extern "C" fn zend_type_to_string_resolved(
         }
         str = add_type_string(str, name_0, false_0 != 0);
     }
-    if type_mask & MAY_BE_CALLABLE as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(type_mask, MAY_BE_CALLABLE as uint32_t) {
         str = add_type_string(
             str,
             *zend_known_strings.offset(ZEND_STR_CALLABLE as ::core::ffi::c_int as isize)
@@ -5480,7 +5480,7 @@ pub unsafe extern "C" fn zend_type_to_string_resolved(
             false_0 != 0,
         );
     }
-    if type_mask & MAY_BE_OBJECT as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(type_mask, MAY_BE_OBJECT as uint32_t) {
         str = add_type_string(
             str,
             *zend_known_strings.offset(ZEND_STR_OBJECT as ::core::ffi::c_int as isize)
@@ -5488,7 +5488,7 @@ pub unsafe extern "C" fn zend_type_to_string_resolved(
             false_0 != 0,
         );
     }
-    if type_mask & MAY_BE_ARRAY as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(type_mask, MAY_BE_ARRAY as uint32_t) {
         str = add_type_string(
             str,
             *zend_known_strings.offset(ZEND_STR_ARRAY as ::core::ffi::c_int as isize)
@@ -5496,7 +5496,7 @@ pub unsafe extern "C" fn zend_type_to_string_resolved(
             false_0 != 0,
         );
     }
-    if type_mask & MAY_BE_STRING as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(type_mask, MAY_BE_STRING as uint32_t) {
         str = add_type_string(
             str,
             *zend_known_strings.offset(ZEND_STR_STRING as ::core::ffi::c_int as isize)
@@ -5504,7 +5504,7 @@ pub unsafe extern "C" fn zend_type_to_string_resolved(
             false_0 != 0,
         );
     }
-    if type_mask & MAY_BE_LONG as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(type_mask, MAY_BE_LONG as uint32_t) {
         str = add_type_string(
             str,
             *zend_known_strings.offset(ZEND_STR_INT as ::core::ffi::c_int as isize)
@@ -5512,7 +5512,7 @@ pub unsafe extern "C" fn zend_type_to_string_resolved(
             false_0 != 0,
         );
     }
-    if type_mask & MAY_BE_DOUBLE as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(type_mask, MAY_BE_DOUBLE as uint32_t) {
         str = add_type_string(
             str,
             *zend_known_strings.offset(ZEND_STR_FLOAT as ::core::ffi::c_int as isize)
@@ -5527,14 +5527,14 @@ pub unsafe extern "C" fn zend_type_to_string_resolved(
                 as *mut zend_string,
             false_0 != 0,
         );
-    } else if type_mask & MAY_BE_FALSE as uint32_t != 0 {
+    } else if crate::zend_type_core::flags_any_set(type_mask, MAY_BE_FALSE as uint32_t) {
         str = add_type_string(
             str,
             *zend_known_strings.offset(ZEND_STR_FALSE as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             false_0 != 0,
         );
-    } else if type_mask & MAY_BE_TRUE as uint32_t != 0 {
+    } else if crate::zend_type_core::flags_any_set(type_mask, MAY_BE_TRUE as uint32_t) {
         str = add_type_string(
             str,
             *zend_known_strings.offset(ZEND_STR_TRUE as ::core::ffi::c_int as isize)
@@ -5542,7 +5542,7 @@ pub unsafe extern "C" fn zend_type_to_string_resolved(
             false_0 != 0,
         );
     }
-    if type_mask & MAY_BE_VOID as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(type_mask, MAY_BE_VOID as uint32_t) {
         str = add_type_string(
             str,
             *zend_known_strings.offset(ZEND_STR_VOID as ::core::ffi::c_int as isize)
@@ -5550,7 +5550,7 @@ pub unsafe extern "C" fn zend_type_to_string_resolved(
             false_0 != 0,
         );
     }
-    if type_mask & MAY_BE_NEVER as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(type_mask, MAY_BE_NEVER as uint32_t) {
         str = add_type_string(
             str,
             *zend_known_strings.offset(ZEND_STR_NEVER as ::core::ffi::c_int as isize)
@@ -5558,7 +5558,7 @@ pub unsafe extern "C" fn zend_type_to_string_resolved(
             false_0 != 0,
         );
     }
-    if type_mask & MAY_BE_NULL as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(type_mask, MAY_BE_NULL as uint32_t) {
         let mut is_union: bool = crate::zend_type_core::ptr_is_absent(str.is_null())
             || !memchr(
                 &raw mut (*str).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
@@ -5636,7 +5636,7 @@ unsafe extern "C" fn zend_mark_function_as_generator() {
                 as *const ::core::ffi::c_char,
         );
     }
-    if (*compiler_globals.active_op_array).fn_flags & ZEND_ACC_HAS_RETURN_TYPE as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set((*compiler_globals.active_op_array).fn_flags, ZEND_ACC_HAS_RETURN_TYPE as uint32_t) {
         let return_type: zend_type = (*(*compiler_globals.active_op_array)
             .arg_info
             .offset(-(1 as ::core::ffi::c_int) as isize))
@@ -5855,7 +5855,7 @@ unsafe extern "C" fn can_ct_eval_const(mut c: *mut zend_constant) -> bool {
             & ZEND_COMPILE_NO_PERSISTENT_CONSTANT_SUBSTITUTION as uint32_t
             == 0
         && !((*c).value.u2.constant_flags & 0xff as uint32_t & CONST_NO_FILE_CACHE as uint32_t != 0
-            && compiler_globals.compiler_options & ZEND_COMPILE_WITH_FILE_CACHE as uint32_t != 0)
+            && crate::zend_type_core::flags_any_set(compiler_globals.compiler_options, ZEND_COMPILE_WITH_FILE_CACHE as uint32_t))
     {
         return crate::zend_type_core::c_bool_is_true(1);
     }
@@ -5927,7 +5927,7 @@ unsafe extern "C" fn zend_is_scope_known() -> bool {
     if crate::zend_type_core::ptr_is_absent(compiler_globals.active_op_array.is_null()) {
         return crate::zend_type_core::c_bool_is_true(0);
     }
-    if (*compiler_globals.active_op_array).fn_flags & ZEND_ACC_CLOSURE as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set((*compiler_globals.active_op_array).fn_flags, ZEND_ACC_CLOSURE as uint32_t) {
         return crate::zend_type_core::c_bool_is_true(0);
     }
     if crate::zend_type_core::ptr_is_absent(compiler_globals.active_class_entry.is_null()) {
@@ -6075,7 +6075,7 @@ unsafe extern "C" fn zend_try_compile_const_expr_resolve_class_name(
                 let mut __z: *mut zval = zv;
                 let mut __s: *mut zend_string = (*compiler_globals.active_class_entry).name;
                 (*__z).value.str_0 = __s as *mut zend_string;
-                if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
                     zend_gc_addref(&raw mut (*__s).gc);
@@ -6098,7 +6098,7 @@ unsafe extern "C" fn zend_try_compile_const_expr_resolve_class_name(
                     .c2rust_unnamed
                     .parent_name;
                 (*__z_0).value.str_0 = __s_0 as *mut zend_string;
-                if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
                     zend_gc_addref(&raw mut (*__s_0).gc);
@@ -6114,7 +6114,7 @@ unsafe extern "C" fn zend_try_compile_const_expr_resolve_class_name(
             let mut __s_1: *mut zend_string = zend_resolve_class_name_ast(class_ast);
             (*__z_1).value.str_0 = __s_1 as *mut zend_string;
             (*__z_1).u1.type_info =
-                (if zval_gc_flags((*__s_1).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     IS_INTERNED_STRING_EX
                 } else {
                     IS_STRING_EX
@@ -6130,13 +6130,13 @@ unsafe extern "C" fn zend_verify_ct_const_access(
     mut c: *mut zend_class_constant,
     mut scope: *mut zend_class_entry,
 ) -> bool {
-    if (*c).value.u2.constant_flags & ZEND_ACC_DEPRECATED as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set((*c).value.u2.constant_flags, ZEND_ACC_DEPRECATED as uint32_t) {
         return crate::zend_type_core::c_bool_is_true(0);
     } else if (*(*c).ce).ce_flags & ZEND_ACC_TRAIT as uint32_t != 0 {
         return crate::zend_type_core::c_bool_is_true(0);
-    } else if (*c).value.u2.constant_flags & ZEND_ACC_PUBLIC as uint32_t != 0 {
+    } else if crate::zend_type_core::flags_any_set((*c).value.u2.constant_flags, ZEND_ACC_PUBLIC as uint32_t) {
         return crate::zend_type_core::c_bool_is_true(1);
-    } else if (*c).value.u2.constant_flags & ZEND_ACC_PRIVATE as uint32_t != 0 {
+    } else if crate::zend_type_core::flags_any_set((*c).value.u2.constant_flags, ZEND_ACC_PRIVATE as uint32_t) {
         return (*c).ce == scope;
     } else {
         let mut ce: *mut zend_class_entry = (*c).ce;
@@ -6147,7 +6147,7 @@ unsafe extern "C" fn zend_verify_ct_const_access(
             if crate::zend_type_core::ptr_is_absent((*ce).c2rust_unnamed.parent.is_null()) {
                 break;
             }
-            if (*ce).ce_flags & ZEND_ACC_RESOLVED_PARENT as uint32_t != 0 {
+            if crate::zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_RESOLVED_PARENT as uint32_t) {
                 ce = (*ce).c2rust_unnamed.parent;
             } else {
                 ce = zend_hash_find_ptr_lc(
@@ -6276,7 +6276,7 @@ unsafe extern "C" fn zend_add_to_list(
 }
 unsafe extern "C" fn zend_do_extended_stmt(mut result: *mut znode) {
     let mut opline: *mut zend_op = ::core::ptr::null_mut::<zend_op>();
-    if compiler_globals.compiler_options & ZEND_COMPILE_EXTENDED_STMT as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear(compiler_globals.compiler_options, ZEND_COMPILE_EXTENDED_STMT as uint32_t) {
         return;
     }
     opline = get_next_op();
@@ -6298,7 +6298,7 @@ unsafe extern "C" fn zend_do_extended_stmt(mut result: *mut znode) {
 }
 unsafe extern "C" fn zend_do_extended_fcall_begin() {
     let mut opline: *mut zend_op = ::core::ptr::null_mut::<zend_op>();
-    if compiler_globals.compiler_options & ZEND_COMPILE_EXTENDED_FCALL as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear(compiler_globals.compiler_options, ZEND_COMPILE_EXTENDED_FCALL as uint32_t) {
         return;
     }
     opline = get_next_op();
@@ -6306,7 +6306,7 @@ unsafe extern "C" fn zend_do_extended_fcall_begin() {
 }
 unsafe extern "C" fn zend_do_extended_fcall_end() {
     let mut opline: *mut zend_op = ::core::ptr::null_mut::<zend_op>();
-    if compiler_globals.compiler_options & ZEND_COMPILE_EXTENDED_FCALL as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear(compiler_globals.compiler_options, ZEND_COMPILE_EXTENDED_FCALL as uint32_t) {
         return;
     }
     opline = get_next_op();
@@ -6458,7 +6458,7 @@ pub unsafe extern "C" fn zend_initialize_class_data(
     let mut persistent_hashes: bool = (*ce).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_CLASS;
     (*ce).refcount = 1 as ::core::ffi::c_int;
     (*ce).ce_flags = ZEND_ACC_CONSTANTS_UPDATED as uint32_t;
-    if compiler_globals.compiler_options & ZEND_COMPILE_GUARDS as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(compiler_globals.compiler_options, ZEND_COMPILE_GUARDS as uint32_t) {
         (*ce).ce_flags |= ZEND_ACC_USE_GUARDS as uint32_t;
     }
     (*ce).default_properties_table = ::core::ptr::null_mut::<zval>();
@@ -6570,7 +6570,7 @@ pub unsafe extern "C" fn zend_ast_append_str(
     let mut __s: *mut zend_string = result;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info =
-        (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -7302,8 +7302,8 @@ pub unsafe extern "C" fn zend_emit_final_return(mut return_one: bool) {
     let mut returns_reference: bool = (*compiler_globals.active_op_array).fn_flags
         & ZEND_ACC_RETURN_REFERENCE as uint32_t
         != 0 as uint32_t;
-    if (*compiler_globals.active_op_array).fn_flags & ZEND_ACC_HAS_RETURN_TYPE as uint32_t != 0
-        && (*compiler_globals.active_op_array).fn_flags & ZEND_ACC_GENERATOR as uint32_t == 0
+    if crate::zend_type_core::flags_any_set((*compiler_globals.active_op_array).fn_flags, ZEND_ACC_HAS_RETURN_TYPE as uint32_t)
+        && crate::zend_type_core::flags_are_clear((*compiler_globals.active_op_array).fn_flags, ZEND_ACC_GENERATOR as uint32_t)
     {
         let mut return_info: *mut zend_arg_info = (*compiler_globals.active_op_array)
             .arg_info
@@ -7484,7 +7484,7 @@ unsafe extern "C" fn zend_compile_class_ref(
                 let mut __s: *mut zend_string = zend_resolve_class_name(name, 0 as uint32_t);
                 (*__z).value.str_0 = __s as *mut zend_string;
                 (*__z).u1.type_info =
-                    (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX
@@ -7512,7 +7512,7 @@ unsafe extern "C" fn zend_compile_class_ref(
         let mut __s_0: *mut zend_string = zend_resolve_class_name_ast(name_ast);
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
         (*__z_0).u1.type_info =
-            (if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+            (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 IS_INTERNED_STRING_EX
             } else {
                 IS_STRING_EX
@@ -7526,7 +7526,7 @@ unsafe extern "C" fn zend_compile_class_ref(
         let mut __s_1: *mut zend_string = zend_resolve_class_name_ast(name_ast);
         (*__z_1).value.str_0 = __s_1 as *mut zend_string;
         (*__z_1).u1.type_info =
-            (if zval_gc_flags((*__s_1).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+            (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 IS_INTERNED_STRING_EX
             } else {
                 IS_STRING_EX
@@ -7712,11 +7712,11 @@ unsafe extern "C" fn this_guaranteed_exists() -> bool {
     let mut ctx: *mut zend_oparray_context = &raw mut compiler_globals.context;
     while crate::zend_type_core::ptr_is_present(ctx.is_null()) {
         let mut op_array: *mut zend_op_array = (*ctx).op_array;
-        if (*op_array).fn_flags & ZEND_ACC_STATIC as uint32_t != 0 {
+        if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_STATIC as uint32_t) {
             return false_0 != 0;
         } else if crate::zend_type_core::ptr_is_present((*op_array).scope.is_null()) {
             return true_0 != 0;
-        } else if (*op_array).fn_flags & ZEND_ACC_CLOSURE as uint32_t == 0 {
+        } else if crate::zend_type_core::flags_are_clear((*op_array).fn_flags, ZEND_ACC_CLOSURE as uint32_t) {
             return false_0 != 0;
         }
         ctx = (*ctx).prev as *mut zend_oparray_context;
@@ -8919,7 +8919,7 @@ unsafe extern "C" fn zend_compile_args(
                 );
             }
             may_have_undef = crate::zend_type_core::c_bool_is_true(1);
-            if crate::zend_type_core::ptr_is_absent(fbc.is_null()) || (*fbc).common.fn_flags & ZEND_ACC_VARIADIC as uint32_t != 0 {
+            if crate::zend_type_core::ptr_is_absent(fbc.is_null()) || crate::zend_type_core::flags_any_set((*fbc).common.fn_flags, ZEND_ACC_VARIADIC as uint32_t) {
                 *may_have_extra_named_args = crate::zend_type_core::c_bool_is_true(1);
             }
             uses_arg_unpack = crate::zend_type_core::c_bool_is_true(1);
@@ -8959,7 +8959,7 @@ unsafe extern "C" fn zend_compile_args(
                     } else {
                         may_have_undef = crate::zend_type_core::c_bool_is_true(1);
                         if arg_num == -(1 as ::core::ffi::c_int) as uint32_t
-                            && (*fbc).common.fn_flags & ZEND_ACC_VARIADIC as uint32_t != 0
+                            && crate::zend_type_core::flags_any_set((*fbc).common.fn_flags, ZEND_ACC_VARIADIC as uint32_t)
                         {
                             *may_have_extra_named_args = crate::zend_type_core::c_bool_is_true(1);
                         }
@@ -9300,7 +9300,7 @@ unsafe extern "C" fn zend_compile_function_name(
     );
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info =
-        (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -9592,7 +9592,7 @@ unsafe extern "C" fn zend_compile_func_defined(
     let mut __s: *mut zend_string = name;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info =
-        (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -9666,7 +9666,7 @@ unsafe extern "C" fn zend_compile_func_ord(
 }
 unsafe extern "C" fn fbc_is_finalized(mut fbc: *mut zend_function) -> bool {
     return !((*fbc).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION)
-        || (*fbc).common.fn_flags & ZEND_ACC_DONE_PASS_TWO as uint32_t != 0;
+        || crate::zend_type_core::flags_any_set((*fbc).common.fn_flags, ZEND_ACC_DONE_PASS_TWO as uint32_t);
 }
 unsafe extern "C" fn zend_compile_ignore_class(
     mut ce: *mut zend_class_entry,
@@ -9676,7 +9676,7 @@ unsafe extern "C" fn zend_compile_ignore_class(
         return compiler_globals.compiler_options & ZEND_COMPILE_IGNORE_INTERNAL_CLASSES as uint32_t
             != 0;
     } else {
-        return compiler_globals.compiler_options & ZEND_COMPILE_IGNORE_OTHER_FILES as uint32_t != 0
+        return crate::zend_type_core::flags_any_set(compiler_globals.compiler_options, ZEND_COMPILE_IGNORE_OTHER_FILES as uint32_t)
             && (*ce).info.user.filename != filename;
     };
 }
@@ -9691,7 +9691,7 @@ unsafe extern "C" fn zend_compile_ignore_function(
     } else {
         return compiler_globals.compiler_options & ZEND_COMPILE_IGNORE_USER_FUNCTIONS as uint32_t
             != 0
-            || compiler_globals.compiler_options & ZEND_COMPILE_IGNORE_OTHER_FILES as uint32_t != 0
+            || crate::zend_type_core::flags_any_set(compiler_globals.compiler_options, ZEND_COMPILE_IGNORE_OTHER_FILES as uint32_t)
                 && (*fbc).op_array.filename != filename;
     };
 }
@@ -9741,7 +9741,7 @@ unsafe extern "C" fn zend_try_compile_ct_bound_init_user_func(
     let mut __s: *mut zend_string = lcname;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info =
-        (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -9786,7 +9786,7 @@ unsafe extern "C" fn zend_compile_init_user_func(
         zend_string_copy(orig_func_name as *mut zend_string) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info =
-        (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -10023,7 +10023,7 @@ unsafe extern "C" fn zend_compile_assert(
             let mut __z: *mut zval = &raw mut name_node.u.constant;
             let mut __s: *mut zend_string = name;
             (*__z).value.str_0 = __s as *mut zend_string;
-            if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+            if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             } else {
                 zend_gc_addref(&raw mut (*__s).gc);
@@ -11303,7 +11303,7 @@ unsafe extern "C" fn zend_try_compile_special_func(
     mut fbc: *mut zend_function,
     mut type_0: uint32_t,
 ) -> zend_result {
-    if compiler_globals.compiler_options & ZEND_COMPILE_NO_BUILTINS as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(compiler_globals.compiler_options, ZEND_COMPILE_NO_BUILTINS as uint32_t) {
         return FAILURE;
     }
     if (*fbc).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION {
@@ -11597,7 +11597,7 @@ unsafe extern "C" fn zend_compile_call(
     let mut __s: *mut zend_string = lcname;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info =
-        (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -11752,10 +11752,10 @@ unsafe extern "C" fn zend_get_compatible_func_or_null(
     {
         return fbc;
     }
-    if (*fbc).common.fn_flags & ZEND_ACC_PRIVATE as uint32_t == 0
+    if crate::zend_type_core::flags_are_clear((*fbc).common.fn_flags, ZEND_ACC_PRIVATE as uint32_t)
         && (*(*fbc).common.scope).ce_flags & ZEND_ACC_LINKED as uint32_t != 0
         && (crate::zend_type_core::ptr_is_absent(compiler_globals.active_class_entry.is_null())
-            || (*compiler_globals.active_class_entry).ce_flags & ZEND_ACC_LINKED as uint32_t != 0)
+            || crate::zend_type_core::flags_any_set((*compiler_globals.active_class_entry).ce_flags, ZEND_ACC_LINKED as uint32_t))
         && zend_check_protected(
             (if crate::zend_type_core::ptr_is_present((*fbc).common.prototype.is_null()) {
                 (*(*fbc).common.prototype).common.scope
@@ -12396,7 +12396,7 @@ unsafe extern "C" fn zend_compile_return(mut ast: *mut zend_ast) {
     } else {
         zend_compile_expr(&raw mut expr_node, expr_ast);
     }
-    if (*compiler_globals.active_op_array).fn_flags & ZEND_ACC_HAS_FINALLY_BLOCK as uint32_t != 0
+    if crate::zend_type_core::flags_any_set((*compiler_globals.active_op_array).fn_flags, ZEND_ACC_HAS_FINALLY_BLOCK as uint32_t)
         && (expr_node.op_type as ::core::ffi::c_int == IS_CV
             || by_ref as ::core::ffi::c_int != 0
                 && expr_node.op_type as ::core::ffi::c_int == IS_VAR)
@@ -12419,7 +12419,7 @@ unsafe extern "C" fn zend_compile_return(mut ast: *mut zend_ast) {
         }
     }
     if !is_generator
-        && (*compiler_globals.active_op_array).fn_flags & ZEND_ACC_HAS_RETURN_TYPE as uint32_t != 0
+        && crate::zend_type_core::flags_any_set((*compiler_globals.active_op_array).fn_flags, ZEND_ACC_HAS_RETURN_TYPE as uint32_t)
     {
         zend_emit_return_type_check(
             if crate::zend_type_core::ptr_is_present(expr_ast.is_null()) {
@@ -12444,7 +12444,7 @@ unsafe extern "C" fn zend_compile_return(mut ast: *mut zend_ast) {
     if by_ref as ::core::ffi::c_int != 0
         && opnum_before_finally != get_next_op_number()
         && !is_generator
-        && (*compiler_globals.active_op_array).fn_flags & ZEND_ACC_HAS_RETURN_TYPE as uint32_t != 0
+        && crate::zend_type_core::flags_any_set((*compiler_globals.active_op_array).fn_flags, ZEND_ACC_HAS_RETURN_TYPE as uint32_t)
     {
         zend_emit_return_type_check(
             if crate::zend_type_core::ptr_is_present(expr_ast.is_null()) {
@@ -13316,7 +13316,7 @@ unsafe extern "C" fn should_use_jumptable(
     mut cases: *mut zend_ast_list,
     mut jumptable_type: uint8_t,
 ) -> bool {
-    if compiler_globals.compiler_options & ZEND_COMPILE_NO_JUMPTABLES as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(compiler_globals.compiler_options, ZEND_COMPILE_NO_JUMPTABLES as uint32_t) {
         return crate::zend_type_core::c_bool_is_true(0);
     }
     if jumptable_type as ::core::ffi::c_int == IS_LONG {
@@ -15397,9 +15397,9 @@ unsafe extern "C" fn zend_compile_typename_ex(
                         &raw mut (*overlap_type_str).val as *mut ::core::ffi::c_char,
                     );
                 }
-                if type_mask & MAY_BE_TRUE as uint32_t != 0
+                if crate::zend_type_core::flags_any_set(type_mask, MAY_BE_TRUE as uint32_t)
                     && single_type_mask == MAY_BE_FALSE as uint32_t
-                    || type_mask & MAY_BE_FALSE as uint32_t != 0
+                    || crate::zend_type_core::flags_any_set(type_mask, MAY_BE_FALSE as uint32_t)
                         && single_type_mask == MAY_BE_TRUE as uint32_t
                 {
                     zend_error_noreturn(
@@ -15482,10 +15482,10 @@ unsafe extern "C" fn zend_compile_typename_ex(
             _efree(type_list as *mut ::core::ffi::c_void);
         }
         let mut type_mask_0: uint32_t = type_0.type_mask;
-        if type_mask_0 & MAY_BE_OBJECT as uint32_t != 0
+        if crate::zend_type_core::flags_any_set(type_mask_0, MAY_BE_OBJECT as uint32_t)
             && (!has_only_iterable_class
                 && type_0.type_mask & _ZEND_TYPE_KIND_MASK as uint32_t != 0 as uint32_t
-                || type_mask_0 & MAY_BE_STATIC as uint32_t != 0)
+                || crate::zend_type_core::flags_any_set(type_mask_0, MAY_BE_STATIC as uint32_t))
         {
             let mut type_str: *mut zend_string = zend_type_to_string(type_0);
             zend_error_noreturn(
@@ -15632,7 +15632,7 @@ unsafe extern "C" fn zend_compile_typename_ex(
                 as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if type_mask_1 & MAY_BE_NULL as uint32_t != 0 && is_marked_nullable as ::core::ffi::c_int != 0 {
+    if crate::zend_type_core::flags_any_set(type_mask_1, MAY_BE_NULL as uint32_t) && is_marked_nullable as ::core::ffi::c_int != 0 {
         zend_error_noreturn(
             E_COMPILE_ERROR,
             b"null cannot be marked as nullable\0" as *const u8 as *const ::core::ffi::c_char,
@@ -15640,7 +15640,7 @@ unsafe extern "C" fn zend_compile_typename_ex(
     }
     if force_allow_null as ::core::ffi::c_int != 0
         && !is_marked_nullable
-        && type_mask_1 & MAY_BE_NULL as uint32_t == 0
+        && crate::zend_type_core::flags_are_clear(type_mask_1, MAY_BE_NULL as uint32_t)
     {
         *forced_allow_null = true_0 != 0;
     }
@@ -15649,7 +15649,7 @@ unsafe extern "C" fn zend_compile_typename_ex(
         type_0.type_mask |= MAY_BE_NULL as uint32_t;
         type_mask_1 = type_0.type_mask & _ZEND_TYPE_MAY_BE_MASK as uint32_t;
     }
-    if type_mask_1 & MAY_BE_VOID as uint32_t != 0
+    if crate::zend_type_core::flags_any_set(type_mask_1, MAY_BE_VOID as uint32_t)
         && (type_0.type_mask & _ZEND_TYPE_KIND_MASK as uint32_t != 0 as uint32_t
             || type_mask_1 != MAY_BE_VOID as uint32_t)
     {
@@ -15659,7 +15659,7 @@ unsafe extern "C" fn zend_compile_typename_ex(
                 as *const ::core::ffi::c_char,
         );
     }
-    if type_mask_1 & MAY_BE_NEVER as uint32_t != 0
+    if crate::zend_type_core::flags_any_set(type_mask_1, MAY_BE_NEVER as uint32_t)
         && (type_0.type_mask & _ZEND_TYPE_KIND_MASK as uint32_t != 0 as uint32_t
             || type_mask_1 != MAY_BE_NEVER as uint32_t)
     {
@@ -15685,7 +15685,7 @@ unsafe extern "C" fn zend_is_valid_default_value(
     {
         return crate::zend_type_core::c_bool_is_true(1);
     }
-    if type_0.type_mask & MAY_BE_DOUBLE as uint32_t != 0
+    if crate::zend_type_core::flags_any_set(type_0.type_mask, MAY_BE_DOUBLE as uint32_t)
         && zval_get_type(value) as ::core::ffi::c_int == IS_LONG
     {
         convert_to_double(value);
@@ -15928,7 +15928,7 @@ unsafe extern "C" fn zend_compile_attributes(
                         }
                         run_validator = false_0 != 0;
                     }
-                    if (*config).flags & ZEND_ATTRIBUTE_IS_REPEATABLE as uint32_t == 0 {
+                    if crate::zend_type_core::flags_are_clear((*config).flags, ZEND_ATTRIBUTE_IS_REPEATABLE as uint32_t) {
                         if zend_is_attribute_repeated(*attributes, attr) {
                             zend_error_noreturn(
                                 E_ERROR,
@@ -16056,7 +16056,7 @@ unsafe extern "C" fn zend_property_is_virtual(
     mut hooks_ast: *mut zend_ast,
     mut flags: uint32_t,
 ) -> bool {
-    if (*ce).ce_flags & ZEND_ACC_INTERFACE as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_INTERFACE as uint32_t) {
         return true_0 != 0;
     }
     if crate::zend_type_core::ptr_is_absent(hooks_ast.is_null()) {
@@ -16155,7 +16155,7 @@ unsafe extern "C" fn zend_compile_params(
             .type_mask
             & (1 as uint32_t) << 14 as ::core::ffi::c_int
             != 0 as uint32_t
-            && (*op_array).fn_flags & ZEND_ACC_RETURN_REFERENCE as uint32_t != 0
+            && crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_RETURN_REFERENCE as uint32_t)
         {
             let mut func_name: *mut zend_string =
                 get_function_or_method_name(op_array as *mut zend_function);
@@ -16279,7 +16279,7 @@ unsafe extern "C" fn zend_compile_params(
                 .context
                 .has_assigned_to_http_response_header = true_0 != 0;
         }
-        if (*op_array).fn_flags & ZEND_ACC_VARIADIC as uint32_t != 0 {
+        if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_VARIADIC as uint32_t) {
             zend_error_noreturn(
                 E_COMPILE_ERROR,
                 b"Only the last parameter can be variadic\0" as *const u8
@@ -16357,14 +16357,14 @@ unsafe extern "C" fn zend_compile_params(
                 );
                 zend_string_release(func_name_0 as *mut zend_string);
             }
-            if (*arg_info).type_0.type_mask & MAY_BE_VOID as uint32_t != 0 {
+            if crate::zend_type_core::flags_any_set((*arg_info).type_0.type_mask, MAY_BE_VOID as uint32_t) {
                 zend_error_noreturn(
                     E_COMPILE_ERROR,
                     b"void cannot be used as a parameter type\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
             }
-            if (*arg_info).type_0.type_mask & MAY_BE_NEVER as uint32_t != 0 {
+            if crate::zend_type_core::flags_any_set((*arg_info).type_0.type_mask, MAY_BE_NEVER as uint32_t) {
                 zend_error_noreturn(
                     E_COMPILE_ERROR,
                     b"never cannot be used as a parameter type\0" as *const u8
@@ -16473,7 +16473,7 @@ unsafe extern "C" fn zend_compile_params(
                 );
             }
             if (*op_array_0).fn_flags & ZEND_ACC_ABSTRACT as uint32_t != 0
-                || (*scope).ce_flags & ZEND_ACC_INTERFACE as uint32_t != 0
+                || crate::zend_type_core::flags_any_set((*scope).ce_flags, ZEND_ACC_INTERFACE as uint32_t)
             {
                 zend_error_noreturn(
                     E_COMPILE_ERROR,
@@ -16496,7 +16496,7 @@ unsafe extern "C" fn zend_compile_params(
                     &raw mut (*name).val as *mut ::core::ffi::c_char,
                 );
             }
-            if (*arg_info).type_0.type_mask & MAY_BE_CALLABLE as uint32_t != 0 {
+            if crate::zend_type_core::flags_any_set((*arg_info).type_0.type_mask, MAY_BE_CALLABLE as uint32_t) {
                 let mut str: *mut zend_string = zend_type_to_string((*arg_info).type_0);
                 zend_error_noreturn(
                     E_COMPILE_ERROR,
@@ -16507,8 +16507,8 @@ unsafe extern "C" fn zend_compile_params(
                     &raw mut (*str).val as *mut ::core::ffi::c_char,
                 );
             }
-            if property_flags & ZEND_ACC_READONLY as uint32_t == 0
-                && (*scope).ce_flags & ZEND_ACC_READONLY_CLASS as uint32_t != 0
+            if crate::zend_type_core::flags_are_clear(property_flags, ZEND_ACC_READONLY as uint32_t)
+                && crate::zend_type_core::flags_any_set((*scope).ce_flags, ZEND_ACC_READONLY_CLASS as uint32_t)
             {
                 property_flags |= ZEND_ACC_READONLY as uint32_t;
             }
@@ -16529,7 +16529,7 @@ unsafe extern "C" fn zend_compile_params(
             {
                 default_value.u1.type_info = IS_UNDEF as uint32_t;
             } else {
-                if property_flags & ZEND_ACC_READONLY as uint32_t != 0 {
+                if crate::zend_type_core::flags_any_set(property_flags, ZEND_ACC_READONLY as uint32_t) {
                     zend_error_noreturn(
                         E_COMPILE_ERROR,
                         b"Readonly property %s::$%s must have type\0" as *const u8
@@ -16589,7 +16589,7 @@ unsafe extern "C" fn zend_compile_params(
     }
     (*op_array).num_args = (*list).children;
     (*op_array).arg_info = arg_infos;
-    if (*op_array).fn_flags & ZEND_ACC_VARIADIC as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_VARIADIC as uint32_t) {
         (*op_array).num_args = (*op_array).num_args.wrapping_sub(1);
     }
     zend_set_function_arg_flags(op_array as *mut zend_function);
@@ -16627,7 +16627,7 @@ unsafe extern "C" fn zend_compile_params(
             let mut __z: *mut zval = &raw mut name_node.u.constant;
             let mut __s: *mut zend_string = name_0;
             (*__z).value.str_0 = __s as *mut zend_string;
-            if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+            if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             } else {
                 zend_gc_addref(&raw mut (*__s).gc);
@@ -17008,15 +17008,15 @@ unsafe extern "C" fn zend_begin_method_decl(
     let mut in_interface: bool = (*ce).ce_flags & ZEND_ACC_INTERFACE as uint32_t != 0 as uint32_t;
     let mut fn_flags: uint32_t = (*op_array).fn_flags;
     let mut lcname: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if fn_flags & ZEND_ACC_READONLY as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(fn_flags, ZEND_ACC_READONLY as uint32_t) {
         zend_error(
             E_COMPILE_ERROR,
             b"Cannot use 'readonly' as method modifier\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
     }
-    if fn_flags & ZEND_ACC_PRIVATE as uint32_t != 0
-        && fn_flags & ZEND_ACC_FINAL as uint32_t != 0
+    if crate::zend_type_core::flags_any_set(fn_flags, ZEND_ACC_PRIVATE as uint32_t)
+        && crate::zend_type_core::flags_any_set(fn_flags, ZEND_ACC_FINAL as uint32_t)
         && !zend_is_constructor(name)
     {
         zend_error(
@@ -17025,10 +17025,10 @@ unsafe extern "C" fn zend_begin_method_decl(
                 as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if fn_flags & ZEND_ACC_ABSTRACT as uint32_t != 0
+    if crate::zend_type_core::flags_any_set(fn_flags, ZEND_ACC_ABSTRACT as uint32_t)
         && (*ce).ce_flags & (ZEND_ACC_EXPLICIT_ABSTRACT_CLASS | ZEND_ACC_TRAIT) as uint32_t == 0
     {
-        if (*ce).ce_flags & ZEND_ACC_ANON_CLASS as uint32_t != 0 {
+        if crate::zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_ANON_CLASS as uint32_t) {
             zend_error_noreturn(
                 E_COMPILE_ERROR,
                 b"Anonymous class method %s() must not be abstract\0" as *const u8
@@ -17055,7 +17055,7 @@ unsafe extern "C" fn zend_begin_method_decl(
         }
     }
     if in_interface {
-        if fn_flags & ZEND_ACC_PUBLIC as uint32_t == 0 {
+        if crate::zend_type_core::flags_are_clear(fn_flags, ZEND_ACC_PUBLIC as uint32_t) {
             zend_error_noreturn(
                 E_COMPILE_ERROR,
                 b"Access type for interface method %s::%s() must be public\0" as *const u8
@@ -17064,7 +17064,7 @@ unsafe extern "C" fn zend_begin_method_decl(
                 &raw mut (*name).val as *mut ::core::ffi::c_char,
             );
         }
-        if fn_flags & ZEND_ACC_FINAL as uint32_t != 0 {
+        if crate::zend_type_core::flags_any_set(fn_flags, ZEND_ACC_FINAL as uint32_t) {
             zend_error_noreturn(
                 E_COMPILE_ERROR,
                 b"Interface method %s::%s() must not be final\0" as *const u8
@@ -17075,9 +17075,9 @@ unsafe extern "C" fn zend_begin_method_decl(
         }
         (*op_array).fn_flags |= ZEND_ACC_ABSTRACT as uint32_t;
     }
-    if (*op_array).fn_flags & ZEND_ACC_ABSTRACT as uint32_t != 0 {
-        if (*op_array).fn_flags & ZEND_ACC_PRIVATE as uint32_t != 0
-            && (*ce).ce_flags & ZEND_ACC_TRAIT as uint32_t == 0
+    if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_ABSTRACT as uint32_t) {
+        if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_PRIVATE as uint32_t)
+            && crate::zend_type_core::flags_are_clear((*ce).ce_flags, ZEND_ACC_TRAIT as uint32_t)
         {
             zend_error_noreturn(
                 E_COMPILE_ERROR,
@@ -17143,7 +17143,7 @@ unsafe extern "C" fn zend_begin_method_decl(
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t).wrapping_sub(1 as size_t),
     ) as ::core::ffi::c_int
         != 0
-        && (*ce).ce_flags & ZEND_ACC_TRAIT as uint32_t == 0
+        && crate::zend_type_core::flags_are_clear((*ce).ce_flags, ZEND_ACC_TRAIT as uint32_t)
     {
         add_stringable_interface(ce);
     }
@@ -17173,7 +17173,7 @@ unsafe extern "C" fn zend_begin_func_decl(
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut lcname: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut opline: *mut zend_op = ::core::ptr::null_mut::<zend_op>();
-    if (*op_array).fn_flags & ZEND_ACC_CLOSURE as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_CLOSURE as uint32_t) {
         let mut filename: *mut zend_string = (*op_array).filename as *mut zend_string;
         let mut start_lineno: uint32_t = (*decl).start_lineno;
         let mut class: *mut zend_string = zend_empty_string as *mut zend_string;
@@ -17184,7 +17184,7 @@ unsafe extern "C" fn zend_begin_func_decl(
         if crate::zend_type_core::ptr_is_present(compiler_globals.active_op_array.is_null())
             && crate::zend_type_core::ptr_is_present((*compiler_globals.active_op_array).function_name.is_null())
         {
-            if (*compiler_globals.active_op_array).fn_flags & ZEND_ACC_CLOSURE as uint32_t != 0 {
+            if crate::zend_type_core::flags_any_set((*compiler_globals.active_op_array).fn_flags, ZEND_ACC_CLOSURE as uint32_t) {
                 function = (*compiler_globals.active_op_array).function_name as *mut zend_string;
             } else {
                 function = (*compiler_globals.active_op_array).function_name as *mut zend_string;
@@ -17270,7 +17270,7 @@ unsafe extern "C" fn zend_begin_func_decl(
     match level as ::core::ffi::c_uint {
         1 => {
             let mut func_ref: uint32_t = zend_add_dynamic_func_def(op_array);
-            if (*op_array).fn_flags & ZEND_ACC_CLOSURE as uint32_t != 0 {
+            if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_CLOSURE as uint32_t) {
                 opline = zend_emit_op_tmp(
                     result,
                     ZEND_DECLARE_LAMBDA_FUNCTION as uint8_t,
@@ -17292,7 +17292,7 @@ unsafe extern "C" fn zend_begin_func_decl(
                     zend_string_copy(lcname as *mut zend_string) as *mut zend_string;
                 (*__z).value.str_0 = __s as *mut zend_string;
                 (*__z).u1.type_info =
-                    (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX
@@ -17382,7 +17382,7 @@ unsafe extern "C" fn zend_compile_func_decl_ex(
         ZEND_USER_FUNCTION as uint8_t,
         INITIAL_OP_ARRAY_SIZE,
     );
-    if compiler_globals.compiler_options & ZEND_COMPILE_PRELOAD as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(compiler_globals.compiler_options, ZEND_COMPILE_PRELOAD as uint32_t) {
         (*op_array).fn_flags |= ZEND_ACC_PRELOADED as uint32_t;
     }
     (*op_array).fn_flags = ((*op_array).fn_flags as ::core::ffi::c_uint
@@ -17486,7 +17486,7 @@ unsafe extern "C" fn zend_compile_func_decl_ex(
             0 as ::core::ffi::c_int
         }) as uint32_t,
     );
-    if (*compiler_globals.active_op_array).fn_flags & ZEND_ACC_GENERATOR as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set((*compiler_globals.active_op_array).fn_flags, ZEND_ACC_GENERATOR as uint32_t) {
         zend_mark_function_as_generator();
         zend_emit_op(
             ::core::ptr::null_mut::<znode>(),
@@ -17506,7 +17506,7 @@ unsafe extern "C" fn zend_compile_func_decl_ex(
             != ZEND_AST_RETURN as ::core::ffi::c_int
     {
         let mut needs_return: bool = true_0 != 0;
-        if (*op_array).fn_flags & ZEND_ACC_HAS_RETURN_TYPE as uint32_t != 0 {
+        if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_HAS_RETURN_TYPE as uint32_t) {
             let mut return_info: *mut zend_arg_info = (*compiler_globals.active_op_array)
                 .arg_info
                 .offset(-(1 as ::core::ffi::c_int as isize));
@@ -17522,8 +17522,8 @@ unsafe extern "C" fn zend_compile_func_decl_ex(
             (*decl).child[2 as ::core::ffi::c_int as usize] = stmt_ast;
         }
     }
-    if (*op_array).fn_flags & ZEND_ACC_NODISCARD as uint32_t != 0 {
-        if (*op_array).fn_flags & ZEND_ACC_HAS_RETURN_TYPE as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_NODISCARD as uint32_t) {
+        if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_HAS_RETURN_TYPE as uint32_t) {
             let mut return_info_0: *mut zend_arg_info = (*compiler_globals.active_op_array)
                 .arg_info
                 .offset(-(1 as ::core::ffi::c_int as isize));
@@ -17649,7 +17649,7 @@ unsafe extern "C" fn zend_compile_property_hooks(
     mut hooks: *mut zend_ast_list,
 ) {
     let mut ce: *mut zend_class_entry = compiler_globals.active_class_entry;
-    if (*prop_info).flags & ZEND_ACC_READONLY as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set((*prop_info).flags, ZEND_ACC_READONLY as uint32_t) {
         zend_error_noreturn(
             E_COMPILE_ERROR,
             b"Hooked properties cannot be readonly\0" as *const u8 as *const ::core::ffi::c_char,
@@ -17678,15 +17678,15 @@ unsafe extern "C" fn zend_compile_property_hooks(
             ZEND_ACC_PRIVATE
         }) as uint32_t;
         (*hook).flags |= hook_visibility;
-        if (*prop_info).flags & ZEND_ACC_STATIC as uint32_t != 0 {
+        if crate::zend_type_core::flags_any_set((*prop_info).flags, ZEND_ACC_STATIC as uint32_t) {
             zend_error_noreturn(
                 E_COMPILE_ERROR,
                 b"Cannot declare hooks for static property\0" as *const u8
                     as *const ::core::ffi::c_char,
             );
         }
-        if (*hook).flags & ZEND_ACC_FINAL as uint32_t != 0
-            && (*hook).flags & ZEND_ACC_PRIVATE as uint32_t != 0
+        if crate::zend_type_core::flags_any_set((*hook).flags, ZEND_ACC_FINAL as uint32_t)
+            && crate::zend_type_core::flags_any_set((*hook).flags, ZEND_ACC_PRIVATE as uint32_t)
         {
             zend_error_noreturn(
                 E_COMPILE_ERROR,
@@ -17695,7 +17695,7 @@ unsafe extern "C" fn zend_compile_property_hooks(
             );
         }
         if (*ce).ce_flags & ZEND_ACC_INTERFACE as uint32_t != 0
-            || (*prop_info).flags & ZEND_ACC_ABSTRACT as uint32_t != 0 && crate::zend_type_core::ptr_is_absent(stmt_ast.is_null())
+            || crate::zend_type_core::flags_any_set((*prop_info).flags, ZEND_ACC_ABSTRACT as uint32_t) && crate::zend_type_core::ptr_is_absent(stmt_ast.is_null())
         {
             (*hook).flags |= ZEND_ACC_ABSTRACT as uint32_t;
             if crate::zend_type_core::ptr_is_present(stmt_ast.is_null()) {
@@ -17705,14 +17705,14 @@ unsafe extern "C" fn zend_compile_property_hooks(
                         as *const ::core::ffi::c_char,
                 );
             }
-            if (*hook).flags & ZEND_ACC_PRIVATE as uint32_t != 0 {
+            if crate::zend_type_core::flags_any_set((*hook).flags, ZEND_ACC_PRIVATE as uint32_t) {
                 zend_error_noreturn(
                     E_COMPILE_ERROR,
                     b"Property hook cannot be both abstract and private\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
             }
-            if (*hook).flags & ZEND_ACC_FINAL as uint32_t != 0 {
+            if crate::zend_type_core::flags_any_set((*hook).flags, ZEND_ACC_FINAL as uint32_t) {
                 zend_error_noreturn(
                     E_COMPILE_ERROR,
                     b"Property hook cannot be both abstract and final\0" as *const u8
@@ -18002,22 +18002,22 @@ unsafe extern "C" fn zend_compile_prop_decl(
     let mut ce: *mut zend_class_entry = compiler_globals.active_class_entry;
     let mut i: uint32_t = 0;
     let mut children: uint32_t = (*list).children;
-    if (*ce).ce_flags & ZEND_ACC_ENUM as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_ENUM as uint32_t) {
         zend_error_noreturn(
             E_COMPILE_ERROR,
             b"Enum %s cannot include properties\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char,
         );
     }
-    if flags & ZEND_ACC_FINAL as uint32_t != 0 && flags & ZEND_ACC_PRIVATE as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(flags, ZEND_ACC_FINAL as uint32_t) && crate::zend_type_core::flags_any_set(flags, ZEND_ACC_PRIVATE as uint32_t) {
         zend_error_noreturn(
             E_COMPILE_ERROR,
             b"Property cannot be both final and private\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
     }
-    if (*ce).ce_flags & ZEND_ACC_INTERFACE as uint32_t != 0 {
-        if flags & ZEND_ACC_FINAL as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_INTERFACE as uint32_t) {
+        if crate::zend_type_core::flags_any_set(flags, ZEND_ACC_FINAL as uint32_t) {
             zend_error_noreturn(
                 E_COMPILE_ERROR,
                 b"Property in interface cannot be final\0" as *const u8
@@ -18031,7 +18031,7 @@ unsafe extern "C" fn zend_compile_prop_decl(
                     as *const ::core::ffi::c_char,
             );
         }
-        if flags & ZEND_ACC_ABSTRACT as uint32_t != 0 {
+        if crate::zend_type_core::flags_any_set(flags, ZEND_ACC_ABSTRACT as uint32_t) {
             zend_error_noreturn(
                 E_COMPILE_ERROR,
                 b"Property in interface cannot be explicitly abstract. All interface members are implicitly abstract\0"
@@ -18077,14 +18077,14 @@ unsafe extern "C" fn zend_compile_prop_decl(
             compiler_globals.context.active_property_info_name as *mut zend_string;
         compiler_globals.context.active_property_info_name = name as *mut zend_string;
         if crate::zend_type_core::ptr_is_absent(hooks_ast.is_null()) {
-            if (*ce).ce_flags & ZEND_ACC_INTERFACE as uint32_t != 0 {
+            if crate::zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_INTERFACE as uint32_t) {
                 zend_error_noreturn(
                     E_COMPILE_ERROR,
                     b"Interfaces may only include hooked properties\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
             }
-            if flags & ZEND_ACC_ABSTRACT as uint32_t != 0 {
+            if crate::zend_type_core::flags_any_set(flags, ZEND_ACC_ABSTRACT as uint32_t) {
                 zend_error_noreturn(
                     E_COMPILE_ERROR,
                     b"Only hooked properties may be declared abstract\0" as *const u8
@@ -18092,7 +18092,7 @@ unsafe extern "C" fn zend_compile_prop_decl(
                 );
             }
         }
-        if flags & ZEND_ACC_ABSTRACT as uint32_t != 0 {
+        if crate::zend_type_core::flags_any_set(flags, ZEND_ACC_ABSTRACT as uint32_t) {
             (*ce).ce_flags |= ZEND_ACC_IMPLICIT_ABSTRACT_CLASS as uint32_t;
         }
         if crate::zend_type_core::ptr_is_present(type_ast.is_null()) {
@@ -18159,10 +18159,10 @@ unsafe extern "C" fn zend_compile_prop_decl(
         } else {
             value_zv.u1.type_info = IS_UNDEF as uint32_t;
         }
-        if (*ce).ce_flags & ZEND_ACC_READONLY_CLASS as uint32_t != 0 {
+        if crate::zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_READONLY_CLASS as uint32_t) {
             flags |= ZEND_ACC_READONLY as uint32_t;
         }
-        if flags & ZEND_ACC_READONLY as uint32_t != 0 {
+        if crate::zend_type_core::flags_any_set(flags, ZEND_ACC_READONLY as uint32_t) {
             if !(type_0.type_mask & _ZEND_TYPE_MASK as uint32_t != 0 as uint32_t) {
                 zend_error_noreturn(
                     E_COMPILE_ERROR,
@@ -18181,7 +18181,7 @@ unsafe extern "C" fn zend_compile_prop_decl(
                     &raw mut (*name).val as *mut ::core::ffi::c_char,
                 );
             }
-            if flags & ZEND_ACC_STATIC as uint32_t != 0 {
+            if crate::zend_type_core::flags_any_set(flags, ZEND_ACC_STATIC as uint32_t) {
                 zend_error_noreturn(
                     E_COMPILE_ERROR,
                     b"Static property %s::$%s cannot be readonly\0" as *const u8
@@ -18235,13 +18235,13 @@ unsafe extern "C" fn zend_compile_prop_group(mut ast: *mut zend_ast) {
     zend_compile_prop_decl(prop_ast, type_ast, (*ast).attr as uint32_t, attr_ast);
 }
 unsafe extern "C" fn zend_check_trait_alias_modifiers(mut attr: uint32_t) {
-    if attr & ZEND_ACC_STATIC as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(attr, ZEND_ACC_STATIC as uint32_t) {
         zend_error_noreturn(
             E_COMPILE_ERROR,
             b"Cannot use \"static\" as method modifier in trait alias\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-    } else if attr & ZEND_ACC_ABSTRACT as uint32_t != 0 {
+    } else if crate::zend_type_core::flags_any_set(attr, ZEND_ACC_ABSTRACT as uint32_t) {
         zend_error_noreturn(
             E_COMPILE_ERROR,
             b"Cannot use \"abstract\" as method modifier in trait alias\0" as *const u8
@@ -18742,7 +18742,7 @@ unsafe extern "C" fn zend_compile_use_trait(mut ast: *mut zend_ast) {
     while i < (*traits).children {
         let mut trait_ast: *mut zend_ast =
             *(&raw mut (*traits).child as *mut *mut zend_ast).offset(i as isize);
-        if (*ce).ce_flags & ZEND_ACC_INTERFACE as uint32_t != 0 {
+        if crate::zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_INTERFACE as uint32_t) {
             let mut name: *mut zend_string = zend_ast_get_str(trait_ast) as *mut zend_string;
             zend_error_noreturn(
                 E_COMPILE_ERROR,
@@ -19069,11 +19069,11 @@ unsafe extern "C" fn zend_compile_class_decl(
         }
         let mut type_0: *const ::core::ffi::c_char =
             b"a class name\0" as *const u8 as *const ::core::ffi::c_char;
-        if (*decl).flags & ZEND_ACC_ENUM as uint32_t != 0 {
+        if crate::zend_type_core::flags_any_set((*decl).flags, ZEND_ACC_ENUM as uint32_t) {
             type_0 = b"an enum name\0" as *const u8 as *const ::core::ffi::c_char;
-        } else if (*decl).flags & ZEND_ACC_INTERFACE as uint32_t != 0 {
+        } else if crate::zend_type_core::flags_any_set((*decl).flags, ZEND_ACC_INTERFACE as uint32_t) {
             type_0 = b"an interface name\0" as *const u8 as *const ::core::ffi::c_char;
-        } else if (*decl).flags & ZEND_ACC_TRAIT as uint32_t != 0 {
+        } else if crate::zend_type_core::flags_any_set((*decl).flags, ZEND_ACC_TRAIT as uint32_t) {
             type_0 = b"a trait name\0" as *const u8 as *const ::core::ffi::c_char;
         }
         zend_assert_valid_class_name(unqualified_name, type_0);
@@ -19124,10 +19124,10 @@ unsafe extern "C" fn zend_compile_class_decl(
     (*ce).type_0 = ZEND_USER_CLASS as ::core::ffi::c_char;
     (*ce).name = name;
     zend_initialize_class_data(ce, crate::zend_type_core::c_bool_is_true(1));
-    if (*decl).flags & ZEND_ACC_ANON_CLASS as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear((*decl).flags, ZEND_ACC_ANON_CLASS as uint32_t) {
         zend_alloc_ce_cache((*ce).name as *mut zend_string);
     }
-    if compiler_globals.compiler_options & ZEND_COMPILE_PRELOAD as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(compiler_globals.compiler_options, ZEND_COMPILE_PRELOAD as uint32_t) {
         (*ce).ce_flags |= ZEND_ACC_PRELOADED as uint32_t;
         (*ce).static_members_table__ptr = zend_map_ptr_new() as *mut zval;
         (*ce).mutable_data__ptr = zend_map_ptr_new() as *mut zend_class_mutable_data;
@@ -19165,7 +19165,7 @@ unsafe extern "C" fn zend_compile_class_decl(
     if crate::zend_type_core::ptr_is_present(implements_ast.is_null()) {
         zend_compile_implements(implements_ast);
     }
-    if (*ce).ce_flags & ZEND_ACC_ENUM as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_ENUM as uint32_t) {
         if crate::zend_type_core::ptr_is_present(enum_backing_type_ast.is_null()) {
             zend_compile_enum_backing_type(ce, enum_backing_type_ast);
         }
@@ -19190,7 +19190,7 @@ unsafe extern "C" fn zend_compile_class_decl(
     if crate::zend_type_core::value_is_zero((*ce).num_interfaces)
         && crate::zend_type_core::value_is_zero((*ce).num_traits)
         && crate::zend_type_core::value_is_zero((*ce).num_hooked_prop_variance_checks)
-        && compiler_globals.compiler_options & ZEND_COMPILE_WITHOUT_EXECUTION as uint32_t == 0
+        && crate::zend_type_core::flags_are_clear(compiler_globals.compiler_options, ZEND_COMPILE_WITHOUT_EXECUTION as uint32_t)
     {
         let mut current_block_101: u64;
         if toplevel {
@@ -19256,7 +19256,7 @@ unsafe extern "C" fn zend_compile_class_decl(
         let mut __s: *mut zend_string = lc_parent_name;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info =
-            (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+            (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 IS_INTERNED_STRING_EX
             } else {
                 IS_STRING_EX
@@ -19265,7 +19265,7 @@ unsafe extern "C" fn zend_compile_class_decl(
     }
     (*opline).op1_type = IS_CONST as uint8_t;
     (*opline).op1.constant = zend_add_literal_string(&raw mut lcname) as uint32_t;
-    if (*decl).flags & ZEND_ACC_ANON_CLASS as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set((*decl).flags, ZEND_ACC_ANON_CLASS as uint32_t) {
         (*opline).opcode = ZEND_DECLARE_ANON_CLASS as uint8_t;
         (*opline).extended_value = zend_alloc_cache_slot();
         zend_make_var_result(result, opline);
@@ -19301,7 +19301,7 @@ unsafe extern "C" fn zend_compile_class_decl(
         zend_add_literal_string(&raw mut key);
         (*opline).opcode = ZEND_DECLARE_CLASS as uint8_t;
         if toplevel as ::core::ffi::c_int != 0
-            && compiler_globals.compiler_options & ZEND_COMPILE_DELAYED_BINDING as uint32_t != 0
+            && crate::zend_type_core::flags_any_set(compiler_globals.compiler_options, ZEND_COMPILE_DELAYED_BINDING as uint32_t)
             && crate::zend_type_core::value_is_zero((*ce).num_interfaces)
             && crate::zend_type_core::value_is_zero((*ce).num_traits)
             && crate::zend_type_core::value_is_zero((*ce).num_hooked_prop_variance_checks)
@@ -19317,7 +19317,7 @@ unsafe extern "C" fn zend_compile_class_decl(
                 let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
                 (*__z_0).value.str_0 = __s_0 as *mut zend_string;
                 (*__z_0).u1.type_info =
-                    (if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX
@@ -19334,7 +19334,7 @@ unsafe extern "C" fn zend_compile_class_decl(
 }
 unsafe extern "C" fn zend_compile_enum_case(mut ast: *mut zend_ast) {
     let mut enum_class: *mut zend_class_entry = compiler_globals.active_class_entry;
-    if (*enum_class).ce_flags & ZEND_ACC_ENUM as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear((*enum_class).ce_flags, ZEND_ACC_ENUM as uint32_t) {
         zend_error_noreturn(
             E_COMPILE_ERROR,
             b"Case can only be used in enums\0" as *const u8 as *const ::core::ffi::c_char,
@@ -19352,7 +19352,7 @@ unsafe extern "C" fn zend_compile_enum_case(mut ast: *mut zend_ast) {
     let mut __z: *mut zval = &raw mut class_name_zval;
     let mut __s: *mut zend_string = enum_class_name;
     (*__z).value.str_0 = __s as *mut zend_string;
-    if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
         zend_gc_addref(&raw mut (*__s).gc);
@@ -19367,7 +19367,7 @@ unsafe extern "C" fn zend_compile_enum_case(mut ast: *mut zend_ast) {
     let mut __z_0: *mut zval = &raw mut case_name_zval;
     let mut __s_0: *mut zend_string = enum_case_name;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
-    if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
         zend_gc_addref(&raw mut (*__s_0).gc);
@@ -19894,7 +19894,7 @@ unsafe extern "C" fn zend_compile_group_use(mut ast: *mut zend_ast) {
         let mut __s: *mut zend_string = compound_ns;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info =
-            (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+            (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 IS_INTERNED_STRING_EX
             } else {
                 IS_STRING_EX
@@ -19984,7 +19984,7 @@ unsafe extern "C" fn zend_compile_const_decl(mut ast: *mut zend_ast) {
             let mut __s: *mut zend_string = name;
             (*__z).value.str_0 = __s as *mut zend_string;
             (*__z).u1.type_info =
-                (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     IS_INTERNED_STRING_EX
                 } else {
                     IS_STRING_EX
@@ -20169,7 +20169,7 @@ unsafe extern "C" fn zend_try_ct_eval_magic_const(
             let mut __z_0: *mut zval = zv;
             let mut __s: *mut zend_string = compiler_globals.compiled_filename;
             (*__z_0).value.str_0 = __s as *mut zend_string;
-            if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+            if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             } else {
                 zend_gc_addref(&raw mut (*__s).gc);
@@ -20211,7 +20211,7 @@ unsafe extern "C" fn zend_try_ct_eval_magic_const(
             let mut __s_0: *mut zend_string = dirname;
             (*__z_1).value.str_0 = __s_0 as *mut zend_string;
             (*__z_1).u1.type_info =
-                (if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     IS_INTERNED_STRING_EX
                 } else {
                     IS_STRING_EX
@@ -20222,7 +20222,7 @@ unsafe extern "C" fn zend_try_ct_eval_magic_const(
                 let mut __z_2: *mut zval = zv;
                 let mut __s_1: *mut zend_string = (*op_array).function_name as *mut zend_string;
                 (*__z_2).value.str_0 = __s_1 as *mut zend_string;
-                if zval_gc_flags((*__s_1).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     (*__z_2).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
                     zend_gc_addref(&raw mut (*__s_1).gc);
@@ -20243,7 +20243,7 @@ unsafe extern "C" fn zend_try_ct_eval_magic_const(
                 let mut __s_3: *mut zend_string = zend_copy_unmangled_prop_name(prop_info_name);
                 (*__z_4).value.str_0 = __s_3 as *mut zend_string;
                 (*__z_4).u1.type_info =
-                    (if zval_gc_flags((*__s_3).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_3).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX
@@ -20259,7 +20259,7 @@ unsafe extern "C" fn zend_try_ct_eval_magic_const(
             if crate::zend_type_core::ptr_is_present(op_array.is_null())
                 && crate::zend_type_core::ptr_is_present(ce.is_null())
                 && crate::zend_type_core::ptr_is_absent((*op_array).scope.is_null())
-                && (*op_array).fn_flags & ZEND_ACC_CLOSURE as uint32_t == 0
+                && crate::zend_type_core::flags_are_clear((*op_array).fn_flags, ZEND_ACC_CLOSURE as uint32_t)
             {
                 op_array = ::core::ptr::null_mut::<zend_op_array>();
             }
@@ -20276,7 +20276,7 @@ unsafe extern "C" fn zend_try_ct_eval_magic_const(
                     let mut __z_7: *mut zval = zv;
                     let mut __s_6: *mut zend_string = (*op_array).function_name as *mut zend_string;
                     (*__z_7).value.str_0 = __s_6 as *mut zend_string;
-                    if zval_gc_flags((*__s_6).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_6).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         (*__z_7).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                     } else {
                         zend_gc_addref(&raw mut (*__s_6).gc);
@@ -20298,7 +20298,7 @@ unsafe extern "C" fn zend_try_ct_eval_magic_const(
                     let mut __z_9: *mut zval = zv;
                     let mut __s_8: *mut zend_string = (*ce).name;
                     (*__z_9).value.str_0 = __s_8 as *mut zend_string;
-                    if zval_gc_flags((*__s_8).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_8).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         (*__z_9).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                     } else {
                         zend_gc_addref(&raw mut (*__s_8).gc);
@@ -20317,7 +20317,7 @@ unsafe extern "C" fn zend_try_ct_eval_magic_const(
                 let mut __z_11: *mut zval = zv;
                 let mut __s_10: *mut zend_string = (*ce).name;
                 (*__z_11).value.str_0 = __s_10 as *mut zend_string;
-                if zval_gc_flags((*__s_10).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_10).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     (*__z_11).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
                     zend_gc_addref(&raw mut (*__s_10).gc);
@@ -20336,7 +20336,7 @@ unsafe extern "C" fn zend_try_ct_eval_magic_const(
                 let mut __s_12: *mut zend_string =
                     compiler_globals.file_context.current_namespace as *mut zend_string;
                 (*__z_13).value.str_0 = __s_12 as *mut zend_string;
-                if zval_gc_flags((*__s_12).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s_12).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     (*__z_13).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
                     zend_gc_addref(&raw mut (*__s_12).gc);
@@ -22276,7 +22276,7 @@ unsafe extern "C" fn zend_compile_yield_from(mut result: *mut znode, mut ast: *m
         },
     };
     zend_mark_function_as_generator();
-    if (*compiler_globals.active_op_array).fn_flags & ZEND_ACC_RETURN_REFERENCE as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set((*compiler_globals.active_op_array).fn_flags, ZEND_ACC_RETURN_REFERENCE as uint32_t) {
         zend_error_noreturn(
             E_COMPILE_ERROR,
             b"Cannot use \"yield from\" inside a by-reference generator\0" as *const u8
@@ -23268,7 +23268,7 @@ unsafe extern "C" fn zend_compile_const_expr_class_const(mut ast_ptr: *mut *mut 
             let mut __s: *mut zend_string = tmp;
             (*__z).value.str_0 = __s as *mut zend_string;
             (*__z).u1.type_info =
-                (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     IS_INTERNED_STRING_EX
                 } else {
                     IS_STRING_EX
@@ -23385,7 +23385,7 @@ unsafe extern "C" fn zend_compile_const_expr_class_reference(mut class_ast: *mut
     let mut __s: *mut zend_string = class_name;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info =
-        (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -23409,7 +23409,7 @@ unsafe extern "C" fn zend_compile_const_expr_new(mut ast_ptr: *mut *mut zend_ast
 unsafe extern "C" fn zend_compile_const_expr_closure(mut ast_ptr: *mut *mut zend_ast) {
     let mut closure_ast: *mut zend_ast_decl = *ast_ptr as *mut zend_ast_decl;
     let mut uses_ast: *mut zend_ast = (*closure_ast).child[1 as ::core::ffi::c_int as usize];
-    if (*closure_ast).flags & ZEND_ACC_STATIC as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear((*closure_ast).flags, ZEND_ACC_STATIC as uint32_t) {
         zend_error_noreturn(
             E_COMPILE_ERROR,
             b"Closures in constant expressions must be static\0" as *const u8
@@ -23491,7 +23491,7 @@ unsafe extern "C" fn zend_compile_const_expr_fcc(mut ast_ptr: *mut *mut zend_ast
             let mut __s: *mut zend_string = name;
             (*__z).value.str_0 = __s as *mut zend_string;
             (*__z).u1.type_info =
-                (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     IS_INTERNED_STRING_EX
                 } else {
                     IS_STRING_EX
@@ -23706,7 +23706,7 @@ unsafe extern "C" fn zend_compile_stmt(mut ast: *mut zend_ast) {
         return;
     }
     compiler_globals.zend_lineno = (*ast).lineno as ::core::ffi::c_int;
-    if compiler_globals.compiler_options & ZEND_COMPILE_EXTENDED_STMT as uint32_t != 0
+    if crate::zend_type_core::flags_any_set(compiler_globals.compiler_options, ZEND_COMPILE_EXTENDED_STMT as uint32_t)
         && !zend_is_unticked_stmt(ast)
     {
         zend_do_extended_stmt(::core::ptr::null_mut::<znode>());
@@ -24162,7 +24162,7 @@ pub unsafe extern "C" fn zend_try_ct_eval_cast(
                 let mut __s: *mut zend_string = zval_get_string(op1);
                 (*__z_1).value.str_0 = __s as *mut zend_string;
                 (*__z_1).u1.type_info =
-                    (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX
@@ -25528,7 +25528,7 @@ unsafe extern "C" fn zend_string_forget_hash_val(mut s: *mut zend_string) {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_addref(mut s: *mut zend_string) -> uint32_t {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         return zend_gc_addref(&raw mut (*s).gc);
     }
     return 1 as uint32_t;
@@ -25906,7 +25906,7 @@ unsafe extern "C" fn zend_string_init(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_addref(&raw mut (*s).gc);
     }
     return s;
@@ -25919,7 +25919,7 @@ unsafe extern "C" fn zend_string_fextend(
     mut fallible: bool,
 ) -> *mut zend_string {
     let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if (zend_gc_refcount(&raw mut (*s).gc) == 1 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
@@ -25990,7 +25990,7 @@ unsafe extern "C" fn zend_string_fextend(
         &raw mut (*s).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
         (*s).len.wrapping_add(1 as size_t),
     );
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_delref(&raw mut (*s).gc);
     }
     return ret;
@@ -26009,7 +26009,7 @@ unsafe extern "C" fn zend_string_efree(mut s: *mut zend_string) {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
@@ -26024,7 +26024,7 @@ unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);

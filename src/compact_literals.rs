@@ -1462,14 +1462,14 @@ unsafe extern "C" fn zend_string_init(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_addref(&raw mut (*s).gc);
     }
     return s;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -1889,7 +1889,7 @@ pub unsafe extern "C" fn zend_optimizer_compact_literals(
                     (*info.offset((*opline).op1.constant as isize)).num_related = 2 as uint8_t;
                 }
                 ZEND_FETCH_CONSTANT => {
-                    if (*opline).op1.num & IS_CONSTANT_UNQUALIFIED_IN_NAMESPACE as uint32_t != 0 {
+                    if crate::zend_type_core::flags_any_set((*opline).op1.num, IS_CONSTANT_UNQUALIFIED_IN_NAMESPACE as uint32_t) {
                         (*info.offset((*opline).op2.constant as isize)).num_related = 3 as uint8_t;
                     } else {
                         (*info.offset((*opline).op2.constant as isize)).num_related = 2 as uint8_t;

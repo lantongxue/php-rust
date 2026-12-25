@@ -1832,7 +1832,7 @@ unsafe extern "C" fn zend_gc_addref(mut p: *mut zend_refcounted_h) -> uint32_t {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_gc_try_delref(mut p: *mut zend_refcounted_h) {
-    if (*p).u.type_info & GC_IMMUTABLE as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear((*p).u.type_info, GC_IMMUTABLE as uint32_t) {
         (*p).refcount = (*p).refcount.wrapping_sub(1);
     }
 }
@@ -2985,10 +2985,10 @@ unsafe extern "C" fn can_replace_op1(
         | ZEND_UNSET_CV
         | ZEND_ISSET_ISEMPTY_CV => return 0 as ::core::ffi::c_int != 0,
         ZEND_INIT_ARRAY | ZEND_ADD_ARRAY_ELEMENT => {
-            return (*opline).extended_value & ZEND_ARRAY_ELEMENT_REF as uint32_t == 0;
+            return crate::zend_type_core::flags_are_clear((*opline).extended_value, ZEND_ARRAY_ELEMENT_REF as uint32_t);
         }
         ZEND_YIELD => {
-            return (*op_array).fn_flags & ZEND_ACC_RETURN_REFERENCE as uint32_t == 0;
+            return crate::zend_type_core::flags_are_clear((*op_array).fn_flags, ZEND_ACC_RETURN_REFERENCE as uint32_t);
         }
         ZEND_VERIFY_RETURN_TYPE => return 0 as ::core::ffi::c_int != 0,
         ZEND_OP_DATA => {
@@ -3226,7 +3226,7 @@ unsafe extern "C" fn ct_eval_fetch_dim(
             ) as *mut zend_string;
             (*__z).value.str_0 = __s as *mut zend_string;
             (*__z).u1.type_info =
-                (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     IS_INTERNED_STRING_EX
                 } else {
                     IS_STRING_EX
@@ -3247,7 +3247,7 @@ unsafe extern "C" fn ct_eval_isset_isempty(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if extended_value & ZEND_ISEMPTY as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear(extended_value, ZEND_ISEMPTY as uint32_t) {
         (*result).u1.type_info = (if crate::zend_type_core::ptr_is_present(op1.is_null())
             && zval_get_type(op1) as ::core::ffi::c_int != 1 as ::core::ffi::c_int
         {
@@ -3878,7 +3878,7 @@ unsafe extern "C" fn ct_eval_in_array(
                 let mut __s: *mut zend_string = key;
                 (*__z).value.str_0 = __s as *mut zend_string;
                 (*__z).u1.type_info =
-                    (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX
@@ -3959,7 +3959,7 @@ unsafe extern "C" fn can_ct_eval_func_call(
     ) {
         return false_0 != 0;
     }
-    if (*func).common.fn_flags & ZEND_ACC_COMPILE_TIME_EVAL as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set((*func).common.fn_flags, ZEND_ACC_COMPILE_TIME_EVAL as uint32_t) {
         return true_0 != 0;
     }
     if zend_string_equals_cstr(
@@ -4548,7 +4548,7 @@ unsafe extern "C" fn sccp_visit_instr(
             }
             if crate::zend_type_core::ptr_is_present(op1.is_null())
                 && zval_get_type(op1) as ::core::ffi::c_int == BOT as ::core::ffi::c_int
-                || (*opline).extended_value & ZEND_ARRAY_ELEMENT_REF as uint32_t != 0
+                || crate::zend_type_core::flags_any_set((*opline).extended_value, ZEND_ARRAY_ELEMENT_REF as uint32_t)
             {
                 if (*ssa_op).op1_def >= 0 as ::core::ffi::c_int {
                     set_value(scdf, ctx, (*ssa_op).op1_def, &raw mut (*ctx).bot);
@@ -5702,10 +5702,10 @@ unsafe extern "C" fn value_from_type_and_range(
     let mut ssa: *mut zend_ssa = (*ctx).scdf.ssa;
     let mut info: *mut zend_ssa_var_info =
         (*ssa).var_info.offset(var_num as isize) as *mut zend_ssa_var_info;
-    if (*info).type_0 & MAY_BE_UNDEF as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set((*info).type_0, MAY_BE_UNDEF as uint32_t) {
         return ::core::ptr::null_mut::<zval>();
     }
-    if (*info).type_0 & MAY_BE_ANY as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear((*info).type_0, MAY_BE_ANY as uint32_t) {
         return ::core::ptr::null_mut::<zval>();
     }
     if (*info).type_0 & ((MAY_BE_ANY | MAY_BE_UNDEF) - MAY_BE_NULL) as uint32_t == 0 {
@@ -6742,7 +6742,7 @@ pub unsafe extern "C" fn sccp_optimize_op_array(
         &raw mut sccp.scdf,
         b"SCCP\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    if (*ctx).debug_level & ZEND_DUMP_SCCP as zend_long != 0 {
+    if crate::zend_type_core::flags_any_set((*ctx).debug_level, ZEND_DUMP_SCCP as zend_long) {
         let mut i: ::core::ffi::c_int = 0;
         let mut first: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
         i = (*op_array).last_var;

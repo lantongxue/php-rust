@@ -1616,7 +1616,7 @@ unsafe extern "C" fn kept_alive_by_loop_var_free(
 ) -> bool {
     let mut op_array: *const zend_op_array = (*scdf).op_array;
     let mut cfg: *const zend_cfg = &raw mut (*(*scdf).ssa).cfg;
-    if (*cfg).flags & ZEND_FUNC_FREE_LOOP_VAR as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear((*cfg).flags, ZEND_FUNC_FREE_LOOP_VAR as uint32_t) {
         return false_0 != 0;
     }
     let mut i: uint32_t = (*block).start;
@@ -1675,7 +1675,7 @@ pub unsafe extern "C" fn scdf_remove_unreachable_blocks(mut scdf: *mut scdf_ctx)
         let mut block: *mut zend_basic_block =
             (*ssa).cfg.blocks.offset(i as isize) as *mut zend_basic_block;
         if !zend_bitset_in((*scdf).executable_blocks, i as uint32_t)
-            && (*block).flags & ZEND_BB_REACHABLE as uint32_t != 0
+            && crate::zend_type_core::flags_any_set((*block).flags, ZEND_BB_REACHABLE as uint32_t)
         {
             if !kept_alive_by_loop_var_free(scdf, block) {
                 removed_ops = removed_ops.wrapping_add((*block).len);

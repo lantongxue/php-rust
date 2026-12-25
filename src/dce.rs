@@ -1663,7 +1663,7 @@ unsafe extern "C" fn _ssa_op1_info(
 ) -> uint32_t {
     if (*opline).op1_type as ::core::ffi::c_int == IS_CONST {
         return _const_op_type(
-            if (*op_array).fn_flags & ZEND_ACC_DONE_PASS_TWO as uint32_t != 0 {
+            if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_DONE_PASS_TWO as uint32_t) {
                 (opline as *mut ::core::ffi::c_char)
                     .offset((*opline).op1.constant as int32_t as isize) as *mut zval
             } else {
@@ -1690,7 +1690,7 @@ unsafe extern "C" fn _ssa_op2_info(
 ) -> uint32_t {
     if (*opline).op2_type as ::core::ffi::c_int == IS_CONST {
         return _const_op_type(
-            if (*op_array).fn_flags & ZEND_ACC_DONE_PASS_TWO as uint32_t != 0 {
+            if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_DONE_PASS_TWO as uint32_t) {
                 (opline as *mut ::core::ffi::c_char)
                     .offset((*opline).op2.constant as int32_t as isize) as *mut zval
             } else {
@@ -1831,7 +1831,7 @@ unsafe extern "C" fn may_have_side_effects(
             }
             if !reorder_dtor_effects {
                 if (*opline).op2_type as ::core::ffi::c_int != IS_CONST
-                    && _ssa_op2_info(op_array, ssa, opline, ssa_op) & MAY_HAVE_DTOR as uint32_t != 0
+                    && crate::zend_type_core::flags_any_set(_ssa_op2_info(op_array, ssa, opline, ssa_op), MAY_HAVE_DTOR as uint32_t)
                     && (*(*ssa).vars.offset((*ssa_op).op2_use as isize)).escape_state()
                         as ::core::ffi::c_int
                         != ESCAPE_STATE_NO_ESCAPE as ::core::ffi::c_int
@@ -1844,7 +1844,7 @@ unsafe extern "C" fn may_have_side_effects(
         ZEND_UNSET_VAR => return 1 as ::core::ffi::c_int != 0,
         ZEND_UNSET_CV => {
             let mut t1: uint32_t = _ssa_op1_info(op_array, ssa, opline, ssa_op);
-            if t1 & MAY_BE_REF as uint32_t != 0 {
+            if crate::zend_type_core::flags_any_set(t1, MAY_BE_REF as uint32_t) {
                 return 1 as ::core::ffi::c_int != 0;
             }
             return 0 as ::core::ffi::c_int != 0;
@@ -1871,7 +1871,7 @@ unsafe extern "C" fn may_have_side_effects(
                 opline = opline.offset(1);
                 ssa_op = ssa_op.offset(1);
                 if (*opline).op1_type as ::core::ffi::c_int != IS_CONST
-                    && _ssa_op1_info(op_array, ssa, opline, ssa_op) & MAY_HAVE_DTOR as uint32_t != 0
+                    && crate::zend_type_core::flags_any_set(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_HAVE_DTOR as uint32_t)
                 {
                     return 1 as ::core::ffi::c_int != 0;
                 }
@@ -1895,7 +1895,7 @@ unsafe extern "C" fn may_have_side_effects(
                 {
                     return 1 as ::core::ffi::c_int != 0;
                 }
-                if (*opline).extended_value & ZEND_BIND_REF as uint32_t != 0
+                if crate::zend_type_core::flags_any_set((*opline).extended_value, ZEND_BIND_REF as uint32_t)
                     && (*opline).op2_type as ::core::ffi::c_int != IS_UNUSED
                 {
                     return 1 as ::core::ffi::c_int != 0;
@@ -2333,7 +2333,7 @@ pub unsafe extern "C" fn dce_optimize_op_array(
         b -= 1;
         let mut block: *mut zend_basic_block =
             (*ssa).cfg.blocks.offset(b as isize) as *mut zend_basic_block;
-        if (*block).flags & ZEND_BB_REACHABLE as uint32_t == 0 {
+        if crate::zend_type_core::flags_are_clear((*block).flags, ZEND_BB_REACHABLE as uint32_t) {
             continue;
         }
         i = (*block).start.wrapping_add((*block).len) as ::core::ffi::c_int;

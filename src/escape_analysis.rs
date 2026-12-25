@@ -1494,7 +1494,7 @@ unsafe extern "C" fn is_allocation_def(
                     && crate::zend_type_core::ptr_is_absent((*ce).__isset.is_null())
                     && crate::zend_type_core::value_is_zero((*ce).num_hooked_props)
                     && (*ce).ce_flags & forbidden_flags == 0
-                    && (*ce).ce_flags & ZEND_ACC_CONSTANTS_UPDATED as uint32_t != 0
+                    && crate::zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_CONSTANTS_UPDATED as uint32_t)
                 {
                     return 1 as ::core::ffi::c_int != 0;
                 }
@@ -1518,14 +1518,14 @@ unsafe extern "C" fn is_allocation_def(
                     return 1 as ::core::ffi::c_int != 0;
                 }
                 if (*opline).op1_type as ::core::ffi::c_int == IS_CV
-                    && _ssa_op1_info(op_array, ssa, opline, ssa_op) & MAY_BE_ARRAY as uint32_t != 0
+                    && crate::zend_type_core::flags_any_set(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_BE_ARRAY as uint32_t)
                 {
                     return 1 as ::core::ffi::c_int != 0;
                 }
             }
             ZEND_ASSIGN => {
                 if (*opline).op1_type as ::core::ffi::c_int == IS_CV
-                    && _ssa_op1_info(op_array, ssa, opline, ssa_op) & MAY_BE_ARRAY as uint32_t != 0
+                    && crate::zend_type_core::flags_any_set(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_BE_ARRAY as uint32_t)
                 {
                     return 1 as ::core::ffi::c_int != 0;
                 }
@@ -1553,7 +1553,7 @@ unsafe extern "C" fn is_allocation_def(
                     return 1 as ::core::ffi::c_int != 0;
                 }
                 if (*opline).op2_type as ::core::ffi::c_int == IS_CV
-                    && _ssa_op2_info(op_array, ssa, opline, ssa_op) & MAY_BE_ARRAY as uint32_t != 0
+                    && crate::zend_type_core::flags_any_set(_ssa_op2_info(op_array, ssa, opline, ssa_op), MAY_BE_ARRAY as uint32_t)
                 {
                     return 1 as ::core::ffi::c_int != 0;
                 }
@@ -1624,14 +1624,14 @@ unsafe extern "C" fn is_local_def(
     return 0 as ::core::ffi::c_int != 0;
 }
 unsafe extern "C" fn may_be_array_access(mut info: *const zend_ssa_var_info) -> bool {
-    if (*info).type_0 & MAY_BE_OBJECT as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear((*info).type_0, MAY_BE_OBJECT as uint32_t) {
         return 0 as ::core::ffi::c_int != 0;
     }
     let mut ce: *const zend_class_entry = (*info).ce;
     if crate::zend_type_core::ptr_is_absent(ce.is_null()) || (*info).is_instanceof() as ::core::ffi::c_int != 0 {
         return 1 as ::core::ffi::c_int != 0;
     }
-    if (*ce).ce_flags & ZEND_ACC_LINKED as uint32_t != 0 {
+    if crate::zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_LINKED as uint32_t) {
         return crate::zend_type_core::ptr_is_present((*ce).arrayaccess_funcs_ptr.is_null());
     }
     return crate::zend_type_core::value_is_nonzero((*ce).num_interfaces) || crate::zend_type_core::ptr_is_present((*ce).c2rust_unnamed.parent_name.is_null());
@@ -1648,7 +1648,7 @@ unsafe extern "C" fn is_escape_use(
         match (*opline).opcode as ::core::ffi::c_int {
             ZEND_QM_ASSIGN => {
                 if (*opline).op1_type as ::core::ffi::c_int == IS_CV {
-                    if _ssa_op1_info(op_array, ssa, opline, ssa_op) & MAY_BE_OBJECT as uint32_t != 0
+                    if crate::zend_type_core::flags_any_set(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_BE_OBJECT as uint32_t)
                     {
                         return 1 as ::core::ffi::c_int != 0;
                     }
@@ -1679,10 +1679,10 @@ unsafe extern "C" fn is_escape_use(
             | ZEND_POST_INC_OBJ
             | ZEND_POST_DEC_OBJ => {}
             ZEND_INIT_ARRAY | ZEND_ADD_ARRAY_ELEMENT => {
-                if (*opline).extended_value & ZEND_ARRAY_ELEMENT_REF as uint32_t != 0 {
+                if crate::zend_type_core::flags_any_set((*opline).extended_value, ZEND_ARRAY_ELEMENT_REF as uint32_t) {
                     return 1 as ::core::ffi::c_int != 0;
                 }
-                if _ssa_op1_info(op_array, ssa, opline, ssa_op) & MAY_BE_OBJECT as uint32_t != 0 {
+                if crate::zend_type_core::flags_any_set(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_BE_OBJECT as uint32_t) {
                     return 1 as ::core::ffi::c_int != 0;
                 }
             }
@@ -1696,7 +1696,7 @@ unsafe extern "C" fn is_escape_use(
                 {
                     return 1 as ::core::ffi::c_int != 0;
                 }
-                if _ssa_op1_info(op_array, ssa, opline, ssa_op) & MAY_BE_OBJECT as uint32_t != 0 {
+                if crate::zend_type_core::flags_any_set(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_BE_OBJECT as uint32_t) {
                     return 1 as ::core::ffi::c_int != 0;
                 }
                 opline = opline.offset(-1);
@@ -1729,7 +1729,7 @@ unsafe extern "C" fn is_escape_use(
                 if (*opline).op2_type as ::core::ffi::c_int == IS_CV
                     || (*opline).result_type as ::core::ffi::c_int != IS_UNUSED
                 {
-                    if _ssa_op2_info(op_array, ssa, opline, ssa_op) & MAY_BE_OBJECT as uint32_t != 0
+                    if crate::zend_type_core::flags_any_set(_ssa_op2_info(op_array, ssa, opline, ssa_op), MAY_BE_OBJECT as uint32_t)
                     {
                         return 1 as ::core::ffi::c_int != 0;
                     }
@@ -2263,7 +2263,7 @@ unsafe extern "C" fn _ssa_op1_info(
 ) -> uint32_t {
     if (*opline).op1_type as ::core::ffi::c_int == IS_CONST {
         return _const_op_type(
-            if (*op_array).fn_flags & ZEND_ACC_DONE_PASS_TWO as uint32_t != 0 {
+            if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_DONE_PASS_TWO as uint32_t) {
                 (opline as *mut ::core::ffi::c_char)
                     .offset((*opline).op1.constant as int32_t as isize) as *mut zval
             } else {
@@ -2290,7 +2290,7 @@ unsafe extern "C" fn _ssa_op2_info(
 ) -> uint32_t {
     if (*opline).op2_type as ::core::ffi::c_int == IS_CONST {
         return _const_op_type(
-            if (*op_array).fn_flags & ZEND_ACC_DONE_PASS_TWO as uint32_t != 0 {
+            if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_DONE_PASS_TWO as uint32_t) {
                 (opline as *mut ::core::ffi::c_char)
                     .offset((*opline).op2.constant as int32_t as isize) as *mut zval
             } else {

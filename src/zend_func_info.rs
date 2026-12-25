@@ -1195,7 +1195,7 @@ unsafe extern "C" fn zend_range_info(
         && ((*call_info).num_args == 2 as ::core::ffi::c_int
             || (*call_info).num_args == 3 as ::core::ffi::c_int)
         && crate::zend_type_core::ptr_is_present(ssa.is_null())
-        && (*ssa).cfg.flags & ZEND_SSA_TSSA as uint32_t == 0
+        && crate::zend_type_core::flags_are_clear((*ssa).cfg.flags, ZEND_SSA_TSSA as uint32_t)
     {
         let mut op_array: *mut zend_op_array = (*call_info).caller_op_array;
         let mut t1: uint32_t = _ssa_op1_info(
@@ -1256,7 +1256,7 @@ unsafe extern "C" fn zend_range_info(
                 },
             );
         }
-        if t1 & MAY_BE_STRING as uint32_t != 0 && t2 & MAY_BE_STRING as uint32_t != 0 {
+        if crate::zend_type_core::flags_any_set(t1, MAY_BE_STRING as uint32_t) && crate::zend_type_core::flags_any_set(t2, MAY_BE_STRING as uint32_t) {
             tmp |= (MAY_BE_ARRAY_OF_LONG | MAY_BE_ARRAY_OF_DOUBLE | MAY_BE_ARRAY_OF_STRING)
                 as uint32_t;
         }
@@ -1271,7 +1271,7 @@ unsafe extern "C" fn zend_range_info(
         {
             tmp |= MAY_BE_ARRAY_OF_LONG as uint32_t;
         }
-        if tmp & MAY_BE_ARRAY_OF_ANY as uint32_t != 0 {
+        if crate::zend_type_core::flags_any_set(tmp, MAY_BE_ARRAY_OF_ANY as uint32_t) {
             tmp |= MAY_BE_ARRAY_PACKED as uint32_t;
         }
         return tmp;
@@ -1343,7 +1343,7 @@ pub unsafe extern "C" fn zend_get_internal_func_info(
         };
     } else {
         let mut ret: uint32_t = (*info).info;
-        if ret & MAY_BE_ARRAY as uint32_t != 0 {
+        if crate::zend_type_core::flags_any_set(ret, MAY_BE_ARRAY as uint32_t) {
             ret |= MAY_BE_ARRAY_EMPTY as uint32_t;
         }
         return ret;
@@ -1519,7 +1519,7 @@ unsafe extern "C" fn _ssa_op1_info(
 ) -> uint32_t {
     if (*opline).op1_type as ::core::ffi::c_int == IS_CONST {
         return _const_op_type(
-            if (*op_array).fn_flags & ZEND_ACC_DONE_PASS_TWO as uint32_t != 0 {
+            if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_DONE_PASS_TWO as uint32_t) {
                 (opline as *mut ::core::ffi::c_char)
                     .offset((*opline).op1.constant as int32_t as isize) as *mut zval
             } else {
@@ -1546,7 +1546,7 @@ static mut func_infos: [func_info_t; 522] = [_func_info_t {
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 #[inline(always)]
 unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);

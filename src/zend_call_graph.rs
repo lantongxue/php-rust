@@ -1454,7 +1454,7 @@ pub unsafe extern "C" fn zend_analyze_calls(
                     (*call_info).is_prototype = is_prototype;
                     (*call_info).is_frameless = false_0 != 0;
                     (*func_info).callee_info = call_info;
-                    if build_flags & ZEND_CALL_TREE as uint32_t != 0 {
+                    if crate::zend_type_core::flags_any_set(build_flags, ZEND_CALL_TREE as uint32_t) {
                         (*call_info).next_caller = ::core::ptr::null_mut::<zend_call_info>();
                     } else if (*func).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_FUNCTION
                         || (*func).op_array.filename != (*script).filename

@@ -1028,7 +1028,7 @@ unsafe extern "C" fn _zend_dfg_add_use_def_op(
             zend_bitset_incl(use_0, var_num);
         }
     }
-    if build_flags & ZEND_SSA_USE_CV_RESULTS as uint32_t != 0
+    if crate::zend_type_core::flags_any_set(build_flags, ZEND_SSA_USE_CV_RESULTS as uint32_t)
         && (*opline).result_type as ::core::ffi::c_int == IS_CV
         && (*opline).opcode as ::core::ffi::c_int != ZEND_RECV
     {
@@ -1041,7 +1041,7 @@ unsafe extern "C" fn _zend_dfg_add_use_def_op(
     }
     match (*opline).opcode as ::core::ffi::c_int {
         ZEND_ASSIGN => {
-            if build_flags & ZEND_SSA_RC_INFERENCE as uint32_t != 0
+            if crate::zend_type_core::flags_any_set(build_flags, ZEND_SSA_RC_INFERENCE as uint32_t)
                 && (*opline).op2_type as ::core::ffi::c_int == IS_CV
             {
                 zend_bitset_incl(
@@ -1084,7 +1084,7 @@ unsafe extern "C" fn _zend_dfg_add_use_def_op(
                 if !zend_bitset_in(def, var_num) {
                     zend_bitset_incl(use_0, var_num);
                 }
-                if build_flags & ZEND_SSA_RC_INFERENCE as uint32_t != 0
+                if crate::zend_type_core::flags_any_set(build_flags, ZEND_SSA_RC_INFERENCE as uint32_t)
                     && (*next).op1_type as ::core::ffi::c_int == IS_CV
                 {
                     zend_bitset_incl(def, var_num);
@@ -1126,7 +1126,7 @@ unsafe extern "C" fn _zend_dfg_add_use_def_op(
                 if !zend_bitset_in(def, var_num) {
                     zend_bitset_incl(use_0, var_num);
                 }
-                if build_flags & ZEND_SSA_RC_INFERENCE as uint32_t != 0
+                if crate::zend_type_core::flags_any_set(build_flags, ZEND_SSA_RC_INFERENCE as uint32_t)
                     && (*next).op1_type as ::core::ffi::c_int == IS_CV
                 {
                     zend_bitset_incl(def, var_num);
@@ -1215,7 +1215,7 @@ unsafe extern "C" fn _zend_dfg_add_use_def_op(
         }
         ZEND_SEND_VAR | ZEND_CAST | ZEND_QM_ASSIGN | ZEND_JMP_SET | ZEND_COALESCE
         | ZEND_FE_RESET_R => {
-            if build_flags & ZEND_SSA_RC_INFERENCE as uint32_t != 0
+            if crate::zend_type_core::flags_any_set(build_flags, ZEND_SSA_RC_INFERENCE as uint32_t)
                 && (*opline).op1_type as ::core::ffi::c_int == IS_CV
             {
                 current_block = 4349660428026027609;
@@ -1247,7 +1247,7 @@ unsafe extern "C" fn _zend_dfg_add_use_def_op(
         ZEND_YIELD => {
             if (*opline).op1_type as ::core::ffi::c_int == IS_CV
                 && ((*op_array).fn_flags & ZEND_ACC_RETURN_REFERENCE as uint32_t != 0
-                    || build_flags & ZEND_SSA_RC_INFERENCE as uint32_t != 0)
+                    || crate::zend_type_core::flags_any_set(build_flags, ZEND_SSA_RC_INFERENCE as uint32_t))
             {
                 current_block = 4349660428026027609;
             } else {
@@ -1275,7 +1275,7 @@ unsafe extern "C" fn _zend_dfg_add_use_def_op(
         }
         ZEND_BIND_LEXICAL => {
             if (*opline).extended_value & ZEND_BIND_REF as uint32_t != 0
-                || build_flags & ZEND_SSA_RC_INFERENCE as uint32_t != 0
+                || crate::zend_type_core::flags_any_set(build_flags, ZEND_SSA_RC_INFERENCE as uint32_t)
             {
                 zend_bitset_incl(
                     def,
@@ -1294,7 +1294,7 @@ unsafe extern "C" fn _zend_dfg_add_use_def_op(
     match current_block {
         15518150445997938703 => {
             if (build_flags & ZEND_SSA_RC_INFERENCE as uint32_t != 0
-                || (*opline).extended_value & ZEND_ARRAY_ELEMENT_REF as uint32_t != 0)
+                || crate::zend_type_core::flags_any_set((*opline).extended_value, ZEND_ARRAY_ELEMENT_REF as uint32_t))
                 && (*opline).op1_type as ::core::ffi::c_int == IS_CV
             {
                 current_block = 4349660428026027609;

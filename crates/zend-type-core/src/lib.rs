@@ -5987,6 +5987,18 @@ pub fn value_is_nonzero<T: Default + PartialEq>(value: T) -> bool {
     value != T::default()
 }
 
+/// Flag-mask clear test (`expr & MASK == 0` shape).
+pub fn flags_are_clear<T>(value: T, mask: T) -> bool
+where T: core::ops::BitAnd<Output = T> + Default + PartialEq {
+    value & mask == T::default()
+}
+
+/// Flag-mask any-set test (`expr & MASK != 0` shape).
+pub fn flags_any_set<T>(value: T, mask: T) -> bool
+where T: core::ops::BitAnd<Output = T> + Default + PartialEq {
+    value & mask != T::default()
+}
+
 /// Positive test for a scalar value (`expr > 0` shape;
 /// NaN compares false, as the original).
 pub fn value_is_positive<T: Default + PartialOrd>(value: T) -> bool {
@@ -9446,6 +9458,15 @@ mod tests {
         assert!(!crate::value_is_zero(0.5f64));
         assert!(crate::value_is_nonzero(-1i64));
         assert!(!crate::value_is_nonzero(0u32));
+    }
+
+    #[test]
+    fn flags_mask_cases() {
+        assert!(crate::flags_are_clear(0b1010u32, 0b0101));
+        assert!(!crate::flags_are_clear(0b1010u32, 0b0010));
+        assert!(crate::flags_any_set(0b1010u64, 0b1000));
+        assert!(!crate::flags_any_set(0i32, -1));
+        assert!(crate::flags_any_set(-1i64, 1));
     }
 
     #[test]
