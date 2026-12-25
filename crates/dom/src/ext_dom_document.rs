@@ -5871,7 +5871,7 @@ pub unsafe extern "C" fn dom_get_valid_file_path(
         }
     }
     file_dest = source;
-    if php_zend_type_core::ptr_is_absent((*uri).scheme.is_null()) || isFileUri != 0 {
+    if php_zend_type_core::ptr_is_absent((*uri).scheme.is_null()) || php_zend_type_core::value_is_nonzero(isFileUri) {
         if tsrm_realpath(source, resolved_path).is_null()
             && expand_filepath(source, resolved_path).is_null()
         {
@@ -6018,16 +6018,16 @@ pub unsafe extern "C" fn dom_document_parser(
                 ) -> (),
         ) as warningSAXFunc;
     }
-    if validate != 0 && options & XML_PARSE_DTDVALID as ::core::ffi::c_int as size_t == 0
+    if php_zend_type_core::value_is_nonzero(validate) && options & XML_PARSE_DTDVALID as ::core::ffi::c_int as size_t == 0
     {
         options |= XML_PARSE_DTDVALID as ::core::ffi::c_int as size_t;
     }
-    if resolve_externals != 0
+    if php_zend_type_core::value_is_nonzero(resolve_externals)
         && options & XML_PARSE_DTDATTR as ::core::ffi::c_int as size_t == 0
     {
         options |= XML_PARSE_DTDATTR as ::core::ffi::c_int as size_t;
     }
-    if substitute_ent != 0
+    if php_zend_type_core::value_is_nonzero(substitute_ent)
         && options & XML_PARSE_NOENT as ::core::ffi::c_int as size_t == 0
     {
         options |= XML_PARSE_NOENT as ::core::ffi::c_int as size_t;
@@ -6037,19 +6037,19 @@ pub unsafe extern "C" fn dom_document_parser(
     {
         options |= XML_PARSE_NOBLANKS as ::core::ffi::c_int as size_t;
     }
-    if recover != 0 {
+    if php_zend_type_core::value_is_nonzero(recover) {
         options |= XML_PARSE_RECOVER as ::core::ffi::c_int as size_t;
     }
     php_libxml_sanitize_parse_ctxt_options(ctxt);
     xmlCtxtUseOptions(ctxt, options as ::core::ffi::c_int);
-    if recover != 0 {
+    if php_zend_type_core::value_is_nonzero(recover) {
         old_error_reporting = executor_globals.error_reporting;
         executor_globals.error_reporting = old_error_reporting | E_WARNING;
     }
     xmlParseDocument(ctxt);
-    if (*ctxt).wellFormed != 0 || recover != 0 {
+    if php_zend_type_core::value_is_nonzero((*ctxt).wellFormed) || php_zend_type_core::value_is_nonzero(recover) {
         ret = (*ctxt).myDoc;
-        if recover != 0 {
+        if php_zend_type_core::value_is_nonzero(recover) {
             executor_globals.error_reporting = old_error_reporting;
         }
         if php_zend_type_core::ptr_is_present(ret.is_null()) && php_zend_type_core::ptr_is_absent((*ret).URL.is_null()) && php_zend_type_core::ptr_is_present((*ctxt).directory.is_null()) {
@@ -6132,7 +6132,7 @@ unsafe extern "C" fn dom_parse_document(
     {
         return;
     }
-    if source_len == 0 {
+    if php_zend_type_core::value_is_zero(source_len) {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
@@ -6547,7 +6547,7 @@ pub unsafe extern "C" fn zim_DOMDocument_xinclude(
         intern,
         flags,
     );
-    if err != 0 {
+    if php_zend_type_core::value_is_nonzero(err) {
         let mut __z: *mut zval = return_value;
         (*__z).value.lval = err as zend_long;
         (*__z).u1.type_info = IS_LONG as uint32_t;
@@ -6730,7 +6730,7 @@ pub unsafe extern "C" fn zim_DOMDocument_validate(
         docp as xmlDocPtr,
     );
     dom_validate_ns_guard_end(&raw mut guard);
-    if dtd_valid != 0 {
+    if php_zend_type_core::value_is_nonzero(dtd_valid) {
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
     } else {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
@@ -6778,7 +6778,7 @@ unsafe extern "C" fn dom_document_schema_validate(
     {
         return;
     }
-    if source_len == 0 {
+    if php_zend_type_core::value_is_zero(source_len) {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
@@ -7067,7 +7067,7 @@ unsafe extern "C" fn dom_document_relaxNG_validate(
     {
         return;
     }
-    if source_len == 0 {
+    if php_zend_type_core::value_is_zero(source_len) {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
@@ -7306,7 +7306,7 @@ unsafe extern "C" fn dom_load_html(
     {
         return;
     }
-    if source_len == 0 {
+    if php_zend_type_core::value_is_zero(source_len) {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
@@ -7391,7 +7391,7 @@ unsafe extern "C" fn dom_load_html(
         ) as warningSAXFunc;
     }
     php_libxml_sanitize_parse_ctxt_options(ctxt as xmlParserCtxtPtr);
-    if options != 0 {
+    if php_zend_type_core::value_is_nonzero(options) {
         htmlCtxtUseOptions(ctxt, options as ::core::ffi::c_int);
     }
     htmlParseDocument(ctxt);
@@ -7563,7 +7563,7 @@ pub unsafe extern "C" fn zim_DOMDocument_saveHTML(
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     format,
                 );
-                if (*outBuf).error != 0 {
+                if php_zend_type_core::value_is_nonzero((*outBuf).error) {
                     break;
                 }
                 node = (*node).next as *mut xmlNode;
@@ -7577,7 +7577,7 @@ pub unsafe extern "C" fn zim_DOMDocument_saveHTML(
                 format,
             );
         }
-        if (*outBuf).error == 0 {
+        if php_zend_type_core::value_is_zero((*outBuf).error) {
             xmlOutputBufferFlush(outBuf);
             let mut mem: *const xmlChar = xmlBufferContent(buf as *const xmlBuffer);
             if php_zend_type_core::ptr_is_absent(mem.is_null()) {
@@ -7614,7 +7614,7 @@ pub unsafe extern "C" fn zim_DOMDocument_saveHTML(
             &raw mut size_0,
             format,
         );
-        if size_0 == 0 || php_zend_type_core::ptr_is_absent(mem_0.is_null()) {
+        if php_zend_type_core::value_is_zero(size_0) || php_zend_type_core::ptr_is_absent(mem_0.is_null()) {
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
         } else {
             let mut __z_0: *mut zval = return_value;

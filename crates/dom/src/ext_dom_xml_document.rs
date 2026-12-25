@@ -2964,7 +2964,7 @@ unsafe extern "C" fn load_from_helper(
     {
         return;
     }
-    if source_len == 0 {
+    if php_zend_type_core::value_is_zero(source_len) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must not be empty\0" as *const u8 as *const ::core::ffi::c_char,

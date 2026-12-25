@@ -3105,7 +3105,7 @@ unsafe extern "C" fn lexbor_libxml2_bridge_convert(
                         attr,
                         &raw mut local_name_length,
                     );
-                    if (*attr).node.prefix != 0 {
+                    if php_zend_type_core::value_is_nonzero((*attr).node.prefix) {
                         let mut pos: *const ::core::ffi::c_char = strchr(
                             local_name as *const ::core::ffi::c_char,
                             ':' as i32,
@@ -3170,7 +3170,7 @@ unsafe extern "C" fn lexbor_libxml2_bridge_convert(
                                     as *mut _xmlNode;
                                 if (*attr).node.ns
                                     == LXB_NS_XMLNS as ::core::ffi::c_int as uintptr_t
-                                    && ((*attr).node.prefix != 0
+                                    && (php_zend_type_core::value_is_nonzero((*attr).node.prefix)
                                         || strcmp(
                                             local_name as *const ::core::ffi::c_char,
                                             b"xmlns\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3196,7 +3196,7 @@ unsafe extern "C" fn lexbor_libxml2_bridge_convert(
                                     }
                                     (*(*lxml_attr).ns)._private = php_dom_ns_is_xmlns_magic_token
                                         as *mut ::core::ffi::c_void;
-                                } else if (*attr).node.prefix != 0
+                                } else if php_zend_type_core::value_is_nonzero((*attr).node.prefix)
                                     && (*attr).node.ns
                                         == LXB_NS_XLINK as ::core::ffi::c_int as uintptr_t
                                 {
@@ -3210,7 +3210,7 @@ unsafe extern "C" fn lexbor_libxml2_bridge_convert(
                                             as *mut ::core::ffi::c_void;
                                     }
                                     (*lxml_attr).ns = xlink_ns as *mut xmlNs;
-                                } else if (*attr).node.prefix != 0
+                                } else if php_zend_type_core::value_is_nonzero((*attr).node.prefix)
                                     && (*attr).node.ns
                                         == LXB_NS_XML as ::core::ffi::c_int as uintptr_t
                                 {
@@ -3314,12 +3314,12 @@ unsafe extern "C" fn lexbor_libxml2_bridge_convert(
             let mut lxml_dtd: xmlDtdPtr = xmlCreateIntSubset(
                 lxml_doc,
                 name_0 as *const xmlChar,
-                if public_id_len != 0 {
+                if php_zend_type_core::value_is_nonzero(public_id_len) {
                     public_id as *const xmlChar
                 } else {
                     ::core::ptr::null::<xmlChar>()
                 },
-                if system_id_len != 0 {
+                if php_zend_type_core::value_is_nonzero(system_id_len) {
                     system_id as *const xmlChar
                 } else {
                     ::core::ptr::null::<xmlChar>()

@@ -4437,7 +4437,7 @@ unsafe extern "C" fn dom_xml_fragment_parsing_algorithm(
     let mut ns_mapper: *mut php_dom_libxml_ns_mapper = php_dom_get_ns_mapper(obj)
         as *mut php_dom_libxml_ns_mapper;
     dom_xml_fragment_parsing_algorithm_parse(ns_mapper, context_node, input, parser);
-    if (*parser).wellFormed == 0 || (*parser).nsWellFormed == 0 {
+    if php_zend_type_core::value_is_zero((*parser).wellFormed) || php_zend_type_core::value_is_zero((*parser).nsWellFormed) {
         (*parser).dict = ::core::ptr::null_mut::<xmlDict>();
         xmlFreeDoc((*parser).myDoc);
         xmlFreeParserCtxt(parser);

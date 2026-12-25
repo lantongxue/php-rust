@@ -3568,7 +3568,7 @@ unsafe extern "C" fn php_xpath_eval(
                 && {
                     nodesetp = (*xpathobjp).nodesetval;
                     php_zend_type_core::ptr_is_present(nodesetp.is_null())
-                } && (*nodesetp).nodeNr != 0
+                } && php_zend_type_core::value_is_nonzero((*nodesetp).nodeNr)
             {
                 let mut __arr: *mut zend_array = if 0 != 0 {
                     if (*nodesetp).nodeNr as uint32_t <= 8 as uint32_t {
@@ -3698,7 +3698,7 @@ unsafe extern "C" fn php_xpath_eval(
             (*mapptr).handler = &raw const php_dom_obj_map_nodeset;
         }
         2 => {
-            (*return_value).u1.type_info = (if (*xpathobjp).boolval != 0 {
+            (*return_value).u1.type_info = (if php_zend_type_core::value_is_nonzero((*xpathobjp).boolval) {
                 IS_TRUE
             } else {
                 IS_FALSE

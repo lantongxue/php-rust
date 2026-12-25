@@ -1524,12 +1524,12 @@ pub unsafe extern "C" fn zim_Dom_Implementation_createDocumentType(
     let mut doctype: xmlDtdPtr = xmlCreateIntSubset(
         ::core::ptr::null_mut::<xmlDoc>(),
         name as *mut xmlChar,
-        if publicid_len != 0 {
+        if php_zend_type_core::value_is_nonzero(publicid_len) {
             publicid as *mut xmlChar
         } else {
             ::core::ptr::null_mut::<xmlChar>()
         },
-        if systemid_len != 0 {
+        if php_zend_type_core::value_is_nonzero(systemid_len) {
             systemid as *mut xmlChar
         } else {
             ::core::ptr::null_mut::<xmlChar>()

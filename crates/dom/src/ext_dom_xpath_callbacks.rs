@@ -4142,7 +4142,7 @@ unsafe extern "C" fn php_dom_xpath_callback_fetch_args(
                 (*__z).u1.type_info = IS_STRING_EX as uint32_t;
             }
             2 => {
-                (*param).u1.type_info = (if (*obj).boolval != 0 {
+                (*param).u1.type_info = (if php_zend_type_core::value_is_nonzero((*obj).boolval) {
                     IS_TRUE
                 } else {
                     IS_FALSE

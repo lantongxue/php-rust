@@ -4012,7 +4012,7 @@ unsafe extern "C" fn dom_xml_serialize_element_node(
             {
                 if php_zend_type_core::ptr_is_absent((*element).children.is_null()) {
                     let mut saveNoEmptyTags: ::core::ffi::c_int = *__xmlSaveNoEmptyTags();
-                    if saveNoEmptyTags != 0 {
+                    if php_zend_type_core::value_is_nonzero(saveNoEmptyTags) {
                         current_block = 14612007084265645573;
                     } else if php_dom_ns_is_fast(
                         element as *const xmlNode,

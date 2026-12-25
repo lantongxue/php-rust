@@ -2888,7 +2888,7 @@ pub unsafe extern "C" fn dom_token_list_has_dimension(
         let mut token_list: *mut dom_token_list_object = php_dom_token_list_from_obj(
             object,
         );
-        if check_empty != 0 {
+        if php_zend_type_core::value_is_nonzero(check_empty) {
             let mut rv: zval = _zval_struct {
                 value: _zend_value { lval: 0 },
                 u1: C2RustUnnamed_0 { type_info: 0 },
@@ -3883,7 +3883,7 @@ pub unsafe extern "C" fn dom_token_list_get_iterator(
     mut object: *mut zval,
     mut by_ref: ::core::ffi::c_int,
 ) -> *mut zend_object_iterator {
-    if by_ref != 0 {
+    if php_zend_type_core::value_is_nonzero(by_ref) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"An iterator cannot be used with foreach by reference\0" as *const u8
