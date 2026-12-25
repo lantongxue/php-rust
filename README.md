@@ -10,41 +10,46 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-25，第 606 轮）
+## 当前状态（2026-12-25，第 609 轮）
 
-- 第 606 轮完成：**phpinfo Rust 标识
-  + H11 退出码修复**（用户定序 JIT 后
-  第一件）。`php --info` / phpinfo()
-  版本行显示
-  `PHP Version => 8.5.14-dev (php-rust)`
-  （HTML title/h1、文本行、core 段行
-  含 `--ri core` 一并标识）；只改显示
-  层，`PHP_VERSION` / `phpversion()` /
-  `php -v` 不变。H11：fatal 后 shutdown
-  函数 `exit(2)` 现在能覆盖 fatal 的
-  255（与 C 版一致），PHPUnit 内存耗尽
-  premature-end 用例双边退出码同为 2；
-  无 shutdown exit 的 OOM 仍为 255。
-- **构建验证在香港 VPS**：本地测试
-  1,233/1,236（A 805/808 含新 e2e
-  round606、B 339/339、小目标
-  89/89；3 失败为 cli-server 坏地址
-  文案、enchant provider 顺序两个
-  环境差异 + end_to_end_reflection
-  全量并行下失败，与上一轮同名单）。
-  VPS 盘剩 19G/39G。
+- 第 609 轮完成：**Xdebug 3.5 翻译
+  chunk 3，lib/ 收尾**。lib.c（916
+  行）、var.c（1,236 行）、
+  var_export_xml.c（867 行）共 3,019
+  行 C c2rust 进 crates/xdebug（现约
+  53,600 行 Rust），var.c 六符号真身
+  替换响亮 stub；c2rust 丢弃的
+  object_with_missing_closure_variables
+  与 xdebug_var_export_xml_node 手写
+  忠实恢复。新延后 stub：tracing
+  context save/restore；
+  xdebug_globals/xdebug_global_mode
+  零存储保留待 xdebug.c 定义。模块
+  入口仍未注册、71 模块不变，Xdebug
+  行为未跑（base+xdebug.c 注册后
+  逐步纳入 895 .phpt 对比，oracle
+  基线 780 过 / 111 跳 / 4 失败）。
+  PECL 不计 22,804 台账。
+- **构建验证在香港 VPS**：构建
+  100 秒，本地测试 1,236/1,239
+  （A 808/811 含新 e2e round609、
+  B 339/339、小目标 89/89；3 失败
+  与上一轮同名单）。VPS 盘剩
+  17G/39G。
 - .phpt 对比组 **22,765 / 22,804**，
   未覆盖 **39**（com_dotnet 明确
   不做）。VPS 全量合并：C 版
   20,880 过 / 375 失败 / 1,510 跳过，
   Rust 版 20,878 / 377，Rust 独有
-  失败 **7** = 固定名单（6 mysqli
-  ghsa 抖动 + 1 cli-server 文案），
-  稳态为 0，进出全空；oracle 独有 5，
-  双边同失败 370。phpinfo 相关 .phpt
-  预期为 `%s` 吸收标识，无新增差异。
-- 下一步：Xdebug，再 event。
-  php-test 更新已按用户决定取消。
+  失败 **7** = 固定名单，进出全空；
+  oracle 独有 5，双边同失败 370。
+- 下一步：base+xdebug.c 入口注册
+  （php -m/--re/--ri 逐字节、函数/
+  常量/ini 顺序、OPcache 交互，895
+  .phpt 纳入对比），再 develop/
+  coverage/tracing/profiler/gcstats/
+  debugger，再 event。php-test 更新
+  已按用户决定取消。
 
 ## refactor/pure-rust 纯 Rust 线
 
@@ -54,10 +59,10 @@
 基线度量、原生库登记与队列见
 [docs/pure-rust.md](docs/pure-rust.md)，迁移规则见
 [docs/pure-rust-migration.md](docs/pure-rust-migration.md)。
-2026-12-25 已合并主线至 R606（`8009af5`，JIT 真启用验收 +
-phpinfo Rust 标识 + H11），与主线零落后；
-unsafe 出现约 103,189 处（合并后实测，主线 JIT 新代码带入为主），
-forbid(unsafe_code) safe crate 11 个，crate 总数 86
+2026-12-25 已合并主线至 R609（`1b600d8`，Xdebug chunk 1–3），
+与主线零落后；
+unsafe 出现约 104,706 处（合并后实测，主线 Xdebug 新代码带入为主），
+forbid(unsafe_code) safe crate 11 个，crate 总数 87
 （扩展已逐个拆独立 crate，crates/ext 与 src/ 的 ext_*
 文件归零）。
 
