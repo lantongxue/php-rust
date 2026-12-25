@@ -1664,7 +1664,7 @@ unsafe extern "C" fn zend_gc_addref(mut p: *mut zend_refcounted_h) -> uint32_t {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_gc_try_delref(mut p: *mut zend_refcounted_h) {
-    if (*p).u.type_info & GC_IMMUTABLE as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear((*p).u.type_info, GC_IMMUTABLE as uint32_t) {
         (*p).refcount = (*p).refcount.wrapping_sub(1);
     }
 }
@@ -1731,7 +1731,7 @@ unsafe extern "C" fn zend_string_forget_hash_val(mut s: *mut zend_string) {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_addref(mut s: *mut zend_string) -> uint32_t {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         return zend_gc_addref(&raw mut (*s).gc);
     }
     return 1 as uint32_t;
@@ -2095,7 +2095,7 @@ unsafe extern "C" fn zend_string_frealloc(
     mut fallible: bool,
 ) -> *mut zend_string {
     let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if (zend_gc_refcount(&raw mut (*s).gc) == 1 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
@@ -2166,7 +2166,7 @@ unsafe extern "C" fn zend_string_frealloc(
         &raw mut (*s).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
         (if len < (*s).len { len } else { (*s).len }).wrapping_add(1 as size_t),
     );
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_delref(&raw mut (*s).gc);
     }
     return ret;
@@ -2181,7 +2181,7 @@ unsafe extern "C" fn zend_string_realloc(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
@@ -2196,7 +2196,7 @@ unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -2229,7 +2229,7 @@ unsafe extern "C" fn zend_hash_num_elements(mut ht: *const HashTable) -> uint32_
 }
 #[inline(always)]
 unsafe extern "C" fn zend_array_release(mut array: *mut zend_array) {
-    if zval_gc_flags((*array).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*array).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
         if zend_gc_delref(&raw mut (*array).gc) == 0 as uint32_t {
             zend_array_destroy(array as *mut HashTable);
         }
@@ -2337,7 +2337,7 @@ unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
 unsafe extern "C" fn zend_object_properties_size(mut ce: *mut zend_class_entry) -> size_t {
     return (::core::mem::size_of::<zval>() as size_t).wrapping_mul(
         ((*ce).default_properties_count
-            - (if (*ce).ce_flags & ZEND_ACC_USE_GUARDS as uint32_t != 0 {
+            - (if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_USE_GUARDS as uint32_t) {
                 0 as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
@@ -2685,10 +2685,10 @@ unsafe extern "C" fn spl_array_from_obj(mut obj: *mut zend_object) -> *mut spl_a
 unsafe extern "C" fn spl_array_get_hash_table_ptr(
     mut intern: *mut spl_array_object,
 ) -> *mut *mut HashTable {
-    if (*intern).ar_flags & SPL_ARRAY_IS_SELF != 0 {
+    if php_zend_type_core::flags_any_set((*intern).ar_flags, SPL_ARRAY_IS_SELF) {
         zend_std_get_properties_ex(&raw mut (*intern).std);
         return &raw mut (*intern).std.properties;
-    } else if (*intern).ar_flags & SPL_ARRAY_USE_OTHER != 0 {
+    } else if php_zend_type_core::flags_any_set((*intern).ar_flags, SPL_ARRAY_USE_OTHER) {
         let mut other: *mut spl_array_object =
             spl_array_from_obj((*intern).array.value.obj as *mut zend_object);
         return spl_array_get_hash_table_ptr(other);
@@ -2733,7 +2733,7 @@ unsafe extern "C" fn spl_array_get_hash_table(mut intern: *mut spl_array_object)
 }
 #[inline]
 unsafe extern "C" fn spl_array_is_object(mut intern: *mut spl_array_object) -> bool {
-    while (*intern).ar_flags & SPL_ARRAY_USE_OTHER != 0 {
+    while php_zend_type_core::flags_any_set((*intern).ar_flags, SPL_ARRAY_USE_OTHER) {
         intern = spl_array_from_obj((*intern).array.value.obj as *mut zend_object);
     }
     return (*intern).ar_flags & SPL_ARRAY_IS_SELF != 0
@@ -2801,7 +2801,7 @@ unsafe extern "C" fn spl_array_object_new_ex(
         (*intern).ar_flags |= (*other).ar_flags & SPL_ARRAY_CLONE_MASK;
         (*intern).ce_get_iterator = (*other).ce_get_iterator;
         if php_zend_type_core::value_is_nonzero(clone_orig) {
-            if (*other).ar_flags & SPL_ARRAY_IS_SELF != 0 {
+            if php_zend_type_core::flags_any_set((*other).ar_flags, SPL_ARRAY_IS_SELF) {
                 (*intern).array.u1.type_info = IS_UNDEF as uint32_t;
             } else if instanceof_function(class_type, spl_ce_ArrayObject) {
                 let mut __arr: *mut zend_array =
@@ -3786,7 +3786,7 @@ unsafe extern "C" fn spl_array_get_properties_for(
     let mut intern: *mut spl_array_object = spl_array_from_obj(object);
     let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut dup: bool = false;
-    if (*intern).ar_flags & SPL_ARRAY_STD_PROP_LIST != 0 {
+    if php_zend_type_core::flags_any_set((*intern).ar_flags, SPL_ARRAY_STD_PROP_LIST) {
         return zend_std_get_properties_for(object, purpose);
     }
     match purpose as ::core::ffi::c_uint {
@@ -3810,7 +3810,7 @@ unsafe extern "C" fn spl_array_get_properties_for(
 unsafe extern "C" fn spl_array_get_debug_info(mut obj: *mut zend_object) -> *mut HashTable {
     let mut intern: *mut spl_array_object = spl_array_from_obj(obj);
     let mut properties: *mut HashTable = zend_std_get_properties_ex(&raw mut (*intern).std);
-    if (*intern).ar_flags & SPL_ARRAY_IS_SELF != 0 {
+    if php_zend_type_core::flags_any_set((*intern).ar_flags, SPL_ARRAY_IS_SELF) {
         return zend_array_dup(properties);
     } else {
         let mut debug_info: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -3888,7 +3888,7 @@ unsafe extern "C" fn spl_array_read_property(
         let mut __s: *mut zend_string = name;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info =
-            (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+            (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 IS_INTERNED_STRING_EX
             } else {
                 IS_STRING_EX
@@ -3921,7 +3921,7 @@ unsafe extern "C" fn spl_array_write_property(
         let mut __s: *mut zend_string = name;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info =
-            (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+            (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 IS_INTERNED_STRING_EX
             } else {
                 IS_STRING_EX
@@ -3966,7 +3966,7 @@ unsafe extern "C" fn spl_array_get_property_ptr_ptr(
         let mut __s: *mut zend_string = name;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info =
-            (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+            (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 IS_INTERNED_STRING_EX
             } else {
                 IS_STRING_EX
@@ -4005,7 +4005,7 @@ unsafe extern "C" fn spl_array_has_property(
         let mut __s: *mut zend_string = name;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info =
-            (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+            (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 IS_INTERNED_STRING_EX
             } else {
                 IS_STRING_EX
@@ -4037,7 +4037,7 @@ unsafe extern "C" fn spl_array_unset_property(
         let mut __s: *mut zend_string = name;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info =
-            (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+            (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 IS_INTERNED_STRING_EX
             } else {
                 IS_STRING_EX
@@ -4332,7 +4332,7 @@ pub unsafe extern "C" fn zim_ArrayObject_setIteratorClass(
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
         }
         _error_code = ZPP_ERROR_FAILURE;
@@ -4369,7 +4369,7 @@ pub unsafe extern "C" fn zim_ArrayObject_setIteratorClass(
         }
     }
     if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
         return;
@@ -4401,7 +4401,7 @@ pub unsafe extern "C" fn zim_ArrayObject_getIteratorClass(
     let mut __s: *mut zend_string = (*(*intern).ce_get_iterator).name;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info =
-        (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -4987,7 +4987,7 @@ pub unsafe extern "C" fn zim_ArrayObject_serialize(
         2 as size_t,
     );
     php_var_serialize(&raw mut buf, &raw mut flags, &raw mut var_hash);
-    if (*intern).ar_flags & SPL_ARRAY_IS_SELF == 0 {
+    if php_zend_type_core::flags_are_clear((*intern).ar_flags, SPL_ARRAY_IS_SELF) {
         php_var_serialize(&raw mut buf, &raw mut (*intern).array, &raw mut var_hash);
         smart_str_appendc(&raw mut buf, ';' as i32 as ::core::ffi::c_char);
     }
@@ -5007,7 +5007,7 @@ pub unsafe extern "C" fn zim_ArrayObject_serialize(
     let mut __s: *mut zend_string = smart_str_extract(&raw mut buf);
     (*__z_1).value.str_0 = __s as *mut zend_string;
     (*__z_1).u1.type_info =
-        (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
@@ -5073,7 +5073,7 @@ pub unsafe extern "C" fn zim_ArrayObject_unserialize(
             flags = (*zflags).value.lval;
             if !(*p as ::core::ffi::c_int != ';' as i32) {
                 p = p.offset(1);
-                if flags & SPL_ARRAY_IS_SELF as zend_long != 0 {
+                if php_zend_type_core::flags_any_set(flags, SPL_ARRAY_IS_SELF as zend_long) {
                     (*intern).ar_flags &= !SPL_ARRAY_CLONE_MASK;
                     (*intern).ar_flags = ((*intern).ar_flags as zend_long
                         | flags & SPL_ARRAY_CLONE_MASK as zend_long)
@@ -5223,7 +5223,7 @@ pub unsafe extern "C" fn zim_ArrayObject___serialize(
     (*__z_0).value.lval = ((*intern).ar_flags & 0x100ffff as ::core::ffi::c_int) as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
     zend_hash_next_index_insert((*return_value).value.arr as *mut HashTable, &raw mut tmp);
-    if (*intern).ar_flags & SPL_ARRAY_IS_SELF != 0 {
+    if php_zend_type_core::flags_any_set((*intern).ar_flags, SPL_ARRAY_IS_SELF) {
         tmp.u1.type_info = IS_NULL as uint32_t;
     } else {
         let mut _z1: *mut zval = &raw mut tmp;
@@ -5251,7 +5251,7 @@ pub unsafe extern "C" fn zim_ArrayObject___serialize(
         let mut __z_2: *mut zval = &raw mut tmp;
         let mut __s: *mut zend_string = (*(*intern).ce_get_iterator).name;
         (*__z_2).value.str_0 = __s as *mut zend_string;
-        if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z_2).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
             zend_gc_addref(&raw mut (*__s).gc);
@@ -5307,7 +5307,7 @@ pub unsafe extern "C" fn zim_ArrayObject___unserialize(
     (*intern).ar_flags &= !SPL_ARRAY_CLONE_MASK;
     (*intern).ar_flags = ((*intern).ar_flags as zend_long
         | flags & SPL_ARRAY_CLONE_MASK as zend_long) as ::core::ffi::c_int;
-    if flags & SPL_ARRAY_IS_SELF as zend_long != 0 {
+    if php_zend_type_core::flags_any_set(flags, SPL_ARRAY_IS_SELF as zend_long) {
         zval_ptr_dtor(&raw mut (*intern).array);
         (*intern).array.u1.type_info = IS_UNDEF as uint32_t;
     } else {
@@ -5446,7 +5446,7 @@ unsafe extern "C" fn spl_array_it_get_current_data(
         if php_zend_type_core::ptr_is_present(prop_info.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
             && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t != 0 as uint32_t
         {
-            if (*prop_info).flags & ZEND_ACC_READONLY as uint32_t != 0 {
+            if php_zend_type_core::flags_any_set((*prop_info).flags, ZEND_ACC_READONLY as uint32_t) {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     b"Cannot acquire reference to readonly property %s::$%s\0" as *const u8

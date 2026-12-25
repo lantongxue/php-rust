@@ -1703,7 +1703,7 @@ unsafe extern "C" fn zend_string_frealloc(
     mut fallible: bool,
 ) -> *mut zend_string {
     let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if (zend_gc_refcount(&raw mut (*s).gc) == 1 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
@@ -1774,7 +1774,7 @@ unsafe extern "C" fn zend_string_frealloc(
         &raw mut (*s).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
         (if len < (*s).len { len } else { (*s).len }).wrapping_add(1 as size_t),
     );
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_delref(&raw mut (*s).gc);
     }
     return ret;
@@ -1789,7 +1789,7 @@ unsafe extern "C" fn zend_string_realloc(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
@@ -1879,7 +1879,7 @@ unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
 unsafe extern "C" fn zend_object_properties_size(mut ce: *mut zend_class_entry) -> size_t {
     return (::core::mem::size_of::<zval>() as size_t).wrapping_mul(
         ((*ce).default_properties_count
-            - (if (*ce).ce_flags & ZEND_ACC_USE_GUARDS as uint32_t != 0 {
+            - (if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_USE_GUARDS as uint32_t) {
                 0 as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
@@ -3037,7 +3037,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_setIteratorMode(
         return;
     }
     intern = spl_dllist_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if (*intern).flags & SPL_DLLIST_IT_FIX != 0
+    if php_zend_type_core::flags_any_set((*intern).flags, SPL_DLLIST_IT_FIX)
         && ((*intern).flags & SPL_DLLIST_IT_LIFO) as zend_long
             != value & SPL_DLLIST_IT_LIFO as zend_long
     {
@@ -3322,7 +3322,7 @@ unsafe extern "C" fn spl_dllist_it_helper_rewind(
     } {
         _efree(*traverse_pointer_ptr as *mut ::core::ffi::c_void);
     }
-    if flags & SPL_DLLIST_IT_LIFO != 0 {
+    if php_zend_type_core::flags_any_set(flags, SPL_DLLIST_IT_LIFO) {
         *traverse_position_ptr = (*llist).count - 1 as ::core::ffi::c_int;
         *traverse_pointer_ptr = (*llist).tail;
     } else {
@@ -3342,10 +3342,10 @@ unsafe extern "C" fn spl_dllist_it_helper_move_forward(
 ) {
     if php_zend_type_core::ptr_is_present((*traverse_pointer_ptr).is_null()) {
         let mut old: *mut spl_ptr_llist_element = *traverse_pointer_ptr;
-        if flags & SPL_DLLIST_IT_LIFO != 0 {
+        if php_zend_type_core::flags_any_set(flags, SPL_DLLIST_IT_LIFO) {
             *traverse_pointer_ptr = (*old).prev as *mut spl_ptr_llist_element;
             *traverse_position_ptr -= 1;
-            if flags & SPL_DLLIST_IT_DELETE != 0 {
+            if php_zend_type_core::flags_any_set(flags, SPL_DLLIST_IT_DELETE) {
                 let mut prev: zval = _zval_struct {
                     value: _zend_value { lval: 0 },
                     u1: C2RustUnnamed_0 { type_info: 0 },
@@ -3356,7 +3356,7 @@ unsafe extern "C" fn spl_dllist_it_helper_move_forward(
             }
         } else {
             *traverse_pointer_ptr = (*old).next as *mut spl_ptr_llist_element;
-            if flags & SPL_DLLIST_IT_DELETE != 0 {
+            if php_zend_type_core::flags_any_set(flags, SPL_DLLIST_IT_DELETE) {
                 let mut prev_0: zval = _zval_struct {
                     value: _zend_value { lval: 0 },
                     u1: C2RustUnnamed_0 { type_info: 0 },
@@ -3664,7 +3664,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_serialize(
     let mut __s: *mut zend_string = smart_str_extract(&raw mut buf);
     (*__z_0).value.str_0 = __s as *mut zend_string;
     (*__z_0).u1.type_info =
-        (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             IS_INTERNED_STRING_EX
         } else {
             IS_STRING_EX
