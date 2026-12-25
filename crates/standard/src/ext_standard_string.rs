@@ -5186,7 +5186,7 @@ unsafe extern "C" fn php_trim_int(
     let right = mode & 2 != 0;
     let trimmed = if php_zend_type_core::ptr_is_absent(what.is_null()) {
         crate::string_codec_core::trim_bytes(bytes, left, right, crate::string_codec_core::is_default_trim_byte)
-    } else if what_len == 1 {
+    } else if php_zend_type_core::value_is_one(what_len) {
         let byte = *what.cast::<u8>();
         crate::string_codec_core::trim_bytes(bytes, left, right, |b| b == byte)
     } else {
@@ -5725,7 +5725,7 @@ pub unsafe extern "C" fn zif_wordwrap(
     let width = linelength.max(0) as usize;
     let fallible = php_zend_type_core::value_is_nonzero(true_0);
     let mut newtext;
-    if separator.len() == 1 && !docut {
+    if php_zend_type_core::value_is_one(separator.len()) && !docut {
         newtext = zend_string_finit(input_ptr.cast(), input_len, false, fallible);
         if php_zend_type_core::ptr_is_absent(newtext.is_null()) {
             return;
@@ -5738,7 +5738,7 @@ pub unsafe extern "C" fn zif_wordwrap(
         use crate::wordwrap_core::{append, Scanner};
         let input = ::core::slice::from_raw_parts(input_ptr, input_len);
         let mut remaining_breaks;
-        if width > 0 {
+        if php_zend_type_core::value_is_positive(width) {
             remaining_breaks = input_len / width + 1;
             newtext = zend_string_safe_falloc(remaining_breaks, separator.len(), input_len, false, fallible);
         } else {
@@ -5754,7 +5754,7 @@ pub unsafe extern "C" fn zif_wordwrap(
         let mut alloced = (*newtext).len + 1;
         while scan.pos < input_len {
             if php_zend_type_core::value_is_zero(remaining_breaks) {
-                debug_assert!(width > 0);
+                debug_assert!(php_zend_type_core::value_is_positive(width));
                 let left = input_len - scan.pos;
                 alloced += ((left + 1) / width + 1) * separator.len() + 1;
                 newtext = zend_string_fextend(newtext, alloced, false, fallible);
@@ -5821,7 +5821,7 @@ pub unsafe extern "C" fn php_explode(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if ranges.len() == 1 {
+    if php_zend_type_core::value_is_one(ranges.len()) {
         // Delimiter never occurred: insert the string itself,
         // as the C original does.
         let mut __z: *mut zval = &raw mut tmp;
@@ -16699,7 +16699,7 @@ pub unsafe extern "C" fn zif_count_chars(
         (*return_value).value.arr = _zend_new_array(0);
         (*return_value).u1.type_info = IS_ARRAY_EX as uint32_t;
         for (index, count) in counts.into_iter().enumerate() {
-            if php_zend_type_core::value_is_zero(mymode) || (php_zend_type_core::value_is_nonzero(count)) == (mymode == 1) {
+            if php_zend_type_core::value_is_zero(mymode) || (php_zend_type_core::value_is_nonzero(count)) == (php_zend_type_core::value_is_one(mymode)) {
                 add_index_long(return_value, index as zend_ulong, count as zend_long);
             }
         }

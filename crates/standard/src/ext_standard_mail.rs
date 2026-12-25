@@ -3230,7 +3230,7 @@ pub unsafe extern "C" fn zif_mail(
 }
 unsafe extern "C" fn php_mail_log_crlf_to_spaces(mut message: *mut ::core::ffi::c_char) {
     let len = strlen(message as *const ::core::ffi::c_char);
-    if len > 0 {
+    if php_zend_type_core::value_is_positive(len) {
         let bytes = ::core::slice::from_raw_parts_mut(message as *mut u8, len);
         crate::mail_core::crlf_to_spaces(bytes);
     }

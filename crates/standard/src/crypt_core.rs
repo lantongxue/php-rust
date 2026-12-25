@@ -35,7 +35,7 @@ impl Sha256 {
     }
     fn update(&mut self, mut data: &[u8]) {
         self.total = self.total.wrapping_add(data.len() as u64);
-        if self.buflen > 0 {
+        if php_zend_type_core::value_is_positive(self.buflen) {
             let take = (64 - self.buflen).min(data.len());
             self.buf[self.buflen..self.buflen + take].copy_from_slice(&data[..take]);
             self.buflen += take;
@@ -94,7 +94,7 @@ impl Sha512 {
     }
     fn update(&mut self, mut data: &[u8]) {
         self.total = self.total.wrapping_add(data.len() as u128);
-        if self.buflen > 0 {
+        if php_zend_type_core::value_is_positive(self.buflen) {
             let take = (128 - self.buflen).min(data.len());
             self.buf[self.buflen..self.buflen + take].copy_from_slice(&data[..take]);
             self.buflen += take;
@@ -232,7 +232,7 @@ pub fn sha256_crypt(key: &[u8], salt: &[u8]) -> Option<Vec<u8>> {
     }
     ctx.update(&alt_result[..cnt]);
     let mut i = key.len();
-    while i > 0 {
+    while php_zend_type_core::value_is_positive(i) {
         if i % 2 == 1 {
             ctx.update(&alt_result);
         } else {
@@ -330,7 +330,7 @@ pub fn sha512_crypt(key: &[u8], salt: &[u8]) -> Option<Vec<u8>> {
     }
     ctx.update(&alt_result[..cnt]);
     let mut i = key.len();
-    while i > 0 {
+    while php_zend_type_core::value_is_positive(i) {
         if i % 2 == 1 {
             ctx.update(&alt_result);
         } else {

@@ -110,7 +110,7 @@ mod tests {
     use super::*;
 
     fn rendered(text: &[u8], sep: &[u8], width: usize, cut: bool) -> Vec<u8> {
-        if sep.len() == 1 && !cut {
+        if php_zend_type_core::value_is_one(sep.len()) && !cut {
             let mut out = text.to_vec();
             replace_spaces(&mut out, width, sep[0]);
             return out;

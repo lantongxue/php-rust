@@ -34,7 +34,7 @@ pub fn write_number_format(
     }
     for (i, &digit) in integral.iter().enumerate() {
         if let Some(sep) = thousand_sep {
-            if i > 0 && (integral.len() - i) % 3 == 0 {
+            if php_zend_type_core::value_is_positive(i) && (integral.len() - i) % 3 == 0 {
                 put(out, sep, &mut pos);
             }
         }
@@ -67,7 +67,7 @@ pub fn intpow10(power: i32) -> f64 {
 }
 
 fn round_basic_edge_case(integral: f64, exponent: f64, places: i32) -> f64 {
-    if places > 0 {
+    if php_zend_type_core::value_is_positive(places) {
         ((integral + 0.5f64.copysign(integral)) / exponent).abs()
     } else {
         ((integral + 0.5f64.copysign(integral)) * exponent).abs()
@@ -75,7 +75,7 @@ fn round_basic_edge_case(integral: f64, exponent: f64, places: i32) -> f64 {
 }
 
 fn round_zero_edge_case(integral: f64, exponent: f64, places: i32) -> f64 {
-    if places > 0 {
+    if php_zend_type_core::value_is_positive(places) {
         (integral / exponent).abs()
     } else {
         (integral * exponent).abs()
@@ -170,21 +170,21 @@ pub fn math_round(
     places = places.max(i32::MIN + 1);
     let exponent = intpow10(places.abs());
     let (mut tmp_value, tmp_value2) = if value >= 0.0 {
-        let t = if places > 0 {
+        let t = if php_zend_type_core::value_is_positive(places) {
             (value * exponent).floor()
         } else {
             (value / exponent).floor()
         };
         (t, t + 1.0)
     } else {
-        let t = if places > 0 {
+        let t = if php_zend_type_core::value_is_positive(places) {
             (value * exponent).ceil()
         } else {
             (value / exponent).ceil()
         };
         (t, t - 1.0)
     };
-    if (if places > 0 {
+    if (if php_zend_type_core::value_is_positive(places) {
         tmp_value2 / exponent
     } else {
         tmp_value2 * exponent
@@ -197,7 +197,7 @@ pub fn math_round(
     }
     tmp_value = round_helper(tmp_value, value, exponent, places, mode);
     if places.abs() < 23 {
-        if places > 0 {
+        if php_zend_type_core::value_is_positive(places) {
             tmp_value / exponent
         } else {
             tmp_value * exponent

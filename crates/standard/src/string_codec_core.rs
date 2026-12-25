@@ -293,7 +293,7 @@ pub fn str_decrement(input: &[u8], out: &mut [u8]) -> Option<usize> {
         position -= 1;
     };
     if carry || (out[0] == b'0' && input.len() > 1) {
-        if input.len() == 1 {
+        if php_zend_type_core::value_is_one(input.len()) {
             return None;
         }
         out.copy_within(1..input.len(), 0);
@@ -325,7 +325,7 @@ fn is_punct(byte: u8) -> bool {
 /// bytes; the result is always exactly `input.len()` bytes.
 pub fn hebrev(input: &[u8], max_chars: i64, heb: &mut [u8], out: &mut [u8]) {
     let len = input.len();
-    debug_assert!(len > 0 && heb.len() >= len && out.len() >= len);
+    debug_assert!(php_zend_type_core::value_is_positive(len) && heb.len() >= len && out.len() >= len);
     // Byte after the end reads as the terminating NUL in C.
     let at = |i: usize| -> u8 { input.get(i).copied().unwrap_or(0) };
     let mut block_start = 0usize;
@@ -392,29 +392,29 @@ pub fn hebrev(input: &[u8], max_chars: i64, heb: &mut [u8], out: &mut [u8]) {
     let mut o = 0usize;
     loop {
         let mut char_count: i64 = 0;
-        while (php_zend_type_core::value_is_zero(max_chars) || (max_chars > 0 && char_count < max_chars)) && begin > 0 {
+        while (php_zend_type_core::value_is_zero(max_chars) || (php_zend_type_core::value_is_positive(max_chars) && char_count < max_chars)) && php_zend_type_core::value_is_positive(begin) {
             char_count += 1;
             begin -= 1;
             if is_newline(heb[begin]) {
-                while begin > 0 && is_newline(heb[begin - 1]) {
+                while php_zend_type_core::value_is_positive(begin) && is_newline(heb[begin - 1]) {
                     begin -= 1;
                     char_count += 1;
                 }
                 break;
             }
         }
-        if max_chars >= 0 && char_count == max_chars {
+        if php_zend_type_core::value_is_nonnegative(max_chars) && char_count == max_chars {
             // Try to avoid breaking words.
             let mut new_char_count = char_count;
             let mut new_begin = begin;
-            while new_char_count > 0 {
+            while php_zend_type_core::value_is_positive(new_char_count) {
                 if is_blank(heb[new_begin]) || is_newline(heb[new_begin]) {
                     break;
                 }
                 new_begin += 1;
                 new_char_count -= 1;
             }
-            if new_char_count > 0 {
+            if php_zend_type_core::value_is_positive(new_char_count) {
                 begin = new_begin;
             }
         }
@@ -468,14 +468,14 @@ pub fn basename_range<F: FnMut(&[u8]) -> i32, G: FnMut()>(
     let (mut start, mut end);
     if ascii_compatible {
         end = path.len();
-        while end > 0 && path[end - 1] == b'/' {
+        while php_zend_type_core::value_is_positive(end) && path[end - 1] == b'/' {
             end -= 1;
         }
         if php_zend_type_core::value_is_zero(end) {
             return None;
         }
         start = end;
-        while start > 0 && path[start - 1] != b'/' {
+        while php_zend_type_core::value_is_positive(start) && path[start - 1] != b'/' {
             start -= 1;
         }
     } else {
@@ -489,7 +489,7 @@ pub fn basename_range<F: FnMut(&[u8]) -> i32, G: FnMut()>(
                 0 => break,
                 1 => {
                     if path[pos] == b'/' {
-                        if state == 1 {
+                        if php_zend_type_core::value_is_one(state) {
                             state = 0;
                             end = pos;
                         }
@@ -499,7 +499,7 @@ pub fn basename_range<F: FnMut(&[u8]) -> i32, G: FnMut()>(
                     }
                 }
                 _ => {
-                    if inc_len < 0 {
+                    if php_zend_type_core::value_is_negative(inc_len) {
                         inc_len = 1;
                         mblen_reset();
                     }
@@ -511,7 +511,7 @@ pub fn basename_range<F: FnMut(&[u8]) -> i32, G: FnMut()>(
             }
             pos += inc_len as usize;
         }
-        if state == 1 {
+        if php_zend_type_core::value_is_one(state) {
             end = pos;
         }
     }
@@ -532,13 +532,13 @@ pub fn dirname_len(path: &[u8]) -> (usize, Option<u8>) {
         return (0, None);
     }
     let mut end = path.len();
-    while end > 0 && path[end - 1] == b'/' {
+    while php_zend_type_core::value_is_positive(end) && path[end - 1] == b'/' {
         end -= 1;
     }
     if php_zend_type_core::value_is_zero(end) {
         return (1, Some(b'/'));
     }
-    while end > 0 && path[end - 1] != b'/' {
+    while php_zend_type_core::value_is_positive(end) && path[end - 1] != b'/' {
         end -= 1;
     }
     if php_zend_type_core::value_is_zero(end) {
@@ -663,7 +663,7 @@ fn tag_find(tag: &[u8], set: &[u8]) -> bool {
                     if c != b'/' || (prev != b'<' && next != b'>') {
                         norm.push(c);
                     }
-                } else if state == 1 {
+                } else if php_zend_type_core::value_is_one(state) {
                     done = true;
                 }
             }
@@ -696,7 +696,7 @@ pub fn strip_tags(buf: &mut [u8], allow: Option<&[u8]>, allow_tag_spaces: bool) 
     let mut is_xml = false;
     // Byte at p+offset, 0 past the end (estrndup NUL).
     let at = |input: &[u8], idx: isize| -> u8 {
-        if idx < 0 {
+        if php_zend_type_core::value_is_negative(idx) {
             0
         } else {
             input.get(idx as usize).copied().unwrap_or(0)
@@ -1308,7 +1308,7 @@ pub fn word_count_step(
     (php_zend_type_core::value_is_nonzero(len)).then_some(start..stop)
 }
 pub fn substr_compare_start(haystack_len: usize, offset: i64) -> Option<usize> {
-    if offset < 0 {
+    if php_zend_type_core::value_is_negative(offset) {
         let distance = usize::try_from(offset.unsigned_abs()).unwrap_or(usize::MAX);
         Some(haystack_len.saturating_sub(distance))
     } else {
@@ -1406,7 +1406,7 @@ pub fn substr_count(haystack: &[u8], needle: &[u8]) -> usize {
     if needle.is_empty() {
         return 0;
     }
-    if needle.len() == 1 {
+    if php_zend_type_core::value_is_one(needle.len()) {
         return haystack.iter().filter(|&&b| b == needle[0]).count();
     }
     let mut count = 0usize;
@@ -1467,7 +1467,7 @@ pub fn explode_ranges(delim: &[u8], input: &[u8], limit: i64) -> Vec<(usize, usi
     ranges
 }
 
-/// explode core for limit < 0 (php_explode_negative_limit):
+/// explode core for php_zend_type_core::value_is_negative(limit) (php_explode_negative_limit):
 /// all pieces except the last `-limit` ones. Empty when the
 /// delimiter never occurs or nothing would be returned.
 pub fn explode_negative_ranges(delim: &[u8], input: &[u8], limit: i64) -> Vec<(usize, usize)> {
@@ -1477,11 +1477,11 @@ pub fn explode_negative_ranges(delim: &[u8], input: &[u8], limit: i64) -> Vec<(u
         pos = p + delim.len();
         starts.push(pos);
     }
-    if starts.len() == 1 {
+    if php_zend_type_core::value_is_one(starts.len()) {
         return Vec::new();
     }
     let to_return = starts.len() as i64 + limit;
-    if to_return <= 0 {
+    if php_zend_type_core::value_is_nonpositive(to_return) {
         return Vec::new();
     }
     (0..to_return as usize)
@@ -1495,12 +1495,12 @@ pub fn explode_negative_ranges(delim: &[u8], input: &[u8], limit: i64) -> Vec<(u
 /// the end, both clamped into range).
 pub fn substr_replace_bounds(str_len: usize, from: i64, length: i64) -> (usize, usize) {
     let len = str_len as i64;
-    let f = if from < 0 {
+    let f = if php_zend_type_core::value_is_negative(from) {
         (len + from).max(0)
     } else {
         from.min(len)
     };
-    let mut l = if length < 0 {
+    let mut l = if php_zend_type_core::value_is_negative(length) {
         (len - f + length).max(0)
     } else {
         length

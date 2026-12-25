@@ -84,7 +84,7 @@ pub fn dechunk(buf: &mut [u8], state: &mut u32, chunk_size: &mut usize) -> usize
             }
             stage = 1;
         }
-        if stage == 1 {
+        if php_zend_type_core::value_is_one(stage) {
             while p < len && buf[p] != b'\r' && buf[p] != b'\n' {
                 p += 1;
             }

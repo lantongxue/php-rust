@@ -97,7 +97,7 @@ pub unsafe extern "C" fn php_sha256_crypt_r(
     let key = ::core::slice::from_raw_parts(key.cast::<u8>(), strlen(key));
     let salt = ::core::slice::from_raw_parts(salt.cast::<u8>(), strlen(salt));
     match crate::crypt_core::sha256_crypt(key, salt) {
-        Some(out) if buflen > 0 && out.len() + 1 <= buflen as usize => {
+        Some(out) if php_zend_type_core::value_is_positive(buflen) && out.len() + 1 <= buflen as usize => {
             ::core::ptr::copy_nonoverlapping(
                 out.as_ptr().cast::<::core::ffi::c_char>(),
                 buffer,

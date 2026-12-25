@@ -73,7 +73,7 @@ pub fn decode(input: &[u8], out: &mut [u8], outl: &mut usize, strict: bool) -> b
         }
         let ch = reverse(byte);
         if !strict {
-            if ch < 0 {
+            if php_zend_type_core::value_is_negative(ch) {
                 continue;
             }
         } else {

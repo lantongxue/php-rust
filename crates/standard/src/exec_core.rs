@@ -20,7 +20,7 @@ pub fn escape_shell_cmd_write(
     let mut p: Option<usize> = None;
     while x < l {
         let mb_len = mblen(&input[x..]);
-        if mb_len >= 0 {
+        if php_zend_type_core::value_is_nonnegative(mb_len) {
             if mb_len > 1 {
                 let n = mb_len as usize;
                 out[y..y + n].copy_from_slice(&input[x..x + n]);
@@ -87,7 +87,7 @@ pub fn escape_shell_arg_write(
     y += 1;
     while x < l {
         let mb_len = mblen(&input[x..]);
-        if mb_len >= 0 {
+        if php_zend_type_core::value_is_nonnegative(mb_len) {
             if mb_len > 1 {
                 let n = mb_len as usize;
                 out[y..y + n].copy_from_slice(&input[x..x + n]);

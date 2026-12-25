@@ -10,7 +10,7 @@
 /// at least 21 bytes; the original uses a 500-byte numbuf and
 /// stops at i > 1, which never binds for a 64-bit long.
 pub fn format_int(number: i64, always_sign: bool, out: &mut [u8]) -> (usize, bool) {
-    let neg = number < 0;
+    let neg = php_zend_type_core::value_is_negative(number);
     let mut magn = if neg {
         (-(number + 1) as u64).wrapping_add(1)
     } else {
@@ -23,7 +23,7 @@ pub fn format_int(number: i64, always_sign: bool, out: &mut [u8]) -> (usize, boo
         i -= 1;
         out[i] = (magn - nmagn * 10) as u8 + b'0';
         magn = nmagn;
-        if !(magn > 0 && i > 1) {
+        if !(php_zend_type_core::value_is_positive(magn) && i > 1) {
             break;
         }
     }
@@ -48,7 +48,7 @@ pub fn format_uint(number: u64, out: &mut [u8]) -> usize {
         i -= 1;
         out[i] = (magn - nmagn * 10) as u8 + b'0';
         magn = nmagn;
-        if !(magn > 0 && i > 0) {
+        if !(php_zend_type_core::value_is_positive(magn) && php_zend_type_core::value_is_positive(i)) {
             break;
         }
     }

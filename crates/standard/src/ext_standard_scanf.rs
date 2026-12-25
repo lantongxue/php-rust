@@ -1461,7 +1461,7 @@ unsafe extern "C" fn BuildCharSet(
         chars_cap,
         0 as size_t,
     ) as *mut ::core::ffi::c_char;
-    if ranges_cap > 0 {
+    if php_zend_type_core::value_is_positive(ranges_cap) {
         (*cset).ranges = _safe_emalloc(
             ::core::mem::size_of::<Range>() as size_t,
             ranges_cap,
@@ -1473,7 +1473,7 @@ unsafe extern "C" fn BuildCharSet(
     let chars = ::core::slice::from_raw_parts_mut((*cset).chars as *mut u8, chars_cap);
     // Range is repr(C) { start: c_char, end: c_char }, layout-identical
     // to (i8, i8).
-    let ranges: &mut [(i8, i8)] = if ranges_cap > 0 {
+    let ranges: &mut [(i8, i8)] = if php_zend_type_core::value_is_positive(ranges_cap) {
         ::core::slice::from_raw_parts_mut((*cset).ranges as *mut (i8, i8), ranges_cap)
     } else {
         &mut []
@@ -1487,12 +1487,12 @@ unsafe extern "C" fn CharInSet(
     mut cset: *mut CharSet,
     mut c: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    let chars: &[u8] = if (*cset).nchars > 0 {
+    let chars: &[u8] = if php_zend_type_core::value_is_positive((*cset).nchars) {
         ::core::slice::from_raw_parts((*cset).chars as *const u8, (*cset).nchars as usize)
     } else {
         &[]
     };
-    let ranges: &[(i8, i8)] = if (*cset).nranges > 0 {
+    let ranges: &[(i8, i8)] = if php_zend_type_core::value_is_positive((*cset).nranges) {
         ::core::slice::from_raw_parts(
             (*cset).ranges as *const (i8, i8),
             (*cset).nranges as usize,
