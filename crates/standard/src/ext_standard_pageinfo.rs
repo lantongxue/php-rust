@@ -1098,7 +1098,7 @@ pub unsafe extern "C" fn zif_getmyuid(
     mut return_value: *mut zval,
 ) {
     let mut uid: zend_long = 0;
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -1106,7 +1106,7 @@ pub unsafe extern "C" fn zif_getmyuid(
         return;
     }
     uid = php_getuid();
-    if uid < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(uid) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     } else {
@@ -1122,7 +1122,7 @@ pub unsafe extern "C" fn zif_getmygid(
     mut return_value: *mut zval,
 ) {
     let mut gid: zend_long = 0;
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -1130,7 +1130,7 @@ pub unsafe extern "C" fn zif_getmygid(
         return;
     }
     gid = php_getgid();
-    if gid < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(gid) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     } else {
@@ -1146,7 +1146,7 @@ pub unsafe extern "C" fn zif_getmypid(
     mut return_value: *mut zval,
 ) {
     let mut pid: zend_long = 0;
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -1154,7 +1154,7 @@ pub unsafe extern "C" fn zif_getmypid(
         return;
     }
     pid = getpid() as zend_long;
-    if pid < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(pid) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     } else {
@@ -1169,7 +1169,7 @@ pub unsafe extern "C" fn zif_getmyinode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -1177,7 +1177,7 @@ pub unsafe extern "C" fn zif_getmyinode(
         return;
     }
     php_statpage();
-    if basic_globals.page_inode < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(basic_globals.page_inode) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     } else {
@@ -1198,7 +1198,7 @@ pub unsafe extern "C" fn zif_getlastmod(
     mut return_value: *mut zval,
 ) {
     let mut lm: zend_long = 0;
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -1206,7 +1206,7 @@ pub unsafe extern "C" fn zif_getlastmod(
         return;
     }
     lm = php_getlastmod() as zend_long;
-    if lm < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(lm) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     } else {

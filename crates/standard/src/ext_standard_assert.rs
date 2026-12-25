@@ -2279,7 +2279,7 @@ pub unsafe extern "C" fn zif_assert(
     let mut assertion: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut description_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut description_obj: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
-    if !assert_globals.active || executor_globals.assertions <= 0 as zend_long {
+    if !assert_globals.active || php_zend_type_core::value_is_nonpositive(executor_globals.assertions) {
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
     }

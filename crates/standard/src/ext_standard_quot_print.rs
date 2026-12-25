@@ -1748,7 +1748,7 @@ pub unsafe extern "C" fn zif_quoted_printable_decode(
         }
         return;
     }
-    if (*arg1).len == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*arg1).len) {
         let mut __z_0: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
         (*__z_0).value.str_0 = __s as *mut zend_string;

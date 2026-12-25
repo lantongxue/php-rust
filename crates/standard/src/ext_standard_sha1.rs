@@ -2263,7 +2263,7 @@ pub unsafe extern "C" fn zif_sha1_file(
             &raw mut buf as *mut ::core::ffi::c_uchar as *mut ::core::ffi::c_char,
             ::core::mem::size_of::<[::core::ffi::c_uchar; 1024]>() as size_t,
         );
-        if !(n > 0 as ssize_t) {
+        if !(php_zend_type_core::value_is_positive(n)) {
             break;
         }
         PHP_SHA1Update(
@@ -2272,7 +2272,7 @@ pub unsafe extern "C" fn zif_sha1_file(
             n as size_t,
         );
     }
-    let mut failed: bool = n < 0 as ssize_t || !_php_stream_eof(stream);
+    let mut failed: bool = php_zend_type_core::value_is_negative(n) || !_php_stream_eof(stream);
     PHP_SHA1Final(
         &raw mut digest as *mut ::core::ffi::c_uchar,
         &raw mut context,

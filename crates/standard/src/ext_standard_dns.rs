@@ -2051,7 +2051,7 @@ pub unsafe extern "C" fn zif_gethostname(
     mut return_value: *mut zval,
 ) {
     let mut buf: [::core::ffi::c_char; 65] = [0; 65];
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -2709,7 +2709,7 @@ pub unsafe extern "C" fn zif_dns_check_record(
         }
         return;
     }
-    if hostname_len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(hostname_len) {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }

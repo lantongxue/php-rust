@@ -1987,7 +1987,7 @@ unsafe extern "C" fn php_stream_input_read(
             < ((*input).position as size_t).wrapping_add(count) as int64_t
     {
         let mut read_bytes: size_t = sapi_read_post_block(buf, count);
-        if read_bytes > 0 as size_t {
+        if php_zend_type_core::value_is_positive(read_bytes) {
             _php_stream_seek((*input).body, 0 as zend_off_t, 2 as ::core::ffi::c_int);
             _php_stream_write((*input).body, buf, read_bytes);
         }
@@ -2171,7 +2171,7 @@ unsafe extern "C" fn php_stream_url_wrap_php(
                 ::core::ptr::null_mut::<*mut ::core::ffi::c_char>(),
                 10 as ::core::ffi::c_int,
             ) as zend_long;
-            if max_memory < 0 as zend_long {
+            if php_zend_type_core::value_is_negative(max_memory) {
                 zend_argument_value_error(
                     2 as uint32_t,
                     b"must be greater than or equal to 0\0" as *const u8
@@ -2344,7 +2344,7 @@ unsafe extern "C" fn php_stream_url_wrap_php(
             return ::core::ptr::null_mut::<php_stream>();
         }
         dtablesize = getdtablesize();
-        if fildes_ori < 0 as zend_long || fildes_ori >= dtablesize as zend_long {
+        if php_zend_type_core::value_is_negative(fildes_ori) || fildes_ori >= dtablesize as zend_long {
             php_stream_wrapper_log_error(
                 wrapper,
                 options,

@@ -2119,7 +2119,7 @@ unsafe extern "C" fn zend_inline_hash_func(
                 )
                 .wrapping_add(*str.offset(1 as ::core::ffi::c_int as isize) as zend_ulong);
         }
-    } else if len != 0 as size_t {
+    } else if php_zend_type_core::value_is_nonzero(len) {
         hash = hash
             .wrapping_mul(33 as zend_ulong)
             .wrapping_add(*str as zend_ulong);
@@ -2200,13 +2200,13 @@ unsafe extern "C" fn zend_memnstr(
 ) -> *const ::core::ffi::c_char {
     let mut p: *const ::core::ffi::c_char = haystack;
     let mut off_s: size_t = 0;
-    if needle_len == 1 as size_t {
+    if php_zend_type_core::value_is_one(needle_len) {
         return memchr(
             p as *const ::core::ffi::c_void,
             *needle as ::core::ffi::c_int,
             end.offset_from(p) as ::core::ffi::c_long as size_t,
         ) as *const ::core::ffi::c_char;
-    } else if (needle_len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    } else if (php_zend_type_core::value_is_zero(needle_len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return p;
     }
     off_s = end.offset_from(p) as ::core::ffi::c_long as size_t;

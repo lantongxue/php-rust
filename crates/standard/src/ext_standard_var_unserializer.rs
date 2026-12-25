@@ -2571,7 +2571,7 @@ unsafe extern "C" fn zend_string_finit_fast(
 ) -> *mut zend_string {
     if len > 1 as size_t {
         return zend_string_finit(str, len, 0 as ::core::ffi::c_int != 0, fallible);
-    } else if len == 0 as size_t {
+    } else if php_zend_type_core::value_is_zero(len) {
         return zend_empty_string;
     } else {
         return zend_one_char_string[*str as zend_uchar as usize];
@@ -3211,7 +3211,7 @@ unsafe extern "C" fn var_access(
     if php_zend_type_core::ptr_is_absent(var_hash.is_null()) {
         return ::core::ptr::null_mut::<zval>();
     }
-    if id < 0 as zend_long || id >= (*var_hash).used_slots {
+    if php_zend_type_core::value_is_negative(id) || id >= (*var_hash).used_slots {
         return ::core::ptr::null_mut::<zval>();
     }
     return (*var_hash).data[id as usize];
@@ -3767,7 +3767,7 @@ unsafe extern "C" fn process_nested_array_data(
     loop {
         let fresh0 = elements;
         elements = elements - 1;
-        if !(fresh0 > 0 as zend_long) {
+        if !(php_zend_type_core::value_is_positive(fresh0)) {
             current_block = 17184638872671510253;
             break;
         }
@@ -3805,7 +3805,7 @@ unsafe extern "C" fn process_nested_array_data(
                     current_block = 10152551988526403277;
                 } else {
                     data = zend_hash_lookup(ht, key.value.str_0 as *mut zend_string) as *mut zval;
-                    if ((*data).u1.type_info != 1 as uint32_t) as ::core::ffi::c_int
+                    if (php_zend_type_core::value_is_not_one((*data).u1.type_info)) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -3823,7 +3823,7 @@ unsafe extern "C" fn process_nested_array_data(
             match current_block {
                 10152551988526403277 => {
                     data = zend_hash_index_lookup(ht, idx) as *mut zval;
-                    if ((*data).u1.type_info != 1 as uint32_t) as ::core::ffi::c_int
+                    if (php_zend_type_core::value_is_not_one((*data).u1.type_info)) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -3998,7 +3998,7 @@ unsafe extern "C" fn process_nested_object_data(
     loop {
         let fresh1 = elements;
         elements = elements - 1;
-        if !(fresh1 > 0 as zend_long) {
+        if !(php_zend_type_core::value_is_positive(fresh1)) {
             current_block = 1209030638129645089;
             break;
         }
@@ -4128,7 +4128,7 @@ unsafe extern "C" fn process_nested_object_data(
                     if zval_get_type(data) as ::core::ffi::c_int == IS_INDIRECT {
                         current_block = 10533652884521513143;
                     } else {
-                        if ((*data).u1.type_info != 1 as uint32_t) as ::core::ffi::c_int
+                        if (php_zend_type_core::value_is_not_one((*data).u1.type_info)) as ::core::ffi::c_int
                             as ::core::ffi::c_long
                             != 0
                         {
@@ -4392,7 +4392,7 @@ unsafe extern "C" fn object_custom(
         return 0 as ::core::ffi::c_int;
     }
     *p = (*p).offset(2 as ::core::ffi::c_int as isize);
-    if datalen < 0 as zend_long || max.offset_from(*p) as zend_long <= datalen {
+    if php_zend_type_core::value_is_negative(datalen) || max.offset_from(*p) as zend_long <= datalen {
         zend_error(
             E_WARNING,
             b"Insufficient data for unserializing - %ld required, %ld present\0" as *const u8
@@ -4995,7 +4995,7 @@ unsafe extern "C" fn php_var_unserialize_internal(
                             }
                             len = parse_uiv(start.offset(2 as ::core::ffi::c_int as isize));
                             maxlen = max.offset_from(cursor) as ::core::ffi::c_long as size_t;
-                            if maxlen < len || len == 0 as size_t {
+                            if maxlen < len || php_zend_type_core::value_is_zero(len) {
                                 *p = start.offset(2 as ::core::ffi::c_int as isize);
                                 return 0 as ::core::ffi::c_int;
                             }
@@ -5012,7 +5012,7 @@ unsafe extern "C" fn php_var_unserialize_internal(
                                 *p = cursor.offset(1 as ::core::ffi::c_int as isize);
                                 return 0 as ::core::ffi::c_int;
                             }
-                            if len == 0 as size_t {
+                            if php_zend_type_core::value_is_zero(len) {
                                 return 0 as ::core::ffi::c_int;
                             }
                             if *str.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
@@ -5384,7 +5384,7 @@ unsafe extern "C" fn php_var_unserialize_internal(
                                 return 0 as ::core::ffi::c_int;
                             }
                             elements = parse_iv2((*p).offset(2 as ::core::ffi::c_int as isize), p);
-                            if elements < 0 as zend_long
+                            if php_zend_type_core::value_is_negative(elements)
                                 || elements > max.offset_from(cursor) as zend_long / 2 as zend_long
                             {
                                 zend_string_release_ex(
@@ -5520,7 +5520,7 @@ unsafe extern "C" fn php_var_unserialize_internal(
                                     parse_uiv(start.offset(2 as ::core::ffi::c_int as isize));
                                 let mut maxlen_0: size_t =
                                     max.offset_from(cursor) as ::core::ffi::c_long as size_t;
-                                if maxlen_0 < len_0 || len_0 == 0 as size_t {
+                                if maxlen_0 < len_0 || php_zend_type_core::value_is_zero(len_0) {
                                     *p = start.offset(2 as ::core::ffi::c_int as isize);
                                     return 0 as ::core::ffi::c_int;
                                 }
@@ -6130,7 +6130,7 @@ unsafe extern "C" fn php_var_unserialize_internal(
                                 if php_zend_type_core::ptr_is_absent(var_hash.is_null()) {
                                     return 0 as ::core::ffi::c_int;
                                 }
-                                if elements_0 < 0 as zend_long
+                                if php_zend_type_core::value_is_negative(elements_0)
                                     || elements_0 >= HT_MAX_SIZE as zend_long
                                     || elements_0
                                         > max.offset_from(cursor) as zend_long / 2 as zend_long

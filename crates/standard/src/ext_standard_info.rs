@@ -2406,7 +2406,7 @@ unsafe extern "C" fn php_print_gpcse_array(
             .offset((_idx as size_t).wrapping_mul(_size) as isize)
             as *mut zval;
         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z;
             if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z = __z.offset(1);
@@ -2487,7 +2487,7 @@ unsafe extern "C" fn php_print_gpcse_array(
                     let mut str_0: *mut zend_string =
                         zval_get_tmp_string(tmp as *mut zval, &raw mut tmp2);
                     if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) {
-                        if (*str_0).len == 0 as size_t {
+                        if php_zend_type_core::value_is_zero((*str_0).len) {
                             php_info_print(
                                 b"<i>no value</i>\0" as *const u8 as *const ::core::ffi::c_char,
                             );
@@ -3708,7 +3708,7 @@ pub unsafe extern "C" fn zif_php_sapi_name(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3802,7 +3802,7 @@ pub unsafe extern "C" fn zif_php_uname(
         }
         return;
     }
-    if modelen != 1 as size_t {
+    if php_zend_type_core::value_is_not_one(modelen) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be a single character\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3833,7 +3833,7 @@ pub unsafe extern "C" fn zif_php_ini_scanned_files(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3858,7 +3858,7 @@ pub unsafe extern "C" fn zif_php_ini_loaded_file(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {

@@ -2583,7 +2583,7 @@ unsafe extern "C" fn zend_inline_hash_func(
                 )
                 .wrapping_add(*str.offset(1 as ::core::ffi::c_int as isize) as zend_ulong);
         }
-    } else if len != 0 as size_t {
+    } else if php_zend_type_core::value_is_nonzero(len) {
         hash = hash
             .wrapping_mul(33 as zend_ulong)
             .wrapping_add(*str as zend_ulong);
@@ -3649,7 +3649,7 @@ unsafe extern "C" fn traverse_for_entities(
         if php_zend_type_core::ptr_is_absent(ampersand_ptr.is_null()) {
             let tail_len: size_t =
                 input_end.offset_from(current_ptr) as ::core::ffi::c_long as size_t;
-            if tail_len > 0 as size_t {
+            if php_zend_type_core::value_is_positive(tail_len) {
                 memcpy(
                     output_ptr as *mut ::core::ffi::c_void,
                     current_ptr as *const ::core::ffi::c_void,
@@ -3661,7 +3661,7 @@ unsafe extern "C" fn traverse_for_entities(
         } else {
             let chunk_len: size_t =
                 ampersand_ptr.offset_from(current_ptr) as ::core::ffi::c_long as size_t;
-            if chunk_len > 0 as size_t {
+            if php_zend_type_core::value_is_positive(chunk_len) {
                 memcpy(
                     output_ptr as *mut ::core::ffi::c_void,
                     current_ptr as *const ::core::ffi::c_void,
@@ -3737,7 +3737,7 @@ unsafe extern "C" fn traverse_for_entities(
                     } else {
                         let name_len: size_t =
                             semi_colon_ptr.offset_from(name_start) as ::core::ffi::c_long as size_t;
-                        if name_len == 0 as size_t {
+                        if php_zend_type_core::value_is_zero(name_len) {
                             current_block = 1611173002168429821;
                         } else {
                             if resolve_named_entity_html(
@@ -4606,7 +4606,7 @@ unsafe extern "C" fn php_html_entities(
         }
         return;
     }
-    if (*str).len == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*str).len) {
         let mut __z_3: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
         (*__z_3).value.str_0 = __s as *mut zend_string;

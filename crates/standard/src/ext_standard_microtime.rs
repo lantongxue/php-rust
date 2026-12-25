@@ -1869,7 +1869,7 @@ pub unsafe extern "C" fn zif_getrusage(
         }
     }
     let mut current_block_53: u64;
-    if pwho == 1 as zend_long {
+    if php_zend_type_core::value_is_one(pwho) {
         current_block_53 = 13826291924415791078;
     } else {
         current_block_53 = 1854459640724737493;

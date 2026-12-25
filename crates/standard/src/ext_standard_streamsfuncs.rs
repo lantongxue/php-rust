@@ -4619,7 +4619,7 @@ pub unsafe extern "C" fn zif_stream_socket_get_name(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if (*name).len == 0 as size_t
+    if php_zend_type_core::value_is_zero((*name).len)
         || *(&raw mut (*name).val as *mut ::core::ffi::c_char)
             .offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == 0 as ::core::ffi::c_int
@@ -5082,7 +5082,7 @@ pub unsafe extern "C" fn zif_stream_socket_recvfrom(
             _ => {}
         }
     }
-    if to_read <= 0 as zend_long {
+    if php_zend_type_core::value_is_nonpositive(to_read) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5308,18 +5308,18 @@ pub unsafe extern "C" fn zif_stream_get_contents(
     }
     if maxlen_is_null {
         maxlen = PHP_STREAM_COPY_ALL as ssize_t as zend_long;
-    } else if maxlen < 0 as zend_long && maxlen != PHP_STREAM_COPY_ALL as zend_long {
+    } else if php_zend_type_core::value_is_negative(maxlen) && maxlen != PHP_STREAM_COPY_ALL as zend_long {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than or equal to -1\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
     }
-    if desiredpos >= 0 as zend_long {
+    if php_zend_type_core::value_is_nonnegative(desiredpos) {
         let mut seek_res: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
         let mut position: zend_off_t = 0;
         position = _php_stream_tell(stream);
-        if position >= 0 as zend_off_t && desiredpos > position {
+        if php_zend_type_core::value_is_nonnegative(position) && desiredpos > position {
             seek_res = _php_stream_seek(
                 stream,
                 desiredpos as zend_off_t - position,
@@ -5561,7 +5561,7 @@ pub unsafe extern "C" fn zif_stream_copy_to_stream(
     if maxlen_is_null {
         maxlen = PHP_STREAM_COPY_ALL as zend_long;
     }
-    if pos > 0 as zend_long
+    if php_zend_type_core::value_is_positive(pos)
         && _php_stream_seek(src, pos as zend_off_t, 0 as ::core::ffi::c_int)
             < 0 as ::core::ffi::c_int
     {
@@ -5747,7 +5747,7 @@ pub unsafe extern "C" fn zif_stream_get_transports(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5800,7 +5800,7 @@ pub unsafe extern "C" fn zif_stream_get_wrappers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5868,7 +5868,7 @@ unsafe extern "C" fn stream_array_to_fd_set(
         ),
     );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
@@ -5955,7 +5955,7 @@ unsafe extern "C" fn stream_array_from_fd_set(
         .offset((_idx as size_t).wrapping_mul(_size) as isize)
         as *mut zval;
     let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z;
         if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
             __z = __z.offset(1);
@@ -6067,7 +6067,7 @@ unsafe extern "C" fn stream_array_emulate_read_fd_set(
         .offset((_idx as size_t).wrapping_mul(_size) as isize)
         as *mut zval;
     let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z;
         if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
             __z = __z.offset(1);
@@ -6469,7 +6469,7 @@ pub unsafe extern "C" fn zif_stream_select(
         return;
     }
     if secnull as ::core::ffi::c_int != 0 && !usecnull {
-        if usec != 0 as zend_long {
+        if php_zend_type_core::value_is_nonzero(usec) {
             zend_argument_value_error(
                 5 as uint32_t,
                 b"must be null when argument #4 ($seconds) is null\0" as *const u8
@@ -6479,13 +6479,13 @@ pub unsafe extern "C" fn zif_stream_select(
         }
     }
     if !secnull {
-        if sec < 0 as zend_long {
+        if php_zend_type_core::value_is_negative(sec) {
             zend_argument_value_error(
                 4 as uint32_t,
                 b"must be greater than or equal to 0\0" as *const u8 as *const ::core::ffi::c_char,
             );
             return;
-        } else if usec < 0 as zend_long {
+        } else if php_zend_type_core::value_is_negative(usec) {
             zend_argument_value_error(
                 5 as uint32_t,
                 b"must be greater than or equal to 0\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6637,7 +6637,7 @@ unsafe extern "C" fn parse_context_options(
         .offset((_idx as size_t).wrapping_mul(_size) as isize)
         as *mut zval;
     let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z;
         if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
             __z = __z.offset(1);
@@ -8432,7 +8432,7 @@ pub unsafe extern "C" fn zif_stream_get_line(
         }
         return;
     }
-    if max_length < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(max_length) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8866,7 +8866,7 @@ pub unsafe extern "C" fn zif_stream_set_write_buffer(
         return;
     }
     buff = arg2 as size_t;
-    if buff == 0 as size_t {
+    if php_zend_type_core::value_is_zero(buff) {
         ret = _php_stream_set_option(
             stream,
             3 as ::core::ffi::c_int,
@@ -8999,7 +8999,7 @@ pub unsafe extern "C" fn zif_stream_set_chunk_size(
         }
         return;
     }
-    if csize <= 0 as zend_long {
+    if php_zend_type_core::value_is_nonpositive(csize) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,
@@ -9139,7 +9139,7 @@ pub unsafe extern "C" fn zif_stream_set_read_buffer(
         return;
     }
     buff = arg2 as size_t;
-    if buff == 0 as size_t {
+    if php_zend_type_core::value_is_zero(buff) {
         ret = _php_stream_set_option(
             stream,
             2 as ::core::ffi::c_int,

@@ -3216,7 +3216,7 @@ pub unsafe extern "C" fn php_var_dump(mut struc: *mut zval, mut level: ::core::f
                     .offset((_idx as size_t).wrapping_mul(_size) as isize)
                     as *mut zval;
                 let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-                while _count > 0 as uint32_t {
+                while php_zend_type_core::value_is_positive(_count) {
                     let mut _z: *mut zval = __z;
                     if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                         __z = __z.offset(1);
@@ -3350,7 +3350,7 @@ pub unsafe extern "C" fn php_var_dump(mut struc: *mut zval, mut level: ::core::f
                         .offset((_idx_0 as size_t).wrapping_mul(_size_0) as isize)
                         as *mut zval;
                     let mut _count_0: uint32_t = (*__ht_0).nNumUsed.wrapping_sub(_idx_0);
-                    while _count_0 > 0 as uint32_t {
+                    while php_zend_type_core::value_is_positive(_count_0) {
                         let mut _z_0: *mut zval = __z_0;
                         if (*__ht_0).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                             __z_0 = __z_0.offset(1);
@@ -3484,7 +3484,7 @@ pub unsafe extern "C" fn zif_var_dump(
             (ZEND_CALL_FRAME_SLOT + (0 as ::core::ffi::c_int - 1 as ::core::ffi::c_int)) as isize,
         );
         let mut _num_varargs: uint32_t = _num_args.wrapping_sub(_i).wrapping_sub(0 as uint32_t);
-        if (_num_varargs > 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if (php_zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             args = _real_arg.offset(1 as ::core::ffi::c_int as isize);
             argc = _num_varargs as ::core::ffi::c_int;
             _i = _i.wrapping_add(_num_varargs);
@@ -3765,7 +3765,7 @@ pub unsafe extern "C" fn php_debug_zval_dump(mut struc: *mut zval, mut level: ::
                 .offset((_idx as size_t).wrapping_mul(_size) as isize)
                 as *mut zval;
             let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-            while _count > 0 as uint32_t {
+            while php_zend_type_core::value_is_positive(_count) {
                 let mut _z: *mut zval = __z;
                 if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                     __z = __z.offset(1);
@@ -3871,7 +3871,7 @@ pub unsafe extern "C" fn php_debug_zval_dump(mut struc: *mut zval, mut level: ::
                     .offset((_idx_0 as size_t).wrapping_mul(_size_0) as isize)
                     as *mut zval;
                 let mut _count_0: uint32_t = (*__ht_0).nNumUsed.wrapping_sub(_idx_0);
-                while _count_0 > 0 as uint32_t {
+                while php_zend_type_core::value_is_positive(_count_0) {
                     let mut _z_0: *mut zval = __z_0;
                     if (*__ht_0).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                         __z_0 = __z_0.offset(1);
@@ -4010,7 +4010,7 @@ pub unsafe extern "C" fn zif_debug_zval_dump(
             (ZEND_CALL_FRAME_SLOT + (0 as ::core::ffi::c_int - 1 as ::core::ffi::c_int)) as isize,
         );
         let mut _num_varargs: uint32_t = _num_args.wrapping_sub(_i).wrapping_sub(0 as uint32_t);
-        if (_num_varargs > 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if (php_zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             args = _real_arg.offset(1 as ::core::ffi::c_int as isize);
             argc = _num_varargs as ::core::ffi::c_int;
             _i = _i.wrapping_add(_num_varargs);
@@ -4333,7 +4333,7 @@ pub unsafe extern "C" fn php_var_export_ex(
                     .offset((_idx as size_t).wrapping_mul(_size) as isize)
                     as *mut zval;
                 let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-                while _count > 0 as uint32_t {
+                while php_zend_type_core::value_is_positive(_count) {
                     let mut _z: *mut zval = __z;
                     if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                         __z = __z.offset(1);
@@ -4518,7 +4518,7 @@ pub unsafe extern "C" fn php_var_export_ex(
                             as *mut zval;
                         let mut _count_0: uint32_t = (*__ht_0).nNumUsed.wrapping_sub(_idx_0);
                         let mut current_block_211: u64;
-                        while _count_0 > 0 as uint32_t {
+                        while php_zend_type_core::value_is_positive(_count_0) {
                             let mut _z_0: *mut zval = __z_0;
                             if (*__ht_0).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                                 __z_0 = __z_0.offset(1);
@@ -5212,7 +5212,7 @@ unsafe extern "C" fn php_var_serialize_get_sleep_props(
         .offset((_idx as size_t).wrapping_mul(_size) as isize)
         as *mut zval;
     let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z;
         if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
             __z = __z.offset(1);
@@ -5337,7 +5337,7 @@ unsafe extern "C" fn php_var_serialize_nested_data(
         b":{\0" as *const u8 as *const ::core::ffi::c_char,
         2 as size_t,
     );
-    if count > 0 as uint32_t {
+    if php_zend_type_core::value_is_positive(count) {
         let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut data: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut index: zend_ulong = 0;
@@ -5356,7 +5356,7 @@ unsafe extern "C" fn php_var_serialize_nested_data(
             .offset((_idx as size_t).wrapping_mul(_size) as isize)
             as *mut zval;
         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z;
             if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z = __z.offset(1);
@@ -5753,7 +5753,7 @@ unsafe extern "C" fn php_var_serialize_intern(
                         .offset((_idx as size_t).wrapping_mul(_size) as isize)
                         as *mut zval;
                     let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-                    while _count > 0 as uint32_t {
+                    while php_zend_type_core::value_is_positive(_count) {
                         let mut _z: *mut zval = __z_0;
                         if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                             __z_0 = __z_0.offset(1);
@@ -6058,7 +6058,7 @@ unsafe extern "C" fn php_var_serialize_intern(
                 }
                 myht = zend_get_properties_for(struc as *mut zval, ZEND_PROP_PURPOSE_SERIALIZE);
                 count = zend_array_count(myht);
-                if count > 0 as uint32_t && incomplete_class as ::core::ffi::c_int != 0 {
+                if php_zend_type_core::value_is_positive(count) && incomplete_class as ::core::ffi::c_int != 0 {
                     count = count.wrapping_sub(1);
                 }
                 php_var_serialize_nested_data(
@@ -6328,7 +6328,7 @@ pub unsafe extern "C" fn php_unserialize_with_options(
     let mut prev_class_hash: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut prev_max_depth: zend_long = 0;
     let mut prev_cur_depth: zend_long = 0;
-    if buf_len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(buf_len) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -6457,7 +6457,7 @@ pub unsafe extern "C" fn php_unserialize_with_options(
                 );
                 let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
                 loop {
-                    if !(_count > 0 as uint32_t) {
+                    if !(php_zend_type_core::value_is_positive(_count)) {
                         current_block = 7427571413727699167;
                         break;
                     }
@@ -6542,7 +6542,7 @@ pub unsafe extern "C" fn php_unserialize_with_options(
                                 zend_zval_value_name(max_depth),
                             );
                             current_block = 13452207864038336298;
-                        } else if (*max_depth).value.lval < 0 as zend_long {
+                        } else if php_zend_type_core::value_is_negative((*max_depth).value.lval) {
                             zend_value_error(
                                 b"%s(): Option \"max_depth\" must be greater than or equal to 0\0"
                                     as *const u8
@@ -6987,7 +6987,7 @@ pub unsafe extern "C" fn zif_memory_reset_peak_usage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {

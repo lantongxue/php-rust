@@ -2294,7 +2294,7 @@ pub unsafe extern "C" fn zif_md5_file(
             &raw mut buf as *mut ::core::ffi::c_uchar as *mut ::core::ffi::c_char,
             ::core::mem::size_of::<[::core::ffi::c_uchar; 1024]>() as size_t,
         );
-        if !(n > 0 as ssize_t) {
+        if !(php_zend_type_core::value_is_positive(n)) {
             break;
         }
         PHP_MD5Update(

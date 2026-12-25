@@ -4141,7 +4141,7 @@ pub unsafe extern "C" fn php_stat(
             }
         }
     }
-    if (type_0 == FS_IS_R || type_0 == FS_IS_W || type_0 == FS_IS_X) && getuid() == 0 as __uid_t {
+    if (type_0 == FS_IS_R || type_0 == FS_IS_W || type_0 == FS_IS_X) && php_zend_type_core::value_is_zero(getuid()) {
         if wrapper == &raw mut php_plain_files_wrapper {
             if type_0 == FS_IS_X {
                 xmask = S_IXROOT;
@@ -5750,7 +5750,7 @@ pub unsafe extern "C" fn zif_realpath_cache_size(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5769,7 +5769,7 @@ pub unsafe extern "C" fn zif_realpath_cache_get(
     let mut buckets: *mut *mut realpath_cache_bucket = realpath_cache_get_buckets();
     let mut end: *mut *mut realpath_cache_bucket =
         buckets.offset(realpath_cache_max_buckets() as isize);
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {

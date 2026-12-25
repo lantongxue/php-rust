@@ -2446,7 +2446,7 @@ unsafe extern "C" fn php_conv_base64_encode_convert(
                         current_block = 4090602189656566074;
                     }
                 } else {
-                    while icnt > 0 as size_t {
+                    while php_zend_type_core::value_is_positive(icnt) {
                         let fresh12 = ps;
                         ps = ps.offset(1);
                         let fresh13 = (*inst).erem_len;
@@ -3188,7 +3188,7 @@ unsafe extern "C" fn php_conv_get_ulong_prop_ex(
     ) as *mut zval;
     if php_zend_type_core::ptr_is_present(tmpval.is_null()) {
         let mut lval: zend_long = zval_get_long(tmpval);
-        if lval < 0 as zend_long {
+        if php_zend_type_core::value_is_negative(lval) {
             *pretval = 0 as zend_ulong;
         } else {
             *pretval = lval as zend_ulong;
@@ -4026,11 +4026,11 @@ unsafe extern "C" fn strfilter_convert_append_bucket(
         _emalloc(out_buf_size)
     }) as *mut ::core::ffi::c_char;
     pd = out_buf;
-    if (*inst).stub_len > 0 as size_t {
+    if php_zend_type_core::value_is_positive((*inst).stub_len) {
         pt = &raw mut (*inst).stub as *mut ::core::ffi::c_char;
         tcnt = (*inst).stub_len;
         loop {
-            if !(tcnt > 0 as size_t) {
+            if !(php_zend_type_core::value_is_positive(tcnt)) {
                 current_block = 572715077006366937;
                 break;
             }
@@ -4057,7 +4057,7 @@ unsafe extern "C" fn strfilter_convert_append_bucket(
                     if php_zend_type_core::ptr_is_absent(ps.is_null()) {
                         continue;
                     }
-                    if icnt > 0 as size_t {
+                    if php_zend_type_core::value_is_positive(icnt) {
                         if (*inst).stub_len
                             >= ::core::mem::size_of::<[::core::ffi::c_char; 128]>() as usize
                         {
@@ -4240,7 +4240,7 @@ unsafe extern "C" fn strfilter_convert_append_bucket(
                 return FAILURE;
             }
             _ => {
-                if icnt > 0 as size_t {
+                if php_zend_type_core::value_is_positive(icnt) {
                     err = (if php_zend_type_core::ptr_is_absent(ps.is_null()) {
                         (*(*inst).cd).convert_op.expect("non-null function pointer")(
                             (*inst).cd,

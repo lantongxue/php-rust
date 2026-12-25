@@ -2608,13 +2608,13 @@ unsafe extern "C" fn zend_memnstr(
 ) -> *const ::core::ffi::c_char {
     let mut p: *const ::core::ffi::c_char = haystack;
     let mut off_s: size_t = 0;
-    if needle_len == 1 as size_t {
+    if php_zend_type_core::value_is_one(needle_len) {
         return memchr(
             p as *const ::core::ffi::c_void,
             *needle as ::core::ffi::c_int,
             end.offset_from(p) as ::core::ffi::c_long as size_t,
         ) as *const ::core::ffi::c_char;
-    } else if (needle_len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    } else if (php_zend_type_core::value_is_zero(needle_len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return p;
     }
     off_s = end.offset_from(p) as ::core::ffi::c_long as size_t;
@@ -2895,7 +2895,7 @@ unsafe extern "C" fn php_ini_on_update_hosts(
             q = q.offset(1);
         }
         keylen = q.offset_from(key) as ::core::ffi::c_long as size_t;
-        if keylen > 0 as size_t {
+        if php_zend_type_core::value_is_positive(keylen) {
             tmp_key = zend_string_init(key, keylen, php_zend_type_core::value_is_nonzero(true_0)) as *mut zend_string;
             zend_hash_add_empty_element(hosts, tmp_key as *mut zend_string);
             zend_string_release_ex(tmp_key as *mut zend_string, php_zend_type_core::value_is_nonzero(true_0));
@@ -2917,7 +2917,7 @@ unsafe extern "C" fn OnUpdateSessionHosts(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if (*new_value).len != 0 as size_t {
+    if php_zend_type_core::value_is_nonzero((*new_value).len) {
         php_error_docref(
             b"session.configuration\0" as *const u8 as *const ::core::ffi::c_char,
             E_DEPRECATED,

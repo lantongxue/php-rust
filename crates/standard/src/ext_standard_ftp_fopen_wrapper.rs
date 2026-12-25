@@ -2338,7 +2338,7 @@ unsafe extern "C" fn php_ftp_fopen_connect(
                 (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) == 0)) as ::core::ffi::c_int;
-    if (*resource).port == 0 as zend_long {
+    if php_zend_type_core::value_is_zero((*resource).port) {
         (*resource).port = 21 as zend_long;
     }
     transport_len = zend_spprintf(
@@ -3004,7 +3004,7 @@ pub unsafe extern "C" fn php_stream_url_wrap_ftp(
                                     php_zend_type_core::ptr_is_present(tmpzval.is_null())
                                 }
                                 && zval_get_type(tmpzval) as ::core::ffi::c_int == IS_LONG
-                                && (*tmpzval).value.lval > 0 as zend_long
+                                && php_zend_type_core::value_is_positive((*tmpzval).value.lval)
                             {
                                 _php_stream_printf(
                                     stream,
@@ -3262,7 +3262,7 @@ unsafe extern "C" fn php_ftp_dirstream_read(
     (*ent).d_name[tmp_len as usize] = '\0' as i32 as ::core::ffi::c_char;
     zend_string_release_ex(basename as *mut zend_string, 0 as ::core::ffi::c_int != 0);
     (*ent).d_type = DT_UNKNOWN as ::core::ffi::c_int as ::core::ffi::c_uchar;
-    while tmp_len > 0 as size_t
+    while php_zend_type_core::value_is_positive(tmp_len)
         && ((*ent).d_name[tmp_len.wrapping_sub(1 as size_t) as usize] as ::core::ffi::c_int
             == '\n' as i32
             || (*ent).d_name[tmp_len.wrapping_sub(1 as size_t) as usize] as ::core::ffi::c_int

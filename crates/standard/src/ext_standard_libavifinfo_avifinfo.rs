@@ -175,7 +175,7 @@ unsafe extern "C" fn AvifInfoInternalSkip(
     mut stream: *mut AvifInfoInternalStream,
     mut num_bytes: uint32_t,
 ) -> AvifInfoInternalStatus {
-    if num_bytes > 0 as uint32_t {
+    if php_zend_type_core::value_is_positive(num_bytes) {
         if (*stream).skip.is_none() {
             let mut unused: *const uint8_t = ::core::ptr::null::<uint8_t>();
             while num_bytes > AVIFINFO_MAX_NUM_READ_BYTES as uint32_t {
@@ -358,7 +358,7 @@ unsafe extern "C" fn AvifInfoInternalParseBox(
         data.offset(4 as ::core::ffi::c_int as isize) as *const ::core::ffi::c_void,
         4 as size_t,
     );
-    if (*box_0).size == 1 as uint32_t {
+    if php_zend_type_core::value_is_one((*box_0).size) {
         box_header_size = box_header_size.wrapping_add(8 as uint32_t);
         if !(box_header_size <= num_remaining_bytes) {
             return kInvalid;
@@ -379,7 +379,7 @@ unsafe extern "C" fn AvifInfoInternalParseBox(
             data.offset(4 as ::core::ffi::c_int as isize),
             ::core::mem::size_of::<uint32_t>() as uint32_t,
         );
-    } else if (*box_0).size == 0 as uint32_t {
+    } else if php_zend_type_core::value_is_zero((*box_0).size) {
         if !(nesting_level == 0 as ::core::ffi::c_int) {
             return kInvalid;
         }
@@ -475,7 +475,7 @@ unsafe extern "C" fn AvifInfoInternalParseBox(
             b"meta\0" as *const u8 as *const ::core::ffi::c_char as *const ::core::ffi::c_void,
             4 as size_t,
         ) == 0
-            && (*box_0).version <= 0 as uint32_t
+            && php_zend_type_core::value_is_nonpositive((*box_0).version)
             || memcmp(
                 &raw mut (*box_0).type_0 as *mut uint8_t as *const ::core::ffi::c_void,
                 b"pitm\0" as *const u8 as *const ::core::ffi::c_char as *const ::core::ffi::c_void,
@@ -493,13 +493,13 @@ unsafe extern "C" fn AvifInfoInternalParseBox(
                 b"ispe\0" as *const u8 as *const ::core::ffi::c_char as *const ::core::ffi::c_void,
                 4 as size_t,
             ) == 0
-                && (*box_0).version <= 0 as uint32_t
+                && php_zend_type_core::value_is_nonpositive((*box_0).version)
             || memcmp(
                 &raw mut (*box_0).type_0 as *mut uint8_t as *const ::core::ffi::c_void,
                 b"pixi\0" as *const u8 as *const ::core::ffi::c_char as *const ::core::ffi::c_void,
                 4 as size_t,
             ) == 0
-                && (*box_0).version <= 0 as uint32_t
+                && php_zend_type_core::value_is_nonpositive((*box_0).version)
             || memcmp(
                 &raw mut (*box_0).type_0 as *mut uint8_t as *const ::core::ffi::c_void,
                 b"iref\0" as *const u8 as *const ::core::ffi::c_char as *const ::core::ffi::c_void,
@@ -511,7 +511,7 @@ unsafe extern "C" fn AvifInfoInternalParseBox(
                 b"auxC\0" as *const u8 as *const ::core::ffi::c_char as *const ::core::ffi::c_void,
                 4 as size_t,
             ) == 0
-                && (*box_0).version <= 0 as uint32_t
+                && php_zend_type_core::value_is_nonpositive((*box_0).version)
             || memcmp(
                 &raw mut (*box_0).type_0 as *mut uint8_t as *const ::core::ffi::c_void,
                 b"iinf\0" as *const u8 as *const ::core::ffi::c_char as *const ::core::ffi::c_void,
@@ -590,7 +590,7 @@ unsafe extern "C" fn ParseIpco(
                 data.offset(4 as ::core::ffi::c_int as isize),
                 4 as uint32_t,
             ) as uint32_t;
-            if !(width != 0 as uint32_t && height != 0 as uint32_t) {
+            if !(php_zend_type_core::value_is_nonzero(width) && php_zend_type_core::value_is_nonzero(height)) {
                 return kInvalid;
             }
             if ((*features).num_dim_props as ::core::ffi::c_int) < AVIFINFO_MAX_FEATURES
@@ -843,7 +843,7 @@ unsafe extern "C" fn ParseIpco(
         }
         box_index = box_index.wrapping_add(1);
         num_remaining_bytes = num_remaining_bytes.wrapping_sub(box_0.size);
-        if !(num_remaining_bytes > 0 as uint32_t) {
+        if !(php_zend_type_core::value_is_positive(num_remaining_bytes)) {
             break;
         }
     }
@@ -1029,7 +1029,7 @@ unsafe extern "C" fn ParseIprp(
             }
         }
         num_remaining_bytes = num_remaining_bytes.wrapping_sub(box_0.size);
-        if !(num_remaining_bytes != 0 as uint32_t) {
+        if !(php_zend_type_core::value_is_nonzero(num_remaining_bytes)) {
             break;
         }
     }
@@ -1043,7 +1043,7 @@ unsafe extern "C" fn ParseIref(
     mut features: *mut AvifInfoInternalFeatures,
 ) -> AvifInfoInternalStatus {
     (*features).iref_parsed = 1 as uint8_t;
-    while num_remaining_bytes > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(num_remaining_bytes) {
         let mut box_0: AvifInfoInternalBox = AvifInfoInternalBox {
             size: 0,
             type_0: [0; 4],
@@ -1069,7 +1069,7 @@ unsafe extern "C" fn ParseIref(
             4 as size_t,
         ) == 0
         {
-            let num_bytes_per_id: uint32_t = (if box_0.version == 0 as uint32_t {
+            let num_bytes_per_id: uint32_t = (if php_zend_type_core::value_is_zero(box_0.version) {
                 2 as ::core::ffi::c_int
             } else {
                 4 as ::core::ffi::c_int
@@ -1168,7 +1168,7 @@ unsafe extern "C" fn ParseIinf(
     mut features: *mut AvifInfoInternalFeatures,
 ) -> AvifInfoInternalStatus {
     (*features).iinf_parsed = 1 as uint8_t;
-    let num_bytes_per_entry_count: uint32_t = (if box_version == 0 as uint32_t {
+    let num_bytes_per_entry_count: uint32_t = (if php_zend_type_core::value_is_zero(box_version) {
         2 as ::core::ffi::c_int
     } else {
         4 as ::core::ffi::c_int
@@ -1289,7 +1289,7 @@ unsafe extern "C" fn ParseIinf(
             }
         }
         num_remaining_bytes = num_remaining_bytes.wrapping_sub(box_0.size);
-        if num_remaining_bytes == 0 as uint32_t {
+        if php_zend_type_core::value_is_zero(num_remaining_bytes) {
             break;
         }
         i += 1;
@@ -1329,7 +1329,7 @@ unsafe extern "C" fn ParseMeta(
             4 as size_t,
         ) == 0
         {
-            let num_bytes_per_id: uint32_t = (if box_0.version == 0 as uint32_t {
+            let num_bytes_per_id: uint32_t = (if php_zend_type_core::value_is_zero(box_0.version) {
                 2 as ::core::ffi::c_int
             } else {
                 4 as ::core::ffi::c_int
@@ -1429,7 +1429,7 @@ unsafe extern "C" fn ParseMeta(
             }
         }
         num_remaining_bytes = num_remaining_bytes.wrapping_sub(box_0.size);
-        if !(num_remaining_bytes != 0 as uint32_t) {
+        if !(php_zend_type_core::value_is_nonzero(num_remaining_bytes)) {
             break;
         }
     }

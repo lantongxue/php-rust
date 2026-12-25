@@ -2473,7 +2473,7 @@ unsafe extern "C" fn strip_trailing_whitespace(
     loop {
         let fresh10 = l;
         l = l.wrapping_sub(1);
-        if !(fresh10 > 0 as size_t
+        if !(php_zend_type_core::value_is_positive(fresh10)
             && *(*__ctype_b_loc()).offset(
                 *buf.offset(l as isize) as ::core::ffi::c_uchar as ::core::ffi::c_int as isize
             ) as ::core::ffi::c_int
@@ -2661,7 +2661,7 @@ pub unsafe extern "C" fn php_exec(
             let mut read: ssize_t = 0;
             loop {
                 read = _php_stream_read(stream, buf, 4096 as size_t);
-                if !(read > 0 as ssize_t) {
+                if !(php_zend_type_core::value_is_positive(read)) {
                     break;
                 }
                 php_output_write(buf, read as size_t);
@@ -3269,7 +3269,7 @@ pub unsafe extern "C" fn zif_shell_exec(
         0 as ::core::ffi::c_int != 0,
     );
     _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
-    if php_zend_type_core::ptr_is_present(ret.is_null()) && (*ret).len > 0 as size_t {
+    if php_zend_type_core::ptr_is_present(ret.is_null()) && php_zend_type_core::value_is_positive((*ret).len) {
         let mut __z_0: *mut zval = return_value;
         let mut __s: *mut zend_string = ret;
         (*__z_0).value.str_0 = __s as *mut zend_string;

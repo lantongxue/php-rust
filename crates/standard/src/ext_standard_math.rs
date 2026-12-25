@@ -1930,7 +1930,7 @@ pub unsafe extern "C" fn zif_abs(
                 return;
             } else {
                 let mut __z_1: *mut zval = return_value;
-                (*__z_1).value.lval = if (*value).value.lval < 0 as zend_long {
+                (*__z_1).value.lval = if php_zend_type_core::value_is_negative((*value).value.lval) {
                     -(*value).value.lval
                 } else {
                     (*value).value.lval
@@ -2288,7 +2288,7 @@ pub unsafe extern "C" fn zif_round(
         return;
     }
     if (*execute_data).This.u2.num_args >= 2 as uint32_t {
-        if precision >= 0 as zend_long {
+        if php_zend_type_core::value_is_nonnegative(precision) {
             places = if (precision > 2147483647 as ::core::ffi::c_int as zend_long)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
@@ -3346,7 +3346,7 @@ pub unsafe extern "C" fn zif_pi(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4008,7 +4008,7 @@ pub unsafe extern "C" fn zif_log(
         }
         return;
     }
-    if (*execute_data).This.u2.num_args == 1 as uint32_t {
+    if php_zend_type_core::value_is_one((*execute_data).This.u2.num_args) {
         let mut __z_1: *mut zval = return_value;
         (*__z_1).value.dval = log(num);
         (*__z_1).u1.type_info = IS_DOUBLE as uint32_t;
@@ -5395,13 +5395,13 @@ pub unsafe extern "C" fn _php_math_number_format_long(
     let mut t: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut count: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut topad: size_t = 0;
-    if num < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(num) {
         is_negative = 1 as ::core::ffi::c_int;
         tmpnum = (-(num + 1 as zend_long) as zend_ulong).wrapping_add(1 as zend_ulong);
     } else {
         tmpnum = num as zend_ulong;
     }
-    if dec < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(dec) {
         if (dec as usize)
             < (::core::mem::size_of::<[zend_ulong; 20]>() as usize)
                 .wrapping_div(::core::mem::size_of::<zend_ulong>() as usize)
@@ -5420,7 +5420,7 @@ pub unsafe extern "C" fn _php_math_number_format_long(
                 tmpnum = tmpnum.wrapping_mul(power);
             }
         }
-        if tmpnum == 0 as zend_ulong {
+        if php_zend_type_core::value_is_zero(tmpnum) {
             is_negative = 0 as ::core::ffi::c_int;
         }
     }
@@ -5436,7 +5436,7 @@ pub unsafe extern "C" fn _php_math_number_format_long(
         );
     }
     reslen = reslen.wrapping_add(is_negative as size_t);
-    if dec > 0 as zend_long {
+    if php_zend_type_core::value_is_positive(dec) {
         reslen = reslen.wrapping_add(dec as size_t);
         if php_zend_type_core::ptr_is_present(dec_point.is_null()) {
             reslen = zend_safe_addmult(
@@ -5462,7 +5462,7 @@ pub unsafe extern "C" fn _php_math_number_format_long(
     (*res).len = crate::math_core::write_number_format(
         digits,
         &[],
-        if dec > 0 as zend_long { dec as usize } else { 0 },
+        if php_zend_type_core::value_is_positive(dec) { dec as usize } else { 0 },
         (php_zend_type_core::ptr_is_present(dec_point.is_null()))
             .then(|| ::core::slice::from_raw_parts(dec_point.cast::<u8>(), dec_point_len)),
         (php_zend_type_core::ptr_is_present(thousand_sep.is_null()))
@@ -5720,7 +5720,7 @@ pub unsafe extern "C" fn zif_number_format(
                     }) as uint32_t;
                 return;
             } else {
-                if dec >= 0 as zend_long {
+                if php_zend_type_core::value_is_nonnegative(dec) {
                     dec_int = if (dec > 2147483647 as ::core::ffi::c_int as zend_long)
                         as ::core::ffi::c_int
                         as ::core::ffi::c_long
@@ -6206,7 +6206,7 @@ pub unsafe extern "C" fn zif_intdiv(
         }
         return;
     }
-    if divisor == 0 as zend_long {
+    if php_zend_type_core::value_is_zero(divisor) {
         zend_throw_exception_ex(
             zend_ce_division_by_zero_error,
             0 as zend_long,

@@ -1739,7 +1739,7 @@ unsafe extern "C" fn php_fsockopen_format_host_port(
     } else {
         _emalloc(total_len.wrapping_add(1 as size_t))
     }) as *mut ::core::ffi::c_char;
-    if prefix_len > 0 as size_t {
+    if php_zend_type_core::value_is_positive(prefix_len) {
         memcpy(
             result as *mut ::core::ffi::c_void,
             prefix as *const ::core::ffi::c_void,
@@ -1991,7 +1991,7 @@ unsafe extern "C" fn php_fsockopen_stream(
         );
         zend_string_release_ex(escaped as *mut zend_string, php_zend_type_core::value_is_nonzero(false_0));
     }
-    if port > 0 as zend_long {
+    if php_zend_type_core::value_is_positive(port) {
         hostname_len = php_fsockopen_format_host_port(
             &raw mut hostname,
             b"\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2008,7 +2008,7 @@ unsafe extern "C" fn php_fsockopen_stream(
         && !(timeout >= 0.0f64
             && timeout <= PHP_TIMEOUT_ULL_MAX as ::core::ffi::c_double / 1000000.0f64)
     {
-        if port > 0 as zend_long {
+        if php_zend_type_core::value_is_positive(port) {
             _efree(hostname as *mut ::core::ffi::c_void);
         }
         if php_zend_type_core::ptr_is_present(hashkey.is_null()) {
@@ -2036,7 +2036,7 @@ unsafe extern "C" fn php_fsockopen_stream(
         &raw mut errstr,
         &raw mut err,
     );
-    if port > 0 as zend_long {
+    if php_zend_type_core::value_is_positive(port) {
         _efree(hostname as *mut ::core::ffi::c_void);
     }
     if php_zend_type_core::ptr_is_absent(stream.is_null()) {

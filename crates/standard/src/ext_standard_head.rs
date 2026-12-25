@@ -2658,7 +2658,7 @@ pub unsafe extern "C" fn php_setcookie(
         );
         return FAILURE;
     }
-    if php_zend_type_core::ptr_is_absent(value.is_null()) || (*value).len == 0 as size_t {
+    if php_zend_type_core::ptr_is_absent(value.is_null()) || php_zend_type_core::value_is_zero((*value).len) {
         smart_str_appends(
             &raw mut buf,
             b"Set-Cookie: \0" as *const u8 as *const ::core::ffi::c_char,
@@ -2708,7 +2708,7 @@ pub unsafe extern "C" fn php_setcookie(
             smart_str_free(&raw mut buf);
             return FAILURE;
         }
-        if expires > 0 as time_t {
+        if php_zend_type_core::value_is_positive(expires) {
             let mut diff: ::core::ffi::c_double = 0.;
             smart_str_appends(&raw mut buf, COOKIE_EXPIRES.as_ptr());
             dt = php_format_date(
@@ -2785,7 +2785,7 @@ unsafe extern "C" fn php_head_parse_cookie_options_array(
         .offset((_idx as size_t).wrapping_mul(_size) as isize)
         as *mut zval;
     let mut _count: uint32_t = ((*__ht).nNumUsed as uint32_t).wrapping_sub(_idx);
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z;
         if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
             __z = __z.offset(1);
@@ -3550,7 +3550,7 @@ pub unsafe extern "C" fn zif_headers_list(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {

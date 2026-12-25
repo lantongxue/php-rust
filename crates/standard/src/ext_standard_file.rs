@@ -3260,13 +3260,13 @@ unsafe extern "C" fn zend_memnstr(
 ) -> *const ::core::ffi::c_char {
     let mut p: *const ::core::ffi::c_char = haystack;
     let mut off_s: size_t = 0;
-    if needle_len == 1 as size_t {
+    if php_zend_type_core::value_is_one(needle_len) {
         return memchr(
             p as *const ::core::ffi::c_void,
             *needle as ::core::ffi::c_int,
             end.offset_from(p) as ::core::ffi::c_long as size_t,
         ) as *const ::core::ffi::c_char;
-    } else if (needle_len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    } else if (php_zend_type_core::value_is_zero(needle_len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return p;
     }
     off_s = end.offset_from(p) as ::core::ffi::c_long as size_t;
@@ -4254,7 +4254,7 @@ pub unsafe extern "C" fn zif_file_get_contents(
     }
     if maxlen_is_null {
         maxlen = PHP_STREAM_COPY_ALL as ssize_t as zend_long;
-    } else if maxlen < 0 as zend_long {
+    } else if php_zend_type_core::value_is_negative(maxlen) {
         zend_argument_value_error(
             5 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4300,11 +4300,11 @@ pub unsafe extern "C" fn zif_file_get_contents(
             ::core::ptr::null_mut::<::core::ffi::c_void>(),
         );
     }
-    if offset != 0 as zend_long
+    if php_zend_type_core::value_is_nonzero(offset)
         && _php_stream_seek(
             stream,
             offset as zend_off_t,
-            (if offset > 0 as zend_long {
+            (if php_zend_type_core::value_is_positive(offset) {
                 0 as ::core::ffi::c_int
             } else {
                 2 as ::core::ffi::c_int
@@ -4681,7 +4681,7 @@ pub unsafe extern "C" fn zif_file_put_contents(
                     ),
                 );
                 let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-                while _count > 0 as uint32_t {
+                while php_zend_type_core::value_is_positive(_count) {
                     if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0)
@@ -4795,7 +4795,7 @@ pub unsafe extern "C" fn zif_file_put_contents(
         _ => {}
     }
     _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
-    if numbytes < 0 as ssize_t {
+    if php_zend_type_core::value_is_negative(numbytes) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -5294,7 +5294,7 @@ pub unsafe extern "C" fn zif_tmpfile(
     mut return_value: *mut zval,
 ) {
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5762,7 +5762,7 @@ pub unsafe extern "C" fn zif_popen(
         mode_len = mode_len.wrapping_sub(1);
     }
     if mode_len > 2 as size_t
-        || mode_len == 1 as size_t
+        || php_zend_type_core::value_is_one(mode_len)
             && (*posix_mode as ::core::ffi::c_int != 'r' as i32
                 && *posix_mode as ::core::ffi::c_int != 'w' as i32)
         || mode_len == 2 as size_t
@@ -6130,7 +6130,7 @@ pub unsafe extern "C" fn zif_fgets(
                 IS_STRING_EX
             }) as uint32_t;
     } else {
-        if len <= 0 as zend_long {
+        if php_zend_type_core::value_is_nonpositive(len) {
             zend_argument_value_error(
                 2 as uint32_t,
                 b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6352,7 +6352,7 @@ pub unsafe extern "C" fn zif_fscanf(
                             } else {
                                 let mut _num_varargs: uint32_t =
                                     _num_args.wrapping_sub(_i).wrapping_sub(0 as uint32_t);
-                                if (_num_varargs > 0 as uint32_t) as ::core::ffi::c_int
+                                if (php_zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
                                 {
@@ -6575,7 +6575,7 @@ pub unsafe extern "C" fn zif_fwrite(
     }
     if maxlen_is_null {
         num_bytes = inputlen;
-    } else if maxlen <= 0 as zend_long {
+    } else if php_zend_type_core::value_is_nonpositive(maxlen) {
         num_bytes = 0 as size_t;
     } else {
         num_bytes = if (maxlen as size_t) < inputlen {
@@ -6591,7 +6591,7 @@ pub unsafe extern "C" fn zif_fwrite(
         return;
     }
     ret = _php_stream_write(stream, input, num_bytes);
-    if ret < 0 as ssize_t {
+    if php_zend_type_core::value_is_negative(ret) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -8396,7 +8396,7 @@ pub unsafe extern "C" fn zif_ftruncate(
         }
         return;
     }
-    if size < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(size) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8 as *const ::core::ffi::c_char,
@@ -9339,7 +9339,7 @@ pub unsafe extern "C" fn zif_fread(
         }
         return;
     }
-    if len <= 0 as zend_long {
+    if php_zend_type_core::value_is_nonpositive(len) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,
@@ -9371,7 +9371,7 @@ unsafe extern "C" fn php_fgetcsv_lookup_trailing_spaces(
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     ];
-    while len > 0 as size_t {
+    while php_zend_type_core::value_is_positive(len) {
         inc_len = if *ptr as ::core::ffi::c_int == '\0' as i32 {
             1 as ::core::ffi::c_int
         } else {
@@ -9738,7 +9738,7 @@ pub unsafe extern "C" fn zif_fputcsv(
         return;
     }
     if php_zend_type_core::ptr_is_present(delimiter_str.is_null()) {
-        if delimiter_str_len != 1 as size_t {
+        if php_zend_type_core::value_is_not_one(delimiter_str_len) {
             zend_argument_value_error(
                 3 as uint32_t,
                 b"must be a single character\0" as *const u8 as *const ::core::ffi::c_char,
@@ -9748,7 +9748,7 @@ pub unsafe extern "C" fn zif_fputcsv(
         delimiter = *delimiter_str;
     }
     if php_zend_type_core::ptr_is_present(enclosure_str.is_null()) {
-        if enclosure_str_len != 1 as size_t {
+        if php_zend_type_core::value_is_not_one(enclosure_str_len) {
             zend_argument_value_error(
                 4 as uint32_t,
                 b"must be a single character\0" as *const u8 as *const ::core::ffi::c_char,
@@ -9763,7 +9763,7 @@ pub unsafe extern "C" fn zif_fputcsv(
         return;
     }
     ret = php_fputcsv(stream, fields, delimiter, enclosure, escape_char, eol_str);
-    if ret < 0 as ssize_t {
+    if php_zend_type_core::value_is_negative(ret) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -9799,7 +9799,7 @@ pub unsafe extern "C" fn php_fputcsv(
         ),
     );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
@@ -10158,7 +10158,7 @@ pub unsafe extern "C" fn zif_fgetcsv(
         return;
     }
     if php_zend_type_core::ptr_is_present(delimiter_str.is_null()) {
-        if delimiter_str_len != 1 as size_t {
+        if php_zend_type_core::value_is_not_one(delimiter_str_len) {
             zend_argument_value_error(
                 3 as uint32_t,
                 b"must be a single character\0" as *const u8 as *const ::core::ffi::c_char,
@@ -10168,7 +10168,7 @@ pub unsafe extern "C" fn zif_fgetcsv(
         delimiter = *delimiter_str.offset(0 as ::core::ffi::c_int as isize);
     }
     if php_zend_type_core::ptr_is_present(enclosure_str.is_null()) {
-        if enclosure_str_len != 1 as size_t {
+        if php_zend_type_core::value_is_not_one(enclosure_str_len) {
             zend_argument_value_error(
                 4 as uint32_t,
                 b"must be a single character\0" as *const u8 as *const ::core::ffi::c_char,
@@ -10182,9 +10182,9 @@ pub unsafe extern "C" fn zif_fgetcsv(
     if escape_char == PHP_CSV_ESCAPE_ERROR {
         return;
     }
-    if len_is_null as ::core::ffi::c_int != 0 || len == 0 as zend_long {
+    if len_is_null as ::core::ffi::c_int != 0 || php_zend_type_core::value_is_zero(len) {
         len = -(1 as ::core::ffi::c_int) as zend_long;
-    } else if len < 0 as zend_long || len > ZEND_LONG_MAX as zend_long - 1 as zend_long {
+    } else if php_zend_type_core::value_is_negative(len) || len > ZEND_LONG_MAX as zend_long - 1 as zend_long {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be between 0 and %lld\0" as *const u8 as *const ::core::ffi::c_char,
@@ -10192,7 +10192,7 @@ pub unsafe extern "C" fn zif_fgetcsv(
         );
         return;
     }
-    if len < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(len) {
         buf = _php_stream_get_line(
             stream,
             ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -11785,7 +11785,7 @@ pub unsafe extern "C" fn zif_sys_get_temp_dir(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {

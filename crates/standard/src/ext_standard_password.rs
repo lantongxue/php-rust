@@ -2753,7 +2753,7 @@ unsafe fn php_password_argon2_hash(
     {
         threads = zval_get_long(option_buffer) as size_t;
     }
-    if threads > 0xffffff as ::core::ffi::c_uint as size_t || threads == 0 as size_t {
+    if threads > 0xffffff as ::core::ffi::c_uint as size_t || php_zend_type_core::value_is_zero(threads) {
         zend_value_error(
             b"Invalid number of threads\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -3648,7 +3648,7 @@ pub unsafe extern "C" fn zif_password_algos(
     mut return_value: *mut zval,
 ) {
     let mut algo: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();

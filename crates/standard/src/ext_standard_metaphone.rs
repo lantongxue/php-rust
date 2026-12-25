@@ -1707,7 +1707,7 @@ pub unsafe extern "C" fn zif_metaphone(
         }
         return;
     }
-    if phones < 0 as zend_long {
+    if php_zend_type_core::value_is_negative(phones) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8 as *const ::core::ffi::c_char,

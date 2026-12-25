@@ -3508,9 +3508,9 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
                 (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) == 0) as ::core::ffi::c_int;
-        if php_zend_type_core::value_is_nonzero(use_ssl) && (*resource).port == 0 as zend_long {
+        if php_zend_type_core::value_is_nonzero(use_ssl) && php_zend_type_core::value_is_zero((*resource).port) {
             (*resource).port = 443 as zend_long;
-        } else if (*resource).port == 0 as zend_long {
+        } else if php_zend_type_core::value_is_zero((*resource).port) {
             (*resource).port = 80 as zend_long;
         }
         if php_zend_type_core::ptr_is_present(context.is_null())
@@ -3690,7 +3690,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
                     ),
                 );
                 let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-                while _count > 0 as uint32_t {
+                while php_zend_type_core::value_is_positive(_count) {
                     if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0)
@@ -3956,7 +3956,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
                     ),
                 );
                 let mut _z_0: *mut zval = (*__ht_0).c2rust_unnamed.arPacked as *mut zval;
-                while _count_0 > 0 as uint32_t {
+                while php_zend_type_core::value_is_positive(_count_0) {
                     if !((zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0)
@@ -4228,10 +4228,10 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
             );
             if php_zend_type_core::value_is_nonzero(use_ssl)
                 && (*resource).port != 443 as zend_long
-                && (*resource).port != 0 as zend_long
+                && php_zend_type_core::value_is_nonzero((*resource).port)
                 || php_zend_type_core::value_is_zero(use_ssl)
                     && (*resource).port != 80 as zend_long
-                    && (*resource).port != 0 as zend_long
+                    && php_zend_type_core::value_is_nonzero((*resource).port)
             {
                 smart_str_appendc(&raw mut req_buf, ':' as i32 as ::core::ffi::c_char);
                 smart_str_append_unsigned(&raw mut req_buf, (*resource).port as zend_ulong);
@@ -4338,7 +4338,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
                     _emalloc(ua_len.wrapping_add(1 as size_t))
                 }) as *mut ::core::ffi::c_char;
                 ua_len = ap_php_slprintf(ua, ua_len, _UA_HEADER.as_ptr(), ua_str) as size_t;
-                if ua_len > 0 as size_t {
+                if php_zend_type_core::value_is_positive(ua_len) {
                     *ua.offset(ua_len as isize) = 0 as ::core::ffi::c_char;
                     smart_str_appendl(&raw mut req_buf, ua, ua_len);
                 } else {

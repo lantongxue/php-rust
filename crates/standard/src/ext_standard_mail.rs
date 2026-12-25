@@ -2272,7 +2272,7 @@ unsafe extern "C" fn php_mail_build_headers_elems(
         .offset((_idx as size_t).wrapping_mul(_size) as isize)
         as *mut zval;
     let mut _count: uint32_t = ((*__ht).nNumUsed as uint32_t).wrapping_sub(_idx);
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z;
         if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
             __z = __z.offset(1);
@@ -2350,7 +2350,7 @@ pub unsafe extern "C" fn php_mail_build_headers(mut headers: *mut HashTable) -> 
         .offset((_idx as size_t).wrapping_mul(_size) as isize)
         as *mut zval;
     let mut _count: uint32_t = ((*__ht).nNumUsed as uint32_t).wrapping_sub(_idx);
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z;
         if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
             __z = __z.offset(1);
@@ -3081,7 +3081,7 @@ pub unsafe extern "C" fn zif_mail(
             return;
         }
     }
-    if to_len > 0 as size_t {
+    if php_zend_type_core::value_is_positive(to_len) {
         to_r = _estrndup(to, to_len);
         while php_zend_type_core::value_is_nonzero(to_len) {
             if *(*__ctype_b_loc())
@@ -3130,7 +3130,7 @@ pub unsafe extern "C" fn zif_mail(
     } else {
         to_r = to;
     }
-    if subject_len > 0 as size_t {
+    if php_zend_type_core::value_is_positive(subject_len) {
         subject_r = _estrndup(subject, subject_len);
         while php_zend_type_core::value_is_nonzero(subject_len) {
             if *(*__ctype_b_loc()).offset(
@@ -3521,7 +3521,7 @@ pub unsafe extern "C" fn php_mail(
                 ::core::ptr::null_mut::<::core::ffi::c_char>();
             let mut msg_len: size_t = strlen(message);
             let mut new_len: size_t = 0 as size_t;
-            if msg_len > 0 as size_t {
+            if php_zend_type_core::value_is_positive(msg_len) {
                 let mut i: size_t = 0 as size_t;
                 while i < msg_len.wrapping_sub(1 as size_t) {
                     if *message.offset(i as isize) as ::core::ffi::c_int == '\r' as i32
@@ -3533,7 +3533,7 @@ pub unsafe extern "C" fn php_mail(
                     }
                     i = i.wrapping_add(1);
                 }
-                if new_len == 0 as size_t {
+                if php_zend_type_core::value_is_zero(new_len) {
                     fprintf(
                         sendmail,
                         b"%s\0" as *const u8 as *const ::core::ffi::c_char,

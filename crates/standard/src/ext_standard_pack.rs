@@ -2130,7 +2130,7 @@ unsafe extern "C" fn zend_string_finit_fast(
     match current_block_6 {
         9188997750422900590 => {
             let mut current_block_5: u64;
-            if len == 0 as size_t {
+            if php_zend_type_core::value_is_zero(len) {
                 current_block_5 = 6239978542346980191;
             } else {
                 current_block_5 = 16559507199688588974;
@@ -2543,7 +2543,7 @@ pub unsafe extern "C" fn zif_pack(
                                 .wrapping_sub(_i)
                                 .wrapping_sub(0 as uint32_t);
                             let mut current_block_48: u64;
-                            if (_num_varargs > 0 as uint32_t) as ::core::ffi::c_int
+                            if (php_zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int
                                 as ::core::ffi::c_long != 0
                             {
                                 current_block_48 = 13619784596304402172;
@@ -4276,7 +4276,7 @@ pub unsafe extern "C" fn zif_unpack(
     inputlen = (*inputarg).len as zend_long;
     inputpos = 0 as zend_long;
     let mut current_block_121: u64;
-    if offset < 0 as zend_long || offset > inputlen {
+    if php_zend_type_core::value_is_negative(offset) || offset > inputlen {
         current_block_121 = 12543410360505780601;
     } else {
         current_block_121 = 13253659531982233645;
@@ -4309,7 +4309,7 @@ pub unsafe extern "C" fn zif_unpack(
     loop {
         let fresh29 = formatlen;
         formatlen = formatlen - 1;
-        if fresh29 > 0 as zend_long {
+        if php_zend_type_core::value_is_positive(fresh29) {
             current_block = 3042404941205427226;
         } else {
             current_block = 10245939215942870705;
@@ -4330,7 +4330,7 @@ pub unsafe extern "C" fn zif_unpack(
                 let mut namelen: ::core::ffi::c_int = 0;
                 let mut size: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
                 let mut current_block_152: u64;
-                if formatlen > 0 as zend_long {
+                if php_zend_type_core::value_is_positive(formatlen) {
                     current_block_152 = 7244994750255146185;
                 } else {
                     current_block_152 = 2884634553824165030;
@@ -4397,7 +4397,7 @@ pub unsafe extern "C" fn zif_unpack(
                                     }
                                 }
                                 repetitions = tmp as ::core::ffi::c_int;
-                                while formatlen > 0 as zend_long
+                                while php_zend_type_core::value_is_positive(formatlen)
                                     && *format as ::core::ffi::c_int >= '0' as i32
                                     && *format as ::core::ffi::c_int <= '9' as i32
                                 {
@@ -4411,7 +4411,7 @@ pub unsafe extern "C" fn zif_unpack(
                 }
                 name = format;
                 argb = repetitions;
-                while formatlen > 0 as zend_long
+                while php_zend_type_core::value_is_positive(formatlen)
                     && *format as ::core::ffi::c_int != '/' as i32
                 {
                     formatlen -= 1;
@@ -4884,7 +4884,7 @@ pub unsafe extern "C" fn zif_unpack(
                                         _ => {}
                                     }
                                     let mut current_block_263: u64;
-                                    if len_2 > 0 as zend_long && argb > 0 as ::core::ffi::c_int
+                                    if php_zend_type_core::value_is_positive(len_2) && argb > 0 as ::core::ffi::c_int
                                     {
                                         current_block_263 = 5570191647560941737;
                                     } else {
@@ -5018,7 +5018,7 @@ pub unsafe extern "C" fn zif_unpack(
                                     size = len_0 as ::core::ffi::c_int;
                                     loop {
                                         len_0 -= 1;
-                                        if !(len_0 >= 0 as zend_long) {
+                                        if !(php_zend_type_core::value_is_nonnegative(len_0)) {
                                             break;
                                         }
                                         if *input.offset((inputpos + len_0) as isize)
@@ -5486,7 +5486,7 @@ pub unsafe extern "C" fn zif_unpack(
                             }
                             inputpos += size as zend_long;
                             let mut current_block_384: u64;
-                            if inputpos < 0 as zend_long {
+                            if php_zend_type_core::value_is_negative(inputpos) {
                                 current_block_384 = 13627136301151064941;
                             } else {
                                 current_block_384 = 13501381506521612307;
@@ -5541,7 +5541,7 @@ pub unsafe extern "C" fn zif_unpack(
                     }
                     _ => {
                         let mut current_block_397: u64;
-                        if formatlen > 0 as zend_long {
+                        if php_zend_type_core::value_is_positive(formatlen) {
                             current_block_397 = 1612856697791180553;
                         } else {
                             current_block_397 = 14645616717571567077;

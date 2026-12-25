@@ -1499,7 +1499,7 @@ pub unsafe extern "C" fn php_crc32_stream_bulk_update(
             ::core::mem::size_of::<[::core::ffi::c_char; 1024]>() as size_t
         };
         n = _php_stream_read(fp, &raw mut buf as *mut ::core::ffi::c_char, n) as size_t;
-        if n > 0 as size_t {
+        if php_zend_type_core::value_is_positive(n) {
             *crc = php_crc32_bulk_update(*crc, &raw mut buf as *mut ::core::ffi::c_char, n);
             handled = handled.wrapping_add(n);
         } else {

@@ -2538,7 +2538,7 @@ unsafe extern "C" fn php_sprintf_appendstring(
         loop {
             let fresh2 = npad;
             npad = npad.wrapping_sub(1);
-            if !(fresh2 > 0 as size_t) {
+            if !(php_zend_type_core::value_is_positive(fresh2)) {
                 break;
             }
             let fresh3 = *pos;
@@ -2579,7 +2579,7 @@ unsafe extern "C" fn php_sprintf_appendint(
     mut always_sign: ::core::ffi::c_int,
 ) {
     let mut numbuf: [u8; 500] = [0; 500];
-    if alignment == 0 as size_t && padding as ::core::ffi::c_int == '0' as i32 {
+    if php_zend_type_core::value_is_zero(alignment) && padding as ::core::ffi::c_int == '0' as i32 {
         padding = ' ' as i32 as ::core::ffi::c_char;
     }
     let (i, neg) = crate::sprintf_core::format_int(number, php_zend_type_core::value_is_nonzero(always_sign), &mut numbuf);
@@ -2607,7 +2607,7 @@ unsafe extern "C" fn php_sprintf_appenduint(
     mut alignment: size_t,
 ) {
     let mut numbuf: [u8; 500] = [0; 500];
-    if alignment == 0 as size_t && padding as ::core::ffi::c_int == '0' as i32 {
+    if php_zend_type_core::value_is_zero(alignment) && padding as ::core::ffi::c_int == '0' as i32 {
         padding = ' ' as i32 as ::core::ffi::c_char;
     }
     let i = crate::sprintf_core::format_uint(number, &mut numbuf);
@@ -2833,7 +2833,7 @@ unsafe extern "C" fn php_sprintf_getnumber(
         *len = (*len).wrapping_sub(i);
         *buffer = endptr;
     }
-    if num >= INT_MAX as zend_long || num < 0 as zend_long {
+    if num >= INT_MAX as zend_long || php_zend_type_core::value_is_negative(num) {
         return -(1 as ::core::ffi::c_int);
     } else {
         return num as ::core::ffi::c_int;
@@ -3022,7 +3022,7 @@ unsafe extern "C" fn php_formatted_print(
                                 );
                                 current_block = 16132136489201674194;
                                 break;
-                            } else if (*tmp).value.lval < 0 as zend_long
+                            } else if php_zend_type_core::value_is_negative((*tmp).value.lval)
                                 || (*tmp).value.lval > INT_MAX as zend_long
                             {
                                 zend_value_error(
@@ -3395,7 +3395,7 @@ unsafe extern "C" fn php_formatted_print_get_array(
         ),
     );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
@@ -3482,7 +3482,7 @@ pub unsafe extern "C" fn zif_sprintf(
                 } else {
                     let mut _num_varargs: uint32_t =
                         _num_args.wrapping_sub(_i).wrapping_sub(0 as uint32_t);
-                    if (_num_varargs > 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+                    if (php_zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
                         args = _real_arg.offset(1 as ::core::ffi::c_int as isize);
@@ -3719,7 +3719,7 @@ pub unsafe extern "C" fn zif_printf(
                 } else {
                     let mut _num_varargs: uint32_t =
                         _num_args.wrapping_sub(_i).wrapping_sub(0 as uint32_t);
-                    if (_num_varargs > 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+                    if (php_zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
                         args = _real_arg.offset(1 as ::core::ffi::c_int as isize);
@@ -3990,7 +3990,7 @@ pub unsafe extern "C" fn zif_fprintf(
                             } else {
                                 let mut _num_varargs: uint32_t =
                                     _num_args.wrapping_sub(_i).wrapping_sub(0 as uint32_t);
-                                if (_num_varargs > 0 as uint32_t) as ::core::ffi::c_int
+                                if (php_zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
                                 {

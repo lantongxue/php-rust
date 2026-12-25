@@ -1193,11 +1193,11 @@ pub unsafe extern "C" fn zif_ftok(
         }
         return;
     }
-    if pathname_len == 0 as size_t {
+    if php_zend_type_core::value_is_zero(pathname_len) {
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
-    if proj_len != 1 as size_t {
+    if php_zend_type_core::value_is_not_one(proj_len) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be a single character\0" as *const u8 as *const ::core::ffi::c_char,

@@ -1980,7 +1980,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                         }
                         match op as ::core::ffi::c_int {
                             99 | 115 => {
-                                if width == 0 as size_t {
+                                if php_zend_type_core::value_is_zero(width) {
                                     width = !(0 as ::core::ffi::c_int) as size_t;
                                 }
                                 end = string;
@@ -1997,7 +1997,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                                     }
                                     end = end.offset(1);
                                     width = width.wrapping_sub(1);
-                                    if width == 0 as size_t {
+                                    if php_zend_type_core::value_is_zero(width) {
                                         break;
                                     }
                                 }
@@ -2089,7 +2089,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                                     nranges: 0,
                                     ranges: ::core::ptr::null_mut::<Range>(),
                                 };
-                                if width == 0 as size_t {
+                                if php_zend_type_core::value_is_zero(width) {
                                     width = !(0 as ::core::ffi::c_int) as size_t;
                                 }
                                 end = string;
@@ -2101,7 +2101,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                                     }
                                     end = end.offset(1);
                                     width = width.wrapping_sub(1);
-                                    if width == 0 as size_t {
+                                    if php_zend_type_core::value_is_zero(width) {
                                         break;
                                     }
                                 }
@@ -2194,7 +2194,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                             105 => {
                                 buf[0 as ::core::ffi::c_int as usize] =
                                     '\0' as i32 as ::core::ffi::c_char;
-                                if width == 0 as size_t
+                                if php_zend_type_core::value_is_zero(width)
                                     || width
                                         > (::core::mem::size_of::<[::core::ffi::c_char; 64]>()
                                             as usize)
@@ -2207,7 +2207,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                                 }
                                 flags |= SCAN_SIGNOK | SCAN_NODIGITS | SCAN_NOZERO;
                                 end = &raw mut buf as *mut ::core::ffi::c_char;
-                                while width > 0 as size_t {
+                                while php_zend_type_core::value_is_positive(width) {
                                     match *string as ::core::ffi::c_int {
                                         48 => {
                                             if base == 16 as ::core::ffi::c_int {
@@ -2318,7 +2318,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                                             ::core::ptr::null_mut::<*mut ::core::ffi::c_char>(),
                                             base,
                                         );
-                                        if flags & SCAN_UNSIGNED != 0 && value < 0 as zend_long {
+                                        if flags & SCAN_UNSIGNED != 0 && php_zend_type_core::value_is_negative(value) {
                                             ap_php_snprintf(
                                                 &raw mut buf as *mut ::core::ffi::c_char,
                                                 ::core::mem::size_of::<[::core::ffi::c_char; 64]>()
@@ -2451,7 +2451,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                             102 => {
                                 buf[0 as ::core::ffi::c_int as usize] =
                                     '\0' as i32 as ::core::ffi::c_char;
-                                if width == 0 as size_t
+                                if php_zend_type_core::value_is_zero(width)
                                     || width
                                         > (::core::mem::size_of::<[::core::ffi::c_char; 64]>()
                                             as usize)
@@ -2464,7 +2464,7 @@ pub unsafe extern "C" fn php_sscanf_internal(
                                 }
                                 flags |= SCAN_SIGNOK | SCAN_NODIGITS | SCAN_PTOK | SCAN_EXPOK;
                                 end = &raw mut buf as *mut ::core::ffi::c_char;
-                                while width > 0 as size_t {
+                                while php_zend_type_core::value_is_positive(width) {
                                     match *string as ::core::ffi::c_int {
                                         48 | 49 | 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57 => {
                                             flags &= !(SCAN_SIGNOK | SCAN_NODIGITS);

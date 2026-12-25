@@ -2373,7 +2373,7 @@ unsafe extern "C" fn php_array_to_envp(mut environment: *const HashTable) -> php
         ::core::mem::size_of::<php_process_env>() as size_t,
     );
     let mut cnt: uint32_t = zend_hash_num_elements(environment);
-    if cnt == 0 as uint32_t {
+    if php_zend_type_core::value_is_zero(cnt) {
         env.envarray = _ecalloc(
             1 as size_t,
             ::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t,
@@ -2466,7 +2466,7 @@ unsafe extern "C" fn php_array_to_envp(mut environment: *const HashTable) -> php
         .offset((_idx as size_t).wrapping_mul(_size) as isize)
         as *mut zval;
     let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z;
         if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
             __z = __z.offset(1);
@@ -2490,7 +2490,7 @@ unsafe extern "C" fn php_array_to_envp(mut environment: *const HashTable) -> php
             key = __key;
             element = _z;
             str = zval_get_string(element as *mut zval);
-            if (*str).len == 0 as size_t {
+            if php_zend_type_core::value_is_zero((*str).len) {
                 zend_string_release_ex(str as *mut zend_string, 0 as ::core::ffi::c_int != 0);
             } else {
                 sizeenv = sizeenv.wrapping_add((*str).len.wrapping_add(1 as size_t));
@@ -2530,7 +2530,7 @@ unsafe extern "C" fn php_array_to_envp(mut environment: *const HashTable) -> php
         .offset((_idx_0 as size_t).wrapping_mul(_size_0) as isize)
         as *mut zval;
     let mut _count_0: uint32_t = (*__ht_0).nNumUsed.wrapping_sub(_idx_0);
-    while _count_0 > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count_0) {
         let mut _z_0: *mut zval = __z_0;
         if (*__ht_0).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
             __z_0 = __z_0.offset(1);
@@ -3134,7 +3134,7 @@ unsafe extern "C" fn get_valid_arg_string(
     if php_zend_type_core::ptr_is_absent(str.is_null()) {
         return ::core::ptr::null_mut::<zend_string>();
     }
-    if elem_num == 1 as uint32_t && (*str).len == 0 as size_t {
+    if php_zend_type_core::value_is_one(elem_num) && php_zend_type_core::value_is_zero((*str).len) {
         zend_value_error(
             b"First element must contain a non-empty program name\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -3176,7 +3176,7 @@ unsafe extern "C" fn get_command_from_array(
         ),
     );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0)
@@ -3192,7 +3192,7 @@ unsafe extern "C" fn get_command_from_array(
                 }
                 return ::core::ptr::null_mut::<zend_string>();
             }
-            if i == 0 as uint32_t {
+            if php_zend_type_core::value_is_zero(i) {
                 command = zend_string_copy(arg_str as *mut zend_string) as *mut zend_string;
             }
             let fresh4 = i;
@@ -3966,7 +3966,7 @@ pub unsafe extern "C" fn zif_proc_open(
     );
     if php_zend_type_core::ptr_is_present(command_ht.is_null()) {
         let mut num_elems: uint32_t = zend_hash_num_elements(command_ht);
-        if (num_elems == 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if (php_zend_type_core::value_is_zero(num_elems)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             zend_argument_must_not_be_empty_error(1 as uint32_t);
             return;
         }
@@ -3999,7 +3999,7 @@ pub unsafe extern "C" fn zif_proc_open(
         as *mut zval;
     let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
     loop {
-        if !(_count > 0 as uint32_t) {
+        if !(php_zend_type_core::value_is_positive(_count)) {
             current_block = 8291680902000829970;
             break;
         }

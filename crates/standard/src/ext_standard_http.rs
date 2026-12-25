@@ -3066,7 +3066,7 @@ pub unsafe extern "C" fn php_url_encode_hash_ex(
     }
     if php_zend_type_core::ptr_is_absent(arg_sep.is_null()) {
         arg_sep = core_globals.arg_separator.output;
-        if (*arg_sep).len == 0 as size_t {
+        if php_zend_type_core::value_is_zero((*arg_sep).len) {
             arg_sep = zend_one_char_string['&' as i32 as usize];
         }
     }
@@ -3086,7 +3086,7 @@ pub unsafe extern "C" fn php_url_encode_hash_ex(
         as *mut zval;
     let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
     let mut current_block_103: u64;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z;
         if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
             __z = __z.offset(1);
@@ -3685,7 +3685,7 @@ unsafe extern "C" fn cache_request_parse_body_options(mut options: *mut HashTabl
         as *mut zval;
     let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
     let mut current_block_47: u64;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z;
         if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
             __z = __z.offset(1);
@@ -3715,7 +3715,7 @@ unsafe extern "C" fn cache_request_parse_body_options(mut options: *mut HashTabl
                 );
                 return FAILURE;
             }
-            if (*key).len == 0 as size_t {
+            if php_zend_type_core::value_is_zero((*key).len) {
                 zend_value_error(
                     b"Invalid empty string key in $options argument\0" as *const u8
                         as *const ::core::ffi::c_char,
@@ -4100,7 +4100,7 @@ pub unsafe extern "C" fn zif_http_get_last_response_headers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -4134,7 +4134,7 @@ pub unsafe extern "C" fn zif_http_clear_last_response_headers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
+    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
