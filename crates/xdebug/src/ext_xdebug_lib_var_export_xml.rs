@@ -1571,7 +1571,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -1878,7 +1878,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -1955,16 +1955,16 @@ unsafe extern "C" fn _zend_handle_numeric_str(
     if (*tmp as ::core::ffi::c_int > '9' as i32) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        return 0 as ::core::ffi::c_int != 0
+        return false
     } else if (*tmp as ::core::ffi::c_int) < '0' as i32 {
         if *tmp as ::core::ffi::c_int != '-' as i32 {
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
         tmp = tmp.offset(1);
         if *tmp as ::core::ffi::c_int > '9' as i32
             || (*tmp as ::core::ffi::c_int) < '0' as i32
         {
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
     }
     return _zend_handle_numeric_str_ex(key, length, idx);
@@ -2403,7 +2403,7 @@ unsafe extern "C" fn xdebug_array_element_export_xml_node(
             let mut i_string: *mut zend_string = zend_string_init(
                 &raw mut (*hash_key).val as *mut ::core::ffi::c_char,
                 (*hash_key).len.wrapping_add(1 as size_t).wrapping_sub(1 as size_t),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             let mut tmp_fullname_zstr: *mut zend_string = ::core::ptr::null_mut::<
                 zend_string,
@@ -2602,7 +2602,7 @@ unsafe extern "C" fn xdebug_object_element_export_xml_node(
                         let mut tmp_string: *mut zend_string = zend_string_init(
                             (*property_name).d,
                             (*property_name).l,
-                            0 as ::core::ffi::c_int != 0,
+                            false,
                         ) as *mut zend_string;
                         let mut tmp_slashed_string: *mut zend_string = ::core::ptr::null_mut::<
                             zend_string,
@@ -3255,7 +3255,7 @@ xdebug_xml_add_attribute_exl(node, b"children\0" as *const u8 as *const ::core::
                     as *mut zval;
                 __h = (*_p).h;
                 __key = (*_p).key as *mut zend_string;
-                if 1 as ::core::ffi::c_int != 0
+                if true
                     && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
                 {
                     _z = (*_z).value.zv as *mut zval;
@@ -3368,7 +3368,7 @@ xdebug_xml_add_attribute_exl(node, b"type\0" as *const u8 as *const ::core::ffi:
                     as *mut zval;
                 __h = (*_p).h;
                 __key = (*_p).key as *mut zend_string;
-                if 1 as ::core::ffi::c_int != 0
+                if true
                     && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
                 {
                     _z = (*_z).value.zv as *mut zval;
@@ -3510,7 +3510,7 @@ xdebug_xml_add_attribute_exl(node, b"children\0" as *const u8 as *const ::core::
                     as *mut zval;
                 __h = (*_p).h;
                 __key = (*_p).key as *mut zend_string;
-                if 0 as ::core::ffi::c_int != 0
+                if false
                     && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
                 {
                     _z = (*_z).value.zv as *mut zval;

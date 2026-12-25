@@ -2020,7 +2020,7 @@ pub unsafe extern "C" fn zif_xdebug_start_function_monitor(
         functions_to_monitor,
     );
     xdebug_disable_opcache_optimizer();
-    xdebug_globals.globals.develop.do_monitor_functions = 1 as ::core::ffi::c_int != 0;
+    xdebug_globals.globals.develop.do_monitor_functions = true;
 }
 #[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_stop_function_monitor(
@@ -2050,7 +2050,7 @@ pub unsafe extern "C" fn zif_xdebug_stop_function_monitor(
                 as *const ::core::ffi::c_char,
         );
     }
-    xdebug_globals.globals.develop.do_monitor_functions = 0 as ::core::ffi::c_int != 0;
+    xdebug_globals.globals.develop.do_monitor_functions = false;
 }
 #[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_get_monitored_functions(
@@ -2060,7 +2060,7 @@ pub unsafe extern "C" fn zif_xdebug_get_monitored_functions(
     let mut le: *mut xdebug_llist_element = ::core::ptr::null_mut::<
         xdebug_llist_element,
     >();
-    let mut clear: zend_bool = 0 as ::core::ffi::c_int != 0;
+    let mut clear: zend_bool = false;
     let mut mfe: *mut xdebug_monitored_function_entry = ::core::ptr::null_mut::<
         xdebug_monitored_function_entry,
     >();
@@ -2076,7 +2076,7 @@ pub unsafe extern "C" fn zif_xdebug_get_monitored_functions(
             b"Function must be enabled in php.ini by setting 'xdebug.mode' to 'develop'\0"
                 as *const u8 as *const ::core::ffi::c_char,
         );
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -2098,7 +2098,7 @@ pub unsafe extern "C" fn zif_xdebug_get_monitored_functions(
     {
         return;
     }
-    let mut __arr_0: *mut zend_array = if 0 != 0 {
+    let mut __arr_0: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -2116,7 +2116,7 @@ pub unsafe extern "C" fn zif_xdebug_get_monitored_functions(
         mfe = (*le).ptr as *mut xdebug_monitored_function_entry;
         entry = _ecalloc(1 as size_t, ::core::mem::size_of::<zval>() as size_t)
             as *mut zval;
-        let mut __arr_1: *mut zend_array = if 0 != 0 {
+        let mut __arr_1: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {

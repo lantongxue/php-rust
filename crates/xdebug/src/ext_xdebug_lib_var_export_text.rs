@@ -1240,7 +1240,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -1547,7 +1547,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -2077,7 +2077,7 @@ unsafe extern "C" fn xdebug_var_export_text_ansi(
             let mut i_string: *mut zend_string = zend_string_init(
                 &raw mut (*(**struc).value.str_0).val as *mut ::core::ffi::c_char,
                 (*(**struc).value.str_0).len,
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             let mut tmp_zstr: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
             tmp_zstr = php_addcslashes(
@@ -2252,7 +2252,7 @@ unsafe extern "C" fn xdebug_var_export_text_ansi(
                                 .val as *mut zval;
                             __h = (*_p).h;
                             __key = (*_p).key as *mut zend_string;
-                            if 1 as ::core::ffi::c_int != 0
+                            if true
                                 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
                             {
                                 _z = (*_z).value.zv as *mut zval;
@@ -2512,7 +2512,7 @@ unsafe extern "C" fn xdebug_var_export_text_ansi(
                                     .val as *mut zval;
                                 __h_0 = (*_p_0).h;
                                 __key_0 = (*_p_0).key as *mut zend_string;
-                                if 0 as ::core::ffi::c_int != 0
+                                if false
                                     && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
                                 {
                                     _z_0 = (*_z_0).value.zv as *mut zval;

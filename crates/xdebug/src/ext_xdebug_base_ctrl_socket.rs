@@ -2421,7 +2421,7 @@ unsafe extern "C" fn xdebug_ctrl_handle_ps(
     );
     memory_str = xdebug_sprintf(
         b"%ld\0" as *const u8 as *const ::core::ffi::c_char,
-        zend_memory_usage(0 as ::core::ffi::c_int != 0).wrapping_div(1024 as size_t),
+        zend_memory_usage(false).wrapping_div(1024 as size_t),
     );
     xdebug_xml_add_text(memory, memory_str);
     xdebug_xml_add_child(response, memory);

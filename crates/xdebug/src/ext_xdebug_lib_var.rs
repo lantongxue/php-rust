@@ -2472,7 +2472,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2779,7 +2779,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -2973,16 +2973,16 @@ unsafe extern "C" fn _zend_handle_numeric_str(
     if (*tmp as ::core::ffi::c_int > '9' as i32) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        return 0 as ::core::ffi::c_int != 0
+        return false
     } else if (*tmp as ::core::ffi::c_int) < '0' as i32 {
         if *tmp as ::core::ffi::c_int != '-' as i32 {
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
         tmp = tmp.offset(1);
         if *tmp as ::core::ffi::c_int > '9' as i32
             || (*tmp as ::core::ffi::c_int) < '0' as i32
         {
-            return 0 as ::core::ffi::c_int != 0;
+            return false;
         }
     }
     return _zend_handle_numeric_str_ex(key, length, idx);
@@ -3118,14 +3118,14 @@ pub unsafe extern "C" fn xdebug_objdebug_pp(
             zend_object,
         >();
         xdebug_tracing_save_trace_context(&raw mut original_trace_context);
-        xdebug_globals.globals.base.in_debug_info = 1 as ::core::ffi::c_int != 0;
+        xdebug_globals.globals.base.in_debug_info = true;
         orig_exception = executor_globals.exception;
         executor_globals.exception = ::core::ptr::null_mut::<zend_object>();
         tmp = zend_get_properties_for(&raw mut dzval, ZEND_PROP_PURPOSE_DEBUG);
         if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
             zend_clear_exception();
         }
-        xdebug_globals.globals.base.in_debug_info = 0 as ::core::ffi::c_int != 0;
+        xdebug_globals.globals.base.in_debug_info = false;
         xdebug_tracing_restore_trace_context(original_trace_context);
         executor_globals.exception = orig_exception;
         return tmp;
@@ -3851,7 +3851,7 @@ unsafe extern "C" fn fetch_zval_from_symbol_table(
                                 (*value_in).value.obj as *mut zend_object,
                                 name,
                                 name_length as size_t,
-                                1 as ::core::ffi::c_int != 0,
+                                true,
                                 &raw mut tmp_retval,
                             );
                             if tmp_val != &raw mut tmp_retval
@@ -4580,7 +4580,7 @@ pub unsafe extern "C" fn xdebug_get_property_info(
     let mut i_mangled: *mut zend_string = zend_string_init(
         mangled_property,
         (mangled_len - 1 as ::core::ffi::c_int) as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     zend_unmangle_property_name_ex(
         i_mangled,
@@ -5112,7 +5112,7 @@ pub unsafe extern "C" fn xdebug_xmlize(
         *newlen = len;
         return _estrdup(s_string);
     }
-    new_string = (if 0 != 0 {
+    new_string = (if false {
         if encoded_string_length + 1 as ::core::ffi::c_int <= 8 as ::core::ffi::c_int {
             _emalloc_8()
         } else if encoded_string_length + 1 as ::core::ffi::c_int

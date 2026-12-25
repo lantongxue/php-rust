@@ -2046,7 +2046,7 @@ unsafe extern "C" fn xdebug_htoi(mut s: *mut ::core::ffi::c_char) -> ::core::ffi
         c = ({
             let mut __res: ::core::ffi::c_int = 0;
             if ::core::mem::size_of::<::core::ffi::c_int>() as usize > 1 as usize {
-                if 0 != 0 {
+                if false {
                     let mut __c: ::core::ffi::c_int = c;
                     __res = (if __c < -(128 as ::core::ffi::c_int)
                         || __c > 255 as ::core::ffi::c_int
@@ -2078,7 +2078,7 @@ unsafe extern "C" fn xdebug_htoi(mut s: *mut ::core::ffi::c_char) -> ::core::ffi
         c = ({
             let mut __res: ::core::ffi::c_int = 0;
             if ::core::mem::size_of::<::core::ffi::c_int>() as usize > 1 as usize {
-                if 0 != 0 {
+                if false {
                     let mut __c: ::core::ffi::c_int = c;
                     __res = (if __c < -(128 as ::core::ffi::c_int)
                         || __c > 255 as ::core::ffi::c_int

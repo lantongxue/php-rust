@@ -6613,8 +6613,21 @@ pub unsafe fn request_startup() {
     // count_recursive_stack_limit). With GC actually running, cycle
     // collection now happens — destructor ordering on cycles may
     // shift e2e outputs; the full suite will tell.
-    crate::zend_gc::gc_collect_cycles =
-        Some(crate::zend_gc::zend_gc_collect_cycles);
+    // Round 614: xdebug gcstats MINIT (mode gcstats) already
+    // replaced gc_collect_cycles with its wrapper, capturing the
+    // then-None pointer as xdebug_old_gc_collect_cycles; in C
+    // zend_startup wires the base pointer before extension
+    // MINIT. Preserve the wrapper and give it the base pointer
+    // instead of overwriting it (gcstats report rows were lost).
+    if crate::zend_gc::gc_collect_cycles.is_none() {
+        crate::zend_gc::gc_collect_cycles =
+            Some(crate::zend_gc::zend_gc_collect_cycles);
+    } else if php_c2rust_xdebug::ext_xdebug_gcstats_gc_stats::xdebug_old_gc_collect_cycles
+        .is_none()
+    {
+        php_c2rust_xdebug::ext_xdebug_gcstats_gc_stats::xdebug_old_gc_collect_cycles =
+            Some(crate::zend_gc::zend_gc_collect_cycles);
+    }
     // Round 14 (rest): mirror main/main.c `php_module_startup` for
     // ticks — `php_startup_ticks` (llist_init of PG(tick_functions),
     // Once: re-init would leak) and wire the executor's

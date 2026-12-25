@@ -3038,9 +3038,9 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
     {
         *dest = ::core::ptr::null_mut::<HashTable>();
     } else {
-        return 0 as ::core::ffi::c_int != 0
+        return false
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_falloc(
@@ -3066,7 +3066,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -3373,7 +3373,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -3863,7 +3863,7 @@ pub unsafe extern "C" fn xdebug_append_error_description(
                 &raw mut special_escaped,
                 buffer,
                 strlen(buffer),
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
             tmp = php_escape_html_entities(
                 first_closing as *mut ::core::ffi::c_uchar,
@@ -3876,12 +3876,12 @@ pub unsafe extern "C" fn xdebug_append_error_description(
                 &raw mut special_escaped,
                 &raw mut (*tmp).val as *mut ::core::ffi::c_char,
                 strlen(&raw mut (*tmp).val as *mut ::core::ffi::c_char),
-                0 as ::core::ffi::c_int != 0,
+                false,
             );
             zend_string_free(tmp as *mut zend_string);
             smart_string_0(&raw mut special_escaped);
             escaped = _estrdup(special_escaped.c);
-            smart_string_free_ex(&raw mut special_escaped, 0 as ::core::ffi::c_int != 0);
+            smart_string_free_ex(&raw mut special_escaped, false);
         } else if strncmp(
             buffer,
             b"assert()\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3958,7 +3958,7 @@ unsafe extern "C" fn xdebug_append_error_description_from_object(
         b"message\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
+        true,
         &raw mut dummy,
     );
     file = zend_read_property(
@@ -3967,7 +3967,7 @@ unsafe extern "C" fn xdebug_append_error_description_from_object(
         b"file\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
+        true,
         &raw mut dummy,
     );
     line = zend_read_property(
@@ -3976,7 +3976,7 @@ unsafe extern "C" fn xdebug_append_error_description_from_object(
         b"line\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
+        true,
         &raw mut dummy,
     );
     if message.is_null() || file.is_null() || line.is_null()
@@ -4084,7 +4084,7 @@ unsafe extern "C" fn zval_from_stack_add_frame_parameters(
     }
     params = _ecalloc(1 as size_t, ::core::mem::size_of::<zval>() as size_t)
         as *mut zval;
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -4109,7 +4109,7 @@ unsafe extern "C" fn zval_from_stack_add_frame_parameters(
             let mut vparams: *mut zval = ::core::ptr::null_mut::<zval>();
             vparams = _ecalloc(1 as size_t, ::core::mem::size_of::<zval>() as size_t)
                 as *mut zval;
-            let mut __arr_0: *mut zend_array = if 0 != 0 {
+            let mut __arr_0: *mut zend_array = if false {
                 if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                     _zend_new_array_0() as *mut zend_array
                 } else {
@@ -4243,7 +4243,7 @@ unsafe extern "C" fn zval_from_stack_add_frame_variables(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -4305,7 +4305,7 @@ unsafe extern "C" fn zval_from_stack_add_frame(
 ) {
     let mut frame: *mut zval = ::core::ptr::null_mut::<zval>();
     frame = _ecalloc(1 as size_t, ::core::mem::size_of::<zval>() as size_t) as *mut zval;
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -4415,7 +4415,7 @@ unsafe extern "C" fn zval_from_stack(
         function_stack_entry,
     >();
     let mut i: ::core::ffi::c_uint = 0;
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -4699,7 +4699,7 @@ pub unsafe extern "C" fn xdebug_append_printable_stack_from_zval(
                 as *mut zval;
             __h = (*_p).h;
             __key = (*_p).key as *mut zend_string;
-            if 1 as ::core::ffi::c_int != 0
+            if true
                 && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
             {
                 _z = (*_z).value.zv as *mut zval;
@@ -5306,7 +5306,7 @@ pub unsafe extern "C" fn xdebug_append_printable_stack(
         if !tmp.is_null() {
             xdebug_str_add(str, tmp, 1 as ::core::ffi::c_int);
         }
-        xdebug_globals.globals.library.dumped = 1 as ::core::ffi::c_int != 0;
+        xdebug_globals.globals.library.dumped = true;
     }
     if php_zend_type_core::value_is_nonzero(xdebug_globals.settings.develop.show_local_vars as ::core::ffi::c_int)
         && !xdebug_globals.globals.base.stack.is_null()
@@ -5648,7 +5648,7 @@ pub unsafe extern "C" fn xdebug_develop_error_cb(
                 b"Unknown\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
                     .wrapping_sub(1 as size_t),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
         }
         core_globals.last_error_type = type_0;
@@ -5894,7 +5894,7 @@ pub unsafe extern "C" fn xdebug_develop_throw_exception_hook(
             b"previous\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                 .wrapping_sub(1 as size_t),
-            1 as ::core::ffi::c_int != 0,
+            true,
             &raw mut dummy,
         );
         if z_previous_exception.is_null()
@@ -6082,7 +6082,7 @@ pub unsafe extern "C" fn zif_xdebug_get_function_stack(
             b"Function must be enabled in php.ini by setting 'xdebug.mode' to 'develop'\0"
                 as *const u8 as *const ::core::ffi::c_char,
         );
-        let mut __arr: *mut zend_array = if 0 != 0 {
+        let mut __arr: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -6107,8 +6107,8 @@ pub unsafe extern "C" fn zif_xdebug_get_function_stack(
     let mut _error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut _dummy: bool = 0 as ::core::ffi::c_int != 0;
-    let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
+    let mut _dummy: bool = false;
+    let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_50: u64;
     if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -6124,7 +6124,7 @@ pub unsafe extern "C" fn zif_xdebug_get_function_stack(
                 (ZEND_CALL_FRAME_SLOT
                     + (0 as ::core::ffi::c_int - 1 as ::core::ffi::c_int)) as isize,
             );
-        _optional = 1 as ::core::ffi::c_int != 0;
+        _optional = true;
         _i = _i.wrapping_add(1);
         if _optional {
             if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -6143,12 +6143,12 @@ pub unsafe extern "C" fn zif_xdebug_get_function_stack(
                 if !zend_parse_arg_array_ht(
                     _arg,
                     &raw mut options,
-                    1 as ::core::ffi::c_int != 0,
-                    0 as ::core::ffi::c_int != 0,
-                    0 as ::core::ffi::c_int != 0,
+                    true,
+                    false,
+                    false,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    _expected_type = (if 1 as ::core::ffi::c_int != 0 {
+                    _expected_type = (if true {
                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
                     } else {
                         Z_EXPECTED_ARRAY as ::core::ffi::c_int
@@ -6195,7 +6195,7 @@ pub unsafe extern "C" fn zif_xdebug_get_function_stack(
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
             } else {
-                let mut __arr_1: *mut zend_array = if 0 != 0 {
+                let mut __arr_1: *mut zend_array = if false {
                     if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                         _zend_new_array_0() as *mut zend_array
                     } else {

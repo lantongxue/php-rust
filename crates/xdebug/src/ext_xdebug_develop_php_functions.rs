@@ -2467,7 +2467,7 @@ pub unsafe extern "C" fn zif_xdebug_start_error_collection(
                 as *const ::core::ffi::c_char,
         );
     }
-    xdebug_globals.globals.library.do_collect_errors = 1 as ::core::ffi::c_int != 0;
+    xdebug_globals.globals.library.do_collect_errors = true;
 }
 #[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_stop_error_collection(
@@ -2498,7 +2498,7 @@ pub unsafe extern "C" fn zif_xdebug_stop_error_collection(
                 as *const ::core::ffi::c_char,
         );
     }
-    xdebug_globals.globals.library.do_collect_errors = 0 as ::core::ffi::c_int != 0;
+    xdebug_globals.globals.library.do_collect_errors = false;
 }
 #[no_mangle]
 pub unsafe extern "C" fn zif_xdebug_memory_usage(
@@ -2506,7 +2506,7 @@ pub unsafe extern "C" fn zif_xdebug_memory_usage(
     mut return_value: *mut zval,
 ) {
     let mut __z: *mut zval = return_value;
-    (*__z).value.lval = zend_memory_usage(0 as ::core::ffi::c_int != 0) as zend_long;
+    (*__z).value.lval = zend_memory_usage(false) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
 #[no_mangle]
@@ -2515,7 +2515,7 @@ pub unsafe extern "C" fn zif_xdebug_peak_memory_usage(
     mut return_value: *mut zval,
 ) {
     let mut __z: *mut zval = return_value;
-    (*__z).value.lval = zend_memory_peak_usage(0 as ::core::ffi::c_int != 0)
+    (*__z).value.lval = zend_memory_peak_usage(false)
         as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
@@ -2809,7 +2809,7 @@ pub unsafe extern "C" fn zif_xdebug_get_collected_errors(
     let mut string: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut clear: zend_bool = 0 as ::core::ffi::c_int != 0;
+    let mut clear: zend_bool = false;
     if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
@@ -2833,7 +2833,7 @@ pub unsafe extern "C" fn zif_xdebug_get_collected_errors(
     {
         return;
     }
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {

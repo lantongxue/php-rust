@@ -2671,7 +2671,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2978,7 +2978,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -3169,8 +3169,8 @@ pub unsafe extern "C" fn xdebug_library_rinit() {
                 ) -> (),
         ),
     );
-    xdebug_globals.globals.library.dumped = 0 as ::core::ffi::c_int != 0;
-    xdebug_globals.globals.library.do_collect_errors = 0 as ::core::ffi::c_int != 0;
+    xdebug_globals.globals.library.dumped = false;
+    xdebug_globals.globals.library.do_collect_errors = false;
     xdebug_globals.globals.library.trait_location_map = xdebug_hash_alloc(
         256 as ::core::ffi::c_int,
         ::core::mem::transmute::<
@@ -3225,13 +3225,13 @@ pub unsafe extern "C" fn xdebug_disable_opcache_optimizer() {
         b"opcache.optimization_level\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t)
             .wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     let mut value: *mut zend_string = zend_string_init(
         b"0\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
             .wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
+        true,
     ) as *mut zend_string;
     zend_alter_ini_entry(key, value, ZEND_INI_SYSTEM, ZEND_INI_STAGE_STARTUP);
     zend_string_release(key as *mut zend_string);

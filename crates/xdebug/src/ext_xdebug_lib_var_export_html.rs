@@ -2435,7 +2435,7 @@ pub unsafe extern "C" fn xdebug_var_export_html(
                                     .val as *mut zval;
                                 __h = (*_p).h;
                                 __key = (*_p).key as *mut zend_string;
-                                if 1 as ::core::ffi::c_int != 0
+                                if true
                                     && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
                                 {
                                     _z = (*_z).value.zv as *mut zval;
@@ -2617,7 +2617,7 @@ pub unsafe extern "C" fn xdebug_var_export_html(
                                     .val as *mut zval;
                                 __h_0 = (*_p_0).h;
                                 __key_0 = (*_p_0).key as *mut zend_string;
-                                if 0 as ::core::ffi::c_int != 0
+                                if false
                                     && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
                                 {
                                     _z_0 = (*_z_0).value.zv as *mut zval;

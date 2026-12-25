@@ -1103,7 +1103,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -1410,7 +1410,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -1475,7 +1475,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -1572,7 +1572,7 @@ unsafe extern "C" fn zend_string_ftruncate(
                         & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
                 )
             }) as *mut zend_string;
-            if (if 0 != 0 {
+            if (if false {
                 fallible as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
@@ -1586,7 +1586,7 @@ unsafe extern "C" fn zend_string_ftruncate(
         }
     }
     ret = zend_string_falloc(len, persistent, fallible);
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
@@ -2231,7 +2231,7 @@ pub unsafe extern "C" fn xdebug_addslashes(
                 2 as size_t,
                 (*str).len.wrapping_sub(offset),
                 offset,
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             memcpy(
                 &raw mut (*new_str).val as *mut ::core::ffi::c_char
@@ -2288,7 +2288,7 @@ pub unsafe extern "C" fn xdebug_addslashes(
                     target
                         .offset_from(&raw mut (*new_str).val as *mut ::core::ffi::c_char)
                         as ::core::ffi::c_long as size_t,
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 ) as *mut zend_string;
             } else {
                 (*new_str).len = target
@@ -2319,25 +2319,25 @@ pub unsafe extern "C" fn xdebug_setcookie(
     mut httponly: ::core::ffi::c_int,
 ) {
     let mut name_s: *mut zend_string = if php_zend_type_core::ptr_is_present(name.is_null()) {
-        zend_string_init(name, name_len as size_t, 0 as ::core::ffi::c_int != 0)
+        zend_string_init(name, name_len as size_t, false)
             as *mut zend_string
     } else {
         ::core::ptr::null_mut::<zend_string>()
     };
     let mut value_s: *mut zend_string = if php_zend_type_core::ptr_is_present(value.is_null()) {
-        zend_string_init(value, value_len as size_t, 0 as ::core::ffi::c_int != 0)
+        zend_string_init(value, value_len as size_t, false)
             as *mut zend_string
     } else {
         ::core::ptr::null_mut::<zend_string>()
     };
     let mut path_s: *mut zend_string = if php_zend_type_core::ptr_is_present(path.is_null()) {
-        zend_string_init(path, path_len as size_t, 0 as ::core::ffi::c_int != 0)
+        zend_string_init(path, path_len as size_t, false)
             as *mut zend_string
     } else {
         ::core::ptr::null_mut::<zend_string>()
     };
     let mut domain_s: *mut zend_string = if php_zend_type_core::ptr_is_present(domain.is_null()) {
-        zend_string_init(domain, domain_len as size_t, 0 as ::core::ffi::c_int != 0)
+        zend_string_init(domain, domain_len as size_t, false)
             as *mut zend_string
     } else {
         ::core::ptr::null_mut::<zend_string>()
@@ -2346,7 +2346,7 @@ pub unsafe extern "C" fn xdebug_setcookie(
         b"Lax\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
             .wrapping_sub(1 as size_t),
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     php_setcookie(
         name_s,
@@ -2396,28 +2396,28 @@ pub unsafe extern "C" fn xdebug_zend_hash_apply_protection_begin(
     mut ht: *mut zend_array,
 ) -> zend_bool {
     if php_zend_type_core::flags_any_set(zval_gc_flags((*ht).gc.u.type_info), GC_PROTECTED as uint32_t) {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     if php_zend_type_core::flags_are_clear(zval_gc_flags((*ht).gc.u.type_info), GC_IMMUTABLE as uint32_t) {
         (*ht).gc.u.type_info
             |= (((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
                 as uint32_t;
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_zend_hash_apply_protection_end(
     mut ht: *mut zend_array,
 ) -> zend_bool {
     if php_zend_type_core::flags_are_clear(zval_gc_flags((*ht).gc.u.type_info), GC_PROTECTED as uint32_t) {
-        return 0 as ::core::ffi::c_int != 0;
+        return false;
     }
     if php_zend_type_core::flags_are_clear(zval_gc_flags((*ht).gc.u.type_info), GC_IMMUTABLE as uint32_t) {
         (*ht).gc.u.type_info
             &= !(((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int)
                 << GC_FLAGS_SHIFT) as uint32_t;
     }
-    return 1 as ::core::ffi::c_int != 0;
+    return true;
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

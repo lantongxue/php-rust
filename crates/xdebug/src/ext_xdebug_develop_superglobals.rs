@@ -2184,7 +2184,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -2491,7 +2491,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -2713,7 +2713,7 @@ unsafe extern "C" fn dump_hash(
     let mut s_name: *mut zend_string = zend_string_init(
         name,
         name_len as size_t,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     z = zend_hash_find(
         &raw mut executor_globals.symbol_table,
@@ -2748,7 +2748,7 @@ unsafe extern "C" fn dump_hash(
         s = zend_string_init(
             (*elem).ptr as *const ::core::ffi::c_char,
             strlen((*elem).ptr as *const ::core::ffi::c_char),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         if !ht.is_null()
             && *((*elem).ptr as *mut ::core::ffi::c_char) as ::core::ffi::c_int
@@ -2783,7 +2783,7 @@ unsafe extern "C" fn dump_hash(
                         as *mut zval;
                     __h = (*_p).h;
                     __key = (*_p).key as *mut zend_string;
-                    if 1 as ::core::ffi::c_int != 0
+                    if true
                         && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
                     {
                         _z = (*_z).value.zv as *mut zval;

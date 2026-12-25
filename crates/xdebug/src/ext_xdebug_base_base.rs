@@ -2754,7 +2754,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -3061,7 +3061,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -3443,7 +3443,7 @@ pub unsafe extern "C" fn xdebug_include_or_eval_handler(
     xdebug_globals.globals.base.last_eval_statement = zend_string_init(
         &raw mut (*(*inc_filename).value.str_0).val as *mut ::core::ffi::c_char,
         (*(*inc_filename).value.str_0).len,
-        0 as ::core::ffi::c_int != 0,
+        false,
     ) as *mut zend_string;
     if inc_filename == &raw mut tmp_inc_filename {
         zval_ptr_dtor_nogc(&raw mut tmp_inc_filename);
@@ -3485,7 +3485,7 @@ pub unsafe extern "C" fn xdebug_build_fname(
         (*tmp).function = zend_string_init(
             b"{zend_pass}\0" as *const u8 as *const ::core::ffi::c_char,
             strlen(b"{zend_pass}\0" as *const u8 as *const ::core::ffi::c_char),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
     } else if php_zend_type_core::ptr_is_present(edata.is_null()) && php_zend_type_core::ptr_is_present((*edata).func.is_null()) {
         (*tmp).type_0 = XFUNC_NORMAL;
@@ -3510,7 +3510,7 @@ pub unsafe extern "C" fn xdebug_build_fname(
                 (*tmp).object_class = zend_string_init(
                     tmp_object_class,
                     strlen(tmp_object_class),
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 ) as *mut zend_string;
                 free(tmp_object_class as *mut ::core::ffi::c_void);
             } else {
@@ -3616,7 +3616,7 @@ pub unsafe extern "C" fn xdebug_build_fname(
             (*tmp).function = zend_string_init(
                 b"{internal eval}\0" as *const u8 as *const ::core::ffi::c_char,
                 strlen(b"{internal eval}\0" as *const u8 as *const ::core::ffi::c_char),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
         } else if php_zend_type_core::ptr_is_present(edata.is_null()) && php_zend_type_core::ptr_is_present((*edata).prev_execute_data.is_null())
             && !(*(*edata).prev_execute_data).func.is_null()
@@ -3705,7 +3705,7 @@ unsafe extern "C" fn collect_params_internal(
                     (*(*(*zdata).func).internal_function.arg_info.offset(i as isize))
                         .name,
                 ),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             if (*(*op_array).arg_info.offset(i as isize)).type_0.type_mask
                 & _ZEND_IS_VARIADIC_BIT as uint32_t != 0 as uint32_t
@@ -3741,7 +3741,7 @@ unsafe extern "C" fn collect_params_internal(
             let mut __s: *mut zend_string = zend_string_init(
                 _s,
                 strlen(_s),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z).value.str_0 = __s as *mut zend_string;
             (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3808,7 +3808,7 @@ unsafe extern "C" fn collect_params_internal(
                     as *mut zval;
                 __h = (*_p).h;
                 __key = (*_p).key as *mut zend_string;
-                if 0 as ::core::ffi::c_int != 0
+                if false
                     && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
                 {
                     _z = (*_z).value.zv as *mut zval;
@@ -3918,7 +3918,7 @@ unsafe extern "C" fn collect_params(
                 let mut __s: *mut zend_string = zend_string_init(
                     _s,
                     strlen(_s),
-                    0 as ::core::ffi::c_int != 0,
+                    false,
                 ) as *mut zend_string;
                 (*__z).value.str_0 = __s as *mut zend_string;
                 (*__z).u1.type_info = IS_STRING_EX as uint32_t;
@@ -3949,7 +3949,7 @@ unsafe extern "C" fn collect_params(
             let mut __s_0: *mut zend_string = zend_string_init(
                 _s_0,
                 strlen(_s_0),
-                0 as ::core::ffi::c_int != 0,
+                false,
             ) as *mut zend_string;
             (*__z_0).value.str_0 = __s_0 as *mut zend_string;
             (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
@@ -4019,7 +4019,7 @@ unsafe extern "C" fn collect_params(
                     as *mut zval;
                 __h = (*_p).h;
                 __key = (*_p).key as *mut zend_string;
-                if 0 as ::core::ffi::c_int != 0
+                if false
                     && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
                 {
                     _z = (*_z).value.zv as *mut zval;
@@ -4120,12 +4120,12 @@ pub unsafe extern "C" fn xdebug_add_stack_frame(
             b"Unknown\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
                 .wrapping_sub(1 as size_t),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
     }
     (*tmp).lineno = 0 as ::core::ffi::c_int;
     (*tmp).prev_memory = xdebug_globals.globals.base.prev_memory as ::core::ffi::c_long;
-    (*tmp).memory = zend_memory_usage(0 as ::core::ffi::c_int != 0)
+    (*tmp).memory = zend_memory_usage(false)
         as ::core::ffi::c_long;
     xdebug_globals.globals.base.prev_memory = (*tmp).memory as ::core::ffi::c_uint;
     if (if xdebug_global_mode & (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int != 0
@@ -4151,7 +4151,7 @@ pub unsafe extern "C" fn xdebug_add_stack_frame(
         (*tmp).function.function = zend_string_init(
             b"{main}\0" as *const u8 as *const ::core::ffi::c_char,
             strlen(b"{main}\0" as *const u8 as *const ::core::ffi::c_char),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*tmp).function.object_class = ::core::ptr::null_mut::<zend_string>();
         (*tmp).function.scope_class = ::core::ptr::null_mut::<zend_string>();
@@ -4835,7 +4835,7 @@ unsafe extern "C" fn add_fiber_main(
     ) as *mut zend_string;
     (*tmp).lineno = zend_get_executed_lineno() as ::core::ffi::c_int;
     (*tmp).prev_memory = xdebug_globals.globals.base.prev_memory as ::core::ffi::c_long;
-    (*tmp).memory = zend_memory_usage(0 as ::core::ffi::c_int != 0)
+    (*tmp).memory = zend_memory_usage(false)
         as ::core::ffi::c_long;
     xdebug_globals.globals.base.prev_memory = (*tmp).memory as ::core::ffi::c_uint;
     (*tmp).nanotime = xdebug_get_nanotime();
@@ -5050,7 +5050,7 @@ pub unsafe extern "C" fn xdebug_base_rinit() {
             create_stack_for_fiber(fiber_key, executor_globals.main_fiber_context);
         zend_string_release(fiber_key as *mut zend_string);
     }
-    xdebug_globals.globals.base.in_debug_info = 0 as ::core::ffi::c_int != 0;
+    xdebug_globals.globals.base.in_debug_info = false;
     xdebug_globals.globals.base.prev_memory = 0 as ::core::ffi::c_uint;
     xdebug_globals.globals.base.function_count =
         (-1 as ::core::ffi::c_int) as ::core::ffi::c_uint;
@@ -5059,7 +5059,7 @@ pub unsafe extern "C" fn xdebug_base_rinit() {
     xdebug_globals.globals.base.last_exception_trace =
         ::core::ptr::null_mut::<::core::ffi::c_char>();
     xdebug_globals.globals.base.start_nanotime = xdebug_get_nanotime();
-    xdebug_globals.globals.base.in_var_serialisation = 0 as ::core::ffi::c_int != 0;
+    xdebug_globals.globals.base.in_var_serialisation = false;
     (*zend_ce_closure).serialize = Some(
         xdebug_closure_serialize_deny_wrapper
             as unsafe extern "C" fn(
@@ -5102,7 +5102,7 @@ pub unsafe extern "C" fn xdebug_base_rinit() {
     {
         xdebug_control_socket_setup();
     }
-    xdebug_globals.globals.base.in_execution = 1 as ::core::ffi::c_int != 0;
+    xdebug_globals.globals.base.in_execution = true;
     xdebug_globals.globals.base.filter_type_code_coverage = 0 as zend_long;
     xdebug_globals.globals.base.filter_type_stack = 0 as zend_long;
     xdebug_globals.globals.base.filter_type_tracing = 0 as zend_long;
@@ -5143,7 +5143,7 @@ pub unsafe extern "C" fn xdebug_base_post_deactivate() {
     xdebug_hash_destroy(xdebug_globals.globals.base.fiber_stacks);
     xdebug_globals.globals.base.fiber_stacks = ::core::ptr::null_mut::<xdebug_hash>();
     xdebug_globals.globals.base.stack = ::core::ptr::null_mut::<xdebug_vector>();
-    xdebug_globals.globals.base.in_debug_info = 0 as ::core::ffi::c_int != 0;
+    xdebug_globals.globals.base.in_debug_info = false;
     if php_zend_type_core::ptr_is_present(xdebug_globals.globals.base.last_eval_statement.is_null()) {
         zend_string_release(
             xdebug_globals.globals.base.last_eval_statement as *mut zend_string,
@@ -5173,7 +5173,7 @@ pub unsafe extern "C" fn xdebug_base_post_deactivate() {
 }
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_base_rshutdown() {
-    xdebug_globals.globals.base.in_execution = 0 as ::core::ffi::c_int != 0;
+    xdebug_globals.globals.base.in_execution = false;
 }
 unsafe extern "C" fn xdebug_error_cb(
     mut orig_type: ::core::ffi::c_int,
@@ -5275,7 +5275,7 @@ unsafe extern "C" fn xdebug_throw_exception_hook(mut exception: *mut zend_object
         b"code\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
-        0 as ::core::ffi::c_int != 0,
+        false,
         &raw mut dummy,
     );
     message = zend_read_property(
@@ -5284,7 +5284,7 @@ unsafe extern "C" fn xdebug_throw_exception_hook(mut exception: *mut zend_object
         b"message\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
-        0 as ::core::ffi::c_int != 0,
+        false,
         &raw mut dummy,
     );
     file = zend_read_property(
@@ -5293,7 +5293,7 @@ unsafe extern "C" fn xdebug_throw_exception_hook(mut exception: *mut zend_object
         b"file\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
-        0 as ::core::ffi::c_int != 0,
+        false,
         &raw mut dummy,
     );
     line = zend_read_property(
@@ -5302,7 +5302,7 @@ unsafe extern "C" fn xdebug_throw_exception_hook(mut exception: *mut zend_object
         b"line\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
-        0 as ::core::ffi::c_int != 0,
+        false,
         &raw mut dummy,
     );
     if zval_get_type(code) as ::core::ffi::c_int == IS_LONG {

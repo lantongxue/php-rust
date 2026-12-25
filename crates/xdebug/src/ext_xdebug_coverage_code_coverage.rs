@@ -2738,7 +2738,7 @@ unsafe extern "C" fn zend_string_falloc(
                 .wrapping_sub(1 as size_t)
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
-    } else if 0 != 0 {
+    } else if false {
         if (24 as size_t)
             .wrapping_add(len)
             .wrapping_add(1 as size_t)
@@ -3045,7 +3045,7 @@ unsafe extern "C" fn zend_string_falloc(
                 & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
         )
     }) as *mut zend_string;
-    if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
+    if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
         != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
@@ -3332,7 +3332,7 @@ unsafe extern "C" fn xdebug_build_fname_from_oparray(
         (*tmp).function = zend_string_init(
             b"{main}\0" as *const u8 as *const ::core::ffi::c_char,
             strlen(b"{main}\0" as *const u8 as *const ::core::ffi::c_char),
-            0 as ::core::ffi::c_int != 0,
+            false,
         ) as *mut zend_string;
         (*tmp).type_0 = XFUNC_MAIN;
     }
@@ -3729,7 +3729,7 @@ unsafe extern "C" fn xdebug_find_jumps(
                     as *mut zval;
                 __h = (*_p).h;
                 __key = (*_p).key as *mut zend_string;
-                if 1 as ::core::ffi::c_int != 0
+                if true
                     && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
                 {
                     _z = (*_z).value.zv as *mut zval;
@@ -4218,7 +4218,7 @@ pub unsafe extern "C" fn zif_xdebug_start_code_coverage(
     xdebug_globals.globals.coverage.code_coverage_unused = php_zend_type_core::flags_any_set(options, XDEBUG_CC_OPTION_UNUSED as zend_long);
     xdebug_globals.globals.coverage.code_coverage_dead_code_analysis = php_zend_type_core::flags_any_set(options, XDEBUG_CC_OPTION_DEAD_CODE as zend_long);
     xdebug_globals.globals.coverage.code_coverage_branch_check = php_zend_type_core::flags_any_set(options, XDEBUG_CC_OPTION_BRANCH_CHECK as zend_long);
-    xdebug_globals.globals.coverage.code_coverage_active = 1 as ::core::ffi::c_int != 0;
+    xdebug_globals.globals.coverage.code_coverage_active = true;
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
 #[no_mangle]
@@ -4226,7 +4226,7 @@ pub unsafe extern "C" fn zif_xdebug_stop_code_coverage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    let mut cleanup: zend_bool = 1 as ::core::ffi::c_int != 0;
+    let mut cleanup: zend_bool = true;
     if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
@@ -4283,7 +4283,7 @@ pub unsafe extern "C" fn zif_xdebug_stop_code_coverage(
         );
         xdebug_globals.globals.coverage.dead_code_last_start_id += 1;
     }
-    xdebug_globals.globals.coverage.code_coverage_active = 0 as ::core::ffi::c_int != 0;
+    xdebug_globals.globals.coverage.code_coverage_active = false;
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
 unsafe extern "C" fn xdebug_lineno_cmp(
@@ -4325,7 +4325,7 @@ unsafe extern "C" fn add_branches(
     let mut i: ::core::ffi::c_uint = 0;
     branches = _ecalloc(1 as size_t, ::core::mem::size_of::<zval>() as size_t)
         as *mut zval;
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -4343,7 +4343,7 @@ unsafe extern "C" fn add_branches(
             let mut j: size_t = 0 as size_t;
             branch = _ecalloc(1 as size_t, ::core::mem::size_of::<zval>() as size_t)
                 as *mut zval;
-            let mut __arr_0: *mut zend_array = if 0 != 0 {
+            let mut __arr_0: *mut zend_array = if false {
                 if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                     _zend_new_array_0() as *mut zend_array
                 } else {
@@ -4382,7 +4382,7 @@ unsafe extern "C" fn add_branches(
             );
             out = _ecalloc(1 as size_t, ::core::mem::size_of::<zval>() as size_t)
                 as *mut zval;
-            let mut __arr_1: *mut zend_array = if 0 != 0 {
+            let mut __arr_1: *mut zend_array = if false {
                 if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                     _zend_new_array_0() as *mut zend_array
                 } else {
@@ -4414,7 +4414,7 @@ unsafe extern "C" fn add_branches(
             );
             out_hit = _ecalloc(1 as size_t, ::core::mem::size_of::<zval>() as size_t)
                 as *mut zval;
-            let mut __arr_2: *mut zend_array = if 0 != 0 {
+            let mut __arr_2: *mut zend_array = if false {
                 if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                     _zend_new_array_0() as *mut zend_array
                 } else {
@@ -4470,7 +4470,7 @@ unsafe extern "C" fn add_paths(
     let mut i: ::core::ffi::c_uint = 0;
     let mut j: ::core::ffi::c_uint = 0;
     paths = _ecalloc(1 as size_t, ::core::mem::size_of::<zval>() as size_t) as *mut zval;
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -4486,7 +4486,7 @@ unsafe extern "C" fn add_paths(
     while i < (*branch_info).path_info.paths_count {
         path = _ecalloc(1 as size_t, ::core::mem::size_of::<zval>() as size_t)
             as *mut zval;
-        let mut __arr_0: *mut zend_array = if 0 != 0 {
+        let mut __arr_0: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -4500,7 +4500,7 @@ unsafe extern "C" fn add_paths(
         (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
         path_container = _ecalloc(1 as size_t, ::core::mem::size_of::<zval>() as size_t)
             as *mut zval;
-        let mut __arr_1: *mut zend_array = if 0 != 0 {
+        let mut __arr_1: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -4557,7 +4557,7 @@ unsafe extern "C" fn add_cc_function(
     let mut trait_scope: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     function_info = _ecalloc(1 as size_t, ::core::mem::size_of::<zval>() as size_t)
         as *mut zval;
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -4602,7 +4602,7 @@ unsafe extern "C" fn add_file(
     let mut file_info: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut target_hash: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     lines = _ecalloc(1 as size_t, ::core::mem::size_of::<zval>() as size_t) as *mut zval;
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -4641,12 +4641,12 @@ unsafe extern "C" fn add_file(
             xdebug_lineno_cmp
                 as unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int,
         ),
-        0 as ::core::ffi::c_int != 0,
+        false,
     );
     if xdebug_globals.globals.coverage.code_coverage_branch_check {
         file_info = _ecalloc(1 as size_t, ::core::mem::size_of::<zval>() as size_t)
             as *mut zval;
-        let mut __arr_0: *mut zend_array = if 0 != 0 {
+        let mut __arr_0: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -4660,7 +4660,7 @@ unsafe extern "C" fn add_file(
         (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
         functions = _ecalloc(1 as size_t, ::core::mem::size_of::<zval>() as size_t)
             as *mut zval;
-        let mut __arr_1: *mut zend_array = if 0 != 0 {
+        let mut __arr_1: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
             } else {
@@ -4720,7 +4720,7 @@ pub unsafe extern "C" fn zif_xdebug_get_code_coverage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    let mut __arr: *mut zend_array = if 0 != 0 {
+    let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
         } else {
@@ -4782,7 +4782,7 @@ pub unsafe extern "C" fn xdebug_init_coverage_globals(
     (*xg).paths_stack = ::core::ptr::null_mut::<xdebug_path_info>();
     (*xg).branches.size = 0 as ::core::ffi::c_uint;
     (*xg).branches.last_branch_nr = ::core::ptr::null_mut::<::core::ffi::c_int>();
-    (*xg).code_coverage_active = 0 as ::core::ffi::c_int != 0;
+    (*xg).code_coverage_active = false;
     (*xg).dead_code_analysis_tracker_offset = zend_xdebug_cc_run_offset;
     (*xg).dead_code_last_start_id = 1 as ::core::ffi::c_long;
     (*xg).code_coverage_filter_offset = zend_xdebug_filter_offset as ::core::ffi::c_long;
@@ -5680,7 +5680,7 @@ pub unsafe extern "C" fn xdebug_coverage_register_constants(
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_coverage_rinit() {
     xdebug_disable_opcache_optimizer();
-    xdebug_globals.globals.coverage.code_coverage_active = 0 as ::core::ffi::c_int != 0;
+    xdebug_globals.globals.coverage.code_coverage_active = false;
     xdebug_globals.globals.coverage.code_coverage_info = xdebug_hash_alloc(
         32 as ::core::ffi::c_int,
         Some(
@@ -5731,7 +5731,7 @@ pub unsafe extern "C" fn xdebug_coverage_rinit() {
 }
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_coverage_post_deactivate() {
-    xdebug_globals.globals.coverage.code_coverage_active = 0 as ::core::ffi::c_int != 0;
+    xdebug_globals.globals.coverage.code_coverage_active = false;
     xdebug_hash_destroy(xdebug_globals.globals.coverage.code_coverage_info);
     xdebug_globals.globals.coverage.code_coverage_info = ::core::ptr::null_mut::<
         xdebug_hash,

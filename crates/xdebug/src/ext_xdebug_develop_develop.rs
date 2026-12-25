@@ -1977,8 +1977,8 @@ unsafe extern "C" fn xdebug_develop_overloaded_functions_setup() {
 pub unsafe extern "C" fn xdebug_init_develop_globals(
     mut xg: *mut xdebug_develop_globals_t,
 ) {
-    (*xg).do_monitor_functions = 0 as ::core::ffi::c_int != 0;
-    (*xg).in_at = 0 as ::core::ffi::c_int != 0;
+    (*xg).do_monitor_functions = false;
+    (*xg).in_at = false;
     xdebug_llist_init(
         &raw mut (*xg).server,
         Some(
@@ -2116,7 +2116,7 @@ pub unsafe extern "C" fn xdebug_develop_rinit() {
                 ) -> (),
         ),
     );
-    xdebug_globals.globals.develop.do_monitor_functions = 0 as ::core::ffi::c_int != 0;
+    xdebug_globals.globals.develop.do_monitor_functions = false;
     xdebug_globals.globals.develop.functions_to_monitor = ::core::ptr::null_mut::<
         xdebug_hash,
     >();
@@ -2209,9 +2209,9 @@ unsafe extern "C" fn xdebug_silence_handler(
     if xdebug_globals.settings.develop.do_scream {
         (*execute_data).opline = (*execute_data).opline.offset(1);
         if (*cur_opcode).opcode as ::core::ffi::c_int == ZEND_BEGIN_SILENCE {
-            xdebug_globals.globals.develop.in_at = 1 as ::core::ffi::c_int != 0;
+            xdebug_globals.globals.develop.in_at = true;
         } else {
-            xdebug_globals.globals.develop.in_at = 0 as ::core::ffi::c_int != 0;
+            xdebug_globals.globals.develop.in_at = false;
         }
         return ZEND_USER_OPCODE_CONTINUE;
     }
