@@ -629,7 +629,7 @@ unsafe extern "C" fn mb_uuencode_to_wchar(
                             as uint32_t;
                         size = size.wrapping_sub(1);
                     }
-                    _state = (if size != 0 {
+                    _state = (if php_zend_type_core::value_is_nonzero(size) {
                         uudec_state_a as ::core::ffi::c_int
                     } else {
                         uudec_state_skip_newline as ::core::ffi::c_int
@@ -681,7 +681,7 @@ unsafe extern "C" fn mb_wchar_to_uuencode(
                     .wrapping_mul(2 as size_t),
             )
             .wrapping_add(
-                (if (*buf).state != 0 {
+                (if php_zend_type_core::value_is_nonzero((*buf).state) {
                     0 as size_t
                 } else {
                     ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t
@@ -702,7 +702,7 @@ unsafe extern "C" fn mb_wchar_to_uuencode(
         & 0xff as ::core::ffi::c_uint;
     let mut cached_bits: ::core::ffi::c_uint =
         (*buf).state as ::core::ffi::c_uint >> 16 as ::core::ffi::c_int;
-    if (*buf).state == 0 {
+    if php_zend_type_core::value_is_zero((*buf).state) {
         let mut s: *mut ::core::ffi::c_char = b"begin 0644 filename\n\0" as *const u8
             as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char;
@@ -721,7 +721,7 @@ unsafe extern "C" fn mb_wchar_to_uuencode(
         );
         (*buf).state |= 1 as uint32_t;
         current_block = 7333393191927787629;
-    } else if len == 0 && end as ::core::ffi::c_int != 0 && bytes_encoded == 0 && n_cached_bits == 0
+    } else if php_zend_type_core::value_is_zero(len) && end as ::core::ffi::c_int != 0 && php_zend_type_core::value_is_zero(bytes_encoded) && php_zend_type_core::value_is_zero(n_cached_bits)
     {
         /* C: `MB_CONVERT_BUF_STORE(buf, out - 1, limit)` — remove the
          * trailing length byte the previous call left behind. The old
@@ -741,7 +741,7 @@ unsafe extern "C" fn mb_wchar_to_uuencode(
                     .wrapping_div(3 as ::core::ffi::c_uint) as isize),
             )
             .offset(-(1 as ::core::ffi::c_int as isize));
-        if n_cached_bits != 0 {
+        if php_zend_type_core::value_is_nonzero(n_cached_bits) {
             len_byte = len_byte.offset(
                 -((if n_cached_bits == 2 as ::core::ffi::c_uint {
                     1 as ::core::ffi::c_int
@@ -751,7 +751,7 @@ unsafe extern "C" fn mb_wchar_to_uuencode(
             );
         }
         *len_byte = (if (bytes_encoded as size_t).wrapping_add(len).wrapping_add(
-            (if n_cached_bits != 0 {
+            (if php_zend_type_core::value_is_nonzero(n_cached_bits) {
                 (if n_cached_bits == 2 as ::core::ffi::c_uint {
                     1 as ::core::ffi::c_int
                 } else {
@@ -763,7 +763,7 @@ unsafe extern "C" fn mb_wchar_to_uuencode(
         ) < 45 as size_t
         {
             (bytes_encoded as size_t).wrapping_add(len).wrapping_add(
-                (if n_cached_bits != 0 {
+                (if php_zend_type_core::value_is_nonzero(n_cached_bits) {
                     (if n_cached_bits == 2 as ::core::ffi::c_uint {
                         1 as ::core::ffi::c_int
                     } else {
@@ -777,18 +777,18 @@ unsafe extern "C" fn mb_wchar_to_uuencode(
             45 as size_t
         })
         .wrapping_add(32 as size_t) as ::core::ffi::c_uchar;
-        if n_cached_bits != 0 {
+        if php_zend_type_core::value_is_nonzero(n_cached_bits) {
             if n_cached_bits == 2 as ::core::ffi::c_uint {
                 let mut w: uint32_t = cached_bits as uint32_t;
                 let mut w2: uint32_t = 0 as uint32_t;
                 let mut w3: uint32_t = 0 as uint32_t;
-                if len != 0 {
+                if php_zend_type_core::value_is_nonzero(len) {
                     let fresh10 = in_0;
                     in_0 = in_0.offset(1);
                     w2 = *fresh10;
                     len = len.wrapping_sub(1);
                 }
-                if len != 0 {
+                if php_zend_type_core::value_is_nonzero(len) {
                     let fresh11 = in_0;
                     in_0 = in_0.offset(1);
                     w3 = *fresh11;
@@ -816,7 +816,7 @@ unsafe extern "C" fn mb_wchar_to_uuencode(
             } else {
                 let mut w2_0: uint32_t = cached_bits as uint32_t;
                 let mut w3_0: uint32_t = 0 as uint32_t;
-                if len != 0 {
+                if php_zend_type_core::value_is_nonzero(len) {
                     let fresh12 = in_0;
                     in_0 = in_0.offset(1);
                     w3_0 = *fresh12;
@@ -847,7 +847,7 @@ unsafe extern "C" fn mb_wchar_to_uuencode(
                 bytes_encoded = bytes_encoded.wrapping_add(3 as ::core::ffi::c_uint);
                 if bytes_encoded >= 45 as ::core::ffi::c_uint {
                     out = mb_convert_buf_add(out, '\n' as i32 as ::core::ffi::c_char);
-                    if len != 0 || !end {
+                    if php_zend_type_core::value_is_nonzero(len) || !end {
                         out = mb_convert_buf_add(
                             out,
                             (if len < 45 as size_t {
@@ -866,7 +866,7 @@ unsafe extern "C" fn mb_wchar_to_uuencode(
             _ => {
                 let fresh13 = len;
                 len = len.wrapping_sub(1);
-                if !(fresh13 != 0) {
+                if !(php_zend_type_core::value_is_nonzero(fresh13)) {
                     break;
                 }
                 let fresh14 = in_0;
@@ -874,7 +874,7 @@ unsafe extern "C" fn mb_wchar_to_uuencode(
                 w_0 = *fresh14;
                 w2_1 = 0 as uint32_t;
                 w3_1 = 0 as uint32_t;
-                if len == 0 {
+                if php_zend_type_core::value_is_zero(len) {
                     if !end {
                         out = mb_convert_buf_add(
                             out,
@@ -893,7 +893,7 @@ unsafe extern "C" fn mb_wchar_to_uuencode(
                     w2_1 = *fresh15;
                     len = len.wrapping_sub(1);
                 }
-                if len == 0 {
+                if php_zend_type_core::value_is_zero(len) {
                     if !end {
                         out = mb_convert_buf_add2(
                             out,
@@ -949,7 +949,7 @@ unsafe extern "C" fn mb_wchar_to_uuencode(
             }
         }
     }
-    if bytes_encoded != 0 && end as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::value_is_nonzero(bytes_encoded) && end as ::core::ffi::c_int != 0 {
         out = mb_convert_buf_add(out, '\n' as i32 as ::core::ffi::c_char);
     }
     (*buf).state = (cached_bits as uint32_t & 0xff as uint32_t) << 16 as ::core::ffi::c_int

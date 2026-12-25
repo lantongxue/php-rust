@@ -413,7 +413,7 @@ unsafe extern "C" fn zend_string_init_fast(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> *mut zend_string {
-    return zend_string_finit_fast(str, len, false_0 != 0);
+    return zend_string_finit_fast(str, len, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline]
 unsafe extern "C" fn mb_convert_buf_ensure(
@@ -1367,7 +1367,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_wchar_utf16le(
 unsafe extern "C" fn mbfl_filt_conv_utf16_wchar_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    if (*filter).status != 0 {
+    if php_zend_type_core::value_is_nonzero((*filter).status) {
         (*filter).status = 0 as ::core::ffi::c_int;
         if Some(
             (*filter)
@@ -1557,7 +1557,7 @@ unsafe extern "C" fn mb_wchar_to_utf16be_default(
     loop {
         let fresh22 = len;
         len = len.wrapping_sub(1);
-        if !(fresh22 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh22)) {
             break;
         }
         let fresh23 = in_0;
@@ -1739,7 +1739,7 @@ unsafe extern "C" fn mb_wchar_to_utf16le_default(
     loop {
         let fresh8 = len;
         len = len.wrapping_sub(1);
-        if !(fresh8 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh8)) {
             break;
         }
         let fresh9 = in_0;
@@ -1897,7 +1897,7 @@ unsafe extern "C" fn mb_wchar_to_utf16be_avx2(
                 len = len.wrapping_sub((n_bytes >> 2 as ::core::ffi::c_int) as size_t);
                 in_0 = in_0.offset((n_bytes >> 2 as ::core::ffi::c_int) as isize);
             } else {
-                let mut n_words: ::core::ffi::c_uint = (if bmp_bitvec != 0 {
+                let mut n_words: ::core::ffi::c_uint = (if php_zend_type_core::value_is_nonzero(bmp_bitvec) {
                     zend_ulong_ntz(bmp_bitvec as zend_ulong) >> 2 as ::core::ffi::c_int
                 } else {
                     8 as ::core::ffi::c_int
@@ -1971,7 +1971,7 @@ unsafe extern "C" fn mb_wchar_to_utf16be_avx2(
                             return;
                         }
                     }
-                    if !(n_words != 0) {
+                    if !(php_zend_type_core::value_is_nonzero(n_words)) {
                         break;
                     }
                 }
@@ -1983,7 +1983,7 @@ unsafe extern "C" fn mb_wchar_to_utf16be_avx2(
         (*buf).out = out;
         (*buf).limit = limit;
     }
-    if len != 0 {
+    if php_zend_type_core::value_is_nonzero(len) {
         mb_wchar_to_utf16be_default(in_0, len, buf, end);
     }
 }
@@ -2073,7 +2073,7 @@ unsafe extern "C" fn mb_wchar_to_utf16le_avx2(
                 len = len.wrapping_sub((n_bytes >> 2 as ::core::ffi::c_int) as size_t);
                 in_0 = in_0.offset((n_bytes >> 2 as ::core::ffi::c_int) as isize);
             } else {
-                let mut n_words: ::core::ffi::c_uint = (if bmp_bitvec != 0 {
+                let mut n_words: ::core::ffi::c_uint = (if php_zend_type_core::value_is_nonzero(bmp_bitvec) {
                     zend_ulong_ntz(bmp_bitvec as zend_ulong) >> 2 as ::core::ffi::c_int
                 } else {
                     8 as ::core::ffi::c_int
@@ -2147,7 +2147,7 @@ unsafe extern "C" fn mb_wchar_to_utf16le_avx2(
                             return;
                         }
                     }
-                    if !(n_words != 0) {
+                    if !(php_zend_type_core::value_is_nonzero(n_words)) {
                         break;
                     }
                 }
@@ -2159,7 +2159,7 @@ unsafe extern "C" fn mb_wchar_to_utf16le_avx2(
         (*buf).out = out;
         (*buf).limit = limit;
     }
-    if len != 0 {
+    if php_zend_type_core::value_is_nonzero(len) {
         mb_wchar_to_utf16le_default(in_0, len, buf, end);
     }
 }

@@ -886,7 +886,7 @@ pub unsafe extern "C" fn mbfl_convert_filter_feed_string(
     loop {
         let fresh2 = len;
         len = len.wrapping_sub(1);
-        if !(fresh2 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh2)) {
             break;
         }
         let fresh3 = p;
@@ -964,7 +964,7 @@ pub unsafe extern "C" fn mbfl_convert_filter_strcat(
         let fresh4 = p;
         p = p.offset(1);
         c = *fresh4 as ::core::ffi::c_int;
-        if !(c != 0) {
+        if !(php_zend_type_core::value_is_nonzero(c)) {
             break;
         }
         if Some(
@@ -984,14 +984,14 @@ unsafe extern "C" fn mbfl_filt_conv_output_hex(
     mut w: ::core::ffi::c_uint,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    let mut nonzero: bool = false_0 != 0;
+    let mut nonzero: bool = php_zend_type_core::value_is_nonzero(false_0);
     let mut shift: ::core::ffi::c_int = 28 as ::core::ffi::c_int;
     let mut ret: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     while shift >= 0 as ::core::ffi::c_int {
         let mut n: ::core::ffi::c_int =
             (w >> shift & 0xf as ::core::ffi::c_uint) as ::core::ffi::c_int;
-        if n != 0 || nonzero as ::core::ffi::c_int != 0 {
-            nonzero = true_0 != 0;
+        if php_zend_type_core::value_is_nonzero(n) || nonzero as ::core::ffi::c_int != 0 {
+            nonzero = php_zend_type_core::value_is_nonzero(true_0);
             ret = Some(
                 (*filter)
                     .filter_function
@@ -1193,7 +1193,7 @@ pub unsafe extern "C" fn mb_fast_convert(
         str_0: ::core::ptr::null_mut::<zend_string>(),
     };
     mb_convert_buf_init(&raw mut buf, in_len, replacement_char, error_mode);
-    while in_len != 0 {
+    while php_zend_type_core::value_is_nonzero(in_len) {
         let mut out_len: size_t = (*from).to_wchar.expect("non-null function pointer")(
             &raw mut in_0,
             &raw mut in_len,
@@ -1205,19 +1205,19 @@ pub unsafe extern "C" fn mb_fast_convert(
             &raw mut wchar_buf as *mut uint32_t,
             out_len,
             &raw mut buf,
-            in_len == 0,
+            php_zend_type_core::value_is_zero(in_len),
         );
     }
     *num_errors = buf.errors as ::core::ffi::c_uint;
     return mb_convert_buf_result(&raw mut buf, to);
 }
 unsafe extern "C" fn convert_cp_to_hex(mut cp: uint32_t, mut out: *mut uint32_t) -> *mut uint32_t {
-    let mut nonzero: bool = false_0 != 0;
+    let mut nonzero: bool = php_zend_type_core::value_is_nonzero(false_0);
     let mut shift: ::core::ffi::c_int = 28 as ::core::ffi::c_int;
     while shift >= 0 as ::core::ffi::c_int {
         let mut n: ::core::ffi::c_int = (cp >> shift & 0xf as uint32_t) as ::core::ffi::c_int;
-        if n != 0 || nonzero as ::core::ffi::c_int != 0 {
-            nonzero = true_0 != 0;
+        if php_zend_type_core::value_is_nonzero(n) || nonzero as ::core::ffi::c_int != 0 {
+            nonzero = php_zend_type_core::value_is_nonzero(true_0);
             let fresh8 = out;
             out = out.offset(1);
             *fresh8 = mbfl_hexchar_table[n as usize] as uint32_t;
@@ -1314,7 +1314,7 @@ pub unsafe extern "C" fn mb_illegal_output(
         &raw mut temp as *mut uint32_t,
         len,
         buf,
-        false_0 != 0,
+        php_zend_type_core::value_is_nonzero(false_0),
     );
     (*buf).replacement_char = repl_char;
     (*buf).error_mode = err_mode;

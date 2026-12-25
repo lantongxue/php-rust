@@ -549,7 +549,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_ucs4_wchar(
     endian = (*filter).status & 0xff00 as ::core::ffi::c_int;
     match (*filter).status & 0xff as ::core::ffi::c_int {
         0 => {
-            if endian != 0 {
+            if php_zend_type_core::value_is_nonzero(endian) {
                 n = c & 0xff as ::core::ffi::c_int;
             } else {
                 n = ((c as ::core::ffi::c_uint & 0xff as ::core::ffi::c_uint)
@@ -559,7 +559,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_ucs4_wchar(
             (*filter).status += 1;
         }
         1 => {
-            if endian != 0 {
+            if php_zend_type_core::value_is_nonzero(endian) {
                 n = (c & 0xff as ::core::ffi::c_int) << 8 as ::core::ffi::c_int;
             } else {
                 n = (c & 0xff as ::core::ffi::c_int) << 16 as ::core::ffi::c_int;
@@ -568,7 +568,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_ucs4_wchar(
             (*filter).status += 1;
         }
         2 => {
-            if endian != 0 {
+            if php_zend_type_core::value_is_nonzero(endian) {
                 n = (c & 0xff as ::core::ffi::c_int) << 16 as ::core::ffi::c_int;
             } else {
                 n = (c & 0xff as ::core::ffi::c_int) << 8 as ::core::ffi::c_int;
@@ -577,7 +577,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_ucs4_wchar(
             (*filter).status += 1;
         }
         _ => {
-            if endian != 0 {
+            if php_zend_type_core::value_is_nonzero(endian) {
                 n = ((c as ::core::ffi::c_uint & 0xff as ::core::ffi::c_uint)
                     << 24 as ::core::ffi::c_int) as ::core::ffi::c_int;
             } else {
@@ -589,7 +589,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_ucs4_wchar(
                 && n >> 16 as ::core::ffi::c_int & 0xffff as ::core::ffi::c_int
                     == 0xfffe as ::core::ffi::c_int
             {
-                if endian != 0 {
+                if php_zend_type_core::value_is_nonzero(endian) {
                     (*filter).status = 0 as ::core::ffi::c_int;
                 } else {
                     (*filter).status = 0x100 as ::core::ffi::c_int;
@@ -953,7 +953,7 @@ unsafe extern "C" fn mb_wchar_to_ucs4be(
     loop {
         let fresh4 = len;
         len = len.wrapping_sub(1);
-        if !(fresh4 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh4)) {
             break;
         }
         let fresh5 = in_0;
@@ -1069,7 +1069,7 @@ unsafe extern "C" fn mb_wchar_to_ucs4le(
     loop {
         let fresh22 = len;
         len = len.wrapping_sub(1);
-        if !(fresh22 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh22)) {
             break;
         }
         let fresh23 = in_0;

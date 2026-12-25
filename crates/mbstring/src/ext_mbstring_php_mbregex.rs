@@ -2252,7 +2252,7 @@ unsafe extern "C" fn zend_string_falloc(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_alloc(mut len: size_t, mut persistent: bool) -> *mut zend_string {
-    return zend_string_falloc(len, persistent, false_0 != 0);
+    return zend_string_falloc(len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_init(
@@ -2360,7 +2360,7 @@ unsafe extern "C" fn zend_string_realloc(
     mut len: size_t,
     mut persistent: bool,
 ) -> *mut zend_string {
-    return zend_string_frealloc(s, len, persistent, false_0 != 0);
+    return zend_string_frealloc(s, len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
@@ -2464,7 +2464,7 @@ unsafe extern "C" fn smart_str_free_ex(mut str: *mut smart_str, mut persistent: 
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_free(mut str: *mut smart_str) {
-    smart_str_free_ex(str, false_0 != 0);
+    smart_str_free_ex(str, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_0(mut str: *mut smart_str) {
@@ -2499,7 +2499,7 @@ unsafe extern "C" fn smart_str_extract_ex(
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_extract(mut dest: *mut smart_str) -> *mut zend_string {
-    return smart_str_extract_ex(dest, false_0 != 0);
+    return smart_str_extract_ex(dest, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_fappendl_ex(
@@ -2517,7 +2517,7 @@ unsafe extern "C" fn smart_str_fappendl_ex(
     }) != 0
         && new_len == -(1 as ::core::ffi::c_int) as size_t
     {
-        return false_0 != 0;
+        return php_zend_type_core::value_is_nonzero(false_0);
     }
     memcpy(
         (&raw mut (*(*dest).s).val as *mut ::core::ffi::c_char).offset((*(*dest).s).len as isize)
@@ -2526,7 +2526,7 @@ unsafe extern "C" fn smart_str_fappendl_ex(
         len,
     );
     (*(*dest).s).len = new_len;
-    return true_0 != 0;
+    return php_zend_type_core::value_is_nonzero(true_0);
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_appendl_ex(
@@ -2535,7 +2535,7 @@ unsafe extern "C" fn smart_str_appendl_ex(
     mut len: size_t,
     mut persistent: bool,
 ) {
-    smart_str_fappendl_ex(dest, str, len, persistent, false_0 != 0);
+    smart_str_fappendl_ex(dest, str, len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_appendl(
@@ -2543,7 +2543,7 @@ unsafe extern "C" fn smart_str_appendl(
     mut src: *const ::core::ffi::c_char,
     mut length: size_t,
 ) {
-    smart_str_appendl_ex(dest, src, length, false_0 != 0);
+    smart_str_appendl_ex(dest, src, length, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[no_mangle]
 pub static mut php_mb_oniguruma_version: [::core::ffi::c_char; 256] = [0; 256];
@@ -3216,7 +3216,7 @@ unsafe extern "C" fn _php_mb_regex_init_options(
                             as *const ::core::ffi::c_char,
                         c as ::core::ffi::c_int,
                     );
-                    return false_0 != 0;
+                    return php_zend_type_core::value_is_nonzero(false_0);
                 }
             }
         }
@@ -3224,7 +3224,7 @@ unsafe extern "C" fn _php_mb_regex_init_options(
             *option |= optm;
         }
     }
-    return true_0 != 0;
+    return php_zend_type_core::value_is_nonzero(true_0);
 }
 unsafe extern "C" fn mb_regex_groups_iter(
     mut name: *const OnigUChar,
@@ -3405,7 +3405,7 @@ unsafe extern "C" fn mb_regex_substitute(
                                 continue;
                             } else {
                                 p = name_end.offset(1 as ::core::ffi::c_int as isize);
-                                if maybe_num != 0 {
+                                if php_zend_type_core::value_is_nonzero(maybe_num) {
                                     if onig_noname_group_capture_is_active(regexp as OnigRegex) == 0
                                     {
                                         smart_str_appendl(
@@ -3598,7 +3598,7 @@ unsafe extern "C" fn _php_mb_regex_ereg_exec(
         return;
     }
     options = (*mbstring_globals.mb_regex_globals).regex_default_options;
-    if icase != 0 {
+    if php_zend_type_core::value_is_nonzero(icase) {
         options |= ONIG_OPTION_IGNORECASE;
     }
     re = php_mbregex_compile_pattern(
@@ -3739,7 +3739,7 @@ unsafe extern "C" fn _php_mb_regex_ereg_replace_exec(
     let mut enc: *const mbfl_encoding = php_mb_regex_get_mbctype_encoding();
     let mut option_str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut option_str_len: size_t = 0 as size_t;
-    if is_callable == 0 {
+    if php_zend_type_core::value_is_zero(is_callable) {
         if zend_parse_parameters(
             (*execute_data).This.u2.num_args,
             b"sss|s!\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3794,7 +3794,7 @@ unsafe extern "C" fn _php_mb_regex_ereg_replace_exec(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if is_callable != 0 {
+    if php_zend_type_core::value_is_nonzero(is_callable) {
         pbuf = &raw mut eval_buf;
         description = zend_make_compiled_string_description(
             b"mbregex replace\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3837,7 +3837,7 @@ unsafe extern "C" fn _php_mb_regex_ereg_replace_exec(
                         as *mut OnigUChar)
                         .offset_from(pos) as ::core::ffi::c_long as size_t,
                 );
-                if is_callable == 0 {
+                if php_zend_type_core::value_is_zero(is_callable) {
                     mb_regex_substitute(
                         pbuf,
                         string,
@@ -3849,7 +3849,7 @@ unsafe extern "C" fn _php_mb_regex_ereg_replace_exec(
                         enc,
                     );
                 }
-                if is_callable != 0 {
+                if php_zend_type_core::value_is_nonzero(is_callable) {
                     let mut args: [zval; 1] = [_zval_struct {
                         value: _zend_value { lval: 0 },
                         u1: C2RustUnnamed_0 { type_info: 0 },

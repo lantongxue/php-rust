@@ -779,7 +779,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_wchar_utf32le(
 unsafe extern "C" fn mbfl_filt_conv_utf32_wchar_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    if (*filter).status != 0 {
+    if php_zend_type_core::value_is_nonzero((*filter).status) {
         if Some(
             (*filter)
                 .output_function
@@ -942,7 +942,7 @@ unsafe extern "C" fn mb_wchar_to_utf32be(
     loop {
         let fresh4 = len;
         len = len.wrapping_sub(1);
-        if !(fresh4 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh4)) {
             break;
         }
         let fresh5 = in_0;
@@ -1066,7 +1066,7 @@ unsafe extern "C" fn mb_wchar_to_utf32le(
     loop {
         let fresh24 = len;
         len = len.wrapping_sub(1);
-        if !(fresh24 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh24)) {
             break;
         }
         let fresh25 = in_0;

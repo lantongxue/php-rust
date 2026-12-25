@@ -2275,7 +2275,7 @@ pub unsafe extern "C" fn mbstr_treat_data(
     }
     info.data_type = arg;
     info.separator = separator;
-    info.report_errors = false_0 != 0;
+    info.report_errors = php_zend_type_core::value_is_nonzero(false_0);
     info.to_encoding = mbstring_globals.internal_encoding;
     info.from_encodings = mbstring_globals.http_input_list;
     info.num_from_encodings = mbstring_globals.http_input_list_size;
@@ -2302,7 +2302,7 @@ pub unsafe extern "C" fn mbstr_treat_data(
     if arg != PARSE_COOKIE {
         _efree(separator as *mut ::core::ffi::c_void);
     }
-    if free_buffer != 0 {
+    if php_zend_type_core::value_is_nonzero(free_buffer) {
         _efree(res as *mut ::core::ffi::c_void);
     }
 }
@@ -2426,7 +2426,7 @@ pub unsafe extern "C" fn _php_mb_encoding_handler_ex(
                             (*info).from_encodings,
                             (*info).num_from_encodings as ::core::ffi::c_uint,
                             mbstring_globals.strict_detection,
-                            false_0 != 0,
+                            php_zend_type_core::value_is_nonzero(false_0),
                         );
                         if php_zend_type_core::ptr_is_absent(from_encoding.is_null()) {
                             if (*info).report_errors {
@@ -2556,7 +2556,7 @@ pub unsafe extern "C" fn php_mb_post_handler(
     mbstring_globals.http_input_identify_post = ::core::ptr::null::<mbfl_encoding>();
     info.data_type = PARSE_POST;
     info.separator = b"&\0" as *const u8 as *const ::core::ffi::c_char;
-    info.report_errors = false_0 != 0;
+    info.report_errors = php_zend_type_core::value_is_nonzero(false_0);
     info.to_encoding = mbstring_globals.internal_encoding;
     info.from_encodings = mbstring_globals.http_input_list;
     info.num_from_encodings = mbstring_globals.http_input_list_size;

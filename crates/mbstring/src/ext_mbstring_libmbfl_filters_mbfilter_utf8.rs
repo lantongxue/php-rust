@@ -393,7 +393,7 @@ unsafe extern "C" fn zend_string_init_fast(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> *mut zend_string {
-    return zend_string_finit_fast(str, len, false_0 != 0);
+    return zend_string_finit_fast(str, len, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline]
 unsafe extern "C" fn mb_convert_buf_ensure(
@@ -786,11 +786,11 @@ unsafe extern "C" fn mbfilter_conv_map_tbl(
             *w = c
                 - (*map.offset(i as isize))[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int
                 + (*map.offset(i as isize))[2 as ::core::ffi::c_int as usize] as ::core::ffi::c_int;
-            return true_0 != 0;
+            return php_zend_type_core::value_is_nonzero(true_0);
         }
         i = i.wrapping_add(1);
     }
-    return false_0 != 0;
+    return php_zend_type_core::value_is_nonzero(false_0);
 }
 unsafe extern "C" fn mbfilter_conv_r_map_tbl(
     mut c: ::core::ffi::c_int,
@@ -809,11 +809,11 @@ unsafe extern "C" fn mbfilter_conv_r_map_tbl(
             *w = c
                 + (*map.offset(i as isize))[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int
                 - (*map.offset(i as isize))[2 as ::core::ffi::c_int as usize] as ::core::ffi::c_int;
-            return true_0 != 0;
+            return php_zend_type_core::value_is_nonzero(true_0);
         }
         i = i.wrapping_add(1);
     }
-    return false_0 != 0;
+    return php_zend_type_core::value_is_nonzero(false_0);
 }
 static mut mbfl_docomo2uni_pua: [[::core::ffi::c_ushort; 3]; 4] = [
     [
@@ -1507,7 +1507,7 @@ unsafe extern "C" fn mbfl_filt_conv_utf8_wchar(
 unsafe extern "C" fn mbfl_filt_conv_utf8_wchar_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    if (*filter).status != 0 {
+    if php_zend_type_core::value_is_nonzero((*filter).status) {
         Some(
             (*filter)
                 .output_function
@@ -1869,7 +1869,7 @@ unsafe extern "C" fn mb_wchar_to_utf8(
     loop {
         let fresh10 = len;
         len = len.wrapping_sub(1);
-        if !(fresh10 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh10)) {
             break;
         }
         let fresh11 = in_0;
@@ -2242,7 +2242,7 @@ unsafe extern "C" fn mbfl_filt_conv_wchar_utf8_mobile(
         {
             c = c1;
         }
-        if (*filter).status != 0 {
+        if php_zend_type_core::value_is_nonzero((*filter).status) {
             return 0 as ::core::ffi::c_int;
         }
         if c < 0x80 as ::core::ffi::c_int {
@@ -2616,7 +2616,7 @@ unsafe extern "C" fn mb_mobile_utf8_to_wchar(
             ) {
                 s = convert_emoji.expect("non-null function pointer")(s1, &raw mut snd)
                     as ::core::ffi::c_uint;
-                if snd != 0 {
+                if php_zend_type_core::value_is_nonzero(snd) {
                     let fresh54 = out;
                     out = out.offset(1);
                     *fresh54 = snd as uint32_t;
@@ -2674,7 +2674,7 @@ unsafe extern "C" fn mb_wchar_to_utf8_docomo(
     loop {
         let fresh34 = len;
         len = len.wrapping_sub(1);
-        if !(fresh34 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh34)) {
             break;
         }
         let fresh35 = in_0;
@@ -2685,7 +2685,7 @@ unsafe extern "C" fn mb_wchar_to_utf8_docomo(
         if w < 0x110000 as uint32_t {
             if (w == '#' as i32 as uint32_t
                 || w >= '0' as i32 as uint32_t && w <= '9' as i32 as uint32_t)
-                && len != 0
+                && php_zend_type_core::value_is_nonzero(len)
             {
                 let fresh36 = in_0;
                 in_0 = in_0.offset(1);
@@ -2743,7 +2743,7 @@ unsafe extern "C" fn mb_wchar_to_utf8_docomo(
                     s = mb_tbl_uni_docomo2code5_val[i_1 as usize] as ::core::ffi::c_uint;
                 }
             }
-            if s != 0
+            if php_zend_type_core::value_is_nonzero(s)
                 && mbfilter_conv_map_tbl(
                     s as ::core::ffi::c_int,
                     &raw mut c1,
@@ -2897,7 +2897,7 @@ unsafe extern "C" fn mb_wchar_to_utf8_kddi(
     loop {
         let fresh56 = len;
         len = len.wrapping_sub(1);
-        if !(fresh56 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh56)) {
             break;
         }
         let fresh57 = in_0;
@@ -2908,7 +2908,7 @@ unsafe extern "C" fn mb_wchar_to_utf8_kddi(
         if w < 0x110000 as uint32_t {
             if (w == '#' as i32 as uint32_t
                 || w >= '0' as i32 as uint32_t && w <= '9' as i32 as uint32_t)
-                && len != 0
+                && php_zend_type_core::value_is_nonzero(len)
             {
                 let fresh58 = in_0;
                 in_0 = in_0.offset(1);
@@ -2931,7 +2931,7 @@ unsafe extern "C" fn mb_wchar_to_utf8_kddi(
             } else if w >= (0x1f1a5 as ::core::ffi::c_int + 'C' as i32) as uint32_t
                 && w <= (0x1f1a5 as ::core::ffi::c_int + 'U' as i32) as uint32_t
             {
-                if len != 0 {
+                if php_zend_type_core::value_is_nonzero(len) {
                     let fresh59 = in_0;
                     in_0 = in_0.offset(1);
                     let mut w2_0: uint32_t = *fresh59;
@@ -3033,7 +3033,7 @@ unsafe extern "C" fn mb_wchar_to_utf8_kddi(
                     s = mb_tbl_uni_kddi2code5_val[i_2 as usize] as ::core::ffi::c_uint;
                 }
             }
-            if s != 0
+            if php_zend_type_core::value_is_nonzero(s)
                 && mbfilter_conv_map_tbl(
                     s as ::core::ffi::c_int,
                     &raw mut c1,
@@ -3234,7 +3234,7 @@ unsafe extern "C" fn mb_wchar_to_utf8_sb(
     loop {
         let fresh60 = len;
         len = len.wrapping_sub(1);
-        if !(fresh60 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh60)) {
             break;
         }
         let fresh61 = in_0;
@@ -3245,7 +3245,7 @@ unsafe extern "C" fn mb_wchar_to_utf8_sb(
         if w < 0x110000 as uint32_t {
             if (w == '#' as i32 as uint32_t
                 || w >= '0' as i32 as uint32_t && w <= '9' as i32 as uint32_t)
-                && len != 0
+                && php_zend_type_core::value_is_nonzero(len)
             {
                 let fresh62 = in_0;
                 in_0 = in_0.offset(1);
@@ -3268,7 +3268,7 @@ unsafe extern "C" fn mb_wchar_to_utf8_sb(
             } else if w >= (0x1f1a5 as ::core::ffi::c_int + 'C' as i32) as uint32_t
                 && w <= (0x1f1a5 as ::core::ffi::c_int + 'U' as i32) as uint32_t
             {
-                if len != 0 {
+                if php_zend_type_core::value_is_nonzero(len) {
                     let fresh63 = in_0;
                     in_0 = in_0.offset(1);
                     let mut w2_0: uint32_t = *fresh63;
@@ -3383,7 +3383,7 @@ unsafe extern "C" fn mb_wchar_to_utf8_sb(
                     s = mb_tbl_uni_sb2code5_val[i_2 as usize] as ::core::ffi::c_uint;
                 }
             }
-            if s != 0
+            if php_zend_type_core::value_is_nonzero(s)
                 && mbfilter_conv_map_tbl(
                     s as ::core::ffi::c_int,
                     &raw mut c1,

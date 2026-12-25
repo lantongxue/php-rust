@@ -781,7 +781,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_html_enc(
                     )[uc.wrapping_rem(10 as ::core::ffi::c_uint) as usize]
                         as ::core::ffi::c_int;
                     uc = uc.wrapping_div(10 as ::core::ffi::c_uint);
-                    if !(uc != 0) {
+                    if !(php_zend_type_core::value_is_nonzero(uc)) {
                         break;
                     }
                 }
@@ -924,7 +924,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_html_dec(
     let mut ent: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
     let mut entity: *mut mbfl_html_entity_entry = ::core::ptr::null_mut::<mbfl_html_entity_entry>();
     let mut buffer: *mut ::core::ffi::c_uchar = (*filter).opaque as *mut ::core::ffi::c_uchar;
-    if (*filter).status == 0 {
+    if php_zend_type_core::value_is_zero((*filter).status) {
         if c == '&' as i32 {
             (*filter).status = 1 as ::core::ffi::c_int;
             *buffer.offset(0 as ::core::ffi::c_int as isize) = '&' as i32 as ::core::ffi::c_uchar;
@@ -1050,7 +1050,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_html_dec(
                     entity = entity.offset(1);
                 }
             }
-            if ent != 0 {
+            if php_zend_type_core::value_is_nonzero(ent) {
                 if Some(
                     (*filter)
                         .output_function
@@ -1072,7 +1072,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_html_dec(
                 loop {
                     let fresh18 = (*filter).status;
                     (*filter).status = (*filter).status - 1;
-                    if !(fresh18 != 0) {
+                    if !(php_zend_type_core::value_is_nonzero(fresh18)) {
                         break;
                     }
                     let fresh19 = pos;
@@ -1113,7 +1113,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_html_dec(
             loop {
                 let fresh21 = (*filter).status;
                 (*filter).status = (*filter).status - 1;
-                if !(fresh21 != 0) {
+                if !(php_zend_type_core::value_is_nonzero(fresh21)) {
                     break;
                 }
                 let fresh22 = pos;
@@ -1155,7 +1155,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_html_dec_flush(
     loop {
         let fresh15 = status;
         status = status - 1;
-        if !(fresh15 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh15)) {
             break;
         }
         let fresh16 = pos;
@@ -1448,7 +1448,7 @@ unsafe extern "C" fn mb_wchar_to_htmlent(
     loop {
         let fresh1 = len;
         len = len.wrapping_sub(1);
-        if !(fresh1 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh1)) {
             break;
         }
         let mut current_block_35: u64;
@@ -1513,7 +1513,7 @@ unsafe extern "C" fn mb_wchar_to_htmlent(
                         return;
                     }
                     out = mb_convert_buf_add(out, '#' as i32 as ::core::ffi::c_char);
-                    if w == 0 {
+                    if php_zend_type_core::value_is_zero(w) {
                         out = mb_convert_buf_add(out, '0' as i32 as ::core::ffi::c_char);
                     } else {
                         let mut buf_0: [::core::ffi::c_uchar; 12] = [0; 12];
@@ -1521,7 +1521,7 @@ unsafe extern "C" fn mb_wchar_to_htmlent(
                             (&raw mut buf_0 as *mut ::core::ffi::c_uchar)
                                 .offset(::core::mem::size_of::<[::core::ffi::c_uchar; 12]>()
                                     as usize as isize);
-                        while w != 0 {
+                        while php_zend_type_core::value_is_nonzero(w) {
                             converted = converted.offset(-1);
                             *converted = ::core::mem::transmute::<[u8; 11], [::core::ffi::c_char; 11]>(
                                 *b"0123456789\0",

@@ -291,7 +291,7 @@ unsafe extern "C" fn mb_convert_buf_add(
 }
 #[inline]
 unsafe extern "C" fn coalesce(mut a: uint32_t, mut b: uint32_t) -> uint32_t {
-    return if a != 0 { a } else { b };
+    return if php_zend_type_core::value_is_nonzero(a) { a } else { b };
 }
 unsafe extern "C" fn mbfl_conv_singlebyte_table(
     mut c: ::core::ffi::c_int,
@@ -558,7 +558,7 @@ unsafe extern "C" fn mb_wchar_to_ascii(
     loop {
         let fresh1 = len;
         len = len.wrapping_sub(1);
-        if !(fresh1 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh1)) {
             break;
         }
         let fresh2 = in_0;
@@ -746,7 +746,7 @@ unsafe extern "C" fn mb_wchar_to_8859_1(
     loop {
         let fresh5 = len;
         len = len.wrapping_sub(1);
-        if !(fresh5 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh5)) {
             break;
         }
         let fresh6 = in_0;
@@ -935,7 +935,7 @@ unsafe extern "C" fn mb_wchar_to_8859_2(
     loop {
         let fresh9 = len;
         len = len.wrapping_sub(1);
-        if !(fresh9 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh9)) {
             break;
         }
         let fresh10 = in_0;
@@ -1320,7 +1320,7 @@ unsafe extern "C" fn mb_wchar_to_8859_3(
     loop {
         let fresh13 = len;
         len = len.wrapping_sub(1);
-        if !(fresh13 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh13)) {
             break;
         }
         let fresh14 = in_0;
@@ -1555,7 +1555,7 @@ unsafe extern "C" fn mb_wchar_to_8859_4(
     loop {
         let fresh17 = len;
         len = len.wrapping_sub(1);
-        if !(fresh17 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh17)) {
             break;
         }
         let fresh18 = in_0;
@@ -1933,7 +1933,7 @@ unsafe extern "C" fn mb_wchar_to_8859_5(
     loop {
         let fresh21 = len;
         len = len.wrapping_sub(1);
-        if !(fresh21 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh21)) {
             break;
         }
         let fresh22 = in_0;
@@ -2157,7 +2157,7 @@ unsafe extern "C" fn mb_wchar_to_8859_6(
     loop {
         let fresh25 = len;
         len = len.wrapping_sub(1);
-        if !(fresh25 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh25)) {
             break;
         }
         let fresh26 = in_0;
@@ -2485,7 +2485,7 @@ unsafe extern "C" fn mb_wchar_to_8859_7(
     loop {
         let fresh29 = len;
         len = len.wrapping_sub(1);
-        if !(fresh29 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh29)) {
             break;
         }
         let fresh30 = in_0;
@@ -2863,7 +2863,7 @@ unsafe extern "C" fn mb_wchar_to_8859_8(
     loop {
         let fresh33 = len;
         len = len.wrapping_sub(1);
-        if !(fresh33 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh33)) {
             break;
         }
         let fresh34 = in_0;
@@ -3105,7 +3105,7 @@ unsafe extern "C" fn mb_wchar_to_8859_9(
     loop {
         let fresh37 = len;
         len = len.wrapping_sub(1);
-        if !(fresh37 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh37)) {
             break;
         }
         let fresh38 = in_0;
@@ -3513,7 +3513,7 @@ unsafe extern "C" fn mb_wchar_to_8859_10(
     loop {
         let fresh41 = len;
         len = len.wrapping_sub(1);
-        if !(fresh41 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh41)) {
             break;
         }
         let fresh42 = in_0;
@@ -3696,7 +3696,7 @@ unsafe extern "C" fn mb_wchar_to_8859_13(
     loop {
         let fresh45 = len;
         len = len.wrapping_sub(1);
-        if !(fresh45 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh45)) {
             break;
         }
         let fresh46 = in_0;
@@ -4105,7 +4105,7 @@ unsafe extern "C" fn mb_wchar_to_8859_14(
     loop {
         let fresh49 = len;
         len = len.wrapping_sub(1);
-        if !(fresh49 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh49)) {
             break;
         }
         let fresh50 = in_0;
@@ -4444,7 +4444,7 @@ unsafe extern "C" fn mb_wchar_to_8859_15(
     loop {
         let fresh53 = len;
         len = len.wrapping_sub(1);
-        if !(fresh53 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh53)) {
             break;
         }
         let fresh54 = in_0;
@@ -4627,7 +4627,7 @@ unsafe extern "C" fn mb_wchar_to_8859_16(
     loop {
         let fresh57 = len;
         len = len.wrapping_sub(1);
-        if !(fresh57 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh57)) {
             break;
         }
         let fresh58 = in_0;
@@ -4971,7 +4971,7 @@ unsafe extern "C" fn mb_wchar_to_cp1251(
     loop {
         let fresh61 = len;
         len = len.wrapping_sub(1);
-        if !(fresh61 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh61)) {
             break;
         }
         let fresh62 = in_0;
@@ -5402,7 +5402,7 @@ unsafe extern "C" fn mb_wchar_to_cp1252(
     loop {
         let fresh65 = len;
         len = len.wrapping_sub(1);
-        if !(fresh65 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh65)) {
             break;
         }
         let mut current_block_29: u64;
@@ -5680,7 +5680,7 @@ unsafe extern "C" fn mb_wchar_to_cp1254(
     loop {
         let fresh70 = len;
         len = len.wrapping_sub(1);
-        if !(fresh70 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh70)) {
             break;
         }
         let fresh71 = in_0;
@@ -6091,7 +6091,7 @@ unsafe extern "C" fn mb_wchar_to_cp866(
     loop {
         let fresh74 = len;
         len = len.wrapping_sub(1);
-        if !(fresh74 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh74)) {
             break;
         }
         let fresh75 = in_0;
@@ -6366,7 +6366,7 @@ unsafe extern "C" fn mb_wchar_to_cp850(
     loop {
         let fresh78 = len;
         len = len.wrapping_sub(1);
-        if !(fresh78 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh78)) {
             break;
         }
         let fresh79 = in_0;
@@ -6738,7 +6738,7 @@ unsafe extern "C" fn mb_wchar_to_koi8r(
     loop {
         let fresh82 = len;
         len = len.wrapping_sub(1);
-        if !(fresh82 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh82)) {
             break;
         }
         let fresh83 = in_0;
@@ -7048,7 +7048,7 @@ unsafe extern "C" fn mb_wchar_to_koi8u(
     loop {
         let fresh86 = len;
         len = len.wrapping_sub(1);
-        if !(fresh86 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh86)) {
             break;
         }
         let fresh87 = in_0;
@@ -7526,7 +7526,7 @@ unsafe extern "C" fn mb_wchar_to_armscii8(
     loop {
         let fresh90 = len;
         len = len.wrapping_sub(1);
-        if !(fresh90 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh90)) {
             break;
         }
         let mut current_block_20: u64;

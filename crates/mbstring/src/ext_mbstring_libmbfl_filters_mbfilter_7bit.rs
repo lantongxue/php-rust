@@ -451,7 +451,7 @@ unsafe extern "C" fn mb_wchar_to_7bit(
     loop {
         let fresh1 = len;
         len = len.wrapping_sub(1);
-        if !(fresh1 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh1)) {
             break;
         }
         let fresh2 = in_0;

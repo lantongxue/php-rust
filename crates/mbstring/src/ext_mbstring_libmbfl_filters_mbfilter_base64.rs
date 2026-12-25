@@ -919,7 +919,7 @@ unsafe extern "C" fn mb_base64_to_wchar(
         }
     }
     if p == e {
-        if bits != 0 {
+        if php_zend_type_core::value_is_nonzero(bits) {
             if bits == 18 as ::core::ffi::c_uint {
                 let fresh19 = out;
                 out = out.offset(1);
@@ -982,7 +982,7 @@ unsafe extern "C" fn mb_wchar_to_base64(
     loop {
         let fresh12 = len;
         len = len.wrapping_sub(1);
-        if !(fresh12 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh12)) {
             break;
         }
         let fresh13 = in_0;
@@ -1019,7 +1019,7 @@ unsafe extern "C" fn mb_wchar_to_base64(
             bits = cache;
         }
     }
-    if end as ::core::ffi::c_int != 0 && bits != 0 {
+    if end as ::core::ffi::c_int != 0 && php_zend_type_core::value_is_nonzero(bits) {
         if chars_output > 72 as ::core::ffi::c_uint {
             out = mb_convert_buf_add2(
                 out,

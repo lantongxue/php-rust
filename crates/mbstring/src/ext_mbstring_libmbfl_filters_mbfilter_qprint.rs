@@ -1086,13 +1086,13 @@ unsafe extern "C" fn mb_wchar_to_qprint(
     loop {
         let fresh6 = len;
         len = len.wrapping_sub(1);
-        if !(fresh6 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh6)) {
             break;
         }
         let fresh7 = in_0;
         in_0 = in_0.offset(1);
         let mut w: uint32_t = *fresh7;
-        if w == 0 {
+        if php_zend_type_core::value_is_zero(w) {
             out = mb_convert_buf_add(out, '\0' as i32 as ::core::ffi::c_char);
             chars_output = 0 as ::core::ffi::c_uint;
         } else if w == '\n' as i32 as uint32_t {
