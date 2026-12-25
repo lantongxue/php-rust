@@ -86,7 +86,7 @@ pub unsafe extern "C" fn xdebug_cmd_parse(
     );
     *cmd = ::core::ptr::null_mut::<::core::ffi::c_char>();
     ptr = strchr(line, ' ' as i32);
-    if ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
         if strlen(line) != 0 {
             *cmd = strdup(line);
             *ret_args = args;
@@ -170,7 +170,7 @@ pub unsafe extern "C" fn xdebug_cmd_parse(
                     } else if *ptr as ::core::ffi::c_int == '"' as i32 {
                         let mut opt_index_0: ::core::ffi::c_int = opt
                             as ::core::ffi::c_int - 'a' as i32;
-                        if charescaped != 0 {
+                        if php_zend_type_core::value_is_nonzero(charescaped) {
                             charescaped = 0 as ::core::ffi::c_int;
                         } else {
                             if opt as ::core::ffi::c_int == '-' as i32 {

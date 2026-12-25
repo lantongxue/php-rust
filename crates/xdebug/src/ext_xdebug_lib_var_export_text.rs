@@ -1548,7 +1548,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1647,7 +1647,7 @@ unsafe extern "C" fn xdebug_array_element_export_text_ansi(
             level * 2 as ::core::ffi::c_int,
             b"\0" as *const u8 as *const ::core::ffi::c_char,
         );
-        if hash_key.is_null() {
+        if php_zend_type_core::ptr_is_absent(hash_key.is_null()) {
             xdebug_str_add_fmt(
                 str,
                 b"[%lld] %s=>%s\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1686,11 +1686,11 @@ unsafe extern "C" fn xdebug_array_element_export_text_ansi(
                     as *mut ::core::ffi::c_char,
                 2 as size_t,
             );
-            if !tmp.is_null() {
+            if php_zend_type_core::ptr_is_present(tmp.is_null()) {
                 zend_string_release(tmp as *mut zend_string);
             }
             xdebug_str_addc(str, '\'' as i32 as ::core::ffi::c_char);
-            if !tmp2.is_null() {
+            if php_zend_type_core::ptr_is_present(tmp2.is_null()) {
                 xdebug_str_add_zstr(str, tmp2);
                 zend_string_release(tmp2 as *mut zend_string);
             }
@@ -1748,7 +1748,7 @@ unsafe extern "C" fn xdebug_object_element_export_text_ansi(
             level * 2 as ::core::ffi::c_int,
             b"\0" as *const u8 as *const ::core::ffi::c_char,
         );
-        if !hash_key.is_null() {
+        if php_zend_type_core::ptr_is_present(hash_key.is_null()) {
             let mut class_name: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
                 ::core::ffi::c_char,
             >();
@@ -1787,12 +1787,12 @@ unsafe extern "C" fn xdebug_object_element_export_text_ansi(
                 } else {
                     b"\0" as *const u8 as *const ::core::ffi::c_char
                 },
-                if !property_type.is_null() {
+                if php_zend_type_core::ptr_is_present(property_type.is_null()) {
                     b" \0" as *const u8 as *const ::core::ffi::c_char
                 } else {
                     b"\0" as *const u8 as *const ::core::ffi::c_char
                 },
-                if !property_type.is_null() {
+                if php_zend_type_core::ptr_is_present(property_type.is_null()) {
                     (*property_type).d as *const ::core::ffi::c_char
                 } else {
                     b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -1818,7 +1818,7 @@ unsafe extern "C" fn xdebug_object_element_export_text_ansi(
                     b"\0" as *const u8 as *const ::core::ffi::c_char
                 },
             );
-            if !property_type.is_null() {
+            if php_zend_type_core::ptr_is_present(property_type.is_null()) {
                 xdebug_str_free(property_type);
             }
             xdebug_str_free(property_name);
@@ -1902,7 +1902,7 @@ unsafe extern "C" fn xdebug_var_export_text_ansi(
     let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut tmpz: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut z_type: ::core::ffi::c_int = 0;
-    if struc.is_null() || (*struc).is_null() {
+    if php_zend_type_core::ptr_is_absent(struc.is_null()) || php_zend_type_core::ptr_is_absent((*struc).is_null()) {
         return;
     }
     xdebug_str_add_fmt(
@@ -1912,8 +1912,8 @@ unsafe extern "C" fn xdebug_var_export_text_ansi(
         b"\0" as *const u8 as *const ::core::ffi::c_char,
     );
     z_type = zval_get_type(*struc) as ::core::ffi::c_int;
-    if debug_zval != 0 {
-        xdebug_add_variable_attributes(str, *struc, XDEBUG_VAR_ATTR_TEXT != 0);
+    if php_zend_type_core::value_is_nonzero(debug_zval) {
+        xdebug_add_variable_attributes(str, *struc, php_zend_type_core::value_is_nonzero(XDEBUG_VAR_ATTR_TEXT));
     }
     if z_type == IS_INDIRECT {
         tmpz = (**struc).value.zv as *mut zval;
@@ -2092,7 +2092,7 @@ unsafe extern "C" fn xdebug_var_export_text_ansi(
             tmp_len = (*tmp_zstr).len as ::core::ffi::c_int;
             zend_string_release(tmp_zstr as *mut zend_string);
             zend_string_release(i_string as *mut zend_string);
-            if (*options).no_decoration != 0 {
+            if php_zend_type_core::value_is_nonzero((*options).no_decoration) {
                 xdebug_str_addl(str, tmp_str, tmp_len, 0 as ::core::ffi::c_int);
             } else if (*(**struc).value.str_0).len <= (*options).max_data as size_t {
                 xdebug_str_add_fmt(
@@ -2239,7 +2239,7 @@ unsafe extern "C" fn xdebug_var_export_text_ansi(
                         .offset((_idx as size_t).wrapping_mul(_size) as isize)
                         as *mut zval;
                     let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-                    while _count > 0 as uint32_t {
+                    while php_zend_type_core::value_is_positive(_count) {
                         let mut _z: *mut zval = __z;
                         if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t
                             != 0 as uint32_t
@@ -2280,7 +2280,7 @@ unsafe extern "C" fn xdebug_var_export_text_ansi(
                         _count = _count.wrapping_sub(1);
                     }
                     xdebug_zend_hash_apply_protection_end(myht);
-                } else if (*myht).nNumOfElements > 0 as uint32_t {
+                } else if php_zend_type_core::value_is_positive((*myht).nNumOfElements) {
                     xdebug_str_add_fmt(
                         str,
                         b"%*s...\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2423,7 +2423,7 @@ unsafe extern "C" fn xdebug_var_export_text_ansi(
                 xdebug_str_addc(str, ';' as i32 as ::core::ffi::c_char);
             } else {
                 myht = xdebug_objdebug_pp(struc, XDEBUG_VAR_OBJDEBUG_USE_DEBUGINFO);
-                if myht.is_null() || !xdebug_zend_hash_is_recursive(myht) {
+                if php_zend_type_core::ptr_is_absent(myht.is_null()) || !xdebug_zend_hash_is_recursive(myht) {
                     xdebug_str_add_fmt(
                         str,
                         b"%sclass%s %s%s%s#%d (%s%d%s) {\n\0" as *const u8
@@ -2456,7 +2456,7 @@ unsafe extern "C" fn xdebug_var_export_text_ansi(
                         } else {
                             b"\0" as *const u8 as *const ::core::ffi::c_char
                         },
-                        if !myht.is_null() {
+                        if php_zend_type_core::ptr_is_present(myht.is_null()) {
                             (*myht).nNumOfElements
                         } else {
                             0 as uint32_t
@@ -2467,7 +2467,7 @@ unsafe extern "C" fn xdebug_var_export_text_ansi(
                             b"\0" as *const u8 as *const ::core::ffi::c_char
                         },
                     );
-                    if !myht.is_null() && level <= (*options).max_depth {
+                    if php_zend_type_core::ptr_is_present(myht.is_null()) && level <= (*options).max_depth {
                         (*(*options).runtime.offset(level as isize))
                             .current_element_nr = 0 as ::core::ffi::c_int;
                         (*(*options).runtime.offset(level as isize)).start_element_nr = 0
@@ -2499,7 +2499,7 @@ unsafe extern "C" fn xdebug_var_export_text_ansi(
                         let mut _count_0: uint32_t = (*__ht_0)
                             .nNumUsed
                             .wrapping_sub(_idx_0);
-                        while _count_0 > 0 as uint32_t {
+                        while php_zend_type_core::value_is_positive(_count_0) {
                             let mut _z_0: *mut zval = __z_0;
                             if (*__ht_0).u.flags & HASH_FLAG_PACKED as uint32_t
                                 != 0 as uint32_t
@@ -2542,7 +2542,7 @@ unsafe extern "C" fn xdebug_var_export_text_ansi(
                             _count_0 = _count_0.wrapping_sub(1);
                         }
                         xdebug_zend_hash_apply_protection_end(myht);
-                    } else if !myht.is_null() && (*myht).nNumOfElements > 0 as uint32_t {
+                    } else if php_zend_type_core::ptr_is_present(myht.is_null()) && php_zend_type_core::value_is_positive((*myht).nNumOfElements) {
                         xdebug_str_add_fmt(
                             str,
                             b"%*s...\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2564,7 +2564,7 @@ unsafe extern "C" fn xdebug_var_export_text_ansi(
                         b"\0" as *const u8 as *const ::core::ffi::c_char,
                     );
                 }
-                if !myht.is_null() {
+                if php_zend_type_core::ptr_is_present(myht.is_null()) {
                     zend_array_release(myht as *mut zend_array);
                 }
             }
@@ -2600,7 +2600,7 @@ unsafe extern "C" fn xdebug_var_export_text_ansi(
                 } else {
                     b"\0" as *const u8 as *const ::core::ffi::c_char
                 },
-                if !type_name.is_null() {
+                if php_zend_type_core::ptr_is_present(type_name.is_null()) {
                     type_name as *const ::core::ffi::c_char
                 } else {
                     b"Unknown\0" as *const u8 as *const ::core::ffi::c_char
@@ -2651,11 +2651,11 @@ pub unsafe extern "C" fn xdebug_get_zval_value_text_ansi(
 ) -> *mut xdebug_str {
     let mut str: *mut xdebug_str = xdebug_str_new();
     let mut default_options: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    if options.is_null() {
+    if php_zend_type_core::ptr_is_absent(options.is_null()) {
         options = xdebug_var_export_options_from_ini();
         default_options = 1 as ::core::ffi::c_int;
     }
-    if (*options).show_location != 0 && debug_zval == 0 {
+    if php_zend_type_core::value_is_nonzero((*options).show_location) && php_zend_type_core::value_is_zero(debug_zval) {
         let mut formatted_filename: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
             ::core::ffi::c_char,
         >();
@@ -2700,7 +2700,7 @@ pub unsafe extern "C" fn xdebug_get_zval_value_text_ansi(
         debug_zval,
         options,
     );
-    if default_options != 0 {
+    if php_zend_type_core::value_is_nonzero(default_options) {
         free((*options).runtime as *mut ::core::ffi::c_void);
         free(options as *mut ::core::ffi::c_void);
     }
@@ -2717,12 +2717,12 @@ unsafe extern "C" fn xdebug_var_synopsis_text_ansi(
     let mut myht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut tmpz: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut z_type: ::core::ffi::c_int = 0;
-    if struc.is_null() || (*struc).is_null() {
+    if php_zend_type_core::ptr_is_absent(struc.is_null()) || php_zend_type_core::ptr_is_absent((*struc).is_null()) {
         return;
     }
     z_type = zval_get_type(*struc) as ::core::ffi::c_int;
-    if debug_zval != 0 {
-        xdebug_add_variable_attributes(str, *struc, XDEBUG_VAR_ATTR_TEXT != 0);
+    if php_zend_type_core::value_is_nonzero(debug_zval) {
+        xdebug_add_variable_attributes(str, *struc, php_zend_type_core::value_is_nonzero(XDEBUG_VAR_ATTR_TEXT));
     }
     if z_type == IS_REFERENCE {
         tmpz = &raw mut (*(**struc).value.ref_0).val as *mut zval;
@@ -2884,7 +2884,7 @@ unsafe extern "C" fn xdebug_var_synopsis_text_ansi(
                 } else {
                     b"\0" as *const u8 as *const ::core::ffi::c_char
                 },
-                if !type_name.is_null() {
+                if php_zend_type_core::ptr_is_present(type_name.is_null()) {
                     type_name as *const ::core::ffi::c_char
                 } else {
                     b"Unknown\0" as *const u8 as *const ::core::ffi::c_char
@@ -2934,11 +2934,11 @@ pub unsafe extern "C" fn xdebug_get_zval_synopsis_text_ansi(
 ) -> *mut xdebug_str {
     let mut str: *mut xdebug_str = xdebug_str_new();
     let mut default_options: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    if options.is_null() {
+    if php_zend_type_core::ptr_is_absent(options.is_null()) {
         options = xdebug_var_export_options_from_ini();
         default_options = 1 as ::core::ffi::c_int;
     }
-    if (*options).show_location != 0 && debug_zval == 0 {
+    if php_zend_type_core::value_is_nonzero((*options).show_location) && php_zend_type_core::value_is_zero(debug_zval) {
         xdebug_str_add_fmt(
             str,
             b"%s%s: %d%s\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2964,7 +2964,7 @@ pub unsafe extern "C" fn xdebug_get_zval_synopsis_text_ansi(
         debug_zval,
         options,
     );
-    if default_options != 0 {
+    if php_zend_type_core::value_is_nonzero(default_options) {
         free((*options).runtime as *mut ::core::ffi::c_void);
         free(options as *mut ::core::ffi::c_void);
     }

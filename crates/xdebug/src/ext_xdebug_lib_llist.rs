@@ -56,13 +56,13 @@ pub unsafe extern "C" fn xdebug_llist_insert_next(
     let mut ne: *mut xdebug_llist_element = ::core::ptr::null_mut::<
         xdebug_llist_element,
     >();
-    if e.is_null() {
+    if php_zend_type_core::ptr_is_absent(e.is_null()) {
         e = (*l).tail;
     }
     ne = malloc(::core::mem::size_of::<xdebug_llist_element>() as size_t)
         as *mut xdebug_llist_element;
     (*ne).ptr = p as *mut ::core::ffi::c_void;
-    if (*l).size == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*l).size) {
         (*l).head = ne;
         (*(*l).head).prev = ::core::ptr::null_mut::<_xdebug_llist_element>();
         (*(*l).head).next = ::core::ptr::null_mut::<_xdebug_llist_element>();
@@ -70,7 +70,7 @@ pub unsafe extern "C" fn xdebug_llist_insert_next(
     } else {
         (*ne).next = (*e).next;
         (*ne).prev = e as *mut _xdebug_llist_element;
-        if !(*e).next.is_null() {
+        if php_zend_type_core::ptr_is_present((*e).next.is_null()) {
             (*(*e).next).prev = ne as *mut _xdebug_llist_element;
         } else {
             (*l).tail = ne;
@@ -89,13 +89,13 @@ pub unsafe extern "C" fn xdebug_llist_insert_prev(
     let mut ne: *mut xdebug_llist_element = ::core::ptr::null_mut::<
         xdebug_llist_element,
     >();
-    if e.is_null() {
+    if php_zend_type_core::ptr_is_absent(e.is_null()) {
         e = (*l).head;
     }
     ne = malloc(::core::mem::size_of::<xdebug_llist_element>() as size_t)
         as *mut xdebug_llist_element;
     (*ne).ptr = p as *mut ::core::ffi::c_void;
-    if (*l).size == 0 as size_t {
+    if php_zend_type_core::value_is_zero((*l).size) {
         (*l).head = ne;
         (*(*l).head).prev = ::core::ptr::null_mut::<_xdebug_llist_element>();
         (*(*l).head).next = ::core::ptr::null_mut::<_xdebug_llist_element>();
@@ -103,7 +103,7 @@ pub unsafe extern "C" fn xdebug_llist_insert_prev(
     } else {
         (*ne).next = e as *mut _xdebug_llist_element;
         (*ne).prev = (*e).prev;
-        if !(*e).prev.is_null() {
+        if php_zend_type_core::ptr_is_present((*e).prev.is_null()) {
             (*(*e).prev).next = ne as *mut _xdebug_llist_element;
         } else {
             (*l).head = ne;
@@ -119,19 +119,19 @@ pub unsafe extern "C" fn xdebug_llist_remove(
     mut e: *mut xdebug_llist_element,
     mut user: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
-    if e.is_null() || (*l).size == 0 as size_t {
+    if php_zend_type_core::ptr_is_absent(e.is_null()) || php_zend_type_core::value_is_zero((*l).size) {
         return 0 as ::core::ffi::c_int;
     }
     if e == (*l).head {
         (*l).head = (*e).next as *mut xdebug_llist_element;
-        if (*l).head.is_null() {
+        if php_zend_type_core::ptr_is_absent((*l).head.is_null()) {
             (*l).tail = ::core::ptr::null_mut::<xdebug_llist_element>();
         } else {
             (*(*e).next).prev = ::core::ptr::null_mut::<_xdebug_llist_element>();
         }
     } else {
         (*(*e).prev).next = (*e).next;
-        if (*e).next.is_null() {
+        if php_zend_type_core::ptr_is_absent((*e).next.is_null()) {
             (*l).tail = (*e).prev as *mut xdebug_llist_element;
         } else {
             (*(*e).next).prev = (*e).prev;
@@ -196,7 +196,7 @@ pub unsafe extern "C" fn xdebug_llist_empty(
     mut l: *mut xdebug_llist,
     mut user: *mut ::core::ffi::c_void,
 ) {
-    while xdebug_llist_count(l) > 0 as size_t && !(*l).tail.is_null() {
+    while xdebug_llist_count(l) > 0 as size_t && php_zend_type_core::ptr_is_present((*l).tail.is_null()) {
         xdebug_llist_remove(l, (*l).tail, user);
     }
 }

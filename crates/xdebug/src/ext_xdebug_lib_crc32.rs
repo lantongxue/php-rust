@@ -268,7 +268,7 @@ pub unsafe extern "C" fn xdebug_crc32(
     loop {
         let fresh0 = str_len;
         str_len = str_len - 1;
-        if !(fresh0 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh0)) {
             break;
         }
         crc = crc >> 8 as ::core::ffi::c_int

@@ -81,7 +81,7 @@ unsafe extern "C" fn realloc_if_needed(
     mut xs: *mut xdebug_str,
     mut size_to_fit: ::core::ffi::c_int,
 ) {
-    if (*xs).a == 0 || (*xs).l == 0
+    if php_zend_type_core::value_is_zero((*xs).a) || php_zend_type_core::value_is_zero((*xs).l)
         || (*xs).l.wrapping_add(size_to_fit as size_t)
             > (*xs).a.wrapping_sub(1 as size_t)
     {
@@ -97,7 +97,7 @@ unsafe extern "C" fn realloc_if_needed(
             .wrapping_add(size_to_fit as size_t)
             .wrapping_add(XDEBUG_STR_PREALLOC as size_t);
     }
-    if (*xs).l == 0 {
+    if php_zend_type_core::value_is_zero((*xs).l) {
         *(*xs).d.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
             as ::core::ffi::c_char;
     }
@@ -118,7 +118,7 @@ unsafe extern "C" fn xdebug_str_internal_addl(
     *(*xs).d.offset((*xs).l.wrapping_add(le as size_t) as isize) = '\0' as i32
         as ::core::ffi::c_char;
     (*xs).l = (*xs).l.wrapping_add(le as size_t);
-    if f != 0 {
+    if php_zend_type_core::value_is_nonzero(f) {
         free(str as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void);
     }
 }
@@ -198,7 +198,7 @@ pub unsafe extern "C" fn xdebug_str_add_uint64(
             *pos = ('a' as i32 + digit - 10 as ::core::ffi::c_int)
                 as ::core::ffi::c_char;
         }
-        if !(num != 0 as uint64_t) {
+        if !(php_zend_type_core::value_is_nonzero(num)) {
             break;
         }
     }
@@ -349,7 +349,7 @@ pub unsafe extern "C" fn xdebug_str_copy(mut orig: *mut xdebug_str) -> *mut xdeb
     return orig;
 }
 unsafe extern "C" fn xdebug_str_free_storage(mut s: *mut xdebug_str) {
-    if !(*s).d.is_null() {
+    if php_zend_type_core::ptr_is_present((*s).d.is_null()) {
         free((*s).d as *mut ::core::ffi::c_void);
     }
 }
@@ -384,7 +384,7 @@ pub unsafe extern "C" fn xdebug_str_free(mut s: *mut xdebug_str) {
         }
     };
     (*s).rc = (*s).rc.wrapping_sub(1);
-    if (*s).rc > 0 as size_t {
+    if php_zend_type_core::value_is_positive((*s).rc) {
         return;
     }
     xdebug_str_free_storage(s);

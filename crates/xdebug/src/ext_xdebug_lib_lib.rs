@@ -2979,7 +2979,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -3045,7 +3045,7 @@ unsafe extern "C" fn zend_hash_str_find_deref(
     mut len: size_t,
 ) -> *mut zval {
     let mut zv: *mut zval = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
@@ -3060,7 +3060,7 @@ unsafe extern "C" fn xdebug_vector_element_get(
     mut v: *mut xdebug_vector,
     mut index: size_t,
 ) -> *mut ::core::ffi::c_void {
-    if v.is_null() || index >= (*v).count {
+    if php_zend_type_core::ptr_is_absent(v.is_null()) || index >= (*v).count {
         return NULL;
     }
     return ((*v).data as *mut ::core::ffi::c_char)
@@ -3136,7 +3136,7 @@ pub unsafe extern "C" fn xdebug_library_minit() {
 unsafe extern "C" fn xdebug_multi_opcode_handler_dtor(
     mut ptr: *mut xdebug_multi_opcode_handler_t,
 ) {
-    if !(*ptr).next.is_null() {
+    if php_zend_type_core::ptr_is_present((*ptr).next.is_null()) {
         xdebug_multi_opcode_handler_dtor((*ptr).next);
     }
     free(ptr as *mut ::core::ffi::c_void);
@@ -3183,7 +3183,7 @@ pub unsafe extern "C" fn xdebug_library_rinit() {
     >();
     if xdebug_globals.settings.library.path_mapping {
         xdebug_globals.globals.library.path_mapping_information = xdebug_path_maps_ctor();
-        if !sapi_globals.request_info.path_translated.is_null() {
+        if php_zend_type_core::ptr_is_present(sapi_globals.request_info.path_translated.is_null()) {
             xdebug_path_maps_scan(sapi_globals.request_info.path_translated);
         } else {
             let mut path: [::core::ffi::c_char; 4096] = [0; 4096];
@@ -3191,7 +3191,7 @@ pub unsafe extern "C" fn xdebug_library_rinit() {
                 ::core::ffi::c_char,
             >();
             ret = getcwd(&raw mut path as *mut ::core::ffi::c_char, 4096 as size_t);
-            if !ret.is_null() {
+            if php_zend_type_core::ptr_is_present(ret.is_null()) {
                 xdebug_log_ex(
                     XLOG_CHAN_PATHMAP,
                     XLOG_DEBUG,
@@ -3215,7 +3215,7 @@ pub unsafe extern "C" fn xdebug_library_post_deactivate() {
     xdebug_globals.globals.library.diagnosis_buffer = ::core::ptr::null_mut::<
         xdebug_str,
     >();
-    if !xdebug_globals.globals.library.path_mapping_information.is_null() {
+    if php_zend_type_core::ptr_is_present(xdebug_globals.globals.library.path_mapping_information.is_null()) {
         xdebug_path_maps_dtor(xdebug_globals.globals.library.path_mapping_information);
     }
 }
@@ -3313,7 +3313,7 @@ unsafe extern "C" fn xdebug_lib_set_mode_from_setting(
     let mut errors: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     xdebug_global_mode = 0 as ::core::ffi::c_int;
     comma = strchr(mode_ptr, ',' as i32);
-    while !comma.is_null() {
+    while php_zend_type_core::ptr_is_present(comma.is_null()) {
         errors
             += (xdebug_lib_set_mode_item(
                 mode_ptr,
@@ -3328,7 +3328,7 @@ unsafe extern "C" fn xdebug_lib_set_mode_from_setting(
     errors
         += (xdebug_lib_set_mode_item(mode_ptr, strlen(mode_ptr) as ::core::ffi::c_int)
             == 0) as ::core::ffi::c_int;
-    return (errors == 0) as ::core::ffi::c_int;
+    return (php_zend_type_core::value_is_zero(errors)) as ::core::ffi::c_int;
 }
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_lib_set_mode(
@@ -3338,9 +3338,9 @@ pub unsafe extern "C" fn xdebug_lib_set_mode(
         b"XDEBUG_MODE\0" as *const u8 as *const ::core::ffi::c_char,
     );
     let mut result: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    if !config.is_null() && strlen(config) != 0 {
+    if php_zend_type_core::ptr_is_present(config.is_null()) && strlen(config) != 0 {
         result = xdebug_lib_set_mode_from_setting(config);
-        if result == 0 {
+        if php_zend_type_core::value_is_zero(result) {
             xdebug_log_ex(
                 XLOG_CHAN_CONFIG,
                 XLOG_CRIT,
@@ -3356,7 +3356,7 @@ pub unsafe extern "C" fn xdebug_lib_set_mode(
         }
     }
     result = xdebug_lib_set_mode_from_setting(mode);
-    if result == 0 {
+    if php_zend_type_core::value_is_zero(result) {
         xdebug_log_ex(
             XLOG_CHAN_CONFIG,
             XLOG_CRIT,
@@ -3545,14 +3545,14 @@ pub unsafe extern "C" fn xdebug_lib_find_in_globals(
         b"_GET\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"_GET\0" as *const u8 as *const ::core::ffi::c_char),
     ) as *mut zval;
-    if !st.is_null() && zval_get_type(st) as ::core::ffi::c_int == IS_ARRAY
+    if php_zend_type_core::ptr_is_present(st.is_null()) && zval_get_type(st) as ::core::ffi::c_int == IS_ARRAY
         && {
             trigger_val = zend_hash_str_find_deref(
                 (*st).value.arr,
                 element,
                 strlen(element),
             ) as *mut zval;
-            !trigger_val.is_null()
+            php_zend_type_core::ptr_is_present(trigger_val.is_null())
         }
     {
         *found_in_global = b"GET\0" as *const u8 as *const ::core::ffi::c_char;
@@ -3563,14 +3563,14 @@ pub unsafe extern "C" fn xdebug_lib_find_in_globals(
         b"_POST\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"_POST\0" as *const u8 as *const ::core::ffi::c_char),
     ) as *mut zval;
-    if !st.is_null() && zval_get_type(st) as ::core::ffi::c_int == IS_ARRAY
+    if php_zend_type_core::ptr_is_present(st.is_null()) && zval_get_type(st) as ::core::ffi::c_int == IS_ARRAY
         && {
             trigger_val = zend_hash_str_find_deref(
                 (*st).value.arr,
                 element,
                 strlen(element),
             ) as *mut zval;
-            !trigger_val.is_null()
+            php_zend_type_core::ptr_is_present(trigger_val.is_null())
         }
     {
         *found_in_global = b"POST\0" as *const u8 as *const ::core::ffi::c_char;
@@ -3581,14 +3581,14 @@ pub unsafe extern "C" fn xdebug_lib_find_in_globals(
         b"_COOKIE\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"_COOKIE\0" as *const u8 as *const ::core::ffi::c_char),
     ) as *mut zval;
-    if !st.is_null() && zval_get_type(st) as ::core::ffi::c_int == IS_ARRAY
+    if php_zend_type_core::ptr_is_present(st.is_null()) && zval_get_type(st) as ::core::ffi::c_int == IS_ARRAY
         && {
             trigger_val = zend_hash_str_find_deref(
                 (*st).value.arr,
                 element,
                 strlen(element),
             ) as *mut zval;
-            !trigger_val.is_null()
+            php_zend_type_core::ptr_is_present(trigger_val.is_null())
         }
     {
         *found_in_global = b"COOKIE\0" as *const u8 as *const ::core::ffi::c_char;
@@ -3599,7 +3599,7 @@ pub unsafe extern "C" fn xdebug_lib_find_in_globals(
         element,
         strlen(element),
     ) as *mut zval;
-    if !trigger_val.is_null() {
+    if php_zend_type_core::ptr_is_present(trigger_val.is_null()) {
         *found_in_global = b"GET\0" as *const u8 as *const ::core::ffi::c_char;
         return &raw mut (*(*trigger_val).value.str_0).val as *mut ::core::ffi::c_char;
     }
@@ -3608,7 +3608,7 @@ pub unsafe extern "C" fn xdebug_lib_find_in_globals(
         element,
         strlen(element),
     ) as *mut zval;
-    if !trigger_val.is_null() {
+    if php_zend_type_core::ptr_is_present(trigger_val.is_null()) {
         *found_in_global = b"POST\0" as *const u8 as *const ::core::ffi::c_char;
         return &raw mut (*(*trigger_val).value.str_0).val as *mut ::core::ffi::c_char;
     }
@@ -3617,11 +3617,11 @@ pub unsafe extern "C" fn xdebug_lib_find_in_globals(
         element,
         strlen(element),
     ) as *mut zval;
-    if !trigger_val.is_null() {
+    if php_zend_type_core::ptr_is_present(trigger_val.is_null()) {
         *found_in_global = b"COOKIE\0" as *const u8 as *const ::core::ffi::c_char;
         return &raw mut (*(*trigger_val).value.str_0).val as *mut ::core::ffi::c_char;
     }
-    if !env_value.is_null() {
+    if php_zend_type_core::ptr_is_present(env_value.is_null()) {
         *found_in_global = b"ENV\0" as *const u8 as *const ::core::ffi::c_char;
         return env_value;
     }
@@ -3630,14 +3630,14 @@ pub unsafe extern "C" fn xdebug_lib_find_in_globals(
         b"_ENV\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"_ENV\0" as *const u8 as *const ::core::ffi::c_char),
     ) as *mut zval;
-    if !st.is_null() && zval_get_type(st) as ::core::ffi::c_int == IS_ARRAY
+    if php_zend_type_core::ptr_is_present(st.is_null()) && zval_get_type(st) as ::core::ffi::c_int == IS_ARRAY
         && {
             trigger_val = zend_hash_str_find_deref(
                 (*st).value.arr,
                 element,
                 strlen(element),
             ) as *mut zval;
-            !trigger_val.is_null()
+            php_zend_type_core::ptr_is_present(trigger_val.is_null())
         }
     {
         *found_in_global = b"ENV\0" as *const u8 as *const ::core::ffi::c_char;
@@ -3648,7 +3648,7 @@ pub unsafe extern "C" fn xdebug_lib_find_in_globals(
         element,
         strlen(element),
     ) as *mut zval;
-    if !trigger_val.is_null() {
+    if php_zend_type_core::ptr_is_present(trigger_val.is_null()) {
         *found_in_global = b"ENV\0" as *const u8 as *const ::core::ffi::c_char;
         return &raw mut (*(*trigger_val).value.str_0).val as *mut ::core::ffi::c_char;
     }
@@ -3660,7 +3660,7 @@ pub unsafe extern "C" fn xdebug_lib_has_shared_secret() -> ::core::ffi::c_int {
         .settings
         .library
         .trigger_value;
-    if !shared_secret.is_null()
+    if php_zend_type_core::ptr_is_present(shared_secret.is_null())
         && *shared_secret.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             != '\0' as i32
     {
@@ -3685,7 +3685,7 @@ unsafe extern "C" fn does_shared_secret_match_single(
             trimmed_shared_secret,
             xdebug_lib_mode_from_value(mode),
         );
-        if !found_trigger_value.is_null() {
+        if php_zend_type_core::ptr_is_present(found_trigger_value.is_null()) {
             *found_trigger_value = strdup(trimmed_trigger_value);
         }
         return 1 as ::core::ffi::c_int;
@@ -3799,7 +3799,7 @@ unsafe extern "C" fn trigger_enabled(
         xdebug_lib_mode_from_value(for_mode),
     );
     trigger_value = xdebug_lib_find_in_globals(trigger_name, &raw mut found_in_global);
-    if trigger_value.is_null() {
+    if php_zend_type_core::ptr_is_absent(trigger_value.is_null()) {
         if (if xdebug_global_mode & (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
             != 0
         {
@@ -3830,7 +3830,7 @@ unsafe extern "C" fn trigger_enabled(
             trigger_name = b"XDEBUG_SESSION\0" as *const u8
                 as *const ::core::ffi::c_char;
         }
-        if !trigger_name.is_null() {
+        if php_zend_type_core::ptr_is_present(trigger_name.is_null()) {
             xdebug_log_ex(
                 0 as ::core::ffi::c_int,
                 7 as ::core::ffi::c_int,
@@ -3845,7 +3845,7 @@ unsafe extern "C" fn trigger_enabled(
             );
         }
     }
-    if trigger_value.is_null() {
+    if php_zend_type_core::ptr_is_absent(trigger_value.is_null()) {
         xdebug_log_ex(
             0 as ::core::ffi::c_int,
             7 as ::core::ffi::c_int,
@@ -3854,19 +3854,19 @@ unsafe extern "C" fn trigger_enabled(
                 as *const ::core::ffi::c_char,
             trigger_name,
         );
-        if !found_trigger_value.is_null() {
+        if php_zend_type_core::ptr_is_present(found_trigger_value.is_null()) {
             *found_trigger_value = ::core::ptr::null_mut::<::core::ffi::c_char>();
         }
         return 0 as ::core::ffi::c_int;
     }
-    if xdebug_lib_has_shared_secret() == 0 {
+    if php_zend_type_core::value_is_zero(xdebug_lib_has_shared_secret()) {
         xdebug_log_ex(
             0 as ::core::ffi::c_int,
             7 as ::core::ffi::c_int,
             ::core::ptr::null::<::core::ffi::c_char>(),
             b"No shared secret: Activating\0" as *const u8 as *const ::core::ffi::c_char,
         );
-        if !found_trigger_value.is_null() {
+        if php_zend_type_core::ptr_is_present(found_trigger_value.is_null()) {
             *found_trigger_value = strdup(trigger_value);
         }
         return 1 as ::core::ffi::c_int;
@@ -3890,7 +3890,7 @@ unsafe extern "C" fn is_mode_trigger_and_enabled(
     if xdebug_globals.globals.library.start_with_request
         == XDEBUG_START_WITH_REQUEST_TRIGGER
     {
-        return (force_trigger != 0
+        return (php_zend_type_core::value_is_nonzero(force_trigger)
             || trigger_enabled(for_mode, found_trigger_value) != 0)
             as ::core::ffi::c_int;
     }
@@ -3912,7 +3912,7 @@ unsafe extern "C" fn is_mode_trigger_and_enabled(
                 0 as ::core::ffi::c_int
             }) != 0
         {
-            return (force_trigger != 0
+            return (php_zend_type_core::value_is_nonzero(force_trigger)
                 || trigger_enabled(for_mode, found_trigger_value) != 0)
                 as ::core::ffi::c_int;
         }
@@ -3944,7 +3944,7 @@ pub unsafe extern "C" fn xdebug_lib_start_if_mode_is_trigger(
 pub unsafe extern "C" fn xdebug_get_stack_frame(
     mut nr: ::core::ffi::c_int,
 ) -> *mut function_stack_entry {
-    if xdebug_globals.globals.base.stack.is_null() {
+    if php_zend_type_core::ptr_is_absent(xdebug_globals.globals.base.stack.is_null()) {
         return ::core::ptr::null_mut::<function_stack_entry>();
     }
     if nr < 0 as ::core::ffi::c_int
@@ -3999,7 +3999,7 @@ pub unsafe extern "C" fn xdebug_declared_var_hash_from_llist(
         ),
     );
     le = (*list).head;
-    while !le.is_null() {
+    while php_zend_type_core::ptr_is_present(le.is_null()) {
         var_name = (*le).ptr as *mut xdebug_str;
         xdebug_hash_add_or_update(
             tmp,
@@ -4017,7 +4017,7 @@ pub unsafe extern "C" fn xdebug_lib_set_active_data(
     mut execute_data: *mut zend_execute_data,
 ) {
     xdebug_globals.globals.library.active_execute_data = execute_data;
-    xdebug_globals.globals.library.active_object = if !execute_data.is_null() {
+    xdebug_globals.globals.library.active_object = if php_zend_type_core::ptr_is_present(execute_data.is_null()) {
         &raw mut (*execute_data).This
     } else {
         ::core::ptr::null_mut::<zval>()
@@ -4037,21 +4037,21 @@ pub unsafe extern "C" fn xdebug_lib_set_active_symbol_table(
 }
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_lib_has_active_data() -> ::core::ffi::c_int {
-    return !xdebug_globals.globals.library.active_execute_data.is_null()
+    return php_zend_type_core::ptr_is_present(xdebug_globals.globals.library.active_execute_data.is_null())
         as ::core::ffi::c_int;
 }
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_lib_has_active_function() -> ::core::ffi::c_int {
-    return !(*xdebug_globals.globals.library.active_execute_data).func.is_null()
+    return php_zend_type_core::ptr_is_present((*xdebug_globals.globals.library.active_execute_data).func.is_null())
         as ::core::ffi::c_int;
 }
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_lib_has_active_object() -> ::core::ffi::c_int {
-    return !xdebug_globals.globals.library.active_object.is_null() as ::core::ffi::c_int;
+    return php_zend_type_core::ptr_is_present(xdebug_globals.globals.library.active_object.is_null()) as ::core::ffi::c_int;
 }
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_lib_has_active_symbol_table() -> ::core::ffi::c_int {
-    return !xdebug_globals.globals.library.active_symbol_table.is_null()
+    return php_zend_type_core::ptr_is_present(xdebug_globals.globals.library.active_symbol_table.is_null())
         as ::core::ffi::c_int;
 }
 #[no_mangle]
@@ -4110,7 +4110,7 @@ unsafe extern "C" fn xdebug_opcode_multi_handler(
         .globals
         .library
         .opcode_multi_handlers[(*cur_opcode).opcode as usize];
-    while !handler_ptr.is_null() {
+    while php_zend_type_core::ptr_is_present(handler_ptr.is_null()) {
         (*handler_ptr).handler.expect("non-null function pointer")(execute_data);
         handler_ptr = (*handler_ptr).next;
     }
@@ -4162,7 +4162,7 @@ pub unsafe extern "C" fn xdebug_register_with_opcode_multi_handler(
         return;
     }
     ptr = xdebug_globals.globals.library.opcode_multi_handlers[opcode as usize];
-    while !(*ptr).next.is_null() {
+    while php_zend_type_core::ptr_is_present((*ptr).next.is_null()) {
         ptr = (*ptr).next;
     }
     (*ptr).next = tmp;
@@ -4203,7 +4203,7 @@ pub unsafe extern "C" fn xdebug_lib_get_output_dir() -> *mut ::core::ffi::c_char
         .settings
         .library
         .output_dir;
-    if output_dir.is_null()
+    if php_zend_type_core::ptr_is_absent(output_dir.is_null())
         || *output_dir.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == '\0' as i32
     {
@@ -4217,7 +4217,7 @@ pub unsafe extern "C" fn xdebug_llist_string_dtor(
     mut elem: *mut ::core::ffi::c_void,
 ) {
     let mut s: *mut ::core::ffi::c_char = elem as *mut ::core::ffi::c_char;
-    if !s.is_null() {
+    if php_zend_type_core::ptr_is_present(s.is_null()) {
         free(s as *mut ::core::ffi::c_void);
     }
 }
@@ -4321,7 +4321,7 @@ pub unsafe extern "C" fn xdebug_lib_register_compiled_variables(
     mut fse: *mut function_stack_entry,
 ) {
     let mut i: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
-    if !(*fse).declared_vars.is_null() {
+    if php_zend_type_core::ptr_is_present((*fse).declared_vars.is_null()) {
         return;
     }
     if (*(*fse).op_array).vars.is_null() {

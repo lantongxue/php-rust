@@ -99,7 +99,7 @@ impl VaListImpl {
         let sign_exp = u16::from_le_bytes(raw[8..10].try_into().unwrap());
         let sign = (sign_exp >> 15) != 0;
         let exp = (sign_exp & 0x7fff) as i32;
-        let value = if exp == 0 {
+        let value = if php_zend_type_core::value_is_zero(exp) {
             // Zero (mantissa 0) or denormal: exponent -16382, no
             // implicit leading bit. Either way the value underflows
             // to 0.0 as an f64 (the smallest long-double denormal is

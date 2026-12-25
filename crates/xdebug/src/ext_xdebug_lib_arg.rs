@@ -55,7 +55,7 @@ pub unsafe extern "C" fn xdebug_arg_dtor(mut arg: *mut xdebug_arg) {
         free(*(*arg).args.offset(i as isize) as *mut ::core::ffi::c_void);
         i += 1;
     }
-    if !(*arg).args.is_null() {
+    if php_zend_type_core::ptr_is_present((*arg).args.is_null()) {
         free((*arg).args as *mut ::core::ffi::c_void);
     }
     free(arg as *mut ::core::ffi::c_void);
@@ -99,7 +99,7 @@ pub unsafe extern "C" fn xdebug_explode(
     endp = str.offset(strlen(str) as isize);
     p1 = str;
     p2 = xdebug_memnstr(str, delim, strlen(delim) as ::core::ffi::c_int, endp);
-    if p2.is_null() {
+    if php_zend_type_core::ptr_is_absent(p2.is_null()) {
         (*args).c += 1;
         (*args).args = realloc(
             (*args).args as *mut ::core::ffi::c_void,
@@ -145,7 +145,7 @@ pub unsafe extern "C" fn xdebug_explode(
                 as ::core::ffi::c_char;
             p1 = p2.offset(strlen(delim) as isize);
             p2 = xdebug_memnstr(p1, delim, strlen(delim) as ::core::ffi::c_int, endp);
-            if !(!p2.is_null()
+            if !(php_zend_type_core::ptr_is_present(p2.is_null())
                 && (limit == -(1 as ::core::ffi::c_int)
                     || {
                         limit -= 1;

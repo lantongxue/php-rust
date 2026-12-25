@@ -2026,7 +2026,7 @@ pub unsafe extern "C" fn xdebug_strrstr(
     let mut pos: size_t = 0 as size_t;
     loop {
         found = strstr(haystack.offset(pos as isize), needle);
-        if found.is_null() {
+        if php_zend_type_core::ptr_is_absent(found.is_null()) {
             break;
         }
         loc = found;
@@ -2115,7 +2115,7 @@ pub unsafe extern "C" fn xdebug_raw_url_decode(
     loop {
         let fresh3 = len;
         len = len - 1;
-        if !(fresh3 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh3)) {
             break;
         }
         if *data as ::core::ffi::c_int == '%' as i32 && len >= 2 as ::core::ffi::c_int
@@ -2172,7 +2172,7 @@ pub unsafe extern "C" fn xdebug_raw_url_encode(
     loop {
         let fresh0 = len;
         len = len - 1;
-        if !(fresh0 != 0) {
+        if !(php_zend_type_core::value_is_nonzero(fresh0)) {
             break;
         }
         *str.offset(y as isize) = *s.offset(x as isize) as ::core::ffi::c_uchar;
@@ -2180,7 +2180,7 @@ pub unsafe extern "C" fn xdebug_raw_url_encode(
             && *str.offset(y as isize) as ::core::ffi::c_int != '-' as i32
             && *str.offset(y as isize) as ::core::ffi::c_int != '.' as i32
             && (*str.offset(y as isize) as ::core::ffi::c_int != '/' as i32
-                || skip_slash == 0)
+                || php_zend_type_core::value_is_zero(skip_slash))
             || (*str.offset(y as isize) as ::core::ffi::c_int) < 'A' as i32
                 && *str.offset(y as isize) as ::core::ffi::c_int > '9' as i32
                 && *str.offset(y as isize) as ::core::ffi::c_int != ':' as i32
@@ -2188,7 +2188,7 @@ pub unsafe extern "C" fn xdebug_raw_url_encode(
                 && (*str.offset(y as isize) as ::core::ffi::c_int) < 'a' as i32
                 && *str.offset(y as isize) as ::core::ffi::c_int != '_' as i32
                 && (*str.offset(y as isize) as ::core::ffi::c_int != '\\' as i32
-                    || skip_slash == 0)
+                    || php_zend_type_core::value_is_zero(skip_slash))
             || *str.offset(y as isize) as ::core::ffi::c_int > 'z' as i32
         {
             let fresh1 = y;
@@ -2207,7 +2207,7 @@ pub unsafe extern "C" fn xdebug_raw_url_encode(
         y += 1;
     }
     *str.offset(y as isize) = '\0' as i32 as ::core::ffi::c_uchar;
-    if !new_length.is_null() {
+    if php_zend_type_core::ptr_is_present(new_length.is_null()) {
         *new_length = y;
     }
     return str as *mut ::core::ffi::c_char;
@@ -2230,7 +2230,7 @@ pub unsafe extern "C" fn xdebug_path_from_url(
     fp = dfp;
     xdebug_raw_url_decode(dfp, strlen(dfp) as ::core::ffi::c_int);
     tmp = strstr(fp, b"file://\0" as *const u8 as *const ::core::ffi::c_char);
-    if !tmp.is_null() {
+    if php_zend_type_core::ptr_is_present(tmp.is_null()) {
         fp = tmp.offset(7 as ::core::ffi::c_int as isize);
         if *fp.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == '/' as i32
@@ -2288,7 +2288,7 @@ unsafe extern "C" fn xdebug_path_to_url(
             ::core::ffi::c_char,
         >();
         result = getcwd(&raw mut cwd as *mut ::core::ffi::c_char, 4096 as size_t);
-        if result.is_null() {
+        if php_zend_type_core::ptr_is_absent(result.is_null()) {
             cwd[0 as ::core::ffi::c_int as usize] = '\0' as i32 as ::core::ffi::c_char;
         }
         new_state.cwd = _estrdup(&raw mut cwd as *mut ::core::ffi::c_char);
@@ -2371,7 +2371,7 @@ unsafe extern "C" fn xdebug_open_file(
     let mut tmp_fname: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if !extension.is_null() {
+    if php_zend_type_core::ptr_is_present(extension.is_null()) {
         tmp_fname = xdebug_sprintf(
             b"%s.%s\0" as *const u8 as *const ::core::ffi::c_char,
             fname,
@@ -2381,7 +2381,7 @@ unsafe extern "C" fn xdebug_open_file(
         tmp_fname = strdup(fname);
     }
     fh = fopen(tmp_fname, mode) as *mut FILE;
-    if !fh.is_null() && !new_fname.is_null() {
+    if php_zend_type_core::ptr_is_present(fh.is_null()) && php_zend_type_core::ptr_is_present(new_fname.is_null()) {
         *new_fname = tmp_fname;
     } else {
         free(tmp_fname as *mut ::core::ffi::c_void);
@@ -2398,7 +2398,7 @@ unsafe extern "C" fn xdebug_open_file_with_random_ext(
     let mut tmp_fname: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if !extension.is_null() {
+    if php_zend_type_core::ptr_is_present(extension.is_null()) {
         tmp_fname = xdebug_sprintf(
             b"%s.%06x.%s\0" as *const u8 as *const ::core::ffi::c_char,
             fname,
@@ -2416,7 +2416,7 @@ unsafe extern "C" fn xdebug_open_file_with_random_ext(
         );
     }
     fh = fopen(tmp_fname, mode) as *mut FILE;
-    if !fh.is_null() && !new_fname.is_null() {
+    if php_zend_type_core::ptr_is_present(fh.is_null()) && php_zend_type_core::ptr_is_present(new_fname.is_null()) {
         *new_fname = tmp_fname;
     } else {
         free(tmp_fname as *mut ::core::ffi::c_void);
@@ -2461,11 +2461,11 @@ pub unsafe extern "C" fn xdebug_fopen(
         return xdebug_open_file(fname, mode, extension, new_fname);
     }
     filename_len = (filename_len as size_t)
-        .wrapping_add(if !fname.is_null() { strlen(fname) } else { 0 as size_t })
+        .wrapping_add(if php_zend_type_core::ptr_is_present(fname.is_null()) { strlen(fname) } else { 0 as size_t })
         as ::core::ffi::c_int as ::core::ffi::c_int;
     filename_len = (filename_len as size_t)
         .wrapping_add(
-            (if !extension.is_null() { strlen(extension) } else { 0 as size_t })
+            (if php_zend_type_core::ptr_is_present(extension.is_null()) { strlen(extension) } else { 0 as size_t })
                 .wrapping_add(1 as size_t),
         ) as ::core::ffi::c_int as ::core::ffi::c_int;
     filename_len += 8 as ::core::ffi::c_int;
@@ -2474,7 +2474,7 @@ pub unsafe extern "C" fn xdebug_fopen(
             .offset(
                 (NAME_MAX as size_t)
                     .wrapping_sub(
-                        (if !extension.is_null() {
+                        (if php_zend_type_core::ptr_is_present(extension.is_null()) {
                             strlen(extension)
                         } else {
                             0 as size_t
@@ -2482,7 +2482,7 @@ pub unsafe extern "C" fn xdebug_fopen(
                     ) as isize,
             ) = '\0' as i32 as ::core::ffi::c_char;
     }
-    if !extension.is_null() {
+    if php_zend_type_core::ptr_is_present(extension.is_null()) {
         tmp_fname = xdebug_sprintf(
             b"%s.%s\0" as *const u8 as *const ::core::ffi::c_char,
             fname,
@@ -2513,7 +2513,7 @@ pub unsafe extern "C" fn xdebug_fopen(
             extension,
             new_fname,
         );
-        if fh.is_null() {
+        if php_zend_type_core::ptr_is_absent(fh.is_null()) {
             fh = xdebug_open_file_with_random_ext(
                 fname,
                 b"w\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2550,7 +2550,7 @@ pub unsafe extern "C" fn xdebug_fopen(
             }
         }
     }
-    if !fh.is_null() {
+    if php_zend_type_core::ptr_is_present(fh.is_null()) {
         flock(fileno(fh), LOCK_EX | LOCK_NB);
     }
     free(tmp_fname as *mut ::core::ffi::c_void);
@@ -2621,7 +2621,7 @@ pub unsafe extern "C" fn xdebug_format_output_filename(
                     let mut script_name_tmp: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
                         ::core::ffi::c_char,
                     >();
-                    if script_name.is_null() {
+                    if php_zend_type_core::ptr_is_absent(script_name.is_null()) {
                         current_block_49 = 7343950298149844727;
                     } else {
                         script_name_tmp = strdup(script_name);
@@ -2630,14 +2630,14 @@ pub unsafe extern "C" fn xdebug_format_output_filename(
                                 script_name_tmp,
                                 b"/\\: \0" as *const u8 as *const ::core::ffi::c_char,
                             );
-                            if char_ptr.is_null() {
+                            if php_zend_type_core::ptr_is_absent(char_ptr.is_null()) {
                                 break;
                             }
                             *char_ptr.offset(0 as ::core::ffi::c_int as isize) = '_'
                                 as i32 as ::core::ffi::c_char;
                         }
                         char_ptr = strrchr(script_name_tmp, '.' as i32);
-                        if !char_ptr.is_null() {
+                        if php_zend_type_core::ptr_is_present(char_ptr.is_null()) {
                             *char_ptr.offset(0 as ::core::ffi::c_int as isize) = '_'
                                 as i32 as ::core::ffi::c_char;
                         }
@@ -2693,7 +2693,7 @@ pub unsafe extern "C" fn xdebug_format_output_filename(
                         ::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t,
                         0 as ::core::ffi::c_int,
                     );
-                    if !sess_name.is_null()
+                    if php_zend_type_core::ptr_is_present(sess_name.is_null())
                         && zval_get_type(
                             (&raw mut core_globals.http_globals as *mut zval)
                                 .offset(2 as ::core::ffi::c_int as isize) as *mut zval,
@@ -2707,7 +2707,7 @@ pub unsafe extern "C" fn xdebug_format_output_filename(
                                 sess_name,
                                 strlen(sess_name),
                             ) as *mut zval;
-                            !data_0.is_null()
+                            php_zend_type_core::ptr_is_present(data_0.is_null())
                         } && (*(*data_0).value.str_0).len < 100 as size_t
                     {
                         strval_0 = _estrdup(
@@ -2719,7 +2719,7 @@ pub unsafe extern "C" fn xdebug_format_output_filename(
                                 strval_0,
                                 b"/\\.?&+ \0" as *const u8 as *const ::core::ffi::c_char,
                             );
-                            if char_ptr_1.is_null() {
+                            if php_zend_type_core::ptr_is_absent(char_ptr_1.is_null()) {
                                 break;
                             }
                             *char_ptr_1.offset(0 as ::core::ffi::c_int as isize) = '_'
@@ -2800,7 +2800,7 @@ pub unsafe extern "C" fn xdebug_format_output_filename(
                             }
                             _ => {}
                         }
-                        if !data.is_null() {
+                        if php_zend_type_core::ptr_is_present(data.is_null()) {
                             strval = _estrdup(
                                 &raw mut (*(*data).value.str_0).val
                                     as *mut ::core::ffi::c_char,
@@ -2811,7 +2811,7 @@ pub unsafe extern "C" fn xdebug_format_output_filename(
                                     b"/\\.?&+:*\"<>| \0" as *const u8
                                         as *const ::core::ffi::c_char,
                                 );
-                                if char_ptr_0.is_null() {
+                                if php_zend_type_core::ptr_is_absent(char_ptr_0.is_null()) {
                                     break;
                                 }
                                 *char_ptr_0.offset(0 as ::core::ffi::c_int as isize) = '_'
@@ -2915,7 +2915,7 @@ pub unsafe extern "C" fn xdebug_format_filename(
         .settings
         .library
         .filename_format;
-    let mut format: *const ::core::ffi::c_char = if !fmt.is_null()
+    let mut format: *const ::core::ffi::c_char = if php_zend_type_core::ptr_is_present(fmt.is_null())
         && *fmt.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int != 0
     {
         fmt as *const ::core::ffi::c_char

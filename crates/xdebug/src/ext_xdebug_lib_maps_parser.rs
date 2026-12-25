@@ -297,7 +297,7 @@ pub const LOCAL: map_element = 1;
 pub const REMOTE: map_element = 0;
 unsafe extern "C" fn __xdebug_grow_vector_if_needed(mut v: *mut xdebug_vector) {
     if (*v).count.wrapping_add(1 as size_t) > (*v).capacity {
-        if (*v).capacity == 0 as size_t {
+        if php_zend_type_core::value_is_zero((*v).capacity) {
             (*v).capacity = 32 as size_t;
         } else {
             (*v).capacity = (*v)
@@ -327,7 +327,7 @@ unsafe extern "C" fn xdebug_vector_element_get(
     mut v: *mut xdebug_vector,
     mut index: size_t,
 ) -> *mut ::core::ffi::c_void {
-    if v.is_null() || index >= (*v).count {
+    if php_zend_type_core::ptr_is_absent(v.is_null()) || index >= (*v).count {
         return NULL;
     }
     return ((*v).data as *mut ::core::ffi::c_char)
@@ -364,28 +364,28 @@ unsafe extern "C" fn path_maps_parser_state_dtor(
     mut state: *mut path_maps_parser_state,
 ) {
     (*state).error_code = PATH_MAPS_OK;
-    if !(*state).error_message.is_null() {
+    if php_zend_type_core::ptr_is_present((*state).error_message.is_null()) {
         free((*state).error_message as *mut ::core::ffi::c_void);
     }
-    if !(*state).current_local_prefix.is_null() {
+    if php_zend_type_core::ptr_is_present((*state).current_local_prefix.is_null()) {
         free((*state).current_local_prefix as *mut ::core::ffi::c_void);
         (*state).current_local_prefix = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if !(*state).current_remote_prefix.is_null() {
+    if php_zend_type_core::ptr_is_present((*state).current_remote_prefix.is_null()) {
         free((*state).current_remote_prefix as *mut ::core::ffi::c_void);
         (*state).current_remote_prefix = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if !(*state).current_working_directory.is_null() {
+    if php_zend_type_core::ptr_is_present((*state).current_working_directory.is_null()) {
         free((*state).current_working_directory as *mut ::core::ffi::c_void);
         (*state).current_working_directory = ::core::ptr::null_mut::<
             ::core::ffi::c_char,
         >();
     }
-    if !(*state).current_file.is_null() {
+    if php_zend_type_core::ptr_is_present((*state).current_file.is_null()) {
         fclose((*state).current_file);
         (*state).current_file = ::core::ptr::null_mut::<FILE>();
     }
-    if !(*state).file_rules.is_null() {
+    if php_zend_type_core::ptr_is_present((*state).file_rules.is_null()) {
         xdebug_hash_destroy((*state).file_rules);
     }
 }
@@ -396,7 +396,7 @@ unsafe extern "C" fn state_set_error(
 ) {
     (*state).error_code = error_code;
     (*state).error_line = (*state).current_line_no as ::core::ffi::c_int;
-    if !(*state).error_message.is_null() {
+    if php_zend_type_core::ptr_is_present((*state).error_message.is_null()) {
         free((*state).error_message as *mut ::core::ffi::c_void);
     }
     (*state).error_message = strdup(error_message);
@@ -424,7 +424,7 @@ unsafe extern "C" fn state_open_file(
         filename,
         b"r\0" as *const u8 as *const ::core::ffi::c_char,
     ) as *mut FILE;
-    if tmp.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp.is_null()) {
         state_set_error(
             state,
             PATH_MAPS_CANT_OPEN_FILE,
@@ -523,13 +523,13 @@ unsafe extern "C" fn has_no_separator(
     mut path: *const ::core::ffi::c_char,
     mut element: map_element,
 ) -> bool {
-    let mut prefix_len: size_t = if !prefix.is_null() {
+    let mut prefix_len: size_t = if php_zend_type_core::ptr_is_present(prefix.is_null()) {
         strlen(prefix)
     } else {
         0 as size_t
     };
     if *path.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int != '/' as i32
-        && !prefix.is_null() && prefix_len > 0 as size_t
+        && php_zend_type_core::ptr_is_present(prefix.is_null()) && php_zend_type_core::value_is_positive(prefix_len)
         && *prefix.offset(prefix_len.wrapping_sub(1 as size_t) as isize)
             as ::core::ffi::c_int != '/' as i32
     {
@@ -552,13 +552,13 @@ unsafe extern "C" fn has_double_separator(
     mut path: *const ::core::ffi::c_char,
     mut element: map_element,
 ) -> bool {
-    let mut prefix_len: size_t = if !prefix.is_null() {
+    let mut prefix_len: size_t = if php_zend_type_core::ptr_is_present(prefix.is_null()) {
         strlen(prefix)
     } else {
         0 as size_t
     };
     if *path.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '/' as i32
-        && !prefix.is_null() && prefix_len > 0 as size_t
+        && php_zend_type_core::ptr_is_present(prefix.is_null()) && php_zend_type_core::value_is_positive(prefix_len)
         && *prefix.offset(prefix_len.wrapping_sub(1 as size_t) as isize)
             as ::core::ffi::c_int == '/' as i32
     {
@@ -590,7 +590,7 @@ unsafe extern "C" fn extract_line_range(
         ::core::ffi::c_char,
     >();
     colon = strrchr(element, ':' as i32);
-    if colon.is_null() {
+    if php_zend_type_core::ptr_is_absent(colon.is_null()) {
         return true_0 != 0;
     }
     if colon == element {
@@ -619,7 +619,7 @@ unsafe extern "C" fn extract_line_range(
         return false_0 != 0;
     }
     minus = strchr(colon, '-' as i32);
-    if minus.is_null() {
+    if php_zend_type_core::ptr_is_absent(minus.is_null()) {
         let mut end_ptr: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
             ::core::ffi::c_char,
         >();
@@ -773,7 +773,7 @@ unsafe extern "C" fn prepare_remote_element(
                 {
                     *type_0 = XDEBUG_PATH_MAP_TYPE_DIRECTORY;
                 }
-                if !(*state).current_remote_prefix.is_null() {
+                if php_zend_type_core::ptr_is_present((*state).current_remote_prefix.is_null()) {
                     if *(*state)
                         .current_remote_prefix
                         .offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
@@ -892,7 +892,7 @@ unsafe extern "C" fn prepare_local_element(
                 {
                     *type_0 = XDEBUG_PATH_MAP_TYPE_DIRECTORY;
                 }
-                if !(*state).current_local_prefix.is_null() {
+                if php_zend_type_core::ptr_is_present((*state).current_local_prefix.is_null()) {
                     if *(*state)
                         .current_local_prefix
                         .offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
@@ -975,7 +975,7 @@ unsafe extern "C" fn state_add_rule(
         &raw mut remote_begin,
         &raw mut remote_end,
     );
-    if !remote_path.is_null() {
+    if php_zend_type_core::ptr_is_present(remote_path.is_null()) {
         local_path = prepare_local_element(
             state,
             equals,
@@ -1114,7 +1114,7 @@ unsafe extern "C" fn state_add_rule(
                                     local_end,
                                 );
                                 xdebug_str_free(remote_path);
-                                if !local_path.is_null() {
+                                if php_zend_type_core::ptr_is_present(local_path.is_null()) {
                                     xdebug_str_free(local_path);
                                 }
                                 current_block = 11626999923138678822;
@@ -1143,7 +1143,7 @@ unsafe extern "C" fn state_add_rule(
                         } else {
                             (*tmp).type_0 = (*tmp).type_0
                                 | local_type & XDEBUG_PATH_MAP_FLAGS_MASK;
-                            if !local_path.is_null() {
+                            if php_zend_type_core::ptr_is_present(local_path.is_null()) {
                                 (*tmp).m.local_path = xdebug_str_copy(local_path);
                             }
                         }
@@ -1154,7 +1154,7 @@ unsafe extern "C" fn state_add_rule(
                             0 as ::core::ffi::c_ulong,
                             tmp as *const ::core::ffi::c_void,
                         );
-                        if !local_path.is_null() {
+                        if php_zend_type_core::ptr_is_present(local_path.is_null()) {
                             xdebug_str_free(local_path);
                         }
                         current_block = 11626999923138678822;
@@ -1167,10 +1167,10 @@ unsafe extern "C" fn state_add_rule(
             }
         }
     }
-    if !remote_path.is_null() {
+    if php_zend_type_core::ptr_is_present(remote_path.is_null()) {
         xdebug_str_free(remote_path);
     }
-    if !local_path.is_null() {
+    if php_zend_type_core::ptr_is_present(local_path.is_null()) {
         xdebug_str_free(local_path);
     }
     return false_0 != 0;
@@ -1193,7 +1193,7 @@ unsafe extern "C" fn state_file_read_lines(
         >();
         (*state).current_line_no = (*state).current_line_no.wrapping_add(1);
         buffer_len = strlen(&raw mut buffer as *mut ::core::ffi::c_char);
-        if buffer_len == 0 as size_t {
+        if php_zend_type_core::value_is_zero(buffer_len) {
             state_set_error(
                 state,
                 PATH_MAPS_EMPTY_LINE,
@@ -1213,7 +1213,7 @@ unsafe extern "C" fn state_file_read_lines(
             );
             return false_0 != 0;
         }
-        if buffer_len == 1 as size_t {
+        if php_zend_type_core::value_is_one(buffer_len) {
             continue;
         }
         if strncmp(
@@ -1258,7 +1258,7 @@ unsafe extern "C" fn state_file_read_lines(
                 continue;
             }
             equals = strchr(&raw mut buffer as *mut ::core::ffi::c_char, '=' as i32);
-            if equals.is_null() {
+            if php_zend_type_core::ptr_is_absent(equals.is_null()) {
                 state_set_error(
                     state,
                     PATH_MAPS_GARBAGE,
@@ -1415,7 +1415,7 @@ unsafe extern "C" fn copy_rule_reverse(
                 xdebug_path_mapping,
             >();
             let mut last_path: *mut xdebug_str = ::core::ptr::null_mut::<xdebug_str>();
-            if (*new_rule).m.line_ranges.is_null()
+            if php_zend_type_core::ptr_is_absent((*new_rule).m.line_ranges.is_null())
                 || (*(*new_rule).m.line_ranges).count == 0 as size_t
             {
                 return;
@@ -1484,7 +1484,7 @@ pub unsafe extern "C" fn xdebug_path_maps_parse_file(
         file_rules: ::core::ptr::null_mut::<xdebug_hash>(),
     };
     path_maps_parser_state_ctor(&raw mut state);
-    if !cwd.is_null() {
+    if php_zend_type_core::ptr_is_present(cwd.is_null()) {
         state.current_working_directory = strdup(cwd);
     } else {
         let mut p: *mut ::core::ffi::c_int = ::core::ptr::null_mut::<
@@ -1494,7 +1494,7 @@ pub unsafe extern "C" fn xdebug_path_maps_parse_file(
     }
     if state_open_file(&raw mut state, filename) {
         if state_file_read_lines(&raw mut state) {
-            if (*state.file_rules).size == 0 as size_t {
+            if php_zend_type_core::value_is_zero((*state.file_rules).size) {
                 state_set_error(
                     &raw mut state,
                     PATH_MAPS_NO_RULES,

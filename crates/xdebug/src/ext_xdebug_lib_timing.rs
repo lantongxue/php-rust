@@ -1810,7 +1810,7 @@ pub unsafe extern "C" fn detect_linux_working_tsc_clock() -> bool {
             as *const u8 as *const ::core::ffi::c_char,
         b"r\0" as *const u8 as *const ::core::ffi::c_char,
     ) as *mut FILE;
-    if current_clocksource.is_null() {
+    if php_zend_type_core::ptr_is_absent(current_clocksource.is_null()) {
         return true_0 != 0;
     }
     if fgets(
@@ -1859,7 +1859,7 @@ pub unsafe extern "C" fn xdebug_get_nanotime() -> uint64_t {
         xdebug_nanotime_context,
     >();
     context = &raw mut xdebug_globals.globals.base.nanotime_context;
-    if (*context).use_rel_time != 0 {
+    if php_zend_type_core::value_is_nonzero((*context).use_rel_time) {
         nanotime = xdebug_get_nanotime_rel(context);
         if nanotime < (*context).last_rel.wrapping_add(NANOTIME_MIN_STEP as uint64_t) {
             (*context).last_rel = (*context)

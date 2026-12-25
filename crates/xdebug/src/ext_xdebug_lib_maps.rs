@@ -2196,15 +2196,15 @@ pub unsafe extern "C" fn xdebug_path_maps_scan(
     } else {
         ::core::ptr::null_mut::<xdebug_str>()
     };
-    if !grand_dir.is_null() {
+    if php_zend_type_core::ptr_is_present(grand_dir.is_null()) {
         scan_directory((*grand_dir).d);
         xdebug_str_free(grand_dir);
     }
-    if !parent_dir.is_null() {
+    if php_zend_type_core::ptr_is_present(parent_dir.is_null()) {
         scan_directory((*parent_dir).d);
         xdebug_str_free(parent_dir);
     }
-    if !current_dir.is_null() {
+    if php_zend_type_core::ptr_is_present(current_dir.is_null()) {
         scan_directory((*current_dir).d);
         xdebug_str_free(current_dir);
     }

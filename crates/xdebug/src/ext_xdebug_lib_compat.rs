@@ -1411,7 +1411,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1476,7 +1476,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1576,7 +1576,7 @@ unsafe extern "C" fn zend_string_ftruncate(
                 fallible as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
-            }) != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            }) != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -1587,7 +1587,7 @@ unsafe extern "C" fn zend_string_ftruncate(
     }
     ret = zend_string_falloc(len, persistent, fallible);
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -2012,7 +2012,7 @@ unsafe extern "C" fn xdebug_base64_encode_impl(
         in_0 = in_0.offset(3 as ::core::ffi::c_int as isize);
         inl = inl.wrapping_sub(3 as size_t);
     }
-    if inl != 0 as size_t {
+    if php_zend_type_core::value_is_nonzero(inl) {
         let fresh4 = out;
         out = out.offset(1);
         *fresh4 = base64_table[(*in_0.offset(0 as ::core::ffi::c_int as isize)
@@ -2066,7 +2066,7 @@ unsafe extern "C" fn xdebug_base64_decode_impl(
     loop {
         let fresh11 = inl;
         inl = inl.wrapping_sub(1);
-        if !(fresh11 > 0 as size_t) {
+        if !(php_zend_type_core::value_is_positive(fresh11)) {
             current_block = 26972500619410423;
             break;
         }
@@ -2085,7 +2085,7 @@ unsafe extern "C" fn xdebug_base64_decode_impl(
                 if ch == -(1 as ::core::ffi::c_int) {
                     continue;
                 }
-                if ch == -(2 as ::core::ffi::c_int) || padding != 0 {
+                if ch == -(2 as ::core::ffi::c_int) || php_zend_type_core::value_is_nonzero(padding) {
                     current_block = 5777013279197523121;
                     break;
                 }
@@ -2130,7 +2130,7 @@ unsafe extern "C" fn xdebug_base64_decode_impl(
             if !(strict as ::core::ffi::c_int != 0
                 && i.wrapping_rem(4 as size_t) == 1 as size_t)
             {
-                if !(strict as ::core::ffi::c_int != 0 && padding != 0
+                if !(strict as ::core::ffi::c_int != 0 && php_zend_type_core::value_is_nonzero(padding)
                     && (padding > 2 as size_t
                         || i.wrapping_add(padding).wrapping_rem(4 as size_t)
                             != 0 as size_t))
@@ -2201,7 +2201,7 @@ pub unsafe extern "C" fn xdebug_addslashes(
     let mut end: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut offset: size_t = 0;
     let mut new_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if str.is_null() {
+    if php_zend_type_core::ptr_is_absent(str.is_null()) {
         return zend_empty_string as *mut zend_string;
     }
     source = &raw mut (*str).val as *mut ::core::ffi::c_char;
@@ -2318,25 +2318,25 @@ pub unsafe extern "C" fn xdebug_setcookie(
     mut url_encode: ::core::ffi::c_int,
     mut httponly: ::core::ffi::c_int,
 ) {
-    let mut name_s: *mut zend_string = if !name.is_null() {
+    let mut name_s: *mut zend_string = if php_zend_type_core::ptr_is_present(name.is_null()) {
         zend_string_init(name, name_len as size_t, 0 as ::core::ffi::c_int != 0)
             as *mut zend_string
     } else {
         ::core::ptr::null_mut::<zend_string>()
     };
-    let mut value_s: *mut zend_string = if !value.is_null() {
+    let mut value_s: *mut zend_string = if php_zend_type_core::ptr_is_present(value.is_null()) {
         zend_string_init(value, value_len as size_t, 0 as ::core::ffi::c_int != 0)
             as *mut zend_string
     } else {
         ::core::ptr::null_mut::<zend_string>()
     };
-    let mut path_s: *mut zend_string = if !path.is_null() {
+    let mut path_s: *mut zend_string = if php_zend_type_core::ptr_is_present(path.is_null()) {
         zend_string_init(path, path_len as size_t, 0 as ::core::ffi::c_int != 0)
             as *mut zend_string
     } else {
         ::core::ptr::null_mut::<zend_string>()
     };
-    let mut domain_s: *mut zend_string = if !domain.is_null() {
+    let mut domain_s: *mut zend_string = if php_zend_type_core::ptr_is_present(domain.is_null()) {
         zend_string_init(domain, domain_len as size_t, 0 as ::core::ffi::c_int != 0)
             as *mut zend_string
     } else {
@@ -2354,23 +2354,23 @@ pub unsafe extern "C" fn xdebug_setcookie(
         expires,
         path_s,
         domain_s,
-        secure != 0,
-        httponly != 0,
+        php_zend_type_core::value_is_nonzero(secure),
+        php_zend_type_core::value_is_nonzero(httponly),
         samesite_s,
         false_0 != 0,
-        url_encode != 0,
+        php_zend_type_core::value_is_nonzero(url_encode),
     );
     zend_string_release(samesite_s as *mut zend_string);
-    if !name.is_null() {
+    if php_zend_type_core::ptr_is_present(name.is_null()) {
         zend_string_release(name_s as *mut zend_string);
     } else {};
-    if !value.is_null() {
+    if php_zend_type_core::ptr_is_present(value.is_null()) {
         zend_string_release(value_s as *mut zend_string);
     } else {};
-    if !path.is_null() {
+    if php_zend_type_core::ptr_is_present(path.is_null()) {
         zend_string_release(path_s as *mut zend_string);
     } else {};
-    if !domain.is_null() {
+    if php_zend_type_core::ptr_is_present(domain.is_null()) {
         zend_string_release(domain_s as *mut zend_string);
     } else {};
 }

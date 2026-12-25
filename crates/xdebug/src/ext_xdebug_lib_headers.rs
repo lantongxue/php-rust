@@ -1934,7 +1934,7 @@ unsafe extern "C" fn xdebug_header_remove_with_prefix(
         ::core::ffi::c_char,
     >();
     le = (*xdebug_globals.globals.library.headers).head;
-    while !le.is_null() {
+    while php_zend_type_core::ptr_is_present(le.is_null()) {
         header = (*le).ptr as *mut ::core::ffi::c_char;
         if strlen(header) > prefix_len.wrapping_add(1 as size_t)
             && *header.offset(prefix_len as isize) as ::core::ffi::c_int == ':' as i32
@@ -1953,7 +1953,7 @@ unsafe extern "C" fn xdebug_header_handler(
     mut op: sapi_header_op_enum,
     mut s: *mut sapi_headers_struct,
 ) -> ::core::ffi::c_int {
-    if !xdebug_globals.globals.library.headers.is_null() {
+    if php_zend_type_core::ptr_is_present(xdebug_globals.globals.library.headers.is_null()) {
         match op as ::core::ffi::c_uint {
             1 => {
                 xdebug_llist_insert_next(
@@ -1967,7 +1967,7 @@ unsafe extern "C" fn xdebug_header_handler(
                     (*h).header,
                     ':' as i32,
                 );
-                if !colon_offset.is_null() {
+                if php_zend_type_core::ptr_is_present(colon_offset.is_null()) {
                     let mut save: ::core::ffi::c_char = *colon_offset;
                     *colon_offset = '\0' as i32 as ::core::ffi::c_char;
                     xdebug_header_remove_with_prefix(
@@ -2044,11 +2044,11 @@ pub unsafe extern "C" fn zif_xdebug_get_headers(
     let mut __z: *mut zval = return_value;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    if xdebug_globals.globals.library.headers.is_null() {
+    if php_zend_type_core::ptr_is_absent(xdebug_globals.globals.library.headers.is_null()) {
         return;
     }
     le = (*xdebug_globals.globals.library.headers).head;
-    while !le.is_null() {
+    while php_zend_type_core::ptr_is_present(le.is_null()) {
         string = (*le).ptr as *mut ::core::ffi::c_char;
         add_next_index_string(return_value, string);
         le = (*le).next as *mut xdebug_llist_element;

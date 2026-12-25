@@ -1822,7 +1822,7 @@ pub unsafe extern "C" fn xdebug_file_open(
                     as *const u8 as *const ::core::ffi::c_char,
             );
         } else {
-            combined_extension = if !extension.is_null() {
+            combined_extension = if php_zend_type_core::ptr_is_present(extension.is_null()) {
                 xdebug_sprintf(
                     b"%s.gz\0" as *const u8 as *const ::core::ffi::c_char,
                     extension,
@@ -1837,13 +1837,13 @@ pub unsafe extern "C" fn xdebug_file_open(
                 &raw mut (*file).name,
             );
             free(combined_extension as *mut ::core::ffi::c_void);
-            if tmp_file.is_null() {
+            if php_zend_type_core::ptr_is_absent(tmp_file.is_null()) {
                 return 0 as ::core::ffi::c_int;
             }
             (*file).type_0 = XDEBUG_FILE_TYPE_GZ;
             (*file).fp.normal = tmp_file;
             (*file).fp.gz = gzdopen(fileno(tmp_file), mode);
-            if (*file).fp.gz.is_null() {
+            if php_zend_type_core::ptr_is_absent((*file).fp.gz.is_null()) {
                 fclose(tmp_file);
                 return 0 as ::core::ffi::c_int;
             }
@@ -1857,7 +1857,7 @@ pub unsafe extern "C" fn xdebug_file_open(
         extension,
         &raw mut (*file).name,
     );
-    if (*file).fp.normal.is_null() {
+    if php_zend_type_core::ptr_is_absent((*file).fp.normal.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
     return 1 as ::core::ffi::c_int;

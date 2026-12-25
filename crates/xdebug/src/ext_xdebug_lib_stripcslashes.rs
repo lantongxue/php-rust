@@ -162,7 +162,7 @@ pub unsafe extern "C" fn xdebug_stripcslashes(
                         i = i + 1;
                         numtmp[fresh10 as usize] = *fresh9;
                     }
-                    if i != 0 {
+                    if php_zend_type_core::value_is_nonzero(i) {
                         numtmp[i as usize] = '\0' as i32 as ::core::ffi::c_char;
                         let fresh11 = target;
                         target = target.offset(1);

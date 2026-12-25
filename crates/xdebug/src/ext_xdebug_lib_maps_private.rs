@@ -147,7 +147,7 @@ unsafe extern "C" fn xdebug_vector_element_get(
     mut v: *mut xdebug_vector,
     mut index: size_t,
 ) -> *mut ::core::ffi::c_void {
-    if v.is_null() || index >= (*v).count {
+    if php_zend_type_core::ptr_is_absent(v.is_null()) || index >= (*v).count {
         return NULL;
     }
     return ((*v).data as *mut ::core::ffi::c_char)
@@ -171,7 +171,7 @@ unsafe extern "C" fn xdebug_vector_alloc(
 }
 #[inline]
 unsafe extern "C" fn xdebug_vector_destroy(mut v: *mut xdebug_vector) {
-    while (*v).count != 0 {
+    while php_zend_type_core::value_is_nonzero((*v).count) {
         xdebug_vector_pop(v);
     }
     free((*v).data);
@@ -273,7 +273,7 @@ pub unsafe extern "C" fn remote_to_local(
             ::core::ffi::c_char,
         >();
         end_slash = strrchr(remote_path as *mut ::core::ffi::c_char, DEFAULT_SLASH);
-        if end_slash.is_null() {
+        if php_zend_type_core::ptr_is_absent(end_slash.is_null()) {
             return XDEBUG_PATH_MAP_TYPE_UNKNOWN;
         }
         directory = xdebug_strndup(
@@ -311,7 +311,7 @@ pub unsafe extern "C" fn remote_to_local(
                 }
             }
             end_slash = strrnchr(directory, DEFAULT_SLASH, n.wrapping_sub(1 as size_t));
-            if end_slash.is_null() {
+            if php_zend_type_core::ptr_is_absent(end_slash.is_null()) {
                 current_block = 8831408221741692167;
                 break;
             }
@@ -335,7 +335,7 @@ pub unsafe extern "C" fn remote_to_local(
                     xdebug_str,
                 >();
                 let mut result_line: size_t = 0;
-                if (*result).m.line_ranges.is_null() {
+                if php_zend_type_core::ptr_is_absent((*result).m.line_ranges.is_null()) {
                     return XDEBUG_PATH_MAP_TYPE_UNKNOWN;
                 }
                 if !find_local_line_number_from_ranges(
@@ -346,7 +346,7 @@ pub unsafe extern "C" fn remote_to_local(
                 ) {
                     return XDEBUG_PATH_MAP_TYPE_UNKNOWN;
                 }
-                if !result_path.is_null() {
+                if php_zend_type_core::ptr_is_present(result_path.is_null()) {
                     *local_path = xdebug_str_copy(result_path);
                     *local_line = result_line;
                     return (*result).type_0;
@@ -459,7 +459,7 @@ pub unsafe extern "C" fn local_to_remote(
             ::core::ffi::c_char,
         >();
         end_slash = strrchr(local_path as *mut ::core::ffi::c_char, DEFAULT_SLASH);
-        if end_slash.is_null() {
+        if php_zend_type_core::ptr_is_absent(end_slash.is_null()) {
             return XDEBUG_PATH_MAP_TYPE_UNKNOWN;
         }
         directory = xdebug_strndup(
@@ -493,7 +493,7 @@ pub unsafe extern "C" fn local_to_remote(
                 }
             }
             end_slash = strrnchr(directory, DEFAULT_SLASH, n.wrapping_sub(1 as size_t));
-            if end_slash.is_null() {
+            if php_zend_type_core::ptr_is_absent(end_slash.is_null()) {
                 break;
             }
         }
@@ -576,7 +576,7 @@ pub unsafe extern "C" fn xdebug_path_map_range_set(
     (*range).remote_begin = remote_begin;
     (*range).remote_end = remote_end;
     (*range).local_flags = local_flags;
-    (*range).local_path = if !local_path.is_null() {
+    (*range).local_path = if php_zend_type_core::ptr_is_present(local_path.is_null()) {
         xdebug_str_copy(local_path)
     } else {
         ::core::ptr::null_mut::<xdebug_str>()
@@ -592,7 +592,7 @@ pub unsafe extern "C" fn xdebug_path_map_range_copy(
     (*to).remote_begin = (*from).remote_begin;
     (*to).remote_end = (*from).remote_end;
     (*to).local_flags = (*from).local_flags;
-    (*to).local_path = if !(*from).local_path.is_null() {
+    (*to).local_path = if php_zend_type_core::ptr_is_present((*from).local_path.is_null()) {
         xdebug_str_copy((*from).local_path)
     } else {
         ::core::ptr::null_mut::<xdebug_str>()
@@ -604,7 +604,7 @@ pub unsafe extern "C" fn xdebug_path_map_range_copy(
 pub unsafe extern "C" fn xdebug_path_map_range_dtor(
     mut range: *mut xdebug_path_map_range,
 ) {
-    if !(*range).local_path.is_null() {
+    if php_zend_type_core::ptr_is_present((*range).local_path.is_null()) {
         xdebug_str_free((*range).local_path);
     }
 }
@@ -658,14 +658,14 @@ pub unsafe extern "C" fn xdebug_path_mapping_dtor(
     if (*tmp).ref_count > 0 as ::core::ffi::c_int {
         return;
     }
-    if !(*tmp).remote_path.is_null() {
+    if php_zend_type_core::ptr_is_present((*tmp).remote_path.is_null()) {
         xdebug_str_free((*tmp).remote_path);
     }
     if (*tmp).type_0 == XDEBUG_PATH_MAP_TYPE_LINES {
-        if !(*tmp).m.line_ranges.is_null() {
+        if php_zend_type_core::ptr_is_present((*tmp).m.line_ranges.is_null()) {
             xdebug_vector_destroy((*tmp).m.line_ranges);
         }
-    } else if !(*tmp).m.local_path.is_null() {
+    } else if php_zend_type_core::ptr_is_present((*tmp).m.local_path.is_null()) {
         xdebug_str_free((*tmp).m.local_path);
     }
     free(tmp as *mut ::core::ffi::c_void);

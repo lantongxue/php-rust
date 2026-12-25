@@ -1879,7 +1879,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1996,7 +1996,7 @@ unsafe extern "C" fn zend_hash_next_index_insert_ptr(
     tmp.value.ptr = pData;
     tmp.u1.type_info = IS_PTR as uint32_t;
     zv = zend_hash_next_index_insert(ht, &raw mut tmp);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
 }
 #[inline(always)]
 unsafe extern "C" fn instanceof_function(
@@ -2058,19 +2058,19 @@ unsafe extern "C" fn check_if_extended_properties_are_needed(
     mut fullname: *mut xdebug_str,
     mut value: *mut zval,
 ) {
-    if (*options).extended_properties == 0 || (*options).encode_as_extended_property != 0
+    if php_zend_type_core::value_is_zero((*options).extended_properties) || php_zend_type_core::value_is_nonzero((*options).encode_as_extended_property)
     {
         return;
     }
-    if !name.is_null() && encoding_requested((*name).d, (*name).l) != 0 {
+    if php_zend_type_core::ptr_is_present(name.is_null()) && encoding_requested((*name).d, (*name).l) != 0 {
         (*options).encode_as_extended_property = 1 as ::core::ffi::c_int;
         return;
     }
-    if !fullname.is_null() && encoding_requested((*fullname).d, (*fullname).l) != 0 {
+    if php_zend_type_core::ptr_is_present(fullname.is_null()) && encoding_requested((*fullname).d, (*fullname).l) != 0 {
         (*options).encode_as_extended_property = 1 as ::core::ffi::c_int;
         return;
     }
-    if value.is_null() {
+    if php_zend_type_core::ptr_is_absent(value.is_null()) {
         return;
     }
     if zval_get_type(value) as ::core::ffi::c_int == IS_STRING {
@@ -2101,9 +2101,9 @@ unsafe extern "C" fn add_xml_attribute_or_element(
     mut field_len: ::core::ffi::c_int,
     mut value: *mut xdebug_str,
 ) {
-    if (*options).encode_as_extended_property != 0
+    if php_zend_type_core::value_is_nonzero((*options).encode_as_extended_property)
         || encoding_requested((*value).d, (*value).l) != 0
-            && (*options).extended_properties != 0
+            && php_zend_type_core::value_is_nonzero((*options).extended_properties)
     {
         let mut element: *mut xdebug_xml_node = ::core::ptr::null_mut::<
             xdebug_xml_node,
@@ -2222,7 +2222,7 @@ unsafe extern "C" fn object_item_add_to_merged_hash(
     (*item).type_0 = object_type as ::core::ffi::c_char;
     (*item).zv = *zv;
     (*item).zobj = zobj;
-    if !hash_key.is_null() {
+    if php_zend_type_core::ptr_is_present(hash_key.is_null()) {
         (*item).name = &raw mut (*hash_key).val as *mut ::core::ffi::c_char;
         (*item).name_len = (*hash_key)
             .len
@@ -2273,7 +2273,7 @@ unsafe extern "C" fn add_unencoded_text_value_attribute_or_element(
     mut node: *mut xdebug_xml_node,
     mut value: *mut ::core::ffi::c_char,
 ) {
-    if (*options).encode_as_extended_property != 0 {
+    if php_zend_type_core::value_is_nonzero((*options).encode_as_extended_property) {
         let mut element: *mut xdebug_xml_node = ::core::ptr::null_mut::<
             xdebug_xml_node,
         >();
@@ -2321,7 +2321,7 @@ unsafe extern "C" fn add_encoded_text_value_attribute_or_element(
     mut value: *mut ::core::ffi::c_char,
     mut value_len: size_t,
 ) {
-    if (*options).encode_as_extended_property != 0 {
+    if php_zend_type_core::value_is_nonzero((*options).encode_as_extended_property) {
         let mut element: *mut xdebug_xml_node = ::core::ptr::null_mut::<
             xdebug_xml_node,
         >();
@@ -2399,7 +2399,7 @@ unsafe extern "C" fn xdebug_array_element_export_xml_node(
             0 as ::core::ffi::c_int,
         );
         (*options).encode_as_extended_property = 0 as ::core::ffi::c_int;
-        if !hash_key.is_null() {
+        if php_zend_type_core::ptr_is_present(hash_key.is_null()) {
             let mut i_string: *mut zend_string = zend_string_init(
                 &raw mut (*hash_key).val as *mut ::core::ffi::c_char,
                 (*hash_key).len.wrapping_add(1 as size_t).wrapping_sub(1 as size_t),
@@ -2413,7 +2413,7 @@ unsafe extern "C" fn xdebug_array_element_export_xml_node(
                 &raw mut (*hash_key).val as *mut ::core::ffi::c_char,
                 (*hash_key).len.wrapping_add(1 as size_t).wrapping_sub(1 as size_t),
             );
-            if !parent_name.is_null() {
+            if php_zend_type_core::ptr_is_present(parent_name.is_null()) {
                 xdebug_str_add_str(&raw mut full_name, parent_name);
                 xdebug_str_addl(
                     &raw mut full_name,
@@ -2444,7 +2444,7 @@ unsafe extern "C" fn xdebug_array_element_export_xml_node(
                 index_key,
             );
             name = xdebug_str_create(tmp_idx, strlen(tmp_idx));
-            if !parent_name.is_null() {
+            if php_zend_type_core::ptr_is_present(parent_name.is_null()) {
                 xdebug_str_add_str(&raw mut full_name, parent_name);
                 xdebug_str_addc(&raw mut full_name, '[' as i32 as ::core::ffi::c_char);
                 xdebug_str_add_str(&raw mut full_name, name);
@@ -2455,7 +2455,7 @@ unsafe extern "C" fn xdebug_array_element_export_xml_node(
         check_if_extended_properties_are_needed(
             options,
             name,
-            if full_name.l != 0 {
+            if php_zend_type_core::value_is_nonzero(full_name.l) {
                 &raw mut full_name
             } else {
                 ::core::ptr::null_mut::<xdebug_str>()
@@ -2469,7 +2469,7 @@ unsafe extern "C" fn xdebug_array_element_export_xml_node(
             4 as ::core::ffi::c_int,
             name,
         );
-        if full_name.l != 0 {
+        if php_zend_type_core::value_is_nonzero(full_name.l) {
             add_xml_attribute_or_element(
                 options,
                 node,
@@ -2543,7 +2543,7 @@ unsafe extern "C" fn xdebug_object_element_export_xml_node(
                 xdebug_str_addc(tmp_name, '*' as i32 as ::core::ffi::c_char);
                 xdebug_str_add_str(tmp_name, property_name);
             }
-            if !parent_name.is_null() {
+            if php_zend_type_core::ptr_is_present(parent_name.is_null()) {
                 tmp_fullname = xdebug_str_new();
                 xdebug_str_add_str(tmp_fullname, parent_name);
                 if (**item).type_0 as ::core::ffi::c_int
@@ -2571,7 +2571,7 @@ unsafe extern "C" fn xdebug_object_element_export_xml_node(
                 ) != 0 as ::core::ffi::c_int
                     || strcmp(class_name, prop_class_name) == 0 as ::core::ffi::c_int
                 {
-                    if (*property_name).l == 0 as size_t {
+                    if php_zend_type_core::value_is_zero((*property_name).l) {
                         xdebug_str_addl(
                             tmp_fullname,
                             b"{\"\"}\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2658,7 +2658,7 @@ unsafe extern "C" fn xdebug_object_element_export_xml_node(
                 tmp_name,
             );
             free(tmp_formatted_prop as *mut ::core::ffi::c_void);
-            if !parent_name.is_null() {
+            if php_zend_type_core::ptr_is_present(parent_name.is_null()) {
                 let mut tmp_formatted_prop_0: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
                     ::core::ffi::c_char,
                 >();
@@ -2691,7 +2691,7 @@ unsafe extern "C" fn xdebug_object_element_export_xml_node(
             4 as ::core::ffi::c_int,
             tmp_name,
         );
-        if !tmp_fullname.is_null() {
+        if php_zend_type_core::ptr_is_present(tmp_fullname.is_null()) {
             add_xml_attribute_or_element(
                 options,
                 node,
@@ -2707,7 +2707,7 @@ unsafe extern "C" fn xdebug_object_element_export_xml_node(
                 node,
                 b"facet\0" as *const u8 as *const ::core::ffi::c_char,
             );
-            if !orig_value.is_null() {
+            if php_zend_type_core::ptr_is_present(orig_value.is_null()) {
                 xdebug_str_addc(orig_value, ' ' as i32 as ::core::ffi::c_char);
                 xdebug_str_add(
                     orig_value,
@@ -2734,7 +2734,7 @@ unsafe extern "C" fn xdebug_object_element_export_xml_node(
             node,
             b"facet\0" as *const u8 as *const ::core::ffi::c_char,
         );
-        if !orig_value_0.is_null() {
+        if php_zend_type_core::ptr_is_present(orig_value_0.is_null()) {
             xdebug_str_addc(orig_value_0, ' ' as i32 as ::core::ffi::c_char);
             xdebug_str_add(orig_value_0, modifier, 0 as ::core::ffi::c_int);
         } else {
@@ -2757,7 +2757,7 @@ unsafe extern "C" fn xdebug_object_element_export_xml_node(
                 node,
                 b"facet\0" as *const u8 as *const ::core::ffi::c_char,
             );
-            if !orig_value_1.is_null() {
+            if php_zend_type_core::ptr_is_present(orig_value_1.is_null()) {
                 xdebug_str_addc(orig_value_1, ' ' as i32 as ::core::ffi::c_char);
                 xdebug_str_add(
                     orig_value_1,
@@ -2796,7 +2796,7 @@ unsafe extern "C" fn xdebug_object_element_export_xml_node(
             ) as *mut zval;
             xdebug_var_export_xml_node(
                 &raw mut tmp_value_for_ptr,
-                if !tmp_fullname.is_null() {
+                if php_zend_type_core::ptr_is_present(tmp_fullname.is_null()) {
                     tmp_fullname
                 } else {
                     ::core::ptr::null_mut::<xdebug_str>()
@@ -2808,7 +2808,7 @@ unsafe extern "C" fn xdebug_object_element_export_xml_node(
         } else {
             xdebug_var_export_xml_node(
                 &raw mut (**item).zv,
-                if !tmp_fullname.is_null() {
+                if php_zend_type_core::ptr_is_present(tmp_fullname.is_null()) {
                     tmp_fullname
                 } else {
                     ::core::ptr::null_mut::<xdebug_str>()
@@ -2818,10 +2818,10 @@ unsafe extern "C" fn xdebug_object_element_export_xml_node(
                 level + 1 as ::core::ffi::c_int,
             );
         }
-        if !tmp_name.is_null() {
+        if php_zend_type_core::ptr_is_present(tmp_name.is_null()) {
             xdebug_str_free(tmp_name);
         }
-        if !tmp_fullname.is_null() {
+        if php_zend_type_core::ptr_is_present(tmp_fullname.is_null()) {
             xdebug_str_free(tmp_fullname);
         }
     }
@@ -2901,12 +2901,12 @@ unsafe extern "C" fn xdebug_var_xml_attach_property_with_contents(
     }
     xdebug_str_free(property_name);
     free(prop_class_name as *mut ::core::ffi::c_void);
-    if !contents.is_null() {
+    if php_zend_type_core::ptr_is_present(contents.is_null()) {
         let mut orig_value: *mut xdebug_str = xdebug_xml_get_attribute_value(
             contents,
             b"facet\0" as *const u8 as *const ::core::ffi::c_char,
         );
-        if !orig_value.is_null() {
+        if php_zend_type_core::ptr_is_present(orig_value.is_null()) {
             xdebug_str_addc(orig_value, ' ' as i32 as ::core::ffi::c_char);
             xdebug_str_add(
                 orig_value,
@@ -2932,7 +2932,7 @@ unsafe extern "C" fn xdebug_var_xml_attach_property_with_contents(
             contents,
             b"facet\0" as *const u8 as *const ::core::ffi::c_char,
         );
-        if !orig_value_0.is_null() {
+        if php_zend_type_core::ptr_is_present(orig_value_0.is_null()) {
             xdebug_str_addc(orig_value_0, ' ' as i32 as ::core::ffi::c_char);
             xdebug_str_add(orig_value_0, modifier, 0 as ::core::ffi::c_int);
         } else {
@@ -3032,7 +3032,7 @@ pub unsafe extern "C" fn xdebug_var_xml_attach_static_vars(
         1 as ::core::ffi::c_int,
     );
     xdebug_zend_hash_apply_protection_begin(static_members);
-    if (*ce).default_static_members_count != 0
+    if php_zend_type_core::value_is_nonzero((*ce).default_static_members_count)
         && ((if (*ce).static_members_table__ptr as uintptr_t
             & 1 as ::core::ffi::c_long as uintptr_t != 0
         {
@@ -3058,7 +3058,7 @@ pub unsafe extern "C" fn xdebug_var_xml_attach_static_vars(
                 ),
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while _count > 0 as uint32_t {
+    while php_zend_type_core::value_is_positive(_count) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0)
         {
@@ -3124,7 +3124,7 @@ pub unsafe extern "C" fn xdebug_var_export_xml_node(
     let mut xoi_val: *mut xdebug_object_item =
         ::core::ptr::null_mut::<xdebug_object_item>();
     let mut tmpz: *mut zval = ::core::ptr::null_mut::<zval>();
-    if (*struc).is_null() {
+    if php_zend_type_core::ptr_is_absent((*struc).is_null()) {
 xdebug_xml_add_attribute_exl(node, b"type\0" as *const u8 as *const ::core::ffi::c_char, strlen(b"type\0" as *const u8 as *const ::core::ffi::c_char), b"uninitialized\0" as *const u8 as *const ::core::ffi::c_char, strlen(b"uninitialized\0" as *const u8 as *const ::core::ffi::c_char), 0 as ::core::ffi::c_int, 0 as ::core::ffi::c_int);
         return;
     }
@@ -3207,7 +3207,7 @@ xdebug_xml_add_attribute_exl(node, b"type\0" as *const u8 as *const ::core::ffi:
         IS_ARRAY => {
             myht = (**struc).value.arr as *mut HashTable;
 xdebug_xml_add_attribute_exl(node, b"type\0" as *const u8 as *const ::core::ffi::c_char, strlen(b"type\0" as *const u8 as *const ::core::ffi::c_char), b"array\0" as *const u8 as *const ::core::ffi::c_char, strlen(b"array\0" as *const u8 as *const ::core::ffi::c_char), 0 as ::core::ffi::c_int, 0 as ::core::ffi::c_int);
-xdebug_xml_add_attribute_exl(node, b"children\0" as *const u8 as *const ::core::ffi::c_char, strlen(b"children\0" as *const u8 as *const ::core::ffi::c_char), if (*myht).nNumOfElements > 0 as uint32_t { b"1\0" as *const u8 as *const ::core::ffi::c_char } else { b"0\0" as *const u8 as *const ::core::ffi::c_char }, strlen(if (*myht).nNumOfElements > 0 as uint32_t { b"1\0" as *const u8 as *const ::core::ffi::c_char } else { b"0\0" as *const u8 as *const ::core::ffi::c_char }), 0 as ::core::ffi::c_int, 0 as ::core::ffi::c_int);
+xdebug_xml_add_attribute_exl(node, b"children\0" as *const u8 as *const ::core::ffi::c_char, strlen(b"children\0" as *const u8 as *const ::core::ffi::c_char), if php_zend_type_core::value_is_positive((*myht).nNumOfElements) { b"1\0" as *const u8 as *const ::core::ffi::c_char } else { b"0\0" as *const u8 as *const ::core::ffi::c_char }, strlen(if php_zend_type_core::value_is_positive((*myht).nNumOfElements) { b"1\0" as *const u8 as *const ::core::ffi::c_char } else { b"0\0" as *const u8 as *const ::core::ffi::c_char }), 0 as ::core::ffi::c_int, 0 as ::core::ffi::c_int);
             if !xdebug_zend_hash_is_recursive(myht) {
 { let tv: *const ::core::ffi::c_char = xdebug_sprintf(b"%d\0" as *const u8 as *const ::core::ffi::c_char, (*myht).nNumOfElements); xdebug_xml_add_attribute_exl(node, b"numchildren\0" as *const u8 as *const ::core::ffi::c_char, strlen(b"numchildren\0" as *const u8 as *const ::core::ffi::c_char), tv, strlen(tv), 0 as ::core::ffi::c_int, 1 as ::core::ffi::c_int); }
                 if level < (*options).max_depth {
@@ -3246,7 +3246,7 @@ xdebug_xml_add_attribute_exl(node, b"children\0" as *const u8 as *const ::core::
             as *mut ::core::ffi::c_char)
             .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z;
             if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z = __z.offset(1);
@@ -3297,10 +3297,10 @@ xdebug_xml_add_attribute_exl(node, b"recursive\0" as *const u8 as *const ::core:
                 && zend_object_is_lazy((**struc).value.obj)
             {
                 if zend_object_is_lazy_proxy((**struc).value.obj) {
-{ let orig_value: *mut xdebug_str = xdebug_xml_get_attribute_value(node, b"facet\0" as *const u8 as *const ::core::ffi::c_char); if !orig_value.is_null() { xdebug_str_addc(orig_value, ' ' as i32 as ::core::ffi::c_char); xdebug_str_add(orig_value, b"lazy-proxy\0" as *const u8 as *const ::core::ffi::c_char, 0 as ::core::ffi::c_int); } else { xdebug_xml_add_attribute_exl(node, b"facet\0" as *const u8 as *const ::core::ffi::c_char, strlen(b"facet\0" as *const u8 as *const ::core::ffi::c_char), b"lazy-proxy\0" as *const u8 as *const ::core::ffi::c_char, strlen(b"lazy-proxy\0" as *const u8 as *const ::core::ffi::c_char), 0 as ::core::ffi::c_int, 0 as ::core::ffi::c_int); } }
+{ let orig_value: *mut xdebug_str = xdebug_xml_get_attribute_value(node, b"facet\0" as *const u8 as *const ::core::ffi::c_char); if php_zend_type_core::ptr_is_present(orig_value.is_null()) { xdebug_str_addc(orig_value, ' ' as i32 as ::core::ffi::c_char); xdebug_str_add(orig_value, b"lazy-proxy\0" as *const u8 as *const ::core::ffi::c_char, 0 as ::core::ffi::c_int); } else { xdebug_xml_add_attribute_exl(node, b"facet\0" as *const u8 as *const ::core::ffi::c_char, strlen(b"facet\0" as *const u8 as *const ::core::ffi::c_char), b"lazy-proxy\0" as *const u8 as *const ::core::ffi::c_char, strlen(b"lazy-proxy\0" as *const u8 as *const ::core::ffi::c_char), 0 as ::core::ffi::c_int, 0 as ::core::ffi::c_int); } }
                 } else if !zend_lazy_object_initialized((**struc).value.obj) {
 xdebug_xml_add_attribute_exl(node, b"type\0" as *const u8 as *const ::core::ffi::c_char, strlen(b"type\0" as *const u8 as *const ::core::ffi::c_char), b"object\0" as *const u8 as *const ::core::ffi::c_char, strlen(b"object\0" as *const u8 as *const ::core::ffi::c_char), 0 as ::core::ffi::c_int, 0 as ::core::ffi::c_int);
-{ let orig_value: *mut xdebug_str = xdebug_xml_get_attribute_value(node, b"facet\0" as *const u8 as *const ::core::ffi::c_char); if !orig_value.is_null() { xdebug_str_addc(orig_value, ' ' as i32 as ::core::ffi::c_char); xdebug_str_add(orig_value, b"lazy-ghost\0" as *const u8 as *const ::core::ffi::c_char, 0 as ::core::ffi::c_int); } else { xdebug_xml_add_attribute_exl(node, b"facet\0" as *const u8 as *const ::core::ffi::c_char, strlen(b"facet\0" as *const u8 as *const ::core::ffi::c_char), b"lazy-ghost\0" as *const u8 as *const ::core::ffi::c_char, strlen(b"lazy-ghost\0" as *const u8 as *const ::core::ffi::c_char), 0 as ::core::ffi::c_int, 0 as ::core::ffi::c_int); } }
+{ let orig_value: *mut xdebug_str = xdebug_xml_get_attribute_value(node, b"facet\0" as *const u8 as *const ::core::ffi::c_char); if php_zend_type_core::ptr_is_present(orig_value.is_null()) { xdebug_str_addc(orig_value, ' ' as i32 as ::core::ffi::c_char); xdebug_str_add(orig_value, b"lazy-ghost\0" as *const u8 as *const ::core::ffi::c_char, 0 as ::core::ffi::c_int); } else { xdebug_xml_add_attribute_exl(node, b"facet\0" as *const u8 as *const ::core::ffi::c_char, strlen(b"facet\0" as *const u8 as *const ::core::ffi::c_char), b"lazy-ghost\0" as *const u8 as *const ::core::ffi::c_char, strlen(b"lazy-ghost\0" as *const u8 as *const ::core::ffi::c_char), 0 as ::core::ffi::c_int, 0 as ::core::ffi::c_int); } }
                     return;
                 }
             }
@@ -3324,7 +3324,7 @@ xdebug_xml_add_attribute_exl(node, b"type\0" as *const u8 as *const ::core::ffi:
             ),
         );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             if !(zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int) {
                 zpi_val = (*_z).value.ptr as *mut zend_property_info;
                 object_item_add_zend_prop_to_merged_hash(
@@ -3341,7 +3341,7 @@ xdebug_xml_add_attribute_exl(node, b"type\0" as *const u8 as *const ::core::ffi:
     }
             xdebug_zend_hash_apply_protection_end(&raw mut (*ce).properties_info);
             myht = xdebug_objdebug_pp(struc, XDEBUG_VAR_OBJDEBUG_DEFAULT);
-            if !myht.is_null() {
+            if php_zend_type_core::ptr_is_present(myht.is_null()) {
                 xdebug_zend_hash_apply_protection_begin(myht);
 {
         let __ht: *const HashTable = myht;
@@ -3359,7 +3359,7 @@ xdebug_xml_add_attribute_exl(node, b"type\0" as *const u8 as *const ::core::ffi:
             as *mut ::core::ffi::c_char)
             .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z;
             if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z = __z.offset(1);
@@ -3384,7 +3384,7 @@ xdebug_xml_add_attribute_exl(node, b"type\0" as *const u8 as *const ::core::ffi:
                 let mut flags: ::core::ffi::c_int = XDEBUG_OBJECT_ITEM_TYPE_PROPERTY;
                 let mut skip: bool = false;
                 if (*ce).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_CLASS
-                    && !key.is_null()
+                    && php_zend_type_core::ptr_is_present(key.is_null())
                 {
                     let mut cls_name: *const ::core::ffi::c_char =
                         ::core::ptr::null::<::core::ffi::c_char>();
@@ -3411,7 +3411,7 @@ xdebug_xml_add_attribute_exl(node, b"type\0" as *const u8 as *const ::core::ffi:
                         1 as ::core::ffi::c_int,
                     );
                     zend_string_release(unmangled);
-                    if !info.is_null() && info != ZEND_WRONG_PROPERTY_INFO {
+                    if php_zend_type_core::ptr_is_present(info.is_null()) && info != ZEND_WRONG_PROPERTY_INFO {
                         if (*info).flags & ZEND_ACC_READONLY as uint32_t != 0 {
                             flags |= XDEBUG_OBJECT_ITEM_TYPE_READONLY;
                         }
@@ -3440,11 +3440,11 @@ xdebug_xml_add_attribute_exl(node, b"type\0" as *const u8 as *const ::core::ffi:
             {
                 let ce: *mut zend_class_entry = (*(**struc).value.obj).ce;
                 if (*ce).ce_flags & ZEND_ACC_ENUM as uint32_t != 0 {
-{ let orig_value: *mut xdebug_str = xdebug_xml_get_attribute_value(node, b"facet\0" as *const u8 as *const ::core::ffi::c_char); if !orig_value.is_null() { xdebug_str_addc(orig_value, ' ' as i32 as ::core::ffi::c_char); xdebug_str_add(orig_value, b"enum\0" as *const u8 as *const ::core::ffi::c_char, 0 as ::core::ffi::c_int); } else { xdebug_xml_add_attribute_exl(node, b"facet\0" as *const u8 as *const ::core::ffi::c_char, strlen(b"facet\0" as *const u8 as *const ::core::ffi::c_char), b"enum\0" as *const u8 as *const ::core::ffi::c_char, strlen(b"enum\0" as *const u8 as *const ::core::ffi::c_char), 0 as ::core::ffi::c_int, 0 as ::core::ffi::c_int); } }
+{ let orig_value: *mut xdebug_str = xdebug_xml_get_attribute_value(node, b"facet\0" as *const u8 as *const ::core::ffi::c_char); if php_zend_type_core::ptr_is_present(orig_value.is_null()) { xdebug_str_addc(orig_value, ' ' as i32 as ::core::ffi::c_char); xdebug_str_add(orig_value, b"enum\0" as *const u8 as *const ::core::ffi::c_char, 0 as ::core::ffi::c_int); } else { xdebug_xml_add_attribute_exl(node, b"facet\0" as *const u8 as *const ::core::ffi::c_char, strlen(b"facet\0" as *const u8 as *const ::core::ffi::c_char), b"enum\0" as *const u8 as *const ::core::ffi::c_char, strlen(b"enum\0" as *const u8 as *const ::core::ffi::c_char), 0 as ::core::ffi::c_int, 0 as ::core::ffi::c_int); } }
                 }
             }
             if instanceof_function((*(**struc).value.obj).ce, zend_ce_closure) {
-{ let orig_value: *mut xdebug_str = xdebug_xml_get_attribute_value(node, b"facet\0" as *const u8 as *const ::core::ffi::c_char); if !orig_value.is_null() { xdebug_str_addc(orig_value, ' ' as i32 as ::core::ffi::c_char); xdebug_str_add(orig_value, b"closure\0" as *const u8 as *const ::core::ffi::c_char, 0 as ::core::ffi::c_int); } else { xdebug_xml_add_attribute_exl(node, b"facet\0" as *const u8 as *const ::core::ffi::c_char, strlen(b"facet\0" as *const u8 as *const ::core::ffi::c_char), b"closure\0" as *const u8 as *const ::core::ffi::c_char, strlen(b"closure\0" as *const u8 as *const ::core::ffi::c_char), 0 as ::core::ffi::c_int, 0 as ::core::ffi::c_int); } }
+{ let orig_value: *mut xdebug_str = xdebug_xml_get_attribute_value(node, b"facet\0" as *const u8 as *const ::core::ffi::c_char); if php_zend_type_core::ptr_is_present(orig_value.is_null()) { xdebug_str_addc(orig_value, ' ' as i32 as ::core::ffi::c_char); xdebug_str_add(orig_value, b"closure\0" as *const u8 as *const ::core::ffi::c_char, 0 as ::core::ffi::c_int); } else { xdebug_xml_add_attribute_exl(node, b"facet\0" as *const u8 as *const ::core::ffi::c_char, strlen(b"facet\0" as *const u8 as *const ::core::ffi::c_char), b"closure\0" as *const u8 as *const ::core::ffi::c_char, strlen(b"closure\0" as *const u8 as *const ::core::ffi::c_char), 0 as ::core::ffi::c_int, 0 as ::core::ffi::c_int); } }
             }
             {
                 let mut tmp_str: xdebug_str = xdebug_str {
@@ -3462,8 +3462,8 @@ xdebug_xml_add_attribute_exl(node, b"type\0" as *const u8 as *const ::core::ffi:
                     &raw mut tmp_str,
                 );
             }
-xdebug_xml_add_attribute_exl(node, b"children\0" as *const u8 as *const ::core::ffi::c_char, strlen(b"children\0" as *const u8 as *const ::core::ffi::c_char), if (*merged_hash).nNumOfElements != 0 as uint32_t || extra_children != 0 as ::core::ffi::c_int { b"1\0" as *const u8 as *const ::core::ffi::c_char } else { b"0\0" as *const u8 as *const ::core::ffi::c_char }, strlen(if (*merged_hash).nNumOfElements != 0 as uint32_t || extra_children != 0 as ::core::ffi::c_int { b"1\0" as *const u8 as *const ::core::ffi::c_char } else { b"0\0" as *const u8 as *const ::core::ffi::c_char }), 0 as ::core::ffi::c_int, 0 as ::core::ffi::c_int);
-            if myht.is_null() || !xdebug_zend_hash_is_recursive(myht) {
+xdebug_xml_add_attribute_exl(node, b"children\0" as *const u8 as *const ::core::ffi::c_char, strlen(b"children\0" as *const u8 as *const ::core::ffi::c_char), if php_zend_type_core::value_is_nonzero((*merged_hash).nNumOfElements) || extra_children != 0 as ::core::ffi::c_int { b"1\0" as *const u8 as *const ::core::ffi::c_char } else { b"0\0" as *const u8 as *const ::core::ffi::c_char }, strlen(if php_zend_type_core::value_is_nonzero((*merged_hash).nNumOfElements) || extra_children != 0 as ::core::ffi::c_int { b"1\0" as *const u8 as *const ::core::ffi::c_char } else { b"0\0" as *const u8 as *const ::core::ffi::c_char }), 0 as ::core::ffi::c_int, 0 as ::core::ffi::c_int);
+            if php_zend_type_core::ptr_is_absent(myht.is_null()) || !xdebug_zend_hash_is_recursive(myht) {
 { let tv: *const ::core::ffi::c_char = xdebug_sprintf(b"%d\0" as *const u8 as *const ::core::ffi::c_char, zend_hash_num_elements(merged_hash) as ::core::ffi::c_int + extra_children); xdebug_xml_add_attribute_exl(node, b"numchildren\0" as *const u8 as *const ::core::ffi::c_char, strlen(b"numchildren\0" as *const u8 as *const ::core::ffi::c_char), tv, strlen(tv), 0 as ::core::ffi::c_int, 1 as ::core::ffi::c_int); }
                 if level < (*options).max_depth {
 { let tv: *const ::core::ffi::c_char = xdebug_sprintf(b"%d\0" as *const u8 as *const ::core::ffi::c_char, (*(*options).runtime.offset(level as isize)).page); xdebug_xml_add_attribute_exl(node, b"page\0" as *const u8 as *const ::core::ffi::c_char, strlen(b"page\0" as *const u8 as *const ::core::ffi::c_char), tv, strlen(tv), 0 as ::core::ffi::c_int, 1 as ::core::ffi::c_int); }
@@ -3501,7 +3501,7 @@ xdebug_xml_add_attribute_exl(node, b"children\0" as *const u8 as *const ::core::
             as *mut ::core::ffi::c_char)
             .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-        while _count > 0 as uint32_t {
+        while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z;
             if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
                 __z = __z.offset(1);
@@ -3540,7 +3540,7 @@ xdebug_xml_add_attribute_exl(node, b"children\0" as *const u8 as *const ::core::
             }
             zend_hash_destroy(merged_hash);
             _efree_56(merged_hash as *mut ::core::ffi::c_void);
-            if !myht.is_null() {
+            if php_zend_type_core::ptr_is_present(myht.is_null()) {
                 zend_array_release(myht as *mut zend_array);
             }
         }
@@ -3554,7 +3554,7 @@ xdebug_xml_add_attribute_exl(node, b"type\0" as *const u8 as *const ::core::ffi:
                 xdebug_sprintf(
                     b"resource id='%ld' type='%s'\0" as *const u8 as *const ::core::ffi::c_char,
                     (*(**struc).value.res).handle,
-                    if !type_name.is_null() {
+                    if php_zend_type_core::ptr_is_present(type_name.is_null()) {
                         type_name
                     } else {
                         b"Unknown\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char
@@ -3585,7 +3585,7 @@ pub unsafe extern "C" fn xdebug_get_zval_value_xml_node_ex(
         0 as ::core::ffi::c_int,
     );
     (*options).encode_as_extended_property = 0 as ::core::ffi::c_int;
-    if !name.is_null() {
+    if php_zend_type_core::ptr_is_present(name.is_null()) {
         match var_type {
             XDEBUG_VAR_TYPE_NORMAL => {
                 short_name = prepare_variable_name(name);
@@ -3635,7 +3635,7 @@ pub unsafe extern "C" fn xdebug_get_zval_value_xml_node_ex(
     }
     xdebug_var_export_xml_node(
         &raw mut val,
-        if !full_name.is_null() {
+        if php_zend_type_core::ptr_is_present(full_name.is_null()) {
             full_name
         } else {
             ::core::ptr::null_mut::<xdebug_str>()
@@ -3644,10 +3644,10 @@ pub unsafe extern "C" fn xdebug_get_zval_value_xml_node_ex(
         options,
         0 as ::core::ffi::c_int,
     );
-    if !short_name.is_null() {
+    if php_zend_type_core::ptr_is_present(short_name.is_null()) {
         xdebug_str_free(short_name);
     }
-    if !full_name.is_null() {
+    if php_zend_type_core::ptr_is_present(full_name.is_null()) {
         xdebug_str_free(full_name);
     }
     return node;

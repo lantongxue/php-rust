@@ -17,10 +17,10 @@ pub unsafe extern "C" fn xdebug_strndup(
 ) -> *mut ::core::ffi::c_char {
     let mut p: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     p = malloc((length + 1 as ::core::ffi::c_int) as size_t) as *mut ::core::ffi::c_char;
-    if p.is_null() {
+    if php_zend_type_core::ptr_is_absent(p.is_null()) {
         return p;
     }
-    if length != 0 {
+    if php_zend_type_core::value_is_nonzero(length) {
         memcpy(
             p as *mut ::core::ffi::c_void,
             s as *const ::core::ffi::c_void,

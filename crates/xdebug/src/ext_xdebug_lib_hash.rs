@@ -275,7 +275,7 @@ pub unsafe extern "C" fn xdebug_hash_add_or_update(
         xdebug_llist_element,
     >();
     let mut slot: ::core::ffi::c_int = 0;
-    slot = (if !str_key.is_null() {
+    slot = (if php_zend_type_core::ptr_is_present(str_key.is_null()) {
         xdebug_hash_str(str_key, str_key_len)
     } else {
         xdebug_hash_num(num_key)
@@ -292,7 +292,7 @@ pub unsafe extern "C" fn xdebug_hash_add_or_update(
         tmp.type_0 = XDEBUG_HASH_KEY_IS_NUM;
     }
     le = (*l).head;
-    while !le.is_null() {
+    while php_zend_type_core::ptr_is_present(le.is_null()) {
         if xdebug_hash_key_compare(
             &raw mut tmp,
             &raw mut (*((*le).ptr as *mut xdebug_hash_element)).key,
@@ -354,7 +354,7 @@ pub unsafe extern "C" fn xdebug_hash_extended_delete(
         type_0: 0,
     };
     let mut slot: ::core::ffi::c_int = 0;
-    slot = (if !str_key.is_null() {
+    slot = (if php_zend_type_core::ptr_is_present(str_key.is_null()) {
         xdebug_hash_str(str_key, str_key_len)
     } else {
         xdebug_hash_num(num_key)
@@ -371,7 +371,7 @@ pub unsafe extern "C" fn xdebug_hash_extended_delete(
         tmp.type_0 = XDEBUG_HASH_KEY_IS_NUM;
     }
     le = (*l).head;
-    while !le.is_null() {
+    while php_zend_type_core::ptr_is_present(le.is_null()) {
         if xdebug_hash_key_compare(
             &raw mut tmp,
             &raw mut (*((*le).ptr as *mut xdebug_hash_element)).key,
@@ -407,7 +407,7 @@ pub unsafe extern "C" fn xdebug_hash_extended_find(
         type_0: 0,
     };
     let mut slot: ::core::ffi::c_int = 0;
-    slot = (if !str_key.is_null() {
+    slot = (if php_zend_type_core::ptr_is_present(str_key.is_null()) {
         xdebug_hash_str(str_key, str_key_len)
     } else {
         xdebug_hash_num(num_key)
@@ -424,7 +424,7 @@ pub unsafe extern "C" fn xdebug_hash_extended_find(
         tmp.type_0 = XDEBUG_HASH_KEY_IS_NUM;
     }
     le = (*l).head;
-    while !le.is_null() {
+    while php_zend_type_core::ptr_is_present(le.is_null()) {
         if xdebug_hash_key_compare(
             &raw mut tmp,
             &raw mut (*((*le).ptr as *mut xdebug_hash_element)).key,
@@ -452,7 +452,7 @@ pub unsafe extern "C" fn xdebug_hash_apply(
     i = 0 as ::core::ffi::c_int;
     while i < (*h).slots {
         le = (**(*h).table.offset(i as isize)).head;
-        while !le.is_null() {
+        while php_zend_type_core::ptr_is_present(le.is_null()) {
             cb
                 .expect(
                     "non-null function pointer",
@@ -487,7 +487,7 @@ pub unsafe extern "C" fn xdebug_hash_apply_with_argument(
         i = 0 as ::core::ffi::c_int;
         while i < (*h).slots {
             le = (**(*h).table.offset(i as isize)).head;
-            while !le.is_null() {
+            while php_zend_type_core::ptr_is_present(le.is_null()) {
                 num_items += 1 as ::core::ffi::c_int;
                 le = (*le).next as *mut xdebug_llist_element;
             }
@@ -499,12 +499,12 @@ pub unsafe extern "C" fn xdebug_hash_apply_with_argument(
                     ::core::mem::size_of::<*mut *mut xdebug_hash_element>() as usize,
                 ),
         ) as *mut *mut xdebug_hash_element;
-        if !pp_he_list.is_null() {
+        if php_zend_type_core::ptr_is_present(pp_he_list.is_null()) {
             let mut j: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
             i = 0 as ::core::ffi::c_int;
             while i < (*h).slots {
                 le = (**(*h).table.offset(i as isize)).head;
-                while !le.is_null() {
+                while php_zend_type_core::ptr_is_present(le.is_null()) {
                     let fresh2 = j;
                     j = j + 1;
                     let ref mut fresh3 = *pp_he_list.offset(fresh2 as isize);
@@ -534,7 +534,7 @@ pub unsafe extern "C" fn xdebug_hash_apply_with_argument(
     i = 0 as ::core::ffi::c_int;
     while i < (*h).slots {
         le = (**(*h).table.offset(i as isize)).head;
-        while !le.is_null() {
+        while php_zend_type_core::ptr_is_present(le.is_null()) {
             cb
                 .expect(
                     "non-null function pointer",

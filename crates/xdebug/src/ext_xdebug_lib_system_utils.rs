@@ -144,17 +144,17 @@ pub unsafe extern "C" fn xdebug_scan_mountinfo_for_private_tmp(
             *(*lines).args.offset(i as isize),
             b" /tmp \0" as *const u8 as *const ::core::ffi::c_char,
         );
-        if !tmp_entry_start.is_null() {
+        if php_zend_type_core::ptr_is_present(tmp_entry_start.is_null()) {
             mount_start = memrchr(
                 *(*lines).args.offset(i as isize) as *const ::core::ffi::c_void,
                 ' ' as i32,
                 tmp_entry_start.offset_from(*(*lines).args.offset(i as isize))
                     as ::core::ffi::c_long as size_t,
             ) as *const ::core::ffi::c_char;
-            if !mount_start.is_null() {
+            if php_zend_type_core::ptr_is_present(mount_start.is_null()) {
                 mount_start = mount_start.offset(1);
                 mount_end = strchr(mount_start, ' ' as i32);
-                if !mount_end.is_null() {
+                if php_zend_type_core::ptr_is_present(mount_end.is_null()) {
                     if !((mount_end.offset_from(mount_start) as ::core::ffi::c_long)
                         < 5 as ::core::ffi::c_long)
                     {
@@ -8439,7 +8439,7 @@ pub unsafe extern "C" fn xdebug_read_systemd_private_tmp_directory(
     mountinfo_fd = fopen(mountinfo_fn, b"r\0" as *const u8 as *const ::core::ffi::c_char)
         as *mut FILE;
     free(mountinfo_fn as *mut ::core::ffi::c_void);
-    if mountinfo_fd.is_null() {
+    if php_zend_type_core::ptr_is_absent(mountinfo_fd.is_null()) {
         return retval;
     }
     bytes_read = fread(
@@ -8448,7 +8448,7 @@ pub unsafe extern "C" fn xdebug_read_systemd_private_tmp_directory(
         ::core::mem::size_of::<[::core::ffi::c_char; 8192]>() as size_t,
         mountinfo_fd,
     ) as size_t;
-    if bytes_read == 0 {
+    if php_zend_type_core::value_is_zero(bytes_read) {
         fclose(mountinfo_fd);
         return retval;
     }
