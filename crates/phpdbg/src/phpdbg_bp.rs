@@ -2948,7 +2948,7 @@ unsafe extern "C" fn zend_string_init(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
@@ -7359,7 +7359,7 @@ pub unsafe extern "C" fn phpdbg_find_breakpoint(
                         .opcodes
                         .offset((*op_array).num_args as isize)
                         .offset(
-                            ((*op_array).fn_flags & ZEND_ACC_VARIADIC as uint32_t != 0)
+                            (php_zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_VARIADIC as uint32_t))
                                 as ::core::ffi::c_int as isize,
                         ) as *const zend_op
                 {

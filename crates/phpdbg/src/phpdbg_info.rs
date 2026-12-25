@@ -3727,11 +3727,11 @@ unsafe extern "C" fn phpdbg_print_class_name(mut ce: *mut zend_class_entry) {
         & ZEND_ACC_INTERFACE as uint32_t != 0
     {
         b"Interface\0" as *const u8 as *const ::core::ffi::c_char
-    } else if (*ce).ce_flags & ZEND_ACC_ABSTRACT as uint32_t != 0 {
+    } else if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_ABSTRACT as uint32_t) {
         b"Abstract Class\0" as *const u8 as *const ::core::ffi::c_char
-    } else if (*ce).ce_flags & ZEND_ACC_ENUM as uint32_t != 0 {
+    } else if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_ENUM as uint32_t) {
         b"Enum\0" as *const u8 as *const ::core::ffi::c_char
-    } else if (*ce).ce_flags & ZEND_ACC_TRAIT as uint32_t != 0 {
+    } else if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_TRAIT as uint32_t) {
         b"Trait\0" as *const u8 as *const ::core::ffi::c_char
     } else {
         b"Class\0" as *const u8 as *const ::core::ffi::c_char
@@ -3850,7 +3850,7 @@ pub unsafe extern "C" fn phpdbg_do_info_classes(
                 ce = (*_z_0).value.ptr as *mut zend_class_entry;
                 phpdbg_print_class_name(ce);
                 if php_zend_type_core::ptr_is_present((*ce).c2rust_unnamed.parent.is_null()) {
-                    if (*ce).ce_flags & ZEND_ACC_LINKED as uint32_t != 0 {
+                    if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_LINKED as uint32_t) {
                         let mut pce: *mut zend_class_entry = (*ce).c2rust_unnamed.parent
                             as *mut zend_class_entry;
                         loop {

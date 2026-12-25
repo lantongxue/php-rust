@@ -3456,14 +3456,14 @@ unsafe extern "C" fn zend_string_init(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_addref(&raw mut (*s).gc);
     }
     return s;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_free(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zval_gc_flags((*s).gc.u.type_info)
             & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
         {
@@ -3475,7 +3475,7 @@ unsafe extern "C" fn zend_string_free(mut s: *mut zend_string) {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
@@ -3492,7 +3492,7 @@ unsafe extern "C" fn zend_string_release_ex(
     mut s: *mut zend_string,
     mut persistent: bool,
 ) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if persistent {
                 free(s as *mut ::core::ffi::c_void);
@@ -4710,7 +4710,7 @@ unsafe extern "C" fn phpdbg_oplog_fill_executable(
         .opcodes
         .offset((*op_array).num_args as isize)
         .offset(
-            ((*op_array).fn_flags & ZEND_ACC_VARIADIC as uint32_t != 0)
+            (php_zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_VARIADIC as uint32_t))
                 as ::core::ffi::c_int as isize,
         );
     let mut end: *mut zend_op = (*op_array).opcodes.offset((*op_array).last as isize);
@@ -5386,7 +5386,7 @@ unsafe extern "C" fn php_sapi_phpdbg_log_message(
         {
             return;
         }
-        if core_globals.last_error_type & E_FATAL_ERRORS != 0 {
+        if php_zend_type_core::flags_any_set(core_globals.last_error_type, E_FATAL_ERRORS) {
             let mut file_char: *const ::core::ffi::c_char = zend_get_executed_filename();
             let mut file: *mut zend_string = zend_string_init(
                 file_char,

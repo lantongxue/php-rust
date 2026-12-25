@@ -315,7 +315,7 @@ pub unsafe extern "C" fn phpdbg_btree_insert_or_update(
         }
     }
     if php_zend_type_core::ptr_is_absent((*branch).is_null()) {
-        if flags & PHPDBG_BTREE_INSERT == 0 {
+        if php_zend_type_core::flags_are_clear(flags, PHPDBG_BTREE_INSERT) {
             return FAILURE as ::core::ffi::c_int;
         }
         let mut memory: *mut phpdbg_btree_branch = (if (*tree).persistent
@@ -525,7 +525,7 @@ pub unsafe extern "C" fn phpdbg_btree_insert_or_update(
         *branch = memory;
         (*tree).count = (*tree).count.wrapping_add(1);
         return SUCCESS as ::core::ffi::c_int;
-    } else if flags & PHPDBG_BTREE_UPDATE == 0 {
+    } else if php_zend_type_core::flags_are_clear(flags, PHPDBG_BTREE_UPDATE) {
         return FAILURE as ::core::ffi::c_int
     }
     (**branch).result.idx = idx;

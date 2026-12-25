@@ -3201,7 +3201,7 @@ unsafe extern "C" fn pdo_sqlite_stmt_get_col(
             ) as *mut zend_string;
             (*__z_1).value.str_0 = __s as *mut zend_string;
             (*__z_1).u1.type_info =
-                (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     IS_INTERNED_STRING_EX
                 } else {
                     IS_STRING_EX
@@ -3216,7 +3216,7 @@ unsafe extern "C" fn pdo_sqlite_stmt_get_col(
             ) as *mut zend_string;
             (*__z_2).value.str_0 = __s_0 as *mut zend_string;
             (*__z_2).u1.type_info =
-                (if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     IS_INTERNED_STRING_EX
                 } else {
                     IS_STRING_EX

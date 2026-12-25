@@ -2840,7 +2840,7 @@ unsafe extern "C" fn zend_string_init(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
@@ -4180,7 +4180,7 @@ pub unsafe extern "C" fn phpdbg_check_caught_ex(
                 {
                     return 1 as ::core::ffi::c_int != 0;
                 }
-                if (*cur).extended_value & ZEND_LAST_CATCH as uint32_t != 0 {
+                if php_zend_type_core::flags_any_set((*cur).extended_value, ZEND_LAST_CATCH as uint32_t) {
                     return 0 as ::core::ffi::c_int != 0;
                 }
                 cur = (cur as *mut ::core::ffi::c_char)

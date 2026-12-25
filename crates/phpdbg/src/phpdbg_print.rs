@@ -2610,7 +2610,7 @@ unsafe extern "C" fn zend_string_alloc(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
@@ -2990,9 +2990,9 @@ pub unsafe extern "C" fn phpdbg_do_print_class(
             } else {
                 b"Internal\0" as *const u8 as *const ::core::ffi::c_char
             },
-            if (*ce).ce_flags & ZEND_ACC_INTERFACE as uint32_t != 0 {
+            if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_INTERFACE as uint32_t) {
                 b"Interface\0" as *const u8 as *const ::core::ffi::c_char
-            } else if (*ce).ce_flags & ZEND_ACC_ABSTRACT as uint32_t != 0 {
+            } else if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_ABSTRACT as uint32_t) {
                 b"Abstract Class\0" as *const u8 as *const ::core::ffi::c_char
             } else {
                 b"Class\0" as *const u8 as *const ::core::ffi::c_char
@@ -3296,9 +3296,9 @@ unsafe extern "C" fn phpdbg_print_opcodes_ce(mut ce: *mut zend_class_entry) {
         } else {
             b"internal\0" as *const u8 as *const ::core::ffi::c_char
         },
-        if (*ce).ce_flags & ZEND_ACC_INTERFACE as uint32_t != 0 {
+        if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_INTERFACE as uint32_t) {
             b"interface\0" as *const u8 as *const ::core::ffi::c_char
-        } else if (*ce).ce_flags & ZEND_ACC_ABSTRACT as uint32_t != 0 {
+        } else if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_ABSTRACT as uint32_t) {
             b"abstract Class\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"class\0" as *const u8 as *const ::core::ffi::c_char

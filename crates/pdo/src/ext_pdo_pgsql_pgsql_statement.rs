@@ -2745,7 +2745,7 @@ unsafe extern "C" fn zend_string_init_fast(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
@@ -2888,7 +2888,7 @@ unsafe extern "C" fn pgsql_stmt_finish(
 ) {
     let mut H: *mut pdo_pgsql_db_handle = (*S).H;
     if (*S).is_running_unbuffered as ::core::ffi::c_int != 0 && (*H).running_stmt == S
-        && php_zend_type_core::ptr_is_present((*S).result.is_null()) && fin_mode & FIN_ABORT != 0
+        && php_zend_type_core::ptr_is_present((*S).result.is_null()) && php_zend_type_core::flags_any_set(fin_mode, FIN_ABORT)
     {
         let mut cancel: *mut PGcancel = PQgetCancel((*H).server);
         let mut errbuf: [::core::ffi::c_char; 256] = [0; 256];
@@ -2959,7 +2959,7 @@ unsafe extern "C" fn pgsql_stmt_finish(
         (*S).is_running_unbuffered = false_0 != 0;
     }
     if php_zend_type_core::ptr_is_present((*S).stmt_name.is_null()) && (*S).is_prepared as ::core::ffi::c_int != 0
-        && fin_mode & FIN_CLOSE != 0
+        && php_zend_type_core::flags_any_set(fin_mode, FIN_CLOSE)
     {
         let mut res: *mut PGresult = ::core::ptr::null_mut::<PGresult>();
         let mut q: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -3510,9 +3510,9 @@ unsafe extern "C" fn pgsql_stmt_param_hook(
                                     let mut __z: *mut zval = parameter;
                                     let mut __s: *mut zend_string = str;
                                     (*__z).value.str_0 = __s as *mut zend_string;
-                                    (*__z).u1.type_info = (if zval_gc_flags(
+                                    (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags(
                                         (*__s).gc.u.type_info,
-                                    ) & IS_STR_INTERNED as uint32_t != 0
+                                    ), IS_STR_INTERNED as uint32_t)
                                     {
                                         IS_INTERNED_STRING_EX
                                     } else {

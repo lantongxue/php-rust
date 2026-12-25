@@ -2508,7 +2508,7 @@ unsafe extern "C" fn zend_string_init(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
@@ -3659,7 +3659,7 @@ unsafe extern "C" fn register_class_Pdo_Pgsql(
         .value;
     let mut __s_2: *mut zend_string = attribute_Deprecated_const_TRANSACTION_IDLE_0_arg1_str;
     (*__z_9).value.str_0 = __s_2 as *mut zend_string;
-    if zval_gc_flags((*__s_2).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_9).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
         zend_gc_addref(&raw mut (*__s_2).gc);
@@ -3705,7 +3705,7 @@ unsafe extern "C" fn register_class_Pdo_Pgsql(
         .value;
     let mut __s_4: *mut zend_string = attribute_Deprecated_const_TRANSACTION_IDLE_0_arg1_str;
     (*__z_11).value.str_0 = __s_4 as *mut zend_string;
-    if zval_gc_flags((*__s_4).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_4).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_11).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
         zend_gc_addref(&raw mut (*__s_4).gc);
@@ -3751,7 +3751,7 @@ unsafe extern "C" fn register_class_Pdo_Pgsql(
         .value;
     let mut __s_6: *mut zend_string = attribute_Deprecated_const_TRANSACTION_IDLE_0_arg1_str;
     (*__z_13).value.str_0 = __s_6 as *mut zend_string;
-    if zval_gc_flags((*__s_6).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_6).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_13).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
         zend_gc_addref(&raw mut (*__s_6).gc);
@@ -3797,7 +3797,7 @@ unsafe extern "C" fn register_class_Pdo_Pgsql(
         .value;
     let mut __s_8: *mut zend_string = attribute_Deprecated_const_TRANSACTION_IDLE_0_arg1_str;
     (*__z_15).value.str_0 = __s_8 as *mut zend_string;
-    if zval_gc_flags((*__s_8).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_8).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*__z_15).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
         zend_gc_addref(&raw mut (*__s_8).gc);
