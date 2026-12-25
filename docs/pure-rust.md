@@ -2881,3 +2881,46 @@ forbid crate 11 个，crate 总数 86。尚未真正纯 Rust。
 下一步：约 11:05 CST 检查点合并 R601+；扩展 crates 加
 zend-type-core 依赖后 ptr 判定接线，或 zend 类型层 safe 化
 设计（单独成轮、先设计后试点）。standard offset 下一片 640。
+
+### 第 60 轮（2026-12-25 09:07–11:57 CST）
+扩展 crates 加 zend-type-core 依赖（Cargo.toml+Cargo.lock 同步）
+后 ptr 判定 is_null present/absent 整批接线 forbid 内核，
+20 批一批一验证一推送：pdo/spl、reflection/date、soap、
+phar、dom、standard、main、redis/openssl、lexbor 家族、
+uriparser/uri、mysqlnd/mysqli、intl/mbstring、phpdbg/fpm、
+ldap/simplexml/ffi/curl、fileinfo/dba/session/sockets、
+imagick/pgsql/zip/libxml/gd/ftp、xml/pcre/odbc/sqlite3/
+filter/exif、zend_test/apcu/zlib/gmp/hash/xmlreader/iconv/
+readline、xsl/xmlwriter/snmp/tidy/pcntl/random/json/bz2/
+enchant/bcmath、tokenizer/sysv/posix/sodium/gettext/dl_test/
+shmop/calendar/skeleton。crates 内 ptr_is_present/absent
+接线累计约 21,665 处（含 src 既有）；opcache（约 2,597 处
+is_null）因主线 JIT 高频改动暂缓、待 JIT 收尾后接线登记。
+单测 235 不变（既有内核）。
+约 11:53 双亲合并主线 R601–R603（defee6a，push_merge 全
+sha，冲突仅 src/lib.rs：保留 pure re-export 并加 vm_helpers/
+helpers 两行，新 JIT 文件迁入 crates/opcache，README 纯 Rust
+状态更新 R603，JIT 仍降级禁用）。合并验证构建 77 秒、
+等锁 106 秒、冒烟逐字节一致、standard offset1440 40 个
+（34 通过/0 失败/6 双边跳过），零落后、领先 639。
+验证：各批 standard offset640–1400 步进 40 双边一致，
+Rust 独有失败 0（b20 双边同失败 1）；冒烟逐字节一致；
+php -m Rust 71 模块差仅 oracle 缺 apcu/imagick/redis。
+构建 57–216 秒（main/redis+openssl 批 208/216 秒，b6
+standard 重验增量 7 秒为中断前 VPS 已构建）；等锁 b2
+1435 秒、b9 1418 秒、b10 326 秒、b19 1704 秒、b20
+118 秒、合并 106 秒，其余 0，未并发；sccache 不开，
+VPS 剩 13G、target 6.6G（多 crate 重编增长，留意清理）。
+插曲：b6 验证中运行时重启丢锁+loop 被杀，树完好（standard
+已应用未推送）、重拿 HELD finish-batch 重验推送，未重复
+应用脚本；b20 sysvmsg Cargo.toml 无 [dependencies] 段致
+接线脚本断言失败，补段逻辑后完成剩余小 crate 再
+finish-batch。教训：加依赖须处理无 dependencies 段。
+度量（出现次数）：unsafe 102,717→103,167、extern "C"
+99,970→100,135、*mut 539,782→541,180（上升为合并
+R601–R603 JIT helpers 带入，改造本身持平）；forbid crate
+11 个，crate 总数 86。尚未真正纯 Rust，不假装已纯。
+下一步：约 13:53 CST 检查点合并 R604+；opcache ptr 接线
+（JIT 收尾后）或 zend 类型层 safe 化设计（单独成轮、
+先设计后试点），或扩展 crates 其余判定族。standard
+offset 下一片 1480。
