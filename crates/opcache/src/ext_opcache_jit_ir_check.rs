@@ -20,8 +20,8 @@ extern "C" {
 
 #[no_mangle]
 pub unsafe extern "C" fn ir_consistency_check() {
-    debug_assert!(IR_UNUSED == 0);
-    debug_assert!(IR_NOP == 0);
+    debug_assert!(php_zend_type_core::value_is_zero(IR_UNUSED));
+    debug_assert!(php_zend_type_core::value_is_zero(IR_NOP));
 
     debug_assert!(IR_BOOL == IR_C_BOOL);
     debug_assert!(IR_U8 == IR_C_U8);
@@ -68,13 +68,13 @@ unsafe fn ir_check_use_list(
     if n > 16 {
         // Avoid quadratic complexity by maintaining a temporary bit-set
         let mut set: ir_bitset;
-        if (*check_ctx).use_set.is_null()
+        if php_zend_type_core::ptr_is_absent((*check_ctx).use_set.is_null())
             || {
                 set = *(*check_ctx).use_set.add(from as usize);
-                set.is_null()
+                php_zend_type_core::ptr_is_absent(set.is_null())
             }
         {
-            if (*check_ctx).arena.is_null() {
+            if php_zend_type_core::ptr_is_absent((*check_ctx).arena.is_null()) {
                 (*check_ctx).arena = ir_arena_create(
                     ::core::mem::size_of::<ir_arena>()
                         + (*ctx).insns_count as usize
@@ -83,7 +83,7 @@ unsafe fn ir_check_use_list(
                             * ::core::mem::size_of::<ir_bitset_base_t>(),
                 );
             }
-            if (*check_ctx).use_set.is_null() {
+            if php_zend_type_core::ptr_is_absent((*check_ctx).use_set.is_null()) {
                 (*check_ctx).use_set = ir_arena_alloc(
                     &mut (*check_ctx).arena,
                     (*ctx).insns_count as usize
@@ -109,7 +109,7 @@ unsafe fn ir_check_use_list(
                     * ::core::mem::size_of::<ir_bitset_base_t>(),
             );
             let mut p = (*ctx).use_edges.add((*use_list).refs as usize);
-            while n > 0 {
+            while php_zend_type_core::value_is_positive(n) {
                 ir_bitset_incl(set, *p as u32);
                 p = p.add(1);
                 n -= 1;
@@ -118,7 +118,7 @@ unsafe fn ir_check_use_list(
         return ir_bitset_in(set, to as u32);
     }
     let mut p = (*ctx).use_edges.add((*use_list).refs as usize);
-    while n > 0 {
+    while php_zend_type_core::value_is_positive(n) {
         if *p == to {
             return true;
         }
@@ -139,13 +139,13 @@ unsafe fn ir_check_input_list(
     if n > 16 {
         // Avoid quadratic complexity by maintaining a temporary bit-set
         let mut set: ir_bitset;
-        if (*check_ctx).input_set.is_null()
+        if php_zend_type_core::ptr_is_absent((*check_ctx).input_set.is_null())
             || {
                 set = *(*check_ctx).input_set.add(to as usize);
-                set.is_null()
+                php_zend_type_core::ptr_is_absent(set.is_null())
             }
         {
-            if (*check_ctx).arena.is_null() {
+            if php_zend_type_core::ptr_is_absent((*check_ctx).arena.is_null()) {
                 (*check_ctx).arena = ir_arena_create(
                     ::core::mem::size_of::<ir_arena>()
                         + (*ctx).insns_count as usize
@@ -154,7 +154,7 @@ unsafe fn ir_check_input_list(
                             * ::core::mem::size_of::<ir_bitset_base_t>(),
                 );
             }
-            if (*check_ctx).input_set.is_null() {
+            if php_zend_type_core::ptr_is_absent((*check_ctx).input_set.is_null()) {
                 (*check_ctx).input_set = ir_arena_alloc(
                     &mut (*check_ctx).arena,
                     (*ctx).insns_count as usize
@@ -393,7 +393,7 @@ pub unsafe extern "C" fn ir_check(ctx: *const ir_ctx) -> bool {
                                 }
                             }
                             if (*ctx).flags2 & IR_LINEAR != 0
-                                && !(*ctx).cfg_map.is_null()
+                                && php_zend_type_core::ptr_is_present((*ctx).cfg_map.is_null())
                                 && (*insn).op != IR_PHI
                                 && !ir_check_domination(ctx, use_, i)
                             {
@@ -535,12 +535,12 @@ pub unsafe extern "C" fn ir_check(ctx: *const ir_ctx) -> bool {
                 && j == 2
             {
                 // pass (function returns void)
-            } else if (*insn).op == IR_BEGIN && j == 1 {
+            } else if (*insn).op == IR_BEGIN && php_zend_type_core::value_is_one(j) {
                 // pass (start of unreachable basic block)
             } else if ir_opnd_kind(flags, j) == IR_OPND_CONTROL_GUARD {
                 // reference to control guard is optional
             } else if ir_opnd_kind(flags, j) != IR_OPND_CONTROL_REF
-                && ((*insn).op != IR_SNAPSHOT || j == 1)
+                && ((*insn).op != IR_SNAPSHOT || php_zend_type_core::value_is_one(j))
             {
                 fprintf(
                     stderr,
@@ -551,8 +551,8 @@ pub unsafe extern "C" fn ir_check(ctx: *const ir_ctx) -> bool {
                 );
                 ok = false;
             }
-            if !(*ctx).use_lists.is_null()
-                && use_ > 0
+            if php_zend_type_core::ptr_is_present((*ctx).use_lists.is_null())
+                && php_zend_type_core::value_is_positive(use_)
                 && !ir_check_use_list(&mut check_ctx, ctx, use_, i)
             {
                 fprintf(
@@ -618,7 +618,7 @@ pub unsafe extern "C" fn ir_check(ctx: *const ir_ctx) -> bool {
             }
             IR_RETURN => {
                 if (*ctx).ret_type
-                    != if (*insn).op2 != 0 {
+                    != if php_zend_type_core::value_is_nonzero((*insn).op2) {
                         (*(*ctx).ir_base.add((*insn).op2 as usize)).type_
                             as ir_type
                     } else {
@@ -658,11 +658,11 @@ pub unsafe extern "C" fn ir_check(ctx: *const ir_ctx) -> bool {
             _ => {}
         }
 
-        if !(*ctx).use_lists.is_null() {
+        if php_zend_type_core::ptr_is_present((*ctx).use_lists.is_null()) {
             let use_list = (*ctx).use_lists.add(i as usize);
             let mut cnt = (*use_list).count;
             let mut p = (*ctx).use_edges.add((*use_list).refs as usize);
-            while cnt > 0 {
+            while php_zend_type_core::value_is_positive(cnt) {
                 let use_ = *p;
                 if !ir_check_input_list(&mut check_ctx, ctx, i, use_) {
                     fprintf(
@@ -706,7 +706,7 @@ pub unsafe extern "C" fn ir_check(ctx: *const ir_ctx) -> bool {
                     }
                     IR_UNREACHABLE | IR_RETURN | IR_IJMP => {
                         let mut bad = true;
-                        if (*insn).op != IR_IJMP && (*use_list).count == 1 {
+                        if (*insn).op != IR_IJMP && php_zend_type_core::value_is_one((*use_list).count) {
                             // UNREACHABLE and RETURN may be linked with
                             // the following ENTRY by a fake edge
                             if (*(*ctx).ir_base.add(
@@ -721,7 +721,7 @@ pub unsafe extern "C" fn ir_check(ctx: *const ir_ctx) -> bool {
                                 bad = false;
                             }
                         }
-                        if bad && (*use_list).count != 0 {
+                        if bad && php_zend_type_core::value_is_nonzero((*use_list).count) {
                             fprintf(
                                 stderr,
                                 c"ir_base[%d].op (%s) must not have successors (%d)\n"
@@ -740,7 +740,7 @@ pub unsafe extern "C" fn ir_check(ctx: *const ir_ctx) -> bool {
                         let mut cnt = (*use_list).count;
                         let mut p =
                             (*ctx).use_edges.add((*use_list).refs as usize);
-                        while cnt > 0 {
+                        while php_zend_type_core::value_is_positive(cnt) {
                             let use_ = *p;
                             if ir_op_flags_of((*(*ctx).ir_base.add(use_ as usize)).op)
                                 & IR_OP_FLAG_CONTROL
@@ -751,7 +751,7 @@ pub unsafe extern "C" fn ir_check(ctx: *const ir_ctx) -> bool {
                             p = p.add(1);
                             cnt -= 1;
                         }
-                        if count != 1 {
+                        if php_zend_type_core::value_is_not_one(count) {
                             let mut bad = true;
                             if (*insn).op == IR_CALL && count == 2 {
                                 // result of CALL may be used as data
@@ -786,12 +786,12 @@ pub unsafe extern "C" fn ir_check(ctx: *const ir_ctx) -> bool {
                                 {
                                     count -= 1;
                                 }
-                                if count == 1 {
+                                if php_zend_type_core::value_is_one(count) {
                                     bad = false;
                                 }
                             }
                             if bad
-                                && count == 0
+                                && php_zend_type_core::value_is_zero(count)
                                 && ((*insn).op == IR_END
                                     || (*insn).op == IR_LOOP_END)
                             {
@@ -819,7 +819,7 @@ pub unsafe extern "C" fn ir_check(ctx: *const ir_ctx) -> bool {
         insn = insn.add(n as usize);
     }
 
-    if !check_ctx.arena.is_null() {
+    if php_zend_type_core::ptr_is_present(check_ctx.arena.is_null()) {
         ir_arena_free(check_ctx.arena);
     }
 

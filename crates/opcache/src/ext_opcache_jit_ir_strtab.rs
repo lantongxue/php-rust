@@ -154,7 +154,7 @@ unsafe fn ir_strtab_resize(strtab: *mut ir_strtab) {
         pos += ::core::mem::size_of::<ir_strtab_bucket>() as u32;
         p = p.add(1);
         i -= 1;
-        if i == 0 {
+        if php_zend_type_core::value_is_zero(i) {
             break;
         }
     }
@@ -178,7 +178,7 @@ unsafe fn ir_strtab_grow_buf(strtab: *mut ir_strtab, len: u32) {
         let mut p = (*strtab).data as *mut ir_strtab_bucket;
         let mut i: u32;
         i = (*strtab).count;
-        while i > 0 {
+        while php_zend_type_core::value_is_positive(i) {
             (*p).str_ = (*p).str_.offset(offset);
             p = p.add(1);
             i -= 1;
@@ -192,7 +192,7 @@ pub unsafe extern "C" fn ir_strtab_init(
     size: u32,
     buf_size: u32,
 ) {
-    debug_assert!(size > 0); // IR_ASSERT(size > 0)
+    debug_assert!(php_zend_type_core::value_is_positive(size)); // IR_ASSERT(php_zend_type_core::value_is_positive(size))
     let hash_size = ir_strtab_hash_size(size);
     let data = ir_mem_malloc(
         hash_size as usize * ::core::mem::size_of::<u32>()
@@ -209,7 +209,7 @@ pub unsafe extern "C" fn ir_strtab_init(
     (*strtab).size = size;
     (*strtab).count = 0;
     (*strtab).pos = 0;
-    if buf_size != 0 {
+    if php_zend_type_core::value_is_nonzero(buf_size) {
         (*strtab).buf = ir_mem_malloc(buf_size as usize) as *mut c_char;
         (*strtab).buf_size = buf_size;
         (*strtab).buf_top = 0;
@@ -269,14 +269,14 @@ pub unsafe extern "C" fn ir_strtab_lookup(
         pos = (*p).next;
     }
 
-    debug_assert!(val != 0); // IR_ASSERT(val != 0)
+    debug_assert!(php_zend_type_core::value_is_nonzero(val)); // IR_ASSERT(php_zend_type_core::value_is_nonzero(val))
 
     if (*strtab).count >= (*strtab).size {
         ir_strtab_resize(strtab);
         data = (*strtab).data as *mut c_char;
     }
 
-    if !(*strtab).buf.is_null() {
+    if php_zend_type_core::ptr_is_present((*strtab).buf.is_null()) {
         if (*strtab).buf_size - (*strtab).buf_top < len + 1 {
             ir_strtab_grow_buf(strtab, len + 1);
         }
@@ -337,7 +337,7 @@ pub unsafe extern "C" fn ir_strtab_str(
     strtab: *const ir_strtab,
     idx: ir_ref,
 ) -> *const c_char {
-    debug_assert!(idx >= 0 && (idx as u32) < (*strtab).count);
+    debug_assert!(php_zend_type_core::value_is_nonnegative(idx) && (idx as u32) < (*strtab).count);
     (*((*strtab).data as *const ir_strtab_bucket).add(idx as usize)).str_
 }
 
@@ -348,7 +348,7 @@ pub unsafe extern "C" fn ir_strtab_strl(
     len: *mut usize,
 ) -> *const c_char {
     let b = ((*strtab).data as *const ir_strtab_bucket).add(idx as usize);
-    debug_assert!(idx >= 0 && (idx as u32) < (*strtab).count);
+    debug_assert!(php_zend_type_core::value_is_nonnegative(idx) && (idx as u32) < (*strtab).count);
     *len = (*b).len as usize;
     (*b).str_
 }
@@ -360,7 +360,7 @@ pub unsafe extern "C" fn ir_strtab_free(strtab: *mut ir_strtab) {
         .sub(hash_size as usize * ::core::mem::size_of::<u32>());
     ir_mem_free(data as *mut c_void);
     (*strtab).data = ::core::ptr::null_mut();
-    if !(*strtab).buf.is_null() {
+    if php_zend_type_core::ptr_is_present((*strtab).buf.is_null()) {
         ir_mem_free((*strtab).buf as *mut c_void);
         (*strtab).buf = ::core::ptr::null_mut();
     }

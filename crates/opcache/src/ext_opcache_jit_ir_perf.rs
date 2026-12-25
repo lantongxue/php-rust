@@ -100,13 +100,13 @@ pub unsafe extern "C" fn ir_perf_jitdump_open() -> c_int {
         c"/tmp/jit-%d.dump".as_ptr(),
         libc::getpid(),
     );
-    if ir_perf_timestamp() == 0 {
+    if php_zend_type_core::value_is_zero(ir_perf_timestamp()) {
         return 0;
     }
 
     // __linux__
     let fd = libc::open(c"/proc/self/exe".as_ptr(), libc::O_RDONLY);
-    if fd < 0 {
+    if php_zend_type_core::value_is_negative(fd) {
         return 0;
     }
 
@@ -131,7 +131,7 @@ pub unsafe extern "C" fn ir_perf_jitdump_open() -> c_int {
         libc::O_CREAT | libc::O_TRUNC | libc::O_RDWR,
         0o666 as c_uint,
     );
-    if jitdump_fd < 0 {
+    if php_zend_type_core::value_is_negative(jitdump_fd) {
         return 0;
     }
 
@@ -177,7 +177,7 @@ pub unsafe extern "C" fn ir_perf_jitdump_open() -> c_int {
 pub unsafe extern "C" fn ir_perf_jitdump_close() -> c_int {
     let mut ret: c_int = 1;
 
-    if jitdump_fd >= 0 {
+    if php_zend_type_core::value_is_nonnegative(jitdump_fd) {
         let mut rec: ir_perf_jitdump_record = ::core::mem::zeroed();
         rec.event = IR_PERF_JITDUMP_RECORD_CLOSE;
         rec.size = ::core::mem::size_of::<ir_perf_jitdump_record>() as u32;
@@ -208,7 +208,7 @@ pub unsafe extern "C" fn ir_perf_jitdump_register(
     start: *const c_void,
     size: usize,
 ) -> c_int {
-    if jitdump_fd >= 0 {
+    if php_zend_type_core::value_is_nonnegative(jitdump_fd) {
         static mut id: u64 = 1;
         let mut rec: ir_perf_jitdump_load_record = ::core::mem::zeroed();
         let len = libc::strlen(name);
@@ -254,7 +254,7 @@ pub unsafe extern "C" fn ir_perf_map_register(
 ) {
     static mut fp: *mut libc::FILE = ::core::ptr::null_mut();
 
-    if fp.is_null() {
+    if php_zend_type_core::ptr_is_absent(fp.is_null()) {
         let mut filename = [0 as c_char; 64];
         snprintf(
             filename.as_mut_ptr(),
@@ -263,7 +263,7 @@ pub unsafe extern "C" fn ir_perf_map_register(
             libc::getpid(),
         );
         fp = libc::fopen(filename.as_ptr(), c"w".as_ptr());
-        if fp.is_null() {
+        if php_zend_type_core::ptr_is_absent(fp.is_null()) {
             return;
         }
         setlinebuf(fp);

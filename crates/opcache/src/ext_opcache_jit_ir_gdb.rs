@@ -234,7 +234,7 @@ unsafe fn ir_gdbjit_strz(ctx: *mut ir_gdbjit_ctx, mut str_: *const c_char) -> u3
         p = p.add(1);
         let c = *str_;
         str_ = str_.add(1);
-        if c == 0 {
+        if php_zend_type_core::value_is_zero(c) {
             break;
         }
     }
@@ -409,7 +409,7 @@ unsafe fn ir_gdbjit_ehframe(ctx: *mut ir_gdbjit_ctx, sp_offset: u32, sp_adjustme
     db(&mut p, 0); /* Augmentation data. */
     db(&mut p, DW_CFA_def_cfa_offset);
     duv(ctx, &mut p, sp_offset);
-    if sp_adjustment != 0 && sp_adjustment > sp_offset {
+    if php_zend_type_core::value_is_nonzero(sp_adjustment) && sp_adjustment > sp_offset {
         db(&mut p, DW_CFA_advance_loc | 1);
         db(&mut p, DW_CFA_def_cfa_offset);
         duv(ctx, &mut p, sp_adjustment);
@@ -494,7 +494,7 @@ unsafe fn ir_gdbjit_debugline(ctx: *mut ir_gdbjit_ctx) {
     duv(ctx, &mut p, 1 + ::core::mem::size_of::<usize>() as u32);
     db(&mut p, DW_LNE_set_address);
     daddr(&mut p, (*ctx).mcaddr);
-    if (*ctx).lineno != 0 {
+    if php_zend_type_core::value_is_nonzero((*ctx).lineno) {
         db(&mut p, DW_LNS_advance_line);
         dsv(ctx, &mut p, (*ctx).lineno - 1);
     }
@@ -614,7 +614,7 @@ extern "C" {
 unsafe fn ir_gdb_register_code(object: *const c_void, size: usize) -> bool {
     let entry = malloc(::core::mem::size_of::<ir_gdbjit_code_entry>() + size)
         as *mut ir_gdbjit_code_entry;
-    if entry.is_null() {
+    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
         return false;
     }
 
@@ -636,7 +636,7 @@ unsafe fn ir_gdb_register_code(object: *const c_void, size: usize) -> bool {
         as *mut ir_elf_sectheader;
 
     while (elf_section as usize) < (elf_section_end as usize) {
-        if ((*elf_section).flags & ELFSECT_FLAGS_ALLOC) != 0 && (*elf_section).addr == 0 {
+        if ((*elf_section).flags & ELFSECT_FLAGS_ALLOC) != 0 && php_zend_type_core::value_is_zero((*elf_section).addr) {
             (*elf_section).addr =
                 ((*entry).symfile_addr as usize).wrapping_add((*elf_section).ofs);
         }
@@ -647,7 +647,7 @@ unsafe fn ir_gdb_register_code(object: *const c_void, size: usize) -> bool {
     (*entry).prev_entry = ::core::ptr::null_mut();
     (*entry).next_entry = __jit_debug_descriptor.first_entry;
 
-    if !(*entry).next_entry.is_null() {
+    if php_zend_type_core::ptr_is_present((*entry).next_entry.is_null()) {
         (*(*entry).next_entry).prev_entry = entry;
     }
     __jit_debug_descriptor.first_entry = entry;
@@ -665,11 +665,11 @@ pub unsafe extern "C" fn ir_gdb_unregister_all() {
     __jit_debug_descriptor.action_flag = IR_GDBJIT_UNREGISTER;
     loop {
         let entry = __jit_debug_descriptor.first_entry;
-        if entry.is_null() {
+        if php_zend_type_core::ptr_is_absent(entry.is_null()) {
             break;
         }
         __jit_debug_descriptor.first_entry = (*entry).next_entry;
-        if !(*entry).next_entry.is_null() {
+        if php_zend_type_core::ptr_is_present((*entry).next_entry.is_null()) {
             (*(*entry).next_entry).prev_entry = ::core::ptr::null_mut();
         }
         /* Notify GDB */
@@ -687,19 +687,19 @@ pub unsafe extern "C" fn ir_gdb_present() -> bool {
      * having this procfs part, does not hold the tracer pid */
     const O_RDONLY: c_int = 0;
     let fd = open(b"/proc/self/status\0" as *const u8 as *const c_char, O_RDONLY);
-    if fd > 0 {
+    if php_zend_type_core::value_is_positive(fd) {
         let mut buf = [0 as c_char; 1024];
         let n = read(fd, buf.as_mut_ptr() as *mut c_void, buf.len() - 1);
-        if n > 0 {
+        if php_zend_type_core::value_is_positive(n) {
             buf[n as usize] = 0;
             let mut s = strstr(buf.as_ptr(), b"TracerPid:\0" as *const u8 as *const c_char);
-            if !s.is_null() {
+            if php_zend_type_core::ptr_is_present(s.is_null()) {
                 s = s.add(::core::mem::size_of_val(b"TracerPid:\0") - 1);
                 while *s == b' ' as c_char || *s == b'\t' as c_char {
                     s = s.add(1);
                 }
                 let pid = atoi(s);
-                if pid != 0 {
+                if php_zend_type_core::value_is_nonzero(pid) {
                     let mut out = [0 as c_char; 1024];
                     snprintf(
                         buf.as_mut_ptr(),

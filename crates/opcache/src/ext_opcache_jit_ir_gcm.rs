@@ -18,7 +18,7 @@
 //! debug_assert!, matching the non-debug C build. The
 //! ir_block idom alias uses dom_parent (shared slot). The
 //! OVERFLOW-projection loop in schedule_late keeps the C
-//! `n < 0` condition verbatim (count is never negative, so
+//! `php_zend_type_core::value_is_negative(n)` condition verbatim (count is never negative, so
 //! the loop body never runs, exactly as in C).
 //! Compile-wired behind the existing JIT degrade; not yet
 //! called by the JIT itself.
@@ -51,13 +51,13 @@ unsafe fn ir_gcm_schedule_early(
 
     let mut n = (*insn).inputs_count as ir_ref;
     let mut p = (insn as *const ir_ref).add(1);
-    while n > 0 {
+    while php_zend_type_core::value_is_positive(n) {
         let input = *p;
-        if input > 0 {
+        if php_zend_type_core::value_is_positive(input) {
             let mut b = *(*ctx).cfg_map.offset(input as isize);
             if ir_gcm_is_scheduled_early(b) {
                 b = ir_gcm_early_block(b);
-            } else if b == 0 {
+            } else if php_zend_type_core::value_is_zero(b) {
                 b = ir_gcm_schedule_early(ctx, input, queue_late);
             }
             if dom_depth < (*(*ctx).cfg_blocks.add(b as usize)).dom_depth {
@@ -98,7 +98,7 @@ unsafe fn ir_gcm_select_best_block(ctx: *const ir_ctx, ref_: ir_ref, lca: u32) -
     let mut best: u32;
     let mut b: u32;
 
-    if loop_depth == 0 {
+    if php_zend_type_core::value_is_zero(loop_depth) {
         return lca;
     }
 
@@ -108,7 +108,7 @@ unsafe fn ir_gcm_select_best_block(ctx: *const ir_ctx, ref_: ir_ref, lca: u32) -
         (*(*ctx).cfg_blocks.add((*bb).loop_header as usize)).flags
     };
     if flags & (IR_BB_LOOP_WITH_ENTRY | IR_BB_LOOP_WITH_ENTRY_IN_PREDS) != 0
-        && !(!(*ctx).binding.is_null() && ir_binding_find(ctx, ref_) != 0)
+        && !(php_zend_type_core::ptr_is_present((*ctx).binding.is_null()) && ir_binding_find(ctx, ref_) != 0)
     {
         /* Don't move loop invariant code across an OSR ENTRY if we can't restore it */
         return lca;
@@ -120,7 +120,7 @@ unsafe fn ir_gcm_select_best_block(ctx: *const ir_ctx, ref_: ir_ref, lca: u32) -
         b = (*bb).dom_parent;
         bb = (*ctx).cfg_blocks.add(b as usize);
         if (*bb).loop_depth < loop_depth {
-            if (*bb).loop_depth == 0 {
+            if php_zend_type_core::value_is_zero((*bb).loop_depth) {
                 /* Avoid LICM if LOOP doesn't have a pre-header block */
                 let mut loop_bb = (*ctx).cfg_blocks.add(best as usize);
 
@@ -131,11 +131,11 @@ unsafe fn ir_gcm_select_best_block(ctx: *const ir_ctx, ref_: ir_ref, lca: u32) -
                     let mut n = (*loop_bb).predecessors_count as i32;
                     let mut p = (*ctx).cfg_edges.add((*loop_bb).predecessors as usize);
 
-                    while n != 0 && *p != b {
+                    while php_zend_type_core::value_is_nonzero(n) && *p != b {
                         n -= 1;
                         p = p.add(1);
                     }
-                    if n == 0 {
+                    if php_zend_type_core::value_is_zero(n) {
                         break;
                     }
                 }
@@ -148,7 +148,7 @@ unsafe fn ir_gcm_select_best_block(ctx: *const ir_ctx, ref_: ir_ref, lca: u32) -
                 (*(*ctx).cfg_blocks.add((*bb).loop_header as usize)).flags
             };
             if flags & (IR_BB_LOOP_WITH_ENTRY | IR_BB_LOOP_WITH_ENTRY_IN_PREDS) != 0
-                && !(!(*ctx).binding.is_null() && ir_binding_find(ctx, ref_) != 0)
+                && !(php_zend_type_core::ptr_is_present((*ctx).binding.is_null()) && ir_binding_find(ctx, ref_) != 0)
             {
                 break;
             }
@@ -181,7 +181,7 @@ unsafe fn _push_predecessors(
     data: *mut ir_gcm_split_data,
 ) {
     let mut n = (*bb).predecessors_count;
-    debug_assert!(n > 0);
+    debug_assert!(php_zend_type_core::value_is_positive(n));
     let mut p = (*ctx).cfg_edges.add((*bb).predecessors as usize);
     loop {
         let i = *p;
@@ -190,7 +190,7 @@ unsafe fn _push_predecessors(
         }
         p = p.add(1);
         n -= 1;
-        if n == 0 {
+        if php_zend_type_core::value_is_zero(n) {
             break;
         }
     }
@@ -219,7 +219,7 @@ unsafe fn _check_successors(
         }
         p = p.add(1);
         n -= 1;
-        if n == 0 {
+        if php_zend_type_core::value_is_zero(n) {
             break;
         }
     }
@@ -248,7 +248,7 @@ struct ir_gcm_use {
 unsafe fn ir_split_partially_dead_node(ctx: *mut ir_ctx, ref_: ir_ref, b: u32) -> bool {
     let data = (*ctx).data as *mut ir_gcm_split_data;
 
-    debug_assert!(b > 0 && b <= (*ctx).cfg_blocks_count);
+    debug_assert!(php_zend_type_core::value_is_positive(b) && b <= (*ctx).cfg_blocks_count);
 
     /* 1. Find a set of blocks where the node is TOTALLY_USEFUL (not PARTIALLY_DEAD)
      * 1.1. Collect the blocks where the node is really USED.
@@ -258,7 +258,7 @@ unsafe fn ir_split_partially_dead_node(ctx: *mut ir_ctx, ref_: ir_ref, b: u32) -
     let mut use_list = (*ctx).use_lists.offset(ref_ as isize);
     let mut n = (*use_list).count;
     let mut p = (*ctx).use_edges.offset((*use_list).refs as isize);
-    while n > 0 {
+    while php_zend_type_core::value_is_positive(n) {
         let use_ = *p;
         let insn = (*ctx).ir_base.offset(use_ as isize);
         if (*insn).op == IR_PHI {
@@ -267,10 +267,10 @@ unsafe fn ir_split_partially_dead_node(ctx: *mut ir_ctx, ref_: ir_ref, b: u32) -
             let mut q = (merge as *const ir_ref).add(1); /* MERGE inputs */
             let mut nn = (*insn).inputs_count as ir_ref - 1;
 
-            while nn > 0 {
+            while php_zend_type_core::value_is_positive(nn) {
                 if *pp == ref_ {
                     let i = *(*ctx).cfg_map.offset(*q as isize);
-                    debug_assert!(i > 0 && i <= (*ctx).cfg_blocks_count);
+                    debug_assert!(php_zend_type_core::value_is_positive(i) && i <= (*ctx).cfg_blocks_count);
                     if !ir_sparse_set_in(&(*data).totally_useful, i) {
                         if i == b {
                             return false; /* node is totally-useful in the scheduled block */
@@ -284,8 +284,8 @@ unsafe fn ir_split_partially_dead_node(ctx: *mut ir_ctx, ref_: ir_ref, b: u32) -
             }
         } else {
             let i = *(*ctx).cfg_map.offset(use_ as isize);
-            if i != 0 {
-                debug_assert!(i > 0 && i <= (*ctx).cfg_blocks_count);
+            if php_zend_type_core::value_is_nonzero(i) {
+                debug_assert!(php_zend_type_core::value_is_positive(i) && i <= (*ctx).cfg_blocks_count);
                 if !ir_sparse_set_in(&(*data).totally_useful, i) {
                     if i == b {
                         return false; /* node is totally-useful in the scheduled block */
@@ -349,7 +349,7 @@ unsafe fn ir_split_partially_dead_node(ctx: *mut ir_ctx, ref_: ir_ref, b: u32) -
     ir_hashtab_init(hash, (*use_list).count as u32);
     n = (*use_list).count;
     p = (*ctx).use_edges.offset((*use_list).refs as isize);
-    while n > 0 {
+    while php_zend_type_core::value_is_positive(n) {
         let use_ = *p;
         let insn = (*ctx).ir_base.offset(use_ as isize);
         if (*insn).op == IR_PHI {
@@ -365,7 +365,7 @@ unsafe fn ir_split_partially_dead_node(ctx: *mut ir_ctx, ref_: ir_ref, b: u32) -
                 continue;
             }
             ir_hashtab_add(hash, (-use_) as u32, IR_NULL);
-            while nn > 0 {
+            while php_zend_type_core::value_is_positive(nn) {
                 if *pp == ref_ {
                     let i = *(*ctx).cfg_map.offset(*q as isize);
                     let mut j = i;
@@ -403,8 +403,8 @@ unsafe fn ir_split_partially_dead_node(ctx: *mut ir_ctx, ref_: ir_ref, b: u32) -
         } else {
             let i = *(*ctx).cfg_map.offset(use_ as isize);
             let mut j = i;
-            if i != 0 {
-                debug_assert!(i > 0);
+            if php_zend_type_core::value_is_nonzero(i) {
+                debug_assert!(php_zend_type_core::value_is_positive(i));
                 while ir_sparse_set_in(
                     &(*data).totally_useful,
                     (*(*ctx).cfg_blocks.add(j as usize)).dom_parent, // idom
@@ -446,7 +446,7 @@ unsafe fn ir_split_partially_dead_node(ctx: *mut ir_ctx, ref_: ir_ref, b: u32) -
             let mut bb = (*ctx).cfg_blocks.add(lca as usize);
             let mut loop_depth = (*bb).loop_depth;
 
-            if loop_depth != 0 {
+            if php_zend_type_core::value_is_nonzero(loop_depth) {
                 let mut bb2: u32;
                 let mut best: u32;
 
@@ -456,7 +456,7 @@ unsafe fn ir_split_partially_dead_node(ctx: *mut ir_ctx, ref_: ir_ref, b: u32) -
                     bb2 = (*bb).dom_parent;
                     bb = (*ctx).cfg_blocks.add(bb2 as usize);
                     if (*bb).loop_depth < loop_depth {
-                        if (*bb).loop_depth == 0 {
+                        if php_zend_type_core::value_is_zero((*bb).loop_depth) {
                             best = bb2;
                             break;
                         }
@@ -487,13 +487,13 @@ unsafe fn ir_split_partially_dead_node(ctx: *mut ir_ctx, ref_: ir_ref, b: u32) -
         (*clones.add(i as usize)).ref_ = clone;
         insn = (*ctx).ir_base.offset(ref_ as isize);
         /* Depending on the flags in IR_OPS, these can be references or data. */
-        if (*insn).op1 > 0 && (*insn).inputs_count >= 1 {
+        if php_zend_type_core::value_is_positive((*insn).op1) && (*insn).inputs_count >= 1 {
             ir_use_list_add(ctx, (*insn).op1, clone);
         }
-        if (*insn).op2 > 0 && (*insn).inputs_count >= 2 {
+        if php_zend_type_core::value_is_positive((*insn).op2) && (*insn).inputs_count >= 2 {
             ir_use_list_add(ctx, (*insn).op2, clone);
         }
-        if (*insn).op3 > 0 && (*insn).inputs_count >= 3 {
+        if php_zend_type_core::value_is_positive((*insn).op3) && (*insn).inputs_count >= 3 {
             ir_use_list_add(ctx, (*insn).op3, clone);
         }
         i += 1;
@@ -534,7 +534,7 @@ unsafe fn ir_split_partially_dead_node(ctx: *mut ir_ctx, ref_: ir_ref, b: u32) -
             *(*ctx).use_edges.offset(nn as isize) = use_;
             nn += 1;
             u = (*uses.add(u as usize)).next;
-            if i > 0 {
+            if php_zend_type_core::value_is_positive(i) {
                 /* replace inputs */
                 let insn = (*ctx).ir_base.offset(use_ as isize);
                 let l = (*insn).inputs_count as ir_ref;
@@ -615,8 +615,8 @@ unsafe fn ir_gcm_schedule_late(ctx: *mut ir_ctx, ref_: ir_ref, mut b: u32) {
         if ir_gcm_is_scheduled_early(b) {
             ir_gcm_schedule_late(ctx, use_, b);
             b = *(*ctx).cfg_map.offset(use_ as isize);
-            debug_assert!(b != 0);
-        } else if b == 0 {
+            debug_assert!(php_zend_type_core::value_is_nonzero(b));
+        } else if php_zend_type_core::value_is_zero(b) {
             n += 1;
             continue;
         } else if (*(*ctx).ir_base.offset(use_ as isize)).op == IR_PHI {
@@ -626,10 +626,10 @@ unsafe fn ir_gcm_schedule_late(ctx: *mut ir_ctx, ref_: ir_ref, mut b: u32) {
             let mut q = (merge as *const ir_ref).add(1); /* MERGE inputs */
             let mut nn = (*insn).inputs_count as ir_ref - 1;
 
-            while nn > 0 {
+            while php_zend_type_core::value_is_positive(nn) {
                 if *p == ref_ {
                     b = *(*ctx).cfg_map.offset(*q as isize);
-                    lca = if lca == 0 {
+                    lca = if php_zend_type_core::value_is_zero(lca) {
                         b
                     } else {
                         ir_gcm_find_lca(ctx, lca, b)
@@ -642,7 +642,7 @@ unsafe fn ir_gcm_schedule_late(ctx: *mut ir_ctx, ref_: ir_ref, mut b: u32) {
             n += 1;
             continue;
         }
-        lca = if lca == 0 {
+        lca = if php_zend_type_core::value_is_zero(lca) {
             b
         } else {
             ir_gcm_find_lca(ctx, lca, b)
@@ -650,7 +650,7 @@ unsafe fn ir_gcm_schedule_late(ctx: *mut ir_ctx, ref_: ir_ref, mut b: u32) {
         n += 1;
     }
 
-    debug_assert!(lca != 0);
+    debug_assert!(php_zend_type_core::value_is_nonzero(lca));
     // IR_ASSERT(ir_gcm_dominates(ctx, ctx->cfg_map[ref], lca))
     #[cfg(debug_assertions)]
     {
@@ -682,8 +682,8 @@ unsafe fn ir_gcm_schedule_late(ctx: *mut ir_ctx, ref_: ir_ref, mut b: u32) {
             let use_list = (*ctx).use_lists.offset(ref_ as isize);
             let mut n = (*use_list).count;
             let mut p = (*ctx).use_edges.offset((*use_list).refs as isize);
-            // C: for (n = use_list->count, p = ...; n < 0; p++, n--)
-            while n < 0 {
+            // C: for (n = use_list->count, p = ...; php_zend_type_core::value_is_negative(n); p++, n--)
+            while php_zend_type_core::value_is_negative(n) {
                 let use_ = *p;
                 if (*(*ctx).ir_base.offset(use_ as isize)).op == IR_OVERFLOW {
                     *(*ctx).cfg_map.offset(use_ as isize) = b;
@@ -703,12 +703,12 @@ pub unsafe extern "C" fn ir_gcm(ctx: *mut ir_ctx) -> c_int {
     let mut queue_late = ::core::mem::MaybeUninit::<ir_list>::uninit();
     let queue_late = queue_late.as_mut_ptr();
 
-    debug_assert!(!(*ctx).cfg_map.is_null());
+    debug_assert!(php_zend_type_core::ptr_is_present((*ctx).cfg_map.is_null()));
     let _blocks = (*ctx).cfg_map;
 
     ir_list_init(queue_early, (*ctx).insns_count as u32);
 
-    if (*ctx).cfg_blocks_count == 1 {
+    if php_zend_type_core::value_is_one((*ctx).cfg_blocks_count) {
         let mut ref_ = (*(*ctx).cfg_blocks.add(1)).end;
         loop {
             let insn = (*ctx).ir_base.offset(ref_ as isize);
@@ -718,7 +718,7 @@ pub unsafe extern "C" fn ir_gcm(ctx: *mut ir_ctx) -> c_int {
                 ir_list_push_unchecked(queue_early, ref_);
             }
             ref_ = (*insn).op1; /* control predecessor */
-            if ref_ == 1 {
+            if php_zend_type_core::value_is_one(ref_) {
                 break; /* IR_START */
             }
         }
@@ -727,7 +727,7 @@ pub unsafe extern "C" fn ir_gcm(ctx: *mut ir_ctx) -> c_int {
         let use_list = (*ctx).use_lists.offset(1);
         let mut n = (*use_list).count;
         let mut p = (*ctx).use_edges.offset((*use_list).refs as isize);
-        while n > 0 {
+        while php_zend_type_core::value_is_positive(n) {
             ref_ = *p;
             let use_insn = (*ctx).ir_base.offset(ref_ as isize);
             if (*use_insn).op == IR_PARAM || (*use_insn).op == IR_VAR {
@@ -748,9 +748,9 @@ pub unsafe extern "C" fn ir_gcm(ctx: *mut ir_ctx) -> c_int {
             let insn = (*ctx).ir_base.offset(ref_ as isize);
             let mut n = (*insn).inputs_count as ir_ref;
             let mut p = (insn as *const ir_ref).add(1);
-            while n > 0 {
+            while php_zend_type_core::value_is_positive(n) {
                 ref_ = *p;
-                if ref_ > 0 && *_blocks.offset(ref_ as isize) == 0 {
+                if php_zend_type_core::value_is_positive(ref_) && *_blocks.offset(ref_ as isize) == 0 {
                     *_blocks.offset(ref_ as isize) = 1;
                     ir_list_push_unchecked(queue_early, ref_);
                 }
@@ -769,7 +769,7 @@ pub unsafe extern "C" fn ir_gcm(ctx: *mut ir_ctx) -> c_int {
     /* pin and collect control and control depended (PARAM, VAR, PI) instructions */
     let mut b = (*ctx).cfg_blocks_count;
     let mut bb = (*ctx).cfg_blocks.add(b as usize);
-    while b > 0 {
+    while php_zend_type_core::value_is_positive(b) {
         debug_assert!((*bb).flags & IR_BB_UNREACHABLE == 0);
         let mut ref_ = (*bb).end;
 
@@ -804,7 +804,7 @@ pub unsafe extern "C" fn ir_gcm(ctx: *mut ir_ctx) -> c_int {
         let mut n = (*use_list).count;
         if n > 1 {
             let mut p = (*ctx).use_edges.offset((*use_list).refs as isize);
-            while n > 0 {
+            while php_zend_type_core::value_is_positive(n) {
                 ref_ = *p;
                 let use_insn = (*ctx).ir_base.offset(ref_ as isize);
                 if (*use_insn).op == IR_PHI || (*use_insn).op == IR_PI {
@@ -833,15 +833,15 @@ pub unsafe extern "C" fn ir_gcm(ctx: *mut ir_ctx) -> c_int {
     }
 
     let mut n = ir_list_len(queue_early);
-    while n > 0 {
+    while php_zend_type_core::value_is_positive(n) {
         n -= 1;
         let mut ref_ = ir_list_at(queue_early, n);
         let insn = (*ctx).ir_base.offset(ref_ as isize);
         let mut k = (*insn).inputs_count as ir_ref - 1;
         let mut p = (insn as *const ir_ref).add(2);
-        while k > 0 {
+        while php_zend_type_core::value_is_positive(k) {
             ref_ = *p;
-            if ref_ > 0 && *_blocks.offset(ref_ as isize) == 0 {
+            if php_zend_type_core::value_is_positive(ref_) && *_blocks.offset(ref_ as isize) == 0 {
                 ir_gcm_schedule_early(ctx, ref_, queue_late);
             }
             p = p.add(1);
@@ -856,7 +856,7 @@ pub unsafe extern "C" fn ir_gcm(ctx: *mut ir_ctx) -> c_int {
     (*ctx).data = data as *mut c_void;
 
     let mut n = ir_list_len(queue_late);
-    while n > 0 {
+    while php_zend_type_core::value_is_positive(n) {
         n -= 1;
         let ref_ = ir_list_at(queue_late, n);
         let b = *(*ctx).cfg_map.offset(ref_ as isize);
@@ -891,13 +891,13 @@ unsafe fn ir_xlat_binding(ctx: *mut ir_ctx, _xlat: *mut ir_ref) {
     let mut pos: u32 = 0;
     let mut b1 = (*binding).data as *mut ir_hashtab_bucket;
     let mut b2 = (*binding).data as *mut ir_hashtab_bucket;
-    while n1 > 0 {
+    while php_zend_type_core::value_is_positive(n1) {
         let mut key = (*b1).key;
         debug_assert!((key as ir_ref) < (*ctx).insns_count);
         if *_xlat.offset(key as isize) != 0 {
             key = *_xlat.offset(key as isize) as u32;
             (*b2).key = key;
-            if (*b1).val > 0 {
+            if php_zend_type_core::value_is_positive((*b1).val) {
                 debug_assert!(*_xlat.offset((*b1).val as isize) != 0);
                 (*b2).val = *_xlat.offset((*b1).val as isize);
             } else {
@@ -935,12 +935,12 @@ unsafe fn ir_is_good_bb_order(
     let n = (*insn).inputs_count as u32;
     let mut p = (insn as *const ir_ref).add(1);
 
-    if n == 1 {
+    if php_zend_type_core::value_is_one(n) {
         return *(*ctx).cfg_map.offset(*p as isize) < b;
     } else {
         debug_assert!(n > 1);
         let mut n = n;
-        while n > 0 {
+        while php_zend_type_core::value_is_positive(n) {
             let input = *p;
 
             if !ir_is_const_ref(input) {
@@ -984,7 +984,7 @@ unsafe fn ir_fix_bb_order(ctx: *mut ir_ctx, _prev: *mut ir_ref, _next: *mut ir_r
             let b = ir_worklist_peek(worklist) as u32;
             let bb = (*ctx).cfg_blocks.add(b as usize);
             let mut n = (*bb).successors_count as ir_ref;
-            if n == 1 {
+            if php_zend_type_core::value_is_one(n) {
                 let succ = *(*ctx).cfg_edges.add((*bb).successors as usize);
                 if ir_bitset_in((*worklist).visited, succ) {
                     /* already processed */
@@ -1028,7 +1028,7 @@ unsafe fn ir_fix_bb_order(ctx: *mut ir_ctx, _prev: *mut ir_ref, _next: *mut ir_r
                         }
                     {
                         /* "side" entry of irreducible loop (ignore) */
-                    } else if best == 0 {
+                    } else if php_zend_type_core::value_is_zero(best) {
                         best = succ;
                         best_loop_depth =
                             (*(*ctx).cfg_blocks.add(best as usize)).loop_depth;
@@ -1041,11 +1041,11 @@ unsafe fn ir_fix_bb_order(ctx: *mut ir_ctx, _prev: *mut ir_ref, _next: *mut ir_r
                             (*(*ctx).cfg_blocks.add(best as usize)).loop_depth;
                     }
                     n -= 1;
-                    if n == 0 {
+                    if php_zend_type_core::value_is_zero(n) {
                         break;
                     }
                 }
-                if best != 0 {
+                if php_zend_type_core::value_is_nonzero(best) {
                     ir_worklist_push(worklist, best as ir_ref);
                     continue 'next;
                 }
@@ -1059,7 +1059,7 @@ unsafe fn ir_fix_bb_order(ctx: *mut ir_ctx, _prev: *mut ir_ref, _next: *mut ir_r
             break 'next;
         }
     }
-    debug_assert!(count == 1);
+    debug_assert!(php_zend_type_core::value_is_one(count));
     *xlat.add(0) = 0;
     ir_worklist_free(worklist);
 
@@ -1070,18 +1070,18 @@ unsafe fn ir_fix_bb_order(ctx: *mut ir_ctx, _prev: *mut ir_ref, _next: *mut ir_r
         (*bb).dom_parent = *xlat.add((*bb).dom_parent as usize); // idom
         (*bb).loop_header = *xlat.add((*bb).loop_header as usize);
         let mut n = (*bb).successors_count as ir_ref;
-        if n > 0 {
+        if php_zend_type_core::value_is_positive(n) {
             let mut q = (*ctx).cfg_edges.add((*bb).successors as usize);
-            while n > 0 {
+            while php_zend_type_core::value_is_positive(n) {
                 *q = *xlat.add(*q as usize);
                 q = q.add(1);
                 n -= 1;
             }
         }
         n = (*bb).predecessors_count as ir_ref;
-        if n > 0 {
+        if php_zend_type_core::value_is_positive(n) {
             let mut q = (*ctx).cfg_edges.add((*bb).predecessors as usize);
-            while n > 0 {
+            while php_zend_type_core::value_is_positive(n) {
                 *q = *xlat.add(*q as usize);
                 q = q.add(1);
                 n -= 1;
@@ -1130,7 +1130,7 @@ unsafe fn ir_schedule_topsort(
         if (*end_insn).op == IR_IF {
             /* Move condition closer to IF */
             let input = (*end_insn).op2;
-            if input > 0
+            if php_zend_type_core::value_is_positive(input)
                 && *(*ctx).cfg_map.offset(input as isize) == b
                 && *_xlat.offset(input as isize) == 0
                 && *_prev.offset(j as isize) != input
@@ -1163,11 +1163,11 @@ unsafe fn ir_schedule_topsort(
             let n = (*insn).inputs_count as ir_ref;
             let mut j = n;
             let mut p = (insn as *const ir_ref).add(1);
-            while j > 0 {
+            while php_zend_type_core::value_is_positive(j) {
                 let input = *p;
                 if *_xlat.offset(input as isize) == 0 {
                     /* input is not scheduled yet */
-                    if input > 0 {
+                    if php_zend_type_core::value_is_positive(input) {
                         if *(*ctx).cfg_map.offset(input as isize) == b {
                             /* "input" should be before "i" to satisfy dependency */
                             /* remove "input" */
@@ -1243,7 +1243,7 @@ pub unsafe extern "C" fn ir_schedule(ctx: *mut ir_ctx) -> c_int {
     let mut use_list = (*ctx).use_lists.offset(i as isize);
     while i < (*ctx).insns_count {
         b = *(*ctx).cfg_map.offset(i as isize);
-        if b != 0 {
+        if php_zend_type_core::value_is_nonzero(b) {
             use_edges_count += (*use_list).count;
             bb = (*ctx).cfg_blocks.add(b as usize);
             if i != (*bb).start && i != (*bb).end {
@@ -1288,7 +1288,7 @@ pub unsafe extern "C" fn ir_schedule(ctx: *mut ir_ctx) -> c_int {
         (*bb).start = insns_count;
         let mut insn = (*ctx).ir_base.offset(i as isize);
         if (*insn).op == IR_BEGIN {
-            if (*insn).op2 != 0 {
+            if php_zend_type_core::value_is_nonzero((*insn).op2) {
                 consts_count += ir_count_constant(_xlat, (*insn).op2);
             }
         } else if (*insn).op == IR_CASE_VAL {
@@ -1324,7 +1324,7 @@ pub unsafe extern "C" fn ir_schedule(ctx: *mut ir_ctx) -> c_int {
                 insns_count += ir_insn_inputs_to_len((n + 1) as u32) as ir_ref;
                 let mut j = n;
                 let mut p = (insn as *const ir_ref).add(2);
-                while j > 0 {
+                while php_zend_type_core::value_is_positive(j) {
                     let input = *p;
                     if input < IR_TRUE {
                         consts_count += ir_count_constant(_xlat, input);
@@ -1343,7 +1343,7 @@ pub unsafe extern "C" fn ir_schedule(ctx: *mut ir_ctx) -> c_int {
                 let mut count = (*use_list).count;
                 let mut phis = *_prev.offset(i as isize);
 
-                while count > 0 {
+                while php_zend_type_core::value_is_positive(count) {
                     let use_ = *p;
                     let use_insn = (*ctx).ir_base.offset(use_ as isize);
                     if *_xlat.offset(use_ as isize) == 0
@@ -1379,7 +1379,7 @@ pub unsafe extern "C" fn ir_schedule(ctx: *mut ir_ctx) -> c_int {
                                     ir_insn_inputs_to_len((n + 1) as u32) as ir_ref;
                                 let mut j = n;
                                 let mut q = (use_insn as *const ir_ref).add(2);
-                                while j > 0 {
+                                while php_zend_type_core::value_is_positive(j) {
                                     let input = *q;
                                     if input < IR_TRUE {
                                         consts_count += ir_count_constant(_xlat, input);
@@ -1435,7 +1435,7 @@ pub unsafe extern "C" fn ir_schedule(ctx: *mut ir_ctx) -> c_int {
         let mut changed = false;
 
         i = 1;
-        while i != 0 {
+        while php_zend_type_core::value_is_nonzero(i) {
             if *_xlat.offset(i as isize) != i {
                 changed = true;
                 break;
@@ -1530,7 +1530,7 @@ pub unsafe extern "C" fn ir_schedule(ctx: *mut ir_ctx) -> c_int {
     let mut prev_ref: ir_ref = 0;
     use_edges_count = 0;
     i = 1;
-    while i != 0 {
+    while php_zend_type_core::value_is_nonzero(i) {
         let new_ref = *_xlat.offset(i as isize);
         *map.offset(new_ref as isize) = *(*ctx).cfg_map.offset(i as isize);
         *_prev.offset(new_ref as isize) = prev_ref;
@@ -1539,7 +1539,7 @@ pub unsafe extern "C" fn ir_schedule(ctx: *mut ir_ctx) -> c_int {
         let use_list = (*ctx).use_lists.offset(i as isize);
         let mut n = (*use_list).count;
         let mut k: ir_ref = 0;
-        if n == 1 {
+        if php_zend_type_core::value_is_one(n) {
             let ref_ = *(*ctx).use_edges.offset((*use_list).refs as isize);
             if *_xlat.offset(ref_ as isize) != 0 {
                 *edges = *_xlat.offset(ref_ as isize);
@@ -1548,7 +1548,7 @@ pub unsafe extern "C" fn ir_schedule(ctx: *mut ir_ctx) -> c_int {
             }
         } else {
             let mut p = (*ctx).use_edges.offset((*use_list).refs as isize);
-            while n != 0 {
+            while php_zend_type_core::value_is_nonzero(n) {
                 n -= 1;
                 let ref_ = *p;
                 if *_xlat.offset(ref_ as isize) != 0 {
@@ -1580,7 +1580,7 @@ pub unsafe extern "C" fn ir_schedule(ctx: *mut ir_ctx) -> c_int {
             }
             1 => {
                 (*new_insn).op1 = *_xlat.offset((*insn).op1 as isize);
-                if (*new_insn).op == IR_BEGIN && (*insn).op2 != 0 {
+                if (*new_insn).op == IR_BEGIN && php_zend_type_core::value_is_nonzero((*insn).op2) {
                     (*new_insn).op2 = *_xlat.offset((*insn).op2 as isize);
                 } else {
                     (*new_insn).op2 = (*insn).op2;
@@ -1623,7 +1623,7 @@ pub unsafe extern "C" fn ir_schedule(ctx: *mut ir_ctx) -> c_int {
                 let mut j = n;
                 let mut p = (insn as *const ir_ref).add(1);
                 let mut q = (new_insn as *mut ir_ref).add(1);
-                while j > 0 {
+                while php_zend_type_core::value_is_positive(j) {
                     *q = *_xlat.offset(*p as isize);
                     p = p.add(1);
                     q = q.add(1);
@@ -1637,13 +1637,13 @@ pub unsafe extern "C" fn ir_schedule(ctx: *mut ir_ctx) -> c_int {
     /* Update list of terminators (IR_OPND_CONTROL_REF) */
     let mut insn = base.offset(1);
     let mut ref_ = (*insn).op1;
-    if ref_ != 0 {
+    if php_zend_type_core::value_is_nonzero(ref_) {
         ref_ = *_xlat.offset(ref_ as isize);
         (*insn).op1 = ref_;
         loop {
             insn = base.offset(ref_ as isize);
             ref_ = (*insn).op3;
-            if ref_ == 0 {
+            if php_zend_type_core::value_is_zero(ref_) {
                 break;
             }
             ref_ = *_xlat.offset(ref_ as isize);
@@ -1651,7 +1651,7 @@ pub unsafe extern "C" fn ir_schedule(ctx: *mut ir_ctx) -> c_int {
         }
     }
 
-    if !(*ctx).binding.is_null() {
+    if php_zend_type_core::ptr_is_present((*ctx).binding.is_null()) {
         ir_xlat_binding(ctx, _xlat);
     }
 

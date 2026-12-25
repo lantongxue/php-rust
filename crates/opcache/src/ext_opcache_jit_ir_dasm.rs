@@ -242,15 +242,15 @@ pub unsafe extern "C" fn dasm_free(Dst: *mut *mut dasm_State) {
     let mut i: c_int = 0;
     while i < (*d).maxsection {
         let sec = (*d).sections.as_mut_ptr().add(i as usize);
-        if !(*sec).buf.is_null() {
+        if php_zend_type_core::ptr_is_present((*sec).buf.is_null()) {
             dasm_m_free((*sec).buf as *mut c_void);
         }
         i += 1;
     }
-    if !(*d).pclabels.is_null() {
+    if php_zend_type_core::ptr_is_present((*d).pclabels.is_null()) {
         dasm_m_free((*d).pclabels as *mut c_void);
     }
-    if !(*d).lglabels.is_null() {
+    if php_zend_type_core::ptr_is_present((*d).lglabels.is_null()) {
         dasm_m_free((*d).lglabels as *mut c_void);
     }
     dasm_m_free(d as *mut c_void);
@@ -306,7 +306,7 @@ pub unsafe extern "C" fn dasm_setup(
     (*d).status = DASM_S_OK;
     (*d).section = (*d).sections.as_mut_ptr();
     ::core::ptr::write_bytes((*d).lglabels as *mut u8, 0, (*d).lgsize);
-    if !(*d).pclabels.is_null() {
+    if php_zend_type_core::ptr_is_present((*d).pclabels.is_null()) {
         ::core::ptr::write_bytes((*d).pclabels as *mut u8, 0, (*d).pcsize);
     }
     let mut i: c_int = 0;
@@ -379,8 +379,8 @@ pub unsafe extern "C" fn dasm_put(
             match action {
                 DASM_DISP => {
                     let mut fall = true;
-                    if n == 0 {
-                        if mrm < 0 {
+                    if php_zend_type_core::value_is_zero(n) {
+                        if php_zend_type_core::value_is_negative(mrm) {
                             mrm = *p.offset(-2) as c_int;
                         }
                         if (mrm & 7) != 5 {
@@ -474,7 +474,7 @@ pub unsafe extern "C" fn dasm_put(
                     if n <= 246 {
                         // Bkwd rel or global: putrel.
                         n = *pl;
-                        if n < 0 {
+                        if php_zend_type_core::value_is_negative(n) {
                             *b.offset(pos as isize) = -n;
                         } else {
                             *b.offset(pos as isize) = n;
@@ -483,7 +483,7 @@ pub unsafe extern "C" fn dasm_put(
                     } else {
                         pl = pl.offset(-246);
                         n = *pl;
-                        if n < 0 {
+                        if php_zend_type_core::value_is_negative(n) {
                             n = 0;
                         }
                         // linkrel
@@ -505,7 +505,7 @@ pub unsafe extern "C" fn dasm_put(
                         (*d).pclabels.offset(ap.arg::<c_int>() as isize);
                     // putrel
                     let n: c_int = *pl;
-                    if n < 0 {
+                    if php_zend_type_core::value_is_negative(n) {
                         *b.offset(pos as isize) = -n;
                     } else {
                         *b.offset(pos as isize) = n;
@@ -526,7 +526,7 @@ pub unsafe extern "C" fn dasm_put(
                     p = p.add(1);
                     // putlabel
                     let mut n: c_int = *pl;
-                    while n > 0 {
+                    while php_zend_type_core::value_is_positive(n) {
                         let pb: *mut c_int = dasm_pos2ptr(d, n);
                         n = *pb;
                         *pb = pos;
@@ -540,7 +540,7 @@ pub unsafe extern "C" fn dasm_put(
                         (*d).pclabels.offset(ap.arg::<c_int>() as isize);
                     // putlabel
                     let mut n: c_int = *pl;
-                    while n > 0 {
+                    while php_zend_type_core::value_is_positive(n) {
                         let pb: *mut c_int = dasm_pos2ptr(d, n);
                         n = *pb;
                         *pb = pos;
@@ -603,7 +603,7 @@ pub unsafe extern "C" fn dasm_link(
             let mut n: c_int = *(*d).lglabels.offset(idx as isize);
             // Undefined label: collapse rel chain
             // and replace with marker (< 0).
-            while n > 0 {
+            while php_zend_type_core::value_is_positive(n) {
                 let pb: *mut c_int = dasm_pos2ptr(d, n);
                 n = *pb;
                 *pb = -idx;
@@ -646,10 +646,10 @@ pub unsafe extern "C" fn dasm_link(
                         } else {
                             0
                         };
-                        if shrink != 0 {
+                        if php_zend_type_core::value_is_nonzero(shrink) {
                             // Shrinkable branch opcode?
                             let lpos: c_int = *b.offset(pos as isize);
-                            if lpos < 0 {
+                            if php_zend_type_core::value_is_negative(lpos) {
                                 shrink = 0; // noshrink: ext global
                             } else {
                                 let mut lofs: c_int =
@@ -689,9 +689,9 @@ pub unsafe extern "C" fn dasm_link(
                         } else {
                             0
                         };
-                        if shrink != 0 {
+                        if php_zend_type_core::value_is_nonzero(shrink) {
                             let lpos: c_int = *b.offset(pos as isize);
-                            if lpos < 0 {
+                            if php_zend_type_core::value_is_negative(lpos) {
                                 shrink = 0;
                             } else {
                                 let mut lofs: c_int =
@@ -878,7 +878,7 @@ pub unsafe extern "C" fn dasm_encode(
                 // from IMM_DB/IMM_WB likewise.
                 match action {
                     DASM_DISP => {
-                        if mark.is_null() {
+                        if php_zend_type_core::ptr_is_absent(mark.is_null()) {
                             mark = cp;
                         }
                         let mm: *mut u8 = mark;
@@ -888,7 +888,7 @@ pub unsafe extern "C" fn dasm_encode(
                             mark = ::core::ptr::null_mut();
                         }
                         let mut brk = false;
-                        if n == 0 {
+                        if php_zend_type_core::value_is_zero(n) {
                             let mut mrm: c_int = (*mm.offset(-1) & 7) as c_int;
                             if mrm == 4 {
                                 mrm = (*mm & 7) as c_int;
@@ -921,7 +921,7 @@ pub unsafe extern "C" fn dasm_encode(
                             == 0
                         {
                             // db:
-                            if mark.is_null() {
+                            if php_zend_type_core::ptr_is_absent(mark.is_null()) {
                                 mark = cp;
                             }
                             *mark.offset(-2) = (*mark.offset(-2)).wrapping_add(2);
@@ -941,7 +941,7 @@ pub unsafe extern "C" fn dasm_encode(
                             == 0
                         {
                             // goto db
-                            if mark.is_null() {
+                            if php_zend_type_core::ptr_is_absent(mark.is_null()) {
                                 mark = cp;
                             }
                             *mark.offset(-2) = (*mark.offset(-2)).wrapping_add(2);
@@ -979,7 +979,7 @@ pub unsafe extern "C" fn dasm_encode(
                                 }
                                 *ex.offset(-1) = *ex;
                             }
-                            if !mark.is_null() {
+                            if php_zend_type_core::ptr_is_present(mark.is_null()) {
                                 mark = mark.offset(-1);
                             }
                             cp = cp.offset(-1);
@@ -998,7 +998,7 @@ pub unsafe extern "C" fn dasm_encode(
                     }
                     DASM_REL_LG => {
                         p = p.add(1);
-                        if n >= 0 {
+                        if php_zend_type_core::value_is_nonnegative(n) {
                             // goto rel_pc
                             let shrink: c_int = *b;
                             b = b.add(1);
@@ -1015,7 +1015,7 @@ pub unsafe extern "C" fn dasm_encode(
                                     - ((cp as isize - base as isize) as c_int
                                         + 4
                                         - shrink);
-                                if shrink == 0 {
+                                if php_zend_type_core::value_is_zero(shrink) {
                                     dasmd(&mut cp, n);
                                 } else {
                                     if shrink == 4 {
@@ -1063,7 +1063,7 @@ pub unsafe extern "C" fn dasm_encode(
                                 - ((cp as isize - base as isize) as c_int
                                     + 4
                                     - shrink);
-                            if shrink == 0 {
+                            if php_zend_type_core::value_is_zero(shrink) {
                                 dasmd(&mut cp, n); // goto wd
                             } else {
                                 if shrink == 4 {
@@ -1078,7 +1078,7 @@ pub unsafe extern "C" fn dasm_encode(
                     }
                     DASM_IMM_LG => {
                         p = p.add(1);
-                        if n < 0 {
+                        if php_zend_type_core::value_is_negative(n) {
                             cp = dasma_(
                                 cp,
                                 *(*d).globals.offset((-n - 10) as isize)
@@ -1128,7 +1128,7 @@ pub unsafe extern "C" fn dasm_encode(
                         loop {
                             let c: c_int = n;
                             n = n.wrapping_sub(1);
-                            if c == 0 {
+                            if php_zend_type_core::value_is_zero(c) {
                                 break;
                             }
                             *cp = fill as u8;
@@ -1158,10 +1158,10 @@ pub unsafe extern "C" fn dasm_getpclabel(
     let d: *mut dasm_State = *Dst;
     if (pc as usize) * ::core::mem::size_of::<c_int>() < (*d).pcsize {
         let pos: c_int = *(*d).pclabels.offset(pc as isize);
-        if pos < 0 {
+        if php_zend_type_core::value_is_negative(pos) {
             return *dasm_pos2ptr(d, -pos);
         }
-        if pos > 0 {
+        if php_zend_type_core::value_is_positive(pos) {
             return -1; // Undefined.
         }
     }

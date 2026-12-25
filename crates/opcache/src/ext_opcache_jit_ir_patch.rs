@@ -173,7 +173,7 @@ unsafe fn ir_patch_code(
         }
         p = p.add(_asm_x86_inslen(p) as usize);
     }
-    if ret != 0 {
+    if php_zend_type_core::value_is_nonzero(ret) {
         ir_mem_flush(code as *mut c_void, size);
     }
     ret
@@ -189,7 +189,7 @@ pub unsafe extern "C" fn ir_patch(
 ) -> c_int {
     let mut ret: c_int = 0;
 
-    if jmp_table_size != 0 {
+    if php_zend_type_core::value_is_nonzero(jmp_table_size) {
         let mut jmp_slot = (code as *const u8)
             .add(ir_aligned_size(size, ::core::mem::size_of::<*const c_void>()))
             as *mut *const c_void;
@@ -200,7 +200,7 @@ pub unsafe extern "C" fn ir_patch(
             }
             jmp_slot = jmp_slot.add(1);
             jmp_table_size -= 1;
-            if jmp_table_size == 0 {
+            if php_zend_type_core::value_is_zero(jmp_table_size) {
                 break;
             }
         }

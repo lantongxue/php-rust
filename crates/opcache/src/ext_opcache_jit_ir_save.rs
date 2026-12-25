@@ -21,7 +21,7 @@ pub unsafe extern "C" fn ir_print_proto(
     func_proto: ir_ref,
     f: *mut libc::FILE,
 ) {
-    if func_proto != 0 {
+    if php_zend_type_core::value_is_nonzero(func_proto) {
         let proto = ir_get_str(ctx, func_proto) as *const ir_proto_t;
         ir_print_proto_ex(
             (*proto).flags,
@@ -67,7 +67,7 @@ pub unsafe extern "C" fn ir_print_proto_ex(
     f: *mut libc::FILE,
 ) {
     fprintf(f, c"(".as_ptr());
-    if params_count > 0 {
+    if php_zend_type_core::value_is_positive(params_count) {
         fprintf(
             f,
             c"%s".as_ptr(),
@@ -154,7 +154,7 @@ unsafe fn ir_save_dessa_moves(
     bb: *mut ir_block,
     f: *mut libc::FILE,
 ) {
-    debug_assert!((*bb).successors_count == 1);
+    debug_assert!(php_zend_type_core::value_is_one((*bb).successors_count));
     let succ = *(*ctx).cfg_edges.add((*bb).successors as usize);
     let succ_bb = (*ctx).cfg_blocks.add(succ as usize);
     debug_assert!((*succ_bb).predecessors_count > 1);
@@ -163,7 +163,7 @@ unsafe fn ir_save_dessa_moves(
 
     let mut i = (*use_list).count;
     let mut p = (*ctx).use_edges.add((*use_list).refs as usize);
-    while i > 0 {
+    while php_zend_type_core::value_is_positive(i) {
         let use_ref = *p;
         let use_insn = (*ctx).ir_base.add(use_ref as usize);
         if (*use_insn).op == IR_PHI {
@@ -184,7 +184,7 @@ unsafe fn ir_save_dessa_moves(
                 i -= 1;
                 continue;
             }
-            if !(*ctx).regs.is_null() {
+            if php_zend_type_core::ptr_is_present((*ctx).regs.is_null()) {
                 let regs = (*(*ctx).regs.add(use_ref as usize)).as_ptr();
                 let reg = *regs.add(k as usize);
                 if reg != IR_REG_NONE {
@@ -209,7 +209,7 @@ unsafe fn ir_save_dessa_moves(
                 use_ref,
                 *(*ctx).vregs.add(use_ref as usize),
             );
-            if !(*ctx).regs.is_null() {
+            if php_zend_type_core::ptr_is_present((*ctx).regs.is_null()) {
                 let reg = (*(*ctx).regs.add(use_ref as usize))[0];
                 if reg != IR_REG_NONE {
                     fprintf(
@@ -306,7 +306,7 @@ pub unsafe extern "C" fn ir_save(
         let mut first: bool;
 
         if save_flags & IR_SAVE_CFG != 0
-            && !(*ctx).cfg_map.is_null()
+            && php_zend_type_core::ptr_is_present((*ctx).cfg_map.is_null())
             && *(*ctx).cfg_map.add(i as usize) as i32 > 0
             && (*(*ctx)
                 .cfg_blocks
@@ -320,7 +320,7 @@ pub unsafe extern "C" fn ir_save(
             if (*bb).flags & IR_BB_UNREACHABLE != 0 {
                 fprintf(f, c", U".as_ptr());
             }
-            if (*bb).dom_parent > 0 {
+            if php_zend_type_core::value_is_positive((*bb).dom_parent) {
                 fprintf(
                     f,
                     c", idom=BB%d(%d)".as_ptr(),
@@ -328,9 +328,9 @@ pub unsafe extern "C" fn ir_save(
                     (*bb).dom_depth,
                 );
             }
-            if (*bb).loop_depth != 0 {
+            if php_zend_type_core::value_is_nonzero((*bb).loop_depth) {
                 if (*bb).flags & IR_BB_LOOP_HEADER != 0 {
-                    if (*bb).loop_header > 0 {
+                    if php_zend_type_core::value_is_positive((*bb).loop_header) {
                         fprintf(
                             f,
                             c", loop=HDR,BB%d(%d)".as_ptr(),
@@ -338,11 +338,11 @@ pub unsafe extern "C" fn ir_save(
                             (*bb).loop_depth,
                         );
                     } else {
-                        debug_assert!((*bb).loop_depth == 1);
+                        debug_assert!(php_zend_type_core::value_is_one((*bb).loop_depth));
                         fprintf(f, c", loop=HDR(%d)".as_ptr(), (*bb).loop_depth);
                     }
                 } else {
-                    debug_assert!((*bb).loop_header > 0);
+                    debug_assert!(php_zend_type_core::value_is_positive((*bb).loop_header));
                     fprintf(
                         f,
                         c", loop=BB%d(%d)".as_ptr(),
@@ -354,7 +354,7 @@ pub unsafe extern "C" fn ir_save(
             if (*bb).flags & IR_BB_IRREDUCIBLE_LOOP != 0 {
                 fprintf(f, c", IRREDUCIBLE".as_ptr());
             }
-            if (*bb).predecessors_count != 0 {
+            if php_zend_type_core::value_is_nonzero((*bb).predecessors_count) {
                 fprintf(
                     f,
                     c", pred(%d)=[BB%d".as_ptr(),
@@ -374,7 +374,7 @@ pub unsafe extern "C" fn ir_save(
                 }
                 fprintf(f, c"]".as_ptr());
             }
-            if (*bb).successors_count != 0 {
+            if php_zend_type_core::value_is_nonzero((*bb).successors_count) {
                 fprintf(
                     f,
                     c", succ(%d)=[BB%d".as_ptr(),
@@ -406,7 +406,7 @@ pub unsafe extern "C" fn ir_save(
                     i,
                 );
                 if save_flags & IR_SAVE_REGS != 0 {
-                    if !(*ctx).vregs.is_null()
+                    if php_zend_type_core::ptr_is_present((*ctx).vregs.is_null())
                         && *(*ctx).vregs.add(i as usize) != 0
                     {
                         fprintf(
@@ -415,7 +415,7 @@ pub unsafe extern "C" fn ir_save(
                             *(*ctx).vregs.add(i as usize),
                         );
                     }
-                    if !(*ctx).regs.is_null() {
+                    if php_zend_type_core::ptr_is_present((*ctx).regs.is_null()) {
                         let reg = (*(*ctx).regs.add(i as usize))[0];
                         if reg != IR_REG_NONE {
                             fprintf(
@@ -446,7 +446,7 @@ pub unsafe extern "C" fn ir_save(
                     i,
                 );
                 if save_flags & IR_SAVE_REGS != 0 {
-                    if !(*ctx).vregs.is_null()
+                    if php_zend_type_core::ptr_is_present((*ctx).vregs.is_null())
                         && *(*ctx).vregs.add(i as usize) != 0
                     {
                         fprintf(
@@ -455,7 +455,7 @@ pub unsafe extern "C" fn ir_save(
                             *(*ctx).vregs.add(i as usize),
                         );
                     }
-                    if !(*ctx).regs.is_null() {
+                    if php_zend_type_core::ptr_is_present((*ctx).regs.is_null()) {
                         let reg = (*(*ctx).regs.add(i as usize))[0];
                         if reg != IR_REG_NONE {
                             fprintf(
@@ -498,7 +498,7 @@ pub unsafe extern "C" fn ir_save(
         while j <= n {
             let opnd_kind = ir_opnd_kind(flags, j);
             let ref_ = *p;
-            if ref_ != 0 {
+            if php_zend_type_core::value_is_nonzero(ref_) {
                 match opnd_kind {
                     IR_OPND_DATA => {
                         if ir_is_const_ref(ref_) {
@@ -523,8 +523,8 @@ pub unsafe extern "C" fn ir_save(
                             );
                         }
                         if save_flags & IR_SAVE_REGS != 0 {
-                            if !(*ctx).vregs.is_null()
-                                && ref_ > 0
+                            if php_zend_type_core::ptr_is_present((*ctx).vregs.is_null())
+                                && php_zend_type_core::value_is_positive(ref_)
                                 && *(*ctx).vregs.add(ref_ as usize) != 0
                             {
                                 fprintf(
@@ -533,7 +533,7 @@ pub unsafe extern "C" fn ir_save(
                                     *(*ctx).vregs.add(ref_ as usize),
                                 );
                             }
-                            if !(*ctx).regs.is_null() {
+                            if php_zend_type_core::ptr_is_present((*ctx).regs.is_null()) {
                                 let regs =
                                     (*(*ctx).regs.add(i as usize)).as_ptr();
                                 let reg = *regs.add(j as usize);
@@ -604,8 +604,8 @@ pub unsafe extern "C" fn ir_save(
                         // C does not clear `first` here.
                     }
                     IR_OPND_PROB | IR_OPND_NUM => {
-                        // IR_OPND_PROB with ref == 0 is unreachable
-                        // here (ref != 0); C falls through to NUM.
+                        // IR_OPND_PROB with php_zend_type_core::value_is_zero(ref) is unreachable
+                        // here (php_zend_type_core::value_is_nonzero(ref)); C falls through to NUM.
                         fprintf(
                             f,
                             if first {
@@ -665,7 +665,7 @@ pub unsafe extern "C" fn ir_save(
         }
         if first {
             fprintf(f, c";".as_ptr());
-        } else if !(*ctx).value_params.is_null()
+        } else if php_zend_type_core::ptr_is_present((*ctx).value_params.is_null())
             && (*insn).op == IR_PARAM
             && (*(*ctx).value_params.add(((*insn).op3 - 1) as usize)).align != 0
         {
@@ -681,18 +681,18 @@ pub unsafe extern "C" fn ir_save(
         first = true;
         if (flags & IR_OP_FLAG_DATA != 0
             || (flags & IR_OP_FLAG_MEM != 0 && (*insn).type_ != IR_VOID))
-            && !(*ctx).binding.is_null()
+            && php_zend_type_core::ptr_is_present((*ctx).binding.is_null())
         {
             let var = ir_binding_find(ctx, i);
-            if var != 0 {
-                debug_assert!(var < 0);
+            if php_zend_type_core::value_is_nonzero(var) {
+                debug_assert!(php_zend_type_core::value_is_negative(var));
                 fprintf(f, c" # BIND(0x%x);".as_ptr(), -var as c_uint);
                 first = false;
             }
         }
 
         if save_flags & IR_SAVE_CFG_MAP != 0
-            && !(*ctx).cfg_map.is_null()
+            && php_zend_type_core::ptr_is_present((*ctx).cfg_map.is_null())
             && *(*ctx).cfg_map.add(i as usize) > 0
         {
             if first {
@@ -706,7 +706,7 @@ pub unsafe extern "C" fn ir_save(
             );
         }
 
-        if save_flags & IR_SAVE_RULES != 0 && !(*ctx).rules.is_null() {
+        if save_flags & IR_SAVE_RULES != 0 && php_zend_type_core::ptr_is_present((*ctx).rules.is_null()) {
             let rule = *(*ctx).rules.add(i as usize);
             let id = rule & IR_RULE_MASK;
             if first {
@@ -736,7 +736,7 @@ pub unsafe extern "C" fn ir_save(
         }
 
         if save_flags & IR_SAVE_USE_LISTS != 0
-            && !(*ctx).use_lists.is_null()
+            && php_zend_type_core::ptr_is_present((*ctx).use_lists.is_null())
             && (*(*ctx).use_lists.add(i as usize)).count != 0
         {
             let use_list = (*ctx).use_lists.add(i as usize);
@@ -749,7 +749,7 @@ pub unsafe extern "C" fn ir_save(
             fprintf(f, c" USE_LIST(%d)=[%05d".as_ptr(), cnt, *p);
             p = p.add(1);
             cnt -= 1;
-            while cnt != 0 {
+            while php_zend_type_core::value_is_nonzero(cnt) {
                 fprintf(f, c", %05d".as_ptr(), *p);
                 p = p.add(1);
                 cnt -= 1;
@@ -759,7 +759,7 @@ pub unsafe extern "C" fn ir_save(
         fprintf(f, c"\n".as_ptr());
 
         if save_flags & (IR_SAVE_CFG | IR_SAVE_REGS) == (IR_SAVE_CFG | IR_SAVE_REGS)
-            && !(*ctx).cfg_map.is_null()
+            && php_zend_type_core::ptr_is_present((*ctx).cfg_map.is_null())
             && *(*ctx).cfg_map.add(i as usize) != 0
             && (*(*ctx)
                 .cfg_blocks
