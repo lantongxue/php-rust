@@ -1518,7 +1518,7 @@ unsafe extern "C" fn zend_string_init(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_addref(&raw mut (*s).gc);
     }
     return s;
@@ -1531,7 +1531,7 @@ unsafe extern "C" fn zend_string_ftruncate(
     mut fallible: bool,
 ) -> *mut zend_string {
     let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if (zend_gc_refcount(&raw mut (*s).gc) == 1 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
@@ -1596,7 +1596,7 @@ unsafe extern "C" fn zend_string_ftruncate(
         &raw mut (*s).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
         len.wrapping_add(1 as size_t),
     );
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_delref(&raw mut (*s).gc);
     }
     return ret;
@@ -1611,7 +1611,7 @@ unsafe extern "C" fn zend_string_truncate(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
@@ -2389,16 +2389,16 @@ pub unsafe extern "C" fn xdebug_get_compiled_variable_name(
 pub unsafe extern "C" fn xdebug_zend_hash_is_recursive(
     mut ht: *mut HashTable,
 ) -> zend_bool {
-    return zval_gc_flags((*ht).gc.u.type_info) & GC_PROTECTED as uint32_t != 0;
+    return php_zend_type_core::flags_any_set(zval_gc_flags((*ht).gc.u.type_info), GC_PROTECTED as uint32_t);
 }
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_zend_hash_apply_protection_begin(
     mut ht: *mut zend_array,
 ) -> zend_bool {
-    if zval_gc_flags((*ht).gc.u.type_info) & GC_PROTECTED as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set(zval_gc_flags((*ht).gc.u.type_info), GC_PROTECTED as uint32_t) {
         return 0 as ::core::ffi::c_int != 0;
     }
-    if zval_gc_flags((*ht).gc.u.type_info) & GC_IMMUTABLE as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*ht).gc.u.type_info), GC_IMMUTABLE as uint32_t) {
         (*ht).gc.u.type_info
             |= (((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
                 as uint32_t;
@@ -2409,10 +2409,10 @@ pub unsafe extern "C" fn xdebug_zend_hash_apply_protection_begin(
 pub unsafe extern "C" fn xdebug_zend_hash_apply_protection_end(
     mut ht: *mut zend_array,
 ) -> zend_bool {
-    if zval_gc_flags((*ht).gc.u.type_info) & GC_PROTECTED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*ht).gc.u.type_info), GC_PROTECTED as uint32_t) {
         return 0 as ::core::ffi::c_int != 0;
     }
-    if zval_gc_flags((*ht).gc.u.type_info) & GC_IMMUTABLE as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*ht).gc.u.type_info), GC_IMMUTABLE as uint32_t) {
         (*ht).gc.u.type_info
             &= !(((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int)
                 << GC_FLAGS_SHIFT) as uint32_t;

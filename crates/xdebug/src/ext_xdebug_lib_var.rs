@@ -2820,7 +2820,7 @@ unsafe extern "C" fn zend_string_init(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
@@ -2957,7 +2957,7 @@ unsafe extern "C" fn zend_inline_hash_func(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_array_release(mut array: *mut zend_array) {
-    if zval_gc_flags((*array).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*array).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
         if zend_gc_delref(&raw mut (*array).gc) == 0 as uint32_t {
             zend_array_destroy(array as *mut HashTable);
         }
@@ -3106,7 +3106,7 @@ pub unsafe extern "C" fn xdebug_objdebug_pp(
     let mut tmp: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     if !xdebug_globals.globals.base.in_debug_info
         && (object_or_ancestor_is_internal(dzval) != 0
-            || flags & XDEBUG_VAR_OBJDEBUG_USE_DEBUGINFO != 0)
+            || php_zend_type_core::flags_any_set(flags, XDEBUG_VAR_OBJDEBUG_USE_DEBUGINFO))
         && object_with_missing_closure_variables(dzval) == 0
         && (*(*dzval.value.obj).handlers).get_debug_info.is_some()
         && php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null())
@@ -3501,7 +3501,7 @@ unsafe extern "C" fn fetch_zval_from_symbol_table(
         XF_ST_STATIC_ROOT | XF_ST_STATIC_PROPERTY => {
             if php_zend_type_core::ptr_is_present(cce.is_null())
                 && ((*cce).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_CLASS
-                    || (*cce).ce_flags & ZEND_ACC_IMMUTABLE as uint32_t != 0)
+                    || php_zend_type_core::flags_any_set((*cce).ce_flags, ZEND_ACC_IMMUTABLE as uint32_t))
             {
                 zend_class_init_statics(cce);
             }
@@ -4548,7 +4548,7 @@ pub unsafe extern "C" fn xdebug_get_property_type(
     if php_zend_type_core::ptr_is_present(info.is_null()) {
         let mut type_info: *mut zend_string = zend_type_to_string((*info).type_0);
         type_str = xdebug_str_new();
-        if (*info).flags & ZEND_ACC_READONLY as uint32_t != 0 {
+        if php_zend_type_core::flags_any_set((*info).flags, ZEND_ACC_READONLY as uint32_t) {
             xdebug_str_addl(
                 type_str,
                 b"readonly \0" as *const u8 as *const ::core::ffi::c_char,
@@ -5340,7 +5340,7 @@ pub unsafe extern "C" fn xdebug_show_fname(
     match f.type_0 {
         XFUNC_NORMAL => {
             if core_globals.html_errors as ::core::ffi::c_int != 0
-                && flags & XDEBUG_SHOW_FNAME_ALLOW_HTML != 0 && php_zend_type_core::value_is_nonzero(f.internal)
+                && php_zend_type_core::flags_any_set(flags, XDEBUG_SHOW_FNAME_ALLOW_HTML) && php_zend_type_core::value_is_nonzero(f.internal)
             {
                 return xdebug_create_doc_link(f)
             } else {
@@ -5352,12 +5352,12 @@ pub unsafe extern "C" fn xdebug_show_fname(
         }
         XFUNC_STATIC_MEMBER | XFUNC_MEMBER => {
             if core_globals.html_errors as ::core::ffi::c_int != 0
-                && flags & XDEBUG_SHOW_FNAME_ALLOW_HTML != 0 && php_zend_type_core::value_is_nonzero(f.internal)
+                && php_zend_type_core::flags_any_set(flags, XDEBUG_SHOW_FNAME_ALLOW_HTML) && php_zend_type_core::value_is_nonzero(f.internal)
             {
                 return xdebug_create_doc_link(f)
             } else {
                 if php_zend_type_core::ptr_is_present(f.scope_class.is_null())
-                    && flags & XDEBUG_SHOW_FNAME_IGNORE_SCOPE == 0
+                    && php_zend_type_core::flags_are_clear(flags, XDEBUG_SHOW_FNAME_IGNORE_SCOPE)
                 {
                     return xdebug_sprintf(
                         b"%s%s%s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5399,7 +5399,7 @@ pub unsafe extern "C" fn xdebug_show_fname(
         }
         XFUNC_EVAL => return strdup(b"eval\0" as *const u8 as *const ::core::ffi::c_char),
         XFUNC_INCLUDE => {
-            return if flags & XDEBUG_SHOW_FNAME_ADD_FILE_NAME != 0 {
+            return if php_zend_type_core::flags_any_set(flags, XDEBUG_SHOW_FNAME_ADD_FILE_NAME) {
                 xdebug_sprintf(
                     b"{include:%s}\0" as *const u8 as *const ::core::ffi::c_char,
                     &raw mut (*f.include_filename).val as *mut ::core::ffi::c_char,
@@ -5409,7 +5409,7 @@ pub unsafe extern "C" fn xdebug_show_fname(
             };
         }
         XFUNC_INCLUDE_ONCE => {
-            return if flags & XDEBUG_SHOW_FNAME_ADD_FILE_NAME != 0 {
+            return if php_zend_type_core::flags_any_set(flags, XDEBUG_SHOW_FNAME_ADD_FILE_NAME) {
                 xdebug_sprintf(
                     b"{include_once:%s}\0" as *const u8 as *const ::core::ffi::c_char,
                     &raw mut (*f.include_filename).val as *mut ::core::ffi::c_char,
@@ -5419,7 +5419,7 @@ pub unsafe extern "C" fn xdebug_show_fname(
             };
         }
         XFUNC_REQUIRE => {
-            return if flags & XDEBUG_SHOW_FNAME_ADD_FILE_NAME != 0 {
+            return if php_zend_type_core::flags_any_set(flags, XDEBUG_SHOW_FNAME_ADD_FILE_NAME) {
                 xdebug_sprintf(
                     b"{require:%s}\0" as *const u8 as *const ::core::ffi::c_char,
                     &raw mut (*f.include_filename).val as *mut ::core::ffi::c_char,
@@ -5429,7 +5429,7 @@ pub unsafe extern "C" fn xdebug_show_fname(
             };
         }
         XFUNC_REQUIRE_ONCE => {
-            return if flags & XDEBUG_SHOW_FNAME_ADD_FILE_NAME != 0 {
+            return if php_zend_type_core::flags_any_set(flags, XDEBUG_SHOW_FNAME_ADD_FILE_NAME) {
                 xdebug_sprintf(
                     b"{require_once:%s}\0" as *const u8 as *const ::core::ffi::c_char,
                     &raw mut (*f.include_filename).val as *mut ::core::ffi::c_char,

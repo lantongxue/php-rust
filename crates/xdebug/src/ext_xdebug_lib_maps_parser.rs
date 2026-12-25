@@ -984,7 +984,7 @@ unsafe extern "C" fn state_add_rule(
             &raw mut local_end,
         );
         if !(local_type == XDEBUG_PATH_MAP_TYPE_UNKNOWN) {
-            if local_type & XDEBUG_PATH_MAP_FLAGS_SKIP == 0 {
+            if php_zend_type_core::flags_are_clear(local_type, XDEBUG_PATH_MAP_FLAGS_SKIP) {
                 if remote_type != local_type {
                     let mut message: *mut ::core::ffi::c_char = xdebug_sprintf(
                         b"Remote mapping part ('%s') type (%s) must match local mapping part ('%s') type (%s)\0"
@@ -1058,7 +1058,7 @@ unsafe extern "C" fn state_add_rule(
                                     .count
                                     .wrapping_sub(1 as size_t),
                             ) as *mut xdebug_path_map_range;
-                            if local_type & XDEBUG_PATH_MAP_FLAGS_SKIP == 0
+                            if php_zend_type_core::flags_are_clear(local_type, XDEBUG_PATH_MAP_FLAGS_SKIP)
                                 && (*tail_range).local_flags & XDEBUG_PATH_MAP_FLAGS_SKIP
                                     == 0
                                 && !xdebug_str_is_equal(
@@ -1076,7 +1076,7 @@ unsafe extern "C" fn state_add_rule(
                                 state_set_error(state, PATH_MAPS_WRONG_RANGE, message_2);
                                 free(message_2 as *mut ::core::ffi::c_void);
                                 current_block = 5849545590741549338;
-                            } else if local_type & XDEBUG_PATH_MAP_FLAGS_SKIP == 0
+                            } else if php_zend_type_core::flags_are_clear(local_type, XDEBUG_PATH_MAP_FLAGS_SKIP)
                                 && remote_begin <= (*tail_range).remote_end
                             {
                                 let mut message_3: *mut ::core::ffi::c_char = xdebug_sprintf(
@@ -1088,7 +1088,7 @@ unsafe extern "C" fn state_add_rule(
                                 state_set_error(state, PATH_MAPS_WRONG_RANGE, message_3);
                                 free(message_3 as *mut ::core::ffi::c_void);
                                 current_block = 5849545590741549338;
-                            } else if local_type & XDEBUG_PATH_MAP_FLAGS_SKIP == 0
+                            } else if php_zend_type_core::flags_are_clear(local_type, XDEBUG_PATH_MAP_FLAGS_SKIP)
                                 && local_begin <= (*tail_range).local_end
                             {
                                 let mut message_4: *mut ::core::ffi::c_char = xdebug_sprintf(
@@ -1356,7 +1356,7 @@ unsafe extern "C" fn copy_rule_reverse(
     if (*state).copy_error {
         return;
     }
-    if (*new_rule).type_0 & XDEBUG_PATH_MAP_FLAGS_SKIP != 0 {
+    if php_zend_type_core::flags_any_set((*new_rule).type_0, XDEBUG_PATH_MAP_FLAGS_SKIP) {
         return;
     }
     match (*new_rule).type_0 & XDEBUG_PATH_MAP_TYPE_MASK {
@@ -1430,7 +1430,7 @@ unsafe extern "C" fn copy_rule_reverse(
                 let mut reverse_range: *mut xdebug_path_map_range = ::core::ptr::null_mut::<
                     xdebug_path_map_range,
                 >();
-                if !((*range_cursor).local_flags & XDEBUG_PATH_MAP_FLAGS_SKIP != 0) {
+                if !(php_zend_type_core::flags_any_set((*range_cursor).local_flags, XDEBUG_PATH_MAP_FLAGS_SKIP)) {
                     reverse_range = xdebug_vector_push((*reverse_map).m.line_ranges)
                         as *mut xdebug_path_map_range;
                     xdebug_path_map_range_set(

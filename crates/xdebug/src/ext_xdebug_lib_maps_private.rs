@@ -293,7 +293,7 @@ pub unsafe extern "C" fn remote_to_local(
                 &raw mut result as *mut *mut ::core::ffi::c_void,
             ) != 0
             {
-                if (*result).type_0 & XDEBUG_PATH_MAP_FLAGS_SKIP != 0 {
+                if php_zend_type_core::flags_any_set((*result).type_0, XDEBUG_PATH_MAP_FLAGS_SKIP) {
                     free(directory as *mut ::core::ffi::c_void);
                     current_block = 15188762257592019964;
                     break;
@@ -323,7 +323,7 @@ pub unsafe extern "C" fn remote_to_local(
                 return XDEBUG_PATH_MAP_TYPE_UNKNOWN;
             }
         }
-    } else if !((*result).type_0 & XDEBUG_PATH_MAP_FLAGS_SKIP != 0) {
+    } else if !(php_zend_type_core::flags_any_set((*result).type_0, XDEBUG_PATH_MAP_FLAGS_SKIP)) {
         match (*result).type_0 {
             XDEBUG_PATH_MAP_TYPE_DIRECTORY | XDEBUG_PATH_MAP_TYPE_FILE => {
                 *local_path = xdebug_str_copy((*result).m.local_path);
@@ -500,7 +500,7 @@ pub unsafe extern "C" fn local_to_remote(
         free(directory as *mut ::core::ffi::c_void);
         return XDEBUG_PATH_MAP_TYPE_UNKNOWN;
     }
-    if (*result).type_0 & XDEBUG_PATH_MAP_FLAGS_SKIP != 0 {
+    if php_zend_type_core::flags_any_set((*result).type_0, XDEBUG_PATH_MAP_FLAGS_SKIP) {
         '_c2rust_label: {
             __assert_fail(
                 b"false\0" as *const u8 as *const ::core::ffi::c_char,

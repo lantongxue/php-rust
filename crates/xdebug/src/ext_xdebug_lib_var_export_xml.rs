@@ -1541,11 +1541,11 @@ unsafe extern "C" fn zend_object_is_lazy(mut obj: *const zend_object) -> bool {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_object_is_lazy_proxy(mut obj: *const zend_object) -> bool {
-    return (*obj).extra_flags & IS_OBJ_LAZY_PROXY as uint32_t != 0;
+    return php_zend_type_core::flags_any_set((*obj).extra_flags, IS_OBJ_LAZY_PROXY as uint32_t);
 }
 #[inline(always)]
 unsafe extern "C" fn zend_lazy_object_initialized(mut obj: *const zend_object) -> bool {
-    return (*obj).extra_flags & IS_OBJ_LAZY_UNINITIALIZED as uint32_t == 0;
+    return php_zend_type_core::flags_are_clear((*obj).extra_flags, IS_OBJ_LAZY_UNINITIALIZED as uint32_t);
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_falloc(
@@ -1919,7 +1919,7 @@ unsafe extern "C" fn zend_string_init(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
@@ -1939,7 +1939,7 @@ unsafe extern "C" fn zend_hash_num_elements(mut ht: *const HashTable) -> uint32_
 }
 #[inline(always)]
 unsafe extern "C" fn zend_array_release(mut array: *mut zend_array) {
-    if zval_gc_flags((*array).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*array).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
         if zend_gc_delref(&raw mut (*array).gc) == 0 as uint32_t {
             zend_array_destroy(array as *mut HashTable);
         }
@@ -3412,10 +3412,10 @@ xdebug_xml_add_attribute_exl(node, b"type\0" as *const u8 as *const ::core::ffi:
                     );
                     zend_string_release(unmangled);
                     if php_zend_type_core::ptr_is_present(info.is_null()) && info != ZEND_WRONG_PROPERTY_INFO {
-                        if (*info).flags & ZEND_ACC_READONLY as uint32_t != 0 {
+                        if php_zend_type_core::flags_any_set((*info).flags, ZEND_ACC_READONLY as uint32_t) {
                             flags |= XDEBUG_OBJECT_ITEM_TYPE_READONLY;
                         }
-                        if (*info).flags & ZEND_ACC_VIRTUAL as uint32_t != 0 {
+                        if php_zend_type_core::flags_any_set((*info).flags, ZEND_ACC_VIRTUAL as uint32_t) {
                             skip = true;
                         }
                     }
@@ -3439,7 +3439,7 @@ xdebug_xml_add_attribute_exl(node, b"type\0" as *const u8 as *const ::core::ffi:
 xdebug_xml_add_attribute_exl(node, b"type\0" as *const u8 as *const ::core::ffi::c_char, strlen(b"type\0" as *const u8 as *const ::core::ffi::c_char), b"object\0" as *const u8 as *const ::core::ffi::c_char, strlen(b"object\0" as *const u8 as *const ::core::ffi::c_char), 0 as ::core::ffi::c_int, 0 as ::core::ffi::c_int);
             {
                 let ce: *mut zend_class_entry = (*(**struc).value.obj).ce;
-                if (*ce).ce_flags & ZEND_ACC_ENUM as uint32_t != 0 {
+                if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_ENUM as uint32_t) {
 { let orig_value: *mut xdebug_str = xdebug_xml_get_attribute_value(node, b"facet\0" as *const u8 as *const ::core::ffi::c_char); if php_zend_type_core::ptr_is_present(orig_value.is_null()) { xdebug_str_addc(orig_value, ' ' as i32 as ::core::ffi::c_char); xdebug_str_add(orig_value, b"enum\0" as *const u8 as *const ::core::ffi::c_char, 0 as ::core::ffi::c_int); } else { xdebug_xml_add_attribute_exl(node, b"facet\0" as *const u8 as *const ::core::ffi::c_char, strlen(b"facet\0" as *const u8 as *const ::core::ffi::c_char), b"enum\0" as *const u8 as *const ::core::ffi::c_char, strlen(b"enum\0" as *const u8 as *const ::core::ffi::c_char), 0 as ::core::ffi::c_int, 0 as ::core::ffi::c_int); } }
                 }
             }
