@@ -1824,9 +1824,9 @@ unsafe extern "C" fn zend_ssa_remove_nops(
         (::core::mem::size_of::<uint32_t>() as size_t).wrapping_mul((*op_array).last as size_t),
     );
     func_info = (*op_array).reserved[zend_func_info_rid as usize] as *mut zend_func_info;
-    if !func_info.is_null() {
+    if crate::zend_type_core::ptr_is_present(func_info.is_null()) {
         let mut call_info: *mut *mut zend_call_info = &raw mut (*func_info).callee_info;
-        while !(*call_info).is_null() {
+        while crate::zend_type_core::ptr_is_present((*call_info).is_null()) {
             if (*(**call_info).caller_init_opline).opcode as ::core::ffi::c_int == ZEND_NOP {
                 *call_info = (**call_info).next_callee;
             } else {
@@ -1990,9 +1990,9 @@ unsafe extern "C" fn zend_ssa_remove_nops(
             }
             j += 1;
         }
-        if !func_info.is_null() {
+        if crate::zend_type_core::ptr_is_present(func_info.is_null()) {
             let mut call_info_0: *mut zend_call_info = (*func_info).callee_info;
-            while !call_info_0.is_null() {
+            while crate::zend_type_core::ptr_is_present(call_info_0.is_null()) {
                 (*call_info_0).caller_init_opline = (*call_info_0).caller_init_opline.offset(
                     -(*shiftlist.offset(
                         (*call_info_0)
@@ -2001,7 +2001,7 @@ unsafe extern "C" fn zend_ssa_remove_nops(
                             as ::core::ffi::c_long as isize,
                     ) as isize),
                 );
-                if !(*call_info_0).caller_call_opline.is_null() {
+                if crate::zend_type_core::ptr_is_present((*call_info_0).caller_call_opline.is_null()) {
                     (*call_info_0).caller_call_opline = (*call_info_0).caller_call_opline.offset(
                         -(*shiftlist.offset(
                             (*call_info_0)
@@ -2064,7 +2064,7 @@ unsafe extern "C" fn can_elide_list_type(
                 zend_optimizer_get_class_entry(script, op_array, lcname);
             zend_string_release(lcname as *mut zend_string);
             let mut result: bool =
-                !ce.is_null() && safe_instanceof((*use_info).ce, ce) as ::core::ffi::c_int != 0;
+                crate::zend_type_core::ptr_is_present(ce.is_null()) && safe_instanceof((*use_info).ce, ce) as ::core::ffi::c_int != 0;
             if result as ::core::ffi::c_int == !is_intersection as ::core::ffi::c_int {
                 return result;
             }
@@ -2103,7 +2103,7 @@ unsafe extern "C" fn can_elide_return_type_check(
         return true_0 != 0;
     }
     if disallowed_types == MAY_BE_OBJECT as uint32_t
-        && !(*use_info).ce.is_null()
+        && crate::zend_type_core::ptr_is_present((*use_info).ce.is_null())
         && (*arg_info).type_0.type_mask & _ZEND_TYPE_KIND_MASK as uint32_t != 0 as uint32_t
     {
         return can_elide_list_type(script, op_array, use_info, (*arg_info).type_0);
@@ -2238,7 +2238,7 @@ pub unsafe extern "C" fn zend_dfa_optimize_calls(
     let mut func_info: *mut zend_func_info =
         (*op_array).reserved[zend_func_info_rid as usize] as *mut zend_func_info;
     let mut removed_ops: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    if !(*func_info).callee_info.is_null() {
+    if crate::zend_type_core::ptr_is_present((*func_info).callee_info.is_null()) {
         let mut call_info: *mut zend_call_info = (*func_info).callee_info;
         loop {
             let mut op: *mut zend_op = (*call_info).caller_init_opline;
@@ -2247,7 +2247,7 @@ pub unsafe extern "C" fn zend_dfa_optimize_calls(
                     && (*op.offset(1 as ::core::ffi::c_int as isize)).op1_type
                         as ::core::ffi::c_int
                         == IS_CONST)
-                && !(*call_info).callee_func.is_null()
+                && crate::zend_type_core::ptr_is_present((*call_info).callee_func.is_null())
                 && ((*(*(*call_info).callee_func).common.function_name).len
                     == (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as usize)
                         .wrapping_sub(1 as usize)
@@ -2417,7 +2417,7 @@ pub unsafe extern "C" fn zend_dfa_optimize_calls(
                 }
             }
             call_info = (*call_info).next_callee;
-            if call_info.is_null() {
+            if crate::zend_type_core::ptr_is_absent(call_info.is_null()) {
                 break;
             }
         }
@@ -2539,7 +2539,7 @@ unsafe extern "C" fn replace_predecessor(
             ),
         );
         phi = (*(*ssa).blocks.offset(block_id as isize)).phis;
-        while !phi.is_null() {
+        while crate::zend_type_core::ptr_is_present(phi.is_null()) {
             if (*phi).pi >= 0 as ::core::ffi::c_int {
                 if (*phi).pi == old_pred || (*phi).pi == new_pred {
                     zend_ssa_rename_var_uses(
@@ -2785,7 +2785,7 @@ unsafe extern "C" fn zend_ssa_unlink_block(
             i += 1;
         }
         zend_ssa_remove_block(op_array, ssa, block_num);
-        if !fe_fetch_block.is_null()
+        if crate::zend_type_core::ptr_is_present(fe_fetch_block.is_null())
             && *(*fe_fetch_block)
                 .successors
                 .offset(0 as ::core::ffi::c_int as isize)
@@ -2922,7 +2922,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                 )
                                                     as *mut zval
                                             };
-                                        if !jmp_zv.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(jmp_zv.is_null()) {
                                             target = ((opline as *mut ::core::ffi::c_char).offset(
                                                 (*jmp_zv).value.lval as ::core::ffi::c_int as isize,
                                             )
@@ -2980,7 +2980,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                     as *mut zend_ssa_var;
                             if (*opline).op1_type as ::core::ffi::c_int == IS_CONST
                                 && (*var_0).use_chain < 0 as ::core::ffi::c_int
-                                && (*var_0).phi_use_chain.is_null()
+                                && crate::zend_type_core::ptr_is_absent((*var_0).phi_use_chain.is_null())
                             {
                                 if zval_get_type(
                                     (*op_array).literals.offset((*opline).op1.constant as isize),
@@ -3017,7 +3017,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                     as *mut zend_ssa_var;
                             if (*opline).op1_type as ::core::ffi::c_int == IS_CONST
                                 && (*var).use_chain < 0 as ::core::ffi::c_int
-                                && (*var).phi_use_chain.is_null()
+                                && crate::zend_type_core::ptr_is_absent((*var).phi_use_chain.is_null())
                             {
                                 if zval_get_type(
                                     (*op_array).literals.offset((*opline).op1.constant as isize),
@@ -3406,7 +3406,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                 )
                                                     as *mut zval
                                             };
-                                        if !jmp_zv.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(jmp_zv.is_null()) {
                                             target = ((opline as *mut ::core::ffi::c_char).offset(
                                                 (*jmp_zv).value.lval as ::core::ffi::c_int as isize,
                                             )
@@ -3464,7 +3464,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                     as *mut zend_ssa_var;
                             if (*opline).op1_type as ::core::ffi::c_int == IS_CONST
                                 && (*var_0).use_chain < 0 as ::core::ffi::c_int
-                                && (*var_0).phi_use_chain.is_null()
+                                && crate::zend_type_core::ptr_is_absent((*var_0).phi_use_chain.is_null())
                             {
                                 if zval_get_type(
                                     (*op_array).literals.offset((*opline).op1.constant as isize),
@@ -3501,7 +3501,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                     as *mut zend_ssa_var;
                             if (*opline).op1_type as ::core::ffi::c_int == IS_CONST
                                 && (*var).use_chain < 0 as ::core::ffi::c_int
-                                && (*var).phi_use_chain.is_null()
+                                && crate::zend_type_core::ptr_is_absent((*var).phi_use_chain.is_null())
                             {
                                 if zval_get_type(
                                     (*op_array).literals.offset((*opline).op1.constant as isize),
@@ -3890,7 +3890,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                 )
                                                     as *mut zval
                                             };
-                                        if !jmp_zv.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(jmp_zv.is_null()) {
                                             target = ((opline as *mut ::core::ffi::c_char).offset(
                                                 (*jmp_zv).value.lval as ::core::ffi::c_int as isize,
                                             )
@@ -3948,7 +3948,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                     as *mut zend_ssa_var;
                             if (*opline).op1_type as ::core::ffi::c_int == IS_CONST
                                 && (*var_0).use_chain < 0 as ::core::ffi::c_int
-                                && (*var_0).phi_use_chain.is_null()
+                                && crate::zend_type_core::ptr_is_absent((*var_0).phi_use_chain.is_null())
                             {
                                 if zval_get_type(
                                     (*op_array).literals.offset((*opline).op1.constant as isize),
@@ -3985,7 +3985,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                     as *mut zend_ssa_var;
                             if (*opline).op1_type as ::core::ffi::c_int == IS_CONST
                                 && (*var).use_chain < 0 as ::core::ffi::c_int
-                                && (*var).phi_use_chain.is_null()
+                                && crate::zend_type_core::ptr_is_absent((*var).phi_use_chain.is_null())
                             {
                                 if zval_get_type(
                                     (*op_array).literals.offset((*opline).op1.constant as isize),
@@ -4374,7 +4374,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                 )
                                                     as *mut zval
                                             };
-                                        if !jmp_zv.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(jmp_zv.is_null()) {
                                             target = ((opline as *mut ::core::ffi::c_char).offset(
                                                 (*jmp_zv).value.lval as ::core::ffi::c_int as isize,
                                             )
@@ -4432,7 +4432,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                     as *mut zend_ssa_var;
                             if (*opline).op1_type as ::core::ffi::c_int == IS_CONST
                                 && (*var_0).use_chain < 0 as ::core::ffi::c_int
-                                && (*var_0).phi_use_chain.is_null()
+                                && crate::zend_type_core::ptr_is_absent((*var_0).phi_use_chain.is_null())
                             {
                                 if zval_get_type(
                                     (*op_array).literals.offset((*opline).op1.constant as isize),
@@ -4469,7 +4469,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                     as *mut zend_ssa_var;
                             if (*opline).op1_type as ::core::ffi::c_int == IS_CONST
                                 && (*var).use_chain < 0 as ::core::ffi::c_int
-                                && (*var).phi_use_chain.is_null()
+                                && crate::zend_type_core::ptr_is_absent((*var).phi_use_chain.is_null())
                             {
                                 if zval_get_type(
                                     (*op_array).literals.offset((*opline).op1.constant as isize),
@@ -4858,7 +4858,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                 )
                                                     as *mut zval
                                             };
-                                        if !jmp_zv.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(jmp_zv.is_null()) {
                                             target = ((opline as *mut ::core::ffi::c_char).offset(
                                                 (*jmp_zv).value.lval as ::core::ffi::c_int as isize,
                                             )
@@ -4916,7 +4916,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                     as *mut zend_ssa_var;
                             if (*opline).op1_type as ::core::ffi::c_int == IS_CONST
                                 && (*var_0).use_chain < 0 as ::core::ffi::c_int
-                                && (*var_0).phi_use_chain.is_null()
+                                && crate::zend_type_core::ptr_is_absent((*var_0).phi_use_chain.is_null())
                             {
                                 if zval_get_type(
                                     (*op_array).literals.offset((*opline).op1.constant as isize),
@@ -4953,7 +4953,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                     as *mut zend_ssa_var;
                             if (*opline).op1_type as ::core::ffi::c_int == IS_CONST
                                 && (*var).use_chain < 0 as ::core::ffi::c_int
-                                && (*var).phi_use_chain.is_null()
+                                && crate::zend_type_core::ptr_is_absent((*var).phi_use_chain.is_null())
                             {
                                 if zval_get_type(
                                     (*op_array).literals.offset((*opline).op1.constant as isize),
@@ -5342,7 +5342,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                 )
                                                     as *mut zval
                                             };
-                                        if !jmp_zv.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(jmp_zv.is_null()) {
                                             target = ((opline as *mut ::core::ffi::c_char).offset(
                                                 (*jmp_zv).value.lval as ::core::ffi::c_int as isize,
                                             )
@@ -5400,7 +5400,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                     as *mut zend_ssa_var;
                             if (*opline).op1_type as ::core::ffi::c_int == IS_CONST
                                 && (*var_0).use_chain < 0 as ::core::ffi::c_int
-                                && (*var_0).phi_use_chain.is_null()
+                                && crate::zend_type_core::ptr_is_absent((*var_0).phi_use_chain.is_null())
                             {
                                 if zval_get_type(
                                     (*op_array).literals.offset((*opline).op1.constant as isize),
@@ -5437,7 +5437,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                     as *mut zend_ssa_var;
                             if (*opline).op1_type as ::core::ffi::c_int == IS_CONST
                                 && (*var).use_chain < 0 as ::core::ffi::c_int
-                                && (*var).phi_use_chain.is_null()
+                                && crate::zend_type_core::ptr_is_absent((*var).phi_use_chain.is_null())
                             {
                                 if zval_get_type(
                                     (*op_array).literals.offset((*opline).op1.constant as isize),
@@ -5826,7 +5826,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                 )
                                                     as *mut zval
                                             };
-                                        if !jmp_zv.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(jmp_zv.is_null()) {
                                             target = ((opline as *mut ::core::ffi::c_char).offset(
                                                 (*jmp_zv).value.lval as ::core::ffi::c_int as isize,
                                             )
@@ -5884,7 +5884,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                     as *mut zend_ssa_var;
                             if (*opline).op1_type as ::core::ffi::c_int == IS_CONST
                                 && (*var_0).use_chain < 0 as ::core::ffi::c_int
-                                && (*var_0).phi_use_chain.is_null()
+                                && crate::zend_type_core::ptr_is_absent((*var_0).phi_use_chain.is_null())
                             {
                                 if zval_get_type(
                                     (*op_array).literals.offset((*opline).op1.constant as isize),
@@ -5921,7 +5921,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                     as *mut zend_ssa_var;
                             if (*opline).op1_type as ::core::ffi::c_int == IS_CONST
                                 && (*var).use_chain < 0 as ::core::ffi::c_int
-                                && (*var).phi_use_chain.is_null()
+                                && crate::zend_type_core::ptr_is_absent((*var).phi_use_chain.is_null())
                             {
                                 if zval_get_type(
                                     (*op_array).literals.offset((*opline).op1.constant as isize),
@@ -6310,7 +6310,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                 )
                                                     as *mut zval
                                             };
-                                        if !jmp_zv.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(jmp_zv.is_null()) {
                                             target = ((opline as *mut ::core::ffi::c_char).offset(
                                                 (*jmp_zv).value.lval as ::core::ffi::c_int as isize,
                                             )
@@ -6368,7 +6368,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                     as *mut zend_ssa_var;
                             if (*opline).op1_type as ::core::ffi::c_int == IS_CONST
                                 && (*var_0).use_chain < 0 as ::core::ffi::c_int
-                                && (*var_0).phi_use_chain.is_null()
+                                && crate::zend_type_core::ptr_is_absent((*var_0).phi_use_chain.is_null())
                             {
                                 if zval_get_type(
                                     (*op_array).literals.offset((*opline).op1.constant as isize),
@@ -6405,7 +6405,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                     as *mut zend_ssa_var;
                             if (*opline).op1_type as ::core::ffi::c_int == IS_CONST
                                 && (*var).use_chain < 0 as ::core::ffi::c_int
-                                && (*var).phi_use_chain.is_null()
+                                && crate::zend_type_core::ptr_is_absent((*var).phi_use_chain.is_null())
                             {
                                 if zval_get_type(
                                     (*op_array).literals.offset((*opline).op1.constant as isize),
@@ -6794,7 +6794,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                 )
                                                     as *mut zval
                                             };
-                                        if !jmp_zv.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(jmp_zv.is_null()) {
                                             target = ((opline as *mut ::core::ffi::c_char).offset(
                                                 (*jmp_zv).value.lval as ::core::ffi::c_int as isize,
                                             )
@@ -6852,7 +6852,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                     as *mut zend_ssa_var;
                             if (*opline).op1_type as ::core::ffi::c_int == IS_CONST
                                 && (*var_0).use_chain < 0 as ::core::ffi::c_int
-                                && (*var_0).phi_use_chain.is_null()
+                                && crate::zend_type_core::ptr_is_absent((*var_0).phi_use_chain.is_null())
                             {
                                 if zval_get_type(
                                     (*op_array).literals.offset((*opline).op1.constant as isize),
@@ -6889,7 +6889,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                     as *mut zend_ssa_var;
                             if (*opline).op1_type as ::core::ffi::c_int == IS_CONST
                                 && (*var).use_chain < 0 as ::core::ffi::c_int
-                                && (*var).phi_use_chain.is_null()
+                                && crate::zend_type_core::ptr_is_absent((*var).phi_use_chain.is_null())
                             {
                                 if zval_get_type(
                                     (*op_array).literals.offset((*opline).op1.constant as isize),
@@ -7278,7 +7278,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                                 )
                                                     as *mut zval
                                             };
-                                        if !jmp_zv.is_null() {
+                                        if crate::zend_type_core::ptr_is_present(jmp_zv.is_null()) {
                                             target = ((opline as *mut ::core::ffi::c_char).offset(
                                                 (*jmp_zv).value.lval as ::core::ffi::c_int as isize,
                                             )
@@ -7336,7 +7336,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                     as *mut zend_ssa_var;
                             if (*opline).op1_type as ::core::ffi::c_int == IS_CONST
                                 && (*var_0).use_chain < 0 as ::core::ffi::c_int
-                                && (*var_0).phi_use_chain.is_null()
+                                && crate::zend_type_core::ptr_is_absent((*var_0).phi_use_chain.is_null())
                             {
                                 if zval_get_type(
                                     (*op_array).literals.offset((*opline).op1.constant as isize),
@@ -7373,7 +7373,7 @@ unsafe extern "C" fn zend_dfa_optimize_jmps(
                                     as *mut zend_ssa_var;
                             if (*opline).op1_type as ::core::ffi::c_int == IS_CONST
                                 && (*var).use_chain < 0 as ::core::ffi::c_int
-                                && (*var).phi_use_chain.is_null()
+                                && crate::zend_type_core::ptr_is_absent((*var).phi_use_chain.is_null())
                             {
                                 if zval_get_type(
                                     (*op_array).literals.offset((*opline).op1.constant as isize),
@@ -7807,7 +7807,7 @@ pub unsafe extern "C" fn zend_dfa_optimize_op_array(
             ssa as *const ::core::ffi::c_void,
         );
     }
-    if !(*ssa).var_info.is_null() {
+    if crate::zend_type_core::ptr_is_present((*ssa).var_info.is_null()) {
         let mut op_1: ::core::ffi::c_int = 0;
         let mut v: ::core::ffi::c_int = 0;
         let mut remove_nops: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -8903,7 +8903,7 @@ unsafe extern "C" fn get_ssa_var_info(
     mut ssa: *const zend_ssa,
     mut ssa_var_num: ::core::ffi::c_int,
 ) -> uint32_t {
-    if !(*ssa).var_info.is_null() && ssa_var_num >= 0 as ::core::ffi::c_int {
+    if crate::zend_type_core::ptr_is_present((*ssa).var_info.is_null()) && ssa_var_num >= 0 as ::core::ffi::c_int {
         return (*(*ssa).var_info.offset(ssa_var_num as isize)).type_0;
     } else {
         return (MAY_BE_UNDEF | MAY_BE_RC1) as uint32_t
@@ -8935,7 +8935,7 @@ unsafe extern "C" fn _ssa_op1_info(
     } else {
         return get_ssa_var_info(
             ssa,
-            if !(*ssa).var_info.is_null() {
+            if crate::zend_type_core::ptr_is_present((*ssa).var_info.is_null()) {
                 (*ssa_op).op1_use
             } else {
                 -(1 as ::core::ffi::c_int)
@@ -8962,7 +8962,7 @@ unsafe extern "C" fn _ssa_op2_info(
     } else {
         return get_ssa_var_info(
             ssa,
-            if !(*ssa).var_info.is_null() {
+            if crate::zend_type_core::ptr_is_present((*ssa).var_info.is_null()) {
                 (*ssa_op).op2_use
             } else {
                 -(1 as ::core::ffi::c_int)

@@ -1346,7 +1346,7 @@ pub unsafe extern "C" fn zend_dump_ht(mut ht: *mut HashTable) {
             } else {
                 fprintf(stderr, b", \0" as *const u8 as *const ::core::ffi::c_char);
             }
-            if !key.is_null() {
+            if crate::zend_type_core::ptr_is_present(key.is_null()) {
                 fprintf(
                     stderr,
                     b"\"%s\"\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1694,7 +1694,7 @@ unsafe extern "C" fn zend_dump_type_info(
             stderr,
             b"class\0" as *const u8 as *const ::core::ffi::c_char,
         );
-        if !ce.is_null() {
+        if crate::zend_type_core::ptr_is_present(ce.is_null()) {
             if is_instanceof != 0 {
                 fprintf(
                     stderr,
@@ -2000,7 +2000,7 @@ unsafe extern "C" fn zend_dump_type_info(
                 stderr,
                 b"object\0" as *const u8 as *const ::core::ffi::c_char,
             );
-            if !ce.is_null() {
+            if crate::zend_type_core::ptr_is_present(ce.is_null()) {
                 if is_instanceof != 0 {
                     fprintf(
                         stderr,
@@ -2073,7 +2073,7 @@ pub unsafe extern "C" fn zend_dump_ssa_var(
         }) as uint8_t,
         var_num,
     );
-    if ssa_var_num >= 0 as ::core::ffi::c_int && !(*ssa).vars.is_null() {
+    if ssa_var_num >= 0 as ::core::ffi::c_int && crate::zend_type_core::ptr_is_present((*ssa).vars.is_null()) {
         if (*(*ssa).vars.offset(ssa_var_num as isize)).no_val() {
             fprintf(
                 stderr,
@@ -2088,7 +2088,7 @@ pub unsafe extern "C" fn zend_dump_ssa_var(
                 b" NOESC\0" as *const u8 as *const ::core::ffi::c_char,
             );
         }
-        if !(*ssa).var_info.is_null() {
+        if crate::zend_type_core::ptr_is_present((*ssa).var_info.is_null()) {
             zend_dump_ssa_var_info(ssa, ssa_var_num, dump_flags);
             if (*(*ssa).var_info.offset(ssa_var_num as isize)).has_range() {
                 zend_dump_range(&raw mut (*(*ssa).var_info.offset(ssa_var_num as isize)).range);
@@ -2220,9 +2220,9 @@ pub unsafe extern "C" fn zend_dump_op(
     let mut name: *const ::core::ffi::c_char = zend_get_opcode_name((*opline).opcode);
     let mut flags: uint32_t = zend_get_opcode_flags((*opline).opcode);
     let mut n: uint32_t = 0 as uint32_t;
-    if ssa_op.is_null() || (*ssa_op).result_use < 0 as ::core::ffi::c_int {
+    if crate::zend_type_core::ptr_is_absent(ssa_op.is_null()) || (*ssa_op).result_use < 0 as ::core::ffi::c_int {
         if (*opline).result_type as ::core::ffi::c_int & (IS_CV | IS_VAR | IS_TMP_VAR) != 0 {
-            if !ssa_op.is_null() && (*ssa_op).result_def >= 0 as ::core::ffi::c_int {
+            if crate::zend_type_core::ptr_is_present(ssa_op.is_null()) && (*ssa_op).result_def >= 0 as ::core::ffi::c_int {
                 let mut ssa_var_num: ::core::ffi::c_int = (*ssa_op).result_def;
                 zend_dump_ssa_var(
                     op_array,
@@ -2248,7 +2248,7 @@ pub unsafe extern "C" fn zend_dump_op(
             fprintf(stderr, b" = \0" as *const u8 as *const ::core::ffi::c_char);
         }
     }
-    if !name.is_null() {
+    if crate::zend_type_core::ptr_is_present(name.is_null()) {
         fprintf(
             stderr,
             b"%s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2577,7 +2577,7 @@ pub unsafe extern "C" fn zend_dump_op(
             },
         );
     } else if (*opline).op1_type as ::core::ffi::c_int & (IS_CV | IS_VAR | IS_TMP_VAR) != 0 {
-        if !ssa_op.is_null() {
+        if crate::zend_type_core::ptr_is_present(ssa_op.is_null()) {
             let mut ssa_var_num_0: ::core::ffi::c_int = (*ssa_op).op1_use;
             if ssa_var_num_0 >= 0 as ::core::ffi::c_int {
                 fprintf(stderr, b" \0" as *const u8 as *const ::core::ffi::c_char);
@@ -2613,7 +2613,7 @@ pub unsafe extern "C" fn zend_dump_op(
                     .wrapping_sub(ZEND_CALL_FRAME_SLOT as usize) as uint32_t,
             );
         }
-        if !ssa_op.is_null() {
+        if crate::zend_type_core::ptr_is_present(ssa_op.is_null()) {
             let mut ssa_var_num_1: ::core::ffi::c_int = (*ssa_op).op1_def;
             if ssa_var_num_1 >= 0 as ::core::ffi::c_int {
                 fprintf(stderr, b" -> \0" as *const u8 as *const ::core::ffi::c_char);
@@ -2633,7 +2633,7 @@ pub unsafe extern "C" fn zend_dump_op(
     } else {
         let mut op1_flags: uint32_t = flags & 0xff as uint32_t;
         if ZEND_VM_OP_JMP_ADDR as uint32_t == op1_flags & ZEND_VM_OP_MASK as uint32_t {
-            if !b.is_null() {
+            if crate::zend_type_core::ptr_is_present(b.is_null()) {
                 let fresh0 = n;
                 n = n.wrapping_add(1);
                 fprintf(
@@ -2710,7 +2710,7 @@ pub unsafe extern "C" fn zend_dump_op(
                     num_key = __h;
                     key = __key;
                     zv = _z;
-                    if !key.is_null() {
+                    if crate::zend_type_core::ptr_is_present(key.is_null()) {
                         fprintf(
                             stderr,
                             b" \"%s\":\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2723,7 +2723,7 @@ pub unsafe extern "C" fn zend_dump_op(
                             num_key,
                         );
                     }
-                    if !b.is_null() {
+                    if crate::zend_type_core::ptr_is_present(b.is_null()) {
                         let fresh1 = n;
                         n = n.wrapping_add(1);
                         fprintf(
@@ -2753,7 +2753,7 @@ pub unsafe extern "C" fn zend_dump_op(
             zend_dump_const(op);
         }
     } else if (*opline).op2_type as ::core::ffi::c_int & (IS_CV | IS_VAR | IS_TMP_VAR) != 0 {
-        if !ssa_op.is_null() {
+        if crate::zend_type_core::ptr_is_present(ssa_op.is_null()) {
             let mut ssa_var_num_2: ::core::ffi::c_int = (*ssa_op).op2_use;
             if ssa_var_num_2 >= 0 as ::core::ffi::c_int {
                 fprintf(stderr, b" \0" as *const u8 as *const ::core::ffi::c_char);
@@ -2789,7 +2789,7 @@ pub unsafe extern "C" fn zend_dump_op(
                     .wrapping_sub(ZEND_CALL_FRAME_SLOT as usize) as uint32_t,
             );
         }
-        if !ssa_op.is_null() {
+        if crate::zend_type_core::ptr_is_present(ssa_op.is_null()) {
             let mut ssa_var_num_3: ::core::ffi::c_int = (*ssa_op).op2_def;
             if ssa_var_num_3 >= 0 as ::core::ffi::c_int {
                 fprintf(stderr, b" -> \0" as *const u8 as *const ::core::ffi::c_char);
@@ -2812,7 +2812,7 @@ pub unsafe extern "C" fn zend_dump_op(
             if (*opline).opcode as ::core::ffi::c_int != ZEND_CATCH
                 || (*opline).extended_value & ZEND_LAST_CATCH as uint32_t == 0
             {
-                if !b.is_null() {
+                if crate::zend_type_core::ptr_is_present(b.is_null()) {
                     let fresh2 = n;
                     n = n.wrapping_add(1);
                     fprintf(
@@ -2837,7 +2837,7 @@ pub unsafe extern "C" fn zend_dump_op(
         }
     }
     if ZEND_VM_EXT_JMP_ADDR as uint32_t == flags & ZEND_VM_EXT_MASK as uint32_t {
-        if !b.is_null() {
+        if crate::zend_type_core::ptr_is_present(b.is_null()) {
             let fresh3 = n;
             n = n.wrapping_add(1);
             fprintf(
@@ -2869,9 +2869,9 @@ pub unsafe extern "C" fn zend_dump_op(
                     .offset((*opline).result.constant as isize)
             },
         );
-    } else if !ssa_op.is_null() && (*ssa_op).result_use >= 0 as ::core::ffi::c_int {
+    } else if crate::zend_type_core::ptr_is_present(ssa_op.is_null()) && (*ssa_op).result_use >= 0 as ::core::ffi::c_int {
         if (*opline).result_type as ::core::ffi::c_int & (IS_CV | IS_VAR | IS_TMP_VAR) != 0 {
-            if !ssa_op.is_null() {
+            if crate::zend_type_core::ptr_is_present(ssa_op.is_null()) {
                 let mut ssa_var_num_4: ::core::ffi::c_int = (*ssa_op).result_use;
                 if ssa_var_num_4 >= 0 as ::core::ffi::c_int {
                     fprintf(stderr, b" \0" as *const u8 as *const ::core::ffi::c_char);
@@ -2898,7 +2898,7 @@ pub unsafe extern "C" fn zend_dump_op(
                         as uint32_t,
                 );
             }
-            if !ssa_op.is_null() {
+            if crate::zend_type_core::ptr_is_present(ssa_op.is_null()) {
                 let mut ssa_var_num_5: ::core::ffi::c_int = (*ssa_op).result_def;
                 if ssa_var_num_5 >= 0 as ::core::ffi::c_int {
                     fprintf(stderr, b" -> \0" as *const u8 as *const ::core::ffi::c_char);
@@ -2949,7 +2949,7 @@ pub unsafe extern "C" fn zend_dump_op_line(
     );
     if dump_flags & ZEND_DUMP_SSA as uint32_t != 0 {
         ssa = data as *const zend_ssa;
-        if !ssa.is_null() && !(*ssa).ops.is_null() {
+        if crate::zend_type_core::ptr_is_present(ssa.is_null()) && crate::zend_type_core::ptr_is_present((*ssa).ops.is_null()) {
             ssa_op = (*ssa)
                 .ops
                 .offset(opline.offset_from((*op_array).opcodes) as ::core::ffi::c_long as isize)
@@ -3158,8 +3158,8 @@ unsafe extern "C" fn zend_dump_block_header(
     mut dump_flags: uint32_t,
 ) {
     zend_dump_block_info(cfg, n, dump_flags);
-    if !ssa.is_null()
-        && !(*ssa).blocks.is_null()
+    if crate::zend_type_core::ptr_is_present(ssa.is_null())
+        && crate::zend_type_core::ptr_is_present((*ssa).blocks.is_null())
         && !(*(*ssa).blocks.offset(n as isize)).phis.is_null()
     {
         let mut p: *mut zend_ssa_phi = (*(*ssa).blocks.offset(n as isize)).phis;
@@ -3231,7 +3231,7 @@ unsafe extern "C" fn zend_dump_block_header(
                 fprintf(stderr, b")\n\0" as *const u8 as *const ::core::ffi::c_char);
             }
             p = (*p).next;
-            if p.is_null() {
+            if crate::zend_type_core::ptr_is_absent(p.is_null()) {
                 break;
             }
         }
@@ -3239,8 +3239,8 @@ unsafe extern "C" fn zend_dump_block_header(
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_dump_op_array_name(mut op_array: *const zend_op_array) {
-    if !(*op_array).function_name.is_null() {
-        if !(*op_array).scope.is_null() && !(*(*op_array).scope).name.is_null() {
+    if crate::zend_type_core::ptr_is_present((*op_array).function_name.is_null()) {
+        if crate::zend_type_core::ptr_is_present((*op_array).scope.is_null()) && !(*(*op_array).scope).name.is_null() {
             fprintf(
                 stderr,
                 b"%s::%s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3275,7 +3275,7 @@ pub unsafe extern "C" fn zend_dump_op_array(
     let mut func_flags: uint32_t = 0 as uint32_t;
     if dump_flags & (ZEND_DUMP_CFG | ZEND_DUMP_SSA) as uint32_t != 0 {
         cfg = data as *const zend_cfg;
-        if (*cfg).blocks.is_null() {
+        if crate::zend_type_core::ptr_is_absent((*cfg).blocks.is_null()) {
             data = ::core::ptr::null::<::core::ffi::c_void>();
             cfg = data as *const zend_cfg;
         }
@@ -3284,7 +3284,7 @@ pub unsafe extern "C" fn zend_dump_op_array(
         ssa = data as *const zend_ssa;
     }
     func_info = (*op_array).reserved[zend_func_info_rid as usize] as *mut zend_func_info;
-    if !func_info.is_null() {
+    if crate::zend_type_core::ptr_is_present(func_info.is_null()) {
         func_flags = (*func_info).flags;
     }
     fprintf(stderr, b"\n\0" as *const u8 as *const ::core::ffi::c_char);
@@ -3301,7 +3301,7 @@ pub unsafe extern "C" fn zend_dump_op_array(
         (*op_array).last_var,
         (*op_array).T,
     );
-    if !ssa.is_null() {
+    if crate::zend_type_core::ptr_is_present(ssa.is_null()) {
         fprintf(
             stderr,
             b", ssa_vars=%d\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3357,7 +3357,7 @@ pub unsafe extern "C" fn zend_dump_op_array(
         );
     }
     fprintf(stderr, b")\n\0" as *const u8 as *const ::core::ffi::c_char);
-    if !msg.is_null() {
+    if crate::zend_type_core::ptr_is_present(msg.is_null()) {
         fprintf(
             stderr,
             b"     ; (%s)\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3371,7 +3371,7 @@ pub unsafe extern "C" fn zend_dump_op_array(
         (*op_array).line_start,
         (*op_array).line_end,
     );
-    if !func_info.is_null() {
+    if crate::zend_type_core::ptr_is_present(func_info.is_null()) {
         fprintf(
             stderr,
             b"     ; return \0" as *const u8 as *const ::core::ffi::c_char,
@@ -3385,7 +3385,7 @@ pub unsafe extern "C" fn zend_dump_op_array(
         zend_dump_range(&raw mut (*func_info).return_info.range);
         fprintf(stderr, b"\n\0" as *const u8 as *const ::core::ffi::c_char);
     }
-    if !ssa.is_null() && !(*ssa).var_info.is_null() {
+    if crate::zend_type_core::ptr_is_present(ssa.is_null()) && crate::zend_type_core::ptr_is_present((*ssa).var_info.is_null()) {
         let mut i: uint32_t = 0 as uint32_t;
         while i < (*op_array).last_var as uint32_t {
             fprintf(
@@ -3404,7 +3404,7 @@ pub unsafe extern "C" fn zend_dump_op_array(
             i = i.wrapping_add(1);
         }
     }
-    if !cfg.is_null() {
+    if crate::zend_type_core::ptr_is_present(cfg.is_null()) {
         let mut n: ::core::ffi::c_int = 0;
         let mut b: *mut zend_basic_block = ::core::ptr::null_mut::<zend_basic_block>();
         n = 0 as ::core::ffi::c_int;
@@ -3679,7 +3679,7 @@ pub unsafe extern "C" fn zend_dump_ssa_variables(
     mut dump_flags: uint32_t,
 ) {
     let mut j: ::core::ffi::c_int = 0;
-    if !(*ssa).vars.is_null() {
+    if crate::zend_type_core::ptr_is_present((*ssa).vars.is_null()) {
         fprintf(
             stderr,
             b"\nSSA Variable for \"\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3807,7 +3807,7 @@ pub unsafe extern "C" fn zend_dump_phi_placement(
     fprintf(stderr, b"\"\n\0" as *const u8 as *const ::core::ffi::c_char);
     j = 0 as ::core::ffi::c_int;
     while j < blocks_count {
-        if !ssa_blocks.is_null() && !(*ssa_blocks.offset(j as isize)).phis.is_null() {
+        if crate::zend_type_core::ptr_is_present(ssa_blocks.is_null()) && !(*ssa_blocks.offset(j as isize)).phis.is_null() {
             let mut p: *mut zend_ssa_phi = (*ssa_blocks.offset(j as isize)).phis;
             let mut first: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
             fprintf(
@@ -3834,7 +3834,7 @@ pub unsafe extern "C" fn zend_dump_phi_placement(
                 }
                 zend_dump_var(op_array, IS_CV as uint8_t, (*p).var as uint32_t);
                 p = (*p).next;
-                if p.is_null() {
+                if crate::zend_type_core::ptr_is_absent(p.is_null()) {
                     break;
                 }
             }
@@ -3876,7 +3876,7 @@ pub const ZEND_DUMP_LINE_NUMBERS: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int;
 #[inline(always)]
 unsafe extern "C" fn smart_str_free_ex(mut str: *mut smart_str, mut persistent: bool) {
-    if !(*str).s.is_null() {
+    if crate::zend_type_core::ptr_is_present((*str).s.is_null()) {
         zend_string_release_ex((*str).s as *mut zend_string, persistent);
         (*str).s = ::core::ptr::null_mut::<zend_string>();
     }
@@ -3884,7 +3884,7 @@ unsafe extern "C" fn smart_str_free_ex(mut str: *mut smart_str, mut persistent: 
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_0(mut str: *mut smart_str) {
-    if !(*str).s.is_null() {
+    if crate::zend_type_core::ptr_is_present((*str).s.is_null()) {
         *(&raw mut (*(*str).s).val as *mut ::core::ffi::c_char).offset((*(*str).s).len as isize) =
             '\0' as i32 as ::core::ffi::c_char;
     }

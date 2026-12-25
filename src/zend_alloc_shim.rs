@@ -119,7 +119,7 @@ pub unsafe extern "C" fn sapi_flush() -> ::core::ffi::c_int {
 unsafe fn sapi_free_header(
     h: *mut crate::ext_opcache_zend_accelerator::sapi_header_struct,
 ) {
-    if !(*h).header.is_null() {
+    if crate::zend_type_core::ptr_is_present((*h).header.is_null()) {
         crate::zend_alloc::_efree((*h).header as *mut ::core::ffi::c_void);
     }
 }
@@ -137,7 +137,7 @@ unsafe fn sapi_update_response_code(ncode: ::core::ffi::c_int) {
     if (*sg).sapi_headers.http_response_code == ncode {
         return;
     }
-    if !(*sg).sapi_headers.http_status_line.is_null() {
+    if crate::zend_type_core::ptr_is_present((*sg).sapi_headers.http_status_line.is_null()) {
         crate::zend_alloc::_efree(
             (*sg).sapi_headers.http_status_line as *mut ::core::ffi::c_void,
         );
@@ -171,12 +171,12 @@ unsafe fn sapi_apply_default_charset(
     len: usize,
 ) -> usize {
     let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
-    let charset: *const ::core::ffi::c_char = if !(*sg).default_charset.is_null() {
+    let charset: *const ::core::ffi::c_char = if crate::zend_type_core::ptr_is_present((*sg).default_charset.is_null()) {
         (*sg).default_charset
     } else {
         b"UTF-8\0" as *const u8 as *const ::core::ffi::c_char
     };
-    if !(*mimetype).is_null()
+    if crate::zend_type_core::ptr_is_present((*mimetype).is_null())
         && *charset != 0
         && libc::strncmp(
             *mimetype,
@@ -215,12 +215,12 @@ unsafe fn sapi_apply_default_charset(
 /// is used here (sapi_send_headers calls it with 0).
 unsafe fn sapi_get_default_content_type(len_out: *mut u32) -> *mut ::core::ffi::c_char {
     let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
-    let mimetype: *const ::core::ffi::c_char = if !(*sg).default_mimetype.is_null() {
+    let mimetype: *const ::core::ffi::c_char = if crate::zend_type_core::ptr_is_present((*sg).default_mimetype.is_null()) {
         (*sg).default_mimetype
     } else {
         b"text/html\0" as *const u8 as *const ::core::ffi::c_char
     };
-    let charset: *const ::core::ffi::c_char = if !(*sg).default_charset.is_null() {
+    let charset: *const ::core::ffi::c_char = if crate::zend_type_core::ptr_is_present((*sg).default_charset.is_null()) {
         (*sg).default_charset
     } else {
         b"UTF-8\0" as *const u8 as *const ::core::ffi::c_char
@@ -269,7 +269,7 @@ unsafe fn sapi_remove_header(
     prefix_len: usize,
 ) {
     let mut current = (*l).head;
-    while !current.is_null() {
+    while crate::zend_type_core::ptr_is_present(current.is_null()) {
         let header = (*current).data.as_mut_ptr()
             as *mut crate::ext_opcache_zend_accelerator::sapi_header_struct;
         let next = (*current).next;
@@ -278,12 +278,12 @@ unsafe fn sapi_remove_header(
                 || (prefix_len != 0 && len > prefix_len))
             && libc::strncasecmp((*header).header, name, len) == 0
         {
-            if !(*current).prev.is_null() {
+            if crate::zend_type_core::ptr_is_present((*current).prev.is_null()) {
                 (*(*current).prev).next = next;
             } else {
                 (*l).head = next;
             }
-            if !next.is_null() {
+            if crate::zend_type_core::ptr_is_present(next.is_null()) {
                 (*next).prev = (*current).prev;
             } else {
                 (*l).tail = (*current).prev;
@@ -328,7 +328,7 @@ unsafe fn sapi_header_add_op(
         if op == crate::ext_standard_head::SAPI_HEADER_REPLACE {
             let colon_offset =
                 libc::strchr((*sapi_header).header, b':' as ::core::ffi::c_int);
-            if !colon_offset.is_null() {
+            if crate::zend_type_core::ptr_is_present(colon_offset.is_null()) {
                 let sav = *colon_offset;
                 *colon_offset = 0;
                 sapi_remove_header(
@@ -388,7 +388,7 @@ pub unsafe extern "C" fn sapi_header_op(
     let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
     if (*sg).headers_sent != 0 && !(*sg).request_info.no_headers {
         let filename = crate::main_output::php_output_get_start_filename();
-        if filename.is_null() {
+        if crate::zend_type_core::ptr_is_absent(filename.is_null()) {
             crate::zend::zend_error(
                 crate::zend::E_WARNING,
                 b"Cannot modify header information - headers already sent\0"
@@ -424,7 +424,7 @@ pub unsafe extern "C" fn sapi_header_op(
         || op == crate::ext_standard_head::SAPI_HEADER_DELETE
     {
         let p = arg as *mut crate::ext_standard_head::sapi_header_line;
-        if (*p).line.is_null() || (*p).line_len == 0 {
+        if crate::zend_type_core::ptr_is_absent((*p).line.is_null()) || (*p).line_len == 0 {
             return -1;
         }
         header_line_len = (*p).line_len;
@@ -551,7 +551,7 @@ pub unsafe extern "C" fn sapi_header_op(
             .eq_ignore_ascii_case(b"HTTP/")
     {
         sapi_update_response_code(sapi_extract_response_code(header_line));
-        if !(*sg).sapi_headers.http_status_line.is_null() {
+        if crate::zend_type_core::ptr_is_present((*sg).sapi_headers.http_status_line.is_null()) {
             crate::zend_alloc::_efree(
                 (*sg).sapi_headers.http_status_line as *mut ::core::ffi::c_void,
             );
@@ -560,7 +560,7 @@ pub unsafe extern "C" fn sapi_header_op(
         return 0;
     } else {
         let colon_offset = libc::strchr(header_line, b':' as ::core::ffi::c_int);
-        if !colon_offset.is_null() {
+        if crate::zend_type_core::ptr_is_present(colon_offset.is_null()) {
             *colon_offset = 0;
             // HTTP field names use ASCII case folding, independent of the process locale.
             // strchr located the colon inside the same validated header buffer.
@@ -581,7 +581,7 @@ pub unsafe extern "C" fn sapi_header_op(
                 std::ptr::copy_nonoverlapping(ptr, mimetype, len);
                 *mimetype.add(len) = 0;
                 let newlen = sapi_apply_default_charset(&raw mut mimetype, len);
-                if (*sg).sapi_headers.mimetype.is_null() {
+                if crate::zend_type_core::ptr_is_absent((*sg).sapi_headers.mimetype.is_null()) {
                     (*sg).sapi_headers.mimetype =
                         crate::zend_alloc::_emalloc(libc::strlen(mimetype) + 1)
                             as *mut ::core::ffi::c_char;
@@ -643,7 +643,7 @@ pub unsafe extern "C" fn sapi_header_op(
                     if http_response_code != 0 {
                         sapi_update_response_code(http_response_code);
                     } else if (*sg).request_info.proto_num > 1000
-                        && !(*sg).request_info.request_method.is_null()
+                        && crate::zend_type_core::ptr_is_present((*sg).request_info.request_method.is_null())
                         && libc::strcmp(
                             (*sg).request_info.request_method,
                             b"HEAD\0" as *const u8 as *const ::core::ffi::c_char,
@@ -734,7 +734,7 @@ unsafe fn sapi_run_header_callback(
                 as *const ::core::ffi::c_char,
         );
     }
-    if !callback_error.is_null() {
+    if crate::zend_type_core::ptr_is_present(callback_error.is_null()) {
         crate::zend_alloc::_efree(callback_error as *mut ::core::ffi::c_void);
     }
 }
@@ -757,7 +757,7 @@ pub unsafe extern "C" fn sapi_send_headers() -> ::core::ffi::c_int {
     {
         let mut len: u32 = 0;
         let default_mimetype = sapi_get_default_content_type(&raw mut len);
-        if !default_mimetype.is_null() && len != 0 {
+        if crate::zend_type_core::ptr_is_present(default_mimetype.is_null()) && len != 0 {
             (*sg).sapi_headers.mimetype = default_mimetype;
             let mut default_header =
                 crate::ext_opcache_zend_accelerator::sapi_header_struct {
@@ -844,7 +844,7 @@ pub unsafe extern "C" fn sapi_send_headers() -> ::core::ffi::c_int {
     // snapshot is exactly what C put on the wire.
     crate::harness::snapshot_status_line();
     // sapi_send_headers_free (SAPI.c:494): free the status line.
-    if !(*sg).sapi_headers.http_status_line.is_null() {
+    if crate::zend_type_core::ptr_is_present((*sg).sapi_headers.http_status_line.is_null()) {
         crate::zend_alloc::_efree(
             (*sg).sapi_headers.http_status_line as *mut ::core::ffi::c_void,
         );
@@ -956,7 +956,7 @@ pub unsafe extern "C" fn sapi_activate() {
     // fills cookie_data itself and has no read_cookies/activate,
     // so these are CGI-only in practice; the plain CLI has
     // server_context NULL and skips the whole block, like C.
-    if !(*sg).server_context.is_null() {
+    if crate::zend_type_core::ptr_is_present((*sg).server_context.is_null()) {
         // Round 551: main/SAPI.c sapi_activate calls
         // sapi_module.pre_request_init before the POST data
         // read (SAPI.c:465) — FPM's per-host/per-dir/.user.ini
@@ -971,7 +971,7 @@ pub unsafe extern "C" fn sapi_activate() {
             (*sg).request_info.cookie_data = read_cookies();
         }
         let method0 = (*sg).request_info.request_method;
-        (*sg).request_info.headers_only = !method0.is_null()
+        (*sg).request_info.headers_only = crate::zend_type_core::ptr_is_present(method0.is_null())
             && unsafe { ::std::ffi::CStr::from_ptr(method0) }.to_bytes()
                 == b"HEAD";
         if let Some(activate) = (*module).activate {
@@ -979,10 +979,10 @@ pub unsafe extern "C" fn sapi_activate() {
         }
         let method = (*sg).request_info.request_method;
         let content_type = (*sg).request_info.content_type;
-        let is_post = !method.is_null()
+        let is_post = crate::zend_type_core::ptr_is_present(method.is_null())
             && unsafe { ::std::ffi::CStr::from_ptr(method) }.to_bytes() == b"POST";
         if crate::main_main::core_globals.enable_post_data_reading
-            && !content_type.is_null()
+            && crate::zend_type_core::ptr_is_present(content_type.is_null())
             && is_post
         {
             sapi_read_post_data();
@@ -1054,7 +1054,7 @@ pub unsafe extern "C" fn sapi_cli_log_message(
     message: *const ::core::ffi::c_char,
     _syslog_type: ::core::ffi::c_int,
 ) {
-    if !message.is_null() {
+    if crate::zend_type_core::ptr_is_present(message.is_null()) {
         eprintln!(
             "{}",
             std::ffi::CStr::from_ptr(message).to_string_lossy()
@@ -1090,7 +1090,7 @@ unsafe fn register_one(
     mut value: *mut ::core::ffi::c_char,
     track_vars_array: *mut crate::ext_opcache_zend_accelerator::zval,
 ) {
-    if value.is_null() {
+    if crate::zend_type_core::ptr_is_absent(value.is_null()) {
         value = b"\0" as *const u8 as *mut ::core::ffi::c_char;
     }
     let mut len = libc::strlen(value);
@@ -1348,8 +1348,8 @@ pub unsafe extern "C" fn sapi_register_input_filter(
 #[no_mangle]
 pub unsafe extern "C" fn sapi_handle_post(arg: *mut ::core::ffi::c_void) {
     let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
-    if !(*sg).request_info.post_entry.is_null()
-        && !(*sg).request_info.content_type_dup.is_null()
+    if crate::zend_type_core::ptr_is_present((*sg).request_info.post_entry.is_null())
+        && crate::zend_type_core::ptr_is_present((*sg).request_info.content_type_dup.is_null())
     {
         let entry = (*sg).request_info.post_entry;
         if let Some(handler) = (*entry).post_handler {
@@ -1417,7 +1417,7 @@ pub unsafe extern "C" fn sapi_register_post_entry(
         (*post_entry).content_type_len as usize,
         &raw mut tmp,
     );
-    if added.is_null() {
+    if crate::zend_type_core::ptr_is_absent(added.is_null()) {
         libc::free(copy as *mut ::core::ffi::c_void);
         -1
     } else {
@@ -1432,7 +1432,7 @@ pub unsafe extern "C" fn sapi_register_post_entries(
     post_entries: *const crate::main_content_types::sapi_post_entry,
 ) -> ::core::ffi::c_int {
     let mut p = post_entries;
-    while !(*p).content_type.is_null() {
+    while crate::zend_type_core::ptr_is_present((*p).content_type.is_null()) {
         if sapi_register_post_entry(p) == -1 {
             return -1;
         }
@@ -1480,7 +1480,7 @@ pub unsafe extern "C" fn sapi_read_post_data() {
     let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
     let module = &raw mut crate::zend_alloc_shim_generated::sapi_module;
     let content_type = (*sg).request_info.content_type;
-    if content_type.is_null() {
+    if crate::zend_type_core::ptr_is_absent(content_type.is_null()) {
         return;
     }
     let full = unsafe { ::std::ffi::CStr::from_ptr(content_type) }.to_bytes();
@@ -1501,7 +1501,7 @@ pub unsafe extern "C" fn sapi_read_post_data() {
         cut,
     );
     let mut post_reader_func: Option<unsafe extern "C" fn() -> ()> = None;
-    if !found.is_null() {
+    if crate::zend_type_core::ptr_is_present(found.is_null()) {
         // The stored pointer is a php_post_entries element (the
         // content-types module's copy); the opcache copy is
         // layout-identical, so read it through the sapi_globals
@@ -1897,10 +1897,10 @@ pub unsafe extern "C" fn sapi_get_stat() -> *mut crate::ext_standard_basic_funct
     // For `php -r` the path does not exist, so stat fails and this still
     // returns NULL, exactly like C.
     let mut path = (*sg).request_info.path_translated;
-    if path.is_null() {
+    if crate::zend_type_core::ptr_is_absent(path.is_null()) {
         path = CLI_SCRIPT_FILENAME;
     }
-    if path.is_null() {
+    if crate::zend_type_core::ptr_is_absent(path.is_null()) {
         return ::core::ptr::null_mut();
     }
     // VCWD_STAT(path, &SG(global_stat)).
@@ -2330,7 +2330,7 @@ pub unsafe extern "C" fn sapi_getenv(
         return ::core::ptr::null_mut();
     }
     let tmp = getenv_fn(name, name_len);
-    if tmp.is_null() {
+    if crate::zend_type_core::ptr_is_absent(tmp.is_null()) {
         return ::core::ptr::null_mut();
     }
     let mut value = crate::zend_alloc::_estrdup(tmp);
