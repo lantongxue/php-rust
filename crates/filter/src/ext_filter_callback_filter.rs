@@ -957,7 +957,7 @@ pub unsafe extern "C" fn php_filter_callback(
         u2: C2RustUnnamed { next: 0 },
     };
     let mut status: ::core::ffi::c_int = 0;
-    if option_array.is_null()
+    if php_zend_type_core::ptr_is_absent(option_array.is_null())
         || !zend_is_callable(
             option_array,
             IS_CALLABLE_SUPPRESS_DEPRECATIONS as uint32_t,

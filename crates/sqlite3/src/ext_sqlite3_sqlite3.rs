@@ -2586,10 +2586,10 @@ unsafe extern "C" fn zend_fcc_addref(mut fcc: *mut zend_fcall_info_cache) {
         (*(*fcc).function_handler).common.function_name = ::core::ptr::null_mut::<zend_string>();
         (*fcc).function_handler = copy;
     }
-    if !(*fcc).object.is_null() {
+    if php_zend_type_core::ptr_is_present((*fcc).object.is_null()) {
         zend_gc_addref(&raw mut (*(*fcc).object).gc);
     }
-    if !(*fcc).closure.is_null() {
+    if php_zend_type_core::ptr_is_present((*fcc).closure.is_null()) {
         zend_gc_addref(&raw mut (*(*fcc).closure).gc);
     }
 }
@@ -2607,11 +2607,11 @@ unsafe extern "C" fn zend_fcc_dup(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_fcc_dtor(mut fcc: *mut zend_fcall_info_cache) {
-    if !(*fcc).object.is_null() {
+    if php_zend_type_core::ptr_is_present((*fcc).object.is_null()) {
         zend_object_release((*fcc).object);
     }
     zend_release_fcall_info_cache(fcc);
-    if !(*fcc).closure.is_null() {
+    if php_zend_type_core::ptr_is_present((*fcc).closure.is_null()) {
         zend_object_release((*fcc).closure);
     }
     *fcc = empty_fcall_info_cache;
@@ -2621,10 +2621,10 @@ unsafe extern "C" fn zend_get_gc_buffer_add_fcc(
     mut gc_buffer: *mut zend_get_gc_buffer,
     mut fcc: *mut zend_fcall_info_cache,
 ) {
-    if !(*fcc).object.is_null() {
+    if php_zend_type_core::ptr_is_present((*fcc).object.is_null()) {
         zend_get_gc_buffer_add_obj(gc_buffer, (*fcc).object as *mut zend_object);
     }
-    if !(*fcc).closure.is_null() {
+    if php_zend_type_core::ptr_is_present((*fcc).closure.is_null()) {
         zend_get_gc_buffer_add_obj(gc_buffer, (*fcc).closure as *mut zend_object);
     }
 }
@@ -3245,7 +3245,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -3613,7 +3613,7 @@ unsafe extern "C" fn zval_get_string(mut op: *mut zval) -> *mut zend_string {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_tmp_string_release(mut tmp: *mut zend_string) {
-    if !tmp.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(tmp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         zend_string_release_ex(tmp as *mut zend_string, 0 as ::core::ffi::c_int != 0);
     }
 }
@@ -3861,7 +3861,7 @@ unsafe extern "C" fn php_sqlite3_error(
     let mut message: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     arg = args.clone();
     zend_vspprintf(&raw mut message, 0 as size_t, format, arg.clone());
-    if !db_obj.is_null() && (*db_obj).exception as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::ptr_is_present(db_obj.is_null()) && (*db_obj).exception as ::core::ffi::c_int != 0 {
         zend_throw_exception(php_sqlite3_exception_ce, message, errcode as zend_long);
     } else {
         php_error_docref(
@@ -3871,7 +3871,7 @@ unsafe extern "C" fn php_sqlite3_error(
             message,
         );
     }
-    if !message.is_null() {
+    if php_zend_type_core::ptr_is_present(message.is_null()) {
         _efree(message as *mut ::core::ffi::c_void);
     }
 }
@@ -3925,7 +3925,7 @@ pub unsafe extern "C" fn zim_SQLite3_open(
             ) != 0 as ::core::ffi::c_int)
     {
         fullpath = expand_filepath(filename, ::core::ptr::null_mut::<::core::ffi::c_char>());
-        if fullpath.is_null() {
+        if php_zend_type_core::ptr_is_absent(fullpath.is_null()) {
             zend_throw_exception(
                 zend_ce_exception,
                 b"Unable to expand filepath\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3957,7 +3957,7 @@ pub unsafe extern "C" fn zim_SQLite3_open(
             zend_ce_exception,
             0 as zend_long,
             b"Unable to open database: %s\0" as *const u8 as *const ::core::ffi::c_char,
-            if !(*db_obj).db.is_null() {
+            if php_zend_type_core::ptr_is_present((*db_obj).db.is_null()) {
                 sqlite3_errmsg((*db_obj).db)
             } else {
                 sqlite3_errstr(rc)
@@ -4029,7 +4029,7 @@ pub unsafe extern "C" fn zim_SQLite3_close(
             return;
         }
         zend_llist_clean(&raw mut (*db_obj).free_list);
-        if !(*db_obj).db.is_null() {
+        if php_zend_type_core::ptr_is_present((*db_obj).db.is_null()) {
             errcode = sqlite3_close((*db_obj).db);
             if errcode != SQLITE_OK {
                 php_sqlite3_error(
@@ -4066,7 +4066,7 @@ pub unsafe extern "C" fn zim_SQLite3_exec(
     {
         return;
     }
-    if db_obj.is_null() || !(*db_obj).initialised {
+    if php_zend_type_core::ptr_is_absent(db_obj.is_null()) || !(*db_obj).initialised {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The SQLite3 object has not been correctly initialised or is already closed\0"
@@ -4154,7 +4154,7 @@ pub unsafe extern "C" fn zim_SQLite3_lastInsertRowID(
     {
         return;
     }
-    if db_obj.is_null() || !(*db_obj).initialised {
+    if php_zend_type_core::ptr_is_absent(db_obj.is_null()) || !(*db_obj).initialised {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The SQLite3 object has not been correctly initialised or is already closed\0"
@@ -4186,7 +4186,7 @@ pub unsafe extern "C" fn zim_SQLite3_lastErrorCode(
     {
         return;
     }
-    if db_obj.is_null() || (*db_obj).db.is_null() {
+    if php_zend_type_core::ptr_is_absent(db_obj.is_null()) || php_zend_type_core::ptr_is_absent((*db_obj).db.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The SQLite3 object has not been correctly initialised or is already closed\0"
@@ -4226,7 +4226,7 @@ pub unsafe extern "C" fn zim_SQLite3_lastExtendedErrorCode(
     {
         return;
     }
-    if db_obj.is_null() || (*db_obj).db.is_null() {
+    if php_zend_type_core::ptr_is_absent(db_obj.is_null()) || php_zend_type_core::ptr_is_absent((*db_obj).db.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The SQLite3 object has not been correctly initialised or is already closed\0"
@@ -4265,7 +4265,7 @@ pub unsafe extern "C" fn zim_SQLite3_enableExtendedResultCodes(
     {
         return;
     }
-    if db_obj.is_null() || (*db_obj).db.is_null() {
+    if php_zend_type_core::ptr_is_absent(db_obj.is_null()) || php_zend_type_core::ptr_is_absent((*db_obj).db.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The SQLite3 object has not been correctly initialised or is already closed\0"
@@ -4309,7 +4309,7 @@ pub unsafe extern "C" fn zim_SQLite3_lastErrorMsg(
     {
         return;
     }
-    if db_obj.is_null() || (*db_obj).db.is_null() {
+    if php_zend_type_core::ptr_is_absent(db_obj.is_null()) || php_zend_type_core::ptr_is_absent((*db_obj).db.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The SQLite3 object has not been correctly initialised or is already closed\0"
@@ -4352,7 +4352,7 @@ pub unsafe extern "C" fn zim_SQLite3_busyTimeout(
     {
         return;
     }
-    if db_obj.is_null() || !(*db_obj).initialised {
+    if php_zend_type_core::ptr_is_absent(db_obj.is_null()) || !(*db_obj).initialised {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The SQLite3 object has not been correctly initialised or is already closed\0"
@@ -4392,7 +4392,7 @@ pub unsafe extern "C" fn zim_SQLite3_loadExtension(
     {
         return;
     }
-    if db_obj.is_null() || !(*db_obj).initialised {
+    if php_zend_type_core::ptr_is_absent(db_obj.is_null()) || !(*db_obj).initialised {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The SQLite3 object has not been correctly initialised or is already closed\0"
@@ -4400,7 +4400,7 @@ pub unsafe extern "C" fn zim_SQLite3_loadExtension(
         );
         return;
     }
-    if sqlite3_globals.extension_dir.is_null() {
+    if php_zend_type_core::ptr_is_absent(sqlite3_globals.extension_dir.is_null()) {
         php_sqlite3_error(
             db_obj,
             0 as ::core::ffi::c_int,
@@ -4505,7 +4505,7 @@ pub unsafe extern "C" fn zim_SQLite3_changes(
     {
         return;
     }
-    if db_obj.is_null() || !(*db_obj).initialised {
+    if php_zend_type_core::ptr_is_absent(db_obj.is_null()) || !(*db_obj).initialised {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The SQLite3 object has not been correctly initialised or is already closed\0"
@@ -4538,7 +4538,7 @@ pub unsafe extern "C" fn zim_SQLite3_escapeString(
             b"%q\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut (*sql).val as *mut ::core::ffi::c_char,
         );
-        if !ret.is_null() {
+        if php_zend_type_core::ptr_is_present(ret.is_null()) {
             let mut _s: *const ::core::ffi::c_char = ret;
             let mut __z: *mut zval = return_value;
             let mut __s: *mut zend_string =
@@ -4575,7 +4575,7 @@ pub unsafe extern "C" fn zim_SQLite3_prepare(
     {
         return;
     }
-    if db_obj.is_null() || !(*db_obj).initialised {
+    if php_zend_type_core::ptr_is_absent(db_obj.is_null()) || !(*db_obj).initialised {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The SQLite3 object has not been correctly initialised or is already closed\0"
@@ -4642,7 +4642,7 @@ pub unsafe extern "C" fn zim_SQLite3_query(
     {
         return;
     }
-    if db_obj.is_null() || !(*db_obj).initialised {
+    if php_zend_type_core::ptr_is_absent(db_obj.is_null()) || !(*db_obj).initialised {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The SQLite3 object has not been correctly initialised or is already closed\0"
@@ -4654,7 +4654,7 @@ pub unsafe extern "C" fn zim_SQLite3_query(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if !((*execute_data).prev_execute_data.is_null()
+    if !(php_zend_type_core::ptr_is_absent((*execute_data).prev_execute_data.is_null())
         || !((*(*(*execute_data).prev_execute_data).func).common.type_0 as ::core::ffi::c_int
             != ZEND_INTERNAL_FUNCTION)
         || (*(*(*execute_data).prev_execute_data).opline).result_type as ::core::ffi::c_int
@@ -4719,7 +4719,7 @@ pub unsafe extern "C" fn zim_SQLite3_query(
             sqlite3_reset((*(*result).stmt_obj).stmt);
         }
         _ => {
-            if executor_globals.exception.is_null() {
+            if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                 php_sqlite3_error(
                     db_obj,
                     sqlite3_errcode((*db_obj).db),
@@ -4760,7 +4760,7 @@ unsafe extern "C" fn sqlite_value_to_zval(
         SQLITE3_TEXT => {
             let mut text: *const ::core::ffi::c_char =
                 sqlite3_column_text(stmt, column) as *const ::core::ffi::c_char;
-            if text.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_absent(text.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 php_sqlite3_error(
                     db_obj,
                     SQLITE_NOMEM,
@@ -4781,7 +4781,7 @@ unsafe extern "C" fn sqlite_value_to_zval(
         SQLITE_BLOB | _ => {
             let mut blob: *const ::core::ffi::c_char =
                 sqlite3_column_blob(stmt, column) as *const ::core::ffi::c_char;
-            if blob.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_absent(blob.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 if sqlite3_errcode(sqlite3_db_handle(stmt)) == SQLITE_NOMEM {
                     php_sqlite3_error(
                         db_obj,
@@ -4832,7 +4832,7 @@ pub unsafe extern "C" fn zim_SQLite3_querySingle(
     {
         return;
     }
-    if db_obj.is_null() || !(*db_obj).initialised {
+    if php_zend_type_core::ptr_is_absent(db_obj.is_null()) || !(*db_obj).initialised {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The SQLite3 object has not been correctly initialised or is already closed\0"
@@ -4844,7 +4844,7 @@ pub unsafe extern "C" fn zim_SQLite3_querySingle(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if !((*execute_data).prev_execute_data.is_null()
+    if !(php_zend_type_core::ptr_is_absent((*execute_data).prev_execute_data.is_null())
         || !((*(*(*execute_data).prev_execute_data).func).common.type_0 as ::core::ffi::c_int
             != ZEND_INTERNAL_FUNCTION)
         || (*(*(*execute_data).prev_execute_data).opline).result_type as ::core::ffi::c_int
@@ -4935,7 +4935,7 @@ pub unsafe extern "C" fn zim_SQLite3_querySingle(
             }
         }
         _ => {
-            if executor_globals.exception.is_null() {
+            if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                 php_sqlite3_error(
                     db_obj,
                     sqlite3_errcode((*db_obj).db),
@@ -4968,7 +4968,7 @@ unsafe extern "C" fn sqlite3_do_callback(
         ::core::ptr::null_mut::<php_sqlite3_agg_context>();
     let mut bailout: bool = false_0 != 0;
     let mut cb_func: *mut php_sqlite3_func = sqlite3_user_data(context) as *mut php_sqlite3_func;
-    let mut in_callback: *mut ::core::ffi::c_uint = if !cb_func.is_null() {
+    let mut in_callback: *mut ::core::ffi::c_uint = if php_zend_type_core::ptr_is_present(cb_func.is_null()) {
         (*cb_func).in_callback_ptr
     } else {
         ::core::ptr::null_mut::<::core::ffi::c_uint>()
@@ -4977,7 +4977,7 @@ unsafe extern "C" fn sqlite3_do_callback(
         is_agg = 2 as ::core::ffi::c_int;
     }
     fake_argc = argc.wrapping_add(is_agg as uint32_t);
-    if !in_callback.is_null() {
+    if php_zend_type_core::ptr_is_present(in_callback.is_null()) {
         *in_callback = (*in_callback).wrapping_add(1);
     }
     if fake_argc != 0 {
@@ -5066,7 +5066,7 @@ unsafe extern "C" fn sqlite3_do_callback(
         bailout = true_0 != 0;
     }
     executor_globals.bailout = __orig_bailout;
-    if !in_callback.is_null() {
+    if php_zend_type_core::ptr_is_present(in_callback.is_null()) {
         *in_callback = (*in_callback).wrapping_sub(1);
     }
     if is_agg != 0 {
@@ -5081,7 +5081,7 @@ unsafe extern "C" fn sqlite3_do_callback(
         }
         _efree(zargs as *mut ::core::ffi::c_void);
     }
-    if is_agg == 0 || argv.is_null() {
+    if is_agg == 0 || php_zend_type_core::ptr_is_absent(argv.is_null()) {
         if !(zval_get_type(&raw mut retval) as ::core::ffi::c_int == IS_UNDEF) {
             match zval_get_type(&raw mut retval) as ::core::ffi::c_int {
                 IS_LONG => {
@@ -5097,7 +5097,7 @@ unsafe extern "C" fn sqlite3_do_callback(
                     let mut tmp: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
                     let mut str: *mut zend_string =
                         zval_try_get_tmp_string(&raw mut retval, &raw mut tmp);
-                    if str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                         ret = FAILURE;
                     } else {
                         sqlite3_result_text(
@@ -5122,14 +5122,14 @@ unsafe extern "C" fn sqlite3_do_callback(
                 0 as ::core::ffi::c_int,
             );
         }
-        if !agg_context.is_null()
+        if php_zend_type_core::ptr_is_present(agg_context.is_null())
             && !(zval_get_type(&raw mut (*agg_context).zval_context) as ::core::ffi::c_int
                 == IS_UNDEF)
         {
             zval_ptr_dtor(&raw mut (*agg_context).zval_context);
         }
     } else {
-        if !agg_context.is_null()
+        if php_zend_type_core::ptr_is_present(agg_context.is_null())
             && !(zval_get_type(&raw mut (*agg_context).zval_context) as ::core::ffi::c_int
                 == IS_UNDEF)
         {
@@ -5223,7 +5223,7 @@ unsafe extern "C" fn php_sqlite3_callback_compare(
     };
     let mut ret: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut bailout: bool = false_0 != 0;
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
     let mut __z: *mut zval =
@@ -5244,7 +5244,7 @@ unsafe extern "C" fn php_sqlite3_callback_compare(
     ) as *mut zend_string;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
-    if !(*collation).in_callback_ptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*collation).in_callback_ptr.is_null()) {
         *(*collation).in_callback_ptr = (*(*collation).in_callback_ptr).wrapping_add(1);
     }
     let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
@@ -5271,7 +5271,7 @@ unsafe extern "C" fn php_sqlite3_callback_compare(
         bailout = true_0 != 0;
     }
     executor_globals.bailout = __orig_bailout;
-    if !(*collation).in_callback_ptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*collation).in_callback_ptr.is_null()) {
         *(*collation).in_callback_ptr = (*(*collation).in_callback_ptr).wrapping_sub(1);
     }
     zval_ptr_dtor(
@@ -5288,7 +5288,7 @@ unsafe extern "C" fn php_sqlite3_callback_compare(
             978 as uint32_t,
         );
     }
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         ret = 0 as ::core::ffi::c_int;
     } else if zval_get_type(&raw mut retval) as ::core::ffi::c_int != IS_LONG {
         php_sqlite3_error(
@@ -5331,7 +5331,7 @@ pub unsafe extern "C" fn zim_SQLite3_createFunction(
         zend_release_fcall_info_cache(&raw mut fcc);
         return;
     }
-    if db_obj.is_null() || !(*db_obj).initialised {
+    if php_zend_type_core::ptr_is_absent(db_obj.is_null()) || !(*db_obj).initialised {
         zend_release_fcall_info_cache(&raw mut fcc);
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -5407,7 +5407,7 @@ pub unsafe extern "C" fn zim_SQLite3_createAggregate(
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int)
     {
-        if db_obj.is_null() || !(*db_obj).initialised {
+        if php_zend_type_core::ptr_is_absent(db_obj.is_null()) || !(*db_obj).initialised {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"The SQLite3 object has not been correctly initialised or is already closed\0"
@@ -5480,7 +5480,7 @@ pub unsafe extern "C" fn zim_SQLite3_createCollation(
     {
         return;
     }
-    if db_obj.is_null() || !(*db_obj).initialised {
+    if php_zend_type_core::ptr_is_absent(db_obj.is_null()) || !(*db_obj).initialised {
         zend_release_fcall_info_cache(&raw mut fcc);
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -5792,7 +5792,7 @@ pub unsafe extern "C" fn zim_SQLite3_openBlob(
     {
         return;
     }
-    if db_obj.is_null() || !(*db_obj).initialised {
+    if php_zend_type_core::ptr_is_absent(db_obj.is_null()) || !(*db_obj).initialised {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The SQLite3 object has not been correctly initialised or is already closed\0"
@@ -5908,7 +5908,7 @@ pub unsafe extern "C" fn zim_SQLite3_openBlob(
         ::core::ptr::null::<::core::ffi::c_char>(),
         mode,
     );
-    if !stream.is_null() {
+    if php_zend_type_core::ptr_is_present(stream.is_null()) {
         let mut __z: *mut zval = return_value;
         (*__z).value.res = (*stream).res;
         (*__z).u1.type_info = IS_RESOURCE_EX as uint32_t;
@@ -6007,7 +6007,7 @@ pub unsafe extern "C" fn zim_SQLite3_setAuthorizer(
                 ) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if _error.is_null() {
+                    if php_zend_type_core::ptr_is_absent(_error.is_null()) {
                         _expected_type = (if 1 as ::core::ffi::c_int != 0 {
                             Z_EXPECTED_FUNC_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -6033,7 +6033,7 @@ pub unsafe extern "C" fn zim_SQLite3_setAuthorizer(
     }
     let mut db_obj: *mut php_sqlite3_db_object =
         php_sqlite3_db_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if db_obj.is_null() || !(*db_obj).initialised {
+    if php_zend_type_core::ptr_is_absent(db_obj.is_null()) || !(*db_obj).initialised {
         zend_release_fcall_info_cache(&raw mut fcc);
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -6042,7 +6042,7 @@ pub unsafe extern "C" fn zim_SQLite3_setAuthorizer(
         );
         return;
     }
-    if !(*db_obj).authorizer_fcc.function_handler.is_null() {
+    if php_zend_type_core::ptr_is_present((*db_obj).authorizer_fcc.function_handler.is_null()) {
         zend_fcc_dtor(&raw mut (*db_obj).authorizer_fcc);
     }
     if fci.size != 0 as size_t {
@@ -6084,7 +6084,7 @@ pub unsafe extern "C" fn zim_SQLite3_backup(
         return;
     }
     source_obj = php_sqlite3_db_from_obj((*source_zval).value.obj as *mut zend_object);
-    if source_obj.is_null() || !(*source_obj).initialised {
+    if php_zend_type_core::ptr_is_absent(source_obj.is_null()) || !(*source_obj).initialised {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The SQLite3 object has not been correctly initialised or is already closed\0"
@@ -6093,7 +6093,7 @@ pub unsafe extern "C" fn zim_SQLite3_backup(
         return;
     }
     destination_obj = php_sqlite3_db_from_obj((*destination_zval).value.obj as *mut zend_object);
-    if destination_obj.is_null() || !(*destination_obj).initialised {
+    if php_zend_type_core::ptr_is_absent(destination_obj.is_null()) || !(*destination_obj).initialised {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The SQLite3 object has not been correctly initialised or is already closed\0"
@@ -6107,7 +6107,7 @@ pub unsafe extern "C" fn zim_SQLite3_backup(
         (*source_obj).db,
         source_dbname,
     );
-    if !dbBackup.is_null() {
+    if php_zend_type_core::ptr_is_present(dbBackup.is_null()) {
         loop {
             rc = sqlite3_backup_step(dbBackup, -(1 as ::core::ffi::c_int));
             if !(rc == SQLITE_OK) {
@@ -6161,7 +6161,7 @@ pub unsafe extern "C" fn zim_SQLite3Stmt_paramCount(
         zend_wrong_parameters_none_error();
         return;
     }
-    if (*stmt_obj).db_obj.is_null() || !(*stmt_obj).initialised {
+    if php_zend_type_core::ptr_is_absent((*stmt_obj).db_obj.is_null()) || !(*stmt_obj).initialised {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The SQLite3 object has not been correctly initialised or is already closed\0"
@@ -6169,7 +6169,7 @@ pub unsafe extern "C" fn zim_SQLite3Stmt_paramCount(
         );
         return;
     }
-    if (*stmt_obj).stmt.is_null() {
+    if php_zend_type_core::ptr_is_absent((*stmt_obj).stmt.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The SQLite3Stmt object has not been correctly initialised or is already closed\0"
@@ -6196,7 +6196,7 @@ pub unsafe extern "C" fn zim_SQLite3Stmt_close(
         zend_wrong_parameters_none_error();
         return;
     }
-    if (*stmt_obj).db_obj.is_null() || !(*stmt_obj).initialised {
+    if php_zend_type_core::ptr_is_absent((*stmt_obj).db_obj.is_null()) || !(*stmt_obj).initialised {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The SQLite3 object has not been correctly initialised or is already closed\0"
@@ -6245,7 +6245,7 @@ pub unsafe extern "C" fn zim_SQLite3Stmt_reset(
         zend_wrong_parameters_none_error();
         return;
     }
-    if (*stmt_obj).db_obj.is_null() || !(*stmt_obj).initialised {
+    if php_zend_type_core::ptr_is_absent((*stmt_obj).db_obj.is_null()) || !(*stmt_obj).initialised {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The SQLite3 object has not been correctly initialised or is already closed\0"
@@ -6253,7 +6253,7 @@ pub unsafe extern "C" fn zim_SQLite3Stmt_reset(
         );
         return;
     }
-    if (*stmt_obj).stmt.is_null() {
+    if php_zend_type_core::ptr_is_absent((*stmt_obj).stmt.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The SQLite3Stmt object has not been correctly initialised or is already closed\0"
@@ -6288,7 +6288,7 @@ pub unsafe extern "C" fn zim_SQLite3Stmt_clear(
         zend_wrong_parameters_none_error();
         return;
     }
-    if (*stmt_obj).db_obj.is_null() || !(*stmt_obj).initialised {
+    if php_zend_type_core::ptr_is_absent((*stmt_obj).db_obj.is_null()) || !(*stmt_obj).initialised {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The SQLite3 object has not been correctly initialised or is already closed\0"
@@ -6296,7 +6296,7 @@ pub unsafe extern "C" fn zim_SQLite3Stmt_clear(
         );
         return;
     }
-    if (*stmt_obj).stmt.is_null() {
+    if php_zend_type_core::ptr_is_absent((*stmt_obj).stmt.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The SQLite3Stmt object has not been correctly initialised or is already closed\0"
@@ -6314,7 +6314,7 @@ pub unsafe extern "C" fn zim_SQLite3Stmt_clear(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if !(*stmt_obj).bound_params.is_null() {
+    if php_zend_type_core::ptr_is_present((*stmt_obj).bound_params.is_null()) {
         zend_hash_destroy((*stmt_obj).bound_params);
         if 0 != 0 {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
@@ -6410,7 +6410,7 @@ pub unsafe extern "C" fn zim_SQLite3Stmt_readOnly(
         zend_wrong_parameters_none_error();
         return;
     }
-    if (*stmt_obj).db_obj.is_null() || !(*stmt_obj).initialised {
+    if php_zend_type_core::ptr_is_absent((*stmt_obj).db_obj.is_null()) || !(*stmt_obj).initialised {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The SQLite3 object has not been correctly initialised or is already closed\0"
@@ -6418,7 +6418,7 @@ pub unsafe extern "C" fn zim_SQLite3Stmt_readOnly(
         );
         return;
     }
-    if (*stmt_obj).stmt.is_null() {
+    if php_zend_type_core::ptr_is_absent((*stmt_obj).stmt.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The SQLite3Stmt object has not been correctly initialised or is already closed\0"
@@ -6447,7 +6447,7 @@ pub unsafe extern "C" fn zim_SQLite3Stmt_busy(
         zend_wrong_parameters_none_error();
         return;
     }
-    if (*stmt_obj).db_obj.is_null() || !(*stmt_obj).initialised {
+    if php_zend_type_core::ptr_is_absent((*stmt_obj).db_obj.is_null()) || !(*stmt_obj).initialised {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The SQLite3 object has not been correctly initialised or is already closed\0"
@@ -6455,7 +6455,7 @@ pub unsafe extern "C" fn zim_SQLite3Stmt_busy(
         );
         return;
     }
-    if (*stmt_obj).stmt.is_null() {
+    if php_zend_type_core::ptr_is_absent((*stmt_obj).stmt.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The SQLite3Stmt object has not been correctly initialised or is already closed\0"
@@ -6484,7 +6484,7 @@ pub unsafe extern "C" fn zim_SQLite3Stmt_explain(
         zend_wrong_parameters_none_error();
         return;
     }
-    if (*stmt_obj).db_obj.is_null() || !(*stmt_obj).initialised {
+    if php_zend_type_core::ptr_is_absent((*stmt_obj).db_obj.is_null()) || !(*stmt_obj).initialised {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The SQLite3 object has not been correctly initialised or is already closed\0"
@@ -6492,7 +6492,7 @@ pub unsafe extern "C" fn zim_SQLite3Stmt_explain(
         );
         return;
     }
-    if (*stmt_obj).stmt.is_null() {
+    if php_zend_type_core::ptr_is_absent((*stmt_obj).stmt.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The SQLite3Stmt object has not been correctly initialised or is already closed\0"
@@ -6585,7 +6585,7 @@ pub unsafe extern "C" fn zim_SQLite3Stmt_setExplain(
         );
         return;
     }
-    if (*stmt_obj).db_obj.is_null() || !(*stmt_obj).initialised {
+    if php_zend_type_core::ptr_is_absent((*stmt_obj).db_obj.is_null()) || !(*stmt_obj).initialised {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The SQLite3 object has not been correctly initialised or is already closed\0"
@@ -6593,7 +6593,7 @@ pub unsafe extern "C" fn zim_SQLite3Stmt_setExplain(
         );
         return;
     }
-    if (*stmt_obj).stmt.is_null() {
+    if php_zend_type_core::ptr_is_absent((*stmt_obj).stmt.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The SQLite3Stmt object has not been correctly initialised or is already closed\0"
@@ -6616,7 +6616,7 @@ unsafe extern "C" fn php_sqlite3_bind_params(
     let mut param: *mut php_sqlite3_bound_param =
         ::core::ptr::null_mut::<php_sqlite3_bound_param>();
     let mut return_code: ::core::ffi::c_int = 0;
-    if !(*stmt_obj).bound_params.is_null() {
+    if php_zend_type_core::ptr_is_present((*stmt_obj).bound_params.is_null()) {
         let mut __ht: *const HashTable = (*stmt_obj).bound_params;
         let mut _count: uint32_t = (*__ht).nNumUsed;
         let mut _size: size_t = (::core::mem::size_of::<zval>() as size_t).wrapping_add(
@@ -6701,7 +6701,7 @@ unsafe extern "C" fn php_sqlite3_bind_params(
                                     php_file_le_stream(),
                                     php_file_le_pstream(),
                                 ) as *mut php_stream;
-                                if stream.is_null() {
+                                if php_zend_type_core::ptr_is_absent(stream.is_null()) {
                                     php_sqlite3_error(
                                         (*stmt_obj).db_obj,
                                         0 as ::core::ffi::c_int,
@@ -6719,7 +6719,7 @@ unsafe extern "C" fn php_sqlite3_bind_params(
                             } else {
                                 buffer = zval_get_string(parameter as *mut zval);
                             }
-                            if !buffer.is_null() {
+                            if php_zend_type_core::ptr_is_present(buffer.is_null()) {
                                 return_code = sqlite3_bind_blob(
                                     (*stmt_obj).stmt,
                                     (*param).param_number as ::core::ffi::c_int,
@@ -6768,7 +6768,7 @@ unsafe extern "C" fn php_sqlite3_bind_params(
                             let mut tmp: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
                             let mut str: *mut zend_string =
                                 zval_try_get_tmp_string(parameter as *mut zval, &raw mut tmp);
-                            if str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                            if php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                                 return FAILURE as ::core::ffi::c_int;
                             }
                             return_code = sqlite3_bind_text(
@@ -6904,7 +6904,7 @@ pub unsafe extern "C" fn zim_SQLite3Stmt_getSQL(
         }
         return;
     }
-    if (*stmt_obj).db_obj.is_null() || !(*stmt_obj).initialised {
+    if php_zend_type_core::ptr_is_absent((*stmt_obj).db_obj.is_null()) || !(*stmt_obj).initialised {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The SQLite3 object has not been correctly initialised or is already closed\0"
@@ -6912,7 +6912,7 @@ pub unsafe extern "C" fn zim_SQLite3Stmt_getSQL(
         );
         return;
     }
-    if (*stmt_obj).stmt.is_null() {
+    if php_zend_type_core::ptr_is_absent((*stmt_obj).stmt.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The SQLite3Stmt object has not been correctly initialised or is already closed\0"
@@ -6921,7 +6921,7 @@ pub unsafe extern "C" fn zim_SQLite3Stmt_getSQL(
         return;
     }
     bind_rc = php_sqlite3_bind_params(stmt_obj);
-    if bind_rc == FAILURE as ::core::ffi::c_int || !executor_globals.exception.is_null() {
+    if bind_rc == FAILURE as ::core::ffi::c_int || php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -6950,7 +6950,7 @@ unsafe extern "C" fn register_bound_parameter_to_sqlite(
 ) -> ::core::ffi::c_int {
     let mut hash: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     hash = (*stmt).bound_params;
-    if hash.is_null() {
+    if php_zend_type_core::ptr_is_absent(hash.is_null()) {
         hash = (if 0 != 0 {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _emalloc_8()
@@ -7028,7 +7028,7 @@ unsafe extern "C" fn register_bound_parameter_to_sqlite(
         );
         (*stmt).bound_params = hash;
     }
-    if !(*param).name.is_null() {
+    if php_zend_type_core::ptr_is_present((*param).name.is_null()) {
         if *(&raw mut (*(*param).name).val as *mut ::core::ffi::c_char)
             .offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             != ':' as i32
@@ -7060,7 +7060,7 @@ unsafe extern "C" fn register_bound_parameter_to_sqlite(
         ) as zend_long;
     }
     if (*param).param_number < 1 as zend_long {
-        if !(*param).name.is_null() {
+        if php_zend_type_core::ptr_is_present((*param).name.is_null()) {
             zend_string_release_ex(
                 (*param).name as *mut zend_string,
                 0 as ::core::ffi::c_int != 0,
@@ -7069,7 +7069,7 @@ unsafe extern "C" fn register_bound_parameter_to_sqlite(
         return 0 as ::core::ffi::c_int;
     }
     zend_hash_index_del(hash, (*param).param_number as zend_ulong);
-    if !(*param).name.is_null() {
+    if php_zend_type_core::ptr_is_present((*param).name.is_null()) {
         zend_hash_update_mem(
             hash,
             (*param).name as *mut zend_string,
@@ -7232,7 +7232,7 @@ unsafe extern "C" fn sqlite3stmt_bind(
         }
         return;
     }
-    if (*stmt_obj).db_obj.is_null() || !(*stmt_obj).initialised {
+    if php_zend_type_core::ptr_is_absent((*stmt_obj).db_obj.is_null()) || !(*stmt_obj).initialised {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The SQLite3 object has not been correctly initialised or is already closed\0"
@@ -7240,7 +7240,7 @@ unsafe extern "C" fn sqlite3stmt_bind(
         );
         return;
     }
-    if (*stmt_obj).stmt.is_null() {
+    if php_zend_type_core::ptr_is_absent((*stmt_obj).stmt.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The SQLite3Stmt object has not been correctly initialised or is already closed\0"
@@ -7315,7 +7315,7 @@ pub unsafe extern "C" fn zim_SQLite3Stmt_execute(
         zend_wrong_parameters_none_error();
         return;
     }
-    if (*stmt_obj).db_obj.is_null() || !(*stmt_obj).initialised {
+    if php_zend_type_core::ptr_is_absent((*stmt_obj).db_obj.is_null()) || !(*stmt_obj).initialised {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The SQLite3 object has not been correctly initialised or is already closed\0"
@@ -7325,7 +7325,7 @@ pub unsafe extern "C" fn zim_SQLite3Stmt_execute(
     }
     sqlite3_reset((*stmt_obj).stmt);
     bind_rc = php_sqlite3_bind_params(stmt_obj);
-    if bind_rc == FAILURE as ::core::ffi::c_int || !executor_globals.exception.is_null() {
+    if bind_rc == FAILURE as ::core::ffi::c_int || php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -7349,7 +7349,7 @@ pub unsafe extern "C" fn zim_SQLite3Stmt_execute(
             }
             _ => {}
         }
-        if executor_globals.exception.is_null() {
+        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
             php_sqlite3_error(
                 (*stmt_obj).db_obj,
                 sqlite3_errcode(sqlite3_db_handle((*stmt_obj).stmt)),
@@ -7386,7 +7386,7 @@ pub unsafe extern "C" fn zim_SQLite3Stmt___construct(
         return;
     }
     db_obj = php_sqlite3_db_from_obj((*db_zval).value.obj as *mut zend_object);
-    if db_obj.is_null() || !(*db_obj).initialised {
+    if php_zend_type_core::ptr_is_absent(db_obj.is_null()) || !(*db_obj).initialised {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The SQLite3 object has not been correctly initialised or is already closed\0"
@@ -7439,7 +7439,7 @@ pub unsafe extern "C" fn zim_SQLite3Result_numColumns(
         zend_wrong_parameters_none_error();
         return;
     }
-    if (*result_obj).db_obj.is_null() || !(*(*result_obj).stmt_obj).initialised {
+    if php_zend_type_core::ptr_is_absent((*result_obj).db_obj.is_null()) || !(*(*result_obj).stmt_obj).initialised {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The SQLite3Result object has not been correctly initialised or is already closed\0"
@@ -7525,7 +7525,7 @@ pub unsafe extern "C" fn zim_SQLite3Result_columnName(
         }
         return;
     }
-    if (*result_obj).db_obj.is_null() || !(*(*result_obj).stmt_obj).initialised {
+    if php_zend_type_core::ptr_is_absent((*result_obj).db_obj.is_null()) || !(*(*result_obj).stmt_obj).initialised {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The SQLite3Result object has not been correctly initialised or is already closed\0"
@@ -7535,7 +7535,7 @@ pub unsafe extern "C" fn zim_SQLite3Result_columnName(
     }
     column_name = sqlite3_column_name((*(*result_obj).stmt_obj).stmt, column as ::core::ffi::c_int)
         as *mut ::core::ffi::c_char;
-    if column_name.is_null() {
+    if php_zend_type_core::ptr_is_absent(column_name.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -7619,7 +7619,7 @@ pub unsafe extern "C" fn zim_SQLite3Result_columnType(
         }
         return;
     }
-    if (*result_obj).db_obj.is_null() || !(*(*result_obj).stmt_obj).initialised {
+    if php_zend_type_core::ptr_is_absent((*result_obj).db_obj.is_null()) || !(*(*result_obj).stmt_obj).initialised {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The SQLite3Result object has not been correctly initialised or is already closed\0"
@@ -7731,7 +7731,7 @@ pub unsafe extern "C" fn zim_SQLite3Result_fetchArray(
         }
         return;
     }
-    if (*result_obj).db_obj.is_null() || !(*(*result_obj).stmt_obj).initialised {
+    if php_zend_type_core::ptr_is_absent((*result_obj).db_obj.is_null()) || !(*(*result_obj).stmt_obj).initialised {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The SQLite3Result object has not been correctly initialised or is already closed\0"
@@ -7743,7 +7743,7 @@ pub unsafe extern "C" fn zim_SQLite3Result_fetchArray(
     let mut n_cols: ::core::ffi::c_int = 0;
     match ret {
         SQLITE_ROW => {
-            if !((*execute_data).prev_execute_data.is_null()
+            if !(php_zend_type_core::ptr_is_absent((*execute_data).prev_execute_data.is_null())
                 || !((*(*(*execute_data).prev_execute_data).func).common.type_0
                     as ::core::ffi::c_int
                     != ZEND_INTERNAL_FUNCTION)
@@ -7757,7 +7757,7 @@ pub unsafe extern "C" fn zim_SQLite3Result_fetchArray(
                 (*result_obj).column_count = sqlite3_column_count((*(*result_obj).stmt_obj).stmt);
             }
             n_cols = (*result_obj).column_count;
-            if mode & PHP_SQLITE3_ASSOC as zend_long != 0 && (*result_obj).column_names.is_null() {
+            if mode & PHP_SQLITE3_ASSOC as zend_long != 0 && php_zend_type_core::ptr_is_absent((*result_obj).column_names.is_null()) {
                 sqlite3result_fill_column_names_cache(result_obj, n_cols);
             }
             let mut __arr_0: *mut zend_array = if 0 != 0 {
@@ -7791,7 +7791,7 @@ pub unsafe extern "C" fn zim_SQLite3Result_fetchArray(
     };
 }
 unsafe extern "C" fn sqlite3result_clear_column_names_cache(mut result: *mut php_sqlite3_result) {
-    if !(*result).column_names.is_null() {
+    if php_zend_type_core::ptr_is_present((*result).column_names.is_null()) {
         let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
         while i < (*result).column_count {
             zend_string_release_ex(
@@ -7881,7 +7881,7 @@ pub unsafe extern "C" fn zim_SQLite3Result_fetchAll(
         }
         return;
     }
-    if (*result_obj).db_obj.is_null() || !(*(*result_obj).stmt_obj).initialised {
+    if php_zend_type_core::ptr_is_absent((*result_obj).db_obj.is_null()) || !(*(*result_obj).stmt_obj).initialised {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The SQLite3Result object has not been correctly initialised or is already closed\0"
@@ -7890,7 +7890,7 @@ pub unsafe extern "C" fn zim_SQLite3Result_fetchAll(
         return;
     }
     nb_cols = sqlite3_column_count((*(*result_obj).stmt_obj).stmt);
-    if mode & PHP_SQLITE3_ASSOC as zend_long != 0 && (*result_obj).column_names.is_null() {
+    if mode & PHP_SQLITE3_ASSOC as zend_long != 0 && php_zend_type_core::ptr_is_absent((*result_obj).column_names.is_null()) {
         sqlite3result_fill_column_names_cache(result_obj, nb_cols);
     }
     (*result_obj).column_count = nb_cols;
@@ -7939,7 +7939,7 @@ pub unsafe extern "C" fn zim_SQLite3Result_fetchAll(
                 done = true_0 != 0;
             }
             _ => {
-                if executor_globals.exception.is_null() {
+                if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                     php_sqlite3_error(
                         (*result_obj).db_obj,
                         sqlite3_errcode(sqlite3_db_handle((*(*result_obj).stmt_obj).stmt)),
@@ -7970,7 +7970,7 @@ pub unsafe extern "C" fn zim_SQLite3Result_reset(
         zend_wrong_parameters_none_error();
         return;
     }
-    if (*result_obj).db_obj.is_null() || !(*(*result_obj).stmt_obj).initialised {
+    if php_zend_type_core::ptr_is_absent((*result_obj).db_obj.is_null()) || !(*(*result_obj).stmt_obj).initialised {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The SQLite3Result object has not been correctly initialised or is already closed\0"
@@ -8000,7 +8000,7 @@ pub unsafe extern "C" fn zim_SQLite3Result_finalize(
         zend_wrong_parameters_none_error();
         return;
     }
-    if (*result_obj).db_obj.is_null() || !(*(*result_obj).stmt_obj).initialised {
+    if php_zend_type_core::ptr_is_absent((*result_obj).db_obj.is_null()) || !(*(*result_obj).stmt_obj).initialised {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The SQLite3Result object has not been correctly initialised or is already closed\0"
@@ -8059,10 +8059,10 @@ unsafe extern "C" fn php_sqlite3_authorizer(
     mut arg3: *const ::core::ffi::c_char,
     mut arg4: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
-    if !core_globals.open_basedir.is_null() && *core_globals.open_basedir as ::core::ffi::c_int != 0
+    if php_zend_type_core::ptr_is_present(core_globals.open_basedir.is_null()) && *core_globals.open_basedir as ::core::ffi::c_int != 0
     {
         if action == SQLITE_ATTACH {
-            if arg1.is_null() {
+            if php_zend_type_core::ptr_is_absent(arg1.is_null()) {
                 return SQLITE_DENY;
             }
             if memcmp(
@@ -8087,7 +8087,7 @@ unsafe extern "C" fn php_sqlite3_authorizer(
         }
     }
     let mut db_obj: *mut php_sqlite3_db_object = autharg as *mut php_sqlite3_db_object;
-    if (*db_obj).authorizer_fcc.function_handler.is_null() {
+    if php_zend_type_core::ptr_is_absent((*db_obj).authorizer_fcc.function_handler.is_null()) {
         return SQLITE_OK;
     }
     let mut retval: zval = _zval_struct {
@@ -8104,7 +8104,7 @@ unsafe extern "C" fn php_sqlite3_authorizer(
         (&raw mut argv as *mut zval).offset(0 as ::core::ffi::c_int as isize) as *mut zval;
     (*__z).value.lval = action as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    if arg1.is_null() {
+    if php_zend_type_core::ptr_is_absent(arg1.is_null()) {
         argv[1 as ::core::ffi::c_int as usize].u1.type_info = IS_NULL as uint32_t;
     } else {
         let mut _s: *const ::core::ffi::c_char = arg1;
@@ -8115,7 +8115,7 @@ unsafe extern "C" fn php_sqlite3_authorizer(
         (*__z_0).value.str_0 = __s as *mut zend_string;
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     }
-    if arg2.is_null() {
+    if php_zend_type_core::ptr_is_absent(arg2.is_null()) {
         argv[2 as ::core::ffi::c_int as usize].u1.type_info = IS_NULL as uint32_t;
     } else {
         let mut _s_0: *const ::core::ffi::c_char = arg2;
@@ -8126,7 +8126,7 @@ unsafe extern "C" fn php_sqlite3_authorizer(
         (*__z_1).value.str_0 = __s_0 as *mut zend_string;
         (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
     }
-    if arg3.is_null() {
+    if php_zend_type_core::ptr_is_absent(arg3.is_null()) {
         argv[3 as ::core::ffi::c_int as usize].u1.type_info = IS_NULL as uint32_t;
     } else {
         let mut _s_1: *const ::core::ffi::c_char = arg3;
@@ -8137,7 +8137,7 @@ unsafe extern "C" fn php_sqlite3_authorizer(
         (*__z_2).value.str_0 = __s_1 as *mut zend_string;
         (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
     }
-    if arg4.is_null() {
+    if php_zend_type_core::ptr_is_absent(arg4.is_null()) {
         argv[4 as ::core::ffi::c_int as usize].u1.type_info = IS_NULL as uint32_t;
     } else {
         let mut _s_2: *const ::core::ffi::c_char = arg4;
@@ -8227,7 +8227,7 @@ unsafe extern "C" fn php_sqlite3_authorizer(
 }
 unsafe extern "C" fn php_sqlite3_free_list_dtor(mut item: *mut *mut ::core::ffi::c_void) {
     let mut stmt_obj: *mut php_sqlite3_stmt = *item as *mut php_sqlite3_stmt;
-    if !stmt_obj.is_null() && (*stmt_obj).initialised as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::ptr_is_present(stmt_obj.is_null()) && (*stmt_obj).initialised as ::core::ffi::c_int != 0 {
         sqlite3_finalize((*stmt_obj).stmt);
         (*stmt_obj).initialised = false_0 != 0;
     }
@@ -8244,13 +8244,13 @@ unsafe extern "C" fn php_sqlite3_object_free_storage(mut object: *mut zend_objec
     let mut func: *mut php_sqlite3_func = ::core::ptr::null_mut::<php_sqlite3_func>();
     let mut collation: *mut php_sqlite3_collation =
         ::core::ptr::null_mut::<php_sqlite3_collation>();
-    if !(*intern).authorizer_fcc.function_handler.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).authorizer_fcc.function_handler.is_null()) {
         zend_fcc_dtor(&raw mut (*intern).authorizer_fcc);
     }
-    while !(*intern).funcs.is_null() {
+    while php_zend_type_core::ptr_is_present((*intern).funcs.is_null()) {
         func = (*intern).funcs;
         (*intern).funcs = (*func).next as *mut php_sqlite3_func;
-        if (*intern).initialised as ::core::ffi::c_int != 0 && !(*intern).db.is_null() {
+        if (*intern).initialised as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present((*intern).db.is_null()) {
             sqlite3_create_function(
                 (*intern).db,
                 &raw mut (*(*func).func_name).val as *mut ::core::ffi::c_char,
@@ -8263,21 +8263,21 @@ unsafe extern "C" fn php_sqlite3_object_free_storage(mut object: *mut zend_objec
             );
         }
         zend_string_release((*func).func_name as *mut zend_string);
-        if !(*func).func.function_handler.is_null() {
+        if php_zend_type_core::ptr_is_present((*func).func.function_handler.is_null()) {
             zend_fcc_dtor(&raw mut (*func).func);
         }
-        if !(*func).step.function_handler.is_null() {
+        if php_zend_type_core::ptr_is_present((*func).step.function_handler.is_null()) {
             zend_fcc_dtor(&raw mut (*func).step);
         }
-        if !(*func).fini.function_handler.is_null() {
+        if php_zend_type_core::ptr_is_present((*func).fini.function_handler.is_null()) {
             zend_fcc_dtor(&raw mut (*func).fini);
         }
         _efree(func as *mut ::core::ffi::c_void);
     }
-    while !(*intern).collations.is_null() {
+    while php_zend_type_core::ptr_is_present((*intern).collations.is_null()) {
         collation = (*intern).collations;
         (*intern).collations = (*collation).next as *mut php_sqlite3_collation;
-        if (*intern).initialised as ::core::ffi::c_int != 0 && !(*intern).db.is_null() {
+        if (*intern).initialised as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present((*intern).db.is_null()) {
             sqlite3_create_collation(
                 (*intern).db,
                 &raw mut (*(*collation).collation_name).val as *mut ::core::ffi::c_char,
@@ -8287,12 +8287,12 @@ unsafe extern "C" fn php_sqlite3_object_free_storage(mut object: *mut zend_objec
             );
         }
         zend_string_release((*collation).collation_name as *mut zend_string);
-        if !(*collation).cmp_func.function_handler.is_null() {
+        if php_zend_type_core::ptr_is_present((*collation).cmp_func.function_handler.is_null()) {
             zend_fcc_dtor(&raw mut (*collation).cmp_func);
         }
         _efree(collation as *mut ::core::ffi::c_void);
     }
-    if (*intern).initialised as ::core::ffi::c_int != 0 && !(*intern).db.is_null() {
+    if (*intern).initialised as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present((*intern).db.is_null()) {
         sqlite3_close_v2((*intern).db);
         (*intern).initialised = false_0 != 0;
     }
@@ -8302,7 +8302,7 @@ unsafe extern "C" fn php_sqlite3_gc_buffer_add_fcc(
     mut gc_buffer: *mut zend_get_gc_buffer,
     mut fcc: *mut zend_fcall_info_cache,
 ) {
-    if !(*fcc).function_handler.is_null() {
+    if php_zend_type_core::ptr_is_present((*fcc).function_handler.is_null()) {
         zend_get_gc_buffer_add_fcc(gc_buffer, fcc);
     }
 }
@@ -8312,9 +8312,9 @@ unsafe extern "C" fn php_sqlite3_get_gc(
     mut n: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
     let mut intern: *mut php_sqlite3_db_object = php_sqlite3_db_from_obj(object);
-    if (*intern).funcs.is_null()
-        && (*intern).collations.is_null()
-        && (*intern).authorizer_fcc.function_handler.is_null()
+    if php_zend_type_core::ptr_is_absent((*intern).funcs.is_null())
+        && php_zend_type_core::ptr_is_absent((*intern).collations.is_null())
+        && php_zend_type_core::ptr_is_absent((*intern).authorizer_fcc.function_handler.is_null())
     {
         *table = ::core::ptr::null_mut::<zval>();
         *n = 0 as ::core::ffi::c_int;
@@ -8323,19 +8323,19 @@ unsafe extern "C" fn php_sqlite3_get_gc(
         let mut gc_buffer: *mut zend_get_gc_buffer = zend_get_gc_buffer_create();
         php_sqlite3_gc_buffer_add_fcc(gc_buffer, &raw mut (*intern).authorizer_fcc);
         let mut func: *mut php_sqlite3_func = (*intern).funcs;
-        while !func.is_null() {
+        while php_zend_type_core::ptr_is_present(func.is_null()) {
             php_sqlite3_gc_buffer_add_fcc(gc_buffer, &raw mut (*func).func);
             php_sqlite3_gc_buffer_add_fcc(gc_buffer, &raw mut (*func).step);
             php_sqlite3_gc_buffer_add_fcc(gc_buffer, &raw mut (*func).fini);
             func = (*func).next as *mut php_sqlite3_func;
         }
         let mut collation: *mut php_sqlite3_collation = (*intern).collations;
-        while !collation.is_null() {
+        while php_zend_type_core::ptr_is_present(collation.is_null()) {
             php_sqlite3_gc_buffer_add_fcc(gc_buffer, &raw mut (*collation).cmp_func);
             collation = (*collation).next as *mut php_sqlite3_collation;
         }
         zend_get_gc_buffer_use(gc_buffer, table as *mut *mut zval, n);
-        if (*object).properties.is_null()
+        if php_zend_type_core::ptr_is_absent((*object).properties.is_null())
             && (*(*object).ce).default_properties_count == 0 as ::core::ffi::c_int
         {
             return ::core::ptr::null_mut::<HashTable>();
@@ -8346,7 +8346,7 @@ unsafe extern "C" fn php_sqlite3_get_gc(
 }
 unsafe extern "C" fn php_sqlite3_stmt_object_free_storage(mut object: *mut zend_object) {
     let mut intern: *mut php_sqlite3_stmt = php_sqlite3_stmt_from_obj(object);
-    if !(*intern).bound_params.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).bound_params.is_null()) {
         zend_hash_destroy((*intern).bound_params);
         if 0 != 0 {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
@@ -8451,7 +8451,7 @@ unsafe extern "C" fn php_sqlite3_stmt_object_free_storage(mut object: *mut zend_
             )),
         );
     }
-    if !(*intern).db_obj.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).db_obj.is_null()) {
         zend_object_release(&raw mut (*(*intern).db_obj).zo);
     }
     zend_object_std_dtor(&raw mut (*intern).zo);
@@ -8459,7 +8459,7 @@ unsafe extern "C" fn php_sqlite3_stmt_object_free_storage(mut object: *mut zend_
 unsafe extern "C" fn php_sqlite3_result_object_free_storage(mut object: *mut zend_object) {
     let mut intern: *mut php_sqlite3_result = php_sqlite3_result_from_obj(object);
     sqlite3result_clear_column_names_cache(intern);
-    if !(*intern).stmt_obj.is_null() {
+    if php_zend_type_core::ptr_is_present((*intern).stmt_obj.is_null()) {
         if (*(*intern).stmt_obj).initialised {
             sqlite3_reset((*(*intern).stmt_obj).stmt);
         }
@@ -8516,7 +8516,7 @@ unsafe extern "C" fn php_sqlite3_result_object_new(
 }
 unsafe extern "C" fn sqlite3_param_dtor(mut data: *mut zval) {
     let mut param: *mut php_sqlite3_bound_param = (*data).value.ptr as *mut php_sqlite3_bound_param;
-    if !(*param).name.is_null() {
+    if php_zend_type_core::ptr_is_present((*param).name.is_null()) {
         zend_string_release_ex(
             (*param).name as *mut zend_string,
             0 as ::core::ffi::c_int != 0,

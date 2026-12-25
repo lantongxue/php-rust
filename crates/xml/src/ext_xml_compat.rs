@@ -1011,7 +1011,7 @@ unsafe extern "C" fn qualify_namespace(
     mut URI: *const xmlChar,
     mut qualified: *mut *mut xmlChar,
 ) {
-    if !URI.is_null() {
+    if php_zend_type_core::ptr_is_present(URI.is_null()) {
         *qualified = xmlStrdup(URI);
         *qualified = xmlStrncat(
             *qualified,
@@ -1120,7 +1120,7 @@ unsafe extern "C" fn start_element_handler_ns(
         return;
     }
     qualify_namespace(parser, name, URI, &raw mut qualified_name);
-    if !attributes.is_null() {
+    if php_zend_type_core::ptr_is_present(attributes.is_null()) {
         let mut qualified_name_attr: *mut xmlChar = ::core::ptr::null_mut::<xmlChar>();
         attrs = _safe_emalloc(
             nb_attributes as size_t,
@@ -1168,7 +1168,7 @@ unsafe extern "C" fn start_element_handler_ns(
         qualified_name as *const XML_Char,
         attrs as *mut *const XML_Char,
     );
-    if !attrs.is_null() {
+    if php_zend_type_core::ptr_is_present(attrs.is_null()) {
         i = 0 as ::core::ffi::c_int;
         while i < z {
             xmlFree
@@ -1229,7 +1229,7 @@ unsafe extern "C" fn end_element_handler_ns(
                 ::core::ffi::c_char,
             >();
             let mut end_element_len: ::core::ffi::c_int = 0;
-            if !prefix.is_null() {
+            if php_zend_type_core::ptr_is_present(prefix.is_null()) {
                 end_element_len = zend_spprintf(
                     &raw mut end_element,
                     0 as size_t,
@@ -1475,14 +1475,14 @@ unsafe extern "C" fn get_entity(
     let mut ret: xmlEntityPtr = ::core::ptr::null_mut::<xmlEntity>();
     if (*(*parser).parser).inSubset == 0 as ::core::ffi::c_int {
         ret = xmlGetPredefinedEntity(name);
-        if ret.is_null() {
+        if php_zend_type_core::ptr_is_absent(ret.is_null()) {
             ret = xmlGetDocEntity((*(*parser).parser).myDoc as *const xmlDoc, name);
         }
-        if ret.is_null()
+        if php_zend_type_core::ptr_is_absent(ret.is_null())
             || (*(*parser).parser).instate as ::core::ffi::c_int
                 == XML_PARSER_CONTENT as ::core::ffi::c_int
         {
-            if ret.is_null()
+            if php_zend_type_core::ptr_is_absent(ret.is_null())
                 || (*ret).etype as ::core::ffi::c_uint
                     == XML_INTERNAL_GENERAL_ENTITY as ::core::ffi::c_int
                         as ::core::ffi::c_uint
@@ -1494,7 +1494,7 @@ unsafe extern "C" fn get_entity(
                         as ::core::ffi::c_uint
             {
                 if (*parser).h_default.is_some()
-                    && !(!ret.is_null()
+                    && !(php_zend_type_core::ptr_is_present(ret.is_null())
                         && (*ret).etype as ::core::ffi::c_uint
                             == XML_INTERNAL_PREDEFINED_ENTITY as ::core::ffi::c_int
                                 as ::core::ffi::c_uint && (*parser).h_cdata.is_some())
@@ -1520,7 +1520,7 @@ unsafe extern "C" fn get_entity(
                         .expect(
                             "non-null function pointer",
                         )(entity as *mut ::core::ffi::c_void);
-                } else if (*parser).h_cdata.is_some() && !ret.is_null() {
+                } else if (*parser).h_cdata.is_some() && php_zend_type_core::ptr_is_present(ret.is_null()) {
                     (*parser)
                         .h_cdata
                         .expect(
@@ -1772,7 +1772,7 @@ pub unsafe extern "C" fn php_XML_ParserCreate_MM(
         0 as ::core::ffi::c_int,
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
-    if (*parser).parser.is_null() {
+    if php_zend_type_core::ptr_is_absent((*parser).parser.is_null()) {
         _efree(parser as *mut ::core::ffi::c_void);
         return ::core::ptr::null_mut::<XML_Parser_Struct>();
     }
@@ -1782,7 +1782,7 @@ pub unsafe extern "C" fn php_XML_ParserCreate_MM(
         XML_PARSE_OLDSAX as ::core::ffi::c_int | XML_PARSE_NOENT as ::core::ffi::c_int,
     );
     (*(*parser).parser).wellFormed = 0 as ::core::ffi::c_int;
-    if !sep.is_null() {
+    if php_zend_type_core::ptr_is_present(sep.is_null()) {
         (*parser).use_namespace = 1 as ::core::ffi::c_int;
         (*parser)._ns_separator = xmlStrdup(sep as *const xmlChar);
     } else {
@@ -1892,7 +1892,7 @@ pub unsafe extern "C" fn php_XML_Parse(
         let mut error_data: *const xmlError = xmlCtxtGetLastError(
             (*parser).parser as *mut ::core::ffi::c_void,
         ) as *const xmlError;
-        return (error_data.is_null()
+        return (php_zend_type_core::ptr_is_absent(error_data.is_null())
             || (*error_data).level as ::core::ffi::c_uint
                 <= XML_ERR_WARNING as ::core::ffi::c_int as ::core::ffi::c_uint)
             as ::core::ffi::c_int;
@@ -2144,7 +2144,7 @@ pub unsafe extern "C" fn php_XML_ExpatVersion() -> *const XML_Char {
 #[no_mangle]
 pub unsafe extern "C" fn php_XML_ParserFree(mut parser: XML_Parser) {
     if (*parser).use_namespace != 0 {
-        if !(*parser)._ns_separator.is_null() {
+        if php_zend_type_core::ptr_is_present((*parser)._ns_separator.is_null()) {
             xmlFree
                 .expect(
                     "non-null function pointer",

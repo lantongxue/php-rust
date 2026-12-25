@@ -1904,7 +1904,7 @@ unsafe extern "C" fn ZVAL_FSTRINGL(
 ) -> bool {
     let mut str: *mut zend_string = zend_string_finit(s, l, false_0 != 0, true_0 != 0)
         as *mut zend_string;
-    if str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         let mut __z: *mut zval = z;
         let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
@@ -2436,7 +2436,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2501,7 +2501,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2547,7 +2547,7 @@ unsafe extern "C" fn zend_string_finit(
         fallible,
     );
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -2664,7 +2664,7 @@ unsafe extern "C" fn zend_hash_str_find_deref(
     mut len: size_t,
 ) -> *mut zval {
     let mut zv: *mut zval = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
@@ -2700,7 +2700,7 @@ unsafe extern "C" fn zval_get_tmp_string(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_tmp_string_release(mut tmp: *mut zend_string) {
-    if !tmp.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(tmp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         zend_string_release_ex(tmp as *mut zend_string, 0 as ::core::ffi::c_int != 0);
     }
 }
@@ -3126,7 +3126,7 @@ unsafe extern "C" fn OnUpdateFlags(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if new_value.is_null() {
+    if php_zend_type_core::ptr_is_absent(new_value.is_null()) {
         filter_globals.default_filter_flags = FILTER_FLAG_NO_ENCODE_QUOTES as zend_long;
     } else {
         filter_globals.default_filter_flags = atoi(
@@ -3305,7 +3305,7 @@ unsafe extern "C" fn php_zval_filter(
     if zval_get_type(value) as ::core::ffi::c_int == IS_OBJECT {
         let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
         ce = (*(*value).value.obj).ce as *mut zend_class_entry;
-        if (*ce).__tostring.is_null() {
+        if php_zend_type_core::ptr_is_absent((*ce).__tostring.is_null()) {
             zval_ptr_dtor(value as *mut zval);
             if flags & FILTER_THROW_ON_FAILURE as zend_long != 0 {
                 zend_throw_exception_ex(
@@ -3363,7 +3363,7 @@ unsafe extern "C" fn php_zval_filter(
         }
         _ => {}
     }
-    if !options.is_null() && zval_get_type(options) as ::core::ffi::c_int == IS_ARRAY
+    if php_zend_type_core::ptr_is_present(options.is_null()) && zval_get_type(options) as ::core::ffi::c_int == IS_ARRAY
         && (flags & FILTER_NULL_ON_FAILURE as zend_long != 0
             && zval_get_type(value) as ::core::ffi::c_int == IS_NULL
             || flags & FILTER_NULL_ON_FAILURE as zend_long == 0
@@ -3376,7 +3376,7 @@ unsafe extern "C" fn php_zval_filter(
             (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zval;
-        if !tmp.is_null() {
+        if php_zend_type_core::ptr_is_present(tmp.is_null()) {
             let mut _z1: *mut zval = value;
             let mut _z2: *const zval = tmp;
             let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -3520,7 +3520,7 @@ unsafe extern "C" fn php_sapi_filter(
         }
         _ => {}
     }
-    if arg == PARSE_COOKIE && !orig_array_ptr.is_null()
+    if arg == PARSE_COOKIE && php_zend_type_core::ptr_is_present(orig_array_ptr.is_null())
         && zend_symtable_str_exists(
             (*orig_array_ptr).value.arr as *mut HashTable,
             var,
@@ -3529,7 +3529,7 @@ unsafe extern "C" fn php_sapi_filter(
     {
         return 0 as ::core::ffi::c_uint;
     }
-    if !array_ptr.is_null() {
+    if php_zend_type_core::ptr_is_present(array_ptr.is_null()) {
         if !ZVAL_FSTRINGL(&raw mut raw_var, *val, val_len) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
@@ -3570,7 +3570,7 @@ unsafe extern "C" fn php_sapi_filter(
         (*__z_4).value.str_0 = __s as *mut zend_string;
         (*__z_4).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     }
-    if !orig_array_ptr.is_null() {
+    if php_zend_type_core::ptr_is_present(orig_array_ptr.is_null()) {
         php_register_variable_ex(var, &raw mut new_var, orig_array_ptr);
     }
     if retval != 0 {
@@ -3579,7 +3579,7 @@ unsafe extern "C" fn php_sapi_filter(
             &raw mut new_var,
             &raw mut tmp_str,
         );
-        if !new_val_len.is_null() {
+        if php_zend_type_core::ptr_is_present(new_val_len.is_null()) {
             *new_val_len = (*str).len;
         }
         _efree(*val as *mut ::core::ffi::c_void);
@@ -3656,9 +3656,9 @@ unsafe extern "C" fn php_sapi_filter(
             } else {
                 _emalloc((*str).len.wrapping_add(1 as size_t))
             }) as *mut ::core::ffi::c_char;
-            if (*val).is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_absent((*val).is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 *val = _estrdup(b"\0" as *const u8 as *const ::core::ffi::c_char);
-                if !new_val_len.is_null() {
+                if php_zend_type_core::ptr_is_present(new_val_len.is_null()) {
                     *new_val_len = 0 as size_t;
                 }
                 zend_tmp_string_release(tmp_str);
@@ -3739,7 +3739,7 @@ unsafe extern "C" fn php_zval_filter_recursive(
                         zend_gc_try_delref(&raw mut (*_arr).gc);
                     }
                     php_zval_filter_recursive(element, filter, flags, options, charset);
-                    if !executor_globals.exception.is_null() {
+                    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
                         (*(*value).value.counted).gc.u.type_info
                             &= !(((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int)
                                 << GC_FLAGS_SHIFT) as uint32_t;
@@ -3808,7 +3808,7 @@ unsafe extern "C" fn php_filter_get_storage(mut arg: zend_long) -> *mut zval {
             return ::core::ptr::null_mut::<zval>();
         }
     }
-    if !array_ptr.is_null() && zval_get_type(array_ptr) as ::core::ffi::c_int != IS_ARRAY
+    if php_zend_type_core::ptr_is_present(array_ptr.is_null()) && zval_get_type(array_ptr) as ::core::ffi::c_int != IS_ARRAY
     {
         return ::core::ptr::null_mut::<zval>();
     }
@@ -3832,10 +3832,10 @@ pub unsafe extern "C" fn zif_filter_has_var(
         return;
     }
     array_ptr = php_filter_get_storage(arg);
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return;
     }
-    if !array_ptr.is_null()
+    if php_zend_type_core::ptr_is_present(array_ptr.is_null())
         && zend_hash_exists((*array_ptr).value.arr, var as *mut zend_string)
             as ::core::ffi::c_int != 0
     {
@@ -3856,7 +3856,7 @@ unsafe extern "C" fn php_filter_call(
     let mut charset: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if filter_args_ht.is_null() {
+    if php_zend_type_core::ptr_is_absent(filter_args_ht.is_null()) {
         if filter != -(1 as ::core::ffi::c_int) as zend_long {
             filter_flags = filter_args_long;
             if !(filter_flags & FILTER_REQUIRE_ARRAY as zend_long != 0
@@ -3875,7 +3875,7 @@ unsafe extern "C" fn php_filter_call(
             (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zval;
-        if !option.is_null() {
+        if php_zend_type_core::ptr_is_present(option.is_null()) {
             filter = zval_get_long(option);
         }
         option = zend_hash_str_find_deref(
@@ -3884,7 +3884,7 @@ unsafe extern "C" fn php_filter_call(
             (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zval;
-        if !option.is_null() {
+        if php_zend_type_core::ptr_is_present(option.is_null()) {
             if filter != FILTER_CALLBACK as zend_long {
                 if zval_get_type(option) as ::core::ffi::c_int == IS_ARRAY {
                     options = option;
@@ -3900,7 +3900,7 @@ unsafe extern "C" fn php_filter_call(
             (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zval;
-        if !option.is_null() {
+        if php_zend_type_core::ptr_is_present(option.is_null()) {
             filter_flags = zval_get_long(option);
             if !(filter_flags & FILTER_REQUIRE_ARRAY as zend_long != 0
                 || filter_flags & FILTER_FORCE_ARRAY as zend_long != 0)
@@ -3964,7 +3964,7 @@ unsafe extern "C" fn php_filter_call(
         return;
     }
     php_zval_filter(filtered, filter, filter_flags, options, charset);
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return;
     }
     if filter_flags & FILTER_FORCE_ARRAY as zend_long != 0 {
@@ -4001,7 +4001,7 @@ unsafe extern "C" fn php_filter_array_handler(
     mut return_value: *mut zval,
     mut add_empty: bool,
 ) {
-    if op_ht.is_null() {
+    if php_zend_type_core::ptr_is_absent(op_ht.is_null()) {
         let mut _z1: *mut zval = return_value;
         let mut _z2: *const zval = input;
         let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -4082,7 +4082,7 @@ unsafe extern "C" fn php_filter_array_handler(
             {
                 arg_key = __key;
                 arg_elm = _z;
-                if arg_key.is_null() {
+                if php_zend_type_core::ptr_is_absent(arg_key.is_null()) {
                     zend_argument_type_error(
                         2 as uint32_t,
                         b"must contain only string keys\0" as *const u8
@@ -4101,7 +4101,7 @@ unsafe extern "C" fn php_filter_array_handler(
                 let mut tmp: *mut zval = ::core::ptr::null_mut::<zval>();
                 tmp = zend_hash_find((*input).value.arr, arg_key as *mut zend_string)
                     as *mut zval;
-                if tmp.is_null() {
+                if php_zend_type_core::ptr_is_absent(tmp.is_null()) {
                     if add_empty {
                         add_assoc_null_ex(
                             return_value,
@@ -4178,7 +4178,7 @@ unsafe extern "C" fn php_filter_array_handler(
                         FILTER_REQUIRE_SCALAR as zend_long,
                         2 as uint32_t,
                     );
-                    if !executor_globals.exception.is_null() {
+                    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
                         zval_ptr_dtor(&raw mut nval);
                         return;
                     }
@@ -4396,18 +4396,18 @@ pub unsafe extern "C" fn zif_filter_input(
         return;
     }
     input = php_filter_get_storage(fetch_from);
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return;
     }
-    if input.is_null()
+    if php_zend_type_core::ptr_is_absent(input.is_null())
         || {
             tmp = zend_hash_find((*input).value.arr, var as *mut zend_string)
                 as *mut zval;
-            tmp.is_null()
+            php_zend_type_core::ptr_is_absent(tmp.is_null())
         }
     {
         let mut filter_flags: zend_long = 0 as zend_long;
-        if filter_args_ht.is_null() {
+        if php_zend_type_core::ptr_is_absent(filter_args_ht.is_null()) {
             filter_flags = filter_args_long;
         } else {
             let mut option: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -4417,7 +4417,7 @@ pub unsafe extern "C" fn zif_filter_input(
                 (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zval;
-            if !option.is_null() {
+            if php_zend_type_core::ptr_is_present(option.is_null()) {
                 filter_flags = zval_get_long(option);
             }
         }
@@ -4441,7 +4441,7 @@ pub unsafe extern "C" fn zif_filter_input(
             );
             return;
         }
-        if !filter_args_ht.is_null() {
+        if php_zend_type_core::ptr_is_present(filter_args_ht.is_null()) {
             let mut opt: *mut zval = ::core::ptr::null_mut::<zval>();
             let mut def: *mut zval = ::core::ptr::null_mut::<zval>();
             opt = zend_hash_str_find_deref(
@@ -4450,7 +4450,7 @@ pub unsafe extern "C" fn zif_filter_input(
                 (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zval;
-            if !opt.is_null() && zval_get_type(opt) as ::core::ffi::c_int == IS_ARRAY
+            if php_zend_type_core::ptr_is_present(opt.is_null()) && zval_get_type(opt) as ::core::ffi::c_int == IS_ARRAY
                 && {
                     def = zend_hash_str_find_deref(
                         (*opt).value.arr,
@@ -4458,7 +4458,7 @@ pub unsafe extern "C" fn zif_filter_input(
                         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
                             .wrapping_sub(1 as size_t),
                     ) as *mut zval;
-                    !def.is_null()
+                    php_zend_type_core::ptr_is_present(def.is_null())
                 }
             {
                 let mut _z1: *mut zval = return_value;
@@ -4837,7 +4837,7 @@ pub unsafe extern "C" fn zif_filter_input_array(
         }
         return;
     }
-    if op_ht.is_null()
+    if php_zend_type_core::ptr_is_absent(op_ht.is_null())
         && !(op_long >= FILTER_SANITIZE_ALL as zend_long
             && op_long <= FILTER_SANITIZE_LAST as zend_long
             || op_long >= FILTER_VALIDATE_ALL as zend_long
@@ -4854,10 +4854,10 @@ pub unsafe extern "C" fn zif_filter_input_array(
         return;
     }
     array_input = php_filter_get_storage(fetch_from);
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return;
     }
-    if array_input.is_null() {
+    if php_zend_type_core::ptr_is_absent(array_input.is_null()) {
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     }
@@ -5012,7 +5012,7 @@ pub unsafe extern "C" fn zif_filter_var_array(
         }
         return;
     }
-    if op_ht.is_null()
+    if php_zend_type_core::ptr_is_absent(op_ht.is_null())
         && !(op_long >= FILTER_SANITIZE_ALL as zend_long
             && op_long <= FILTER_SANITIZE_LAST as zend_long
             || op_long >= FILTER_VALIDATE_ALL as zend_long

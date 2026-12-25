@@ -2449,7 +2449,7 @@ unsafe extern "C" fn zend_try_array_init_size(
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut ref_0: *mut zend_reference = (*zv).value.ref_0;
-        if !(*ref_0).sources.ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+        if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
             if zend_try_assign_typed_ref_arr(ref_0, arr) as ::core::ffi::c_int
@@ -2560,7 +2560,7 @@ unsafe extern "C" fn zend_parse_arg_string(
         return 0 as ::core::ffi::c_int != 0;
     }
     if check_null as ::core::ffi::c_int != 0
-        && str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -2579,7 +2579,7 @@ unsafe extern "C" fn zend_parse_arg_object(
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        && (ce.is_null()
+        && (php_zend_type_core::ptr_is_absent(ce.is_null())
             || (instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int
                 != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0)
@@ -2966,7 +2966,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -3064,7 +3064,7 @@ unsafe extern "C" fn zend_string_ftruncate(
                 fallible as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
-            }) != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            }) != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -3075,7 +3075,7 @@ unsafe extern "C" fn zend_string_ftruncate(
     }
     ret = zend_string_falloc(len, persistent, fallible);
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -3147,7 +3147,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL_0 };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL_0 };
 }
 #[inline(always)]
 unsafe extern "C" fn instanceof_function(
@@ -3221,7 +3221,7 @@ unsafe extern "C" fn zend_memnistr(
     >();
     if first_lower as ::core::ffi::c_int != first_upper as ::core::ffi::c_int {
         let mut upper_search_length: size_t = (if needle_len == 1 as size_t
-            && !p_lower.is_null()
+            && php_zend_type_core::ptr_is_present(p_lower.is_null())
         {
             p_lower.offset_from(haystack) as ::core::ffi::c_long
         } else {
@@ -3233,8 +3233,8 @@ unsafe extern "C" fn zend_memnistr(
             upper_search_length,
         ) as *const ::core::ffi::c_char;
     }
-    let mut p: *const ::core::ffi::c_char = if p_upper.is_null()
-        || !p_lower.is_null() && p_lower < p_upper
+    let mut p: *const ::core::ffi::c_char = if php_zend_type_core::ptr_is_absent(p_upper.is_null())
+        || php_zend_type_core::ptr_is_present(p_lower.is_null()) && p_lower < p_upper
     {
         p_lower
     } else {
@@ -3250,7 +3250,7 @@ unsafe extern "C" fn zend_memnistr(
         .offset(needle_len.wrapping_sub(1 as size_t) as isize) as ::core::ffi::c_uchar
         as usize] as ::core::ffi::c_char;
     end = end.offset(-(needle_len as isize));
-    while !p.is_null() && p <= end {
+    while php_zend_type_core::ptr_is_present(p.is_null()) && p <= end {
         if needle_end_lower as ::core::ffi::c_int
             == *p.offset(needle_len.wrapping_sub(1 as size_t) as isize)
                 as ::core::ffi::c_int
@@ -3282,7 +3282,7 @@ unsafe extern "C" fn zend_memnistr(
                 end.offset_from(p_upper) as ::core::ffi::c_long as size_t,
             ) as *const ::core::ffi::c_char;
         }
-        p = if p_upper.is_null() || !p_lower.is_null() && p_lower < p_upper {
+        p = if php_zend_type_core::ptr_is_absent(p_upper.is_null()) || php_zend_type_core::ptr_is_present(p_lower.is_null()) && p_lower < p_upper {
             p_lower
         } else {
             p_upper
@@ -3608,7 +3608,7 @@ unsafe extern "C" fn odbc_link_free(mut link: *mut odbc_link) {
         free_connection((*link).connection, (*link).persistent);
     }
     (*link).connection = ::core::ptr::null_mut::<odbc_connection>();
-    if !(*link).hash.is_null() {
+    if php_zend_type_core::ptr_is_present((*link).hash.is_null()) {
         zend_hash_del(
             &raw mut odbc_globals.connections,
             (*link).hash as *mut zend_string,
@@ -3653,7 +3653,7 @@ unsafe extern "C" fn odbc_connection_cast_object(
 }
 unsafe extern "C" fn odbc_connection_free_obj(mut obj: *mut zend_object) {
     let mut link: *mut odbc_link = odbc_link_from_obj(obj);
-    if !(*link).connection.is_null() {
+    if php_zend_type_core::ptr_is_present((*link).connection.is_null()) {
         odbc_link_free(link);
     }
     zend_object_std_dtor(&raw mut (*link).std);
@@ -3700,7 +3700,7 @@ unsafe extern "C" fn odbc_result_cast_object(
     return zend_std_cast_object_tostring(obj, result as *mut zval, type_0);
 }
 unsafe extern "C" fn odbc_result_free(mut res: *mut odbc_result) {
-    if !(*res).values.is_null() {
+    if php_zend_type_core::ptr_is_present((*res).values.is_null()) {
         let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
         while i < (*res).numcols as ::core::ffi::c_int {
             if !(*(*res).values.offset(i as isize)).value.is_null() {
@@ -3714,14 +3714,14 @@ unsafe extern "C" fn odbc_result_free(mut res: *mut odbc_result) {
         (*res).values = ::core::ptr::null_mut::<odbc_result_value>();
         (*res).numcols = 0 as SQLSMALLINT;
     }
-    if !(*res).stmt.is_null()
+    if php_zend_type_core::ptr_is_present((*res).stmt.is_null())
         && core_globals.connection_status as ::core::ffi::c_int & PHP_CONNECTION_TIMEOUT
             == 0
     {
         SQLFreeStmt((*res).stmt as SQLHSTMT, SQL_DROP as SQLUSMALLINT);
         (*res).stmt = NULL_1 as SQLHANDLE;
     }
-    if !(*res).param_info.is_null() {
+    if php_zend_type_core::ptr_is_present((*res).param_info.is_null()) {
         _efree((*res).param_info as *mut ::core::ffi::c_void);
         (*res).param_info = ::core::ptr::null_mut::<odbc_param_info>();
     }
@@ -3734,7 +3734,7 @@ unsafe extern "C" fn odbc_result_free(mut res: *mut odbc_result) {
 }
 unsafe extern "C" fn odbc_result_free_obj(mut obj: *mut zend_object) {
     let mut result: *mut odbc_result = odbc_result_from_obj(obj);
-    if !(*result).conn_ptr.is_null() {
+    if php_zend_type_core::ptr_is_present((*result).conn_ptr.is_null()) {
         odbc_result_free(result);
     }
     zend_object_std_dtor(&raw mut (*result).std);
@@ -3871,7 +3871,7 @@ unsafe extern "C" fn close_results_with_connection(mut conn: *mut odbc_connectio
             let mut result: *mut odbc_result = odbc_result_from_obj(
                 (*p).value.obj as *mut zend_object,
             );
-            if !(*result).conn_ptr.is_null() {
+            if php_zend_type_core::ptr_is_present((*result).conn_ptr.is_null()) {
                 odbc_result_free(result);
             }
         }
@@ -3894,12 +3894,12 @@ unsafe extern "C" fn display_link_nums(
     if type_0 == PHP_INI_DISPLAY_ORIG && (*ini_entry).modified as ::core::ffi::c_int != 0
     {
         value = (*ini_entry).orig_value;
-    } else if !(*ini_entry).value.is_null() {
+    } else if php_zend_type_core::ptr_is_present((*ini_entry).value.is_null()) {
         value = (*ini_entry).value;
     } else {
         value = ::core::ptr::null::<zend_string>();
     }
-    if !value.is_null() {
+    if php_zend_type_core::ptr_is_present(value.is_null()) {
         if atoi(&raw const (*value).val as *const ::core::ffi::c_char)
             == -(1 as ::core::ffi::c_int)
         {
@@ -3924,12 +3924,12 @@ unsafe extern "C" fn display_binmode(
     if type_0 == PHP_INI_DISPLAY_ORIG && (*ini_entry).modified as ::core::ffi::c_int != 0
     {
         value = &raw mut (*(*ini_entry).orig_value).val as *mut ::core::ffi::c_char;
-    } else if !(*ini_entry).value.is_null() {
+    } else if php_zend_type_core::ptr_is_present((*ini_entry).value.is_null()) {
         value = &raw mut (*(*ini_entry).value).val as *mut ::core::ffi::c_char;
     } else {
         value = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if !value.is_null() {
+    if php_zend_type_core::ptr_is_present(value.is_null()) {
         match atoi(value) {
             0 => {
                 let mut __str: *const ::core::ffi::c_char = b"passthru\0" as *const u8
@@ -3960,12 +3960,12 @@ unsafe extern "C" fn display_lrl(
     if type_0 == PHP_INI_DISPLAY_ORIG && (*ini_entry).modified as ::core::ffi::c_int != 0
     {
         value = &raw mut (*(*ini_entry).orig_value).val as *mut ::core::ffi::c_char;
-    } else if !(*ini_entry).value.is_null() {
+    } else if php_zend_type_core::ptr_is_present((*ini_entry).value.is_null()) {
         value = &raw mut (*(*ini_entry).value).val as *mut ::core::ffi::c_char;
     } else {
         value = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if !value.is_null() {
+    if php_zend_type_core::ptr_is_present(value.is_null()) {
         if atoi(value) <= 0 as ::core::ffi::c_int {
             let mut __str: *const ::core::ffi::c_char = b"Passthru\0" as *const u8
                 as *const ::core::ffi::c_char;
@@ -3988,12 +3988,12 @@ unsafe extern "C" fn display_cursortype(
     if type_0 == PHP_INI_DISPLAY_ORIG && (*ini_entry).modified as ::core::ffi::c_int != 0
     {
         value = &raw mut (*(*ini_entry).orig_value).val as *mut ::core::ffi::c_char;
-    } else if !(*ini_entry).value.is_null() {
+    } else if php_zend_type_core::ptr_is_present((*ini_entry).value.is_null()) {
         value = &raw mut (*(*ini_entry).value).val as *mut ::core::ffi::c_char;
     } else {
         value = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if !value.is_null() {
+    if php_zend_type_core::ptr_is_present(value.is_null()) {
         match atoi(value) {
             0 => {
                 let mut __str: *const ::core::ffi::c_char = b"Forward Only cursor\0"
@@ -4249,7 +4249,7 @@ pub unsafe extern "C" fn odbc_sql_error(
     let mut rc: RETCODE = 0;
     let mut henv: SQLHANDLE = ::core::ptr::null_mut::<::core::ffi::c_void>();
     let mut conn: SQLHANDLE = ::core::ptr::null_mut::<::core::ffi::c_void>();
-    if !conn_resource.is_null() {
+    if php_zend_type_core::ptr_is_present(conn_resource.is_null()) {
         henv = (*conn_resource).henv;
         conn = (*conn_resource).hdbc;
     } else {
@@ -4281,7 +4281,7 @@ pub unsafe extern "C" fn odbc_sql_error(
             b"Failed to fetch error message\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if !conn_resource.is_null() {
+    if php_zend_type_core::ptr_is_present(conn_resource.is_null()) {
         memcpy(
             &raw mut (*conn_resource).laststate as *mut ::core::ffi::c_char
                 as *mut ::core::ffi::c_void,
@@ -4297,7 +4297,7 @@ pub unsafe extern "C" fn odbc_sql_error(
             ::core::mem::size_of::<[::core::ffi::c_char; 512]>() as size_t,
         );
     }
-    if !func.is_null() {
+    if php_zend_type_core::ptr_is_present(func.is_null()) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -4337,7 +4337,7 @@ pub unsafe extern "C" fn php_odbc_fetch_attribs(
         return;
     }
     result = odbc_result_from_obj((*pv_res).value.obj as *mut zend_object);
-    if (*result).conn_ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent((*result).conn_ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"ODBC result has already been closed\0" as *const u8
@@ -4610,7 +4610,7 @@ pub unsafe extern "C" fn odbc_transact(
         (*pv_conn).value.obj as *mut zend_object,
     ))
         .connection;
-    if conn.is_null() {
+    if php_zend_type_core::ptr_is_absent(conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"ODBC connection has already been closed\0" as *const u8
@@ -4711,7 +4711,7 @@ pub unsafe extern "C" fn odbc_column_lengths(
         return;
     }
     result = odbc_result_from_obj((*pv_res).value.obj as *mut zend_object);
-    if (*result).conn_ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent((*result).conn_ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"ODBC result has already been closed\0" as *const u8
@@ -4803,7 +4803,7 @@ pub unsafe extern "C" fn zif_odbc_close_all(
             let mut link: *mut odbc_link = odbc_link_from_obj(
                 (*zv).value.obj as *mut zend_object,
             );
-            if !(*link).connection.is_null() {
+            if php_zend_type_core::ptr_is_present((*link).connection.is_null()) {
                 odbc_link_free(link);
             }
         }
@@ -4859,7 +4859,7 @@ pub unsafe extern "C" fn zif_odbc_prepare(
         (*pv_conn).value.obj as *mut zend_object,
     ))
         .connection;
-    if conn.is_null() {
+    if php_zend_type_core::ptr_is_absent(conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"ODBC connection has already been closed\0" as *const u8
@@ -5024,7 +5024,7 @@ pub unsafe extern "C" fn zif_odbc_execute(
         return;
     }
     result = odbc_result_from_obj((*pv_res).value.obj as *mut zend_object);
-    if (*result).conn_ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent((*result).conn_ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"ODBC result has already been closed\0" as *const u8
@@ -5079,7 +5079,7 @@ pub unsafe extern "C" fn zif_odbc_execute(
                 let mut otype: ::core::ffi::c_uchar = zval_get_type(tmp)
                     as ::core::ffi::c_uchar;
                 let mut tmpstr: *mut zend_string = zval_try_get_string(tmp as *mut zval);
-                if tmpstr.is_null() {
+                if php_zend_type_core::ptr_is_absent(tmpstr.is_null()) {
                     odbc_release_params(result, params);
                     return;
                 }
@@ -5324,7 +5324,7 @@ pub unsafe extern "C" fn zif_odbc_cursor(
         return;
     }
     result = odbc_result_from_obj((*pv_res).value.obj as *mut zend_object);
-    if (*result).conn_ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent((*result).conn_ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"ODBC result has already been closed\0" as *const u8
@@ -5606,7 +5606,7 @@ pub unsafe extern "C" fn zif_odbc_data_source(
         (*zv_conn).value.obj as *mut zend_object,
     ))
         .connection;
-    if conn.is_null() {
+    if php_zend_type_core::ptr_is_absent(conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"ODBC connection has already been closed\0" as *const u8
@@ -5698,7 +5698,7 @@ pub unsafe extern "C" fn zif_odbc_exec(
         (*pv_conn).value.obj as *mut zend_object,
     ))
         .connection;
-    if conn.is_null() {
+    if php_zend_type_core::ptr_is_absent(conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"ODBC connection has already been closed\0" as *const u8
@@ -5819,7 +5819,7 @@ unsafe extern "C" fn php_odbc_fetch_hash(
         return;
     }
     result = odbc_result_from_obj((*pv_res).value.obj as *mut zend_object);
-    if (*result).conn_ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent((*result).conn_ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"ODBC result has already been closed\0" as *const u8
@@ -5962,7 +5962,7 @@ unsafe extern "C" fn php_odbc_fetch_hash(
                     (*__z_1).value.str_0 = __s_0 as *mut zend_string;
                     (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
-                    if buf.is_null() {
+                    if php_zend_type_core::ptr_is_absent(buf.is_null()) {
                         buf = (if 0 != 0 {
                             if (*result).longreadlen + 1 as zend_long <= 8 as zend_long {
                                 _emalloc_8()
@@ -6194,7 +6194,7 @@ unsafe extern "C" fn php_odbc_fetch_hash(
         }
         i += 1;
     }
-    if !buf.is_null() {
+    if php_zend_type_core::ptr_is_present(buf.is_null()) {
         _efree(buf as *mut ::core::ffi::c_void);
     }
 }
@@ -6255,7 +6255,7 @@ pub unsafe extern "C" fn zif_odbc_fetch_into(
         return;
     }
     result = odbc_result_from_obj((*pv_res).value.obj as *mut zend_object);
-    if (*result).conn_ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent((*result).conn_ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"ODBC result has already been closed\0" as *const u8
@@ -6274,7 +6274,7 @@ pub unsafe extern "C" fn zif_odbc_fetch_into(
         return;
     }
     pv_res_arr = zend_try_array_init(pv_res_arr);
-    if pv_res_arr.is_null() {
+    if php_zend_type_core::ptr_is_absent(pv_res_arr.is_null()) {
         return;
     }
     if (*result).fetch_abs != 0 {
@@ -6390,7 +6390,7 @@ pub unsafe extern "C" fn zif_odbc_fetch_into(
                     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
                     (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
-                    if buf.is_null() {
+                    if php_zend_type_core::ptr_is_absent(buf.is_null()) {
                         buf = (if 0 != 0 {
                             if (*result).longreadlen + 1 as zend_long <= 8 as zend_long {
                                 _emalloc_8()
@@ -6599,7 +6599,7 @@ pub unsafe extern "C" fn zif_odbc_fetch_into(
         );
         i += 1;
     }
-    if !buf.is_null() {
+    if php_zend_type_core::ptr_is_present(buf.is_null()) {
         _efree(buf as *mut ::core::ffi::c_void);
     }
     let mut __z_4: *mut zval = return_value;
@@ -6630,7 +6630,7 @@ pub unsafe extern "C" fn zif_odbc_fetch_row(
         return;
     }
     result = odbc_result_from_obj((*pv_res).value.obj as *mut zend_object);
-    if (*result).conn_ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent((*result).conn_ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"ODBC result has already been closed\0" as *const u8
@@ -6770,7 +6770,7 @@ pub unsafe extern "C" fn zif_odbc_result(
                     0 as ::core::ffi::c_int != 0,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
-                    if !odbc_result_ce.is_null() {
+                    if php_zend_type_core::ptr_is_present(odbc_result_ce.is_null()) {
                         _error = &raw mut (*(*odbc_result_ce).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -6834,7 +6834,7 @@ pub unsafe extern "C" fn zif_odbc_result(
         }
         return;
     }
-    if !pv_field_str.is_null() {
+    if php_zend_type_core::ptr_is_present(pv_field_str.is_null()) {
         field = &raw mut (*pv_field_str).val as *mut ::core::ffi::c_char;
         field_ind = -(1 as ::core::ffi::c_int);
     } else {
@@ -6842,7 +6842,7 @@ pub unsafe extern "C" fn zif_odbc_result(
         field_ind = pv_field_long as ::core::ffi::c_int - 1 as ::core::ffi::c_int;
     }
     result = odbc_result_from_obj((*pv_res).value.obj as *mut zend_object);
-    if (*result).conn_ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent((*result).conn_ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"ODBC result has already been closed\0" as *const u8
@@ -6860,8 +6860,8 @@ pub unsafe extern "C" fn zif_odbc_result(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if !field.is_null() {
-        if (*result).values.is_null() {
+    if php_zend_type_core::ptr_is_present(field.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*result).values.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -7288,7 +7288,7 @@ pub unsafe extern "C" fn zif_odbc_result_all(
         return;
     }
     result = odbc_result_from_obj((*pv_res).value.obj as *mut zend_object);
-    if (*result).conn_ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent((*result).conn_ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"ODBC result has already been closed\0" as *const u8
@@ -7328,7 +7328,7 @@ pub unsafe extern "C" fn zif_odbc_result_all(
         (*__z).u1.type_info = IS_LONG as uint32_t;
         return;
     }
-    if !pv_format.is_null() {
+    if php_zend_type_core::ptr_is_present(pv_format.is_null()) {
         php_printf(
             b"<table %s ><tr>\0" as *const u8 as *const ::core::ffi::c_char,
             pv_format,
@@ -7418,7 +7418,7 @@ pub unsafe extern "C" fn zif_odbc_result_all(
                                 as *const ::core::ffi::c_char,
                         );
                     } else {
-                        if buf.is_null() {
+                        if php_zend_type_core::ptr_is_absent(buf.is_null()) {
                             buf = (if 0 != 0 {
                                 if (*result).longreadlen <= 8 as zend_long {
                                     _emalloc_8()
@@ -7596,7 +7596,7 @@ pub unsafe extern "C" fn zif_odbc_result_all(
         }
     }
     php_printf(b"</table>\n\0" as *const u8 as *const ::core::ffi::c_char);
-    if !buf.is_null() {
+    if php_zend_type_core::ptr_is_present(buf.is_null()) {
         _efree(buf as *mut ::core::ffi::c_void);
     }
     let mut __z_0: *mut zval = return_value;
@@ -7620,7 +7620,7 @@ pub unsafe extern "C" fn zif_odbc_free_result(
         return;
     }
     result = odbc_result_from_obj((*pv_res).value.obj as *mut zend_object);
-    if (*result).conn_ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent((*result).conn_ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"ODBC result has already been closed\0" as *const u8
@@ -7730,7 +7730,7 @@ pub unsafe extern "C" fn odbc_sqlconnect(
         direct = 1 as ::core::ffi::c_int;
         let mut db_len: size_t = strlen(db);
         let mut db_end: *mut ::core::ffi::c_char = db.offset(db_len as isize);
-        let mut use_uid_arg: bool = !uid.is_null()
+        let mut use_uid_arg: bool = php_zend_type_core::ptr_is_present(uid.is_null())
             && zend_memnistr(
                     db,
                     b"uid=\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7738,7 +7738,7 @@ pub unsafe extern "C" fn odbc_sqlconnect(
                     db_end,
                 )
                 .is_null();
-        let mut use_pwd_arg: bool = !pwd.is_null()
+        let mut use_pwd_arg: bool = php_zend_type_core::ptr_is_present(pwd.is_null())
             && zend_memnistr(
                     db,
                     b"pwd=\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7959,10 +7959,10 @@ pub unsafe extern "C" fn odbc_sqlconnect(
                     pwd_quoted,
                 );
             }
-            if !uid_quoted.is_null() && should_quote_uid as ::core::ffi::c_int != 0 {
+            if php_zend_type_core::ptr_is_present(uid_quoted.is_null()) && should_quote_uid as ::core::ffi::c_int != 0 {
                 _efree(uid_quoted as *mut ::core::ffi::c_void);
             }
-            if !pwd_quoted.is_null() && should_quote_pwd as ::core::ffi::c_int != 0 {
+            if php_zend_type_core::ptr_is_present(pwd_quoted.is_null()) && should_quote_pwd as ::core::ffi::c_int != 0 {
                 _efree(pwd_quoted as *mut ::core::ffi::c_void);
             }
         } else {
@@ -8066,7 +8066,7 @@ pub unsafe extern "C" fn odbc_sqlconnect(
             SQL_NTS as SQLSMALLINT,
         ) as RETCODE;
     }
-    if !ldb.is_null() {
+    if php_zend_type_core::ptr_is_present(ldb.is_null()) {
         _efree(ldb as *mut ::core::ffi::c_void);
     }
     if rc as ::core::ffi::c_int != SQL_SUCCESS
@@ -8317,7 +8317,7 @@ pub unsafe extern "C" fn odbc_do_connect(
                 hashed_details,
                 hashed_details_len,
             ) as *mut zend_resource;
-            if le.is_null() {
+            if php_zend_type_core::ptr_is_absent(le.is_null()) {
                 if odbc_globals.max_links != -(1 as ::core::ffi::c_int) as zend_long
                     && odbc_globals.num_links >= odbc_globals.max_links
                 {
@@ -8441,7 +8441,7 @@ pub unsafe extern "C" fn odbc_do_connect(
                 hashed_details,
                 hashed_details_len,
             ) as *mut zval;
-            if link_zval_0.is_null() {
+            if php_zend_type_core::ptr_is_absent(link_zval_0.is_null()) {
                 if odbc_globals.max_links != -(1 as ::core::ffi::c_int) as zend_long
                     && odbc_globals.num_links >= odbc_globals.max_links
                 {
@@ -8501,7 +8501,7 @@ pub unsafe extern "C" fn odbc_do_connect(
                 hashed_details,
                 hashed_details_len,
             ) as *mut zval;
-            if link_zval.is_null() {
+            if php_zend_type_core::ptr_is_absent(link_zval.is_null()) {
                 object_init_ex(return_value, odbc_connection_ce);
                 let mut link: *mut odbc_link = odbc_link_from_obj(
                     (*return_value).value.obj as *mut zend_object,
@@ -8550,7 +8550,7 @@ pub unsafe extern "C" fn zif_odbc_close(
         (*pv_conn).value.obj as *mut zend_object,
     ))
         .connection;
-    if connection.is_null() {
+    if php_zend_type_core::ptr_is_absent(connection.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"ODBC connection has already been closed\0" as *const u8
@@ -8591,7 +8591,7 @@ pub unsafe extern "C" fn zif_odbc_num_rows(
         return;
     }
     result = odbc_result_from_obj((*pv_res).value.obj as *mut zend_object);
-    if (*result).conn_ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent((*result).conn_ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"ODBC result has already been closed\0" as *const u8
@@ -8623,7 +8623,7 @@ pub unsafe extern "C" fn zif_odbc_next_result(
         return;
     }
     result = odbc_result_from_obj((*pv_res).value.obj as *mut zend_object);
-    if (*result).conn_ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent((*result).conn_ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"ODBC result has already been closed\0" as *const u8
@@ -8631,7 +8631,7 @@ pub unsafe extern "C" fn zif_odbc_next_result(
         );
         return;
     }
-    if !(*result).values.is_null() {
+    if php_zend_type_core::ptr_is_present((*result).values.is_null()) {
         i = 0 as ::core::ffi::c_int;
         while i < (*result).numcols as ::core::ffi::c_int {
             if !(*(*result).values.offset(i as isize)).value.is_null() {
@@ -8691,7 +8691,7 @@ pub unsafe extern "C" fn zif_odbc_num_fields(
         return;
     }
     result = odbc_result_from_obj((*pv_res).value.obj as *mut zend_object);
-    if (*result).conn_ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent((*result).conn_ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"ODBC result has already been closed\0" as *const u8
@@ -8722,7 +8722,7 @@ pub unsafe extern "C" fn zif_odbc_field_name(
         return;
     }
     result = odbc_result_from_obj((*pv_res).value.obj as *mut zend_object);
-    if (*result).conn_ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent((*result).conn_ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"ODBC result has already been closed\0" as *const u8
@@ -8792,7 +8792,7 @@ pub unsafe extern "C" fn zif_odbc_field_type(
         return;
     }
     result = odbc_result_from_obj((*pv_res).value.obj as *mut zend_object);
-    if (*result).conn_ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent((*result).conn_ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"ODBC result has already been closed\0" as *const u8
@@ -8894,7 +8894,7 @@ pub unsafe extern "C" fn zif_odbc_field_num(
         return;
     }
     result = odbc_result_from_obj((*pv_res).value.obj as *mut zend_object);
-    if (*result).conn_ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent((*result).conn_ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"ODBC result has already been closed\0" as *const u8
@@ -8957,7 +8957,7 @@ pub unsafe extern "C" fn zif_odbc_autocommit(
         (*pv_conn).value.obj as *mut zend_object,
     ))
         .connection;
-    if conn.is_null() {
+    if php_zend_type_core::ptr_is_absent(conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"ODBC connection has already been closed\0" as *const u8
@@ -9050,10 +9050,10 @@ unsafe extern "C" fn php_odbc_lasterror(
     {
         return;
     }
-    if !pv_handle.is_null() {
+    if php_zend_type_core::ptr_is_present(pv_handle.is_null()) {
         conn = (*odbc_link_from_obj((*pv_handle).value.obj as *mut zend_object))
             .connection;
-        if conn.is_null() {
+        if php_zend_type_core::ptr_is_absent(conn.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"ODBC connection has already been closed\0" as *const u8
@@ -9129,7 +9129,7 @@ pub unsafe extern "C" fn zif_odbc_setoption(
                 return;
             }
             link = odbc_link_from_obj((*pv_handle).value.obj as *mut zend_object);
-            if (*link).connection.is_null() {
+            if php_zend_type_core::ptr_is_absent((*link).connection.is_null()) {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     b"ODBC connection has already been closed\0" as *const u8
@@ -9176,7 +9176,7 @@ pub unsafe extern "C" fn zif_odbc_setoption(
                 return;
             }
             result = odbc_result_from_obj((*pv_handle).value.obj as *mut zend_object);
-            if (*result).conn_ptr.is_null() {
+            if php_zend_type_core::ptr_is_absent((*result).conn_ptr.is_null()) {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     b"ODBC result has already been closed\0" as *const u8
@@ -9259,7 +9259,7 @@ pub unsafe extern "C" fn zif_odbc_tables(
         (*pv_conn).value.obj as *mut zend_object,
     ))
         .connection;
-    if conn.is_null() {
+    if php_zend_type_core::ptr_is_absent(conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"ODBC connection has already been closed\0" as *const u8
@@ -9296,7 +9296,7 @@ pub unsafe extern "C" fn zif_odbc_tables(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if !schema.is_null() && schema_len == 0 as size_t && !table.is_null()
+    if php_zend_type_core::ptr_is_present(schema.is_null()) && schema_len == 0 as size_t && php_zend_type_core::ptr_is_present(table.is_null())
         && table_len != 0
     {
         schema = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -9304,25 +9304,25 @@ pub unsafe extern "C" fn zif_odbc_tables(
     rc = SQLTables(
         (*result).stmt as SQLHSTMT,
         cat as *mut SQLCHAR,
-        (if !cat.is_null() {
+        (if php_zend_type_core::ptr_is_present(cat.is_null()) {
             -(3 as ::core::ffi::c_int)
         } else {
             0 as ::core::ffi::c_int
         }) as SQLSMALLINT,
         schema as *mut SQLCHAR,
-        (if !schema.is_null() {
+        (if php_zend_type_core::ptr_is_present(schema.is_null()) {
             -(3 as ::core::ffi::c_int)
         } else {
             0 as ::core::ffi::c_int
         }) as SQLSMALLINT,
         table as *mut SQLCHAR,
-        (if !table.is_null() {
+        (if php_zend_type_core::ptr_is_present(table.is_null()) {
             -(3 as ::core::ffi::c_int)
         } else {
             0 as ::core::ffi::c_int
         }) as SQLSMALLINT,
         type_0 as *mut SQLCHAR,
-        (if !type_0.is_null() {
+        (if php_zend_type_core::ptr_is_present(type_0.is_null()) {
             -(3 as ::core::ffi::c_int)
         } else {
             0 as ::core::ffi::c_int
@@ -9395,7 +9395,7 @@ pub unsafe extern "C" fn zif_odbc_columns(
         (*pv_conn).value.obj as *mut zend_object,
     ))
         .connection;
-    if conn.is_null() {
+    if php_zend_type_core::ptr_is_absent(conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"ODBC connection has already been closed\0" as *const u8
@@ -9432,7 +9432,7 @@ pub unsafe extern "C" fn zif_odbc_columns(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if !table.is_null() && table_len != 0 && !schema.is_null()
+    if php_zend_type_core::ptr_is_present(table.is_null()) && table_len != 0 && php_zend_type_core::ptr_is_present(schema.is_null())
         && schema_len == 0 as size_t
     {
         schema = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -9515,7 +9515,7 @@ pub unsafe extern "C" fn zif_odbc_columnprivileges(
         (*pv_conn).value.obj as *mut zend_object,
     ))
         .connection;
-    if conn.is_null() {
+    if php_zend_type_core::ptr_is_absent(conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"ODBC connection has already been closed\0" as *const u8
@@ -9555,25 +9555,25 @@ pub unsafe extern "C" fn zif_odbc_columnprivileges(
     rc = SQLColumnPrivileges(
         (*result).stmt as SQLHSTMT,
         cat as *mut SQLCHAR,
-        (if !cat.is_null() {
+        (if php_zend_type_core::ptr_is_present(cat.is_null()) {
             -(3 as ::core::ffi::c_int)
         } else {
             0 as ::core::ffi::c_int
         }) as SQLSMALLINT,
         schema as *mut SQLCHAR,
-        (if !schema.is_null() {
+        (if php_zend_type_core::ptr_is_present(schema.is_null()) {
             -(3 as ::core::ffi::c_int)
         } else {
             0 as ::core::ffi::c_int
         }) as SQLSMALLINT,
         table as *mut SQLCHAR,
-        (if !table.is_null() {
+        (if php_zend_type_core::ptr_is_present(table.is_null()) {
             -(3 as ::core::ffi::c_int)
         } else {
             0 as ::core::ffi::c_int
         }) as SQLSMALLINT,
         column as *mut SQLCHAR,
-        (if !column.is_null() {
+        (if php_zend_type_core::ptr_is_present(column.is_null()) {
             -(3 as ::core::ffi::c_int)
         } else {
             0 as ::core::ffi::c_int
@@ -9658,7 +9658,7 @@ pub unsafe extern "C" fn zif_odbc_foreignkeys(
         (*pv_conn).value.obj as *mut zend_object,
     ))
         .connection;
-    if conn.is_null() {
+    if php_zend_type_core::ptr_is_absent(conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"ODBC connection has already been closed\0" as *const u8
@@ -9698,37 +9698,37 @@ pub unsafe extern "C" fn zif_odbc_foreignkeys(
     rc = SQLForeignKeys(
         (*result).stmt as SQLHSTMT,
         pcat as *mut SQLCHAR,
-        (if !pcat.is_null() {
+        (if php_zend_type_core::ptr_is_present(pcat.is_null()) {
             -(3 as ::core::ffi::c_int)
         } else {
             0 as ::core::ffi::c_int
         }) as SQLSMALLINT,
         pschema as *mut SQLCHAR,
-        (if !pschema.is_null() {
+        (if php_zend_type_core::ptr_is_present(pschema.is_null()) {
             -(3 as ::core::ffi::c_int)
         } else {
             0 as ::core::ffi::c_int
         }) as SQLSMALLINT,
         ptable as *mut SQLCHAR,
-        (if !ptable.is_null() {
+        (if php_zend_type_core::ptr_is_present(ptable.is_null()) {
             -(3 as ::core::ffi::c_int)
         } else {
             0 as ::core::ffi::c_int
         }) as SQLSMALLINT,
         fcat as *mut SQLCHAR,
-        (if !fcat.is_null() {
+        (if php_zend_type_core::ptr_is_present(fcat.is_null()) {
             -(3 as ::core::ffi::c_int)
         } else {
             0 as ::core::ffi::c_int
         }) as SQLSMALLINT,
         fschema as *mut SQLCHAR,
-        (if !fschema.is_null() {
+        (if php_zend_type_core::ptr_is_present(fschema.is_null()) {
             -(3 as ::core::ffi::c_int)
         } else {
             0 as ::core::ffi::c_int
         }) as SQLSMALLINT,
         ftable as *mut SQLCHAR,
-        (if !ftable.is_null() {
+        (if php_zend_type_core::ptr_is_present(ftable.is_null()) {
             -(3 as ::core::ffi::c_int)
         } else {
             0 as ::core::ffi::c_int
@@ -9781,7 +9781,7 @@ pub unsafe extern "C" fn zif_odbc_gettypeinfo(
         (*pv_conn).value.obj as *mut zend_object,
     ))
         .connection;
-    if conn.is_null() {
+    if php_zend_type_core::ptr_is_absent(conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"ODBC connection has already been closed\0" as *const u8
@@ -9880,7 +9880,7 @@ pub unsafe extern "C" fn zif_odbc_primarykeys(
         (*pv_conn).value.obj as *mut zend_object,
     ))
         .connection;
-    if conn.is_null() {
+    if php_zend_type_core::ptr_is_absent(conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"ODBC connection has already been closed\0" as *const u8
@@ -9920,19 +9920,19 @@ pub unsafe extern "C" fn zif_odbc_primarykeys(
     rc = SQLPrimaryKeys(
         (*result).stmt as SQLHSTMT,
         cat as *mut SQLCHAR,
-        (if !cat.is_null() {
+        (if php_zend_type_core::ptr_is_present(cat.is_null()) {
             -(3 as ::core::ffi::c_int)
         } else {
             0 as ::core::ffi::c_int
         }) as SQLSMALLINT,
         schema as *mut SQLCHAR,
-        (if !schema.is_null() {
+        (if php_zend_type_core::ptr_is_present(schema.is_null()) {
             -(3 as ::core::ffi::c_int)
         } else {
             0 as ::core::ffi::c_int
         }) as SQLSMALLINT,
         table as *mut SQLCHAR,
-        (if !table.is_null() {
+        (if php_zend_type_core::ptr_is_present(table.is_null()) {
             -(3 as ::core::ffi::c_int)
         } else {
             0 as ::core::ffi::c_int
@@ -10005,7 +10005,7 @@ pub unsafe extern "C" fn zif_odbc_procedurecolumns(
         (*pv_conn).value.obj as *mut zend_object,
     ))
         .connection;
-    if conn.is_null() {
+    if php_zend_type_core::ptr_is_absent(conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"ODBC connection has already been closed\0" as *const u8
@@ -10045,25 +10045,25 @@ pub unsafe extern "C" fn zif_odbc_procedurecolumns(
     rc = SQLProcedureColumns(
         (*result).stmt as SQLHSTMT,
         cat as *mut SQLCHAR,
-        (if !cat.is_null() {
+        (if php_zend_type_core::ptr_is_present(cat.is_null()) {
             -(3 as ::core::ffi::c_int)
         } else {
             0 as ::core::ffi::c_int
         }) as SQLSMALLINT,
         schema as *mut SQLCHAR,
-        (if !schema.is_null() {
+        (if php_zend_type_core::ptr_is_present(schema.is_null()) {
             -(3 as ::core::ffi::c_int)
         } else {
             0 as ::core::ffi::c_int
         }) as SQLSMALLINT,
         proc_0 as *mut SQLCHAR,
-        (if !proc_0.is_null() {
+        (if php_zend_type_core::ptr_is_present(proc_0.is_null()) {
             -(3 as ::core::ffi::c_int)
         } else {
             0 as ::core::ffi::c_int
         }) as SQLSMALLINT,
         col as *mut SQLCHAR,
-        (if !col.is_null() {
+        (if php_zend_type_core::ptr_is_present(col.is_null()) {
             -(3 as ::core::ffi::c_int)
         } else {
             0 as ::core::ffi::c_int
@@ -10130,7 +10130,7 @@ pub unsafe extern "C" fn zif_odbc_procedures(
         (*pv_conn).value.obj as *mut zend_object,
     ))
         .connection;
-    if conn.is_null() {
+    if php_zend_type_core::ptr_is_absent(conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"ODBC connection has already been closed\0" as *const u8
@@ -10170,19 +10170,19 @@ pub unsafe extern "C" fn zif_odbc_procedures(
     rc = SQLProcedures(
         (*result).stmt as SQLHSTMT,
         cat as *mut SQLCHAR,
-        (if !cat.is_null() {
+        (if php_zend_type_core::ptr_is_present(cat.is_null()) {
             -(3 as ::core::ffi::c_int)
         } else {
             0 as ::core::ffi::c_int
         }) as SQLSMALLINT,
         schema as *mut SQLCHAR,
-        (if !schema.is_null() {
+        (if php_zend_type_core::ptr_is_present(schema.is_null()) {
             -(3 as ::core::ffi::c_int)
         } else {
             0 as ::core::ffi::c_int
         }) as SQLSMALLINT,
         proc_0 as *mut SQLCHAR,
-        (if !proc_0.is_null() {
+        (if php_zend_type_core::ptr_is_present(proc_0.is_null()) {
             -(3 as ::core::ffi::c_int)
         } else {
             0 as ::core::ffi::c_int
@@ -10261,7 +10261,7 @@ pub unsafe extern "C" fn zif_odbc_specialcolumns(
         (*pv_conn).value.obj as *mut zend_object,
     ))
         .connection;
-    if conn.is_null() {
+    if php_zend_type_core::ptr_is_absent(conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"ODBC connection has already been closed\0" as *const u8
@@ -10302,19 +10302,19 @@ pub unsafe extern "C" fn zif_odbc_specialcolumns(
         (*result).stmt as SQLHSTMT,
         type_0,
         cat as *mut SQLCHAR,
-        (if !cat.is_null() {
+        (if php_zend_type_core::ptr_is_present(cat.is_null()) {
             -(3 as ::core::ffi::c_int)
         } else {
             0 as ::core::ffi::c_int
         }) as SQLSMALLINT,
         schema as *mut SQLCHAR,
-        (if !schema.is_null() {
+        (if php_zend_type_core::ptr_is_present(schema.is_null()) {
             -(3 as ::core::ffi::c_int)
         } else {
             0 as ::core::ffi::c_int
         }) as SQLSMALLINT,
         name as *mut SQLCHAR,
-        (if !name.is_null() {
+        (if php_zend_type_core::ptr_is_present(name.is_null()) {
             -(3 as ::core::ffi::c_int)
         } else {
             0 as ::core::ffi::c_int
@@ -10391,7 +10391,7 @@ pub unsafe extern "C" fn zif_odbc_statistics(
         (*pv_conn).value.obj as *mut zend_object,
     ))
         .connection;
-    if conn.is_null() {
+    if php_zend_type_core::ptr_is_absent(conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"ODBC connection has already been closed\0" as *const u8
@@ -10431,19 +10431,19 @@ pub unsafe extern "C" fn zif_odbc_statistics(
     rc = SQLStatistics(
         (*result).stmt as SQLHSTMT,
         cat as *mut SQLCHAR,
-        (if !cat.is_null() {
+        (if php_zend_type_core::ptr_is_present(cat.is_null()) {
             -(3 as ::core::ffi::c_int)
         } else {
             0 as ::core::ffi::c_int
         }) as SQLSMALLINT,
         schema as *mut SQLCHAR,
-        (if !schema.is_null() {
+        (if php_zend_type_core::ptr_is_present(schema.is_null()) {
             -(3 as ::core::ffi::c_int)
         } else {
             0 as ::core::ffi::c_int
         }) as SQLSMALLINT,
         name as *mut SQLCHAR,
-        (if !name.is_null() {
+        (if php_zend_type_core::ptr_is_present(name.is_null()) {
             -(3 as ::core::ffi::c_int)
         } else {
             0 as ::core::ffi::c_int
@@ -10512,7 +10512,7 @@ pub unsafe extern "C" fn zif_odbc_tableprivileges(
         (*pv_conn).value.obj as *mut zend_object,
     ))
         .connection;
-    if conn.is_null() {
+    if php_zend_type_core::ptr_is_absent(conn.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"ODBC connection has already been closed\0" as *const u8
@@ -10552,19 +10552,19 @@ pub unsafe extern "C" fn zif_odbc_tableprivileges(
     rc = SQLTablePrivileges(
         (*result).stmt as SQLHSTMT,
         cat as *mut SQLCHAR,
-        (if !cat.is_null() {
+        (if php_zend_type_core::ptr_is_present(cat.is_null()) {
             -(3 as ::core::ffi::c_int)
         } else {
             0 as ::core::ffi::c_int
         }) as SQLSMALLINT,
         schema as *mut SQLCHAR,
-        (if !schema.is_null() {
+        (if php_zend_type_core::ptr_is_present(schema.is_null()) {
             -(3 as ::core::ffi::c_int)
         } else {
             0 as ::core::ffi::c_int
         }) as SQLSMALLINT,
         table as *mut SQLCHAR,
-        (if !table.is_null() {
+        (if php_zend_type_core::ptr_is_present(table.is_null()) {
             -(3 as ::core::ffi::c_int)
         } else {
             0 as ::core::ffi::c_int

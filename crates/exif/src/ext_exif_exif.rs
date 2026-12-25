@@ -2353,7 +2353,7 @@ unsafe extern "C" fn ZVAL_FSTRINGL(
 ) -> bool {
     let mut str: *mut zend_string = zend_string_finit(s, l, false_0 != 0, true_0 != 0)
         as *mut zend_string;
-    if str.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         let mut __z: *mut zval = z;
         let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
@@ -2790,7 +2790,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2855,7 +2855,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2901,7 +2901,7 @@ unsafe extern "C" fn zend_string_finit(
         fallible,
     );
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -2952,7 +2952,7 @@ unsafe extern "C" fn zend_hash_index_add_ptr(
     tmp.value.ptr = pData;
     tmp.u1.type_info = IS_PTR as uint32_t;
     zv = zend_hash_index_add(ht, h, &raw mut tmp);
-    return if !zv.is_null() { (*zv).value.ptr } else { NULL };
+    return if php_zend_type_core::ptr_is_present(zv.is_null()) { (*zv).value.ptr } else { NULL };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_hash_index_add_new_ptr(
@@ -2969,7 +2969,7 @@ unsafe extern "C" fn zend_hash_index_add_new_ptr(
     tmp.value.ptr = pData;
     tmp.u1.type_info = IS_PTR as uint32_t;
     zv = zend_hash_index_add_new(ht, h, &raw mut tmp);
-    return if !zv.is_null() { (*zv).value.ptr } else { NULL };
+    return if php_zend_type_core::ptr_is_present(zv.is_null()) { (*zv).value.ptr } else { NULL };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_hash_index_find_ptr(
@@ -2978,7 +2978,7 @@ unsafe extern "C" fn zend_hash_index_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_index_find(ht, h);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
 }
 pub const S_IFMT: ::core::ffi::c_int = __S_IFMT;
 pub const S_IFREG: ::core::ffi::c_int = __S_IFREG;
@@ -3073,7 +3073,7 @@ pub unsafe extern "C" fn OnUpdateEncode(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if !new_value.is_null() && (*new_value).len != 0 {
+    if php_zend_type_core::ptr_is_present(new_value.is_null()) && (*new_value).len != 0 {
         let mut return_list: *mut *const zend_encoding = ::core::ptr::null_mut::<
             *const zend_encoding,
         >();
@@ -3113,7 +3113,7 @@ pub unsafe extern "C" fn OnUpdateDecode(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if !new_value.is_null() {
+    if php_zend_type_core::ptr_is_present(new_value.is_null()) {
         let mut return_list: *mut *const zend_encoding = ::core::ptr::null_mut::<
             *const zend_encoding,
         >();
@@ -3197,7 +3197,7 @@ pub unsafe extern "C" fn zm_shutdown_exif(
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     zend_unregister_ini_entries_ex(module_number, type_0);
-    if !exif_globals.tag_table_cache.is_null() {
+    if php_zend_type_core::ptr_is_present(exif_globals.tag_table_cache.is_null()) {
         zend_hash_destroy(exif_globals.tag_table_cache);
         free(exif_globals.tag_table_cache as *mut ::core::ffi::c_void);
     }
@@ -7329,7 +7329,7 @@ unsafe extern "C" fn exif_get_tag_ht(
     mut tag_table: *const tag_info_type,
 ) -> *mut HashTable {
     let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-    if exif_globals.tag_table_cache.is_null() {
+    if php_zend_type_core::ptr_is_absent(exif_globals.tag_table_cache.is_null()) {
         exif_globals.tag_table_cache = malloc(
             ::core::mem::size_of::<HashTable>() as size_t,
         ) as *mut HashTable;
@@ -7342,7 +7342,7 @@ unsafe extern "C" fn exif_get_tag_ht(
     }
     ht = zend_hash_index_find_ptr(exif_globals.tag_table_cache, tag_table as zend_ulong)
         as *mut HashTable;
-    if !ht.is_null() {
+    if php_zend_type_core::ptr_is_present(ht.is_null()) {
         return ht;
     }
     ht = exif_make_tag_ht(tag_table);
@@ -7370,7 +7370,7 @@ unsafe extern "C" fn exif_get_tagname_debug(
         exif_get_tag_ht(tag_table as *const tag_info_type),
         tag_num as zend_ulong,
     ) as *mut ::core::ffi::c_char;
-    if !desc.is_null() {
+    if php_zend_type_core::ptr_is_present(desc.is_null()) {
         return desc;
     }
     return b"UndefinedTag\0" as *const u8 as *const ::core::ffi::c_char
@@ -7386,7 +7386,7 @@ unsafe extern "C" fn exif_get_tagname_key(
         exif_get_tag_ht(tag_table as *const tag_info_type),
         tag_num as zend_ulong,
     ) as *mut ::core::ffi::c_char;
-    if !desc.is_null() {
+    if php_zend_type_core::ptr_is_present(desc.is_null()) {
         return desc;
     }
     ap_php_snprintf(
@@ -7873,7 +7873,7 @@ unsafe extern "C" fn exif_error_docref(
     mut format: *const ::core::ffi::c_char,
     mut args: ...
 ) {
-    if !ImageInfo.is_null() {
+    if php_zend_type_core::ptr_is_present(ImageInfo.is_null()) {
         (*ImageInfo).num_errors += 1;
         if (*ImageInfo).num_errors > EXIF_MAX_ERRORS {
             if (*ImageInfo).num_errors == EXIF_MAX_ERRORS + 1 as ::core::ffi::c_int {
@@ -7889,7 +7889,7 @@ unsafe extern "C" fn exif_error_docref(
     }
     php_verror(
         docref,
-        if !ImageInfo.is_null() && !(*ImageInfo).FileName.is_null() {
+        if php_zend_type_core::ptr_is_present(ImageInfo.is_null()) && php_zend_type_core::ptr_is_present((*ImageInfo).FileName.is_null()) {
             (*ImageInfo).FileName as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -7987,7 +7987,7 @@ unsafe extern "C" fn exif_file_sections_add(
     (*ImageInfo).file.count = count + 1 as ::core::ffi::c_int;
     if size == 0 {
         data = ::core::ptr::null_mut::<uchar>();
-    } else if data.is_null() {
+    } else if php_zend_type_core::ptr_is_absent(data.is_null()) {
         data = _safe_emalloc(size, 1 as size_t, 0 as size_t) as *mut uchar;
     }
     (*(*ImageInfo).file.list.offset(count as isize)).type_0 = type_0;
@@ -8031,7 +8031,7 @@ unsafe extern "C" fn exif_file_sections_realloc(
             0 as size_t,
         )
     };
-    if tmp.is_null() {
+    if php_zend_type_core::ptr_is_absent(tmp.is_null()) {
         return -(1 as ::core::ffi::c_int);
     }
     let ref mut fresh6 = (*(*ImageInfo).file.list.offset(section_index as isize)).data;
@@ -8052,7 +8052,7 @@ unsafe extern "C" fn exif_file_sections_free(mut ImageInfo: *mut image_info_type
             i += 1;
         }
     }
-    if !(*ImageInfo).file.list.is_null() {
+    if php_zend_type_core::ptr_is_present((*ImageInfo).file.list.is_null()) {
         _efree((*ImageInfo).file.list as *mut ::core::ffi::c_void);
     }
     (*ImageInfo).file.count = 0 as ::core::ffi::c_int;
@@ -8129,7 +8129,7 @@ unsafe extern "C" fn exif_iif_add_value(
                 );
                 value = NULL_0;
             }
-            if !value.is_null() {
+            if php_zend_type_core::ptr_is_present(value.is_null()) {
                 length = zend_strnlen(value as *const ::core::ffi::c_char, length);
                 (*info_value).s = _estrndup(value as *const ::core::ffi::c_char, length);
                 (*info_data).length = length as ::core::ffi::c_uint;
@@ -8172,7 +8172,7 @@ unsafe extern "C" fn exif_iif_add_value(
                             0 as size_t,
                         )
                     }) as *mut _image_info_value;
-                    if (*info_value).list.is_null() {
+                    if php_zend_type_core::ptr_is_absent((*info_value).list.is_null()) {
                         (*info_data).length = 0 as ::core::ffi::c_uint;
                         return;
                     }
@@ -8289,7 +8289,7 @@ unsafe extern "C" fn exif_iif_add_value(
                 );
                 value = NULL_0;
             }
-            if !value.is_null() {
+            if php_zend_type_core::ptr_is_present(value.is_null()) {
                 if tag == TAG_MAKER_NOTE {
                     length = zend_strnlen(value as *const ::core::ffi::c_char, length);
                 }
@@ -8351,7 +8351,7 @@ unsafe extern "C" fn exif_iif_add_str(
     mut name: *const ::core::ffi::c_char,
     mut value: *const ::core::ffi::c_char,
 ) {
-    if !value.is_null() {
+    if php_zend_type_core::ptr_is_present(value.is_null()) {
         let mut info_data: *mut image_info_data = exif_alloc_image_info_data(
             (&raw mut (*image_info).info_list as *mut image_info_list)
                 .offset(section_index as isize) as *mut image_info_list,
@@ -8374,7 +8374,7 @@ unsafe extern "C" fn exif_iif_add_fmt(
     let mut tmp: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if !value.is_null() {
+    if php_zend_type_core::ptr_is_present(value.is_null()) {
         zend_vspprintf(&raw mut tmp, 0 as size_t, value, args.clone());
         exif_iif_add_str(image_info, section_index, name, tmp);
         _efree(tmp as *mut ::core::ffi::c_void);
@@ -8387,7 +8387,7 @@ unsafe extern "C" fn exif_iif_add_buffer(
     mut length: ::core::ffi::c_int,
     mut value: *const ::core::ffi::c_char,
 ) {
-    if !value.is_null() {
+    if php_zend_type_core::ptr_is_present(value.is_null()) {
         let mut info_data: *mut image_info_data = exif_alloc_image_info_data(
             (&raw mut (*image_info).info_list as *mut image_info_list)
                 .offset(section_index as isize) as *mut image_info_list,
@@ -8420,7 +8420,7 @@ unsafe extern "C" fn exif_iif_free(
                 .list
                 .offset(i as isize))
                 .name as *mut ::core::ffi::c_void;
-            if !f.is_null() {
+            if php_zend_type_core::ptr_is_present(f.is_null()) {
                 _efree(f);
             }
             match (*(*image_info)
@@ -8449,7 +8449,7 @@ unsafe extern "C" fn exif_iif_free(
                             .offset(i as isize))
                             .value
                             .list as *mut ::core::ffi::c_void;
-                        if !f.is_null() {
+                        if php_zend_type_core::ptr_is_present(f.is_null()) {
                             _efree(f);
                         }
                     }
@@ -8465,7 +8465,7 @@ unsafe extern "C" fn exif_iif_free(
                         .offset(i as isize))
                         .value
                         .s as *mut ::core::ffi::c_void;
-                    if !f.is_null() {
+                    if php_zend_type_core::ptr_is_present(f.is_null()) {
                         _efree(f);
                     }
                 }
@@ -8532,7 +8532,7 @@ unsafe extern "C" fn add_assoc_image_info(
         let mut info_value: *mut image_info_value = &raw mut (*info_data).value;
         let mut name: *const ::core::ffi::c_char = (*info_data).name;
         let mut uname: [::core::ffi::c_char; 64] = [0; 64];
-        if name.is_null() {
+        if php_zend_type_core::ptr_is_absent(name.is_null()) {
             let fresh9 = unknown;
             unknown = unknown + 1;
             ap_php_snprintf(
@@ -8776,7 +8776,7 @@ unsafe extern "C" fn add_assoc_image_info(
                     }
                 }
                 TAG_FMT_BYTE | TAG_FMT_SBYTE | TAG_FMT_UNDEFINED | _ => {
-                    if (*info_value).s.is_null() {
+                    if php_zend_type_core::ptr_is_absent((*info_value).s.is_null()) {
                         add_assoc_stringl(
                             &raw mut tmpi,
                             name,
@@ -8902,7 +8902,7 @@ pub unsafe extern "C" fn zif_exif_tagname(
         tag as ::core::ffi::c_int,
         &raw const tag_table_IFD as tag_table_type,
     );
-    if tag < 0 as zend_long || szTemp.is_null() {
+    if tag < 0 as zend_long || php_zend_type_core::ptr_is_absent(szTemp.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -9228,7 +9228,7 @@ unsafe extern "C" fn exif_thumbnail_extract(
     mut ImageInfo: *mut image_info_type,
     mut info: *const exif_offset_info,
 ) {
-    if !(*ImageInfo).Thumbnail.data.is_null() {
+    if php_zend_type_core::ptr_is_present((*ImageInfo).Thumbnail.data.is_null()) {
         exif_error_docref(
             b"exif_read_data#error_mult_thumb\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -9258,7 +9258,7 @@ unsafe extern "C" fn exif_thumbnail_extract(
         (*ImageInfo).Thumbnail.offset,
         (*ImageInfo).Thumbnail.size,
     );
-    if thumbnail.is_null() {
+    if php_zend_type_core::ptr_is_absent(thumbnail.is_null()) {
         exif_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             ImageInfo,
@@ -9368,7 +9368,7 @@ unsafe extern "C" fn exif_process_user_comment(
             }
             to = zend_multibyte_fetch_encoding((*ImageInfo).encode_unicode);
             from = zend_multibyte_fetch_encoding(decode);
-            if to.is_null() || from.is_null()
+            if php_zend_type_core::ptr_is_absent(to.is_null()) || php_zend_type_core::ptr_is_absent(from.is_null())
                 || zend_multibyte_encoding_converter(
                     pszInfoPtr as *mut *mut ::core::ffi::c_uchar,
                     &raw mut len,
@@ -9413,7 +9413,7 @@ unsafe extern "C" fn exif_process_user_comment(
                     (*ImageInfo).decode_jis_le
                 },
             );
-            if to.is_null() || from.is_null()
+            if php_zend_type_core::ptr_is_absent(to.is_null()) || php_zend_type_core::ptr_is_absent(from.is_null())
                 || zend_multibyte_encoding_converter(
                     pszInfoPtr as *mut *mut ::core::ffi::c_uchar,
                     &raw mut len,
@@ -9520,11 +9520,11 @@ unsafe extern "C" fn exif_process_IFD_in_MAKERNOTE(
         }
         maker_note = (&raw const maker_note_array as *const maker_note_type)
             .offset(i as isize);
-        if !(!(*maker_note).make.is_null()
-            && ((*ImageInfo).make.is_null()
+        if !(php_zend_type_core::ptr_is_present((*maker_note).make.is_null())
+            && (php_zend_type_core::ptr_is_absent((*ImageInfo).make.is_null())
                 || strcmp((*maker_note).make, (*ImageInfo).make) != 0))
         {
-            if !(!(*maker_note).id_string.is_null()
+            if !(php_zend_type_core::ptr_is_present((*maker_note).id_string.is_null())
                 && value_len >= (*maker_note).id_string_len
                 && strncmp(
                     (*maker_note).id_string,
@@ -9551,7 +9551,7 @@ unsafe extern "C" fn exif_process_IFD_in_MAKERNOTE(
         );
         return true_0 != 0;
     }
-    if (*maker_note).tag_table.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+    if php_zend_type_core::ptr_is_absent((*maker_note).tag_table.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         return true_0 != 0;
@@ -9725,7 +9725,7 @@ unsafe extern "C" fn exif_process_IFD_TAG_impl(
             (*ImageInfo).motorola_intel,
         ) as size_t;
         value_ptr = exif_offset_info_try_get(info, offset_val, byte_count);
-        if value_ptr.is_null() {
+        if php_zend_type_core::ptr_is_absent(value_ptr.is_null()) {
             if byte_count > (*ImageInfo).FileSize
                 || offset_val > (*ImageInfo).FileSize.wrapping_sub(byte_count)
                 || (*ImageInfo).FileType as ::core::ffi::c_uint
@@ -9761,7 +9761,7 @@ unsafe extern "C" fn exif_process_IFD_TAG_impl(
                 } else {
                     _safe_emalloc(byte_count, 1 as size_t, 0 as size_t)
                 }) as *mut ::core::ffi::c_char;
-                if value_ptr.is_null() {
+                if php_zend_type_core::ptr_is_absent(value_ptr.is_null()) {
                     return false_0 != 0;
                 }
                 outside = value_ptr;
@@ -9781,7 +9781,7 @@ unsafe extern "C" fn exif_process_IFD_TAG_impl(
             );
             let mut fgot: size_t = _php_stream_tell((*ImageInfo).infile) as size_t;
             if fgot != displacement.wrapping_add(offset_val) {
-                if !outside.is_null() {
+                if php_zend_type_core::ptr_is_present(outside.is_null()) {
                     _efree(outside as *mut ::core::ffi::c_void);
                 }
                 exif_error_docref(
@@ -9806,7 +9806,7 @@ unsafe extern "C" fn exif_process_IFD_TAG_impl(
                 0 as ::core::ffi::c_int,
             );
             if fgot != byte_count {
-                if !outside.is_null() {
+                if php_zend_type_core::ptr_is_present(outside.is_null()) {
                     _efree(outside as *mut ::core::ffi::c_void);
                 }
                 exif_error_docref(
@@ -9826,9 +9826,9 @@ unsafe extern "C" fn exif_process_IFD_TAG_impl(
     }
     (*ImageInfo).sections_found |= FOUND_ANY_TAG;
     if section_index == SECTION_THUMBNAIL {
-        if (*ImageInfo).Thumbnail.data.is_null() {
+        if php_zend_type_core::ptr_is_absent((*ImageInfo).Thumbnail.data.is_null()) {
             if byte_count == 0 as size_t {
-                if !outside.is_null() {
+                if php_zend_type_core::ptr_is_present(outside.is_null()) {
                     _efree(outside as *mut ::core::ffi::c_void);
                 }
                 exif_error_docref(
@@ -9920,18 +9920,18 @@ unsafe extern "C" fn exif_process_IFD_TAG_impl(
                     }
                 {
                     if length < byte_count.wrapping_sub(1 as size_t) {
-                        if !(*ImageInfo).CopyrightPhotographer.is_null() {
+                        if php_zend_type_core::ptr_is_present((*ImageInfo).CopyrightPhotographer.is_null()) {
                             _efree(
                                 (*ImageInfo).CopyrightPhotographer
                                     as *mut ::core::ffi::c_void,
                             );
                         }
-                        if !(*ImageInfo).CopyrightEditor.is_null() {
+                        if php_zend_type_core::ptr_is_present((*ImageInfo).CopyrightEditor.is_null()) {
                             _efree(
                                 (*ImageInfo).CopyrightEditor as *mut ::core::ffi::c_void,
                             );
                         }
-                        if !(*ImageInfo).Copyright.is_null() {
+                        if php_zend_type_core::ptr_is_present((*ImageInfo).Copyright.is_null()) {
                             _efree((*ImageInfo).Copyright as *mut ::core::ffi::c_void);
                         }
                         (*ImageInfo).CopyrightPhotographer = _estrdup(value_ptr);
@@ -9949,7 +9949,7 @@ unsafe extern "C" fn exif_process_IFD_TAG_impl(
                             (*ImageInfo).CopyrightEditor,
                         );
                     } else {
-                        if !(*ImageInfo).Copyright.is_null() {
+                        if php_zend_type_core::ptr_is_present((*ImageInfo).Copyright.is_null()) {
                             _efree((*ImageInfo).Copyright as *mut ::core::ffi::c_void);
                         }
                         (*ImageInfo).Copyright = _estrndup(value_ptr, byte_count);
@@ -9957,13 +9957,13 @@ unsafe extern "C" fn exif_process_IFD_TAG_impl(
                 }
             }
             37510 => {
-                if !(*ImageInfo).UserComment.is_null() {
+                if php_zend_type_core::ptr_is_present((*ImageInfo).UserComment.is_null()) {
                     _efree((*ImageInfo).UserComment as *mut ::core::ffi::c_void);
                 }
                 (*ImageInfo).UserComment = ::core::ptr::null_mut::<
                     ::core::ffi::c_char,
                 >();
-                if !(*ImageInfo).UserCommentEncoding.is_null() {
+                if php_zend_type_core::ptr_is_present((*ImageInfo).UserCommentEncoding.is_null()) {
                     _efree((*ImageInfo).UserCommentEncoding as *mut ::core::ffi::c_void);
                 }
                 (*ImageInfo).UserCommentEncoding = ::core::ptr::null_mut::<
@@ -10003,7 +10003,7 @@ unsafe extern "C" fn exif_process_IFD_TAG_impl(
             }
             33437 => {
                 if byte_count == 0 as size_t {
-                    if !outside.is_null() {
+                    if php_zend_type_core::ptr_is_present(outside.is_null()) {
                         _efree(outside as *mut ::core::ffi::c_void);
                     }
                     exif_error_docref(
@@ -10029,7 +10029,7 @@ unsafe extern "C" fn exif_process_IFD_TAG_impl(
                     == 0 as ::core::ffi::c_int as ::core::ffi::c_float
                 {
                     if byte_count == 0 as size_t {
-                        if !outside.is_null() {
+                        if php_zend_type_core::ptr_is_present(outside.is_null()) {
                             _efree(outside as *mut ::core::ffi::c_void);
                         }
                         exif_error_docref(
@@ -10059,7 +10059,7 @@ unsafe extern "C" fn exif_process_IFD_TAG_impl(
                     == 0 as ::core::ffi::c_int as ::core::ffi::c_float
                 {
                     if byte_count == 0 as size_t {
-                        if !outside.is_null() {
+                        if php_zend_type_core::ptr_is_present(outside.is_null()) {
                             _efree(outside as *mut ::core::ffi::c_void);
                         }
                         exif_error_docref(
@@ -10090,7 +10090,7 @@ unsafe extern "C" fn exif_process_IFD_TAG_impl(
             }
             40962 => {
                 if byte_count == 0 as size_t {
-                    if !outside.is_null() {
+                    if php_zend_type_core::ptr_is_present(outside.is_null()) {
                         _efree(outside as *mut ::core::ffi::c_void);
                     }
                     exif_error_docref(
@@ -10113,7 +10113,7 @@ unsafe extern "C" fn exif_process_IFD_TAG_impl(
             }
             41486 => {
                 if byte_count == 0 as size_t {
-                    if !outside.is_null() {
+                    if php_zend_type_core::ptr_is_present(outside.is_null()) {
                         _efree(outside as *mut ::core::ffi::c_void);
                     }
                     exif_error_docref(
@@ -10136,7 +10136,7 @@ unsafe extern "C" fn exif_process_IFD_TAG_impl(
             }
             37382 => {
                 if byte_count == 0 as size_t {
-                    if !outside.is_null() {
+                    if php_zend_type_core::ptr_is_present(outside.is_null()) {
                         _efree(outside as *mut ::core::ffi::c_void);
                     }
                     exif_error_docref(
@@ -10159,7 +10159,7 @@ unsafe extern "C" fn exif_process_IFD_TAG_impl(
             }
             41488 => {
                 if byte_count == 0 as size_t {
-                    if !outside.is_null() {
+                    if php_zend_type_core::ptr_is_present(outside.is_null()) {
                         _efree(outside as *mut ::core::ffi::c_void);
                     }
                     exif_error_docref(
@@ -10210,13 +10210,13 @@ unsafe extern "C" fn exif_process_IFD_TAG_impl(
                 }
             }
             271 => {
-                if !(*ImageInfo).make.is_null() {
+                if php_zend_type_core::ptr_is_present((*ImageInfo).make.is_null()) {
                     _efree((*ImageInfo).make as *mut ::core::ffi::c_void);
                 }
                 (*ImageInfo).make = _estrndup(value_ptr, byte_count);
             }
             272 => {
-                if !(*ImageInfo).model.is_null() {
+                if php_zend_type_core::ptr_is_present((*ImageInfo).model.is_null()) {
                     _efree((*ImageInfo).model as *mut ::core::ffi::c_void);
                 }
                 (*ImageInfo).model = _estrndup(value_ptr, byte_count);
@@ -10229,7 +10229,7 @@ unsafe extern "C" fn exif_process_IFD_TAG_impl(
                     info,
                     displacement,
                 ) {
-                    if !outside.is_null() {
+                    if php_zend_type_core::ptr_is_present(outside.is_null()) {
                         _efree(outside as *mut ::core::ffi::c_void);
                     }
                     return false_0 != 0;
@@ -10238,7 +10238,7 @@ unsafe extern "C" fn exif_process_IFD_TAG_impl(
             34665 | 34853 | 40965 => {
                 if ReadNextIFD != 0 {
                     if byte_count == 0 as size_t {
-                        if !outside.is_null() {
+                        if php_zend_type_core::ptr_is_present(outside.is_null()) {
                             _efree(outside as *mut ::core::ffi::c_void);
                         }
                         exif_error_docref(
@@ -10282,7 +10282,7 @@ unsafe extern "C" fn exif_process_IFD_TAG_impl(
                         offset_val,
                         0 as size_t,
                     );
-                    if Subdir_start.is_null() {
+                    if php_zend_type_core::ptr_is_absent(Subdir_start.is_null()) {
                         exif_error_docref(
                             b"exif_read_data#error_ifd\0" as *const u8
                                 as *const ::core::ffi::c_char,
@@ -10291,7 +10291,7 @@ unsafe extern "C" fn exif_process_IFD_TAG_impl(
                             b"Illegal IFD Pointer\0" as *const u8
                                 as *const ::core::ffi::c_char,
                         );
-                        if !outside.is_null() {
+                        if php_zend_type_core::ptr_is_present(outside.is_null()) {
                             _efree(outside as *mut ::core::ffi::c_void);
                         }
                         return false_0 != 0;
@@ -10304,7 +10304,7 @@ unsafe extern "C" fn exif_process_IFD_TAG_impl(
                         sub_section_index,
                         tag as ::core::ffi::c_int,
                     ) {
-                        if !outside.is_null() {
+                        if php_zend_type_core::ptr_is_present(outside.is_null()) {
                             _efree(outside as *mut ::core::ffi::c_void);
                         }
                         return false_0 != 0;
@@ -10329,7 +10329,7 @@ unsafe extern "C" fn exif_process_IFD_TAG_impl(
         value_ptr as *mut ::core::ffi::c_void,
         byte_count,
     );
-    if !outside.is_null() {
+    if php_zend_type_core::ptr_is_present(outside.is_null()) {
         _efree(outside as *mut ::core::ffi::c_void);
     }
     return true_0 != 0;
@@ -10477,7 +10477,7 @@ unsafe extern "C" fn exif_process_IFD_in_JPEG(
             NextDirOffset as size_t,
             0 as size_t,
         );
-        if next_dir_start.is_null() {
+        if php_zend_type_core::ptr_is_absent(next_dir_start.is_null()) {
             exif_error_docref(
                 b"exif_read_data#error_ifd\0" as *const u8 as *const ::core::ffi::c_char,
                 ImageInfo,
@@ -10923,7 +10923,7 @@ unsafe extern "C" fn exif_scan_thumbnail(mut ImageInfo: *mut image_info_type) ->
         height: 0,
         num_components: 0,
     };
-    if data.is_null() || (*ImageInfo).Thumbnail.size < 4 as size_t {
+    if php_zend_type_core::ptr_is_absent(data.is_null()) || (*ImageInfo).Thumbnail.size < 4 as size_t {
         return false_0 != 0;
     }
     if memcmp(
@@ -11306,7 +11306,7 @@ unsafe extern "C" fn exif_process_IFD_in_TIFF_impl(
                                 && (*ImageInfo).Thumbnail.offset != 0
                                 && (*ImageInfo).read_thumbnail != 0
                             {
-                                if (*ImageInfo).Thumbnail.data.is_null()
+                                if php_zend_type_core::ptr_is_absent((*ImageInfo).Thumbnail.data.is_null())
                                     && exif_thumbnail_in_file(ImageInfo) as ::core::ffi::c_int
                                         != 0
                                 {
@@ -11325,7 +11325,7 @@ unsafe extern "C" fn exif_process_IFD_in_TIFF_impl(
                                             0 as size_t,
                                         )
                                     }) as *mut ::core::ffi::c_char;
-                                    if (*ImageInfo).Thumbnail.data.is_null() {
+                                    if php_zend_type_core::ptr_is_absent((*ImageInfo).Thumbnail.data.is_null()) {
                                         return false_0 != 0;
                                     }
                                     _php_stream_seek(
@@ -11389,7 +11389,7 @@ unsafe extern "C" fn exif_process_IFD_in_TIFF_impl(
                 }
                 if next_offset != 0 && section_index != SECTION_THUMBNAIL {
                     exif_process_IFD_in_TIFF(ImageInfo, next_offset, SECTION_THUMBNAIL);
-                    if (*ImageInfo).Thumbnail.data.is_null()
+                    if php_zend_type_core::ptr_is_absent((*ImageInfo).Thumbnail.data.is_null())
                         && (*ImageInfo).Thumbnail.offset != 0
                         && (*ImageInfo).Thumbnail.size != 0
                         && (*ImageInfo).read_thumbnail != 0
@@ -11408,7 +11408,7 @@ unsafe extern "C" fn exif_process_IFD_in_TIFF_impl(
                                 0 as size_t,
                             )
                         }) as *mut ::core::ffi::c_char;
-                        if (*ImageInfo).Thumbnail.data.is_null() {
+                        if php_zend_type_core::ptr_is_absent((*ImageInfo).Thumbnail.data.is_null()) {
                             return false_0 != 0;
                         }
                         _php_stream_seek(
@@ -12185,49 +12185,49 @@ unsafe extern "C" fn exif_scan_FILE_header(mut ImageInfo: *mut image_info_type) 
 }
 unsafe extern "C" fn exif_discard_imageinfo(mut ImageInfo: *mut image_info_type) {
     let mut i: ::core::ffi::c_int = 0;
-    if !(*ImageInfo).FileName.is_null() {
+    if php_zend_type_core::ptr_is_present((*ImageInfo).FileName.is_null()) {
         _efree((*ImageInfo).FileName as *mut ::core::ffi::c_void);
     }
-    if !(*ImageInfo).UserComment.is_null() {
+    if php_zend_type_core::ptr_is_present((*ImageInfo).UserComment.is_null()) {
         _efree((*ImageInfo).UserComment as *mut ::core::ffi::c_void);
     }
-    if !(*ImageInfo).UserCommentEncoding.is_null() {
+    if php_zend_type_core::ptr_is_present((*ImageInfo).UserCommentEncoding.is_null()) {
         _efree((*ImageInfo).UserCommentEncoding as *mut ::core::ffi::c_void);
     }
-    if !(*ImageInfo).Copyright.is_null() {
+    if php_zend_type_core::ptr_is_present((*ImageInfo).Copyright.is_null()) {
         _efree((*ImageInfo).Copyright as *mut ::core::ffi::c_void);
     }
-    if !(*ImageInfo).CopyrightPhotographer.is_null() {
+    if php_zend_type_core::ptr_is_present((*ImageInfo).CopyrightPhotographer.is_null()) {
         _efree((*ImageInfo).CopyrightPhotographer as *mut ::core::ffi::c_void);
     }
-    if !(*ImageInfo).CopyrightEditor.is_null() {
+    if php_zend_type_core::ptr_is_present((*ImageInfo).CopyrightEditor.is_null()) {
         _efree((*ImageInfo).CopyrightEditor as *mut ::core::ffi::c_void);
     }
-    if !(*ImageInfo).Thumbnail.data.is_null() {
+    if php_zend_type_core::ptr_is_present((*ImageInfo).Thumbnail.data.is_null()) {
         _efree((*ImageInfo).Thumbnail.data as *mut ::core::ffi::c_void);
     }
-    if !(*ImageInfo).encode_unicode.is_null() {
+    if php_zend_type_core::ptr_is_present((*ImageInfo).encode_unicode.is_null()) {
         _efree((*ImageInfo).encode_unicode as *mut ::core::ffi::c_void);
     }
-    if !(*ImageInfo).decode_unicode_be.is_null() {
+    if php_zend_type_core::ptr_is_present((*ImageInfo).decode_unicode_be.is_null()) {
         _efree((*ImageInfo).decode_unicode_be as *mut ::core::ffi::c_void);
     }
-    if !(*ImageInfo).decode_unicode_le.is_null() {
+    if php_zend_type_core::ptr_is_present((*ImageInfo).decode_unicode_le.is_null()) {
         _efree((*ImageInfo).decode_unicode_le as *mut ::core::ffi::c_void);
     }
-    if !(*ImageInfo).encode_jis.is_null() {
+    if php_zend_type_core::ptr_is_present((*ImageInfo).encode_jis.is_null()) {
         _efree((*ImageInfo).encode_jis as *mut ::core::ffi::c_void);
     }
-    if !(*ImageInfo).decode_jis_be.is_null() {
+    if php_zend_type_core::ptr_is_present((*ImageInfo).decode_jis_be.is_null()) {
         _efree((*ImageInfo).decode_jis_be as *mut ::core::ffi::c_void);
     }
-    if !(*ImageInfo).decode_jis_le.is_null() {
+    if php_zend_type_core::ptr_is_present((*ImageInfo).decode_jis_le.is_null()) {
         _efree((*ImageInfo).decode_jis_le as *mut ::core::ffi::c_void);
     }
-    if !(*ImageInfo).make.is_null() {
+    if php_zend_type_core::ptr_is_present((*ImageInfo).make.is_null()) {
         _efree((*ImageInfo).make as *mut ::core::ffi::c_void);
     }
-    if !(*ImageInfo).model.is_null() {
+    if php_zend_type_core::ptr_is_present((*ImageInfo).model.is_null()) {
         _efree((*ImageInfo).model as *mut ::core::ffi::c_void);
     }
     i = 0 as ::core::ffi::c_int;
@@ -12240,7 +12240,7 @@ unsafe extern "C" fn exif_discard_imageinfo(mut ImageInfo: *mut image_info_type)
         }
         i += 1;
     }
-    if !(*ImageInfo).xp_fields.list.is_null() {
+    if php_zend_type_core::ptr_is_present((*ImageInfo).xp_fields.list.is_null()) {
         _efree((*ImageInfo).xp_fields.list as *mut ::core::ffi::c_void);
     }
     i = 0 as ::core::ffi::c_int;
@@ -12290,7 +12290,7 @@ unsafe extern "C" fn exif_read_from_impl(
     if (*(*ImageInfo).infile).ops
         == &raw mut php_stream_stdio_ops as *const php_stream_ops
     {
-        if !(*stream).orig_path.is_null()
+        if php_zend_type_core::ptr_is_present((*stream).orig_path.is_null())
             && stat((*stream).orig_path, &raw mut st) >= 0 as ::core::ffi::c_int
         {
             let mut base: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -12373,7 +12373,7 @@ unsafe extern "C" fn exif_read_from_file(
         ::core::ptr::null_mut::<*mut zend_string>(),
         ::core::ptr::null_mut::<php_stream_context>(),
     );
-    if stream.is_null() {
+    if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         memset(
             &raw mut ImageInfo as *mut ::core::ffi::c_void,
             0 as ::core::ffi::c_int,
@@ -12635,7 +12635,7 @@ pub unsafe extern "C" fn zif_exif_read_data(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<image_info_type>() as size_t,
     );
-    if !z_sections_needed.is_null() {
+    if php_zend_type_core::ptr_is_present(z_sections_needed.is_null()) {
         zend_spprintf(
             &raw mut sections_str,
             0 as size_t,
@@ -12667,7 +12667,7 @@ pub unsafe extern "C" fn zif_exif_read_data(
             }
             i += 1;
         }
-        if !sections_str.is_null() {
+        if php_zend_type_core::ptr_is_present(sections_str.is_null()) {
             _efree(sections_str as *mut ::core::ffi::c_void);
         }
     }
@@ -12679,7 +12679,7 @@ pub unsafe extern "C" fn zif_exif_read_data(
             php_file_le_stream(),
             php_file_le_pstream(),
         ) as *mut php_stream;
-        if p_stream.is_null() {
+        if php_zend_type_core::ptr_is_absent(p_stream.is_null()) {
             return;
         }
         ret = exif_read_from_stream(
@@ -12719,7 +12719,7 @@ pub unsafe extern "C" fn zif_exif_read_data(
         || sections_needed != 0 && sections_needed & ImageInfo.sections_found == 0
     {
         exif_discard_imageinfo(&raw mut ImageInfo);
-        if !sections_str.is_null() {
+        if php_zend_type_core::ptr_is_present(sections_str.is_null()) {
             _efree(sections_str as *mut ::core::ffi::c_void);
         }
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
@@ -12771,7 +12771,7 @@ pub unsafe extern "C" fn zif_exif_read_data(
         &raw mut ImageInfo,
         SECTION_FILE,
         b"SectionsFound\0" as *const u8 as *const ::core::ffi::c_char,
-        if !sections_str.is_null() {
+        if php_zend_type_core::ptr_is_present(sections_str.is_null()) {
             sections_str as *const ::core::ffi::c_char
         } else {
             b"NONE\0" as *const u8 as *const ::core::ffi::c_char
@@ -12903,7 +12903,7 @@ pub unsafe extern "C" fn zif_exif_read_data(
             );
         }
     }
-    if !ImageInfo.UserComment.is_null() {
+    if php_zend_type_core::ptr_is_present(ImageInfo.UserComment.is_null()) {
         exif_iif_add_buffer(
             &raw mut ImageInfo,
             SECTION_COMPUTED,
@@ -12911,7 +12911,7 @@ pub unsafe extern "C" fn zif_exif_read_data(
             ImageInfo.UserCommentLength,
             ImageInfo.UserComment,
         );
-        if !ImageInfo.UserCommentEncoding.is_null()
+        if php_zend_type_core::ptr_is_present(ImageInfo.UserCommentEncoding.is_null())
             && strlen(ImageInfo.UserCommentEncoding) != 0
         {
             exif_iif_add_str(
@@ -12998,7 +12998,7 @@ pub unsafe extern "C" fn zif_exif_read_data(
             ImageInfo.Thumbnail.width as ::core::ffi::c_int,
         );
     }
-    if !sections_str.is_null() {
+    if php_zend_type_core::ptr_is_present(sections_str.is_null()) {
         _efree(sections_str as *mut ::core::ffi::c_void);
     }
     if (add_assoc_image_info(
@@ -13305,7 +13305,7 @@ pub unsafe extern "C" fn zif_exif_thumbnail(
             php_file_le_stream(),
             php_file_le_pstream(),
         ) as *mut php_stream;
-        if p_stream.is_null() {
+        if php_zend_type_core::ptr_is_absent(p_stream.is_null()) {
             return;
         }
         ret = exif_read_from_stream(
@@ -13342,13 +13342,13 @@ pub unsafe extern "C" fn zif_exif_thumbnail(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if ImageInfo.Thumbnail.data.is_null() || ImageInfo.Thumbnail.size == 0 {
+    if php_zend_type_core::ptr_is_absent(ImageInfo.Thumbnail.data.is_null()) || ImageInfo.Thumbnail.size == 0 {
         exif_discard_imageinfo(&raw mut ImageInfo);
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
     ZVAL_FSTRINGL(return_value, ImageInfo.Thumbnail.data, ImageInfo.Thumbnail.size);
-    if (!z_width.is_null() || !z_height.is_null())
+    if (php_zend_type_core::ptr_is_present(z_width.is_null()) || php_zend_type_core::ptr_is_present(z_height.is_null()))
         && (ImageInfo.Thumbnail.width == 0 || ImageInfo.Thumbnail.height == 0)
     {
         if !exif_scan_thumbnail(&raw mut ImageInfo) {
@@ -13356,7 +13356,7 @@ pub unsafe extern "C" fn zif_exif_thumbnail(
             ImageInfo.Thumbnail.width = ImageInfo.Thumbnail.height;
         }
     }
-    if !z_width.is_null() {
+    if php_zend_type_core::ptr_is_present(z_width.is_null()) {
         let mut current_block_200: u64;
         let mut _zv_3: *mut zval = z_width;
         if 1 as ::core::ffi::c_int != 0
@@ -13364,7 +13364,7 @@ pub unsafe extern "C" fn zif_exif_thumbnail(
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             let mut ref_0: *mut zend_reference = (*_zv_3).value.ref_0;
-            if !(*ref_0).sources.ptr.is_null() as ::core::ffi::c_int
+            if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
             {
                 zend_try_assign_typed_ref_long(
@@ -13389,7 +13389,7 @@ pub unsafe extern "C" fn zif_exif_thumbnail(
             _ => {}
         }
     }
-    if !z_height.is_null() {
+    if php_zend_type_core::ptr_is_present(z_height.is_null()) {
         let mut current_block_213: u64;
         let mut _zv_4: *mut zval = z_height;
         if 1 as ::core::ffi::c_int != 0
@@ -13397,7 +13397,7 @@ pub unsafe extern "C" fn zif_exif_thumbnail(
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             let mut ref_1: *mut zend_reference = (*_zv_4).value.ref_0;
-            if !(*ref_1).sources.ptr.is_null() as ::core::ffi::c_int
+            if php_zend_type_core::ptr_is_present((*ref_1).sources.ptr.is_null()) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
             {
                 zend_try_assign_typed_ref_long(
@@ -13422,7 +13422,7 @@ pub unsafe extern "C" fn zif_exif_thumbnail(
             _ => {}
         }
     }
-    if !z_imagetype.is_null() {
+    if php_zend_type_core::ptr_is_present(z_imagetype.is_null()) {
         let mut current_block_226: u64;
         let mut _zv_5: *mut zval = z_imagetype;
         if 1 as ::core::ffi::c_int != 0
@@ -13430,7 +13430,7 @@ pub unsafe extern "C" fn zif_exif_thumbnail(
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             let mut ref_2: *mut zend_reference = (*_zv_5).value.ref_0;
-            if !(*ref_2).sources.ptr.is_null() as ::core::ffi::c_int
+            if php_zend_type_core::ptr_is_present((*ref_2).sources.ptr.is_null()) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
             {
                 zend_try_assign_typed_ref_long(
@@ -13484,7 +13484,7 @@ pub unsafe extern "C" fn zif_exif_imagetype(
         ::core::ptr::null_mut::<*mut zend_string>(),
         ::core::ptr::null_mut::<php_stream_context>(),
     );
-    if stream.is_null() {
+    if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }

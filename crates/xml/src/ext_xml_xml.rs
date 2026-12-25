@@ -2930,10 +2930,10 @@ unsafe extern "C" fn zend_fcc_addref(mut fcc: *mut zend_fcall_info_cache) {
         >();
         (*fcc).function_handler = copy;
     }
-    if !(*fcc).object.is_null() {
+    if php_zend_type_core::ptr_is_present((*fcc).object.is_null()) {
         zend_gc_addref(&raw mut (*(*fcc).object).gc);
     }
-    if !(*fcc).closure.is_null() {
+    if php_zend_type_core::ptr_is_present((*fcc).closure.is_null()) {
         zend_gc_addref(&raw mut (*(*fcc).closure).gc);
     }
 }
@@ -2951,11 +2951,11 @@ unsafe extern "C" fn zend_fcc_dup(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_fcc_dtor(mut fcc: *mut zend_fcall_info_cache) {
-    if !(*fcc).object.is_null() {
+    if php_zend_type_core::ptr_is_present((*fcc).object.is_null()) {
         zend_object_release((*fcc).object);
     }
     zend_release_fcall_info_cache(fcc);
-    if !(*fcc).closure.is_null() {
+    if php_zend_type_core::ptr_is_present((*fcc).closure.is_null()) {
         zend_object_release((*fcc).closure);
     }
     *fcc = empty_fcall_info_cache;
@@ -2965,10 +2965,10 @@ unsafe extern "C" fn zend_get_gc_buffer_add_fcc(
     mut gc_buffer: *mut zend_get_gc_buffer,
     mut fcc: *mut zend_fcall_info_cache,
 ) {
-    if !(*fcc).object.is_null() {
+    if php_zend_type_core::ptr_is_present((*fcc).object.is_null()) {
         zend_get_gc_buffer_add_obj(gc_buffer, (*fcc).object as *mut zend_object);
     }
-    if !(*fcc).closure.is_null() {
+    if php_zend_type_core::ptr_is_present((*fcc).closure.is_null()) {
         zend_get_gc_buffer_add_obj(gc_buffer, (*fcc).closure as *mut zend_object);
     }
 }
@@ -3091,7 +3091,7 @@ unsafe extern "C" fn zend_try_array_init_size(
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut ref_0: *mut zend_reference = (*zv).value.ref_0;
-        if !(*ref_0).sources.ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+        if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
             if zend_try_assign_typed_ref_arr(ref_0, arr) as ::core::ffi::c_int
@@ -3460,7 +3460,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -3525,7 +3525,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -3616,7 +3616,7 @@ unsafe extern "C" fn zend_string_ftruncate(
                 fallible as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
-            }) != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            }) != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -3627,7 +3627,7 @@ unsafe extern "C" fn zend_string_ftruncate(
     }
     ret = zend_string_falloc(len, persistent, fallible);
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -3702,7 +3702,7 @@ unsafe extern "C" fn zend_string_safe_frealloc(
                 fallible as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
-            }) != 0 && ret.is_null()
+            }) != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -3713,7 +3713,7 @@ unsafe extern "C" fn zend_string_safe_frealloc(
     }
     ret = zend_string_safe_falloc(n, m, l, persistent, fallible);
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null()
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -3836,7 +3836,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() { return (*zv).value.ptr } else { return NULL };
+    if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_hash_index_find_deref(
@@ -3844,7 +3844,7 @@ unsafe extern "C" fn zend_hash_index_find_deref(
     mut h: zend_ulong,
 ) -> *mut zval {
     let mut zv: *mut zval = zend_hash_index_find(ht, h);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
@@ -4316,7 +4316,7 @@ unsafe extern "C" fn php_xml_realloc_wrapper(
     return _erealloc(ptr, sz);
 }
 unsafe extern "C" fn php_xml_free_wrapper(mut ptr: *mut ::core::ffi::c_void) {
-    if !ptr.is_null() {
+    if php_zend_type_core::ptr_is_present(ptr.is_null()) {
         _efree(ptr);
     }
 }
@@ -4433,7 +4433,7 @@ unsafe extern "C" fn xml_xmlchar_zval(
     mut encoding: *const XML_Char,
     mut ret: *mut zval,
 ) {
-    if s.is_null() {
+    if php_zend_type_core::ptr_is_absent(s.is_null()) {
         (*ret).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -4468,7 +4468,7 @@ unsafe extern "C" fn xml_parser_create_object(
     return &raw mut (*intern).std;
 }
 unsafe extern "C" fn xml_parser_free_ltags(mut parser: *mut xml_parser) {
-    if !(*parser).ltags.is_null() {
+    if php_zend_type_core::ptr_is_present((*parser).ltags.is_null()) {
         let mut inx: ::core::ffi::c_int = 0;
         inx = 0 as ::core::ffi::c_int;
         while inx < (*parser).level && inx < XML_MAXLEVEL {
@@ -4487,74 +4487,74 @@ unsafe extern "C" fn xml_parser_free_obj(mut object: *mut zend_object) {
     let mut parser: *mut xml_parser = xml_parser_from_obj(object);
     zval_ptr_dtor(&raw mut (*parser).info);
     zval_ptr_dtor(&raw mut (*parser).data);
-    if !(*parser).parser.is_null() {
+    if php_zend_type_core::ptr_is_present((*parser).parser.is_null()) {
         php_XML_ParserFree((*parser).parser);
     }
     xml_parser_free_ltags(parser);
-    if !(*parser).startElementHandler.function_handler.is_null() {
+    if php_zend_type_core::ptr_is_present((*parser).startElementHandler.function_handler.is_null()) {
         zend_fcc_dtor(&raw mut (*parser).startElementHandler);
         (*parser).startElementHandler.function_handler = ::core::ptr::null_mut::<
             zend_function,
         >();
     }
-    if !(*parser).endElementHandler.function_handler.is_null() {
+    if php_zend_type_core::ptr_is_present((*parser).endElementHandler.function_handler.is_null()) {
         zend_fcc_dtor(&raw mut (*parser).endElementHandler);
         (*parser).endElementHandler.function_handler = ::core::ptr::null_mut::<
             zend_function,
         >();
     }
-    if !(*parser).characterDataHandler.function_handler.is_null() {
+    if php_zend_type_core::ptr_is_present((*parser).characterDataHandler.function_handler.is_null()) {
         zend_fcc_dtor(&raw mut (*parser).characterDataHandler);
         (*parser).characterDataHandler.function_handler = ::core::ptr::null_mut::<
             zend_function,
         >();
     }
-    if !(*parser).processingInstructionHandler.function_handler.is_null() {
+    if php_zend_type_core::ptr_is_present((*parser).processingInstructionHandler.function_handler.is_null()) {
         zend_fcc_dtor(&raw mut (*parser).processingInstructionHandler);
         (*parser).processingInstructionHandler.function_handler = ::core::ptr::null_mut::<
             zend_function,
         >();
     }
-    if !(*parser).defaultHandler.function_handler.is_null() {
+    if php_zend_type_core::ptr_is_present((*parser).defaultHandler.function_handler.is_null()) {
         zend_fcc_dtor(&raw mut (*parser).defaultHandler);
         (*parser).defaultHandler.function_handler = ::core::ptr::null_mut::<
             zend_function,
         >();
     }
-    if !(*parser).unparsedEntityDeclHandler.function_handler.is_null() {
+    if php_zend_type_core::ptr_is_present((*parser).unparsedEntityDeclHandler.function_handler.is_null()) {
         zend_fcc_dtor(&raw mut (*parser).unparsedEntityDeclHandler);
         (*parser).unparsedEntityDeclHandler.function_handler = ::core::ptr::null_mut::<
             zend_function,
         >();
     }
-    if !(*parser).notationDeclHandler.function_handler.is_null() {
+    if php_zend_type_core::ptr_is_present((*parser).notationDeclHandler.function_handler.is_null()) {
         zend_fcc_dtor(&raw mut (*parser).notationDeclHandler);
         (*parser).notationDeclHandler.function_handler = ::core::ptr::null_mut::<
             zend_function,
         >();
     }
-    if !(*parser).externalEntityRefHandler.function_handler.is_null() {
+    if php_zend_type_core::ptr_is_present((*parser).externalEntityRefHandler.function_handler.is_null()) {
         zend_fcc_dtor(&raw mut (*parser).externalEntityRefHandler);
         (*parser).externalEntityRefHandler.function_handler = ::core::ptr::null_mut::<
             zend_function,
         >();
     }
-    if !(*parser).startNamespaceDeclHandler.function_handler.is_null() {
+    if php_zend_type_core::ptr_is_present((*parser).startNamespaceDeclHandler.function_handler.is_null()) {
         zend_fcc_dtor(&raw mut (*parser).startNamespaceDeclHandler);
         (*parser).startNamespaceDeclHandler.function_handler = ::core::ptr::null_mut::<
             zend_function,
         >();
     }
-    if !(*parser).endNamespaceDeclHandler.function_handler.is_null() {
+    if php_zend_type_core::ptr_is_present((*parser).endNamespaceDeclHandler.function_handler.is_null()) {
         zend_fcc_dtor(&raw mut (*parser).endNamespaceDeclHandler);
         (*parser).endNamespaceDeclHandler.function_handler = ::core::ptr::null_mut::<
             zend_function,
         >();
     }
-    if !(*parser).baseURI.is_null() {
+    if php_zend_type_core::ptr_is_present((*parser).baseURI.is_null()) {
         _efree((*parser).baseURI as *mut ::core::ffi::c_void);
     }
-    if !(*parser).object.is_null() {
+    if php_zend_type_core::ptr_is_present((*parser).object.is_null()) {
         zend_object_release((*parser).object);
     }
     zend_object_std_dtor(&raw mut (*parser).std);
@@ -4566,49 +4566,49 @@ unsafe extern "C" fn xml_parser_get_gc(
 ) -> *mut HashTable {
     let mut parser: *mut xml_parser = xml_parser_from_obj(object);
     let mut gc_buffer: *mut zend_get_gc_buffer = zend_get_gc_buffer_create();
-    if !(*parser).object.is_null() {
+    if php_zend_type_core::ptr_is_present((*parser).object.is_null()) {
         zend_get_gc_buffer_add_obj(gc_buffer, (*parser).object as *mut zend_object);
     }
-    if !(*parser).startElementHandler.function_handler.is_null() {
+    if php_zend_type_core::ptr_is_present((*parser).startElementHandler.function_handler.is_null()) {
         zend_get_gc_buffer_add_fcc(gc_buffer, &raw mut (*parser).startElementHandler);
     }
-    if !(*parser).endElementHandler.function_handler.is_null() {
+    if php_zend_type_core::ptr_is_present((*parser).endElementHandler.function_handler.is_null()) {
         zend_get_gc_buffer_add_fcc(gc_buffer, &raw mut (*parser).endElementHandler);
     }
-    if !(*parser).characterDataHandler.function_handler.is_null() {
+    if php_zend_type_core::ptr_is_present((*parser).characterDataHandler.function_handler.is_null()) {
         zend_get_gc_buffer_add_fcc(gc_buffer, &raw mut (*parser).characterDataHandler);
     }
-    if !(*parser).processingInstructionHandler.function_handler.is_null() {
+    if php_zend_type_core::ptr_is_present((*parser).processingInstructionHandler.function_handler.is_null()) {
         zend_get_gc_buffer_add_fcc(
             gc_buffer,
             &raw mut (*parser).processingInstructionHandler,
         );
     }
-    if !(*parser).defaultHandler.function_handler.is_null() {
+    if php_zend_type_core::ptr_is_present((*parser).defaultHandler.function_handler.is_null()) {
         zend_get_gc_buffer_add_fcc(gc_buffer, &raw mut (*parser).defaultHandler);
     }
-    if !(*parser).unparsedEntityDeclHandler.function_handler.is_null() {
+    if php_zend_type_core::ptr_is_present((*parser).unparsedEntityDeclHandler.function_handler.is_null()) {
         zend_get_gc_buffer_add_fcc(
             gc_buffer,
             &raw mut (*parser).unparsedEntityDeclHandler,
         );
     }
-    if !(*parser).notationDeclHandler.function_handler.is_null() {
+    if php_zend_type_core::ptr_is_present((*parser).notationDeclHandler.function_handler.is_null()) {
         zend_get_gc_buffer_add_fcc(gc_buffer, &raw mut (*parser).notationDeclHandler);
     }
-    if !(*parser).externalEntityRefHandler.function_handler.is_null() {
+    if php_zend_type_core::ptr_is_present((*parser).externalEntityRefHandler.function_handler.is_null()) {
         zend_get_gc_buffer_add_fcc(
             gc_buffer,
             &raw mut (*parser).externalEntityRefHandler,
         );
     }
-    if !(*parser).startNamespaceDeclHandler.function_handler.is_null() {
+    if php_zend_type_core::ptr_is_present((*parser).startNamespaceDeclHandler.function_handler.is_null()) {
         zend_get_gc_buffer_add_fcc(
             gc_buffer,
             &raw mut (*parser).startNamespaceDeclHandler,
         );
     }
-    if !(*parser).endNamespaceDeclHandler.function_handler.is_null() {
+    if php_zend_type_core::ptr_is_present((*parser).endNamespaceDeclHandler.function_handler.is_null()) {
         zend_get_gc_buffer_add_fcc(
             gc_buffer,
             &raw mut (*parser).endNamespaceDeclHandler,
@@ -4633,11 +4633,11 @@ unsafe extern "C" fn xml_set_handler(
     parser_handler: *mut zend_fcall_info_cache,
     fn_0: *const zend_fcall_info_cache,
 ) {
-    if !(*parser_handler).function_handler.is_null() {
+    if php_zend_type_core::ptr_is_present((*parser_handler).function_handler.is_null()) {
         zend_fcc_dtor(parser_handler);
         (*parser_handler).function_handler = ::core::ptr::null_mut::<zend_function>();
     }
-    if !(*fn_0).function_handler.is_null() {
+    if php_zend_type_core::ptr_is_present((*fn_0).function_handler.is_null()) {
         zend_fcc_dup(parser_handler, fn_0);
     }
 }
@@ -4676,7 +4676,7 @@ unsafe extern "C" fn xml_decode_us_ascii(
 unsafe extern "C" fn xml_get_encoding(mut name: *const XML_Char) -> *const xml_encoding {
     let mut enc: *const xml_encoding = (&raw const xml_encodings as *const xml_encoding)
         .offset(0 as ::core::ffi::c_int as isize) as *const xml_encoding;
-    while !enc.is_null() && !(*enc).name.is_null() {
+    while php_zend_type_core::ptr_is_present(enc.is_null()) && php_zend_type_core::ptr_is_present((*enc).name.is_null()) {
         if strcasecmp(
             name as *mut ::core::ffi::c_char,
             (*enc).name as *mut ::core::ffi::c_char,
@@ -4700,7 +4700,7 @@ unsafe extern "C" fn xml_utf8_decode(
     > = None;
     let mut enc: *const xml_encoding = xml_get_encoding(encoding);
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if !enc.is_null() {
+    if php_zend_type_core::ptr_is_present(enc.is_null()) {
         decoder = (*enc).decoding_function;
     }
     if decoder.is_none() {
@@ -4776,7 +4776,7 @@ unsafe extern "C" fn xml_add_to_info(
     let mut arr: *mut zend_array = (*(*parser).info.value.ref_0).val.value.arr
         as *mut zend_array;
     element = zend_hash_find(arr, name as *mut zend_string) as *mut zval;
-    if element.is_null() {
+    if php_zend_type_core::ptr_is_absent(element.is_null()) {
         let mut values: zval = _zval_struct {
             value: _zend_value { lval: 0 },
             u1: C2RustUnnamed_0 { type_info: 0 },
@@ -4852,12 +4852,12 @@ unsafe extern "C" fn xml_get_separated_data(mut parser: *mut xml_parser) -> *mut
 }
 unsafe extern "C" fn xml_get_ctag(mut parser: *mut xml_parser) -> *mut zval {
     let mut data: *mut zval = xml_get_separated_data(parser);
-    if !data.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(data.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         let mut zv: *mut zval = zend_hash_index_find_deref(
             (*data).value.arr,
             (*parser).ctag_index as zend_ulong,
         ) as *mut zval;
-        if (!zv.is_null()
+        if (php_zend_type_core::ptr_is_present(zv.is_null())
             && zval_get_type(zv) as ::core::ffi::c_int == 7 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
@@ -4879,7 +4879,7 @@ unsafe extern "C" fn xml_get_ctag(mut parser: *mut xml_parser) -> *mut zval {
 }
 #[inline(always)]
 unsafe extern "C" fn xml_handler_aborted() -> bool {
-    return !executor_globals.exception.is_null()
+    return php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
         || (executor_globals.delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0;
@@ -4896,7 +4896,7 @@ pub unsafe extern "C" fn xml_startElementHandler(
     let mut att: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut tag_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut val: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if parser.is_null() {
+    if php_zend_type_core::ptr_is_absent(parser.is_null()) {
         return;
     }
     if xml_handler_aborted() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -4904,7 +4904,7 @@ pub unsafe extern "C" fn xml_startElementHandler(
     }
     (*parser).level += 1;
     tag_name = xml_decode_tag(parser, name);
-    if !(*parser).startElementHandler.function_handler.is_null() {
+    if php_zend_type_core::ptr_is_present((*parser).startElementHandler.function_handler.is_null()) {
         let mut args: [zval; 3] = [_zval_struct {
             value: _zend_value { lval: 0 },
             u1: C2RustUnnamed_0 { type_info: 0 },
@@ -4944,7 +4944,7 @@ pub unsafe extern "C" fn xml_startElementHandler(
             .offset(2 as ::core::ffi::c_int as isize) as *mut zval;
         (*__z_0).value.arr = __arr as *mut zend_array;
         (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
-        while !attributes.is_null() && !(*attributes).is_null() {
+        while php_zend_type_core::ptr_is_present(attributes.is_null()) && php_zend_type_core::ptr_is_present((*attributes).is_null()) {
             let mut tmp: zval = _zval_struct {
                 value: _zend_value { lval: 0 },
                 u1: C2RustUnnamed_0 { type_info: 0 },
@@ -5023,7 +5023,7 @@ pub unsafe extern "C" fn xml_startElementHandler(
         );
     }
     if !(zval_get_type(&raw mut (*parser).data) as ::core::ffi::c_int == IS_UNDEF)
-        && executor_globals.exception.is_null()
+        && php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null())
     {
         if (*parser).level <= XML_MAXLEVEL {
             let mut tag: zval = _zval_struct {
@@ -5087,7 +5087,7 @@ pub unsafe extern "C" fn xml_startElementHandler(
             *fresh5 = zend_string_copy(tag_name as *mut zend_string) as *mut zend_string;
             (*parser).lastwasopen = 1 as ::core::ffi::c_int != 0;
             attributes = attrs as *mut *const XML_Char;
-            while !attributes.is_null() && !(*attributes).is_null() {
+            while php_zend_type_core::ptr_is_present(attributes.is_null()) && php_zend_type_core::ptr_is_present((*attributes).is_null()) {
                 let mut tmp_0: zval = _zval_struct {
                     value: _zend_value { lval: 0 },
                     u1: C2RustUnnamed_0 { type_info: 0 },
@@ -5148,7 +5148,7 @@ pub unsafe extern "C" fn xml_startElementHandler(
                 zval_ptr_dtor(&raw mut atr);
             }
             let mut data: *mut zval = xml_get_separated_data(parser);
-            if !data.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_present(data.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 let mut arr: *mut zend_array = (*data).value.arr as *mut zend_array;
                 if !zend_hash_next_index_insert(arr as *mut HashTable, &raw mut tag)
                     .is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -5177,14 +5177,14 @@ pub unsafe extern "C" fn xml_endElementHandler(
     mut name: *const XML_Char,
 ) {
     let mut parser: *mut xml_parser = userData as *mut xml_parser;
-    if parser.is_null() {
+    if php_zend_type_core::ptr_is_absent(parser.is_null()) {
         return;
     }
     if xml_handler_aborted() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return;
     }
     let mut tag_name: *mut zend_string = xml_decode_tag(parser, name);
-    if !(*parser).endElementHandler.function_handler.is_null() {
+    if php_zend_type_core::ptr_is_present((*parser).endElementHandler.function_handler.is_null()) {
         let mut args: [zval; 2] = [_zval_struct {
             value: _zend_value { lval: 0 },
             u1: C2RustUnnamed_0 { type_info: 0 },
@@ -5232,7 +5232,7 @@ pub unsafe extern "C" fn xml_endElementHandler(
         return;
     }
     if !(zval_get_type(&raw mut (*parser).data) as ::core::ffi::c_int == IS_UNDEF)
-        && executor_globals.exception.is_null()
+        && php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null())
     {
         let mut tag: zval = _zval_struct {
             value: _zend_value { lval: 0 },
@@ -5241,7 +5241,7 @@ pub unsafe extern "C" fn xml_endElementHandler(
         };
         if (*parser).lastwasopen {
             let mut zv: *mut zval = xml_get_ctag(parser);
-            if !zv.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_present(zv.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 add_assoc_string(
                     zv,
                     b"type\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5255,7 +5255,7 @@ pub unsafe extern "C" fn xml_endElementHandler(
             );
             xml_add_to_info(parser, stripped_tag);
             let mut data: *mut zval = xml_get_separated_data(parser);
-            if !data.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_present(data.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 let mut __arr: *mut zend_array = if 0 != 0 {
                     if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                         _zend_new_array_0() as *mut zend_array
@@ -5294,12 +5294,12 @@ pub unsafe extern "C" fn xml_endElementHandler(
         (*parser).lastwasopen = 0 as ::core::ffi::c_int != 0;
     }
     zend_string_release_ex(tag_name as *mut zend_string, 0 as ::core::ffi::c_int != 0);
-    if !(*parser).ltags.is_null() && (*parser).level <= XML_MAXLEVEL {
+    if php_zend_type_core::ptr_is_present((*parser).ltags.is_null()) && (*parser).level <= XML_MAXLEVEL {
         let mut str: *mut *mut zend_string = (*parser)
             .ltags
             .offset(((*parser).level - 1 as ::core::ffi::c_int) as isize)
             as *mut *mut zend_string;
-        if !(*str).is_null() {
+        if php_zend_type_core::ptr_is_present((*str).is_null()) {
             zend_string_release_ex(*str, false_0 != 0);
             *str = ::core::ptr::null_mut::<zend_string>();
         }
@@ -5313,13 +5313,13 @@ pub unsafe extern "C" fn xml_characterDataHandler(
     mut len: ::core::ffi::c_int,
 ) {
     let mut parser: *mut xml_parser = userData as *mut xml_parser;
-    if parser.is_null() {
+    if php_zend_type_core::ptr_is_absent(parser.is_null()) {
         return;
     }
     if xml_handler_aborted() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return;
     }
-    if !(*parser).characterDataHandler.function_handler.is_null() {
+    if php_zend_type_core::ptr_is_present((*parser).characterDataHandler.function_handler.is_null()) {
         let mut args: [zval; 2] = [_zval_struct {
             value: _zend_value { lval: 0 },
             u1: C2RustUnnamed_0 { type_info: 0 },
@@ -5359,7 +5359,7 @@ pub unsafe extern "C" fn xml_characterDataHandler(
         );
     }
     if zval_get_type(&raw mut (*parser).data) as ::core::ffi::c_int == IS_UNDEF
-        || !executor_globals.exception.is_null()
+        || php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
     {
         return;
     }
@@ -5385,7 +5385,7 @@ pub unsafe extern "C" fn xml_characterDataHandler(
     }
     if (*parser).lastwasopen {
         let mut ctag: *mut zval = xml_get_ctag(parser);
-        if ctag.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_absent(ctag.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             zend_string_release_ex(decoded_value as *mut zend_string, false_0 != 0);
             return;
         }
@@ -5394,7 +5394,7 @@ pub unsafe extern "C" fn xml_characterDataHandler(
             (*ctag).value.arr,
             *zend_known_strings.offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize),
         ) as *mut zval;
-        if !myval.is_null() && zval_get_type(myval) as ::core::ffi::c_int == IS_STRING {
+        if php_zend_type_core::ptr_is_present(myval.is_null()) && zval_get_type(myval) as ::core::ffi::c_int == IS_STRING {
             (*myval).value.str_0 = zend_string_safe_realloc(
                 (*myval).value.str_0 as *mut zend_string,
                 1 as size_t,
@@ -5429,7 +5429,7 @@ pub unsafe extern "C" fn xml_characterDataHandler(
         let mut mytype: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut myval_0: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut data: *mut zval = xml_get_separated_data(parser);
-        if data.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_absent(data.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             zend_string_release_ex(decoded_value as *mut zend_string, false_0 != 0);
             return;
         }
@@ -5466,7 +5466,7 @@ pub unsafe extern "C" fn xml_characterDataHandler(
                                 as size_t)
                                 .wrapping_sub(1 as size_t),
                         ) as *mut zval;
-                        !mytype.is_null()
+                        php_zend_type_core::ptr_is_present(mytype.is_null())
                     }
                 {
                     if (zval_get_type(mytype) as ::core::ffi::c_int
@@ -5498,7 +5498,7 @@ pub unsafe extern "C" fn xml_characterDataHandler(
                             *zend_known_strings
                                 .offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize),
                         ) as *mut zval;
-                        if !myval_0.is_null() {
+                        if php_zend_type_core::ptr_is_present(myval_0.is_null()) {
                             (*myval_0).value.str_0 = zend_string_safe_realloc(
                                 (*myval_0).value.str_0 as *mut zend_string,
                                 1 as size_t,
@@ -5590,8 +5590,8 @@ pub unsafe extern "C" fn xml_processingInstructionHandler(
     mut data: *const XML_Char,
 ) {
     let mut parser: *mut xml_parser = userData as *mut xml_parser;
-    if parser.is_null()
-        || (*parser).processingInstructionHandler.function_handler.is_null()
+    if php_zend_type_core::ptr_is_absent(parser.is_null())
+        || php_zend_type_core::ptr_is_absent((*parser).processingInstructionHandler.function_handler.is_null())
     {
         return;
     }
@@ -5651,7 +5651,7 @@ pub unsafe extern "C" fn xml_defaultHandler(
     mut len: ::core::ffi::c_int,
 ) {
     let mut parser: *mut xml_parser = userData as *mut xml_parser;
-    if parser.is_null() || (*parser).defaultHandler.function_handler.is_null() {
+    if php_zend_type_core::ptr_is_absent(parser.is_null()) || php_zend_type_core::ptr_is_absent((*parser).defaultHandler.function_handler.is_null()) {
         return;
     }
     let mut args: [zval; 2] = [_zval_struct {
@@ -5702,7 +5702,7 @@ pub unsafe extern "C" fn xml_unparsedEntityDeclHandler(
     mut notationName: *const XML_Char,
 ) {
     let mut parser: *mut xml_parser = userData as *mut xml_parser;
-    if parser.is_null() || (*parser).unparsedEntityDeclHandler.function_handler.is_null()
+    if php_zend_type_core::ptr_is_absent(parser.is_null()) || php_zend_type_core::ptr_is_absent((*parser).unparsedEntityDeclHandler.function_handler.is_null())
     {
         return;
     }
@@ -5797,7 +5797,7 @@ pub unsafe extern "C" fn xml_notationDeclHandler(
     mut publicId: *const XML_Char,
 ) {
     let mut parser: *mut xml_parser = userData as *mut xml_parser;
-    if parser.is_null() || (*parser).notationDeclHandler.function_handler.is_null() {
+    if php_zend_type_core::ptr_is_absent(parser.is_null()) || php_zend_type_core::ptr_is_absent((*parser).notationDeclHandler.function_handler.is_null()) {
         return;
     }
     let mut args: [zval; 5] = [_zval_struct {
@@ -5880,7 +5880,7 @@ pub unsafe extern "C" fn xml_externalEntityRefHandler(
     mut publicId: *const XML_Char,
 ) -> ::core::ffi::c_int {
     let mut parser: *mut xml_parser = XML_GetUserData(userData) as *mut xml_parser;
-    if parser.is_null() || (*parser).externalEntityRefHandler.function_handler.is_null()
+    if php_zend_type_core::ptr_is_absent(parser.is_null()) || php_zend_type_core::ptr_is_absent((*parser).externalEntityRefHandler.function_handler.is_null())
     {
         return 0 as ::core::ffi::c_int;
     }
@@ -5975,7 +5975,7 @@ pub unsafe extern "C" fn xml_startNamespaceDeclHandler(
     mut uri: *const XML_Char,
 ) {
     let mut parser: *mut xml_parser = userData as *mut xml_parser;
-    if parser.is_null() || (*parser).startNamespaceDeclHandler.function_handler.is_null()
+    if php_zend_type_core::ptr_is_absent(parser.is_null()) || php_zend_type_core::ptr_is_absent((*parser).startNamespaceDeclHandler.function_handler.is_null())
     {
         return;
     }
@@ -6034,7 +6034,7 @@ pub unsafe extern "C" fn xml_endNamespaceDeclHandler(
     mut prefix: *const XML_Char,
 ) {
     let mut parser: *mut xml_parser = userData as *mut xml_parser;
-    if parser.is_null() || (*parser).endNamespaceDeclHandler.function_handler.is_null() {
+    if php_zend_type_core::ptr_is_absent(parser.is_null()) || php_zend_type_core::ptr_is_absent((*parser).endNamespaceDeclHandler.function_handler.is_null()) {
         return;
     }
     let mut args: [zval; 2] = [_zval_struct {
@@ -6102,7 +6102,7 @@ unsafe extern "C" fn php_xml_parser_create_impl(
     {
         return;
     }
-    if !encoding_param.is_null() {
+    if php_zend_type_core::ptr_is_present(encoding_param.is_null()) {
         if (*encoding_param).len == 0 as size_t {
             encoding = xml_globals.default_encoding;
             auto_detect = 1 as ::core::ffi::c_int;
@@ -6156,7 +6156,7 @@ unsafe extern "C" fn php_xml_parser_create_impl(
     } else {
         encoding = xml_globals.default_encoding;
     }
-    if ns_support != 0 && ns_param.is_null() {
+    if ns_support != 0 && php_zend_type_core::ptr_is_absent(ns_param.is_null()) {
         ns_param = b":\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char;
     }
@@ -6202,7 +6202,7 @@ unsafe extern "C" fn php_xml_check_string_method_arg(
     if (*method_name).len == 0 as size_t {
         return true_0 != 0;
     }
-    if object.is_null() {
+    if php_zend_type_core::ptr_is_absent(object.is_null()) {
         zend_argument_value_error(
             arg_num as uint32_t,
             b"an object must be set via xml_set_object() to be able to lookup method\0"
@@ -6215,7 +6215,7 @@ unsafe extern "C" fn php_xml_check_string_method_arg(
         &raw mut (*ce).function_table,
         method_name as *mut zend_string,
     ) as *mut zend_function;
-    if method_ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent(method_ptr.is_null()) {
         if arg_num != 0 {
             zend_argument_value_error(
                 arg_num as uint32_t,
@@ -6254,10 +6254,10 @@ pub unsafe extern "C" fn zif_xml_set_object(
     }
     parser = xml_parser_from_obj((*pind).value.obj as *mut zend_object);
     new_this = (*mythis).value.obj as *mut zend_object;
-    if !(*parser).object.is_null() {
-        if !(*parser).startElementHandler.function_handler.is_null()
+    if php_zend_type_core::ptr_is_present((*parser).object.is_null()) {
+        if php_zend_type_core::ptr_is_present((*parser).startElementHandler.function_handler.is_null())
             && (*parser).startElementHandler.object == (*parser).object
-            && (*parser).startElementHandler.calling_scope.is_null()
+            && php_zend_type_core::ptr_is_absent((*parser).startElementHandler.calling_scope.is_null())
         {
             let mut method_name: *mut zend_string = zend_string_copy(
                 (*(*parser).startElementHandler.function_handler).common.function_name
@@ -6284,9 +6284,9 @@ pub unsafe extern "C" fn zif_xml_set_object(
             zend_string_release(method_name as *mut zend_string);
             zend_fcc_addref(&raw mut (*parser).startElementHandler);
         }
-        if !(*parser).endElementHandler.function_handler.is_null()
+        if php_zend_type_core::ptr_is_present((*parser).endElementHandler.function_handler.is_null())
             && (*parser).endElementHandler.object == (*parser).object
-            && (*parser).endElementHandler.calling_scope.is_null()
+            && php_zend_type_core::ptr_is_absent((*parser).endElementHandler.calling_scope.is_null())
         {
             let mut method_name_0: *mut zend_string = zend_string_copy(
                 (*(*parser).endElementHandler.function_handler).common.function_name
@@ -6313,9 +6313,9 @@ pub unsafe extern "C" fn zif_xml_set_object(
             zend_string_release(method_name_0 as *mut zend_string);
             zend_fcc_addref(&raw mut (*parser).endElementHandler);
         }
-        if !(*parser).characterDataHandler.function_handler.is_null()
+        if php_zend_type_core::ptr_is_present((*parser).characterDataHandler.function_handler.is_null())
             && (*parser).characterDataHandler.object == (*parser).object
-            && (*parser).characterDataHandler.calling_scope.is_null()
+            && php_zend_type_core::ptr_is_absent((*parser).characterDataHandler.calling_scope.is_null())
         {
             let mut method_name_1: *mut zend_string = zend_string_copy(
                 (*(*parser).characterDataHandler.function_handler).common.function_name
@@ -6342,9 +6342,9 @@ pub unsafe extern "C" fn zif_xml_set_object(
             zend_string_release(method_name_1 as *mut zend_string);
             zend_fcc_addref(&raw mut (*parser).characterDataHandler);
         }
-        if !(*parser).processingInstructionHandler.function_handler.is_null()
+        if php_zend_type_core::ptr_is_present((*parser).processingInstructionHandler.function_handler.is_null())
             && (*parser).processingInstructionHandler.object == (*parser).object
-            && (*parser).processingInstructionHandler.calling_scope.is_null()
+            && php_zend_type_core::ptr_is_absent((*parser).processingInstructionHandler.calling_scope.is_null())
         {
             let mut method_name_2: *mut zend_string = zend_string_copy(
                 (*(*parser).processingInstructionHandler.function_handler)
@@ -6372,9 +6372,9 @@ pub unsafe extern "C" fn zif_xml_set_object(
             zend_string_release(method_name_2 as *mut zend_string);
             zend_fcc_addref(&raw mut (*parser).processingInstructionHandler);
         }
-        if !(*parser).defaultHandler.function_handler.is_null()
+        if php_zend_type_core::ptr_is_present((*parser).defaultHandler.function_handler.is_null())
             && (*parser).defaultHandler.object == (*parser).object
-            && (*parser).defaultHandler.calling_scope.is_null()
+            && php_zend_type_core::ptr_is_absent((*parser).defaultHandler.calling_scope.is_null())
         {
             let mut method_name_3: *mut zend_string = zend_string_copy(
                 (*(*parser).defaultHandler.function_handler).common.function_name
@@ -6401,9 +6401,9 @@ pub unsafe extern "C" fn zif_xml_set_object(
             zend_string_release(method_name_3 as *mut zend_string);
             zend_fcc_addref(&raw mut (*parser).defaultHandler);
         }
-        if !(*parser).unparsedEntityDeclHandler.function_handler.is_null()
+        if php_zend_type_core::ptr_is_present((*parser).unparsedEntityDeclHandler.function_handler.is_null())
             && (*parser).unparsedEntityDeclHandler.object == (*parser).object
-            && (*parser).unparsedEntityDeclHandler.calling_scope.is_null()
+            && php_zend_type_core::ptr_is_absent((*parser).unparsedEntityDeclHandler.calling_scope.is_null())
         {
             let mut method_name_4: *mut zend_string = zend_string_copy(
                 (*(*parser).unparsedEntityDeclHandler.function_handler)
@@ -6431,9 +6431,9 @@ pub unsafe extern "C" fn zif_xml_set_object(
             zend_string_release(method_name_4 as *mut zend_string);
             zend_fcc_addref(&raw mut (*parser).unparsedEntityDeclHandler);
         }
-        if !(*parser).notationDeclHandler.function_handler.is_null()
+        if php_zend_type_core::ptr_is_present((*parser).notationDeclHandler.function_handler.is_null())
             && (*parser).notationDeclHandler.object == (*parser).object
-            && (*parser).notationDeclHandler.calling_scope.is_null()
+            && php_zend_type_core::ptr_is_absent((*parser).notationDeclHandler.calling_scope.is_null())
         {
             let mut method_name_5: *mut zend_string = zend_string_copy(
                 (*(*parser).notationDeclHandler.function_handler).common.function_name
@@ -6460,9 +6460,9 @@ pub unsafe extern "C" fn zif_xml_set_object(
             zend_string_release(method_name_5 as *mut zend_string);
             zend_fcc_addref(&raw mut (*parser).notationDeclHandler);
         }
-        if !(*parser).externalEntityRefHandler.function_handler.is_null()
+        if php_zend_type_core::ptr_is_present((*parser).externalEntityRefHandler.function_handler.is_null())
             && (*parser).externalEntityRefHandler.object == (*parser).object
-            && (*parser).externalEntityRefHandler.calling_scope.is_null()
+            && php_zend_type_core::ptr_is_absent((*parser).externalEntityRefHandler.calling_scope.is_null())
         {
             let mut method_name_6: *mut zend_string = zend_string_copy(
                 (*(*parser).externalEntityRefHandler.function_handler)
@@ -6490,9 +6490,9 @@ pub unsafe extern "C" fn zif_xml_set_object(
             zend_string_release(method_name_6 as *mut zend_string);
             zend_fcc_addref(&raw mut (*parser).externalEntityRefHandler);
         }
-        if !(*parser).startNamespaceDeclHandler.function_handler.is_null()
+        if php_zend_type_core::ptr_is_present((*parser).startNamespaceDeclHandler.function_handler.is_null())
             && (*parser).startNamespaceDeclHandler.object == (*parser).object
-            && (*parser).startNamespaceDeclHandler.calling_scope.is_null()
+            && php_zend_type_core::ptr_is_absent((*parser).startNamespaceDeclHandler.calling_scope.is_null())
         {
             let mut method_name_7: *mut zend_string = zend_string_copy(
                 (*(*parser).startNamespaceDeclHandler.function_handler)
@@ -6520,9 +6520,9 @@ pub unsafe extern "C" fn zif_xml_set_object(
             zend_string_release(method_name_7 as *mut zend_string);
             zend_fcc_addref(&raw mut (*parser).startNamespaceDeclHandler);
         }
-        if !(*parser).endNamespaceDeclHandler.function_handler.is_null()
+        if php_zend_type_core::ptr_is_present((*parser).endNamespaceDeclHandler.function_handler.is_null())
             && (*parser).endNamespaceDeclHandler.object == (*parser).object
-            && (*parser).endNamespaceDeclHandler.calling_scope.is_null()
+            && php_zend_type_core::ptr_is_absent((*parser).endNamespaceDeclHandler.calling_scope.is_null())
         {
             let mut method_name_8: *mut zend_string = zend_string_copy(
                 (*(*parser).endNamespaceDeclHandler.function_handler)
@@ -6639,7 +6639,7 @@ pub unsafe extern "C" fn zif_xml_set_element_handler(
                 b"Passing non-callable strings is deprecated since 8.4\0" as *const u8
                     as *const ::core::ffi::c_char,
             );
-            if !executor_globals.exception.is_null() as ::core::ffi::c_int
+            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
             {
                 zend_release_fcall_info_cache(&raw mut start_fcc);
@@ -6675,7 +6675,7 @@ pub unsafe extern "C" fn zif_xml_set_element_handler(
                 b"Passing non-callable strings is deprecated since 8.4\0" as *const u8
                     as *const ::core::ffi::c_char,
             );
-            if !executor_globals.exception.is_null() as ::core::ffi::c_int
+            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
             {
                 zend_release_fcall_info_cache(&raw mut start_fcc);
@@ -6711,7 +6711,7 @@ pub unsafe extern "C" fn zif_xml_set_element_handler(
                 b"Passing non-callable strings is deprecated since 8.4\0" as *const u8
                     as *const ::core::ffi::c_char,
             );
-            if !executor_globals.exception.is_null() as ::core::ffi::c_int
+            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
             {
                 return;
@@ -6869,7 +6869,7 @@ unsafe extern "C" fn php_xml_set_handler_parse_callable(
             b"Passing non-callable strings is deprecated since 8.4\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        if !executor_globals.exception.is_null() as ::core::ffi::c_int
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
             return;
@@ -6922,7 +6922,7 @@ pub unsafe extern "C" fn zif_xml_set_character_data_handler(
         &raw mut parser,
         &raw mut handler_fcc,
     );
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return;
     }
     if (*parser).isparsing {
@@ -6967,7 +6967,7 @@ pub unsafe extern "C" fn zif_xml_set_processing_instruction_handler(
         &raw mut parser,
         &raw mut handler_fcc,
     );
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return;
     }
     if (*parser).isparsing {
@@ -7015,7 +7015,7 @@ pub unsafe extern "C" fn zif_xml_set_default_handler(
         &raw mut parser,
         &raw mut handler_fcc,
     );
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return;
     }
     if (*parser).isparsing {
@@ -7060,7 +7060,7 @@ pub unsafe extern "C" fn zif_xml_set_unparsed_entity_decl_handler(
         &raw mut parser,
         &raw mut handler_fcc,
     );
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return;
     }
     if (*parser).isparsing {
@@ -7108,7 +7108,7 @@ pub unsafe extern "C" fn zif_xml_set_notation_decl_handler(
         &raw mut parser,
         &raw mut handler_fcc,
     );
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return;
     }
     if (*parser).isparsing {
@@ -7155,7 +7155,7 @@ pub unsafe extern "C" fn zif_xml_set_external_entity_ref_handler(
         &raw mut parser,
         &raw mut handler_fcc,
     );
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return;
     }
     if (*parser).isparsing {
@@ -7202,7 +7202,7 @@ pub unsafe extern "C" fn zif_xml_set_start_namespace_decl_handler(
         &raw mut parser,
         &raw mut handler_fcc,
     );
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return;
     }
     if (*parser).isparsing {
@@ -7247,7 +7247,7 @@ pub unsafe extern "C" fn zif_xml_set_end_namespace_decl_handler(
         &raw mut parser,
         &raw mut handler_fcc,
     );
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return;
     }
     if (*parser).isparsing {
@@ -7343,7 +7343,7 @@ pub unsafe extern "C" fn zif_xml_parse_into_struct(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if !info.is_null() {
+    if php_zend_type_core::ptr_is_present(info.is_null()) {
         if zend_try_array_init(info).is_null() {
             return;
         }
@@ -7361,7 +7361,7 @@ pub unsafe extern "C" fn zif_xml_parse_into_struct(
     if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
         zend_gc_addref(&raw mut (*_gc).gc);
     }
-    if !info.is_null() {
+    if php_zend_type_core::ptr_is_present(info.is_null()) {
         zval_ptr_dtor(&raw mut (*parser).info);
         let mut _z1_0: *mut zval = &raw mut (*parser).info;
         let mut _z2_0: *const zval = info;
@@ -7453,7 +7453,7 @@ pub unsafe extern "C" fn zif_xml_error_string(
         return;
     }
     str = php_XML_ErrorString(code as ::core::ffi::c_int) as *mut ::core::ffi::c_char;
-    if !str.is_null() {
+    if php_zend_type_core::ptr_is_present(str.is_null()) {
         let mut _s: *const ::core::ffi::c_char = str;
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_string_init(
@@ -7633,7 +7633,7 @@ pub unsafe extern "C" fn zif_xml_parser_set_option(
                 &raw mut (*(*value).value.str_0).val as *mut ::core::ffi::c_char
                     as *mut XML_Char,
             );
-            if enc.is_null() {
+            if php_zend_type_core::ptr_is_absent(enc.is_null()) {
                 zend_argument_value_error(
                     3 as uint32_t,
                     b"is not a supported target encoding\0" as *const u8

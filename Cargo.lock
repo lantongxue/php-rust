@@ -197,6 +197,9 @@ version = "0.1.0"
 [[package]]
 name = "php-c2rust-exif"
 version = "0.1.0"
+dependencies = [
+ "php-zend-type-core",
+]
 
 [[package]]
 name = "php-c2rust-ext"
@@ -273,6 +276,7 @@ dependencies = [
 name = "php-c2rust-filter"
 version = "0.1.0"
 dependencies = [
+ "php-zend-type-core",
  "php-zend-numeric-core",
 ]
 
@@ -427,6 +431,9 @@ dependencies = [
 [[package]]
 name = "php-c2rust-odbc"
 version = "0.1.0"
+dependencies = [
+ "php-zend-type-core",
+]
 
 [[package]]
 name = "php-c2rust-opcache"
@@ -450,6 +457,9 @@ version = "0.1.0"
 [[package]]
 name = "php-c2rust-pcre"
 version = "0.1.0"
+dependencies = [
+ "php-zend-type-core",
+]
 
 [[package]]
 name = "php-c2rust-pdo"
@@ -570,6 +580,9 @@ dependencies = [
 [[package]]
 name = "php-c2rust-sqlite3"
 version = "0.1.0"
+dependencies = [
+ "php-zend-type-core",
+]
 
 [[package]]
 name = "php-c2rust-standard"
@@ -625,6 +638,9 @@ dependencies = [
 [[package]]
 name = "php-c2rust-xml"
 version = "0.1.0"
+dependencies = [
+ "php-zend-type-core",
+]
 
 [[package]]
 name = "php-c2rust-xmlreader"
