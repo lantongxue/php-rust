@@ -2736,7 +2736,7 @@ unsafe extern "C" fn spl_array_is_object(mut intern: *mut spl_array_object) -> b
     while php_zend_type_core::flags_any_set((*intern).ar_flags, SPL_ARRAY_USE_OTHER) {
         intern = spl_array_from_obj((*intern).array.value.obj as *mut zend_object);
     }
-    return (*intern).ar_flags & SPL_ARRAY_IS_SELF != 0
+    return php_zend_type_core::flags_any_set((*intern).ar_flags, SPL_ARRAY_IS_SELF)
         || zval_get_type(&raw mut (*intern).array) as ::core::ffi::c_int == IS_OBJECT;
 }
 #[inline(never)]
@@ -3647,13 +3647,13 @@ pub unsafe extern "C" fn zim_ArrayObject_offsetGet(
     );
     if value != return_value {
         let mut _z3: *mut zval = value;
-        if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
             if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
                 _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
-                if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
                     zval_addref_p(_z3 as *mut zval);
                 }
             } else {
@@ -4153,7 +4153,7 @@ unsafe extern "C" fn spl_array_set_array(
             let mut _t_0: uint32_t = (*_z2_0).u1.type_info;
             (*_z1_0).value.counted = _gc_0;
             (*_z1_0).u1.type_info = _t_0;
-            if _t_0 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+            if php_zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
                 zend_gc_addref(&raw mut (*_gc_0).gc);
             }
         } else {
@@ -4205,7 +4205,7 @@ unsafe extern "C" fn spl_array_set_array(
                 let mut _t_2: uint32_t = (*_z2_2).u1.type_info;
                 (*_z1_2).value.counted = _gc_2;
                 (*_z1_2).u1.type_info = _t_2;
-                if _t_2 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if php_zend_type_core::flags_any_set(_t_2, Z_TYPE_FLAGS_MASK as uint32_t) {
                     zend_gc_addref(&raw mut (*_gc_2).gc);
                 }
             }
@@ -4257,7 +4257,7 @@ unsafe extern "C" fn spl_array_set_array(
             let mut _t_4: uint32_t = (*_z2_4).u1.type_info;
             (*_z1_4).value.counted = _gc_4;
             (*_z1_4).u1.type_info = _t_4;
-            if _t_4 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+            if php_zend_type_core::flags_any_set(_t_4, Z_TYPE_FLAGS_MASK as uint32_t) {
                 zend_gc_addref(&raw mut (*_gc_4).gc);
             }
         }
@@ -4547,7 +4547,7 @@ unsafe extern "C" fn spl_array_object_count_elements_helper(
         let mut current_block_18: u64;
         while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z;
-            if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+            if php_zend_type_core::flags_any_set((*__ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
                 __z = __z.offset(1);
                 __h = _idx as zend_ulong;
                 _idx = _idx.wrapping_add(1);
@@ -5232,7 +5232,7 @@ pub unsafe extern "C" fn zim_ArrayObject___serialize(
         let mut _t: uint32_t = (*_z2).u1.type_info;
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
-        if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc).gc);
         }
     }
@@ -5836,13 +5836,13 @@ pub unsafe extern "C" fn zim_ArrayIterator_current(
         }
     }
     let mut _z3: *mut zval = entry;
-    if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+    if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
         if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
             _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
-            if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+            if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
                 zval_addref_p(_z3 as *mut zval);
             }
         } else {

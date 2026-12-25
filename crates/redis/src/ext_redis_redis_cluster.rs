@@ -4625,7 +4625,7 @@ pub unsafe extern "C" fn cluster_process_cmd(
                 let mut _t: uint32_t = (*_z2).u1.type_info;
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
-                if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
                     zend_gc_addref(&raw mut (*_gc).gc);
                 }
             } else {
@@ -4643,7 +4643,7 @@ pub unsafe extern "C" fn cluster_process_cmd(
             let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
             (*_z1_1).value.counted = _gc_1;
             (*_z1_1).u1.type_info = _t_1;
-            if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+            if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
                 zend_gc_addref(&raw mut (*_gc_1).gc);
             }
             if 0 as ::core::ffi::c_int != 0 || 1 as ::core::ffi::c_int == 0 {
@@ -4711,7 +4711,7 @@ pub unsafe extern "C" fn cluster_process_kw_cmd(
                 let mut _t: uint32_t = (*_z2).u1.type_info;
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
-                if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
                     zend_gc_addref(&raw mut (*_gc).gc);
                 }
             } else {
@@ -4729,7 +4729,7 @@ pub unsafe extern "C" fn cluster_process_kw_cmd(
             let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
             (*_z1_1).value.counted = _gc_1;
             (*_z1_1).u1.type_info = _t_1;
-            if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+            if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
                 zend_gc_addref(&raw mut (*_gc_1).gc);
             }
             if 0 as ::core::ffi::c_int != 0 || 1 as ::core::ffi::c_int == 0 {
@@ -5886,7 +5886,7 @@ unsafe extern "C" fn distcmd_resp_handler(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
-    if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+    if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&raw mut (*_gc).gc);
     }
     (*mctx).count = (*mc).argc;
@@ -6264,7 +6264,7 @@ unsafe extern "C" fn cluster_mkey_cmd(
                 let mut _t: uint32_t = (*_z2).u1.type_info;
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
-                if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
                     zend_gc_addref(&raw mut (*_gc).gc);
                 }
             } else {
@@ -6282,7 +6282,7 @@ unsafe extern "C" fn cluster_mkey_cmd(
             let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
             (*_z1_1).value.counted = _gc_1;
             (*_z1_1).u1.type_info = _t_1;
-            if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+            if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
                 zend_gc_addref(&raw mut (*_gc_1).gc);
             }
             if 0 as ::core::ffi::c_int != 0 || 1 as ::core::ffi::c_int == 0 {
@@ -6501,7 +6501,7 @@ unsafe extern "C" fn cluster_mset_cmd(
                 let mut _t: uint32_t = (*_z2).u1.type_info;
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
-                if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
                     zend_gc_addref(&raw mut (*_gc).gc);
                 }
             } else {
@@ -6519,7 +6519,7 @@ unsafe extern "C" fn cluster_mset_cmd(
             let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
             (*_z1_1).value.counted = _gc_1;
             (*_z1_1).u1.type_info = _t_1;
-            if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+            if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
                 zend_gc_addref(&raw mut (*_gc_1).gc);
             }
             if 0 as ::core::ffi::c_int != 0 || 1 as ::core::ffi::c_int == 0 {
@@ -14925,8 +14925,7 @@ pub unsafe extern "C" fn zim_RedisCluster__redir(
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = s.s;
         (*__z).value.str_0 = __s as *mut zend_string;
-        (*__z).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-            & IS_STR_INTERNED as uint32_t != 0
+        (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
         {
             IS_INTERNED_STRING_EX
         } else {
@@ -15063,7 +15062,7 @@ pub unsafe extern "C" fn zim_RedisCluster_multi(
             let mut _t: uint32_t = (*_z2).u1.type_info;
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
-            if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+            if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
                 zend_gc_addref(&raw mut (*_gc).gc);
             }
         } else {
@@ -15081,7 +15080,7 @@ pub unsafe extern "C" fn zim_RedisCluster_multi(
         let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
         (*_z1_1).value.counted = _gc_1;
         (*_z1_1).u1.type_info = _t_1;
-        if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc_1).gc);
         }
         if 0 as ::core::ffi::c_int != 0 || 1 as ::core::ffi::c_int == 0 {
@@ -15236,7 +15235,7 @@ pub unsafe extern "C" fn zim_RedisCluster_watch(
                     break;
                 }
                 let mut _z: *mut zval = __z;
-                if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+                if php_zend_type_core::flags_any_set((*__ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
                     __z = __z.offset(1);
                     __h = _idx as zend_ulong;
                     _idx = _idx.wrapping_add(1);
@@ -15548,7 +15547,7 @@ unsafe extern "C" fn cluster_process_directed_response(
                 let mut _t: uint32_t = (*_z2).u1.type_info;
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
-                if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
                     zend_gc_addref(&raw mut (*_gc).gc);
                 }
             } else {
@@ -15566,7 +15565,7 @@ unsafe extern "C" fn cluster_process_directed_response(
             let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
             (*_z1_1).value.counted = _gc_1;
             (*_z1_1).u1.type_info = _t_1;
-            if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+            if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
                 zend_gc_addref(&raw mut (*_gc_1).gc);
             }
             if 0 as ::core::ffi::c_int != 0 || 1 as ::core::ffi::c_int == 0 {
@@ -16190,7 +16189,7 @@ unsafe extern "C" fn cluster_kscan_cmd(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if (*(*c).flags).scan & REDIS_SCAN_PREFIX != 0 {
+    if php_zend_type_core::flags_any_set((*(*c).flags).scan, REDIS_SCAN_PREFIX) {
         pat_free = redis_key_prefix((*c).flags, &raw mut pat, &raw mut pat_len)
             as size_t;
     }
@@ -16257,7 +16256,7 @@ unsafe extern "C" fn cluster_kscan_cmd(
         hash = (*return_value).value.arr;
         num_ele = zend_hash_num_elements(hash) as ::core::ffi::c_long;
         redis_cmd_free(cmd);
-        if !((*(*c).flags).scan & REDIS_SCAN_RETRY != 0 && php_zend_type_core::value_is_nonzero(cursor)
+        if !(php_zend_type_core::flags_any_set((*(*c).flags).scan, REDIS_SCAN_RETRY) && php_zend_type_core::value_is_nonzero(cursor)
             && num_ele == 0 as ::core::ffi::c_long)
         {
             break;
@@ -16792,7 +16791,7 @@ pub unsafe extern "C" fn zim_RedisCluster_scan(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if (*(*c).flags).scan & REDIS_SCAN_PREFIX != 0 {
+    if php_zend_type_core::flags_any_set((*(*c).flags).scan, REDIS_SCAN_PREFIX) {
         pat_free = redis_key_prefix((*c).flags, &raw mut pat, &raw mut pat_len)
             as ::core::ffi::c_long;
     }
@@ -16847,7 +16846,7 @@ pub unsafe extern "C" fn zim_RedisCluster_scan(
         redis_cmd_free(cmd);
         num_ele = zend_hash_num_elements((*return_value).value.arr)
             as ::core::ffi::c_long;
-        if !((*(*c).flags).scan & REDIS_SCAN_RETRY != 0 && php_zend_type_core::value_is_nonzero(cursor)
+        if !(php_zend_type_core::flags_any_set((*(*c).flags).scan, REDIS_SCAN_RETRY) && php_zend_type_core::value_is_nonzero(cursor)
             && num_ele == 0 as ::core::ffi::c_long)
         {
             break;
@@ -18572,7 +18571,7 @@ pub unsafe extern "C" fn zim_RedisCluster_ping(
                 let mut _t: uint32_t = (*_z2).u1.type_info;
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
-                if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
                     zend_gc_addref(&raw mut (*_gc).gc);
                 }
             } else {
@@ -18590,7 +18589,7 @@ pub unsafe extern "C" fn zim_RedisCluster_ping(
             let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
             (*_z1_1).value.counted = _gc_1;
             (*_z1_1).u1.type_info = _t_1;
-            if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+            if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
                 zend_gc_addref(&raw mut (*_gc_1).gc);
             }
             if 0 as ::core::ffi::c_int != 0 || 1 as ::core::ffi::c_int == 0 {

@@ -3321,7 +3321,7 @@ unsafe extern "C" fn spl_object_storage_create_element(
         let mut _t: uint32_t = (*_z2).u1.type_info;
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
-        if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc).gc);
         }
     } else {
@@ -3359,7 +3359,7 @@ unsafe extern "C" fn spl_object_storage_attach_handle(
             let mut _t_0: uint32_t = (*_z2_0).u1.type_info;
             (*_z1_0).value.counted = _gc_0;
             (*_z1_0).u1.type_info = _t_0;
-            if _t_0 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+            if php_zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
                 zend_gc_addref(&raw mut (*_gc_0).gc);
             }
         } else {
@@ -3421,7 +3421,7 @@ unsafe extern "C" fn spl_object_storage_attach(
             let mut _t_0: uint32_t = (*_z2_0).u1.type_info;
             (*_z1_0).value.counted = _gc_0;
             (*_z1_0).u1.type_info = _t_0;
-            if _t_0 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+            if php_zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
                 zend_gc_addref(&raw mut (*_gc_0).gc);
             }
         } else {
@@ -3440,7 +3440,7 @@ unsafe extern "C" fn spl_object_storage_attach(
         let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
         (*_z1_1).value.counted = _gc_1;
         (*_z1_1).u1.type_info = _t_1;
-        if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc_1).gc);
         }
     } else {
@@ -3517,7 +3517,7 @@ unsafe extern "C" fn spl_object_storage_addall(
             let mut _t: uint32_t = (*_z2).u1.type_info;
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
-            if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+            if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
                 zend_gc_addref(&raw mut (*_gc).gc);
             }
             spl_object_storage_attach(intern, obj, &raw mut zv);
@@ -4005,13 +4005,13 @@ unsafe extern "C" fn spl_object_storage_read_dimension(
         return ::core::ptr::null_mut::<zval>();
     } else {
         let mut _z3: *mut zval = &raw mut (*element).inf;
-        if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
             if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
                 _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
-                if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
                     zval_addref_p(_z3 as *mut zval);
                 }
             } else {
@@ -4333,13 +4333,13 @@ pub unsafe extern "C" fn zim_SplObjectStorage_offsetGet(
         );
     } else {
         let mut _z3: *mut zval = &raw mut (*element).inf;
-        if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
             if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
                 _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
-                if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
                     zval_addref_p(_z3 as *mut zval);
                 }
             } else {
@@ -4738,7 +4738,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_getInfo(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
-    if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+    if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&raw mut (*_gc).gc);
     }
 }
@@ -4784,7 +4784,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_setInfo(
     let mut _t_0: uint32_t = (*_z2_0).u1.type_info;
     (*_z1_0).value.counted = _gc_0;
     (*_z1_0).u1.type_info = _t_0;
-    if _t_0 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+    if php_zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&raw mut (*_gc_0).gc);
     }
     zval_ptr_dtor(&raw mut garbage);
@@ -4951,7 +4951,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_serialize(
         let mut _t: uint32_t = (*_z2).u1.type_info;
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
-        if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc).gc);
         }
         php_var_serialize(&raw mut buf, &raw mut obj, &raw mut var_hash);
@@ -5911,7 +5911,7 @@ unsafe extern "C" fn spl_multiple_iterator_get_all(
         let mut _t: uint32_t = (*_z2).u1.type_info;
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
-        if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc).gc);
         }
         zend_call_known_instance_method_with_0_params(

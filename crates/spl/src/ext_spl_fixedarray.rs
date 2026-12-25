@@ -2605,7 +2605,7 @@ unsafe extern "C" fn spl_fixedarray_copy_range(
         let mut _t: uint32_t = (*_z2).u1.type_info;
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
-        if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc).gc);
         }
     }
@@ -3284,7 +3284,7 @@ pub unsafe extern "C" fn zim_SplFixedArray___wakeup(
                 let mut _t: uint32_t = (*_z2).u1.type_info;
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
-                if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
                     zend_gc_addref(&raw mut (*_gc).gc);
                 }
                 index += 1;
@@ -3362,7 +3362,7 @@ pub unsafe extern "C" fn zim_SplFixedArray___serialize(
     let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
     while php_zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z_0;
-        if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set((*__ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
             __z_0 = __z_0.offset(1);
             __h = _idx as zend_ulong;
             _idx = _idx.wrapping_add(1);
@@ -3470,7 +3470,7 @@ pub unsafe extern "C" fn zim_SplFixedArray___unserialize(
         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
         while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z_0;
-            if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+            if php_zend_type_core::flags_any_set((*__ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
                 __z_0 = __z_0.offset(1);
                 __h = _idx as zend_ulong;
                 _idx = _idx.wrapping_add(1);
@@ -3493,13 +3493,13 @@ pub unsafe extern "C" fn zim_SplFixedArray___unserialize(
                 elem = _z;
                 if php_zend_type_core::ptr_is_absent(key.is_null()) {
                     let mut _z3: *mut zval = elem;
-                    if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                    if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
                         if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
                             _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
-                            if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t
+                            if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t)
                             {
                                 zval_addref_p(_z3 as *mut zval);
                             }
@@ -3675,7 +3675,7 @@ pub unsafe extern "C" fn zim_SplFixedArray_fromArray(
         let mut num_index: zend_ulong = 0;
         let mut max_index: zend_ulong = 0 as zend_ulong;
         let mut tmp: zend_long = 0;
-        if (*(*data).value.arr).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set((*(*data).value.arr).u.flags, HASH_FLAG_PACKED as uint32_t) {
             tmp = (*(*data).value.arr).nNumUsed as zend_long;
         } else {
             let mut __ht: *const HashTable = (*data).value.arr;
@@ -3749,7 +3749,7 @@ pub unsafe extern "C" fn zim_SplFixedArray_fromArray(
         let mut _count: uint32_t = (*__ht_0).nNumUsed.wrapping_sub(_idx);
         while php_zend_type_core::value_is_positive(_count) {
             let mut _z_0: *mut zval = __z;
-            if (*__ht_0).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+            if php_zend_type_core::flags_any_set((*__ht_0).u.flags, HASH_FLAG_PACKED as uint32_t) {
                 __z = __z.offset(1);
                 __h = _idx as zend_ulong;
                 _idx = _idx.wrapping_add(1);
@@ -3771,13 +3771,13 @@ pub unsafe extern "C" fn zim_SplFixedArray_fromArray(
                 num_index = __h;
                 element = _z_0;
                 let mut _z3: *mut zval = element;
-                if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
                     if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
                         _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
-                        if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                        if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
                             zval_addref_p(_z3 as *mut zval);
                         }
                     } else {
@@ -3820,13 +3820,13 @@ pub unsafe extern "C" fn zim_SplFixedArray_fromArray(
             {
                 element_0 = _z_1;
                 let mut _z3_0: *mut zval = element_0;
-                if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if php_zend_type_core::flags_any_set((*_z3_0).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
                     if ((*_z3_0).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
                         _z3_0 = &raw mut (*(*_z3_0).value.ref_0).val as *mut zval;
-                        if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                        if php_zend_type_core::flags_any_set((*_z3_0).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
                             zval_addref_p(_z3_0 as *mut zval);
                         }
                     } else {
@@ -3966,7 +3966,7 @@ pub unsafe extern "C" fn zim_SplFixedArray_offsetGet(
         let mut _t: uint32_t = (*_z2).u1.type_info;
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
-        if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc).gc);
         }
         return;

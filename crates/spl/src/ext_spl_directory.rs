@@ -4948,7 +4948,7 @@ pub unsafe extern "C" fn zim_FilesystemIterator_current(
             (*__z).u1.type_info = IS_STRING_EX as uint32_t;
         }
         return;
-    } else if (*intern).flags & SPL_FILE_DIR_CURRENT_MODE_MASK as zend_long == 0 as zend_long {
+    } else if php_zend_type_core::flags_are_clear((*intern).flags, SPL_FILE_DIR_CURRENT_MODE_MASK as zend_long) {
         if spl_filesystem_object_get_file_name(intern) as ::core::ffi::c_int
             == FAILURE as ::core::ffi::c_int
         {
@@ -6486,7 +6486,7 @@ unsafe extern "C" fn spl_filesystem_tree_it_current_data(
             }
         }
         return &raw mut (*iterator).current;
-    } else if (*object).flags & SPL_FILE_DIR_CURRENT_MODE_MASK as zend_long == 0 as zend_long {
+    } else if php_zend_type_core::flags_are_clear((*object).flags, SPL_FILE_DIR_CURRENT_MODE_MASK as zend_long) {
         if zval_get_type(&raw mut (*iterator).current) as ::core::ffi::c_int == IS_UNDEF {
             if spl_filesystem_object_get_file_name(object) as ::core::ffi::c_int
                 == FAILURE as ::core::ffi::c_int
@@ -6824,7 +6824,7 @@ unsafe extern "C" fn spl_filesystem_file_read_csv(
         let mut _t: uint32_t = (*_z2).u1.type_info;
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
-        if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc).gc);
         }
     }
@@ -7292,7 +7292,7 @@ pub unsafe extern "C" fn zim_SplFileObject_current(
         let mut _t: uint32_t = (*_z2).u1.type_info;
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
-        if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc).gc);
         }
         return;
