@@ -3880,7 +3880,7 @@ pub unsafe extern "C" fn convert_to_double(mut op: *mut zval) {
 #[no_mangle]
 pub unsafe extern "C" fn convert_to_null(mut op: *mut zval) {
     if (zval_get_type(op) as ::core::ffi::c_int == 5 as ::core::ffi::c_int
-        && (*op).value.dval.is_nan() as i32 != 0) as ::core::ffi::c_int
+        && crate::zend_type_core::value_is_nonzero((*op).value.dval.is_nan() as i32)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_nan_coerced_to_type_warning(IS_NULL as uint8_t);
@@ -7364,7 +7364,7 @@ pub unsafe extern "C" fn zend_compare(
                 );
             }
             CompareFastDecision::DoubleString => {
-                if (*op1).value.dval.is_nan() as i32 != 0 {
+                if crate::zend_type_core::value_is_nonzero((*op1).value.dval.is_nan() as i32) {
                     return 1 as ::core::ffi::c_int;
                 }
                 return compare_double_to_string(
@@ -7373,7 +7373,7 @@ pub unsafe extern "C" fn zend_compare(
                 );
             }
             CompareFastDecision::StringDouble => {
-                if (*op2).value.dval.is_nan() as i32 != 0 {
+                if crate::zend_type_core::value_is_nonzero((*op2).value.dval.is_nan() as i32) {
                     return 1 as ::core::ffi::c_int;
                 }
                 return -compare_double_to_string(
@@ -7448,9 +7448,9 @@ pub unsafe extern "C" fn zend_compare(
                     use crate::zend_type_core::CompareSlowDecision;
                     let nan_present = (zval_get_type(op1) as ::core::ffi::c_int
                         == IS_DOUBLE
-                        && (*op1).value.dval.is_nan() as i32 != 0)
+                        && crate::zend_type_core::value_is_nonzero((*op1).value.dval.is_nan() as i32))
                         || (zval_get_type(op2) as ::core::ffi::c_int == IS_DOUBLE
-                            && (*op2).value.dval.is_nan() as i32 != 0);
+                            && crate::zend_type_core::value_is_nonzero((*op2).value.dval.is_nan() as i32));
                     match crate::zend_type_core::compare_slow_decision(
                         zval_get_type(op1) as ::core::ffi::c_int,
                         zval_get_type(op2) as ::core::ffi::c_int,
@@ -9289,7 +9289,7 @@ pub unsafe extern "C" fn zend_double_to_str(
         strlen(&raw mut buf as *mut ::core::ffi::c_char),
         0 as ::core::ffi::c_int != 0,
     ) as *mut zend_string;
-    if (num.is_nan() as i32 != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (crate::zend_type_core::value_is_nonzero(num.is_nan() as i32)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         zend_nan_coerced_to_type_warning(IS_STRING as uint8_t);
     }
     (*str).gc.u.type_info

@@ -8586,7 +8586,7 @@ unsafe extern "C" fn zend_cast_zval_to_object(
         (*(*result).value.obj).properties = ht;
     } else if zval_get_type(expr) as ::core::ffi::c_int != IS_NULL {
         if (zval_get_type(expr) as ::core::ffi::c_int == 5 as ::core::ffi::c_int
-            && (*expr).value.dval.is_nan() as i32 != 0) as ::core::ffi::c_int
+            && crate::zend_type_core::value_is_nonzero((*expr).value.dval.is_nan() as i32)) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -8634,7 +8634,7 @@ unsafe extern "C" fn zend_cast_zval_to_array(
     {
         if zval_get_type(expr) as ::core::ffi::c_int != IS_NULL {
             if (zval_get_type(expr) as ::core::ffi::c_int == 5 as ::core::ffi::c_int
-                && (*expr).value.dval.is_nan() as i32 != 0) as ::core::ffi::c_int
+                && crate::zend_type_core::value_is_nonzero((*expr).value.dval.is_nan() as i32)) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {

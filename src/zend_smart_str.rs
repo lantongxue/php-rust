@@ -1811,7 +1811,7 @@ pub unsafe extern "C" fn smart_str_append_double(
     );
     smart_str_appends(str, &raw mut buf as *mut ::core::ffi::c_char);
     if zero_fraction as ::core::ffi::c_int != 0
-        && num.is_finite() as i32 != 0
+        && crate::zend_type_core::value_is_nonzero(num.is_finite() as i32)
         && strchr(&raw mut buf as *mut ::core::ffi::c_char, '.' as i32).is_null()
     {
         smart_str_appendl(

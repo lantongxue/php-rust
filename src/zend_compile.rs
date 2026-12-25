@@ -24121,7 +24121,7 @@ pub unsafe extern "C" fn zend_try_ct_eval_cast(
     mut op1: *mut zval,
 ) -> bool {
     if (zval_get_type(op1) as ::core::ffi::c_int == 5 as ::core::ffi::c_int
-        && (*op1).value.dval.is_nan() as i32 != 0) as ::core::ffi::c_int
+        && crate::zend_type_core::value_is_nonzero((*op1).value.dval.is_nan() as i32)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {

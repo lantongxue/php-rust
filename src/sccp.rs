@@ -3106,7 +3106,7 @@ unsafe extern "C" fn ct_eval_bool_cast(mut result: *mut zval, mut op: *mut zval)
         (*result).u1.type_info = IS_TRUE as uint32_t;
         return SUCCESS;
     }
-    if zval_get_type(op) as ::core::ffi::c_int == IS_DOUBLE && (*op).value.dval.is_nan() as i32 != 0
+    if zval_get_type(op) as ::core::ffi::c_int == IS_DOUBLE && crate::zend_type_core::value_is_nonzero((*op).value.dval.is_nan() as i32)
     {
         return FAILURE;
     }

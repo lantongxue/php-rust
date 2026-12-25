@@ -2826,7 +2826,7 @@ pub unsafe extern "C" fn zend_optimizer_eval_unary_op(
         return unary_op.expect("non-null function pointer")(result, op1);
     } else {
         if zval_get_type(op1) as ::core::ffi::c_int == IS_DOUBLE
-            && (*op1).value.dval.is_nan() as i32 != 0
+            && crate::zend_type_core::value_is_nonzero((*op1).value.dval.is_nan() as i32)
         {
             return FAILURE;
         }

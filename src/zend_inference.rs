@@ -6429,7 +6429,7 @@ unsafe extern "C" fn zend_inference_calc_range(
                         .constraint
                         .range;
                     let mut current_block_85: u64;
-                    if (*constraint).negative as u64 != 0 {
+                    if crate::zend_type_core::value_is_nonzero((*constraint).negative as u64) {
                         current_block_85 = 2473556513754201174;
                     } else {
                         current_block_85 = 4906268039856690917;

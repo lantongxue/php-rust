@@ -2128,7 +2128,7 @@ unsafe extern "C" fn zend_dump_range_constraint(
         stderr,
         b" RANGE\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    if (*r).negative as u64 != 0 {
+    if crate::zend_type_core::value_is_nonzero((*r).negative as u64) {
         fprintf(stderr, b"~\0" as *const u8 as *const ::core::ffi::c_char);
     }
     fprintf(stderr, b"[\0" as *const u8 as *const ::core::ffi::c_char);
