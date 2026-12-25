@@ -2236,7 +2236,7 @@ unsafe extern "C" fn schema_load_file(
             b"targetNamespace\0" as *const u8 as *const ::core::ffi::c_char,
             ::core::ptr::null::<::core::ffi::c_char>(),
         );
-        if import != 0 {
+        if php_zend_type_core::value_is_nonzero(import) {
             if php_zend_type_core::ptr_is_present(ns.is_null())
                 && (php_zend_type_core::ptr_is_absent(new_tns.is_null())
                     || xmlStrcmp(
@@ -5400,7 +5400,7 @@ unsafe extern "C" fn schema_restriction_simpleContent(
         if php_zend_type_core::ptr_is_present(ns.is_null()) {
             _efree(ns as *mut ::core::ffi::c_void);
         }
-    } else if simpleType == 0 {
+    } else if php_zend_type_core::value_is_zero(simpleType) {
         zend_error(
             (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
             b"SOAP-ERROR: Parsing Schema: restriction has no 'base' attribute\0"
@@ -5767,7 +5767,7 @@ unsafe extern "C" fn schema_restriction_simpleContent(
         }
         trav = (*trav).next as xmlNodePtr;
     }
-    if simpleType == 0 {
+    if php_zend_type_core::value_is_zero(simpleType) {
         while php_zend_type_core::ptr_is_present(trav.is_null()) {
             if node_is_equal_xsd(
                 trav,
@@ -12327,7 +12327,7 @@ unsafe extern "C" fn schema_type_fixup(mut ctx: *mut sdlCtx, mut type_0: sdlType
             if php_zend_type_core::ptr_is_present(tmp.is_null()) {
                 (*type_0).kind = (*tmp).kind;
                 (*type_0).encode = (*tmp).encode;
-                if (*tmp).nillable != 0 {
+                if php_zend_type_core::value_is_nonzero((*tmp).nillable) {
                     (*type_0).nillable = 1 as ::core::ffi::c_char;
                 }
                 if php_zend_type_core::ptr_is_present((*tmp).fixed.is_null()) {

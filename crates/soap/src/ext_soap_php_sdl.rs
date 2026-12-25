@@ -4747,7 +4747,7 @@ unsafe extern "C" fn wsdl_soap_binding_header(
             }
         }
     }
-    if fault == 0 {
+    if php_zend_type_core::value_is_zero(fault) {
         let mut trav: xmlNodePtr = (*header).children as xmlNodePtr;
         while php_zend_type_core::ptr_is_present(trav.is_null()) {
             if node_is_equal_ex(
@@ -17338,7 +17338,7 @@ pub unsafe extern "C" fn get_sdl(
                 (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as usize)
                     .wrapping_sub(1 as usize) as ::core::ffi::c_ulong,
             ) as size_t as size_t;
-        if user_len != 0 {
+        if php_zend_type_core::value_is_nonzero(user_len) {
             memcpy(
                 key.offset(len as isize) as *mut ::core::ffi::c_void,
                 user as *const ::core::ffi::c_void,

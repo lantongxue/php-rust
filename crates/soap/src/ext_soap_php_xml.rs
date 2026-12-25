@@ -1951,7 +1951,7 @@ unsafe extern "C" fn soap_xmlParse_ex(mut ctxt: xmlParserCtxtPtr) -> xmlDocPtr {
         let mut old: bool = php_libxml_disable_entity_loader(true_0 != 0);
         xmlParseDocument(ctxt);
         php_libxml_disable_entity_loader(old);
-        if (*ctxt).wellFormed != 0 {
+        if php_zend_type_core::value_is_nonzero((*ctxt).wellFormed) {
             ret = (*ctxt).myDoc;
             if php_zend_type_core::ptr_is_absent((*ret).URL.is_null()) && php_zend_type_core::ptr_is_present((*ctxt).directory.is_null()) {
                 (*ret).URL = xmlCharStrdup((*ctxt).directory);

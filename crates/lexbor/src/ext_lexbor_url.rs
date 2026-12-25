@@ -8849,7 +8849,7 @@ unsafe extern "C" fn lexbor_swar_seek3(
     let mut t1: size_t = 0;
     let mut t2: size_t = 0;
     let mut t3: size_t = 0;
-    if LEXBOR_SWAR_IS_LITTLE_ENDIAN != 0 {
+    if php_zend_type_core::value_is_nonzero(LEXBOR_SWAR_IS_LITTLE_ENDIAN) {
         while data.offset(::core::mem::size_of::<size_t>() as usize as isize) <= end {
             memcpy(
                 &raw mut bytes as *mut ::core::ffi::c_void,
@@ -8865,7 +8865,7 @@ unsafe extern "C" fn lexbor_swar_seek3(
                     & LEXBOR_SWAR_ONES.wrapping_mul(0x80 as size_t)
                 | t3.wrapping_sub(LEXBOR_SWAR_ONES) & !t3
                     & LEXBOR_SWAR_ONES.wrapping_mul(0x80 as size_t);
-            if matches != 0 {
+            if php_zend_type_core::value_is_nonzero(matches) {
                 data = data
                     .offset(
                         ((matches.wrapping_sub(1 as size_t) & LEXBOR_SWAR_ONES)

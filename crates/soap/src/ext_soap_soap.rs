@@ -6593,7 +6593,7 @@ pub unsafe extern "C" fn zim_SoapFault___toString(
         &raw mut (*faultstring_val).val as *mut ::core::ffi::c_char,
         &raw mut (*file_val).val as *mut ::core::ffi::c_char,
         line_val,
-        if (*trace.value.str_0).len != 0 {
+        if php_zend_type_core::value_is_nonzero((*trace.value.str_0).len) {
             &raw mut (*trace.value.str_0).val as *mut ::core::ffi::c_char
                 as *const ::core::ffi::c_char
         } else {
@@ -8174,7 +8174,7 @@ unsafe extern "C" fn _soap_server_exception(
             ::core::ptr::null_mut::<soapHeader>(),
         );
     } else if instanceof_function((*exception_object.value.obj).ce, zend_ce_error) {
-        if (*service).send_errors != 0 {
+        if php_zend_type_core::value_is_nonzero((*service).send_errors) {
             let mut rv: zval = _zval_struct {
                 value: _zend_value { lval: 0 },
                 u1: C2RustUnnamed_0 { type_info: 0 },
@@ -8893,7 +8893,7 @@ pub unsafe extern "C" fn zim_SoapServer_handle(
                                 current_block = 8602268569422259942;
                                 break;
                             }
-                        } else if (*h).mustUnderstand != 0 {
+                        } else if php_zend_type_core::value_is_nonzero((*h).mustUnderstand) {
                             soap_server_fault_en(
                                 b"MustUnderstand\0" as *const u8
                                     as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
@@ -9735,7 +9735,7 @@ unsafe extern "C" fn soap_server_fault_ex(
             use_http_error_status = 0 as ::core::ffi::c_int;
         }
     }
-    if use_http_error_status != 0 {
+    if php_zend_type_core::value_is_nonzero(use_http_error_status) {
         sapi_add_header_ex(
             b"HTTP/1.1 500 Internal Server Error\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -9960,7 +9960,7 @@ unsafe extern "C" fn soap_real_error_handler(
                     ))
                         .service;
                     php_zend_type_core::ptr_is_present(service.is_null())
-                } && (*service).send_errors == 0
+                } && php_zend_type_core::value_is_zero((*service).send_errors)
             {
                 buffer = zend_string_init(
                     b"Internal Error\0" as *const u8 as *const ::core::ffi::c_char,
@@ -10039,7 +10039,7 @@ unsafe extern "C" fn soap_real_error_handler(
         }
         executor_globals.bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
         core_globals.display_errors = old as uint8_t;
-        if fault_0 != 0 {
+        if php_zend_type_core::value_is_nonzero(fault_0) {
             soap_server_fault_ex(
                 ::core::ptr::null_mut::<_sdlFunction>(),
                 &raw mut fault_obj,
@@ -11522,7 +11522,7 @@ unsafe extern "C" fn do_soap_call(
         soap_globals.class_map = old_class_map;
         soap_globals.encoding = old_encoding;
         soap_globals.sdl = old_sdl;
-        if bailout != 0 {
+        if php_zend_type_core::value_is_nonzero(bailout) {
             smart_str_free(&raw mut action);
             if php_zend_type_core::ptr_is_present(request.is_null()) {
                 xmlFreeDoc(request);
@@ -12905,7 +12905,7 @@ unsafe extern "C" fn deserialize_parameters(
             _z = (_z as *mut ::core::ffi::c_char).offset(_size as isize) as *mut zval;
             _count = _count.wrapping_sub(1);
         }
-        if use_names != 0 {
+        if php_zend_type_core::value_is_nonzero(use_names) {
             tmp_parameters = _safe_emalloc(
                 num_of_params as size_t,
                 ::core::mem::size_of::<zval>() as size_t,
@@ -14282,12 +14282,12 @@ unsafe extern "C" fn serialize_response_call2(
             }
         }
     } else {
-        style = if main_0 != 0 {
+        style = if php_zend_type_core::value_is_nonzero(main_0) {
             SOAP_RPC as ::core::ffi::c_int
         } else {
             SOAP_DOCUMENT as ::core::ffi::c_int
         };
-        use_0 = if main_0 != 0 {
+        use_0 = if php_zend_type_core::value_is_nonzero(main_0) {
             SOAP_ENCODED as ::core::ffi::c_int
         } else {
             SOAP_LITERAL as ::core::ffi::c_int
@@ -14320,7 +14320,7 @@ unsafe extern "C" fn serialize_response_call2(
         );
         if style == SOAP_RPC as ::core::ffi::c_int {
             let mut rpc_result: *mut xmlNode = ::core::ptr::null_mut::<xmlNode>();
-            if main_0 != 0 && version == SOAP_1_2 {
+            if php_zend_type_core::value_is_nonzero(main_0) && version == SOAP_1_2 {
                 let mut rpc_ns: *mut xmlNs = xmlNewNs(
                     body,
                     b"http://www.w3.org/2003/05/soap-rpc\0" as *const u8
@@ -16111,7 +16111,7 @@ unsafe extern "C" fn get_doc_function(
                                     .offset(_size as isize) as *mut zval;
                                 _count = _count.wrapping_sub(1);
                             }
-                            if ok != 0 {
+                            if php_zend_type_core::value_is_nonzero(ok) {
                                 return tmp;
                             }
                         }
@@ -16513,7 +16513,7 @@ unsafe extern "C" fn type_to_string(
                         as ::core::ffi::c_long != 0)
                     {
                         item_type_0 = (*_z_1).value.ptr as sdlTypePtr;
-                        if first_0 == 0 {
+                        if php_zend_type_core::value_is_zero(first_0) {
                             smart_str_appendc(buf, ',' as i32 as ::core::ffi::c_char);
                             first_0 = 0 as ::core::ffi::c_int;
                         }
@@ -16818,7 +16818,7 @@ unsafe extern "C" fn type_to_string(
     smart_str_0(buf);
 }
 unsafe extern "C" fn delete_argv(mut class: *mut _soap_class) {
-    if (*class).argc != 0 {
+    if php_zend_type_core::value_is_nonzero((*class).argc) {
         let mut i: uint32_t = 0 as uint32_t;
         while i < (*class).argc {
             zval_ptr_dtor((*class).argv.offset(i as isize) as *mut zval);

@@ -3671,7 +3671,7 @@ unsafe extern "C" fn http_connect(
     old_error_reporting = executor_globals.error_reporting;
     executor_globals.error_reporting
         &= !(E_WARNING | E_NOTICE | E_USER_WARNING | E_USER_NOTICE);
-    if use_ssl != 0 && *use_proxy == 0 {
+    if php_zend_type_core::value_is_nonzero(use_ssl) && *use_proxy == 0 {
         tmp = (&raw mut (*(*this_ptr).value.obj).properties_table as *mut zval)
             .offset(26 as ::core::ffi::c_int as isize) as *mut zval as *mut zval;
         if zval_get_type(tmp) as ::core::ffi::c_int == IS_LONG {
@@ -3725,7 +3725,7 @@ unsafe extern "C" fn http_connect(
         ::core::ptr::null_mut::<::core::ffi::c_int>(),
     );
     _efree(name as *mut ::core::ffi::c_void);
-    if php_zend_type_core::ptr_is_present(stream.is_null()) && *use_proxy != 0 && use_ssl != 0 {
+    if php_zend_type_core::ptr_is_present(stream.is_null()) && *use_proxy != 0 && php_zend_type_core::value_is_nonzero(use_ssl) {
         let mut soap_headers: smart_str = smart_str {
             s: ::core::ptr::null_mut::<zend_string>(),
             a: 0,
@@ -4237,7 +4237,7 @@ pub unsafe extern "C" fn make_http_soap_request(
         }
         old_allow_url_fopen = core_globals.allow_url_fopen;
         core_globals.allow_url_fopen = 1 as ::core::ffi::c_int != 0;
-        if use_ssl != 0
+        if php_zend_type_core::value_is_nonzero(use_ssl)
             && php_stream_locate_url_wrapper(
                     b"https://\0" as *const u8 as *const ::core::ffi::c_char,
                     ::core::ptr::null_mut::<*const ::core::ffi::c_char>(),
@@ -4268,7 +4268,7 @@ pub unsafe extern "C" fn make_http_soap_request(
             return FALSE;
         }
         if (*uri).port == 0 as zend_long {
-            (*uri).port = (if use_ssl != 0 {
+            (*uri).port = (if php_zend_type_core::value_is_nonzero(use_ssl) {
                 443 as ::core::ffi::c_int
             } else {
                 80 as ::core::ffi::c_int
@@ -4286,8 +4286,8 @@ pub unsafe extern "C" fn make_http_soap_request(
                         .uri;
                     php_zend_type_core::ptr_is_present(orig.is_null())
                 }
-                && (use_proxy != 0 && use_ssl == 0
-                    || (use_ssl != 0 && php_zend_type_core::ptr_is_present((*orig).scheme.is_null())
+                && (php_zend_type_core::value_is_nonzero(use_proxy) && php_zend_type_core::value_is_zero(use_ssl)
+                    || (php_zend_type_core::value_is_nonzero(use_ssl) && php_zend_type_core::ptr_is_present((*orig).scheme.is_null())
                         && zend_string_equals_cstr(
                             (*orig).scheme,
                             b"https\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4295,8 +4295,8 @@ pub unsafe extern "C" fn make_http_soap_request(
                                 as size_t)
                                 .wrapping_sub(1 as size_t),
                         ) as ::core::ffi::c_int != 0
-                        || use_ssl == 0 && php_zend_type_core::ptr_is_absent((*orig).scheme.is_null())
-                        || use_ssl == 0
+                        || php_zend_type_core::value_is_zero(use_ssl) && php_zend_type_core::ptr_is_absent((*orig).scheme.is_null())
+                        || php_zend_type_core::value_is_zero(use_ssl)
                             && !zend_string_equals_cstr(
                                 (*orig).scheme,
                                 b"https\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4420,7 +4420,7 @@ pub unsafe extern "C" fn make_http_soap_request(
                 (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
                     .wrapping_sub(1 as size_t),
             );
-            if use_proxy != 0 && use_ssl == 0 {
+            if php_zend_type_core::value_is_nonzero(use_proxy) && php_zend_type_core::value_is_zero(use_ssl) {
                 smart_str_appends(
                     &raw mut soap_headers,
                     &raw mut (*(*uri).scheme).val as *mut ::core::ffi::c_char,
@@ -4475,7 +4475,7 @@ pub unsafe extern "C" fn make_http_soap_request(
                     &raw mut (*(*uri).fragment).val as *mut ::core::ffi::c_char,
                 );
             }
-            if http_1_1 != 0 {
+            if php_zend_type_core::value_is_nonzero(http_1_1) {
                 smart_str_appendl(
                     &raw mut soap_headers,
                     b" HTTP/1.1\r\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4501,7 +4501,7 @@ pub unsafe extern "C" fn make_http_soap_request(
                 &raw mut (*(*uri).host).val as *mut ::core::ffi::c_char,
             );
             if (*uri).port
-                != (if use_ssl != 0 {
+                != (if php_zend_type_core::value_is_nonzero(use_ssl) {
                     443 as ::core::ffi::c_int
                 } else {
                     80 as ::core::ffi::c_int
@@ -4516,7 +4516,7 @@ pub unsafe extern "C" fn make_http_soap_request(
                     (*uri).port as zend_ulong,
                 );
             }
-            if http_1_1 == 0
+            if php_zend_type_core::value_is_zero(http_1_1)
                 || zval_get_type(
                     (&raw mut (*(*this_ptr).value.obj).properties_table as *mut zval)
                         .offset(25 as ::core::ffi::c_int as isize) as *mut zval,
@@ -5345,7 +5345,7 @@ pub unsafe extern "C" fn make_http_soap_request(
                     smart_str_free(&raw mut auth);
                 }
             }
-            if use_proxy != 0 && use_ssl == 0 {
+            if php_zend_type_core::value_is_nonzero(use_proxy) && php_zend_type_core::value_is_zero(use_ssl) {
                 has_proxy_authorization = proxy_authentication(
                     this_ptr,
                     &raw mut soap_headers,
@@ -5428,7 +5428,7 @@ pub unsafe extern "C" fn make_http_soap_request(
                                             || in_domain((*uri).host, (*tmp_0).value.str_0)
                                                 as ::core::ffi::c_int != 0
                                     }
-                                    && (use_ssl != 0
+                                    && (php_zend_type_core::value_is_nonzero(use_ssl)
                                         || {
                                             tmp_0 = zend_hash_index_find(
                                                 (*data).value.arr,
@@ -5870,9 +5870,9 @@ pub unsafe extern "C" fn make_http_soap_request(
             cookie_itt = cookie_itt.offset(cookie_len as isize);
             _efree(cookie as *mut ::core::ffi::c_void);
         }
-        if http_1_1 != 0 {
+        if php_zend_type_core::value_is_nonzero(http_1_1) {
             http_close = FALSE;
-            if use_proxy != 0 && use_ssl == 0 {
+            if php_zend_type_core::value_is_nonzero(use_proxy) && php_zend_type_core::value_is_zero(use_ssl) {
                 connection = get_http_header_value(
                     &raw mut (*http_headers).val as *mut ::core::ffi::c_char,
                     b"Proxy-Connection:\0" as *const u8 as *const ::core::ffi::c_char
@@ -5912,7 +5912,7 @@ pub unsafe extern "C" fn make_http_soap_request(
             }
         } else {
             http_close = TRUE;
-            if use_proxy != 0 && use_ssl == 0 {
+            if php_zend_type_core::value_is_nonzero(use_proxy) && php_zend_type_core::value_is_zero(use_ssl) {
                 connection = get_http_header_value(
                     &raw mut (*http_headers).val as *mut ::core::ffi::c_char,
                     b"Proxy-Connection:\0" as *const u8 as *const ::core::ffi::c_char
@@ -5999,7 +5999,7 @@ pub unsafe extern "C" fn make_http_soap_request(
                 0 as ::core::ffi::c_int != 0,
             );
         }
-        if http_close != 0 {
+        if php_zend_type_core::value_is_nonzero(http_close) {
             (*(&raw mut (*(*this_ptr).value.obj).properties_table as *mut zval)
                 .offset(8 as ::core::ffi::c_int as isize))
                 .u1
@@ -6596,7 +6596,7 @@ pub unsafe extern "C" fn make_http_soap_request(
         if (*(*return_value).value.str_0).len == 0 as size_t {
             error = 1 as ::core::ffi::c_int;
         } else if (*(*return_value).value.str_0).len > 0 as size_t {
-            if content_type_xml == 0 {
+            if php_zend_type_core::value_is_zero(content_type_xml) {
                 let mut s_2: *mut ::core::ffi::c_char = &raw mut (*(*return_value)
                     .value
                     .str_0)
@@ -6616,7 +6616,7 @@ pub unsafe extern "C" fn make_http_soap_request(
                 }
             }
         }
-        if error != 0 {
+        if php_zend_type_core::value_is_nonzero(error) {
             zval_ptr_dtor(return_value as *mut zval);
             (*return_value).u1.type_info = IS_UNDEF as uint32_t;
             add_soap_fault(
@@ -6722,7 +6722,7 @@ unsafe extern "C" fn get_http_body(
     let mut header_chunked: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut header_length: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut http_buf_size: size_t = 0 as size_t;
-    if close == 0 {
+    if php_zend_type_core::value_is_zero(close) {
         header = get_http_header_value(
             headers,
             b"Connection:\0" as *const u8 as *const ::core::ffi::c_char
@@ -6766,16 +6766,16 @@ unsafe extern "C" fn get_http_body(
     if php_zend_type_core::ptr_is_present(header.is_null()) {
         header_length = atoi(header);
         _efree(header as *mut ::core::ffi::c_void);
-        if header_length == 0 && header_chunked == 0 {
+        if php_zend_type_core::value_is_zero(header_length) && php_zend_type_core::value_is_zero(header_chunked) {
             return zend_empty_string as *mut zend_string;
         }
     }
-    if header_chunked != 0 {
+    if php_zend_type_core::value_is_nonzero(header_chunked) {
         let mut ch: ::core::ffi::c_char = 0;
         let mut done: ::core::ffi::c_char = 0;
         let mut headerbuf: [::core::ffi::c_char; 8192] = [0; 8192];
         done = FALSE as ::core::ffi::c_char;
-        while done == 0 {
+        while php_zend_type_core::value_is_zero(done) {
             let mut buf_size: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
             _php_stream_get_line(
                 stream,
@@ -6895,7 +6895,7 @@ unsafe extern "C" fn get_http_body(
         if php_zend_type_core::ptr_is_absent(http_buf.is_null()) {
             return zend_empty_string as *mut zend_string;
         }
-    } else if header_length != 0 {
+    } else if php_zend_type_core::value_is_nonzero(header_length) {
         if header_length < 0 as ::core::ffi::c_int
             || header_length as size_t >= ZSTR_MAX_LEN
         {
@@ -6918,7 +6918,7 @@ unsafe extern "C" fn get_http_body(
             }
             http_buf_size = http_buf_size.wrapping_add(len_read_0 as size_t);
         }
-    } else if header_close != 0 {
+    } else if php_zend_type_core::value_is_nonzero(header_close) {
         loop {
             let mut len_read_1: ssize_t = 0;
             if php_zend_type_core::ptr_is_present(http_buf.is_null()) {

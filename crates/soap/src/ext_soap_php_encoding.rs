@@ -5862,7 +5862,7 @@ unsafe extern "C" fn master_to_xml_int(
             xmlSetNs(node, nsp);
         }
     } else {
-        if check_class_map != 0 && php_zend_type_core::ptr_is_present(soap_globals.class_map.is_null()) && php_zend_type_core::ptr_is_present(data.is_null())
+        if php_zend_type_core::value_is_nonzero(check_class_map) && php_zend_type_core::ptr_is_present(soap_globals.class_map.is_null()) && php_zend_type_core::ptr_is_present(data.is_null())
             && zval_get_type(data) as ::core::ffi::c_int == IS_OBJECT
             && zval_gc_flags(
                 (*(*(*(*data).value.obj).handlers)
@@ -5975,7 +5975,7 @@ unsafe extern "C" fn master_to_xml_int(
                 .expect(
                     "non-null function pointer",
                 )(&raw mut (*encode).details, data, style, parent);
-            if add_type != 0 {
+            if php_zend_type_core::value_is_nonzero(add_type) {
                 set_ns_and_type(node, &raw mut (*encode).details);
             }
         }
@@ -6983,7 +6983,7 @@ unsafe extern "C" fn to_xml_string(
             let fresh3 = i;
             i = i + 1;
             c = *err.offset(fresh3 as isize);
-            if !(c != 0) {
+            if !(php_zend_type_core::value_is_nonzero(c)) {
                 break;
             }
             if c as ::core::ffi::c_int & 0x80 as ::core::ffi::c_int
@@ -7032,7 +7032,7 @@ unsafe extern "C" fn to_xml_string(
                 i += 3 as ::core::ffi::c_int;
             }
         }
-        if c != 0 {
+        if php_zend_type_core::value_is_nonzero(c) {
             *err.offset((i - 1 as ::core::ffi::c_int) as isize) = '\\' as i32
                 as ::core::ffi::c_char;
             let fresh4 = i;
@@ -8670,7 +8670,7 @@ unsafe extern "C" fn model_to_xml_object(
             data = get_zval_property(object, (*(*model).u.element).name, &raw mut rv);
             if php_zend_type_core::ptr_is_present(data.is_null()) && zval_get_type(data) as ::core::ffi::c_int == IS_NULL
                 && (*(*model).u.element).nillable == 0
-                && (*model).min_occurs > 0 as ::core::ffi::c_int && strict == 0
+                && (*model).min_occurs > 0 as ::core::ffi::c_int && php_zend_type_core::value_is_zero(strict)
             {
                 return 0 as ::core::ffi::c_int;
             }
@@ -8812,7 +8812,7 @@ unsafe extern "C" fn model_to_xml_object(
                     }
                 }
                 return 1 as ::core::ffi::c_int;
-            } else if strict != 0
+            } else if php_zend_type_core::value_is_nonzero(strict)
                 && (*(*model).u.element).nillable as ::core::ffi::c_int != 0
                 && (*model).min_occurs > 0 as ::core::ffi::c_int
             {
@@ -8840,7 +8840,7 @@ unsafe extern "C" fn model_to_xml_object(
             } else if (*model).min_occurs == 0 as ::core::ffi::c_int {
                 return 2 as ::core::ffi::c_int
             } else {
-                if strict != 0 {
+                if php_zend_type_core::value_is_nonzero(strict) {
                     zend_error(
                         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
                         b"SOAP-ERROR: Encoding: object has no '%s' property\0"
@@ -8907,7 +8907,7 @@ unsafe extern "C" fn model_to_xml_object(
             } else if (*model).min_occurs == 0 as ::core::ffi::c_int {
                 return 2 as ::core::ffi::c_int
             } else {
-                if strict != 0 {
+                if php_zend_type_core::value_is_nonzero(strict) {
                     zend_error(
                         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
                         b"SOAP-ERROR: Encoding: object has no 'any' property\0"
@@ -8944,11 +8944,11 @@ unsafe extern "C" fn model_to_xml_object(
                         tmp,
                         object,
                         style,
-                        (strict != 0 && (*tmp).min_occurs > 0 as ::core::ffi::c_int)
+                        (php_zend_type_core::value_is_nonzero(strict) && (*tmp).min_occurs > 0 as ::core::ffi::c_int)
                             as ::core::ffi::c_int,
                     ) == 0
                     {
-                        if strict == 0 || (*tmp).min_occurs > 0 as ::core::ffi::c_int {
+                        if php_zend_type_core::value_is_zero(strict) || (*tmp).min_occurs > 0 as ::core::ffi::c_int {
                             return 0 as ::core::ffi::c_int;
                         }
                     }
@@ -9008,7 +9008,7 @@ unsafe extern "C" fn model_to_xml_object(
                 (*(*model).u.group).model,
                 object,
                 style,
-                (strict != 0 && (*model).min_occurs > 0 as ::core::ffi::c_int)
+                (php_zend_type_core::value_is_nonzero(strict) && (*model).min_occurs > 0 as ::core::ffi::c_int)
                     as ::core::ffi::c_int,
             );
         }
@@ -12253,7 +12253,7 @@ unsafe extern "C" fn to_xml_datetime_ex(
             buf = _erealloc(buf as *mut ::core::ffi::c_void, buf_len)
                 as *mut ::core::ffi::c_char;
             max_reallocs -= 1;
-            if max_reallocs == 0 {
+            if php_zend_type_core::value_is_zero(max_reallocs) {
                 break;
             }
         }
@@ -13515,7 +13515,7 @@ unsafe extern "C" fn get_array_type(
         }
         _count = _count.wrapping_sub(1);
     }
-    if different != 0 || i == 0 as ::core::ffi::c_int {
+    if php_zend_type_core::value_is_nonzero(different) || i == 0 as ::core::ffi::c_int {
         smart_str_appendl(
             type_0,
             b"xsd:anyType\0" as *const u8 as *const ::core::ffi::c_char,
