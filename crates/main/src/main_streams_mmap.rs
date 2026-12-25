@@ -1294,7 +1294,7 @@ pub unsafe extern "C" fn _php_stream_mmap_range(
             &raw mut range as *mut ::core::ffi::c_void,
         )
     {
-        if !mapped_len.is_null() {
+        if php_zend_type_core::ptr_is_present(mapped_len.is_null()) {
             *mapped_len = range.length;
         }
         return range.mapped;

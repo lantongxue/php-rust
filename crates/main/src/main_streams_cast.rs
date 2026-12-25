@@ -1574,7 +1574,7 @@ pub unsafe extern "C" fn _php_stream_cast(
     let mut flags: ::core::ffi::c_int =
         (castas as ::core::ffi::c_uint & PHP_STREAM_CAST_MASK) as ::core::ffi::c_int;
     castas = (castas as ::core::ffi::c_uint & !PHP_STREAM_CAST_MASK) as ::core::ffi::c_int;
-    if !ret.is_null() && castas != PHP_STREAM_AS_FD_FOR_SELECT {
+    if php_zend_type_core::ptr_is_present(ret.is_null()) && castas != PHP_STREAM_AS_FD_FOR_SELECT {
         _php_stream_flush(stream, 0 as ::core::ffi::c_int);
         if (*(*stream).ops).seek.is_some()
             && (*stream).flags & PHP_STREAM_FLAG_NO_SEEK as uint32_t == 0 as uint32_t
@@ -1591,18 +1591,18 @@ pub unsafe extern "C" fn _php_stream_cast(
         }
     }
     if castas == PHP_STREAM_AS_STDIO {
-        if !(*stream).stdiocast.is_null() {
-            if !ret.is_null() {
+        if php_zend_type_core::ptr_is_present((*stream).stdiocast.is_null()) {
+            if php_zend_type_core::ptr_is_present(ret.is_null()) {
                 let ref mut fresh0 = *(ret as *mut *mut FILE);
                 *fresh0 = (*stream).stdiocast;
             }
         } else if !((*stream).ops == &raw mut php_stream_stdio_ops as *const php_stream_ops
             && (*(*stream).ops).cast.is_some()
-            && !(!(*stream).readfilters.head.is_null() || !(*stream).writefilters.head.is_null())
+            && !(php_zend_type_core::ptr_is_present((*stream).readfilters.head.is_null()) || php_zend_type_core::ptr_is_present((*stream).writefilters.head.is_null()))
             && (*(*stream).ops).cast.expect("non-null function pointer")(stream, castas, ret)
                 == SUCCESS as ::core::ffi::c_int)
         {
-            if !ret.is_null() {
+            if php_zend_type_core::ptr_is_present(ret.is_null()) {
                 let mut fixed_mode: [::core::ffi::c_char; 5] = [0; 5];
                 php_stream_mode_sanitize_fdopen_fopencookie(
                     stream,
@@ -1614,7 +1614,7 @@ pub unsafe extern "C" fn _php_stream_cast(
                     &raw mut fixed_mode as *mut ::core::ffi::c_char,
                     stream_cookie_functions,
                 );
-                if !(*ret).is_null() {
+                if php_zend_type_core::ptr_is_present((*ret).is_null()) {
                     let mut pos: zend_off_t = 0;
                     (*stream).set_fclose_stdiocast(
                         PHP_STREAM_FCLOSE_FOPENCOOKIE as uint16_t as uint16_t,
@@ -1633,7 +1633,7 @@ pub unsafe extern "C" fn _php_stream_cast(
                 }
             }
         }
-    } else if !(*stream).readfilters.head.is_null() || !(*stream).writefilters.head.is_null() {
+    } else if php_zend_type_core::ptr_is_present((*stream).readfilters.head.is_null()) || php_zend_type_core::ptr_is_present((*stream).writefilters.head.is_null()) {
         if show_err != 0 {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -1677,7 +1677,7 @@ pub unsafe extern "C" fn _php_stream_cast(
             (*stream).writepos - (*stream).readpos,
         );
     }
-    if castas == PHP_STREAM_AS_STDIO && !ret.is_null() {
+    if castas == PHP_STREAM_AS_STDIO && php_zend_type_core::ptr_is_present(ret.is_null()) {
         (*stream).stdiocast = *(ret as *mut *mut FILE);
     }
     if flags & PHP_STREAM_CAST_RELEASE != 0 {
@@ -1704,7 +1704,7 @@ pub unsafe extern "C" fn _php_stream_open_wrapper_as_file(
         opened_path,
         ::core::ptr::null_mut::<php_stream_context>(),
     );
-    if stream.is_null() {
+    if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         return ::core::ptr::null_mut::<FILE>();
     }
     if _php_stream_cast(
@@ -1719,7 +1719,7 @@ pub unsafe extern "C" fn _php_stream_open_wrapper_as_file(
         == FAILURE as ::core::ffi::c_int
     {
         _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
-        if !opened_path.is_null() && !(*opened_path).is_null() {
+        if php_zend_type_core::ptr_is_present(opened_path.is_null()) && php_zend_type_core::ptr_is_present((*opened_path).is_null()) {
             zend_string_release_ex(*opened_path, 0 as ::core::ffi::c_int != 0);
         }
         return ::core::ptr::null_mut::<FILE>();
@@ -1732,7 +1732,7 @@ pub unsafe extern "C" fn _php_stream_make_seekable(
     mut newstream: *mut *mut php_stream,
     mut flags: ::core::ffi::c_int,
 ) -> php_stream_make_seekable_status {
-    if newstream.is_null() {
+    if php_zend_type_core::ptr_is_absent(newstream.is_null()) {
         return PHP_STREAM_FAILED;
     }
     *newstream = ::core::ptr::null_mut::<php_stream>();
@@ -1751,7 +1751,7 @@ pub unsafe extern "C" fn _php_stream_make_seekable(
                 as size_t,
         );
     }
-    if (*newstream).is_null() {
+    if php_zend_type_core::ptr_is_absent((*newstream).is_null()) {
         return PHP_STREAM_FAILED;
     }
     if _php_stream_copy_to_stream_ex(

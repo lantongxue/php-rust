@@ -1469,7 +1469,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1538,7 +1538,7 @@ unsafe extern "C" fn php_do_open_temporary_file(
         cwd_length: 0,
     };
     let mut fd: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
-    if path.is_null() || *path.offset(0 as ::core::ffi::c_int as isize) == 0 {
+    if php_zend_type_core::ptr_is_absent(path.is_null()) || *path.offset(0 as ::core::ffi::c_int as isize) == 0 {
         return -(1 as ::core::ffi::c_int);
     }
     if getcwd(&raw mut cwd as *mut ::core::ffi::c_char, 4096 as size_t).is_null() {
@@ -1671,7 +1671,7 @@ unsafe extern "C" fn php_do_open_temporary_file(
         return -(1 as ::core::ffi::c_int);
     }
     fd = mkstemp(&raw mut opened_path as *mut ::core::ffi::c_char);
-    if fd != -(1 as ::core::ffi::c_int) && !opened_path_p.is_null() {
+    if fd != -(1 as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(opened_path_p.is_null()) {
         *opened_path_p = zend_string_init(
             &raw mut opened_path as *mut ::core::ffi::c_char,
             strlen(&raw mut opened_path as *mut ::core::ffi::c_char),
@@ -1684,11 +1684,11 @@ unsafe extern "C" fn php_do_open_temporary_file(
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_get_temporary_directory() -> *const ::core::ffi::c_char {
-    if !core_globals.php_sys_temp_dir.is_null() {
+    if php_zend_type_core::ptr_is_present(core_globals.php_sys_temp_dir.is_null()) {
         return core_globals.php_sys_temp_dir;
     }
     let mut sys_temp_dir: *mut ::core::ffi::c_char = core_globals.sys_temp_dir;
-    if !sys_temp_dir.is_null() {
+    if php_zend_type_core::ptr_is_present(sys_temp_dir.is_null()) {
         let mut len: size_t = strlen(sys_temp_dir);
         if len >= 2 as size_t
             && *sys_temp_dir.offset(len.wrapping_sub(1 as size_t) as isize) as ::core::ffi::c_int
@@ -1706,7 +1706,7 @@ pub unsafe extern "C" fn php_get_temporary_directory() -> *const ::core::ffi::c_
     }
     let mut s: *mut ::core::ffi::c_char =
         getenv(b"TMPDIR\0" as *const u8 as *const ::core::ffi::c_char);
-    if !s.is_null() && *s as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::ptr_is_present(s.is_null()) && *s as ::core::ffi::c_int != 0 {
         let mut len_0: size_t = strlen(s);
         if *s.offset(len_0.wrapping_sub(1 as size_t) as isize) as ::core::ffi::c_int
             == DEFAULT_SLASH
@@ -1734,13 +1734,13 @@ pub unsafe extern "C" fn php_open_temporary_fd_ex(
 ) -> ::core::ffi::c_int {
     let mut fd: ::core::ffi::c_int = 0;
     let mut temp_dir: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    if pfx.is_null() {
+    if php_zend_type_core::ptr_is_absent(pfx.is_null()) {
         pfx = b"tmp.\0" as *const u8 as *const ::core::ffi::c_char;
     }
-    if !opened_path_p.is_null() {
+    if php_zend_type_core::ptr_is_present(opened_path_p.is_null()) {
         *opened_path_p = ::core::ptr::null_mut::<zend_string>();
     }
-    if !(dir.is_null() || *dir as ::core::ffi::c_int == '\0' as i32) {
+    if !(php_zend_type_core::ptr_is_absent(dir.is_null()) || *dir as ::core::ffi::c_int == '\0' as i32) {
         if flags & PHP_TMP_FILE_OPEN_BASEDIR_CHECK_ON_EXPLICIT_DIR as uint32_t != 0
             && php_check_open_basedir(dir) != 0
         {
@@ -1761,7 +1761,7 @@ pub unsafe extern "C" fn php_open_temporary_fd_ex(
         }
     }
     temp_dir = php_get_temporary_directory();
-    if !temp_dir.is_null()
+    if php_zend_type_core::ptr_is_present(temp_dir.is_null())
         && *temp_dir as ::core::ffi::c_int != '\0' as i32
         && (flags & PHP_TMP_FILE_OPEN_BASEDIR_CHECK_ON_FALLBACK as uint32_t == 0
             || php_check_open_basedir(temp_dir) == 0)
@@ -1791,7 +1791,7 @@ pub unsafe extern "C" fn php_open_temporary_file(
         return ::core::ptr::null_mut::<FILE>();
     }
     fp = fdopen(fd, b"r+b\0" as *const u8 as *const ::core::ffi::c_char);
-    if fp.is_null() {
+    if php_zend_type_core::ptr_is_absent(fp.is_null()) {
         close(fd);
     }
     return fp;

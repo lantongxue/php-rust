@@ -1785,7 +1785,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -1897,10 +1897,10 @@ pub unsafe extern "C" fn _php_stream_xport_create(
         tv_usec: 0 as __suseconds_t,
     };
     default_timeout.tv_sec = file_globals.default_socket_timeout as __time_t;
-    if timeout.is_null() {
+    if php_zend_type_core::ptr_is_absent(timeout.is_null()) {
         timeout = &raw mut default_timeout;
     }
-    if !persistent_id.is_null() {
+    if php_zend_type_core::ptr_is_present(persistent_id.is_null()) {
         match php_stream_from_persistent_id(persistent_id, &raw mut stream) {
             PHP_STREAM_PERSISTENT_SUCCESS => {
                 if PHP_STREAM_OPTION_RETURN_OK
@@ -1947,7 +1947,7 @@ pub unsafe extern "C" fn _php_stream_xport_create(
         protocol = b"tcp\0" as *const u8 as *const ::core::ffi::c_char;
         n = 3 as size_t;
     }
-    if !protocol.is_null() {
+    if php_zend_type_core::ptr_is_present(protocol.is_null()) {
         factory = ::core::mem::transmute::<*mut ::core::ffi::c_void, php_stream_transport_factory>(
             zend_hash_str_find_ptr(&raw mut xport_hash, protocol, n),
         );
@@ -1970,7 +1970,7 @@ pub unsafe extern "C" fn _php_stream_xport_create(
                 php_str_len,
             );
             wrapper_name[php_str_len as usize] = '\0' as i32 as ::core::ffi::c_char;
-            if !error_string.is_null() {
+            if php_zend_type_core::ptr_is_present(error_string.is_null()) {
                 *error_string = zend_strpprintf(
                     0 as size_t,
                     b"Unable to find the socket transport \"%s\" - did you forget to enable it when you configured PHP?\0"
@@ -2008,7 +2008,7 @@ pub unsafe extern "C" fn _php_stream_xport_create(
         timeout,
         context,
     );
-    if !stream.is_null() {
+    if php_zend_type_core::ptr_is_present(stream.is_null()) {
         let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
         let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
             __jmpbuf: [0; 8],
@@ -2022,7 +2022,7 @@ pub unsafe extern "C" fn _php_stream_xport_create(
         ) == 0 as ::core::ffi::c_int
         {
             php_stream_context_set(stream, context);
-            (*stream).orig_path = if if !persistent_id.is_null() {
+            (*stream).orig_path = if if php_zend_type_core::ptr_is_present(persistent_id.is_null()) {
                 1 as ::core::ffi::c_int
             } else {
                 0 as ::core::ffi::c_int
@@ -2049,7 +2049,7 @@ pub unsafe extern "C" fn _php_stream_xport_create(
                             error_code,
                         )
                     {
-                        if !error_string.is_null() {
+                        if php_zend_type_core::ptr_is_present(error_string.is_null()) {
                             *error_string = error_text;
                         } else {
                             php_error_docref(
@@ -2057,7 +2057,7 @@ pub unsafe extern "C" fn _php_stream_xport_create(
                                 E_WARNING,
                                 b"connect() failed: %s\0" as *const u8
                                     as *const ::core::ffi::c_char,
-                                if !error_text.is_null() {
+                                if php_zend_type_core::ptr_is_present(error_text.is_null()) {
                                     &raw mut (*error_text).val as *mut ::core::ffi::c_char
                                         as *const ::core::ffi::c_char
                                 } else {
@@ -2065,7 +2065,7 @@ pub unsafe extern "C" fn _php_stream_xport_create(
                                         as *const ::core::ffi::c_char
                                 },
                             );
-                            if !error_text.is_null() {
+                            if php_zend_type_core::ptr_is_present(error_text.is_null()) {
                                 zend_string_release_ex(
                                     error_text as *mut zend_string,
                                     0 as ::core::ffi::c_int != 0,
@@ -2080,21 +2080,21 @@ pub unsafe extern "C" fn _php_stream_xport_create(
                 if 0 as ::core::ffi::c_int
                     != php_stream_xport_bind(stream, name, namelen, &raw mut error_text)
                 {
-                    if !error_string.is_null() {
+                    if php_zend_type_core::ptr_is_present(error_string.is_null()) {
                         *error_string = error_text;
                     } else {
                         php_error_docref(
                             ::core::ptr::null::<::core::ffi::c_char>(),
                             E_WARNING,
                             b"bind() failed: %s\0" as *const u8 as *const ::core::ffi::c_char,
-                            if !error_text.is_null() {
+                            if php_zend_type_core::ptr_is_present(error_text.is_null()) {
                                 &raw mut (*error_text).val as *mut ::core::ffi::c_char
                                     as *const ::core::ffi::c_char
                             } else {
                                 b"Unspecified error\0" as *const u8 as *const ::core::ffi::c_char
                             },
                         );
-                        if !error_text.is_null() {
+                        if php_zend_type_core::ptr_is_present(error_text.is_null()) {
                             zend_string_release_ex(
                                 error_text as *mut zend_string,
                                 0 as ::core::ffi::c_int != 0,
@@ -2106,7 +2106,7 @@ pub unsafe extern "C" fn _php_stream_xport_create(
                 } else if flags & STREAM_XPORT_LISTEN != 0 {
                     let mut zbacklog: *mut zval = ::core::ptr::null_mut::<zval>();
                     let mut backlog: ::core::ffi::c_int = 32 as ::core::ffi::c_int;
-                    if !((if !(*stream).ctx.is_null() {
+                    if !((if php_zend_type_core::ptr_is_present((*stream).ctx.is_null()) {
                         (*(*stream).ctx).ptr
                     } else {
                         NULL_0
@@ -2114,7 +2114,7 @@ pub unsafe extern "C" fn _php_stream_xport_create(
                         .is_null()
                         && {
                             zbacklog = php_stream_context_get_option(
-                                (if !(*stream).ctx.is_null() {
+                                (if php_zend_type_core::ptr_is_present((*stream).ctx.is_null()) {
                                     (*(*stream).ctx).ptr
                                 } else {
                                     NULL_0
@@ -2122,7 +2122,7 @@ pub unsafe extern "C" fn _php_stream_xport_create(
                                 b"socket\0" as *const u8 as *const ::core::ffi::c_char,
                                 b"backlog\0" as *const u8 as *const ::core::ffi::c_char,
                             );
-                            !zbacklog.is_null()
+                            php_zend_type_core::ptr_is_present(zbacklog.is_null())
                         }
                     {
                         backlog = zval_get_long(zbacklog) as ::core::ffi::c_int;
@@ -2130,14 +2130,14 @@ pub unsafe extern "C" fn _php_stream_xport_create(
                     if 0 as ::core::ffi::c_int
                         != php_stream_xport_listen(stream, backlog, &raw mut error_text)
                     {
-                        if !error_string.is_null() {
+                        if php_zend_type_core::ptr_is_present(error_string.is_null()) {
                             *error_string = error_text;
                         } else {
                             php_error_docref(
                                 ::core::ptr::null::<::core::ffi::c_char>(),
                                 E_WARNING,
                                 b"listen() failed: %s\0" as *const u8 as *const ::core::ffi::c_char,
-                                if !error_text.is_null() {
+                                if php_zend_type_core::ptr_is_present(error_text.is_null()) {
                                     &raw mut (*error_text).val as *mut ::core::ffi::c_char
                                         as *const ::core::ffi::c_char
                                 } else {
@@ -2145,7 +2145,7 @@ pub unsafe extern "C" fn _php_stream_xport_create(
                                         as *const ::core::ffi::c_char
                                 },
                             );
-                            if !error_text.is_null() {
+                            if php_zend_type_core::ptr_is_present(error_text.is_null()) {
                                 zend_string_release_ex(
                                     error_text as *mut zend_string,
                                     0 as ::core::ffi::c_int != 0,
@@ -2167,7 +2167,7 @@ pub unsafe extern "C" fn _php_stream_xport_create(
         executor_globals.bailout = __orig_bailout;
     }
     if failed as ::core::ffi::c_int != 0 || bailout as ::core::ffi::c_int != 0 {
-        if !persistent_id.is_null() {
+        if php_zend_type_core::ptr_is_present(persistent_id.is_null()) {
             _php_stream_free(stream, PHP_STREAM_FREE_CLOSE_PERSISTENT);
         } else {
             _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
@@ -2225,7 +2225,7 @@ pub unsafe extern "C" fn php_stream_xport_bind(
     param.inputs.name = name as *mut ::core::ffi::c_char;
     param.inputs.namelen = namelen;
     param.set_want_errortext(
-        (if !error_text.is_null() {
+        (if php_zend_type_core::ptr_is_present(error_text.is_null()) {
             1 as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
@@ -2238,7 +2238,7 @@ pub unsafe extern "C" fn php_stream_xport_bind(
         &raw mut param as *mut ::core::ffi::c_void,
     );
     if ret == PHP_STREAM_OPTION_RETURN_OK {
-        if !error_text.is_null() {
+        if php_zend_type_core::ptr_is_present(error_text.is_null()) {
             *error_text = param.outputs.error_text;
         }
         return param.outputs.returncode;
@@ -2295,7 +2295,7 @@ pub unsafe extern "C" fn php_stream_xport_connect(
     param.inputs.namelen = namelen;
     param.inputs.timeout = timeout;
     param.set_want_errortext(
-        (if !error_text.is_null() {
+        (if php_zend_type_core::ptr_is_present(error_text.is_null()) {
             1 as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
@@ -2308,10 +2308,10 @@ pub unsafe extern "C" fn php_stream_xport_connect(
         &raw mut param as *mut ::core::ffi::c_void,
     );
     if ret == PHP_STREAM_OPTION_RETURN_OK {
-        if !error_text.is_null() {
+        if php_zend_type_core::ptr_is_present(error_text.is_null()) {
             *error_text = param.outputs.error_text;
         }
-        if !error_code.is_null() {
+        if php_zend_type_core::ptr_is_present(error_code.is_null()) {
             *error_code = param.outputs.error_code;
         }
         return param.outputs.returncode;
@@ -2358,7 +2358,7 @@ pub unsafe extern "C" fn php_stream_xport_listen(
     param.op = STREAM_XPORT_OP_LISTEN;
     param.inputs.backlog = backlog;
     param.set_want_errortext(
-        (if !error_text.is_null() {
+        (if php_zend_type_core::ptr_is_present(error_text.is_null()) {
             1 as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
@@ -2371,7 +2371,7 @@ pub unsafe extern "C" fn php_stream_xport_listen(
         &raw mut param as *mut ::core::ffi::c_void,
     );
     if ret == PHP_STREAM_OPTION_RETURN_OK {
-        if !error_text.is_null() {
+        if php_zend_type_core::ptr_is_present(error_text.is_null()) {
             *error_text = param.outputs.error_text;
         }
         return param.outputs.returncode;
@@ -2422,21 +2422,21 @@ pub unsafe extern "C" fn php_stream_xport_accept(
     param.op = STREAM_XPORT_OP_ACCEPT;
     param.inputs.timeout = timeout;
     param.set_want_addr(
-        (if !addr.is_null() {
+        (if php_zend_type_core::ptr_is_present(addr.is_null()) {
             1 as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
         }) as ::core::ffi::c_uint as ::core::ffi::c_uint,
     );
     param.set_want_textaddr(
-        (if !textaddr.is_null() {
+        (if php_zend_type_core::ptr_is_present(textaddr.is_null()) {
             1 as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
         }) as ::core::ffi::c_uint as ::core::ffi::c_uint,
     );
     param.set_want_errortext(
-        (if !error_text.is_null() {
+        (if php_zend_type_core::ptr_is_present(error_text.is_null()) {
             1 as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
@@ -2450,14 +2450,14 @@ pub unsafe extern "C" fn php_stream_xport_accept(
     );
     if ret == PHP_STREAM_OPTION_RETURN_OK {
         *client = param.outputs.client;
-        if !addr.is_null() {
+        if php_zend_type_core::ptr_is_present(addr.is_null()) {
             *addr = param.outputs.addr as *mut ::core::ffi::c_void;
             *addrlen = param.outputs.addrlen;
         }
-        if !textaddr.is_null() {
+        if php_zend_type_core::ptr_is_present(textaddr.is_null()) {
             *textaddr = param.outputs.textaddr;
         }
-        if !error_text.is_null() {
+        if php_zend_type_core::ptr_is_present(error_text.is_null()) {
             *error_text = param.outputs.error_text;
         }
         return param.outputs.returncode;
@@ -2509,14 +2509,14 @@ pub unsafe extern "C" fn php_stream_xport_get_name(
         STREAM_XPORT_OP_GET_NAME as ::core::ffi::c_int
     }) as C2RustUnnamed_18;
     param.set_want_addr(
-        (if !addr.is_null() {
+        (if php_zend_type_core::ptr_is_present(addr.is_null()) {
             1 as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
         }) as ::core::ffi::c_uint as ::core::ffi::c_uint,
     );
     param.set_want_textaddr(
-        (if !textaddr.is_null() {
+        (if php_zend_type_core::ptr_is_present(textaddr.is_null()) {
             1 as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
@@ -2529,11 +2529,11 @@ pub unsafe extern "C" fn php_stream_xport_get_name(
         &raw mut param as *mut ::core::ffi::c_void,
     );
     if ret == PHP_STREAM_OPTION_RETURN_OK {
-        if !addr.is_null() {
+        if php_zend_type_core::ptr_is_present(addr.is_null()) {
             *addr = param.outputs.addr as *mut ::core::ffi::c_void;
             *addrlen = param.outputs.addrlen;
         }
-        if !textaddr.is_null() {
+        if php_zend_type_core::ptr_is_present(textaddr.is_null()) {
             *textaddr = param.outputs.textaddr;
         }
         return param.outputs.returncode;
@@ -2662,14 +2662,14 @@ pub unsafe extern "C" fn php_stream_xport_recvfrom(
     );
     param.op = STREAM_XPORT_OP_RECV;
     param.set_want_addr(
-        (if !addr.is_null() {
+        (if php_zend_type_core::ptr_is_present(addr.is_null()) {
             1 as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
         }) as ::core::ffi::c_uint as ::core::ffi::c_uint,
     );
     param.set_want_textaddr(
-        (if !textaddr.is_null() {
+        (if php_zend_type_core::ptr_is_present(textaddr.is_null()) {
             1 as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
@@ -2685,11 +2685,11 @@ pub unsafe extern "C" fn php_stream_xport_recvfrom(
         &raw mut param as *mut ::core::ffi::c_void,
     );
     if ret == PHP_STREAM_OPTION_RETURN_OK {
-        if !addr.is_null() {
+        if php_zend_type_core::ptr_is_present(addr.is_null()) {
             *addr = param.outputs.addr as *mut ::core::ffi::c_void;
             *addrlen = param.outputs.addrlen;
         }
-        if !textaddr.is_null() {
+        if php_zend_type_core::ptr_is_present(textaddr.is_null()) {
             *textaddr = param.outputs.textaddr;
         }
         return recvd_len + param.outputs.returncode;
@@ -2738,7 +2738,7 @@ pub unsafe extern "C" fn php_stream_xport_sendto(
     let mut oob: ::core::ffi::c_int = 0;
     oob = (flags & STREAM_OOB as ::core::ffi::c_int == STREAM_OOB as ::core::ffi::c_int)
         as ::core::ffi::c_int;
-    if (oob != 0 || !addr.is_null()) && !(*stream).writefilters.head.is_null() {
+    if (oob != 0 || php_zend_type_core::ptr_is_present(addr.is_null())) && php_zend_type_core::ptr_is_present((*stream).writefilters.head.is_null()) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -2754,7 +2754,7 @@ pub unsafe extern "C" fn php_stream_xport_sendto(
     );
     param.op = STREAM_XPORT_OP_SEND;
     param.set_want_addr(
-        (if !addr.is_null() {
+        (if php_zend_type_core::ptr_is_present(addr.is_null()) {
             1 as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int

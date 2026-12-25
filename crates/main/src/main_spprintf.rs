@@ -1072,7 +1072,7 @@ unsafe extern "C" fn zval_get_tmp_string(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_tmp_string_release(mut tmp: *mut zend_string) {
-    if !tmp.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(tmp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         zend_string_release_ex(tmp as *mut zend_string, 0 as ::core::ffi::c_int != 0);
     }
 }
@@ -2082,7 +2082,7 @@ unsafe extern "C" fn xbuf_format_converter(
                 },
                 115 => {
                     s = ap.arg::<*mut ::core::ffi::c_char>();
-                    if !s.is_null() {
+                    if php_zend_type_core::ptr_is_present(s.is_null()) {
                         if !adjust_precision {
                             s_len = strlen(s);
                         } else {
@@ -2124,7 +2124,7 @@ unsafe extern "C" fn xbuf_format_converter(
                                 as *mut ::core::ffi::c_char;
                             s_len = 3 as size_t;
                         } else {
-                            if lconv.is_null() {
+                            if php_zend_type_core::ptr_is_absent(lconv.is_null()) {
                                 lconv = localeconv();
                             }
                             s = php_conv_fp(
@@ -2189,7 +2189,7 @@ unsafe extern "C" fn xbuf_format_converter(
                                 as *mut ::core::ffi::c_char;
                             s_len = 3 as size_t;
                         } else {
-                            if lconv.is_null() {
+                            if php_zend_type_core::ptr_is_absent(lconv.is_null()) {
                                 lconv = localeconv();
                             }
                             s = php_conv_fp(
@@ -2270,7 +2270,7 @@ unsafe extern "C" fn xbuf_format_converter(
                             } else if precision == 0 as ::core::ffi::c_int {
                                 precision = 1 as ::core::ffi::c_int;
                             }
-                            if lconv.is_null() {
+                            if php_zend_type_core::ptr_is_absent(lconv.is_null()) {
                                 lconv = localeconv();
                             }
                             s = zend_gcvt(
@@ -2353,7 +2353,7 @@ unsafe extern "C" fn xbuf_format_converter(
                             } else if precision == 0 as ::core::ffi::c_int {
                                 precision = 1 as ::core::ffi::c_int;
                             }
-                            if lconv.is_null() {
+                            if php_zend_type_core::ptr_is_absent(lconv.is_null()) {
                                 lconv = localeconv();
                             }
                             s = zend_gcvt(
@@ -2844,7 +2844,7 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if (*str).s.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         current_block_11 = 3939132795098822283;
     } else {
         len = len.wrapping_add((*(*str).s).len);
@@ -2958,7 +2958,7 @@ unsafe extern "C" fn smart_string_alloc(
     mut len: size_t,
     mut persistent: bool,
 ) -> size_t {
-    if (*str).c.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if php_zend_type_core::ptr_is_absent((*str).c.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (len >= (*str).a.wrapping_sub((*str).len)) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {

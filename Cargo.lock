@@ -359,6 +359,7 @@ version = "0.1.0"
 name = "php-c2rust-main"
 version = "0.1.0"
 dependencies = [
+ "php-zend-type-core",
  "libc",
  "php-c2rust-opcache",
  "php-zend-numeric-core",

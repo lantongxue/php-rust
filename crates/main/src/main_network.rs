@@ -2092,7 +2092,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2160,11 +2160,11 @@ pub const PHP_TIMEOUT_ERROR_VALUE: ::core::ffi::c_int = ETIMEDOUT;
 #[no_mangle]
 pub unsafe extern "C" fn php_network_freeaddresses(mut sal: *mut *mut sockaddr) {
     let mut sap: *mut *mut sockaddr = ::core::ptr::null_mut::<*mut sockaddr>();
-    if sal.is_null() {
+    if php_zend_type_core::ptr_is_absent(sal.is_null()) {
         return;
     }
     sap = sal;
-    while !(*sap).is_null() {
+    while php_zend_type_core::ptr_is_present((*sap).is_null()) {
         _efree(*sap as *mut ::core::ffi::c_void);
         sap = sap.offset(1);
     }
@@ -2192,7 +2192,7 @@ pub unsafe extern "C" fn php_network_getaddresses(
     };
     let mut res: *mut addrinfo = ::core::ptr::null_mut::<addrinfo>();
     let mut sai: *mut addrinfo = ::core::ptr::null_mut::<addrinfo>();
-    if host.is_null() {
+    if php_zend_type_core::ptr_is_absent(host.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
     memset(
@@ -2225,8 +2225,8 @@ pub unsafe extern "C" fn php_network_getaddresses(
     );
     if n != 0 {
         let mut gai_error: *const ::core::ffi::c_char = gai_strerror(n);
-        if !error_string.is_null() {
-            if !(*error_string).is_null() {
+        if php_zend_type_core::ptr_is_present(error_string.is_null()) {
+            if php_zend_type_core::ptr_is_present((*error_string).is_null()) {
                 zend_string_release_ex(*error_string, 0 as ::core::ffi::c_int != 0);
             }
             *error_string = zend_strpprintf(
@@ -2253,9 +2253,9 @@ pub unsafe extern "C" fn php_network_getaddresses(
             );
         }
         return 0 as ::core::ffi::c_int;
-    } else if res.is_null() {
-        if !error_string.is_null() {
-            if !(*error_string).is_null() {
+    } else if php_zend_type_core::ptr_is_absent(res.is_null()) {
+        if php_zend_type_core::ptr_is_present(error_string.is_null()) {
+            if php_zend_type_core::ptr_is_present((*error_string).is_null()) {
                 zend_string_release_ex(*error_string, 0 as ::core::ffi::c_int != 0);
             }
             *error_string = zend_strpprintf(
@@ -2286,7 +2286,7 @@ pub unsafe extern "C" fn php_network_getaddresses(
     n = 1 as ::core::ffi::c_int;
     loop {
         sai = (*sai).ai_next;
-        if sai.is_null() {
+        if php_zend_type_core::ptr_is_absent(sai.is_null()) {
             break;
         }
         n += 1;
@@ -2375,7 +2375,7 @@ pub unsafe extern "C" fn php_network_getaddresses(
         );
         sap = sap.offset(1);
         sai = (*sai).ai_next;
-        if sai.is_null() {
+        if php_zend_type_core::ptr_is_absent(sai.is_null()) {
             break;
         }
     }
@@ -2456,11 +2456,11 @@ pub unsafe extern "C" fn php_network_connect_socket(
     );
     if n != 0 as ::core::ffi::c_int {
         error = *__errno_location();
-        if !error_code.is_null() {
+        if php_zend_type_core::ptr_is_present(error_code.is_null()) {
             *error_code = error;
         }
         if error != EINPROGRESS {
-            if !error_string.is_null() {
+            if php_zend_type_core::ptr_is_present(error_string.is_null()) {
                 *error_string = php_socket_error_str(error as ::core::ffi::c_long);
             }
             return -(1 as ::core::ffi::c_int);
@@ -2483,7 +2483,7 @@ pub unsafe extern "C" fn php_network_connect_socket(
             tv_sec: 0,
             tv_usec: 0,
         };
-        if !timeout.is_null() {
+        if php_zend_type_core::ptr_is_present(timeout.is_null()) {
             memcpy(
                 &raw mut working_timeout as *mut ::core::ffi::c_void,
                 timeout as *const ::core::ffi::c_void,
@@ -2495,7 +2495,7 @@ pub unsafe extern "C" fn php_network_connect_socket(
             n = php_pollfd_for(
                 sockfd,
                 events,
-                if !timeout.is_null() {
+                if php_zend_type_core::ptr_is_present(timeout.is_null()) {
                     &raw mut working_timeout
                 } else {
                     ::core::ptr::null_mut::<timeval>()
@@ -2503,7 +2503,7 @@ pub unsafe extern "C" fn php_network_connect_socket(
             );
             if n < 0 as ::core::ffi::c_int {
                 if *__errno_location() == EINTR {
-                    if timeout.is_null() {
+                    if php_zend_type_core::ptr_is_absent(timeout.is_null()) {
                         continue;
                     }
                     gettimeofday(&raw mut time_now, NULL);
@@ -2545,12 +2545,12 @@ pub unsafe extern "C" fn php_network_connect_socket(
     if asynchronous == 0 {
         fcntl(sockfd as ::core::ffi::c_int, F_SETFL, orig_flags);
     }
-    if !error_code.is_null() {
+    if php_zend_type_core::ptr_is_present(error_code.is_null()) {
         *error_code = error;
     }
     if error != 0 {
         ret = -(1 as ::core::ffi::c_int);
-        if !error_string.is_null() {
+        if php_zend_type_core::ptr_is_present(error_string.is_null()) {
             *error_string = php_socket_error_str(error as ::core::ffi::c_long);
         }
     }
@@ -2581,7 +2581,7 @@ pub unsafe extern "C" fn php_network_bind_socket_to_local_addr(
     }
     sal = psal;
     loop {
-        if (*sal).is_null() {
+        if php_zend_type_core::ptr_is_absent((*sal).is_null()) {
             current_block = 16924917904204750491;
             break;
         }
@@ -2681,10 +2681,10 @@ pub unsafe extern "C" fn php_network_bind_socket_to_local_addr(
     match current_block {
         16924917904204750491 => {
             sock = -(1 as ::core::ffi::c_int) as php_socket_t;
-            if !error_code.is_null() {
+            if php_zend_type_core::ptr_is_present(error_code.is_null()) {
                 *error_code = err;
             }
-            if !error_string.is_null() {
+            if php_zend_type_core::ptr_is_present(error_string.is_null()) {
                 *error_string = php_socket_error_str(err as ::core::ffi::c_long);
             }
         }
@@ -2720,7 +2720,7 @@ pub unsafe extern "C" fn php_network_parse_network_address_with_port(
             ']' as i32,
             addrlen.wrapping_sub(1 as size_t),
         ) as *const ::core::ffi::c_char;
-        if colon.is_null()
+        if php_zend_type_core::ptr_is_absent(colon.is_null())
             || *colon.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int != ':' as i32
         {
             return FAILURE;
@@ -2734,7 +2734,7 @@ pub unsafe extern "C" fn php_network_parse_network_address_with_port(
     } else {
         colon = memchr(addr as *const ::core::ffi::c_void, ':' as i32, addrlen)
             as *const ::core::ffi::c_char;
-        if colon.is_null() {
+        if php_zend_type_core::ptr_is_absent(colon.is_null()) {
             return FAILURE;
         }
         port = strtoll(
@@ -2778,7 +2778,7 @@ pub unsafe extern "C" fn php_network_parse_network_address_with_port(
             &raw mut errstr,
         );
         if n == 0 as ::core::ffi::c_int {
-            if !errstr.is_null() {
+            if php_zend_type_core::ptr_is_present(errstr.is_null()) {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     E_WARNING,
@@ -2818,7 +2818,7 @@ pub unsafe extern "C" fn php_network_populate_name_from_sockaddr(
     mut addr: *mut *mut sockaddr,
     mut addrlen: *mut socklen_t,
 ) {
-    if !addr.is_null() {
+    if php_zend_type_core::ptr_is_present(addr.is_null()) {
         *addr = (if 0 != 0 {
             if sl <= 8 as socklen_t {
                 _emalloc_8()
@@ -2895,7 +2895,7 @@ pub unsafe extern "C" fn php_network_populate_name_from_sockaddr(
         );
         *addrlen = sl;
     }
-    if !textaddr.is_null() {
+    if php_zend_type_core::ptr_is_present(textaddr.is_null()) {
         let mut abuf: [::core::ffi::c_char; 256] = [0; 256];
         let mut buf: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
         match (*sa).sa_family as ::core::ffi::c_int {
@@ -2906,7 +2906,7 @@ pub unsafe extern "C" fn php_network_populate_name_from_sockaddr(
                     &raw mut abuf as *mut ::core::ffi::c_char,
                     ::core::mem::size_of::<[::core::ffi::c_char; 256]>() as socklen_t,
                 );
-                if !buf.is_null() {
+                if php_zend_type_core::ptr_is_present(buf.is_null()) {
                     *textaddr = zend_strpprintf(
                         0 as size_t,
                         b"%s:%d\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2923,7 +2923,7 @@ pub unsafe extern "C" fn php_network_populate_name_from_sockaddr(
                     &raw mut abuf as *mut ::core::ffi::c_char,
                     ::core::mem::size_of::<[::core::ffi::c_char; 256]>() as socklen_t,
                 ) as *mut ::core::ffi::c_char;
-                if !buf.is_null() {
+                if php_zend_type_core::ptr_is_present(buf.is_null()) {
                     *textaddr = zend_strpprintf(
                         0 as size_t,
                         b"[%s]:%d\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3090,10 +3090,10 @@ pub unsafe extern "C" fn php_network_accept_incoming(
             error = *__errno_location();
         }
     }
-    if !error_code.is_null() {
+    if php_zend_type_core::ptr_is_present(error_code.is_null()) {
         *error_code = error;
     }
-    if !error_string.is_null() {
+    if php_zend_type_core::ptr_is_present(error_string.is_null()) {
         *error_string = php_socket_error_str(error as ::core::ffi::c_long);
     }
     return clisock;
@@ -3136,7 +3136,7 @@ pub unsafe extern "C" fn php_network_connect_socket_to_host(
     if num_addrs == 0 as ::core::ffi::c_int {
         return -(1 as php_socket_t);
     }
-    if !timeout.is_null() {
+    if php_zend_type_core::ptr_is_present(timeout.is_null()) {
         memcpy(
             &raw mut working_timeout as *mut ::core::ffi::c_void,
             timeout as *const ::core::ffi::c_void,
@@ -3146,14 +3146,14 @@ pub unsafe extern "C" fn php_network_connect_socket_to_host(
     }
     sal = psal;
     loop {
-        if !(fatal == 0 && !(*sal).is_null()) {
+        if !(fatal == 0 && php_zend_type_core::ptr_is_present((*sal).is_null())) {
             current_block = 1623252117315916725;
             break;
         }
         sa = *sal;
         match (*sa).sa_family as ::core::ffi::c_int {
             AF_INET6 => {
-                if bindto.is_null() || !strchr(bindto, ':' as i32).is_null() {
+                if php_zend_type_core::ptr_is_absent(bindto.is_null()) || !strchr(bindto, ':' as i32).is_null() {
                     (*(sa as *mut sockaddr_in6)).sin6_port =
                         __bswap_16(port as __uint16_t) as in_port_t;
                     socklen = ::core::mem::size_of::<sockaddr_in6>() as socklen_t;
@@ -3165,7 +3165,7 @@ pub unsafe extern "C" fn php_network_connect_socket_to_host(
             AF_INET => {
                 (*(sa as *mut sockaddr_in)).sin_port = __bswap_16(port as __uint16_t) as in_port_t;
                 socklen = ::core::mem::size_of::<sockaddr_in>() as socklen_t;
-                if !bindto.is_null()
+                if php_zend_type_core::ptr_is_present(bindto.is_null())
                     && (!strchr(bindto, ':' as i32).is_null()
                         || strcmp(bindto, b"0\0" as *const u8 as *const ::core::ffi::c_char) == 0)
                 {
@@ -3185,7 +3185,7 @@ pub unsafe extern "C" fn php_network_connect_socket_to_host(
                     0 as ::core::ffi::c_int,
                 ) as php_socket_t;
                 if !(sock == SOCK_ERR) {
-                    if !bindto.is_null() {
+                    if php_zend_type_core::ptr_is_present(bindto.is_null()) {
                         let mut local_address: C2RustUnnamed_17 = C2RustUnnamed_17 {
                             common: sockaddr {
                                 sa_family: 0 as sa_family_t,
@@ -3253,7 +3253,7 @@ pub unsafe extern "C" fn php_network_connect_socket_to_host(
                             );
                         }
                     }
-                    if !error_string.is_null() && !(*error_string).is_null() {
+                    if php_zend_type_core::ptr_is_present(error_string.is_null()) && php_zend_type_core::ptr_is_present((*error_string).is_null()) {
                         zend_string_release_ex(*error_string, 0 as ::core::ffi::c_int != 0);
                         *error_string = ::core::ptr::null_mut::<zend_string>();
                     }
@@ -3284,7 +3284,7 @@ pub unsafe extern "C" fn php_network_connect_socket_to_host(
                         sa,
                         socklen,
                         asynchronous,
-                        if !timeout.is_null() {
+                        if php_zend_type_core::ptr_is_present(timeout.is_null()) {
                             &raw mut working_timeout
                         } else {
                             ::core::ptr::null_mut::<timeval>()
@@ -3296,7 +3296,7 @@ pub unsafe extern "C" fn php_network_connect_socket_to_host(
                         current_block = 11883543716451483542;
                         break;
                     }
-                    if !timeout.is_null() {
+                    if php_zend_type_core::ptr_is_present(timeout.is_null()) {
                         gettimeofday(&raw mut time_now, NULL);
                         if if time_now.tv_sec == limit_time.tv_sec {
                             (time_now.tv_usec < limit_time.tv_usec) as ::core::ffi::c_int
@@ -3367,7 +3367,7 @@ pub unsafe extern "C" fn php_socket_strerror(
     mut buf: *mut ::core::ffi::c_char,
     mut bufsize: size_t,
 ) -> *mut ::core::ffi::c_char {
-    if buf.is_null() {
+    if php_zend_type_core::ptr_is_absent(buf.is_null()) {
         let mut ebuf: [::core::ffi::c_char; 1024] = [0; 1024];
         let mut errstr: *mut ::core::ffi::c_char = strerror_r(
             err as ::core::ffi::c_int,
@@ -3398,7 +3398,7 @@ pub unsafe extern "C" fn _php_stream_sock_open_from_socket(
 ) -> *mut php_stream {
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut sock: *mut php_netstream_data_t = ::core::ptr::null_mut::<php_netstream_data_t>();
-    sock = (if if !persistent_id.is_null() {
+    sock = (if if php_zend_type_core::ptr_is_present(persistent_id.is_null()) {
         1 as ::core::ffi::c_int
     } else {
         0 as ::core::ffi::c_int
@@ -3490,8 +3490,8 @@ pub unsafe extern "C" fn _php_stream_sock_open_from_socket(
         persistent_id,
         b"r+\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    if stream.is_null() {
-        if if !persistent_id.is_null() {
+    if php_zend_type_core::ptr_is_absent(stream.is_null()) {
+        if if php_zend_type_core::ptr_is_present(persistent_id.is_null()) {
             1 as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
@@ -3607,7 +3607,7 @@ unsafe extern "C" fn gethostname_re(
 pub unsafe extern "C" fn php_network_gethostbyname(
     mut name: *const ::core::ffi::c_char,
 ) -> *mut hostent {
-    if !file_globals.tmp_host_buf.is_null() {
+    if php_zend_type_core::ptr_is_present(file_globals.tmp_host_buf.is_null()) {
         free(file_globals.tmp_host_buf as *mut ::core::ffi::c_void);
     }
     file_globals.tmp_host_buf = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -3637,7 +3637,7 @@ pub const STREAM_SOCKOP_TCP_NODELAY: ::core::ffi::c_int =
 pub const PHP_POLLREADABLE: ::core::ffi::c_int = POLLIN | POLLERR | POLLHUP;
 #[inline]
 unsafe extern "C" fn php_tvtoto(mut timeouttv: *mut timeval) -> ::core::ffi::c_int {
-    if !timeouttv.is_null()
+    if php_zend_type_core::ptr_is_present(timeouttv.is_null())
         && (*timeouttv).tv_sec >= 0 as __time_t
         && (*timeouttv).tv_sec
             <= ((INT_MAX - 1000 as ::core::ffi::c_int) / 1000 as ::core::ffi::c_int) as __time_t

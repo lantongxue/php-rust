@@ -1050,7 +1050,7 @@ unsafe extern "C" fn zval_get_tmp_string(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_tmp_string_release(mut tmp: *mut zend_string) {
-    if !tmp.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(tmp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         zend_string_release_ex(tmp as *mut zend_string, 0 as ::core::ffi::c_int != 0);
     }
 }
@@ -1077,7 +1077,7 @@ unsafe extern "C" fn __cvt(
         *sign = 0 as ::core::ffi::c_int != 0;
         s = malloc(if ndigit != 0 { siz } else { 2 as size_t }) as *mut ::core::ffi::c_char;
         rve = s;
-        if rve.is_null() {
+        if php_zend_type_core::ptr_is_absent(rve.is_null()) {
             return ::core::ptr::null_mut::<::core::ffi::c_char>();
         }
         let fresh34 = rve;
@@ -1110,7 +1110,7 @@ unsafe extern "C" fn __cvt(
             siz = siz.wrapping_add(*decpt as size_t);
         }
         s = malloc(siz.wrapping_add(1 as size_t)) as *mut ::core::ffi::c_char;
-        if s.is_null() {
+        if php_zend_type_core::ptr_is_absent(s.is_null()) {
             zend_freedtoa(p);
             return ::core::ptr::null_mut::<::core::ffi::c_char>();
         }
@@ -2376,7 +2376,7 @@ unsafe extern "C" fn format_converter(
                 },
                 115 => {
                     s = ap.arg::<*mut ::core::ffi::c_char>();
-                    if !s.is_null() {
+                    if php_zend_type_core::ptr_is_present(s.is_null()) {
                         s_len = strlen(s);
                         if adjust_precision as ::core::ffi::c_int != 0
                             && (precision as size_t) < s_len
@@ -2419,7 +2419,7 @@ unsafe extern "C" fn format_converter(
                                 as *mut ::core::ffi::c_char;
                             s_len = 3 as size_t;
                         } else {
-                            if lconv.is_null() {
+                            if php_zend_type_core::ptr_is_absent(lconv.is_null()) {
                                 lconv = localeconv();
                             }
                             s = php_conv_fp(
@@ -2484,7 +2484,7 @@ unsafe extern "C" fn format_converter(
                                 as *mut ::core::ffi::c_char;
                             s_len = 3 as size_t;
                         } else {
-                            if lconv.is_null() {
+                            if php_zend_type_core::ptr_is_absent(lconv.is_null()) {
                                 lconv = localeconv();
                             }
                             s = php_conv_fp(
@@ -2565,7 +2565,7 @@ unsafe extern "C" fn format_converter(
                             } else if precision == 0 as ::core::ffi::c_int {
                                 precision = 1 as ::core::ffi::c_int;
                             }
-                            if lconv.is_null() {
+                            if php_zend_type_core::ptr_is_absent(lconv.is_null()) {
                                 lconv = localeconv();
                             }
                             s = zend_gcvt(
@@ -2648,7 +2648,7 @@ unsafe extern "C" fn format_converter(
                             } else if precision == 0 as ::core::ffi::c_int {
                                 precision = 1 as ::core::ffi::c_int;
                             }
-                            if lconv.is_null() {
+                            if php_zend_type_core::ptr_is_absent(lconv.is_null()) {
                                 lconv = localeconv();
                             }
                             s = zend_gcvt(
@@ -3156,7 +3156,7 @@ pub unsafe extern "C" fn ap_php_vasprintf(
     if cc >= 0 as ::core::ffi::c_int {
         cc += 1;
         *buf = malloc(cc as size_t) as *mut ::core::ffi::c_char;
-        if !(*buf).is_null() {
+        if php_zend_type_core::ptr_is_present((*buf).is_null()) {
             cc = ap_php_vsnprintf(*buf, cc as size_t, format, ap.as_va_list());
             if cc < 0 as ::core::ffi::c_int {
                 free(*buf as *mut ::core::ffi::c_void);

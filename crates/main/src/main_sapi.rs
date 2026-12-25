@@ -151,10 +151,10 @@ pub unsafe extern "C" fn sapi_shutdown() {
 pub unsafe extern "C" fn sapi_deactivate_module() {
     let sg = &raw mut sapi_globals;
     zend_llist_destroy(&raw mut (*sg).sapi_headers.headers as *mut c_void);
-    if !(*sg).request_info.request_body.is_null() {
+    if php_zend_type_core::ptr_is_present((*sg).request_info.request_body.is_null()) {
         (*sg).request_info.request_body = std::ptr::null_mut();
     }
-    if !(*sg).server_context.is_null() && (*sg).post_read == 0 {
+    if php_zend_type_core::ptr_is_present((*sg).server_context.is_null()) && (*sg).post_read == 0 {
         // Consume all remaining request input (SAPI_POST_BLOCK_SIZE
         // is 0x4000, main/SAPI.h:28).
         let mut dummy = [0u8; 0x4000];
@@ -165,22 +165,22 @@ pub unsafe extern "C" fn sapi_deactivate_module() {
             }
         }
     }
-    if !(*sg).request_info.auth_user.is_null() {
+    if php_zend_type_core::ptr_is_present((*sg).request_info.auth_user.is_null()) {
         efree((*sg).request_info.auth_user as *mut c_void);
         (*sg).request_info.auth_user = std::ptr::null_mut();
     }
-    if !(*sg).request_info.auth_password.is_null() {
+    if php_zend_type_core::ptr_is_present((*sg).request_info.auth_password.is_null()) {
         efree((*sg).request_info.auth_password as *mut c_void);
         (*sg).request_info.auth_password = std::ptr::null_mut();
     }
-    if !(*sg).request_info.auth_digest.is_null() {
+    if php_zend_type_core::ptr_is_present((*sg).request_info.auth_digest.is_null()) {
         efree((*sg).request_info.auth_digest as *mut c_void);
         (*sg).request_info.auth_digest = std::ptr::null_mut();
     }
-    if !(*sg).request_info.content_type_dup.is_null() {
+    if php_zend_type_core::ptr_is_present((*sg).request_info.content_type_dup.is_null()) {
         efree((*sg).request_info.content_type_dup as *mut c_void);
     }
-    if !(*sg).request_info.current_user.is_null() {
+    if php_zend_type_core::ptr_is_present((*sg).request_info.current_user.is_null()) {
         efree((*sg).request_info.current_user as *mut c_void);
     }
     if let Some(deactivate) = sapi_module.deactivate {
@@ -191,15 +191,15 @@ pub unsafe extern "C" fn sapi_deactivate_module() {
 #[no_mangle]
 pub unsafe extern "C" fn sapi_deactivate_destroy() {
     let sg = &raw mut sapi_globals;
-    if !(*sg).rfc1867_uploaded_files.is_null() {
+    if php_zend_type_core::ptr_is_present((*sg).rfc1867_uploaded_files.is_null()) {
         destroy_uploaded_files_hash();
     }
-    if !(*sg).sapi_headers.mimetype.is_null() {
+    if php_zend_type_core::ptr_is_present((*sg).sapi_headers.mimetype.is_null()) {
         efree((*sg).sapi_headers.mimetype as *mut c_void);
         (*sg).sapi_headers.mimetype = std::ptr::null_mut();
     }
     // sapi_send_headers_free (main/SAPI.c:492-500).
-    if !(*sg).sapi_headers.http_status_line.is_null() {
+    if php_zend_type_core::ptr_is_present((*sg).sapi_headers.http_status_line.is_null()) {
         efree((*sg).sapi_headers.http_status_line as *mut c_void);
         (*sg).sapi_headers.http_status_line = std::ptr::null_mut();
     }
@@ -303,7 +303,7 @@ pub unsafe extern "C" fn php_ini_builder_quoted(
 pub unsafe extern "C" fn php_ini_builder_define(b: *mut php_ini_builder, arg: *const c_char) {
     let len = libc::strlen(arg);
     let val = libc::strchr(arg, b'=' as c_int);
-    if !val.is_null() {
+    if php_zend_type_core::ptr_is_present(val.is_null()) {
         let val = val.add(1);
         let first = *val as u8;
         if !first.is_ascii_alphanumeric() && first != b'"' && first != b'\'' && first != 0 {
@@ -496,7 +496,7 @@ pub unsafe extern "C" fn sapi_add_request_header(
         val,
         val_len as usize,
     );
-    if !buf.is_null() {
+    if php_zend_type_core::ptr_is_present(buf.is_null()) {
         libc::free(buf as *mut c_void);
     }
 }

@@ -2020,7 +2020,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2158,13 +2158,13 @@ unsafe extern "C" fn fcgi_hash_destroy(mut h: *mut fcgi_hash) {
     let mut b: *mut fcgi_hash_buckets = ::core::ptr::null_mut::<fcgi_hash_buckets>();
     let mut p: *mut fcgi_data_seg = ::core::ptr::null_mut::<fcgi_data_seg>();
     b = (*h).buckets;
-    while !b.is_null() {
+    while php_zend_type_core::ptr_is_present(b.is_null()) {
         let mut q: *mut fcgi_hash_buckets = b;
         b = (*b).next as *mut fcgi_hash_buckets;
         free(q as *mut ::core::ffi::c_void);
     }
     p = (*h).data;
-    while !p.is_null() {
+    while php_zend_type_core::ptr_is_present(p.is_null()) {
         let mut q_0: *mut fcgi_data_seg = p;
         p = (*p).next as *mut fcgi_data_seg;
         free(q_0 as *mut ::core::ffi::c_void);
@@ -2247,7 +2247,7 @@ unsafe extern "C" fn fcgi_hash_set(
     let mut idx: ::core::ffi::c_uint = hash_value
         & FCGI_HASH_TABLE_MASK as ::core::ffi::c_uint;
     let mut p: *mut fcgi_hash_bucket = (*h).hash_table[idx as usize];
-    while !p.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    while php_zend_type_core::ptr_is_present(p.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         if ((*p).hash_value == hash_value) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0 && (*p).var_len == var_len
             && memcmp(
@@ -2297,7 +2297,7 @@ unsafe extern "C" fn fcgi_hash_del(
     let mut p: *mut *mut fcgi_hash_bucket = (&raw mut (*h).hash_table
         as *mut *mut fcgi_hash_bucket)
         .offset(idx as isize) as *mut *mut fcgi_hash_bucket;
-    while !(*p).is_null() {
+    while php_zend_type_core::ptr_is_present((*p).is_null()) {
         if (**p).hash_value == hash_value && (**p).var_len == var_len
             && memcmp(
                 (**p).var as *const ::core::ffi::c_void,
@@ -2323,7 +2323,7 @@ unsafe extern "C" fn fcgi_hash_get(
     let mut idx: ::core::ffi::c_uint = hash_value
         & FCGI_HASH_TABLE_MASK as ::core::ffi::c_uint;
     let mut p: *mut fcgi_hash_bucket = (*h).hash_table[idx as usize];
-    while !p.is_null() {
+    while php_zend_type_core::ptr_is_present(p.is_null()) {
         if (*p).hash_value == hash_value && (*p).var_len == var_len
             && memcmp(
                 (*p).var as *const ::core::ffi::c_void,
@@ -2344,8 +2344,8 @@ unsafe extern "C" fn fcgi_hash_apply(
     mut arg: *mut ::core::ffi::c_void,
 ) {
     let mut p: *mut fcgi_hash_bucket = (*h).list;
-    while !p.is_null() {
-        if !(*p).val.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    while php_zend_type_core::ptr_is_present(p.is_null()) {
+        if php_zend_type_core::ptr_is_present((*p).val.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             func
                 .expect(
                     "non-null function pointer",
@@ -2478,7 +2478,7 @@ pub unsafe extern "C" fn fcgi_shutdown() {
         zend_hash_destroy(&raw mut fcgi_mgmt_vars);
     }
     is_fastcgi = 0 as ::core::ffi::c_int;
-    if !allowed_clients.is_null() {
+    if php_zend_type_core::ptr_is_present(allowed_clients.is_null()) {
         free(allowed_clients as *mut ::core::ffi::c_void);
     }
 }
@@ -2514,7 +2514,7 @@ pub unsafe extern "C" fn fcgi_listen(
     let mut sock_len: socklen_t = 0;
     let mut reuse: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
     s = strchr(path, ':' as i32);
-    if !s.is_null() {
+    if php_zend_type_core::ptr_is_present(s.is_null()) {
         port = atoi(s.offset(1 as ::core::ffi::c_int as isize)) as ::core::ffi::c_short;
         if port as ::core::ffi::c_int != 0 as ::core::ffi::c_int
             && (s.offset_from(path) as ::core::ffi::c_long)
@@ -2570,7 +2570,7 @@ pub unsafe extern "C" fn fcgi_listen(
                     &raw mut host as *mut ::core::ffi::c_char,
                 );
             }
-            if hep.is_null() || (*hep).h_addrtype != AF_INET
+            if php_zend_type_core::ptr_is_absent(hep.is_null()) || (*hep).h_addrtype != AF_INET
                 || (*(*hep).h_addr_list.offset(0 as ::core::ffi::c_int as isize))
                     .is_null()
             {
@@ -2667,7 +2667,7 @@ pub unsafe extern "C" fn fcgi_listen(
             ::core::ffi::c_char,
         >();
         let mut n: ::core::ffi::c_int = 0;
-        if !ip.is_null() {
+        if php_zend_type_core::ptr_is_present(ip.is_null()) {
             ip = strdup(ip);
             cur = ip;
             n = 0 as ::core::ffi::c_int;
@@ -2683,9 +2683,9 @@ pub unsafe extern "C" fn fcgi_listen(
             ) as *mut sa_t;
             n = 0 as ::core::ffi::c_int;
             cur = ip;
-            while !cur.is_null() {
+            while php_zend_type_core::ptr_is_present(cur.is_null()) {
                 end = strchr(cur, ',' as i32);
-                if !end.is_null() {
+                if php_zend_type_core::ptr_is_present(end.is_null()) {
                     *end = 0 as ::core::ffi::c_char;
                     end = end.offset(1);
                 }
@@ -2746,7 +2746,7 @@ pub unsafe extern "C" fn fcgi_set_allowed_clients(mut ip: *mut ::core::ffi::c_ch
         ::core::ffi::c_char,
     >();
     let mut n: ::core::ffi::c_int = 0;
-    if !ip.is_null() {
+    if php_zend_type_core::ptr_is_present(ip.is_null()) {
         ip = strdup(ip);
         cur = ip;
         n = 0 as ::core::ffi::c_int;
@@ -2756,7 +2756,7 @@ pub unsafe extern "C" fn fcgi_set_allowed_clients(mut ip: *mut ::core::ffi::c_ch
             }
             cur = cur.offset(1);
         }
-        if !allowed_clients.is_null() {
+        if php_zend_type_core::ptr_is_present(allowed_clients.is_null()) {
             free(allowed_clients as *mut ::core::ffi::c_void);
         }
         allowed_clients = malloc(
@@ -2765,9 +2765,9 @@ pub unsafe extern "C" fn fcgi_set_allowed_clients(mut ip: *mut ::core::ffi::c_ch
         ) as *mut sa_t;
         n = 0 as ::core::ffi::c_int;
         cur = ip;
-        while !cur.is_null() {
+        while php_zend_type_core::ptr_is_present(cur.is_null()) {
             end = strchr(cur, ',' as i32);
-            if !end.is_null() {
+            if php_zend_type_core::ptr_is_present(end.is_null()) {
                 *end = 0 as ::core::ffi::c_char;
                 end = end.offset(1);
             }
@@ -3385,13 +3385,13 @@ unsafe extern "C" fn fcgi_read_request(
             return 0 as ::core::ffi::c_int;
         }
         q = (*req).env.list;
-        while !q.is_null() {
+        while php_zend_type_core::ptr_is_present(q.is_null()) {
             value = zend_hash_str_find(
                 &raw mut fcgi_mgmt_vars,
                 (*q).var,
                 (*q).var_len as size_t,
             ) as *mut zval;
-            if value.is_null() {
+            if php_zend_type_core::ptr_is_absent(value.is_null()) {
                 q = (*q).list_next as *mut fcgi_hash_bucket;
             } else {
                 zlen = (*(*value).value.str_0).len as ::core::ffi::c_uint;
@@ -3616,7 +3616,7 @@ unsafe extern "C" fn fcgi_is_allowed() -> ::core::ffi::c_int {
     if client_sa.sa.sa_family as ::core::ffi::c_int == AF_UNIX {
         return 1 as ::core::ffi::c_int;
     }
-    if allowed_clients.is_null() {
+    if php_zend_type_core::ptr_is_absent(allowed_clients.is_null()) {
         return 1 as ::core::ffi::c_int;
     }
     if client_sa.sa.sa_family as ::core::ffi::c_int == AF_INET {
@@ -3798,7 +3798,7 @@ unsafe extern "C" fn open_packet(
 }
 #[inline]
 unsafe extern "C" fn close_packet(mut req: *mut fcgi_request) {
-    if !(*req).out_hdr.is_null() {
+    if php_zend_type_core::ptr_is_present((*req).out_hdr.is_null()) {
         let mut len: ::core::ffi::c_int = (*req)
             .out_pos
             .offset_from(
@@ -3876,7 +3876,7 @@ pub unsafe extern "C" fn fcgi_write(
     if len <= 0 as ::core::ffi::c_int {
         return 0 as ::core::ffi::c_int;
     }
-    if !(*req).out_hdr.is_null()
+    if php_zend_type_core::ptr_is_present((*req).out_hdr.is_null())
         && (*(*req).out_hdr).type_0 as ::core::ffi::c_uint
             != type_0 as ::core::ffi::c_uint
     {
@@ -3889,7 +3889,7 @@ pub unsafe extern "C" fn fcgi_write(
                 .offset_from(&raw mut (*req).out_buf as *mut ::core::ffi::c_uchar)
                 as ::core::ffi::c_long as usize,
         ) as ::core::ffi::c_int;
-    if (*req).out_hdr.is_null() {
+    if php_zend_type_core::ptr_is_absent((*req).out_hdr.is_null()) {
         limit = (limit as ::core::ffi::c_ulong)
             .wrapping_sub(
                 ::core::mem::size_of::<fcgi_header>() as usize as ::core::ffi::c_ulong,
@@ -3899,7 +3899,7 @@ pub unsafe extern "C" fn fcgi_write(
         }
     }
     if len < limit {
-        if (*req).out_hdr.is_null() {
+        if php_zend_type_core::ptr_is_absent((*req).out_hdr.is_null()) {
             open_packet(req, type_0);
         }
         (*req).out_pos = zend_mempcpy(
@@ -3913,7 +3913,7 @@ pub unsafe extern "C" fn fcgi_write(
             as ::core::ffi::c_int
     {
         if limit > 0 as ::core::ffi::c_int {
-            if (*req).out_hdr.is_null() {
+            if php_zend_type_core::ptr_is_absent((*req).out_hdr.is_null()) {
                 open_packet(req, type_0);
             }
             (*req).out_pos = zend_mempcpy(
@@ -4017,7 +4017,7 @@ pub unsafe extern "C" fn fcgi_finish_request(
 }
 #[no_mangle]
 pub unsafe extern "C" fn fcgi_has_env(mut req: *mut fcgi_request) -> ::core::ffi::c_int {
-    return (!req.is_null() && (*req).has_env != 0) as ::core::ffi::c_int;
+    return (php_zend_type_core::ptr_is_present(req.is_null()) && (*req).has_env != 0) as ::core::ffi::c_int;
 }
 #[no_mangle]
 pub unsafe extern "C" fn fcgi_getenv(
@@ -4026,7 +4026,7 @@ pub unsafe extern "C" fn fcgi_getenv(
     mut var_len: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
     let mut val_len: ::core::ffi::c_uint = 0;
-    if req.is_null() {
+    if php_zend_type_core::ptr_is_absent(req.is_null()) {
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     return fcgi_hash_get(
@@ -4076,10 +4076,10 @@ pub unsafe extern "C" fn fcgi_putenv(
     mut var_len: ::core::ffi::c_int,
     mut val: *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
-    if req.is_null() {
+    if php_zend_type_core::ptr_is_absent(req.is_null()) {
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if val.is_null() {
+    if php_zend_type_core::ptr_is_absent(val.is_null()) {
         fcgi_hash_del(
             &raw mut (*req).env,
             if (var_len < 4 as ::core::ffi::c_int) as ::core::ffi::c_int
@@ -4138,7 +4138,7 @@ pub unsafe extern "C" fn fcgi_quick_putenv(
     mut hash_value: ::core::ffi::c_uint,
     mut val: *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
-    if val.is_null() {
+    if php_zend_type_core::ptr_is_absent(val.is_null()) {
         fcgi_hash_del(
             &raw mut (*req).env,
             hash_value,

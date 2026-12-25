@@ -2492,7 +2492,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2558,7 +2558,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2603,7 +2603,7 @@ unsafe extern "C" fn zend_string_finit(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -2720,7 +2720,7 @@ unsafe extern "C" fn zend_hash_find_ex_ind(
 ) -> *mut zval {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_find_ex(ht, key, known_hash);
-    return if !zv.is_null() && zval_get_type(zv) as ::core::ffi::c_int == IS_INDIRECT {
+    return if php_zend_type_core::ptr_is_present(zv.is_null()) && zval_get_type(zv) as ::core::ffi::c_int == IS_INDIRECT {
         if zval_get_type((*zv).value.zv) as ::core::ffi::c_int != IS_UNDEF {
             (*zv).value.zv
         } else {
@@ -2810,7 +2810,7 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if (*str).s.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         current_block_11 = 16043133900811974731;
     } else {
         len = len.wrapping_add((*(*str).s).len);
@@ -2852,7 +2852,7 @@ unsafe extern "C" fn smart_str_falloc(
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_free_ex(mut str: *mut smart_str, mut persistent: bool) {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         zend_string_release_ex((*str).s as *mut zend_string, persistent);
         (*str).s = ::core::ptr::null_mut::<zend_string>();
     }
@@ -3033,12 +3033,12 @@ pub unsafe extern "C" fn php_register_variable_ex(
     let mut is_array: bool = 0 as ::core::ffi::c_int != 0;
     let mut symtable1: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut use_heap: bool = false;
-    if !track_vars_array.is_null()
+    if php_zend_type_core::ptr_is_present(track_vars_array.is_null())
         && zval_get_type(track_vars_array) as ::core::ffi::c_int == IS_ARRAY
     {
         symtable1 = (*track_vars_array).value.arr as *mut HashTable;
     }
-    if symtable1.is_null() {
+    if php_zend_type_core::ptr_is_absent(symtable1.is_null()) {
         zval_ptr_dtor_nogc(val as *mut zval);
         return;
     }
@@ -3155,12 +3155,12 @@ pub unsafe extern "C" fn php_register_variable_ex(
     }
     if var_len
         == (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as usize).wrapping_sub(1 as usize)
-        && !executor_globals.current_execute_data.is_null()
+        && php_zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null())
     {
         let mut ex: *mut zend_execute_data =
             executor_globals.current_execute_data as *mut zend_execute_data;
-        while !ex.is_null() {
-            if !(*ex).func.is_null()
+        while php_zend_type_core::ptr_is_present(ex.is_null()) {
+            if php_zend_type_core::ptr_is_present((*ex).func.is_null())
                 && (*(*ex).func).common.type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION
             {
                 if (*ex).This.u1.type_info & ZEND_CALL_HAS_SYMBOL_TABLE as uint32_t != 0
@@ -3219,7 +3219,7 @@ pub unsafe extern "C" fn php_register_variable_ex(
             nest_level += 1;
             if nest_level as zend_long > core_globals.max_input_nesting_level {
                 let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-                if !track_vars_array.is_null() {
+                if php_zend_type_core::ptr_is_present(track_vars_array.is_null()) {
                     ht = (*track_vars_array).value.arr as *mut HashTable;
                     zend_symtable_str_del(ht, var, var_len);
                 }
@@ -3263,7 +3263,7 @@ pub unsafe extern "C" fn php_register_variable_ex(
                 index_s = ::core::ptr::null_mut::<::core::ffi::c_char>();
             } else {
                 ip = strchr(ip, ']' as i32);
-                if ip.is_null() {
+                if php_zend_type_core::ptr_is_absent(ip.is_null()) {
                     *index_s.offset(-(1 as ::core::ffi::c_int as isize)) =
                         '_' as i32 as ::core::ffi::c_char;
                     p = index_s;
@@ -3277,7 +3277,7 @@ pub unsafe extern "C" fn php_register_variable_ex(
                         p = p.offset(1);
                     }
                     index_len = 0 as size_t;
-                    if !index.is_null() {
+                    if php_zend_type_core::ptr_is_present(index.is_null()) {
                         index_len = strlen(index);
                     }
                     break;
@@ -3286,14 +3286,14 @@ pub unsafe extern "C" fn php_register_variable_ex(
                     new_idx_len = strlen(index_s);
                 }
             }
-            if index.is_null() {
+            if php_zend_type_core::ptr_is_absent(index.is_null()) {
                 let mut __arr: *mut zend_array = zend_new_array_singleton() as *mut zend_array;
                 let mut __z: *mut zval = &raw mut gpc_element;
                 (*__z).value.arr = __arr as *mut zend_array;
                 (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
                 gpc_element_p =
                     zend_hash_next_index_insert(symtable1, &raw mut gpc_element) as *mut zval;
-                if gpc_element_p.is_null() {
+                if php_zend_type_core::ptr_is_absent(gpc_element_p.is_null()) {
                     zend_array_destroy(gpc_element.value.arr as *mut HashTable);
                     zval_ptr_dtor_nogc(val as *mut zval);
                     if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -3310,7 +3310,7 @@ pub unsafe extern "C" fn php_register_variable_ex(
                     return;
                 }
                 gpc_element_p = zend_symtable_str_find(symtable1, index, index_len) as *mut zval;
-                if gpc_element_p.is_null() {
+                if php_zend_type_core::ptr_is_absent(gpc_element_p.is_null()) {
                     let mut tmp: zval = _zval_struct {
                         value: _zend_value { lval: 0 },
                         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -3363,7 +3363,7 @@ pub unsafe extern "C" fn php_register_variable_ex(
             *ip = 0 as ::core::ffi::c_char;
         }
     }
-    if index.is_null() {
+    if php_zend_type_core::ptr_is_absent(index.is_null()) {
         if zend_hash_next_index_insert(symtable1, val as *mut zval).is_null() {
             zval_ptr_dtor_nogc(val as *mut zval);
         }
@@ -3419,7 +3419,7 @@ unsafe extern "C" fn add_post_var(
         '&' as i32,
         (*var).end.offset_from(start) as ::core::ffi::c_long as size_t,
     ) as *mut ::core::ffi::c_char;
-    if vsep.is_null() {
+    if php_zend_type_core::ptr_is_absent(vsep.is_null()) {
         if !eof {
             (*var).already_scanned =
                 (*var).end.offset_from((*var).ptr) as ::core::ffi::c_long as size_t;
@@ -3433,7 +3433,7 @@ unsafe extern "C" fn add_post_var(
         '=' as i32,
         vsep.offset_from((*var).ptr) as ::core::ffi::c_long as size_t,
     ) as *mut ::core::ffi::c_char;
-    if !ksep.is_null() {
+    if php_zend_type_core::ptr_is_present(ksep.is_null()) {
         *ksep = '\0' as i32 as ::core::ffi::c_char;
         klen = ksep.offset_from((*var).ptr) as ::core::ffi::c_long as size_t;
         ksep = ksep.offset(1);
@@ -3555,7 +3555,7 @@ pub unsafe extern "C" fn php_std_post_handler(
         cnt: 0,
         already_scanned: 0,
     };
-    if !s.is_null()
+    if php_zend_type_core::ptr_is_present(s.is_null())
         && SUCCESS as ::core::ffi::c_int == _php_stream_seek(s, 0 as zend_off_t, SEEK_SET)
     {
         memset(
@@ -11786,7 +11786,7 @@ pub unsafe extern "C" fn php_std_post_handler(
                 break;
             }
         }
-        if !post_data.str_0.s.is_null() {
+        if php_zend_type_core::ptr_is_present(post_data.str_0.s.is_null()) {
             add_post_vars(arr, &raw mut post_data, 1 as ::core::ffi::c_int != 0);
             smart_str_free(&raw mut post_data.str_0);
         }
@@ -11800,7 +11800,7 @@ pub unsafe extern "C" fn php_default_input_filter(
     mut val_len: size_t,
     mut new_val_len: *mut size_t,
 ) -> ::core::ffi::c_uint {
-    if !new_val_len.is_null() {
+    if php_zend_type_core::ptr_is_present(new_val_len.is_null()) {
         *new_val_len = val_len;
     }
     return 1 as ::core::ffi::c_uint;
@@ -11893,7 +11893,7 @@ pub unsafe extern "C" fn php_default_treat_data(
     }
     if arg == PARSE_GET {
         c_var = sapi_globals.request_info.query_string;
-        if !c_var.is_null() && *c_var as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::ptr_is_present(c_var.is_null()) && *c_var as ::core::ffi::c_int != 0 {
             res = _estrdup(c_var);
             free_buffer = 1 as ::core::ffi::c_int;
         } else {
@@ -11901,7 +11901,7 @@ pub unsafe extern "C" fn php_default_treat_data(
         }
     } else if arg == PARSE_COOKIE {
         c_var = sapi_globals.request_info.cookie_data;
-        if !c_var.is_null() && *c_var as ::core::ffi::c_int != 0 {
+        if php_zend_type_core::ptr_is_present(c_var.is_null()) && *c_var as ::core::ffi::c_int != 0 {
             res = _estrdup(c_var);
             free_buffer = 1 as ::core::ffi::c_int;
         } else {
@@ -11911,7 +11911,7 @@ pub unsafe extern "C" fn php_default_treat_data(
         res = str;
         free_buffer = 1 as ::core::ffi::c_int;
     }
-    if res.is_null() {
+    if php_zend_type_core::ptr_is_absent(res.is_null()) {
         return;
     }
     match arg {
@@ -11928,7 +11928,7 @@ pub unsafe extern "C" fn php_default_treat_data(
     var = strtok_r(res, separator, &raw mut strtok_buf);
     let mut max_input_vars: zend_long = 0;
     let mut current_block_93: u64;
-    while !var.is_null() {
+    while php_zend_type_core::ptr_is_present(var.is_null()) {
         let mut val_len: size_t = 0;
         let mut new_val_len: size_t = 0;
         val = strchr(var, '=' as i32);
@@ -11973,7 +11973,7 @@ pub unsafe extern "C" fn php_default_treat_data(
                     );
                     break;
                 } else {
-                    if !val.is_null() {
+                    if php_zend_type_core::ptr_is_present(val.is_null()) {
                         let fresh0 = val;
                         val = val.offset(1);
                         *fresh0 = '\0' as i32 as ::core::ffi::c_char;
@@ -12049,7 +12049,7 @@ unsafe extern "C" fn import_environment_variable(
     };
     let mut idx: zend_ulong = 0;
     p = strchr(env, '=' as i32);
-    if p.is_null() || p == env || valid_environment_name(env, p) == 0 {
+    if php_zend_type_core::ptr_is_absent(p.is_null()) || p == env || valid_environment_name(env, p) == 0 {
         return;
     }
     name_len = p.offset_from(env) as ::core::ffi::c_long as size_t;
@@ -12072,7 +12072,7 @@ unsafe extern "C" fn import_environment_variable(
 }
 unsafe extern "C" fn _php_import_environment_variables(mut array_ptr: *mut zval) {
     let mut env: *mut *mut ::core::ffi::c_char = environ;
-    while !env.is_null() && !(*env).is_null() {
+    while php_zend_type_core::ptr_is_present(env.is_null()) && php_zend_type_core::ptr_is_present((*env).is_null()) {
         import_environment_variable((*array_ptr).value.arr as *mut HashTable, *env);
         env = env.offset(1);
     }
@@ -12101,7 +12101,7 @@ pub unsafe extern "C" fn php_build_argv(
         u2: C2RustUnnamed { next: 0 },
     };
     let mut count: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    if !(sapi_globals.request_info.argc != 0 || !track_vars_array.is_null()) {
+    if !(sapi_globals.request_info.argc != 0 || php_zend_type_core::ptr_is_present(track_vars_array.is_null())) {
         return;
     }
     let mut __arr: *mut zend_array = if 0 != 0 {
@@ -12133,13 +12133,13 @@ pub unsafe extern "C" fn php_build_argv(
             }
             i += 1;
         }
-    } else if !s.is_null() && *s as ::core::ffi::c_int != 0 {
+    } else if php_zend_type_core::ptr_is_present(s.is_null()) && *s as ::core::ffi::c_int != 0 {
         loop {
             let mut space: *const ::core::ffi::c_char = strchr(s, '+' as i32);
             let mut __z_1: *mut zval = &raw mut tmp;
             let mut __s_0: *mut zend_string = zend_string_init(
                 s,
-                if !space.is_null() {
+                if php_zend_type_core::ptr_is_present(space.is_null()) {
                     space.offset_from(s) as ::core::ffi::c_long as size_t
                 } else {
                     strlen(s)
@@ -12153,7 +12153,7 @@ pub unsafe extern "C" fn php_build_argv(
             {
                 zend_string_efree(tmp.value.str_0 as *mut zend_string);
             }
-            if space.is_null() {
+            if php_zend_type_core::ptr_is_absent(space.is_null()) {
                 break;
             }
             s = space.offset(1 as ::core::ffi::c_int as isize);
@@ -12181,7 +12181,7 @@ pub unsafe extern "C" fn php_build_argv(
             &raw mut argc,
         );
     }
-    if !track_vars_array.is_null()
+    if php_zend_type_core::ptr_is_present(track_vars_array.is_null())
         && zval_get_type(track_vars_array) as ::core::ffi::c_int == IS_ARRAY
     {
         zval_addref_p(&raw mut arr);
@@ -12227,7 +12227,7 @@ unsafe extern "C" fn php_register_server_variables() {
             .expect("non-null function pointer")(arr);
     }
     ht = (*arr).value.arr as *mut HashTable;
-    if !sapi_globals.request_info.auth_user.is_null() {
+    if php_zend_type_core::ptr_is_present(sapi_globals.request_info.auth_user.is_null()) {
         let mut _s: *const ::core::ffi::c_char = sapi_globals.request_info.auth_user;
         let mut __z_0: *mut zval = &raw mut tmp;
         let mut __s: *mut zend_string =
@@ -12242,7 +12242,7 @@ unsafe extern "C" fn php_register_server_variables() {
             ht,
         );
     }
-    if !sapi_globals.request_info.auth_password.is_null() {
+    if php_zend_type_core::ptr_is_present(sapi_globals.request_info.auth_password.is_null()) {
         let mut _s_0: *const ::core::ffi::c_char = sapi_globals.request_info.auth_password;
         let mut __z_1: *mut zval = &raw mut tmp;
         let mut __s_0: *mut zend_string =
@@ -12257,7 +12257,7 @@ unsafe extern "C" fn php_register_server_variables() {
             ht,
         );
     }
-    if !sapi_globals.request_info.auth_digest.is_null() {
+    if php_zend_type_core::ptr_is_present(sapi_globals.request_info.auth_digest.is_null()) {
         let mut _s_1: *const ::core::ffi::c_char = sapi_globals.request_info.auth_digest;
         let mut __z_2: *mut zval = &raw mut tmp;
         let mut __s_1: *mut zend_string =
@@ -12338,13 +12338,13 @@ unsafe extern "C" fn php_autoglobal_merge(mut dest: *mut HashTable, mut src: *mu
             string_key = __key;
             src_entry = _z;
             if zval_get_type(src_entry) as ::core::ffi::c_int != IS_ARRAY
-                || !string_key.is_null() && {
+                || php_zend_type_core::ptr_is_present(string_key.is_null()) && {
                     dest_entry = zend_hash_find(dest, string_key as *mut zend_string) as *mut zval;
-                    dest_entry.is_null()
+                    php_zend_type_core::ptr_is_absent(dest_entry.is_null())
                 }
-                || string_key.is_null() && {
+                || php_zend_type_core::ptr_is_absent(string_key.is_null()) && {
                     dest_entry = zend_hash_index_find(dest, num_key) as *mut zval;
-                    dest_entry.is_null()
+                    php_zend_type_core::ptr_is_absent(dest_entry.is_null())
                 }
                 || zval_get_type(dest_entry) as ::core::ffi::c_int != IS_ARRAY
             {
@@ -12352,7 +12352,7 @@ unsafe extern "C" fn php_autoglobal_merge(mut dest: *mut HashTable, mut src: *mu
                 if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
                     zval_addref_p(_pz as *mut zval);
                 }
-                if !string_key.is_null() {
+                if php_zend_type_core::ptr_is_present(string_key.is_null()) {
                     if globals_check == 0
                         || !zend_string_equals_cstr(
                             string_key,
@@ -12413,7 +12413,7 @@ pub unsafe extern "C" fn php_hash_environment() -> zend_result {
     return SUCCESS;
 }
 unsafe extern "C" fn php_auto_globals_create_get(mut name: *mut zend_string) -> bool {
-    if !core_globals.variables_order.is_null()
+    if php_zend_type_core::ptr_is_present(core_globals.variables_order.is_null())
         && (!strchr(core_globals.variables_order, 'G' as i32).is_null()
             || !strchr(core_globals.variables_order, 'g' as i32).is_null())
     {
@@ -12454,11 +12454,11 @@ unsafe extern "C" fn php_auto_globals_create_get(mut name: *mut zend_string) -> 
     return false_0 != 0;
 }
 unsafe extern "C" fn php_auto_globals_create_post(mut name: *mut zend_string) -> bool {
-    if !core_globals.variables_order.is_null()
+    if php_zend_type_core::ptr_is_present(core_globals.variables_order.is_null())
         && (!strchr(core_globals.variables_order, 'P' as i32).is_null()
             || !strchr(core_globals.variables_order, 'p' as i32).is_null())
         && sapi_globals.headers_sent == 0
-        && !sapi_globals.request_info.request_method.is_null()
+        && php_zend_type_core::ptr_is_present(sapi_globals.request_info.request_method.is_null())
         && strcasecmp(
             sapi_globals.request_info.request_method,
             b"POST\0" as *const u8 as *const ::core::ffi::c_char,
@@ -12501,7 +12501,7 @@ unsafe extern "C" fn php_auto_globals_create_post(mut name: *mut zend_string) ->
     return false_0 != 0;
 }
 unsafe extern "C" fn php_auto_globals_create_cookie(mut name: *mut zend_string) -> bool {
-    if !core_globals.variables_order.is_null()
+    if php_zend_type_core::ptr_is_present(core_globals.variables_order.is_null())
         && (!strchr(core_globals.variables_order, 'C' as i32).is_null()
             || !strchr(core_globals.variables_order, 'c' as i32).is_null())
     {
@@ -12582,7 +12582,7 @@ unsafe extern "C" fn check_http_proxy(mut var_table: *mut HashTable) {
     ) {
         let mut local_proxy: *mut ::core::ffi::c_char =
             getenv(b"HTTP_PROXY\0" as *const u8 as *const ::core::ffi::c_char);
-        if local_proxy.is_null() {
+        if php_zend_type_core::ptr_is_absent(local_proxy.is_null()) {
             zend_hash_str_del(
                 var_table,
                 b"HTTP_PROXY\0" as *const u8 as *const ::core::ffi::c_char,
@@ -12612,7 +12612,7 @@ unsafe extern "C" fn check_http_proxy(mut var_table: *mut HashTable) {
     }
 }
 unsafe extern "C" fn php_auto_globals_create_server(mut name: *mut zend_string) -> bool {
-    if !core_globals.variables_order.is_null()
+    if php_zend_type_core::ptr_is_present(core_globals.variables_order.is_null())
         && (!strchr(core_globals.variables_order, 'S' as i32).is_null()
             || !strchr(core_globals.variables_order, 's' as i32).is_null())
     {
@@ -12625,13 +12625,13 @@ unsafe extern "C" fn php_auto_globals_create_server(mut name: *mut zend_string) 
                 *zend_known_strings.offset(ZEND_STR_ARGC as ::core::ffi::c_int as isize),
                 1 as ::core::ffi::c_int != 0,
             ) as *mut zval;
-            if !argc.is_null() && {
+            if php_zend_type_core::ptr_is_present(argc.is_null()) && {
                 argv = zend_hash_find_ex_ind(
                     &raw mut executor_globals.symbol_table,
                     *zend_known_strings.offset(ZEND_STR_ARGV as ::core::ffi::c_int as isize),
                     1 as ::core::ffi::c_int != 0,
                 ) as *mut zval;
-                !argv.is_null()
+                php_zend_type_core::ptr_is_present(argv.is_null())
             } {
                 zval_addref_p(argv as *mut zval);
                 zend_hash_update(
@@ -12720,7 +12720,7 @@ unsafe extern "C" fn php_auto_globals_create_env(mut name: *mut zend_string) -> 
         .offset(4 as ::core::ffi::c_int as isize) as *mut zval;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    if !core_globals.variables_order.is_null()
+    if php_zend_type_core::ptr_is_present(core_globals.variables_order.is_null())
         && (!strchr(core_globals.variables_order, 'E' as i32).is_null()
             || !strchr(core_globals.variables_order, 'e' as i32).is_null())
     {
@@ -12770,12 +12770,12 @@ unsafe extern "C" fn php_auto_globals_create_request(mut name: *mut zend_string)
     let mut __z: *mut zval = &raw mut form_variables;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    if !core_globals.request_order.is_null() {
+    if php_zend_type_core::ptr_is_present(core_globals.request_order.is_null()) {
         p = core_globals.request_order;
     } else {
         p = core_globals.variables_order;
     }
-    while !p.is_null() && *p as ::core::ffi::c_int != 0 {
+    while php_zend_type_core::ptr_is_present(p.is_null()) && *p as ::core::ffi::c_int != 0 {
         match *p as ::core::ffi::c_int {
             103 | 71 => {
                 if _gpc_flags[0 as ::core::ffi::c_int as usize] == 0 {

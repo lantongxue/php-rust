@@ -1862,7 +1862,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1979,7 +1979,7 @@ unsafe extern "C" fn zend_string_frealloc(
             } else {
                 1 as ::core::ffi::c_int
             }) != 0
-                && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -1994,7 +1994,7 @@ unsafe extern "C" fn zend_string_frealloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -2063,7 +2063,7 @@ unsafe extern "C" fn zend_string_ftruncate(
             } else {
                 1 as ::core::ffi::c_int
             }) != 0
-                && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -2078,7 +2078,7 @@ unsafe extern "C" fn zend_string_ftruncate(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -2150,7 +2150,7 @@ unsafe extern "C" fn php_stream_memory_write(
             0 as ::core::ffi::c_int != 0,
             true_0 != 0,
         ) as *mut zend_string;
-        if grown.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_absent(grown.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             return -(1 as ::core::ffi::c_int) as ssize_t;
         }
         (*ms).data = grown;
@@ -2343,7 +2343,7 @@ unsafe extern "C" fn php_stream_memory_set_option(
                         0 as ::core::ffi::c_int != 0,
                         true_0 != 0,
                     ) as *mut zend_string;
-                    if new_data.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if php_zend_type_core::ptr_is_absent(new_data.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                         return PHP_STREAM_OPTION_RETURN_ERR;
                     }
                     (*ms).data = new_data;
@@ -2359,7 +2359,7 @@ unsafe extern "C" fn php_stream_memory_set_option(
                         true_0 != 0,
                     )
                         as *mut zend_string;
-                    if new_data_0.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if php_zend_type_core::ptr_is_absent(new_data_0.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                         return PHP_STREAM_OPTION_RETURN_ERR;
                     }
                     (*ms).data = new_data_0;
@@ -2562,7 +2562,7 @@ pub unsafe extern "C" fn _php_stream_memory_open(
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut ms: *mut php_stream_memory_data = ::core::ptr::null_mut::<php_stream_memory_data>();
     stream = _php_stream_memory_create(mode);
-    if !stream.is_null() {
+    if php_zend_type_core::ptr_is_present(stream.is_null()) {
         ms = (*stream).abstract_0 as *mut php_stream_memory_data;
         (*ms).data = zend_string_copy(buf as *mut zend_string) as *mut zend_string;
     }
@@ -2581,7 +2581,7 @@ unsafe extern "C" fn php_stream_temp_write(
     mut count: size_t,
 ) -> ssize_t {
     let mut ts: *mut php_stream_temp_data = (*stream).abstract_0 as *mut php_stream_temp_data;
-    if (*ts).innerstream.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ts).innerstream.is_null()) {
         return -(1 as ::core::ffi::c_int) as ssize_t;
     }
     if (*(*ts).innerstream).ops == &raw const php_stream_memory_ops {
@@ -2593,7 +2593,7 @@ unsafe extern "C" fn php_stream_temp_write(
                 b"php\0" as *const u8 as *const ::core::ffi::c_char,
                 ::core::ptr::null_mut::<*mut zend_string>(),
             );
-            if file.is_null() {
+            if php_zend_type_core::ptr_is_absent(file.is_null()) {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     E_WARNING,
@@ -2625,7 +2625,7 @@ unsafe extern "C" fn php_stream_temp_read(
 ) -> ssize_t {
     let mut ts: *mut php_stream_temp_data = (*stream).abstract_0 as *mut php_stream_temp_data;
     let mut got: size_t = 0;
-    if (*ts).innerstream.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ts).innerstream.is_null()) {
         return -(1 as ::core::ffi::c_int) as ssize_t;
     }
     got = _php_stream_read((*ts).innerstream, buf, count) as size_t;
@@ -2638,7 +2638,7 @@ unsafe extern "C" fn php_stream_temp_close(
 ) -> ::core::ffi::c_int {
     let mut ts: *mut php_stream_temp_data = (*stream).abstract_0 as *mut php_stream_temp_data;
     let mut ret: ::core::ffi::c_int = 0;
-    if !(*ts).innerstream.is_null() {
+    if php_zend_type_core::ptr_is_present((*ts).innerstream.is_null()) {
         ret = _php_stream_free_enclosed(
             (*ts).innerstream,
             1 as ::core::ffi::c_int
@@ -2653,7 +2653,7 @@ unsafe extern "C" fn php_stream_temp_close(
         ret = 0 as ::core::ffi::c_int;
     }
     zval_ptr_dtor(&raw mut (*ts).meta);
-    if !(*ts).tmpdir.is_null() {
+    if php_zend_type_core::ptr_is_present((*ts).tmpdir.is_null()) {
         _efree((*ts).tmpdir as *mut ::core::ffi::c_void);
     }
     _efree(ts as *mut ::core::ffi::c_void);
@@ -2661,7 +2661,7 @@ unsafe extern "C" fn php_stream_temp_close(
 }
 unsafe extern "C" fn php_stream_temp_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
     let mut ts: *mut php_stream_temp_data = (*stream).abstract_0 as *mut php_stream_temp_data;
-    return if !(*ts).innerstream.is_null() {
+    return if php_zend_type_core::ptr_is_present((*ts).innerstream.is_null()) {
         _php_stream_flush((*ts).innerstream, 0 as ::core::ffi::c_int)
     } else {
         -(1 as ::core::ffi::c_int)
@@ -2675,7 +2675,7 @@ unsafe extern "C" fn php_stream_temp_seek(
 ) -> ::core::ffi::c_int {
     let mut ts: *mut php_stream_temp_data = (*stream).abstract_0 as *mut php_stream_temp_data;
     let mut ret: ::core::ffi::c_int = 0;
-    if (*ts).innerstream.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ts).innerstream.is_null()) {
         *newoffs = -(1 as ::core::ffi::c_int) as zend_off_t;
         return -(1 as ::core::ffi::c_int);
     }
@@ -2693,21 +2693,21 @@ unsafe extern "C" fn php_stream_temp_cast(
     let mut file: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut membuf: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut pos: zend_off_t = 0;
-    if (*ts).innerstream.is_null() {
+    if php_zend_type_core::ptr_is_absent((*ts).innerstream.is_null()) {
         return FAILURE as ::core::ffi::c_int;
     }
     if (*(*ts).innerstream).ops == &raw mut php_stream_stdio_ops as *const php_stream_ops {
         return _php_stream_cast((*ts).innerstream, castas, ret, 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int;
     }
-    if ret.is_null() && castas == PHP_STREAM_AS_STDIO {
+    if php_zend_type_core::ptr_is_absent(ret.is_null()) && castas == PHP_STREAM_AS_STDIO {
         return SUCCESS as ::core::ffi::c_int;
     }
-    if ret.is_null() {
+    if php_zend_type_core::ptr_is_absent(ret.is_null()) {
         return FAILURE as ::core::ffi::c_int;
     }
     file = _php_stream_fopen_tmpfile(0 as ::core::ffi::c_int);
-    if file.is_null() {
+    if php_zend_type_core::ptr_is_absent(file.is_null()) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -2737,7 +2737,7 @@ unsafe extern "C" fn php_stream_temp_stat(
     mut ssb: *mut php_stream_statbuf,
 ) -> ::core::ffi::c_int {
     let mut ts: *mut php_stream_temp_data = (*stream).abstract_0 as *mut php_stream_temp_data;
-    if ts.is_null() || (*ts).innerstream.is_null() {
+    if php_zend_type_core::ptr_is_absent(ts.is_null()) || php_zend_type_core::ptr_is_absent((*ts).innerstream.is_null()) {
         return -(1 as ::core::ffi::c_int);
     }
     return _php_stream_stat((*ts).innerstream, ssb);
@@ -2761,7 +2761,7 @@ unsafe extern "C" fn php_stream_temp_set_option(
             return PHP_STREAM_OPTION_RETURN_OK;
         }
         _ => {
-            if !(*ts).innerstream.is_null() {
+            if php_zend_type_core::ptr_is_present((*ts).innerstream.is_null()) {
                 return _php_stream_set_option((*ts).innerstream, option, value, ptrparam);
             }
             return PHP_STREAM_OPTION_RETURN_NOTIMPL;
@@ -2845,7 +2845,7 @@ pub unsafe extern "C" fn _php_stream_temp_create_ex(
     (*self_0).smax = max_memory_usage;
     (*self_0).mode = mode;
     (*self_0).meta.u1.type_info = IS_UNDEF as uint32_t;
-    if !tmpdir.is_null() {
+    if php_zend_type_core::ptr_is_present(tmpdir.is_null()) {
         (*self_0).tmpdir = _estrdup(tmpdir);
     }
     stream = _php_stream_alloc(
@@ -2881,7 +2881,7 @@ pub unsafe extern "C" fn _php_stream_temp_open(
     let mut ts: *mut php_stream_temp_data = ::core::ptr::null_mut::<php_stream_temp_data>();
     let mut newoffs: zend_off_t = 0;
     stream = _php_stream_temp_create(mode, max_memory_usage);
-    if !stream.is_null() {
+    if php_zend_type_core::ptr_is_present(stream.is_null()) {
         if length != 0 {
             php_stream_temp_write(stream, buf, length);
             php_stream_temp_seek(stream, 0 as zend_off_t, SEEK_SET, &raw mut newoffs);
@@ -2992,7 +2992,7 @@ unsafe extern "C" fn php_stream_url_wrap_rfc2397(
     }
     comma =
         memchr(path as *const ::core::ffi::c_void, ',' as i32, dlen) as *mut ::core::ffi::c_char;
-    if comma.is_null() {
+    if php_zend_type_core::ptr_is_absent(comma.is_null()) {
         php_stream_wrapper_log_error(
             wrapper,
             options,
@@ -3007,7 +3007,7 @@ unsafe extern "C" fn php_stream_url_wrap_rfc2397(
             as *const ::core::ffi::c_char;
         sep = memchr(path as *const ::core::ffi::c_void, '/' as i32, mlen)
             as *const ::core::ffi::c_char;
-        if semi.is_null() && sep.is_null() {
+        if php_zend_type_core::ptr_is_absent(semi.is_null()) && php_zend_type_core::ptr_is_absent(sep.is_null()) {
             php_stream_wrapper_log_error(
                 wrapper,
                 options,
@@ -3027,7 +3027,7 @@ unsafe extern "C" fn php_stream_url_wrap_rfc2397(
         let mut __z: *mut zval = &raw mut meta;
         (*__z).value.arr = __arr as *mut zend_array;
         (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-        if semi.is_null() {
+        if php_zend_type_core::ptr_is_absent(semi.is_null()) {
             add_assoc_stringl(
                 &raw mut meta,
                 b"mediatype\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3035,7 +3035,7 @@ unsafe extern "C" fn php_stream_url_wrap_rfc2397(
                 mlen,
             );
             mlen = 0 as size_t;
-        } else if !sep.is_null() && sep < semi {
+        } else if php_zend_type_core::ptr_is_present(sep.is_null()) && sep < semi {
             plen = semi.offset_from(path) as ::core::ffi::c_long as size_t;
             add_assoc_stringl(
                 &raw mut meta,
@@ -3065,14 +3065,14 @@ unsafe extern "C" fn php_stream_url_wrap_rfc2397(
             );
             return ::core::ptr::null_mut::<php_stream>();
         }
-        while !semi.is_null() && semi == path {
+        while php_zend_type_core::ptr_is_present(semi.is_null()) && semi == path {
             path = path.offset(1);
             mlen = mlen.wrapping_sub(1);
             sep = memchr(path as *const ::core::ffi::c_void, '=' as i32, mlen)
                 as *const ::core::ffi::c_char;
             semi = memchr(path as *const ::core::ffi::c_void, ';' as i32, mlen)
                 as *const ::core::ffi::c_char;
-            if sep.is_null() || !semi.is_null() && semi < sep {
+            if php_zend_type_core::ptr_is_absent(sep.is_null()) || php_zend_type_core::ptr_is_present(semi.is_null()) && semi < sep {
                 if mlen
                     != (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as usize)
                         .wrapping_sub(1 as usize)
@@ -3104,7 +3104,7 @@ unsafe extern "C" fn php_stream_url_wrap_rfc2397(
                 break;
             } else {
                 plen = sep.offset_from(path) as ::core::ffi::c_long as size_t;
-                vlen = (if !semi.is_null() {
+                vlen = (if php_zend_type_core::ptr_is_present(semi.is_null()) {
                     semi.offset_from(sep) as ::core::ffi::c_long as size_t
                 } else {
                     mlen.wrapping_sub(plen)
@@ -3170,7 +3170,7 @@ unsafe extern "C" fn php_stream_url_wrap_rfc2397(
             dlen,
             1 as ::core::ffi::c_int != 0,
         );
-        if base64_comma.is_null() {
+        if php_zend_type_core::ptr_is_absent(base64_comma.is_null()) {
             zval_ptr_dtor(&raw mut meta);
             php_stream_wrapper_log_error(
                 wrapper,
@@ -3190,7 +3190,7 @@ unsafe extern "C" fn php_stream_url_wrap_rfc2397(
         0 as ::core::ffi::c_int,
         !(0 as ::core::ffi::c_uint) as size_t,
     );
-    if !stream.is_null() {
+    if php_zend_type_core::ptr_is_present(stream.is_null()) {
         php_stream_temp_write(stream, comma, ilen);
         php_stream_temp_seek(stream, 0 as zend_off_t, SEEK_SET, &raw mut newoffs);
         vlen = strlen(mode);
@@ -3221,7 +3221,7 @@ unsafe extern "C" fn php_stream_url_wrap_rfc2397(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
     }
-    if !base64_comma.is_null() {
+    if php_zend_type_core::ptr_is_present(base64_comma.is_null()) {
         zend_string_free(base64_comma as *mut zend_string);
     } else {
         _efree(comma as *mut ::core::ffi::c_void);

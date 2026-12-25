@@ -2532,7 +2532,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2602,7 +2602,7 @@ unsafe extern "C" fn zend_hash_add_ptr(
     tmp.value.ptr = pData;
     tmp.u1.type_info = IS_PTR as uint32_t;
     zv = zend_hash_add(ht, key, &raw mut tmp);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL_0;
@@ -2688,13 +2688,13 @@ unsafe extern "C" fn normalize_protected_variable(mut varname: *mut ::core::ffi:
         p = p.offset(1);
     }
     index = strchr(varname, '[' as i32);
-    if !index.is_null() {
+    if php_zend_type_core::ptr_is_present(index.is_null()) {
         index = index.offset(1);
         s = index;
     } else {
         return;
     }
-    while !index.is_null() {
+    while php_zend_type_core::ptr_is_present(index.is_null()) {
         while *index as ::core::ffi::c_int == ' ' as i32
             || *index as ::core::ffi::c_int == '\r' as i32
             || *index as ::core::ffi::c_int == '\n' as i32
@@ -2703,7 +2703,7 @@ unsafe extern "C" fn normalize_protected_variable(mut varname: *mut ::core::ffi:
             index = index.offset(1);
         }
         indexend = strchr(index, ']' as i32);
-        indexend = if !indexend.is_null() {
+        indexend = if php_zend_type_core::ptr_is_present(indexend.is_null()) {
             indexend.offset(1 as ::core::ffi::c_int as isize)
         } else {
             index.offset(strlen(index) as isize)
@@ -3005,7 +3005,7 @@ unsafe extern "C" fn next_line(mut self_0: *mut multipart_buffer) -> *mut ::core
         '\n' as i32,
         (*self_0).bytes_in_buffer as size_t,
     ) as *mut ::core::ffi::c_char;
-    if !ptr.is_null() {
+    if php_zend_type_core::ptr_is_present(ptr.is_null()) {
         if ptr.offset_from(line) as ::core::ffi::c_long > 0 as ::core::ffi::c_long
             && *ptr.offset(-(1 as ::core::ffi::c_int as isize)) as ::core::ffi::c_int == '\r' as i32
         {
@@ -3028,17 +3028,17 @@ unsafe extern "C" fn next_line(mut self_0: *mut multipart_buffer) -> *mut ::core
 }
 unsafe extern "C" fn get_line(mut self_0: *mut multipart_buffer) -> *mut ::core::ffi::c_char {
     let mut ptr: *mut ::core::ffi::c_char = next_line(self_0);
-    if ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
         fill_buffer(self_0);
         ptr = next_line(self_0);
     }
     return ptr;
 }
 unsafe extern "C" fn php_free_hdr_entry(mut h: *mut mime_header_entry) {
-    if !(*h).key.is_null() {
+    if php_zend_type_core::ptr_is_present((*h).key.is_null()) {
         _efree((*h).key as *mut ::core::ffi::c_void);
     }
-    if !(*h).value.is_null() {
+    if php_zend_type_core::ptr_is_present((*h).value.is_null()) {
         _efree((*h).value as *mut ::core::ffi::c_void);
     }
 }
@@ -3049,7 +3049,7 @@ unsafe extern "C" fn find_boundary(
     let mut line: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     loop {
         line = get_line(self_0);
-        if line.is_null() {
+        if php_zend_type_core::ptr_is_absent(line.is_null()) {
             break;
         }
         if strcmp(line, boundary) == 0 {
@@ -3089,7 +3089,7 @@ unsafe extern "C" fn multipart_buffer_headers(
     }
     loop {
         line = get_line(self_0);
-        if !(!line.is_null()
+        if !(php_zend_type_core::ptr_is_present(line.is_null())
             && *line.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int != '\0' as i32)
         {
             current_block = 4488286894823169796;
@@ -3112,8 +3112,8 @@ unsafe extern "C" fn multipart_buffer_headers(
         {
             value = strchr(line, ':' as i32);
         }
-        if !value.is_null() {
-            if !buf_value.c.is_null() && !key.is_null() {
+        if php_zend_type_core::ptr_is_present(value.is_null()) {
+            if php_zend_type_core::ptr_is_present(buf_value.c.is_null()) && php_zend_type_core::ptr_is_present(key.is_null()) {
                 smart_string_0(&raw mut buf_value);
                 entry.key = key;
                 entry.value = buf_value.c;
@@ -3146,7 +3146,7 @@ unsafe extern "C" fn multipart_buffer_headers(
                 );
             }
         } else {
-            if buf_value.c.is_null() {
+            if php_zend_type_core::ptr_is_absent(buf_value.c.is_null()) {
                 continue;
             }
             smart_string_appendl_ex(
@@ -3167,14 +3167,14 @@ unsafe extern "C" fn multipart_buffer_headers(
     }
     match current_block {
         8045175088174514976 => {
-            if !key.is_null() {
+            if php_zend_type_core::ptr_is_present(key.is_null()) {
                 _efree(key as *mut ::core::ffi::c_void);
             }
             smart_string_free_ex(&raw mut buf_value, 0 as ::core::ffi::c_int != 0);
             return 0 as ::core::ffi::c_int;
         }
         _ => {
-            if !buf_value.c.is_null() && !key.is_null() {
+            if php_zend_type_core::ptr_is_present(buf_value.c.is_null()) && php_zend_type_core::ptr_is_present(key.is_null()) {
                 smart_string_0(&raw mut buf_value);
                 entry.key = key;
                 entry.value = buf_value.c;
@@ -3189,11 +3189,11 @@ unsafe extern "C" fn php_mime_get_hdr_value(
     mut key: *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
     let mut entry: *mut mime_header_entry = ::core::ptr::null_mut::<mime_header_entry>();
-    if key.is_null() {
+    if php_zend_type_core::ptr_is_absent(key.is_null()) {
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     entry = zend_llist_get_first(&raw mut header) as *mut mime_header_entry;
-    while !entry.is_null() {
+    while php_zend_type_core::ptr_is_present(entry.is_null()) {
         if strcasecmp((*entry).key, key) == 0 {
             return (*entry).value;
         }
@@ -3393,7 +3393,7 @@ unsafe extern "C" fn php_ap_basename(
 ) -> *mut ::core::ffi::c_char {
     let mut s: *mut ::core::ffi::c_char = strrchr(path, '\\' as i32);
     let mut s2: *mut ::core::ffi::c_char = strrchr(path, '/' as i32);
-    if !s.is_null() && !s2.is_null() {
+    if php_zend_type_core::ptr_is_present(s.is_null()) && php_zend_type_core::ptr_is_present(s2.is_null()) {
         if s > s2 {
             s = s.offset(1);
         } else {
@@ -3401,10 +3401,10 @@ unsafe extern "C" fn php_ap_basename(
             s = s2;
         }
         return s;
-    } else if !s.is_null() {
+    } else if php_zend_type_core::ptr_is_present(s.is_null()) {
         s = s.offset(1);
         return s;
-    } else if !s2.is_null() {
+    } else if php_zend_type_core::ptr_is_present(s2.is_null()) {
         s2 = s2.offset(1);
         return s2;
     }
@@ -3425,7 +3425,7 @@ unsafe extern "C" fn php_ap_memstr(
             *needle.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int,
             len as size_t,
         ) as *mut ::core::ffi::c_char;
-        if ptr.is_null() {
+        if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
             break;
         }
         len = (haystacklen as ::core::ffi::c_long
@@ -3463,9 +3463,9 @@ unsafe extern "C" fn multipart_buffer_read(
         (*self_0).boundary_next_len,
         1 as ::core::ffi::c_int,
     ) as *mut ::core::ffi::c_char;
-    if !bound.is_null() {
+    if php_zend_type_core::ptr_is_present(bound.is_null()) {
         max = bound.offset_from((*self_0).buf_begin) as ::core::ffi::c_long as size_t;
-        if !end.is_null()
+        if php_zend_type_core::ptr_is_present(end.is_null())
             && !php_ap_memstr(
                 (*self_0).buf_begin,
                 (*self_0).bytes_in_buffer,
@@ -3492,7 +3492,7 @@ unsafe extern "C" fn multipart_buffer_read(
             len,
         );
         *buf.offset(len as isize) = 0 as ::core::ffi::c_char;
-        if !bound.is_null()
+        if php_zend_type_core::ptr_is_present(bound.is_null())
             && len > 0 as size_t
             && *buf.offset(len.wrapping_sub(1 as size_t) as isize) as ::core::ffi::c_int
                 == '\r' as i32
@@ -3538,7 +3538,7 @@ unsafe extern "C" fn multipart_buffer_read_body(
                 read_bytes.wrapping_add(1 as size_t),
             )
         }) as *mut ::core::ffi::c_char;
-        if new_out.is_null() {
+        if php_zend_type_core::ptr_is_absent(new_out.is_null()) {
             break;
         }
         out = new_out;
@@ -3549,7 +3549,7 @@ unsafe extern "C" fn multipart_buffer_read_body(
         );
         total_bytes = total_bytes.wrapping_add(read_bytes);
     }
-    if !out.is_null() {
+    if php_zend_type_core::ptr_is_present(out.is_null()) {
         *out.offset(total_bytes as isize) = '\0' as i32 as ::core::ffi::c_char;
     }
     *len = total_bytes;
@@ -3662,7 +3662,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
     let mut _basename: php_rfc1867_basename_t = None;
     let mut count: zend_long = 0 as zend_long;
     if php_rfc1867_encoding_translation.expect("non-null function pointer")() != 0
-        && !internal_encoding.is_null()
+        && php_zend_type_core::ptr_is_present(internal_encoding.is_null())
     {
         getword = php_rfc1867_getword;
         getword_conf = php_rfc1867_getword_conf;
@@ -3721,7 +3721,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
         content_type_dup,
         b"boundary\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    if boundary.is_null() {
+    if php_zend_type_core::ptr_is_absent(boundary.is_null()) {
         let mut content_type_len: ::core::ffi::c_int =
             strlen(content_type_dup) as ::core::ffi::c_int;
         let mut content_type_lcase: *mut ::core::ffi::c_char =
@@ -3731,15 +3731,15 @@ pub unsafe extern "C" fn rfc1867_post_handler(
             content_type_lcase,
             b"boundary\0" as *const u8 as *const ::core::ffi::c_char,
         );
-        if !boundary.is_null() {
+        if php_zend_type_core::ptr_is_present(boundary.is_null()) {
             boundary = content_type_dup
                 .offset(boundary.offset_from(content_type_lcase) as ::core::ffi::c_long as isize);
         }
         _efree(content_type_lcase as *mut ::core::ffi::c_void);
     }
-    if boundary.is_null() || {
+    if php_zend_type_core::ptr_is_absent(boundary.is_null()) || {
         boundary = strchr(boundary, '=' as i32);
-        boundary.is_null()
+        php_zend_type_core::ptr_is_absent(boundary.is_null())
     } {
         if throw_exceptions {
             zend_throw_exception_ex(
@@ -3763,7 +3763,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
     if *boundary.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '"' as i32 {
         boundary = boundary.offset(1);
         boundary_end = strchr(boundary, '"' as i32);
-        if boundary_end.is_null() {
+        if php_zend_type_core::ptr_is_absent(boundary_end.is_null()) {
             if throw_exceptions {
                 zend_throw_exception_ex(
                     zend_ce_request_parse_body_exception,
@@ -3784,7 +3784,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
     } else {
         boundary_end = strpbrk(boundary, b",;\0" as *const u8 as *const ::core::ffi::c_char);
     }
-    if !boundary_end.is_null() {
+    if php_zend_type_core::ptr_is_present(boundary_end.is_null()) {
         *boundary_end.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32 as ::core::ffi::c_char;
         boundary_len =
             boundary_end.offset_from(boundary) as ::core::ffi::c_long as ::core::ffi::c_int;
@@ -3808,7 +3808,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
         None,
         0 as ::core::ffi::c_int != 0,
     );
-    if sapi_globals.rfc1867_uploaded_files.is_null() {
+    if php_zend_type_core::ptr_is_absent(sapi_globals.rfc1867_uploaded_files.is_null()) {
         sapi_globals.rfc1867_uploaded_files = (if 0 != 0 {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _emalloc_8()
@@ -3987,7 +3987,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                     b"Content-Disposition\0" as *const u8 as *const ::core::ffi::c_char
                         as *mut ::core::ffi::c_char,
                 );
-                if cd.is_null() {
+                if php_zend_type_core::ptr_is_absent(cd.is_null()) {
                     current_block = 5854763015135596753;
                     continue;
                 }
@@ -4030,7 +4030,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                             &raw mut cd,
                             ';' as i32 as ::core::ffi::c_char,
                         );
-                        !pair.is_null()
+                        php_zend_type_core::ptr_is_present(pair.is_null())
                     } {
                         let mut key: *mut ::core::ffi::c_char =
                             ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -4074,15 +4074,15 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                         b"name\0" as *const u8 as *const ::core::ffi::c_char,
                                     ) == 0
                                     {
-                                        if !param.is_null() {
+                                        if php_zend_type_core::ptr_is_present(param.is_null()) {
                                             _efree(param as *mut ::core::ffi::c_void);
                                         }
                                         param = getword_conf.expect("non-null function pointer")(
                                             (*mbuff).input_encoding,
                                             pair,
                                         );
-                                        if !(*mbuff).input_encoding.is_null()
-                                            && !internal_encoding.is_null()
+                                        if php_zend_type_core::ptr_is_present((*mbuff).input_encoding.is_null())
+                                            && php_zend_type_core::ptr_is_present(internal_encoding.is_null())
                                         {
                                             let mut new_param: *mut ::core::ffi::c_uchar =
                                                 ::core::ptr::null_mut::<::core::ffi::c_uchar>();
@@ -4106,15 +4106,15 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                         b"filename\0" as *const u8 as *const ::core::ffi::c_char,
                                     ) == 0
                                     {
-                                        if !filename.is_null() {
+                                        if php_zend_type_core::ptr_is_present(filename.is_null()) {
                                             _efree(filename as *mut ::core::ffi::c_void);
                                         }
                                         filename = getword_conf.expect("non-null function pointer")(
                                             (*mbuff).input_encoding,
                                             pair,
                                         );
-                                        if !(*mbuff).input_encoding.is_null()
-                                            && !internal_encoding.is_null()
+                                        if php_zend_type_core::ptr_is_present((*mbuff).input_encoding.is_null())
+                                            && php_zend_type_core::ptr_is_present(internal_encoding.is_null())
                                         {
                                             let mut new_filename: *mut ::core::ffi::c_uchar =
                                                 ::core::ptr::null_mut::<::core::ffi::c_uchar>();
@@ -4147,7 +4147,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                     }
                                 }
                             }
-                            if !key.is_null() {
+                            if php_zend_type_core::ptr_is_present(key.is_null()) {
                                 _efree(key as *mut ::core::ffi::c_void);
                             }
                             _efree(word as *mut ::core::ffi::c_void);
@@ -4158,14 +4158,14 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
-                        if !filename.is_null() {
+                        if php_zend_type_core::ptr_is_present(filename.is_null()) {
                             _efree(filename as *mut ::core::ffi::c_void);
                         }
-                        if !param.is_null() {
+                        if php_zend_type_core::ptr_is_present(param.is_null()) {
                             _efree(param as *mut ::core::ffi::c_void);
                         }
                         current_block = 3918111823007403713;
-                    } else if filename.is_null() && !param.is_null() {
+                    } else if php_zend_type_core::ptr_is_absent(filename.is_null()) && php_zend_type_core::ptr_is_present(param.is_null()) {
                         let mut value_len: size_t = 0;
                         let mut value: *mut ::core::ffi::c_char =
                             multipart_buffer_read_body(mbuff, &raw mut value_len);
@@ -4175,17 +4175,17 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
-                            if !value.is_null() {
+                            if php_zend_type_core::ptr_is_present(value.is_null()) {
                                 _efree(value as *mut ::core::ffi::c_void);
                             }
                             _efree(param as *mut ::core::ffi::c_void);
                             current_block = 3918111823007403713;
                         } else {
-                            if value.is_null() {
+                            if php_zend_type_core::ptr_is_absent(value.is_null()) {
                                 value = _estrdup(b"\0" as *const u8 as *const ::core::ffi::c_char);
                                 value_len = 0 as size_t;
                             }
-                            if !(*mbuff).input_encoding.is_null() && !internal_encoding.is_null() {
+                            if php_zend_type_core::ptr_is_present((*mbuff).input_encoding.is_null()) && php_zend_type_core::ptr_is_present(internal_encoding.is_null()) {
                                 let mut new_value: *mut ::core::ffi::c_uchar =
                                     ::core::ptr::null_mut::<::core::ffi::c_uchar>();
                                 let mut new_value_len: size_t = 0;
@@ -4381,7 +4381,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                 }
                             }
                         }
-                        if param.is_null() && filename.is_null() {
+                        if php_zend_type_core::ptr_is_absent(param.is_null()) && php_zend_type_core::ptr_is_absent(filename.is_null()) {
                             if throw_exceptions {
                                 zend_throw_exception_ex(
                                     zend_ce_request_parse_body_exception,
@@ -4399,7 +4399,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                             }
                             current_block = 3918111823007403713;
                         } else {
-                            if param.is_null() {
+                            if php_zend_type_core::ptr_is_absent(param.is_null()) {
                                 param = (if 0 != 0 {
                                     if 33 as ::core::ffi::c_int <= 8 as ::core::ffi::c_int {
                                         _emalloc_8()
@@ -4713,7 +4713,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                         };
                                     event_file_end.post_bytes_processed =
                                         sapi_globals.read_post_bytes as size_t;
-                                    event_file_end.temp_filename = if !temp_filename.is_null() {
+                                    event_file_end.temp_filename = if php_zend_type_core::ptr_is_present(temp_filename.is_null()) {
                                         &raw mut (*temp_filename).val as *mut ::core::ffi::c_char
                                     } else {
                                         ::core::ptr::null_mut::<::core::ffi::c_char>()
@@ -4739,7 +4739,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                     }
                                 }
                                 if cancel_upload != 0 {
-                                    if !temp_filename.is_null() {
+                                    if php_zend_type_core::ptr_is_present(temp_filename.is_null()) {
                                         if cancel_upload != PHP_UPLOAD_ERROR_E {
                                             unlink(
                                                 &raw mut (*temp_filename).val
@@ -4772,7 +4772,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                 } else {
                                     start_arr = strchr(param, '[' as i32);
                                     is_arr_upload =
-                                        (!start_arr.is_null()
+                                        (php_zend_type_core::ptr_is_present(start_arr.is_null())
                                             && *param
                                                 .offset(strlen(param).wrapping_sub(1 as size_t)
                                                     as isize)
@@ -4781,7 +4781,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                             as ::core::ffi::c_int;
                                     if is_arr_upload != 0 {
                                         array_len = strlen(start_arr);
-                                        if !array_index.is_null() {
+                                        if php_zend_type_core::ptr_is_present(array_index.is_null()) {
                                             _efree(array_index as *mut ::core::ffi::c_void);
                                         }
                                         array_index = _estrndup(
@@ -4831,7 +4831,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                             )
                                             })
                                                 as *mut ::core::ffi::c_char;
-                                        if new_lbuf.is_null() {
+                                        if php_zend_type_core::ptr_is_absent(new_lbuf.is_null()) {
                                             _efree(filename as *mut ::core::ffi::c_void);
                                             _efree(param as *mut ::core::ffi::c_void);
                                             current_block = 3918111823007403713;
@@ -4848,7 +4848,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                         }
                                     }
                                     if is_arr_upload != 0 {
-                                        if !abuf.is_null() {
+                                        if php_zend_type_core::ptr_is_present(abuf.is_null()) {
                                             _efree(abuf as *mut ::core::ffi::c_void);
                                         }
                                         abuf =
@@ -4887,7 +4887,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                         internal_encoding,
                                         filename,
                                     );
-                                    if s.is_null() {
+                                    if php_zend_type_core::ptr_is_absent(s.is_null()) {
                                         s = filename;
                                     }
                                     if is_arr_upload != 0 {
@@ -4955,14 +4955,14 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                                         as *const ::core::ffi::c_char
                                                         as *mut ::core::ffi::c_char,
                                                 );
-                                                cd.is_null()
+                                                php_zend_type_core::ptr_is_absent(cd.is_null())
                                             } {
                                                 cd = b"\0" as *const u8
                                                     as *const ::core::ffi::c_char
                                                     as *mut ::core::ffi::c_char;
                                             } else {
                                                 s = strchr(cd, ';' as i32);
-                                                if !s.is_null() {
+                                                if php_zend_type_core::ptr_is_present(s.is_null()) {
                                                     *s = '\0' as i32 as ::core::ffi::c_char;
                                                 }
                                             }
@@ -4994,7 +4994,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                             ) {
                                                 current_block = 16865856787015282923;
                                             } else {
-                                                if !s.is_null() {
+                                                if php_zend_type_core::ptr_is_present(s.is_null()) {
                                                     *s = ';' as i32 as ::core::ffi::c_char;
                                                 }
                                                 s = b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -5028,7 +5028,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                                                     if !add_protected_variable(lbuf) {
                                                         current_block = 16865856787015282923;
                                                     } else {
-                                                        if !temp_filename.is_null() {
+                                                        if php_zend_type_core::ptr_is_present(temp_filename.is_null()) {
                                                             let mut __z_0: *mut zval =
                                                                 &raw mut zfilename;
                                                             let mut __s: *mut zend_string =
@@ -5233,27 +5233,27 @@ pub unsafe extern "C" fn rfc1867_post_handler(
             &raw mut event_extra_data,
         );
     }
-    if !lbuf.is_null() {
+    if php_zend_type_core::ptr_is_present(lbuf.is_null()) {
         _efree(lbuf as *mut ::core::ffi::c_void);
     }
-    if !abuf.is_null() {
+    if php_zend_type_core::ptr_is_present(abuf.is_null()) {
         _efree(abuf as *mut ::core::ffi::c_void);
     }
-    if !array_index.is_null() {
+    if php_zend_type_core::ptr_is_present(array_index.is_null()) {
         _efree(array_index as *mut ::core::ffi::c_void);
     }
     zend_hash_destroy(&raw mut core_globals.rfc1867_protected_variables);
     zend_llist_destroy(&raw mut header);
-    if !(*mbuff).boundary_next.is_null() {
+    if php_zend_type_core::ptr_is_present((*mbuff).boundary_next.is_null()) {
         _efree((*mbuff).boundary_next as *mut ::core::ffi::c_void);
     }
-    if !(*mbuff).boundary.is_null() {
+    if php_zend_type_core::ptr_is_present((*mbuff).boundary.is_null()) {
         _efree((*mbuff).boundary as *mut ::core::ffi::c_void);
     }
-    if !(*mbuff).buffer.is_null() {
+    if php_zend_type_core::ptr_is_present((*mbuff).buffer.is_null()) {
         _efree((*mbuff).buffer as *mut ::core::ffi::c_void);
     }
-    if !mbuff.is_null() {
+    if php_zend_type_core::ptr_is_present(mbuff.is_null()) {
         _efree(mbuff as *mut ::core::ffi::c_void);
     }
 }
@@ -5279,7 +5279,7 @@ unsafe extern "C" fn smart_string_alloc(
     mut len: size_t,
     mut persistent: bool,
 ) -> size_t {
-    if (*str).c.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if php_zend_type_core::ptr_is_absent((*str).c.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (len >= (*str).a.wrapping_sub((*str).len)) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
@@ -5293,7 +5293,7 @@ unsafe extern "C" fn smart_string_alloc(
 }
 #[inline(always)]
 unsafe extern "C" fn smart_string_free_ex(mut str: *mut smart_string, mut persistent: bool) {
-    if !(*str).c.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).c.is_null()) {
         if persistent as ::core::ffi::c_int != 0 {
             free((*str).c as *mut ::core::ffi::c_void);
         } else {
@@ -5306,7 +5306,7 @@ unsafe extern "C" fn smart_string_free_ex(mut str: *mut smart_string, mut persis
 }
 #[inline(always)]
 unsafe extern "C" fn smart_string_0(mut str: *mut smart_string) {
-    if !(*str).c.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).c.is_null()) {
         *(*str).c.offset((*str).len as isize) = '\0' as i32 as ::core::ffi::c_char;
     }
 }

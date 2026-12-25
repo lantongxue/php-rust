@@ -2287,7 +2287,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2352,7 +2352,7 @@ unsafe extern "C" fn zend_hash_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_find(ht, key);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -2533,7 +2533,7 @@ unsafe extern "C" fn user_stream_create_object(
         (*object).u1.type_info = IS_UNDEF as uint32_t;
         return;
     }
-    if !context.is_null() {
+    if php_zend_type_core::ptr_is_present(context.is_null()) {
         zend_gc_addref(&raw mut (*(*context).res).gc);
         add_property_resource(
             object,
@@ -2546,7 +2546,7 @@ unsafe extern "C" fn user_stream_create_object(
             b"context\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         zval_ptr_dtor(object as *mut zval);
         (*object).u1.type_info = IS_UNDEF as uint32_t;
         return;
@@ -2584,7 +2584,7 @@ unsafe extern "C" fn user_wrapper_opener(
     }; 4];
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut old_in_user_include: bool = false;
-    if !file_globals.user_stream_current_filename.is_null()
+    if php_zend_type_core::ptr_is_present(file_globals.user_stream_current_filename.is_null())
         && strcmp(filename, file_globals.user_stream_current_filename) == 0 as ::core::ffi::c_int
     {
         php_stream_wrapper_log_error(
@@ -2835,7 +2835,7 @@ unsafe extern "C" fn user_wrapper_opener(
                             .val,
                     ) as ::core::ffi::c_int
                         == IS_STRING
-                    && !opened_path.is_null()
+                    && php_zend_type_core::ptr_is_present(opened_path.is_null())
                 {
                     *opened_path = zend_string_copy(
                         (*args[3 as ::core::ffi::c_int as usize].value.ref_0)
@@ -2869,7 +2869,7 @@ unsafe extern "C" fn user_wrapper_opener(
     }
     file_globals.user_stream_current_filename = ::core::ptr::null::<::core::ffi::c_char>();
     core_globals.in_user_include = old_in_user_include;
-    if stream.is_null() {
+    if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         zval_ptr_dtor(&raw mut (*us).object);
         zend_list_delete((*(*us).wrapper).resource);
         _efree(us as *mut ::core::ffi::c_void);
@@ -2909,7 +2909,7 @@ unsafe extern "C" fn user_wrapper_opendir(
         u2: C2RustUnnamed { next: 0 },
     }; 2];
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
-    if !file_globals.user_stream_current_filename.is_null()
+    if php_zend_type_core::ptr_is_present(file_globals.user_stream_current_filename.is_null())
         && strcmp(filename, file_globals.user_stream_current_filename) == 0 as ::core::ffi::c_int
     {
         php_stream_wrapper_log_error(
@@ -3065,7 +3065,7 @@ unsafe extern "C" fn user_wrapper_opendir(
         }
     }
     file_globals.user_stream_current_filename = ::core::ptr::null::<::core::ffi::c_char>();
-    if stream.is_null() {
+    if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         zval_ptr_dtor(&raw mut (*us).object);
         zend_list_delete((*(*us).wrapper).resource);
         _efree(us as *mut ::core::ffi::c_void);
@@ -3197,7 +3197,7 @@ pub unsafe extern "C" fn zif_stream_wrapper_restore(
     global_wrapper_hash = php_stream_get_url_stream_wrappers_hash_global();
     wrapper = zend_hash_find_ptr(global_wrapper_hash, protocol as *mut zend_string)
         as *mut php_stream_wrapper;
-    if wrapper.is_null() {
+    if php_zend_type_core::ptr_is_absent(wrapper.is_null()) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -3623,7 +3623,7 @@ unsafe extern "C" fn statbuf_from_array(
         b"dev\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t).wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !elem.is_null() {
+    if php_zend_type_core::ptr_is_present(elem.is_null()) {
         (*ssb).sb.st_dev = zval_get_long(elem) as __dev_t;
     }
     elem = zend_hash_str_find(
@@ -3631,7 +3631,7 @@ unsafe extern "C" fn statbuf_from_array(
         b"ino\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t).wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !elem.is_null() {
+    if php_zend_type_core::ptr_is_present(elem.is_null()) {
         (*ssb).sb.st_ino = zval_get_long(elem) as __ino_t;
     }
     elem = zend_hash_str_find(
@@ -3639,7 +3639,7 @@ unsafe extern "C" fn statbuf_from_array(
         b"mode\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t).wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !elem.is_null() {
+    if php_zend_type_core::ptr_is_present(elem.is_null()) {
         (*ssb).sb.st_mode = zval_get_long(elem) as __mode_t;
     }
     elem = zend_hash_str_find(
@@ -3647,7 +3647,7 @@ unsafe extern "C" fn statbuf_from_array(
         b"nlink\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t).wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !elem.is_null() {
+    if php_zend_type_core::ptr_is_present(elem.is_null()) {
         (*ssb).sb.st_nlink = zval_get_long(elem) as __nlink_t;
     }
     elem = zend_hash_str_find(
@@ -3655,7 +3655,7 @@ unsafe extern "C" fn statbuf_from_array(
         b"uid\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t).wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !elem.is_null() {
+    if php_zend_type_core::ptr_is_present(elem.is_null()) {
         (*ssb).sb.st_uid = zval_get_long(elem) as __uid_t;
     }
     elem = zend_hash_str_find(
@@ -3663,7 +3663,7 @@ unsafe extern "C" fn statbuf_from_array(
         b"gid\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t).wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !elem.is_null() {
+    if php_zend_type_core::ptr_is_present(elem.is_null()) {
         (*ssb).sb.st_gid = zval_get_long(elem) as __gid_t;
     }
     elem = zend_hash_str_find(
@@ -3671,7 +3671,7 @@ unsafe extern "C" fn statbuf_from_array(
         b"rdev\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t).wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !elem.is_null() {
+    if php_zend_type_core::ptr_is_present(elem.is_null()) {
         (*ssb).sb.st_rdev = zval_get_long(elem) as __dev_t;
     }
     elem = zend_hash_str_find(
@@ -3679,7 +3679,7 @@ unsafe extern "C" fn statbuf_from_array(
         b"size\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t).wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !elem.is_null() {
+    if php_zend_type_core::ptr_is_present(elem.is_null()) {
         (*ssb).sb.st_size = zval_get_long(elem) as __off_t;
     }
     elem = zend_hash_str_find(
@@ -3687,7 +3687,7 @@ unsafe extern "C" fn statbuf_from_array(
         b"atime\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t).wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !elem.is_null() {
+    if php_zend_type_core::ptr_is_present(elem.is_null()) {
         (*ssb).sb.st_atim.tv_sec = zval_get_long(elem) as __time_t;
     }
     elem = zend_hash_str_find(
@@ -3695,7 +3695,7 @@ unsafe extern "C" fn statbuf_from_array(
         b"mtime\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t).wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !elem.is_null() {
+    if php_zend_type_core::ptr_is_present(elem.is_null()) {
         (*ssb).sb.st_mtim.tv_sec = zval_get_long(elem) as __time_t;
     }
     elem = zend_hash_str_find(
@@ -3703,7 +3703,7 @@ unsafe extern "C" fn statbuf_from_array(
         b"ctime\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t).wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !elem.is_null() {
+    if php_zend_type_core::ptr_is_present(elem.is_null()) {
         (*ssb).sb.st_ctim.tv_sec = zval_get_long(elem) as __time_t;
     }
     elem = zend_hash_str_find(
@@ -3711,7 +3711,7 @@ unsafe extern "C" fn statbuf_from_array(
         b"blksize\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t).wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !elem.is_null() {
+    if php_zend_type_core::ptr_is_present(elem.is_null()) {
         (*ssb).sb.st_blksize = zval_get_long(elem) as __blksize_t;
     }
     elem = zend_hash_str_find(
@@ -3719,7 +3719,7 @@ unsafe extern "C" fn statbuf_from_array(
         b"blocks\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t).wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if !elem.is_null() {
+    if php_zend_type_core::ptr_is_present(elem.is_null()) {
         (*ssb).sb.st_blocks = zval_get_long(elem) as __blkcnt_t;
     }
 }
@@ -4058,7 +4058,7 @@ unsafe extern "C" fn user_stream_set_option(
         (*__z_2).value.lval = tv.tv_usec as zend_long;
         (*__z_2).u1.type_info = IS_LONG as uint32_t;
     } else if option == PHP_STREAM_OPTION_READ_BUFFER || option == PHP_STREAM_OPTION_WRITE_BUFFER {
-        if !ptrparam.is_null() {
+        if php_zend_type_core::ptr_is_present(ptrparam.is_null()) {
             let mut __z_3: *mut zval =
                 (&raw mut args as *mut zval).offset(2 as ::core::ffi::c_int as isize) as *mut zval;
             (*__z_3).value.lval = *(ptrparam as *mut ::core::ffi::c_long) as zend_long;
@@ -4486,7 +4486,7 @@ unsafe extern "C" fn user_wrapper_metadata(
                 (&raw mut args as *mut zval).offset(2 as ::core::ffi::c_int as isize) as *mut zval;
             (*__z).value.arr = __arr as *mut zend_array;
             (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-            if !value.is_null() {
+            if php_zend_type_core::ptr_is_present(value.is_null()) {
                 let mut newtime: *mut utimbuf = value as *mut utimbuf;
                 add_index_long(
                     (&raw mut args as *mut zval).offset(2 as ::core::ffi::c_int as isize)
@@ -4822,7 +4822,7 @@ unsafe extern "C" fn php_userstreamop_cast(
     }; 1];
     let mut intstream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut ret: ::core::ffi::c_int = FAILURE as ::core::ffi::c_int;
-    let mut report_errors: bool = !retptr.is_null();
+    let mut report_errors: bool = php_zend_type_core::ptr_is_present(retptr.is_null());
     match castas {
         PHP_STREAM_AS_FD_FOR_SELECT => {
             let mut __z: *mut zval =
@@ -4872,7 +4872,7 @@ unsafe extern "C" fn php_userstreamop_cast(
                 php_file_le_stream(),
                 php_file_le_pstream(),
             ) as *mut php_stream;
-            if intstream.is_null() {
+            if php_zend_type_core::ptr_is_absent(intstream.is_null()) {
                 if report_errors {
                     php_error_docref(
                         ::core::ptr::null::<::core::ffi::c_char>(),

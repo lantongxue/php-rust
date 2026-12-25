@@ -339,7 +339,7 @@ unsafe extern "C" fn globexp1(
         return glob0(pattern, pglob, limitp);
     }
     ptr = g_strchr(ptr, LBRACE) as *const Char;
-    if !ptr.is_null() {
+    if php_zend_type_core::ptr_is_present(ptr.is_null()) {
         return globexp2(ptr, pattern, pglob, limitp);
     }
     return glob0(pattern, pglob, limitp);
@@ -512,7 +512,7 @@ unsafe extern "C" fn globtilde(
         == EOS
     {
         h = getenv(b"HOME\0" as *const u8 as *const ::core::ffi::c_char);
-        if h.is_null() {
+        if php_zend_type_core::ptr_is_absent(h.is_null()) {
             getpwuid_r(
                 getuid(),
                 &raw mut pwstore,
@@ -520,7 +520,7 @@ unsafe extern "C" fn globtilde(
                 ::core::mem::size_of::<[::core::ffi::c_char; 4096]>() as size_t,
                 &raw mut pwd,
             );
-            if pwd.is_null() {
+            if php_zend_type_core::ptr_is_absent(pwd.is_null()) {
                 return pattern;
             } else {
                 h = (*pwd).pw_dir;
@@ -534,7 +534,7 @@ unsafe extern "C" fn globtilde(
             ::core::mem::size_of::<[::core::ffi::c_char; 4096]>() as size_t,
             &raw mut pwd,
         );
-        if pwd.is_null() {
+        if php_zend_type_core::ptr_is_absent(pwd.is_null()) {
             return pattern;
         } else {
             h = (*pwd).pw_dir;
@@ -596,14 +596,14 @@ unsafe extern "C" fn g_charclass(
     let mut cc: *const cclass = ::core::ptr::null::<cclass>();
     let mut len: size_t = 0;
     colon = g_strchr(pattern, ':' as i32);
-    if colon.is_null()
+    if php_zend_type_core::ptr_is_absent(colon.is_null())
         || *colon.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int != ']' as i32
     {
         return 1 as ::core::ffi::c_int;
     }
     len = colon.offset_from(pattern) as ::core::ffi::c_long as size_t;
     cc = &raw const cclasses as *const cclass as *const cclass;
-    while !(*cc).name.is_null() {
+    while php_zend_type_core::ptr_is_present((*cc).name.is_null()) {
         if g_strncmp(pattern, (*cc).name, len) == 0
             && *(*cc).name.offset(len as isize) as ::core::ffi::c_int == '\0' as i32
         {
@@ -611,7 +611,7 @@ unsafe extern "C" fn g_charclass(
         }
         cc = cc.offset(1);
     }
-    if (*cc).name.is_null() {
+    if php_zend_type_core::ptr_is_absent((*cc).name.is_null()) {
         return -(1 as ::core::ffi::c_int);
     }
     let fresh50 = bufnext;
@@ -796,7 +796,7 @@ unsafe extern "C" fn glob0(
             let mut o: size_t = (*pglob).gl_offs.wrapping_add(oldpathc);
             path_stat = calloc(n, ::core::mem::size_of::<glob_path_stat>() as size_t)
                 as *mut glob_path_stat;
-            if path_stat.is_null() {
+            if php_zend_type_core::ptr_is_absent(path_stat.is_null()) {
                 return PHP_GLOB_NOSPACE;
             }
             i = 0 as size_t;
@@ -1032,7 +1032,7 @@ unsafe extern "C" fn glob3(
     *pathend = EOS as Char;
     *__errno_location() = 0 as ::core::ffi::c_int;
     dirp = g_opendir(pathbuf, pglob);
-    if dirp.is_null() {
+    if php_zend_type_core::ptr_is_absent(dirp.is_null()) {
         if (*pglob).gl_errfunc.is_some() {
             if g_Ctoc(
                 pathbuf,
@@ -1067,7 +1067,7 @@ unsafe extern "C" fn glob3(
     loop {
         dp = Some(readdirfunc.expect("non-null function pointer"))
             .expect("non-null function pointer")(dirp as *mut ::core::ffi::c_void);
-        if dp.is_null() {
+        if php_zend_type_core::ptr_is_absent(dp.is_null()) {
             break;
         }
         let mut sc: *mut uint8_t = ::core::ptr::null_mut::<uint8_t>();
@@ -1164,8 +1164,8 @@ unsafe extern "C" fn globextend(
             newn,
             ::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t,
         ) as *mut *mut ::core::ffi::c_char;
-        if !pathv.is_null() {
-            if (*pglob).gl_pathv.is_null() && (*pglob).gl_offs > 0 as size_t {
+        if php_zend_type_core::ptr_is_present(pathv.is_null()) {
+            if php_zend_type_core::ptr_is_absent((*pglob).gl_pathv.is_null()) && (*pglob).gl_offs > 0 as size_t {
                 pathv = pathv.offset((*pglob).gl_offs as isize);
                 i = (*pglob).gl_offs;
                 while i > 0 as size_t {
@@ -1181,10 +1181,10 @@ unsafe extern "C" fn globextend(
                     newn,
                     ::core::mem::size_of::<*mut zend_stat_t>() as size_t,
                 ) as *mut *mut zend_stat_t;
-                if statv.is_null() {
+                if php_zend_type_core::ptr_is_absent(statv.is_null()) {
                     current_block = 380327443590927477;
                 } else {
-                    if (*pglob).gl_statv.is_null() && (*pglob).gl_offs > 0 as size_t {
+                    if php_zend_type_core::ptr_is_absent((*pglob).gl_statv.is_null()) && (*pglob).gl_offs > 0 as size_t {
                         statv = statv.offset((*pglob).gl_offs as isize);
                         i = (*pglob).gl_offs;
                         while i > 0 as size_t {
@@ -1194,7 +1194,7 @@ unsafe extern "C" fn globextend(
                         }
                     }
                     (*pglob).gl_statv = statv;
-                    if sb.is_null() {
+                    if php_zend_type_core::ptr_is_absent(sb.is_null()) {
                         let ref mut fresh24 = *statv
                             .offset((*pglob).gl_offs.wrapping_add((*pglob).gl_pathc) as isize);
                         *fresh24 = ::core::ptr::null_mut::<zend_stat_t>();
@@ -1214,7 +1214,7 @@ unsafe extern "C" fn globextend(
                             .offset((*pglob).gl_offs.wrapping_add((*pglob).gl_pathc) as isize);
                         *fresh25 = malloc(::core::mem::size_of::<zend_stat_t>() as size_t)
                             as *mut zend_stat_t;
-                        if (*fresh25).is_null() {
+                        if php_zend_type_core::ptr_is_absent((*fresh25).is_null()) {
                             current_block = 3791928179738306509;
                         } else {
                             memcpy(
@@ -1261,7 +1261,7 @@ unsafe extern "C" fn globextend(
                             len = p.offset_from(path) as ::core::ffi::c_long as size_t;
                             (*limitp).glim_malloc = (*limitp).glim_malloc.wrapping_add(len);
                             copy = malloc(len) as *mut ::core::ffi::c_char;
-                            if !copy.is_null() {
+                            if php_zend_type_core::ptr_is_present(copy.is_null()) {
                                 if g_Ctoc(path, copy, len) != 0 {
                                     free(copy as *mut ::core::ffi::c_void);
                                     return -(1 as ::core::ffi::c_int);
@@ -1290,7 +1290,7 @@ unsafe extern "C" fn globextend(
                         }
                         _ => {}
                     }
-                    return if copy.is_null() {
+                    return if php_zend_type_core::ptr_is_absent(copy.is_null()) {
                         PHP_GLOB_NOSPACE
                     } else {
                         0 as ::core::ffi::c_int
@@ -1301,11 +1301,11 @@ unsafe extern "C" fn globextend(
     }
     i = (*pglob).gl_offs;
     while i < newn.wrapping_sub(2 as size_t) {
-        if !(*pglob).gl_pathv.is_null() && !(*(*pglob).gl_pathv.offset(i as isize)).is_null() {
+        if php_zend_type_core::ptr_is_present((*pglob).gl_pathv.is_null()) && !(*(*pglob).gl_pathv.offset(i as isize)).is_null() {
             free(*(*pglob).gl_pathv.offset(i as isize) as *mut ::core::ffi::c_void);
         }
         if (*pglob).gl_flags & PHP_GLOB_KEEPSTAT != 0 as ::core::ffi::c_int
-            && !(*pglob).gl_pathv.is_null()
+            && php_zend_type_core::ptr_is_present((*pglob).gl_pathv.is_null())
             && !(*(*pglob).gl_pathv.offset(i as isize)).is_null()
         {
             free(*(*pglob).gl_statv.offset(i as isize) as *mut ::core::ffi::c_void);
@@ -1419,7 +1419,7 @@ unsafe extern "C" fn match_0(
         } else if *name as ::core::ffi::c_int == EOS {
             return 1 as ::core::ffi::c_int;
         }
-        if nextn.is_null() {
+        if php_zend_type_core::ptr_is_absent(nextn.is_null()) {
             break;
         }
         pat = nextp;
@@ -1431,7 +1431,7 @@ unsafe extern "C" fn match_0(
 pub unsafe extern "C" fn php_globfree(mut pglob: *mut php_glob_t) {
     let mut i: size_t = 0;
     let mut pp: *mut *mut ::core::ffi::c_char = ::core::ptr::null_mut::<*mut ::core::ffi::c_char>();
-    if !(*pglob).gl_pathv.is_null() {
+    if php_zend_type_core::ptr_is_present((*pglob).gl_pathv.is_null()) {
         pp = (*pglob).gl_pathv.offset((*pglob).gl_offs as isize);
         i = (*pglob).gl_pathc;
         loop {
@@ -1446,7 +1446,7 @@ pub unsafe extern "C" fn php_globfree(mut pglob: *mut php_glob_t) {
         free((*pglob).gl_pathv as *mut ::core::ffi::c_void);
         (*pglob).gl_pathv = ::core::ptr::null_mut::<*mut ::core::ffi::c_char>();
     }
-    if !(*pglob).gl_statv.is_null() {
+    if php_zend_type_core::ptr_is_present((*pglob).gl_statv.is_null()) {
         i = 0 as size_t;
         while i < (*pglob).gl_pathc {
             free(*(*pglob).gl_statv.offset(i as isize) as *mut ::core::ffi::c_void);

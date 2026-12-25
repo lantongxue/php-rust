@@ -1462,7 +1462,7 @@ pub unsafe extern "C" fn php_default_post_reader() {
         b"POST\0" as *const u8 as *const ::core::ffi::c_char,
     ) == 0
     {
-        if sapi_globals.request_info.post_entry.is_null() {
+        if php_zend_type_core::ptr_is_absent(sapi_globals.request_info.post_entry.is_null()) {
             sapi_read_standard_form_data();
         }
     }

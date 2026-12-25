@@ -155,10 +155,10 @@ pub unsafe extern "C" fn php_getopt(
     static mut prev_optarg: *mut *mut ::core::ffi::c_char =
         ::core::ptr::null::<*mut ::core::ffi::c_char>() as *mut *mut ::core::ffi::c_char;
     php_optidx = -(1 as ::core::ffi::c_int);
-    if !optarg.is_null() {
+    if php_zend_type_core::ptr_is_present(optarg.is_null()) {
         *optarg = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if !prev_optarg.is_null() && prev_optarg != optarg {
+    if php_zend_type_core::ptr_is_present(prev_optarg.is_null()) && prev_optarg != optarg {
         optchr = 0 as ::core::ffi::c_int;
         dash = 0 as ::core::ffi::c_int;
     }
@@ -199,7 +199,7 @@ pub unsafe extern "C" fn php_getopt(
             '=' as i32,
             arg_end.wrapping_sub(arg_start as size_t),
         ) as *const ::core::ffi::c_char;
-        if !pos.is_null() {
+        if php_zend_type_core::ptr_is_present(pos.is_null()) {
             arg_end = pos.offset_from((*argv.offset(*optind as isize)).offset(arg_start as isize)
                 as *mut ::core::ffi::c_char) as ::core::ffi::c_long as size_t;
             arg_start += 1;

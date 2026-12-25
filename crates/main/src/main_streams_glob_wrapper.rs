@@ -1729,7 +1729,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1771,13 +1771,13 @@ pub unsafe extern "C" fn _php_glob_stream_get_path(
     mut plen: *mut size_t,
 ) -> *mut ::core::ffi::c_char {
     let mut pglob: *mut glob_s_t = (*stream).abstract_0 as *mut glob_s_t;
-    if !pglob.is_null() && !(*pglob).path.is_null() {
-        if !plen.is_null() {
+    if php_zend_type_core::ptr_is_present(pglob.is_null()) && php_zend_type_core::ptr_is_present((*pglob).path.is_null()) {
+        if php_zend_type_core::ptr_is_present(plen.is_null()) {
             *plen = (*pglob).path_len;
         }
         return (*pglob).path;
     } else {
-        if !plen.is_null() {
+        if php_zend_type_core::ptr_is_present(plen.is_null()) {
             *plen = 0 as size_t;
         }
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -1789,13 +1789,13 @@ pub unsafe extern "C" fn _php_glob_stream_get_pattern(
     mut plen: *mut size_t,
 ) -> *mut ::core::ffi::c_char {
     let mut pglob: *mut glob_s_t = (*stream).abstract_0 as *mut glob_s_t;
-    if !pglob.is_null() && !(*pglob).pattern.is_null() {
-        if !plen.is_null() {
+    if php_zend_type_core::ptr_is_present(pglob.is_null()) && php_zend_type_core::ptr_is_present((*pglob).pattern.is_null()) {
+        if php_zend_type_core::ptr_is_present(plen.is_null()) {
             *plen = (*pglob).pattern_len;
         }
         return (*pglob).pattern;
     } else {
-        if !plen.is_null() {
+        if php_zend_type_core::ptr_is_present(plen.is_null()) {
             *plen = 0 as size_t;
         }
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -1817,13 +1817,13 @@ pub unsafe extern "C" fn _php_glob_stream_get_count(
     mut pflags: *mut ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     let mut pglob: *mut glob_s_t = (*stream).abstract_0 as *mut glob_s_t;
-    if !pglob.is_null() {
-        if !pflags.is_null() {
+    if php_zend_type_core::ptr_is_present(pglob.is_null()) {
+        if php_zend_type_core::ptr_is_present(pflags.is_null()) {
             *pflags = (*pglob).flags;
         }
         return php_glob_stream_get_result_count(pglob);
     } else {
-        if !pflags.is_null() {
+        if php_zend_type_core::ptr_is_present(pflags.is_null()) {
             *pflags = 0 as ::core::ffi::c_int;
         }
         return 0 as ::core::ffi::c_int;
@@ -1838,12 +1838,12 @@ unsafe extern "C" fn php_glob_stream_path_split(
     let mut pos: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut gpath: *const ::core::ffi::c_char = path;
     pos = strrchr(path, '/' as i32);
-    if !pos.is_null() {
+    if php_zend_type_core::ptr_is_present(pos.is_null()) {
         path = pos.offset(1 as ::core::ffi::c_int as isize);
     }
     *p_file = path;
     if get_path != 0 {
-        if !(*pglob).path.is_null() {
+        if php_zend_type_core::ptr_is_present((*pglob).path.is_null()) {
             _efree((*pglob).path as *mut ::core::ffi::c_void);
         }
         if path.offset_from(gpath) as ::core::ffi::c_long > 1 as ::core::ffi::c_long {
@@ -1863,11 +1863,11 @@ unsafe extern "C" fn php_glob_stream_read(
     let mut path: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut glob_result_count: ::core::ffi::c_int = 0;
     let mut index: size_t = 0;
-    if count == ::core::mem::size_of::<php_stream_dirent>() as usize && !pglob.is_null() {
+    if count == ::core::mem::size_of::<php_stream_dirent>() as usize && php_zend_type_core::ptr_is_present(pglob.is_null()) {
         glob_result_count = php_glob_stream_get_result_count(pglob);
         if (*pglob).index < glob_result_count as size_t {
             index = if (*pglob).open_basedir_used as ::core::ffi::c_int != 0
-                && !(*pglob).open_basedir_indexmap.is_null()
+                && php_zend_type_core::ptr_is_present((*pglob).open_basedir_indexmap.is_null())
             {
                 *(*pglob)
                     .open_basedir_indexmap
@@ -1899,7 +1899,7 @@ unsafe extern "C" fn php_glob_stream_read(
             return ::core::mem::size_of::<php_stream_dirent>() as ssize_t;
         }
         (*pglob).index = glob_result_count as size_t;
-        if !(*pglob).path.is_null() {
+        if php_zend_type_core::ptr_is_present((*pglob).path.is_null()) {
             _efree((*pglob).path as *mut ::core::ffi::c_void);
             (*pglob).path = ::core::ptr::null_mut::<::core::ffi::c_char>();
         }
@@ -1911,16 +1911,16 @@ unsafe extern "C" fn php_glob_stream_close(
     mut close_handle: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     let mut pglob: *mut glob_s_t = (*stream).abstract_0 as *mut glob_s_t;
-    if !pglob.is_null() {
+    if php_zend_type_core::ptr_is_present(pglob.is_null()) {
         (*pglob).index = 0 as size_t;
         php_globfree(&raw mut (*pglob).glob);
-        if !(*pglob).path.is_null() {
+        if php_zend_type_core::ptr_is_present((*pglob).path.is_null()) {
             _efree((*pglob).path as *mut ::core::ffi::c_void);
         }
-        if !(*pglob).pattern.is_null() {
+        if php_zend_type_core::ptr_is_present((*pglob).pattern.is_null()) {
             _efree((*pglob).pattern as *mut ::core::ffi::c_void);
         }
-        if !(*pglob).open_basedir_indexmap.is_null() {
+        if php_zend_type_core::ptr_is_present((*pglob).open_basedir_indexmap.is_null()) {
             _efree((*pglob).open_basedir_indexmap as *mut ::core::ffi::c_void);
         }
     }
@@ -1934,9 +1934,9 @@ unsafe extern "C" fn php_glob_stream_rewind(
     mut newoffs: *mut zend_off_t,
 ) -> ::core::ffi::c_int {
     let mut pglob: *mut glob_s_t = (*stream).abstract_0 as *mut glob_s_t;
-    if !pglob.is_null() {
+    if php_zend_type_core::ptr_is_present(pglob.is_null()) {
         (*pglob).index = 0 as size_t;
-        if !(*pglob).path.is_null() {
+        if php_zend_type_core::ptr_is_present((*pglob).path.is_null()) {
             _efree((*pglob).path as *mut ::core::ffi::c_void);
             (*pglob).path = ::core::ptr::null_mut::<::core::ffi::c_char>();
         }
@@ -1998,7 +1998,7 @@ unsafe extern "C" fn php_glob_stream_opener(
             (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as usize).wrapping_sub(1 as usize)
                 as isize,
         );
-        if !opened_path.is_null() {
+        if php_zend_type_core::ptr_is_present(opened_path.is_null()) {
             *opened_path = zend_string_init(path, strlen(path), 0 as ::core::ffi::c_int != 0)
                 as *mut zend_string;
         }
@@ -2026,7 +2026,7 @@ unsafe extern "C" fn php_glob_stream_opener(
                 0 as ::core::ffi::c_int,
             ) == 0
             {
-                if (*pglob).open_basedir_indexmap.is_null() {
+                if php_zend_type_core::ptr_is_absent((*pglob).open_basedir_indexmap.is_null()) {
                     (*pglob).open_basedir_indexmap = _safe_emalloc(
                         (*pglob).glob.gl_pathc,
                         ::core::mem::size_of::<size_t>() as size_t,
@@ -2043,7 +2043,7 @@ unsafe extern "C" fn php_glob_stream_opener(
     }
     pos = path;
     tmp = strrchr(pos, '/' as i32);
-    if !tmp.is_null() {
+    if php_zend_type_core::ptr_is_present(tmp.is_null()) {
         pos = tmp.offset(1 as ::core::ffi::c_int as isize);
     }
     (*pglob).pattern_len = strlen(pos);
