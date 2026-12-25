@@ -4087,7 +4087,7 @@ pub unsafe extern "C" fn php_stat(
                     ::core::mem::size_of::<php_stream_statbuf>() as size_t,
                 );
             }
-            if flags & PHP_STREAM_URL_STAT_LINK == 0
+            if php_zend_type_core::flags_are_clear(flags, PHP_STREAM_URL_STAT_LINK)
                 || !(ssb.sb.st_mode & __S_IFMT as __mode_t == 0o120000 as __mode_t)
             {
                 if php_zend_type_core::ptr_is_present(basic_globals.CurrentStatFile.is_null()) {
@@ -4263,9 +4263,7 @@ pub unsafe extern "C" fn php_stat(
                         .offset(ZEND_STR_FILE as ::core::ffi::c_int as isize)
                         as *mut zend_string;
                     (*__z_12).value.str_0 = __s_4 as *mut zend_string;
-                    (*__z_12).u1.type_info = (if zval_gc_flags((*__s_4).gc.u.type_info)
-                        & IS_STR_INTERNED as uint32_t
-                        != 0
+                    (*__z_12).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_4).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                     {
                         IS_INTERNED_STRING_EX
                     } else {

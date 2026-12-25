@@ -2115,9 +2115,7 @@ unsafe extern "C" fn php_fsockopen_stream(
                         let mut __z_5: *mut zval = _zv_5;
                         let mut __s: *mut zend_string = errstr;
                         (*__z_5).value.str_0 = __s as *mut zend_string;
-                        (*__z_5).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-                            & IS_STR_INTERNED as uint32_t
-                            != 0
+                        (*__z_5).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                         {
                             IS_INTERNED_STRING_EX
                         } else {

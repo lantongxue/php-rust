@@ -3843,9 +3843,7 @@ pub unsafe extern "C" fn zif_stream_socket_client(
                     let mut __z_8: *mut zval = _zv_8;
                     let mut __s_0: *mut zend_string = errstr;
                     (*__z_8).value.str_0 = __s_0 as *mut zend_string;
-                    (*__z_8).u1.type_info = (if zval_gc_flags((*__s_0).gc.u.type_info)
-                        & IS_STR_INTERNED as uint32_t
-                        != 0
+                    (*__z_8).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                     {
                         IS_INTERNED_STRING_EX
                     } else {
@@ -4232,9 +4230,7 @@ pub unsafe extern "C" fn zif_stream_socket_server(
                     let mut __z_7: *mut zval = _zv_7;
                     let mut __s_0: *mut zend_string = errstr;
                     (*__z_7).value.str_0 = __s_0 as *mut zend_string;
-                    (*__z_7).u1.type_info = (if zval_gc_flags((*__s_0).gc.u.type_info)
-                        & IS_STR_INTERNED as uint32_t
-                        != 0
+                    (*__z_7).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                     {
                         IS_INTERNED_STRING_EX
                     } else {
@@ -5732,7 +5728,7 @@ pub unsafe extern "C" fn zif_stream_get_meta_data(
         return_value,
         b"seekable\0" as *const u8 as *const ::core::ffi::c_char,
         (*(*stream).ops).seek.is_some()
-            && (*stream).flags & PHP_STREAM_FLAG_NO_SEEK as uint32_t == 0 as uint32_t,
+            && php_zend_type_core::flags_are_clear((*stream).flags, PHP_STREAM_FLAG_NO_SEEK as uint32_t),
     );
     if php_zend_type_core::ptr_is_present((*stream).orig_path.is_null()) {
         add_assoc_string(
@@ -5957,7 +5953,7 @@ unsafe extern "C" fn stream_array_from_fd_set(
     let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
     while php_zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z;
-        if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set((*__ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
             __z = __z.offset(1);
             __h = _idx as zend_ulong;
             _idx = _idx.wrapping_add(1);
@@ -6069,7 +6065,7 @@ unsafe extern "C" fn stream_array_emulate_read_fd_set(
     let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
     while php_zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z;
-        if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set((*__ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
             __z = __z.offset(1);
             __h = _idx as zend_ulong;
             _idx = _idx.wrapping_add(1);
@@ -6639,7 +6635,7 @@ unsafe extern "C" fn parse_context_options(
     let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
     while php_zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z;
-        if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set((*__ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
             __z = __z.offset(1);
             __h = _idx as zend_ulong;
             _idx = _idx.wrapping_add(1);
@@ -6667,7 +6663,7 @@ unsafe extern "C" fn parse_context_options(
                 wval = &raw mut (*(*wval).value.ref_0).val as *mut zval;
             }
             if php_zend_type_core::ptr_is_present(wkey.is_null()) && zval_get_type(wval) as ::core::ffi::c_int == IS_ARRAY {
-                if !((*(*wval).value.arr).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t) {
+                if !(php_zend_type_core::flags_any_set((*(*wval).value.arr).u.flags, HASH_FLAG_PACKED as uint32_t)) {
                     let mut __ht_0: *const HashTable = (*wval).value.arr;
                     let mut _p_0: *mut Bucket = (*__ht_0)
                         .c2rust_unnamed
@@ -6969,7 +6965,7 @@ pub unsafe extern "C" fn zif_stream_context_get_options(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
-    if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+    if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&raw mut (*_gc).gc);
     }
 }
@@ -8059,7 +8055,7 @@ unsafe extern "C" fn apply_filter_to_stream(
         }
         return;
     }
-    if read_write & PHP_STREAM_FILTER_ALL as zend_long == 0 as zend_long {
+    if php_zend_type_core::flags_are_clear(read_write, PHP_STREAM_FILTER_ALL as zend_long) {
         if !strchr(
             &raw mut (*stream).mode as *mut ::core::ffi::c_char,
             'r' as i32,

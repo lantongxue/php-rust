@@ -4018,7 +4018,7 @@ pub unsafe extern "C" fn zif_stream_get_filters(
     }
     filters_hash = _php_get_stream_filters_hash();
     if php_zend_type_core::ptr_is_present(filters_hash.is_null())
-        && !((*filters_hash).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t)
+        && !(php_zend_type_core::flags_any_set((*filters_hash).u.flags, HASH_FLAG_PACKED as uint32_t))
     {
         let mut __arr: *mut zend_array = if 0 != 0 {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {

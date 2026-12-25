@@ -2075,7 +2075,7 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
         _ => return 1 as ::core::ffi::c_int != 0,
     }
     let mut current_block_32: u64;
-    if (*array).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+    if php_zend_type_core::flags_any_set((*array).u.flags, HASH_FLAG_PACKED as uint32_t) {
         current_block_32 = 16658872821858055392;
     } else {
         current_block_32 = 10680521327981672866;
@@ -2632,7 +2632,7 @@ pub unsafe extern "C" fn zif_get_debug_type(
         }
         15138602300822412080 => {
             let mut current_block_113: u64;
-            if (*(*(*arg).value.obj).ce).ce_flags & ZEND_ACC_ANON_CLASS as uint32_t != 0
+            if php_zend_type_core::flags_any_set((*(*(*arg).value.obj).ce).ce_flags, ZEND_ACC_ANON_CLASS as uint32_t)
             {
                 current_block_113 = 2750570471926810434;
             } else {
@@ -2644,8 +2644,7 @@ pub unsafe extern "C" fn zif_get_debug_type(
                     let mut __s_6: *mut zend_string = (*(*(*arg).value.obj).ce).name;
                     (*__z_7).value.str_0 = __s_6 as *mut zend_string;
                     let mut current_block_106: u64;
-                    if zval_gc_flags((*__s_6).gc.u.type_info)
-                        & IS_STR_INTERNED as uint32_t != 0
+                    if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_6).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                     {
                         current_block_106 = 1765866445182206997;
                     } else {
@@ -2897,7 +2896,7 @@ pub unsafe extern "C" fn zif_settype(
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
             let mut current_block_85: u64;
-            if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+            if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
                 current_block_85 = 14329534724295951598;
             } else {
                 current_block_85 = 5005389895767293342;
@@ -3805,8 +3804,7 @@ pub unsafe extern "C" fn zif_strval(
     let mut __z_0: *mut zval = return_value;
     let mut __s: *mut zend_string = zval_get_string(value as *mut zval);
     (*__z_0).value.str_0 = __s as *mut zend_string;
-    (*__z_0).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_0).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {
@@ -4879,8 +4877,7 @@ pub unsafe extern "C" fn zif_is_callable(
                     let mut __z_2: *mut zval = _zv_2;
                     let mut __s: *mut zend_string = name;
                     (*__z_2).value.str_0 = __s as *mut zend_string;
-                    (*__z_2).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-                        & IS_STR_INTERNED as uint32_t != 0
+                    (*__z_2).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                     {
                         IS_INTERNED_STRING_EX
                     } else {

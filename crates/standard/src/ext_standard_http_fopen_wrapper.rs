@@ -4724,7 +4724,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
                             && header_info.follow_location as ::core::ffi::c_int != 0
                     {
                         if !(!header_info.follow_location
-                            || (options & STREAM_ONLY_GET_HEADERS != 0
+                            || (php_zend_type_core::flags_any_set(options, STREAM_ONLY_GET_HEADERS)
                                 || ignore_errors as ::core::ffi::c_int != 0)
                                 && redirect_max <= 1 as ::core::ffi::c_int)
                         {
@@ -5036,7 +5036,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
             let mut _t: uint32_t = (*_z2).u1.type_info;
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
-            if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+            if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
                 zend_gc_addref(&raw mut (*_gc).gc);
             }
         }
@@ -5081,7 +5081,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
         if (*stream).writepos > (*stream).readpos {
             if php_zend_type_core::ptr_is_present(context.is_null())
                 && php_zend_type_core::ptr_is_present((*context).notifier.is_null())
-                && (*(*context).notifier).mask & PHP_STREAM_NOTIFIER_PROGRESS != 0
+                && php_zend_type_core::flags_any_set((*(*context).notifier).mask, PHP_STREAM_NOTIFIER_PROGRESS)
             {
                 (*(*context).notifier).progress = (*(*context).notifier)
                     .progress
@@ -5145,7 +5145,7 @@ pub unsafe extern "C" fn php_stream_url_wrap_http(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
-    if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+    if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&raw mut (*_gc).gc);
     }
     if !(zval_get_type(&raw mut headers) as ::core::ffi::c_int == IS_UNDEF) {

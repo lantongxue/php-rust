@@ -3088,7 +3088,7 @@ pub unsafe extern "C" fn php_url_encode_hash_ex(
     let mut current_block_103: u64;
     while php_zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z;
-        if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set((*__ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
             __z = __z.offset(1);
             __h = _idx as zend_ulong;
             _idx = _idx.wrapping_add(1);
@@ -3173,9 +3173,7 @@ pub unsafe extern "C" fn php_url_encode_hash_ex(
                             }
                             if zval_get_type(zdata) as ::core::ffi::c_int == IS_ARRAY
                                 || zval_get_type(zdata) as ::core::ffi::c_int == IS_OBJECT
-                                    && (*(*(*zdata).value.obj).ce).ce_flags
-                                        & ZEND_ACC_ENUM as uint32_t
-                                        == 0
+                                    && php_zend_type_core::flags_are_clear((*(*(*zdata).value.obj).ce).ce_flags, ZEND_ACC_ENUM as uint32_t)
                             {
                                 let mut new_prefix: *mut zend_string =
                                     ::core::ptr::null_mut::<zend_string>();
@@ -3313,8 +3311,7 @@ pub unsafe extern "C" fn php_url_encode_hash_ex(
                                     }
                                     _efree(index_int_as_str as *mut ::core::ffi::c_void);
                                 }
-                                if zval_gc_flags((*ht).gc.u.type_info) & GC_IMMUTABLE as uint32_t
-                                    == 0
+                                if php_zend_type_core::flags_are_clear(zval_gc_flags((*ht).gc.u.type_info), GC_IMMUTABLE as uint32_t)
                                 {
                                     (*ht).gc.u.type_info |= (((1 as ::core::ffi::c_int)
                                         << 5 as ::core::ffi::c_int)
@@ -3347,8 +3344,7 @@ pub unsafe extern "C" fn php_url_encode_hash_ex(
                                     arg_sep,
                                     enc_type,
                                 );
-                                if zval_gc_flags((*ht).gc.u.type_info) & GC_IMMUTABLE as uint32_t
-                                    == 0
+                                if php_zend_type_core::flags_are_clear(zval_gc_flags((*ht).gc.u.type_info), GC_IMMUTABLE as uint32_t)
                                 {
                                     (*ht).gc.u.type_info &= !(((1 as ::core::ffi::c_int)
                                         << 5 as ::core::ffi::c_int)
@@ -3687,7 +3683,7 @@ unsafe extern "C" fn cache_request_parse_body_options(mut options: *mut HashTabl
     let mut current_block_47: u64;
     while php_zend_type_core::value_is_positive(_count) {
         let mut _z: *mut zval = __z;
-        if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set((*__ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
             __z = __z.offset(1);
             __h = _idx as zend_ulong;
             _idx = _idx.wrapping_add(1);
@@ -4120,7 +4116,7 @@ pub unsafe extern "C" fn zif_http_get_last_response_headers(
         let mut _t: uint32_t = (*_z2).u1.type_info;
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
-        if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&raw mut (*_gc).gc);
         }
         return;

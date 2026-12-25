@@ -1511,8 +1511,7 @@ pub unsafe extern "C" fn zif_uniqid(
     let mut __z_1: *mut zval = return_value;
     let mut __s: *mut zend_string = uniqid;
     (*__z_1).value.str_0 = __s as *mut zend_string;
-    (*__z_1).u1.type_info = (if zval_gc_flags((*__s).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_1).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {

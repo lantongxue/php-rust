@@ -2463,8 +2463,7 @@ pub unsafe extern "C" fn zif_crypt(
     let mut __z_3: *mut zval = return_value;
     let mut __s_1: *mut zend_string = result;
     (*__z_3).value.str_0 = __s_1 as *mut zend_string;
-    (*__z_3).u1.type_info = (if zval_gc_flags((*__s_1).gc.u.type_info)
-        & IS_STR_INTERNED as uint32_t != 0
+    (*__z_3).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
         IS_INTERNED_STRING_EX
     } else {

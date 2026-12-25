@@ -5614,7 +5614,7 @@ pub unsafe extern "C" fn zif_fclose(
         }
         return;
     }
-    if (*stream).flags & PHP_STREAM_FLAG_NO_FCLOSE as uint32_t != 0 as uint32_t {
+    if php_zend_type_core::flags_any_set((*stream).flags, PHP_STREAM_FLAG_NO_FCLOSE as uint32_t) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -5891,7 +5891,7 @@ pub unsafe extern "C" fn zif_pclose(
         }
         return;
     }
-    if (*stream).flags & PHP_STREAM_FLAG_NO_FCLOSE as uint32_t != 0 as uint32_t {
+    if php_zend_type_core::flags_any_set((*stream).flags, PHP_STREAM_FLAG_NO_FCLOSE as uint32_t) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,

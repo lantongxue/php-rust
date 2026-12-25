@@ -2262,7 +2262,7 @@ unsafe extern "C" fn php_info_print_stream_hash(
                     name,
                 );
             }
-            if !((*ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t) {
+            if !(php_zend_type_core::flags_any_set((*ht).u.flags, HASH_FLAG_PACKED as uint32_t)) {
                 let mut __ht: *const HashTable = ht;
                 let mut _p: *mut Bucket = (*__ht)
                     .c2rust_unnamed
@@ -2408,7 +2408,7 @@ unsafe extern "C" fn php_print_gpcse_array(
         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
         while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z;
-            if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+            if php_zend_type_core::flags_any_set((*__ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
                 __z = __z.offset(1);
                 __h = _idx as zend_ulong;
                 _idx = _idx.wrapping_add(1);

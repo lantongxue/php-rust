@@ -3792,7 +3792,7 @@ unsafe extern "C" fn traverse_for_entities(
                     }
                     _ => {
                         if !(code == '\'' as i32 as ::core::ffi::c_uint
-                            && flags & ENT_HTML_QUOTE_SINGLE == 0
+                            && php_zend_type_core::flags_are_clear(flags, ENT_HTML_QUOTE_SINGLE)
                             || code == '"' as i32 as ::core::ffi::c_uint
                                 && php_zend_type_core::flags_are_clear(flags, ENT_HTML_QUOTE_DOUBLE))
                         {
@@ -4175,7 +4175,7 @@ pub unsafe extern "C" fn php_escape_html_entities_ex(
                     ::core::ptr::null::<::core::ffi::c_uchar>();
                 let mut rep_len: size_t = 0 as size_t;
                 if !(this_char == '\'' as i32 as ::core::ffi::c_uint
-                    && flags & ENT_HTML_QUOTE_SINGLE == 0
+                    && php_zend_type_core::flags_are_clear(flags, ENT_HTML_QUOTE_SINGLE)
                     || this_char == '"' as i32 as ::core::ffi::c_uint
                         && php_zend_type_core::flags_are_clear(flags, ENT_HTML_QUOTE_DOUBLE))
                 {
@@ -5315,7 +5315,7 @@ pub unsafe extern "C" fn zif_get_html_translation_table(
                                         | j << 6 as ::core::ffi::c_int
                                         | k;
                                     if !(code == '\'' as i32 as ::core::ffi::c_uint
-                                        && flags & ENT_HTML_QUOTE_SINGLE as zend_long == 0
+                                        && php_zend_type_core::flags_are_clear(flags, ENT_HTML_QUOTE_SINGLE as zend_long)
                                         || code == '"' as i32 as ::core::ffi::c_uint
                                             && php_zend_type_core::flags_are_clear(flags, ENT_HTML_QUOTE_DOUBLE as zend_long))
                                     {
@@ -5337,7 +5337,7 @@ pub unsafe extern "C" fn zif_get_html_translation_table(
                 let mut r_0: *const entity_stage3_row = ::core::ptr::null::<entity_stage3_row>();
                 let mut uni_cp: ::core::ffi::c_uint = 0;
                 if !(i_0 == '\'' as i32 as ::core::ffi::c_uint
-                    && flags & ENT_HTML_QUOTE_SINGLE as zend_long == 0
+                    && php_zend_type_core::flags_are_clear(flags, ENT_HTML_QUOTE_SINGLE as zend_long)
                     || i_0 == '"' as i32 as ::core::ffi::c_uint
                         && php_zend_type_core::flags_are_clear(flags, ENT_HTML_QUOTE_DOUBLE as zend_long))
                 {
@@ -5371,7 +5371,7 @@ pub unsafe extern "C" fn zif_get_html_translation_table(
                 entity_table.table.offset(j_0 as isize) as *const entity_stage3_row;
             if php_zend_type_core::ptr_is_present((*r_1).data.ent.entity.is_null()) {
                 if !(j_0 == '\'' as i32 as ::core::ffi::c_uint
-                    && flags & ENT_HTML_QUOTE_SINGLE as zend_long == 0
+                    && php_zend_type_core::flags_are_clear(flags, ENT_HTML_QUOTE_SINGLE as zend_long)
                     || j_0 == '"' as i32 as ::core::ffi::c_uint
                         && php_zend_type_core::flags_are_clear(flags, ENT_HTML_QUOTE_DOUBLE as zend_long))
                 {

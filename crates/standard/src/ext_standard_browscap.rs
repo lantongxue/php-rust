@@ -2892,7 +2892,7 @@ unsafe extern "C" fn php_browscap_parser_cb(
     let mut ctx: *mut browscap_parser_ctx = arg as *mut browscap_parser_ctx;
     let mut bdata: *mut browser_data = (*ctx).bdata;
     let mut persistent: bool =
-        zval_gc_flags((*(*bdata).htab).gc.u.type_info) & IS_ARRAY_PERSISTENT as uint32_t != 0;
+        php_zend_type_core::flags_any_set(zval_gc_flags((*(*bdata).htab).gc.u.type_info), IS_ARRAY_PERSISTENT as uint32_t);
     if php_zend_type_core::ptr_is_absent(arg1.is_null()) {
         return;
     }
