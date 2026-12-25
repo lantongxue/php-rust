@@ -246,7 +246,7 @@ unsafe extern "C" fn uriParseAuthorityA(
                 afterLast,
                 memory,
             ) as *const ::core::ffi::c_char;
-            if afterIpLit2.is_null() {
+            if php_zend_type_core::ptr_is_absent(afterIpLit2.is_null()) {
                 return ::core::ptr::null::<::core::ffi::c_char>();
             }
             (*(*state).uri).hostText.first = first
@@ -284,7 +284,7 @@ unsafe extern "C" fn uriParseAuthorityTwoA(
                 first.offset(1 as ::core::ffi::c_int as isize),
                 afterLast,
             ) as *const ::core::ffi::c_char;
-            if afterPort.is_null() {
+            if php_zend_type_core::ptr_is_absent(afterPort.is_null()) {
                 return ::core::ptr::null::<::core::ffi::c_char>();
             }
             (*(*state).uri).portText.first = first
@@ -395,7 +395,7 @@ unsafe extern "C" fn uriParseIpFutureA(
                 first.offset(2 as ::core::ffi::c_int as isize),
                 afterLast,
             ) as *const ::core::ffi::c_char;
-            if afterHexZero.is_null() {
+            if php_zend_type_core::ptr_is_absent(afterHexZero.is_null()) {
                 return ::core::ptr::null::<::core::ffi::c_char>();
             }
             if afterHexZero >= afterLast {
@@ -414,7 +414,7 @@ unsafe extern "C" fn uriParseIpFutureA(
                 afterLast,
                 memory,
             );
-            if afterIpFutLoop.is_null() {
+            if php_zend_type_core::ptr_is_absent(afterIpFutLoop.is_null()) {
                 return ::core::ptr::null::<::core::ffi::c_char>();
             }
             (*(*state).uri).hostText.afterLast = afterIpFutLoop;
@@ -450,7 +450,7 @@ unsafe extern "C" fn uriParseIpLit2A(
                 afterLast,
                 memory,
             ) as *const ::core::ffi::c_char;
-            if afterIpFuture.is_null() {
+            if php_zend_type_core::ptr_is_absent(afterIpFuture.is_null()) {
                 return ::core::ptr::null::<::core::ffi::c_char>();
             }
             if afterIpFuture >= afterLast {
@@ -936,7 +936,7 @@ unsafe extern "C" fn uriParseMustBeSegmentNzNcA(
                     afterLast,
                     memory,
                 ) as *const ::core::ffi::c_char;
-                if afterPctEncoded.is_null() {
+                if php_zend_type_core::ptr_is_absent(afterPctEncoded.is_null()) {
                     return ::core::ptr::null::<::core::ffi::c_char>();
                 }
                 first = afterPctEncoded;
@@ -975,7 +975,7 @@ unsafe extern "C" fn uriParseMustBeSegmentNzNcA(
                     afterLast,
                     memory,
                 );
-                if afterSegment.is_null() {
+                if php_zend_type_core::ptr_is_absent(afterSegment.is_null()) {
                     return ::core::ptr::null::<::core::ffi::c_char>();
                 }
                 if uriPushPathSegmentA(
@@ -994,7 +994,7 @@ unsafe extern "C" fn uriParseMustBeSegmentNzNcA(
                     afterLast,
                     memory,
                 );
-                if afterZeroMoreSlashSegs.is_null() {
+                if php_zend_type_core::ptr_is_absent(afterZeroMoreSlashSegs.is_null()) {
                     return ::core::ptr::null::<::core::ffi::c_char>();
                 }
                 return uriParseUriTailA(
@@ -1042,7 +1042,7 @@ unsafe extern "C" fn uriParseOwnHostA(
                 afterLast,
                 memory,
             ) as *const ::core::ffi::c_char;
-            if afterIpLit2.is_null() {
+            if php_zend_type_core::ptr_is_absent(afterIpLit2.is_null()) {
                 return ::core::ptr::null::<::core::ffi::c_char>();
             }
             (*(*state).uri).hostText.first = first
@@ -1119,7 +1119,7 @@ unsafe extern "C" fn uriParseOwnHost2A(
             afterLast,
             memory,
         ) as *const ::core::ffi::c_char;
-        if afterPctSubUnres.is_null() {
+        if php_zend_type_core::ptr_is_absent(afterPctSubUnres.is_null()) {
             return ::core::ptr::null::<::core::ffi::c_char>();
         }
         first = afterPctSubUnres;
@@ -1193,7 +1193,7 @@ unsafe extern "C" fn uriParseOwnHostUserInfoNzA(
             afterLast,
             memory,
         ) as *const ::core::ffi::c_char;
-        if afterPctSubUnres.is_null() {
+        if php_zend_type_core::ptr_is_absent(afterPctSubUnres.is_null()) {
             return ::core::ptr::null::<::core::ffi::c_char>();
         }
         first = afterPctSubUnres;
@@ -1318,7 +1318,7 @@ unsafe extern "C" fn uriParseOwnPortUserInfoA(
                 >();
                 afterPct = uriParsePctEncodedA(state, first, afterLast, memory)
                     as *const ::core::ffi::c_char;
-                if afterPct.is_null() {
+                if php_zend_type_core::ptr_is_absent(afterPct.is_null()) {
                     return ::core::ptr::null::<::core::ffi::c_char>();
                 }
                 return uriParseOwnUserInfoA(state, afterPct, afterLast, memory);
@@ -1374,7 +1374,7 @@ unsafe extern "C" fn uriParseOwnUserInfoA(
                     afterLast,
                     memory,
                 ) as *const ::core::ffi::c_char;
-                if afterPctSubUnres.is_null() {
+                if php_zend_type_core::ptr_is_absent(afterPctSubUnres.is_null()) {
                     return ::core::ptr::null::<::core::ffi::c_char>();
                 }
                 first = afterPctSubUnres;
@@ -1426,7 +1426,7 @@ unsafe extern "C" fn uriParsePartHelperTwoA(
             let mut afterPathAbsEmpty: *const ::core::ffi::c_char = ::core::ptr::null::<
                 ::core::ffi::c_char,
             >();
-            if afterAuthority.is_null() {
+            if php_zend_type_core::ptr_is_absent(afterAuthority.is_null()) {
                 return ::core::ptr::null::<::core::ffi::c_char>();
             }
             afterPathAbsEmpty = uriParsePathAbsEmptyA(
@@ -1466,7 +1466,7 @@ unsafe extern "C" fn uriParsePathAbsEmptyA(
             afterLast,
             memory,
         ) as *const ::core::ffi::c_char;
-        if afterSegment.is_null() {
+        if php_zend_type_core::ptr_is_absent(afterSegment.is_null()) {
             return ::core::ptr::null::<::core::ffi::c_char>();
         }
         if uriPushPathSegmentA(
@@ -1506,7 +1506,7 @@ unsafe extern "C" fn uriParsePathAbsNoLeadSlashA(
                 afterLast,
                 memory,
             ) as *const ::core::ffi::c_char;
-            if afterSegmentNz.is_null() {
+            if php_zend_type_core::ptr_is_absent(afterSegmentNz.is_null()) {
                 return ::core::ptr::null::<::core::ffi::c_char>();
             }
             if uriPushPathSegmentA(state, first, afterSegmentNz, memory) == 0 {
@@ -1531,7 +1531,7 @@ unsafe extern "C" fn uriParsePathRootlessA(
         afterLast,
         memory,
     ) as *const ::core::ffi::c_char;
-    if afterSegmentNz.is_null() {
+    if php_zend_type_core::ptr_is_absent(afterSegmentNz.is_null()) {
         return ::core::ptr::null::<::core::ffi::c_char>()
     } else if uriPushPathSegmentA(state, first, afterSegmentNz, memory) == 0 {
         uriStopMallocA(state, memory);
@@ -1676,7 +1676,7 @@ unsafe extern "C" fn uriParseQueryFragA(
                     afterLast,
                     memory,
                 ) as *const ::core::ffi::c_char;
-                if afterPchar.is_null() {
+                if php_zend_type_core::ptr_is_absent(afterPchar.is_null()) {
                     return ::core::ptr::null::<::core::ffi::c_char>();
                 }
                 first = afterPchar;
@@ -1718,7 +1718,7 @@ unsafe extern "C" fn uriParseSegmentA(
             afterLast,
             memory,
         ) as *const ::core::ffi::c_char;
-        if afterPchar.is_null() {
+        if php_zend_type_core::ptr_is_absent(afterPchar.is_null()) {
             return ::core::ptr::null::<::core::ffi::c_char>();
         }
         first = afterPchar;
@@ -1738,7 +1738,7 @@ unsafe extern "C" fn uriParseSegmentNzA(
         afterLast,
         memory,
     ) as *const ::core::ffi::c_char;
-    if afterPchar.is_null() {
+    if php_zend_type_core::ptr_is_absent(afterPchar.is_null()) {
         return ::core::ptr::null::<::core::ffi::c_char>();
     }
     return uriParseSegmentA(state, afterPchar, afterLast, memory);
@@ -1784,7 +1784,7 @@ unsafe extern "C" fn uriParseSegmentNzNcOrScheme2A(
                     afterLast,
                     memory,
                 ) as *const ::core::ffi::c_char;
-                if afterPctEncoded.is_null() {
+                if php_zend_type_core::ptr_is_absent(afterPctEncoded.is_null()) {
                     return ::core::ptr::null::<::core::ffi::c_char>();
                 }
                 return uriParseMustBeSegmentNzNcA(
@@ -1812,7 +1812,7 @@ unsafe extern "C" fn uriParseSegmentNzNcOrScheme2A(
                     afterLast,
                     memory,
                 ) as *const ::core::ffi::c_char;
-                if afterSegment.is_null() {
+                if php_zend_type_core::ptr_is_absent(afterSegment.is_null()) {
                     return ::core::ptr::null::<::core::ffi::c_char>();
                 }
                 if uriPushPathSegmentA(
@@ -1844,7 +1844,7 @@ unsafe extern "C" fn uriParseSegmentNzNcOrScheme2A(
                     afterLast,
                     memory,
                 );
-                if afterZeroMoreSlashSegs.is_null() {
+                if php_zend_type_core::ptr_is_absent(afterZeroMoreSlashSegs.is_null()) {
                     return ::core::ptr::null::<::core::ffi::c_char>();
                 }
                 return uriParseUriTailA(
@@ -1862,7 +1862,7 @@ unsafe extern "C" fn uriParseSegmentNzNcOrScheme2A(
                     memory,
                 ) as *const ::core::ffi::c_char;
                 (*(*state).uri).scheme.afterLast = first;
-                if afterHierPart.is_null() {
+                if php_zend_type_core::ptr_is_absent(afterHierPart.is_null()) {
                     return ::core::ptr::null::<::core::ffi::c_char>();
                 }
                 return uriParseUriTailA(state, afterHierPart, afterLast, memory);
@@ -1916,7 +1916,7 @@ unsafe extern "C" fn uriParseUriReferenceA(
                 afterLast,
                 memory,
             ) as *const ::core::ffi::c_char;
-            if afterPctEncoded.is_null() {
+            if php_zend_type_core::ptr_is_absent(afterPctEncoded.is_null()) {
                 return ::core::ptr::null::<::core::ffi::c_char>();
             }
             (*(*state).uri).scheme.first = first;
@@ -1929,7 +1929,7 @@ unsafe extern "C" fn uriParseUriReferenceA(
                 afterLast,
                 memory,
             ) as *const ::core::ffi::c_char;
-            if afterPartHelperTwo.is_null() {
+            if php_zend_type_core::ptr_is_absent(afterPartHelperTwo.is_null()) {
                 return ::core::ptr::null::<::core::ffi::c_char>();
             }
             return uriParseUriTailA(state, afterPartHelperTwo, afterLast, memory);
@@ -1955,7 +1955,7 @@ unsafe extern "C" fn uriParseUriTailA(
                 afterLast,
                 memory,
             ) as *const ::core::ffi::c_char;
-            if afterQueryFrag.is_null() {
+            if php_zend_type_core::ptr_is_absent(afterQueryFrag.is_null()) {
                 return ::core::ptr::null::<::core::ffi::c_char>();
             }
             (*(*state).uri).fragment.first = first
@@ -1970,7 +1970,7 @@ unsafe extern "C" fn uriParseUriTailA(
                 afterLast,
                 memory,
             ) as *const ::core::ffi::c_char;
-            if afterQueryFrag_0.is_null() {
+            if php_zend_type_core::ptr_is_absent(afterQueryFrag_0.is_null()) {
                 return ::core::ptr::null::<::core::ffi::c_char>();
             }
             (*(*state).uri).query.first = first.offset(1 as ::core::ffi::c_int as isize);
@@ -1998,7 +1998,7 @@ unsafe extern "C" fn uriParseUriTailTwoA(
                 afterLast,
                 memory,
             ) as *const ::core::ffi::c_char;
-            if afterQueryFrag.is_null() {
+            if php_zend_type_core::ptr_is_absent(afterQueryFrag.is_null()) {
                 return ::core::ptr::null::<::core::ffi::c_char>();
             }
             (*(*state).uri).fragment.first = first
@@ -2031,7 +2031,7 @@ unsafe extern "C" fn uriParseZeroMoreSlashSegsA(
             afterLast,
             memory,
         ) as *const ::core::ffi::c_char;
-        if afterSegment.is_null() {
+        if php_zend_type_core::ptr_is_absent(afterSegment.is_null()) {
             return ::core::ptr::null::<::core::ffi::c_char>();
         }
         if uriPushPathSegmentA(
@@ -2074,7 +2074,7 @@ unsafe extern "C" fn uriPushPathSegmentA(
         1 as size_t,
         ::core::mem::size_of::<UriPathSegmentA>() as size_t,
     ) as *mut UriPathSegmentA;
-    if segment.is_null() {
+    if php_zend_type_core::ptr_is_absent(segment.is_null()) {
         return URI_FALSE;
     }
     if first == afterLast {
@@ -2116,10 +2116,10 @@ unsafe extern "C" fn uriParseUriExMmA(
         ::core::ffi::c_char,
     >();
     let mut uri: *mut UriUriA = ::core::ptr::null_mut::<UriUriA>();
-    if state.is_null() || first.is_null() || afterLast.is_null() {
+    if php_zend_type_core::ptr_is_absent(state.is_null()) || php_zend_type_core::ptr_is_absent(first.is_null()) || php_zend_type_core::ptr_is_absent(afterLast.is_null()) {
         return URI_ERROR_NULL;
     }
-    if memory.is_null() {
+    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         memory = &raw mut defaultMemoryManager;
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
@@ -2128,8 +2128,8 @@ unsafe extern "C" fn uriParseUriExMmA(
     uriResetParserStateExceptUriA(state);
     uriResetUriA(uri);
     afterUriReference = uriParseUriReferenceA(state, first, afterLast, memory);
-    if afterUriReference.is_null() {
-        if !(*state).errorPos.is_null() && (*state).errorPos > afterLast {
+    if php_zend_type_core::ptr_is_absent(afterUriReference.is_null()) {
+        if php_zend_type_core::ptr_is_present((*state).errorPos.is_null()) && (*state).errorPos > afterLast {
             (*state).errorPos = afterLast;
         }
         return (*state).errorCode;
@@ -2149,7 +2149,7 @@ pub unsafe extern "C" fn uriParseUriA(
     mut state: *mut UriParserStateA,
     mut text: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
-    if state.is_null() || text.is_null() {
+    if php_zend_type_core::ptr_is_absent(state.is_null()) || php_zend_type_core::ptr_is_absent(text.is_null()) {
         return URI_ERROR_NULL;
     }
     return uriParseUriExA(state, text, text.offset(strlen(text) as isize));
@@ -2174,7 +2174,7 @@ pub unsafe extern "C" fn uriParseSingleUriExA(
     mut afterLast: *const ::core::ffi::c_char,
     mut errorPos: *mut *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
-    if afterLast.is_null() && !first.is_null() {
+    if php_zend_type_core::ptr_is_absent(afterLast.is_null()) && php_zend_type_core::ptr_is_present(first.is_null()) {
         afterLast = first.offset(strlen(first) as isize);
     }
     return uriParseSingleUriExMmA(
@@ -2200,10 +2200,10 @@ pub unsafe extern "C" fn uriParseSingleUriExMmA(
         reserved: ::core::ptr::null_mut::<::core::ffi::c_void>(),
     };
     let mut res: ::core::ffi::c_int = 0;
-    if uri.is_null() || first.is_null() || afterLast.is_null() {
+    if php_zend_type_core::ptr_is_absent(uri.is_null()) || php_zend_type_core::ptr_is_absent(first.is_null()) || php_zend_type_core::ptr_is_absent(afterLast.is_null()) {
         return URI_ERROR_NULL;
     }
-    if memory.is_null() {
+    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         memory = &raw mut defaultMemoryManager;
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
@@ -2211,7 +2211,7 @@ pub unsafe extern "C" fn uriParseSingleUriExMmA(
     state.uri = uri;
     res = uriParseUriExMmA(&raw mut state, first, afterLast, memory);
     if res != URI_SUCCESS {
-        if !errorPos.is_null() {
+        if php_zend_type_core::ptr_is_present(errorPos.is_null()) {
             *errorPos = state.errorPos;
         }
         uriFreeUriMembersMmA(uri, memory);
@@ -2227,16 +2227,16 @@ pub unsafe extern "C" fn uriFreeUriMembersMmA(
     mut uri: *mut UriUriA,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
-    if uri.is_null() {
+    if php_zend_type_core::ptr_is_absent(uri.is_null()) {
         return URI_ERROR_NULL;
     }
-    if memory.is_null() {
+    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         memory = &raw mut defaultMemoryManager;
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
     }
     if (*uri).owner != 0 {
-        if !(*uri).scheme.first.is_null() {
+        if php_zend_type_core::ptr_is_present((*uri).scheme.first.is_null()) {
             if (*uri).scheme.first != (*uri).scheme.afterLast {
                 (*memory)
                     .free
@@ -2251,7 +2251,7 @@ pub unsafe extern "C" fn uriFreeUriMembersMmA(
             (*uri).scheme.first = ::core::ptr::null::<::core::ffi::c_char>();
             (*uri).scheme.afterLast = ::core::ptr::null::<::core::ffi::c_char>();
         }
-        if !(*uri).userInfo.first.is_null() {
+        if php_zend_type_core::ptr_is_present((*uri).userInfo.first.is_null()) {
             if (*uri).userInfo.first != (*uri).userInfo.afterLast {
                 (*memory)
                     .free
@@ -2266,7 +2266,7 @@ pub unsafe extern "C" fn uriFreeUriMembersMmA(
             (*uri).userInfo.first = ::core::ptr::null::<::core::ffi::c_char>();
             (*uri).userInfo.afterLast = ::core::ptr::null::<::core::ffi::c_char>();
         }
-        if !(*uri).hostData.ipFuture.first.is_null() {
+        if php_zend_type_core::ptr_is_present((*uri).hostData.ipFuture.first.is_null()) {
             (*uri).hostText.first = ::core::ptr::null::<::core::ffi::c_char>();
             (*uri).hostText.afterLast = ::core::ptr::null::<::core::ffi::c_char>();
             if (*uri).hostData.ipFuture.first != (*uri).hostData.ipFuture.afterLast {
@@ -2285,7 +2285,7 @@ pub unsafe extern "C" fn uriFreeUriMembersMmA(
                 ::core::ffi::c_char,
             >();
         }
-        if !(*uri).hostText.first.is_null() {
+        if php_zend_type_core::ptr_is_present((*uri).hostText.first.is_null()) {
             if (*uri).hostText.first != (*uri).hostText.afterLast {
                 (*memory)
                     .free
@@ -2301,7 +2301,7 @@ pub unsafe extern "C" fn uriFreeUriMembersMmA(
             (*uri).hostText.afterLast = ::core::ptr::null::<::core::ffi::c_char>();
         }
     }
-    if !(*uri).hostData.ip4.is_null() {
+    if php_zend_type_core::ptr_is_present((*uri).hostData.ip4.is_null()) {
         (*memory)
             .free
             .expect(
@@ -2312,7 +2312,7 @@ pub unsafe extern "C" fn uriFreeUriMembersMmA(
         );
         (*uri).hostData.ip4 = ::core::ptr::null_mut::<UriIp4>();
     }
-    if !(*uri).hostData.ip6.is_null() {
+    if php_zend_type_core::ptr_is_present((*uri).hostData.ip6.is_null()) {
         (*memory)
             .free
             .expect(
@@ -2323,7 +2323,7 @@ pub unsafe extern "C" fn uriFreeUriMembersMmA(
         );
         (*uri).hostData.ip6 = ::core::ptr::null_mut::<UriIp6>();
     }
-    if (*uri).owner != 0 && !(*uri).portText.first.is_null() {
+    if (*uri).owner != 0 && php_zend_type_core::ptr_is_present((*uri).portText.first.is_null()) {
         if (*uri).portText.first != (*uri).portText.afterLast {
             (*memory)
                 .free
@@ -2340,7 +2340,7 @@ pub unsafe extern "C" fn uriFreeUriMembersMmA(
     }
     uriFreeUriPathA(uri, memory);
     if (*uri).owner != 0 {
-        if !(*uri).query.first.is_null() {
+        if php_zend_type_core::ptr_is_present((*uri).query.first.is_null()) {
             if (*uri).query.first != (*uri).query.afterLast {
                 (*memory)
                     .free
@@ -2355,7 +2355,7 @@ pub unsafe extern "C" fn uriFreeUriMembersMmA(
             (*uri).query.first = ::core::ptr::null::<::core::ffi::c_char>();
             (*uri).query.afterLast = ::core::ptr::null::<::core::ffi::c_char>();
         }
-        if !(*uri).fragment.first.is_null() {
+        if php_zend_type_core::ptr_is_present((*uri).fragment.first.is_null()) {
             if (*uri).fragment.first != (*uri).fragment.afterLast {
                 (*memory)
                     .free
@@ -2491,7 +2491,7 @@ unsafe extern "C" fn uriParseAuthorityW(
                 afterLast,
                 memory,
             ) as *const wchar_t;
-            if afterIpLit2.is_null() {
+            if php_zend_type_core::ptr_is_absent(afterIpLit2.is_null()) {
                 return ::core::ptr::null::<wchar_t>();
             }
             (*(*state).uri).hostText.first = first
@@ -2529,7 +2529,7 @@ unsafe extern "C" fn uriParseAuthorityTwoW(
                 first.offset(1 as ::core::ffi::c_int as isize),
                 afterLast,
             ) as *const wchar_t;
-            if afterPort.is_null() {
+            if php_zend_type_core::ptr_is_absent(afterPort.is_null()) {
                 return ::core::ptr::null::<wchar_t>();
             }
             (*(*state).uri).portText.first = first
@@ -2638,7 +2638,7 @@ unsafe extern "C" fn uriParseIpFutureW(
                 first.offset(2 as ::core::ffi::c_int as isize),
                 afterLast,
             ) as *const wchar_t;
-            if afterHexZero.is_null() {
+            if php_zend_type_core::ptr_is_absent(afterHexZero.is_null()) {
                 return ::core::ptr::null::<wchar_t>();
             }
             if afterHexZero >= afterLast {
@@ -2657,7 +2657,7 @@ unsafe extern "C" fn uriParseIpFutureW(
                 afterLast,
                 memory,
             );
-            if afterIpFutLoop.is_null() {
+            if php_zend_type_core::ptr_is_absent(afterIpFutLoop.is_null()) {
                 return ::core::ptr::null::<wchar_t>();
             }
             (*(*state).uri).hostText.afterLast = afterIpFutLoop;
@@ -2693,7 +2693,7 @@ unsafe extern "C" fn uriParseIpLit2W(
                 afterLast,
                 memory,
             ) as *const wchar_t;
-            if afterIpFuture.is_null() {
+            if php_zend_type_core::ptr_is_absent(afterIpFuture.is_null()) {
                 return ::core::ptr::null::<wchar_t>();
             }
             if afterIpFuture >= afterLast {
@@ -3178,7 +3178,7 @@ unsafe extern "C" fn uriParseMustBeSegmentNzNcW(
                     afterLast,
                     memory,
                 ) as *const wchar_t;
-                if afterPctEncoded.is_null() {
+                if php_zend_type_core::ptr_is_absent(afterPctEncoded.is_null()) {
                     return ::core::ptr::null::<wchar_t>();
                 }
                 first = afterPctEncoded;
@@ -3213,7 +3213,7 @@ unsafe extern "C" fn uriParseMustBeSegmentNzNcW(
                     afterLast,
                     memory,
                 );
-                if afterSegment.is_null() {
+                if php_zend_type_core::ptr_is_absent(afterSegment.is_null()) {
                     return ::core::ptr::null::<wchar_t>();
                 }
                 if uriPushPathSegmentW(
@@ -3232,7 +3232,7 @@ unsafe extern "C" fn uriParseMustBeSegmentNzNcW(
                     afterLast,
                     memory,
                 );
-                if afterZeroMoreSlashSegs.is_null() {
+                if php_zend_type_core::ptr_is_absent(afterZeroMoreSlashSegs.is_null()) {
                     return ::core::ptr::null::<wchar_t>();
                 }
                 return uriParseUriTailW(
@@ -3278,7 +3278,7 @@ unsafe extern "C" fn uriParseOwnHostW(
                 afterLast,
                 memory,
             ) as *const wchar_t;
-            if afterIpLit2.is_null() {
+            if php_zend_type_core::ptr_is_absent(afterIpLit2.is_null()) {
                 return ::core::ptr::null::<wchar_t>();
             }
             (*(*state).uri).hostText.first = first
@@ -3355,7 +3355,7 @@ unsafe extern "C" fn uriParseOwnHost2W(
             afterLast,
             memory,
         ) as *const wchar_t;
-        if afterPctSubUnres.is_null() {
+        if php_zend_type_core::ptr_is_absent(afterPctSubUnres.is_null()) {
             return ::core::ptr::null::<wchar_t>();
         }
         first = afterPctSubUnres;
@@ -3429,7 +3429,7 @@ unsafe extern "C" fn uriParseOwnHostUserInfoNzW(
             afterLast,
             memory,
         ) as *const wchar_t;
-        if afterPctSubUnres.is_null() {
+        if php_zend_type_core::ptr_is_absent(afterPctSubUnres.is_null()) {
             return ::core::ptr::null::<wchar_t>();
         }
         first = afterPctSubUnres;
@@ -3546,7 +3546,7 @@ unsafe extern "C" fn uriParseOwnPortUserInfoW(
                 (*(*state).uri).portText.first = ::core::ptr::null::<wchar_t>();
                 afterPct = uriParsePctEncodedW(state, first, afterLast, memory)
                     as *const wchar_t;
-                if afterPct.is_null() {
+                if php_zend_type_core::ptr_is_absent(afterPct.is_null()) {
                     return ::core::ptr::null::<wchar_t>();
                 }
                 return uriParseOwnUserInfoW(state, afterPct, afterLast, memory);
@@ -3598,7 +3598,7 @@ unsafe extern "C" fn uriParseOwnUserInfoW(
                     afterLast,
                     memory,
                 ) as *const wchar_t;
-                if afterPctSubUnres.is_null() {
+                if php_zend_type_core::ptr_is_absent(afterPctSubUnres.is_null()) {
                     return ::core::ptr::null::<wchar_t>();
                 }
                 first = afterPctSubUnres;
@@ -3648,7 +3648,7 @@ unsafe extern "C" fn uriParsePartHelperTwoW(
                 memory,
             ) as *const wchar_t;
             let mut afterPathAbsEmpty: *const wchar_t = ::core::ptr::null::<wchar_t>();
-            if afterAuthority.is_null() {
+            if php_zend_type_core::ptr_is_absent(afterAuthority.is_null()) {
                 return ::core::ptr::null::<wchar_t>();
             }
             afterPathAbsEmpty = uriParsePathAbsEmptyW(
@@ -3688,7 +3688,7 @@ unsafe extern "C" fn uriParsePathAbsEmptyW(
             afterLast,
             memory,
         ) as *const wchar_t;
-        if afterSegment.is_null() {
+        if php_zend_type_core::ptr_is_absent(afterSegment.is_null()) {
             return ::core::ptr::null::<wchar_t>();
         }
         if uriPushPathSegmentW(
@@ -3728,7 +3728,7 @@ unsafe extern "C" fn uriParsePathAbsNoLeadSlashW(
                 afterLast,
                 memory,
             ) as *const wchar_t;
-            if afterSegmentNz.is_null() {
+            if php_zend_type_core::ptr_is_absent(afterSegmentNz.is_null()) {
                 return ::core::ptr::null::<wchar_t>();
             }
             if uriPushPathSegmentW(state, first, afterSegmentNz, memory) == 0 {
@@ -3753,7 +3753,7 @@ unsafe extern "C" fn uriParsePathRootlessW(
         afterLast,
         memory,
     ) as *const wchar_t;
-    if afterSegmentNz.is_null() {
+    if php_zend_type_core::ptr_is_absent(afterSegmentNz.is_null()) {
         return ::core::ptr::null::<wchar_t>()
     } else if uriPushPathSegmentW(state, first, afterSegmentNz, memory) == 0 {
         uriStopMallocW(state, memory);
@@ -3898,7 +3898,7 @@ unsafe extern "C" fn uriParseQueryFragW(
                     afterLast,
                     memory,
                 ) as *const wchar_t;
-                if afterPchar.is_null() {
+                if php_zend_type_core::ptr_is_absent(afterPchar.is_null()) {
                     return ::core::ptr::null::<wchar_t>();
                 }
                 first = afterPchar;
@@ -3936,7 +3936,7 @@ unsafe extern "C" fn uriParseSegmentW(
         }
         let afterPchar: *const wchar_t = uriParsePcharW(state, first, afterLast, memory)
             as *const wchar_t;
-        if afterPchar.is_null() {
+        if php_zend_type_core::ptr_is_absent(afterPchar.is_null()) {
             return ::core::ptr::null::<wchar_t>();
         }
         first = afterPchar;
@@ -3952,7 +3952,7 @@ unsafe extern "C" fn uriParseSegmentNzW(
 ) -> *const wchar_t {
     let afterPchar: *const wchar_t = uriParsePcharW(state, first, afterLast, memory)
         as *const wchar_t;
-    if afterPchar.is_null() {
+    if php_zend_type_core::ptr_is_absent(afterPchar.is_null()) {
         return ::core::ptr::null::<wchar_t>();
     }
     return uriParseSegmentW(state, afterPchar, afterLast, memory);
@@ -3998,7 +3998,7 @@ unsafe extern "C" fn uriParseSegmentNzNcOrScheme2W(
                     afterLast,
                     memory,
                 ) as *const wchar_t;
-                if afterPctEncoded.is_null() {
+                if php_zend_type_core::ptr_is_absent(afterPctEncoded.is_null()) {
                     return ::core::ptr::null::<wchar_t>();
                 }
                 return uriParseMustBeSegmentNzNcW(
@@ -4026,7 +4026,7 @@ unsafe extern "C" fn uriParseSegmentNzNcOrScheme2W(
                     afterLast,
                     memory,
                 ) as *const wchar_t;
-                if afterSegment.is_null() {
+                if php_zend_type_core::ptr_is_absent(afterSegment.is_null()) {
                     return ::core::ptr::null::<wchar_t>();
                 }
                 if uriPushPathSegmentW(
@@ -4056,7 +4056,7 @@ unsafe extern "C" fn uriParseSegmentNzNcOrScheme2W(
                     afterLast,
                     memory,
                 );
-                if afterZeroMoreSlashSegs.is_null() {
+                if php_zend_type_core::ptr_is_absent(afterZeroMoreSlashSegs.is_null()) {
                     return ::core::ptr::null::<wchar_t>();
                 }
                 return uriParseUriTailW(
@@ -4074,7 +4074,7 @@ unsafe extern "C" fn uriParseSegmentNzNcOrScheme2W(
                     memory,
                 ) as *const wchar_t;
                 (*(*state).uri).scheme.afterLast = first;
-                if afterHierPart.is_null() {
+                if php_zend_type_core::ptr_is_absent(afterHierPart.is_null()) {
                     return ::core::ptr::null::<wchar_t>();
                 }
                 return uriParseUriTailW(state, afterHierPart, afterLast, memory);
@@ -4128,7 +4128,7 @@ unsafe extern "C" fn uriParseUriReferenceW(
                 afterLast,
                 memory,
             ) as *const wchar_t;
-            if afterPctEncoded.is_null() {
+            if php_zend_type_core::ptr_is_absent(afterPctEncoded.is_null()) {
                 return ::core::ptr::null::<wchar_t>();
             }
             (*(*state).uri).scheme.first = first;
@@ -4141,7 +4141,7 @@ unsafe extern "C" fn uriParseUriReferenceW(
                 afterLast,
                 memory,
             ) as *const wchar_t;
-            if afterPartHelperTwo.is_null() {
+            if php_zend_type_core::ptr_is_absent(afterPartHelperTwo.is_null()) {
                 return ::core::ptr::null::<wchar_t>();
             }
             return uriParseUriTailW(state, afterPartHelperTwo, afterLast, memory);
@@ -4167,7 +4167,7 @@ unsafe extern "C" fn uriParseUriTailW(
                 afterLast,
                 memory,
             ) as *const wchar_t;
-            if afterQueryFrag.is_null() {
+            if php_zend_type_core::ptr_is_absent(afterQueryFrag.is_null()) {
                 return ::core::ptr::null::<wchar_t>();
             }
             (*(*state).uri).fragment.first = first
@@ -4182,7 +4182,7 @@ unsafe extern "C" fn uriParseUriTailW(
                 afterLast,
                 memory,
             ) as *const wchar_t;
-            if afterQueryFrag_0.is_null() {
+            if php_zend_type_core::ptr_is_absent(afterQueryFrag_0.is_null()) {
                 return ::core::ptr::null::<wchar_t>();
             }
             (*(*state).uri).query.first = first.offset(1 as ::core::ffi::c_int as isize);
@@ -4210,7 +4210,7 @@ unsafe extern "C" fn uriParseUriTailTwoW(
                 afterLast,
                 memory,
             ) as *const wchar_t;
-            if afterQueryFrag.is_null() {
+            if php_zend_type_core::ptr_is_absent(afterQueryFrag.is_null()) {
                 return ::core::ptr::null::<wchar_t>();
             }
             (*(*state).uri).fragment.first = first
@@ -4243,7 +4243,7 @@ unsafe extern "C" fn uriParseZeroMoreSlashSegsW(
             afterLast,
             memory,
         ) as *const wchar_t;
-        if afterSegment.is_null() {
+        if php_zend_type_core::ptr_is_absent(afterSegment.is_null()) {
             return ::core::ptr::null::<wchar_t>();
         }
         if uriPushPathSegmentW(
@@ -4286,7 +4286,7 @@ unsafe extern "C" fn uriPushPathSegmentW(
         1 as size_t,
         ::core::mem::size_of::<UriPathSegmentW>() as size_t,
     ) as *mut UriPathSegmentW;
-    if segment.is_null() {
+    if php_zend_type_core::ptr_is_absent(segment.is_null()) {
         return URI_FALSE;
     }
     if first == afterLast {
@@ -4326,10 +4326,10 @@ unsafe extern "C" fn uriParseUriExMmW(
 ) -> ::core::ffi::c_int {
     let mut afterUriReference: *const wchar_t = ::core::ptr::null::<wchar_t>();
     let mut uri: *mut UriUriW = ::core::ptr::null_mut::<UriUriW>();
-    if state.is_null() || first.is_null() || afterLast.is_null() {
+    if php_zend_type_core::ptr_is_absent(state.is_null()) || php_zend_type_core::ptr_is_absent(first.is_null()) || php_zend_type_core::ptr_is_absent(afterLast.is_null()) {
         return URI_ERROR_NULL;
     }
-    if memory.is_null() {
+    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         memory = &raw mut defaultMemoryManager;
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
@@ -4338,8 +4338,8 @@ unsafe extern "C" fn uriParseUriExMmW(
     uriResetParserStateExceptUriW(state);
     uriResetUriW(uri);
     afterUriReference = uriParseUriReferenceW(state, first, afterLast, memory);
-    if afterUriReference.is_null() {
-        if !(*state).errorPos.is_null() && (*state).errorPos > afterLast {
+    if php_zend_type_core::ptr_is_absent(afterUriReference.is_null()) {
+        if php_zend_type_core::ptr_is_present((*state).errorPos.is_null()) && (*state).errorPos > afterLast {
             (*state).errorPos = afterLast;
         }
         return (*state).errorCode;
@@ -4359,7 +4359,7 @@ pub unsafe extern "C" fn uriParseUriW(
     mut state: *mut UriParserStateW,
     mut text: *const wchar_t,
 ) -> ::core::ffi::c_int {
-    if state.is_null() || text.is_null() {
+    if php_zend_type_core::ptr_is_absent(state.is_null()) || php_zend_type_core::ptr_is_absent(text.is_null()) {
         return URI_ERROR_NULL;
     }
     return uriParseUriExW(state, text, text.offset(wcslen(text) as isize));
@@ -4379,7 +4379,7 @@ pub unsafe extern "C" fn uriParseSingleUriExW(
     mut afterLast: *const wchar_t,
     mut errorPos: *mut *const wchar_t,
 ) -> ::core::ffi::c_int {
-    if afterLast.is_null() && !first.is_null() {
+    if php_zend_type_core::ptr_is_absent(afterLast.is_null()) && php_zend_type_core::ptr_is_present(first.is_null()) {
         afterLast = first.offset(wcslen(first) as isize);
     }
     return uriParseSingleUriExMmW(
@@ -4405,10 +4405,10 @@ pub unsafe extern "C" fn uriParseSingleUriExMmW(
         reserved: ::core::ptr::null_mut::<::core::ffi::c_void>(),
     };
     let mut res: ::core::ffi::c_int = 0;
-    if uri.is_null() || first.is_null() || afterLast.is_null() {
+    if php_zend_type_core::ptr_is_absent(uri.is_null()) || php_zend_type_core::ptr_is_absent(first.is_null()) || php_zend_type_core::ptr_is_absent(afterLast.is_null()) {
         return URI_ERROR_NULL;
     }
-    if memory.is_null() {
+    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         memory = &raw mut defaultMemoryManager;
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
@@ -4416,7 +4416,7 @@ pub unsafe extern "C" fn uriParseSingleUriExMmW(
     state.uri = uri;
     res = uriParseUriExMmW(&raw mut state, first, afterLast, memory);
     if res != URI_SUCCESS {
-        if !errorPos.is_null() {
+        if php_zend_type_core::ptr_is_present(errorPos.is_null()) {
             *errorPos = state.errorPos;
         }
         uriFreeUriMembersMmW(uri, memory);
@@ -4432,16 +4432,16 @@ pub unsafe extern "C" fn uriFreeUriMembersMmW(
     mut uri: *mut UriUriW,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
-    if uri.is_null() {
+    if php_zend_type_core::ptr_is_absent(uri.is_null()) {
         return URI_ERROR_NULL;
     }
-    if memory.is_null() {
+    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         memory = &raw mut defaultMemoryManager;
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
     }
     if (*uri).owner != 0 {
-        if !(*uri).scheme.first.is_null() {
+        if php_zend_type_core::ptr_is_present((*uri).scheme.first.is_null()) {
             if (*uri).scheme.first != (*uri).scheme.afterLast {
                 (*memory)
                     .free
@@ -4455,7 +4455,7 @@ pub unsafe extern "C" fn uriFreeUriMembersMmW(
             (*uri).scheme.first = ::core::ptr::null::<wchar_t>();
             (*uri).scheme.afterLast = ::core::ptr::null::<wchar_t>();
         }
-        if !(*uri).userInfo.first.is_null() {
+        if php_zend_type_core::ptr_is_present((*uri).userInfo.first.is_null()) {
             if (*uri).userInfo.first != (*uri).userInfo.afterLast {
                 (*memory)
                     .free
@@ -4469,7 +4469,7 @@ pub unsafe extern "C" fn uriFreeUriMembersMmW(
             (*uri).userInfo.first = ::core::ptr::null::<wchar_t>();
             (*uri).userInfo.afterLast = ::core::ptr::null::<wchar_t>();
         }
-        if !(*uri).hostData.ipFuture.first.is_null() {
+        if php_zend_type_core::ptr_is_present((*uri).hostData.ipFuture.first.is_null()) {
             (*uri).hostText.first = ::core::ptr::null::<wchar_t>();
             (*uri).hostText.afterLast = ::core::ptr::null::<wchar_t>();
             if (*uri).hostData.ipFuture.first != (*uri).hostData.ipFuture.afterLast {
@@ -4486,7 +4486,7 @@ pub unsafe extern "C" fn uriFreeUriMembersMmW(
             (*uri).hostData.ipFuture.first = ::core::ptr::null::<wchar_t>();
             (*uri).hostData.ipFuture.afterLast = ::core::ptr::null::<wchar_t>();
         }
-        if !(*uri).hostText.first.is_null() {
+        if php_zend_type_core::ptr_is_present((*uri).hostText.first.is_null()) {
             if (*uri).hostText.first != (*uri).hostText.afterLast {
                 (*memory)
                     .free
@@ -4501,7 +4501,7 @@ pub unsafe extern "C" fn uriFreeUriMembersMmW(
             (*uri).hostText.afterLast = ::core::ptr::null::<wchar_t>();
         }
     }
-    if !(*uri).hostData.ip4.is_null() {
+    if php_zend_type_core::ptr_is_present((*uri).hostData.ip4.is_null()) {
         (*memory)
             .free
             .expect(
@@ -4512,7 +4512,7 @@ pub unsafe extern "C" fn uriFreeUriMembersMmW(
         );
         (*uri).hostData.ip4 = ::core::ptr::null_mut::<UriIp4>();
     }
-    if !(*uri).hostData.ip6.is_null() {
+    if php_zend_type_core::ptr_is_present((*uri).hostData.ip6.is_null()) {
         (*memory)
             .free
             .expect(
@@ -4523,7 +4523,7 @@ pub unsafe extern "C" fn uriFreeUriMembersMmW(
         );
         (*uri).hostData.ip6 = ::core::ptr::null_mut::<UriIp6>();
     }
-    if (*uri).owner != 0 && !(*uri).portText.first.is_null() {
+    if (*uri).owner != 0 && php_zend_type_core::ptr_is_present((*uri).portText.first.is_null()) {
         if (*uri).portText.first != (*uri).portText.afterLast {
             (*memory)
                 .free
@@ -4539,7 +4539,7 @@ pub unsafe extern "C" fn uriFreeUriMembersMmW(
     }
     uriFreeUriPathW(uri, memory);
     if (*uri).owner != 0 {
-        if !(*uri).query.first.is_null() {
+        if php_zend_type_core::ptr_is_present((*uri).query.first.is_null()) {
             if (*uri).query.first != (*uri).query.afterLast {
                 (*memory)
                     .free
@@ -4553,7 +4553,7 @@ pub unsafe extern "C" fn uriFreeUriMembersMmW(
             (*uri).query.first = ::core::ptr::null::<wchar_t>();
             (*uri).query.afterLast = ::core::ptr::null::<wchar_t>();
         }
-        if !(*uri).fragment.first.is_null() {
+        if php_zend_type_core::ptr_is_present((*uri).fragment.first.is_null()) {
             if (*uri).fragment.first != (*uri).fragment.afterLast {
                 (*memory)
                     .free

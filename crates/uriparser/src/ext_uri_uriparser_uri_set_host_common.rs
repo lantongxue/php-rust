@@ -246,25 +246,25 @@ pub unsafe extern "C" fn uriInternalSetHostMmA(
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
-    if uri.is_null()
+    if php_zend_type_core::ptr_is_absent(uri.is_null())
         || (first == NULL as *const ::core::ffi::c_char) as ::core::ffi::c_int
             != (afterLast == NULL as *const ::core::ffi::c_char) as ::core::ffi::c_int
     {
         return URI_ERROR_NULL;
     }
-    if memory.is_null() {
+    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         memory = &raw mut defaultMemoryManager;
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
     }
-    if first.is_null() {
-        if !(*uri).userInfo.first.is_null() {
+    if php_zend_type_core::ptr_is_absent(first.is_null()) {
+        if php_zend_type_core::ptr_is_present((*uri).userInfo.first.is_null()) {
             return URI_ERROR_SETHOST_USERINFO_SET
-        } else if !(*uri).portText.first.is_null() {
+        } else if php_zend_type_core::ptr_is_present((*uri).portText.first.is_null()) {
             return URI_ERROR_SETHOST_PORT_SET
         }
     }
-    if !first.is_null() {
+    if php_zend_type_core::ptr_is_present(first.is_null()) {
         match hostType as ::core::ffi::c_uint {
             0 => {
                 if uriIsWellFormedHostIp4A(first, afterLast) == URI_FALSE {
@@ -300,7 +300,7 @@ pub unsafe extern "C" fn uriInternalSetHostMmA(
         }
     }
     let hadHostBefore: UriBool = uriHasHostA(uri) as UriBool;
-    if !(*uri).hostData.ipFuture.first.is_null() {
+    if php_zend_type_core::ptr_is_present((*uri).hostData.ipFuture.first.is_null()) {
         (*uri).hostText.first = ::core::ptr::null::<::core::ffi::c_char>();
         (*uri).hostText.afterLast = ::core::ptr::null::<::core::ffi::c_char>();
         if (*uri).owner == URI_TRUE
@@ -318,7 +318,7 @@ pub unsafe extern "C" fn uriInternalSetHostMmA(
         }
         (*uri).hostData.ipFuture.first = ::core::ptr::null::<::core::ffi::c_char>();
         (*uri).hostData.ipFuture.afterLast = ::core::ptr::null::<::core::ffi::c_char>();
-    } else if !(*uri).hostText.first.is_null() {
+    } else if php_zend_type_core::ptr_is_present((*uri).hostText.first.is_null()) {
         if (*uri).owner == URI_TRUE && (*uri).hostText.first != (*uri).hostText.afterLast
         {
             (*memory)
@@ -334,7 +334,7 @@ pub unsafe extern "C" fn uriInternalSetHostMmA(
         (*uri).hostText.first = ::core::ptr::null::<::core::ffi::c_char>();
         (*uri).hostText.afterLast = ::core::ptr::null::<::core::ffi::c_char>();
     }
-    if !(*uri).hostData.ip4.is_null() {
+    if php_zend_type_core::ptr_is_present((*uri).hostData.ip4.is_null()) {
         (*memory)
             .free
             .expect(
@@ -344,7 +344,7 @@ pub unsafe extern "C" fn uriInternalSetHostMmA(
             (*uri).hostData.ip4 as *mut ::core::ffi::c_void,
         );
         (*uri).hostData.ip4 = ::core::ptr::null_mut::<UriIp4>();
-    } else if !(*uri).hostData.ip6.is_null() {
+    } else if php_zend_type_core::ptr_is_present((*uri).hostData.ip6.is_null()) {
         (*memory)
             .free
             .expect(
@@ -355,9 +355,9 @@ pub unsafe extern "C" fn uriInternalSetHostMmA(
         );
         (*uri).hostData.ip6 = ::core::ptr::null_mut::<UriIp6>();
     }
-    if first.is_null() {
+    if php_zend_type_core::ptr_is_absent(first.is_null()) {
         if hadHostBefore == URI_TRUE {
-            if !(*uri).pathHead.is_null() {
+            if php_zend_type_core::ptr_is_present((*uri).pathHead.is_null()) {
                 (*uri).absolutePath = URI_TRUE as UriBool;
             }
             let success: UriBool = uriEnsureThatPathIsNotMistakenForHostA(uri, memory)
@@ -395,7 +395,7 @@ pub unsafe extern "C" fn uriInternalSetHostMmA(
                 memory as *mut UriMemoryManagerStruct,
                 ::core::mem::size_of::<UriIp4>() as size_t,
             ) as *mut UriIp4;
-            if (*uri).hostData.ip4.is_null() {
+            if php_zend_type_core::ptr_is_absent((*uri).hostData.ip4.is_null()) {
                 return URI_ERROR_MALLOC;
             }
             let res_2: ::core::ffi::c_int = uriParseIpFourAddressA(
@@ -413,7 +413,7 @@ pub unsafe extern "C" fn uriInternalSetHostMmA(
                 memory as *mut UriMemoryManagerStruct,
                 ::core::mem::size_of::<UriIp6>() as size_t,
             ) as *mut UriIp6;
-            if (*uri).hostData.ip6.is_null() {
+            if php_zend_type_core::ptr_is_absent((*uri).hostData.ip6.is_null()) {
                 return URI_ERROR_MALLOC;
             }
             let res_3: ::core::ffi::c_int = uriParseIpSixAddressMmA(
@@ -442,25 +442,25 @@ pub unsafe extern "C" fn uriInternalSetHostMmW(
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
-    if uri.is_null()
+    if php_zend_type_core::ptr_is_absent(uri.is_null())
         || (first == NULL_0 as *const wchar_t) as ::core::ffi::c_int
             != (afterLast == NULL_0 as *const wchar_t) as ::core::ffi::c_int
     {
         return URI_ERROR_NULL;
     }
-    if memory.is_null() {
+    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         memory = &raw mut defaultMemoryManager;
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
     }
-    if first.is_null() {
-        if !(*uri).userInfo.first.is_null() {
+    if php_zend_type_core::ptr_is_absent(first.is_null()) {
+        if php_zend_type_core::ptr_is_present((*uri).userInfo.first.is_null()) {
             return URI_ERROR_SETHOST_USERINFO_SET
-        } else if !(*uri).portText.first.is_null() {
+        } else if php_zend_type_core::ptr_is_present((*uri).portText.first.is_null()) {
             return URI_ERROR_SETHOST_PORT_SET
         }
     }
-    if !first.is_null() {
+    if php_zend_type_core::ptr_is_present(first.is_null()) {
         match hostType as ::core::ffi::c_uint {
             0 => {
                 if uriIsWellFormedHostIp4W(first, afterLast) == URI_FALSE {
@@ -496,7 +496,7 @@ pub unsafe extern "C" fn uriInternalSetHostMmW(
         }
     }
     let hadHostBefore: UriBool = uriHasHostW(uri) as UriBool;
-    if !(*uri).hostData.ipFuture.first.is_null() {
+    if php_zend_type_core::ptr_is_present((*uri).hostData.ipFuture.first.is_null()) {
         (*uri).hostText.first = ::core::ptr::null::<wchar_t>();
         (*uri).hostText.afterLast = ::core::ptr::null::<wchar_t>();
         if (*uri).owner == URI_TRUE
@@ -514,7 +514,7 @@ pub unsafe extern "C" fn uriInternalSetHostMmW(
         }
         (*uri).hostData.ipFuture.first = ::core::ptr::null::<wchar_t>();
         (*uri).hostData.ipFuture.afterLast = ::core::ptr::null::<wchar_t>();
-    } else if !(*uri).hostText.first.is_null() {
+    } else if php_zend_type_core::ptr_is_present((*uri).hostText.first.is_null()) {
         if (*uri).owner == URI_TRUE && (*uri).hostText.first != (*uri).hostText.afterLast
         {
             (*memory)
@@ -529,7 +529,7 @@ pub unsafe extern "C" fn uriInternalSetHostMmW(
         (*uri).hostText.first = ::core::ptr::null::<wchar_t>();
         (*uri).hostText.afterLast = ::core::ptr::null::<wchar_t>();
     }
-    if !(*uri).hostData.ip4.is_null() {
+    if php_zend_type_core::ptr_is_present((*uri).hostData.ip4.is_null()) {
         (*memory)
             .free
             .expect(
@@ -539,7 +539,7 @@ pub unsafe extern "C" fn uriInternalSetHostMmW(
             (*uri).hostData.ip4 as *mut ::core::ffi::c_void,
         );
         (*uri).hostData.ip4 = ::core::ptr::null_mut::<UriIp4>();
-    } else if !(*uri).hostData.ip6.is_null() {
+    } else if php_zend_type_core::ptr_is_present((*uri).hostData.ip6.is_null()) {
         (*memory)
             .free
             .expect(
@@ -550,9 +550,9 @@ pub unsafe extern "C" fn uriInternalSetHostMmW(
         );
         (*uri).hostData.ip6 = ::core::ptr::null_mut::<UriIp6>();
     }
-    if first.is_null() {
+    if php_zend_type_core::ptr_is_absent(first.is_null()) {
         if hadHostBefore == URI_TRUE {
-            if !(*uri).pathHead.is_null() {
+            if php_zend_type_core::ptr_is_present((*uri).pathHead.is_null()) {
                 (*uri).absolutePath = URI_TRUE as UriBool;
             }
             let success: UriBool = uriEnsureThatPathIsNotMistakenForHostW(uri, memory)
@@ -590,7 +590,7 @@ pub unsafe extern "C" fn uriInternalSetHostMmW(
                 memory as *mut UriMemoryManagerStruct,
                 ::core::mem::size_of::<UriIp4>() as size_t,
             ) as *mut UriIp4;
-            if (*uri).hostData.ip4.is_null() {
+            if php_zend_type_core::ptr_is_absent((*uri).hostData.ip4.is_null()) {
                 return URI_ERROR_MALLOC;
             }
             let res_2: ::core::ffi::c_int = uriParseIpFourAddressW(
@@ -608,7 +608,7 @@ pub unsafe extern "C" fn uriInternalSetHostMmW(
                 memory as *mut UriMemoryManagerStruct,
                 ::core::mem::size_of::<UriIp6>() as size_t,
             ) as *mut UriIp6;
-            if (*uri).hostData.ip6.is_null() {
+            if php_zend_type_core::ptr_is_absent((*uri).hostData.ip6.is_null()) {
                 return URI_ERROR_MALLOC;
             }
             let res_3: ::core::ffi::c_int = uriParseIpSixAddressMmW(

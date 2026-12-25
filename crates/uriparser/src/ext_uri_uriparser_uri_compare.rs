@@ -111,8 +111,8 @@ pub unsafe extern "C" fn uriEqualsUriA(
     mut a: *const UriUriA,
     mut b: *const UriUriA,
 ) -> UriBool {
-    if a.is_null() || b.is_null() {
-        return if a.is_null() && b.is_null() { URI_TRUE } else { URI_FALSE };
+    if php_zend_type_core::ptr_is_absent(a.is_null()) || php_zend_type_core::ptr_is_absent(b.is_null()) {
+        return if php_zend_type_core::ptr_is_absent(a.is_null()) && php_zend_type_core::ptr_is_absent(b.is_null()) { URI_TRUE } else { URI_FALSE };
     }
     if !uriRangeEqualsA(&raw const (*a).scheme, &raw const (*b).scheme) {
         return URI_FALSE;
@@ -134,7 +134,7 @@ pub unsafe extern "C" fn uriEqualsUriA(
     {
         return URI_FALSE;
     }
-    if !(*a).hostData.ip4.is_null() {
+    if php_zend_type_core::ptr_is_present((*a).hostData.ip4.is_null()) {
         if memcmp(
             &raw mut (*(*a).hostData.ip4).data as *mut ::core::ffi::c_uchar
                 as *const ::core::ffi::c_void,
@@ -146,7 +146,7 @@ pub unsafe extern "C" fn uriEqualsUriA(
             return URI_FALSE;
         }
     }
-    if !(*a).hostData.ip6.is_null() {
+    if php_zend_type_core::ptr_is_present((*a).hostData.ip6.is_null()) {
         if memcmp(
             &raw mut (*(*a).hostData.ip6).data as *mut ::core::ffi::c_uchar
                 as *const ::core::ffi::c_void,
@@ -158,7 +158,7 @@ pub unsafe extern "C" fn uriEqualsUriA(
             return URI_FALSE;
         }
     }
-    if !(*a).hostData.ipFuture.first.is_null() {
+    if php_zend_type_core::ptr_is_present((*a).hostData.ipFuture.first.is_null()) {
         if !uriRangeEqualsA(
             &raw const (*a).hostData.ipFuture,
             &raw const (*b).hostData.ipFuture,
@@ -166,8 +166,8 @@ pub unsafe extern "C" fn uriEqualsUriA(
             return URI_FALSE;
         }
     }
-    if (*a).hostData.ip4.is_null() && (*a).hostData.ip6.is_null()
-        && (*a).hostData.ipFuture.first.is_null()
+    if php_zend_type_core::ptr_is_absent((*a).hostData.ip4.is_null()) && php_zend_type_core::ptr_is_absent((*a).hostData.ip6.is_null())
+        && php_zend_type_core::ptr_is_absent((*a).hostData.ipFuture.first.is_null())
     {
         if !uriRangeEqualsA(&raw const (*a).hostText, &raw const (*b).hostText) {
             return URI_FALSE;
@@ -181,7 +181,7 @@ pub unsafe extern "C" fn uriEqualsUriA(
     {
         return URI_FALSE;
     }
-    if !(*a).pathHead.is_null() {
+    if php_zend_type_core::ptr_is_present((*a).pathHead.is_null()) {
         let mut walkA: *mut UriPathSegmentA = (*a).pathHead;
         let mut walkB: *mut UriPathSegmentA = (*b).pathHead;
         loop {
@@ -197,7 +197,7 @@ pub unsafe extern "C" fn uriEqualsUriA(
             }
             walkA = (*walkA).next as *mut UriPathSegmentA;
             walkB = (*walkB).next as *mut UriPathSegmentA;
-            if walkA.is_null() {
+            if php_zend_type_core::ptr_is_absent(walkA.is_null()) {
                 break;
             }
         }
@@ -215,8 +215,8 @@ pub unsafe extern "C" fn uriEqualsUriW(
     mut a: *const UriUriW,
     mut b: *const UriUriW,
 ) -> UriBool {
-    if a.is_null() || b.is_null() {
-        return if a.is_null() && b.is_null() { URI_TRUE } else { URI_FALSE };
+    if php_zend_type_core::ptr_is_absent(a.is_null()) || php_zend_type_core::ptr_is_absent(b.is_null()) {
+        return if php_zend_type_core::ptr_is_absent(a.is_null()) && php_zend_type_core::ptr_is_absent(b.is_null()) { URI_TRUE } else { URI_FALSE };
     }
     if !uriRangeEqualsW(&raw const (*a).scheme, &raw const (*b).scheme) {
         return URI_FALSE;
@@ -238,7 +238,7 @@ pub unsafe extern "C" fn uriEqualsUriW(
     {
         return URI_FALSE;
     }
-    if !(*a).hostData.ip4.is_null() {
+    if php_zend_type_core::ptr_is_present((*a).hostData.ip4.is_null()) {
         if memcmp(
             &raw mut (*(*a).hostData.ip4).data as *mut ::core::ffi::c_uchar
                 as *const ::core::ffi::c_void,
@@ -250,7 +250,7 @@ pub unsafe extern "C" fn uriEqualsUriW(
             return URI_FALSE;
         }
     }
-    if !(*a).hostData.ip6.is_null() {
+    if php_zend_type_core::ptr_is_present((*a).hostData.ip6.is_null()) {
         if memcmp(
             &raw mut (*(*a).hostData.ip6).data as *mut ::core::ffi::c_uchar
                 as *const ::core::ffi::c_void,
@@ -262,7 +262,7 @@ pub unsafe extern "C" fn uriEqualsUriW(
             return URI_FALSE;
         }
     }
-    if !(*a).hostData.ipFuture.first.is_null() {
+    if php_zend_type_core::ptr_is_present((*a).hostData.ipFuture.first.is_null()) {
         if !uriRangeEqualsW(
             &raw const (*a).hostData.ipFuture,
             &raw const (*b).hostData.ipFuture,
@@ -270,8 +270,8 @@ pub unsafe extern "C" fn uriEqualsUriW(
             return URI_FALSE;
         }
     }
-    if (*a).hostData.ip4.is_null() && (*a).hostData.ip6.is_null()
-        && (*a).hostData.ipFuture.first.is_null()
+    if php_zend_type_core::ptr_is_absent((*a).hostData.ip4.is_null()) && php_zend_type_core::ptr_is_absent((*a).hostData.ip6.is_null())
+        && php_zend_type_core::ptr_is_absent((*a).hostData.ipFuture.first.is_null())
     {
         if !uriRangeEqualsW(&raw const (*a).hostText, &raw const (*b).hostText) {
             return URI_FALSE;
@@ -285,7 +285,7 @@ pub unsafe extern "C" fn uriEqualsUriW(
     {
         return URI_FALSE;
     }
-    if !(*a).pathHead.is_null() {
+    if php_zend_type_core::ptr_is_present((*a).pathHead.is_null()) {
         let mut walkA: *mut UriPathSegmentW = (*a).pathHead;
         let mut walkB: *mut UriPathSegmentW = (*b).pathHead;
         loop {
@@ -301,7 +301,7 @@ pub unsafe extern "C" fn uriEqualsUriW(
             }
             walkA = (*walkA).next as *mut UriPathSegmentW;
             walkB = (*walkB).next as *mut UriPathSegmentW;
-            if walkA.is_null() {
+            if php_zend_type_core::ptr_is_absent(walkA.is_null()) {
                 break;
             }
         }

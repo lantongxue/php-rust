@@ -196,10 +196,10 @@ pub unsafe extern "C" fn uriIsWellFormedHostIpFutureMmA(
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
-    if first.is_null() || afterLast.is_null() {
+    if php_zend_type_core::ptr_is_absent(first.is_null()) || php_zend_type_core::ptr_is_absent(afterLast.is_null()) {
         return URI_ERROR_NULL;
     }
-    if memory.is_null() {
+    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         memory = &raw mut defaultMemoryManager;
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
@@ -237,7 +237,7 @@ pub unsafe extern "C" fn uriIsWellFormedHostIpFutureMmA(
             .wrapping_add(1 as size_t)
             .wrapping_mul(::core::mem::size_of::<::core::ffi::c_char>() as size_t),
     ) as *mut ::core::ffi::c_char;
-    if candidate.is_null() {
+    if php_zend_type_core::ptr_is_absent(candidate.is_null()) {
         return URI_ERROR_MALLOC;
     }
     memcpy(
@@ -355,10 +355,10 @@ pub unsafe extern "C" fn uriIsWellFormedHostIpFutureMmW(
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
-    if first.is_null() || afterLast.is_null() {
+    if php_zend_type_core::ptr_is_absent(first.is_null()) || php_zend_type_core::ptr_is_absent(afterLast.is_null()) {
         return URI_ERROR_NULL;
     }
-    if memory.is_null() {
+    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         memory = &raw mut defaultMemoryManager;
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
@@ -396,7 +396,7 @@ pub unsafe extern "C" fn uriIsWellFormedHostIpFutureMmW(
             .wrapping_add(1 as size_t)
             .wrapping_mul(::core::mem::size_of::<wchar_t>() as size_t),
     ) as *mut wchar_t;
-    if candidate.is_null() {
+    if php_zend_type_core::ptr_is_absent(candidate.is_null()) {
         return URI_ERROR_MALLOC;
     }
     memcpy(

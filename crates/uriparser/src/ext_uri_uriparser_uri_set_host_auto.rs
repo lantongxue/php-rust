@@ -188,18 +188,18 @@ pub unsafe extern "C" fn uriSetHostAutoMmA(
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
-    if uri.is_null()
+    if php_zend_type_core::ptr_is_absent(uri.is_null())
         || (first == NULL as *const ::core::ffi::c_char) as ::core::ffi::c_int
             != (afterLast == NULL as *const ::core::ffi::c_char) as ::core::ffi::c_int
     {
         return URI_ERROR_NULL;
     }
-    if memory.is_null() {
+    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         memory = &raw mut defaultMemoryManager;
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
     }
-    if first.is_null() || first >= afterLast {
+    if php_zend_type_core::ptr_is_absent(first.is_null()) || first >= afterLast {
         return uriSetHostRegNameMmA(uri, first, afterLast, memory);
     }
     let mut hostType: UriHostType = URI_HOST_TYPE_IP4;
@@ -253,18 +253,18 @@ pub unsafe extern "C" fn uriSetHostAutoMmW(
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
-    if uri.is_null()
+    if php_zend_type_core::ptr_is_absent(uri.is_null())
         || (first == NULL_0 as *const wchar_t) as ::core::ffi::c_int
             != (afterLast == NULL_0 as *const wchar_t) as ::core::ffi::c_int
     {
         return URI_ERROR_NULL;
     }
-    if memory.is_null() {
+    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         memory = &raw mut defaultMemoryManager;
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
     }
-    if first.is_null() || first >= afterLast {
+    if php_zend_type_core::ptr_is_absent(first.is_null()) || first >= afterLast {
         return uriSetHostRegNameMmW(uri, first, afterLast, memory);
     }
     let mut hostType: UriHostType = URI_HOST_TYPE_IP4;

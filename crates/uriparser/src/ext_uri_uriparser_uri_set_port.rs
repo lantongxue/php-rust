@@ -170,7 +170,7 @@ pub unsafe extern "C" fn uriIsWellFormedPortA(
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
 ) -> UriBool {
-    if first.is_null() || afterLast.is_null() {
+    if php_zend_type_core::ptr_is_absent(first.is_null()) || php_zend_type_core::ptr_is_absent(afterLast.is_null()) {
         return URI_FALSE;
     }
     while first < afterLast {
@@ -189,21 +189,21 @@ pub unsafe extern "C" fn uriSetPortTextMmA(
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
-    if uri.is_null()
+    if php_zend_type_core::ptr_is_absent(uri.is_null())
         || (first == NULL as *const ::core::ffi::c_char) as ::core::ffi::c_int
             != (afterLast == NULL as *const ::core::ffi::c_char) as ::core::ffi::c_int
     {
         return URI_ERROR_NULL;
     }
-    if memory.is_null() {
+    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         memory = &raw mut defaultMemoryManager;
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
     }
-    if !first.is_null() && uriHasHostA(uri) == URI_FALSE {
+    if php_zend_type_core::ptr_is_present(first.is_null()) && uriHasHostA(uri) == URI_FALSE {
         return URI_ERROR_SETPORT_HOST_NOT_SET;
     }
-    if !first.is_null() && uriIsWellFormedPortA(first, afterLast) == URI_FALSE {
+    if php_zend_type_core::ptr_is_present(first.is_null()) && uriIsWellFormedPortA(first, afterLast) == URI_FALSE {
         return URI_ERROR_SYNTAX;
     }
     if (*uri).owner == URI_TRUE && (*uri).portText.first != (*uri).portText.afterLast {
@@ -218,7 +218,7 @@ pub unsafe extern "C" fn uriSetPortTextMmA(
     }
     (*uri).portText.first = ::core::ptr::null::<::core::ffi::c_char>();
     (*uri).portText.afterLast = ::core::ptr::null::<::core::ffi::c_char>();
-    if first.is_null() {
+    if php_zend_type_core::ptr_is_absent(first.is_null()) {
         return URI_SUCCESS;
     }
     if (*uri).owner == URI_FALSE {
@@ -258,7 +258,7 @@ pub unsafe extern "C" fn uriIsWellFormedPortW(
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
 ) -> UriBool {
-    if first.is_null() || afterLast.is_null() {
+    if php_zend_type_core::ptr_is_absent(first.is_null()) || php_zend_type_core::ptr_is_absent(afterLast.is_null()) {
         return URI_FALSE;
     }
     while first < afterLast {
@@ -277,21 +277,21 @@ pub unsafe extern "C" fn uriSetPortTextMmW(
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
-    if uri.is_null()
+    if php_zend_type_core::ptr_is_absent(uri.is_null())
         || (first == NULL_0 as *const wchar_t) as ::core::ffi::c_int
             != (afterLast == NULL_0 as *const wchar_t) as ::core::ffi::c_int
     {
         return URI_ERROR_NULL;
     }
-    if memory.is_null() {
+    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         memory = &raw mut defaultMemoryManager;
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
     }
-    if !first.is_null() && uriHasHostW(uri) == URI_FALSE {
+    if php_zend_type_core::ptr_is_present(first.is_null()) && uriHasHostW(uri) == URI_FALSE {
         return URI_ERROR_SETPORT_HOST_NOT_SET;
     }
-    if !first.is_null() && uriIsWellFormedPortW(first, afterLast) == URI_FALSE {
+    if php_zend_type_core::ptr_is_present(first.is_null()) && uriIsWellFormedPortW(first, afterLast) == URI_FALSE {
         return URI_ERROR_SYNTAX;
     }
     if (*uri).owner == URI_TRUE && (*uri).portText.first != (*uri).portText.afterLast {
@@ -306,7 +306,7 @@ pub unsafe extern "C" fn uriSetPortTextMmW(
     }
     (*uri).portText.first = ::core::ptr::null::<wchar_t>();
     (*uri).portText.afterLast = ::core::ptr::null::<wchar_t>();
-    if first.is_null() {
+    if php_zend_type_core::ptr_is_absent(first.is_null()) {
         return URI_SUCCESS;
     }
     if (*uri).owner == URI_FALSE {

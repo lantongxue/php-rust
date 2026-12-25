@@ -2140,7 +2140,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2206,7 +2206,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2251,7 +2251,7 @@ unsafe extern "C" fn zend_string_finit(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -2340,7 +2340,7 @@ unsafe extern "C" fn zend_string_frealloc(
             } else {
                 1 as ::core::ffi::c_int
             }) != 0
-                && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -2355,7 +2355,7 @@ unsafe extern "C" fn zend_string_frealloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -2475,7 +2475,7 @@ unsafe extern "C" fn zval_long_or_null_to_lexbor_str(
             (*(*value).value.str_0).len,
         );
         zval_ptr_dtor_str(value as *mut zval);
-        if appended.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_absent(appended.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             return false_0 != 0;
         }
     } else {
@@ -2485,7 +2485,7 @@ unsafe extern "C" fn zval_long_or_null_to_lexbor_str(
     return true_0 != 0;
 }
 unsafe extern "C" fn fill_errors(mut errors: *mut zval) -> *const ::core::ffi::c_char {
-    if lexbor_parser.log.is_null() || lexbor_plog_length(lexbor_parser.log) == 0 as size_t {
+    if php_zend_type_core::ptr_is_absent(lexbor_parser.log.is_null()) || lexbor_plog_length(lexbor_parser.log) == 0 as size_t {
         let mut __z: *mut zval = errors;
         (*__z).value.arr = &raw const zend_empty_array as *mut zend_array as *mut zend_array;
         (*__z).u1.type_info = IS_ARRAY as uint32_t;
@@ -2508,7 +2508,7 @@ unsafe extern "C" fn fill_errors(mut errors: *mut zval) -> *const ::core::ffi::c
     loop {
         lxb_error =
             lexbor_array_obj_pop(&raw mut (*lexbor_parser.log).list) as *mut lexbor_plog_entry_t;
-        if lxb_error.is_null() {
+        if php_zend_type_core::ptr_is_absent(lxb_error.is_null()) {
             break;
         }
         let mut error: zval = _zval_struct {
@@ -2729,17 +2729,17 @@ unsafe extern "C" fn throw_invalid_url_exception_during_write(
         0 as zend_long,
         b"The specified %s is malformed%s%s%s\0" as *const u8 as *const ::core::ffi::c_char,
         component,
-        if !reason.is_null() {
+        if php_zend_type_core::ptr_is_present(reason.is_null()) {
             b" (\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
-        if !reason.is_null() {
+        if php_zend_type_core::ptr_is_present(reason.is_null()) {
             reason
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
-        if !reason.is_null() {
+        if php_zend_type_core::ptr_is_present(reason.is_null()) {
             b")\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -2752,7 +2752,7 @@ unsafe extern "C" fn throw_invalid_url_exception_during_write(
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t).wrapping_sub(1 as size_t),
         &raw mut err,
     );
-    if !errors.is_null() {
+    if php_zend_type_core::ptr_is_present(errors.is_null()) {
         zval_ptr_dtor(errors as *mut zval);
         let mut _z1: *mut zval = errors;
         let mut _z2: *const zval = &raw mut err;
@@ -2770,7 +2770,7 @@ unsafe extern "C" fn serialize_to_smart_str_callback(
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
     let mut uri_str: *mut smart_str = ctx as *mut smart_str;
-    if !data.is_null() && length > 0 as size_t {
+    if php_zend_type_core::ptr_is_present(data.is_null()) && length > 0 as size_t {
         smart_str_appendl(uri_str, data as *const ::core::ffi::c_char, length);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
@@ -3168,7 +3168,7 @@ unsafe extern "C" fn php_uri_parser_whatwg_query_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut lexbor_uri: *const lxb_url_t = uri as *const lxb_url_t;
-    if !(*lexbor_uri).query.data.is_null() {
+    if php_zend_type_core::ptr_is_present((*lexbor_uri).query.data.is_null()) {
         let mut __z: *mut zval = retval;
         let mut __s: *mut zend_string = zend_string_init(
             (*lexbor_uri).query.data as *const ::core::ffi::c_char,
@@ -3211,7 +3211,7 @@ unsafe extern "C" fn php_uri_parser_whatwg_fragment_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut lexbor_uri: *const lxb_url_t = uri as *const lxb_url_t;
-    if !(*lexbor_uri).fragment.data.is_null() {
+    if php_zend_type_core::ptr_is_present((*lexbor_uri).fragment.data.is_null()) {
         let mut __z: *mut zval = retval;
         let mut __s: *mut zend_string = zend_string_init(
             (*lexbor_uri).fragment.data as *const ::core::ffi::c_char,
@@ -3329,7 +3329,7 @@ pub unsafe extern "C" fn php_uri_parser_whatwg_parse_ex(
         zend_handle_delayed_oom();
         return url;
     }
-    if url.is_null() && !silent || !errors.is_null() {
+    if php_zend_type_core::ptr_is_absent(url.is_null()) && !silent || php_zend_type_core::ptr_is_present(errors.is_null()) {
         let mut err: zval = _zval_struct {
             value: _zend_value { lval: 0 },
             u1: C2RustUnnamed_0 { type_info: 0 },
@@ -3345,23 +3345,23 @@ pub unsafe extern "C" fn php_uri_parser_whatwg_parse_ex(
             zend_handle_delayed_oom();
             return url;
         }
-        if url.is_null() && !silent {
+        if php_zend_type_core::ptr_is_absent(url.is_null()) && !silent {
             let mut exception: *mut zend_object = zend_throw_exception_ex(
                 php_uri_ce_whatwg_invalid_url_exception,
                 0 as zend_long,
                 b"The specified URI is malformed%s%s%s\0" as *const u8
                     as *const ::core::ffi::c_char,
-                if !reason.is_null() {
+                if php_zend_type_core::ptr_is_present(reason.is_null()) {
                     b" (\0" as *const u8 as *const ::core::ffi::c_char
                 } else {
                     b"\0" as *const u8 as *const ::core::ffi::c_char
                 },
-                if !reason.is_null() {
+                if php_zend_type_core::ptr_is_present(reason.is_null()) {
                     reason
                 } else {
                     b"\0" as *const u8 as *const ::core::ffi::c_char
                 },
-                if !reason.is_null() {
+                if php_zend_type_core::ptr_is_present(reason.is_null()) {
                     b")\0" as *const u8 as *const ::core::ffi::c_char
                 } else {
                     b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -3376,7 +3376,7 @@ pub unsafe extern "C" fn php_uri_parser_whatwg_parse_ex(
                 &raw mut err,
             );
         }
-        if !errors.is_null() {
+        if php_zend_type_core::ptr_is_present(errors.is_null()) {
             zval_ptr_dtor(errors as *mut zval);
             let mut _z1: *mut zval = errors;
             let mut _z2: *const zval = &raw mut err;
@@ -3657,7 +3657,7 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if (*str).s.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         current_block_11 = 12324347975379282865;
     } else {
         len = len.wrapping_add((*(*str).s).len);
@@ -3708,7 +3708,7 @@ unsafe extern "C" fn smart_str_alloc(
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_free_ex(mut str: *mut smart_str, mut persistent: bool) {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         zend_string_release_ex((*str).s as *mut zend_string, persistent);
         (*str).s = ::core::ptr::null_mut::<zend_string>();
     }
@@ -3720,14 +3720,14 @@ unsafe extern "C" fn smart_str_free(mut str: *mut smart_str) {
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_0(mut str: *mut smart_str) {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         *(&raw mut (*(*str).s).val as *mut ::core::ffi::c_char).offset((*(*str).s).len as isize) =
             '\0' as i32 as ::core::ffi::c_char;
     }
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_trim_to_size_ex(mut str: *mut smart_str, mut persistent: bool) {
-    if !(*str).s.is_null() && (*str).a > (*(*str).s).len {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) && (*str).a > (*(*str).s).len {
         (*str).s = zend_string_realloc((*str).s as *mut zend_string, (*(*str).s).len, persistent)
             as *mut zend_string;
         (*str).a = (*(*str).s).len;
@@ -3738,7 +3738,7 @@ unsafe extern "C" fn smart_str_extract_ex(
     mut str: *mut smart_str,
     mut persistent: bool,
 ) -> *mut zend_string {
-    if !(*str).s.is_null() {
+    if php_zend_type_core::ptr_is_present((*str).s.is_null()) {
         let mut res: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         smart_str_0(str);
         smart_str_trim_to_size_ex(str, persistent);

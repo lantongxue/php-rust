@@ -46,17 +46,17 @@ pub unsafe extern "C" fn uriEscapeExA(
     let mut read: *const ::core::ffi::c_char = inFirst;
     let mut write: *mut ::core::ffi::c_char = out;
     let mut prevWasCr: UriBool = URI_FALSE;
-    if out.is_null() || inFirst == out as *const ::core::ffi::c_char {
+    if php_zend_type_core::ptr_is_absent(out.is_null()) || inFirst == out as *const ::core::ffi::c_char {
         return ::core::ptr::null_mut::<::core::ffi::c_char>()
-    } else if inFirst.is_null() {
-        if !out.is_null() {
+    } else if php_zend_type_core::ptr_is_absent(inFirst.is_null()) {
+        if php_zend_type_core::ptr_is_present(out.is_null()) {
             *out.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                 as ::core::ffi::c_char;
         }
         return out;
     }
     loop {
-        if !inAfterLast.is_null() && read >= inAfterLast {
+        if php_zend_type_core::ptr_is_present(inAfterLast.is_null()) && read >= inAfterLast {
             *write.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                 as ::core::ffi::c_char;
             return write;
@@ -184,7 +184,7 @@ pub unsafe extern "C" fn uriUnescapeInPlaceExA(
     let mut read: *mut ::core::ffi::c_char = inout;
     let mut write: *mut ::core::ffi::c_char = inout;
     let mut prevWasCr: UriBool = URI_FALSE;
-    if inout.is_null() {
+    if php_zend_type_core::ptr_is_absent(inout.is_null()) {
         return ::core::ptr::null::<::core::ffi::c_char>();
     }
     loop {
@@ -359,16 +359,16 @@ pub unsafe extern "C" fn uriEscapeExW(
     let mut read: *const wchar_t = inFirst;
     let mut write: *mut wchar_t = out;
     let mut prevWasCr: UriBool = URI_FALSE;
-    if out.is_null() || inFirst == out as *const wchar_t {
+    if php_zend_type_core::ptr_is_absent(out.is_null()) || inFirst == out as *const wchar_t {
         return ::core::ptr::null_mut::<wchar_t>()
-    } else if inFirst.is_null() {
-        if !out.is_null() {
+    } else if php_zend_type_core::ptr_is_absent(inFirst.is_null()) {
+        if php_zend_type_core::ptr_is_present(out.is_null()) {
             *out.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32 as wchar_t;
         }
         return out;
     }
     loop {
-        if !inAfterLast.is_null() && read >= inAfterLast {
+        if php_zend_type_core::ptr_is_present(inAfterLast.is_null()) && read >= inAfterLast {
             *write.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32 as wchar_t;
             return write;
         }
@@ -491,7 +491,7 @@ pub unsafe extern "C" fn uriUnescapeInPlaceExW(
     let mut read: *mut wchar_t = inout;
     let mut write: *mut wchar_t = inout;
     let mut prevWasCr: UriBool = URI_FALSE;
-    if inout.is_null() {
+    if php_zend_type_core::ptr_is_absent(inout.is_null()) {
         return ::core::ptr::null::<wchar_t>();
     }
     loop {

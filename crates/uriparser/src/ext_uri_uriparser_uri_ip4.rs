@@ -35,12 +35,12 @@ pub unsafe extern "C" fn uriParseIpFourAddressA(
         stackTwo: 0,
         stackThree: 0,
     };
-    if octetOutput.is_null() || first.is_null() || afterLast <= first {
+    if php_zend_type_core::ptr_is_absent(octetOutput.is_null()) || php_zend_type_core::ptr_is_absent(first.is_null()) || afterLast <= first {
         return URI_ERROR_SYNTAX;
     }
     parser.stackCount = 0 as ::core::ffi::c_uchar;
     after = uriParseDecOctetA(&raw mut parser, first, afterLast);
-    if after.is_null() || after >= afterLast
+    if php_zend_type_core::ptr_is_absent(after.is_null()) || after >= afterLast
         || *after as ::core::ffi::c_int != '.' as i32
     {
         return URI_ERROR_SYNTAX;
@@ -51,7 +51,7 @@ pub unsafe extern "C" fn uriParseIpFourAddressA(
         after.offset(1 as ::core::ffi::c_int as isize),
         afterLast,
     );
-    if after.is_null() || after >= afterLast
+    if php_zend_type_core::ptr_is_absent(after.is_null()) || after >= afterLast
         || *after as ::core::ffi::c_int != '.' as i32
     {
         return URI_ERROR_SYNTAX;
@@ -65,7 +65,7 @@ pub unsafe extern "C" fn uriParseIpFourAddressA(
         after.offset(1 as ::core::ffi::c_int as isize),
         afterLast,
     );
-    if after.is_null() || after >= afterLast
+    if php_zend_type_core::ptr_is_absent(after.is_null()) || after >= afterLast
         || *after as ::core::ffi::c_int != '.' as i32
     {
         return URI_ERROR_SYNTAX;
@@ -254,12 +254,12 @@ pub unsafe extern "C" fn uriParseIpFourAddressW(
         stackTwo: 0,
         stackThree: 0,
     };
-    if octetOutput.is_null() || first.is_null() || afterLast <= first {
+    if php_zend_type_core::ptr_is_absent(octetOutput.is_null()) || php_zend_type_core::ptr_is_absent(first.is_null()) || afterLast <= first {
         return URI_ERROR_SYNTAX;
     }
     parser.stackCount = 0 as ::core::ffi::c_uchar;
     after = uriParseDecOctetW(&raw mut parser, first, afterLast);
-    if after.is_null() || after >= afterLast || *after != '.' as i32 {
+    if php_zend_type_core::ptr_is_absent(after.is_null()) || after >= afterLast || *after != '.' as i32 {
         return URI_ERROR_SYNTAX;
     }
     uriStackToOctet(&raw mut parser, octetOutput);
@@ -268,7 +268,7 @@ pub unsafe extern "C" fn uriParseIpFourAddressW(
         after.offset(1 as ::core::ffi::c_int as isize),
         afterLast,
     );
-    if after.is_null() || after >= afterLast || *after != '.' as i32 {
+    if php_zend_type_core::ptr_is_absent(after.is_null()) || after >= afterLast || *after != '.' as i32 {
         return URI_ERROR_SYNTAX;
     }
     uriStackToOctet(
@@ -280,7 +280,7 @@ pub unsafe extern "C" fn uriParseIpFourAddressW(
         after.offset(1 as ::core::ffi::c_int as isize),
         afterLast,
     );
-    if after.is_null() || after >= afterLast || *after != '.' as i32 {
+    if php_zend_type_core::ptr_is_absent(after.is_null()) || after >= afterLast || *after != '.' as i32 {
         return URI_ERROR_SYNTAX;
     }
     uriStackToOctet(

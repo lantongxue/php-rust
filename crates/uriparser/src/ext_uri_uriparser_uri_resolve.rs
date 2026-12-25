@@ -206,10 +206,10 @@ unsafe extern "C" fn uriMergePathA(
         UriPathSegmentA,
     >();
     let mut destPrev: *mut UriPathSegmentA = ::core::ptr::null_mut::<UriPathSegmentA>();
-    if (*relAppend).pathHead.is_null() {
+    if php_zend_type_core::ptr_is_absent((*relAppend).pathHead.is_null()) {
         return URI_TRUE;
     }
-    if (*absWork).pathHead.is_null() {
+    if php_zend_type_core::ptr_is_absent((*absWork).pathHead.is_null()) {
         let dup: *mut UriPathSegmentA = (*memory)
             .malloc
             .expect(
@@ -218,7 +218,7 @@ unsafe extern "C" fn uriMergePathA(
             memory as *mut UriMemoryManagerStruct,
             ::core::mem::size_of::<UriPathSegmentA>() as size_t,
         ) as *mut UriPathSegmentA;
-        if dup.is_null() {
+        if php_zend_type_core::ptr_is_absent(dup.is_null()) {
             return URI_FALSE;
         }
         (*dup).next = ::core::ptr::null_mut::<UriPathSegmentStructA>();
@@ -228,7 +228,7 @@ unsafe extern "C" fn uriMergePathA(
     (*(*absWork).pathTail).text.first = (*(*relAppend).pathHead).text.first;
     (*(*absWork).pathTail).text.afterLast = (*(*relAppend).pathHead).text.afterLast;
     sourceWalker = (*(*relAppend).pathHead).next as *mut UriPathSegmentA;
-    if sourceWalker.is_null() {
+    if php_zend_type_core::ptr_is_absent(sourceWalker.is_null()) {
         return URI_TRUE;
     }
     destPrev = (*absWork).pathTail;
@@ -241,14 +241,14 @@ unsafe extern "C" fn uriMergePathA(
             memory as *mut UriMemoryManagerStruct,
             ::core::mem::size_of::<UriPathSegmentA>() as size_t,
         ) as *mut UriPathSegmentA;
-        if dup_0.is_null() {
+        if php_zend_type_core::ptr_is_absent(dup_0.is_null()) {
             (*destPrev).next = ::core::ptr::null_mut::<UriPathSegmentStructA>();
             (*absWork).pathTail = destPrev;
             return URI_FALSE;
         }
         (*dup_0).text = (*sourceWalker).text;
         (*destPrev).next = dup_0 as *mut UriPathSegmentStructA;
-        if (*sourceWalker).next.is_null() {
+        if php_zend_type_core::ptr_is_absent((*sourceWalker).next.is_null()) {
             (*absWork).pathTail = dup_0;
             (*(*absWork).pathTail).next = ::core::ptr::null_mut::<
                 UriPathSegmentStructA,
@@ -265,11 +265,11 @@ unsafe extern "C" fn uriResolveAbsolutePathFlagA(
     mut absWork: *mut UriUriA,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
-    if absWork.is_null() {
+    if php_zend_type_core::ptr_is_absent(absWork.is_null()) {
         return URI_ERROR_NULL;
     }
     if uriHasHostA(absWork) != 0 && (*absWork).absolutePath != 0 {
-        if (*absWork).pathHead.is_null() {
+        if php_zend_type_core::ptr_is_absent((*absWork).pathHead.is_null()) {
             let segment: *mut UriPathSegmentA = (*memory)
                 .malloc
                 .expect(
@@ -278,7 +278,7 @@ unsafe extern "C" fn uriResolveAbsolutePathFlagA(
                 memory as *mut UriMemoryManagerStruct,
                 ::core::mem::size_of::<UriPathSegmentA>() as size_t,
             ) as *mut UriPathSegmentA;
-            if segment.is_null() {
+            if php_zend_type_core::ptr_is_absent(segment.is_null()) {
                 return URI_ERROR_MALLOC;
             }
             (*segment).text.first = uriSafeToPointToA;
@@ -299,25 +299,25 @@ unsafe extern "C" fn uriAddBaseUriImplA(
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
     let mut relSourceHasScheme: UriBool = 0;
-    if absDest.is_null() {
+    if php_zend_type_core::ptr_is_absent(absDest.is_null()) {
         return URI_ERROR_NULL;
     }
     uriResetUriA(absDest);
-    if relSource.is_null() || absBase.is_null() {
+    if php_zend_type_core::ptr_is_absent(relSource.is_null()) || php_zend_type_core::ptr_is_absent(absBase.is_null()) {
         return URI_ERROR_NULL;
     }
-    if (*absBase).scheme.first.is_null() {
+    if php_zend_type_core::ptr_is_absent((*absBase).scheme.first.is_null()) {
         return URI_ERROR_ADDBASE_REL_BASE;
     }
-    relSourceHasScheme = (if !(*relSource).scheme.first.is_null() {
+    relSourceHasScheme = (if php_zend_type_core::ptr_is_present((*relSource).scheme.first.is_null()) {
         URI_TRUE
     } else {
         URI_FALSE
     }) as UriBool;
     if options as ::core::ffi::c_uint
         & URI_RESOLVE_IDENTICAL_SCHEME_COMPAT as ::core::ffi::c_int
-            as ::core::ffi::c_uint != 0 && !(*absBase).scheme.first.is_null()
-        && !(*relSource).scheme.first.is_null()
+            as ::core::ffi::c_uint != 0 && php_zend_type_core::ptr_is_present((*absBase).scheme.first.is_null())
+        && php_zend_type_core::ptr_is_present((*relSource).scheme.first.is_null())
         && uriRangeEqualsA(&raw const (*absBase).scheme, &raw const (*relSource).scheme)
             as ::core::ffi::c_int != 0
     {
@@ -351,11 +351,11 @@ unsafe extern "C" fn uriAddBaseUriImplA(
             if uriCopyAuthorityA(absDest, absBase, memory) == 0 {
                 return URI_ERROR_MALLOC;
             }
-            if (*relSource).pathHead.is_null() && (*relSource).absolutePath == 0 {
+            if php_zend_type_core::ptr_is_absent((*relSource).pathHead.is_null()) && (*relSource).absolutePath == 0 {
                 if uriCopyPathA(absDest, absBase, memory) == 0 {
                     return URI_ERROR_MALLOC;
                 }
-                if !(*relSource).query.first.is_null() {
+                if php_zend_type_core::ptr_is_present((*relSource).query.first.is_null()) {
                     (*absDest).query = (*relSource).query;
                 } else {
                     (*absDest).query = (*absBase).query;
@@ -429,13 +429,13 @@ pub unsafe extern "C" fn uriAddBaseUriExMmA(
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
     let mut res: ::core::ffi::c_int = 0;
-    if memory.is_null() {
+    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         memory = &raw mut defaultMemoryManager;
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
     }
     res = uriAddBaseUriImplA(absDest, relSource, absBase, options, memory);
-    if res != URI_SUCCESS && !absDest.is_null() {
+    if res != URI_SUCCESS && php_zend_type_core::ptr_is_present(absDest.is_null()) {
         uriFreeUriMembersMmA(absDest, memory);
     }
     return res;
@@ -450,10 +450,10 @@ unsafe extern "C" fn uriMergePathW(
         UriPathSegmentW,
     >();
     let mut destPrev: *mut UriPathSegmentW = ::core::ptr::null_mut::<UriPathSegmentW>();
-    if (*relAppend).pathHead.is_null() {
+    if php_zend_type_core::ptr_is_absent((*relAppend).pathHead.is_null()) {
         return URI_TRUE;
     }
-    if (*absWork).pathHead.is_null() {
+    if php_zend_type_core::ptr_is_absent((*absWork).pathHead.is_null()) {
         let dup: *mut UriPathSegmentW = (*memory)
             .malloc
             .expect(
@@ -462,7 +462,7 @@ unsafe extern "C" fn uriMergePathW(
             memory as *mut UriMemoryManagerStruct,
             ::core::mem::size_of::<UriPathSegmentW>() as size_t,
         ) as *mut UriPathSegmentW;
-        if dup.is_null() {
+        if php_zend_type_core::ptr_is_absent(dup.is_null()) {
             return URI_FALSE;
         }
         (*dup).next = ::core::ptr::null_mut::<UriPathSegmentStructW>();
@@ -472,7 +472,7 @@ unsafe extern "C" fn uriMergePathW(
     (*(*absWork).pathTail).text.first = (*(*relAppend).pathHead).text.first;
     (*(*absWork).pathTail).text.afterLast = (*(*relAppend).pathHead).text.afterLast;
     sourceWalker = (*(*relAppend).pathHead).next as *mut UriPathSegmentW;
-    if sourceWalker.is_null() {
+    if php_zend_type_core::ptr_is_absent(sourceWalker.is_null()) {
         return URI_TRUE;
     }
     destPrev = (*absWork).pathTail;
@@ -485,14 +485,14 @@ unsafe extern "C" fn uriMergePathW(
             memory as *mut UriMemoryManagerStruct,
             ::core::mem::size_of::<UriPathSegmentW>() as size_t,
         ) as *mut UriPathSegmentW;
-        if dup_0.is_null() {
+        if php_zend_type_core::ptr_is_absent(dup_0.is_null()) {
             (*destPrev).next = ::core::ptr::null_mut::<UriPathSegmentStructW>();
             (*absWork).pathTail = destPrev;
             return URI_FALSE;
         }
         (*dup_0).text = (*sourceWalker).text;
         (*destPrev).next = dup_0 as *mut UriPathSegmentStructW;
-        if (*sourceWalker).next.is_null() {
+        if php_zend_type_core::ptr_is_absent((*sourceWalker).next.is_null()) {
             (*absWork).pathTail = dup_0;
             (*(*absWork).pathTail).next = ::core::ptr::null_mut::<
                 UriPathSegmentStructW,
@@ -509,11 +509,11 @@ unsafe extern "C" fn uriResolveAbsolutePathFlagW(
     mut absWork: *mut UriUriW,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
-    if absWork.is_null() {
+    if php_zend_type_core::ptr_is_absent(absWork.is_null()) {
         return URI_ERROR_NULL;
     }
     if uriHasHostW(absWork) != 0 && (*absWork).absolutePath != 0 {
-        if (*absWork).pathHead.is_null() {
+        if php_zend_type_core::ptr_is_absent((*absWork).pathHead.is_null()) {
             let segment: *mut UriPathSegmentW = (*memory)
                 .malloc
                 .expect(
@@ -522,7 +522,7 @@ unsafe extern "C" fn uriResolveAbsolutePathFlagW(
                 memory as *mut UriMemoryManagerStruct,
                 ::core::mem::size_of::<UriPathSegmentW>() as size_t,
             ) as *mut UriPathSegmentW;
-            if segment.is_null() {
+            if php_zend_type_core::ptr_is_absent(segment.is_null()) {
                 return URI_ERROR_MALLOC;
             }
             (*segment).text.first = uriSafeToPointToW;
@@ -543,25 +543,25 @@ unsafe extern "C" fn uriAddBaseUriImplW(
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
     let mut relSourceHasScheme: UriBool = 0;
-    if absDest.is_null() {
+    if php_zend_type_core::ptr_is_absent(absDest.is_null()) {
         return URI_ERROR_NULL;
     }
     uriResetUriW(absDest);
-    if relSource.is_null() || absBase.is_null() {
+    if php_zend_type_core::ptr_is_absent(relSource.is_null()) || php_zend_type_core::ptr_is_absent(absBase.is_null()) {
         return URI_ERROR_NULL;
     }
-    if (*absBase).scheme.first.is_null() {
+    if php_zend_type_core::ptr_is_absent((*absBase).scheme.first.is_null()) {
         return URI_ERROR_ADDBASE_REL_BASE;
     }
-    relSourceHasScheme = (if !(*relSource).scheme.first.is_null() {
+    relSourceHasScheme = (if php_zend_type_core::ptr_is_present((*relSource).scheme.first.is_null()) {
         URI_TRUE
     } else {
         URI_FALSE
     }) as UriBool;
     if options as ::core::ffi::c_uint
         & URI_RESOLVE_IDENTICAL_SCHEME_COMPAT as ::core::ffi::c_int
-            as ::core::ffi::c_uint != 0 && !(*absBase).scheme.first.is_null()
-        && !(*relSource).scheme.first.is_null()
+            as ::core::ffi::c_uint != 0 && php_zend_type_core::ptr_is_present((*absBase).scheme.first.is_null())
+        && php_zend_type_core::ptr_is_present((*relSource).scheme.first.is_null())
         && uriRangeEqualsW(&raw const (*absBase).scheme, &raw const (*relSource).scheme)
             as ::core::ffi::c_int != 0
     {
@@ -595,11 +595,11 @@ unsafe extern "C" fn uriAddBaseUriImplW(
             if uriCopyAuthorityW(absDest, absBase, memory) == 0 {
                 return URI_ERROR_MALLOC;
             }
-            if (*relSource).pathHead.is_null() && (*relSource).absolutePath == 0 {
+            if php_zend_type_core::ptr_is_absent((*relSource).pathHead.is_null()) && (*relSource).absolutePath == 0 {
                 if uriCopyPathW(absDest, absBase, memory) == 0 {
                     return URI_ERROR_MALLOC;
                 }
-                if !(*relSource).query.first.is_null() {
+                if php_zend_type_core::ptr_is_present((*relSource).query.first.is_null()) {
                     (*absDest).query = (*relSource).query;
                 } else {
                     (*absDest).query = (*absBase).query;
@@ -673,13 +673,13 @@ pub unsafe extern "C" fn uriAddBaseUriExMmW(
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
     let mut res: ::core::ffi::c_int = 0;
-    if memory.is_null() {
+    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         memory = &raw mut defaultMemoryManager;
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
     }
     res = uriAddBaseUriImplW(absDest, relSource, absBase, options, memory);
-    if res != URI_SUCCESS && !absDest.is_null() {
+    if res != URI_SUCCESS && php_zend_type_core::ptr_is_present(absDest.is_null()) {
         uriFreeUriMembersMmW(absDest, memory);
     }
     return res;

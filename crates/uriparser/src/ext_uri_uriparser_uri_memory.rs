@@ -114,7 +114,7 @@ unsafe extern "C" fn uriDefaultFree(
 pub unsafe extern "C" fn uriMemoryManagerIsComplete(
     mut memory: *const UriMemoryManager,
 ) -> UriBool {
-    return if !memory.is_null() && (*memory).malloc.is_some()
+    return if php_zend_type_core::ptr_is_present(memory.is_null()) && (*memory).malloc.is_some()
         && (*memory).calloc.is_some() && (*memory).realloc.is_some()
         && (*memory).reallocarray.is_some() && (*memory).free.is_some()
     {
@@ -133,7 +133,7 @@ pub unsafe extern "C" fn uriEmulateCalloc(
         ::core::ffi::c_void,
     >();
     let total_size: size_t = nmemb.wrapping_mul(size);
-    if memory.is_null() {
+    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         *__errno_location() = EINVAL;
         return NULL;
     }
@@ -146,7 +146,7 @@ pub unsafe extern "C" fn uriEmulateCalloc(
         .expect(
             "non-null function pointer",
         )(memory as *mut UriMemoryManagerStruct, total_size);
-    if buffer.is_null() {
+    if php_zend_type_core::ptr_is_absent(buffer.is_null()) {
         return NULL;
     }
     memset(buffer, 0 as ::core::ffi::c_int, total_size);
@@ -160,7 +160,7 @@ pub unsafe extern "C" fn uriEmulateReallocarray(
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
     let total_size: size_t = nmemb.wrapping_mul(size);
-    if memory.is_null() {
+    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         *__errno_location() = EINVAL;
         return NULL;
     }
@@ -193,7 +193,7 @@ unsafe extern "C" fn uriDecorateMalloc(
     let mut buffer: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
         ::core::ffi::c_void,
     >();
-    if memory.is_null() {
+    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         *__errno_location() = EINVAL;
         return NULL;
     }
@@ -202,7 +202,7 @@ unsafe extern "C" fn uriDecorateMalloc(
         return NULL;
     }
     backend = (*memory).userData as *mut UriMemoryManager;
-    if backend.is_null() {
+    if php_zend_type_core::ptr_is_absent(backend.is_null()) {
         *__errno_location() = EINVAL;
         return NULL;
     }
@@ -211,7 +211,7 @@ unsafe extern "C" fn uriDecorateMalloc(
         .expect(
             "non-null function pointer",
         )(backend as *mut UriMemoryManagerStruct, extraBytes.wrapping_add(size));
-    if buffer.is_null() {
+    if php_zend_type_core::ptr_is_absent(buffer.is_null()) {
         return NULL;
     }
     *(buffer as *mut size_t) = size;
@@ -227,11 +227,11 @@ unsafe extern "C" fn uriDecorateRealloc(
         ::core::ffi::c_void,
     >();
     let mut prevSize: size_t = 0;
-    if memory.is_null() {
+    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         *__errno_location() = EINVAL;
         return NULL;
     }
-    if ptr.is_null() {
+    if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
         return (*memory)
             .malloc
             .expect(
@@ -266,7 +266,7 @@ unsafe extern "C" fn uriDecorateRealloc(
         .expect(
             "non-null function pointer",
         )(memory as *mut UriMemoryManagerStruct, size);
-    if newBuffer.is_null() {
+    if php_zend_type_core::ptr_is_absent(newBuffer.is_null()) {
         return NULL;
     }
     memcpy(newBuffer, ptr, prevSize);
@@ -280,11 +280,11 @@ unsafe extern "C" fn uriDecorateFree(
     mut ptr: *mut ::core::ffi::c_void,
 ) {
     let mut backend: *mut UriMemoryManager = ::core::ptr::null_mut::<UriMemoryManager>();
-    if ptr.is_null() || memory.is_null() {
+    if php_zend_type_core::ptr_is_absent(ptr.is_null()) || php_zend_type_core::ptr_is_absent(memory.is_null()) {
         return;
     }
     backend = (*memory).userData as *mut UriMemoryManager;
-    if backend.is_null() {
+    if php_zend_type_core::ptr_is_absent(backend.is_null()) {
         return;
     }
     (*backend)
@@ -313,7 +313,7 @@ pub unsafe extern "C" fn uriCompleteMemoryManager(
     mut memory: *mut UriMemoryManager,
     mut backend: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
-    if memory.is_null() || backend.is_null() {
+    if php_zend_type_core::ptr_is_absent(memory.is_null()) || php_zend_type_core::ptr_is_absent(backend.is_null()) {
         return URI_ERROR_NULL;
     }
     if (*backend).malloc.is_none() || (*backend).free.is_none() {
@@ -378,7 +378,7 @@ pub unsafe extern "C" fn uriTestMemoryManagerEx(
     let mut buffer: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if memory.is_null() {
+    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         return URI_ERROR_NULL;
     }
     if uriMemoryManagerIsComplete(memory) != URI_TRUE {
@@ -389,7 +389,7 @@ pub unsafe extern "C" fn uriTestMemoryManagerEx(
         .expect(
             "non-null function pointer",
         )(memory as *mut UriMemoryManagerStruct, mallocSize) as *mut ::core::ffi::c_char;
-    if buffer.is_null() {
+    if php_zend_type_core::ptr_is_absent(buffer.is_null()) {
         return URI_ERROR_MEMORY_MANAGER_FAULTY;
     }
     *buffer.offset(mallocSize.wrapping_sub(1 as size_t) as isize) = -15i32
@@ -406,7 +406,7 @@ pub unsafe extern "C" fn uriTestMemoryManagerEx(
             "non-null function pointer",
         )(memory as *mut UriMemoryManagerStruct, callocNmemb, callocSize)
         as *mut ::core::ffi::c_char;
-    if buffer.is_null() {
+    if php_zend_type_core::ptr_is_absent(buffer.is_null()) {
         return URI_ERROR_MEMORY_MANAGER_FAULTY;
     }
     index = 0 as size_t;
@@ -437,7 +437,7 @@ pub unsafe extern "C" fn uriTestMemoryManagerEx(
         .expect(
             "non-null function pointer",
         )(memory as *mut UriMemoryManagerStruct, mallocSize) as *mut ::core::ffi::c_char;
-    if buffer.is_null() {
+    if php_zend_type_core::ptr_is_absent(buffer.is_null()) {
         return URI_ERROR_MEMORY_MANAGER_FAULTY;
     }
     index = 0 as size_t;
@@ -454,7 +454,7 @@ pub unsafe extern "C" fn uriTestMemoryManagerEx(
         buffer as *mut ::core::ffi::c_void,
         reallocSize,
     ) as *mut ::core::ffi::c_void;
-    if reallocBuffer.is_null() {
+    if php_zend_type_core::ptr_is_absent(reallocBuffer.is_null()) {
         (*memory)
             .free
             .expect(
@@ -491,7 +491,7 @@ pub unsafe extern "C" fn uriTestMemoryManagerEx(
         .expect(
             "non-null function pointer",
         )(memory as *mut UriMemoryManagerStruct, mallocSize) as *mut ::core::ffi::c_char;
-    if buffer.is_null() {
+    if php_zend_type_core::ptr_is_absent(buffer.is_null()) {
         return URI_ERROR_MEMORY_MANAGER_FAULTY;
     }
     *buffer.offset(mallocSize.wrapping_sub(1 as size_t) as isize) = -11i32
@@ -512,7 +512,7 @@ pub unsafe extern "C" fn uriTestMemoryManagerEx(
             "non-null function pointer",
         )(memory as *mut UriMemoryManagerStruct, NULL, mallocSize)
         as *mut ::core::ffi::c_char;
-    if buffer.is_null() {
+    if php_zend_type_core::ptr_is_absent(buffer.is_null()) {
         return URI_ERROR_MEMORY_MANAGER_FAULTY;
     }
     *buffer.offset(mallocSize.wrapping_sub(1 as size_t) as isize) = -10i32
@@ -529,7 +529,7 @@ pub unsafe extern "C" fn uriTestMemoryManagerEx(
             "non-null function pointer",
         )(memory as *mut UriMemoryManagerStruct, NULL, 0 as size_t)
         as *mut ::core::ffi::c_char;
-    if !buffer.is_null() {
+    if php_zend_type_core::ptr_is_present(buffer.is_null()) {
         (*memory)
             .free
             .expect(
@@ -542,7 +542,7 @@ pub unsafe extern "C" fn uriTestMemoryManagerEx(
         .expect(
             "non-null function pointer",
         )(memory as *mut UriMemoryManagerStruct, mallocSize) as *mut ::core::ffi::c_char;
-    if buffer.is_null() {
+    if php_zend_type_core::ptr_is_absent(buffer.is_null()) {
         return URI_ERROR_MEMORY_MANAGER_FAULTY;
     }
     index = 0 as size_t;
@@ -560,7 +560,7 @@ pub unsafe extern "C" fn uriTestMemoryManagerEx(
         reallocarrayNmemb,
         reallocarraySize,
     ) as *mut ::core::ffi::c_void;
-    if reallocarrayBuffer.is_null() {
+    if php_zend_type_core::ptr_is_absent(reallocarrayBuffer.is_null()) {
         (*memory)
             .free
             .expect(
@@ -597,7 +597,7 @@ pub unsafe extern "C" fn uriTestMemoryManagerEx(
         .expect(
             "non-null function pointer",
         )(memory as *mut UriMemoryManagerStruct, mallocSize) as *mut ::core::ffi::c_char;
-    if buffer.is_null() {
+    if php_zend_type_core::ptr_is_absent(buffer.is_null()) {
         return URI_ERROR_MEMORY_MANAGER_FAULTY;
     }
     *buffer.offset(mallocSize.wrapping_sub(1 as size_t) as isize) = -7i32
@@ -618,7 +618,7 @@ pub unsafe extern "C" fn uriTestMemoryManagerEx(
         .expect(
             "non-null function pointer",
         )(memory as *mut UriMemoryManagerStruct, mallocSize) as *mut ::core::ffi::c_char;
-    if buffer.is_null() {
+    if php_zend_type_core::ptr_is_absent(buffer.is_null()) {
         return URI_ERROR_MEMORY_MANAGER_FAULTY;
     }
     *buffer.offset(mallocSize.wrapping_sub(1 as size_t) as isize) = -6i32
@@ -639,7 +639,7 @@ pub unsafe extern "C" fn uriTestMemoryManagerEx(
         .expect(
             "non-null function pointer",
         )(memory as *mut UriMemoryManagerStruct, mallocSize) as *mut ::core::ffi::c_char;
-    if buffer.is_null() {
+    if php_zend_type_core::ptr_is_absent(buffer.is_null()) {
         return URI_ERROR_MEMORY_MANAGER_FAULTY;
     }
     *buffer.offset(mallocSize.wrapping_sub(1 as size_t) as isize) = -5i32
@@ -661,7 +661,7 @@ pub unsafe extern "C" fn uriTestMemoryManagerEx(
             "non-null function pointer",
         )(memory as *mut UriMemoryManagerStruct, NULL, callocNmemb, callocSize)
         as *mut ::core::ffi::c_char;
-    if buffer.is_null() {
+    if php_zend_type_core::ptr_is_absent(buffer.is_null()) {
         return URI_ERROR_MEMORY_MANAGER_FAULTY;
     }
     *buffer.offset(callocTotalSize.wrapping_sub(1 as size_t) as isize) = -4i32
@@ -678,7 +678,7 @@ pub unsafe extern "C" fn uriTestMemoryManagerEx(
             "non-null function pointer",
         )(memory as *mut UriMemoryManagerStruct, NULL, 0 as size_t, callocSize)
         as *mut ::core::ffi::c_char;
-    if !buffer.is_null() {
+    if php_zend_type_core::ptr_is_present(buffer.is_null()) {
         (*memory)
             .free
             .expect(
@@ -692,7 +692,7 @@ pub unsafe extern "C" fn uriTestMemoryManagerEx(
             "non-null function pointer",
         )(memory as *mut UriMemoryManagerStruct, NULL, callocNmemb, 0 as size_t)
         as *mut ::core::ffi::c_char;
-    if !buffer.is_null() {
+    if php_zend_type_core::ptr_is_present(buffer.is_null()) {
         (*memory)
             .free
             .expect(
@@ -706,7 +706,7 @@ pub unsafe extern "C" fn uriTestMemoryManagerEx(
             "non-null function pointer",
         )(memory as *mut UriMemoryManagerStruct, NULL, 0 as size_t, 0 as size_t)
         as *mut ::core::ffi::c_char;
-    if !buffer.is_null() {
+    if php_zend_type_core::ptr_is_present(buffer.is_null()) {
         (*memory)
             .free
             .expect(
@@ -723,7 +723,7 @@ pub unsafe extern "C" fn uriTestMemoryManagerEx(
             memory as *mut UriMemoryManagerStruct,
             (4 as size_t).wrapping_mul(::core::mem::size_of::<u128>() as size_t),
         ) as *mut u128;
-        if !ptr.is_null() {
+        if php_zend_type_core::ptr_is_present(ptr.is_null()) {
             *ptr.offset(0 as ::core::ffi::c_int as isize) = (0.0 as u128);
             *ptr.offset(1 as ::core::ffi::c_int as isize) = (1.1 as u128);
             *ptr.offset(2 as ::core::ffi::c_int as isize) = (2.2 as u128);
@@ -738,7 +738,7 @@ pub unsafe extern "C" fn uriTestMemoryManagerEx(
                 (8 as size_t)
                     .wrapping_mul(::core::mem::size_of::<u128>() as size_t),
             ) as *mut u128;
-            if !ptrNew.is_null() {
+            if php_zend_type_core::ptr_is_present(ptrNew.is_null()) {
                 ptr = ptrNew;
                 *ptr.offset(4 as ::core::ffi::c_int as isize) = (4.4 as u128);
                 *ptr.offset(5 as ::core::ffi::c_int as isize) = (5.5 as u128);

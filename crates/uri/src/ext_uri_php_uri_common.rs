@@ -1589,7 +1589,7 @@ unsafe extern "C" fn php_uri_property_write_helper(
         (*(*old_uri_object).std.handlers)
             .clone_obj
             .expect("non-null function pointer")(&raw mut (*old_uri_object).std);
-    if new_object.is_null() {
+    if php_zend_type_core::ptr_is_absent(new_object.is_null()) {
         return;
     }
     let mut __z: *mut zval = return_value;
@@ -1780,7 +1780,7 @@ pub unsafe extern "C" fn php_uri_property_write_str_or_null_helper(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if value.is_null() {
+    if php_zend_type_core::ptr_is_absent(value.is_null()) {
         zv.u1.type_info = IS_NULL as uint32_t;
     } else {
         let mut __z_0: *mut zval = &raw mut zv;

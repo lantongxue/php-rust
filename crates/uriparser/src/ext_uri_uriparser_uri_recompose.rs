@@ -154,31 +154,31 @@ unsafe extern "C" fn uriToStringEngineA(
     mut charsRequired: *mut ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     let mut written: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    if uri.is_null() || dest.is_null() && charsRequired.is_null() {
-        if !charsWritten.is_null() {
+    if php_zend_type_core::ptr_is_absent(uri.is_null()) || php_zend_type_core::ptr_is_absent(dest.is_null()) && php_zend_type_core::ptr_is_absent(charsRequired.is_null()) {
+        if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
             *charsWritten = 0 as ::core::ffi::c_int;
         }
         return URI_ERROR_NULL;
     }
     if maxChars < 1 as ::core::ffi::c_int {
-        if !charsWritten.is_null() {
+        if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
             *charsWritten = 0 as ::core::ffi::c_int;
         }
         return URI_ERROR_TOSTRING_TOO_LONG;
     }
     maxChars -= 1;
-    if !dest.is_null() {
+    if php_zend_type_core::ptr_is_present(dest.is_null()) {
         *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
             as ::core::ffi::c_char;
     } else {
         *charsRequired = 0 as ::core::ffi::c_int;
     }
-    if !(*uri).scheme.first.is_null() {
+    if php_zend_type_core::ptr_is_present((*uri).scheme.first.is_null()) {
         let charsToWrite: size_t = (*uri)
             .scheme
             .afterLast
             .offset_from((*uri).scheme.first) as ::core::ffi::c_long as size_t;
-        if !dest.is_null() {
+        if php_zend_type_core::ptr_is_present(dest.is_null()) {
             if charsToWrite > (INT_MAX as size_t).wrapping_sub(written as size_t) {
                 return URI_ERROR_TOSTRING_TOO_LONG;
             }
@@ -204,7 +204,7 @@ unsafe extern "C" fn uriToStringEngineA(
             } else {
                 *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                     as ::core::ffi::c_char;
-                if !charsWritten.is_null() {
+                if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                     *charsWritten = 0 as ::core::ffi::c_int;
                 }
                 return URI_ERROR_TOSTRING_TOO_LONG;
@@ -217,7 +217,7 @@ unsafe extern "C" fn uriToStringEngineA(
             *charsRequired = (*charsRequired as size_t).wrapping_add(charsToWrite)
                 as ::core::ffi::c_int as ::core::ffi::c_int;
         }
-        if !dest.is_null() {
+        if php_zend_type_core::ptr_is_present(dest.is_null()) {
             if written + 1 as ::core::ffi::c_int <= maxChars {
                 memcpy(
                     dest.offset(written as isize) as *mut ::core::ffi::c_void,
@@ -232,7 +232,7 @@ unsafe extern "C" fn uriToStringEngineA(
             } else {
                 *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                     as ::core::ffi::c_char;
-                if !charsWritten.is_null() {
+                if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                     *charsWritten = 0 as ::core::ffi::c_int;
                 }
                 return URI_ERROR_TOSTRING_TOO_LONG;
@@ -245,7 +245,7 @@ unsafe extern "C" fn uriToStringEngineA(
         }
     }
     if uriHasHostA(uri) != 0 {
-        if !dest.is_null() {
+        if php_zend_type_core::ptr_is_present(dest.is_null()) {
             if written + 2 as ::core::ffi::c_int <= maxChars {
                 memcpy(
                     dest.offset(written as isize) as *mut ::core::ffi::c_void,
@@ -260,7 +260,7 @@ unsafe extern "C" fn uriToStringEngineA(
             } else {
                 *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                     as ::core::ffi::c_char;
-                if !charsWritten.is_null() {
+                if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                     *charsWritten = 0 as ::core::ffi::c_int;
                 }
                 return URI_ERROR_TOSTRING_TOO_LONG;
@@ -271,12 +271,12 @@ unsafe extern "C" fn uriToStringEngineA(
             }
             *charsRequired += 2 as ::core::ffi::c_int;
         }
-        if !(*uri).userInfo.first.is_null() {
+        if php_zend_type_core::ptr_is_present((*uri).userInfo.first.is_null()) {
             let charsToWrite_0: size_t = (*uri)
                 .userInfo
                 .afterLast
                 .offset_from((*uri).userInfo.first) as ::core::ffi::c_long as size_t;
-            if !dest.is_null() {
+            if php_zend_type_core::ptr_is_present(dest.is_null()) {
                 if charsToWrite_0 > (INT_MAX as size_t).wrapping_sub(written as size_t) {
                     return URI_ERROR_TOSTRING_TOO_LONG;
                 }
@@ -303,7 +303,7 @@ unsafe extern "C" fn uriToStringEngineA(
                 } else {
                     *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                         as ::core::ffi::c_char;
-                    if !charsWritten.is_null() {
+                    if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                         *charsWritten = 0 as ::core::ffi::c_int;
                     }
                     return URI_ERROR_TOSTRING_TOO_LONG;
@@ -322,7 +322,7 @@ unsafe extern "C" fn uriToStringEngineA(
                 } else {
                     *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                         as ::core::ffi::c_char;
-                    if !charsWritten.is_null() {
+                    if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                         *charsWritten = 0 as ::core::ffi::c_int;
                     }
                     return URI_ERROR_TOSTRING_TOO_LONG;
@@ -339,7 +339,7 @@ unsafe extern "C" fn uriToStringEngineA(
                     as ::core::ffi::c_int as ::core::ffi::c_int;
             }
         }
-        if !(*uri).hostData.ip4.is_null() {
+        if php_zend_type_core::ptr_is_present((*uri).hostData.ip4.is_null()) {
             let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
             while i < 4 as ::core::ffi::c_int {
                 let value: ::core::ffi::c_uchar = (*(*uri).hostData.ip4)
@@ -353,7 +353,7 @@ unsafe extern "C" fn uriToStringEngineA(
                 } else {
                     1 as ::core::ffi::c_int
                 };
-                if !dest.is_null() {
+                if php_zend_type_core::ptr_is_present(dest.is_null()) {
                     if written + charsToWrite_1 <= maxChars {
                         let mut text: [::core::ffi::c_char; 4] = [0; 4];
                         if value as ::core::ffi::c_int > 99 as ::core::ffi::c_int {
@@ -392,7 +392,7 @@ unsafe extern "C" fn uriToStringEngineA(
                     } else {
                         *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                             as ::core::ffi::c_char;
-                        if !charsWritten.is_null() {
+                        if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                             *charsWritten = 0 as ::core::ffi::c_int;
                         }
                         return URI_ERROR_TOSTRING_TOO_LONG;
@@ -412,7 +412,7 @@ unsafe extern "C" fn uriToStringEngineA(
                         } else {
                             *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                                 as ::core::ffi::c_char;
-                            if !charsWritten.is_null() {
+                            if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                                 *charsWritten = 0 as ::core::ffi::c_int;
                             }
                             return URI_ERROR_TOSTRING_TOO_LONG;
@@ -433,9 +433,9 @@ unsafe extern "C" fn uriToStringEngineA(
                 }
                 i += 1;
             }
-        } else if !(*uri).hostData.ip6.is_null() {
+        } else if php_zend_type_core::ptr_is_present((*uri).hostData.ip6.is_null()) {
             let mut i_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-            if !dest.is_null() {
+            if php_zend_type_core::ptr_is_present(dest.is_null()) {
                 if written + 1 as ::core::ffi::c_int <= maxChars {
                     memcpy(
                         dest.offset(written as isize) as *mut ::core::ffi::c_void,
@@ -450,7 +450,7 @@ unsafe extern "C" fn uriToStringEngineA(
                 } else {
                     *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                         as ::core::ffi::c_char;
-                    if !charsWritten.is_null() {
+                    if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                         *charsWritten = 0 as ::core::ffi::c_int;
                     }
                     return URI_ERROR_TOSTRING_TOO_LONG;
@@ -466,7 +466,7 @@ unsafe extern "C" fn uriToStringEngineA(
             while i_0 < 16 as ::core::ffi::c_int {
                 let value_0: ::core::ffi::c_uchar = (*(*uri).hostData.ip6)
                     .data[i_0 as usize];
-                if !dest.is_null() {
+                if php_zend_type_core::ptr_is_present(dest.is_null()) {
                     if written + 2 as ::core::ffi::c_int <= maxChars {
                         let mut text_0: [::core::ffi::c_char; 3] = [0; 3];
                         text_0[0 as ::core::ffi::c_int as usize] = uriHexToLetterExA(
@@ -494,7 +494,7 @@ unsafe extern "C" fn uriToStringEngineA(
                     } else {
                         *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                             as ::core::ffi::c_char;
-                        if !charsWritten.is_null() {
+                        if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                             *charsWritten = 0 as ::core::ffi::c_int;
                         }
                         return URI_ERROR_TOSTRING_TOO_LONG;
@@ -510,7 +510,7 @@ unsafe extern "C" fn uriToStringEngineA(
                 if i_0 & 1 as ::core::ffi::c_int == 1 as ::core::ffi::c_int
                     && i_0 < 15 as ::core::ffi::c_int
                 {
-                    if !dest.is_null() {
+                    if php_zend_type_core::ptr_is_present(dest.is_null()) {
                         if written + 1 as ::core::ffi::c_int <= maxChars {
                             memcpy(
                                 dest.offset(written as isize) as *mut ::core::ffi::c_void,
@@ -525,7 +525,7 @@ unsafe extern "C" fn uriToStringEngineA(
                         } else {
                             *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                                 as ::core::ffi::c_char;
-                            if !charsWritten.is_null() {
+                            if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                                 *charsWritten = 0 as ::core::ffi::c_int;
                             }
                             return URI_ERROR_TOSTRING_TOO_LONG;
@@ -541,7 +541,7 @@ unsafe extern "C" fn uriToStringEngineA(
                 }
                 i_0 += 1;
             }
-            if !dest.is_null() {
+            if php_zend_type_core::ptr_is_present(dest.is_null()) {
                 if written + 1 as ::core::ffi::c_int <= maxChars {
                     memcpy(
                         dest.offset(written as isize) as *mut ::core::ffi::c_void,
@@ -556,7 +556,7 @@ unsafe extern "C" fn uriToStringEngineA(
                 } else {
                     *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                         as ::core::ffi::c_char;
-                    if !charsWritten.is_null() {
+                    if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                         *charsWritten = 0 as ::core::ffi::c_int;
                     }
                     return URI_ERROR_TOSTRING_TOO_LONG;
@@ -569,14 +569,14 @@ unsafe extern "C" fn uriToStringEngineA(
                 }
                 *charsRequired += 1 as ::core::ffi::c_int;
             }
-        } else if !(*uri).hostData.ipFuture.first.is_null() {
+        } else if php_zend_type_core::ptr_is_present((*uri).hostData.ipFuture.first.is_null()) {
             let charsToWrite_2: size_t = (*uri)
                 .hostData
                 .ipFuture
                 .afterLast
                 .offset_from((*uri).hostData.ipFuture.first) as ::core::ffi::c_long
                 as size_t;
-            if !dest.is_null() {
+            if php_zend_type_core::ptr_is_present(dest.is_null()) {
                 if written + 1 as ::core::ffi::c_int <= maxChars {
                     memcpy(
                         dest.offset(written as isize) as *mut ::core::ffi::c_void,
@@ -591,7 +591,7 @@ unsafe extern "C" fn uriToStringEngineA(
                 } else {
                     *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                         as ::core::ffi::c_char;
-                    if !charsWritten.is_null() {
+                    if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                         *charsWritten = 0 as ::core::ffi::c_int;
                     }
                     return URI_ERROR_TOSTRING_TOO_LONG;
@@ -622,7 +622,7 @@ unsafe extern "C" fn uriToStringEngineA(
                 } else {
                     *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                         as ::core::ffi::c_char;
-                    if !charsWritten.is_null() {
+                    if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                         *charsWritten = 0 as ::core::ffi::c_int;
                     }
                     return URI_ERROR_TOSTRING_TOO_LONG;
@@ -641,7 +641,7 @@ unsafe extern "C" fn uriToStringEngineA(
                 } else {
                     *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                         as ::core::ffi::c_char;
-                    if !charsWritten.is_null() {
+                    if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                         *charsWritten = 0 as ::core::ffi::c_int;
                     }
                     return URI_ERROR_TOSTRING_TOO_LONG;
@@ -665,12 +665,12 @@ unsafe extern "C" fn uriToStringEngineA(
                             .wrapping_add(1 as size_t),
                     ) as ::core::ffi::c_int as ::core::ffi::c_int;
             }
-        } else if !(*uri).hostText.first.is_null() {
+        } else if php_zend_type_core::ptr_is_present((*uri).hostText.first.is_null()) {
             let charsToWrite_3: size_t = (*uri)
                 .hostText
                 .afterLast
                 .offset_from((*uri).hostText.first) as ::core::ffi::c_long as size_t;
-            if !dest.is_null() {
+            if php_zend_type_core::ptr_is_present(dest.is_null()) {
                 if charsToWrite_3 > (INT_MAX as size_t).wrapping_sub(written as size_t) {
                     return URI_ERROR_TOSTRING_TOO_LONG;
                 }
@@ -697,7 +697,7 @@ unsafe extern "C" fn uriToStringEngineA(
                 } else {
                     *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                         as ::core::ffi::c_char;
-                    if !charsWritten.is_null() {
+                    if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                         *charsWritten = 0 as ::core::ffi::c_int;
                     }
                     return URI_ERROR_TOSTRING_TOO_LONG;
@@ -712,12 +712,12 @@ unsafe extern "C" fn uriToStringEngineA(
                     as ::core::ffi::c_int as ::core::ffi::c_int;
             }
         }
-        if !(*uri).portText.first.is_null() {
+        if php_zend_type_core::ptr_is_present((*uri).portText.first.is_null()) {
             let charsToWrite_4: size_t = (*uri)
                 .portText
                 .afterLast
                 .offset_from((*uri).portText.first) as ::core::ffi::c_long as size_t;
-            if !dest.is_null() {
+            if php_zend_type_core::ptr_is_present(dest.is_null()) {
                 if written + 1 as ::core::ffi::c_int <= maxChars {
                     memcpy(
                         dest.offset(written as isize) as *mut ::core::ffi::c_void,
@@ -732,7 +732,7 @@ unsafe extern "C" fn uriToStringEngineA(
                 } else {
                     *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                         as ::core::ffi::c_char;
-                    if !charsWritten.is_null() {
+                    if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                         *charsWritten = 0 as ::core::ffi::c_int;
                     }
                     return URI_ERROR_TOSTRING_TOO_LONG;
@@ -763,7 +763,7 @@ unsafe extern "C" fn uriToStringEngineA(
                 } else {
                     *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                         as ::core::ffi::c_char;
-                    if !charsWritten.is_null() {
+                    if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                         *charsWritten = 0 as ::core::ffi::c_int;
                     }
                     return URI_ERROR_TOSTRING_TOO_LONG;
@@ -781,8 +781,8 @@ unsafe extern "C" fn uriToStringEngineA(
             }
         }
     }
-    if (*uri).absolutePath != 0 || !(*uri).pathHead.is_null() && uriHasHostA(uri) != 0 {
-        if !dest.is_null() {
+    if (*uri).absolutePath != 0 || php_zend_type_core::ptr_is_present((*uri).pathHead.is_null()) && uriHasHostA(uri) != 0 {
+        if php_zend_type_core::ptr_is_present(dest.is_null()) {
             if written + 1 as ::core::ffi::c_int <= maxChars {
                 memcpy(
                     dest.offset(written as isize) as *mut ::core::ffi::c_void,
@@ -797,7 +797,7 @@ unsafe extern "C" fn uriToStringEngineA(
             } else {
                 *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                     as ::core::ffi::c_char;
-                if !charsWritten.is_null() {
+                if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                     *charsWritten = 0 as ::core::ffi::c_int;
                 }
                 return URI_ERROR_TOSTRING_TOO_LONG;
@@ -809,14 +809,14 @@ unsafe extern "C" fn uriToStringEngineA(
             *charsRequired += 1 as ::core::ffi::c_int;
         }
     }
-    if !(*uri).pathHead.is_null() {
+    if php_zend_type_core::ptr_is_present((*uri).pathHead.is_null()) {
         let mut walker: *mut UriPathSegmentA = (*uri).pathHead;
         loop {
             let charsToWrite_5: size_t = (*walker)
                 .text
                 .afterLast
                 .offset_from((*walker).text.first) as ::core::ffi::c_long as size_t;
-            if !dest.is_null() {
+            if php_zend_type_core::ptr_is_present(dest.is_null()) {
                 if charsToWrite_5 > (INT_MAX as size_t).wrapping_sub(written as size_t) {
                     return URI_ERROR_TOSTRING_TOO_LONG;
                 }
@@ -843,7 +843,7 @@ unsafe extern "C" fn uriToStringEngineA(
                 } else {
                     *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                         as ::core::ffi::c_char;
-                    if !charsWritten.is_null() {
+                    if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                         *charsWritten = 0 as ::core::ffi::c_int;
                     }
                     return URI_ERROR_TOSTRING_TOO_LONG;
@@ -857,8 +857,8 @@ unsafe extern "C" fn uriToStringEngineA(
                 *charsRequired = (*charsRequired as size_t).wrapping_add(charsToWrite_5)
                     as ::core::ffi::c_int as ::core::ffi::c_int;
             }
-            if !(*walker).next.is_null() {
-                if !dest.is_null() {
+            if php_zend_type_core::ptr_is_present((*walker).next.is_null()) {
+                if php_zend_type_core::ptr_is_present(dest.is_null()) {
                     if written + 1 as ::core::ffi::c_int <= maxChars {
                         memcpy(
                             dest.offset(written as isize) as *mut ::core::ffi::c_void,
@@ -873,7 +873,7 @@ unsafe extern "C" fn uriToStringEngineA(
                     } else {
                         *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                             as ::core::ffi::c_char;
-                        if !charsWritten.is_null() {
+                        if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                             *charsWritten = 0 as ::core::ffi::c_int;
                         }
                         return URI_ERROR_TOSTRING_TOO_LONG;
@@ -888,13 +888,13 @@ unsafe extern "C" fn uriToStringEngineA(
                 }
             }
             walker = (*walker).next as *mut UriPathSegmentA;
-            if walker.is_null() {
+            if php_zend_type_core::ptr_is_absent(walker.is_null()) {
                 break;
             }
         }
     }
-    if !(*uri).query.first.is_null() {
-        if !dest.is_null() {
+    if php_zend_type_core::ptr_is_present((*uri).query.first.is_null()) {
+        if php_zend_type_core::ptr_is_present(dest.is_null()) {
             if written + 1 as ::core::ffi::c_int <= maxChars {
                 memcpy(
                     dest.offset(written as isize) as *mut ::core::ffi::c_void,
@@ -909,7 +909,7 @@ unsafe extern "C" fn uriToStringEngineA(
             } else {
                 *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                     as ::core::ffi::c_char;
-                if !charsWritten.is_null() {
+                if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                     *charsWritten = 0 as ::core::ffi::c_int;
                 }
                 return URI_ERROR_TOSTRING_TOO_LONG;
@@ -924,7 +924,7 @@ unsafe extern "C" fn uriToStringEngineA(
             .query
             .afterLast
             .offset_from((*uri).query.first) as ::core::ffi::c_long as size_t;
-        if !dest.is_null() {
+        if php_zend_type_core::ptr_is_present(dest.is_null()) {
             if charsToWrite_6 > (INT_MAX as size_t).wrapping_sub(written as size_t) {
                 return URI_ERROR_TOSTRING_TOO_LONG;
             }
@@ -950,7 +950,7 @@ unsafe extern "C" fn uriToStringEngineA(
             } else {
                 *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                     as ::core::ffi::c_char;
-                if !charsWritten.is_null() {
+                if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                     *charsWritten = 0 as ::core::ffi::c_int;
                 }
                 return URI_ERROR_TOSTRING_TOO_LONG;
@@ -965,8 +965,8 @@ unsafe extern "C" fn uriToStringEngineA(
                 as ::core::ffi::c_int as ::core::ffi::c_int;
         }
     }
-    if !(*uri).fragment.first.is_null() {
-        if !dest.is_null() {
+    if php_zend_type_core::ptr_is_present((*uri).fragment.first.is_null()) {
+        if php_zend_type_core::ptr_is_present(dest.is_null()) {
             if written + 1 as ::core::ffi::c_int <= maxChars {
                 memcpy(
                     dest.offset(written as isize) as *mut ::core::ffi::c_void,
@@ -981,7 +981,7 @@ unsafe extern "C" fn uriToStringEngineA(
             } else {
                 *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                     as ::core::ffi::c_char;
-                if !charsWritten.is_null() {
+                if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                     *charsWritten = 0 as ::core::ffi::c_int;
                 }
                 return URI_ERROR_TOSTRING_TOO_LONG;
@@ -996,7 +996,7 @@ unsafe extern "C" fn uriToStringEngineA(
             .fragment
             .afterLast
             .offset_from((*uri).fragment.first) as ::core::ffi::c_long as size_t;
-        if !dest.is_null() {
+        if php_zend_type_core::ptr_is_present(dest.is_null()) {
             if charsToWrite_7 > (INT_MAX as size_t).wrapping_sub(written as size_t) {
                 return URI_ERROR_TOSTRING_TOO_LONG;
             }
@@ -1022,7 +1022,7 @@ unsafe extern "C" fn uriToStringEngineA(
             } else {
                 *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                     as ::core::ffi::c_char;
-                if !charsWritten.is_null() {
+                if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                     *charsWritten = 0 as ::core::ffi::c_int;
                 }
                 return URI_ERROR_TOSTRING_TOO_LONG;
@@ -1037,11 +1037,11 @@ unsafe extern "C" fn uriToStringEngineA(
                 as ::core::ffi::c_int as ::core::ffi::c_int;
         }
     }
-    if !dest.is_null() {
+    if php_zend_type_core::ptr_is_present(dest.is_null()) {
         let fresh0 = written;
         written = written + 1;
         *dest.offset(fresh0 as isize) = '\0' as i32 as ::core::ffi::c_char;
-        if !charsWritten.is_null() {
+        if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
             *charsWritten = written;
         }
     }
@@ -1086,30 +1086,30 @@ unsafe extern "C" fn uriToStringEngineW(
     mut charsRequired: *mut ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     let mut written: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    if uri.is_null() || dest.is_null() && charsRequired.is_null() {
-        if !charsWritten.is_null() {
+    if php_zend_type_core::ptr_is_absent(uri.is_null()) || php_zend_type_core::ptr_is_absent(dest.is_null()) && php_zend_type_core::ptr_is_absent(charsRequired.is_null()) {
+        if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
             *charsWritten = 0 as ::core::ffi::c_int;
         }
         return URI_ERROR_NULL;
     }
     if maxChars < 1 as ::core::ffi::c_int {
-        if !charsWritten.is_null() {
+        if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
             *charsWritten = 0 as ::core::ffi::c_int;
         }
         return URI_ERROR_TOSTRING_TOO_LONG;
     }
     maxChars -= 1;
-    if !dest.is_null() {
+    if php_zend_type_core::ptr_is_present(dest.is_null()) {
         *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32 as wchar_t;
     } else {
         *charsRequired = 0 as ::core::ffi::c_int;
     }
-    if !(*uri).scheme.first.is_null() {
+    if php_zend_type_core::ptr_is_present((*uri).scheme.first.is_null()) {
         let charsToWrite: size_t = (*uri)
             .scheme
             .afterLast
             .offset_from((*uri).scheme.first) as ::core::ffi::c_long as size_t;
-        if !dest.is_null() {
+        if php_zend_type_core::ptr_is_present(dest.is_null()) {
             if charsToWrite > (INT_MAX as size_t).wrapping_sub(written as size_t) {
                 return URI_ERROR_TOSTRING_TOO_LONG;
             }
@@ -1130,7 +1130,7 @@ unsafe extern "C" fn uriToStringEngineW(
                     as ::core::ffi::c_int as ::core::ffi::c_int;
             } else {
                 *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32 as wchar_t;
-                if !charsWritten.is_null() {
+                if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                     *charsWritten = 0 as ::core::ffi::c_int;
                 }
                 return URI_ERROR_TOSTRING_TOO_LONG;
@@ -1143,7 +1143,7 @@ unsafe extern "C" fn uriToStringEngineW(
             *charsRequired = (*charsRequired as size_t).wrapping_add(charsToWrite)
                 as ::core::ffi::c_int as ::core::ffi::c_int;
         }
-        if !dest.is_null() {
+        if php_zend_type_core::ptr_is_present(dest.is_null()) {
             if written + 1 as ::core::ffi::c_int <= maxChars {
                 memcpy(
                     dest.offset(written as isize) as *mut ::core::ffi::c_void,
@@ -1155,7 +1155,7 @@ unsafe extern "C" fn uriToStringEngineW(
                 written += 1 as ::core::ffi::c_int;
             } else {
                 *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32 as wchar_t;
-                if !charsWritten.is_null() {
+                if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                     *charsWritten = 0 as ::core::ffi::c_int;
                 }
                 return URI_ERROR_TOSTRING_TOO_LONG;
@@ -1168,7 +1168,7 @@ unsafe extern "C" fn uriToStringEngineW(
         }
     }
     if uriHasHostW(uri) != 0 {
-        if !dest.is_null() {
+        if php_zend_type_core::ptr_is_present(dest.is_null()) {
             if written + 2 as ::core::ffi::c_int <= maxChars {
                 memcpy(
                     dest.offset(written as isize) as *mut ::core::ffi::c_void,
@@ -1180,7 +1180,7 @@ unsafe extern "C" fn uriToStringEngineW(
                 written += 2 as ::core::ffi::c_int;
             } else {
                 *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32 as wchar_t;
-                if !charsWritten.is_null() {
+                if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                     *charsWritten = 0 as ::core::ffi::c_int;
                 }
                 return URI_ERROR_TOSTRING_TOO_LONG;
@@ -1191,12 +1191,12 @@ unsafe extern "C" fn uriToStringEngineW(
             }
             *charsRequired += 2 as ::core::ffi::c_int;
         }
-        if !(*uri).userInfo.first.is_null() {
+        if php_zend_type_core::ptr_is_present((*uri).userInfo.first.is_null()) {
             let charsToWrite_0: size_t = (*uri)
                 .userInfo
                 .afterLast
                 .offset_from((*uri).userInfo.first) as ::core::ffi::c_long as size_t;
-            if !dest.is_null() {
+            if php_zend_type_core::ptr_is_present(dest.is_null()) {
                 if charsToWrite_0 > (INT_MAX as size_t).wrapping_sub(written as size_t) {
                     return URI_ERROR_TOSTRING_TOO_LONG;
                 }
@@ -1219,7 +1219,7 @@ unsafe extern "C" fn uriToStringEngineW(
                 } else {
                     *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                         as wchar_t;
-                    if !charsWritten.is_null() {
+                    if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                         *charsWritten = 0 as ::core::ffi::c_int;
                     }
                     return URI_ERROR_TOSTRING_TOO_LONG;
@@ -1236,7 +1236,7 @@ unsafe extern "C" fn uriToStringEngineW(
                 } else {
                     *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                         as wchar_t;
-                    if !charsWritten.is_null() {
+                    if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                         *charsWritten = 0 as ::core::ffi::c_int;
                     }
                     return URI_ERROR_TOSTRING_TOO_LONG;
@@ -1253,7 +1253,7 @@ unsafe extern "C" fn uriToStringEngineW(
                     as ::core::ffi::c_int as ::core::ffi::c_int;
             }
         }
-        if !(*uri).hostData.ip4.is_null() {
+        if php_zend_type_core::ptr_is_present((*uri).hostData.ip4.is_null()) {
             let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
             while i < 4 as ::core::ffi::c_int {
                 let value: ::core::ffi::c_uchar = (*(*uri).hostData.ip4)
@@ -1267,7 +1267,7 @@ unsafe extern "C" fn uriToStringEngineW(
                 } else {
                     1 as ::core::ffi::c_int
                 };
-                if !dest.is_null() {
+                if php_zend_type_core::ptr_is_present(dest.is_null()) {
                     if written + charsToWrite_1 <= maxChars {
                         let mut text: [wchar_t; 4] = [0; 4];
                         if value as ::core::ffi::c_int > 99 as ::core::ffi::c_int {
@@ -1302,7 +1302,7 @@ unsafe extern "C" fn uriToStringEngineW(
                     } else {
                         *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                             as wchar_t;
-                        if !charsWritten.is_null() {
+                        if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                             *charsWritten = 0 as ::core::ffi::c_int;
                         }
                         return URI_ERROR_TOSTRING_TOO_LONG;
@@ -1320,7 +1320,7 @@ unsafe extern "C" fn uriToStringEngineW(
                         } else {
                             *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                                 as wchar_t;
-                            if !charsWritten.is_null() {
+                            if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                                 *charsWritten = 0 as ::core::ffi::c_int;
                             }
                             return URI_ERROR_TOSTRING_TOO_LONG;
@@ -1341,9 +1341,9 @@ unsafe extern "C" fn uriToStringEngineW(
                 }
                 i += 1;
             }
-        } else if !(*uri).hostData.ip6.is_null() {
+        } else if php_zend_type_core::ptr_is_present((*uri).hostData.ip6.is_null()) {
             let mut i_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-            if !dest.is_null() {
+            if php_zend_type_core::ptr_is_present(dest.is_null()) {
                 if written + 1 as ::core::ffi::c_int <= maxChars {
                     memcpy(
                         dest.offset(written as isize) as *mut ::core::ffi::c_void,
@@ -1356,7 +1356,7 @@ unsafe extern "C" fn uriToStringEngineW(
                 } else {
                     *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                         as wchar_t;
-                    if !charsWritten.is_null() {
+                    if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                         *charsWritten = 0 as ::core::ffi::c_int;
                     }
                     return URI_ERROR_TOSTRING_TOO_LONG;
@@ -1372,7 +1372,7 @@ unsafe extern "C" fn uriToStringEngineW(
             while i_0 < 16 as ::core::ffi::c_int {
                 let value_0: ::core::ffi::c_uchar = (*(*uri).hostData.ip6)
                     .data[i_0 as usize];
-                if !dest.is_null() {
+                if php_zend_type_core::ptr_is_present(dest.is_null()) {
                     if written + 2 as ::core::ffi::c_int <= maxChars {
                         let mut text_0: [wchar_t; 3] = [0; 3];
                         text_0[0 as ::core::ffi::c_int as usize] = uriHexToLetterExW(
@@ -1398,7 +1398,7 @@ unsafe extern "C" fn uriToStringEngineW(
                     } else {
                         *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                             as wchar_t;
-                        if !charsWritten.is_null() {
+                        if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                             *charsWritten = 0 as ::core::ffi::c_int;
                         }
                         return URI_ERROR_TOSTRING_TOO_LONG;
@@ -1414,7 +1414,7 @@ unsafe extern "C" fn uriToStringEngineW(
                 if i_0 & 1 as ::core::ffi::c_int == 1 as ::core::ffi::c_int
                     && i_0 < 15 as ::core::ffi::c_int
                 {
-                    if !dest.is_null() {
+                    if php_zend_type_core::ptr_is_present(dest.is_null()) {
                         if written + 1 as ::core::ffi::c_int <= maxChars {
                             memcpy(
                                 dest.offset(written as isize) as *mut ::core::ffi::c_void,
@@ -1427,7 +1427,7 @@ unsafe extern "C" fn uriToStringEngineW(
                         } else {
                             *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                                 as wchar_t;
-                            if !charsWritten.is_null() {
+                            if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                                 *charsWritten = 0 as ::core::ffi::c_int;
                             }
                             return URI_ERROR_TOSTRING_TOO_LONG;
@@ -1443,7 +1443,7 @@ unsafe extern "C" fn uriToStringEngineW(
                 }
                 i_0 += 1;
             }
-            if !dest.is_null() {
+            if php_zend_type_core::ptr_is_present(dest.is_null()) {
                 if written + 1 as ::core::ffi::c_int <= maxChars {
                     memcpy(
                         dest.offset(written as isize) as *mut ::core::ffi::c_void,
@@ -1456,7 +1456,7 @@ unsafe extern "C" fn uriToStringEngineW(
                 } else {
                     *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                         as wchar_t;
-                    if !charsWritten.is_null() {
+                    if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                         *charsWritten = 0 as ::core::ffi::c_int;
                     }
                     return URI_ERROR_TOSTRING_TOO_LONG;
@@ -1469,14 +1469,14 @@ unsafe extern "C" fn uriToStringEngineW(
                 }
                 *charsRequired += 1 as ::core::ffi::c_int;
             }
-        } else if !(*uri).hostData.ipFuture.first.is_null() {
+        } else if php_zend_type_core::ptr_is_present((*uri).hostData.ipFuture.first.is_null()) {
             let charsToWrite_2: size_t = (*uri)
                 .hostData
                 .ipFuture
                 .afterLast
                 .offset_from((*uri).hostData.ipFuture.first) as ::core::ffi::c_long
                 as size_t;
-            if !dest.is_null() {
+            if php_zend_type_core::ptr_is_present(dest.is_null()) {
                 if written + 1 as ::core::ffi::c_int <= maxChars {
                     memcpy(
                         dest.offset(written as isize) as *mut ::core::ffi::c_void,
@@ -1489,7 +1489,7 @@ unsafe extern "C" fn uriToStringEngineW(
                 } else {
                     *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                         as wchar_t;
-                    if !charsWritten.is_null() {
+                    if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                         *charsWritten = 0 as ::core::ffi::c_int;
                     }
                     return URI_ERROR_TOSTRING_TOO_LONG;
@@ -1516,7 +1516,7 @@ unsafe extern "C" fn uriToStringEngineW(
                 } else {
                     *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                         as wchar_t;
-                    if !charsWritten.is_null() {
+                    if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                         *charsWritten = 0 as ::core::ffi::c_int;
                     }
                     return URI_ERROR_TOSTRING_TOO_LONG;
@@ -1533,7 +1533,7 @@ unsafe extern "C" fn uriToStringEngineW(
                 } else {
                     *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                         as wchar_t;
-                    if !charsWritten.is_null() {
+                    if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                         *charsWritten = 0 as ::core::ffi::c_int;
                     }
                     return URI_ERROR_TOSTRING_TOO_LONG;
@@ -1557,12 +1557,12 @@ unsafe extern "C" fn uriToStringEngineW(
                             .wrapping_add(1 as size_t),
                     ) as ::core::ffi::c_int as ::core::ffi::c_int;
             }
-        } else if !(*uri).hostText.first.is_null() {
+        } else if php_zend_type_core::ptr_is_present((*uri).hostText.first.is_null()) {
             let charsToWrite_3: size_t = (*uri)
                 .hostText
                 .afterLast
                 .offset_from((*uri).hostText.first) as ::core::ffi::c_long as size_t;
-            if !dest.is_null() {
+            if php_zend_type_core::ptr_is_present(dest.is_null()) {
                 if charsToWrite_3 > (INT_MAX as size_t).wrapping_sub(written as size_t) {
                     return URI_ERROR_TOSTRING_TOO_LONG;
                 }
@@ -1585,7 +1585,7 @@ unsafe extern "C" fn uriToStringEngineW(
                 } else {
                     *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                         as wchar_t;
-                    if !charsWritten.is_null() {
+                    if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                         *charsWritten = 0 as ::core::ffi::c_int;
                     }
                     return URI_ERROR_TOSTRING_TOO_LONG;
@@ -1600,12 +1600,12 @@ unsafe extern "C" fn uriToStringEngineW(
                     as ::core::ffi::c_int as ::core::ffi::c_int;
             }
         }
-        if !(*uri).portText.first.is_null() {
+        if php_zend_type_core::ptr_is_present((*uri).portText.first.is_null()) {
             let charsToWrite_4: size_t = (*uri)
                 .portText
                 .afterLast
                 .offset_from((*uri).portText.first) as ::core::ffi::c_long as size_t;
-            if !dest.is_null() {
+            if php_zend_type_core::ptr_is_present(dest.is_null()) {
                 if written + 1 as ::core::ffi::c_int <= maxChars {
                     memcpy(
                         dest.offset(written as isize) as *mut ::core::ffi::c_void,
@@ -1618,7 +1618,7 @@ unsafe extern "C" fn uriToStringEngineW(
                 } else {
                     *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                         as wchar_t;
-                    if !charsWritten.is_null() {
+                    if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                         *charsWritten = 0 as ::core::ffi::c_int;
                     }
                     return URI_ERROR_TOSTRING_TOO_LONG;
@@ -1645,7 +1645,7 @@ unsafe extern "C" fn uriToStringEngineW(
                 } else {
                     *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                         as wchar_t;
-                    if !charsWritten.is_null() {
+                    if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                         *charsWritten = 0 as ::core::ffi::c_int;
                     }
                     return URI_ERROR_TOSTRING_TOO_LONG;
@@ -1663,8 +1663,8 @@ unsafe extern "C" fn uriToStringEngineW(
             }
         }
     }
-    if (*uri).absolutePath != 0 || !(*uri).pathHead.is_null() && uriHasHostW(uri) != 0 {
-        if !dest.is_null() {
+    if (*uri).absolutePath != 0 || php_zend_type_core::ptr_is_present((*uri).pathHead.is_null()) && uriHasHostW(uri) != 0 {
+        if php_zend_type_core::ptr_is_present(dest.is_null()) {
             if written + 1 as ::core::ffi::c_int <= maxChars {
                 memcpy(
                     dest.offset(written as isize) as *mut ::core::ffi::c_void,
@@ -1676,7 +1676,7 @@ unsafe extern "C" fn uriToStringEngineW(
                 written += 1 as ::core::ffi::c_int;
             } else {
                 *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32 as wchar_t;
-                if !charsWritten.is_null() {
+                if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                     *charsWritten = 0 as ::core::ffi::c_int;
                 }
                 return URI_ERROR_TOSTRING_TOO_LONG;
@@ -1688,14 +1688,14 @@ unsafe extern "C" fn uriToStringEngineW(
             *charsRequired += 1 as ::core::ffi::c_int;
         }
     }
-    if !(*uri).pathHead.is_null() {
+    if php_zend_type_core::ptr_is_present((*uri).pathHead.is_null()) {
         let mut walker: *mut UriPathSegmentW = (*uri).pathHead;
         loop {
             let charsToWrite_5: size_t = (*walker)
                 .text
                 .afterLast
                 .offset_from((*walker).text.first) as ::core::ffi::c_long as size_t;
-            if !dest.is_null() {
+            if php_zend_type_core::ptr_is_present(dest.is_null()) {
                 if charsToWrite_5 > (INT_MAX as size_t).wrapping_sub(written as size_t) {
                     return URI_ERROR_TOSTRING_TOO_LONG;
                 }
@@ -1718,7 +1718,7 @@ unsafe extern "C" fn uriToStringEngineW(
                 } else {
                     *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                         as wchar_t;
-                    if !charsWritten.is_null() {
+                    if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                         *charsWritten = 0 as ::core::ffi::c_int;
                     }
                     return URI_ERROR_TOSTRING_TOO_LONG;
@@ -1732,8 +1732,8 @@ unsafe extern "C" fn uriToStringEngineW(
                 *charsRequired = (*charsRequired as size_t).wrapping_add(charsToWrite_5)
                     as ::core::ffi::c_int as ::core::ffi::c_int;
             }
-            if !(*walker).next.is_null() {
-                if !dest.is_null() {
+            if php_zend_type_core::ptr_is_present((*walker).next.is_null()) {
+                if php_zend_type_core::ptr_is_present(dest.is_null()) {
                     if written + 1 as ::core::ffi::c_int <= maxChars {
                         memcpy(
                             dest.offset(written as isize) as *mut ::core::ffi::c_void,
@@ -1746,7 +1746,7 @@ unsafe extern "C" fn uriToStringEngineW(
                     } else {
                         *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
                             as wchar_t;
-                        if !charsWritten.is_null() {
+                        if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                             *charsWritten = 0 as ::core::ffi::c_int;
                         }
                         return URI_ERROR_TOSTRING_TOO_LONG;
@@ -1761,13 +1761,13 @@ unsafe extern "C" fn uriToStringEngineW(
                 }
             }
             walker = (*walker).next as *mut UriPathSegmentW;
-            if walker.is_null() {
+            if php_zend_type_core::ptr_is_absent(walker.is_null()) {
                 break;
             }
         }
     }
-    if !(*uri).query.first.is_null() {
-        if !dest.is_null() {
+    if php_zend_type_core::ptr_is_present((*uri).query.first.is_null()) {
+        if php_zend_type_core::ptr_is_present(dest.is_null()) {
             if written + 1 as ::core::ffi::c_int <= maxChars {
                 memcpy(
                     dest.offset(written as isize) as *mut ::core::ffi::c_void,
@@ -1779,7 +1779,7 @@ unsafe extern "C" fn uriToStringEngineW(
                 written += 1 as ::core::ffi::c_int;
             } else {
                 *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32 as wchar_t;
-                if !charsWritten.is_null() {
+                if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                     *charsWritten = 0 as ::core::ffi::c_int;
                 }
                 return URI_ERROR_TOSTRING_TOO_LONG;
@@ -1794,7 +1794,7 @@ unsafe extern "C" fn uriToStringEngineW(
             .query
             .afterLast
             .offset_from((*uri).query.first) as ::core::ffi::c_long as size_t;
-        if !dest.is_null() {
+        if php_zend_type_core::ptr_is_present(dest.is_null()) {
             if charsToWrite_6 > (INT_MAX as size_t).wrapping_sub(written as size_t) {
                 return URI_ERROR_TOSTRING_TOO_LONG;
             }
@@ -1815,7 +1815,7 @@ unsafe extern "C" fn uriToStringEngineW(
                     as ::core::ffi::c_int as ::core::ffi::c_int;
             } else {
                 *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32 as wchar_t;
-                if !charsWritten.is_null() {
+                if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                     *charsWritten = 0 as ::core::ffi::c_int;
                 }
                 return URI_ERROR_TOSTRING_TOO_LONG;
@@ -1830,8 +1830,8 @@ unsafe extern "C" fn uriToStringEngineW(
                 as ::core::ffi::c_int as ::core::ffi::c_int;
         }
     }
-    if !(*uri).fragment.first.is_null() {
-        if !dest.is_null() {
+    if php_zend_type_core::ptr_is_present((*uri).fragment.first.is_null()) {
+        if php_zend_type_core::ptr_is_present(dest.is_null()) {
             if written + 1 as ::core::ffi::c_int <= maxChars {
                 memcpy(
                     dest.offset(written as isize) as *mut ::core::ffi::c_void,
@@ -1843,7 +1843,7 @@ unsafe extern "C" fn uriToStringEngineW(
                 written += 1 as ::core::ffi::c_int;
             } else {
                 *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32 as wchar_t;
-                if !charsWritten.is_null() {
+                if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                     *charsWritten = 0 as ::core::ffi::c_int;
                 }
                 return URI_ERROR_TOSTRING_TOO_LONG;
@@ -1858,7 +1858,7 @@ unsafe extern "C" fn uriToStringEngineW(
             .fragment
             .afterLast
             .offset_from((*uri).fragment.first) as ::core::ffi::c_long as size_t;
-        if !dest.is_null() {
+        if php_zend_type_core::ptr_is_present(dest.is_null()) {
             if charsToWrite_7 > (INT_MAX as size_t).wrapping_sub(written as size_t) {
                 return URI_ERROR_TOSTRING_TOO_LONG;
             }
@@ -1879,7 +1879,7 @@ unsafe extern "C" fn uriToStringEngineW(
                     as ::core::ffi::c_int as ::core::ffi::c_int;
             } else {
                 *dest.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32 as wchar_t;
-                if !charsWritten.is_null() {
+                if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
                     *charsWritten = 0 as ::core::ffi::c_int;
                 }
                 return URI_ERROR_TOSTRING_TOO_LONG;
@@ -1894,11 +1894,11 @@ unsafe extern "C" fn uriToStringEngineW(
                 as ::core::ffi::c_int as ::core::ffi::c_int;
         }
     }
-    if !dest.is_null() {
+    if php_zend_type_core::ptr_is_present(dest.is_null()) {
         let fresh1 = written;
         written = written + 1;
         *dest.offset(fresh1 as isize) = '\0' as i32 as wchar_t;
-        if !charsWritten.is_null() {
+        if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
             *charsWritten = written;
         }
     }

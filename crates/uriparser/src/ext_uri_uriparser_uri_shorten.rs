@@ -203,13 +203,13 @@ unsafe extern "C" fn uriAppendSegmentA(
         memory as *mut UriMemoryManagerStruct,
         (1 as size_t).wrapping_mul(::core::mem::size_of::<UriPathSegmentA>() as size_t),
     ) as *mut UriPathSegmentA;
-    if segment.is_null() {
+    if php_zend_type_core::ptr_is_absent(segment.is_null()) {
         return URI_FALSE;
     }
     (*segment).next = ::core::ptr::null_mut::<UriPathSegmentStructA>();
     (*segment).text.first = first;
     (*segment).text.afterLast = afterLast;
-    if (*uri).pathTail.is_null() {
+    if php_zend_type_core::ptr_is_absent((*uri).pathTail.is_null()) {
         (*uri).pathHead = segment;
     } else {
         (*(*uri).pathTail).next = segment as *mut UriPathSegmentStructA;
@@ -222,8 +222,8 @@ unsafe extern "C" fn uriEqualsAuthorityA(
     mut first: *const UriUriA,
     mut second: *const UriUriA,
 ) -> UriBool {
-    if !(*first).hostData.ip4.is_null() {
-        return if !(*second).hostData.ip4.is_null()
+    if php_zend_type_core::ptr_is_present((*first).hostData.ip4.is_null()) {
+        return if php_zend_type_core::ptr_is_present((*second).hostData.ip4.is_null())
             && memcmp(
                 &raw mut (*(*first).hostData.ip4).data as *mut ::core::ffi::c_uchar
                     as *const ::core::ffi::c_void,
@@ -237,8 +237,8 @@ unsafe extern "C" fn uriEqualsAuthorityA(
             URI_FALSE
         };
     }
-    if !(*first).hostData.ip6.is_null() {
-        return if !(*second).hostData.ip6.is_null()
+    if php_zend_type_core::ptr_is_present((*first).hostData.ip6.is_null()) {
+        return if php_zend_type_core::ptr_is_present((*second).hostData.ip6.is_null())
             && memcmp(
                 &raw mut (*(*first).hostData.ip6).data as *mut ::core::ffi::c_uchar
                     as *const ::core::ffi::c_void,
@@ -252,8 +252,8 @@ unsafe extern "C" fn uriEqualsAuthorityA(
             URI_FALSE
         };
     }
-    if !(*first).hostData.ipFuture.first.is_null() {
-        return if !(*second).hostData.ipFuture.first.is_null()
+    if php_zend_type_core::ptr_is_present((*first).hostData.ipFuture.first.is_null()) {
+        return if php_zend_type_core::ptr_is_present((*second).hostData.ipFuture.first.is_null())
             && uriRangeEqualsA(
                 &raw const (*first).hostData.ipFuture,
                 &raw const (*second).hostData.ipFuture,
@@ -281,17 +281,17 @@ unsafe extern "C" fn uriRemoveBaseUriImplA(
     mut domainRootMode: UriBool,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
-    if dest.is_null() {
+    if php_zend_type_core::ptr_is_absent(dest.is_null()) {
         return URI_ERROR_NULL;
     }
     uriResetUriA(dest);
-    if absSource.is_null() || absBase.is_null() {
+    if php_zend_type_core::ptr_is_absent(absSource.is_null()) || php_zend_type_core::ptr_is_absent(absBase.is_null()) {
         return URI_ERROR_NULL;
     }
-    if (*absBase).scheme.first.is_null() {
+    if php_zend_type_core::ptr_is_absent((*absBase).scheme.first.is_null()) {
         return URI_ERROR_REMOVEBASE_REL_BASE;
     }
-    if (*absSource).scheme.first.is_null() {
+    if php_zend_type_core::ptr_is_absent((*absSource).scheme.first.is_null()) {
         return URI_ERROR_REMOVEBASE_REL_SOURCE;
     }
     if !uriRangeEqualsA(&raw const (*absSource).scheme, &raw const (*absBase).scheme) {
@@ -322,7 +322,7 @@ unsafe extern "C" fn uriRemoveBaseUriImplA(
         let mut baseSeg: *const UriPathSegmentA = (*absBase).pathHead;
         let mut pathNaked: UriBool = URI_TRUE;
         (*dest).absolutePath = URI_FALSE as UriBool;
-        while !sourceSeg.is_null() && !baseSeg.is_null()
+        while php_zend_type_core::ptr_is_present(sourceSeg.is_null()) && php_zend_type_core::ptr_is_present(baseSeg.is_null())
             && uriRangeEqualsA(&raw const (*sourceSeg).text, &raw const (*baseSeg).text)
                 as ::core::ffi::c_int != 0
             && !((*sourceSeg).text.first == (*sourceSeg).text.afterLast
@@ -334,7 +334,7 @@ unsafe extern "C" fn uriRemoveBaseUriImplA(
             sourceSeg = (*sourceSeg).next;
             baseSeg = (*baseSeg).next;
         }
-        while !baseSeg.is_null() && !(*baseSeg).next.is_null() {
+        while php_zend_type_core::ptr_is_present(baseSeg.is_null()) && php_zend_type_core::ptr_is_present((*baseSeg).next.is_null()) {
             baseSeg = (*baseSeg).next;
             if uriAppendSegmentA(
                 dest,
@@ -347,7 +347,7 @@ unsafe extern "C" fn uriRemoveBaseUriImplA(
             }
             pathNaked = URI_FALSE as UriBool;
         }
-        while !sourceSeg.is_null() {
+        while php_zend_type_core::ptr_is_present(sourceSeg.is_null()) {
             if pathNaked == URI_TRUE {
                 let mut containsColon: UriBool = URI_FALSE;
                 let mut ch: *const ::core::ffi::c_char = (*sourceSeg).text.first;
@@ -422,13 +422,13 @@ pub unsafe extern "C" fn uriRemoveBaseUriMmA(
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
     let mut res: ::core::ffi::c_int = 0;
-    if memory.is_null() {
+    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         memory = &raw mut defaultMemoryManager;
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
     }
     res = uriRemoveBaseUriImplA(dest, absSource, absBase, domainRootMode, memory);
-    if res != URI_SUCCESS && !dest.is_null() {
+    if res != URI_SUCCESS && php_zend_type_core::ptr_is_present(dest.is_null()) {
         uriFreeUriMembersMmA(dest, memory);
     }
     return res;
@@ -448,13 +448,13 @@ unsafe extern "C" fn uriAppendSegmentW(
         memory as *mut UriMemoryManagerStruct,
         (1 as size_t).wrapping_mul(::core::mem::size_of::<UriPathSegmentW>() as size_t),
     ) as *mut UriPathSegmentW;
-    if segment.is_null() {
+    if php_zend_type_core::ptr_is_absent(segment.is_null()) {
         return URI_FALSE;
     }
     (*segment).next = ::core::ptr::null_mut::<UriPathSegmentStructW>();
     (*segment).text.first = first;
     (*segment).text.afterLast = afterLast;
-    if (*uri).pathTail.is_null() {
+    if php_zend_type_core::ptr_is_absent((*uri).pathTail.is_null()) {
         (*uri).pathHead = segment;
     } else {
         (*(*uri).pathTail).next = segment as *mut UriPathSegmentStructW;
@@ -467,8 +467,8 @@ unsafe extern "C" fn uriEqualsAuthorityW(
     mut first: *const UriUriW,
     mut second: *const UriUriW,
 ) -> UriBool {
-    if !(*first).hostData.ip4.is_null() {
-        return if !(*second).hostData.ip4.is_null()
+    if php_zend_type_core::ptr_is_present((*first).hostData.ip4.is_null()) {
+        return if php_zend_type_core::ptr_is_present((*second).hostData.ip4.is_null())
             && memcmp(
                 &raw mut (*(*first).hostData.ip4).data as *mut ::core::ffi::c_uchar
                     as *const ::core::ffi::c_void,
@@ -482,8 +482,8 @@ unsafe extern "C" fn uriEqualsAuthorityW(
             URI_FALSE
         };
     }
-    if !(*first).hostData.ip6.is_null() {
-        return if !(*second).hostData.ip6.is_null()
+    if php_zend_type_core::ptr_is_present((*first).hostData.ip6.is_null()) {
+        return if php_zend_type_core::ptr_is_present((*second).hostData.ip6.is_null())
             && memcmp(
                 &raw mut (*(*first).hostData.ip6).data as *mut ::core::ffi::c_uchar
                     as *const ::core::ffi::c_void,
@@ -497,8 +497,8 @@ unsafe extern "C" fn uriEqualsAuthorityW(
             URI_FALSE
         };
     }
-    if !(*first).hostData.ipFuture.first.is_null() {
-        return if !(*second).hostData.ipFuture.first.is_null()
+    if php_zend_type_core::ptr_is_present((*first).hostData.ipFuture.first.is_null()) {
+        return if php_zend_type_core::ptr_is_present((*second).hostData.ipFuture.first.is_null())
             && uriRangeEqualsW(
                 &raw const (*first).hostData.ipFuture,
                 &raw const (*second).hostData.ipFuture,
@@ -526,17 +526,17 @@ unsafe extern "C" fn uriRemoveBaseUriImplW(
     mut domainRootMode: UriBool,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
-    if dest.is_null() {
+    if php_zend_type_core::ptr_is_absent(dest.is_null()) {
         return URI_ERROR_NULL;
     }
     uriResetUriW(dest);
-    if absSource.is_null() || absBase.is_null() {
+    if php_zend_type_core::ptr_is_absent(absSource.is_null()) || php_zend_type_core::ptr_is_absent(absBase.is_null()) {
         return URI_ERROR_NULL;
     }
-    if (*absBase).scheme.first.is_null() {
+    if php_zend_type_core::ptr_is_absent((*absBase).scheme.first.is_null()) {
         return URI_ERROR_REMOVEBASE_REL_BASE;
     }
-    if (*absSource).scheme.first.is_null() {
+    if php_zend_type_core::ptr_is_absent((*absSource).scheme.first.is_null()) {
         return URI_ERROR_REMOVEBASE_REL_SOURCE;
     }
     if !uriRangeEqualsW(&raw const (*absSource).scheme, &raw const (*absBase).scheme) {
@@ -567,7 +567,7 @@ unsafe extern "C" fn uriRemoveBaseUriImplW(
         let mut baseSeg: *const UriPathSegmentW = (*absBase).pathHead;
         let mut pathNaked: UriBool = URI_TRUE;
         (*dest).absolutePath = URI_FALSE as UriBool;
-        while !sourceSeg.is_null() && !baseSeg.is_null()
+        while php_zend_type_core::ptr_is_present(sourceSeg.is_null()) && php_zend_type_core::ptr_is_present(baseSeg.is_null())
             && uriRangeEqualsW(&raw const (*sourceSeg).text, &raw const (*baseSeg).text)
                 as ::core::ffi::c_int != 0
             && !((*sourceSeg).text.first == (*sourceSeg).text.afterLast
@@ -579,7 +579,7 @@ unsafe extern "C" fn uriRemoveBaseUriImplW(
             sourceSeg = (*sourceSeg).next;
             baseSeg = (*baseSeg).next;
         }
-        while !baseSeg.is_null() && !(*baseSeg).next.is_null() {
+        while php_zend_type_core::ptr_is_present(baseSeg.is_null()) && php_zend_type_core::ptr_is_present((*baseSeg).next.is_null()) {
             baseSeg = (*baseSeg).next;
             if uriAppendSegmentW(
                 dest,
@@ -592,7 +592,7 @@ unsafe extern "C" fn uriRemoveBaseUriImplW(
             }
             pathNaked = URI_FALSE as UriBool;
         }
-        while !sourceSeg.is_null() {
+        while php_zend_type_core::ptr_is_present(sourceSeg.is_null()) {
             if pathNaked == URI_TRUE {
                 let mut containsColon: UriBool = URI_FALSE;
                 let mut ch: *const wchar_t = (*sourceSeg).text.first;
@@ -667,13 +667,13 @@ pub unsafe extern "C" fn uriRemoveBaseUriMmW(
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
     let mut res: ::core::ffi::c_int = 0;
-    if memory.is_null() {
+    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         memory = &raw mut defaultMemoryManager;
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
     }
     res = uriRemoveBaseUriImplW(dest, absSource, absBase, domainRootMode, memory);
-    if res != URI_SUCCESS && !dest.is_null() {
+    if res != URI_SUCCESS && php_zend_type_core::ptr_is_present(dest.is_null()) {
         uriFreeUriMembersMmW(dest, memory);
     }
     return res;

@@ -180,7 +180,7 @@ unsafe extern "C" fn uriPreventLeakageAfterCopyA(
     mut memory: *mut UriMemoryManager,
 ) {
     uriPreventLeakageA(uri, revertMask, memory);
-    if !(*uri).hostData.ip4.is_null() {
+    if php_zend_type_core::ptr_is_present((*uri).hostData.ip4.is_null()) {
         (*memory)
             .free
             .expect(
@@ -190,7 +190,7 @@ unsafe extern "C" fn uriPreventLeakageAfterCopyA(
             (*uri).hostData.ip4 as *mut ::core::ffi::c_void,
         );
         (*uri).hostData.ip4 = ::core::ptr::null_mut::<UriIp4>();
-    } else if !(*uri).hostData.ip6.is_null() {
+    } else if php_zend_type_core::ptr_is_present((*uri).hostData.ip6.is_null()) {
         (*memory)
             .free
             .expect(
@@ -226,10 +226,10 @@ pub unsafe extern "C" fn uriCopyUriMmA(
 ) -> ::core::ffi::c_int {
     let mut revertMask: ::core::ffi::c_uint = URI_NORMALIZED as ::core::ffi::c_int
         as ::core::ffi::c_uint;
-    if sourceUri.is_null() || destUri.is_null() {
+    if php_zend_type_core::ptr_is_absent(sourceUri.is_null()) || php_zend_type_core::ptr_is_absent(destUri.is_null()) {
         return URI_ERROR_NULL;
     }
-    if memory.is_null() {
+    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         memory = &raw mut defaultMemoryManager;
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
@@ -264,7 +264,7 @@ pub unsafe extern "C" fn uriCopyUriMmA(
         return URI_ERROR_MALLOC;
     }
     revertMask |= URI_NORMALIZE_HOST as ::core::ffi::c_int as ::core::ffi::c_uint;
-    if (*sourceUri).hostData.ip4.is_null() {
+    if php_zend_type_core::ptr_is_absent((*sourceUri).hostData.ip4.is_null()) {
         (*destUri).hostData.ip4 = ::core::ptr::null_mut::<UriIp4>();
     } else {
         (*destUri).hostData.ip4 = (*memory)
@@ -275,13 +275,13 @@ pub unsafe extern "C" fn uriCopyUriMmA(
             memory as *mut UriMemoryManagerStruct,
             ::core::mem::size_of::<UriIp4>() as size_t,
         ) as *mut UriIp4;
-        if (*destUri).hostData.ip4.is_null() {
+        if php_zend_type_core::ptr_is_absent((*destUri).hostData.ip4.is_null()) {
             uriPreventLeakageAfterCopyA(destUri, revertMask, memory);
             return URI_ERROR_MALLOC;
         }
         *(*destUri).hostData.ip4 = *(*sourceUri).hostData.ip4;
     }
-    if (*sourceUri).hostData.ip6.is_null() {
+    if php_zend_type_core::ptr_is_absent((*sourceUri).hostData.ip6.is_null()) {
         (*destUri).hostData.ip6 = ::core::ptr::null_mut::<UriIp6>();
     } else {
         (*destUri).hostData.ip6 = (*memory)
@@ -292,13 +292,13 @@ pub unsafe extern "C" fn uriCopyUriMmA(
             memory as *mut UriMemoryManagerStruct,
             ::core::mem::size_of::<UriIp6>() as size_t,
         ) as *mut UriIp6;
-        if (*destUri).hostData.ip6.is_null() {
+        if php_zend_type_core::ptr_is_absent((*destUri).hostData.ip6.is_null()) {
             uriPreventLeakageAfterCopyA(destUri, revertMask, memory);
             return URI_ERROR_MALLOC;
         }
         *(*destUri).hostData.ip6 = *(*sourceUri).hostData.ip6;
     }
-    if !(*sourceUri).hostData.ipFuture.first.is_null() {
+    if php_zend_type_core::ptr_is_present((*sourceUri).hostData.ipFuture.first.is_null()) {
         (*destUri).hostData.ipFuture.first = (*destUri).hostText.first;
         (*destUri).hostData.ipFuture.afterLast = (*destUri).hostText.afterLast;
     } else if uriCopyRangeAsNeededA(
@@ -322,12 +322,12 @@ pub unsafe extern "C" fn uriCopyUriMmA(
     revertMask |= URI_NORMALIZE_PORT as ::core::ffi::c_int as ::core::ffi::c_uint;
     (*destUri).pathHead = ::core::ptr::null_mut::<UriPathSegmentA>();
     (*destUri).pathTail = ::core::ptr::null_mut::<UriPathSegmentA>();
-    if !(*sourceUri).pathHead.is_null() {
+    if php_zend_type_core::ptr_is_present((*sourceUri).pathHead.is_null()) {
         let mut sourceWalker: *mut UriPathSegmentA = (*sourceUri).pathHead;
         let mut destPrev: *mut UriPathSegmentA = ::core::ptr::null_mut::<
             UriPathSegmentA,
         >();
-        while !sourceWalker.is_null() {
+        while php_zend_type_core::ptr_is_present(sourceWalker.is_null()) {
             let mut destWalker: *mut UriPathSegmentA = (*memory)
                 .malloc
                 .expect(
@@ -336,7 +336,7 @@ pub unsafe extern "C" fn uriCopyUriMmA(
                 memory as *mut UriMemoryManagerStruct,
                 ::core::mem::size_of::<UriPathSegmentA>() as size_t,
             ) as *mut UriPathSegmentA;
-            if destWalker.is_null() {
+            if php_zend_type_core::ptr_is_absent(destWalker.is_null()) {
                 uriPreventLeakageAfterCopyA(destUri, revertMask, memory);
                 return URI_ERROR_MALLOC;
             }
@@ -344,7 +344,7 @@ pub unsafe extern "C" fn uriCopyUriMmA(
             (*destWalker).text.afterLast = ::core::ptr::null::<::core::ffi::c_char>();
             (*destWalker).next = ::core::ptr::null_mut::<UriPathSegmentStructA>();
             (*destWalker).reserved = NULL;
-            if (*destUri).pathHead.is_null() {
+            if php_zend_type_core::ptr_is_absent((*destUri).pathHead.is_null()) {
                 (*destUri).pathHead = destWalker;
                 revertMask
                     |= URI_NORMALIZE_PATH as ::core::ffi::c_int as ::core::ffi::c_uint;
@@ -368,7 +368,7 @@ pub unsafe extern "C" fn uriCopyUriMmA(
                 uriPreventLeakageAfterCopyA(destUri, revertMask, memory);
                 return URI_ERROR_MALLOC;
             }
-            if !destPrev.is_null() {
+            if php_zend_type_core::ptr_is_present(destPrev.is_null()) {
                 (*destPrev).next = destWalker as *mut UriPathSegmentStructA;
             }
             destPrev = destWalker;
@@ -417,7 +417,7 @@ unsafe extern "C" fn uriPreventLeakageAfterCopyW(
     mut memory: *mut UriMemoryManager,
 ) {
     uriPreventLeakageW(uri, revertMask, memory);
-    if !(*uri).hostData.ip4.is_null() {
+    if php_zend_type_core::ptr_is_present((*uri).hostData.ip4.is_null()) {
         (*memory)
             .free
             .expect(
@@ -427,7 +427,7 @@ unsafe extern "C" fn uriPreventLeakageAfterCopyW(
             (*uri).hostData.ip4 as *mut ::core::ffi::c_void,
         );
         (*uri).hostData.ip4 = ::core::ptr::null_mut::<UriIp4>();
-    } else if !(*uri).hostData.ip6.is_null() {
+    } else if php_zend_type_core::ptr_is_present((*uri).hostData.ip6.is_null()) {
         (*memory)
             .free
             .expect(
@@ -462,10 +462,10 @@ pub unsafe extern "C" fn uriCopyUriMmW(
 ) -> ::core::ffi::c_int {
     let mut revertMask: ::core::ffi::c_uint = URI_NORMALIZED as ::core::ffi::c_int
         as ::core::ffi::c_uint;
-    if sourceUri.is_null() || destUri.is_null() {
+    if php_zend_type_core::ptr_is_absent(sourceUri.is_null()) || php_zend_type_core::ptr_is_absent(destUri.is_null()) {
         return URI_ERROR_NULL;
     }
-    if memory.is_null() {
+    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         memory = &raw mut defaultMemoryManager;
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
@@ -500,7 +500,7 @@ pub unsafe extern "C" fn uriCopyUriMmW(
         return URI_ERROR_MALLOC;
     }
     revertMask |= URI_NORMALIZE_HOST as ::core::ffi::c_int as ::core::ffi::c_uint;
-    if (*sourceUri).hostData.ip4.is_null() {
+    if php_zend_type_core::ptr_is_absent((*sourceUri).hostData.ip4.is_null()) {
         (*destUri).hostData.ip4 = ::core::ptr::null_mut::<UriIp4>();
     } else {
         (*destUri).hostData.ip4 = (*memory)
@@ -511,13 +511,13 @@ pub unsafe extern "C" fn uriCopyUriMmW(
             memory as *mut UriMemoryManagerStruct,
             ::core::mem::size_of::<UriIp4>() as size_t,
         ) as *mut UriIp4;
-        if (*destUri).hostData.ip4.is_null() {
+        if php_zend_type_core::ptr_is_absent((*destUri).hostData.ip4.is_null()) {
             uriPreventLeakageAfterCopyW(destUri, revertMask, memory);
             return URI_ERROR_MALLOC;
         }
         *(*destUri).hostData.ip4 = *(*sourceUri).hostData.ip4;
     }
-    if (*sourceUri).hostData.ip6.is_null() {
+    if php_zend_type_core::ptr_is_absent((*sourceUri).hostData.ip6.is_null()) {
         (*destUri).hostData.ip6 = ::core::ptr::null_mut::<UriIp6>();
     } else {
         (*destUri).hostData.ip6 = (*memory)
@@ -528,13 +528,13 @@ pub unsafe extern "C" fn uriCopyUriMmW(
             memory as *mut UriMemoryManagerStruct,
             ::core::mem::size_of::<UriIp6>() as size_t,
         ) as *mut UriIp6;
-        if (*destUri).hostData.ip6.is_null() {
+        if php_zend_type_core::ptr_is_absent((*destUri).hostData.ip6.is_null()) {
             uriPreventLeakageAfterCopyW(destUri, revertMask, memory);
             return URI_ERROR_MALLOC;
         }
         *(*destUri).hostData.ip6 = *(*sourceUri).hostData.ip6;
     }
-    if !(*sourceUri).hostData.ipFuture.first.is_null() {
+    if php_zend_type_core::ptr_is_present((*sourceUri).hostData.ipFuture.first.is_null()) {
         (*destUri).hostData.ipFuture.first = (*destUri).hostText.first;
         (*destUri).hostData.ipFuture.afterLast = (*destUri).hostText.afterLast;
     } else if uriCopyRangeAsNeededW(
@@ -558,12 +558,12 @@ pub unsafe extern "C" fn uriCopyUriMmW(
     revertMask |= URI_NORMALIZE_PORT as ::core::ffi::c_int as ::core::ffi::c_uint;
     (*destUri).pathHead = ::core::ptr::null_mut::<UriPathSegmentW>();
     (*destUri).pathTail = ::core::ptr::null_mut::<UriPathSegmentW>();
-    if !(*sourceUri).pathHead.is_null() {
+    if php_zend_type_core::ptr_is_present((*sourceUri).pathHead.is_null()) {
         let mut sourceWalker: *mut UriPathSegmentW = (*sourceUri).pathHead;
         let mut destPrev: *mut UriPathSegmentW = ::core::ptr::null_mut::<
             UriPathSegmentW,
         >();
-        while !sourceWalker.is_null() {
+        while php_zend_type_core::ptr_is_present(sourceWalker.is_null()) {
             let mut destWalker: *mut UriPathSegmentW = (*memory)
                 .malloc
                 .expect(
@@ -572,7 +572,7 @@ pub unsafe extern "C" fn uriCopyUriMmW(
                 memory as *mut UriMemoryManagerStruct,
                 ::core::mem::size_of::<UriPathSegmentW>() as size_t,
             ) as *mut UriPathSegmentW;
-            if destWalker.is_null() {
+            if php_zend_type_core::ptr_is_absent(destWalker.is_null()) {
                 uriPreventLeakageAfterCopyW(destUri, revertMask, memory);
                 return URI_ERROR_MALLOC;
             }
@@ -580,7 +580,7 @@ pub unsafe extern "C" fn uriCopyUriMmW(
             (*destWalker).text.afterLast = ::core::ptr::null::<wchar_t>();
             (*destWalker).next = ::core::ptr::null_mut::<UriPathSegmentStructW>();
             (*destWalker).reserved = NULL_0;
-            if (*destUri).pathHead.is_null() {
+            if php_zend_type_core::ptr_is_absent((*destUri).pathHead.is_null()) {
                 (*destUri).pathHead = destWalker;
                 revertMask
                     |= URI_NORMALIZE_PATH as ::core::ffi::c_int as ::core::ffi::c_uint;
@@ -604,7 +604,7 @@ pub unsafe extern "C" fn uriCopyUriMmW(
                 uriPreventLeakageAfterCopyW(destUri, revertMask, memory);
                 return URI_ERROR_MALLOC;
             }
-            if !destPrev.is_null() {
+            if php_zend_type_core::ptr_is_present(destPrev.is_null()) {
                 (*destPrev).next = destWalker as *mut UriPathSegmentStructW;
             }
             destPrev = destWalker;

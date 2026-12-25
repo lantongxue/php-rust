@@ -205,7 +205,7 @@ pub unsafe extern "C" fn uriIsWellFormedPathA(
     mut afterLast: *const ::core::ffi::c_char,
     mut hasHost: UriBool,
 ) -> UriBool {
-    if first.is_null() || afterLast.is_null() {
+    if php_zend_type_core::ptr_is_absent(first.is_null()) || php_zend_type_core::ptr_is_absent(afterLast.is_null()) {
         return URI_FALSE;
     }
     if hasHost == URI_TRUE
@@ -272,7 +272,7 @@ unsafe extern "C" fn uriTransformEmptyLeadPathSegmentsA(
     mut uri: *mut UriUriA,
     mut memory: *mut UriMemoryManager,
 ) {
-    if uriHasHostA(uri) == URI_TRUE || (*uri).pathHead.is_null()
+    if uriHasHostA(uri) == URI_TRUE || php_zend_type_core::ptr_is_absent((*uri).pathHead.is_null())
         || (*(*uri).pathHead).text.first != (*(*uri).pathHead).text.afterLast
     {
         return;
@@ -315,7 +315,7 @@ unsafe extern "C" fn uriInternalSetPathA(
             .wrapping_add(1 as size_t)
             .wrapping_mul(::core::mem::size_of::<::core::ffi::c_char>() as size_t),
     ) as *mut ::core::ffi::c_char;
-    if candidate.is_null() {
+    if php_zend_type_core::ptr_is_absent(candidate.is_null()) {
         return URI_ERROR_MALLOC;
     }
     memcpy(
@@ -432,18 +432,18 @@ pub unsafe extern "C" fn uriSetPathMmA(
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
-    if uri.is_null()
+    if php_zend_type_core::ptr_is_absent(uri.is_null())
         || (first == NULL as *const ::core::ffi::c_char) as ::core::ffi::c_int
             != (afterLast == NULL as *const ::core::ffi::c_char) as ::core::ffi::c_int
     {
         return URI_ERROR_NULL;
     }
-    if memory.is_null() {
+    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         memory = &raw mut defaultMemoryManager;
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
     }
-    if !first.is_null()
+    if php_zend_type_core::ptr_is_present(first.is_null())
         && uriIsWellFormedPathA(first, afterLast, uriHasHostA(uri)) == URI_FALSE
     {
         return URI_ERROR_SYNTAX;
@@ -453,7 +453,7 @@ pub unsafe extern "C" fn uriSetPathMmA(
         return res;
     }
     (*uri).absolutePath = URI_FALSE as UriBool;
-    if first.is_null() {
+    if php_zend_type_core::ptr_is_absent(first.is_null()) {
         return URI_SUCCESS;
     }
     if (*uri).owner == URI_FALSE {
@@ -484,7 +484,7 @@ pub unsafe extern "C" fn uriIsWellFormedPathW(
     mut afterLast: *const wchar_t,
     mut hasHost: UriBool,
 ) -> UriBool {
-    if first.is_null() || afterLast.is_null() {
+    if php_zend_type_core::ptr_is_absent(first.is_null()) || php_zend_type_core::ptr_is_absent(afterLast.is_null()) {
         return URI_FALSE;
     }
     if hasHost == URI_TRUE
@@ -546,7 +546,7 @@ unsafe extern "C" fn uriTransformEmptyLeadPathSegmentsW(
     mut uri: *mut UriUriW,
     mut memory: *mut UriMemoryManager,
 ) {
-    if uriHasHostW(uri) == URI_TRUE || (*uri).pathHead.is_null()
+    if uriHasHostW(uri) == URI_TRUE || php_zend_type_core::ptr_is_absent((*uri).pathHead.is_null())
         || (*(*uri).pathHead).text.first != (*(*uri).pathHead).text.afterLast
     {
         return;
@@ -589,7 +589,7 @@ unsafe extern "C" fn uriInternalSetPathW(
             .wrapping_add(1 as size_t)
             .wrapping_mul(::core::mem::size_of::<wchar_t>() as size_t),
     ) as *mut wchar_t;
-    if candidate.is_null() {
+    if php_zend_type_core::ptr_is_absent(candidate.is_null()) {
         return URI_ERROR_MALLOC;
     }
     memcpy(
@@ -704,18 +704,18 @@ pub unsafe extern "C" fn uriSetPathMmW(
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
-    if uri.is_null()
+    if php_zend_type_core::ptr_is_absent(uri.is_null())
         || (first == NULL_0 as *const wchar_t) as ::core::ffi::c_int
             != (afterLast == NULL_0 as *const wchar_t) as ::core::ffi::c_int
     {
         return URI_ERROR_NULL;
     }
-    if memory.is_null() {
+    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         memory = &raw mut defaultMemoryManager;
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
     }
-    if !first.is_null()
+    if php_zend_type_core::ptr_is_present(first.is_null())
         && uriIsWellFormedPathW(first, afterLast, uriHasHostW(uri)) == URI_FALSE
     {
         return URI_ERROR_SYNTAX;
@@ -725,7 +725,7 @@ pub unsafe extern "C" fn uriSetPathMmW(
         return res;
     }
     (*uri).absolutePath = URI_FALSE as UriBool;
-    if first.is_null() {
+    if php_zend_type_core::ptr_is_absent(first.is_null()) {
         return URI_SUCCESS;
     }
     if (*uri).owner == URI_FALSE {

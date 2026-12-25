@@ -1842,7 +1842,7 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
     {
         let mut zobj: *mut zend_object = (*arg).value.obj as *mut zend_object;
         if separate as ::core::ffi::c_int != 0
-            && !(*zobj).properties.is_null()
+            && php_zend_type_core::ptr_is_present((*zobj).properties.is_null())
             && (zend_gc_refcount(&raw mut (*(*zobj).properties).gc) > 1 as uint32_t)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
@@ -1880,7 +1880,7 @@ unsafe extern "C" fn zend_parse_arg_object(
     if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
-        && (ce.is_null()
+        && (php_zend_type_core::ptr_is_absent(ce.is_null())
             || (instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int
                 != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                 as ::core::ffi::c_long
@@ -1908,7 +1908,7 @@ unsafe extern "C" fn zend_parse_arg_obj(
     if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
-        && (ce.is_null()
+        && (php_zend_type_core::ptr_is_absent(ce.is_null())
             || (instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int
                 != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                 as ::core::ffi::c_long
@@ -2278,7 +2278,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2388,7 +2388,7 @@ unsafe extern "C" fn zend_hash_add_ptr(
     tmp.value.ptr = pData;
     tmp.u1.type_info = IS_PTR as uint32_t;
     zv = zend_hash_add(ht, key, &raw mut tmp);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -2401,7 +2401,7 @@ unsafe extern "C" fn zend_hash_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_find(ht, key);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -2415,7 +2415,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() {
+    if php_zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -2481,7 +2481,7 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
             {
                 num_idx = (*_p).h;
                 str_idx = (*_p).key as *mut zend_string;
-                if !str_idx.is_null() || {
+                if php_zend_type_core::ptr_is_present(str_idx.is_null()) || {
                     let fresh1 = expected_idx;
                     expected_idx = expected_idx.wrapping_add(1);
                     num_idx != fresh1
@@ -2772,7 +2772,7 @@ unsafe extern "C" fn uri_get_debug_properties(mut object: *mut php_uri_object) -
     let mut result: *mut HashTable = zend_array_dup(std_properties);
     let parser: *const php_uri_parser = (*object).parser;
     let uri: *mut ::core::ffi::c_void = (*object).uri;
-    if uri.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(uri.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return result;
     }
     let mut tmp: zval = _zval_struct {
@@ -2906,7 +2906,7 @@ unsafe extern "C" fn uri_get_debug_properties(mut object: *mut php_uri_object) -
 pub unsafe extern "C" fn php_uri_get_parser(
     mut uri_parser_name: *mut zend_string,
 ) -> *const php_uri_parser {
-    if uri_parser_name.is_null() {
+    if php_zend_type_core::ptr_is_absent(uri_parser_name.is_null()) {
         return zend_hash_str_find_ptr(
             &raw mut uri_parsers,
             PHP_URI_PARSER_PHP_PARSE_URL.as_ptr(),
@@ -2931,7 +2931,7 @@ pub unsafe extern "C" fn php_uri_parse(
         ::core::ptr::null_mut::<zval>(),
         silent,
     );
-    if uri.is_null() {
+    if php_zend_type_core::ptr_is_absent(uri.is_null()) {
         return ::core::ptr::null_mut::<php_uri_internal>();
     }
     let mut internal_uri: *mut php_uri_internal = (if 0 != 0 {
@@ -3122,7 +3122,7 @@ pub unsafe extern "C" fn php_uri_parse_to_struct(
 ) -> *mut php_uri {
     let mut uri_internal: *mut php_uri_internal =
         php_uri_parse(uri_parser, uri_str, uri_str_len, silent);
-    if uri_internal.is_null() {
+    if php_zend_type_core::ptr_is_absent(uri_internal.is_null()) {
         return ::core::ptr::null_mut::<php_uri>();
     }
     let mut uri: *mut php_uri =
@@ -3193,25 +3193,25 @@ pub unsafe extern "C" fn php_uri_parse_to_struct(
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_uri_struct_free(mut uri: *mut php_uri) {
-    if !(*uri).scheme.is_null() {
+    if php_zend_type_core::ptr_is_present((*uri).scheme.is_null()) {
         zend_string_release((*uri).scheme as *mut zend_string);
     }
-    if !(*uri).user.is_null() {
+    if php_zend_type_core::ptr_is_present((*uri).user.is_null()) {
         zend_string_release((*uri).user as *mut zend_string);
     }
-    if !(*uri).password.is_null() {
+    if php_zend_type_core::ptr_is_present((*uri).password.is_null()) {
         zend_string_release((*uri).password as *mut zend_string);
     }
-    if !(*uri).host.is_null() {
+    if php_zend_type_core::ptr_is_present((*uri).host.is_null()) {
         zend_string_release((*uri).host as *mut zend_string);
     }
-    if !(*uri).path.is_null() {
+    if php_zend_type_core::ptr_is_present((*uri).path.is_null()) {
         zend_string_release((*uri).path as *mut zend_string);
     }
-    if !(*uri).query.is_null() {
+    if php_zend_type_core::ptr_is_present((*uri).query.is_null()) {
         zend_string_release((*uri).query as *mut zend_string);
     }
-    if !(*uri).fragment.is_null() {
+    if php_zend_type_core::ptr_is_present((*uri).fragment.is_null()) {
         zend_string_release((*uri).fragment as *mut zend_string);
     }
     _efree(uri as *mut ::core::ffi::c_void);
@@ -3223,7 +3223,7 @@ unsafe extern "C" fn pass_errors_by_ref_and_free(
     if zval_get_type(errors) as ::core::ffi::c_int == IS_UNDEF {
         return SUCCESS;
     }
-    if errors_zv.is_null() {
+    if php_zend_type_core::ptr_is_absent(errors_zv.is_null()) {
         zval_ptr_dtor(errors as *mut zval);
         return SUCCESS;
     }
@@ -3235,7 +3235,7 @@ unsafe extern "C" fn pass_errors_by_ref_and_free(
             != 0
     {
         let mut ref_0: *mut zend_reference = (*_zv).value.ref_0;
-        if !(*ref_0).sources.ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             zend_try_assign_typed_ref(ref_0, errors);
             current_block_17 = 13797916685926291137;
         } else {
@@ -3257,7 +3257,7 @@ unsafe extern "C" fn pass_errors_by_ref_and_free(
         }
         _ => {}
     }
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return FAILURE;
     }
     return SUCCESS;
@@ -3275,7 +3275,7 @@ pub unsafe extern "C" fn php_uri_instantiate_uri(
     let mut uri_object: *mut php_uri_object = ::core::ptr::null_mut::<php_uri_object>();
     if should_update_this_object {
         uri_object = php_uri_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-        if !(*uri_object).uri.is_null() {
+        if php_zend_type_core::ptr_is_present((*uri_object).uri.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"Cannot modify readonly object of class %s\0" as *const u8
@@ -3307,21 +3307,21 @@ pub unsafe extern "C" fn php_uri_instantiate_uri(
     };
     errors.u1.type_info = IS_UNDEF as uint32_t;
     let mut base_url: *mut ::core::ffi::c_void = NULL_0;
-    if !base_url_object.is_null() {
+    if php_zend_type_core::ptr_is_present(base_url_object.is_null()) {
         base_url = (*base_url_object).uri;
     }
     let mut uri: *mut ::core::ffi::c_void = (*uri_parser).parse.expect("non-null function pointer")(
         &raw const (*uri_str).val as *const ::core::ffi::c_char,
         (*uri_str).len,
         base_url,
-        if !errors_zv.is_null() {
+        if php_zend_type_core::ptr_is_present(errors_zv.is_null()) {
             &raw mut errors
         } else {
             ::core::ptr::null_mut::<zval>()
         },
         !should_throw,
     );
-    if uri.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(uri.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         if should_throw {
             zval_ptr_dtor(&raw mut errors);
             return;
@@ -3426,7 +3426,7 @@ unsafe extern "C" fn create_rfc3986_uri(
                                 as ::core::ffi::c_long
                                 != 0
                             {
-                                if !php_uri_ce_rfc3986_uri.is_null() {
+                                if php_zend_type_core::ptr_is_present(php_uri_ce_rfc3986_uri.is_null()) {
                                     _error = &raw mut (*(*php_uri_ce_rfc3986_uri).name).val
                                         as *mut ::core::ffi::c_char;
                                     _error_code = if 1 as ::core::ffi::c_int != 0 {
@@ -3460,7 +3460,7 @@ unsafe extern "C" fn create_rfc3986_uri(
         execute_data,
         return_value,
         uri_str,
-        if !base_url_object.is_null() {
+        if php_zend_type_core::ptr_is_present(base_url_object.is_null()) {
             php_uri_object_from_obj(base_url_object)
         } else {
             ::core::ptr::null_mut::<php_uri_object>()
@@ -3675,7 +3675,7 @@ pub unsafe extern "C" fn zim_Uri_WhatWg_InvalidUrlException___construct(
                                                         as ::core::ffi::c_long
                                                         != 0
                                                     {
-                                                        if !zend_ce_throwable.is_null() {
+                                                        if php_zend_type_core::ptr_is_present(zend_ce_throwable.is_null()) {
                                                             _error =
                                                                 &raw mut (*(*zend_ce_throwable)
                                                                     .name)
@@ -3724,7 +3724,7 @@ pub unsafe extern "C" fn zim_Uri_WhatWg_InvalidUrlException___construct(
     {
         return;
     }
-    if errors.is_null() {
+    if php_zend_type_core::ptr_is_absent(errors.is_null()) {
         let mut tmp: zval = _zval_struct {
             value: _zend_value { lval: 0 },
             u1: C2RustUnnamed_0 { type_info: 0 },
@@ -3760,7 +3760,7 @@ pub unsafe extern "C" fn zim_Uri_WhatWg_InvalidUrlException___construct(
             errors,
         );
     }
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return;
     }
 }
@@ -3846,7 +3846,7 @@ pub unsafe extern "C" fn zim_Uri_WhatWg_UrlValidationError___construct(
                                 as ::core::ffi::c_long
                                 != 0
                             {
-                                if !php_uri_ce_whatwg_url_validation_error_type.is_null() {
+                                if php_zend_type_core::ptr_is_present(php_uri_ce_whatwg_url_validation_error_type.is_null()) {
                                     _error =
                                         &raw mut (*(*php_uri_ce_whatwg_url_validation_error_type)
                                             .name)
@@ -3925,7 +3925,7 @@ pub unsafe extern "C" fn zim_Uri_WhatWg_UrlValidationError___construct(
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t).wrapping_sub(1 as size_t),
         context,
     );
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return;
     }
     zend_update_property_ex(
@@ -3935,7 +3935,7 @@ pub unsafe extern "C" fn zim_Uri_WhatWg_UrlValidationError___construct(
             as *mut zend_string,
         type_0,
     );
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return;
     }
     let mut failure_zv: zval = _zval_struct {
@@ -3955,7 +3955,7 @@ pub unsafe extern "C" fn zim_Uri_WhatWg_UrlValidationError___construct(
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t).wrapping_sub(1 as size_t),
         &raw mut failure_zv,
     );
-    if !executor_globals.exception.is_null() {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return;
     }
 }
@@ -4042,7 +4042,7 @@ unsafe extern "C" fn create_whatwg_uri(
                                 as ::core::ffi::c_long
                                 != 0
                             {
-                                if !php_uri_ce_whatwg_url.is_null() {
+                                if php_zend_type_core::ptr_is_present(php_uri_ce_whatwg_url.is_null()) {
                                     _error = &raw mut (*(*php_uri_ce_whatwg_url).name).val
                                         as *mut ::core::ffi::c_char;
                                     _error_code = if 1 as ::core::ffi::c_int != 0 {
@@ -4101,7 +4101,7 @@ unsafe extern "C" fn create_whatwg_uri(
         execute_data,
         return_value,
         uri_str,
-        if !base_url_object.is_null() {
+        if php_zend_type_core::ptr_is_present(base_url_object.is_null()) {
             php_uri_object_from_obj(base_url_object)
         } else {
             ::core::ptr::null_mut::<php_uri_object>()
@@ -4275,7 +4275,7 @@ pub unsafe extern "C" fn zim_Uri_Rfc3986_Uri_withUserInfo(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if value.is_null() {
+    if php_zend_type_core::ptr_is_absent(value.is_null()) {
         zv.u1.type_info = IS_NULL as uint32_t;
     } else {
         let mut __z_0: *mut zval = &raw mut zv;
@@ -4294,7 +4294,7 @@ pub unsafe extern "C" fn zim_Uri_Rfc3986_Uri_withUserInfo(
         (*(*old_uri_object).std.handlers)
             .clone_obj
             .expect("non-null function pointer")(&raw mut (*old_uri_object).std);
-    if new_object.is_null() {
+    if php_zend_type_core::ptr_is_absent(new_object.is_null()) {
         return;
     }
     let mut __z_1: *mut zval = return_value;
@@ -4551,7 +4551,7 @@ unsafe extern "C" fn uri_equals(
         return;
     }
     let mut exclude_fragment: bool = true_0 != 0;
-    if !comparison_mode.is_null() {
+    if php_zend_type_core::ptr_is_present(comparison_mode.is_null()) {
         let mut case_name: *mut zval = zend_enum_fetch_case_name(comparison_mode);
         exclude_fragment = zend_string_equals_cstr(
             (*case_name).value.str_0,
@@ -4567,7 +4567,7 @@ unsafe extern "C" fn uri_equals(
         PHP_URI_RECOMPOSITION_MODE_NORMALIZED_ASCII,
         exclude_fragment,
     );
-    if this_str.is_null() {
+    if php_zend_type_core::ptr_is_absent(this_str.is_null()) {
         throw_cannot_recompose_uri_to_string(this_object);
         return;
     }
@@ -4578,7 +4578,7 @@ unsafe extern "C" fn uri_equals(
         PHP_URI_RECOMPOSITION_MODE_NORMALIZED_ASCII,
         exclude_fragment,
     );
-    if that_str.is_null() {
+    if php_zend_type_core::ptr_is_absent(that_str.is_null()) {
         zend_string_release(this_str as *mut zend_string);
         throw_cannot_recompose_uri_to_string(that_object);
         return;
@@ -4646,7 +4646,7 @@ pub unsafe extern "C" fn zim_Uri_Rfc3986_Uri_equals(
                 ) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if !php_uri_ce_rfc3986_uri.is_null() {
+                    if php_zend_type_core::ptr_is_present(php_uri_ce_rfc3986_uri.is_null()) {
                         _error = &raw mut (*(*php_uri_ce_rfc3986_uri).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -4688,7 +4688,7 @@ pub unsafe extern "C" fn zim_Uri_Rfc3986_Uri_equals(
                                 as ::core::ffi::c_long
                                 != 0
                             {
-                                if !php_uri_ce_comparison_mode.is_null() {
+                                if php_zend_type_core::ptr_is_present(php_uri_ce_comparison_mode.is_null()) {
                                     _error = &raw mut (*(*php_uri_ce_comparison_mode).name).val
                                         as *mut ::core::ffi::c_char;
                                     _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -4746,7 +4746,7 @@ pub unsafe extern "C" fn zim_Uri_Rfc3986_Uri_toRawString(
         PHP_URI_RECOMPOSITION_MODE_RAW_ASCII,
         false_0 != 0,
     );
-    if uri_str.is_null() {
+    if php_zend_type_core::ptr_is_absent(uri_str.is_null()) {
         throw_cannot_recompose_uri_to_string(uri_object);
         return;
     }
@@ -4781,7 +4781,7 @@ pub unsafe extern "C" fn zim_Uri_Rfc3986_Uri_toString(
         PHP_URI_RECOMPOSITION_MODE_NORMALIZED_ASCII,
         false_0 != 0,
     );
-    if uri_str.is_null() {
+    if php_zend_type_core::ptr_is_absent(uri_str.is_null()) {
         throw_cannot_recompose_uri_to_string(uri_object);
         return;
     }
@@ -4891,7 +4891,7 @@ pub unsafe extern "C" fn zim_Uri_Rfc3986_Uri___serialize(
         PHP_URI_RECOMPOSITION_MODE_RAW_ASCII,
         false_0 != 0,
     );
-    if uri_str.is_null() {
+    if php_zend_type_core::ptr_is_absent(uri_str.is_null()) {
         throw_cannot_recompose_uri_to_string(uri_object);
         return;
     }
@@ -5021,7 +5021,7 @@ unsafe extern "C" fn uri_unserialize(
     }
     let mut uri_object: *mut php_uri_object =
         php_uri_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if !(*uri_object).uri.is_null() {
+    if php_zend_type_core::ptr_is_present((*uri_object).uri.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Cannot modify readonly object of class %s\0" as *const u8
@@ -5048,7 +5048,7 @@ unsafe extern "C" fn uri_unserialize(
         return;
     }
     let mut arr: *mut zval = zend_hash_index_find(data, 0 as zend_ulong) as *mut zval;
-    if arr.is_null() || zval_get_type(arr) as ::core::ffi::c_int != IS_ARRAY {
+    if php_zend_type_core::ptr_is_absent(arr.is_null()) || zval_get_type(arr) as ::core::ffi::c_int != IS_ARRAY {
         zend_throw_exception_ex(
             ::core::ptr::null_mut::<zend_class_entry>(),
             0 as zend_long,
@@ -5073,7 +5073,7 @@ unsafe extern "C" fn uri_unserialize(
         b"uri\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t).wrapping_sub(1 as size_t),
     ) as *mut zval;
-    if uri_zv.is_null() || zval_get_type(uri_zv) as ::core::ffi::c_int != IS_STRING {
+    if php_zend_type_core::ptr_is_absent(uri_zv.is_null()) || zval_get_type(uri_zv) as ::core::ffi::c_int != IS_STRING {
         zend_throw_exception_ex(
             ::core::ptr::null_mut::<zend_class_entry>(),
             0 as zend_long,
@@ -5092,7 +5092,7 @@ unsafe extern "C" fn uri_unserialize(
         ::core::ptr::null_mut::<zval>(),
         true_0 != 0,
     );
-    if (*uri_object).uri.is_null() {
+    if php_zend_type_core::ptr_is_absent((*uri_object).uri.is_null()) {
         if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
             as ::core::ffi::c_int as ::core::ffi::c_long
@@ -5110,7 +5110,7 @@ unsafe extern "C" fn uri_unserialize(
         return;
     }
     arr = zend_hash_index_find(data, 1 as zend_ulong) as *mut zval;
-    if arr.is_null() || zval_get_type(arr) as ::core::ffi::c_int != IS_ARRAY {
+    if php_zend_type_core::ptr_is_absent(arr.is_null()) || zval_get_type(arr) as ::core::ffi::c_int != IS_ARRAY {
         zend_throw_exception_ex(
             ::core::ptr::null_mut::<zend_class_entry>(),
             0 as zend_long,
@@ -5288,7 +5288,7 @@ pub unsafe extern "C" fn zim_Uri_WhatWg_Url_equals(
                 ) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    if !php_uri_ce_whatwg_url.is_null() {
+                    if php_zend_type_core::ptr_is_present(php_uri_ce_whatwg_url.is_null()) {
                         _error = &raw mut (*(*php_uri_ce_whatwg_url).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -5330,7 +5330,7 @@ pub unsafe extern "C" fn zim_Uri_WhatWg_Url_equals(
                                 as ::core::ffi::c_long
                                 != 0
                             {
-                                if !php_uri_ce_comparison_mode.is_null() {
+                                if php_zend_type_core::ptr_is_present(php_uri_ce_comparison_mode.is_null()) {
                                     _error = &raw mut (*(*php_uri_ce_comparison_mode).name).val
                                         as *mut ::core::ffi::c_char;
                                     _error_code = if 0 as ::core::ffi::c_int != 0 {
@@ -5388,7 +5388,7 @@ pub unsafe extern "C" fn zim_Uri_WhatWg_Url_toUnicodeString(
         PHP_URI_RECOMPOSITION_MODE_RAW_UNICODE,
         false_0 != 0,
     );
-    if uri_str.is_null() {
+    if php_zend_type_core::ptr_is_absent(uri_str.is_null()) {
         throw_cannot_recompose_uri_to_string(uri_object);
         return;
     }
@@ -5423,7 +5423,7 @@ pub unsafe extern "C" fn zim_Uri_WhatWg_Url_toAsciiString(
         PHP_URI_RECOMPOSITION_MODE_RAW_ASCII,
         false_0 != 0,
     );
-    if uri_str.is_null() {
+    if php_zend_type_core::ptr_is_absent(uri_str.is_null()) {
         throw_cannot_recompose_uri_to_string(uri_object);
         return;
     }
@@ -5558,7 +5558,7 @@ pub unsafe extern "C" fn zim_Uri_WhatWg_Url___serialize(
         PHP_URI_RECOMPOSITION_MODE_RAW_ASCII,
         false_0 != 0,
     );
-    if uri_str.is_null() {
+    if php_zend_type_core::ptr_is_absent(uri_str.is_null()) {
         throw_cannot_recompose_uri_to_string(this_object);
         return;
     }
@@ -5701,7 +5701,7 @@ pub unsafe extern "C" fn php_uri_object_handler_clone(
         (*(*uri_object).parser)
             .clone
             .expect("non-null function pointer")((*uri_object).uri);
-    if uri.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(uri.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         zend_object_release(&raw mut (*new_uri_object).std);
         zend_handle_delayed_oom();
         return ::core::ptr::null_mut::<zend_object>();

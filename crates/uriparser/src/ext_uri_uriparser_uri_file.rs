@@ -77,7 +77,7 @@ unsafe extern "C" fn uriFilenameToUriStringA(
     let mut output: *mut ::core::ffi::c_char = uriString;
     let mut absolute: UriBool = 0;
     let mut is_windows_network: UriBool = 0;
-    if filename.is_null() || uriString.is_null() {
+    if php_zend_type_core::ptr_is_absent(filename.is_null()) || php_zend_type_core::ptr_is_absent(uriString.is_null()) {
         return URI_ERROR_NULL;
     }
     is_windows_network = (*filename.offset(0 as ::core::ffi::c_int as isize)
@@ -194,7 +194,7 @@ unsafe extern "C" fn uriUriStringToFilenameA(
     mut filename: *mut ::core::ffi::c_char,
     mut toUnix: UriBool,
 ) -> ::core::ffi::c_int {
-    if uriString.is_null() || filename.is_null() {
+    if php_zend_type_core::ptr_is_absent(uriString.is_null()) || php_zend_type_core::ptr_is_absent(filename.is_null()) {
         return URI_ERROR_NULL;
     }
     let file_unknown_slashes: UriBool = (strncmp(
@@ -318,7 +318,7 @@ unsafe extern "C" fn uriFilenameToUriStringW(
     let mut output: *mut wchar_t = uriString;
     let mut absolute: UriBool = 0;
     let mut is_windows_network: UriBool = 0;
-    if filename.is_null() || uriString.is_null() {
+    if php_zend_type_core::ptr_is_absent(filename.is_null()) || php_zend_type_core::ptr_is_absent(uriString.is_null()) {
         return URI_ERROR_NULL;
     }
     is_windows_network = (*filename.offset(0 as ::core::ffi::c_int as isize)
@@ -421,7 +421,7 @@ unsafe extern "C" fn uriUriStringToFilenameW(
     mut filename: *mut wchar_t,
     mut toUnix: UriBool,
 ) -> ::core::ffi::c_int {
-    if uriString.is_null() || filename.is_null() {
+    if php_zend_type_core::ptr_is_absent(uriString.is_null()) || php_zend_type_core::ptr_is_absent(filename.is_null()) {
         return URI_ERROR_NULL;
     }
     let file_unknown_slashes: UriBool = (wcsncmp(

@@ -169,7 +169,7 @@ pub unsafe extern "C" fn uriIsWellFormedSchemeA(
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
 ) -> UriBool {
-    if first.is_null() || afterLast.is_null() {
+    if php_zend_type_core::ptr_is_absent(first.is_null()) || php_zend_type_core::ptr_is_absent(afterLast.is_null()) {
         return URI_FALSE;
     }
     if first >= afterLast {
@@ -203,18 +203,18 @@ pub unsafe extern "C" fn uriSetSchemeMmA(
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
-    if uri.is_null()
+    if php_zend_type_core::ptr_is_absent(uri.is_null())
         || (first == NULL as *const ::core::ffi::c_char) as ::core::ffi::c_int
             != (afterLast == NULL as *const ::core::ffi::c_char) as ::core::ffi::c_int
     {
         return URI_ERROR_NULL;
     }
-    if memory.is_null() {
+    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         memory = &raw mut defaultMemoryManager;
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
     }
-    if !first.is_null() && uriIsWellFormedSchemeA(first, afterLast) == URI_FALSE {
+    if php_zend_type_core::ptr_is_present(first.is_null()) && uriIsWellFormedSchemeA(first, afterLast) == URI_FALSE {
         return URI_ERROR_SYNTAX;
     }
     if (*uri).owner == URI_TRUE && (*uri).scheme.first != (*uri).scheme.afterLast {
@@ -229,7 +229,7 @@ pub unsafe extern "C" fn uriSetSchemeMmA(
     }
     (*uri).scheme.first = ::core::ptr::null::<::core::ffi::c_char>();
     (*uri).scheme.afterLast = ::core::ptr::null::<::core::ffi::c_char>();
-    if first.is_null() {
+    if php_zend_type_core::ptr_is_absent(first.is_null()) {
         let success: UriBool = uriFixPathNoSchemeA(uri, memory) as UriBool;
         return if success == URI_TRUE { URI_SUCCESS } else { URI_ERROR_MALLOC };
     }
@@ -270,7 +270,7 @@ pub unsafe extern "C" fn uriIsWellFormedSchemeW(
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
 ) -> UriBool {
-    if first.is_null() || afterLast.is_null() {
+    if php_zend_type_core::ptr_is_absent(first.is_null()) || php_zend_type_core::ptr_is_absent(afterLast.is_null()) {
         return URI_FALSE;
     }
     if first >= afterLast {
@@ -304,18 +304,18 @@ pub unsafe extern "C" fn uriSetSchemeMmW(
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
-    if uri.is_null()
+    if php_zend_type_core::ptr_is_absent(uri.is_null())
         || (first == NULL_0 as *const wchar_t) as ::core::ffi::c_int
             != (afterLast == NULL_0 as *const wchar_t) as ::core::ffi::c_int
     {
         return URI_ERROR_NULL;
     }
-    if memory.is_null() {
+    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         memory = &raw mut defaultMemoryManager;
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
     }
-    if !first.is_null() && uriIsWellFormedSchemeW(first, afterLast) == URI_FALSE {
+    if php_zend_type_core::ptr_is_present(first.is_null()) && uriIsWellFormedSchemeW(first, afterLast) == URI_FALSE {
         return URI_ERROR_SYNTAX;
     }
     if (*uri).owner == URI_TRUE && (*uri).scheme.first != (*uri).scheme.afterLast {
@@ -330,7 +330,7 @@ pub unsafe extern "C" fn uriSetSchemeMmW(
     }
     (*uri).scheme.first = ::core::ptr::null::<wchar_t>();
     (*uri).scheme.afterLast = ::core::ptr::null::<wchar_t>();
-    if first.is_null() {
+    if php_zend_type_core::ptr_is_absent(first.is_null()) {
         let success: UriBool = uriFixPathNoSchemeW(uri, memory) as UriBool;
         return if success == URI_TRUE { URI_SUCCESS } else { URI_ERROR_MALLOC };
     }

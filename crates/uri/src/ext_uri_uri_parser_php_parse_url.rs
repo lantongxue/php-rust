@@ -1372,7 +1372,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1427,7 +1427,7 @@ unsafe extern "C" fn uri_parser_php_parse_url_scheme_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut parse_url_uri: *const php_url = uri as *const php_url;
-    if !(*parse_url_uri).scheme.is_null() {
+    if php_zend_type_core::ptr_is_present((*parse_url_uri).scheme.is_null()) {
         let mut __z: *mut zval = retval;
         let mut __s: *mut zend_string = decode_component((*parse_url_uri).scheme, read_mode);
         (*__z).value.str_0 = __s as *mut zend_string;
@@ -1448,7 +1448,7 @@ unsafe extern "C" fn uri_parser_php_parse_url_username_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut parse_url_uri: *const php_url = uri as *const php_url;
-    if !(*parse_url_uri).user.is_null() {
+    if php_zend_type_core::ptr_is_present((*parse_url_uri).user.is_null()) {
         let mut __z: *mut zval = retval;
         let mut __s: *mut zend_string = decode_component((*parse_url_uri).user, read_mode);
         (*__z).value.str_0 = __s as *mut zend_string;
@@ -1469,7 +1469,7 @@ unsafe extern "C" fn uri_parser_php_parse_url_password_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut parse_url_uri: *const php_url = uri as *const php_url;
-    if !(*parse_url_uri).pass.is_null() {
+    if php_zend_type_core::ptr_is_present((*parse_url_uri).pass.is_null()) {
         let mut __z: *mut zval = retval;
         let mut __s: *mut zend_string = decode_component((*parse_url_uri).pass, read_mode);
         (*__z).value.str_0 = __s as *mut zend_string;
@@ -1490,7 +1490,7 @@ unsafe extern "C" fn uri_parser_php_parse_url_host_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut parse_url_uri: *const php_url = uri as *const php_url;
-    if !(*parse_url_uri).host.is_null() {
+    if php_zend_type_core::ptr_is_present((*parse_url_uri).host.is_null()) {
         let mut __z: *mut zval = retval;
         let mut __s: *mut zend_string = decode_component((*parse_url_uri).host, read_mode);
         (*__z).value.str_0 = __s as *mut zend_string;
@@ -1526,7 +1526,7 @@ unsafe extern "C" fn uri_parser_php_parse_url_path_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut parse_url_uri: *const php_url = uri as *const php_url;
-    if !(*parse_url_uri).path.is_null() {
+    if php_zend_type_core::ptr_is_present((*parse_url_uri).path.is_null()) {
         let mut __z: *mut zval = retval;
         let mut __s: *mut zend_string = decode_component((*parse_url_uri).path, read_mode);
         (*__z).value.str_0 = __s as *mut zend_string;
@@ -1547,7 +1547,7 @@ unsafe extern "C" fn uri_parser_php_parse_url_query_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut parse_url_uri: *const php_url = uri as *const php_url;
-    if !(*parse_url_uri).query.is_null() {
+    if php_zend_type_core::ptr_is_present((*parse_url_uri).query.is_null()) {
         let mut __z: *mut zval = retval;
         let mut __s: *mut zend_string = decode_component((*parse_url_uri).query, read_mode);
         (*__z).value.str_0 = __s as *mut zend_string;
@@ -1568,7 +1568,7 @@ unsafe extern "C" fn uri_parser_php_parse_url_fragment_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut parse_url_uri: *const php_url = uri as *const php_url;
-    if !(*parse_url_uri).fragment.is_null() {
+    if php_zend_type_core::ptr_is_present((*parse_url_uri).fragment.is_null()) {
         let mut __z: *mut zval = retval;
         let mut __s: *mut zend_string = decode_component((*parse_url_uri).fragment, read_mode);
         (*__z).value.str_0 = __s as *mut zend_string;
@@ -1592,7 +1592,7 @@ unsafe extern "C" fn uri_parser_php_parse_url_parse(
 ) -> *mut ::core::ffi::c_void {
     let mut has_port: bool = false;
     let mut url: *mut php_url = php_url_parse_ex2(uri_str, uri_str_len, &raw mut has_port);
-    if url.is_null() && !silent {
+    if php_zend_type_core::ptr_is_absent(url.is_null()) && !silent {
         zend_throw_exception(
             php_uri_ce_invalid_uri_exception,
             b"The specified URI is malformed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1603,7 +1603,7 @@ unsafe extern "C" fn uri_parser_php_parse_url_parse(
 }
 unsafe extern "C" fn uri_parser_php_parse_url_destroy(mut uri: *mut ::core::ffi::c_void) {
     let mut parse_url_uri: *mut php_url = uri as *mut php_url;
-    if parse_url_uri.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(parse_url_uri.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return;
     }
     php_url_free(parse_url_uri);

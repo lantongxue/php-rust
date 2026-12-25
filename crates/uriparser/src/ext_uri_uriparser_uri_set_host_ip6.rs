@@ -198,10 +198,10 @@ pub unsafe extern "C" fn uriParseIpSixAddressMmA(
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
-    if first.is_null() || afterLast.is_null() {
+    if php_zend_type_core::ptr_is_absent(first.is_null()) || php_zend_type_core::ptr_is_absent(afterLast.is_null()) {
         return URI_ERROR_NULL;
     }
-    if memory.is_null() {
+    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         memory = &raw mut defaultMemoryManager;
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
@@ -289,7 +289,7 @@ pub unsafe extern "C" fn uriParseIpSixAddressMmA(
         memory,
     ) as ::core::ffi::c_int;
     if res == URI_SUCCESS {
-        if !output.is_null() {
+        if php_zend_type_core::ptr_is_present(output.is_null()) {
             memcpy(
                 &raw mut (*output).data as *mut ::core::ffi::c_uchar
                     as *mut ::core::ffi::c_void,
@@ -370,10 +370,10 @@ pub unsafe extern "C" fn uriParseIpSixAddressMmW(
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
-    if first.is_null() || afterLast.is_null() {
+    if php_zend_type_core::ptr_is_absent(first.is_null()) || php_zend_type_core::ptr_is_absent(afterLast.is_null()) {
         return URI_ERROR_NULL;
     }
-    if memory.is_null() {
+    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         memory = &raw mut defaultMemoryManager;
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
@@ -459,7 +459,7 @@ pub unsafe extern "C" fn uriParseIpSixAddressMmW(
         memory,
     ) as ::core::ffi::c_int;
     if res == URI_SUCCESS {
-        if !output.is_null() {
+        if php_zend_type_core::ptr_is_present(output.is_null()) {
             memcpy(
                 &raw mut (*output).data as *mut ::core::ffi::c_uchar
                     as *mut ::core::ffi::c_void,

@@ -133,7 +133,7 @@ pub unsafe extern "C" fn uriComposeQueryCharsRequiredExA(
     mut spaceToPlus: UriBool,
     mut normalizeBreaks: UriBool,
 ) -> ::core::ffi::c_int {
-    if queryList.is_null() || charsRequired.is_null() {
+    if php_zend_type_core::ptr_is_absent(queryList.is_null()) || php_zend_type_core::ptr_is_absent(charsRequired.is_null()) {
         return URI_ERROR_NULL;
     }
     return uriComposeQueryEngineA(
@@ -173,7 +173,7 @@ pub unsafe extern "C" fn uriComposeQueryExA(
     mut spaceToPlus: UriBool,
     mut normalizeBreaks: UriBool,
 ) -> ::core::ffi::c_int {
-    if dest.is_null() || queryList.is_null() {
+    if php_zend_type_core::ptr_is_absent(dest.is_null()) || php_zend_type_core::ptr_is_absent(queryList.is_null()) {
         return URI_ERROR_NULL;
     }
     if maxChars < 1 as ::core::ffi::c_int {
@@ -226,10 +226,10 @@ pub unsafe extern "C" fn uriComposeQueryMallocExMmA(
     let mut queryString: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if dest.is_null() {
+    if php_zend_type_core::ptr_is_absent(dest.is_null()) {
         return URI_ERROR_NULL;
     }
-    if memory.is_null() {
+    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         memory = &raw mut defaultMemoryManager;
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
@@ -256,7 +256,7 @@ pub unsafe extern "C" fn uriComposeQueryMallocExMmA(
         charsRequired as size_t,
         ::core::mem::size_of::<::core::ffi::c_char>() as size_t,
     ) as *mut ::core::ffi::c_char;
-    if queryString.is_null() {
+    if php_zend_type_core::ptr_is_absent(queryString.is_null()) {
         return URI_ERROR_MALLOC;
     }
     res = uriComposeQueryExA(
@@ -293,12 +293,12 @@ unsafe extern "C" fn uriComposeQueryEngineA(
     let mut firstItem: UriBool = URI_TRUE;
     let mut ampersandLen: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut write: *mut ::core::ffi::c_char = dest;
-    if dest.is_null() {
+    if php_zend_type_core::ptr_is_absent(dest.is_null()) {
         *charsRequired = 0 as ::core::ffi::c_int;
     } else {
         maxChars -= 1;
     }
-    while !queryList.is_null() {
+    while php_zend_type_core::ptr_is_present(queryList.is_null()) {
         let key: *const ::core::ffi::c_char = (*queryList).key;
         let value: *const ::core::ffi::c_char = (*queryList).value;
         let worstCase: ::core::ffi::c_int = if normalizeBreaks == URI_TRUE {
@@ -306,13 +306,13 @@ unsafe extern "C" fn uriComposeQueryEngineA(
         } else {
             3 as ::core::ffi::c_int
         };
-        let keyLen: size_t = if key.is_null() {
+        let keyLen: size_t = if php_zend_type_core::ptr_is_absent(key.is_null()) {
             0 as size_t
         } else {
             strlen(key) as size_t
         };
         let mut keyRequiredChars: ::core::ffi::c_int = 0;
-        let valueLen: size_t = if value.is_null() {
+        let valueLen: size_t = if php_zend_type_core::ptr_is_absent(value.is_null()) {
             0 as size_t
         } else {
             strlen(value) as size_t
@@ -325,8 +325,8 @@ unsafe extern "C" fn uriComposeQueryEngineA(
         }
         keyRequiredChars = worstCase * keyLen as ::core::ffi::c_int;
         valueRequiredChars = worstCase * valueLen as ::core::ffi::c_int;
-        if dest.is_null() {
-            let equalSignLen: ::core::ffi::c_int = if value.is_null() {
+        if php_zend_type_core::ptr_is_absent(dest.is_null()) {
+            let equalSignLen: ::core::ffi::c_int = if php_zend_type_core::ptr_is_absent(value.is_null()) {
                 0 as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
@@ -367,7 +367,7 @@ unsafe extern "C" fn uriComposeQueryEngineA(
                 spaceToPlus,
                 normalizeBreaks,
             );
-            if !value.is_null() {
+            if php_zend_type_core::ptr_is_present(value.is_null()) {
                 if write.offset_from(dest) as ::core::ffi::c_long
                     + 1 as ::core::ffi::c_long
                     + valueRequiredChars as ::core::ffi::c_long
@@ -389,10 +389,10 @@ unsafe extern "C" fn uriComposeQueryEngineA(
         }
         queryList = (*queryList).next;
     }
-    if !dest.is_null() {
+    if php_zend_type_core::ptr_is_present(dest.is_null()) {
         *write.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
             as ::core::ffi::c_char;
-        if !charsWritten.is_null() {
+        if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
             let lenInChars: size_t = write.offset_from(dest) as ::core::ffi::c_long
                 as size_t;
             if lenInChars > (INT_MAX - 1 as ::core::ffi::c_int) as size_t {
@@ -423,9 +423,9 @@ unsafe extern "C" fn uriAppendQueryItemA(
     let mut value: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if prevNext.is_null() || itemCount.is_null() || keyFirst.is_null()
-        || keyAfter.is_null() || keyFirst > keyAfter || valueFirst > valueAfter
-        || keyFirst == keyAfter && valueFirst.is_null() && valueAfter.is_null()
+    if php_zend_type_core::ptr_is_absent(prevNext.is_null()) || php_zend_type_core::ptr_is_absent(itemCount.is_null()) || php_zend_type_core::ptr_is_absent(keyFirst.is_null())
+        || php_zend_type_core::ptr_is_absent(keyAfter.is_null()) || keyFirst > keyAfter || valueFirst > valueAfter
+        || keyFirst == keyAfter && php_zend_type_core::ptr_is_absent(valueFirst.is_null()) && php_zend_type_core::ptr_is_absent(valueAfter.is_null())
     {
         return URI_TRUE;
     }
@@ -440,7 +440,7 @@ unsafe extern "C" fn uriAppendQueryItemA(
         memory as *mut UriMemoryManagerStruct,
         (1 as size_t).wrapping_mul(::core::mem::size_of::<UriQueryListA>() as size_t),
     ) as *mut UriQueryListA;
-    if (*prevNext).is_null() {
+    if php_zend_type_core::ptr_is_absent((*prevNext).is_null()) {
         return URI_FALSE;
     }
     (**prevNext).next = ::core::ptr::null_mut::<UriQueryListStructA>();
@@ -470,7 +470,7 @@ unsafe extern "C" fn uriAppendQueryItemA(
             .wrapping_add(1 as size_t)
             .wrapping_mul(::core::mem::size_of::<::core::ffi::c_char>() as size_t),
     ) as *mut ::core::ffi::c_char;
-    if key.is_null() {
+    if php_zend_type_core::ptr_is_absent(key.is_null()) {
         (*memory)
             .free
             .expect(
@@ -492,7 +492,7 @@ unsafe extern "C" fn uriAppendQueryItemA(
         uriUnescapeInPlaceExA(key, plusToSpace, breakConversion);
     }
     (**prevNext).key = key;
-    if !valueFirst.is_null() {
+    if php_zend_type_core::ptr_is_present(valueFirst.is_null()) {
         if valueLen > (SIZE_MAX as size_t).wrapping_sub(1 as size_t)
             || valueLen.wrapping_add(1 as size_t)
                 > (SIZE_MAX as usize)
@@ -527,7 +527,7 @@ unsafe extern "C" fn uriAppendQueryItemA(
                 .wrapping_add(1 as size_t)
                 .wrapping_mul(::core::mem::size_of::<::core::ffi::c_char>() as size_t),
         ) as *mut ::core::ffi::c_char;
-        if value.is_null() {
+        if php_zend_type_core::ptr_is_absent(value.is_null()) {
             (*memory)
                 .free
                 .expect(
@@ -576,12 +576,12 @@ pub unsafe extern "C" fn uriFreeQueryListMmA(
     mut queryList: *mut UriQueryListA,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
-    if memory.is_null() {
+    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         memory = &raw mut defaultMemoryManager;
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
     }
-    while !queryList.is_null() {
+    while php_zend_type_core::ptr_is_present(queryList.is_null()) {
         let mut nextBackup: *mut UriQueryListA = (*queryList).next as *mut UriQueryListA;
         (*memory)
             .free
@@ -671,18 +671,18 @@ pub unsafe extern "C" fn uriDissectQueryMallocExMmA(
     >();
     let mut prevNext: *mut *mut UriQueryListA = dest;
     let mut nullCounter: ::core::ffi::c_int = 0;
-    let mut itemsAppended: *mut ::core::ffi::c_int = if itemCount.is_null() {
+    let mut itemsAppended: *mut ::core::ffi::c_int = if php_zend_type_core::ptr_is_absent(itemCount.is_null()) {
         &raw mut nullCounter
     } else {
         itemCount
     };
-    if dest.is_null() || first.is_null() || afterLast.is_null() {
+    if php_zend_type_core::ptr_is_absent(dest.is_null()) || php_zend_type_core::ptr_is_absent(first.is_null()) || php_zend_type_core::ptr_is_absent(afterLast.is_null()) {
         return URI_ERROR_NULL;
     }
     if first > afterLast {
         return URI_ERROR_RANGE_INVALID;
     }
-    if memory.is_null() {
+    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         memory = &raw mut defaultMemoryManager;
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
@@ -692,7 +692,7 @@ pub unsafe extern "C" fn uriDissectQueryMallocExMmA(
     while walk < afterLast {
         match *walk as ::core::ffi::c_int {
             38 => {
-                if !valueFirst.is_null() {
+                if php_zend_type_core::ptr_is_present(valueFirst.is_null()) {
                     valueAfter = walk;
                 } else {
                     keyAfter = walk;
@@ -713,7 +713,7 @@ pub unsafe extern "C" fn uriDissectQueryMallocExMmA(
                     uriFreeQueryListMmA(*dest, memory);
                     return URI_ERROR_MALLOC;
                 }
-                if !prevNext.is_null() && !(*prevNext).is_null() {
+                if php_zend_type_core::ptr_is_present(prevNext.is_null()) && php_zend_type_core::ptr_is_present((*prevNext).is_null()) {
                     prevNext = &raw mut (**prevNext).next as *mut *mut UriQueryListA;
                 }
                 if walk.offset(1 as ::core::ffi::c_int as isize) < afterLast {
@@ -726,7 +726,7 @@ pub unsafe extern "C" fn uriDissectQueryMallocExMmA(
                 valueAfter = ::core::ptr::null::<::core::ffi::c_char>();
             }
             61 => {
-                if keyAfter.is_null() {
+                if php_zend_type_core::ptr_is_absent(keyAfter.is_null()) {
                     keyAfter = walk;
                     if walk.offset(1 as ::core::ffi::c_int as isize) <= afterLast {
                         valueFirst = walk.offset(1 as ::core::ffi::c_int as isize);
@@ -738,7 +738,7 @@ pub unsafe extern "C" fn uriDissectQueryMallocExMmA(
         }
         walk = walk.offset(1);
     }
-    if !valueFirst.is_null() {
+    if php_zend_type_core::ptr_is_present(valueFirst.is_null()) {
         valueAfter = walk;
     } else {
         keyAfter = walk;
@@ -782,7 +782,7 @@ pub unsafe extern "C" fn uriComposeQueryCharsRequiredExW(
     mut spaceToPlus: UriBool,
     mut normalizeBreaks: UriBool,
 ) -> ::core::ffi::c_int {
-    if queryList.is_null() || charsRequired.is_null() {
+    if php_zend_type_core::ptr_is_absent(queryList.is_null()) || php_zend_type_core::ptr_is_absent(charsRequired.is_null()) {
         return URI_ERROR_NULL;
     }
     return uriComposeQueryEngineW(
@@ -822,7 +822,7 @@ pub unsafe extern "C" fn uriComposeQueryExW(
     mut spaceToPlus: UriBool,
     mut normalizeBreaks: UriBool,
 ) -> ::core::ffi::c_int {
-    if dest.is_null() || queryList.is_null() {
+    if php_zend_type_core::ptr_is_absent(dest.is_null()) || php_zend_type_core::ptr_is_absent(queryList.is_null()) {
         return URI_ERROR_NULL;
     }
     if maxChars < 1 as ::core::ffi::c_int {
@@ -873,10 +873,10 @@ pub unsafe extern "C" fn uriComposeQueryMallocExMmW(
     let mut charsRequired: ::core::ffi::c_int = 0;
     let mut res: ::core::ffi::c_int = 0;
     let mut queryString: *mut wchar_t = ::core::ptr::null_mut::<wchar_t>();
-    if dest.is_null() {
+    if php_zend_type_core::ptr_is_absent(dest.is_null()) {
         return URI_ERROR_NULL;
     }
-    if memory.is_null() {
+    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         memory = &raw mut defaultMemoryManager;
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
@@ -903,7 +903,7 @@ pub unsafe extern "C" fn uriComposeQueryMallocExMmW(
         charsRequired as size_t,
         ::core::mem::size_of::<wchar_t>() as size_t,
     ) as *mut wchar_t;
-    if queryString.is_null() {
+    if php_zend_type_core::ptr_is_absent(queryString.is_null()) {
         return URI_ERROR_MALLOC;
     }
     res = uriComposeQueryExW(
@@ -940,12 +940,12 @@ unsafe extern "C" fn uriComposeQueryEngineW(
     let mut firstItem: UriBool = URI_TRUE;
     let mut ampersandLen: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut write: *mut wchar_t = dest;
-    if dest.is_null() {
+    if php_zend_type_core::ptr_is_absent(dest.is_null()) {
         *charsRequired = 0 as ::core::ffi::c_int;
     } else {
         maxChars -= 1;
     }
-    while !queryList.is_null() {
+    while php_zend_type_core::ptr_is_present(queryList.is_null()) {
         let key: *const wchar_t = (*queryList).key;
         let value: *const wchar_t = (*queryList).value;
         let worstCase: ::core::ffi::c_int = if normalizeBreaks == URI_TRUE {
@@ -953,13 +953,13 @@ unsafe extern "C" fn uriComposeQueryEngineW(
         } else {
             3 as ::core::ffi::c_int
         };
-        let keyLen: size_t = if key.is_null() {
+        let keyLen: size_t = if php_zend_type_core::ptr_is_absent(key.is_null()) {
             0 as size_t
         } else {
             wcslen(key) as size_t
         };
         let mut keyRequiredChars: ::core::ffi::c_int = 0;
-        let valueLen: size_t = if value.is_null() {
+        let valueLen: size_t = if php_zend_type_core::ptr_is_absent(value.is_null()) {
             0 as size_t
         } else {
             wcslen(value) as size_t
@@ -972,8 +972,8 @@ unsafe extern "C" fn uriComposeQueryEngineW(
         }
         keyRequiredChars = worstCase * keyLen as ::core::ffi::c_int;
         valueRequiredChars = worstCase * valueLen as ::core::ffi::c_int;
-        if dest.is_null() {
-            let equalSignLen: ::core::ffi::c_int = if value.is_null() {
+        if php_zend_type_core::ptr_is_absent(dest.is_null()) {
+            let equalSignLen: ::core::ffi::c_int = if php_zend_type_core::ptr_is_absent(value.is_null()) {
                 0 as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
@@ -1013,7 +1013,7 @@ unsafe extern "C" fn uriComposeQueryEngineW(
                 spaceToPlus,
                 normalizeBreaks,
             );
-            if !value.is_null() {
+            if php_zend_type_core::ptr_is_present(value.is_null()) {
                 if write.offset_from(dest) as ::core::ffi::c_long
                     + 1 as ::core::ffi::c_long
                     + valueRequiredChars as ::core::ffi::c_long
@@ -1034,9 +1034,9 @@ unsafe extern "C" fn uriComposeQueryEngineW(
         }
         queryList = (*queryList).next;
     }
-    if !dest.is_null() {
+    if php_zend_type_core::ptr_is_present(dest.is_null()) {
         *write.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32 as wchar_t;
-        if !charsWritten.is_null() {
+        if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
             let lenInChars: size_t = write.offset_from(dest) as ::core::ffi::c_long
                 as size_t;
             if lenInChars > (INT_MAX - 1 as ::core::ffi::c_int) as size_t {
@@ -1063,9 +1063,9 @@ unsafe extern "C" fn uriAppendQueryItemW(
         as size_t;
     let mut key: *mut wchar_t = ::core::ptr::null_mut::<wchar_t>();
     let mut value: *mut wchar_t = ::core::ptr::null_mut::<wchar_t>();
-    if prevNext.is_null() || itemCount.is_null() || keyFirst.is_null()
-        || keyAfter.is_null() || keyFirst > keyAfter || valueFirst > valueAfter
-        || keyFirst == keyAfter && valueFirst.is_null() && valueAfter.is_null()
+    if php_zend_type_core::ptr_is_absent(prevNext.is_null()) || php_zend_type_core::ptr_is_absent(itemCount.is_null()) || php_zend_type_core::ptr_is_absent(keyFirst.is_null())
+        || php_zend_type_core::ptr_is_absent(keyAfter.is_null()) || keyFirst > keyAfter || valueFirst > valueAfter
+        || keyFirst == keyAfter && php_zend_type_core::ptr_is_absent(valueFirst.is_null()) && php_zend_type_core::ptr_is_absent(valueAfter.is_null())
     {
         return URI_TRUE;
     }
@@ -1080,7 +1080,7 @@ unsafe extern "C" fn uriAppendQueryItemW(
         memory as *mut UriMemoryManagerStruct,
         (1 as size_t).wrapping_mul(::core::mem::size_of::<UriQueryListW>() as size_t),
     ) as *mut UriQueryListW;
-    if (*prevNext).is_null() {
+    if php_zend_type_core::ptr_is_absent((*prevNext).is_null()) {
         return URI_FALSE;
     }
     (**prevNext).next = ::core::ptr::null_mut::<UriQueryListStructW>();
@@ -1110,7 +1110,7 @@ unsafe extern "C" fn uriAppendQueryItemW(
             .wrapping_add(1 as size_t)
             .wrapping_mul(::core::mem::size_of::<wchar_t>() as size_t),
     ) as *mut wchar_t;
-    if key.is_null() {
+    if php_zend_type_core::ptr_is_absent(key.is_null()) {
         (*memory)
             .free
             .expect(
@@ -1132,7 +1132,7 @@ unsafe extern "C" fn uriAppendQueryItemW(
         uriUnescapeInPlaceExW(key, plusToSpace, breakConversion);
     }
     (**prevNext).key = key;
-    if !valueFirst.is_null() {
+    if php_zend_type_core::ptr_is_present(valueFirst.is_null()) {
         if valueLen > (SIZE_MAX as size_t).wrapping_sub(1 as size_t)
             || valueLen.wrapping_add(1 as size_t)
                 > (SIZE_MAX as usize)
@@ -1167,7 +1167,7 @@ unsafe extern "C" fn uriAppendQueryItemW(
                 .wrapping_add(1 as size_t)
                 .wrapping_mul(::core::mem::size_of::<wchar_t>() as size_t),
         ) as *mut wchar_t;
-        if value.is_null() {
+        if php_zend_type_core::ptr_is_absent(value.is_null()) {
             (*memory)
                 .free
                 .expect(
@@ -1213,12 +1213,12 @@ pub unsafe extern "C" fn uriFreeQueryListMmW(
     mut queryList: *mut UriQueryListW,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
-    if memory.is_null() {
+    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         memory = &raw mut defaultMemoryManager;
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
     }
-    while !queryList.is_null() {
+    while php_zend_type_core::ptr_is_present(queryList.is_null()) {
         let mut nextBackup: *mut UriQueryListW = (*queryList).next as *mut UriQueryListW;
         (*memory)
             .free
@@ -1302,18 +1302,18 @@ pub unsafe extern "C" fn uriDissectQueryMallocExMmW(
     let mut valueAfter: *const wchar_t = ::core::ptr::null::<wchar_t>();
     let mut prevNext: *mut *mut UriQueryListW = dest;
     let mut nullCounter: ::core::ffi::c_int = 0;
-    let mut itemsAppended: *mut ::core::ffi::c_int = if itemCount.is_null() {
+    let mut itemsAppended: *mut ::core::ffi::c_int = if php_zend_type_core::ptr_is_absent(itemCount.is_null()) {
         &raw mut nullCounter
     } else {
         itemCount
     };
-    if dest.is_null() || first.is_null() || afterLast.is_null() {
+    if php_zend_type_core::ptr_is_absent(dest.is_null()) || php_zend_type_core::ptr_is_absent(first.is_null()) || php_zend_type_core::ptr_is_absent(afterLast.is_null()) {
         return URI_ERROR_NULL;
     }
     if first > afterLast {
         return URI_ERROR_RANGE_INVALID;
     }
-    if memory.is_null() {
+    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         memory = &raw mut defaultMemoryManager;
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
@@ -1323,7 +1323,7 @@ pub unsafe extern "C" fn uriDissectQueryMallocExMmW(
     while walk < afterLast {
         match *walk {
             38 => {
-                if !valueFirst.is_null() {
+                if php_zend_type_core::ptr_is_present(valueFirst.is_null()) {
                     valueAfter = walk;
                 } else {
                     keyAfter = walk;
@@ -1344,7 +1344,7 @@ pub unsafe extern "C" fn uriDissectQueryMallocExMmW(
                     uriFreeQueryListMmW(*dest, memory);
                     return URI_ERROR_MALLOC;
                 }
-                if !prevNext.is_null() && !(*prevNext).is_null() {
+                if php_zend_type_core::ptr_is_present(prevNext.is_null()) && php_zend_type_core::ptr_is_present((*prevNext).is_null()) {
                     prevNext = &raw mut (**prevNext).next as *mut *mut UriQueryListW;
                 }
                 if walk.offset(1 as ::core::ffi::c_int as isize) < afterLast {
@@ -1357,7 +1357,7 @@ pub unsafe extern "C" fn uriDissectQueryMallocExMmW(
                 valueAfter = ::core::ptr::null::<wchar_t>();
             }
             61 => {
-                if keyAfter.is_null() {
+                if php_zend_type_core::ptr_is_absent(keyAfter.is_null()) {
                     keyAfter = walk;
                     if walk.offset(1 as ::core::ffi::c_int as isize) <= afterLast {
                         valueFirst = walk.offset(1 as ::core::ffi::c_int as isize);
@@ -1369,7 +1369,7 @@ pub unsafe extern "C" fn uriDissectQueryMallocExMmW(
         }
         walk = walk.offset(1);
     }
-    if !valueFirst.is_null() {
+    if php_zend_type_core::ptr_is_present(valueFirst.is_null()) {
         valueAfter = walk;
     } else {
         keyAfter = walk;
