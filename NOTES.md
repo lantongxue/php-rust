@@ -24256,3 +24256,40 @@ debugger (+gdb DBGp breakpoint test, user
 2026-12-25), then event. php-test refresh
 cancelled, not refreshed.
 Push scope: Rust src, README, NOTES.
+
+Round 613 (2026-12-26): Xdebug tracing submodule.
+Landed tracing/tracing.c (779 C), trace_textual.c
+(343), trace_html.c (137), trace_computerized.c
+(274), trace_flamegraph.c (281), 1,814 C lines
+c2rust into crates/xdebug (five modules 13,218
+Rust lines), three parallel parts integrated, no
+c2rust drops (exports 42/10/7/10/9 vs gcc nm,
+incl. 5 trace handler globals). 16 deferred stubs
+replaced by real bodies (3 zif, get_trace_filename,
+save/restore_trace_context, register_constants
+real body same 6 constants, init_globals,
+lifecycle/hooks incl. execute_ex/internal).
+New e2e round613 start/get-name/stop trace;
+first run failed on gz-compressed trace file
+expectation (zlib on, .xt.gz), fixed to gzdecode,
+single rerun passes, recorded.
+VPS validate-main r613: build 100s, local tests
+first run 1239/1243 (A 811/815 incl round613,
+B 339/339, small 89/89; failures cli-server
+bad-ip + enchant provider known env, reflection
+pre-existing, round613 gz expectation fixed
+above), phpt 19 chunks 1161s merge 22765/22804
+oracle 20879/375/1511 rust 20874/380 rust-only
+10 (fixed 7 + arginfo presence + pcntl_exec_2 +
+proc_open_array flake, in/out empty vs r612),
+oracle-only 5, both-fail 370. Xdebug 895:
+oracle 780/111/4, rust 479/111/305, diff 301
+(debugger 261, profiler 28, gcstats 11,
+tracing 1; tracing diff was 141, sole remainder
+bug01944 calls untranslated profiler filename
+stub, develop/base diff now 0). VPS disk 12G
+free. Next: profiler, gcstats, debugger (+gdb
+DBGp breakpoint test, user 2026-12-25), then
+event. php-test refresh cancelled, not
+refreshed.
+Push scope: Rust src, README, NOTES.
