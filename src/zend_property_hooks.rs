@@ -1762,9 +1762,7 @@ unsafe extern "C" fn zho_find_dynamic_prop_offset(mut properties: *mut zend_arra
         if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             value = _z;
             if zval_get_type(value) as ::core::ffi::c_int != IS_INDIRECT {
@@ -2017,9 +2015,7 @@ unsafe extern "C" fn zho_build_properties_ex(
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 prop_info = (*_z).value.ptr as *mut zend_property_info;
                 if !(crate::zend_type_core::flags_any_set((*prop_info).flags, ZEND_ACC_STATIC as uint32_t)) {
@@ -2129,9 +2125,7 @@ unsafe extern "C" fn zho_build_properties_ex(
                     _z_0 = (*_z_0).value.zv as *mut zval;
                 }
             }
-            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
             {
                 prop_name = __key;
                 prop_value = _z_0;
@@ -2248,16 +2242,13 @@ unsafe extern "C" fn zho_declared_it_fetch_current(mut iter: *mut zend_object_it
         }
         if !(*hooked_iter).by_ref {
             if (zval_get_type(property) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
             {
                 property = &raw mut (*(*property).value.ref_0).val as *mut zval;
             }
         } else if zval_get_type(property) as ::core::ffi::c_int != IS_REFERENCE {
             if ((*prop_info).flags
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
-                != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+                != 0)
             {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
@@ -2408,8 +2399,6 @@ unsafe extern "C" fn zho_dynamic_it_fetch_current(mut iter: *mut zend_object_ite
     }
     let mut bucket: *mut Bucket = (*properties).c2rust_unnamed.arData.offset(pos as isize);
     if (crate::zend_type_core::value_is_zero(zval_get_type(&raw mut (*bucket).val) as ::core::ffi::c_int))
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         return;
     }

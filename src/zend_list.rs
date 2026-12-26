@@ -2205,9 +2205,7 @@ pub unsafe extern "C" fn zend_fetch_list_dtor_id(
         .arPacked
         .offset((*__ht).nNumUsed as isize);
     while _z != _end {
-        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             lde = (*_z).value.ptr as *mut zend_rsrc_list_dtors_entry;
             if crate::zend_type_core::ptr_is_present((*lde).type_name.is_null())

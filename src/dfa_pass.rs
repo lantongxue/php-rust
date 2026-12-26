@@ -1431,8 +1431,6 @@ unsafe extern "C" fn instanceof_function(
 #[inline(always)]
 unsafe extern "C" fn zval_get_double(mut op: *const zval) -> ::core::ffi::c_double {
     return if (zval_get_type(op) as ::core::ffi::c_int == 5 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         (*op).value.dval
     } else {
@@ -1457,8 +1455,6 @@ unsafe extern "C" fn zend_arena_release(
         as ::core::ffi::c_long
         != 0
         || (checkpoint as *mut ::core::ffi::c_char <= arena as *mut ::core::ffi::c_char)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         let mut prev: *mut zend_arena = (*arena).prev;
         _efree(arena as *mut ::core::ffi::c_void);
@@ -1636,9 +1632,7 @@ unsafe extern "C" fn zend_ssa_remove_nops(
     let mut use_heap: bool = false;
     use_heap = ((::core::mem::size_of::<uint32_t>() as usize)
         .wrapping_mul((*op_array).last as usize)
-        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0;
+        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize);
     shiftlist = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
         if false {
             if (::core::mem::size_of::<uint32_t>() as usize).wrapping_mul((*op_array).last as usize)
@@ -2674,9 +2668,7 @@ unsafe extern "C" fn zend_ssa_replace_control_link(
                 );
                 let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
                 while crate::zend_type_core::value_is_positive(_count) {
-                    if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0)
+                    if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
                     {
                         zv = _z;
                         if ((opline as *mut ::core::ffi::c_char)

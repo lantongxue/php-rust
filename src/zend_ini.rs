@@ -1986,9 +1986,7 @@ pub unsafe extern "C" fn zend_ini_deactivate() {
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 ini_entry = (*_z).value.ptr as *mut zend_ini_entry;
                 zend_restore_ini_entry_cb(ini_entry, ZEND_INI_STAGE_DEACTIVATE);
@@ -2284,9 +2282,7 @@ pub unsafe extern "C" fn zend_register_ini_entries(
         as *mut zval;
     while crate::zend_type_core::value_is_positive(_idx) {
         _z = (_z as *mut ::core::ffi::c_char).offset(-(_size as isize)) as *mut zval;
-        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             module = (*_z).value.ptr as *mut zend_module_entry;
             if (*module).module_number == module_number {
@@ -2338,9 +2334,7 @@ pub unsafe extern "C" fn zend_unregister_ini_entries(mut module_number: ::core::
         as *mut zval;
     while crate::zend_type_core::value_is_positive(_idx) {
         _z = (_z as *mut ::core::ffi::c_char).offset(-(_size as isize)) as *mut zval;
-        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             module = (*_z).value.ptr as *mut zend_module_entry;
             if (*module).module_number == module_number {

@@ -1853,7 +1853,6 @@ unsafe extern "C" fn instanceof_function(
 #[inline(always)]
 unsafe extern "C" fn zval_get_double(mut op: *const zval) -> ::core::ffi::c_double {
     return if (zval_get_type(op) as ::core::ffi::c_int == 5 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         (*op).value.dval
     } else {
@@ -3359,8 +3358,7 @@ pub unsafe extern "C" fn zend_ssa_find_sccs(
     let mut iterators_use_heap: bool = false;
     iterators_use_heap = ((::core::mem::size_of::<zend_scc_iterator>() as usize)
         .wrapping_mul((*ssa).vars_count as usize)
-        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0;
+        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize);
     iterators = (if crate::zend_type_core::value_is_nonzero(iterators_use_heap as ::core::ffi::c_int) {
         if false {
             if (::core::mem::size_of::<zend_scc_iterator>() as usize)
@@ -3515,8 +3513,7 @@ pub unsafe extern "C" fn zend_ssa_find_sccs(
     }) as *mut zend_scc_iterator;
     vstack_use_heap = ((::core::mem::size_of::<::core::ffi::c_int>() as usize)
         .wrapping_mul((*ssa).vars_count as usize)
-        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0;
+        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize);
     vstack.buf = (if crate::zend_type_core::value_is_nonzero(vstack_use_heap as ::core::ffi::c_int) {
         if false {
             if (::core::mem::size_of::<::core::ffi::c_int>() as usize)
@@ -3673,8 +3670,7 @@ pub unsafe extern "C" fn zend_ssa_find_sccs(
     vstack.capacity = (*ssa).vars_count;
     stack_use_heap = ((::core::mem::size_of::<::core::ffi::c_int>() as usize)
         .wrapping_mul((*ssa).vars_count as usize)
-        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0;
+        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize);
     stack.buf = (if crate::zend_type_core::value_is_nonzero(stack_use_heap as ::core::ffi::c_int) {
         if false {
             if (::core::mem::size_of::<::core::ffi::c_int>() as usize)
@@ -4407,8 +4403,7 @@ pub unsafe extern "C" fn zend_ssa_find_false_dependencies(
     }
     use_heap = ((::core::mem::size_of::<zend_ulong>() as usize)
         .wrapping_mul(zend_bitset_len(ssa_vars_count as uint32_t) as usize)
-        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0;
+        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize);
     worklist = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
         if false {
             if (::core::mem::size_of::<zend_ulong>() as usize)
@@ -5318,7 +5313,6 @@ unsafe extern "C" fn shift_left_overflows(mut n: zend_long, mut s: zend_long) ->
     let mut current_block_1: u64;
     if (s as zend_ulong
         >= (8 as ::core::ffi::c_int * 8 as ::core::ffi::c_int) as zend_ulong)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         current_block_1 = 18088007599891946824;
     } else {
@@ -5331,7 +5325,7 @@ unsafe extern "C" fn shift_left_overflows(mut n: zend_long, mut s: zend_long) ->
     let mut current_block_4: u64;
     if (s
         == (8 as ::core::ffi::c_int * 8 as ::core::ffi::c_int - 1 as ::core::ffi::c_int)
-            as zend_long) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            as zend_long)
     {
         current_block_4 = 8258075665625361029;
     } else {
@@ -8493,8 +8487,7 @@ unsafe extern "C" fn zend_infer_ranges_warmup(
     use_heap = ((::core::mem::size_of::<zend_ulong>() as usize)
         .wrapping_mul(worklist_len as usize)
         .wrapping_mul(2 as usize)
-        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0;
+        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize);
     let mut worklist: zend_bitset = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
         if false {
             if (::core::mem::size_of::<zend_ulong>() as usize)
@@ -9379,8 +9372,7 @@ unsafe extern "C" fn zend_infer_ranges(
         .wrapping_add(
             (::core::mem::size_of::<::core::ffi::c_int>() as usize)
                 .wrapping_mul((*ssa).sccs as usize),
-        ) > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0;
+        ) > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize);
     worklist = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
         if false {
             if ((::core::mem::size_of::<zend_ulong>() as usize)
@@ -42168,8 +42160,7 @@ unsafe extern "C" fn zend_type_narrowing(
     let mut use_heap: bool = false;
     use_heap = (((2 as uint32_t).wrapping_mul(bitset_len) as usize)
         .wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
-        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0;
+        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize);
     visited = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
         if false {
             if ((2 as uint32_t).wrapping_mul(bitset_len) as usize)
@@ -43243,8 +43234,7 @@ unsafe extern "C" fn zend_infer_types(
     let mut use_heap: bool = false;
     use_heap = ((::core::mem::size_of::<zend_ulong>() as usize)
         .wrapping_mul(zend_bitset_len(ssa_vars_count as uint32_t) as usize)
-        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0;
+        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize);
     worklist = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
         if false {
             if (::core::mem::size_of::<zend_ulong>() as usize)
@@ -43535,8 +43525,7 @@ unsafe extern "C" fn zend_mark_cv_references(
     let mut use_heap: bool = false;
     use_heap = ((::core::mem::size_of::<zend_ulong>() as usize)
         .wrapping_mul(worklist_len as usize)
-        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0;
+        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize);
     worklist = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
         if false {
             if (::core::mem::size_of::<zend_ulong>() as usize)
@@ -45772,7 +45761,6 @@ unsafe extern "C" fn zend_arena_alloc(
         & ZEND_MM_ALIGNMENT_MASK;
     let mut current_block_8: u64;
     if (size <= (*arena).end.offset_from(ptr) as ::core::ffi::c_long as size_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         current_block_8 = 12237857397564741460;
     } else {

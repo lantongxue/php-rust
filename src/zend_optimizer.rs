@@ -2585,8 +2585,6 @@ unsafe extern "C" fn zend_arena_alloc(
         .wrapping_sub(1 as size_t)
         & ZEND_MM_ALIGNMENT_MASK;
     if (size <= (*arena).end.offset_from(ptr) as ::core::ffi::c_long as size_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         (*arena).ptr = ptr.offset(size as isize);
     } else {
@@ -3854,9 +3852,7 @@ pub unsafe extern "C" fn zend_optimizer_migrate_jump(
             );
             let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
             while crate::zend_type_core::value_is_positive(_count) {
-                if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0)
+                if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
                 {
                     zv = _z;
                     (*zv).value.lval = ((*op_array).opcodes.offset(
@@ -3989,9 +3985,7 @@ pub unsafe extern "C" fn zend_optimizer_shift_jump(
             );
             let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
             while crate::zend_type_core::value_is_positive(_count) {
-                if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0)
+                if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
                 {
                     zv = _z;
                     (*zv).value.lval = ((*op_array).opcodes.offset(
@@ -5314,9 +5308,7 @@ pub unsafe extern "C" fn zend_foreach_op_array(
         if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             op_array = (*_z).value.ptr as *mut zend_op_array;
             zend_foreach_op_array_helper(op_array, func, context);
@@ -5338,9 +5330,7 @@ pub unsafe extern "C" fn zend_foreach_op_array(
         {
             _z_0 = (*_z_0).value.zv as *mut zval;
         }
-        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
         {
             zv = _z_0;
             if !(zval_get_type(zv) as ::core::ffi::c_int == IS_ALIAS_PTR) {
@@ -5361,9 +5351,7 @@ pub unsafe extern "C" fn zend_foreach_op_array(
                     {
                         _z_1 = (*_z_1).value.zv as *mut zval;
                     }
-                    if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_1) as ::core::ffi::c_int))
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0)
+                    if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_1) as ::core::ffi::c_int)))
                     {
                         op_array = (*_z_1).value.ptr as *mut zend_op_array;
                         if (*op_array).scope == ce
@@ -5394,9 +5382,7 @@ pub unsafe extern "C" fn zend_foreach_op_array(
                     {
                         _z_2 = (*_z_2).value.zv as *mut zval;
                     }
-                    if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_2) as ::core::ffi::c_int))
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0)
+                    if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_2) as ::core::ffi::c_int)))
                     {
                         property = (*_z_2).value.ptr as *mut zend_property_info;
                         let mut hooks: *mut *mut zend_function = (*property).hooks;
@@ -5699,9 +5685,7 @@ pub unsafe extern "C" fn zend_optimize_script(
         if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             zv = _z;
             if !(zval_get_type(zv) as ::core::ffi::c_int == IS_ALIAS_PTR) {
@@ -5722,9 +5706,7 @@ pub unsafe extern "C" fn zend_optimize_script(
                     {
                         _z_0 = (*_z_0).value.zv as *mut zval;
                     }
-                    if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0)
+                    if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
                     {
                         name = (*_p_0).key as *mut zend_string;
                         op_array = (*_z_0).value.ptr as *mut zend_op_array;

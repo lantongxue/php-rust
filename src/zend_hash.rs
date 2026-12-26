@@ -1884,8 +1884,6 @@ pub unsafe extern "C" fn zend_hash_iterators_update(
     mut to: HashPosition,
 ) {
     if (crate::zend_type_core::value_is_nonzero((*ht).u.v.nIteratorsCount as ::core::ffi::c_int))
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         _zend_hash_iterators_update(ht, from, to);
     }
@@ -1961,9 +1959,7 @@ pub unsafe extern "C" fn zend_hash_str_find_ptr_lc(
     let mut lc_str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut use_heap: bool = false;
     use_heap = (len.wrapping_add(1 as size_t)
-        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0;
+        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t);
     lc_str = zend_str_tolower_copy(
         (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
             if false {
@@ -2094,8 +2090,7 @@ pub unsafe extern "C" fn zend_hash_real_finit_packed_ex(
     let mut data: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     if (zval_gc_flags((*ht).gc.u.type_info)
         & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        != 0)
     {
         data = if true {
             __zend_malloc(
@@ -3095,8 +3090,7 @@ pub unsafe extern "C" fn zend_hash_real_finit_mixed_ex(
     let mut nSize: uint32_t = (*ht).nTableSize;
     if (zval_gc_flags((*ht).gc.u.type_info)
         & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        != 0)
     {
         data = if true {
             __zend_malloc(
@@ -4459,8 +4453,7 @@ pub unsafe extern "C" fn _zend_fnew_array_0() -> *mut HashTable {
         false,
         true,
     ) as ::core::ffi::c_int
-        == FAILURE as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        == FAILURE as ::core::ffi::c_int)
     {
         _efree(ht as *mut ::core::ffi::c_void);
         return ::core::ptr::null_mut::<HashTable>();
@@ -4635,8 +4628,7 @@ pub unsafe extern "C" fn _zend_fnew_array(mut nSize: uint32_t) -> *mut HashTable
         false,
         true,
     ) as ::core::ffi::c_int
-        == FAILURE as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        == FAILURE as ::core::ffi::c_int)
     {
         _efree(ht as *mut ::core::ffi::c_void);
         return ::core::ptr::null_mut::<HashTable>();
@@ -5647,8 +5639,6 @@ pub unsafe extern "C" fn _zend_hash_fextend(
         return SUCCESS;
     }
     if ((*ht).u.flags & ((1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int) as uint32_t != 0)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         if nSize > (*ht).nTableSize {
             let mut newTableSize: uint32_t = zend_hash_check_size(nSize, fallible);
@@ -6173,8 +6163,6 @@ pub unsafe extern "C" fn zend_hash_discard(mut ht: *mut HashTable, mut nNumUsed:
     while p != end {
         p = p.offset(-1);
         if (crate::zend_type_core::value_is_zero(zval_get_type(&raw mut (*p).val) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
         {
             continue;
         }
@@ -6200,15 +6188,11 @@ pub unsafe extern "C" fn zend_array_recalc_elements(mut ht: *const HashTable) ->
         if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             val = _z;
             if zval_get_type(val) as ::core::ffi::c_int == IS_INDIRECT {
                 if (crate::zend_type_core::value_is_zero(zval_get_type((*val).value.zv) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
                 {
                     num = num.wrapping_sub(1);
                 }
@@ -6222,8 +6206,6 @@ pub unsafe extern "C" fn zend_array_recalc_elements(mut ht: *const HashTable) ->
 pub unsafe extern "C" fn zend_array_count(mut ht: *mut HashTable) -> uint32_t {
     let mut num: uint32_t = 0;
     if ((*ht).u.flags & ((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) as uint32_t != 0)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         num = zend_array_recalc_elements(ht);
         if ((*ht).nNumOfElements == num) {
@@ -6300,8 +6282,6 @@ pub unsafe extern "C" fn zend_hash_iterator_add(
     let mut end: *mut HashTableIterator = iter.offset(executor_globals.ht_iterators_count as isize);
     let mut idx: uint32_t = 0;
     if !((*ht).u.v.nIteratorsCount as ::core::ffi::c_int == 0xff as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         (*ht).u.v.nIteratorsCount =
             ((*ht).u.v.nIteratorsCount as ::core::ffi::c_int + 1 as ::core::ffi::c_int) as uint8_t;
@@ -6614,8 +6594,6 @@ pub unsafe extern "C" fn zend_hash_iterator_find_copy_pos(
             if (*copy_iter).ht == ht {
                 if crate::zend_type_core::ptr_is_present((*iter).ht.is_null())
                     && ((*iter).ht != -(1 as ::core::ffi::c_int) as intptr_t as *mut HashTable)
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0
                     && !((*(*iter).ht).u.v.nIteratorsCount as ::core::ffi::c_int
                         == 0xff as ::core::ffi::c_int) as ::core::ffi::c_int
                         as ::core::ffi::c_long
@@ -6626,8 +6604,6 @@ pub unsafe extern "C" fn zend_hash_iterator_find_copy_pos(
                             - 1 as ::core::ffi::c_int) as uint8_t;
                 }
                 if !((*ht).u.v.nIteratorsCount as ::core::ffi::c_int == 0xff as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
                 {
                     (*ht).u.v.nIteratorsCount = ((*ht).u.v.nIteratorsCount as ::core::ffi::c_int
                         + 1 as ::core::ffi::c_int)
@@ -6655,8 +6631,6 @@ pub unsafe extern "C" fn zend_hash_iterator_pos(
     {
         if crate::zend_type_core::ptr_is_present((*iter).ht.is_null())
             && ((*iter).ht != -(1 as ::core::ffi::c_int) as intptr_t as *mut HashTable)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
             && !((*(*iter).ht).u.v.nIteratorsCount as ::core::ffi::c_int
                 == 0xff as ::core::ffi::c_int) as ::core::ffi::c_int
                 as ::core::ffi::c_long
@@ -6667,8 +6641,6 @@ pub unsafe extern "C" fn zend_hash_iterator_pos(
                     as uint8_t;
         }
         if !((*ht).u.v.nIteratorsCount as ::core::ffi::c_int == 0xff as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
         {
             (*ht).u.v.nIteratorsCount = ((*ht).u.v.nIteratorsCount as ::core::ffi::c_int
                 + 1 as ::core::ffi::c_int) as uint8_t;
@@ -6690,11 +6662,7 @@ pub unsafe extern "C" fn zend_hash_iterator_pos_ex(
     {
         if crate::zend_type_core::ptr_is_present((*iter).ht.is_null())
             && ((*iter).ht != -(1 as ::core::ffi::c_int) as intptr_t as *mut HashTable)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
             && !((*ht).u.v.nIteratorsCount as ::core::ffi::c_int == 0xff as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
         {
             (*(*iter).ht).u.v.nIteratorsCount =
                 ((*(*iter).ht).u.v.nIteratorsCount as ::core::ffi::c_int - 1 as ::core::ffi::c_int)
@@ -6713,8 +6681,6 @@ pub unsafe extern "C" fn zend_hash_iterator_pos_ex(
             ht = (*array).value.arr as *mut HashTable;
         }
         if !((*ht).u.v.nIteratorsCount as ::core::ffi::c_int == 0xff as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
         {
             (*ht).u.v.nIteratorsCount = ((*ht).u.v.nIteratorsCount as ::core::ffi::c_int
                 + 1 as ::core::ffi::c_int) as uint8_t;
@@ -6729,11 +6695,7 @@ pub unsafe extern "C" fn zend_hash_iterator_del(mut idx: uint32_t) {
     let mut iter: *mut HashTableIterator = executor_globals.ht_iterators.offset(idx as isize);
     if crate::zend_type_core::ptr_is_present((*iter).ht.is_null())
         && ((*iter).ht != -(1 as ::core::ffi::c_int) as intptr_t as *mut HashTable)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
         && !((*(*iter).ht).u.v.nIteratorsCount as ::core::ffi::c_int == 0xff as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         (*(*iter).ht).u.v.nIteratorsCount = ((*(*iter).ht).u.v.nIteratorsCount
             as ::core::ffi::c_int
@@ -6775,8 +6737,6 @@ pub unsafe extern "C" fn _zend_hash_iterators_remove(mut ht: *const HashTable) {
 #[inline(always)]
 pub unsafe extern "C" fn zend_hash_iterators_remove(mut ht: *const HashTable) {
     if (crate::zend_type_core::value_is_nonzero((*ht).u.v.nIteratorsCount as ::core::ffi::c_int))
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         _zend_hash_iterators_remove(ht);
     }
@@ -6843,8 +6803,7 @@ pub unsafe extern "C" fn zend_hash_find_bucket(
     arData = (*ht).c2rust_unnamed.arData;
     nIndex = ((*key).h | (*ht).nTableMask as zend_ulong) as uint32_t;
     idx = *(arData as *mut uint32_t).offset(nIndex as int32_t as isize);
-    if (idx == -(1 as ::core::ffi::c_int) as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+    if (idx == -(1 as ::core::ffi::c_int) as uint32_t)
     {
         return ::core::ptr::null_mut::<Bucket>();
     }
@@ -6934,12 +6893,9 @@ pub unsafe extern "C" fn _zend_hash_add_or_update_i(
     if ((*ht).u.flags
         & ((1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
             | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint32_t
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        != 0)
     {
         if ((*ht).u.flags & ((1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int) as uint32_t != 0)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
         {
             let mut status: zend_result =
                 zend_hash_real_finit_mixed(ht, crate::zend_type_core::flags_any_set(flag, HASH_FALLIBLE as uint32_t));
@@ -6949,8 +6905,6 @@ pub unsafe extern "C" fn _zend_hash_add_or_update_i(
                 1 as uint32_t
             }) != 0
                 && (status as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
             {
                 return -(1 as ::core::ffi::c_int) as *mut zval;
             }
@@ -6964,8 +6918,6 @@ pub unsafe extern "C" fn _zend_hash_add_or_update_i(
                 1 as uint32_t
             }) != 0
                 && (status_0 as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
             {
                 return -(1 as ::core::ffi::c_int) as *mut zval;
             }
@@ -7024,8 +6976,6 @@ pub unsafe extern "C" fn _zend_hash_add_or_update_i(
                     1 as uint32_t
                 }) != 0
                     && (_resize_status as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int)
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0
                 {
                     return -(1 as ::core::ffi::c_int) as *mut zval;
                 }
@@ -7078,12 +7028,9 @@ pub unsafe extern "C" fn _zend_hash_str_add_or_update_i(
     if ((*ht).u.flags
         & ((1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
             | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint32_t
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        != 0)
     {
         if ((*ht).u.flags & ((1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int) as uint32_t != 0)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
         {
             zend_hash_real_init_mixed(ht);
             current_block = 15385518885866819825;
@@ -7144,8 +7091,6 @@ pub unsafe extern "C" fn _zend_hash_str_add_or_update_i(
                     1 as uint32_t
                 }) != 0
                     && (_resize_status as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int)
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0
                 {
                     return -(1 as ::core::ffi::c_int) as *mut zval;
                 }
@@ -7427,15 +7372,12 @@ pub unsafe extern "C" fn _zend_hash_index_add_or_update_i(
                     1 as uint32_t
                 }) != 0
                     && (status as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int)
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0
                 {
                     return -(1 as ::core::ffi::c_int) as *mut zval;
                 }
                 current_block = 14648606000749551097;
             }
-        } else if (h < (*ht).nTableSize as zend_ulong) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        } else if (h < (*ht).nTableSize as zend_ulong)
         {
             current_block = 12674137401567594770;
         } else if (h >> 1 as ::core::ffi::c_int) < (*ht).nTableSize as zend_ulong
@@ -7449,8 +7391,6 @@ pub unsafe extern "C" fn _zend_hash_index_add_or_update_i(
                 1 as uint32_t
             }) != 0
                 && (status_0 as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
             {
                 return -(1 as ::core::ffi::c_int) as *mut zval;
             }
@@ -7468,8 +7408,6 @@ pub unsafe extern "C" fn _zend_hash_index_add_or_update_i(
                 1 as uint32_t
             }) != 0
                 && (status_1 as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
             {
                 (*ht).nTableSize = origSize;
                 return -(1 as ::core::ffi::c_int) as *mut zval;
@@ -7486,8 +7424,6 @@ pub unsafe extern "C" fn _zend_hash_index_add_or_update_i(
                 1 as uint32_t
             }) != 0
                 && (status_2 as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
             {
                 return -(1 as ::core::ffi::c_int) as *mut zval;
             }
@@ -7501,8 +7437,6 @@ pub unsafe extern "C" fn _zend_hash_index_add_or_update_i(
                 1 as uint32_t
             }) != 0
                 && (status_3 as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
             {
                 return -(1 as ::core::ffi::c_int) as *mut zval;
             }
@@ -7535,8 +7469,6 @@ pub unsafe extern "C" fn _zend_hash_index_add_or_update_i(
                         1 as uint32_t
                     }) != 0
                         && (_resize_status as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int)
-                            as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
                     {
                         return -(1 as ::core::ffi::c_int) as *mut zval;
                     }
@@ -8262,8 +8194,6 @@ pub unsafe extern "C" fn zend_hash_rehash(mut ht: *mut HashTable) {
             }
             (*ht).nInternalPointer = 0 as uint32_t;
             if (crate::zend_type_core::value_is_nonzero((*ht).u.v.nIteratorsCount as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
             {
                 let mut iter: *mut HashTableIterator = executor_globals.ht_iterators;
                 let mut end: *mut HashTableIterator =
@@ -8338,14 +8268,10 @@ pub unsafe extern "C" fn zend_hash_rehash(mut ht: *mut HashTable) {
         let mut old_num_used: uint32_t = (*ht).nNumUsed;
         loop {
             if (crate::zend_type_core::value_is_zero(zval_get_type(&raw mut (*p).val) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
             {
                 let mut j: uint32_t = i;
                 let mut q: *mut Bucket = p;
                 if !(crate::zend_type_core::value_is_nonzero((*ht).u.v.nIteratorsCount as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
                 {
                     loop {
                         i = i.wrapping_add(1);
@@ -8465,8 +8391,6 @@ pub unsafe extern "C" fn zend_hash_rehash(mut ht: *mut HashTable) {
             }
         }
         if (crate::zend_type_core::value_is_nonzero((*ht).u.v.nIteratorsCount as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
         {
             _zend_hash_iterators_update(
                 ht,
@@ -8479,8 +8403,6 @@ pub unsafe extern "C" fn zend_hash_rehash(mut ht: *mut HashTable) {
 #[inline(always)]
 pub unsafe extern "C" fn zend_hash_iterators_clamp_max(mut ht: *const HashTable, mut max: uint32_t) {
     if (crate::zend_type_core::value_is_nonzero((*ht).u.v.nIteratorsCount as ::core::ffi::c_int))
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         let mut iter: *mut HashTableIterator = executor_globals.ht_iterators;
         let mut end: *const HashTableIterator =
@@ -8711,8 +8633,6 @@ pub unsafe extern "C" fn zend_hash_del_ind(
             if zval_get_type(&raw mut (*p).val) as ::core::ffi::c_int == IS_INDIRECT {
                 let mut data: *mut zval = (*p).val.value.zv as *mut zval;
                 if (crate::zend_type_core::value_is_zero(zval_get_type(data) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
                 {
                     return FAILURE;
                 } else {
@@ -8773,8 +8693,6 @@ pub unsafe extern "C" fn zend_hash_str_del_ind(
             if zval_get_type(&raw mut (*p).val) as ::core::ffi::c_int == IS_INDIRECT {
                 let mut data: *mut zval = (*p).val.value.zv as *mut zval;
                 if (crate::zend_type_core::value_is_zero(zval_get_type(data) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
                 {
                     return FAILURE;
                 } else {
@@ -8882,8 +8800,6 @@ pub unsafe extern "C" fn zend_hash_destroy(mut ht: *mut HashTable) {
                 } else {
                     loop {
                         if (crate::zend_type_core::value_is_nonzero(zval_get_type(zv) as ::core::ffi::c_int))
-                            as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
                         {
                             (*ht).pDestructor.expect("non-null function pointer")(zv as *mut zval);
                         }
@@ -8945,8 +8861,6 @@ pub unsafe extern "C" fn zend_hash_destroy(mut ht: *mut HashTable) {
                     loop {
                         if (zval_get_type(&raw mut (*p).val) as ::core::ffi::c_int
                             != 0 as ::core::ffi::c_int)
-                            as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
                         {
                             (*ht).pDestructor.expect("non-null function pointer")(
                                 &raw mut (*p).val,
@@ -8978,8 +8892,7 @@ pub unsafe extern "C" fn zend_hash_destroy(mut ht: *mut HashTable) {
             zend_hash_iterators_remove(ht);
         }
     } else if ((*ht).u.flags & ((1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int) as uint32_t
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        != 0)
     {
         return;
     }
@@ -9014,8 +8927,6 @@ pub unsafe extern "C" fn zend_array_destroy(mut ht: *mut HashTable) {
     (*ht).gc.u.type_info = GC_NULL as uint32_t;
     if crate::zend_type_core::value_is_nonzero((*ht).nNumUsed) {
         if ((*ht).pDestructor != Some(zval_ptr_dtor as unsafe extern "C" fn(*mut zval) -> ()))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
         {
             zend_hash_destroy(ht);
             current_block = 5873636479469602746;
@@ -9061,8 +8972,6 @@ pub unsafe extern "C" fn zend_array_destroy(mut ht: *mut HashTable) {
                     loop {
                         if (zval_get_type(&raw mut (*p).val) as ::core::ffi::c_int
                             != 0 as ::core::ffi::c_int)
-                            as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
                         {
                             i_zval_ptr_dtor(&raw mut (*p).val);
                             if crate::zend_type_core::ptr_is_present((*p).key.is_null())
@@ -9083,8 +8992,7 @@ pub unsafe extern "C" fn zend_array_destroy(mut ht: *mut HashTable) {
             current_block = 7746103178988627676;
         }
     } else if ((*ht).u.flags & ((1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int) as uint32_t
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        != 0)
     {
         current_block = 5873636479469602746;
     } else {
@@ -9266,8 +9174,6 @@ pub unsafe extern "C" fn zend_hash_clean(mut ht: *mut HashTable) {
                     loop {
                         if (zval_get_type(&raw mut (*p).val) as ::core::ffi::c_int
                             != 0 as ::core::ffi::c_int)
-                            as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
                         {
                             (*ht).pDestructor.expect("non-null function pointer")(
                                 &raw mut (*p).val,
@@ -9436,9 +9342,7 @@ pub unsafe extern "C" fn zend_hash_graceful_destroy(mut ht: *mut HashTable) {
         let mut zv: *mut zval = (*ht).c2rust_unnamed.arPacked as *mut zval;
         idx = 0 as uint32_t;
         while idx < (*ht).nNumUsed {
-            if !((crate::zend_type_core::value_is_zero(zval_get_type(zv) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(zv) as ::core::ffi::c_int)))
             {
                 _zend_hash_packed_del_val(ht, idx, zv);
             }
@@ -9449,9 +9353,7 @@ pub unsafe extern "C" fn zend_hash_graceful_destroy(mut ht: *mut HashTable) {
         let mut p: *mut Bucket = (*ht).c2rust_unnamed.arData;
         idx = 0 as uint32_t;
         while idx < (*ht).nNumUsed {
-            if !((crate::zend_type_core::value_is_zero(zval_get_type(&raw mut (*p).val) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(&raw mut (*p).val) as ::core::ffi::c_int)))
             {
                 _zend_hash_del_el(ht, idx, p);
             }
@@ -9495,8 +9397,6 @@ pub unsafe extern "C" fn zend_hash_graceful_reverse_destroy(mut ht: *mut HashTab
             idx = idx.wrapping_sub(1);
             zv = zv.offset(-1);
             if (crate::zend_type_core::value_is_zero(zval_get_type(zv) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
             {
                 continue;
             }
@@ -9508,8 +9408,6 @@ pub unsafe extern "C" fn zend_hash_graceful_reverse_destroy(mut ht: *mut HashTab
             idx = idx.wrapping_sub(1);
             p = p.offset(-1);
             if (crate::zend_type_core::value_is_zero(zval_get_type(&raw mut (*p).val) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
             {
                 continue;
             }
@@ -9547,9 +9445,7 @@ pub unsafe extern "C" fn zend_hash_apply(mut ht: *mut HashTable, mut apply_func:
         idx = 0 as uint32_t;
         while idx < (*ht).nNumUsed {
             let mut zv: *mut zval = (*ht).c2rust_unnamed.arPacked.offset(idx as isize);
-            if !((crate::zend_type_core::value_is_zero(zval_get_type(zv) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(zv) as ::core::ffi::c_int)))
             {
                 result = apply_func.expect("non-null function pointer")(zv as *mut zval);
                 if crate::zend_type_core::flags_any_set(result, ZEND_HASH_APPLY_REMOVE) {
@@ -9565,9 +9461,7 @@ pub unsafe extern "C" fn zend_hash_apply(mut ht: *mut HashTable, mut apply_func:
         idx = 0 as uint32_t;
         while idx < (*ht).nNumUsed {
             let mut p: *mut Bucket = (*ht).c2rust_unnamed.arData.offset(idx as isize);
-            if !((crate::zend_type_core::value_is_zero(zval_get_type(&raw mut (*p).val) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(&raw mut (*p).val) as ::core::ffi::c_int)))
             {
                 result = apply_func.expect("non-null function pointer")(&raw mut (*p).val);
                 if crate::zend_type_core::flags_any_set(result, ZEND_HASH_APPLY_REMOVE) {
@@ -9593,9 +9487,7 @@ pub unsafe extern "C" fn zend_hash_apply_with_argument(
         idx = 0 as uint32_t;
         while idx < (*ht).nNumUsed {
             let mut zv: *mut zval = (*ht).c2rust_unnamed.arPacked.offset(idx as isize);
-            if !((crate::zend_type_core::value_is_zero(zval_get_type(zv) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(zv) as ::core::ffi::c_int)))
             {
                 result = apply_func.expect("non-null function pointer")(zv as *mut zval, argument);
                 if crate::zend_type_core::flags_any_set(result, ZEND_HASH_APPLY_REMOVE) {
@@ -9611,9 +9503,7 @@ pub unsafe extern "C" fn zend_hash_apply_with_argument(
         idx = 0 as uint32_t;
         while idx < (*ht).nNumUsed {
             let mut p: *mut Bucket = (*ht).c2rust_unnamed.arData.offset(idx as isize);
-            if !((crate::zend_type_core::value_is_zero(zval_get_type(&raw mut (*p).val) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(&raw mut (*p).val) as ::core::ffi::c_int)))
             {
                 result =
                     apply_func.expect("non-null function pointer")(&raw mut (*p).val, argument);
@@ -9646,9 +9536,7 @@ pub unsafe extern "C" fn zend_hash_apply_with_arguments(
         idx = 0 as uint32_t;
         while idx < (*ht).nNumUsed {
             let mut zv: *mut zval = (*ht).c2rust_unnamed.arPacked.offset(idx as isize);
-            if !((crate::zend_type_core::value_is_zero(zval_get_type(zv) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(zv) as ::core::ffi::c_int)))
             {
                 args_0 = args.clone();
                 hash_key.h = idx as zend_ulong;
@@ -9672,9 +9560,7 @@ pub unsafe extern "C" fn zend_hash_apply_with_arguments(
         idx = 0 as uint32_t;
         while idx < (*ht).nNumUsed {
             let mut p: *mut Bucket = (*ht).c2rust_unnamed.arData.offset(idx as isize);
-            if !((crate::zend_type_core::value_is_zero(zval_get_type(&raw mut (*p).val) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(&raw mut (*p).val) as ::core::ffi::c_int)))
             {
                 args_0 = args.clone();
                 hash_key.h = (*p).h;
@@ -9710,8 +9596,6 @@ pub unsafe extern "C" fn zend_hash_reverse_apply(
             idx = idx.wrapping_sub(1);
             zv = (*ht).c2rust_unnamed.arPacked.offset(idx as isize) as *mut zval;
             if (crate::zend_type_core::value_is_zero(zval_get_type(zv) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
             {
                 continue;
             }
@@ -9729,8 +9613,6 @@ pub unsafe extern "C" fn zend_hash_reverse_apply(
             idx = idx.wrapping_sub(1);
             p = (*ht).c2rust_unnamed.arData.offset(idx as isize);
             if (crate::zend_type_core::value_is_zero(zval_get_type(&raw mut (*p).val) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
             {
                 continue;
             }
@@ -9757,9 +9639,7 @@ pub unsafe extern "C" fn zend_hash_copy(
         idx = 0 as uint32_t;
         while idx < (*source).nNumUsed {
             let mut zv: *mut zval = (*source).c2rust_unnamed.arPacked.offset(idx as isize);
-            if !((crate::zend_type_core::value_is_zero(zval_get_type(zv) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(zv) as ::core::ffi::c_int)))
             {
                 new_entry = zend_hash_index_update(target, idx as zend_ulong, zv) as *mut zval;
                 if pCopyConstructor.is_some() {
@@ -9774,16 +9654,12 @@ pub unsafe extern "C" fn zend_hash_copy(
     idx = 0 as uint32_t;
     while idx < (*source).nNumUsed {
         let mut p: *mut Bucket = (*source).c2rust_unnamed.arData.offset(idx as isize);
-        if !((crate::zend_type_core::value_is_zero(zval_get_type(&raw mut (*p).val) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(&raw mut (*p).val) as ::core::ffi::c_int)))
         {
             data = &raw mut (*p).val as *mut zval;
             if zval_get_type(data) as ::core::ffi::c_int == IS_INDIRECT {
                 data = (*data).value.zv as *mut zval;
                 if (crate::zend_type_core::value_is_zero(zval_get_type(data) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
                 {
                     current_block_22 = 1841672684692190573;
                 } else {
@@ -9831,8 +9707,7 @@ pub unsafe extern "C" fn zend_array_dup_value(
     } else if !packed {
         if (*data).u1.type_info == IS_INDIRECT as uint32_t {
             data = (*data).value.zv as *mut zval;
-            if (crate::zend_type_core::value_is_zero((*data).u1.type_info)) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            if (crate::zend_type_core::value_is_zero((*data).u1.type_info))
             {
                 return false;
             }
@@ -9952,8 +9827,6 @@ pub unsafe extern "C" fn zend_array_dup_packed_elements(
         }
     }
     if (crate::zend_type_core::value_is_nonzero((*source).u.v.nIteratorsCount as ::core::ffi::c_int))
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         zend_array_dup_ht_iterators(source, target);
     }
@@ -9970,8 +9843,6 @@ pub unsafe extern "C" fn zend_array_dup_elements(
     let mut q: *mut Bucket = (*target).c2rust_unnamed.arData;
     let mut end: *const Bucket = p.offset((*source).nNumUsed as isize);
     if (crate::zend_type_core::value_is_nonzero((*source).u.v.nIteratorsCount as ::core::ffi::c_int))
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         zend_array_dup_ht_iterators(source, target);
     }
@@ -9990,8 +9861,6 @@ pub unsafe extern "C" fn zend_array_dup_elements(
             idx = idx.wrapping_add(1);
             p = p.offset(1);
             if !(crate::zend_type_core::value_is_nonzero((*target).u.v.nIteratorsCount as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
             {
                 while p != end as *mut Bucket {
                     if zend_array_dup_element(
@@ -11757,9 +11626,7 @@ pub unsafe extern "C" fn zend_array_to_list(mut source: *const HashTable) -> *mu
     );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while crate::zend_type_core::value_is_positive(_count) {
-        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             entry = _z;
             if (zval_get_type(entry) as ::core::ffi::c_int == 10 as ::core::ffi::c_int
@@ -11809,9 +11676,7 @@ pub unsafe extern "C" fn zend_hash_merge(
             idx = 0 as uint32_t;
             while idx < (*source).nNumUsed {
                 s = (*source).c2rust_unnamed.arPacked.offset(idx as isize) as *mut zval;
-                if !((crate::zend_type_core::value_is_zero(zval_get_type(s) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0)
+                if !((crate::zend_type_core::value_is_zero(zval_get_type(s) as ::core::ffi::c_int)))
                 {
                     t = zend_hash_index_update(target, idx as zend_ulong, s) as *mut zval;
                     if pCopyConstructor.is_some() {
@@ -11827,14 +11692,10 @@ pub unsafe extern "C" fn zend_hash_merge(
             p = (*source).c2rust_unnamed.arData.offset(idx as isize);
             s = &raw mut (*p).val as *mut zval;
             if (zval_get_type(s) as ::core::ffi::c_int == 12 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
             {
                 s = (*s).value.zv as *mut zval;
             }
-            if !((crate::zend_type_core::value_is_zero(zval_get_type(s) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(s) as ::core::ffi::c_int)))
             {
                 if crate::zend_type_core::ptr_is_present((*p).key.is_null()) {
                     t = _zend_hash_add_or_update_i(
@@ -11860,9 +11721,7 @@ pub unsafe extern "C" fn zend_hash_merge(
             idx = 0 as uint32_t;
             while idx < (*source).nNumUsed {
                 s = (*source).c2rust_unnamed.arPacked.offset(idx as isize) as *mut zval;
-                if !((crate::zend_type_core::value_is_zero(zval_get_type(s) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0)
+                if !((crate::zend_type_core::value_is_zero(zval_get_type(s) as ::core::ffi::c_int)))
                 {
                     t = zend_hash_index_add(target, idx as zend_ulong, s) as *mut zval;
                     if crate::zend_type_core::ptr_is_present(t.is_null()) && pCopyConstructor.is_some() {
@@ -11878,14 +11737,10 @@ pub unsafe extern "C" fn zend_hash_merge(
             p = (*source).c2rust_unnamed.arData.offset(idx as isize);
             s = &raw mut (*p).val as *mut zval;
             if (zval_get_type(s) as ::core::ffi::c_int == 12 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
             {
                 s = (*s).value.zv as *mut zval;
             }
-            if !((crate::zend_type_core::value_is_zero(zval_get_type(s) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(s) as ::core::ffi::c_int)))
             {
                 if crate::zend_type_core::ptr_is_present((*p).key.is_null()) {
                     t = _zend_hash_add_or_update_i(
@@ -11943,9 +11798,7 @@ pub unsafe extern "C" fn zend_hash_merge_ex(
     idx = 0 as uint32_t;
     while idx < (*source).nNumUsed {
         p = (*source).c2rust_unnamed.arData.offset(idx as isize);
-        if !((crate::zend_type_core::value_is_zero(zval_get_type(&raw mut (*p).val) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(&raw mut (*p).val) as ::core::ffi::c_int)))
         {
             if zend_hash_replace_checker_wrapper(
                 target,
@@ -12338,9 +12191,7 @@ pub unsafe extern "C" fn zend_hash_sort_internal(
         i = 0 as uint32_t;
         while j < (*ht).nNumUsed {
             p = (*ht).c2rust_unnamed.arData.offset(j as isize);
-            if !((crate::zend_type_core::value_is_zero(zval_get_type(&raw mut (*p).val) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(&raw mut (*p).val) as ::core::ffi::c_int)))
             {
                 if i != j {
                     *(*ht).c2rust_unnamed.arData.offset(i as isize) = *p;
@@ -12989,8 +12840,7 @@ pub unsafe extern "C" fn zend_hash_compare(
     }
     if (zval_gc_flags((*ht1).gc.u.type_info)
         & ((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) as uint32_t
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        != 0)
     {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -13039,9 +12889,7 @@ pub unsafe extern "C" fn zend_hash_minmax(
         res = (*ht).c2rust_unnamed.arPacked.offset(idx as isize) as *mut zval;
         while idx < (*ht).nNumUsed {
             zv = (*ht).c2rust_unnamed.arPacked.offset(idx as isize) as *mut zval;
-            if !((crate::zend_type_core::value_is_zero(zval_get_type(zv) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(zv) as ::core::ffi::c_int)))
             {
                 if crate::zend_type_core::value_is_nonzero(flag) {
                     if compar.expect("non-null function pointer")(
@@ -13079,9 +12927,7 @@ pub unsafe extern "C" fn zend_hash_minmax(
         res = &raw mut (*(*ht).c2rust_unnamed.arData.offset(idx as isize)).val as *mut zval;
         while idx < (*ht).nNumUsed {
             p = (*ht).c2rust_unnamed.arData.offset(idx as isize);
-            if !((crate::zend_type_core::value_is_zero(zval_get_type(&raw mut (*p).val) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(&raw mut (*p).val) as ::core::ffi::c_int)))
             {
                 if crate::zend_type_core::value_is_nonzero(flag) {
                     if compar.expect("non-null function pointer")(
@@ -13155,8 +13001,7 @@ pub unsafe extern "C" fn zend_symtable_to_proptable(mut ht: *mut HashTable) -> *
     let mut str_key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     if !(((*ht).u.flags & ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint32_t
-        != 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0)
+        != 0 as uint32_t))
     {
         let mut __ht: *const HashTable = ht;
         let mut _p: *mut Bucket = (*__ht)
@@ -13178,9 +13023,7 @@ pub unsafe extern "C" fn zend_symtable_to_proptable(mut ht: *mut HashTable) -> *
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 str_key = (*_p).key as *mut zend_string;
                 if crate::zend_type_core::ptr_is_absent(str_key.is_null()) {
@@ -13241,9 +13084,7 @@ pub unsafe extern "C" fn zend_symtable_to_proptable(mut ht: *mut HashTable) -> *
                 _z_0 = (*_z_0).value.zv as *mut zval;
             }
         }
-        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
         {
             num_key = __h;
             str_key = __key;
@@ -13309,9 +13150,7 @@ pub unsafe extern "C" fn zend_proptable_to_symtable(
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 str_key = (*_p).key as *mut zend_string;
                 if crate::zend_type_core::ptr_is_present(str_key.is_null())
@@ -13356,9 +13195,7 @@ pub unsafe extern "C" fn zend_proptable_to_symtable(
                     {
                         _z_0 = (*_z_0).value.zv as *mut zval;
                     }
-                    if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0)
+                    if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
                     {
                         num_key = (*_p_0).h;
                         str_key = (*_p_0).key as *mut zend_string;
@@ -13409,8 +13246,7 @@ pub unsafe extern "C" fn zend_proptable_to_symtable(
     }
     if (zval_gc_flags((*ht).gc.u.type_info)
         & ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
-        == 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        == 0)
     {
         zend_gc_addref(&raw mut (*ht).gc);
     }
@@ -13421,8 +13257,7 @@ pub unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted)
     if ((*ref_0).gc.u.type_info
         == (10 as ::core::ffi::c_int
             | ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int)
-            as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+            as uint32_t)
     {
         let mut zv: *mut zval = &raw mut (*(ref_0 as *mut zend_reference)).val;
         if !(crate::zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE))
@@ -13435,8 +13270,7 @@ pub unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted)
         & (0xfffffc00 as uint32_t
             | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int)
                 as uint32_t)
-        == 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        == 0 as uint32_t)
     {
         gc_possible_root(ref_0);
     }

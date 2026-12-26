@@ -3110,9 +3110,7 @@ unsafe extern "C" fn print_hash(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             num_key = __h;
             string_key = __key;
@@ -3236,9 +3234,7 @@ unsafe extern "C" fn print_flat_hash(mut buf: *mut smart_str, mut ht: *mut HashT
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             num_key = __h;
             string_key = __key;
@@ -5562,8 +5558,7 @@ unsafe extern "C" fn zend_object_release(mut obj: *mut zend_object) {
         & (0xfffffc00 as uint32_t
             | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int)
                 as uint32_t)
-        == 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        == 0 as uint32_t)
     {
         gc_possible_root(obj as *mut zend_refcounted);
     }

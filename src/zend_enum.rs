@@ -1975,15 +1975,11 @@ unsafe extern "C" fn zend_parse_arg_str_or_long(
     {
         *dest_str = (*arg).value.str_0 as *mut zend_string;
     } else if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         *dest_str = ::core::ptr::null_mut::<zend_string>();
         *dest_long = (*arg).value.lval;
     } else if crate::zend_type_core::value_is_nonzero(allow_null as ::core::ffi::c_int)
         && (crate::zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         *dest_str = ::core::ptr::null_mut::<zend_string>();
         *is_null = true;
@@ -2507,8 +2503,6 @@ unsafe extern "C" fn zend_arena_alloc(
         .wrapping_sub(1 as size_t)
         & ZEND_MM_ALIGNMENT_MASK;
     if (size <= (*arena).end.offset_from(ptr) as ::core::ffi::c_long as size_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         (*arena).ptr = ptr.offset(size as isize);
     } else {
@@ -3088,9 +3082,7 @@ unsafe extern "C" fn zend_verify_enum_properties(mut ce: *const zend_class_entry
         if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             property_info = (*_z).value.ptr as *const zend_property_info;
             if !zend_string_equals(
@@ -3485,9 +3477,7 @@ pub unsafe extern "C" fn zend_enum_build_backed_enum_table(
         if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             name = (*_p).key as *mut zend_string;
             val = _z;
@@ -3617,9 +3607,7 @@ unsafe extern "C" fn zend_enum_cases_func(
         if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             c = (*_z).value.ptr as *mut zend_class_constant;
             if !(crate::zend_type_core::flags_are_clear((*c).value.u2.constant_flags, ZEND_CLASS_CONST_IS_CASE as uint32_t)) {
@@ -3761,8 +3749,7 @@ unsafe extern "C" fn zend_enum_from_base(
                         &raw mut _dummy,
                         false,
                         _i,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0
+                    )
                     {
                         _expected_type = (if false {
                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -3774,8 +3761,7 @@ unsafe extern "C" fn zend_enum_from_base(
                 }
             }
         }
-        if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (_error_code != 0 as ::core::ffi::c_int)
         {
             if crate::zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
@@ -3835,8 +3821,7 @@ unsafe extern "C" fn zend_enum_from_base(
                         &raw mut string_key,
                         false,
                         _i_0,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0
+                    )
                     {
                         _expected_type_0 = (if false {
                             Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -3848,8 +3833,7 @@ unsafe extern "C" fn zend_enum_from_base(
                 }
             }
         }
-        if (_error_code_0 != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (_error_code_0 != 0 as ::core::ffi::c_int)
         {
             if crate::zend_type_core::flags_are_clear(_flags_0, ZEND_PARSE_PARAMS_QUIET) {
                 zend_wrong_parameter_error(_error_code_0, _i_0, _error_0, _expected_type_0, _arg_0);
@@ -3904,8 +3888,7 @@ unsafe extern "C" fn zend_enum_from_base(
                         &raw mut _dummy_1,
                         false,
                         _i_1,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0
+                    )
                     {
                         _expected_type_1 = (if false {
                             Z_EXPECTED_STRING_OR_LONG_OR_NULL as ::core::ffi::c_int
@@ -3917,8 +3900,7 @@ unsafe extern "C" fn zend_enum_from_base(
                 }
             }
         }
-        if (_error_code_1 != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (_error_code_1 != 0 as ::core::ffi::c_int)
         {
             if crate::zend_type_core::flags_are_clear(_flags_1, ZEND_PARSE_PARAMS_QUIET) {
                 zend_wrong_parameter_error(_error_code_1, _i_1, _error_1, _expected_type_1, _arg_1);

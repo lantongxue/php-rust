@@ -1467,8 +1467,7 @@ unsafe extern "C" fn gc_stack_push(
     if (*top
         == ((4096 as ::core::ffi::c_int - 0 as ::core::ffi::c_int) as usize)
             .wrapping_div(::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
-            .wrapping_sub(2 as usize)) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+            .wrapping_sub(2 as usize))
     {
         *stack = gc_stack_next(*stack);
         *top = 0 as size_t;
@@ -1506,8 +1505,6 @@ unsafe extern "C" fn gc_stack_free(mut stack: *mut gc_stack) {
 #[inline(always)]
 unsafe extern "C" fn gc_compress(mut idx: uint32_t) -> uint32_t {
     if (idx < (512 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as uint32_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         return idx;
     }
@@ -1521,8 +1518,7 @@ unsafe extern "C" fn gc_decompress(
     let mut root: *mut gc_root_buffer = gc_globals.buf.offset(idx as isize);
     if (((*root).ref_0 as uintptr_t & !(0x3 as ::core::ffi::c_int) as uintptr_t)
         as *mut ::core::ffi::c_void
-        == ref_0 as *mut ::core::ffi::c_void) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        == ref_0 as *mut ::core::ffi::c_void)
     {
         return root;
     }
@@ -2010,8 +2006,6 @@ pub unsafe extern "C" fn gc_remove_from_buffer(mut ref_0: *mut zend_refcounted) 
         | ((0 as ::core::ffi::c_int) << GC_INFO_SHIFT) as uint32_t;
     if (gc_globals.first_unused
         >= (512 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as uint32_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         gc_remove_compressed(ref_0, idx);
         return;
@@ -2035,15 +2029,13 @@ unsafe extern "C" fn gc_scan_black(mut ref_0: *mut zend_refcounted, mut stack: *
             obj = ref_0 as *mut zend_object;
             if (zval_gc_flags((*ref_0).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int) as uint32_t
-                == 0) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+                == 0)
             {
                 table = ::core::ptr::null_mut::<zval>();
                 len = 0;
                 if (zval_gc_flags((*obj).gc.u.type_info)
                     & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
-                    != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                    != 0)
                 {
                     zend_weakmap_get_object_key_entry_gc(obj, &raw mut table, &raw mut len);
                     n = len as uint32_t;
@@ -2099,8 +2091,7 @@ unsafe extern "C" fn gc_scan_black(mut ref_0: *mut zend_refcounted, mut stack: *
                                 *mut *mut zval,
                                 *mut ::core::ffi::c_int,
                             ) -> *mut HashTable,
-                    )) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                    ))
                 {
                     zend_weakmap_get_key_entry_gc(obj, &raw mut table, &raw mut len);
                     n = len as uint32_t;
@@ -2357,15 +2348,13 @@ unsafe extern "C" fn gc_mark_grey(mut ref_0: *mut zend_refcounted, mut stack: *m
             obj = ref_0 as *mut zend_object;
             if (zval_gc_flags((*ref_0).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int) as uint32_t
-                == 0) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+                == 0)
             {
                 table = ::core::ptr::null_mut::<zval>();
                 len = 0;
                 if (zval_gc_flags((*obj).gc.u.type_info)
                     & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
-                    != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                    != 0)
                 {
                     zend_weakmap_get_object_key_entry_gc(obj, &raw mut table, &raw mut len);
                     n = len as uint32_t;
@@ -2406,8 +2395,7 @@ unsafe extern "C" fn gc_mark_grey(mut ref_0: *mut zend_refcounted, mut stack: *m
                                 *mut *mut zval,
                                 *mut ::core::ffi::c_int,
                             ) -> *mut HashTable,
-                    )) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                    ))
                 {
                     zend_weakmap_get_entry_gc(obj, &raw mut table, &raw mut len);
                     n = len as uint32_t;
@@ -2728,8 +2716,7 @@ unsafe extern "C" fn gc_scan(mut ref_0: *mut zend_refcounted, mut stack: *mut gc
                     obj = ref_0 as *mut zend_object;
                     if (zval_gc_flags((*ref_0).gc.u.type_info)
                         & ((1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int) as uint32_t
-                        == 0) as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0
+                        == 0)
                     {
                         table = ::core::ptr::null_mut::<zval>();
                         len = 0;
@@ -3053,8 +3040,7 @@ unsafe extern "C" fn gc_collect_white(
             obj = ref_0 as *mut zend_object;
             if (zval_gc_flags((*ref_0).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int) as uint32_t
-                == 0) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+                == 0)
             {
                 len = 0;
                 table = ::core::ptr::null_mut::<zval>();
@@ -3073,8 +3059,7 @@ unsafe extern "C" fn gc_collect_white(
                 }
                 if (zval_gc_flags((*obj).gc.u.type_info)
                     & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
-                    != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                    != 0)
                 {
                     zend_weakmap_get_object_entry_gc(obj, &raw mut table, &raw mut len);
                     n = len as uint32_t;
@@ -3116,8 +3101,7 @@ unsafe extern "C" fn gc_collect_white(
                                 *mut *mut zval,
                                 *mut ::core::ffi::c_int,
                             ) -> *mut HashTable,
-                    )) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                    ))
                 {
                     zend_weakmap_get_entry_gc(obj, &raw mut table, &raw mut len);
                     n = len as uint32_t;
@@ -3442,8 +3426,7 @@ unsafe extern "C" fn gc_remove_nested_data_from_buffer(
                     obj = ref_0 as *mut zend_object;
                     if (zval_gc_flags((*ref_0).gc.u.type_info)
                         & ((1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int) as uint32_t
-                        == 0) as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0
+                        == 0)
                     {
                         len = 0;
                         table = ::core::ptr::null_mut::<zval>();
@@ -3668,8 +3651,7 @@ unsafe extern "C" fn gc_create_destructor_fiber() -> *mut zend_fiber {
     };
     let mut fiber: *mut zend_fiber = ::core::ptr::null_mut::<zend_fiber>();
     if (object_init_ex(&raw mut zobj, zend_ce_fiber) as ::core::ffi::c_int
-        == FAILURE as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        == FAILURE as ::core::ffi::c_int)
     {
         gc_create_destructor_fiber_error();
     }
@@ -3678,8 +3660,7 @@ unsafe extern "C" fn gc_create_destructor_fiber() -> *mut zend_fiber {
     (*fiber).fci_cache.function_handler = &raw mut gc_destructor_fiber as *mut zend_function;
     gc_globals.dtor_fiber = fiber;
     if (zend_fiber_start(fiber, ::core::ptr::null_mut::<zval>()) as ::core::ffi::c_int
-        == FAILURE as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        == FAILURE as ::core::ffi::c_int)
     {
         gc_start_destructor_fiber_error();
     }
@@ -4124,8 +4105,7 @@ unsafe extern "C" fn zif_gc_destructor_fiber(
             ::core::ptr::null_mut::<zval>(),
             ::core::ptr::null_mut::<zval>(),
         );
-        if (crate::zend_type_core::flags_any_set((*fiber).flags as ::core::ffi::c_int, ZEND_FIBER_FLAG_DESTROYED as ::core::ffi::c_int)) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (crate::zend_type_core::flags_any_set((*fiber).flags as ::core::ffi::c_int, ZEND_FIBER_FLAG_DESTROYED as ::core::ffi::c_int))
         {
             if gc_globals.dtor_fiber == fiber {
                 gc_globals.dtor_fiber = ::core::ptr::null_mut::<zend_fiber>();
@@ -4178,8 +4158,7 @@ unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted) {
     if ((*ref_0).gc.u.type_info
         == (10 as ::core::ffi::c_int
             | ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int)
-            as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+            as uint32_t)
     {
         let mut zv: *mut zval = &raw mut (*(ref_0 as *mut zend_reference)).val;
         if !(crate::zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE))
@@ -4192,8 +4171,7 @@ unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted) {
         & (0xfffffc00 as uint32_t
             | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int)
                 as uint32_t)
-        == 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        == 0 as uint32_t)
     {
         gc_possible_root(ref_0);
     }
@@ -4208,8 +4186,7 @@ unsafe extern "C" fn zend_object_release(mut obj: *mut zend_object) {
         & (0xfffffc00 as uint32_t
             | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int)
                 as uint32_t)
-        == 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        == 0 as uint32_t)
     {
         gc_possible_root(obj as *mut zend_refcounted);
     }

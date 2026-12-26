@@ -2181,8 +2181,6 @@ unsafe extern "C" fn zend_arena_alloc(
         .wrapping_sub(1 as size_t)
         & ZEND_MM_ALIGNMENT_MASK;
     if (size <= (*arena).end.offset_from(ptr) as ::core::ffi::c_long as size_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         (*arena).ptr = ptr.offset(size as isize);
     } else {
@@ -2333,8 +2331,6 @@ unsafe extern "C" fn zend_arena_release(
         as ::core::ffi::c_long
         != 0
         || (checkpoint as *mut ::core::ffi::c_char <= arena as *mut ::core::ffi::c_char)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         let mut prev: *mut zend_arena = (*arena).prev;
         _efree(arena as *mut ::core::ffi::c_void);
@@ -4978,9 +4974,7 @@ unsafe extern "C" fn assemble_code_blocks(
         let mut use_heap: bool = false;
         use_heap = ((::core::mem::size_of::<uint32_t>() as usize)
             .wrapping_mul((*op_array).last_try_catch as usize)
-            > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0;
+            > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize);
         map = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
             if false {
                 if (::core::mem::size_of::<uint32_t>() as usize)

@@ -1370,7 +1370,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && ret.is_null()
     {
         return ret;
     }
@@ -1682,7 +1682,6 @@ unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted) {
         & (0xfffffc00 as uint32_t
             | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int)
                 << 0 as ::core::ffi::c_int) as uint32_t) == 0 as uint32_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         gc_possible_root(ref_0);
     }

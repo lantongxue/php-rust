@@ -25642,8 +25642,7 @@ pub unsafe extern "C" fn lex_scan(
                                         .offset(0 as ::core::ffi::c_int as isize),
                                 ) as ::core::ffi::c_int
                                     != SUCCESS as ::core::ffi::c_int
-                                    && crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
-                                        != 0
+                                    && crate::zend_type_core::ptr_is_present(elem.is_null())
                                 {
                                     current_block = 14458768602636797057;
                                     break;
@@ -91126,8 +91125,7 @@ pub unsafe extern "C" fn lex_scan(
                                 if exit_nesting('}' as i32 as ::core::ffi::c_char)
                                     as ::core::ffi::c_int
                                     != SUCCESS as ::core::ffi::c_int
-                                    && crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
-                                        != 0
+                                    && crate::zend_type_core::ptr_is_present(elem.is_null())
                                 {
                                     current_block = 8014770558711071309;
                                     break;
@@ -91551,8 +91549,7 @@ pub unsafe extern "C" fn lex_scan(
                                     as ::core::ffi::c_long
                                     as ::core::ffi::c_uint;
                                 token = T_COMMENT as ::core::ffi::c_int;
-                                if !(crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
-                                    != 0)
+                                if !(crate::zend_type_core::ptr_is_present(elem.is_null()))
                                 {
                                     current_block = 112195778610454779;
                                     break;
@@ -94015,8 +94012,7 @@ pub unsafe extern "C" fn lex_scan(
                                     as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
-                                    || crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
-                                        == 0
+                                    || crate::zend_type_core::ptr_is_present(elem.is_null()) == false
                                 {
                                     token = T_ENCAPSED_AND_WHITESPACE as ::core::ffi::c_int;
                                     current_block = 6429276485037234380;
@@ -95151,8 +95147,6 @@ pub unsafe extern "C" fn lex_scan(
                             '`' as i32 as ::core::ffi::c_char,
                         ) as ::core::ffi::c_int
                             == SUCCESS as ::core::ffi::c_int)
-                            as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
                             || !(crate::zend_type_core::ptr_is_present(elem.is_null()))
                         {
                             token = T_ENCAPSED_AND_WHITESPACE as ::core::ffi::c_int;
@@ -96639,8 +96633,6 @@ pub unsafe extern "C" fn lex_scan(
                             '"' as i32 as ::core::ffi::c_char,
                         ) as ::core::ffi::c_int
                             == SUCCESS as ::core::ffi::c_int)
-                            as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
                             || !(crate::zend_type_core::ptr_is_present(elem.is_null()))
                         {
                             token = T_CONSTANT_ENCAPSED_STRING as ::core::ffi::c_int;

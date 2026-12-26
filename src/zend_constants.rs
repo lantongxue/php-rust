@@ -2981,8 +2981,7 @@ pub unsafe extern "C" fn zend_get_constant_ex(
             (*c).value.u2.constant_flags |= CONST_RECURSIVE as uint32_t;
             zend_deprecated_constant(c, (*c).name);
             (*c).value.u2.constant_flags &= !CONST_RECURSIVE as uint32_t;
-            if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             {
                 return ::core::ptr::null_mut::<zval>();
             }

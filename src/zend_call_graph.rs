@@ -1238,9 +1238,7 @@ pub unsafe extern "C" fn zend_analyze_calls(
     let mut is_prototype: bool = false;
     use_heap = (((*op_array).last as usize)
         .wrapping_mul(::core::mem::size_of::<*mut zend_call_info>() as usize)
-        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0;
+        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize);
     call_stack = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
         if false {
             if ((*op_array).last as usize)
@@ -1595,9 +1593,7 @@ unsafe extern "C" fn zend_analyze_recursion(mut call_graph: *mut zend_call_graph
     let mut visited: zend_bitset = ::core::ptr::null_mut::<zend_ulong>();
     let mut use_heap: bool = false;
     use_heap = ((set_len as usize).wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
-        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0;
+        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize);
     visited = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
         if false {
             if (set_len as usize).wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
@@ -1903,8 +1899,6 @@ unsafe extern "C" fn zend_arena_alloc(
         .wrapping_sub(1 as size_t)
         & ZEND_MM_ALIGNMENT_MASK;
     if (size <= (*arena).end.offset_from(ptr) as ::core::ffi::c_long as size_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         (*arena).ptr = ptr.offset(size as isize);
     } else {

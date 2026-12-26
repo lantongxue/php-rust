@@ -1193,9 +1193,7 @@ unsafe extern "C" fn zend_build_equi_escape_sets(
     let mut use_heap: bool = false;
     use_heap = ((::core::mem::size_of::<::core::ffi::c_int>() as usize)
         .wrapping_mul(ssa_vars_count as usize)
-        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0;
+        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize);
     size = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
         if false {
             if (::core::mem::size_of::<::core::ffi::c_int>() as usize)
@@ -1792,9 +1790,7 @@ pub unsafe extern "C" fn zend_ssa_escape_analysis(
     }
     use_heap = ((::core::mem::size_of::<::core::ffi::c_int>() as usize)
         .wrapping_mul(ssa_vars_count as usize)
-        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0;
+        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize);
     ees = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
         if false {
             if (::core::mem::size_of::<::core::ffi::c_int>() as usize)

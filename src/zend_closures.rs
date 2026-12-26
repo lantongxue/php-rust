@@ -1705,8 +1705,7 @@ unsafe extern "C" fn zend_call_known_fcc(
     let mut func: *mut zend_function = (*fcc).function_handler;
     if ((*func).common.fn_flags
         & ((1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int) as uint32_t
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        != 0)
     {
         func = (if false {
             if ::core::mem::size_of::<zend_function>() as usize <= 8 as usize {
@@ -1851,8 +1850,6 @@ unsafe extern "C" fn zend_parse_arg_object(
         *dest = arg;
     } else if crate::zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (crate::zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         *dest = ::core::ptr::null_mut::<zval>();
     } else {
@@ -1868,8 +1865,6 @@ unsafe extern "C" fn zend_parse_arg_zval_deref(
 ) {
     *dest = if crate::zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (crate::zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         ::core::ptr::null_mut::<zval>()
     } else {
@@ -2076,8 +2071,6 @@ unsafe extern "C" fn zend_arena_alloc(
         .wrapping_sub(1 as size_t)
         & ZEND_MM_ALIGNMENT_MASK;
     if (size <= (*arena).end.offset_from(ptr) as ::core::ffi::c_long as size_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         (*arena).ptr = ptr.offset(size as isize);
     } else {
@@ -2460,8 +2453,7 @@ pub unsafe extern "C" fn zim_Closure_call(
                     &raw mut newthis,
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_OBJECT_OR_NULL as ::core::ffi::c_int
@@ -2471,8 +2463,7 @@ pub unsafe extern "C" fn zim_Closure_call(
                     _error_code = ZPP_ERROR_WRONG_ARG;
                 } else {
                     let mut _num_varargs: uint32_t = _num_args.wrapping_sub(_i);
-                    if (crate::zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0
+                    if (crate::zend_type_core::value_is_positive(_num_varargs))
                     {
                         fci.params = _real_arg.offset(1 as ::core::ffi::c_int as isize);
                         fci.param_count = _num_varargs;
@@ -2908,8 +2899,7 @@ pub unsafe extern "C" fn zim_Closure_bindTo(
                     &raw mut newthis,
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     true,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if true {
                         Z_EXPECTED_OBJECT_OR_NULL as ::core::ffi::c_int
@@ -3090,9 +3080,7 @@ unsafe extern "C" fn zend_closure_call_magic(
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 name = (*_p).key as *mut zend_string;
                 named_param_zval = _z;
@@ -3528,9 +3516,7 @@ unsafe extern "C" fn zend_closure_get_debug_info(
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 key = (*_p).key as *mut zend_string;
                 var = _z;
@@ -5176,8 +5162,7 @@ pub unsafe extern "C" fn zim_Closure_bind(
             &raw mut zclosure,
             zend_ce_closure,
             false,
-        ) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        )
         {
             // Z_PARAM_OBJECT_OF_CLASS_EX: _ce is non-null, so the
             // error is ZPP_ERROR_WRONG_CLASS with the class name.
@@ -5195,8 +5180,7 @@ pub unsafe extern "C" fn zim_Closure_bind(
                     &raw mut newthis,
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     true,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = Z_EXPECTED_OBJECT_OR_NULL as zend_expected_type;
                     _error_code = ZPP_ERROR_WRONG_ARG;

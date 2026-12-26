@@ -1526,8 +1526,6 @@ unsafe extern "C" fn zend_arena_alloc(
         .wrapping_sub(1 as size_t)
         & ZEND_MM_ALIGNMENT_MASK;
     if (size <= (*arena).end.offset_from(ptr) as ::core::ffi::c_long as size_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         (*arena).ptr = ptr.offset(size as isize);
     } else {
@@ -1678,8 +1676,6 @@ unsafe extern "C" fn zend_arena_release(
         as ::core::ffi::c_long
         != 0
         || (checkpoint as *mut ::core::ffi::c_char <= arena as *mut ::core::ffi::c_char)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         let mut prev: *mut zend_arena = (*arena).prev;
         _efree(arena as *mut ::core::ffi::c_void);

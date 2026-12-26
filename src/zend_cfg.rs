@@ -1300,9 +1300,7 @@ unsafe extern "C" fn zend_mark_reachable(
     .wrapping_add(
         (::core::mem::size_of::<zend_ulong>() as usize)
             .wrapping_mul(zend_bitset_len((*cfg).blocks_count as uint32_t) as usize),
-    ) > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0;
+    ) > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize);
     work.stack.buf = (if crate::zend_type_core::value_is_nonzero(list_use_heap as ::core::ffi::c_int) {
         if false {
             if ((::core::mem::size_of::<::core::ffi::c_int>() as usize)
@@ -2310,9 +2308,7 @@ pub unsafe extern "C" fn zend_build_cfg(
                 );
                 let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
                 while crate::zend_type_core::value_is_positive(_count) {
-                    if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0)
+                    if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
                     {
                         zv_0 = _z;
                         if *block_map.offset(
@@ -2846,9 +2842,7 @@ pub unsafe extern "C" fn zend_cfg_compute_dominators_tree(
     let mut use_heap: bool = false;
     use_heap = ((::core::mem::size_of::<::core::ffi::c_int>() as usize)
         .wrapping_mul((*cfg).blocks_count as usize)
-        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0;
+        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize);
     let mut postnum: *mut ::core::ffi::c_int = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
         if false {
             if (::core::mem::size_of::<::core::ffi::c_int>() as usize)
@@ -3179,9 +3173,7 @@ pub unsafe extern "C" fn zend_cfg_identify_loops(
     .wrapping_add(
         (::core::mem::size_of::<zend_ulong>() as usize)
             .wrapping_mul(zend_bitset_len((*cfg).blocks_count as uint32_t) as usize),
-    ) > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0;
+    ) > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize);
     work.stack.buf = (if crate::zend_type_core::value_is_nonzero(list_use_heap as ::core::ffi::c_int) {
         if false {
             if ((::core::mem::size_of::<::core::ffi::c_int>() as usize)
@@ -3596,9 +3588,7 @@ pub unsafe extern "C" fn zend_cfg_identify_loops(
     tree_use_heap = ((3 as usize)
         .wrapping_mul(::core::mem::size_of::<::core::ffi::c_int>() as usize)
         .wrapping_mul((*cfg).blocks_count as usize)
-        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0;
+        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize);
     entry_times = (if crate::zend_type_core::value_is_nonzero(tree_use_heap as ::core::ffi::c_int) {
         if false {
             if (3 as usize)
@@ -4102,8 +4092,6 @@ unsafe extern "C" fn zend_arena_alloc(
         .wrapping_sub(1 as size_t)
         & ZEND_MM_ALIGNMENT_MASK;
     if (size <= (*arena).end.offset_from(ptr) as ::core::ffi::c_long as size_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         (*arena).ptr = ptr.offset(size as isize);
     } else {

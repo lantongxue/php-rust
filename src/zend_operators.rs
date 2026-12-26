@@ -2496,7 +2496,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && crate::zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2594,7 +2594,7 @@ unsafe extern "C" fn zend_string_fextend(
                 fallible as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
-            }) != 0 && crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            }) != 0 && crate::zend_type_core::ptr_is_absent(ret.is_null())
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -2605,7 +2605,7 @@ unsafe extern "C" fn zend_string_fextend(
     }
     ret = zend_string_falloc(len, persistent, fallible);
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && crate::zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -2733,7 +2733,6 @@ unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted) {
         & (0xfffffc00 as uint32_t
             | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int)
                 << 0 as ::core::ffi::c_int) as uint32_t) == 0 as uint32_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         gc_possible_root(ref_0);
     }
@@ -2744,7 +2743,6 @@ unsafe extern "C" fn gc_check_possible_root_no_ref(mut ref_0: *mut zend_refcount
         & (0xfffffc00 as uint32_t
             | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int)
                 << 0 as ::core::ffi::c_int) as uint32_t) == 0 as uint32_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         gc_possible_root(ref_0);
     }
@@ -3698,7 +3696,6 @@ pub unsafe extern "C" fn zval_try_get_long(
     mut failed: *mut bool,
 ) -> zend_long {
     if (zval_get_type(op) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *failed = false_0 != 0;
         return (*op).value.lval;
@@ -4738,12 +4735,10 @@ unsafe extern "C" fn add_function_slow(
     mut op2: *mut zval,
 ) -> zend_result {
     if (zval_get_type(op1) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         op1 = &raw mut (*(*op1).value.ref_0).val as *mut zval;
     }
     if (zval_get_type(op2) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         op2 = &raw mut (*(*op2).value.ref_0).val as *mut zval;
     }
@@ -4772,7 +4767,7 @@ unsafe extern "C" fn add_function_slow(
                 .expect(
                     "non-null function pointer",
                 )(1 as uint8_t, result as *mut zval, op1 as *mut zval, op2 as *mut zval)
-                as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                as ::core::ffi::c_int)
         {
             return SUCCESS;
         }
@@ -4783,7 +4778,7 @@ unsafe extern "C" fn add_function_slow(
                 .expect(
                     "non-null function pointer",
                 )(1 as uint8_t, result as *mut zval, op1 as *mut zval, op2 as *mut zval)
-                as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                as ::core::ffi::c_int)
     {
         return SUCCESS
     }
@@ -4798,8 +4793,7 @@ unsafe extern "C" fn add_function_slow(
         u2: C2RustUnnamed { next: 0 },
     };
     if (zendi_try_convert_scalar_to_number(op1, &raw mut op1_copy) as ::core::ffi::c_int
-        == FAILURE as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        == FAILURE as ::core::ffi::c_int)
         || (zendi_try_convert_scalar_to_number(op2, &raw mut op2_copy)
             as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
@@ -4880,12 +4874,10 @@ unsafe extern "C" fn sub_function_slow(
     mut op2: *mut zval,
 ) -> zend_result {
     if (zval_get_type(op1) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         op1 = &raw mut (*(*op1).value.ref_0).val as *mut zval;
     }
     if (zval_get_type(op2) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         op2 = &raw mut (*(*op2).value.ref_0).val as *mut zval;
     }
@@ -4914,7 +4906,7 @@ unsafe extern "C" fn sub_function_slow(
                 .expect(
                     "non-null function pointer",
                 )(2 as uint8_t, result as *mut zval, op1 as *mut zval, op2 as *mut zval)
-                as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                as ::core::ffi::c_int)
         {
             return SUCCESS;
         }
@@ -4925,7 +4917,7 @@ unsafe extern "C" fn sub_function_slow(
                 .expect(
                     "non-null function pointer",
                 )(2 as uint8_t, result as *mut zval, op1 as *mut zval, op2 as *mut zval)
-                as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                as ::core::ffi::c_int)
     {
         return SUCCESS
     }
@@ -4940,8 +4932,7 @@ unsafe extern "C" fn sub_function_slow(
         u2: C2RustUnnamed { next: 0 },
     };
     if (zendi_try_convert_scalar_to_number(op1, &raw mut op1_copy) as ::core::ffi::c_int
-        == FAILURE as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        == FAILURE as ::core::ffi::c_int)
         || (zendi_try_convert_scalar_to_number(op2, &raw mut op2_copy)
             as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
@@ -5032,12 +5023,10 @@ unsafe extern "C" fn mul_function_slow(
     mut op2: *mut zval,
 ) -> zend_result {
     if (zval_get_type(op1) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         op1 = &raw mut (*(*op1).value.ref_0).val as *mut zval;
     }
     if (zval_get_type(op2) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         op2 = &raw mut (*(*op2).value.ref_0).val as *mut zval;
     }
@@ -5066,7 +5055,7 @@ unsafe extern "C" fn mul_function_slow(
                 .expect(
                     "non-null function pointer",
                 )(3 as uint8_t, result as *mut zval, op1 as *mut zval, op2 as *mut zval)
-                as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                as ::core::ffi::c_int)
         {
             return SUCCESS;
         }
@@ -5077,7 +5066,7 @@ unsafe extern "C" fn mul_function_slow(
                 .expect(
                     "non-null function pointer",
                 )(3 as uint8_t, result as *mut zval, op1 as *mut zval, op2 as *mut zval)
-                as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                as ::core::ffi::c_int)
     {
         return SUCCESS
     }
@@ -5092,8 +5081,7 @@ unsafe extern "C" fn mul_function_slow(
         u2: C2RustUnnamed { next: 0 },
     };
     if (zendi_try_convert_scalar_to_number(op1, &raw mut op1_copy) as ::core::ffi::c_int
-        == FAILURE as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        == FAILURE as ::core::ffi::c_int)
         || (zendi_try_convert_scalar_to_number(op2, &raw mut op2_copy)
             as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
@@ -5139,8 +5127,7 @@ unsafe extern "C" fn safe_pow(
     mut base: ::core::ffi::c_double,
     mut exponent: ::core::ffi::c_double,
 ) -> ::core::ffi::c_double {
-    if (base == 0.0f64 && exponent < 0.0f64) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+    if (base == 0.0f64 && exponent < 0.0f64)
     {
         zend_power_base_0_exponent_lt_0_error();
     }
@@ -5211,12 +5198,10 @@ pub unsafe extern "C" fn pow_function(
     mut op2: *mut zval,
 ) -> zend_result {
     if (zval_get_type(op1) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         op1 = &raw mut (*(*op1).value.ref_0).val as *mut zval;
     }
     if (zval_get_type(op2) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         op2 = &raw mut (*(*op2).value.ref_0).val as *mut zval;
     }
@@ -5245,7 +5230,7 @@ pub unsafe extern "C" fn pow_function(
                 .expect(
                     "non-null function pointer",
                 )(12 as uint8_t, result as *mut zval, op1 as *mut zval, op2 as *mut zval)
-                as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                as ::core::ffi::c_int)
         {
             return SUCCESS;
         }
@@ -5256,7 +5241,7 @@ pub unsafe extern "C" fn pow_function(
                 .expect(
                     "non-null function pointer",
                 )(12 as uint8_t, result as *mut zval, op1 as *mut zval, op2 as *mut zval)
-                as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                as ::core::ffi::c_int)
     {
         return SUCCESS
     }
@@ -5271,8 +5256,7 @@ pub unsafe extern "C" fn pow_function(
         u2: C2RustUnnamed { next: 0 },
     };
     if (zendi_try_convert_scalar_to_number(op1, &raw mut op1_copy) as ::core::ffi::c_int
-        == FAILURE as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        == FAILURE as ::core::ffi::c_int)
         || (zendi_try_convert_scalar_to_number(op2, &raw mut op2_copy)
             as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
@@ -5382,25 +5366,21 @@ pub unsafe extern "C" fn div_function(
         u2: C2RustUnnamed { next: 0 },
     };
     if (zval_get_type(op1) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         op1 = &raw mut (*(*op1).value.ref_0).val as *mut zval;
     }
     if (zval_get_type(op2) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         op2 = &raw mut (*(*op2).value.ref_0).val as *mut zval;
     }
     let mut retval: zend_div_status = div_function_base(result, op1, op2);
     if (retval as ::core::ffi::c_uint
         == DIV_SUCCESS as ::core::ffi::c_int as ::core::ffi::c_uint)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return SUCCESS;
     }
     if !((retval as ::core::ffi::c_uint
-        == DIV_BY_ZERO as ::core::ffi::c_int as ::core::ffi::c_uint)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        == DIV_BY_ZERO as ::core::ffi::c_int as ::core::ffi::c_uint))
     {
         // pure-Rust line: object do_operation dispatch in forbid
         // zend-type-core; handler presence read in adapter closure.
@@ -5426,8 +5406,7 @@ pub unsafe extern "C" fn div_function(
                     result as *mut zval,
                     op1 as *mut zval,
                     op2 as *mut zval,
-                ) as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+                ) as ::core::ffi::c_int)
             {
                 return SUCCESS;
             }
@@ -5442,8 +5421,7 @@ pub unsafe extern "C" fn div_function(
                     result as *mut zval,
                     op1 as *mut zval,
                     op2 as *mut zval,
-                ) as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+                ) as ::core::ffi::c_int)
         {
             return SUCCESS
         }
@@ -5467,7 +5445,6 @@ pub unsafe extern "C" fn div_function(
             as ::core::ffi::c_long != 0
             || (zendi_try_convert_scalar_to_number(op2, &raw mut op2_copy)
                 as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_binop_error(
                 b"/\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6894,7 +6871,6 @@ pub unsafe extern "C" fn concat_function(
     {
         if (result != op2
             || zval_get_type(result) as ::core::ffi::c_int != 6 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if result == orig_op1 {
                 i_zval_ptr_dtor(result as *mut zval);
@@ -6930,7 +6906,6 @@ pub unsafe extern "C" fn concat_function(
     {
         if (result != op1
             || zval_get_type(result) as ::core::ffi::c_int != 6 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if result == orig_op1 {
                 i_zval_ptr_dtor(result as *mut zval);
@@ -7518,12 +7493,10 @@ unsafe extern "C" fn hash_zval_identical_function(
     mut z2: *mut zval,
 ) -> ::core::ffi::c_int {
     if (zval_get_type(z1) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         z1 = &raw mut (*(*z1).value.ref_0).val as *mut zval;
     }
     if (zval_get_type(z2) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         z2 = &raw mut (*(*z2).value.ref_0).val as *mut zval;
     }
@@ -9471,7 +9444,6 @@ unsafe extern "C" fn is_numeric_string(
 #[inline(always)]
 unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
     return if (zval_get_type(op) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         (*op).value.lval
     } else {
@@ -9481,7 +9453,6 @@ unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
 #[inline(always)]
 unsafe extern "C" fn zval_get_double(mut op: *const zval) -> ::core::ffi::c_double {
     return if (zval_get_type(op) as ::core::ffi::c_int == 5 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         (*op).value.dval
     } else {
@@ -9494,7 +9465,6 @@ unsafe extern "C" fn zval_get_tmp_string(
     mut tmp: *mut *mut zend_string,
 ) -> *mut zend_string {
     if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *tmp = ::core::ptr::null_mut::<zend_string>();
         return (*op).value.str_0 as *mut zend_string;
@@ -9547,8 +9517,7 @@ unsafe extern "C" fn i_zend_is_true(mut op: *const zval) -> bool {
                                 *mut zval,
                                 ::core::ffi::c_int,
                             ) -> zend_result,
-                    )) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                    ))
                 {
                     return true;
                 } else {
@@ -9786,7 +9755,6 @@ unsafe extern "C" fn zend_object_release(mut obj: *mut zend_object) {
         & (0xfffffc00 as uint32_t
             | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int)
                 << 0 as ::core::ffi::c_int) as uint32_t) == 0 as uint32_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         gc_possible_root(obj as *mut zend_refcounted);
     }

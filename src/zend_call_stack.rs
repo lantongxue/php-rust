@@ -1195,8 +1195,7 @@ unsafe extern "C" fn zend_call_stack_limit(
     }
     base = (base as *mut int8_t).offset(-(size as isize)) as *mut ::core::ffi::c_void;
     if ((18446744073709551615 as uintptr_t).wrapping_sub(base as uintptr_t)
-        < reserved_size as uintptr_t) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        < reserved_size as uintptr_t)
     {
         return UINTPTR_MAX as *mut ::core::ffi::c_void;
     }

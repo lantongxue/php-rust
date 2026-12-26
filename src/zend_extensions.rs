@@ -1669,9 +1669,7 @@ pub unsafe extern "C" fn zend_init_internal_run_time_cache() {
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 ce = (*_z).value.ptr as *mut zend_class_entry;
                 functions = functions
@@ -1771,9 +1769,7 @@ pub unsafe extern "C" fn zend_init_internal_run_time_cache() {
             {
                 _z_0 = (*_z_0).value.zv as *mut zval;
             }
-            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
             {
                 zif = (*_z_0).value.ptr as *mut zend_internal_function;
                 if !((*zif).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION)
@@ -1823,9 +1819,7 @@ pub unsafe extern "C" fn zend_init_internal_run_time_cache() {
             {
                 _z_1 = (*_z_1).value.zv as *mut zval;
             }
-            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_1) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_1) as ::core::ffi::c_int)))
             {
                 ce = (*_z_1).value.ptr as *mut zend_class_entry;
                 let mut __ht_2: *const HashTable = &raw mut (*ce).function_table;
@@ -1844,9 +1838,7 @@ pub unsafe extern "C" fn zend_init_internal_run_time_cache() {
                     {
                         _z_2 = (*_z_2).value.zv as *mut zval;
                     }
-                    if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_2) as ::core::ffi::c_int))
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0)
+                    if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_2) as ::core::ffi::c_int)))
                     {
                         zif = (*_z_2).value.ptr as *mut zend_internal_function;
                         if !((*zif).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION)

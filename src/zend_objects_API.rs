@@ -1541,8 +1541,7 @@ pub unsafe extern "C" fn zend_objects_store_put(mut object: *mut zend_object) {
     if executor_globals.objects_store.free_list_head != -(1 as ::core::ffi::c_int)
         && (executor_globals.flags as ::core::ffi::c_int
             & (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-            == 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+            == 0)
     {
         handle = executor_globals.objects_store.free_list_head;
         executor_globals.objects_store.free_list_head =
@@ -1552,8 +1551,6 @@ pub unsafe extern "C" fn zend_objects_store_put(mut object: *mut zend_object) {
                 .offset(handle as isize) as intptr_t
                 >> 1 as ::core::ffi::c_int) as ::core::ffi::c_int;
     } else if (executor_globals.objects_store.top == executor_globals.objects_store.size)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         zend_objects_store_put_cold(object);
         return;
@@ -1572,8 +1569,6 @@ pub unsafe extern "C" fn zend_objects_store_put(mut object: *mut zend_object) {
 #[no_mangle]
 pub unsafe extern "C" fn zend_objects_store_del(mut object: *mut zend_object) {
     if (crate::zend_type_core::value_is_one(zval_gc_type((*object).gc.u.type_info) as ::core::ffi::c_int))
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         return;
     }
@@ -1645,9 +1640,7 @@ pub unsafe extern "C" fn zend_get_property_info_for_slot_slow(
         if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             prop_info = (*_z).value.ptr as *mut zend_property_info;
             if (*prop_info).offset as uintptr_t == offset {

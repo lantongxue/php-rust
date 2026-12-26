@@ -2182,8 +2182,6 @@ pub unsafe extern "C" fn _smart_string_alloc(mut str: *mut smart_string, mut len
                     * 1024 as ::core::ffi::c_int
                     * 1024 as ::core::ffi::c_int) as size_t)
                     .wrapping_sub((0 as ::core::ffi::c_int + 1 as ::core::ffi::c_int) as size_t))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
             {
                 (*str).c =
                     _emalloc_large((*str).a.wrapping_add(1 as size_t)) as *mut ::core::ffi::c_char;

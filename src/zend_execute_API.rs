@@ -2009,8 +2009,7 @@ unsafe extern "C" fn zend_check_arg_send_type(
     if (arg_num >= (*zf).common.num_args) {
         if ((*zf).common.fn_flags
             & ((1 as ::core::ffi::c_int) << 14 as ::core::ffi::c_int) as uint32_t
-            == 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+            == 0 as uint32_t)
         {
             return false;
         }
@@ -2022,8 +2021,7 @@ unsafe extern "C" fn zend_check_arg_send_type(
         >> 25 as ::core::ffi::c_int
         & 3 as uint32_t
         & mask
-        != 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0;
+        != 0 as uint32_t);
 }
 pub const ZEND_COMPILE_DEFAULT_FOR_EVAL: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline(always)]
@@ -2044,8 +2042,7 @@ unsafe extern "C" fn zend_call_known_fcc(
     let mut func: *mut zend_function = (*fcc).function_handler;
     if ((*func).common.fn_flags
         & ((1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int) as uint32_t
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        != 0)
     {
         func = (if false {
             if ::core::mem::size_of::<zend_function>() as usize <= 8 as usize {
@@ -2774,8 +2771,7 @@ unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted) {
     if ((*ref_0).gc.u.type_info
         == (10 as ::core::ffi::c_int
             | ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int)
-            as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+            as uint32_t)
     {
         let mut zv: *mut zval = &raw mut (*(ref_0 as *mut zend_reference)).val;
         if !(crate::zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE))
@@ -3138,9 +3134,7 @@ pub unsafe extern "C" fn zend_shutdown_executor_values(mut fast_shutdown: bool) 
                 {
                     _z = (*_z).value.zv as *mut zval;
                 }
-                if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0)
+                if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
                 {
                     key = (*_p).key as *mut zend_string;
                     zv = _z;
@@ -3211,9 +3205,7 @@ pub unsafe extern "C" fn zend_shutdown_executor_values(mut fast_shutdown: bool) 
             {
                 _z_0 = (*_z_0).value.zv as *mut zval;
             }
-            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
             {
                 zv = _z_0;
                 let mut op_array: *mut zend_op_array = (*zv).value.ptr as *mut zend_op_array;
@@ -3265,9 +3257,7 @@ pub unsafe extern "C" fn zend_shutdown_executor_values(mut fast_shutdown: bool) 
             {
                 _z_1 = (*_z_1).value.zv as *mut zval;
             }
-            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_1) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_1) as ::core::ffi::c_int)))
             {
                 zv = _z_1;
                 let mut ce: *mut zend_class_entry = (*zv).value.ptr as *mut zend_class_entry;
@@ -3657,9 +3647,7 @@ pub unsafe extern "C" fn shutdown_executor() {
                 {
                     _z = (*_z).value.zv as *mut zval;
                 }
-                if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0)
+                if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
                 {
                     key = (*_p).key as *mut zend_string;
                     zv = _z;
@@ -3711,9 +3699,7 @@ pub unsafe extern "C" fn shutdown_executor() {
                 {
                     _z_0 = (*_z_0).value.zv as *mut zval;
                 }
-                if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0)
+                if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
                 {
                     key = (*_p_0).key as *mut zend_string;
                     zv = _z_0;
@@ -4478,8 +4464,6 @@ pub unsafe extern "C" fn zend_call_function(
             arg = (*fci).params.offset(i as isize) as *mut zval;
             must_wrap = false;
             if (crate::zend_type_core::value_is_zero(zval_get_type(arg) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
             {
                 (*param).u1.type_info = IS_UNDEF as uint32_t;
                 (*call).This.u1.type_info |=
@@ -4491,8 +4475,6 @@ pub unsafe extern "C" fn zend_call_function(
                     ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t,
                 ) {
                     if !(zval_get_type(arg) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0
                     {
                         if !zend_check_arg_send_type(
                             func,
@@ -4687,9 +4669,7 @@ pub unsafe extern "C" fn zend_call_function(
                         _z = (*_z).value.zv as *mut zval;
                     }
                 }
-                if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0)
+                if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
                 {
                     name = __key;
                     arg_0 = _z;
@@ -4734,8 +4714,6 @@ pub unsafe extern "C" fn zend_call_function(
                         ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t,
                     ) {
                         if !(zval_get_type(arg_0) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                            as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
                         {
                             if !zend_check_arg_send_type(
                                 func,
@@ -4930,8 +4908,7 @@ pub unsafe extern "C" fn zend_call_function(
         4127803603908737533 => {
             if ((*call).This.u1.type_info
                 & ((1 as ::core::ffi::c_int) << 26 as ::core::ffi::c_int) as uint32_t
-                != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+                != 0)
             {
                 (*call).prev_execute_data = ::core::ptr::null_mut::<zend_execute_data>();
                 if zend_handle_undef_args(call as *mut zend_execute_data) as ::core::ffi::c_int
@@ -4945,8 +4922,7 @@ pub unsafe extern "C" fn zend_call_function(
             }
             if ((*func).op_array.fn_flags
                 & ((1 as ::core::ffi::c_int) << 22 as ::core::ffi::c_int) as uint32_t
-                != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+                != 0)
             {
                 let mut call_info_0: uint32_t = 0;
                 zend_gc_addref(
@@ -5006,8 +4982,7 @@ pub unsafe extern "C" fn zend_call_function(
                 zend_vm_stack_free_args(call as *mut zend_execute_data);
                 if ((*call).This.u1.type_info
                     & ((1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int) as uint32_t
-                    != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                    != 0)
                 {
                     zend_array_release((*call).extra_named_params as *mut zend_array);
                 }
@@ -5019,15 +4994,12 @@ pub unsafe extern "C" fn zend_call_function(
             if zend_atomic_bool_exchange_ex(
                 &raw mut executor_globals.vm_interrupt,
                 false,
-            ) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            )
             {
                 if zend_atomic_bool_load_ex(&raw mut executor_globals.timed_out) {
                     zend_timeout();
                 } else if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
                     != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
                 {
                     zend_handle_delayed_oom();
                     zval_ptr_dtor((*fci).retval as *mut zval);
@@ -5040,15 +5012,13 @@ pub unsafe extern "C" fn zend_call_function(
             }
             if ((*call).This.u1.type_info
                 & ((1 as ::core::ffi::c_int) << 21 as ::core::ffi::c_int) as uint32_t
-                != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+                != 0)
             {
                 zend_object_release((*call).This.value.obj as *mut zend_object);
             }
             executor_globals.fake_scope = orig_fake_scope;
             zend_vm_stack_free_call_frame(call as *mut zend_execute_data);
-            if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             {
                 if crate::zend_type_core::ptr_is_absent(executor_globals.current_execute_data.is_null()) as ::core::ffi::c_int
                     as ::core::ffi::c_long
@@ -5224,8 +5194,7 @@ pub unsafe extern "C" fn zend_call_method_if_exists(
         ::core::ptr::null_mut::<*mut zend_string>(),
         &raw mut fcc,
         ::core::ptr::null_mut::<*mut ::core::ffi::c_char>(),
-    ) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+    )
     {
         (*retval).u1.type_info = IS_UNDEF as uint32_t;
         return FAILURE;
@@ -5318,8 +5287,7 @@ pub unsafe extern "C" fn zend_lookup_class_ex(
         }
         ce = (*zv).value.ptr as *mut zend_class_entry;
         if ((*ce).ce_flags & ((1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int) as uint32_t
-            == 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+            == 0)
         {
             if crate::zend_type_core::lookup_unlinked_allowed(
                 flags,
@@ -6154,8 +6122,7 @@ pub unsafe extern "C" fn zend_fetch_class(
             }
             4 => {
                 fetch_sub_type = zend_get_class_fetch_type(class_name);
-                if !((crate::zend_type_core::value_is_nonzero(fetch_sub_type)) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0)
+                if !((crate::zend_type_core::value_is_nonzero(fetch_sub_type)))
                 {
                     break;
                 }
@@ -6205,8 +6172,7 @@ pub unsafe extern "C" fn zend_fetch_class_with_scope(
                 );
                 return ::core::ptr::null_mut::<zend_class_entry>();
             }
-            if crate::zend_type_core::ptr_is_absent((*scope).c2rust_unnamed.parent.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            if crate::zend_type_core::ptr_is_absent((*scope).c2rust_unnamed.parent.is_null())
             {
                 zend_throw_or_error(
                     fetch_type as ::core::ffi::c_int,

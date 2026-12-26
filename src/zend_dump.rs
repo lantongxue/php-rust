@@ -1334,9 +1334,7 @@ pub unsafe extern "C" fn zend_dump_ht(mut ht: *mut HashTable) {
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             index = __h;
             key = __key;
@@ -2703,9 +2701,7 @@ pub unsafe extern "C" fn zend_dump_op(
                         _z = (*_z).value.zv as *mut zval;
                     }
                 }
-                if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0)
+                if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
                 {
                     num_key = __h;
                     key = __key;

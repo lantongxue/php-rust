@@ -1701,8 +1701,6 @@ unsafe extern "C" fn zend_parse_arg_object(
         *dest = arg;
     } else if crate::zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (crate::zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         *dest = ::core::ptr::null_mut::<zval>();
     } else {
@@ -1718,8 +1716,6 @@ unsafe extern "C" fn zend_parse_arg_zval_deref(
 ) {
     *dest = if crate::zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (crate::zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         ::core::ptr::null_mut::<zval>()
     } else {
@@ -1761,8 +1757,7 @@ unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted) {
     if ((*ref_0).gc.u.type_info
         == (10 as ::core::ffi::c_int
             | ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int)
-            as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+            as uint32_t)
     {
         let mut zv: *mut zval = &raw mut (*(ref_0 as *mut zend_reference)).val;
         if !(crate::zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE))
@@ -1775,8 +1770,7 @@ unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted) {
         & (0xfffffc00 as uint32_t
             | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int)
                 as uint32_t)
-        == 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        == 0 as uint32_t)
     {
         gc_possible_root(ref_0);
     }
@@ -1856,8 +1850,7 @@ unsafe extern "C" fn zend_vm_stack_push_call_frame_ex(
     if (used_stack as size_t
         > (executor_globals.vm_stack_end as *mut ::core::ffi::c_char)
             .offset_from(call as *mut ::core::ffi::c_char) as ::core::ffi::c_long
-            as size_t) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+            as size_t)
     {
         call = zend_vm_stack_extend(used_stack as size_t) as *mut zend_execute_data;
         zend_vm_init_call_frame(
@@ -1919,8 +1912,6 @@ unsafe extern "C" fn zend_vm_stack_free_extra_args_ex(
     mut call: *mut zend_execute_data,
 ) {
     if (call_info & ((1 as ::core::ffi::c_int) << 19 as ::core::ffi::c_int) as uint32_t != 0)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         let mut count: uint32_t = (*call)
             .This
@@ -1953,8 +1944,6 @@ unsafe extern "C" fn zend_vm_stack_free_call_frame_ex(
     mut call: *mut zend_execute_data,
 ) {
     if (call_info & ((1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int) as uint32_t != 0)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         let mut p: zend_vm_stack = executor_globals.vm_stack;
         let mut prev: zend_vm_stack = (*p).prev;
@@ -1978,8 +1967,7 @@ unsafe extern "C" fn zend_object_release(mut obj: *mut zend_object) {
         & (0xfffffc00 as uint32_t
             | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int)
                 as uint32_t)
-        == 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        == 0 as uint32_t)
     {
         gc_possible_root(obj as *mut zend_refcounted);
     }
@@ -2233,8 +2221,7 @@ unsafe extern "C" fn zend_generator_cleanup_unfinished_execution(
     if (*execute_data).opline != (*op_array).opcodes as *const zend_op {
         let mut op_num: uint32_t = (*execute_data).opline.offset_from((*op_array).opcodes)
             as ::core::ffi::c_long as uint32_t;
-        if crate::zend_type_core::ptr_is_present((*generator).frozen_call_stack.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if crate::zend_type_core::ptr_is_present((*generator).frozen_call_stack.is_null())
         {
             let mut save_ex: *mut zend_execute_data = (*generator).execute_data;
             (*generator).execute_data = execute_data;
@@ -2296,8 +2283,6 @@ unsafe extern "C" fn zend_generator_remove_child(
             let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
             while crate::zend_type_core::value_is_positive(_count) {
                 if (crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
                 {
                     _z = (_z as *mut ::core::ffi::c_char).offset(_size as isize) as *mut zval;
                     _count = _count.wrapping_sub(1);
@@ -2332,13 +2317,11 @@ unsafe extern "C" fn clear_link_to_root(mut generator: *mut zend_generator) {
 }
 #[inline]
 unsafe extern "C" fn check_node_running_in_fiber(mut generator: *mut zend_generator) -> bool {
-    if (crate::zend_type_core::flags_any_set((*generator).flags as ::core::ffi::c_int, ZEND_GENERATOR_IN_FIBER as ::core::ffi::c_int)) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+    if (crate::zend_type_core::flags_any_set((*generator).flags as ::core::ffi::c_int, ZEND_GENERATOR_IN_FIBER as ::core::ffi::c_int))
     {
         return true_0 != 0;
     }
-    if (crate::zend_type_core::value_is_zero((*generator).node.children)) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+    if (crate::zend_type_core::value_is_zero((*generator).node.children))
     {
         return false_0 != 0;
     }
@@ -2357,9 +2340,7 @@ unsafe extern "C" fn check_node_running_in_fiber(mut generator: *mut zend_genera
     );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while crate::zend_type_core::value_is_positive(_count) {
-        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             child = (*_z).value.ptr as *mut zend_generator;
             if check_node_running_in_fiber(child) {
@@ -2388,8 +2369,7 @@ unsafe extern "C" fn zend_generator_dtor_storage(mut object: *mut zend_object) {
         }
     }
     if (zval_get_type(&raw mut (*generator).values) as ::core::ffi::c_int
-        != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        != 0 as ::core::ffi::c_int)
     {
         zval_ptr_dtor(&raw mut (*generator).values);
         (*generator).values.u1.type_info = IS_UNDEF as uint32_t;
@@ -2406,8 +2386,7 @@ unsafe extern "C" fn zend_generator_dtor_storage(mut object: *mut zend_object) {
     if crate::zend_type_core::ptr_is_absent(ex.is_null())
         || ((*(*ex).func).op_array.fn_flags
             & ((1 as ::core::ffi::c_int) << 15 as ::core::ffi::c_int) as uint32_t
-            == 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+            == 0)
         || crate::zend_type_core::value_is_nonzero(compiler_globals.unclean_shutdown as ::core::ffi::c_int)
     {
         zend_generator_close(generator, false);
@@ -2534,13 +2513,11 @@ unsafe extern "C" fn zend_generator_free_storage(mut object: *mut zend_object) {
     zval_ptr_dtor(&raw mut (*generator).value);
     zval_ptr_dtor(&raw mut (*generator).key);
     if !(zval_get_type(&raw mut (*generator).retval) as ::core::ffi::c_int
-        == 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        == 0 as ::core::ffi::c_int)
     {
         zval_ptr_dtor(&raw mut (*generator).retval);
     }
-    if ((*generator).node.children > 1 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+    if ((*generator).node.children > 1 as uint32_t)
     {
         zend_hash_destroy((*generator).node.child.ht);
         _efree((*generator).node.child.ht as *mut ::core::ffi::c_void);
@@ -2581,8 +2558,7 @@ unsafe extern "C" fn zend_generator_get_gc(
     if crate::zend_type_core::ptr_is_absent(execute_data.is_null()) {
         if ((*(*generator).func).common.fn_flags
             & ((1 as ::core::ffi::c_int) << 22 as ::core::ffi::c_int) as uint32_t
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+            != 0)
         {
             let mut gc_buffer: *mut zend_get_gc_buffer = zend_get_gc_buffer_create();
             zend_get_gc_buffer_add_zval(gc_buffer, &raw mut (*generator).value);
@@ -2753,8 +2729,7 @@ unsafe extern "C" fn zend_generator_throw_exception(
         zend_rethrow_exception(executor_globals.current_execute_data as *mut zend_execute_data);
     }
     if (zval_get_type(&raw mut (*generator).values) as ::core::ffi::c_int
-        != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        != 0 as ::core::ffi::c_int)
     {
         zval_ptr_dtor(&raw mut (*generator).values);
         (*generator).values.u1.type_info = IS_UNDEF as uint32_t;
@@ -2913,8 +2888,7 @@ pub unsafe extern "C" fn zend_generator_update_current(
     if crate::zend_type_core::ptr_is_absent(executor_globals.exception.is_null())
         && (zval_gc_flags((*generator).std.gc.u.type_info)
             & ((1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int) as uint32_t
-            == 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+            == 0 as uint32_t)
     {
         let mut yield_from: *mut zend_op = (*(*new_root).execute_data).opline as *mut zend_op;
         if (*yield_from).opcode as ::core::ffi::c_int == ZEND_YIELD_FROM {
@@ -3080,8 +3054,7 @@ unsafe extern "C" fn zend_generator_get_next_delegated_value(
             (*(*iter).funcs)
                 .move_forward
                 .expect("non-null function pointer")(iter as *mut zend_object_iterator);
-            if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             {
                 current_block = 5192072679463278599;
             } else {
@@ -3179,8 +3152,7 @@ pub unsafe extern "C" fn zend_generator_resume(mut orig_generator: *mut zend_gen
             );
             return;
         }
-        if (crate::zend_type_core::flags_any_set((*delegator).flags as ::core::ffi::c_int, ZEND_GENERATOR_DO_INIT as ::core::ffi::c_int)) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (crate::zend_type_core::flags_any_set((*delegator).flags as ::core::ffi::c_int, ZEND_GENERATOR_DO_INIT as ::core::ffi::c_int))
         {
             (*delegator).flags = ((*delegator).flags as ::core::ffi::c_int
                 & !(ZEND_GENERATOR_DO_INIT as ::core::ffi::c_int))
@@ -3220,8 +3192,7 @@ pub unsafe extern "C" fn zend_generator_resume(mut orig_generator: *mut zend_gen
             | ZEND_GENERATOR_CURRENTLY_RUNNING as ::core::ffi::c_int)
             as uint8_t;
         if !(zval_get_type(&raw mut (*generator).values) as ::core::ffi::c_int
-            == 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+            == 0 as ::core::ffi::c_int)
         {
             if (zend_generator_get_next_delegated_value(generator) as ::core::ffi::c_int
                 == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int
@@ -3241,8 +3212,7 @@ pub unsafe extern "C" fn zend_generator_resume(mut orig_generator: *mut zend_gen
                 return;
             }
         }
-        if crate::zend_type_core::ptr_is_present((*generator).frozen_call_stack.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if crate::zend_type_core::ptr_is_present((*generator).frozen_call_stack.is_null())
         {
             zend_generator_restore_call_stack(generator);
         }
@@ -3321,8 +3291,6 @@ pub unsafe extern "C" fn zend_generator_resume(mut orig_generator: *mut zend_gen
 #[inline]
 unsafe extern "C" fn zend_generator_ensure_initialized(mut generator: *mut zend_generator) {
     if (crate::zend_type_core::value_is_zero(zval_get_type(&raw mut (*generator).value) as ::core::ffi::c_int))
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
         && crate::zend_type_core::ptr_is_present((*generator).execute_data.is_null())
         && crate::zend_type_core::ptr_is_absent((*generator).node.parent.is_null())
     {
@@ -3405,8 +3373,6 @@ pub unsafe extern "C" fn zim_Generator_current(
     root = zend_generator_get_current(generator);
     if (crate::zend_type_core::ptr_is_present((*generator).execute_data.is_null())
         && crate::zend_type_core::value_is_nonzero(zval_get_type(&raw mut (*root).value) as ::core::ffi::c_int))
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         let mut _z3: *mut zval = &raw mut (*root).value;
         if crate::zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
@@ -3450,8 +3416,6 @@ pub unsafe extern "C" fn zim_Generator_key(
     root = zend_generator_get_current(generator);
     if (crate::zend_type_core::ptr_is_present((*generator).execute_data.is_null())
         && crate::zend_type_core::value_is_nonzero(zval_get_type(&raw mut (*root).key) as ::core::ffi::c_int))
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         let mut _z3: *mut zval = &raw mut (*root).key;
         if crate::zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
@@ -3646,8 +3610,7 @@ pub unsafe extern "C" fn zim_Generator_throw(
                     &raw mut exception,
                     zend_ce_throwable,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     if crate::zend_type_core::ptr_is_present(zend_ce_throwable.is_null()) {
                         _error =
@@ -3851,8 +3814,6 @@ unsafe extern "C" fn zend_generator_iterator_get_key(
     zend_generator_ensure_initialized(generator);
     root = zend_generator_get_current(generator);
     if (crate::zend_type_core::value_is_nonzero(zval_get_type(&raw mut (*root).key) as ::core::ffi::c_int))
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         let mut zv: *mut zval = &raw mut (*root).key;
         let mut _z3: *mut zval = zv;

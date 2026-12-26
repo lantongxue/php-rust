@@ -2021,8 +2021,6 @@ unsafe extern "C" fn instanceof_function(
 #[inline(always)]
 unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
     return if (zval_get_type(op) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         (*op).value.lval
     } else {
@@ -2032,8 +2030,6 @@ unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
 #[inline(always)]
 unsafe extern "C" fn zval_get_string(mut op: *mut zval) -> *mut zend_string {
     return if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         zend_string_copy((*op).value.str_0 as *mut zend_string) as *mut zend_string
     } else {
@@ -2172,8 +2168,7 @@ unsafe extern "C" fn zend_object_release(mut obj: *mut zend_object) {
         & (0xfffffc00 as uint32_t
             | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int)
                 as uint32_t)
-        == 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        == 0 as uint32_t)
     {
         gc_possible_root(obj as *mut zend_refcounted);
     }
@@ -3089,8 +3084,6 @@ pub unsafe extern "C" fn zim_Exception___wakeup(
         &raw mut value,
     ) as *mut zval;
     if (zval_get_type(pvalue) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         pvalue = &raw mut (*(*pvalue).value.ref_0).val as *mut zval;
     }
@@ -3114,8 +3107,6 @@ pub unsafe extern "C" fn zim_Exception___wakeup(
         &raw mut value,
     ) as *mut zval;
     if (zval_get_type(pvalue) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         pvalue = &raw mut (*(*pvalue).value.ref_0).val as *mut zval;
     }
@@ -3668,9 +3659,7 @@ unsafe extern "C" fn _build_trace_string(
                         _z = (*_z).value.zv as *mut zval;
                     }
                 }
-                if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0)
+                if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
                 {
                     name = __key;
                     arg = _z;
@@ -3738,9 +3727,7 @@ pub unsafe extern "C" fn zend_trace_to_string(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             index = __h;
             frame = _z;
@@ -4061,8 +4048,6 @@ pub unsafe extern "C" fn zim_Exception___toString(
             &raw mut rv,
         ) as *mut zval;
         if (zval_get_type(exception) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
         {
             exception = &raw mut (*(*exception).value.ref_0).val as *mut zval;
         }
@@ -4097,8 +4082,6 @@ pub unsafe extern "C" fn zim_Exception___toString(
             &raw mut rv,
         ) as *mut zval;
         if (zval_get_type(exception) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
         {
             exception = &raw mut (*(*exception).value.ref_0).val as *mut zval;
         }

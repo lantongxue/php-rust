@@ -5458,9 +5458,7 @@ unsafe extern "C" fn zend_ssa_rename(
     let mut work_use_heap: bool = false;
     work_use_heap = ((::core::mem::size_of::<::core::ffi::c_int>() as usize)
         .wrapping_mul((*ssa).cfg.blocks_count as usize)
-        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0;
+        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize);
     work.buf = (if crate::zend_type_core::value_is_nonzero(work_use_heap as ::core::ffi::c_int) {
         if false {
             if (::core::mem::size_of::<::core::ffi::c_int>() as usize)
@@ -5648,9 +5646,7 @@ unsafe extern "C" fn zend_ssa_rename(
     let mut save_vars_top: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
     save_vars_use_heap = ((::core::mem::size_of::<*mut ::core::ffi::c_int>() as usize)
         .wrapping_mul(((*ssa).cfg.blocks_count + 1 as ::core::ffi::c_int) as usize)
-        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0;
+        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize);
     let mut save_vars: *mut *mut ::core::ffi::c_int = (if save_vars_use_heap as ::core::ffi::c_int
         != 0
     {
@@ -6146,9 +6142,7 @@ pub unsafe extern "C" fn zend_build_ssa(
     dfg_use_heap = ((set_size as usize)
         .wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
         .wrapping_mul((blocks_count * 4 as ::core::ffi::c_int + 1 as ::core::ffi::c_int) as usize)
-        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0;
+        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize);
     dfg.tmp = (if crate::zend_type_core::value_is_nonzero(dfg_use_heap as ::core::ffi::c_int) {
         if false {
             if (set_size as usize)
@@ -6518,9 +6512,7 @@ pub unsafe extern "C" fn zend_build_ssa(
     }
     var_use_heap = ((::core::mem::size_of::<::core::ffi::c_int>() as usize)
         .wrapping_mul(((*op_array).last_var as uint32_t).wrapping_add((*op_array).T) as usize)
-        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0;
+        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize);
     var = (if crate::zend_type_core::value_is_nonzero(var_use_heap as ::core::ffi::c_int) {
         if false {
             if (::core::mem::size_of::<::core::ffi::c_int>() as usize).wrapping_mul(
@@ -7860,8 +7852,6 @@ unsafe extern "C" fn zend_arena_alloc(
         .wrapping_sub(1 as size_t)
         & ZEND_MM_ALIGNMENT_MASK;
     if (size <= (*arena).end.offset_from(ptr) as ::core::ffi::c_long as size_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         (*arena).ptr = ptr.offset(size as isize);
     } else {

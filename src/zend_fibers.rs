@@ -1532,8 +1532,6 @@ unsafe extern "C" fn zend_parse_arg_object(
         *dest = arg;
     } else if crate::zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (crate::zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         *dest = ::core::ptr::null_mut::<zval>();
     } else {
@@ -1552,8 +1550,6 @@ unsafe extern "C" fn zend_parse_arg_func(
 ) -> bool {
     if crate::zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (crate::zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         (*dest_fci).size = 0 as size_t;
         (*dest_fcc).function_handler = ::core::ptr::null_mut::<zend_function>();
@@ -1566,8 +1562,7 @@ unsafe extern "C" fn zend_parse_arg_func(
         ::core::ptr::null_mut::<*mut zend_string>(),
         error,
     ) as ::core::ffi::c_int
-        != SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        != SUCCESS as ::core::ffi::c_int)
     {
         return false;
     }
@@ -1584,8 +1579,6 @@ unsafe extern "C" fn zend_parse_arg_zval_deref(
 ) {
     *dest = if crate::zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (crate::zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         ::core::ptr::null_mut::<zval>()
     } else {
@@ -1735,8 +1728,7 @@ unsafe extern "C" fn zend_object_release(mut obj: *mut zend_object) {
         & (0xfffffc00 as uint32_t
             | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int)
                 as uint32_t)
-        == 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        == 0 as uint32_t)
     {
         gc_possible_root(obj as *mut zend_refcounted);
     }
@@ -2081,8 +2073,6 @@ pub unsafe extern "C" fn zend_fiber_switch_context(mut transfer: *mut zend_fiber
     (*to).status = ZEND_FIBER_STATUS_RUNNING;
     if ((*from).status as ::core::ffi::c_uint
         == ZEND_FIBER_STATUS_RUNNING as ::core::ffi::c_int as ::core::ffi::c_uint)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         (*from).status = ZEND_FIBER_STATUS_SUSPENDED;
     }
@@ -2281,8 +2271,7 @@ unsafe extern "C" fn zend_fiber_switch_to(
         transfer.value.u1.type_info = IS_NULL as uint32_t;
     }
     zend_fiber_switch_context(&raw mut transfer);
-    if (crate::zend_type_core::flags_any_set(transfer.flags as ::core::ffi::c_int, ZEND_FIBER_TRANSFER_FLAG_BAILOUT as ::core::ffi::c_int)) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+    if (crate::zend_type_core::flags_any_set(transfer.flags as ::core::ffi::c_int, ZEND_FIBER_TRANSFER_FLAG_BAILOUT as ::core::ffi::c_int))
     {
         executor_globals.active_fiber = ::core::ptr::null_mut::<zend_fiber>();
         _zend_bailout(
@@ -2688,8 +2677,7 @@ pub unsafe extern "C" fn zim_Fiber___construct(
                     false,
                     &raw mut _error,
                     true,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     if crate::zend_type_core::ptr_is_absent(_error.is_null()) {
                         _expected_type = (if false {
@@ -2719,8 +2707,7 @@ pub unsafe extern "C" fn zim_Fiber___construct(
     if ((*fiber).context.status as ::core::ffi::c_uint
         != ZEND_FIBER_STATUS_INIT as ::core::ffi::c_int as ::core::ffi::c_uint
         || zval_get_type(&raw mut (*fiber).fci.function_name) as ::core::ffi::c_int
-            != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+            != 0 as ::core::ffi::c_int)
     {
         zend_throw_error(
             zend_ce_fiber_error as *mut zend_class_entry,
@@ -2883,8 +2870,6 @@ pub unsafe extern "C" fn zim_Fiber_suspend(
         return;
     }
     if (crate::zend_type_core::flags_any_set((*fiber).flags as ::core::ffi::c_int, ZEND_FIBER_FLAG_DESTROYED as ::core::ffi::c_int))
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         zend_throw_error(
             zend_ce_fiber_error as *mut zend_class_entry,
@@ -2976,8 +2961,7 @@ pub unsafe extern "C" fn zim_Fiber_resume(
     fiber = (*execute_data).This.value.obj as *mut zend_fiber;
     if ((*fiber).context.status as ::core::ffi::c_uint
         != ZEND_FIBER_STATUS_SUSPENDED as ::core::ffi::c_int as ::core::ffi::c_uint
-        || crate::zend_type_core::ptr_is_present((*fiber).caller.is_null())) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        || crate::zend_type_core::ptr_is_present((*fiber).caller.is_null()))
     {
         zend_throw_error(
             zend_ce_fiber_error as *mut zend_class_entry,
@@ -3042,8 +3026,7 @@ pub unsafe extern "C" fn zim_Fiber_throw(
                     &raw mut exception,
                     zend_ce_throwable,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     if crate::zend_type_core::ptr_is_present(zend_ce_throwable.is_null()) {
                         _error =
@@ -3082,8 +3065,7 @@ pub unsafe extern "C" fn zim_Fiber_throw(
     fiber = (*execute_data).This.value.obj as *mut zend_fiber;
     if ((*fiber).context.status as ::core::ffi::c_uint
         != ZEND_FIBER_STATUS_SUSPENDED as ::core::ffi::c_int as ::core::ffi::c_uint
-        || crate::zend_type_core::ptr_is_present((*fiber).caller.is_null())) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        || crate::zend_type_core::ptr_is_present((*fiber).caller.is_null()))
     {
         zend_throw_error(
             zend_ce_fiber_error as *mut zend_class_entry,

@@ -1518,8 +1518,6 @@ unsafe extern "C" fn zend_parse_arg_obj(
         *dest = (*arg).value.obj as *mut zend_object;
     } else if crate::zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (crate::zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         *dest = ::core::ptr::null_mut::<zend_object>();
     } else {
@@ -1678,8 +1676,7 @@ unsafe extern "C" fn i_zend_is_true(mut op: *const zval) -> bool {
                                 *mut zval,
                                 ::core::ffi::c_int,
                             ) -> zend_result,
-                    )) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                    ))
                 {
                     return true;
                 } else {
@@ -1888,9 +1885,7 @@ unsafe extern "C" fn zend_weakref_unref(
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 tagged_ptr = (*_z).value.ptr;
                 zend_weakref_unref_single(
@@ -2246,9 +2241,7 @@ unsafe extern "C" fn zend_weakrefs_hash_clean_ex(
         if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             obj_key = (*_p).h;
             zend_weakref_unregister(
@@ -2338,9 +2331,7 @@ unsafe extern "C" fn zend_weakref_find(
                 {
                     _z = (*_z).value.zv as *mut zval;
                 }
-                if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0)
+                if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
                 {
                     tagged_ptr = (*_z).value.ptr;
                     if tagged_ptr as uintptr_t & 3 as ::core::ffi::c_int as uintptr_t
@@ -2511,8 +2502,7 @@ pub unsafe extern "C" fn zim_WeakReference_create(
                     &raw mut referent,
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_OBJECT_OR_NULL as ::core::ffi::c_int
@@ -2584,8 +2574,6 @@ unsafe extern "C" fn zend_weakmap_read_dimension(
         return ::core::ptr::null_mut::<zval>();
     }
     if (zval_get_type(offset) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         offset = &raw mut (*(*offset).value.ref_0).val as *mut zval;
     }
@@ -2716,8 +2704,6 @@ unsafe extern "C" fn zend_weakmap_write_dimension(
         return;
     }
     if (zval_get_type(offset) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         offset = &raw mut (*(*offset).value.ref_0).val as *mut zval;
     }
@@ -2771,8 +2757,6 @@ unsafe extern "C" fn zend_weakmap_has_dimension(
     mut check_empty: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     if (zval_get_type(offset) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         offset = &raw mut (*(*offset).value.ref_0).val as *mut zval;
     }
@@ -2802,8 +2786,6 @@ unsafe extern "C" fn zend_weakmap_unset_dimension(
     mut offset: *mut zval,
 ) {
     if (zval_get_type(offset) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         offset = &raw mut (*(*offset).value.ref_0).val as *mut zval;
     }
@@ -2941,9 +2923,7 @@ unsafe extern "C" fn zend_weakmap_get_properties_for(
         if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             obj_key = (*_p).h;
             val = _z;
@@ -3011,9 +2991,7 @@ pub unsafe extern "C" fn zend_weakmap_get_gc(
         if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             val = _z;
             zend_get_gc_buffer_add_zval(gc_buffer, val as *mut zval);
@@ -3049,9 +3027,7 @@ pub unsafe extern "C" fn zend_weakmap_get_key_entry_gc(
         if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             h = (*_p).h;
             val = _z;
@@ -3089,9 +3065,7 @@ pub unsafe extern "C" fn zend_weakmap_get_entry_gc(
         if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             val = _z;
             zend_get_gc_buffer_add_ptr(gc_buffer, val as *mut ::core::ffi::c_void);
@@ -3133,9 +3107,7 @@ pub unsafe extern "C" fn zend_weakmap_get_object_key_entry_gc(
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 tagged_ptr = (*_z).value.ptr;
                 if tagged_ptr as uintptr_t & 3 as ::core::ffi::c_int as uintptr_t
@@ -3199,9 +3171,7 @@ pub unsafe extern "C" fn zend_weakmap_get_object_entry_gc(
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 tagged_ptr = (*_z).value.ptr;
                 if tagged_ptr as uintptr_t & 3 as ::core::ffi::c_int as uintptr_t
@@ -3256,9 +3226,7 @@ unsafe extern "C" fn zend_weakmap_clone_obj(mut old_object: *mut zend_object) ->
         if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             obj_key = (*_p).h;
             val = _z;

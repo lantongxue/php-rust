@@ -2078,8 +2078,7 @@ unsafe extern "C" fn i_zend_is_true(mut op: *const zval) -> bool {
                                 *mut zval,
                                 ::core::ffi::c_int,
                             ) -> zend_result,
-                    )) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                    ))
                 {
                     return true;
                 } else {
@@ -2204,8 +2203,6 @@ unsafe extern "C" fn zend_arena_alloc(
         .wrapping_sub(1 as size_t)
         & ZEND_MM_ALIGNMENT_MASK;
     if (size <= (*arena).end.offset_from(ptr) as ::core::ffi::c_long as size_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         (*arena).ptr = ptr.offset(size as isize);
     } else {
@@ -3371,8 +3368,6 @@ pub unsafe extern "C" fn zend_user_unserialize(
         u2: C2RustUnnamed { next: 0 },
     };
     if (object_init_ex(object, ce) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         return FAILURE as ::core::ffi::c_int;
     }
@@ -3608,8 +3603,7 @@ unsafe extern "C" fn zend_internal_iterator_ensure_rewound(
             (*(*iter).funcs).rewind.expect("non-null function pointer")(
                 iter as *mut zend_object_iterator,
             );
-            if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             {
                 return FAILURE;
             }

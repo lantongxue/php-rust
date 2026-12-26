@@ -1384,9 +1384,7 @@ pub unsafe extern "C" fn zend_build_dfg(
     let mut worklist: zend_bitset = ::core::ptr::null_mut::<zend_ulong>();
     let mut use_heap: bool = false;
     use_heap = ((worklist_len as usize).wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
-        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0;
+        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize);
     worklist = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
         if false {
             if (worklist_len as usize).wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)

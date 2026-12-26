@@ -1776,8 +1776,6 @@ unsafe extern "C" fn zend_parse_arg_zval_deref(
 ) {
     *dest = if crate::zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (crate::zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         ::core::ptr::null_mut::<zval>()
     } else {
@@ -2394,8 +2392,7 @@ unsafe extern "C" fn zend_vm_stack_push_call_frame_ex(
     if (used_stack as size_t
         > (executor_globals.vm_stack_end as *mut ::core::ffi::c_char)
             .offset_from(call as *mut ::core::ffi::c_char) as ::core::ffi::c_long
-            as size_t) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+            as size_t)
     {
         call = zend_vm_stack_extend(used_stack as size_t) as *mut zend_execute_data;
         zend_vm_init_call_frame(
@@ -2419,8 +2416,6 @@ unsafe extern "C" fn zend_vm_stack_free_call_frame_ex(
     mut call: *mut zend_execute_data,
 ) {
     if (call_info & ((1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int) as uint32_t != 0)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         let mut p: zend_vm_stack = executor_globals.vm_stack;
         let mut prev: zend_vm_stack = (*p).prev;
@@ -2678,8 +2673,7 @@ pub unsafe extern "C" fn zim_Attribute___construct(
                     &raw mut _dummy,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -2924,8 +2918,6 @@ pub unsafe extern "C" fn zim_Deprecated___construct(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !zend_parse_arg_str(_arg, &raw mut message, true, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
                 {
                     _expected_type = (if true {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -3098,8 +3090,6 @@ pub unsafe extern "C" fn zim_NoDiscard___construct(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !zend_parse_arg_str(_arg, &raw mut message, true, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
                 {
                     _expected_type = (if true {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -3159,9 +3149,7 @@ unsafe extern "C" fn get_attribute(
             .arPacked
             .offset((*__ht).nNumUsed as isize);
         while _z != _end {
-            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 attr = (*_z).value.ptr as *mut zend_attribute;
                 if crate::zend_type_core::attribute_match(
@@ -3197,9 +3185,7 @@ unsafe extern "C" fn get_attribute_str(
             .arPacked
             .offset((*__ht).nNumUsed as isize);
         while _z != _end {
-            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 attr = (*_z).value.ptr as *mut zend_attribute;
                 if crate::zend_type_core::attribute_match(
@@ -3656,9 +3642,7 @@ pub unsafe extern "C" fn zend_is_attribute_repeated(
         .arPacked
         .offset((*__ht).nNumUsed as isize);
     while _z != _end {
-        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             other = (*_z).value.ptr as *mut zend_attribute;
             if crate::zend_type_core::attribute_repeated_candidate(
@@ -4143,9 +4127,7 @@ pub unsafe extern "C" fn zend_mark_internal_attribute(
     );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while crate::zend_type_core::value_is_positive(_count) {
-        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             attr = (*_z).value.ptr as *mut zend_attribute;
             if zend_string_equals((*attr).name, (*zend_ce_attribute).name) {

@@ -953,9 +953,7 @@ pub unsafe extern "C" fn zend_optimizer_pass3(
     let mut use_heap: bool = false;
     use_heap = ((::core::mem::size_of::<*mut zend_op>() as usize)
         .wrapping_mul((*op_array).last as usize)
-        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0;
+        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize);
     jmp_hitlist = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
         if false {
             if (::core::mem::size_of::<*mut zend_op>() as usize)

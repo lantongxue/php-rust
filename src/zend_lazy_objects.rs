@@ -1614,8 +1614,7 @@ unsafe extern "C" fn zend_call_known_fcc(
     let mut func: *mut zend_function = (*fcc).function_handler;
     if ((*func).common.fn_flags
         & ((1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int) as uint32_t
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        != 0)
     {
         func = (if false {
             if ::core::mem::size_of::<zend_function>() as usize <= 8 as usize {
@@ -1772,8 +1771,7 @@ unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted) {
     if ((*ref_0).gc.u.type_info
         == (10 as ::core::ffi::c_int
             | ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int)
-            as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+            as uint32_t)
     {
         let mut zv: *mut zval = &raw mut (*(ref_0 as *mut zend_reference)).val;
         if !(crate::zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE))
@@ -1786,8 +1784,7 @@ unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted) {
         & (0xfffffc00 as uint32_t
             | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int)
                 as uint32_t)
-        == 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        == 0 as uint32_t)
     {
         gc_possible_root(ref_0);
     }
@@ -2014,8 +2011,7 @@ pub unsafe extern "C" fn zend_object_make_lazy(
                 | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
                 | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
                 | (1 as ::core::ffi::c_int) << 28 as ::core::ffi::c_int) as uint32_t
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+            != 0)
         {
             let mut zobj: zval = _zval_struct {
                 value: _zend_value { lval: 0 },
@@ -2105,13 +2101,10 @@ pub unsafe extern "C" fn zend_object_make_lazy(
             !(((1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int) << GC_FLAGS_SHIFT) as uint32_t;
         if crate::zend_type_core::ptr_is_present((*obj).properties.is_null()) {
             if (zend_gc_refcount(&raw mut (*(*obj).properties).gc) > 1 as uint32_t)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
             {
                 if (zval_gc_flags((*(*obj).properties).gc.u.type_info)
                     & ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
-                    == 0) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                    == 0)
                 {
                     zend_gc_delref(&raw mut (*(*obj).properties).gc);
                 }
@@ -2397,8 +2390,6 @@ unsafe extern "C" fn zend_lazy_object_init_proxy(mut obj: *mut zend_object) -> *
             | (IS_OBJ_LAZY_UNINITIALIZED | IS_OBJ_LAZY_PROXY))
             as uint32_t;
     } else if (zval_get_type(&raw mut retval) as ::core::ffi::c_int != 8 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         (*obj).extra_flags = ((*obj).extra_flags as ::core::ffi::c_uint
             | (IS_OBJ_LAZY_UNINITIALIZED | IS_OBJ_LAZY_PROXY))
@@ -2427,8 +2418,6 @@ unsafe extern "C" fn zend_lazy_object_init_proxy(mut obj: *mut zend_object) -> *
         zval_ptr_dtor(&raw mut retval);
     } else if (retval.value.obj == obj
         || crate::zend_type_core::value_is_nonzero(zend_object_is_lazy(retval.value.obj) as ::core::ffi::c_int))
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         (*obj).extra_flags = ((*obj).extra_flags as ::core::ffi::c_uint
             | (IS_OBJ_LAZY_UNINITIALIZED | IS_OBJ_LAZY_PROXY))
@@ -2811,8 +2800,6 @@ pub unsafe extern "C" fn zend_lazy_object_get_properties(
 #[no_mangle]
 pub unsafe extern "C" fn zend_lazy_object_clone(mut old_obj: *mut zend_object) -> *mut zend_object {
     if (!zend_lazy_object_initialized(old_obj) && zend_lazy_object_init(old_obj).is_null())
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         let mut zv: zval = _zval_struct {
             value: _zend_value { lval: 0 },
@@ -3037,8 +3024,7 @@ unsafe extern "C" fn zend_object_release(mut obj: *mut zend_object) {
         & (0xfffffc00 as uint32_t
             | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int)
                 as uint32_t)
-        == 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        == 0 as uint32_t)
     {
         gc_possible_root(obj as *mut zend_refcounted);
     }

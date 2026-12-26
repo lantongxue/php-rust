@@ -1513,9 +1513,7 @@ pub unsafe extern "C" fn zend_observer_post_startup() {
         );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while crate::zend_type_core::value_is_positive(_count) {
-            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 zif = (*_z).value.ptr as *mut zend_internal_function;
                 (*zif).T = (*zif).T.wrapping_add(1);
@@ -1540,9 +1538,7 @@ pub unsafe extern "C" fn zend_observer_post_startup() {
             {
                 _z_0 = (*_z_0).value.zv as *mut zval;
             }
-            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
             {
                 ce = (*_z_0).value.ptr as *mut zend_class_entry;
                 let mut __ht_1: *const HashTable = &raw mut (*ce).function_table;
@@ -1561,9 +1557,7 @@ pub unsafe extern "C" fn zend_observer_post_startup() {
                     {
                         _z_1 = (*_z_1).value.zv as *mut zval;
                     }
-                    if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_1) as ::core::ffi::c_int))
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0)
+                    if !((crate::zend_type_core::value_is_zero(zval_get_type(_z_1) as ::core::ffi::c_int)))
                     {
                         zif = (*_z_1).value.ptr as *mut zend_internal_function;
                         (*zif).T = (*zif).T.wrapping_add(1);

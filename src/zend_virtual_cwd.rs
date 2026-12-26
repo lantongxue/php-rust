@@ -1130,9 +1130,7 @@ unsafe extern "C" fn tsrm_realpath_r(
                 save = 0 as ::core::ffi::c_int;
             }
             use_heap = (len.wrapping_add(1 as size_t)
-                > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0;
+                > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t);
             tmp = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
                 if false {
                     if len.wrapping_add(1 as size_t) <= 8 as size_t {
@@ -1625,9 +1623,7 @@ pub unsafe extern "C" fn virtual_chdir_file(
         length = length.wrapping_add(1);
     }
     use_heap = (length.wrapping_add(1 as size_t)
-        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0;
+        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t);
     temp = (if crate::zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
         if false {
             if length.wrapping_add(1 as size_t) <= 8 as size_t {
