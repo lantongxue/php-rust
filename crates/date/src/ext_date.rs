@@ -2474,7 +2474,7 @@ pub const ZEND_PROPERTY_NOT_EMPTY: ::core::ffi::c_int = ZEND_ISEMPTY;
 pub const ZEND_PROPERTY_EXISTS: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
 #[inline(always)]
 unsafe extern "C" fn zend_std_get_properties_ex(mut object: *mut zend_object) -> *mut HashTable {
-    if zend_lazy_object_must_init(object) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if zend_lazy_object_must_init(object) {
         return zend_lazy_object_get_properties(object);
     }
     if php_zend_type_core::ptr_is_absent((*object).properties.is_null()) {
@@ -2764,7 +2764,7 @@ unsafe extern "C" fn zend_parse_arg_string(
         return false;
     }
     if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null())
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -2783,7 +2783,7 @@ unsafe extern "C" fn zend_parse_arg_path_str(
 ) -> bool {
     if !zend_parse_arg_str(arg, dest, check_null, arg_num)
         || php_zend_type_core::ptr_is_present((*dest).is_null())
-            && zend_str_has_nul_byte(*dest) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && zend_str_has_nul_byte(*dest)
     {
         return false;
     }
@@ -2802,7 +2802,7 @@ unsafe extern "C" fn zend_parse_arg_path(
         return false;
     }
     if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null())
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -3257,7 +3257,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -3354,7 +3354,7 @@ unsafe extern "C" fn zend_string_fextend(
             } else {
                 1 as ::core::ffi::c_int
             }) != 0
-                && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                && php_zend_type_core::ptr_is_absent(ret.is_null())
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -3369,7 +3369,7 @@ unsafe extern "C" fn zend_string_fextend(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -3446,7 +3446,7 @@ unsafe extern "C" fn zend_string_ftruncate(
             } else {
                 1 as ::core::ffi::c_int
             }) != 0
-                && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                && php_zend_type_core::ptr_is_absent(ret.is_null())
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -3461,7 +3461,7 @@ unsafe extern "C" fn zend_string_ftruncate(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -3628,7 +3628,7 @@ unsafe extern "C" fn zval_get_tmp_string(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_tmp_string_release(mut tmp: *mut zend_string) {
-    if php_zend_type_core::ptr_is_present(tmp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(tmp.is_null()) {
         zend_string_release_ex(tmp as *mut zend_string, false);
     }
 }
@@ -5463,8 +5463,8 @@ unsafe extern "C" fn php_date(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_71: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -5476,7 +5476,7 @@ unsafe extern "C" fn php_date(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_71 = 2168227384378665163;
             } else {
                 current_block_71 = 26972500619410423;
@@ -5507,7 +5507,7 @@ unsafe extern "C" fn php_date(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_71 = 2168227384378665163;
                         } else {
                             current_block_71 = 13619784596304402172;
@@ -5842,8 +5842,8 @@ pub unsafe extern "C" fn zif_idate(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_71: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -5855,7 +5855,7 @@ pub unsafe extern "C" fn zif_idate(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_71 = 17020603795727957434;
             } else {
                 current_block_71 = 12147880666119273379;
@@ -5886,7 +5886,7 @@ pub unsafe extern "C" fn zif_idate(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_71 = 17020603795727957434;
                         } else {
                             current_block_71 = 13678349939556791712;
@@ -6039,8 +6039,8 @@ pub unsafe extern "C" fn zif_strtotime(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_71: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -6052,7 +6052,7 @@ pub unsafe extern "C" fn zif_strtotime(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_71 = 10809827304263610514;
             } else {
                 current_block_71 = 2668756484064249700;
@@ -6083,7 +6083,7 @@ pub unsafe extern "C" fn zif_strtotime(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_71 = 10809827304263610514;
                         } else {
                             current_block_71 = 9627623479216730126;
@@ -6224,8 +6224,8 @@ pub unsafe extern "C" fn php_mktime(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_187: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -6237,7 +6237,7 @@ pub unsafe extern "C" fn php_mktime(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_187 = 10978411624634224640;
             } else {
                 current_block_187 = 15089075282327824602;
@@ -6269,7 +6269,7 @@ pub unsafe extern "C" fn php_mktime(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_187 = 10978411624634224640;
                         } else {
                             current_block_187 = 11793792312832361944;
@@ -6574,8 +6574,8 @@ pub unsafe extern "C" fn zif_checkdate(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_99: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -6587,7 +6587,7 @@ pub unsafe extern "C" fn zif_checkdate(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_99 = 5706507068631705000;
             } else {
                 current_block_99 = 12124785117276362961;
@@ -6618,7 +6618,7 @@ pub unsafe extern "C" fn zif_checkdate(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_99 = 5706507068631705000;
                         } else {
                             current_block_99 = 11763295167351361500;
@@ -6751,8 +6751,8 @@ pub unsafe extern "C" fn php_strftime(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_71: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -6764,7 +6764,7 @@ pub unsafe extern "C" fn php_strftime(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_71 = 15514718523126015390;
             } else {
                 current_block_71 = 5634871135123216486;
@@ -6795,7 +6795,7 @@ pub unsafe extern "C" fn php_strftime(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_71 = 15514718523126015390;
                         } else {
                             current_block_71 = 2516253395664191498;
@@ -6970,8 +6970,8 @@ pub unsafe extern "C" fn zif_localtime(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_71: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -6984,7 +6984,7 @@ pub unsafe extern "C" fn zif_localtime(
         _optional = true;
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_71 = 11796148217846552555;
             } else {
                 current_block_71 = 5783071609795492627;
@@ -7015,7 +7015,7 @@ pub unsafe extern "C" fn zif_localtime(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_71 = 11796148217846552555;
                         } else {
                             current_block_71 = 14945149239039849694;
@@ -7169,8 +7169,8 @@ pub unsafe extern "C" fn zif_getdate(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_42: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -7183,7 +7183,7 @@ pub unsafe extern "C" fn zif_getdate(
         _optional = true;
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_42 = 6174974146017752131;
             } else {
                 current_block_42 = 4495394744059808450;
@@ -8997,8 +8997,8 @@ pub unsafe extern "C" fn zif_date_create(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_73: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -9011,7 +9011,7 @@ pub unsafe extern "C" fn zif_date_create(
         _optional = true;
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_73 = 7318352876044315808;
             } else {
                 current_block_73 = 224731115979188411;
@@ -9042,7 +9042,7 @@ pub unsafe extern "C" fn zif_date_create(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_73 = 7318352876044315808;
                         } else {
                             current_block_73 = 13619784596304402172;
@@ -9129,8 +9129,8 @@ pub unsafe extern "C" fn zif_date_create_immutable(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_73: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -9143,7 +9143,7 @@ pub unsafe extern "C" fn zif_date_create_immutable(
         _optional = true;
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_73 = 7318352876044315808;
             } else {
                 current_block_73 = 224731115979188411;
@@ -9174,7 +9174,7 @@ pub unsafe extern "C" fn zif_date_create_immutable(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_73 = 7318352876044315808;
                         } else {
                             current_block_73 = 13619784596304402172;
@@ -9263,8 +9263,8 @@ pub unsafe extern "C" fn zif_date_create_from_format(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_102: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -9276,7 +9276,7 @@ pub unsafe extern "C" fn zif_date_create_from_format(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_102 = 5846959088466685742;
             } else {
                 current_block_102 = 26972500619410423;
@@ -9307,7 +9307,7 @@ pub unsafe extern "C" fn zif_date_create_from_format(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_102 = 5846959088466685742;
                         } else {
                             current_block_102 = 16738040538446813684;
@@ -9447,8 +9447,8 @@ pub unsafe extern "C" fn zif_date_create_immutable_from_format(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_102: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -9460,7 +9460,7 @@ pub unsafe extern "C" fn zif_date_create_immutable_from_format(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_102 = 5846959088466685742;
             } else {
                 current_block_102 = 26972500619410423;
@@ -9491,7 +9491,7 @@ pub unsafe extern "C" fn zif_date_create_immutable_from_format(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_102 = 5846959088466685742;
                         } else {
                             current_block_102 = 16738040538446813684;
@@ -9629,8 +9629,8 @@ pub unsafe extern "C" fn zim_DateTime___construct(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_73: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -9643,7 +9643,7 @@ pub unsafe extern "C" fn zim_DateTime___construct(
         _optional = true;
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_73 = 7318352876044315808;
             } else {
                 current_block_73 = 224731115979188411;
@@ -9674,7 +9674,7 @@ pub unsafe extern "C" fn zim_DateTime___construct(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_73 = 7318352876044315808;
                         } else {
                             current_block_73 = 13619784596304402172;
@@ -9756,8 +9756,8 @@ pub unsafe extern "C" fn zim_DateTimeImmutable___construct(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_73: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -9770,7 +9770,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable___construct(
         _optional = true;
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_73 = 7318352876044315808;
             } else {
                 current_block_73 = 224731115979188411;
@@ -9801,7 +9801,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable___construct(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_73 = 7318352876044315808;
                         } else {
                             current_block_73 = 13619784596304402172;
@@ -9883,8 +9883,8 @@ pub unsafe extern "C" fn zim_DateTime_createFromImmutable(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_43: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -9896,7 +9896,7 @@ pub unsafe extern "C" fn zim_DateTime_createFromImmutable(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_43 = 14220266465818359136;
             } else {
                 current_block_43 = 26972500619410423;
@@ -9944,7 +9944,7 @@ pub unsafe extern "C" fn zim_DateTime_createFromImmutable(
         return;
     }
     old_obj = php_date_obj_from_obj((*datetimeimmutable_object).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*old_obj).time.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*old_obj).time.is_null()) {
         date_throw_uninitialized_error(
             (*(*datetimeimmutable_object).value.obj).ce as *mut zend_class_entry,
         );
@@ -9986,8 +9986,8 @@ pub unsafe extern "C" fn zim_DateTime_createFromInterface(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_43: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -9999,7 +9999,7 @@ pub unsafe extern "C" fn zim_DateTime_createFromInterface(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_43 = 14220266465818359136;
             } else {
                 current_block_43 = 26972500619410423;
@@ -10047,7 +10047,7 @@ pub unsafe extern "C" fn zim_DateTime_createFromInterface(
         return;
     }
     old_obj = php_date_obj_from_obj((*datetimeinterface_object).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*old_obj).time.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*old_obj).time.is_null()) {
         date_throw_uninitialized_error(
             (*(*datetimeinterface_object).value.obj).ce as *mut zend_class_entry,
         );
@@ -10093,8 +10093,8 @@ pub unsafe extern "C" fn zim_DateTime_createFromTimestamp(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -10106,7 +10106,7 @@ pub unsafe extern "C" fn zim_DateTime_createFromTimestamp(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_41 = 12381812505308290051;
             } else {
                 current_block_41 = 26972500619410423;
@@ -10199,8 +10199,8 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_createFromMutable(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_43: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -10212,7 +10212,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_createFromMutable(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_43 = 14220266465818359136;
             } else {
                 current_block_43 = 26972500619410423;
@@ -10259,7 +10259,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_createFromMutable(
         return;
     }
     old_obj = php_date_obj_from_obj((*datetime_object).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*old_obj).time.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*old_obj).time.is_null()) {
         date_throw_uninitialized_error((*(*datetime_object).value.obj).ce as *mut zend_class_entry);
         return;
     }
@@ -10299,8 +10299,8 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_createFromInterface(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_43: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -10312,7 +10312,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_createFromInterface(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_43 = 14220266465818359136;
             } else {
                 current_block_43 = 26972500619410423;
@@ -10360,7 +10360,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_createFromInterface(
         return;
     }
     old_obj = php_date_obj_from_obj((*datetimeinterface_object).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*old_obj).time.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*old_obj).time.is_null()) {
         date_throw_uninitialized_error(
             (*(*datetimeinterface_object).value.obj).ce as *mut zend_class_entry,
         );
@@ -10406,8 +10406,8 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_createFromTimestamp(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -10419,7 +10419,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_createFromTimestamp(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_41 = 12381812505308290051;
             } else {
                 current_block_41 = 26972500619410423;
@@ -10608,8 +10608,8 @@ pub unsafe extern "C" fn zim_DateTime___set_state(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -10621,7 +10621,7 @@ pub unsafe extern "C" fn zim_DateTime___set_state(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_41 = 12381812505308290051;
             } else {
                 current_block_41 = 26972500619410423;
@@ -10691,8 +10691,8 @@ pub unsafe extern "C" fn zim_DateTimeImmutable___set_state(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -10704,7 +10704,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable___set_state(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_41 = 12381812505308290051;
             } else {
                 current_block_41 = 26972500619410423;
@@ -10769,7 +10769,7 @@ pub unsafe extern "C" fn zim_DateTime___serialize(
         return;
     }
     dateobj = php_date_obj_from_obj((*object).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*dateobj).time.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*dateobj).time.is_null()) {
         date_throw_uninitialized_error((*(*object).value.obj).ce as *mut zend_class_entry);
         return;
     }
@@ -10805,7 +10805,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable___serialize(
         return;
     }
     dateobj = php_date_obj_from_obj((*object).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*dateobj).time.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*dateobj).time.is_null()) {
         date_throw_uninitialized_error((*(*object).value.obj).ce as *mut zend_class_entry);
         return;
     }
@@ -10926,8 +10926,8 @@ pub unsafe extern "C" fn zim_DateTime___unserialize(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -10939,7 +10939,7 @@ pub unsafe extern "C" fn zim_DateTime___unserialize(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_41 = 12381812505308290051;
             } else {
                 current_block_41 = 26972500619410423;
@@ -11009,8 +11009,8 @@ pub unsafe extern "C" fn zim_DateTimeImmutable___unserialize(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -11022,7 +11022,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable___unserialize(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_41 = 12381812505308290051;
             } else {
                 current_block_41 = 26972500619410423;
@@ -11527,8 +11527,8 @@ pub unsafe extern "C" fn zif_date_parse(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -11540,7 +11540,7 @@ pub unsafe extern "C" fn zif_date_parse(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_41 = 12381812505308290051;
             } else {
                 current_block_41 = 26972500619410423;
@@ -11620,8 +11620,8 @@ pub unsafe extern "C" fn zif_date_parse_from_format(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_70: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -11633,7 +11633,7 @@ pub unsafe extern "C" fn zif_date_parse_from_format(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_70 = 5873035170358615968;
             } else {
                 current_block_70 = 26972500619410423;
@@ -11663,7 +11663,7 @@ pub unsafe extern "C" fn zif_date_parse_from_format(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_70 = 5873035170358615968;
                         } else {
                             current_block_70 = 16738040538446813684;
@@ -11753,7 +11753,7 @@ pub unsafe extern "C" fn zif_date_format(
         return;
     }
     dateobj = php_date_obj_from_obj((*object).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*dateobj).time.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*dateobj).time.is_null()) {
         date_throw_uninitialized_error((*(*object).value.obj).ce as *mut zend_class_entry);
         return;
     }
@@ -11955,8 +11955,8 @@ pub unsafe extern "C" fn zim_DateTime_modify(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_42: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -11968,7 +11968,7 @@ pub unsafe extern "C" fn zim_DateTime_modify(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_42 = 6174974146017752131;
             } else {
                 current_block_42 = 4495394744059808450;
@@ -12053,8 +12053,8 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_modify(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_42: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -12066,7 +12066,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_modify(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_42 = 6174974146017752131;
             } else {
                 current_block_42 = 4495394744059808450;
@@ -12129,12 +12129,12 @@ unsafe extern "C" fn php_date_add(
     let mut intobj: *mut php_interval_obj = ::core::ptr::null_mut::<php_interval_obj>();
     let mut new_time: *mut timelib_time = ::core::ptr::null_mut::<timelib_time>();
     dateobj = php_date_obj_from_obj((*object).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*dateobj).time.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*dateobj).time.is_null()) {
         date_throw_uninitialized_error((*(*object).value.obj).ce as *mut zend_class_entry);
         return;
     }
     intobj = php_interval_obj_from_obj((*interval).value.obj as *mut zend_object);
-    if !(*intobj).initialized as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if !(*intobj).initialized {
         date_throw_uninitialized_error((*(*interval).value.obj).ce as *mut zend_class_entry);
         return;
     }
@@ -12203,8 +12203,8 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_add(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_44: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -12216,7 +12216,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_add(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_44 = 13460095289871124136;
             } else {
                 current_block_44 = 4808432441040389987;
@@ -12278,12 +12278,12 @@ unsafe extern "C" fn php_date_sub(
     let mut intobj: *mut php_interval_obj = ::core::ptr::null_mut::<php_interval_obj>();
     let mut new_time: *mut timelib_time = ::core::ptr::null_mut::<timelib_time>();
     dateobj = php_date_obj_from_obj((*object).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*dateobj).time.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*dateobj).time.is_null()) {
         date_throw_uninitialized_error((*(*object).value.obj).ce as *mut zend_class_entry);
         return;
     }
     intobj = php_interval_obj_from_obj((*interval).value.obj as *mut zend_object);
-    if !(*intobj).initialized as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if !(*intobj).initialized {
         date_throw_uninitialized_error((*(*interval).value.obj).ce as *mut zend_class_entry);
         return;
     }
@@ -12407,8 +12407,8 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_sub(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_44: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -12420,7 +12420,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_sub(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_44 = 13619784596304402172;
             } else {
                 current_block_44 = 11584701595673473500;
@@ -12526,7 +12526,7 @@ pub unsafe extern "C" fn zif_date_timezone_get(
         return;
     }
     dateobj = php_date_obj_from_obj((*object).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*dateobj).time.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*dateobj).time.is_null()) {
         date_throw_uninitialized_error((*(*object).value.obj).ce as *mut zend_class_entry);
         return;
     }
@@ -12548,7 +12548,7 @@ unsafe extern "C" fn php_date_timezone_set(
     let mut dateobj: *mut php_date_obj = ::core::ptr::null_mut::<php_date_obj>();
     let mut tzobj: *mut php_timezone_obj = ::core::ptr::null_mut::<php_timezone_obj>();
     dateobj = php_date_obj_from_obj((*object).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*dateobj).time.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*dateobj).time.is_null()) {
         date_throw_uninitialized_error((*(*object).value.obj).ce as *mut zend_class_entry);
         return;
     }
@@ -12624,8 +12624,8 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setTimezone(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_44: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -12637,7 +12637,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setTimezone(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_44 = 13619784596304402172;
             } else {
                 current_block_44 = 11584701595673473500;
@@ -12714,7 +12714,7 @@ pub unsafe extern "C" fn zif_date_offset_get(
         return;
     }
     dateobj = php_date_obj_from_obj((*object).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*dateobj).time.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*dateobj).time.is_null()) {
         date_throw_uninitialized_error((*(*object).value.obj).ce as *mut zend_class_entry);
         return;
     }
@@ -12760,7 +12760,7 @@ unsafe extern "C" fn php_date_time_set(
 ) {
     let mut dateobj: *mut php_date_obj = ::core::ptr::null_mut::<php_date_obj>();
     dateobj = php_date_obj_from_obj((*object).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*dateobj).time.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*dateobj).time.is_null()) {
         date_throw_uninitialized_error((*(*object).value.obj).ce as *mut zend_class_entry);
         return;
     }
@@ -12836,8 +12836,8 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setTime(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_130: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -12849,7 +12849,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setTime(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_130 = 9437385368411212698;
             } else {
                 current_block_130 = 11584701595673473500;
@@ -12880,7 +12880,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setTime(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_130 = 9437385368411212698;
                         } else {
                             current_block_130 = 13460095289871124136;
@@ -13021,7 +13021,7 @@ unsafe extern "C" fn php_date_date_set(
 ) {
     let mut dateobj: *mut php_date_obj = ::core::ptr::null_mut::<php_date_obj>();
     dateobj = php_date_obj_from_obj((*object).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*dateobj).time.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*dateobj).time.is_null()) {
         date_throw_uninitialized_error((*(*object).value.obj).ce as *mut zend_class_entry);
         return;
     }
@@ -13092,8 +13092,8 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setDate(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_100: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -13105,7 +13105,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setDate(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_100 = 14116432890150942211;
             } else {
                 current_block_100 = 11584701595673473500;
@@ -13136,7 +13136,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setDate(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_100 = 14116432890150942211;
                         } else {
                             current_block_100 = 13460095289871124136;
@@ -13233,7 +13233,7 @@ unsafe extern "C" fn php_date_isodate_set(
 ) {
     let mut dateobj: *mut php_date_obj = ::core::ptr::null_mut::<php_date_obj>();
     dateobj = php_date_obj_from_obj((*object).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*dateobj).time.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*dateobj).time.is_null()) {
         date_throw_uninitialized_error((*(*object).value.obj).ce as *mut zend_class_entry);
         return;
     }
@@ -13312,8 +13312,8 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setISODate(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_101: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -13325,7 +13325,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setISODate(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_101 = 2793352396589381719;
             } else {
                 current_block_101 = 11584701595673473500;
@@ -13356,7 +13356,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setISODate(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_101 = 2793352396589381719;
                         } else {
                             current_block_101 = 13460095289871124136;
@@ -13452,7 +13452,7 @@ unsafe extern "C" fn php_date_timestamp_set(
 ) {
     let mut dateobj: *mut php_date_obj = ::core::ptr::null_mut::<php_date_obj>();
     dateobj = php_date_obj_from_obj((*object).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*dateobj).time.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*dateobj).time.is_null()) {
         date_throw_uninitialized_error((*(*object).value.obj).ce as *mut zend_class_entry);
         return;
     }
@@ -13516,8 +13516,8 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setTimestamp(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_42: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -13529,7 +13529,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setTimestamp(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_42 = 2122094917359643297;
             } else {
                 current_block_42 = 11584701595673473500;
@@ -13600,8 +13600,8 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setMicrosecond(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -13613,7 +13613,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setMicrosecond(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_41 = 12381812505308290051;
             } else {
                 current_block_41 = 26972500619410423;
@@ -13665,7 +13665,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setMicrosecond(
     }
     object = &raw mut (*execute_data).This;
     dateobj = php_date_obj_from_obj((*object).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*dateobj).time.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*dateobj).time.is_null()) {
         date_throw_uninitialized_error((*(*object).value.obj).ce as *mut zend_class_entry);
         return;
     }
@@ -13697,8 +13697,8 @@ pub unsafe extern "C" fn zim_DateTime_setMicrosecond(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -13710,7 +13710,7 @@ pub unsafe extern "C" fn zim_DateTime_setMicrosecond(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_41 = 12381812505308290051;
             } else {
                 current_block_41 = 26972500619410423;
@@ -13762,7 +13762,7 @@ pub unsafe extern "C" fn zim_DateTime_setMicrosecond(
     }
     object = &raw mut (*execute_data).This;
     dateobj = php_date_obj_from_obj((*object).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*dateobj).time.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*dateobj).time.is_null()) {
         date_throw_uninitialized_error((*(*object).value.obj).ce as *mut zend_class_entry);
         return;
     }
@@ -13798,7 +13798,7 @@ pub unsafe extern "C" fn zif_date_timestamp_get(
         return;
     }
     dateobj = php_date_obj_from_obj((*object).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*dateobj).time.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*dateobj).time.is_null()) {
         date_throw_uninitialized_error((*(*object).value.obj).ce as *mut zend_class_entry);
         return;
     }
@@ -13834,7 +13834,7 @@ pub unsafe extern "C" fn zim_DateTime_getMicrosecond(
     }
     object = &raw mut (*execute_data).This;
     dateobj = php_date_obj_from_obj((*object).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*dateobj).time.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*dateobj).time.is_null()) {
         date_throw_uninitialized_error((*(*object).value.obj).ce as *mut zend_class_entry);
         return;
     }
@@ -13873,11 +13873,11 @@ pub unsafe extern "C" fn zif_date_diff(
     }
     dateobj1 = php_date_obj_from_obj((*object1).value.obj as *mut zend_object);
     dateobj2 = php_date_obj_from_obj((*object2).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*dateobj1).time.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*dateobj1).time.is_null()) {
         date_throw_uninitialized_error((*(*object1).value.obj).ce as *mut zend_class_entry);
         return;
     }
-    if php_zend_type_core::ptr_is_absent((*dateobj2).time.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*dateobj2).time.is_null()) {
         date_throw_uninitialized_error((*(*object2).value.obj).ce as *mut zend_class_entry);
         return;
     }
@@ -14028,8 +14028,8 @@ pub unsafe extern "C" fn zif_timezone_open(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -14041,7 +14041,7 @@ pub unsafe extern "C" fn zif_timezone_open(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_41 = 12381812505308290051;
             } else {
                 current_block_41 = 26972500619410423;
@@ -14118,8 +14118,8 @@ pub unsafe extern "C" fn zim_DateTimeZone___construct(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -14131,7 +14131,7 @@ pub unsafe extern "C" fn zim_DateTimeZone___construct(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_41 = 12381812505308290051;
             } else {
                 current_block_41 = 26972500619410423;
@@ -14245,8 +14245,8 @@ pub unsafe extern "C" fn zim_DateTimeZone___set_state(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -14258,7 +14258,7 @@ pub unsafe extern "C" fn zim_DateTimeZone___set_state(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_41 = 6717214610478484138;
             } else {
                 current_block_41 = 13797916685926291137;
@@ -14351,7 +14351,7 @@ pub unsafe extern "C" fn zim_DateTimeZone___serialize(
         return;
     }
     tzobj = php_timezone_obj_from_obj((*object).value.obj as *mut zend_object);
-    if !(*tzobj).initialized as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if !(*tzobj).initialized {
         date_throw_uninitialized_error((*(*object).value.obj).ce as *mut zend_class_entry);
         return;
     }
@@ -14465,8 +14465,8 @@ pub unsafe extern "C" fn zim_DateTimeZone___unserialize(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -14478,7 +14478,7 @@ pub unsafe extern "C" fn zim_DateTimeZone___unserialize(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_41 = 12381812505308290051;
             } else {
                 current_block_41 = 26972500619410423;
@@ -14550,7 +14550,7 @@ pub unsafe extern "C" fn zif_timezone_name_get(
         return;
     }
     tzobj = php_timezone_obj_from_obj((*object).value.obj as *mut zend_object);
-    if !(*tzobj).initialized as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if !(*tzobj).initialized {
         date_throw_uninitialized_error((*(*object).value.obj).ce as *mut zend_class_entry);
         return;
     }
@@ -14578,8 +14578,8 @@ pub unsafe extern "C" fn zif_timezone_name_from_abbr(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_100: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -14591,7 +14591,7 @@ pub unsafe extern "C" fn zif_timezone_name_from_abbr(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_100 = 11995618668192240200;
             } else {
                 current_block_100 = 12147880666119273379;
@@ -14622,7 +14622,7 @@ pub unsafe extern "C" fn zif_timezone_name_from_abbr(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_100 = 11995618668192240200;
                         } else {
                             current_block_100 = 13678349939556791712;
@@ -14750,12 +14750,12 @@ pub unsafe extern "C" fn zif_timezone_offset_get(
         return;
     }
     tzobj = php_timezone_obj_from_obj((*object).value.obj as *mut zend_object);
-    if !(*tzobj).initialized as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if !(*tzobj).initialized {
         date_throw_uninitialized_error((*(*object).value.obj).ce as *mut zend_class_entry);
         return;
     }
     dateobj = php_date_obj_from_obj((*dateobject).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*dateobj).time.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*dateobj).time.is_null()) {
         date_throw_uninitialized_error((*(*dateobject).value.obj).ce as *mut zend_class_entry);
         return;
     }
@@ -14818,7 +14818,7 @@ pub unsafe extern "C" fn zif_timezone_transitions_get(
         return;
     }
     tzobj = php_timezone_obj_from_obj((*object).value.obj as *mut zend_object);
-    if !(*tzobj).initialized as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if !(*tzobj).initialized {
         date_throw_uninitialized_error((*(*object).value.obj).ce as *mut zend_class_entry);
         return;
     }
@@ -15404,7 +15404,7 @@ pub unsafe extern "C" fn zif_timezone_location_get(
         return;
     }
     tzobj = php_timezone_obj_from_obj((*object).value.obj as *mut zend_object);
-    if !(*tzobj).initialized as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if !(*tzobj).initialized {
         date_throw_uninitialized_error((*(*object).value.obj).ce as *mut zend_class_entry);
         return;
     }
@@ -15773,8 +15773,8 @@ pub unsafe extern "C" fn zim_DateInterval___construct(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -15786,7 +15786,7 @@ pub unsafe extern "C" fn zim_DateInterval___construct(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_41 = 6717214610478484138;
             } else {
                 current_block_41 = 13797916685926291137;
@@ -16127,8 +16127,8 @@ pub unsafe extern "C" fn zim_DateInterval___set_state(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -16140,7 +16140,7 @@ pub unsafe extern "C" fn zim_DateInterval___set_state(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_41 = 6717214610478484138;
             } else {
                 current_block_41 = 13797916685926291137;
@@ -16198,7 +16198,7 @@ pub unsafe extern "C" fn zim_DateInterval___serialize(
         return;
     }
     intervalobj = php_interval_obj_from_obj((*object).value.obj as *mut zend_object);
-    if !(*intervalobj).initialized as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if !(*intervalobj).initialized {
         date_throw_uninitialized_error((*(*object).value.obj).ce as *mut zend_class_entry);
         return;
     }
@@ -16375,8 +16375,8 @@ pub unsafe extern "C" fn zim_DateInterval___unserialize(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -16388,7 +16388,7 @@ pub unsafe extern "C" fn zim_DateInterval___unserialize(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_41 = 12381812505308290051;
             } else {
                 current_block_41 = 26972500619410423;
@@ -16486,8 +16486,8 @@ pub unsafe extern "C" fn zif_date_interval_create_from_date_string(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -16499,7 +16499,7 @@ pub unsafe extern "C" fn zif_date_interval_create_from_date_string(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_41 = 12381812505308290051;
             } else {
                 current_block_41 = 26972500619410423;
@@ -16620,8 +16620,8 @@ pub unsafe extern "C" fn zim_DateInterval_createFromDateString(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -16633,7 +16633,7 @@ pub unsafe extern "C" fn zim_DateInterval_createFromDateString(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_41 = 12381812505308290051;
             } else {
                 current_block_41 = 26972500619410423;
@@ -16961,7 +16961,7 @@ pub unsafe extern "C" fn zif_date_interval_format(
         return;
     }
     diobj = php_interval_obj_from_obj((*object).value.obj as *mut zend_object);
-    if !(*diobj).initialized as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if !(*diobj).initialized {
         date_throw_uninitialized_error((*(*object).value.obj).ce as *mut zend_class_entry);
         return;
     }
@@ -17114,7 +17114,7 @@ unsafe extern "C" fn date_period_init_finish(
     (*dpobj).include_end_date = php_zend_type_core::flags_any_set(options, PHP_DATE_PERIOD_INCLUDE_END_DATE as zend_long);
     recurrences += ((*dpobj).include_start_date as ::core::ffi::c_int
         + (*dpobj).include_end_date as ::core::ffi::c_int) as zend_long;
-    if (recurrences > max_recurrences) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (recurrences > max_recurrences) {
         let mut func_0: *mut zend_string = get_active_function_or_method_name();
         zend_throw_exception_ex(
             date_ce_date_malformed_string_exception,
@@ -17154,8 +17154,8 @@ pub unsafe extern "C" fn zim_DatePeriod_createFromISO8601String(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_71: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -17167,7 +17167,7 @@ pub unsafe extern "C" fn zim_DatePeriod_createFromISO8601String(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_71 = 17020603795727957434;
             } else {
                 current_block_71 = 12147880666119273379;
@@ -17199,7 +17199,7 @@ pub unsafe extern "C" fn zim_DatePeriod_createFromISO8601String(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_71 = 17020603795727957434;
                         } else {
                             current_block_71 = 13678349939556791712;
@@ -17356,7 +17356,7 @@ pub unsafe extern "C" fn zim_DatePeriod___construct(
             b"Calling DatePeriod::__construct(string $isostr, int $options = 0) is deprecated, use DatePeriod::createFromISO8601String() instead\0"
                 as *const u8 as *const ::core::ffi::c_char,
         );
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
             return;
         }
         if !date_period_init_iso8601_string(
@@ -17437,7 +17437,7 @@ pub unsafe extern "C" fn zim_DatePeriod_getStartDate(
         return;
     }
     dpobj = php_period_obj_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*dpobj).start.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*dpobj).start.is_null()) {
         date_throw_uninitialized_error(
             (*(*execute_data).This.value.obj).ce as *mut zend_class_entry,
         );
@@ -17498,7 +17498,7 @@ pub unsafe extern "C" fn zim_DatePeriod_getDateInterval(
         return;
     }
     dpobj = php_period_obj_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*dpobj).interval.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*dpobj).interval.is_null()) {
         date_throw_uninitialized_error(
             (*(*execute_data).This.value.obj).ce as *mut zend_class_entry,
         );
@@ -17681,8 +17681,8 @@ pub unsafe extern "C" fn zif_timezone_identifiers_list(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_71: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -17695,7 +17695,7 @@ pub unsafe extern "C" fn zif_timezone_identifiers_list(
         _optional = true;
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_71 = 17441561948628420366;
             } else {
                 current_block_71 = 11042950489265723346;
@@ -17726,7 +17726,7 @@ pub unsafe extern "C" fn zif_timezone_identifiers_list(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_71 = 17441561948628420366;
                         } else {
                             current_block_71 = 11793792312832361944;
@@ -17989,8 +17989,8 @@ pub unsafe extern "C" fn zif_date_default_timezone_set(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -18002,7 +18002,7 @@ pub unsafe extern "C" fn zif_date_default_timezone_set(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_41 = 6717214610478484138;
             } else {
                 current_block_41 = 13797916685926291137;
@@ -18128,8 +18128,8 @@ unsafe extern "C" fn php_do_date_sunrise_sunset(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_187: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -18141,7 +18141,7 @@ unsafe extern "C" fn php_do_date_sunrise_sunset(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_187 = 12717620301112128284;
             } else {
                 current_block_187 = 1109700713171191020;
@@ -18173,7 +18173,7 @@ unsafe extern "C" fn php_do_date_sunrise_sunset(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_187 = 12717620301112128284;
                         } else {
                             current_block_187 = 12556861819962772176;
@@ -18556,8 +18556,8 @@ pub unsafe extern "C" fn zif_date_sun_info(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_99: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -18569,7 +18569,7 @@ pub unsafe extern "C" fn zif_date_sun_info(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_99 = 7739940392431776979;
             } else {
                 current_block_99 = 18317007320854588510;
@@ -18600,7 +18600,7 @@ pub unsafe extern "C" fn zif_date_sun_info(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_99 = 7739940392431776979;
                         } else {
                             current_block_99 = 5141539773904409130;
@@ -19184,8 +19184,8 @@ pub unsafe extern "C" fn zim_DatePeriod___set_state(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -19197,7 +19197,7 @@ pub unsafe extern "C" fn zim_DatePeriod___set_state(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_41 = 6717214610478484138;
             } else {
                 current_block_41 = 13797916685926291137;
@@ -19262,7 +19262,7 @@ pub unsafe extern "C" fn zim_DatePeriod___serialize(
         return;
     }
     period_obj = php_period_obj_from_obj((*object).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*period_obj).start.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*period_obj).start.is_null()) {
         date_throw_uninitialized_error((*(*object).value.obj).ce as *mut zend_class_entry);
         return;
     }
@@ -19411,8 +19411,8 @@ pub unsafe extern "C" fn zim_DatePeriod___unserialize(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args as uint32_t, _max_num_args as uint32_t);
@@ -19424,7 +19424,7 @@ pub unsafe extern "C" fn zim_DatePeriod___unserialize(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_41 = 12381812505308290051;
             } else {
                 current_block_41 = 26972500619410423;
@@ -25495,11 +25495,11 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) {
         current_block_11 = 15530224025859789671;
     } else {
         len = len.wrapping_add((*(*str).s).len);
-        if (len >= (*str).a) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if (len >= (*str).a) {
             current_block_11 = 15530224025859789671;
         } else {
             current_block_11 = 11050875288958768710;

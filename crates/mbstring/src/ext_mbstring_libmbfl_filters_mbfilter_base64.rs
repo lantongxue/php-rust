@@ -252,7 +252,7 @@ unsafe extern "C" fn zend_safe_address_guarded(
 ) -> size_t {
     let mut overflow: bool = false;
     let mut ret: size_t = zend_safe_address(nmemb, size, offset, &raw mut overflow);
-    if overflow as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if overflow {
         zend_error_noreturn(
             E_ERROR,
             b"Possible integer overflow in memory allocation (%zu * %zu + %zu)\0" as *const u8
