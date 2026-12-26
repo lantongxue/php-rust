@@ -30,12 +30,7 @@ pub const LXB_STATUS_ERROR_OBJECT_IS_NULL: C2RustUnnamed = 3;
 pub const LXB_STATUS_ERROR_MEMORY_ALLOCATION: C2RustUnnamed = 2;
 pub const LXB_STATUS_ERROR: C2RustUnnamed = 1;
 pub const LXB_STATUS_OK: C2RustUnnamed = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_str_t {
-    pub data: *mut lxb_char_t,
-    pub length: size_t,
-}
+pub type lexbor_str_t = php_lexbor_layout::LexborStr;
 #[no_mangle]
 pub unsafe extern "C" fn lexbor_serialize_length_cb(
     mut data: *const lxb_char_t,

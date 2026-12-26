@@ -13,4 +13,5 @@ path = "src/lib.rs"
 # to the rest of the translation through extern "C" declarations
 # (linker-resolved), like crates/ext.
 [dependencies]
+php-lexbor-layout = { path = "../lexbor-layout" } # pure-Rust line round 78
 php-zend-type-core = { path = "../zend-type-core" } # pure-Rust line round 60

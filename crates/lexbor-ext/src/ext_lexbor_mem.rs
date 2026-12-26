@@ -34,24 +34,9 @@ pub const LXB_STATUS_ERROR_OBJECT_IS_NULL: C2RustUnnamed = 3;
 pub const LXB_STATUS_ERROR_MEMORY_ALLOCATION: C2RustUnnamed = 2;
 pub const LXB_STATUS_ERROR: C2RustUnnamed = 1;
 pub const LXB_STATUS_OK: C2RustUnnamed = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_mem_chunk {
-    pub data: *mut uint8_t,
-    pub length: size_t,
-    pub size: size_t,
-    pub next: *mut lexbor_mem_chunk_t,
-    pub prev: *mut lexbor_mem_chunk_t,
-}
+pub type lexbor_mem_chunk = php_lexbor_layout::LexborMemChunk;
 pub type lexbor_mem_chunk_t = lexbor_mem_chunk;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_mem {
-    pub chunk: *mut lexbor_mem_chunk_t,
-    pub chunk_first: *mut lexbor_mem_chunk_t,
-    pub chunk_min_size: size_t,
-    pub chunk_length: size_t,
-}
+pub type lexbor_mem = php_lexbor_layout::LexborMem;
 pub type lexbor_mem_t = lexbor_mem;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

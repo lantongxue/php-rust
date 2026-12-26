@@ -19,12 +19,7 @@ pub type size_t = usize;
 pub type __gnuc_va_list = __builtin_va_list;
 pub type va_list = __gnuc_va_list;
 pub type lxb_char_t = ::core::ffi::c_uchar;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_str_t {
-    pub data: *mut lxb_char_t,
-    pub length: size_t,
-}
+pub type lexbor_str_t = php_lexbor_layout::LexborStr;
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const LXB_PRINT_ERROR: size_t = -(1 as ::core::ffi::c_int) as size_t;

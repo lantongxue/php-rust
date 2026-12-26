@@ -216,6 +216,7 @@ dependencies = [
 name = "php-c2rust-dom"
 version = "0.1.0"
 dependencies = [
+ "php-lexbor-layout",
  "php-zend-layout",
  "php-zend-numeric-core",
  "php-zend-type-core",
@@ -435,6 +436,7 @@ version = "0.1.0"
 dependencies = [
  "php-c2rust-lexbor-encoding-multi",
  "php-c2rust-lexbor-encoding-single",
+ "php-lexbor-layout",
  "php-zend-type-core",
 ]
 
@@ -450,6 +452,7 @@ version = "0.1.0"
 name = "php-c2rust-lexbor-ext"
 version = "0.1.0"
 dependencies = [
+ "php-lexbor-layout",
  "php-zend-layout",
  "php-zend-type-core",
 ]
@@ -458,6 +461,7 @@ dependencies = [
 name = "php-c2rust-lexbor-html"
 version = "0.1.0"
 dependencies = [
+ "php-lexbor-layout",
  "php-zend-type-core",
 ]
 
@@ -783,6 +787,7 @@ dependencies = [
 name = "php-c2rust-uri"
 version = "0.1.0"
 dependencies = [
+ "php-lexbor-layout",
  "php-zend-layout",
  "php-zend-type-core",
 ]
@@ -870,6 +875,10 @@ version = "0.1.0"
 dependencies = [
  "zeroize",
 ]
+
+[[package]]
+name = "php-lexbor-layout"
+version = "0.1.0"
 
 [[package]]
 name = "php-metaphone"

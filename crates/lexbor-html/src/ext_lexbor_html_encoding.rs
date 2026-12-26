@@ -79,12 +79,7 @@ pub struct lxb_html_encoding_t {
     pub cache: lexbor_array_obj_t,
     pub result: lexbor_array_obj_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_str_t {
-    pub data: *mut lxb_char_t,
-    pub length: size_t,
-}
+pub type lexbor_str_t = php_lexbor_layout::LexborStr;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct lxb_html_encoding_name_t {
