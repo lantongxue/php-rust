@@ -435,26 +435,10 @@ pub struct _zend_ast {
 pub type zend_ast = _zend_ast;
 pub type zend_ast_attr = uint16_t;
 pub type zend_ast_kind = uint16_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_llist_element {
-    pub next: *mut _zend_llist_element,
-    pub prev: *mut _zend_llist_element,
-    pub data: [::core::ffi::c_char; 1],
-}
+pub type _zend_llist_element = php_zend_layout::ZendLlistElement;
 pub type zend_llist_element = _zend_llist_element;
 pub type llist_dtor_func_t = Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_llist {
-    pub head: *mut zend_llist_element,
-    pub tail: *mut zend_llist_element,
-    pub count: size_t,
-    pub size: size_t,
-    pub dtor: llist_dtor_func_t,
-    pub persistent: ::core::ffi::c_uchar,
-    pub traverse_ptr: *mut zend_llist_element,
-}
+pub type _zend_llist = php_zend_layout::ZendLlist;
 pub type zend_llist = _zend_llist;
 pub type _zend_known_string_id = ::core::ffi::c_uint;
 pub const ZEND_STR_LAST_KNOWN: _zend_known_string_id = 88;
@@ -798,13 +782,7 @@ pub const ZEND_MEMOIZE_FETCH: zend_memoize_mode = 2;
 pub const ZEND_MEMOIZE_COMPILE: zend_memoize_mode = 1;
 pub const ZEND_MEMOIZE_NONE: zend_memoize_mode = 0;
 pub type zend_arena = _zend_arena;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_arena {
-    pub ptr: *mut ::core::ffi::c_char,
-    pub end: *mut ::core::ffi::c_char,
-    pub prev: *mut zend_arena,
-}
+pub type _zend_arena = php_zend_layout::ZendArena;
 pub type zend_encoding = _zend_encoding;
 pub type zend_file_context = _zend_file_context;
 #[derive(Copy, Clone)]

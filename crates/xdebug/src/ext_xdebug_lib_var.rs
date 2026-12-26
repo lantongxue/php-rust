@@ -506,28 +506,12 @@ pub const ZEND_OOM_STATE_NONE: _zend_oom_state = 0;
 pub type zend_oom_state = _zend_oom_state;
 pub type _zend_oom_info = php_zend_layout::ZendOomInfo<zend_string>;
 pub type zend_oom_info = _zend_oom_info;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_llist_element {
-    pub next: *mut _zend_llist_element,
-    pub prev: *mut _zend_llist_element,
-    pub data: [::core::ffi::c_char; 1],
-}
+pub type _zend_llist_element = php_zend_layout::ZendLlistElement;
 pub type zend_llist_element = _zend_llist_element;
 pub type llist_dtor_func_t = Option<
     unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_llist {
-    pub head: *mut zend_llist_element,
-    pub tail: *mut zend_llist_element,
-    pub count: size_t,
-    pub size: size_t,
-    pub dtor: llist_dtor_func_t,
-    pub persistent: ::core::ffi::c_uchar,
-    pub traverse_ptr: *mut zend_llist_element,
-}
+pub type _zend_llist = php_zend_layout::ZendLlist;
 pub type zend_llist = _zend_llist;
 pub type zend_get_gc_buffer = php_zend_layout::ZendGetGcBuffer<zval>;
 pub type zend_error_handling_t = ::core::ffi::c_uint;
@@ -656,13 +640,7 @@ pub const ZEND_MEMOIZE_FETCH: zend_memoize_mode = 2;
 pub const ZEND_MEMOIZE_COMPILE: zend_memoize_mode = 1;
 pub const ZEND_MEMOIZE_NONE: zend_memoize_mode = 0;
 pub type zend_arena = _zend_arena;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_arena {
-    pub ptr: *mut ::core::ffi::c_char,
-    pub end: *mut ::core::ffi::c_char,
-    pub prev: *mut zend_arena,
-}
+pub type _zend_arena = php_zend_layout::ZendArena;
 pub type zend_encoding = _zend_encoding;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -679,97 +657,7 @@ pub type zend_ini_parser_cb_t = Option<
         *mut ::core::ffi::c_void,
     ) -> (),
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_executor_globals {
-    pub uninitialized_zval: zval,
-    pub error_zval: zval,
-    pub symtable_cache: [*mut zend_array; 32],
-    pub symtable_cache_limit: *mut *mut zend_array,
-    pub symtable_cache_ptr: *mut *mut zend_array,
-    pub symbol_table: zend_array,
-    pub included_files: HashTable,
-    pub bailout: *mut sigjmp_buf,
-    pub error_reporting: ::core::ffi::c_int,
-    pub fatal_error_backtrace_on: bool,
-    pub last_fatal_error_backtrace: zval,
-    pub exit_status: ::core::ffi::c_int,
-    pub function_table: *mut HashTable,
-    pub class_table: *mut HashTable,
-    pub zend_constants: *mut HashTable,
-    pub vm_stack_top: *mut zval,
-    pub vm_stack_end: *mut zval,
-    pub vm_stack: zend_vm_stack,
-    pub vm_stack_page_size: size_t,
-    pub current_execute_data: *mut _zend_execute_data,
-    pub fake_scope: *const zend_class_entry,
-    pub jit_trace_num: uint32_t,
-    pub current_observed_frame: *mut zend_execute_data,
-    pub ticks_count: ::core::ffi::c_int,
-    pub precision: zend_long,
-    pub persistent_constants_count: uint32_t,
-    pub persistent_functions_count: uint32_t,
-    pub persistent_classes_count: uint32_t,
-    pub no_extensions: bool,
-    pub full_tables_cleanup: bool,
-    pub vm_interrupt: zend_atomic_bool,
-    pub timed_out: zend_atomic_bool,
-    pub in_autoload: *mut HashTable,
-    pub hard_timeout: zend_long,
-    pub stack_base: *mut ::core::ffi::c_void,
-    pub stack_limit: *mut ::core::ffi::c_void,
-    pub regular_list: HashTable,
-    pub persistent_list: HashTable,
-    pub user_error_handler_error_reporting: ::core::ffi::c_int,
-    pub exception_ignore_args: bool,
-    pub user_error_handler: zval,
-    pub user_exception_handler: zval,
-    pub user_error_handlers_error_reporting: zend_stack,
-    pub user_error_handlers: zend_stack,
-    pub user_exception_handlers: zend_stack,
-    pub exception_class: *mut zend_class_entry,
-    pub error_handling: zend_error_handling_t,
-    pub capture_warnings_during_sccp: ::core::ffi::c_int,
-    pub timeout_seconds: zend_long,
-    pub ini_directives: *mut HashTable,
-    pub modified_ini_directives: *mut HashTable,
-    pub error_reporting_ini_entry: *mut zend_ini_entry,
-    pub objects_store: zend_objects_store,
-    pub lazy_objects_store: zend_lazy_objects_store,
-    pub exception: *mut zend_object,
-    pub prev_exception: *mut zend_object,
-    pub opline_before_exception: *const zend_op,
-    pub exception_op: [zend_op; 3],
-    pub current_module: *mut _zend_module_entry,
-    pub active: bool,
-    pub flags: uint8_t,
-    pub assertions: zend_long,
-    pub ht_iterators_count: uint32_t,
-    pub ht_iterators_used: uint32_t,
-    pub ht_iterators: *mut HashTableIterator,
-    pub ht_iterators_slots: [HashTableIterator; 16],
-    pub saved_fpu_cw_ptr: *mut ::core::ffi::c_void,
-    pub trampoline: zend_function,
-    pub call_trampoline_op: zend_op,
-    pub weakrefs: HashTable,
-    pub exception_string_param_max_len: zend_long,
-    pub get_gc_buffer: zend_get_gc_buffer,
-    pub main_fiber_context: *mut zend_fiber_context,
-    pub current_fiber_context: *mut zend_fiber_context,
-    pub active_fiber: *mut zend_fiber,
-    pub fiber_stack_size: size_t,
-    pub record_errors: bool,
-    pub num_errors: uint32_t,
-    pub errors: *mut *mut zend_error_info,
-    pub filename_override: *mut zend_string,
-    pub lineno_override: zend_long,
-    pub call_stack: zend_call_stack,
-    pub max_allowed_stack_size: zend_long,
-    pub reserved_stack_size: zend_ulong,
-    pub strtod_state: zend_strtod_state,
-    pub reserved: [*mut ::core::ffi::c_void; 6],
-    pub delayed_oom: zend_oom_info,
-}
+pub type _zend_executor_globals = php_zend_layout::ZendExecutorGlobals<zval, zend_array, HashTable, _zend_execute_data, zend_class_entry, zend_object, zend_op, _zend_module_entry, zend_ini_entry, zend_string, zend_error_info, zend_fiber_context, zend_fiber, zend_function, zend_strtod_bigint>;
 pub type zend_call_stack = _zend_call_stack;
 pub type _zend_call_stack = php_zend_layout::ZendCallStack;
 pub type zend_fiber = _zend_fiber;

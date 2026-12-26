@@ -370,13 +370,7 @@ pub type zend_object_clone_obj_t =
 pub type zend_object_dtor_obj_t = Option<unsafe extern "C" fn(*mut zend_object) -> ()>;
 pub type zend_object_free_obj_t = Option<unsafe extern "C" fn(*mut zend_object) -> ()>;
 pub type zend_arena = _zend_arena;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_arena {
-    pub ptr: *mut ::core::ffi::c_char,
-    pub end: *mut ::core::ffi::c_char,
-    pub prev: *mut zend_arena,
-}
+pub type _zend_arena = php_zend_layout::ZendArena;
 pub type zend_bitset = *mut zend_ulong;
 #[derive(Copy, Clone)]
 #[repr(C)]

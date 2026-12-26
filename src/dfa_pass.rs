@@ -482,13 +482,7 @@ pub struct zend_type_list {
     pub types: [zend_type; 1],
 }
 pub type zend_arena = _zend_arena;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_arena {
-    pub ptr: *mut ::core::ffi::c_char,
-    pub end: *mut ::core::ffi::c_char,
-    pub prev: *mut zend_arena,
-}
+pub type _zend_arena = php_zend_layout::ZendArena;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _zend_script {

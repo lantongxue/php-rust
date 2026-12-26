@@ -1397,3 +1397,544 @@ mod tests_r78 {
         assert_eq!(core::mem::offset_of!(ZendVmStack<u8>, prev), 16);
     }
 }
+
+/// zend_executor_globals (zend_globals.h), generic over the
+/// TU-local anchor/pointer types. Embedded small types are the
+/// shared layout types above.
+#[repr(C)]
+pub struct ZendExecutorGlobals<Zv, Arr, Hash, Exec, Ce, Obj, Op, Module, Ini, Str, Err, FiberCtx, Fiber, Func, Bigint> {
+    pub uninitialized_zval: Zv,
+    pub error_zval: Zv,
+    pub symtable_cache: [*mut Arr; 32],
+    pub symtable_cache_limit: *mut *mut Arr,
+    pub symtable_cache_ptr: *mut *mut Arr,
+    pub symbol_table: Arr,
+    pub included_files: Hash,
+    pub bailout: *mut [JmpBufTag; 1],
+    pub error_reporting: core::ffi::c_int,
+    pub fatal_error_backtrace_on: bool,
+    pub last_fatal_error_backtrace: Zv,
+    pub exit_status: core::ffi::c_int,
+    pub function_table: *mut Hash,
+    pub class_table: *mut Hash,
+    pub zend_constants: *mut Hash,
+    pub vm_stack_top: *mut Zv,
+    pub vm_stack_end: *mut Zv,
+    pub vm_stack: *mut ZendVmStack<Zv>,
+    pub vm_stack_page_size: usize,
+    pub current_execute_data: *mut Exec,
+    pub fake_scope: *const Ce,
+    pub jit_trace_num: u32,
+    pub current_observed_frame: *mut Exec,
+    pub ticks_count: core::ffi::c_int,
+    pub precision: i64,
+    pub persistent_constants_count: u32,
+    pub persistent_functions_count: u32,
+    pub persistent_classes_count: u32,
+    pub no_extensions: bool,
+    pub full_tables_cleanup: bool,
+    pub vm_interrupt: ZendAtomicBool,
+    pub timed_out: ZendAtomicBool,
+    pub in_autoload: *mut Hash,
+    pub hard_timeout: i64,
+    pub stack_base: *mut core::ffi::c_void,
+    pub stack_limit: *mut core::ffi::c_void,
+    pub regular_list: Hash,
+    pub persistent_list: Hash,
+    pub user_error_handler_error_reporting: core::ffi::c_int,
+    pub exception_ignore_args: bool,
+    pub user_error_handler: Zv,
+    pub user_exception_handler: Zv,
+    pub user_error_handlers_error_reporting: ZendStack,
+    pub user_error_handlers: ZendStack,
+    pub user_exception_handlers: ZendStack,
+    pub exception_class: *mut Ce,
+    pub error_handling: core::ffi::c_uint,
+    pub capture_warnings_during_sccp: core::ffi::c_int,
+    pub timeout_seconds: i64,
+    pub ini_directives: *mut Hash,
+    pub modified_ini_directives: *mut Hash,
+    pub error_reporting_ini_entry: *mut Ini,
+    pub objects_store: ZendObjectsStore<Obj>,
+    pub lazy_objects_store: ZendLazyObjectsStore<Hash>,
+    pub exception: *mut Obj,
+    pub prev_exception: *mut Obj,
+    pub opline_before_exception: *const Op,
+    pub exception_op: [Op; 3],
+    pub current_module: *mut Module,
+    pub active: bool,
+    pub flags: u8,
+    pub assertions: i64,
+    pub ht_iterators_count: u32,
+    pub ht_iterators_used: u32,
+    pub ht_iterators: *mut HashTableIterator<Hash>,
+    pub ht_iterators_slots: [HashTableIterator<Hash>; 16],
+    pub saved_fpu_cw_ptr: *mut core::ffi::c_void,
+    pub trampoline: Func,
+    pub call_trampoline_op: Op,
+    pub weakrefs: Hash,
+    pub exception_string_param_max_len: i64,
+    pub get_gc_buffer: ZendGetGcBuffer<Zv>,
+    pub main_fiber_context: *mut FiberCtx,
+    pub current_fiber_context: *mut FiberCtx,
+    pub active_fiber: *mut Fiber,
+    pub fiber_stack_size: usize,
+    pub record_errors: bool,
+    pub num_errors: u32,
+    pub errors: *mut *mut Err,
+    pub filename_override: *mut Str,
+    pub lineno_override: i64,
+    pub call_stack: ZendCallStack,
+    pub max_allowed_stack_size: i64,
+    pub reserved_stack_size: u64,
+    pub strtod_state: ZendStrtodState<Bigint>,
+    pub reserved: [*mut core::ffi::c_void; 6],
+    pub delayed_oom: ZendOomInfo<Str>,
+}
+
+impl<Zv: Copy, Arr: Copy, Hash: Copy, Exec, Ce, Obj, Op: Copy, Module, Ini, Str, Err, FiberCtx, Fiber, Func: Copy, Bigint>
+    Copy for ZendExecutorGlobals<Zv, Arr, Hash, Exec, Ce, Obj, Op, Module, Ini, Str, Err, FiberCtx, Fiber, Func, Bigint> {}
+impl<Zv: Copy, Arr: Copy, Hash: Copy, Exec, Ce, Obj, Op: Copy, Module, Ini, Str, Err, FiberCtx, Fiber, Func: Copy, Bigint>
+    Clone for ZendExecutorGlobals<Zv, Arr, Hash, Exec, Ce, Obj, Op, Module, Ini, Str, Err, FiberCtx, Fiber, Func, Bigint> {
+    fn clone(&self) -> Self { *self }
+}
+
+/// php_stream_statbuf (php_streams.h).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct PhpStreamStatbuf {
+    pub sb: Stat,
+}
+
+/// php_stream_context (php_streams.h).
+#[repr(C)]
+pub struct PhpStreamContext<Zv, Res, Ssize> {
+    pub notifier: *mut PhpStreamNotifier<Zv, Res, Ssize>,
+    pub options: Zv,
+    pub res: *mut Res,
+}
+
+/// php_stream_notifier (php_streams.h).
+#[repr(C)]
+pub struct PhpStreamNotifier<Zv, Res, Ssize> {
+    pub func: Option<
+        unsafe extern "C" fn(
+            *mut PhpStreamContext<Zv, Res, Ssize>,
+            core::ffi::c_int,
+            core::ffi::c_int,
+            *mut core::ffi::c_char,
+            core::ffi::c_int,
+            usize,
+            usize,
+            *mut core::ffi::c_void,
+        ),
+    >,
+    pub dtor: Option<unsafe extern "C" fn(*mut PhpStreamNotifier<Zv, Res, Ssize>)>,
+    pub ptr: *mut core::ffi::c_void,
+    pub mask: core::ffi::c_int,
+    pub progress: usize,
+    pub progress_max: usize,
+}
+
+/// php_stream_wrapper (php_streams.h).
+#[repr(C)]
+pub struct PhpStreamWrapper<Zv, Res, Str, Ssize> {
+    pub wops: *const PhpStreamWrapperOps<Zv, Res, Str, Ssize>,
+    pub abstract_0: *mut core::ffi::c_void,
+    pub is_url: core::ffi::c_int,
+}
+
+/// php_stream_wrapper_ops (php_streams.h).
+#[repr(C)]
+pub struct PhpStreamWrapperOps<Zv, Res, Str, Ssize> {
+    pub stream_opener: Option<
+        unsafe extern "C" fn(
+            *mut PhpStreamWrapper<Zv, Res, Str, Ssize>,
+            *const core::ffi::c_char,
+            *const core::ffi::c_char,
+            core::ffi::c_int,
+            *mut *mut Str,
+            *mut PhpStreamContext<Zv, Res, Ssize>,
+        ) -> *mut PhpStream<Zv, Res, Str, Ssize>,
+    >,
+    pub stream_closer: Option<
+        unsafe extern "C" fn(
+            *mut PhpStreamWrapper<Zv, Res, Str, Ssize>,
+            *mut PhpStream<Zv, Res, Str, Ssize>,
+        ) -> core::ffi::c_int,
+    >,
+    pub stream_stat: Option<
+        unsafe extern "C" fn(
+            *mut PhpStreamWrapper<Zv, Res, Str, Ssize>,
+            *mut PhpStream<Zv, Res, Str, Ssize>,
+            *mut PhpStreamStatbuf,
+        ) -> core::ffi::c_int,
+    >,
+    pub url_stat: Option<
+        unsafe extern "C" fn(
+            *mut PhpStreamWrapper<Zv, Res, Str, Ssize>,
+            *const core::ffi::c_char,
+            core::ffi::c_int,
+            *mut PhpStreamStatbuf,
+            *mut PhpStreamContext<Zv, Res, Ssize>,
+        ) -> core::ffi::c_int,
+    >,
+    pub dir_opener: Option<
+        unsafe extern "C" fn(
+            *mut PhpStreamWrapper<Zv, Res, Str, Ssize>,
+            *const core::ffi::c_char,
+            *const core::ffi::c_char,
+            core::ffi::c_int,
+            *mut *mut Str,
+            *mut PhpStreamContext<Zv, Res, Ssize>,
+        ) -> *mut PhpStream<Zv, Res, Str, Ssize>,
+    >,
+    pub label: *const core::ffi::c_char,
+    pub unlink: Option<
+        unsafe extern "C" fn(
+            *mut PhpStreamWrapper<Zv, Res, Str, Ssize>,
+            *const core::ffi::c_char,
+            core::ffi::c_int,
+            *mut PhpStreamContext<Zv, Res, Ssize>,
+        ) -> core::ffi::c_int,
+    >,
+    pub rename: Option<
+        unsafe extern "C" fn(
+            *mut PhpStreamWrapper<Zv, Res, Str, Ssize>,
+            *const core::ffi::c_char,
+            *const core::ffi::c_char,
+            core::ffi::c_int,
+            *mut PhpStreamContext<Zv, Res, Ssize>,
+        ) -> core::ffi::c_int,
+    >,
+    pub stream_mkdir: Option<
+        unsafe extern "C" fn(
+            *mut PhpStreamWrapper<Zv, Res, Str, Ssize>,
+            *const core::ffi::c_char,
+            core::ffi::c_int,
+            core::ffi::c_int,
+            *mut PhpStreamContext<Zv, Res, Ssize>,
+        ) -> core::ffi::c_int,
+    >,
+    pub stream_rmdir: Option<
+        unsafe extern "C" fn(
+            *mut PhpStreamWrapper<Zv, Res, Str, Ssize>,
+            *const core::ffi::c_char,
+            core::ffi::c_int,
+            *mut PhpStreamContext<Zv, Res, Ssize>,
+        ) -> core::ffi::c_int,
+    >,
+    pub stream_metadata: Option<
+        unsafe extern "C" fn(
+            *mut PhpStreamWrapper<Zv, Res, Str, Ssize>,
+            *const core::ffi::c_char,
+            core::ffi::c_int,
+            *mut core::ffi::c_void,
+            *mut PhpStreamContext<Zv, Res, Ssize>,
+        ) -> core::ffi::c_int,
+    >,
+}
+
+/// php_stream_filter_chain (php_streams.h).
+#[repr(C)]
+pub struct PhpStreamFilterChain<Zv, Res, Str, Ssize> {
+    pub head: *mut PhpStreamFilter<Zv, Res, Str, Ssize>,
+    pub tail: *mut PhpStreamFilter<Zv, Res, Str, Ssize>,
+    pub stream: *mut PhpStream<Zv, Res, Str, Ssize>,
+}
+
+/// php_stream_filter (php_streams.h).
+#[repr(C)]
+pub struct PhpStreamFilter<Zv, Res, Str, Ssize> {
+    pub fops: *const PhpStreamFilterOps<Zv, Res, Str, Ssize>,
+    pub abstract_0: Zv,
+    pub next: *mut PhpStreamFilter<Zv, Res, Str, Ssize>,
+    pub prev: *mut PhpStreamFilter<Zv, Res, Str, Ssize>,
+    pub is_persistent: core::ffi::c_int,
+    pub chain: *mut PhpStreamFilterChain<Zv, Res, Str, Ssize>,
+    pub buffer: PhpStreamBucketBrigade,
+    pub res: *mut Res,
+}
+
+/// php_stream_bucket_brigade (php_streams.h).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct PhpStreamBucketBrigade {
+    pub head: *mut PhpStreamBucket,
+    pub tail: *mut PhpStreamBucket,
+}
+
+/// php_stream_bucket (php_streams.h).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct PhpStreamBucket {
+    pub next: *mut PhpStreamBucket,
+    pub prev: *mut PhpStreamBucket,
+    pub brigade: *mut PhpStreamBucketBrigade,
+    pub buf: *mut core::ffi::c_char,
+    pub buflen: usize,
+    pub own_buf: bool,
+    pub is_persistent: bool,
+    pub refcount: core::ffi::c_int,
+}
+
+/// php_stream_filter_ops (php_streams.h).
+#[repr(C)]
+pub struct PhpStreamFilterOps<Zv, Res, Str, Ssize> {
+    pub filter: Option<
+        unsafe extern "C" fn(
+            *mut PhpStream<Zv, Res, Str, Ssize>,
+            *mut PhpStreamFilter<Zv, Res, Str, Ssize>,
+            *mut PhpStreamBucketBrigade,
+            *mut PhpStreamBucketBrigade,
+            *mut usize,
+            core::ffi::c_int,
+        ) -> core::ffi::c_uint,
+    >,
+    pub dtor: Option<unsafe extern "C" fn(*mut PhpStreamFilter<Zv, Res, Str, Ssize>)>,
+    pub label: *const core::ffi::c_char,
+}
+
+/// php_stream (php_streams.h).
+#[repr(C)]
+pub struct PhpStream<Zv, Res, Str, Ssize> {
+    pub ops: *const PhpStreamOps<Zv, Res, Str, Ssize>,
+    pub abstract_0: *mut core::ffi::c_void,
+    pub readfilters: PhpStreamFilterChain<Zv, Res, Str, Ssize>,
+    pub writefilters: PhpStreamFilterChain<Zv, Res, Str, Ssize>,
+    pub wrapper: *mut PhpStreamWrapper<Zv, Res, Str, Ssize>,
+    pub wrapperthis: *mut core::ffi::c_void,
+    pub wrapperdata: Zv,
+    pub is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error: [u8; 2],
+    pub mode: [core::ffi::c_char; 16],
+    pub flags: u32,
+    pub res: *mut Res,
+    pub stdiocast: *mut IoFile,
+    pub orig_path: *mut core::ffi::c_char,
+    pub ctx: *mut Res,
+    pub position: i64,
+    pub readbuf: *mut core::ffi::c_uchar,
+    pub readbuflen: usize,
+    pub readpos: i64,
+    pub writepos: i64,
+    pub chunk_size: usize,
+    pub enclosing_stream: *mut PhpStream<Zv, Res, Str, Ssize>,
+}
+
+/// php_stream_ops (php_streams.h).
+#[repr(C)]
+pub struct PhpStreamOps<Zv, Res, Str, Ssize> {
+    pub write: Option<
+        unsafe extern "C" fn(
+            *mut PhpStream<Zv, Res, Str, Ssize>,
+            *const core::ffi::c_char,
+            usize,
+        ) -> Ssize,
+    >,
+    pub read: Option<
+        unsafe extern "C" fn(
+            *mut PhpStream<Zv, Res, Str, Ssize>,
+            *mut core::ffi::c_char,
+            usize,
+        ) -> Ssize,
+    >,
+    pub close: Option<
+        unsafe extern "C" fn(*mut PhpStream<Zv, Res, Str, Ssize>, core::ffi::c_int) -> core::ffi::c_int,
+    >,
+    pub flush: Option<unsafe extern "C" fn(*mut PhpStream<Zv, Res, Str, Ssize>) -> core::ffi::c_int>,
+    pub label: *const core::ffi::c_char,
+    pub seek: Option<
+        unsafe extern "C" fn(
+            *mut PhpStream<Zv, Res, Str, Ssize>,
+            i64,
+            core::ffi::c_int,
+            *mut i64,
+        ) -> core::ffi::c_int,
+    >,
+    pub cast: Option<
+        unsafe extern "C" fn(
+            *mut PhpStream<Zv, Res, Str, Ssize>,
+            core::ffi::c_int,
+            *mut *mut core::ffi::c_void,
+        ) -> core::ffi::c_int,
+    >,
+    pub stat: Option<
+        unsafe extern "C" fn(
+            *mut PhpStream<Zv, Res, Str, Ssize>,
+            *mut PhpStreamStatbuf,
+        ) -> core::ffi::c_int,
+    >,
+    pub set_option: Option<
+        unsafe extern "C" fn(
+            *mut PhpStream<Zv, Res, Str, Ssize>,
+            core::ffi::c_int,
+            core::ffi::c_int,
+            *mut core::ffi::c_void,
+        ) -> core::ffi::c_int,
+    >,
+}
+
+/// zend_llist_element (zend_llist.h).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct ZendLlistElement {
+    pub next: *mut ZendLlistElement,
+    pub prev: *mut ZendLlistElement,
+    pub data: [core::ffi::c_char; 1],
+}
+
+/// zend_llist (zend_llist.h).
+#[repr(C)]
+pub struct ZendLlist {
+    pub head: *mut ZendLlistElement,
+    pub tail: *mut ZendLlistElement,
+    pub count: usize,
+    pub size: usize,
+    pub dtor: Option<unsafe extern "C" fn(*mut core::ffi::c_void)>,
+    pub persistent: core::ffi::c_uchar,
+    pub traverse_ptr: *mut ZendLlistElement,
+}
+
+/// zend_fcall_info_cache (zend_API.h).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct ZendFcallInfoCache<Func, Ce, Obj> {
+    pub function_handler: *mut Func,
+    pub calling_scope: *mut Ce,
+    pub called_scope: *mut Ce,
+    pub object: *mut Obj,
+    pub closure: *mut Obj,
+}
+
+/// zend_arena (zend_arena.h); prev is the TU-local
+/// `zend_arena` pointer alias, i.e. *mut of this struct.
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct ZendArena {
+    pub ptr: *mut core::ffi::c_char,
+    pub end: *mut core::ffi::c_char,
+    pub prev: *mut ZendArena,
+}
+
+impl<Zv: Copy, Res, Ssize> Copy for PhpStreamContext<Zv, Res, Ssize> {}
+impl<Zv: Copy, Res, Ssize> Clone for PhpStreamContext<Zv, Res, Ssize> { fn clone(&self) -> Self { *self } }
+impl<Zv, Res, Ssize> Copy for PhpStreamNotifier<Zv, Res, Ssize> {}
+impl<Zv, Res, Ssize> Clone for PhpStreamNotifier<Zv, Res, Ssize> { fn clone(&self) -> Self { *self } }
+impl<Zv, Res, Str, Ssize> Copy for PhpStreamWrapper<Zv, Res, Str, Ssize> {}
+impl<Zv, Res, Str, Ssize> Clone for PhpStreamWrapper<Zv, Res, Str, Ssize> { fn clone(&self) -> Self { *self } }
+impl<Zv, Res, Str, Ssize> Copy for PhpStreamWrapperOps<Zv, Res, Str, Ssize> {}
+impl<Zv, Res, Str, Ssize> Clone for PhpStreamWrapperOps<Zv, Res, Str, Ssize> { fn clone(&self) -> Self { *self } }
+impl<Zv, Res, Str, Ssize> Copy for PhpStreamFilterChain<Zv, Res, Str, Ssize> {}
+impl<Zv, Res, Str, Ssize> Clone for PhpStreamFilterChain<Zv, Res, Str, Ssize> { fn clone(&self) -> Self { *self } }
+impl<Zv: Copy, Res, Str, Ssize> Copy for PhpStreamFilter<Zv, Res, Str, Ssize> {}
+impl<Zv: Copy, Res, Str, Ssize> Clone for PhpStreamFilter<Zv, Res, Str, Ssize> { fn clone(&self) -> Self { *self } }
+impl<Zv, Res, Str, Ssize> Copy for PhpStreamFilterOps<Zv, Res, Str, Ssize> {}
+impl<Zv, Res, Str, Ssize> Clone for PhpStreamFilterOps<Zv, Res, Str, Ssize> { fn clone(&self) -> Self { *self } }
+impl<Zv: Copy, Res, Str, Ssize> Copy for PhpStream<Zv, Res, Str, Ssize> {}
+impl<Zv: Copy, Res, Str, Ssize> Clone for PhpStream<Zv, Res, Str, Ssize> { fn clone(&self) -> Self { *self } }
+impl<Zv, Res, Str, Ssize> Copy for PhpStreamOps<Zv, Res, Str, Ssize> {}
+impl<Zv, Res, Str, Ssize> Clone for PhpStreamOps<Zv, Res, Str, Ssize> { fn clone(&self) -> Self { *self } }
+impl Copy for ZendLlist {}
+impl Clone for ZendLlist { fn clone(&self) -> Self { *self } }
+
+const _: () = {
+    assert!(core::mem::size_of::<PhpStreamStatbuf>() == 144);
+    assert!(core::mem::size_of::<PhpStreamContext<u8, u8, isize>>() == 24);
+    assert!(core::mem::size_of::<PhpStreamNotifier<u8, u8, isize>>() == 48);
+    assert!(core::mem::size_of::<PhpStreamWrapper<u8, u8, u8, isize>>() == 24);
+    assert!(core::mem::size_of::<PhpStreamWrapperOps<u8, u8, u8, isize>>() == 88);
+    assert!(core::mem::size_of::<PhpStreamFilterChain<u8, u8, u8, isize>>() == 24);
+    assert!(core::mem::size_of::<PhpStreamBucket>() == 48);
+    assert!(core::mem::size_of::<PhpStreamBucketBrigade>() == 16);
+    assert!(core::mem::size_of::<PhpStreamFilterOps<u8, u8, u8, isize>>() == 24);
+    assert!(core::mem::size_of::<PhpStreamOps<u8, u8, u8, isize>>() == 72);
+    assert!(core::mem::size_of::<ZendLlistElement>() == 24);
+    assert!(core::mem::size_of::<ZendLlist>() == 56);
+    assert!(core::mem::size_of::<ZendFcallInfoCache<u8, u8, u8>>() == 40);
+    assert!(core::mem::size_of::<ZendArena>() == 24);
+};
+
+#[cfg(test)]
+mod tests_r78b2 {
+    use super::*;
+    #[test]
+    fn stream_llist_layout() {
+        assert_eq!(core::mem::size_of::<PhpStreamWrapperOps<u8, u8, u8, isize>>(), 88);
+        assert_eq!(core::mem::size_of::<ZendLlist>(), 56);
+        assert_eq!(core::mem::offset_of!(PhpStream<[u64; 2], u8, u8, isize>, enclosing_stream), 200);
+    }
+}
+
+impl<Zv, Res, Str, Ssize> PhpStream<Zv, Res, Str, Ssize> {
+    pub fn __exposed(&self) -> u16 {
+        ((u16::from_le_bytes(self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error) >> 4) & 1) as u16
+    }
+    pub fn eof(&self) -> u16 {
+        ((u16::from_le_bytes(self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error) >> 3) & 1) as u16
+    }
+    pub fn fatal_error(&self) -> u16 {
+        ((u16::from_le_bytes(self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error) >> 9) & 1) as u16
+    }
+    pub fn fclose_stdiocast(&self) -> u16 {
+        ((u16::from_le_bytes(self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error) >> 5) & 3) as u16
+    }
+    pub fn fclose_stdiocast_flush_in_progress(&self) -> u16 {
+        ((u16::from_le_bytes(self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error) >> 8) & 1) as u16
+    }
+    pub fn has_buffered_data(&self) -> u16 {
+        ((u16::from_le_bytes(self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error) >> 7) & 1) as u16
+    }
+    pub fn in_free(&self) -> u16 {
+        ((u16::from_le_bytes(self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error) >> 1) & 3) as u16
+    }
+    pub fn is_persistent(&self) -> u16 {
+        ((u16::from_le_bytes(self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error) >> 0) & 1) as u16
+    }
+    pub fn set___exposed(&mut self, value: u16) {
+        let value = value as u16;
+        let mut bits = u16::from_le_bytes(self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error);
+        bits = (bits & !(1 << 4)) | ((value & 1) << 4);
+        self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error = bits.to_le_bytes();
+    }
+    pub fn set_eof(&mut self, value: u16) {
+        let value = value as u16;
+        let mut bits = u16::from_le_bytes(self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error);
+        bits = (bits & !(1 << 3)) | ((value & 1) << 3);
+        self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error = bits.to_le_bytes();
+    }
+    pub fn set_fclose_stdiocast(&mut self, value: u16) {
+        let value = value as u16;
+        let mut bits = u16::from_le_bytes(self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error);
+        bits = (bits & !(3 << 5)) | ((value & 3) << 5);
+        self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error = bits.to_le_bytes();
+    }
+    pub fn set_fclose_stdiocast_flush_in_progress(&mut self, value: u16) {
+        let value = value as u16;
+        let mut bits = u16::from_le_bytes(self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error);
+        bits = (bits & !(1 << 8)) | ((value & 1) << 8);
+        self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error = bits.to_le_bytes();
+    }
+    pub fn set_has_buffered_data(&mut self, value: u16) {
+        let value = value as u16;
+        let mut bits = u16::from_le_bytes(self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error);
+        bits = (bits & !(1 << 7)) | ((value & 1) << 7);
+        self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error = bits.to_le_bytes();
+    }
+    pub fn set_in_free(&mut self, value: u16) {
+        let value = value as u16;
+        let mut bits = u16::from_le_bytes(self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error);
+        bits = (bits & !(3 << 1)) | ((value & 3) << 1);
+        self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error = bits.to_le_bytes();
+    }
+    pub fn set_is_persistent(&mut self, value: u16) {
+        let value = value as u16;
+        let mut bits = u16::from_le_bytes(self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error);
+        bits = (bits & !(1 << 0)) | ((value & 1) << 0);
+        self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error = bits.to_le_bytes();
+    }
+    pub fn set_fatal_error(&mut self, value: u16) {
+        let mut bits = u16::from_le_bytes(self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error);
+        bits = (bits & !(1 << 9)) | ((value as u16 & 1) << 9);
+        self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error = bits.to_le_bytes();
+    }
+}
