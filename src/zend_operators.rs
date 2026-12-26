@@ -2153,9 +2153,7 @@ pub const ZSTR_COPYABLE_CONCAT_PROPERTIES: ::core::ffi::c_int = (1 as ::core::ff
 #[inline(always)]
 unsafe extern "C" fn zend_string_forget_hash_val(mut s: *mut zend_string) {
     (*s).h = 0 as zend_ulong;
-    (*s).gc.u.type_info
-        &= !(((1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-            as uint32_t;
+    (*s).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*s).gc.u.type_info).with_bits_cleared(1 << 9).bits();
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_addref(mut s: *mut zend_string) -> uint32_t {
@@ -6990,7 +6988,7 @@ pub unsafe extern "C" fn concat_function(
                 i_zval_ptr_dtor(result as *mut zval);
             }
         }
-        (*result_str).gc.u.type_info |= flags << GC_FLAGS_SHIFT;
+        (*result_str).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*result_str).gc.u.type_info).with_bits_set(flags << GC_FLAGS_SHIFT).bits();
         let mut __z_3: *mut zval = result;
         let mut __s_3: *mut zend_string = result_str;
         (*__z_3).value.str_0 = __s_3 as *mut zend_string;
@@ -9111,9 +9109,7 @@ pub unsafe extern "C" fn zend_long_to_str(mut num: zend_long) -> *mut zend_strin
                 .offset_from(res) as ::core::ffi::c_long as size_t,
             false,
         ) as *mut zend_string;
-        (*str).gc.u.type_info
-            |= (((1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                as uint32_t;
+        (*str).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str).gc.u.type_info).with_bits_set(1 << 9).bits();
         return str;
     };
 }
@@ -9141,9 +9137,7 @@ pub unsafe extern "C" fn zend_ulong_to_str(mut num: zend_ulong) -> *mut zend_str
                 .offset_from(res) as ::core::ffi::c_long as size_t,
             false,
         ) as *mut zend_string;
-        (*str).gc.u.type_info
-            |= (((1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                as uint32_t;
+        (*str).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str).gc.u.type_info).with_bits_set(1 << 9).bits();
         return str;
     };
 }
@@ -9195,9 +9189,7 @@ pub unsafe extern "C" fn zend_u64_to_str(mut num: uint64_t) -> *mut zend_string 
                 .offset_from(res) as ::core::ffi::c_long as size_t,
             false,
         ) as *mut zend_string;
-        (*str).gc.u.type_info
-            |= (((1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                as uint32_t;
+        (*str).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str).gc.u.type_info).with_bits_set(1 << 9).bits();
         return str;
     };
 }
@@ -9225,9 +9217,7 @@ pub unsafe extern "C" fn zend_i64_to_str(mut num: int64_t) -> *mut zend_string {
                 .offset_from(res) as ::core::ffi::c_long as size_t,
             false,
         ) as *mut zend_string;
-        (*str).gc.u.type_info
-            |= (((1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                as uint32_t;
+        (*str).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str).gc.u.type_info).with_bits_set(1 << 9).bits();
         return str;
     };
 }
@@ -9253,9 +9243,7 @@ pub unsafe extern "C" fn zend_double_to_str(
     if (crate::zend_type_core::value_is_nonzero(num.is_nan() as i32)) {
         zend_nan_coerced_to_type_warning(IS_STRING as uint8_t);
     }
-    (*str).gc.u.type_info
-        |= (((1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-            as uint32_t;
+    (*str).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str).gc.u.type_info).with_bits_set(1 << 9).bits();
     return str;
 }
 #[no_mangle]

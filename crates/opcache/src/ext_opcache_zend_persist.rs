@@ -7268,8 +7268,7 @@ pub unsafe extern "C" fn zend_accel_pending_ce_cache_commit() {
             let mut type_name: *mut zend_string = (*_p).h as *mut zend_string;
             zend_gc_set_refcount(&raw mut (*type_name).gc, (*_z).value.lval as uint32_t);
             ::core::sync::atomic::fence(::core::sync::atomic::Ordering::Release);
-            (*type_name).gc.u.type_info |=
-                ((IS_STR_CLASS_NAME_MAP_PTR << GC_FLAGS_SHIFT) as uint32_t);
+            (*type_name).gc.u.type_info = php_zend_type_core::TypeInfo::new((*type_name).gc.u.type_info).with_bits_set((IS_STR_CLASS_NAME_MAP_PTR << GC_FLAGS_SHIFT) as u32).bits();
         }
         _p = _p.offset(1);
     }

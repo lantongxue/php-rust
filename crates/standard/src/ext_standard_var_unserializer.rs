@@ -3354,9 +3354,7 @@ pub unsafe extern "C" fn var_destroy(mut var_hashx: *mut php_unserialize_data_t)
                             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
                     {
                         delayed_call_failed = true;
-                        (*(*zv).value.obj).gc.u.type_info |=
-                            (((1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int)
-                                << GC_FLAGS_SHIFT) as uint32_t;
+                        (*(*zv).value.obj).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*zv).value.obj).gc.u.type_info).with_bits_set(1 << 8).bits();
                     }
                     basic_globals.serialize_lock = basic_globals.serialize_lock.wrapping_sub(1);
                     zval_ptr_dtor(&raw mut retval);
@@ -3393,9 +3391,7 @@ pub unsafe extern "C" fn var_destroy(mut var_hashx: *mut php_unserialize_data_t)
                             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
                     {
                         delayed_call_failed = true;
-                        (*(*zv).value.obj).gc.u.type_info |=
-                            (((1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int)
-                                << GC_FLAGS_SHIFT) as uint32_t;
+                        (*(*zv).value.obj).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*zv).value.obj).gc.u.type_info).with_bits_set(1 << 8).bits();
                     }
                     basic_globals.serialize_lock = basic_globals.serialize_lock.wrapping_sub(1);
                     zval_ptr_dtor(&raw mut param);
@@ -4472,9 +4468,7 @@ unsafe extern "C" fn object_common(
             {
                 rval = &raw mut (*(*rval).value.ref_0).val as *mut zval;
             }
-            (*(*rval).value.obj).gc.u.type_info |= (((1 as ::core::ffi::c_int)
-                << 8 as ::core::ffi::c_int)
-                << GC_FLAGS_SHIFT) as uint32_t;
+            (*(*rval).value.obj).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*rval).value.obj).gc.u.type_info).with_bits_set(1 << 8).bits();
             let mut _z1: *mut zval = var_tmp_var(var_hash);
             let mut _z2: *const zval = &raw mut ary;
             let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -4545,9 +4539,7 @@ unsafe extern "C" fn object_common(
             {
                 rval = &raw mut (*(*rval).value.ref_0).val as *mut zval;
             }
-            (*(*rval).value.obj).gc.u.type_info |= (((1 as ::core::ffi::c_int)
-                << 8 as ::core::ffi::c_int)
-                << GC_FLAGS_SHIFT) as uint32_t;
+            (*(*rval).value.obj).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*rval).value.obj).gc.u.type_info).with_bits_set(1 << 8).bits();
         }
         return 0 as ::core::ffi::c_int;
     }

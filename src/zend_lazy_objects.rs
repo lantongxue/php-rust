@@ -2083,9 +2083,7 @@ pub unsafe extern "C" fn zend_object_make_lazy(
                     )
                     || !(*(*obj).ce).destructor.is_null()
                 {
-                    (*obj).gc.u.type_info |= (((1 as ::core::ffi::c_int)
-                        << 8 as ::core::ffi::c_int)
-                        << GC_FLAGS_SHIFT) as uint32_t;
+                    (*obj).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*obj).gc.u.type_info).with_bits_set(1 << 8).bits();
                     zend_gc_addref(&raw mut (*obj).gc);
                     (*(*obj).handlers)
                         .dtor_obj

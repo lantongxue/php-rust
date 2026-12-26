@@ -13231,8 +13231,7 @@ unsafe extern "C" fn accel_interned_strings_restore_state() {
                     .wrapping_sub(1 as size_t)
                     .wrapping_div(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t);
                 if idx >= (*accel_shared_globals).map_ptr_last {
-                    (*s).gc.u.type_info &=
-                        !((IS_STR_CLASS_NAME_MAP_PTR << GC_FLAGS_SHIFT) as uint32_t);
+                    (*s).gc.u.type_info = php_zend_type_core::TypeInfo::new((*s).gc.u.type_info).with_bits_cleared((IS_STR_CLASS_NAME_MAP_PTR << GC_FLAGS_SHIFT) as u32).bits();
                     ::core::sync::atomic::fence(::core::sync::atomic::Ordering::Release);
                     zend_gc_set_refcount(&raw mut (*s).gc, 2 as uint32_t);
                 }
@@ -13344,7 +13343,7 @@ pub unsafe extern "C" fn accel_new_interned_string(
             zend_gc_refcount(&raw const (*str).gc),
         );
         ::core::sync::atomic::fence(::core::sync::atomic::Ordering::Release);
-        (*s).gc.u.type_info |= ((IS_STR_CLASS_NAME_MAP_PTR << GC_FLAGS_SHIFT) as uint32_t);
+        (*s).gc.u.type_info = php_zend_type_core::TypeInfo::new((*s).gc.u.type_info).with_bits_set((IS_STR_CLASS_NAME_MAP_PTR << GC_FLAGS_SHIFT) as u32).bits();
     }
     zend_string_release(str as *mut zend_string);
     return s;

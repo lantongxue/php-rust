@@ -6800,7 +6800,7 @@ pub unsafe extern "C" fn zend_alloc_ce_cache(mut type_name: *mut zend_string) {
     }
     zend_gc_set_refcount(&raw mut (*type_name).gc, ret);
     ::core::sync::atomic::fence(::core::sync::atomic::Ordering::Release);
-    (*type_name).gc.u.type_info |= ((IS_STR_CLASS_NAME_MAP_PTR << GC_FLAGS_SHIFT) as u32);
+    (*type_name).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*type_name).gc.u.type_info).with_bits_set((IS_STR_CLASS_NAME_MAP_PTR << GC_FLAGS_SHIFT) as u32).bits();
 }
 
 // The C engine sets zend_random_bytes_insecure during zend_startup from

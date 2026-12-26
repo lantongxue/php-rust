@@ -3299,10 +3299,7 @@ pub unsafe extern "C" fn php_url_encode_hash_ex(
                                 }
                                 if php_zend_type_core::flags_are_clear(zval_gc_flags((*ht).gc.u.type_info), GC_IMMUTABLE as uint32_t)
                                 {
-                                    (*ht).gc.u.type_info |= (((1 as ::core::ffi::c_int)
-                                        << 5 as ::core::ffi::c_int)
-                                        << GC_FLAGS_SHIFT)
-                                        as uint32_t;
+                                    (*ht).gc.u.type_info = php_zend_type_core::TypeInfo::new((*ht).gc.u.type_info).with_bits_set(1 << 5).bits();
                                 }
                                 php_url_encode_hash_ex(
                                     if zval_get_type(zdata) as ::core::ffi::c_int == IS_ARRAY {
@@ -3332,10 +3329,7 @@ pub unsafe extern "C" fn php_url_encode_hash_ex(
                                 );
                                 if php_zend_type_core::flags_are_clear(zval_gc_flags((*ht).gc.u.type_info), GC_IMMUTABLE as uint32_t)
                                 {
-                                    (*ht).gc.u.type_info &= !(((1 as ::core::ffi::c_int)
-                                        << 5 as ::core::ffi::c_int)
-                                        << GC_FLAGS_SHIFT)
-                                        as uint32_t;
+                                    (*ht).gc.u.type_info = php_zend_type_core::TypeInfo::new((*ht).gc.u.type_info).with_bits_cleared(1 << 5).bits();
                                 }
                                 zend_string_efree(new_prefix as *mut zend_string);
                             } else if !(zval_get_type(zdata) as ::core::ffi::c_int == IS_NULL

@@ -6352,7 +6352,7 @@ pub unsafe extern "C" fn php_implode(
         }
         return;
     }
-    (*str).gc.u.type_info |= flags << GC_FLAGS_SHIFT;
+    (*str).gc.u.type_info = php_zend_type_core::TypeInfo::new((*str).gc.u.type_info).with_bits_set(flags << GC_FLAGS_SHIFT).bits();
     cptr = (&raw mut (*str).val as *mut ::core::ffi::c_char).offset((*str).len as isize);
     *cptr = 0 as ::core::ffi::c_char;
     loop {
@@ -16357,7 +16357,7 @@ pub unsafe extern "C" fn zif_str_repeat(
     }
     let properties =
         zval_gc_flags((*input_str).gc.u.type_info) & ZSTR_COPYABLE_CONCAT_PROPERTIES as uint32_t;
-    (*result).gc.u.type_info |= properties << GC_FLAGS_SHIFT;
+    (*result).gc.u.type_info = php_zend_type_core::TypeInfo::new((*result).gc.u.type_info).with_bits_set(properties << GC_FLAGS_SHIFT).bits();
 
     // SAFETY: Zend retains the parsed input. The allocation is disjoint and
     // contains the checked result length plus space for the terminator.

@@ -2257,7 +2257,7 @@ pub unsafe extern "C" fn zend_init_string_for_interning(
         (*str).len,
         persistent,
     ) as *mut zend_string;
-    (*str).gc.u.type_info |= flags << GC_FLAGS_SHIFT;
+    (*str).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str).gc.u.type_info).with_bits_set(flags << GC_FLAGS_SHIFT).bits();
     (*str).h = h;
     return str;
 }

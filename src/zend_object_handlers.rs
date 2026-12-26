@@ -7171,16 +7171,12 @@ pub unsafe extern "C" fn zend_std_compare_objects(
                     if zval_get_type(p2) as ::core::ffi::c_int != IS_UNDEF {
                         ret_0 = zend_compare(p1 as *mut zval, p2 as *mut zval);
                         if ret_0 != 0 as ::core::ffi::c_int {
-                            (*(*o1).value.counted).gc.u.type_info &=
-                                !(((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int)
-                                    << GC_FLAGS_SHIFT) as uint32_t;
+                            (*(*o1).value.counted).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*(*o1).value.counted).gc.u.type_info).with_bits_cleared(1 << 5).bits();
                             current_block = 13962457182791342291;
                             break;
                         }
                     } else {
-                        (*(*o1).value.counted).gc.u.type_info &=
-                            !(((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int)
-                                << GC_FLAGS_SHIFT) as uint32_t;
+                        (*(*o1).value.counted).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*(*o1).value.counted).gc.u.type_info).with_bits_cleared(1 << 5).bits();
                         ret_0 = 1 as ::core::ffi::c_int;
                         current_block = 13962457182791342291;
                         break;

@@ -31380,7 +31380,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CONST_CONST_HANDLER(
                 &raw mut (*op2_str_0).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
                 (*op2_str_0).len.wrapping_add(1 as size_t),
             );
-            (*str_0).gc.u.type_info |= flags << GC_FLAGS_SHIFT;
+            (*str_0).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str_0).gc.u.type_info).with_bits_set(flags << GC_FLAGS_SHIFT).bits();
             let mut __z_3: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval;
@@ -31406,7 +31406,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CONST_CONST_HANDLER(
                 &raw mut (*op2_str_0).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
                 (*op2_str_0).len.wrapping_add(1 as size_t),
             );
-            (*str_0).gc.u.type_info |= flags << GC_FLAGS_SHIFT;
+            (*str_0).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str_0).gc.u.type_info).with_bits_set(flags << GC_FLAGS_SHIFT).bits();
             let mut __z_4: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval;
@@ -31534,7 +31534,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CONST_CONST_HANDLER(
                     );
                     let mut _out: *mut zend_string = str;
                     let mut properties: uint32_t = crate::zend_type_core::concat_copyable_properties(zval_gc_flags((*op1_str).gc.u.type_info), zval_gc_flags((*op2_str).gc.u.type_info));
-                    (*_out).gc.u.type_info |= properties << GC_FLAGS_SHIFT;
+                    (*_out).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*_out).gc.u.type_info).with_bits_set(properties << GC_FLAGS_SHIFT).bits();
                     let mut __z_7: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                         .offset((*opline).result.var as ::core::ffi::c_int as isize)
                         as *mut zval;
@@ -36827,7 +36827,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CONST_TMPVAR_HANDLER(
                 &raw mut (*op2_str).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
                 (*op2_str).len.wrapping_add(1 as size_t),
             );
-            (*str).gc.u.type_info |= flags << GC_FLAGS_SHIFT;
+            (*str).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str).gc.u.type_info).with_bits_set(flags << GC_FLAGS_SHIFT).bits();
             let mut __z_3: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval;
@@ -36853,7 +36853,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CONST_TMPVAR_HANDLER(
                 &raw mut (*op2_str).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
                 (*op2_str).len.wrapping_add(1 as size_t),
             );
-            (*str).gc.u.type_info |= flags << GC_FLAGS_SHIFT;
+            (*str).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str).gc.u.type_info).with_bits_set(flags << GC_FLAGS_SHIFT).bits();
             let mut __z_4: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval;
@@ -37984,7 +37984,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CONST_TMPVAR_HANDLER(
                 &raw mut (*op2_str_0).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
                 (*op2_str_0).len.wrapping_add(1 as size_t),
             );
-            (*str_0).gc.u.type_info |= flags << GC_FLAGS_SHIFT;
+            (*str_0).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str_0).gc.u.type_info).with_bits_set(flags << GC_FLAGS_SHIFT).bits();
             let mut __z_3: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval;
@@ -38010,7 +38010,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CONST_TMPVAR_HANDLER(
                 &raw mut (*op2_str_0).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
                 (*op2_str_0).len.wrapping_add(1 as size_t),
             );
-            (*str_0).gc.u.type_info |= flags << GC_FLAGS_SHIFT;
+            (*str_0).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str_0).gc.u.type_info).with_bits_set(flags << GC_FLAGS_SHIFT).bits();
             let mut __z_4: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval;
@@ -38138,7 +38138,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CONST_TMPVAR_HANDLER(
                     );
                     let mut _out: *mut zend_string = str;
                     let mut properties: uint32_t = crate::zend_type_core::concat_copyable_properties(zval_gc_flags((*op1_str).gc.u.type_info), zval_gc_flags((*op2_str).gc.u.type_info));
-                    (*_out).gc.u.type_info |= properties << GC_FLAGS_SHIFT;
+                    (*_out).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*_out).gc.u.type_info).with_bits_set(properties << GC_FLAGS_SHIFT).bits();
                     let mut __z_7: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                         .offset((*opline).result.var as ::core::ffi::c_int as isize)
                         as *mut zval;
@@ -42854,7 +42854,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CONST_CV_HANDLER(
                 &raw mut (*op2_str).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
                 (*op2_str).len.wrapping_add(1 as size_t),
             );
-            (*str).gc.u.type_info |= flags << GC_FLAGS_SHIFT;
+            (*str).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str).gc.u.type_info).with_bits_set(flags << GC_FLAGS_SHIFT).bits();
             let mut __z_3: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval;
@@ -42880,7 +42880,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CONST_CV_HANDLER(
                 &raw mut (*op2_str).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
                 (*op2_str).len.wrapping_add(1 as size_t),
             );
-            (*str).gc.u.type_info |= flags << GC_FLAGS_SHIFT;
+            (*str).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str).gc.u.type_info).with_bits_set(flags << GC_FLAGS_SHIFT).bits();
             let mut __z_4: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval;
@@ -43979,7 +43979,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CONST_CV_HANDLER(
                 &raw mut (*op2_str_0).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
                 (*op2_str_0).len.wrapping_add(1 as size_t),
             );
-            (*str_0).gc.u.type_info |= flags << GC_FLAGS_SHIFT;
+            (*str_0).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str_0).gc.u.type_info).with_bits_set(flags << GC_FLAGS_SHIFT).bits();
             let mut __z_3: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval;
@@ -44005,7 +44005,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CONST_CV_HANDLER(
                 &raw mut (*op2_str_0).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
                 (*op2_str_0).len.wrapping_add(1 as size_t),
             );
-            (*str_0).gc.u.type_info |= flags << GC_FLAGS_SHIFT;
+            (*str_0).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str_0).gc.u.type_info).with_bits_set(flags << GC_FLAGS_SHIFT).bits();
             let mut __z_4: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval;
@@ -44133,7 +44133,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CONST_CV_HANDLER(
                     );
                     let mut _out: *mut zend_string = str;
                     let mut properties: uint32_t = crate::zend_type_core::concat_copyable_properties(zval_gc_flags((*op1_str).gc.u.type_info), zval_gc_flags((*op2_str).gc.u.type_info));
-                    (*_out).gc.u.type_info |= properties << GC_FLAGS_SHIFT;
+                    (*_out).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*_out).gc.u.type_info).with_bits_set(properties << GC_FLAGS_SHIFT).bits();
                     let mut __z_7: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                         .offset((*opline).result.var as ::core::ffi::c_int as isize)
                         as *mut zval;
@@ -52482,7 +52482,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_TMPVAR_CONST_HANDLER(
                 &raw mut (*op2_str).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
                 (*op2_str).len.wrapping_add(1 as size_t),
             );
-            (*str).gc.u.type_info |= flags << GC_FLAGS_SHIFT;
+            (*str).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str).gc.u.type_info).with_bits_set(flags << GC_FLAGS_SHIFT).bits();
             let mut __z_3: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval;
@@ -52508,7 +52508,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_TMPVAR_CONST_HANDLER(
                 &raw mut (*op2_str).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
                 (*op2_str).len.wrapping_add(1 as size_t),
             );
-            (*str).gc.u.type_info |= flags << GC_FLAGS_SHIFT;
+            (*str).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str).gc.u.type_info).with_bits_set(flags << GC_FLAGS_SHIFT).bits();
             let mut __z_4: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval;
@@ -54283,7 +54283,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_CONST_HANDLER(
                 &raw mut (*op2_str_0).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
                 (*op2_str_0).len.wrapping_add(1 as size_t),
             );
-            (*str_0).gc.u.type_info |= flags << GC_FLAGS_SHIFT;
+            (*str_0).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str_0).gc.u.type_info).with_bits_set(flags << GC_FLAGS_SHIFT).bits();
             let mut __z_3: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval;
@@ -54309,7 +54309,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_CONST_HANDLER(
                 &raw mut (*op2_str_0).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
                 (*op2_str_0).len.wrapping_add(1 as size_t),
             );
-            (*str_0).gc.u.type_info |= flags << GC_FLAGS_SHIFT;
+            (*str_0).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str_0).gc.u.type_info).with_bits_set(flags << GC_FLAGS_SHIFT).bits();
             let mut __z_4: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval;
@@ -54437,7 +54437,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_CONST_HANDLER(
                     );
                     let mut _out: *mut zend_string = str;
                     let mut properties: uint32_t = crate::zend_type_core::concat_copyable_properties(zval_gc_flags((*op1_str).gc.u.type_info), zval_gc_flags((*op2_str).gc.u.type_info));
-                    (*_out).gc.u.type_info |= properties << GC_FLAGS_SHIFT;
+                    (*_out).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*_out).gc.u.type_info).with_bits_set(properties << GC_FLAGS_SHIFT).bits();
                     let mut __z_7: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                         .offset((*opline).result.var as ::core::ffi::c_int as isize)
                         as *mut zval;
@@ -56186,7 +56186,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_TMPVAR_TMPVAR_HANDLER(
                 &raw mut (*op2_str).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
                 (*op2_str).len.wrapping_add(1 as size_t),
             );
-            (*str).gc.u.type_info |= flags << GC_FLAGS_SHIFT;
+            (*str).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str).gc.u.type_info).with_bits_set(flags << GC_FLAGS_SHIFT).bits();
             let mut __z_3: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval;
@@ -56212,7 +56212,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_TMPVAR_TMPVAR_HANDLER(
                 &raw mut (*op2_str).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
                 (*op2_str).len.wrapping_add(1 as size_t),
             );
-            (*str).gc.u.type_info |= flags << GC_FLAGS_SHIFT;
+            (*str).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str).gc.u.type_info).with_bits_set(flags << GC_FLAGS_SHIFT).bits();
             let mut __z_4: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval;
@@ -58016,7 +58016,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_TMPVAR_HANDLER(
                 &raw mut (*op2_str_0).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
                 (*op2_str_0).len.wrapping_add(1 as size_t),
             );
-            (*str_0).gc.u.type_info |= flags << GC_FLAGS_SHIFT;
+            (*str_0).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str_0).gc.u.type_info).with_bits_set(flags << GC_FLAGS_SHIFT).bits();
             let mut __z_3: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval;
@@ -58042,7 +58042,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_TMPVAR_HANDLER(
                 &raw mut (*op2_str_0).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
                 (*op2_str_0).len.wrapping_add(1 as size_t),
             );
-            (*str_0).gc.u.type_info |= flags << GC_FLAGS_SHIFT;
+            (*str_0).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str_0).gc.u.type_info).with_bits_set(flags << GC_FLAGS_SHIFT).bits();
             let mut __z_4: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval;
@@ -58170,7 +58170,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_TMPVAR_HANDLER(
                     );
                     let mut _out: *mut zend_string = str;
                     let mut properties: uint32_t = crate::zend_type_core::concat_copyable_properties(zval_gc_flags((*op1_str).gc.u.type_info), zval_gc_flags((*op2_str).gc.u.type_info));
-                    (*_out).gc.u.type_info |= properties << GC_FLAGS_SHIFT;
+                    (*_out).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*_out).gc.u.type_info).with_bits_set(properties << GC_FLAGS_SHIFT).bits();
                     let mut __z_7: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                         .offset((*opline).result.var as ::core::ffi::c_int as isize)
                         as *mut zval;
@@ -60423,7 +60423,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_TMPVAR_CV_HANDLER(
                 &raw mut (*op2_str).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
                 (*op2_str).len.wrapping_add(1 as size_t),
             );
-            (*str).gc.u.type_info |= flags << GC_FLAGS_SHIFT;
+            (*str).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str).gc.u.type_info).with_bits_set(flags << GC_FLAGS_SHIFT).bits();
             let mut __z_3: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval;
@@ -60449,7 +60449,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_TMPVAR_CV_HANDLER(
                 &raw mut (*op2_str).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
                 (*op2_str).len.wrapping_add(1 as size_t),
             );
-            (*str).gc.u.type_info |= flags << GC_FLAGS_SHIFT;
+            (*str).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str).gc.u.type_info).with_bits_set(flags << GC_FLAGS_SHIFT).bits();
             let mut __z_4: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval;
@@ -61514,7 +61514,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_CV_HANDLER(
                 &raw mut (*op2_str_0).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
                 (*op2_str_0).len.wrapping_add(1 as size_t),
             );
-            (*str_0).gc.u.type_info |= flags << GC_FLAGS_SHIFT;
+            (*str_0).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str_0).gc.u.type_info).with_bits_set(flags << GC_FLAGS_SHIFT).bits();
             let mut __z_3: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval;
@@ -61540,7 +61540,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_CV_HANDLER(
                 &raw mut (*op2_str_0).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
                 (*op2_str_0).len.wrapping_add(1 as size_t),
             );
-            (*str_0).gc.u.type_info |= flags << GC_FLAGS_SHIFT;
+            (*str_0).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str_0).gc.u.type_info).with_bits_set(flags << GC_FLAGS_SHIFT).bits();
             let mut __z_4: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval;
@@ -61668,7 +61668,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_CV_HANDLER(
                     );
                     let mut _out: *mut zend_string = str;
                     let mut properties: uint32_t = crate::zend_type_core::concat_copyable_properties(zval_gc_flags((*op1_str).gc.u.type_info), zval_gc_flags((*op2_str).gc.u.type_info));
-                    (*_out).gc.u.type_info |= properties << GC_FLAGS_SHIFT;
+                    (*_out).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*_out).gc.u.type_info).with_bits_set(properties << GC_FLAGS_SHIFT).bits();
                     let mut __z_7: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                         .offset((*opline).result.var as ::core::ffi::c_int as isize)
                         as *mut zval;
@@ -65385,7 +65385,7 @@ unsafe extern "C" fn ZEND_ROPE_END_SPEC_TMP_CONST_HANDLER(
         } else {
             IS_STRING_EX
         }) as uint32_t;
-    (*(*ret).value.str_0).gc.u.type_info |= flags << GC_FLAGS_SHIFT;
+    (*(*ret).value.str_0).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*(*ret).value.str_0).gc.u.type_info).with_bits_set(flags << GC_FLAGS_SHIFT).bits();
     let mut target: *mut ::core::ffi::c_char =
         &raw mut (*(*ret).value.str_0).val as *mut ::core::ffi::c_char;
     i = 0 as uint32_t;
@@ -66979,7 +66979,7 @@ unsafe extern "C" fn ZEND_ROPE_END_SPEC_TMP_TMPVAR_HANDLER(
         } else {
             IS_STRING_EX
         }) as uint32_t;
-    (*(*ret).value.str_0).gc.u.type_info |= flags << GC_FLAGS_SHIFT;
+    (*(*ret).value.str_0).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*(*ret).value.str_0).gc.u.type_info).with_bits_set(flags << GC_FLAGS_SHIFT).bits();
     let mut target: *mut ::core::ffi::c_char =
         &raw mut (*(*ret).value.str_0).val as *mut ::core::ffi::c_char;
     i = 0 as uint32_t;
@@ -69474,7 +69474,7 @@ unsafe extern "C" fn ZEND_ROPE_END_SPEC_TMP_CV_HANDLER(
         } else {
             IS_STRING_EX
         }) as uint32_t;
-    (*(*ret).value.str_0).gc.u.type_info |= flags << GC_FLAGS_SHIFT;
+    (*(*ret).value.str_0).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*(*ret).value.str_0).gc.u.type_info).with_bits_set(flags << GC_FLAGS_SHIFT).bits();
     let mut target: *mut ::core::ffi::c_char =
         &raw mut (*(*ret).value.str_0).val as *mut ::core::ffi::c_char;
     i = 0 as uint32_t;
@@ -128728,7 +128728,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CV_CONST_HANDLER(
                 &raw mut (*op2_str).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
                 (*op2_str).len.wrapping_add(1 as size_t),
             );
-            (*str).gc.u.type_info |= flags << GC_FLAGS_SHIFT;
+            (*str).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str).gc.u.type_info).with_bits_set(flags << GC_FLAGS_SHIFT).bits();
             let mut __z_3: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval;
@@ -128754,7 +128754,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CV_CONST_HANDLER(
                 &raw mut (*op2_str).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
                 (*op2_str).len.wrapping_add(1 as size_t),
             );
-            (*str).gc.u.type_info |= flags << GC_FLAGS_SHIFT;
+            (*str).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str).gc.u.type_info).with_bits_set(flags << GC_FLAGS_SHIFT).bits();
             let mut __z_4: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval;
@@ -136273,7 +136273,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CV_CONST_HANDLER(
                 &raw mut (*op2_str_0).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
                 (*op2_str_0).len.wrapping_add(1 as size_t),
             );
-            (*str_0).gc.u.type_info |= flags << GC_FLAGS_SHIFT;
+            (*str_0).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str_0).gc.u.type_info).with_bits_set(flags << GC_FLAGS_SHIFT).bits();
             let mut __z_3: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval;
@@ -136299,7 +136299,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CV_CONST_HANDLER(
                 &raw mut (*op2_str_0).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
                 (*op2_str_0).len.wrapping_add(1 as size_t),
             );
-            (*str_0).gc.u.type_info |= flags << GC_FLAGS_SHIFT;
+            (*str_0).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str_0).gc.u.type_info).with_bits_set(flags << GC_FLAGS_SHIFT).bits();
             let mut __z_4: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval;
@@ -136427,7 +136427,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CV_CONST_HANDLER(
                     );
                     let mut _out: *mut zend_string = str;
                     let mut properties: uint32_t = crate::zend_type_core::concat_copyable_properties(zval_gc_flags((*op1_str).gc.u.type_info), zval_gc_flags((*op2_str).gc.u.type_info));
-                    (*_out).gc.u.type_info |= properties << GC_FLAGS_SHIFT;
+                    (*_out).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*_out).gc.u.type_info).with_bits_set(properties << GC_FLAGS_SHIFT).bits();
                     let mut __z_7: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                         .offset((*opline).result.var as ::core::ffi::c_int as isize)
                         as *mut zval;
@@ -140387,7 +140387,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CV_TMPVAR_HANDLER(
                 &raw mut (*op2_str).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
                 (*op2_str).len.wrapping_add(1 as size_t),
             );
-            (*str).gc.u.type_info |= flags << GC_FLAGS_SHIFT;
+            (*str).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str).gc.u.type_info).with_bits_set(flags << GC_FLAGS_SHIFT).bits();
             let mut __z_3: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval;
@@ -140413,7 +140413,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CV_TMPVAR_HANDLER(
                 &raw mut (*op2_str).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
                 (*op2_str).len.wrapping_add(1 as size_t),
             );
-            (*str).gc.u.type_info |= flags << GC_FLAGS_SHIFT;
+            (*str).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str).gc.u.type_info).with_bits_set(flags << GC_FLAGS_SHIFT).bits();
             let mut __z_4: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval;
@@ -147693,7 +147693,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CV_TMPVAR_HANDLER(
                 &raw mut (*op2_str_0).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
                 (*op2_str_0).len.wrapping_add(1 as size_t),
             );
-            (*str_0).gc.u.type_info |= flags << GC_FLAGS_SHIFT;
+            (*str_0).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str_0).gc.u.type_info).with_bits_set(flags << GC_FLAGS_SHIFT).bits();
             let mut __z_3: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval;
@@ -147719,7 +147719,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CV_TMPVAR_HANDLER(
                 &raw mut (*op2_str_0).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
                 (*op2_str_0).len.wrapping_add(1 as size_t),
             );
-            (*str_0).gc.u.type_info |= flags << GC_FLAGS_SHIFT;
+            (*str_0).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str_0).gc.u.type_info).with_bits_set(flags << GC_FLAGS_SHIFT).bits();
             let mut __z_4: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval;
@@ -147847,7 +147847,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CV_TMPVAR_HANDLER(
                     );
                     let mut _out: *mut zend_string = str;
                     let mut properties: uint32_t = crate::zend_type_core::concat_copyable_properties(zval_gc_flags((*op1_str).gc.u.type_info), zval_gc_flags((*op2_str).gc.u.type_info));
-                    (*_out).gc.u.type_info |= properties << GC_FLAGS_SHIFT;
+                    (*_out).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*_out).gc.u.type_info).with_bits_set(properties << GC_FLAGS_SHIFT).bits();
                     let mut __z_7: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                         .offset((*opline).result.var as ::core::ffi::c_int as isize)
                         as *mut zval;
@@ -155661,7 +155661,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CV_CV_HANDLER(
                 &raw mut (*op2_str).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
                 (*op2_str).len.wrapping_add(1 as size_t),
             );
-            (*str).gc.u.type_info |= flags << GC_FLAGS_SHIFT;
+            (*str).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str).gc.u.type_info).with_bits_set(flags << GC_FLAGS_SHIFT).bits();
             let mut __z_3: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval;
@@ -155687,7 +155687,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CV_CV_HANDLER(
                 &raw mut (*op2_str).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
                 (*op2_str).len.wrapping_add(1 as size_t),
             );
-            (*str).gc.u.type_info |= flags << GC_FLAGS_SHIFT;
+            (*str).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str).gc.u.type_info).with_bits_set(flags << GC_FLAGS_SHIFT).bits();
             let mut __z_4: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval;
@@ -163178,7 +163178,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CV_CV_HANDLER(
                 &raw mut (*op2_str_0).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
                 (*op2_str_0).len.wrapping_add(1 as size_t),
             );
-            (*str_0).gc.u.type_info |= flags << GC_FLAGS_SHIFT;
+            (*str_0).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str_0).gc.u.type_info).with_bits_set(flags << GC_FLAGS_SHIFT).bits();
             let mut __z_3: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval;
@@ -163204,7 +163204,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CV_CV_HANDLER(
                 &raw mut (*op2_str_0).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
                 (*op2_str_0).len.wrapping_add(1 as size_t),
             );
-            (*str_0).gc.u.type_info |= flags << GC_FLAGS_SHIFT;
+            (*str_0).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str_0).gc.u.type_info).with_bits_set(flags << GC_FLAGS_SHIFT).bits();
             let mut __z_4: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval;
@@ -163332,7 +163332,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CV_CV_HANDLER(
                     );
                     let mut _out: *mut zend_string = str;
                     let mut properties: uint32_t = crate::zend_type_core::concat_copyable_properties(zval_gc_flags((*op1_str).gc.u.type_info), zval_gc_flags((*op2_str).gc.u.type_info));
-                    (*_out).gc.u.type_info |= properties << GC_FLAGS_SHIFT;
+                    (*_out).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*_out).gc.u.type_info).with_bits_set(properties << GC_FLAGS_SHIFT).bits();
                     let mut __z_7: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                         .offset((*opline).result.var as ::core::ffi::c_int as isize)
                         as *mut zval;

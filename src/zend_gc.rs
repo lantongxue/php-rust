@@ -3623,8 +3623,7 @@ unsafe extern "C" fn gc_call_destructors(
                     gc_globals.dtor_idx = idx;
                 }
                 let mut obj: *mut zend_object = p as *mut zend_object;
-                (*obj).gc.u.type_info |= (((1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int)
-                    << GC_FLAGS_SHIFT) as uint32_t;
+                (*obj).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*obj).gc.u.type_info).with_bits_set(1 << 8).bits();
                 zend_gc_addref(&raw mut (*obj).gc);
                 (*(*obj).handlers)
                     .dtor_obj
@@ -3788,10 +3787,7 @@ pub unsafe extern "C" fn zend_gc_collect_cycles() -> ::core::ffi::c_int {
                                         & !((GC_COLOR as uint32_t) << GC_INFO_SHIFT)
                                         | (0x300000 as uint32_t) << GC_INFO_SHIFT;
                                 } else {
-                                    (*obj).gc.u.type_info |= (((1 as ::core::ffi::c_int)
-                                        << 8 as ::core::ffi::c_int)
-                                        << GC_FLAGS_SHIFT)
-                                        as uint32_t;
+                                    (*obj).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*obj).gc.u.type_info).with_bits_set(1 << 8).bits();
                                 }
                             }
                         }
@@ -3865,10 +3861,7 @@ pub unsafe extern "C" fn zend_gc_collect_cycles() -> ::core::ffi::c_int {
                                 as *mut zend_refcounted;
                             if crate::zend_type_core::flags_are_clear(zval_gc_flags((*obj_0).gc.u.type_info), IS_OBJ_FREE_CALLED as uint32_t)
                             {
-                                (*obj_0).gc.u.type_info |= (((1 as ::core::ffi::c_int)
-                                    << 9 as ::core::ffi::c_int)
-                                    << GC_FLAGS_SHIFT)
-                                    as uint32_t;
+                                (*obj_0).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*obj_0).gc.u.type_info).with_bits_set(1 << 9).bits();
                                 zend_gc_addref(&raw mut (*obj_0).gc);
                                 (*(*obj_0).handlers)
                                     .free_obj
