@@ -774,12 +774,7 @@ pub const Z_EXPECTED_LONG: _zend_expected_type = 0;
 pub type zend_expected_type = _zend_expected_type;
 pub type php_serialize_data_t = *mut php_serialize_data;
 pub type php_unserialize_data_t = *mut php_unserialize_data;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zend_attribute_arg {
-    pub name: *mut zend_string,
-    pub value: zval,
-}
+pub type zend_attribute_arg = php_zend_layout::ZendAttributeArg<zend_string, zval>;
 pub type _zend_attribute = php_zend_layout::ZendAttribute<zend_string, zend_attribute_arg>;
 pub type zend_attribute = _zend_attribute;
 pub type C2RustUnnamed_15 = ::core::ffi::c_uint;

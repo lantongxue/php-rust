@@ -569,14 +569,7 @@ pub struct phpdbg_signal_safe_mem {
     pub heap: *mut zend_mm_heap,
     pub old_heap: *mut zend_mm_heap,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_generator_node {
-    pub parent: *mut zend_generator,
-    pub children: uint32_t,
-    pub child: C2RustUnnamed_28,
-    pub ptr: C2RustUnnamed_27,
-}
+pub type _zend_generator_node = php_zend_layout::ZendGeneratorNode<HashTable, zend_generator>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_27 {
@@ -584,23 +577,7 @@ pub union C2RustUnnamed_27 {
     pub root: *mut zend_generator,
 }
 pub type zend_generator = _zend_generator;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_generator {
-    pub std: zend_object,
-    pub execute_data: *mut zend_execute_data,
-    pub frozen_call_stack: *mut zend_execute_data,
-    pub value: zval,
-    pub key: zval,
-    pub retval: zval,
-    pub send_target: *mut zval,
-    pub largest_used_integer_key: zend_long,
-    pub values: zval,
-    pub node: zend_generator_node,
-    pub execute_fake: zend_execute_data,
-    pub func: *mut zend_function,
-    pub flags: uint8_t,
-}
+pub type _zend_generator = php_zend_layout::ZendGenerator<zend_object, zend_execute_data, zval, zend_function, HashTable>;
 pub type zend_generator_node = _zend_generator_node;
 #[derive(Copy, Clone)]
 #[repr(C)]

@@ -339,12 +339,7 @@ pub type time_t = __time_t;
 pub type int64_t = __int64_t;
 pub type __sigset_t = php_zend_layout::Sigset;
 pub type sigset_t = __sigset_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct timeval {
-    pub tv_sec: __time_t,
-    pub tv_usec: __suseconds_t,
-}
+pub type timeval = php_zend_layout::Timeval;
 pub type timespec = php_zend_layout::Timespec;
 pub type uint8_t = __uint8_t;
 pub type uint16_t = __uint16_t;

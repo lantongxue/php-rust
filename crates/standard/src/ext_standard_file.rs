@@ -1145,12 +1145,7 @@ pub struct hostent {
     pub h_length: ::core::ffi::c_int,
     pub h_addr_list: *mut *mut ::core::ffi::c_char,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zend_attribute_arg {
-    pub name: *mut zend_string,
-    pub value: zval,
-}
+pub type zend_attribute_arg = php_zend_layout::ZendAttributeArg<zend_string, zval>;
 pub type zend_attribute = _zend_attribute;
 pub type _zend_attribute = php_zend_layout::ZendAttribute<zend_string, zend_attribute_arg>;
 #[derive(Copy, Clone)]

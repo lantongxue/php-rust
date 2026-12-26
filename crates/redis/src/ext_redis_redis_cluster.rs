@@ -2164,12 +2164,7 @@ pub type redis_kw_cmd_cb = unsafe extern "C" fn(
 ) -> *mut RedisCmd;
 pub type zend_attribute = _zend_attribute;
 pub type _zend_attribute = php_zend_layout::ZendAttribute<zend_string, zend_attribute_arg>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zend_attribute_arg {
-    pub name: *mut zend_string,
-    pub value: zval,
-}
+pub type zend_attribute_arg = php_zend_layout::ZendAttributeArg<zend_string, zval>;
 pub const MAX_HASH_VALUE: C2RustUnnamed_16 = 218;
 pub const MIN_WORD_LENGTH: C2RustUnnamed_16 = 3;
 pub const MAX_WORD_LENGTH: C2RustUnnamed_16 = 20;

@@ -704,12 +704,7 @@ pub struct redis_array_object {
 }
 pub type zend_attribute = _zend_attribute;
 pub type _zend_attribute = php_zend_layout::ZendAttribute<zend_string, zend_attribute_arg>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zend_attribute_arg {
-    pub name: *mut zend_string,
-    pub value: zval,
-}
+pub type zend_attribute_arg = php_zend_layout::ZendAttributeArg<zend_string, zval>;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_TRUE: ::core::ffi::c_int = 3;

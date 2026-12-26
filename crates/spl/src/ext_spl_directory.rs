@@ -960,12 +960,7 @@ pub struct php_file_globals {
     pub tmp_host_buf: *mut ::core::ffi::c_char,
     pub tmp_host_buf_len: size_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zend_attribute_arg {
-    pub name: *mut zend_string,
-    pub value: zval,
-}
+pub type zend_attribute_arg = php_zend_layout::ZendAttributeArg<zend_string, zval>;
 pub type _zend_attribute = php_zend_layout::ZendAttribute<zend_string, zend_attribute_arg>;
 pub type zend_attribute = _zend_attribute;
 pub type spl_filesystem_object = _spl_filesystem_object;

@@ -75,12 +75,7 @@ pub type __syscall_slong_t = ::core::ffi::c_long;
 pub type ssize_t = isize;
 pub type int64_t = __int64_t;
 pub type __sigset_t = php_zend_layout::Sigset;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct timeval {
-    pub tv_sec: __time_t,
-    pub tv_usec: __suseconds_t,
-}
+pub type timeval = php_zend_layout::Timeval;
 pub type timespec = php_zend_layout::Timespec;
 pub type pthread_t = ::core::ffi::c_ulong;
 pub type uint8_t = __uint8_t;
@@ -878,32 +873,9 @@ pub struct phpdbg_frame_t {
     pub execute_data: *mut zend_execute_data,
 }
 pub type zend_generator = _zend_generator;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_generator {
-    pub std: zend_object,
-    pub execute_data: *mut zend_execute_data,
-    pub frozen_call_stack: *mut zend_execute_data,
-    pub value: zval,
-    pub key: zval,
-    pub retval: zval,
-    pub send_target: *mut zval,
-    pub largest_used_integer_key: zend_long,
-    pub values: zval,
-    pub node: zend_generator_node,
-    pub execute_fake: zend_execute_data,
-    pub func: *mut zend_function,
-    pub flags: uint8_t,
-}
+pub type _zend_generator = php_zend_layout::ZendGenerator<zend_object, zend_execute_data, zval, zend_function, HashTable>;
 pub type zend_generator_node = _zend_generator_node;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_generator_node {
-    pub parent: *mut zend_generator,
-    pub children: uint32_t,
-    pub child: C2RustUnnamed_36,
-    pub ptr: C2RustUnnamed_35,
-}
+pub type _zend_generator_node = php_zend_layout::ZendGeneratorNode<HashTable, zend_generator>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_35 {

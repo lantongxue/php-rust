@@ -698,12 +698,7 @@ pub type redis_kw_cmd_cb = unsafe extern "C" fn(
 pub type redis_sentinel_object = redis_object;
 pub type zend_attribute = _zend_attribute;
 pub type _zend_attribute = php_zend_layout::ZendAttribute<zend_string, zend_attribute_arg>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zend_attribute_arg {
-    pub name: *mut zend_string,
-    pub value: zval,
-}
+pub type zend_attribute_arg = php_zend_layout::ZendAttributeArg<zend_string, zval>;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 #[inline(always)]
 unsafe extern "C" fn zval_get_type(mut pz: *const zval) -> uint8_t {

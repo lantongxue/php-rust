@@ -667,12 +667,7 @@ pub union _align_test {
     pub dbl: ::core::ffi::c_double,
     pub lng: zend_long,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zend_attribute_arg {
-    pub name: *mut zend_string,
-    pub value: zval,
-}
+pub type zend_attribute_arg = php_zend_layout::ZendAttributeArg<zend_string, zval>;
 pub type zend_attribute = _zend_attribute;
 pub type _zend_attribute = php_zend_layout::ZendAttribute<zend_string, zend_attribute_arg>;
 pub const _ZEND_TYPE_NAME_BIT: ::core::ffi::c_uint =
@@ -3890,10 +3885,7 @@ pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct _zend_ini_entry {
-    _private: [u8; 0],
-}
+pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string>;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
