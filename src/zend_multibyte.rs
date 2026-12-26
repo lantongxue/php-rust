@@ -375,17 +375,8 @@ pub type zend_ini_entry = _zend_ini_entry;
 pub type zend_string = _zend_string;
 pub type _zend_string = php_zend_layout::ZendString;
 pub type zend_refcounted_h = _zend_refcounted_h;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_refcounted_h {
-    pub refcount: uint32_t,
-    pub u: C2RustUnnamed_4,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_4 {
-    pub type_info: uint32_t,
-}
+pub type _zend_refcounted_h = php_zend_layout::ZendRefcountedH;
+pub type C2RustUnnamed_4 = php_zend_layout::GcHeaderU;
 pub type zif_handler = Option<unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> ()>;
 pub type zend_execute_data = _zend_execute_data;
 #[derive(Copy, Clone)]
