@@ -566,6 +566,25 @@ extern "C" {
         val: *mut zval,
         options: ::core::ffi::c_int,
     ) -> zend_result;
+    // Round 623: HAVE_REDIS_IGBINARY / HAVE_REDIS_MSGPACK (library.c
+    // includes igbinary/igbinary.h and msgpack/php_msgpack.h); symbols
+    // provided by crates/igbinary and crates/msgpack.
+    fn igbinary_serialize(
+        ret: *mut *mut uint8_t,
+        ret_len: *mut size_t,
+        z: *mut zval,
+    ) -> ::core::ffi::c_int;
+    fn igbinary_unserialize(
+        buf: *const uint8_t,
+        buf_len: size_t,
+        z: *mut zval,
+    ) -> ::core::ffi::c_int;
+    fn php_msgpack_serialize(buf: *mut smart_str, val: *mut zval);
+    fn php_msgpack_unserialize(
+        return_value: *mut zval,
+        str: *mut ::core::ffi::c_char,
+        str_len: size_t,
+    ) -> ::core::ffi::c_int;
     fn php_json_decode_ex(
         return_value: *mut zval,
         str: *const ::core::ffi::c_char,
@@ -14422,7 +14441,28 @@ pub unsafe extern "C" fn redis_serialize(
                 return 1 as ::core::ffi::c_int;
             }
         }
-        3 | 2 | 5 => {}
+        3 => {
+            // REDIS_SERIALIZER_MSGPACK, HAVE_REDIS_MSGPACK (library.c)
+            php_msgpack_serialize(&raw mut sstr, z);
+            *val = _estrndup(
+                &raw mut (*sstr.s).val as *mut ::core::ffi::c_char,
+                (*sstr.s).len,
+            );
+            *val_len = (*sstr.s).len;
+            smart_str_free(&raw mut sstr);
+            return 1 as ::core::ffi::c_int;
+        }
+        2 => {
+            // REDIS_SERIALIZER_IGBINARY, HAVE_REDIS_IGBINARY (library.c)
+            let mut sz: size_t = 0;
+            let mut val8: *mut uint8_t = ::core::ptr::null_mut::<uint8_t>();
+            if igbinary_serialize(&raw mut val8, &raw mut sz, z) == 0 {
+                *val = val8 as *mut ::core::ffi::c_char;
+                *val_len = sz;
+                return 1 as ::core::ffi::c_int;
+            }
+        }
+        5 => {}
         4 => {
             php_json_encode(&raw mut sstr, z, PHP_JSON_OBJECT_AS_ARRAY);
             *val = _estrndup(
@@ -14465,7 +14505,34 @@ pub unsafe extern "C" fn redis_unserialize(
             }
             php_var_unserialize_destroy(var_hash);
         }
-        0 | 3 | 2 | 5 => {}
+        0 | 5 => {}
+        3 => {
+            // REDIS_SERIALIZER_MSGPACK, HAVE_REDIS_MSGPACK (library.c)
+            ret = (php_msgpack_unserialize(
+                z_ret,
+                val as *mut ::core::ffi::c_char,
+                val_len as size_t,
+            ) == 0) as ::core::ffi::c_int;
+        }
+        2 => {
+            // REDIS_SERIALIZER_IGBINARY, HAVE_REDIS_IGBINARY (library.c):
+            // header check before attempting unserialize.
+            if !(val_len < 5
+                || memcmp(
+                    val as *const ::core::ffi::c_void,
+                    b"\0\0\0\0" as *const u8 as *const ::core::ffi::c_void,
+                    3 as size_t,
+                ) != 0
+                || (*val.offset(3 as isize) as ::core::ffi::c_uchar) < 1
+                || (*val.offset(3 as isize) as ::core::ffi::c_uchar) > 4)
+            {
+                ret = (igbinary_unserialize(
+                    val as *const uint8_t,
+                    val_len as size_t,
+                    z_ret,
+                ) == 0) as ::core::ffi::c_int;
+            }
+        }
         4 => {
             ret = (php_json_decode(
                 z_ret,

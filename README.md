@@ -10,10 +10,30 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-26，第 622 轮）
+## 当前状态（2026-12-26，第 624 轮）
 
-- 第 622 轮完成：**igbinary +
-  msgpack 序列化扩展落地**。
+- 第 623 轮完成：**redis
+  igbinary/msgpack 序列化路径
+  启用 + WordPress 剩余组**。
+  redis 带 HAVE_REDIS_IGBINARY/
+  HAVE_REDIS_MSGPACK：常量
+  SERIALIZER_IGBINARY=2/
+  MSGPACK=3、setOption、
+  serialize/unserialize、模块
+  依赖与 --ri 可用序列化列表
+  与 C 版逐字节一致；真实
+  redis-server 上五种
+  serializer 往返原始字节
+  双边一致，redis 套件双边
+  268 过/52 跳全过。WordPress
+  html-api-web-platform-tests
+  双边同为 1,725 测试/449 跳
+  全过；oembed-headers Rust
+  develop 模式 1 过，C 版因
+  子进程未加载 xdebug 跳过
+  （在场差异）。第 622 轮
+  **igbinary + msgpack
+  序列化扩展落地**。
   igbinary 3.2.18-dev（3 TU，
   4,606 行 C）与 msgpack 3.0.1
   （5 TU，2,959 行 C）c2rust
@@ -24,13 +44,6 @@
   `--ri` 与 C 版逐字节一致，
   `--re` 仅模块号差（C 版
   oracle 无 xdebug/event）。
-  redis 的 igbinary/msgpack
-  序列化路径仍未启用
-  （crates/redis 未带
-  HAVE_REDIS_IGBINARY/
-  HAVE_REDIS_MSGPACK 翻译，
-  与 oracle 探针构建一致，
-  另轮重译才亮）。
 - **套件对比**（VPS，run-tests
   双边）：igbinary 193 个
   C 版 173 过/20 跳/0 失败，
@@ -53,22 +66,27 @@
   真跑。oracle-main 已加
   igbinary/msgpack .so。
 - **构建验证在香港 VPS**：本地
-  测试 1,249/1,252（3 失败为
-  cli-server 文案、enchant
-  provider 顺序、reflection
-  既有）。VPS 盘剩约 9.5G/39G。
+  测试首跑 1,250/1,254
+  （cli-server 文案、enchant、
+  reflection 既有 + R65
+  head-size 抖动）。
+  VPS 盘剩约 7.4G/39G。
 - .phpt 对比组 **22,765 /
   22,804**，未覆盖 **39**
   （com_dotnet 明确不做）。
-  VPS 全量合并：C 版 20,879 过
-  / 375 失败 / 1,511 跳过，Rust
-  版 20,874 / 380，Rust 独有
+  VPS 全量合并：C 版 20,876 过
+  / 376 失败 / 1,513 跳过，Rust
+  版 20,872 / 380，Rust 独有
   失败 **9** = 固定名单 7 +
   pcntl_exec_2 + proc_open_array
-  已知抖动，与 R621 进出全空。
-- 下一步：ZTS/WordPress
-  剩余组 → 框架 benchmark
-  补测。php-test 更新已取消。
+  已知抖动，与 R623 进出全空。
+- 第 624 轮完成：**框架
+  benchmark 补测 + ZTS/tls
+  评估**（数字见性能节与
+  已知差距）。下一步：修
+  `-S` 每请求内存泄漏
+  （本轮实测发现，见已知
+  差距）。php-test 更新已取消。
 
 ## refactor/pure-rust 纯 Rust 线
 
@@ -78,7 +96,7 @@
 基线度量、原生库登记与队列见
 [docs/pure-rust.md](docs/pure-rust.md)，迁移规则见
 [docs/pure-rust-migration.md](docs/pure-rust-migration.md)。
-2026-12-26 已合并主线至 R622（`9430bff`，igbinary/msgpack 落地、75 模块），
+2026-12-26 已合并主线至 R624（`0b404b8`，framework benchmark + ZTS 评估），
 与主线零落后；
 unsafe 出现约 106,175 处起（合并带入为主，最新实测见台账），
 forbid(unsafe_code) safe crate 12 个，crate 总数 91
@@ -148,17 +166,54 @@ C 版为 php-src 8.5.15-dev + 同组 PECL，Rust 版 8.5.14-dev
   （1.69ms/请求），web 负载 431.8 req/s；workers=4 并发 8
   约为 C 版 50–66%。剩余开销为每请求仍执行的 MINIT 区
   （注册已短路），RINIT-only 快路径为后续项。
-- 框架负载（Laravel/Symfony/WordPress）benchmark 未测。
+- 框架负载（第 624 轮，香港 VPS，同机 C 版 oracle 对比；
+  harness 为框架组件引导+代表性工作：Laravel 容器/路由/
+  Eloquent sqlite/Collection，Symfony DI 编译/路由匹配/
+  HttpFoundation，WordPress 真实 wp-load+MariaDB 查询渲染；
+  双边输出校验和一致。CLI 为进程冷启动+工作 11 次中位数；
+  `-S` 为 workers=4、并发 8、每脚本 fresh server、240 请求
+  ×3 中位数，双边同设 memory_limit=2G）：
+  - CLI 引导耗时 Rust/C 版倍率：无 OPcache Laravel 0.94
+    （135.8/144.6ms）、Symfony 1.08（99.0/91.7）、
+    WordPress 1.08（373.6/346.2）；OPcache 冷 SHM 双边都
+    变慢，倍率 1.06–1.11；OPcache+JIT tracing 冷启动
+    倍率 1.06–1.20（JIT 编译成本在单进程内摊不回来）。
+  - `-S` 吞吐 Rust 为 C 版的：无 OPcache 44–73%
+    （Laravel 58.5/86.6、Symfony 123.5/169.9、
+    WordPress 8.5/19.3 req/s）；OPcache 47–56%
+    （269.8/528.6、480.7/1022.1、101.4/180.1）；
+    OPcache+JIT tracing 59–70%（365.0/614.6、
+    754.3/1189.3、133.0/188.9）。JIT 对框架负载
+    双边都有正收益，Rust 侧相对提升更大。
 
 ## 已知差距
 
-- **ZTS 未做**：线程安全构建未支持，JIT tls x86_64 232 行
-  未译（非 ZTS 构建不引用）。
+- **ZTS 未做**（第 624 轮评估）：线程安全构建未支持。
+  JIT tls x86_64 232 行本身只是单个
+  `zend_jit_resolve_tsrm_ls_cache_offsets`（glibc/musl/
+  FreeBSD DTV 解析），翻译约一块的工作量，但上游
+  config.m4 仅在 PHP_THREAD_SAFETY 时编译它，单译无用。
+  真 ZTS 的面：TSRM.c/h 1,055 行未译；当前全部全局量是
+  直接 `static mut`（src+crates 共约 12,045 处，
+  thread_local 0 处），75 个模块的 globals 结构与
+  EG/CG 访问都要改走 tsrm_ls_cache 间接层；JIT 侧还要
+  zend_jit_ir.c 的 jit_TLS 块；请求生命周期与 SAPI
+  线程模型（embed/FrankenPHP 式）随之改造。估算
+  （标明为估算）：数十轮量级、触及每个 crate，
+  且与纯 Rust 线的全局量改造互相牵制；CLI/FPM/-S
+  进程模型不需要它。结论：暂不排期，先修 `-S` 泄漏
+  与性能，ZTS 作为发布后议题。
+- **`-S` 每请求内存泄漏**（第 624 轮实测发现）：
+  cli-server worker RSS 随请求线性增长，C 版恒定。
+  单 worker Laravel 负载：无 OPcache 约 1.5–3.4MB/请求，
+  约 122 个请求撞 256M 硬限死亡（master 随之退出）；
+  OPcache 下约 0.34MB/请求（49→165MB/300 请求）仍
+  线性增长。C 版同负载恒定 48MB。长驻 `-S` 部署
+  目前不可靠，下一轮优先修请求生命周期释放。
 - **com_dotnet 明确不做**（Windows-only）：其 39 个 .phpt
   在台账记为明确不做，原版覆盖封顶 22,765/22,804。
-- **phpser 序列化扩展缺失**；igbinary/msgpack 本身已
-  落地，但 redis 的 igbinary/msgpack 序列化路径未启用
-  （crates/redis 未带对应宏翻译），另轮重译才亮。
+- **phpser 序列化扩展缺失**；igbinary/msgpack 本身与
+  redis 序列化路径均已落地（第 622/623 轮）。
 - **swoole 不实现**（既定决定）：硬依赖 ext-swoole 的项目
   不在支持范围。
 - **性能**：CLI 无 JIT 时 VM 绑定工作慢 1.7–2.3 倍；

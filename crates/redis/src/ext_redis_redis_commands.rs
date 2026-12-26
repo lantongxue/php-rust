@@ -35933,6 +35933,8 @@ pub unsafe extern "C" fn redis_setoption_handler(
             if val_long == REDIS_SERIALIZER_NONE as ::core::ffi::c_int as zend_long
                 || val_long == REDIS_SERIALIZER_PHP as ::core::ffi::c_int as zend_long
                 || val_long == REDIS_SERIALIZER_JSON as ::core::ffi::c_int as zend_long
+                || val_long == REDIS_SERIALIZER_IGBINARY as ::core::ffi::c_int as zend_long
+                || val_long == REDIS_SERIALIZER_MSGPACK as ::core::ffi::c_int as zend_long
             {
                 (*redis_sock).serializer = val_long as redis_serializer;
                 (*return_value).u1.type_info = IS_TRUE as uint32_t;

@@ -4691,7 +4691,19 @@ pub static mut ini_entries: [zend_ini_entry_def; 37] = [_zend_ini_entry_def {
     name_length: 0,
     modifiable: 0,
 }; 37];
-static mut redis_deps: [zend_module_dep; 3] = [
+static mut redis_deps: [zend_module_dep; 5] = [
+    _zend_module_dep {
+        name: b"igbinary\0" as *const u8 as *const ::core::ffi::c_char,
+        rel: ::core::ptr::null::<::core::ffi::c_char>(),
+        version: ::core::ptr::null::<::core::ffi::c_char>(),
+        type_0: MODULE_DEP_REQUIRED as ::core::ffi::c_uchar,
+    },
+    _zend_module_dep {
+        name: b"msgpack\0" as *const u8 as *const ::core::ffi::c_char,
+        rel: ::core::ptr::null::<::core::ffi::c_char>(),
+        version: ::core::ptr::null::<::core::ffi::c_char>(),
+        type_0: MODULE_DEP_REQUIRED as ::core::ffi::c_uchar,
+    },
     _zend_module_dep {
         name: b"json\0" as *const u8 as *const ::core::ffi::c_char,
         rel: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -5768,7 +5780,7 @@ pub unsafe extern "C" fn zm_startup_redis(
     return SUCCESS;
 }
 unsafe extern "C" fn get_available_serializers() -> *const ::core::ffi::c_char {
-    return b"php, json\0" as *const u8 as *const ::core::ffi::c_char;
+    return b"php, json, igbinary, msgpack\0" as *const u8 as *const ::core::ffi::c_char;
 }
 #[no_mangle]
 pub unsafe extern "C" fn zm_info_redis(mut zend_module: *mut zend_module_entry) {
@@ -20166,6 +20178,58 @@ unsafe extern "C" fn register_class_Redis() -> *mut zend_class_entry {
         ::core::ptr::null_mut::<zend_string>(),
     );
     zend_string_release(const_SERIALIZER_PHP_name as *mut zend_string);
+    let mut const_SERIALIZER_IGBINARY_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_igbinary: *mut zval = &raw mut const_SERIALIZER_IGBINARY_value;
+    (*__z_igbinary).value.lval = REDIS_SERIALIZER_IGBINARY as ::core::ffi::c_int as zend_long;
+    (*__z_igbinary).u1.type_info = IS_LONG as uint32_t;
+    let mut const_SERIALIZER_IGBINARY_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"SERIALIZER_IGBINARY\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 20]>()
+            as size_t)
+            .wrapping_sub(1 as size_t),
+        1 as ::core::ffi::c_int != 0,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_SERIALIZER_IGBINARY_name,
+        &raw mut const_SERIALIZER_IGBINARY_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_SERIALIZER_IGBINARY_name as *mut zend_string);
+    let mut const_SERIALIZER_MSGPACK_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_msgpack: *mut zval = &raw mut const_SERIALIZER_MSGPACK_value;
+    (*__z_msgpack).value.lval = REDIS_SERIALIZER_MSGPACK as ::core::ffi::c_int as zend_long;
+    (*__z_msgpack).u1.type_info = IS_LONG as uint32_t;
+    let mut const_SERIALIZER_MSGPACK_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"SERIALIZER_MSGPACK\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 19]>()
+            as size_t)
+            .wrapping_sub(1 as size_t),
+        1 as ::core::ffi::c_int != 0,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_SERIALIZER_MSGPACK_name,
+        &raw mut const_SERIALIZER_MSGPACK_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_SERIALIZER_MSGPACK_name as *mut zend_string);
     let mut const_SERIALIZER_JSON_value: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
