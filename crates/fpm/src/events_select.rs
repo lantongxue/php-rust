@@ -26,12 +26,7 @@ pub type __pid_t = ::core::ffi::c_int;
 pub type __time_t = ::core::ffi::c_long;
 pub type __suseconds_t = ::core::ffi::c_long;
 pub type pid_t = __pid_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct timeval {
-    pub tv_sec: __time_t,
-    pub tv_usec: __suseconds_t,
-}
+pub type timeval = php_zend_layout::Timeval;
 pub type __fd_mask = ::core::ffi::c_long;
 #[derive(Copy, Clone)]
 #[repr(C)]

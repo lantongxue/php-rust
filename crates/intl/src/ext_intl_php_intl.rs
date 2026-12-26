@@ -1283,12 +1283,7 @@ pub const ZEND_MEMOIZE_NONE: zend_memoize_mode = 0;
 pub type zend_arena = _zend_arena;
 pub type _zend_arena = php_zend_layout::ZendArena;
 pub type zend_encoding = _zend_encoding;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ini_parser_param {
-    pub ini_parser_cb: zend_ini_parser_cb_t,
-    pub arg: *mut ::core::ffi::c_void,
-}
+pub type _zend_ini_parser_param = php_zend_layout::ZendIniParserParam<zval>;
 pub type zend_ini_parser_cb_t = Option<
     unsafe extern "C" fn(
         *mut zval,
@@ -1486,12 +1481,7 @@ pub struct _zend_intl_globals {
     pub error_level: zend_long,
     pub use_exceptions: bool,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zend_attribute_arg {
-    pub name: *mut zend_string,
-    pub value: zval,
-}
+pub type zend_attribute_arg = php_zend_layout::ZendAttributeArg<zend_string, zval>;
 pub type zend_attribute = _zend_attribute;
 pub type _zend_attribute = php_zend_layout::ZendAttribute<zend_string, zend_attribute_arg>;
 pub const UIDNA_ERROR_CONTEXTJ: C2RustUnnamed_16 = 4096;

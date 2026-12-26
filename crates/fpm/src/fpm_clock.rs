@@ -21,12 +21,7 @@ pub type __suseconds_t = ::core::ffi::c_long;
 pub type __clockid_t = ::core::ffi::c_int;
 pub type __syscall_slong_t = ::core::ffi::c_long;
 pub type clockid_t = __clockid_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct timeval {
-    pub tv_sec: __time_t,
-    pub tv_usec: __suseconds_t,
-}
+pub type timeval = php_zend_layout::Timeval;
 pub type timespec = php_zend_layout::Timespec;
 pub const ZLOG_ERROR: C2RustUnnamed = 4;
 pub type C2RustUnnamed = ::core::ffi::c_uint;

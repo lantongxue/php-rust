@@ -46,12 +46,7 @@ pub type uid_t = __uid_t;
 pub type pid_t = __pid_t;
 pub type clock_t = __clock_t;
 pub type time_t = __time_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct timeval {
-    pub tv_sec: __time_t,
-    pub tv_usec: __suseconds_t,
-}
+pub type timeval = php_zend_layout::Timeval;
 pub type fpm_init_return_status = ::core::ffi::c_uint;
 pub const FPM_INIT_EXIT_OK: fpm_init_return_status = 2;
 pub const FPM_INIT_CONTINUE: fpm_init_return_status = 1;

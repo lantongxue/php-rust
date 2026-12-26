@@ -34,12 +34,7 @@ pub struct zend_constant {
     pub filename: *mut zend_string,
     pub attributes: *mut HashTable,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zend_attribute_arg {
-    pub name: *mut zend_string,
-    pub value: zval,
-}
+pub type zend_attribute_arg = php_zend_layout::ZendAttributeArg<zend_string, zval>;
 #[repr(C)]
 pub struct zend_attribute {
     pub name: *mut zend_string,

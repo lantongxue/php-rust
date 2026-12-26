@@ -511,16 +511,7 @@ pub const LXB_DOM_ELEMENT_CUSTOM_STATE_UNCUSTOMIZED: lxb_dom_element_custom_stat
 pub const LXB_DOM_ELEMENT_CUSTOM_STATE_FAILED: lxb_dom_element_custom_state_t = 1;
 pub const LXB_DOM_ELEMENT_CUSTOM_STATE_UNDEFINED: lxb_dom_element_custom_state_t = 0;
 pub type lexbor_avl_node_t = lexbor_avl_node;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_avl_node {
-    pub type_0: size_t,
-    pub height: ::core::ffi::c_short,
-    pub value: *mut ::core::ffi::c_void,
-    pub left: *mut lexbor_avl_node_t,
-    pub right: *mut lexbor_avl_node_t,
-    pub parent: *mut lexbor_avl_node_t,
-}
+pub type lexbor_avl_node = php_lexbor_layout::LexborAvlNode;
 pub type lxb_dom_attr_id_t = uintptr_t;
 pub type lxb_dom_node_t = lxb_dom_node;
 #[derive(Copy, Clone)]
@@ -680,14 +671,7 @@ pub struct lxb_dom_attr_data_t {
     pub ref_count: size_t,
     pub read_only: bool,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_array_obj_t {
-    pub list: *mut uint8_t,
-    pub size: size_t,
-    pub length: size_t,
-    pub struct_size: size_t,
-}
+pub type lexbor_array_obj_t = php_lexbor_layout::LexborArrayObj;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct lxb_html_tree_pending_table_t {

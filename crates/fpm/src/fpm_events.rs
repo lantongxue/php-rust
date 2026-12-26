@@ -81,12 +81,7 @@ pub type gid_t = __gid_t;
 pub type uid_t = __uid_t;
 pub type pid_t = __pid_t;
 pub type ssize_t = isize;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct timeval {
-    pub tv_sec: __time_t,
-    pub tv_usec: __suseconds_t,
-}
+pub type timeval = php_zend_layout::Timeval;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct fpm_globals_s {

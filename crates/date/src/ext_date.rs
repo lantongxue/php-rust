@@ -651,12 +651,7 @@ pub type suseconds_t = __suseconds_t;
 pub type int32_t = __int32_t;
 pub type int64_t = __int64_t;
 pub type __sigset_t = php_zend_layout::Sigset;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct timeval {
-    pub tv_sec: __time_t,
-    pub tv_usec: __suseconds_t,
-}
+pub type timeval = php_zend_layout::Timeval;
 pub type uint8_t = __uint8_t;
 pub type uint16_t = __uint16_t;
 pub type uint32_t = __uint32_t;
@@ -1102,12 +1097,7 @@ pub const ZEND_MEMOIZE_NONE: zend_memoize_mode = 0;
 pub type zend_arena = _zend_arena;
 pub type _zend_arena = php_zend_layout::ZendArena;
 pub type zend_encoding = _zend_encoding;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ini_parser_param {
-    pub ini_parser_cb: zend_ini_parser_cb_t,
-    pub arg: *mut ::core::ffi::c_void,
-}
+pub type _zend_ini_parser_param = php_zend_layout::ZendIniParserParam<zval>;
 pub type zend_ini_parser_cb_t = Option<
     unsafe extern "C" fn(
         *mut zval,
@@ -1404,12 +1394,7 @@ pub struct _zend_date_globals {
     pub tzcache: *mut HashTable,
     pub last_errors: *mut timelib_error_container,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zend_attribute_arg {
-    pub name: *mut zend_string,
-    pub value: zval,
-}
+pub type zend_attribute_arg = php_zend_layout::ZendAttributeArg<zend_string, zval>;
 pub type zend_attribute = _zend_attribute;
 pub type _zend_attribute = php_zend_layout::ZendAttribute<zend_string, zend_attribute_arg>;
 pub type php_period_obj = _php_period_obj;

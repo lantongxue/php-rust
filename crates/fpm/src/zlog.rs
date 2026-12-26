@@ -70,12 +70,7 @@ pub type __suseconds_t = ::core::ffi::c_long;
 pub type pid_t = __pid_t;
 pub type ssize_t = isize;
 pub type time_t = __time_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct timeval {
-    pub tv_sec: __time_t,
-    pub tv_usec: __suseconds_t,
-}
+pub type timeval = php_zend_layout::Timeval;
 pub type __gnuc_va_list = __builtin_va_list;
 pub type va_list = __gnuc_va_list;
 #[derive(Copy, Clone)]
