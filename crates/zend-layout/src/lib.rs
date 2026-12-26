@@ -100,6 +100,23 @@ pub struct ZendResource {
     pub ptr: *mut core::ffi::c_void,
 }
 
+/// zend_refcounted (zend_types.h): bare GC header wrapper used
+/// for counted values. Closed leaf type; all 519 identical TU
+/// copies alias this.
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct ZendRefcounted {
+    pub gc: ZendRefcountedH,
+}
+
+/// zend_ast_ref (zend_ast.h): GC header only. Closed leaf type;
+/// all 519 identical TU copies alias this.
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct ZendAstRef {
+    pub gc: ZendRefcountedH,
+}
+
 const _: () = {
     assert!(core::mem::size_of::<ZvalU2>() == 4);
     assert!(core::mem::size_of::<ZvalU1>() == 4);
@@ -122,6 +139,9 @@ const _: () = {
     assert!(core::mem::offset_of!(ZendResource, handle) == 8);
     assert!(core::mem::offset_of!(ZendResource, type_0) == 16);
     assert!(core::mem::offset_of!(ZendResource, ptr) == 24);
+    assert!(core::mem::size_of::<ZendRefcounted>() == 8);
+    assert!(core::mem::size_of::<ZendAstRef>() == 8);
+    assert!(core::mem::align_of::<ZendRefcounted>() == 4);
 };
 
 #[cfg(test)]
@@ -138,6 +158,12 @@ mod tests {
         assert_eq!(core::mem::offset_of!(ZendString, val), 24);
         assert_eq!(core::mem::size_of::<ZendResource>(), 32);
         assert_eq!(core::mem::offset_of!(ZendResource, ptr), 24);
+    }
+    #[test]
+    fn refcounted_and_ast_ref_layout() {
+        assert_eq!(core::mem::size_of::<ZendRefcounted>(), 8);
+        assert_eq!(core::mem::size_of::<ZendAstRef>(), 8);
+        assert_eq!(core::mem::offset_of!(ZendRefcounted, gc), 0);
     }
     #[test]
     fn u1_byte_view_offsets() {
