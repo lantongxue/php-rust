@@ -172635,7 +172635,11 @@ unsafe extern "C" fn ZEND_NULL_HANDLER(
 //   exception_op, serialized handler indices stay consistent).
 // - The generic trampoline calls the Rust handler with
 //   (r14, r15), then writes the result back: NULL or ENTER_BIT|NULL
-//   -> r15 = NULL (halt); ENTER_BIT -> r14 =
+//   -> r15 = &hybrid_halt_op (upstream HYBRID ZEND_VM_RETURN:
+//   opline = &hybrid_halt_op, so JIT code tail-jumping to
+//   *IP lands in the halt handler instead of dereferencing
+//   NULL; side traces ending in ECHO+RETURN crashed here);
+//   ENTER_BIT -> r14 =
 //   EG(current_execute_data), r15 = opline & ~ENTER_BIT; plain ->
 //   r15 = opline. It returns to its caller, which is either the
 //   execute_ex dispatch loop or JIT code that called the handler
@@ -172777,7 +172781,8 @@ pub unsafe extern "C" fn php_rust_interrupt_helper(
     "mov r15, rax",
     "jmp 7f",
     "4:",
-    "xor r15, r15",
+    // ZEND_VM_RETURN (HYBRID): opline = &hybrid_halt_op.
+    "lea r15, [rip + hybrid_halt_op]",
     // Exit: jmp-entry (rsp = red zone base, magic frame)
     // jumps to the loop continue address; call-entry
     // (JIT ir_CALL handler, rsp below red zone) rets.
@@ -172808,6 +172813,7 @@ extern "C" {
     fn php_rust_handler_trampoline();
 }
 
+#[no_mangle]
 static mut hybrid_halt_op: zend_op = unsafe { ::core::mem::zeroed() };
 static mut hybrid_trampoline_handlers: [zend_vm_opcode_handler_t; 3494] =
     [None; 3494];
@@ -198392,7 +198398,10 @@ pub unsafe extern "C" fn zend_vm_call_opcode_handler(
         &raw mut new_ex,
         &raw mut new_opline,
     );
-    if new_opline.is_null() {
+    // HYBRID upstream: if (EXPECTED(opline !=
+    // &hybrid_halt_op)) ... else ret = -1. NULL kept
+    // for the halt handler itself.
+    if new_opline.is_null() || new_opline == &raw const hybrid_halt_op {
         return -1;
     }
     (*new_ex).opline = new_opline;

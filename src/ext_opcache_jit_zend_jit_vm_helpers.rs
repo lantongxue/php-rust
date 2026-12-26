@@ -2494,7 +2494,12 @@ pub unsafe extern "C" fn zend_jit_trace_execute(
             execute_data = new_execute_data;
             opline = new_opline;
         }
-        if (opline as usize & !VMH_VM_ENTER_BIT) == 0 {
+        // HAVE_GCC_GLOBAL_REGS arm upstream:
+        // if (UNEXPECTED(opline == zend_jit_halt_op))
+        // (HYBRID ZEND_VM_RETURN sets opline to the halt
+        // op, not NULL; NULL kept for the halt handler
+        // itself entered through call_handler).
+        if opline == zend_jit_halt_op || opline.is_null() {
             if (*prev_opline).opcode == ZEND_YIELD
                 || (*prev_opline).opcode
                     == ZEND_YIELD_FROM

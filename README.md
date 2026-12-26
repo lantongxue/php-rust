@@ -10,57 +10,57 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-26，第 618 轮）
+## 当前状态（2026-12-26，第 619 轮）
 
-- 第 618 轮完成：**PECL event
-  4.0.2 全译并注册**。余
-  8,036 行 C（php_event.c +
-  10 个 classes TU）四组并行
-  c2rust 进 crates/event
-  （全 crate 约 62,800 行
-  Rust），导出逐 TU 1:1、
-  漏译 0，deferred stub 清空。
-  模块注册在 xdebug 之后
-  （#72，73 模块），
-  --re event 1,822 行与 C
-  oracle 仅模块号不同、
-  --ri event 逐字节一致；
-  61 个 .phpt 双边同为
-  55 过 / 6 跳 / 0 失败，
-  名单差异 0。PECL 不计台账。
-- **Xdebug 收尾**（第 617 轮）：
-  895 .phpt 双边同为 780 过 /
-  111 跳 / 4 失败，差异 0；
-  gdb 配合 DBGp 断点实测
-  双边 21/21 一致（第 616 轮）。
+- 第 619 轮完成：**性能 benchmark**
+  （香港 VPS 同环境，C oracle
+  8.5.15-dev + PECL 与 Rust 版
+  8.5.14-dev 模块面同为 77 行，
+  XDEBUG_MODE=off，中位数）。
+  CLI 微基准无 JIT 时 Rust 慢
+  1.7–2.3 倍（数组/调用/对象），
+  字符串/json/regex 约 0.94–1.08
+  倍；Zend/bench.php 无 JIT
+  2.68–2.70 倍，**JIT tracing
+  0.97 倍、function 0.98 倍**
+  与 C 版持平。启动 60.2ms vs
+  66.1ms。-S HTTP 吞吐仅约
+  C 版 10%（顺序 99–110 vs
+  1007–1242 req/s），空脚本
+  68.6 vs 2404 req/s，每请求
+  固定开销约 14ms 为主因，
+  待优化。框架负载本轮未测。
+  详表见 NOTES 第 619 轮。
+- benchmark 发现并修复两个
+  JIT bug：function JIT 字符串
+  switch 第 3 个起 case 被跳过
+  （jumptable nNumUsed 偏移读错），
+  -S + tracing 约第 9 请求段错误
+  （side trace tail-jump NULL）。
+  修复后全量验证通过。
 - **对比口径**：php-src .phpt 与
   本地测试 Rust 侧
   XDEBUG_MODE=off；Xdebug/event
-  套件单独真跑。
+  套件单独真跑（895 组差异 0、
+  61 组双边 55/6/0）。
 - **构建验证在香港 VPS**：本地
-  测试 1,245/1,248（A 817/820
-  含新 e2e round618 通过、
-  B 339/339、小目标 89/89；
-  3 失败为 cli-server 文案、
-  enchant provider 顺序两环境
-  差异、reflection 既有；首跑
-  1,214，31 个为 event 在场
-  期望更新）。VPS 盘剩约
-  12G/39G。
+  测试 1,247/1,250（3 失败为
+  cli-server 文案、enchant
+  provider 顺序两环境差异、
+  reflection 既有）。VPS 盘剩
+  约 12G/39G。
 - .phpt 对比组 **22,765 /
   22,804**，未覆盖 **39**
   （com_dotnet 明确不做）。
   VPS 全量合并：C 版 20,880 过
-  / 375 失败 / 1,510 跳过，
-  Rust 版 20,876 / 379，Rust
-  独有失败 **9** = 固定名单 7 +
+  / 375 失败 / 1,510 跳过，Rust
+  版 20,876 / 379，Rust 独有
+  失败 **9** = 固定名单 7 +
   pcntl_exec_2 + proc_open_array
-  已知抖动；oracle 独有 5，
-  双边同失败 370，进出全空。
+  已知抖动，进出全空。
 - 下一步（2026-12-26 用户定）：
-  性能 benchmark 与推向 PHP
-  社区的发布准备，优先于
-  igbinary/msgpack 与
+  推向 PHP 社区的发布准备，
+  优先于 igbinary/msgpack 与
   ZTS/WordPress 剩余组。
   php-test 更新已取消。
 

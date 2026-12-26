@@ -24539,3 +24539,105 @@ and PHP-community release preparation next, before
 igbinary/msgpack and ZTS/WordPress remaining groups.
 php-test refresh cancelled, not refreshed.
 Push scope: Rust src, crates/event, README, NOTES.
+
+Round 619 (2026-12-26): performance benchmark (user
+decision 2026-12-26: benchmark and PHP-community
+release preparation after event). Environment: Hong
+Kong VPS, 8 cores Intel Xeon Platinum 8269CY
+2.50GHz, 7.8GiB, Ubuntu 24.04.5, kernel
+6.8.0-163-generic. Oracle: php-src 8.5.15-dev CLI
++ redis/apcu/imagick/event .so + xdebug
+zend_extension; rust: 8.5.14-dev built-in; php -m
+77 lines both sides; XDEBUG_MODE=off both.
+Configs: base opcache.enable_cli=0; opcache
+enable_cli=1 jit=off; jit-tracing/function
+enable_cli=1 jit_buffer_size=64M (jit status
+enabled/on verified both). Micro workloads in
+tmp/r619/micro.php (local only, not pushed):
+internal hrtime, 7 reps interleaved, median,
+checksums identical both sides except the
+jit-function bug below. Seconds oracle/rust,
+ratio rust/oracle (>1 rust slower):
+array    base .1421/.2384 1.678, opcache
+  .1327/.2369 1.785, tracing .0988/.0954 0.966,
+  function .1370/.2220 1.620
+string   base .4452/.4800 1.078, opcache
+  .4393/.4572 1.041, tracing .4298/.4578 1.065,
+  function .4378/.4647 1.061
+calls    base .1120/.2608 2.329, opcache
+  .1123/.2483 2.211, tracing .0501/.0550 1.098,
+  function .0937/.1045 1.115
+objects  base .1121/.2079 1.855, opcache
+  .1131/.2126 1.880, tracing .0835/.0939 1.125,
+  function .1048/.1198 1.143
+json_hash base .5539/.5991 1.082, opcache
+  .5904/.5876 0.995, tracing .5708/.6688 1.172,
+  function .5729/.6012 1.049
+regex    base 1.6092/1.5767 0.980, opcache
+  1.6692/1.5623 0.936, tracing 1.6312/1.6011
+  0.982, function 1.6130/1.5790 0.979
+Zend/bench.php wall (5 reps, incl startup):
+  base .4623/1.2500 2.704, opcache .3571/.9570
+  2.680, tracing .1809/.1760 0.973, function
+  .2196/.2144 0.976
+startup php -r echo (21 reps): oracle 66.12ms,
+  rust 60.15ms, ratio 0.910.
+Reading: interpreter VM dispatch/function-call/
+object paths 1.7-2.3x slower without JIT (HYBRID
+trampoline + c2rust codegen); library-bound work
+(string/json/hash/regex, same C libraries) at
+parity; JIT tracing/function at parity on
+bench.php and most micro (array function-JIT
+1.62 still slow). Framework load (Laravel/
+Symfony/WordPress) not measured this round.
+-S HTTP (web.php 20k loop + json, per-request
+connection, PHP_CLI_SERVER_WORKERS=4, 3 reps
+median req/s oracle/rust): opcache-off seq
+1007/99, conc8 2161/335; opcache seq 1064/103,
+conc8 2209/366; jit-tracing seq 1242/110,
+conc8 2020/352. Body identical. Tiny echo
+script: oracle 2404 req/s, rust 68.6 req/s, so
+per-request fixed overhead about 14ms dominates
+(module MINIT/RINIT + harness reset for 73
+modules); main known performance debt, queued
+for release preparation. Keep-alive: rust -S
+closes every connection (Connection: close),
+oracle keeps alive; first HTTP run with reused
+connections produced invalid rust numbers and
+was discarded, rerun per-request connection.
+Two JIT bugs found by the benchmark, both fixed
+this round: (1) function JIT string switch
+skipped cases from the 3rd on (acc=0, only when
+opcache-cached; file_update_protection=2 masked
+it on fresh files). Root cause zend_jit_case_start
+read jumptable nNumUsed at offset 0 (gc.refcount,
+=2 cached) instead of 24, emitting only 2
+IR_CASE_VAL; SWITCH_LONG/MATCH shared the path.
+Fixed to HASH_TABLE_N_NUM_USED_OFFSET and named
+constants for flags/arPacked. (2) -S + tracing
+segfaulted about request 9 (jit_hot_side_exit=8):
+side trace CALLed RETURN handler then tail-jumped
+*IP with r15=NULL from the trampoline NULL
+branch; upstream HYBRID ZEND_VM_RETURN sets
+opline=&hybrid_halt_op. Fixed trampoline to lea
+hybrid_halt_op, trace halt check and
+zend_vm_call_opcode_handler to upstream form.
+Regressions in scanner A:
+jit_function_switch_all_cases,
+jit_tracing_side_trace_server_survives.
+Validation: first full (switch fix only) local
+1246 pass, phpt rust-only 9 in/out empty; second
+full (both fixes) build 98s, local tests
+1247/1250 (A 819 pass, 3 fails cli-server
+wording, enchant provider order, reflection,
+same as r618), phpt 22765/22804 oracle
+20880/375/1510 rust 20876/379 rust-only 9 same
+list in/out empty, both-fail 370. Benchmark
+rerun post-fix gave the tables above (first run
+jit-function calls/objects/json_hash/regex
+returned acc=0 and -S tracing crashed; recorded,
+not replaced silently). VPS disk 12G free/39G.
+Queue: PHP-community release preparation next
+(user 2026-12-26), before igbinary/msgpack and
+ZTS/WordPress remaining. php-test not refreshed.
+Push scope: 3 Rust src files, README, NOTES.
