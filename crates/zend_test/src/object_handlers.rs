@@ -12,10 +12,7 @@ pub struct _zend_ini_entry {
 }
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-#[repr(C)]
-pub struct _zend_strtod_bigint {
-    _private: [u8; 0],
-}
+pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {

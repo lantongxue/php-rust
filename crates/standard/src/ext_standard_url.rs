@@ -617,12 +617,7 @@ pub const ZEND_STR_LINE: _zend_known_string_id = 1;
 pub const ZEND_STR_FILE: _zend_known_string_id = 0;
 pub type stat = php_zend_layout::Stat;
 pub type zend_stat_t = stat;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct smart_str {
-    pub s: *mut zend_string,
-    pub a: size_t,
-}
+pub type smart_str = php_zend_layout::SmartStr<zend_string>;
 pub type _zend_expected_type = ::core::ffi::c_uint;
 pub const Z_EXPECTED_LAST: _zend_expected_type = 34;
 pub const Z_EXPECTED_OBJECT_OR_STRING_OR_NULL: _zend_expected_type = 33;

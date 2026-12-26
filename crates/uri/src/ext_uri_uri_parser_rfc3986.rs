@@ -11,10 +11,7 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct _zend_strtod_bigint {
-    _private: [u8; 0],
-}
+pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
@@ -498,12 +495,7 @@ pub type zend_oom_state = _zend_oom_state;
 pub type _zend_oom_info = php_zend_layout::ZendOomInfo<zend_string>;
 pub type zend_oom_info = _zend_oom_info;
 pub type zend_get_gc_buffer = php_zend_layout::ZendGetGcBuffer<zval>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct smart_str {
-    pub s: *mut zend_string,
-    pub a: size_t,
-}
+pub type smart_str = php_zend_layout::SmartStr<zend_string>;
 pub type zend_error_handling_t = ::core::ffi::c_uint;
 pub const EH_THROW: zend_error_handling_t = 1;
 pub const EH_NORMAL: zend_error_handling_t = 0;

@@ -27,10 +27,7 @@ pub struct _zend_fiber_stack {
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct _zend_strtod_bigint {
-    _private: [u8; 0],
-}
+pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 
 extern "C" {
     fn free(__ptr: *mut ::core::ffi::c_void);
@@ -469,17 +466,7 @@ pub type _zend_vm_stack = php_zend_layout::ZendVmStack<zval>;
 pub type zend_fcall_info_cache = _zend_fcall_info_cache;
 pub type _zend_fcall_info_cache = php_zend_layout::ZendFcallInfoCache<zend_function, zend_class_entry, zend_object>;
 pub type zend_fcall_info = _zend_fcall_info;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_fcall_info {
-    pub size: size_t,
-    pub function_name: zval,
-    pub retval: *mut zval,
-    pub params: *mut zval,
-    pub object: *mut zend_object,
-    pub param_count: uint32_t,
-    pub named_params: *mut HashTable,
-}
+pub type _zend_fcall_info = php_zend_layout::ZendFcallInfo<zval, zend_object, HashTable>;
 pub type zend_fiber_context = _zend_fiber_context;
 #[derive(Copy, Clone)]
 #[repr(C)]

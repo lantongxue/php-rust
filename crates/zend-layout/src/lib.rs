@@ -1938,3 +1938,183 @@ impl<Zv, Res, Str, Ssize> PhpStream<Zv, Res, Str, Ssize> {
         self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error = bits.to_le_bytes();
     }
 }
+
+/// Opaque zend_strtod_bigint (zend_strtod.h).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct ZendStrtodBigint {
+    _private: [u8; 0],
+}
+
+/// smart_str (php_smart_str.h).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct SmartStr<Str> {
+    pub s: *mut Str,
+    pub a: usize,
+}
+
+/// zend_ast (zend_ast.h); child points at this same layout.
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct ZendAst {
+    pub kind: u16,
+    pub attr: u16,
+    pub lineno: u32,
+    pub child: [*mut ZendAst; 1],
+}
+
+/// zend_fcall_info (zend_API.h).
+#[repr(C)]
+pub struct ZendFcallInfo<Zv, Obj, Hash> {
+    pub size: usize,
+    pub function_name: Zv,
+    pub retval: *mut Zv,
+    pub params: *mut Zv,
+    pub object: *mut Obj,
+    pub param_count: u32,
+    pub named_params: *mut Hash,
+}
+
+/// Opaque zend_encoding (zend_multibyte.h).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct ZendEncoding {
+    _private: [u8; 0],
+}
+
+/// zend_declarables (zend_compile.h).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct ZendDeclarables {
+    pub ticks: i64,
+}
+
+/// zend_file_context (zend_compile.h).
+#[repr(C)]
+pub struct ZendFileContext<Str, Hash> {
+    pub declarables: ZendDeclarables,
+    pub current_namespace: *mut Str,
+    pub in_namespace: bool,
+    pub has_bracketed_namespaces: bool,
+    pub imports: *mut Hash,
+    pub imports_function: *mut Hash,
+    pub imports_const: *mut Hash,
+    pub seen_symbols: Hash,
+}
+
+/// zend_brk_cont_element (zend_compile.h).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct ZendBrkContElement {
+    pub start: core::ffi::c_int,
+    pub cont: core::ffi::c_int,
+    pub brk: core::ffi::c_int,
+    pub parent: core::ffi::c_int,
+    pub is_switch: bool,
+}
+
+/// zend_oparray_context (zend_compile.h).
+#[repr(C)]
+pub struct ZendOparrayContext<OpArray, Hash, Str> {
+    pub prev: *mut ZendOparrayContext<OpArray, Hash, Str>,
+    pub op_array: *mut OpArray,
+    pub opcodes_size: u32,
+    pub vars_size: core::ffi::c_int,
+    pub literals_size: core::ffi::c_int,
+    pub fast_call_var: u32,
+    pub try_catch_offset: u32,
+    pub current_brk_cont: core::ffi::c_int,
+    pub last_brk_cont: core::ffi::c_int,
+    pub brk_cont_array: *mut ZendBrkContElement,
+    pub labels: *mut Hash,
+    pub active_property_info_name: *mut Str,
+    pub active_property_hook_kind: core::ffi::c_uint,
+    pub in_jmp_frameless_branch: bool,
+    pub has_assigned_to_http_response_header: bool,
+}
+
+/// zend_compiler_globals (zend_globals.h).
+#[repr(C)]
+pub struct ZendCompilerGlobals<Ce, Str, OpArray, Hash, IniParserParam> {
+    pub loop_var_stack: ZendStack,
+    pub active_class_entry: *mut Ce,
+    pub compiled_filename: *mut Str,
+    pub zend_lineno: core::ffi::c_int,
+    pub active_op_array: *mut OpArray,
+    pub function_table: *mut Hash,
+    pub class_table: *mut Hash,
+    pub auto_globals: *mut Hash,
+    pub parse_error: u8,
+    pub in_compilation: bool,
+    pub short_tags: bool,
+    pub unclean_shutdown: bool,
+    pub ini_parser_unbuffered_errors: bool,
+    pub open_files: ZendLlist,
+    pub ini_parser_param: *mut IniParserParam,
+    pub skip_shebang: bool,
+    pub increment_lineno: bool,
+    pub variable_width_locale: bool,
+    pub ascii_compatible_locale: bool,
+    pub doc_comment: *mut Str,
+    pub extra_fn_flags: u32,
+    pub compiler_options: u32,
+    pub context: ZendOparrayContext<OpArray, Hash, Str>,
+    pub file_context: ZendFileContext<Str, Hash>,
+    pub arena: *mut ZendArena,
+    pub interned_strings: Hash,
+    pub script_encoding_list: *mut *const ZendEncoding,
+    pub script_encoding_list_size: usize,
+    pub multibyte: bool,
+    pub detect_unicode: bool,
+    pub encoding_declared: bool,
+    pub interned_strings_fallible: bool,
+    pub ast: *mut ZendAst,
+    pub ast_arena: *mut ZendArena,
+    pub delayed_oplines_stack: ZendStack,
+    pub memoized_exprs: *mut Hash,
+    pub memoize_mode: core::ffi::c_uint,
+    pub map_ptr_real_base: *mut core::ffi::c_void,
+    pub map_ptr_base: *mut core::ffi::c_void,
+    pub map_ptr_size: usize,
+    pub map_ptr_last: usize,
+    pub delayed_variance_obligations: *mut Hash,
+    pub delayed_autoloads: *mut Hash,
+    pub unlinked_uses: *mut Hash,
+    pub current_linking_class: *mut Ce,
+    pub rtd_key_counter: u32,
+    pub internal_run_time_cache: *mut core::ffi::c_void,
+    pub internal_run_time_cache_size: u32,
+    pub short_circuiting_opnums: ZendStack,
+}
+
+impl<Zv: Copy, Obj, Hash> Copy for ZendFcallInfo<Zv, Obj, Hash> {}
+impl<Zv: Copy, Obj, Hash> Clone for ZendFcallInfo<Zv, Obj, Hash> { fn clone(&self) -> Self { *self } }
+impl<Str, Hash: Copy> Copy for ZendFileContext<Str, Hash> {}
+impl<Str, Hash: Copy> Clone for ZendFileContext<Str, Hash> { fn clone(&self) -> Self { *self } }
+impl<OpArray, Hash, Str> Copy for ZendOparrayContext<OpArray, Hash, Str> {}
+impl<OpArray, Hash, Str> Clone for ZendOparrayContext<OpArray, Hash, Str> { fn clone(&self) -> Self { *self } }
+impl<Ce, Str, OpArray, Hash: Copy, IniParserParam> Copy for ZendCompilerGlobals<Ce, Str, OpArray, Hash, IniParserParam> {}
+impl<Ce, Str, OpArray, Hash: Copy, IniParserParam> Clone for ZendCompilerGlobals<Ce, Str, OpArray, Hash, IniParserParam> {
+    fn clone(&self) -> Self { *self }
+}
+
+const _: () = {
+    assert!(core::mem::size_of::<SmartStr<u8>>() == 16);
+    assert!(core::mem::size_of::<ZendAst>() == 16);
+    assert!(core::mem::offset_of!(ZendAst, child) == 8);
+    assert!(core::mem::size_of::<ZendDeclarables>() == 8);
+    assert!(core::mem::size_of::<ZendBrkContElement>() == 20);
+    assert!(core::mem::size_of::<ZendOparrayContext<u8, u8, u8>>() == 80);
+};
+
+#[cfg(test)]
+mod tests_r78b3 {
+    use super::*;
+    #[test]
+    fn compiler_globals_layout() {
+        assert_eq!(core::mem::size_of::<ZendAst>(), 16);
+        assert_eq!(core::mem::size_of::<ZendOparrayContext<u8, u8, u8>>(), 80);
+        assert_eq!(core::mem::offset_of!(ZendCompilerGlobals<u8, u8, u8, [u64; 7], u8>, context), 176);
+    }
+}

@@ -42,10 +42,7 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct _zend_encoding {
-    _private: [u8; 0],
-}
+pub type _zend_encoding = php_zend_layout::ZendEncoding;
 
 extern "C" {
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
@@ -330,14 +327,7 @@ pub type zend_object_clone_obj_t =
     Option<unsafe extern "C" fn(*mut zend_object) -> *mut zend_object>;
 pub type zend_object_dtor_obj_t = Option<unsafe extern "C" fn(*mut zend_object) -> ()>;
 pub type zend_object_free_obj_t = Option<unsafe extern "C" fn(*mut zend_object) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ast {
-    pub kind: zend_ast_kind,
-    pub attr: zend_ast_attr,
-    pub lineno: uint32_t,
-    pub child: [*mut zend_ast; 1],
-}
+pub type _zend_ast = php_zend_layout::ZendAst;
 pub type zend_ast = _zend_ast;
 pub type zend_ast_attr = uint16_t;
 pub type zend_ast_kind = uint16_t;

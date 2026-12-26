@@ -11,10 +11,7 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct _zend_strtod_bigint {
-    _private: [u8; 0],
-}
+pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
@@ -731,12 +728,7 @@ pub const ZEND_STR_LINE: _zend_known_string_id = 1;
 pub const ZEND_STR_FILE: _zend_known_string_id = 0;
 pub type stat = php_zend_layout::Stat;
 pub type zend_stat_t = stat;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct smart_str {
-    pub s: *mut zend_string,
-    pub a: size_t,
-}
+pub type smart_str = php_zend_layout::SmartStr<zend_string>;
 pub type zend_write_func_t =
     Option<unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> size_t>;
 pub type zend_error_handling_t = ::core::ffi::c_uint;
@@ -747,17 +739,7 @@ pub const ZEND_PROPERTY_HOOK_SET: C2RustUnnamed_15 = 1;
 pub const ZEND_PROPERTY_HOOK_GET: C2RustUnnamed_15 = 0;
 pub type _zend_lazy_objects_store = php_zend_layout::ZendLazyObjectsStore<HashTable>;
 pub type zend_lazy_objects_store = _zend_lazy_objects_store;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_fcall_info {
-    pub size: size_t,
-    pub function_name: zval,
-    pub retval: *mut zval,
-    pub params: *mut zval,
-    pub object: *mut zend_object,
-    pub param_count: uint32_t,
-    pub named_params: *mut HashTable,
-}
+pub type _zend_fcall_info = php_zend_layout::ZendFcallInfo<zval, zend_object, HashTable>;
 pub type zend_fcall_info = _zend_fcall_info;
 pub type _zend_fcall_info_cache = php_zend_layout::ZendFcallInfoCache<zend_function, zend_class_entry, zend_object>;
 pub type zend_fcall_info_cache = _zend_fcall_info_cache;

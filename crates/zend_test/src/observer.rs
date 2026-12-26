@@ -12,10 +12,7 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub struct _zend_mm_heap {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct _zend_strtod_bigint {
-    _private: [u8; 0],
-}
+pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 #[repr(C)]
 pub struct _zend_fiber_stack {
     _private: [u8; 0],
@@ -491,28 +488,13 @@ pub type _zend_oom_info = php_zend_layout::ZendOomInfo<zend_string>;
 pub type zend_oom_info = _zend_oom_info;
 pub type zend_mm_heap = _zend_mm_heap;
 pub type zend_get_gc_buffer = php_zend_layout::ZendGetGcBuffer<zval>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct smart_str {
-    pub s: *mut zend_string,
-    pub a: size_t,
-}
+pub type smart_str = php_zend_layout::SmartStr<zend_string>;
 pub type zend_error_handling_t = ::core::ffi::c_uint;
 pub const EH_THROW: zend_error_handling_t = 1;
 pub const EH_NORMAL: zend_error_handling_t = 0;
 pub type _zend_lazy_objects_store = php_zend_layout::ZendLazyObjectsStore<HashTable>;
 pub type zend_lazy_objects_store = _zend_lazy_objects_store;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_fcall_info {
-    pub size: size_t,
-    pub function_name: zval,
-    pub retval: *mut zval,
-    pub params: *mut zval,
-    pub object: *mut zend_object,
-    pub param_count: uint32_t,
-    pub named_params: *mut HashTable,
-}
+pub type _zend_fcall_info = php_zend_layout::ZendFcallInfo<zval, zend_object, HashTable>;
 pub type zend_fcall_info = _zend_fcall_info;
 pub type _zend_fcall_info_cache = php_zend_layout::ZendFcallInfoCache<zend_function, zend_class_entry, zend_object>;
 pub type zend_fcall_info_cache = _zend_fcall_info_cache;
