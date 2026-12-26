@@ -208,6 +208,7 @@ dependencies = [
 name = "php-c2rust-dl-test"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
@@ -449,6 +450,7 @@ version = "0.1.0"
 name = "php-c2rust-lexbor-ext"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
@@ -667,6 +669,7 @@ dependencies = [
 name = "php-c2rust-skeleton"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
