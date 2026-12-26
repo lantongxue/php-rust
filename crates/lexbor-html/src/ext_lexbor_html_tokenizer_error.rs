@@ -14,14 +14,7 @@ pub type __uint8_t = u8;
 pub type uint8_t = __uint8_t;
 pub type lxb_char_t = ::core::ffi::c_uchar;
 pub type lexbor_str_t = php_lexbor_layout::LexborStr;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_array_obj_t {
-    pub list: *mut uint8_t,
-    pub size: size_t,
-    pub length: size_t,
-    pub struct_size: size_t,
-}
+pub type lexbor_array_obj_t = php_lexbor_layout::LexborArrayObj;
 pub type lxb_html_tokenizer_error_id_t = ::core::ffi::c_uint;
 pub const LXB_HTML_TOKENIZER_ERROR_LAST_ENTRY: lxb_html_tokenizer_error_id_t = 49;
 pub const LXB_HTML_TOKENIZER_ERROR_UNNACHRE: lxb_html_tokenizer_error_id_t = 48;

@@ -163,14 +163,7 @@ pub struct lexbor_sbst_entry_static_t {
     pub right: ::core::ffi::c_ushort,
     pub next: ::core::ffi::c_ushort,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_array_obj_t {
-    pub list: *mut uint8_t,
-    pub size: size_t,
-    pub length: size_t,
-    pub struct_size: size_t,
-}
+pub type lexbor_array_obj_t = php_lexbor_layout::LexborArrayObj;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct lxb_html_tokenizer {
