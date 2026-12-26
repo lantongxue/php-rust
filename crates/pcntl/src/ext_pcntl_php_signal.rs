@@ -11,11 +11,7 @@ pub type __uint32_t = u32;
 pub type __uid_t = ::core::ffi::c_uint;
 pub type __pid_t = ::core::ffi::c_int;
 pub type __clock_t = ::core::ffi::c_long;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct __sigset_t {
-    pub __val: [::core::ffi::c_ulong; 16],
-}
+pub type __sigset_t = php_zend_layout::Sigset;
 pub type sigset_t = __sigset_t;
 #[derive(Copy, Clone)]
 #[repr(C)]
