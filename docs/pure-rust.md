@@ -3372,3 +3372,56 @@ crate 试点（一个小 TU 先行、布局逐字节断言）→
 逐 TU 删副本。验收口径不变：每批 oracle 冒烟逐
 字节 + standard .phpt 切片双边一致 + php -m 核对；
 度量区分合并带入与改造变化，不假装已纯。
+
+## 第 70 轮（2026-12-26 11:42–13:56 CST）
+
+判定族收尾 + zend 类型层 safe 化设计与试点：
+- 双 cast 非括号 bool receiver 残余 9 处简化
+  （mysqlnd 8、json 1）；剩余约 129 处为守卫/内层/
+  指针标记等登记，不硬抽。
+- flag 残余接线 xdebug 35 + event 85（event 补
+  zend-type-core 依赖、Cargo.toml+lock 同步）+
+  odbc/fpm 4；剩余约 134 处为复杂 receiver
+  （MAY_BE_*/IR_OP_FLAG_* 等）登记。
+- 类型层设计定版（见上节）：三层架构（布局隔离/
+  安全值/适配），现状 `_zval_struct` 副本 513 份
+  （507 份正文逐字相同、2 种正文）、`_zend_string`
+  545 份、`type_info` 约 31,303 处。
+- 试点：zend-type-core 新增 `TypeInfo`/`ZvalKind`
+  安全解码（type_tag/type_flags/gc_type/gc_flags/
+  refcounted/collectable/copyable/with_*，单测
+  238→239，shim re-export 已补），接线 5+40+64+51
+  +43 处（cgi/ini_parser/pass1、src/standard/
+  reflection、gc 标志清/置、其余 crates）。
+合并：约 13:34 CST 双亲合并主线 R619（`b260e5d`，
+push_merge 全 sha，零冲突；README 纯状态 R619）。
+合并验证构建 264 秒、同步拒绝 18 次（主线 R620
+验证占用）、standard offset1840 双边同失败 3/
+跳过 37；收尾零落后、领先 755，下个检查点约
+15:34 合并 R620+。
+验证：各批 oracle 冒烟逐字节一致；standard
+offset1520–1840 步进 40 双边一致（Rust 独有
+失败 0，双边同失败/同跳过如实记录）；php -m
+Rust 77 行差仅 oracle 缺 apcu/event/imagick/
+redis/xdebug/Xdebug；构建 64–284 秒；等锁 b3 92、
+b5/b6 16、b7 1,567、b8 首验 358（构建失败）、
+其余 0，未并发；sccache 不开，VPS 剩 12G、
+target 8.9G（超 8G 清理阈值，待无构建时日检清理）。
+插曲：b8 验证排队中服务重启丢锁（树完好、b8 已
+应用未推送），重拿验证 HELD 后 finish-batch 首验
+构建失败 E0423——receiver 正则截断
+`(*closure).std.gc` 只匹配 `std.gc`，修复后重验
+通过，首跑如实记录。教训：receiver 正则须允许
+中间字段段并守卫前置点号。
+度量（grep -raIo src+crates *.rs 出现次数）：
+unsafe 109,353→109,354、extern "C" 106,351 持平、
+*mut 576,862 持平（+1 为合并 R619 带入，改造
+本身持平——判定/解码进 forbid 内核不改计数）；
+forbid crate 11 个（grep lib.rs 12 含 calendar
+文档提及），crate 总数 88。尚未真正纯 Rust，
+不假装已纯。
+下一步：约 15:34 CST 检查点合并 R620+（双亲、
+全 sha）；类型层推进顺序按设计：TypeInfo 解码
+扩面 → type_flags 字节族 → GC 头族 → 共享布局
+crate 试点（小 TU 先行、布局断言）→ 逐 TU 删
+副本。standard offset 下一片 1880。
