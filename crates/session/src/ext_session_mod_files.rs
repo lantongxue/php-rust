@@ -142,12 +142,7 @@ pub type __syscall_slong_t = ::core::ffi::c_long;
 pub type ssize_t = isize;
 pub type time_t = __time_t;
 pub type int64_t = __int64_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct timespec {
-    pub tv_sec: __time_t,
-    pub tv_nsec: __syscall_slong_t,
-}
+pub type timespec = php_zend_layout::Timespec;
 pub type uint32_t = __uint32_t;
 pub type uint64_t = __uint64_t;
 pub type zend_long = int64_t;
@@ -161,25 +156,7 @@ pub type _zend_string = php_zend_layout::ZendString;
 pub type zend_refcounted_h = _zend_refcounted_h;
 pub type _zend_refcounted_h = php_zend_layout::ZendRefcountedH;
 pub type C2RustUnnamed = php_zend_layout::GcHeaderU;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct stat {
-    pub st_dev: __dev_t,
-    pub st_ino: __ino_t,
-    pub st_nlink: __nlink_t,
-    pub st_mode: __mode_t,
-    pub st_uid: __uid_t,
-    pub st_gid: __gid_t,
-    pub __pad0: ::core::ffi::c_int,
-    pub st_rdev: __dev_t,
-    pub st_size: __off_t,
-    pub st_blksize: __blksize_t,
-    pub st_blocks: __blkcnt_t,
-    pub st_atim: timespec,
-    pub st_mtim: timespec,
-    pub st_ctim: timespec,
-    pub __glibc_reserved: [__syscall_slong_t; 3],
-}
+pub type stat = php_zend_layout::Stat;
 pub type zend_stat_t = stat;
 #[derive(Copy, Clone)]
 #[repr(C)]
