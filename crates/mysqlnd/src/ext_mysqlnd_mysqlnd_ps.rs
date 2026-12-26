@@ -3681,7 +3681,7 @@ unsafe extern "C" fn zval_delref_p(mut pz: *mut zval) -> uint32_t {
 }
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
-    if php_zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int)
+    if php_zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero()
         && zval_delref_p(zval_ptr) == 0
     {
         rc_dtor_func((*zval_ptr).value.counted);
@@ -5841,7 +5841,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_bind_parameters_pub(
                 (*(*stmt).param_bind.offset(i as isize)).type_0 as ::core::ffi::c_int,
             );
             let mut _pz: *mut zval = &raw mut (*(*stmt).param_bind.offset(i as isize)).zv;
-            if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+            if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                 zval_addref_p(_pz as *mut zval);
             }
             (*(*stmt).param_bind.offset(i as isize)).flags = 0 as enum_param_bind_flags;
@@ -5950,7 +5950,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_bind_one_parameter_pub(
             }
         }
         let mut _pz: *mut zval = zv;
-        if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+        if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
             zval_addref_p(_pz as *mut zval);
         }
         DBG_INF(b"Binding\0" as *const u8 as *const ::core::ffi::c_char);
@@ -6092,7 +6092,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_bind_result_pub(
         i = 0 as ::core::ffi::c_uint;
         while i < (*stmt).field_count {
             let mut _pz: *mut zval = &raw mut (*(*stmt).result_bind.offset(i as isize)).zv;
-            if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+            if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                 zval_addref_p(_pz as *mut zval);
             }
             DBG_INF_FMT(

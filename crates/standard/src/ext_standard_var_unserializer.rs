@@ -2712,7 +2712,7 @@ unsafe extern "C" fn zend_hash_index_find_ptr(
 }
 #[inline(always)]
 unsafe extern "C" fn i_zval_ptr_dtor(mut zval_ptr: *mut zval) {
-    if php_zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int) {
+    if php_zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero() {
         let mut ref_0: *mut zend_refcounted = (*zval_ptr).value.counted;
         if zend_gc_delref(&raw mut (*ref_0).gc) == 0 {
             rc_dtor_func(ref_0);
@@ -2723,7 +2723,7 @@ unsafe extern "C" fn i_zval_ptr_dtor(mut zval_ptr: *mut zval) {
 }
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_str(mut zval_ptr: *mut zval) {
-    if php_zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int)
+    if php_zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero()
         && zval_delref_p(zval_ptr) == 0
     {
         _efree((*zval_ptr).value.str_0 as *mut ::core::ffi::c_void);
@@ -2737,7 +2737,7 @@ unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted) {
             as uint32_t)
     {
         let mut zv: *mut zval = &raw mut (*(ref_0 as *mut zend_reference)).val;
-        if !(php_zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE))
+        if !(php_zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_collectable())
         {
             return;
         }
@@ -3034,7 +3034,7 @@ pub unsafe extern "C" fn var_push_dtor(
     mut var_hashx: *mut php_unserialize_data_t,
     mut rval: *mut zval,
 ) {
-    if php_zend_type_core::value_is_nonzero((*rval).u1.v.type_flags as ::core::ffi::c_int) {
+    if php_zend_type_core::TypeFlags::new((*rval).u1.v.type_flags).is_nonzero() {
         let mut tmp_var_0: *mut zval = var_tmp_var(var_hashx);
         if php_zend_type_core::ptr_is_absent(tmp_var_0.is_null()) {
             return;
@@ -3055,7 +3055,7 @@ unsafe extern "C" fn var_push_dtor_value(
     mut var_hashx: *mut php_unserialize_data_t,
     mut rval: *mut zval,
 ) {
-    if php_zend_type_core::value_is_nonzero((*rval).u1.v.type_flags as ::core::ffi::c_int) {
+    if php_zend_type_core::TypeFlags::new((*rval).u1.v.type_flags).is_nonzero() {
         let mut tmp_var_0: *mut zval = var_tmp_var(var_hashx);
         if php_zend_type_core::ptr_is_absent(tmp_var_0.is_null()) {
             return;
@@ -4126,7 +4126,7 @@ unsafe extern "C" fn process_nested_object_data(
                             zend_hash_index_del((**var_hash).ref_props, data as zend_ulong);
                         }
                     }
-                    if php_zend_type_core::value_is_nonzero((*data).u1.v.type_flags as ::core::ffi::c_int) {
+                    if php_zend_type_core::TypeFlags::new((*data).u1.v.type_flags).is_nonzero() {
                         var_push_dtor_value(var_hash, data);
                     }
                     (*data).u1.type_info = IS_NULL as uint32_t;

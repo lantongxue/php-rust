@@ -1970,7 +1970,7 @@ unsafe extern "C" fn zval_delref_p(mut pz: *mut zval) -> uint32_t {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_may_modify_arg_in_place(mut arg: *const zval) -> bool {
-    return php_zend_type_core::value_is_nonzero((*arg).u1.v.type_flags as ::core::ffi::c_int)
+    return php_zend_type_core::TypeFlags::new((*arg).u1.v.type_flags).is_nonzero()
         && zval_gc_flags((*(*arg).value.counted).gc.u.type_info)
             & (GC_IMMUTABLE | GC_PERSISTENT) as uint32_t
             == 0
@@ -3084,7 +3084,7 @@ unsafe extern "C" fn _zend_hash_append(
 }
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_str(mut zval_ptr: *mut zval) {
-    if php_zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int)
+    if php_zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero()
         && zval_delref_p(zval_ptr) == 0
     {
         _efree((*zval_ptr).value.str_0 as *mut ::core::ffi::c_void);
@@ -3098,7 +3098,7 @@ unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted) {
             as uint32_t)
     {
         let mut zv: *mut zval = &raw mut (*(ref_0 as *mut zend_reference)).val;
-        if !(php_zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE))
+        if !(php_zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_collectable())
         {
             return;
         }
@@ -9993,7 +9993,7 @@ unsafe extern "C" fn php_extract_overwrite(
                             entry = &raw mut (*(*entry).value.ref_0).val as *mut zval;
                         }
                         let mut _pz_0: *mut zval = entry;
-                        if php_zend_type_core::value_is_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int)
+                        if php_zend_type_core::TypeFlags::new((*_pz_0).u1.v.type_flags).is_nonzero()
                         {
                             zval_addref_p(_pz_0 as *mut zval);
                         }
@@ -11388,7 +11388,7 @@ unsafe extern "C" fn php_extract_prefix_same(
                             entry = &raw mut (*(*entry).value.ref_0).val as *mut zval;
                         }
                         let mut _pz_1: *mut zval = entry;
-                        if php_zend_type_core::value_is_nonzero((*_pz_1).u1.v.type_flags as ::core::ffi::c_int)
+                        if php_zend_type_core::TypeFlags::new((*_pz_1).u1.v.type_flags).is_nonzero()
                         {
                             zval_addref_p(_pz_1 as *mut zval);
                         }
@@ -13373,7 +13373,7 @@ unsafe extern "C" fn php_compact_var(
                 value_ptr = &raw mut (*(*value_ptr).value.ref_0).val as *mut zval;
             }
             let mut _pz: *mut zval = value_ptr;
-            if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+            if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                 zval_addref_p(_pz as *mut zval);
             }
             zend_hash_update(
@@ -13422,7 +13422,7 @@ unsafe extern "C" fn php_compact_var(
             zend_call_stack_size_error();
             return FAILURE;
         }
-        if php_zend_type_core::value_is_nonzero((*entry).u1.v.type_flags as ::core::ffi::c_int) {
+        if php_zend_type_core::TypeFlags::new((*entry).u1.v.type_flags).is_nonzero() {
             if php_zend_type_core::flags_any_set(zval_gc_flags((*(*entry).value.counted).gc.u.type_info), GC_PROTECTED as uint32_t)
             {
                 zend_throw_error(
@@ -13460,7 +13460,7 @@ unsafe extern "C" fn php_compact_var(
             _z = (_z as *mut ::core::ffi::c_char).offset(_size as isize) as *mut zval;
             _count = _count.wrapping_sub(1);
         }
-        if php_zend_type_core::value_is_nonzero((*entry).u1.v.type_flags as ::core::ffi::c_int) {
+        if php_zend_type_core::TypeFlags::new((*entry).u1.v.type_flags).is_nonzero() {
             (*(*entry).value.counted).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*entry).value.counted).gc.u.type_info).with_gc_flags_cleared(1 << 5).bits();
         }
         return result;
@@ -13757,7 +13757,7 @@ pub unsafe extern "C" fn zif_array_fill(
             (*(*return_value).value.arr).nNumUsed = (start_key + num) as uint32_t;
             (*(*return_value).value.arr).nNumOfElements = num as uint32_t;
             (*(*return_value).value.arr).nNextFreeElement = start_key + num;
-            if php_zend_type_core::value_is_nonzero((*val).u1.v.type_flags as ::core::ffi::c_int) {
+            if php_zend_type_core::TypeFlags::new((*val).u1.v.type_flags).is_nonzero() {
                 zend_gc_addref_ex(&raw mut (*(*val).value.counted).gc, num as uint32_t);
             }
             zv = (*(*return_value).value.arr).c2rust_unnamed.arPacked as *mut zval;
@@ -13793,7 +13793,7 @@ pub unsafe extern "C" fn zif_array_fill(
             {
                 return;
             }
-            if php_zend_type_core::value_is_nonzero((*val).u1.v.type_flags as ::core::ffi::c_int) {
+            if php_zend_type_core::TypeFlags::new((*val).u1.v.type_flags).is_nonzero() {
                 zend_gc_addref_ex(&raw mut (*(*val).value.counted).gc, num as uint32_t);
             }
             zend_hash_index_add_new(
@@ -13950,7 +13950,7 @@ pub unsafe extern "C" fn zif_array_fill_keys(
                 entry = &raw mut (*(*entry).value.ref_0).val as *mut zval;
             }
             let mut _pz: *mut zval = val;
-            if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+            if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                 zval_addref_p(_pz as *mut zval);
             }
             if zval_get_type(entry) as ::core::ffi::c_int == IS_LONG {
@@ -15270,7 +15270,7 @@ unsafe extern "C" fn php_splice(
                 if !(zval_get_type(entry) as ::core::ffi::c_int == IS_UNDEF) {
                     pos += 1;
                     let mut _pz: *mut zval = entry;
-                    if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+                    if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                         zval_addref_p(_pz as *mut zval);
                     }
                     zend_hash_next_index_insert_new(removed, entry as *mut zval);
@@ -15328,7 +15328,7 @@ unsafe extern "C" fn php_splice(
                 {
                     entry = _z;
                     let mut _pz_0: *mut zval = entry;
-                    if php_zend_type_core::value_is_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int) {
+                    if php_zend_type_core::TypeFlags::new((*_pz_0).u1.v.type_flags).is_nonzero() {
                         zval_addref_p(_pz_0 as *mut zval);
                     }
                     zend_hash_next_index_insert_new(&raw mut out_hash, entry as *mut zval);
@@ -15400,7 +15400,7 @@ unsafe extern "C" fn php_splice(
                     pos += 1;
                     entry = &raw mut (*p).val as *mut zval;
                     let mut _pz_1: *mut zval = entry;
-                    if php_zend_type_core::value_is_nonzero((*_pz_1).u1.v.type_flags as ::core::ffi::c_int) {
+                    if php_zend_type_core::TypeFlags::new((*_pz_1).u1.v.type_flags).is_nonzero() {
                         zval_addref_p(_pz_1 as *mut zval);
                     }
                     if php_zend_type_core::ptr_is_absent((*p).key.is_null()) {
@@ -15445,7 +15445,7 @@ unsafe extern "C" fn php_splice(
                 {
                     entry = _z_0;
                     let mut _pz_2: *mut zval = entry;
-                    if php_zend_type_core::value_is_nonzero((*_pz_2).u1.v.type_flags as ::core::ffi::c_int) {
+                    if php_zend_type_core::TypeFlags::new((*_pz_2).u1.v.type_flags).is_nonzero() {
                         zval_addref_p(_pz_2 as *mut zval);
                     }
                     zend_hash_next_index_insert_new(&raw mut out_hash, entry as *mut zval);
@@ -15624,7 +15624,7 @@ pub unsafe extern "C" fn zif_array_push(
     let mut i: uint32_t = 0 as uint32_t;
     while i < argc {
         let mut _pz: *mut zval = args.offset(i as isize) as *mut zval;
-        if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+        if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
             zval_addref_p(_pz as *mut zval);
         }
         if zend_hash_next_index_insert(
@@ -15634,7 +15634,7 @@ pub unsafe extern "C" fn zif_array_push(
         .is_null()
         {
             let mut _pz_0: *mut zval = args.offset(i as isize) as *mut zval;
-            if php_zend_type_core::value_is_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int) {
+            if php_zend_type_core::TypeFlags::new((*_pz_0).u1.v.type_flags).is_nonzero() {
                 zval_delref_p(_pz_0 as *mut zval);
             }
             zend_throw_error(
@@ -16190,7 +16190,7 @@ pub unsafe extern "C" fn zif_array_unshift(
     let mut i: uint32_t = 0 as uint32_t;
     while i < argc {
         let mut _pz: *mut zval = args.offset(i as isize) as *mut zval;
-        if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+        if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
             zval_addref_p(_pz as *mut zval);
         }
         zend_hash_next_index_insert_new(&raw mut new_hash, args.offset(i as isize) as *mut zval);
@@ -16870,7 +16870,7 @@ pub unsafe extern "C" fn zif_array_slice(
                         entry = &raw mut (*(*entry).value.ref_0).val as *mut zval;
                     }
                     let mut _pz: *mut zval = entry;
-                    if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+                    if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                         zval_addref_p(_pz as *mut zval);
                     }
                     let mut _z1: *mut zval = __fill_val;
@@ -17268,7 +17268,7 @@ pub unsafe extern "C" fn php_array_merge_recursive(
                         }
                     } else {
                         let mut _pz: *mut zval = src_zval;
-                        if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+                        if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                             zval_addref_p(_pz as *mut zval);
                         }
                         let mut zv: *mut zval = zend_hash_next_index_insert(
@@ -17352,7 +17352,7 @@ pub unsafe extern "C" fn php_array_merge(
                     src_entry = &raw mut (*(*src_entry).value.ref_0).val as *mut zval;
                 }
                 let mut _pz: *mut zval = src_entry;
-                if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+                if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                     zval_addref_p(_pz as *mut zval);
                 }
                 let mut _z1: *mut zval = __fill_val;
@@ -17416,7 +17416,7 @@ pub unsafe extern "C" fn php_array_merge(
                     src_entry = &raw mut (*(*src_entry).value.ref_0).val as *mut zval;
                 }
                 let mut _pz_0: *mut zval = src_entry;
-                if php_zend_type_core::value_is_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int) {
+                if php_zend_type_core::TypeFlags::new((*_pz_0).u1.v.type_flags).is_nonzero() {
                     zval_addref_p(_pz_0 as *mut zval);
                 }
                 if php_zend_type_core::ptr_is_present(string_key.is_null()) {
@@ -17742,13 +17742,13 @@ pub unsafe extern "C" fn php_array_replace_recursive(
                         _ => {}
                     }
                     dest_zval = dest_entry;
-                    if php_zend_type_core::value_is_nonzero((*dest_zval).u1.v.type_flags as ::core::ffi::c_int)
+                    if php_zend_type_core::TypeFlags::new((*dest_zval).u1.v.type_flags).is_nonzero()
                     {
                         (*(*dest_zval).value.counted).gc.u.type_info |=
                             (((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int)
                                 << GC_FLAGS_SHIFT) as uint32_t;
                     }
-                    if php_zend_type_core::value_is_nonzero((*src_zval).u1.v.type_flags as ::core::ffi::c_int)
+                    if php_zend_type_core::TypeFlags::new((*src_zval).u1.v.type_flags).is_nonzero()
                     {
                         (*(*src_zval).value.counted).gc.u.type_info |=
                             (((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int)
@@ -17758,13 +17758,13 @@ pub unsafe extern "C" fn php_array_replace_recursive(
                         (*dest_zval).value.arr as *mut HashTable,
                         (*src_zval).value.arr as *mut HashTable,
                     );
-                    if php_zend_type_core::value_is_nonzero((*dest_zval).u1.v.type_flags as ::core::ffi::c_int)
+                    if php_zend_type_core::TypeFlags::new((*dest_zval).u1.v.type_flags).is_nonzero()
                     {
                         (*(*dest_zval).value.counted).gc.u.type_info &=
                             !(((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int)
                                 << GC_FLAGS_SHIFT) as uint32_t;
                     }
-                    if php_zend_type_core::value_is_nonzero((*src_zval).u1.v.type_flags as ::core::ffi::c_int)
+                    if php_zend_type_core::TypeFlags::new((*src_zval).u1.v.type_flags).is_nonzero()
                     {
                         (*(*src_zval).value.counted).gc.u.type_info &=
                             !(((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int)
@@ -18115,7 +18115,7 @@ unsafe extern "C" fn php_array_merge_wrapper(
                         src_entry = &raw mut (*(*src_entry).value.ref_0).val as *mut zval;
                     }
                     let mut _pz: *mut zval = src_entry;
-                    if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+                    if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                         zval_addref_p(_pz as *mut zval);
                     }
                     let mut _z1_1: *mut zval = __fill_val;
@@ -18179,7 +18179,7 @@ unsafe extern "C" fn php_array_merge_wrapper(
                     src_entry = &raw mut (*(*src_entry).value.ref_0).val as *mut zval;
                 }
                 let mut _pz_0: *mut zval = src_entry;
-                if php_zend_type_core::value_is_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int) {
+                if php_zend_type_core::TypeFlags::new((*_pz_0).u1.v.type_flags).is_nonzero() {
                     zval_addref_p(_pz_0 as *mut zval);
                 }
                 if php_zend_type_core::ptr_is_present(string_key_0.is_null()) {
@@ -19312,7 +19312,7 @@ unsafe extern "C" fn array_column_fetch_prop(
                 }
                 if prop != rv {
                     let mut _pz: *mut zval = prop;
-                    if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+                    if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                         zval_addref_p(_pz as *mut zval);
                     }
                 }
@@ -19331,7 +19331,7 @@ unsafe extern "C" fn array_column_fetch_prop(
                 prop = &raw mut (*(*prop).value.ref_0).val as *mut zval;
             }
             let mut _pz_0: *mut zval = prop;
-            if php_zend_type_core::value_is_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int) {
+            if php_zend_type_core::TypeFlags::new((*_pz_0).u1.v.type_flags).is_nonzero() {
                 zval_addref_p(_pz_0 as *mut zval);
             }
         }
@@ -19541,7 +19541,7 @@ pub unsafe extern "C" fn zif_array_column(
                 }
                 if column_is_null {
                     let mut _pz: *mut zval = data;
-                    if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+                    if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                         zval_addref_p(_pz as *mut zval);
                     }
                     colval = data;
@@ -19605,7 +19605,7 @@ pub unsafe extern "C" fn zif_array_column(
                 }
                 if column_is_null {
                     let mut _pz_0: *mut zval = data;
-                    if php_zend_type_core::value_is_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int) {
+                    if php_zend_type_core::TypeFlags::new((*_pz_0).u1.v.type_flags).is_nonzero() {
                         zval_addref_p(_pz_0 as *mut zval);
                     }
                     colval = data;
@@ -19811,7 +19811,7 @@ pub unsafe extern "C" fn zif_array_reverse(
                 entry = &raw mut (*(*entry).value.ref_0).val as *mut zval;
             }
             let mut _pz: *mut zval = entry;
-            if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+            if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                 zval_addref_p(_pz as *mut zval);
             }
             let mut _z1: *mut zval = __fill_val;
@@ -19894,7 +19894,7 @@ pub unsafe extern "C" fn zif_array_reverse(
 }
 #[inline(always)]
 unsafe extern "C" fn php_array_pad_release(mut pad_value: *mut zval, mut num_pads: zend_long) {
-    if php_zend_type_core::value_is_nonzero((*pad_value).u1.v.type_flags as ::core::ffi::c_int) {
+    if php_zend_type_core::TypeFlags::new((*pad_value).u1.v.type_flags).is_nonzero() {
         zend_gc_delref_ex(
             &raw mut (*(*pad_value).value.counted).gc,
             num_pads as uint32_t,
@@ -20060,7 +20060,7 @@ pub unsafe extern "C" fn zif_array_pad(
         return;
     }
     num_pads = pad_size_abs - input_size;
-    if php_zend_type_core::value_is_nonzero((*pad_value).u1.v.type_flags as ::core::ffi::c_int) {
+    if php_zend_type_core::TypeFlags::new((*pad_value).u1.v.type_flags).is_nonzero() {
         zend_gc_addref_ex(
             &raw mut (*(*pad_value).value.counted).gc,
             num_pads as uint32_t,
@@ -20137,7 +20137,7 @@ pub unsafe extern "C" fn zif_array_pad(
             {
                 value = _z;
                 let mut _pz: *mut zval = value;
-                if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+                if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                     zval_addref_p(_pz as *mut zval);
                 }
                 let mut _z1_1: *mut zval = __fill_val_0;
@@ -20220,7 +20220,7 @@ pub unsafe extern "C" fn zif_array_pad(
                 key = (*_p).key as *mut zend_string;
                 value = _z_0;
                 let mut _pz_0: *mut zval = value;
-                if php_zend_type_core::value_is_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int) {
+                if php_zend_type_core::TypeFlags::new((*_pz_0).u1.v.type_flags).is_nonzero() {
                     zval_addref_p(_pz_0 as *mut zval);
                 }
                 let mut result: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -20241,7 +20241,7 @@ pub unsafe extern "C" fn zif_array_pad(
                     != 0
                 {
                     let mut _pz_1: *mut zval = value;
-                    if php_zend_type_core::value_is_nonzero((*_pz_1).u1.v.type_flags as ::core::ffi::c_int) {
+                    if php_zend_type_core::TypeFlags::new((*_pz_1).u1.v.type_flags).is_nonzero() {
                         zval_delref_p(_pz_1 as *mut zval);
                     }
                     if php_zend_type_core::value_is_positive(pad_size) {
@@ -20888,7 +20888,7 @@ pub unsafe extern "C" fn zif_array_unique(
                         }
                     }
                     let mut _pz: *mut zval = val;
-                    if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+                    if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                         zval_addref_p(_pz as *mut zval);
                     }
                     if php_zend_type_core::ptr_is_present(str_key.is_null()) {
@@ -21476,7 +21476,7 @@ unsafe extern "C" fn php_array_intersect_key(
                 }
                 if ok {
                     let mut _pz: *mut zval = val;
-                    if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+                    if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                         zval_addref_p(_pz as *mut zval);
                     }
                     zend_hash_index_add_new(
@@ -21505,7 +21505,7 @@ unsafe extern "C" fn php_array_intersect_key(
                 }
                 if ok {
                     let mut _pz_0: *mut zval = val;
-                    if php_zend_type_core::value_is_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int) {
+                    if php_zend_type_core::TypeFlags::new((*_pz_0).u1.v.type_flags).is_nonzero() {
                         zval_addref_p(_pz_0 as *mut zval);
                     }
                     zend_hash_add_new(
@@ -22459,7 +22459,7 @@ unsafe extern "C" fn php_array_diff_key(
                 }
                 if ok {
                     let mut _pz: *mut zval = val;
-                    if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+                    if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                         zval_addref_p(_pz as *mut zval);
                     }
                     zend_hash_index_add_new(
@@ -22488,7 +22488,7 @@ unsafe extern "C" fn php_array_diff_key(
                 }
                 if ok {
                     let mut _pz_0: *mut zval = val;
-                    if php_zend_type_core::value_is_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int) {
+                    if php_zend_type_core::TypeFlags::new((*_pz_0).u1.v.type_flags).is_nonzero() {
                         zval_addref_p(_pz_0 as *mut zval);
                     }
                     zend_hash_add_new(

@@ -1917,7 +1917,7 @@ unsafe extern "C" fn spl_ptr_heap_zval_dtor(mut elem: *mut ::core::ffi::c_void) 
 }
 unsafe extern "C" fn spl_ptr_heap_zval_ctor(mut elem: *mut ::core::ffi::c_void) {
     let mut _pz: *mut zval = elem as *mut zval;
-    if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+    if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
         zval_addref_p(_pz as *mut zval);
     }
 }
@@ -1929,11 +1929,11 @@ unsafe extern "C" fn spl_ptr_heap_pqueue_elem_dtor(mut elem: *mut ::core::ffi::c
 unsafe extern "C" fn spl_ptr_heap_pqueue_elem_ctor(mut elem: *mut ::core::ffi::c_void) {
     let mut pq_elem: *mut spl_pqueue_elem = elem as *mut spl_pqueue_elem;
     let mut _pz: *mut zval = &raw mut (*pq_elem).data;
-    if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+    if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
         zval_addref_p(_pz as *mut zval);
     }
     let mut _pz_0: *mut zval = &raw mut (*pq_elem).priority;
-    if php_zend_type_core::value_is_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int) {
+    if php_zend_type_core::TypeFlags::new((*_pz_0).u1.v.type_flags).is_nonzero() {
         zval_addref_p(_pz_0 as *mut zval);
     }
 }
@@ -1984,7 +1984,7 @@ unsafe extern "C" fn spl_pqueue_extract_helper(
         (*__z).value.arr = __arr as *mut zend_array;
         (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
         let mut _pz: *mut zval = &raw mut (*elem).data;
-        if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+        if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
             zval_addref_p(_pz as *mut zval);
         }
         add_assoc_zval_ex(
@@ -1995,7 +1995,7 @@ unsafe extern "C" fn spl_pqueue_extract_helper(
             &raw mut (*elem).data,
         );
         let mut _pz_0: *mut zval = &raw mut (*elem).priority;
-        if php_zend_type_core::value_is_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int) {
+        if php_zend_type_core::TypeFlags::new((*_pz_0).u1.v.type_flags).is_nonzero() {
             zval_addref_p(_pz_0 as *mut zval);
         }
         add_assoc_zval_ex(
@@ -2722,7 +2722,7 @@ unsafe extern "C" fn spl_heap_object_get_debug_info(
             let mut elem_0: *mut zval = spl_heap_elem((*intern).heap, i) as *mut zval;
             add_index_zval(&raw mut heap_array, i as zend_ulong, elem_0);
             let mut _pz: *mut zval = elem_0;
-            if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+            if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                 zval_addref_p(_pz as *mut zval);
             }
         }
@@ -2895,7 +2895,7 @@ pub unsafe extern "C" fn zim_SplHeap_insert(
         return;
     }
     let mut _pz: *mut zval = value;
-    if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+    if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
         zval_addref_p(_pz as *mut zval);
     }
     spl_ptr_heap_insert(
@@ -3813,7 +3813,7 @@ unsafe extern "C" fn spl_heap_serialize_internal_state(
                 &raw mut (*elem).data,
             );
             let mut _pz: *mut zval = &raw mut (*elem).data;
-            if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+            if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                 zval_addref_p(_pz as *mut zval);
             }
             add_assoc_zval_ex(
@@ -3823,7 +3823,7 @@ unsafe extern "C" fn spl_heap_serialize_internal_state(
                 &raw mut (*elem).priority,
             );
             let mut _pz_0: *mut zval = &raw mut (*elem).priority;
-            if php_zend_type_core::value_is_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int) {
+            if php_zend_type_core::TypeFlags::new((*_pz_0).u1.v.type_flags).is_nonzero() {
                 zval_addref_p(_pz_0 as *mut zval);
             }
             zend_hash_next_index_insert(heap_elements.value.arr as *mut HashTable, &raw mut entry);
@@ -3835,7 +3835,7 @@ unsafe extern "C" fn spl_heap_serialize_internal_state(
                 elem_0 as *mut zval,
             );
             let mut _pz_1: *mut zval = elem_0;
-            if php_zend_type_core::value_is_nonzero((*_pz_1).u1.v.type_flags as ::core::ffi::c_int) {
+            if php_zend_type_core::TypeFlags::new((*_pz_1).u1.v.type_flags).is_nonzero() {
                 zval_addref_p(_pz_1 as *mut zval);
             }
         }
@@ -3955,7 +3955,7 @@ unsafe extern "C" fn spl_heap_unserialize_internal_state(
                 }
             } else {
                 let mut _pz: *mut zval = val;
-                if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+                if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                     zval_addref_p(_pz as *mut zval);
                 }
                 spl_ptr_heap_insert(

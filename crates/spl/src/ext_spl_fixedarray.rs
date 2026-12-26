@@ -1982,7 +1982,7 @@ unsafe extern "C" fn zend_safe_assign_to_variable_noref(
     mut variable_ptr: *mut zval,
     mut value: *mut zval,
 ) {
-    if php_zend_type_core::value_is_nonzero((*variable_ptr).u1.v.type_flags as ::core::ffi::c_int) {
+    if php_zend_type_core::TypeFlags::new((*variable_ptr).u1.v.type_flags).is_nonzero() {
         let mut ref_0: *mut zend_refcounted = (*variable_ptr).value.counted;
         let mut _z1: *mut zval = variable_ptr;
         let mut _z2: *const zval = value;
@@ -2755,7 +2755,7 @@ unsafe extern "C" fn spl_fixedarray_object_get_properties_for(
         let mut i: zend_long = 0 as zend_long;
         while i < size {
             let mut _pz: *mut zval = elements.offset(i as isize) as *mut zval;
-            if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+            if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                 zval_addref_p(_pz as *mut zval);
             }
             zend_hash_next_index_insert(ht, elements.offset(i as isize) as *mut zval);
@@ -2788,7 +2788,7 @@ unsafe extern "C" fn spl_fixedarray_object_get_properties_for(
                 skey = (*_p).key as *mut zend_string;
                 value = _z;
                 let mut _pz_0: *mut zval = value;
-                if php_zend_type_core::value_is_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int) {
+                if php_zend_type_core::TypeFlags::new((*_pz_0).u1.v.type_flags).is_nonzero() {
                     zval_addref_p(_pz_0 as *mut zval);
                 }
                 if php_zend_type_core::ptr_is_present(skey.is_null()) {
@@ -3007,7 +3007,7 @@ unsafe extern "C" fn spl_fixedarray_object_write_dimension_helper(
     } else {
         let mut ptr: *mut zval = (*intern).array.elements.offset(index as isize) as *mut zval;
         let mut _pz: *mut zval = value;
-        if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+        if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
             zval_addref_p(_pz as *mut zval);
         }
         zend_safe_assign_to_variable_noref(ptr, value);
@@ -3316,7 +3316,7 @@ pub unsafe extern "C" fn zim_SplFixedArray___serialize(
             current as *mut zval,
         );
         let mut _pz: *mut zval = current;
-        if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+        if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
             zval_addref_p(_pz as *mut zval);
         }
         i += 1;
@@ -3364,7 +3364,7 @@ pub unsafe extern "C" fn zim_SplFixedArray___serialize(
                     current as *mut zval,
                 );
                 let mut _pz_0: *mut zval = current;
-                if php_zend_type_core::value_is_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int) {
+                if php_zend_type_core::TypeFlags::new((*_pz_0).u1.v.type_flags).is_nonzero() {
                     zval_addref_p(_pz_0 as *mut zval);
                 }
             }
@@ -3488,7 +3488,7 @@ pub unsafe extern "C" fn zim_SplFixedArray___unserialize(
                     (*intern).array.size += 1;
                 } else {
                     let mut _pz: *mut zval = elem;
-                    if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+                    if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                         zval_addref_p(_pz as *mut zval);
                     }
                     zend_hash_add(
@@ -3594,7 +3594,7 @@ pub unsafe extern "C" fn zim_SplFixedArray_toArray(
             __fill_val = __fill_val.offset(1);
             __fill_idx = __fill_idx.wrapping_add(1);
             let mut _pz: *mut zval = (*intern).array.elements.offset(i as isize) as *mut zval;
-            if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+            if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                 zval_addref_p(_pz as *mut zval);
             }
             i += 1;

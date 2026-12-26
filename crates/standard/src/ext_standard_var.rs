@@ -2682,7 +2682,7 @@ unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted) {
             as uint32_t)
     {
         let mut zv: *mut zval = &raw mut (*(ref_0 as *mut zend_reference)).val;
-        if !(php_zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE))
+        if !(php_zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_collectable())
         {
             return;
         }
@@ -3673,7 +3673,7 @@ pub unsafe extern "C" fn php_debug_zval_dump(mut struc: *mut zval, mut level: ::
                 &raw mut (*(*struc).value.str_0).val as *mut ::core::ffi::c_char,
                 (*(*struc).value.str_0).len,
             );
-            if php_zend_type_core::value_is_nonzero((*struc).u1.v.type_flags as ::core::ffi::c_int) {
+            if php_zend_type_core::TypeFlags::new((*struc).u1.v.type_flags).is_nonzero() {
                 php_printf(
                     crate::var_core::debug_string_tail(true).as_ptr()
                         as *const ::core::ffi::c_char,
@@ -3704,7 +3704,7 @@ pub unsafe extern "C" fn php_debug_zval_dump(mut struc: *mut zval, mut level: ::
                 php_zend_type_core::flags_any_set((*myht).u.flags, HASH_FLAG_PACKED as uint32_t),
             )
             .as_ptr() as *mut ::core::ffi::c_char;
-            if php_zend_type_core::value_is_nonzero((*struc).u1.v.type_flags as ::core::ffi::c_int) {
+            if php_zend_type_core::TypeFlags::new((*struc).u1.v.type_flags).is_nonzero() {
                 php_printf(
                     crate::var_core::debug_array_format(true).as_ptr()
                         as *const ::core::ffi::c_char,
@@ -5130,7 +5130,7 @@ unsafe extern "C" fn php_var_serialize_try_add_sleep_prop(
         return SUCCESS as ::core::ffi::c_int;
     }
     let mut _pz: *mut zval = val;
-    if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+    if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
         zval_addref_p(_pz as *mut zval);
     }
     return SUCCESS as ::core::ffi::c_int;

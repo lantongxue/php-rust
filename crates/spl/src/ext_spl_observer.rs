@@ -2640,7 +2640,7 @@ unsafe extern "C" fn zend_get_gc_buffer_add_zval(
     mut gc_buffer: *mut zend_get_gc_buffer,
     mut zv: *mut zval,
 ) {
-    if php_zend_type_core::value_is_nonzero((*zv).u1.v.type_flags as ::core::ffi::c_int) {
+    if php_zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_nonzero() {
         if ((*gc_buffer).cur == (*gc_buffer).end)
         {
             zend_get_gc_buffer_grow(gc_buffer);
@@ -3698,7 +3698,7 @@ unsafe extern "C" fn spl_object_storage_debug_info(mut obj: *mut zend_object) ->
                 &raw mut obj_0,
             );
             let mut _pz: *mut zval = &raw mut (*element).inf;
-            if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+            if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                 zval_addref_p(_pz as *mut zval);
             }
             add_assoc_zval_ex(
@@ -5233,7 +5233,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage___serialize(
             (*__z_1).u1.type_info = IS_OBJECT_EX as uint32_t;
             zend_hash_next_index_insert(tmp.value.arr as *mut HashTable, &raw mut obj);
             let mut _pz: *mut zval = &raw mut (*elem).inf;
-            if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+            if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                 zval_addref_p(_pz as *mut zval);
             }
             zend_hash_next_index_insert(tmp.value.arr as *mut HashTable, &raw mut (*elem).inf);

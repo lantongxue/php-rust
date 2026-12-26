@@ -1839,7 +1839,7 @@ unsafe extern "C" fn zend_get_gc_buffer_add_zval(
     mut gc_buffer: *mut zend_get_gc_buffer,
     mut zv: *mut zval,
 ) {
-    if php_zend_type_core::value_is_nonzero((*zv).u1.v.type_flags as ::core::ffi::c_int) {
+    if php_zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_nonzero() {
         if ((*gc_buffer).cur == (*gc_buffer).end)
         {
             zend_get_gc_buffer_grow(gc_buffer);
@@ -3812,7 +3812,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList___serialize(
     while php_zend_type_core::ptr_is_present(current.is_null()) {
         zend_hash_next_index_insert(tmp.value.arr as *mut HashTable, &raw mut (*current).data);
         let mut _pz: *mut zval = &raw mut (*current).data;
-        if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+        if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
             zval_addref_p(_pz as *mut zval);
         }
         current = (*current).next as *mut spl_ptr_llist_element;

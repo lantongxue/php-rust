@@ -3372,7 +3372,7 @@ unsafe extern "C" fn spl_array_write_dimension_ex(
         return;
     }
     let mut _pz: *mut zval = value;
-    if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+    if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
         zval_addref_p(_pz as *mut zval);
     }
     if php_zend_type_core::ptr_is_absent(offset.is_null()) || zval_get_type(offset) as ::core::ffi::c_int == IS_NULL {
@@ -3828,7 +3828,7 @@ unsafe extern "C" fn spl_array_get_debug_info(mut obj: *mut zend_object) -> *mut
         );
         let mut storage: *mut zval = &raw mut (*intern).array;
         let mut _pz: *mut zval = storage;
-        if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+        if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
             zval_addref_p(_pz as *mut zval);
         }
         let mut base_class_ce: *const zend_class_entry =

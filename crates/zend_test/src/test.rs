@@ -4111,7 +4111,7 @@ unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
 }
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
-    if php_zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int)
+    if php_zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero()
         && zval_delref_p(zval_ptr) == 0
     {
         rc_dtor_func((*zval_ptr).value.counted);
@@ -5200,7 +5200,7 @@ unsafe extern "C" fn zif_zend_leak_variable(
     {
         return;
     }
-    if !(php_zend_type_core::value_is_nonzero((*zv).u1.v.type_flags as ::core::ffi::c_int)) {
+    if !(php_zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_nonzero()) {
         zend_error(
             E_WARNING,
             b"Cannot leak variable that is not refcounted\0" as *const u8
@@ -5224,7 +5224,7 @@ unsafe extern "C" fn zif_zend_delref(
         return;
     }
     let mut _pz: *mut zval = zv;
-    if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+    if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
         zval_delref_p(_pz as *mut zval);
     }
     (*return_value).u1.type_info = IS_NULL as uint32_t;
@@ -6333,7 +6333,7 @@ unsafe extern "C" fn zif_zend_weakmap_attach(
     }
     if !zend_weakrefs_hash_add(zend_test_globals.global_weakmap, obj, value).is_null() {
         let mut _pz: *mut zval = value;
-        if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+        if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
             zval_addref_p(_pz as *mut zval);
         }
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
@@ -9473,7 +9473,7 @@ unsafe extern "C" fn zif_zend_test_set_local_var(
         return;
     }
     let mut _pz: *mut zval = value;
-    if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+    if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
         zval_addref_p(_pz as *mut zval);
     }
     if zend_set_local_var(name, value, false_0 != 0) as ::core::ffi::c_int
@@ -10732,7 +10732,7 @@ unsafe extern "C" fn zim__ZendTestMagicCall___call(
     }) as uint32_t;
     zend_string_addref(name as *mut zend_string);
     let mut _pz: *mut zval = arguments;
-    if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+    if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
         zval_addref_p(_pz as *mut zval);
     }
     let mut __arr_1: *mut zend_array = zend_new_pair(&raw mut name_zv, arguments)

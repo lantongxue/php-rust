@@ -2054,7 +2054,7 @@ unsafe extern "C" fn zim__ZendTestFiber___construct(
         return;
     }
     let mut _pz: *mut zval = &raw mut (*fiber).fci.function_name;
-    if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+    if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
         zval_addref_p(_pz as *mut zval);
     }
 }
@@ -2419,7 +2419,7 @@ unsafe extern "C" fn zim__ZendTestFiber_pipeTo(
     (*target).fci = fci;
     (*target).fci_cache = fci_cache;
     let mut _pz: *mut zval = &raw mut (*target).fci.function_name;
-    if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+    if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
         zval_addref_p(_pz as *mut zval);
     }
     (*target).previous = &raw mut (*fiber).context;
