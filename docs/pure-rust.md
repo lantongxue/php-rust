@@ -3570,3 +3570,47 @@ zend_value union/dtor 指针，须整组评估）、
 _zend_object/_zend_reference 等互递归组，或
 RefCount/字符串头纯解码扩面。standard offset
 下一片 2720。
+
+### 第 74 轮（2026-12-26 20:27–21:53 CST）
+zend-layout 新增 ZendRefcounted/ZendAstRef 叶子布局
+（单测 3→4，const 布局断言）；_zend_refcounted
+519 份、_zend_ast_ref 519 份逐字相同副本全量别名
+删除（试点 8602fe51、src 3ff80b82、standard 组
+8921341d、dom 组 2e05955e、opcache 组 b1eb0864、
+其余 crates 552a9cf1），剩余副本 0 份，净删约
+5k 行。闭包评估：_zval_struct/_zend_array/
+_zend_object/_zend_reference 519 份互递归组，
+zend_value 的 ce/func 字段（约 118 处使用）与
+_zend_object 的 ce/handlers、_zend_array 的
+Bucket/zval/dtor、_zend_reference 的 sources.ptr
+均指向各 TU 本地完整结构体，共享布局须走泛型
+参数化（ZendValue<Ce,Func,Ast> 等）或 c_void +
+调用点 cast，登记为下一阶段设计，不硬抽；
+zend_property_info_source_list 同理。
+合并：约 21:32 CST 双亲合并主线 R623+R624
+（499e8c10，push_merge 全 sha，零冲突，README
+纯状态 R624）；合并验证构建 247 秒、等锁 0、
+standard offset2880 39 过/0 失败/1 跳双边一致。
+收尾零落后、领先 787，下个检查点约 23:32 合并
+R625+。
+验证：zend-type-core 单测 239、zend-layout 单测
+4；各批 oracle 冒烟逐字节一致；standard
+offset2720–2960 步进 40 双边一致、Rust 独有
+失败 0（双边同失败/同跳过如实记录）；php -m
+Rust 79 行差仅 oracle 缺 apcu/event/igbinary/
+imagick/msgpack/redis/xdebug/Xdebug。构建
+93–272 秒；等锁 b1 36、b2 101、b3 1,616、
+b6 101 秒（主线长验证占用），其余 0，未并发；
+sccache 不开。VPS 剩 9.2G、target 12G，超清理
+阈值，待无构建时日检清理。
+度量（grep -raIo src+crates *.rs 出现次数）：
+unsafe 110,164→110,165、extern "C"
+107,152→107,153、*mut 581,956→581,978（微升
+为合并 R623+R624 与新布局文档带入，改造本身
+持平）；forbid crate 12 个，crate 总数 91。
+尚未真正纯 Rust，不假装已纯。
+下一步：约 23:32 CST 检查点合并 R625+（双亲、
+全 sha、新文件补 layout/leaf 别名）；泛型参数化
+共享布局设计试点（ZendValue<Ce,Func,Ast> 小 TU
+先行）或 RefCount/字符串头纯解码扩面。
+standard offset 下一片 3000。
