@@ -4034,7 +4034,7 @@ unsafe extern "C" fn zval_get_tmp_string(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_tmp_string_release(mut tmp: *mut zend_string) {
-    if php_zend_type_core::ptr_is_present(tmp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(tmp.is_null()) {
         zend_string_release_ex(tmp as *mut zend_string, false);
     }
 }
@@ -8005,8 +8005,8 @@ pub unsafe extern "C" fn zif_session_set_cookie_params(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_158: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(
@@ -8023,7 +8023,7 @@ pub unsafe extern "C" fn zif_session_set_cookie_params(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_158 = 12969817083969514432;
             } else {
                 current_block_158 = 1109700713171191020;
@@ -10542,7 +10542,7 @@ pub unsafe extern "C" fn zif_session_start(
             {
                 str_idx = __key;
                 value = _z;
-                if php_zend_type_core::ptr_is_absent(str_idx.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if php_zend_type_core::ptr_is_absent(str_idx.is_null()) {
                     zend_argument_value_error(
                         1 as uint32_t,
                         b"must be of type array with keys as string\0" as *const u8
@@ -12795,11 +12795,11 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) {
         current_block_11 = 3242938442248953542;
     } else {
         len = len.wrapping_add((*(*str).s).len);
-        if (len >= (*str).a) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if (len >= (*str).a) {
             current_block_11 = 3242938442248953542;
         } else {
             current_block_11 = 11050875288958768710;

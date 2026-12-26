@@ -2560,7 +2560,7 @@ unsafe extern "C" fn zend_parse_arg_string(
         return false;
     }
     if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null())
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -3199,7 +3199,7 @@ unsafe extern "C" fn zend_memnistr(
     mut needle_len: size_t,
     mut end: *const ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {
-    if (php_zend_type_core::value_is_zero(needle_len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_zero(needle_len)) {
         return haystack;
     }
     if (needle_len > end.offset_from(haystack) as ::core::ffi::c_long as size_t)
@@ -6734,8 +6734,8 @@ pub unsafe extern "C" fn zif_odbc_result(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_73: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -6749,7 +6749,7 @@ pub unsafe extern "C" fn zif_odbc_result(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_73 = 17167606947040001567;
             } else {
                 current_block_73 = 11194104282611034094;
@@ -8118,8 +8118,8 @@ pub unsafe extern "C" fn odbc_do_connect(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_129: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -8133,7 +8133,7 @@ pub unsafe extern "C" fn odbc_do_connect(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_129 = 17294538769010429813;
             } else {
                 current_block_129 = 12147880666119273379;

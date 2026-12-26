@@ -2492,7 +2492,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2558,7 +2558,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2603,7 +2603,7 @@ unsafe extern "C" fn zend_string_finit(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -2810,11 +2810,11 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) {
         current_block_11 = 16043133900811974731;
     } else {
         len = len.wrapping_add((*(*str).s).len);
-        if (len >= (*str).a) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if (len >= (*str).a) {
             current_block_11 = 16043133900811974731;
         } else {
             current_block_11 = 11050875288958768710;
@@ -3148,7 +3148,7 @@ pub unsafe extern "C" fn php_register_variable_ex(
     var_len = p.offset_from(var) as ::core::ffi::c_long as size_t;
     if php_zend_type_core::value_is_zero(var_len) {
         zval_ptr_dtor_nogc(val as *mut zval);
-        if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if use_heap {
             _efree(var_orig as *mut ::core::ffi::c_void);
         }
         return;
@@ -3179,7 +3179,7 @@ pub unsafe extern "C" fn php_register_variable_ex(
                             b"Cannot re-assign $this\0" as *const u8 as *const ::core::ffi::c_char,
                         );
                         zval_ptr_dtor_nogc(val as *mut zval);
-                        if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if use_heap {
                             _efree(var_orig as *mut ::core::ffi::c_void);
                         }
                         return;
@@ -3203,7 +3203,7 @@ pub unsafe extern "C" fn php_register_variable_ex(
         ) == 0
     {
         zval_ptr_dtor_nogc(val as *mut zval);
-        if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if use_heap {
             _efree(var_orig as *mut ::core::ffi::c_void);
         }
         return;
@@ -3233,7 +3233,7 @@ pub unsafe extern "C" fn php_register_variable_ex(
                         core_globals.max_input_nesting_level,
                     );
                 }
-                if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if use_heap {
                     _efree(var_orig as *mut ::core::ffi::c_void);
                 }
                 return;
@@ -3244,7 +3244,7 @@ pub unsafe extern "C" fn php_register_variable_ex(
                 != 0
             {
                 zval_ptr_dtor_nogc(val as *mut zval);
-                if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if use_heap {
                     _efree(var_orig as *mut ::core::ffi::c_void);
                 }
                 return;
@@ -3296,7 +3296,7 @@ pub unsafe extern "C" fn php_register_variable_ex(
                 if php_zend_type_core::ptr_is_absent(gpc_element_p.is_null()) {
                     zend_array_destroy(gpc_element.value.arr as *mut HashTable);
                     zval_ptr_dtor_nogc(val as *mut zval);
-                    if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if use_heap {
                         _efree(var_orig as *mut ::core::ffi::c_void);
                     }
                     return;
@@ -3304,7 +3304,7 @@ pub unsafe extern "C" fn php_register_variable_ex(
             } else {
                 if php_is_forbidden_variable_name(index, index_len, var_name) {
                     zval_ptr_dtor_nogc(val as *mut zval);
-                    if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if use_heap {
                         _efree(var_orig as *mut ::core::ffi::c_void);
                     }
                     return;
@@ -3370,7 +3370,7 @@ pub unsafe extern "C" fn php_register_variable_ex(
     } else {
         if php_is_forbidden_variable_name(index, index_len, var_name) {
             zval_ptr_dtor_nogc(val as *mut zval);
-            if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if use_heap {
                 _efree(var_orig as *mut ::core::ffi::c_void);
             }
             return;
@@ -3394,7 +3394,7 @@ pub unsafe extern "C" fn php_register_variable_ex(
             php_register_variable_quick(index, index_len, val, symtable1);
         }
     }
-    if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if use_heap {
         _efree(var_orig as *mut ::core::ffi::c_void);
     }
 }

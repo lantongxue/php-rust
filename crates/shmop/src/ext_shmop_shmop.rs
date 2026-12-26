@@ -2406,7 +2406,7 @@ pub unsafe extern "C" fn zif_shmop_read(
         false_0 != 0,
         true_0 != 0,
     ) as *mut zend_string;
-    if php_zend_type_core::ptr_is_absent(return_string.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(return_string.is_null()) {
         return;
     }
     let mut __z: *mut zval = return_value;

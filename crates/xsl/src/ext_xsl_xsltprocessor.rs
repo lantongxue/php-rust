@@ -3227,7 +3227,7 @@ unsafe extern "C" fn php_dom_next_in_tree_order(
             if nodep == basep {
                 return ::core::ptr::null_mut::<xmlNode>();
             }
-            if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     b"Current node in traversal is not in the document. Please report this as a bug in php-src.\0"
@@ -3310,7 +3310,7 @@ unsafe extern "C" fn xsl_proxy_factory(
 unsafe extern "C" fn xsl_ext_fetch_intern(
     mut ctxt: xmlXPathParserContextPtr,
 ) -> *mut xsl_object {
-    if !zend_is_executing() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if !zend_is_executing() {
         xsltGenericError
             .expect(
                 "non-null function pointer",
@@ -3322,7 +3322,7 @@ unsafe extern "C" fn xsl_ext_fetch_intern(
         return ::core::ptr::null_mut::<xsl_object>();
     }
     let mut tctxt: xsltTransformContextPtr = xsltXPathGetTransformContext(ctxt);
-    if php_zend_type_core::ptr_is_absent(tctxt.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(tctxt.is_null()) {
         xsltGenericError
             .expect(
                 "non-null function pointer",
@@ -3334,7 +3334,7 @@ unsafe extern "C" fn xsl_ext_fetch_intern(
         return ::core::ptr::null_mut::<xsl_object>();
     }
     let mut intern: *mut xsl_object = (*tctxt)._private as *mut xsl_object;
-    if php_zend_type_core::ptr_is_absent(intern.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         xsltGenericError
             .expect(
                 "non-null function pointer",
@@ -4368,8 +4368,8 @@ pub unsafe extern "C" fn zim_XSLTProcessor_setParameter(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_101: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -4383,7 +4383,7 @@ pub unsafe extern "C" fn zim_XSLTProcessor_setParameter(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_101 = 7739940392431776979;
             } else {
                 current_block_101 = 5601891728916014340;
@@ -4574,7 +4574,7 @@ pub unsafe extern "C" fn zim_XSLTProcessor_setParameter(
                     return;
                 }
                 str = zval_try_get_string(entry as *mut zval);
-                if php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if php_zend_type_core::ptr_is_absent(str.is_null()) {
                     zend_string_release_ex(ht_key as *mut zend_string, false_0 != 0);
                     return;
                 }
@@ -4619,7 +4619,7 @@ pub unsafe extern "C" fn zim_XSLTProcessor_setParameter(
             );
             return;
         }
-        if zend_str_has_nul_byte(name) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if zend_str_has_nul_byte(name)
         {
             zend_argument_value_error(
                 2 as uint32_t,
@@ -4762,8 +4762,8 @@ pub unsafe extern "C" fn zim_XSLTProcessor_registerPHPFunctions(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_43: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -4778,7 +4778,7 @@ pub unsafe extern "C" fn zim_XSLTProcessor_registerPHPFunctions(
         _optional = true;
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_43 = 10399321362245223758;
             } else {
                 current_block_43 = 224731115979188411;
@@ -4872,8 +4872,8 @@ pub unsafe extern "C" fn zim_XSLTProcessor_registerPHPFunctionNS(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_103: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -4887,7 +4887,7 @@ pub unsafe extern "C" fn zim_XSLTProcessor_registerPHPFunctionNS(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_103 = 11865390570819897086;
             } else {
                 current_block_103 = 12147880666119273379;

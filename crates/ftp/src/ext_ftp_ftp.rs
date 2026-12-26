@@ -3855,7 +3855,7 @@ unsafe extern "C" fn ftp_send_stream_to_data_socket(
             if php_zend_type_core::value_is_zero(size) {
                 break;
             }
-            if (php_zend_type_core::value_is_negative(size)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (php_zend_type_core::value_is_negative(size)) {
                 return FAILURE;
             }
             if (my_send(

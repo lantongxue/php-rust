@@ -2115,7 +2115,7 @@ unsafe extern "C" fn ZVAL_FSTRINGL(
 ) -> bool {
     let mut str: *mut zend_string = zend_string_finit(s, l, false_0 != 0, true_0 != 0)
         as *mut zend_string;
-    if php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(str.is_null()) {
         let mut __z: *mut zval = z;
         let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
@@ -3098,7 +3098,7 @@ unsafe extern "C" fn sxe_prop_dim_read(
                 let mut str: *mut zend_string = zval_try_get_string_func(
                     member as *mut zval,
                 );
-                if php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if php_zend_type_core::ptr_is_absent(str.is_null()) {
                     return &raw mut executor_globals.uninitialized_zval;
                 }
                 let mut __z: *mut zval = &raw mut tmp_zv;
@@ -3446,7 +3446,7 @@ unsafe extern "C" fn sxe_prop_dim_write(
         } else {
             if zval_get_type(member) as ::core::ffi::c_int != IS_STRING {
                 trim_str = zval_try_get_string_func(member as *mut zval);
-                if php_zend_type_core::ptr_is_absent(trim_str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if php_zend_type_core::ptr_is_absent(trim_str.is_null()) {
                     return &raw mut executor_globals.error_zval;
                 }
                 let mut __z: *mut zval = &raw mut tmp_zv;
@@ -3943,7 +3943,7 @@ unsafe extern "C" fn sxe_property_get_adr(
                 as *const ::core::ffi::c_char,
         );
     }
-    if php_zend_type_core::ptr_is_absent(node.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(node.is_null()) {
         return &raw mut executor_globals.error_zval;
     }
     name = &raw mut (*zname).val as *mut ::core::ffi::c_char;
@@ -4011,7 +4011,7 @@ unsafe extern "C" fn sxe_prop_dim_exists(
         && zval_get_type(member) as ::core::ffi::c_int != IS_LONG
     {
         let mut str: *mut zend_string = zval_try_get_string_func(member as *mut zval);
-        if php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_absent(str.is_null()) {
             return 0 as ::core::ffi::c_int;
         }
         let mut __z: *mut zval = &raw mut tmp_zv;
@@ -4234,7 +4234,7 @@ unsafe extern "C" fn sxe_prop_dim_delete(
         && zval_get_type(member) as ::core::ffi::c_int != IS_LONG
     {
         let mut str: *mut zend_string = zval_try_get_string_func(member as *mut zval);
-        if php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_absent(str.is_null()) {
             return;
         }
         let mut __z: *mut zval = &raw mut tmp_zv;
@@ -4456,7 +4456,7 @@ unsafe extern "C" fn get_base_node_value(
             (*node).children as xmlNodePtr,
             1 as ::core::ffi::c_int,
         );
-        if php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_absent(str.is_null()) {
             return false_0 != 0;
         }
         let mut __z: *mut zval = value;
@@ -4784,7 +4784,7 @@ unsafe extern "C" fn sxe_get_prop_hash(
                         (*attr).children as xmlNodePtr,
                         1 as ::core::ffi::c_int,
                     );
-                    if php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if php_zend_type_core::ptr_is_absent(str.is_null()) {
                         current_block = 15853600605489509777;
                         break;
                     }
@@ -4869,7 +4869,7 @@ unsafe extern "C" fn sxe_get_prop_hash(
                         (*node).children as xmlNodePtr,
                         1 as ::core::ffi::c_int,
                     );
-                    if php_zend_type_core::ptr_is_absent(str_0.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    if php_zend_type_core::ptr_is_absent(str_0.is_null())
                     {
                         current_block = 15853600605489509777;
                     } else {

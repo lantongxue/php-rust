@@ -7138,7 +7138,7 @@ unsafe extern "C" fn php_snmp(
                 );
             _i_3 = _i_3.wrapping_add(1);
             if _optional_3 {
-                if (_i_3 > _num_args_3) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                if (_i_3 > _num_args_3)
                 {
                     current_block_1206 = 4494902025603336819;
                 } else {
@@ -7287,7 +7287,7 @@ unsafe extern "C" fn php_snmp(
                 );
             _i_4 = _i_4.wrapping_add(1);
             if _optional_4 {
-                if (_i_4 > _num_args_4) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                if (_i_4 > _num_args_4)
                 {
                     current_block_1347 = 6326067530213935897;
                 } else {
@@ -7475,7 +7475,7 @@ unsafe extern "C" fn php_snmp(
                 );
             _i_5 = _i_5.wrapping_add(1);
             if _optional_5 {
-                if (_i_5 > _num_args_5) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                if (_i_5 > _num_args_5)
                 {
                     current_block_1433 = 474108959508911432;
                 } else {
@@ -7593,7 +7593,7 @@ unsafe extern "C" fn php_snmp(
                 );
             _i_6 = _i_6.wrapping_add(1);
             if _optional_6 {
-                if (_i_6 > _num_args_6) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                if (_i_6 > _num_args_6)
                 {
                     current_block_1489 = 486177743596185349;
                 } else {

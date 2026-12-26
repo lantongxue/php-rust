@@ -1939,7 +1939,7 @@ pub unsafe extern "C" fn zif_shm_put_var(
     var_hash = php_var_serialize_init();
     php_var_serialize(&raw mut shm_var, arg_var, &raw mut var_hash);
     php_var_serialize_destroy(var_hash);
-    if php_zend_type_core::ptr_is_absent((*shm_list_ptr).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*shm_list_ptr).ptr.is_null()) {
         smart_str_free(&raw mut shm_var);
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -1948,7 +1948,7 @@ pub unsafe extern "C" fn zif_shm_put_var(
         );
         return;
     }
-    if php_zend_type_core::ptr_is_absent(shm_var.s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(shm_var.s.is_null()) {
         return;
     }
     let mut ret: bool = php_put_shm_data((*shm_list_ptr).ptr, shm_key, shm_var.s);

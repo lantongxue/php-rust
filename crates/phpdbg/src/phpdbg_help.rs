@@ -2202,7 +2202,7 @@ unsafe extern "C" fn pretty_print(mut text: *const ::core::ffi::c_char) {
             *fresh4 = *p;
             line_count = line_count.wrapping_add(1);
         }
-        if (line_count >= term_width) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if (line_count >= term_width)
             && php_zend_type_core::ptr_is_present(last_new_blank.is_null())
         {
             *last_new_blank = '\n' as i32 as ::core::ffi::c_char;

@@ -2760,7 +2760,7 @@ unsafe extern "C" fn ZVAL_FSTRINGL(
 ) -> bool {
     let mut str: *mut zend_string = zend_string_finit(s, l, false_0 != 0, true_0 != 0)
         as *mut zend_string;
-    if php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(str.is_null()) {
         let mut __z: *mut zval = z;
         let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
@@ -2882,7 +2882,7 @@ unsafe extern "C" fn zend_parse_arg_path(
         return false;
     }
     if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null())
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -4983,7 +4983,7 @@ unsafe extern "C" fn xml_reader_stream_read(
     mut len: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     let mut resource: *mut zend_resource = context as *mut zend_resource;
-    if php_zend_type_core::ptr_is_present((*resource).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present((*resource).ptr.is_null()) {
         let mut stream: *mut php_stream = (*resource).ptr as *mut php_stream;
         return _php_stream_read(stream, buffer, len as size_t) as ::core::ffi::c_int;
     }
@@ -5027,8 +5027,8 @@ pub unsafe extern "C" fn zim_XMLReader_fromStream(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_130: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -5042,7 +5042,7 @@ pub unsafe extern "C" fn zim_XMLReader_fromStream(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_130 = 10256747982273457880;
             } else {
                 current_block_130 = 15089075282327824602;
@@ -5242,7 +5242,7 @@ pub unsafe extern "C" fn zim_XMLReader_fromStream(
     xmlSubstituteEntitiesDefault(xml_old_substitute_reader_for_stream);
     xmlLineNumbersDefault(xml_old_linenrs_reader_for_stream);
     xmlKeepBlanksDefault(xml_old_blanks_reader_for_stream);
-    if php_zend_type_core::ptr_is_absent(reader.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(reader.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Could not construct libxml reader\0" as *const u8
@@ -5677,7 +5677,7 @@ pub unsafe extern "C" fn zim_XMLReader_expand(
     }
     if php_zend_type_core::ptr_is_present(basenode.is_null()) {
         domobj = php_libxml_node_fetch_object((*basenode).value.obj as *mut zend_object);
-        if php_zend_type_core::ptr_is_absent((*domobj).node.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_absent((*domobj).node.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,

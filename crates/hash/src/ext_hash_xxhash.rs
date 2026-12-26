@@ -1461,7 +1461,7 @@ unsafe extern "C" fn _PHP_XXH3_Init(
                 );
             }
             let mut secret_string: *mut zend_string = zval_try_get_string(_secret as *mut zval);
-            if php_zend_type_core::ptr_is_absent(secret_string.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_absent(secret_string.is_null()) {
                 return;
             }
             let mut len: size_t = (*secret_string).len;

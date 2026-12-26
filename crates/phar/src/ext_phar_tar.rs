@@ -5740,7 +5740,7 @@ pub unsafe extern "C" fn phar_tar_flush(
             &raw mut entry,
             &raw mut pass as *mut ::core::ffi::c_void,
         );
-        if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if use_heap {
             _efree(entry.filename as *mut ::core::ffi::c_void);
         }
         if php_zend_type_core::ptr_is_present(error.is_null()) && php_zend_type_core::ptr_is_present((*error).is_null()) {

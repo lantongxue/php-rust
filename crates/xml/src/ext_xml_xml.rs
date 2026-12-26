@@ -4851,7 +4851,7 @@ unsafe extern "C" fn xml_get_separated_data(mut parser: *mut xml_parser) -> *mut
 }
 unsafe extern "C" fn xml_get_ctag(mut parser: *mut xml_parser) -> *mut zval {
     let mut data: *mut zval = xml_get_separated_data(parser);
-    if php_zend_type_core::ptr_is_present(data.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(data.is_null()) {
         let mut zv: *mut zval = zend_hash_index_find_deref(
             (*data).value.arr,
             (*parser).ctag_index as zend_ulong,
@@ -4898,7 +4898,7 @@ pub unsafe extern "C" fn xml_startElementHandler(
     if php_zend_type_core::ptr_is_absent(parser.is_null()) {
         return;
     }
-    if xml_handler_aborted() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if xml_handler_aborted() {
         return;
     }
     (*parser).level += 1;
@@ -5144,7 +5144,7 @@ pub unsafe extern "C" fn xml_startElementHandler(
                 zval_ptr_dtor(&raw mut atr);
             }
             let mut data: *mut zval = xml_get_separated_data(parser);
-            if php_zend_type_core::ptr_is_present(data.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_present(data.is_null()) {
                 let mut arr: *mut zend_array = (*data).value.arr as *mut zend_array;
                 if !zend_hash_next_index_insert(arr as *mut HashTable, &raw mut tag)
                     .is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -5176,7 +5176,7 @@ pub unsafe extern "C" fn xml_endElementHandler(
     if php_zend_type_core::ptr_is_absent(parser.is_null()) {
         return;
     }
-    if xml_handler_aborted() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if xml_handler_aborted() {
         return;
     }
     let mut tag_name: *mut zend_string = xml_decode_tag(parser, name);
@@ -5236,7 +5236,7 @@ pub unsafe extern "C" fn xml_endElementHandler(
         };
         if (*parser).lastwasopen {
             let mut zv: *mut zval = xml_get_ctag(parser);
-            if php_zend_type_core::ptr_is_present(zv.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_present(zv.is_null()) {
                 add_assoc_string(
                     zv,
                     b"type\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5250,7 +5250,7 @@ pub unsafe extern "C" fn xml_endElementHandler(
             );
             xml_add_to_info(parser, stripped_tag);
             let mut data: *mut zval = xml_get_separated_data(parser);
-            if php_zend_type_core::ptr_is_present(data.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_present(data.is_null()) {
                 let mut __arr: *mut zend_array = if false {
                     if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                         _zend_new_array_0() as *mut zend_array
@@ -5311,7 +5311,7 @@ pub unsafe extern "C" fn xml_characterDataHandler(
     if php_zend_type_core::ptr_is_absent(parser.is_null()) {
         return;
     }
-    if xml_handler_aborted() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if xml_handler_aborted() {
         return;
     }
     if php_zend_type_core::ptr_is_present((*parser).characterDataHandler.function_handler.is_null()) {
@@ -5380,7 +5380,7 @@ pub unsafe extern "C" fn xml_characterDataHandler(
     }
     if (*parser).lastwasopen {
         let mut ctag: *mut zval = xml_get_ctag(parser);
-        if php_zend_type_core::ptr_is_absent(ctag.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_absent(ctag.is_null()) {
             zend_string_release_ex(decoded_value as *mut zend_string, false_0 != 0);
             return;
         }
@@ -5424,7 +5424,7 @@ pub unsafe extern "C" fn xml_characterDataHandler(
         let mut mytype: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut myval_0: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut data: *mut zval = xml_get_separated_data(parser);
-        if php_zend_type_core::ptr_is_absent(data.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_absent(data.is_null()) {
             zend_string_release_ex(decoded_value as *mut zend_string, false_0 != 0);
             return;
         }
@@ -7594,7 +7594,7 @@ pub unsafe extern "C" fn zif_xml_parser_set_option(
             (*parser).skipwhite = zend_is_true(value);
         }
         5 => {
-            if (*parser).isparsing as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (*parser).isparsing {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     b"Cannot change option XML_OPTION_PARSE_HUGE while parsing\0"

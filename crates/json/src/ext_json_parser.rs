@@ -1321,7 +1321,7 @@ unsafe extern "C" fn _array_finit(mut arg: *mut zval, mut size: size_t) -> bool 
     } else {
         _zend_fnew_array(size as uint32_t) as *mut zend_array
     };
-    if php_zend_type_core::ptr_is_absent(ht.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(ht.is_null()) {
         (*arg).u1.type_info = IS_NULL as uint32_t;
         return false_0 != 0;
     }
@@ -2680,7 +2680,7 @@ unsafe extern "C" fn php_json_parser_object_create(
     } else {
         created = object_finit(object);
     }
-    if !created as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if !created {
         return FAILURE as ::core::ffi::c_int;
     }
     return SUCCESS as ::core::ffi::c_int;

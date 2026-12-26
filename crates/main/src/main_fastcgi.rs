@@ -2247,7 +2247,7 @@ unsafe extern "C" fn fcgi_hash_set(
     let mut idx: ::core::ffi::c_uint = hash_value
         & FCGI_HASH_TABLE_MASK as ::core::ffi::c_uint;
     let mut p: *mut fcgi_hash_bucket = (*h).hash_table[idx as usize];
-    while php_zend_type_core::ptr_is_present(p.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    while php_zend_type_core::ptr_is_present(p.is_null()) {
         if ((*p).hash_value == hash_value) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0 && (*p).var_len == var_len
             && memcmp(
@@ -2345,7 +2345,7 @@ unsafe extern "C" fn fcgi_hash_apply(
 ) {
     let mut p: *mut fcgi_hash_bucket = (*h).list;
     while php_zend_type_core::ptr_is_present(p.is_null()) {
-        if php_zend_type_core::ptr_is_present((*p).val.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_present((*p).val.is_null()) {
             func
                 .expect(
                     "non-null function pointer",
@@ -2980,7 +2980,7 @@ unsafe extern "C" fn fcgi_get_params(
             p = p.offset(1);
             name_len |= *fresh13 as ::core::ffi::c_uint;
         }
-        if (p >= end) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if (p >= end) {
             return 0 as ::core::ffi::c_int;
         }
         let fresh14 = p;

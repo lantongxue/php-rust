@@ -2029,7 +2029,7 @@ unsafe extern "C" fn zend_parse_arg_path(
         return false;
     }
     if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null())
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -4790,8 +4790,8 @@ pub unsafe extern "C" fn zim_XMLWriter_toUri(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -4805,7 +4805,7 @@ pub unsafe extern "C" fn zim_XMLWriter_toUri(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_41 = 12381812505308290051;
             } else {
                 current_block_41 = 26972500619410423;
@@ -5085,7 +5085,7 @@ unsafe extern "C" fn xml_writer_stream_write(
     mut len: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     let mut resource: *mut zend_resource = context as *mut zend_resource;
-    if php_zend_type_core::ptr_is_present((*resource).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present((*resource).ptr.is_null()) {
         let mut stream: *mut php_stream = (*resource).ptr as *mut php_stream;
         return _php_stream_write(stream, buffer, len as size_t) as ::core::ffi::c_int;
     }
@@ -5120,8 +5120,8 @@ pub unsafe extern "C" fn zim_XMLWriter_toStream(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -5135,7 +5135,7 @@ pub unsafe extern "C" fn zim_XMLWriter_toStream(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_41 = 6717214610478484138;
             } else {
                 current_block_41 = 13797916685926291137;
@@ -5197,7 +5197,7 @@ pub unsafe extern "C" fn zim_XMLWriter_toStream(
         (*stream).res as *mut ::core::ffi::c_void,
         ::core::ptr::null_mut::<xmlCharEncodingHandler>(),
     );
-    if php_zend_type_core::ptr_is_absent(output_buffer.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(output_buffer.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Could not construct libxml output buffer\0" as *const u8
@@ -5207,7 +5207,7 @@ pub unsafe extern "C" fn zim_XMLWriter_toStream(
     }
     zval_addref_p(stream_zv as *mut zval);
     let mut writer: xmlTextWriterPtr = xmlNewTextWriter(output_buffer);
-    if php_zend_type_core::ptr_is_absent(writer.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(writer.is_null()) {
         xmlOutputBufferClose(output_buffer);
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -5292,7 +5292,7 @@ unsafe extern "C" fn php_xmlwriter_flush(
                 false_0 != 0,
                 true_0 != 0,
             ) as *mut zend_string;
-            if php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_absent(ret.is_null()) {
                 return;
             }
             let mut __z_1: *mut zval = return_value;
@@ -5955,11 +5955,11 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) {
         current_block_11 = 15762723172795445449;
     } else {
         len = len.wrapping_add((*(*str).s).len);
-        if (len >= (*str).a) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if (len >= (*str).a) {
             current_block_11 = 15762723172795445449;
         } else {
             current_block_11 = 11050875288958768710;

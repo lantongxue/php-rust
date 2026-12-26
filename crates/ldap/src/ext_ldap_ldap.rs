@@ -6383,8 +6383,8 @@ unsafe extern "C" fn php_ldap_do_search(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_275: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -6398,7 +6398,7 @@ unsafe extern "C" fn php_ldap_do_search(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_275 = 4839309778395429725;
             } else {
                 current_block_275 = 9828876828309294594;
@@ -6418,7 +6418,7 @@ unsafe extern "C" fn php_ldap_do_search(
                 );
                 _i = _i.wrapping_add(1);
                 if _optional {
-                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    if (_i > _num_args)
                     {
                         current_block_275 = 4839309778395429725;
                     } else {
@@ -8544,7 +8544,7 @@ unsafe extern "C" fn php_ldap_do_modify(
                     let mut value: *mut zend_string = php_ldap_try_get_ldap_value_from_zval(
                         attribute_values,
                     );
-                    if php_zend_type_core::ptr_is_absent(value.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    if php_zend_type_core::ptr_is_absent(value.is_null())
                     {
                         (*return_value).u1.type_info = IS_FALSE as uint32_t;
                         current_block = 3241500553931835316;
@@ -9446,7 +9446,7 @@ pub unsafe extern "C" fn zif_ldap_modify_batch(
                 LDAP_MODIFY_BATCH_ATTRIB.as_ptr(),
                 strlen(LDAP_MODIFY_BATCH_ATTRIB.as_ptr()),
             );
-            if php_zend_type_core::ptr_is_absent(attrib.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_absent(attrib.is_null()) {
                 zend_argument_value_error(
                     3 as uint32_t,
                     b"a modification entry must contain the \"attrib\" option\0"
@@ -9483,7 +9483,7 @@ pub unsafe extern "C" fn zif_ldap_modify_batch(
                 LDAP_MODIFY_BATCH_MODTYPE.as_ptr(),
                 strlen(LDAP_MODIFY_BATCH_MODTYPE.as_ptr()),
             );
-            if php_zend_type_core::ptr_is_absent(modtype_zv.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_absent(modtype_zv.is_null()) {
                 zend_argument_value_error(
                     3 as uint32_t,
                     b"a modification entry must contain the \"modtype\" option\0"
@@ -12137,7 +12137,7 @@ pub unsafe extern "C" fn zif_ldap_escape(
         valuelen,
         flags,
     );
-    if php_zend_type_core::ptr_is_absent(result.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(result.is_null()) {
         zend_argument_value_error(
             1 as uint32_t,
             b"is too long\0" as *const u8 as *const ::core::ffi::c_char,

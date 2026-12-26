@@ -2618,7 +2618,7 @@ unsafe extern "C" fn zend_parse_arg_string(
         return false;
     }
     if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null())
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -3152,7 +3152,7 @@ unsafe extern "C" fn zval_get_tmp_string(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_tmp_string_release(mut tmp: *mut zend_string) {
-    if php_zend_type_core::ptr_is_present(tmp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(tmp.is_null()) {
         zend_string_release_ex(tmp as *mut zend_string, false);
     }
 }
@@ -3656,7 +3656,7 @@ unsafe extern "C" fn php_tidy_quick_repair(
         let mut _optional: bool = false;
         let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
         let mut current_block_130: u64;
-        if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if (_num_args < _min_num_args)
             || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
         {
@@ -3672,7 +3672,7 @@ unsafe extern "C" fn php_tidy_quick_repair(
                 );
             _i = _i.wrapping_add(1);
             if _optional {
-                if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if (_i > _num_args) {
                     current_block_130 = 3024573345131975588;
                 } else {
                     current_block_130 = 1109700713171191020;
@@ -3860,7 +3860,7 @@ unsafe extern "C" fn php_tidy_quick_repair(
                 );
             _i_0 = _i_0.wrapping_add(1);
             if _optional_0 {
-                if (_i_0 > _num_args_0) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                if (_i_0 > _num_args_0)
                 {
                     current_block_250 = 16832305905353653446;
                 } else {
@@ -4886,7 +4886,7 @@ unsafe extern "C" fn php_tidy_set_tidy_opt(
             tidyOptGetId(opt),
             &raw const (*str).val as ctmbstr,
         ) as u64 != 0;
-        if !result as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if !result {
             zend_argument_type_error(
                 arg,
                 b"option \"%s\" does not accept \"%s\" as a value\0" as *const u8
@@ -4914,7 +4914,7 @@ unsafe extern "C" fn php_tidy_set_tidy_opt(
                 value as *mut zval,
                 &raw mut tmp_str,
             );
-            if php_zend_type_core::ptr_is_absent(str_0.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_absent(str_0.is_null()) {
                 return false_0 != 0;
             }
             let mut type_1: uint8_t = is_numeric_string(
@@ -4937,7 +4937,7 @@ unsafe extern "C" fn php_tidy_set_tidy_opt(
                     tidyOptGetId(opt),
                     &raw const (*str_0).val as ctmbstr,
                 ) as u64 != 0;
-                if !result_0 as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if !result_0 {
                     zend_argument_type_error(
                         arg,
                         b"option \"%s\" does not accept \"%s\" as a value\0" as *const u8
@@ -5426,8 +5426,8 @@ pub unsafe extern "C" fn zif_tidy_parse_string(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_101: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -5441,7 +5441,7 @@ pub unsafe extern "C" fn zif_tidy_parse_string(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_101 = 7739940392431776979;
             } else {
                 current_block_101 = 5601891728916014340;
@@ -5691,8 +5691,8 @@ pub unsafe extern "C" fn zif_tidy_parse_file(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_130: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -5706,7 +5706,7 @@ pub unsafe extern "C" fn zif_tidy_parse_file(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_130 = 10256747982273457880;
             } else {
                 current_block_130 = 15089075282327824602;
@@ -6498,8 +6498,8 @@ pub unsafe extern "C" fn zim_tidy___construct(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_130: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -6514,7 +6514,7 @@ pub unsafe extern "C" fn zim_tidy___construct(
         _optional = true;
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_130 = 10256747982273457880;
             } else {
                 current_block_130 = 11042950489265723346;
@@ -6750,8 +6750,8 @@ pub unsafe extern "C" fn zim_tidy_parseFile(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_130: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -6765,7 +6765,7 @@ pub unsafe extern "C" fn zim_tidy_parseFile(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_130 = 10256747982273457880;
             } else {
                 current_block_130 = 15089075282327824602;
@@ -6985,8 +6985,8 @@ pub unsafe extern "C" fn zim_tidy_parseString(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_101: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -7000,7 +7000,7 @@ pub unsafe extern "C" fn zim_tidy_parseString(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_101 = 7739940392431776979;
             } else {
                 current_block_101 = 5601891728916014340;

@@ -3584,7 +3584,7 @@ pub unsafe extern "C" fn php_iconv_string(
     {
         out_buf = zend_string_falloc(bsz, false, true_0 != 0)
             as *mut zend_string;
-        if php_zend_type_core::ptr_is_absent(out_buf.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_absent(out_buf.is_null()) {
             result = -(1 as ::core::ffi::c_int) as size_t;
             *__errno_location() = 0 as ::core::ffi::c_int;
         } else {
@@ -3629,7 +3629,7 @@ pub unsafe extern "C" fn php_iconv_string(
                     false,
                     true_0 != 0,
                 ) as *mut zend_string;
-                if php_zend_type_core::ptr_is_absent(grown.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if php_zend_type_core::ptr_is_absent(grown.is_null()) {
                     result = -(1 as ::core::ffi::c_int) as size_t;
                     *__errno_location() = 0 as ::core::ffi::c_int;
                     current_block = 2500484646272006982;
@@ -4505,7 +4505,7 @@ unsafe extern "C" fn _php_iconv_mime_encode(
                     } else {
                         _safe_emalloc(1 as size_t, max_line_len, 5 as size_t)
                     }) as *mut ::core::ffi::c_char;
-                    if php_zend_type_core::ptr_is_absent(buf.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if php_zend_type_core::ptr_is_absent(buf.is_null()) {
                         err = PHP_ICONV_ERR_ALLOC;
                     } else {
                         char_cnt = max_line_len;
@@ -6166,7 +6166,7 @@ pub unsafe extern "C" fn zif_iconv_mime_encode(
         if php_zend_type_core::ptr_is_present(pzval.is_null()) {
             if zval_get_type(pzval) as ::core::ffi::c_int != IS_STRING {
                 tmp_str = zval_try_get_string_func(pzval as *mut zval);
-                if php_zend_type_core::ptr_is_absent(tmp_str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if php_zend_type_core::ptr_is_absent(tmp_str.is_null()) {
                     return;
                 }
                 lfchars = &raw mut (*tmp_str).val as *mut ::core::ffi::c_char;
@@ -7874,11 +7874,11 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) {
         current_block_11 = 16534319865647914400;
     } else {
         len = len.wrapping_add((*(*str).s).len);
-        if (len >= (*str).a) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if (len >= (*str).a) {
             current_block_11 = 16534319865647914400;
         } else {
             current_block_11 = 11050875288958768710;

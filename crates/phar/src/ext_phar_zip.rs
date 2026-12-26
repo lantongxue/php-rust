@@ -7584,7 +7584,7 @@ unsafe extern "C" fn phar_zip_applysignature(
         entry.uncompressed_filesize = entry.compressed_filesize;
         entry.phar = phar;
         phar_zip_changed_apply_int(&raw mut entry, pass as *mut ::core::ffi::c_void);
-        if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if use_heap {
             _efree(entry.filename as *mut ::core::ffi::c_void);
         }
         _php_stream_free(newfile, PHP_STREAM_FREE_CLOSE);

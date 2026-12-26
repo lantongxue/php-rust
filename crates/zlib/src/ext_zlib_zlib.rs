@@ -4789,7 +4789,7 @@ unsafe extern "C" fn php_zlib_encode(
             false,
             true_0 != 0,
         ) as *mut zend_string;
-        if php_zend_type_core::ptr_is_absent(out.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_absent(out.is_null()) {
             deflateEnd(&raw mut Z);
             return ::core::ptr::null_mut::<zend_string>();
         }
@@ -14454,7 +14454,7 @@ unsafe extern "C" fn php_zlib_inflate_grow(
         false,
         true_0 != 0,
     ) as *mut zend_string;
-    if php_zend_type_core::ptr_is_absent(grown.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(grown.is_null()) {
         zend_string_release_ex(*out, false);
         return false_0 != 0;
     }
@@ -14931,7 +14931,7 @@ pub unsafe extern "C" fn zif_deflate_add(
     out_size = if out_size < 64 as size_t { 64 as size_t } else { out_size };
     out = zend_string_falloc(out_size, false, true_0 != 0)
         as *mut zend_string;
-    if php_zend_type_core::ptr_is_absent(out.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(out.is_null()) {
         return;
     }
     (*ctx).Z.next_in = in_buf as *mut Bytef;

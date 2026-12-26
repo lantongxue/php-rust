@@ -2287,7 +2287,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -4720,7 +4720,7 @@ unsafe extern "C" fn php_userstreamop_readdir(
     if zval_get_type(&raw mut retval) as ::core::ffi::c_int != IS_FALSE
         && zval_get_type(&raw mut retval) as ::core::ffi::c_int != IS_TRUE
     {
-        if !try_convert_to_string(&raw mut retval) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if !try_convert_to_string(&raw mut retval)
         {
             zval_ptr_dtor(&raw mut retval);
             return -(1 as ::core::ffi::c_int) as ssize_t;

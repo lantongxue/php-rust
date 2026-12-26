@@ -2632,7 +2632,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2698,7 +2698,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2793,7 +2793,7 @@ unsafe extern "C" fn zend_string_fextend(
             } else {
                 1 as ::core::ffi::c_int
             }) != 0
-                && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                && php_zend_type_core::ptr_is_absent(ret.is_null())
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -2808,7 +2808,7 @@ unsafe extern "C" fn zend_string_fextend(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -2877,7 +2877,7 @@ unsafe extern "C" fn zend_string_ftruncate(
             } else {
                 1 as ::core::ffi::c_int
             }) != 0
-                && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                && php_zend_type_core::ptr_is_absent(ret.is_null())
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -2892,7 +2892,7 @@ unsafe extern "C" fn zend_string_ftruncate(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -3129,7 +3129,7 @@ unsafe extern "C" fn zend_memnstr(
             *needle as ::core::ffi::c_int,
             end.offset_from(p) as ::core::ffi::c_long as size_t,
         ) as *const ::core::ffi::c_char;
-    } else if (php_zend_type_core::value_is_zero(needle_len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    } else if (php_zend_type_core::value_is_zero(needle_len)) {
         return p;
     }
     off_s = end.offset_from(p) as ::core::ffi::c_long as size_t;
@@ -4105,7 +4105,7 @@ pub unsafe extern "C" fn _php_stream_fill_read_buffer(
         } else {
             _emalloc(chunk_size)
         }) as *mut ::core::ffi::c_char;
-        if php_zend_type_core::ptr_is_absent(chunk_buf.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_absent(chunk_buf.is_null()) {
             return FAILURE;
         }
         loop {
@@ -4337,7 +4337,7 @@ pub unsafe extern "C" fn _php_stream_fill_read_buffer(
                     } else {
                         _erealloc((*stream).readbuf as *mut ::core::ffi::c_void, newlen_0)
                     }) as *mut ::core::ffi::c_uchar;
-                if php_zend_type_core::ptr_is_absent(newbuf_0.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if php_zend_type_core::ptr_is_absent(newbuf_0.is_null()) {
                     return FAILURE;
                 }
                 (*stream).readbuf = newbuf_0;
@@ -4513,7 +4513,7 @@ pub unsafe extern "C" fn php_stream_read_to_str(
 ) -> *mut zend_string {
     let mut str: *mut zend_string =
         zend_string_falloc(len, false, true_0 != 0) as *mut zend_string;
-    if php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(str.is_null()) {
         return ::core::ptr::null_mut::<zend_string>();
     }
     let mut read: ssize_t =
@@ -4890,7 +4890,7 @@ pub unsafe extern "C" fn php_stream_get_record(
     }
     ret_buf = zend_string_falloc(tent_ret_len, false, true_0 != 0)
         as *mut zend_string;
-    if php_zend_type_core::ptr_is_absent(ret_buf.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(ret_buf.is_null()) {
         return ::core::ptr::null_mut::<zend_string>();
     }
     (*ret_buf).len = _php_stream_read(
@@ -5501,7 +5501,7 @@ pub unsafe extern "C" fn _php_stream_copy_to_mem(
     }
     if php_zend_type_core::value_is_positive(maxlen) && maxlen < (4 as ::core::ffi::c_int * CHUNK_SIZE) as size_t {
         result = zend_string_falloc(maxlen, persistent, true_0 != 0) as *mut zend_string;
-        if php_zend_type_core::ptr_is_absent(result.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_absent(result.is_null()) {
             return ::core::ptr::null_mut::<zend_string>();
         }
         ptr = &raw mut (*result).val as *mut ::core::ffi::c_char;
@@ -5542,7 +5542,7 @@ pub unsafe extern "C" fn _php_stream_copy_to_mem(
         buflen = CHUNK_SIZE as size_t;
     }
     result = zend_string_falloc(buflen, persistent, true_0 != 0) as *mut zend_string;
-    if php_zend_type_core::ptr_is_absent(result.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(result.is_null()) {
         return ::core::ptr::null_mut::<zend_string>();
     }
     ptr = &raw mut (*result).val as *mut ::core::ffi::c_char;
@@ -5565,7 +5565,7 @@ pub unsafe extern "C" fn _php_stream_copy_to_mem(
             let mut grown: *mut zend_string =
                 zend_string_fextend(result as *mut zend_string, buflen, persistent, true_0 != 0)
                     as *mut zend_string;
-            if php_zend_type_core::ptr_is_absent(grown.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_absent(grown.is_null()) {
                 zend_string_free(result as *mut zend_string);
                 return ::core::ptr::null_mut::<zend_string>();
             }

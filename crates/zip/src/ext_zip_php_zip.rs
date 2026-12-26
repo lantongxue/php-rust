@@ -3143,7 +3143,7 @@ unsafe extern "C" fn zend_parse_arg_path(
         return false;
     }
     if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null())
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -5532,7 +5532,7 @@ unsafe extern "C" fn php_zip_get_properties(
 }
 unsafe extern "C" fn php_zip_progress_callback_free(mut ptr: *mut ::core::ffi::c_void) {
     let mut archive: *mut php_zip_archive = ptr as *mut php_zip_archive;
-    if !executor_globals.active as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if !executor_globals.active {
         return;
     }
     if php_zend_type_core::ptr_is_present((*archive).progress_callback.function_handler.is_null()) {
@@ -5541,7 +5541,7 @@ unsafe extern "C" fn php_zip_progress_callback_free(mut ptr: *mut ::core::ffi::c
 }
 unsafe extern "C" fn php_zip_cancel_callback_free(mut ptr: *mut ::core::ffi::c_void) {
     let mut archive: *mut php_zip_archive = ptr as *mut php_zip_archive;
-    if !executor_globals.active as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if !executor_globals.active {
         return;
     }
     if php_zend_type_core::ptr_is_present((*archive).cancel_callback.function_handler.is_null()) {
@@ -9423,8 +9423,8 @@ pub unsafe extern "C" fn zim_ZipArchive_extractTo(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_72: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -9438,7 +9438,7 @@ pub unsafe extern "C" fn zim_ZipArchive_extractTo(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_72 = 13723035087248630346;
             } else {
                 current_block_72 = 18317007320854588510;
