@@ -3513,7 +3513,7 @@ unsafe extern "C" fn _zendi_try_convert_scalar_to_number(
             if 0 as uint32_t == (*holder).u1.type_info {
                 return FAILURE;
             }
-            if trailing_data as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if trailing_data {
                 zend_error(
                     E_WARNING,
                     b"A non-numeric value encountered\0" as *const u8
@@ -3610,7 +3610,7 @@ unsafe extern "C" fn zendi_try_get_long(
                     *failed = true;
                     return 0 as zend_long;
                 }
-                if trailing_data as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if trailing_data {
                     if crate::zend_type_core::try_get_long_trailing_copy(
                         trailing_data,
                         type_0 as i32,
@@ -4110,7 +4110,7 @@ pub unsafe extern "C" fn _convert_to_string(mut op: *mut zval) {
 pub unsafe extern "C" fn _try_convert_to_string(mut op: *mut zval) -> bool {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     str = zval_try_get_string_func(op);
-    if crate::zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_absent(str.is_null()) {
         return false;
     }
     zval_ptr_dtor(op as *mut zval);
@@ -4386,7 +4386,7 @@ pub unsafe extern "C" fn zval_get_long_func(
             DoubleValue => {
                 let mut dval: ::core::ffi::c_double = (*op).value.dval;
                 let mut lval: zend_long = zend_dval_to_lval(dval);
-                if is_strict as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if is_strict {
                     if !zend_is_long_compatible(dval, lval) {
                         zend_incompatible_double_to_long_error(dval);
                     }
@@ -4415,7 +4415,7 @@ pub unsafe extern "C" fn zval_get_long_func(
                     return lval_0
                 } else {
                     lval_0 = zend_dval_to_lval_cap(dval_0, (*op).value.str_0);
-                    if is_strict as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if is_strict {
                         if !zend_is_long_compatible(dval_0, lval_0) {
                             zend_incompatible_string_to_long_error((*op).value.str_0);
                         }
@@ -5554,7 +5554,7 @@ pub unsafe extern "C" fn mod_function(
                 return SUCCESS;
             }
             op1_lval = zendi_try_get_long(op1, &raw mut failed);
-            if failed as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if failed {
                 zend_binop_error(
                     b"%\0" as *const u8 as *const ::core::ffi::c_char,
                     op1,
@@ -5605,7 +5605,7 @@ pub unsafe extern "C" fn mod_function(
                 return SUCCESS;
             }
             op2_lval = zendi_try_get_long(op2, &raw mut failed_0);
-            if failed_0 as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if failed_0 {
                 zend_binop_error(
                     b"%\0" as *const u8 as *const ::core::ffi::c_char,
                     op1,
@@ -5997,7 +5997,7 @@ pub unsafe extern "C" fn bitwise_or_function(
                 return SUCCESS;
             }
             op1_lval = zendi_try_get_long(op1, &raw mut failed);
-            if failed as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if failed {
                 zend_binop_error(
                     b"|\0" as *const u8 as *const ::core::ffi::c_char,
                     op1,
@@ -6036,7 +6036,7 @@ pub unsafe extern "C" fn bitwise_or_function(
                 return SUCCESS;
             }
             op2_lval = zendi_try_get_long(op2, &raw mut failed_0);
-            if failed_0 as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if failed_0 {
                 zend_binop_error(
                     b"|\0" as *const u8 as *const ::core::ffi::c_char,
                     op1,
@@ -6175,7 +6175,7 @@ pub unsafe extern "C" fn bitwise_and_function(
                 return SUCCESS;
             }
             op1_lval = zendi_try_get_long(op1, &raw mut failed);
-            if failed as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if failed {
                 zend_binop_error(
                     b"&\0" as *const u8 as *const ::core::ffi::c_char,
                     op1,
@@ -6214,7 +6214,7 @@ pub unsafe extern "C" fn bitwise_and_function(
                 return SUCCESS;
             }
             op2_lval = zendi_try_get_long(op2, &raw mut failed_0);
-            if failed_0 as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if failed_0 {
                 zend_binop_error(
                     b"&\0" as *const u8 as *const ::core::ffi::c_char,
                     op1,
@@ -6353,7 +6353,7 @@ pub unsafe extern "C" fn bitwise_xor_function(
                 return SUCCESS;
             }
             op1_lval = zendi_try_get_long(op1, &raw mut failed);
-            if failed as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if failed {
                 zend_binop_error(
                     b"^\0" as *const u8 as *const ::core::ffi::c_char,
                     op1,
@@ -6392,7 +6392,7 @@ pub unsafe extern "C" fn bitwise_xor_function(
                 return SUCCESS;
             }
             op2_lval = zendi_try_get_long(op2, &raw mut failed_0);
-            if failed_0 as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if failed_0 {
                 zend_binop_error(
                     b"^\0" as *const u8 as *const ::core::ffi::c_char,
                     op1,
@@ -6458,7 +6458,7 @@ pub unsafe extern "C" fn shift_left_function(
                 return SUCCESS;
             }
             op1_lval = zendi_try_get_long(op1, &raw mut failed);
-            if failed as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if failed {
                 zend_binop_error(
                     b"<<\0" as *const u8 as *const ::core::ffi::c_char,
                     op1,
@@ -6508,7 +6508,7 @@ pub unsafe extern "C" fn shift_left_function(
                 return SUCCESS;
             }
             op2_lval = zendi_try_get_long(op2, &raw mut failed_0);
-            if failed_0 as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if failed_0 {
                 zend_binop_error(
                     b"<<\0" as *const u8 as *const ::core::ffi::c_char,
                     op1,
@@ -6603,7 +6603,7 @@ pub unsafe extern "C" fn shift_right_function(
                 return SUCCESS;
             }
             op1_lval = zendi_try_get_long(op1, &raw mut failed);
-            if failed as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if failed {
                 zend_binop_error(
                     b">>\0" as *const u8 as *const ::core::ffi::c_char,
                     op1,
@@ -6654,7 +6654,7 @@ pub unsafe extern "C" fn shift_right_function(
                 return SUCCESS;
             }
             op2_lval = zendi_try_get_long(op2, &raw mut failed_0);
-            if failed_0 as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if failed_0 {
                 zend_binop_error(
                     b">>\0" as *const u8 as *const ::core::ffi::c_char,
                     op1,
@@ -6791,7 +6791,7 @@ pub unsafe extern "C" fn concat_function(
                     return SUCCESS
                 }
                 op1_string = zval_try_get_string_func(op1);
-                if crate::zend_type_core::ptr_is_absent(op1_string.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                if crate::zend_type_core::ptr_is_absent(op1_string.is_null())
                 {
                     if orig_op1 != result {
                         (*result).u1.type_info = IS_UNDEF as uint32_t;
@@ -6800,7 +6800,7 @@ pub unsafe extern "C" fn concat_function(
                 }
                 free_op1_string = true_0 != 0;
                 if result == op1 {
-                    if (op1 == op2) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if (op1 == op2) {
                         op2_string = op1_string;
                         current_block = 9627623479216730126;
                     } else {
@@ -9277,7 +9277,7 @@ pub unsafe extern "C" fn zend_double_to_str(
         strlen(&raw mut buf as *mut ::core::ffi::c_char),
         false,
     ) as *mut zend_string;
-    if (crate::zend_type_core::value_is_nonzero(num.is_nan() as i32)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (crate::zend_type_core::value_is_nonzero(num.is_nan() as i32)) {
         zend_nan_coerced_to_type_warning(IS_STRING as uint8_t);
     }
     (*str).gc.u.type_info
@@ -9505,7 +9505,7 @@ unsafe extern "C" fn zval_get_tmp_string(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_tmp_string_release(mut tmp: *mut zend_string) {
-    if crate::zend_type_core::ptr_is_present(tmp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_present(tmp.is_null()) {
         zend_string_release_ex(tmp as *mut zend_string, false);
     }
 }

@@ -2329,7 +2329,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && crate::zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2632,7 +2632,7 @@ unsafe extern "C" fn zend_arena_calloc(
     let mut size: size_t = 0;
     let mut ret: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     size = zend_safe_address(unit_size, count, 0 as size_t, &raw mut overflow);
-    if overflow as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if overflow {
         zend_error_noreturn(
             E_ERROR,
             b"Possible integer overflow in zend_arena_calloc() (%zu * %zu)\0" as *const u8
@@ -3728,8 +3728,8 @@ unsafe extern "C" fn zend_enum_from_base(
         let mut _optional: bool = false;
         let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
         let mut current_block_41: u64;
-        if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-            || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if (_num_args < _min_num_args)
+            || (_num_args > _max_num_args)
         {
             if crate::zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -3742,7 +3742,7 @@ unsafe extern "C" fn zend_enum_from_base(
             );
             _i = _i.wrapping_add(1);
             if _optional {
-                if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if (_i > _num_args) {
                     current_block_41 = 10399321362245223758;
                 } else {
                     current_block_41 = 15089075282327824602;
@@ -3803,8 +3803,8 @@ unsafe extern "C" fn zend_enum_from_base(
         let mut _optional_0: bool = false;
         let mut _error_code_0: ::core::ffi::c_int = ZPP_ERROR_OK;
         let mut current_block_94: u64;
-        if (_num_args_0 < _min_num_args_0) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-            || (_num_args_0 > _max_num_args_0) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if (_num_args_0 < _min_num_args_0)
+            || (_num_args_0 > _max_num_args_0)
         {
             if crate::zend_type_core::flags_are_clear(_flags_0, ZEND_PARSE_PARAMS_QUIET) {
                 zend_wrong_parameters_count_error(_min_num_args_0, _max_num_args_0);
@@ -3817,7 +3817,7 @@ unsafe extern "C" fn zend_enum_from_base(
             );
             _i_0 = _i_0.wrapping_add(1);
             if _optional_0 {
-                if (_i_0 > _num_args_0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if (_i_0 > _num_args_0) {
                     current_block_94 = 7297078374430259003;
                 } else {
                     current_block_94 = 8834769789432328951;
@@ -3870,8 +3870,8 @@ unsafe extern "C" fn zend_enum_from_base(
         let mut _optional_1: bool = false;
         let mut _error_code_1: ::core::ffi::c_int = ZPP_ERROR_OK;
         let mut current_block_147: u64;
-        if (_num_args_1 < _min_num_args_1) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-            || (_num_args_1 > _max_num_args_1) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if (_num_args_1 < _min_num_args_1)
+            || (_num_args_1 > _max_num_args_1)
         {
             if crate::zend_type_core::flags_are_clear(_flags_1, ZEND_PARSE_PARAMS_QUIET) {
                 zend_wrong_parameters_count_error(_min_num_args_1, _max_num_args_1);
@@ -3884,7 +3884,7 @@ unsafe extern "C" fn zend_enum_from_base(
             );
             _i_1 = _i_1.wrapping_add(1);
             if _optional_1 {
-                if (_i_1 > _num_args_1) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if (_i_1 > _num_args_1) {
                     current_block_147 = 11735322225073324345;
                 } else {
                     current_block_147 = 5916212523694105379;

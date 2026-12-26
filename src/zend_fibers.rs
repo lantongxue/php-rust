@@ -1600,7 +1600,7 @@ unsafe extern "C" fn zend_get_gc_buffer_add_zval(
     mut zv: *mut zval,
 ) {
     if crate::zend_type_core::value_is_nonzero((*zv).u1.v.type_flags as ::core::ffi::c_int) {
-        if ((*gc_buffer).cur == (*gc_buffer).end) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if ((*gc_buffer).cur == (*gc_buffer).end)
         {
             zend_get_gc_buffer_grow(gc_buffer);
         }
@@ -1618,7 +1618,7 @@ unsafe extern "C" fn zend_get_gc_buffer_add_obj(
     mut gc_buffer: *mut zend_get_gc_buffer,
     mut obj: *mut zend_object,
 ) {
-    if ((*gc_buffer).cur == (*gc_buffer).end) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if ((*gc_buffer).cur == (*gc_buffer).end) {
         zend_get_gc_buffer_grow(gc_buffer);
     }
     let mut __z: *mut zval = (*gc_buffer).cur;
@@ -2029,7 +2029,7 @@ pub unsafe extern "C" fn zend_fiber_init_context(
     mut stack_size: size_t,
 ) -> zend_result {
     (*context).stack = zend_fiber_stack_allocate(stack_size);
-    if crate::zend_type_core::ptr_is_absent((*context).stack.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_absent((*context).stack.is_null()) {
         return FAILURE;
     }
     let mut stack: *mut ::core::ffi::c_void = ((*(*context).stack).pointer as uintptr_t)
@@ -2655,8 +2655,8 @@ pub unsafe extern "C" fn zim_Fiber___construct(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_45: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if crate::zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -2668,7 +2668,7 @@ pub unsafe extern "C" fn zim_Fiber___construct(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_45 = 16738040538446813684;
             } else {
                 current_block_45 = 13797916685926291137;
@@ -2709,7 +2709,7 @@ pub unsafe extern "C" fn zim_Fiber___construct(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if crate::zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg as *mut zval);
         }
@@ -2750,8 +2750,8 @@ pub unsafe extern "C" fn zim_Fiber_start(
     let mut _dummy: bool = false;
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if crate::zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -2762,7 +2762,7 @@ pub unsafe extern "C" fn zim_Fiber_start(
             (ZEND_CALL_FRAME_SLOT + (0 as ::core::ffi::c_int - 1 as ::core::ffi::c_int)) as isize,
         );
         let mut _num_varargs: uint32_t = _num_args.wrapping_sub(_i);
-        if (crate::zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if (crate::zend_type_core::value_is_positive(_num_varargs)) {
             (*fiber).fci.params = _real_arg.offset(1 as ::core::ffi::c_int as isize) as *mut zval;
             (*fiber).fci.param_count = _num_varargs;
         } else {
@@ -2775,13 +2775,13 @@ pub unsafe extern "C" fn zim_Fiber_start(
             (*fiber).fci.named_params = ::core::ptr::null_mut::<HashTable>();
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if crate::zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg as *mut zval);
         }
         return;
     }
-    if zend_fiber_switch_blocked() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if zend_fiber_switch_blocked() {
         zend_throw_error(
             zend_ce_fiber_error as *mut zend_class_entry,
             b"Cannot switch fibers in current execution context\0" as *const u8
@@ -2833,8 +2833,8 @@ pub unsafe extern "C" fn zim_Fiber_suspend(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_42: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if crate::zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -2847,7 +2847,7 @@ pub unsafe extern "C" fn zim_Fiber_suspend(
         _optional = true;
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_42 = 1356832168064818221;
             } else {
                 current_block_42 = 4808432441040389987;
@@ -2868,14 +2868,14 @@ pub unsafe extern "C" fn zim_Fiber_suspend(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if crate::zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg as *mut zval);
         }
         return;
     }
     let mut fiber: *mut zend_fiber = executor_globals.active_fiber;
-    if crate::zend_type_core::ptr_is_absent(fiber.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_absent(fiber.is_null()) {
         zend_throw_error(
             zend_ce_fiber_error as *mut zend_class_entry,
             b"Cannot suspend outside of a fiber\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2892,7 +2892,7 @@ pub unsafe extern "C" fn zim_Fiber_suspend(
         );
         return;
     }
-    if zend_fiber_switch_blocked() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if zend_fiber_switch_blocked() {
         zend_throw_error(
             zend_ce_fiber_error as *mut zend_class_entry,
             b"Cannot switch fibers in current execution context\0" as *const u8
@@ -2924,8 +2924,8 @@ pub unsafe extern "C" fn zim_Fiber_resume(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_42: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if crate::zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -2938,7 +2938,7 @@ pub unsafe extern "C" fn zim_Fiber_resume(
         _optional = true;
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_42 = 15004371738079956865;
             } else {
                 current_block_42 = 11584701595673473500;
@@ -2959,13 +2959,13 @@ pub unsafe extern "C" fn zim_Fiber_resume(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if crate::zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg as *mut zval);
         }
         return;
     }
-    if zend_fiber_switch_blocked() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if zend_fiber_switch_blocked() {
         zend_throw_error(
             zend_ce_fiber_error as *mut zend_class_entry,
             b"Cannot switch fibers in current execution context\0" as *const u8
@@ -3011,8 +3011,8 @@ pub unsafe extern "C" fn zim_Fiber_throw(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_43: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if crate::zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -3024,7 +3024,7 @@ pub unsafe extern "C" fn zim_Fiber_throw(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_43 = 16738040538446813684;
             } else {
                 current_block_43 = 13797916685926291137;
@@ -3065,13 +3065,13 @@ pub unsafe extern "C" fn zim_Fiber_throw(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if crate::zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg as *mut zval);
         }
         return;
     }
-    if zend_fiber_switch_blocked() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if zend_fiber_switch_blocked() {
         zend_throw_error(
             zend_ce_fiber_error as *mut zend_class_entry,
             b"Cannot switch fibers in current execution context\0" as *const u8

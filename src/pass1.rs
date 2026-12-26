@@ -1460,7 +1460,7 @@ unsafe extern "C" fn zend_memnstr(
             *needle as ::core::ffi::c_int,
             end.offset_from(p) as ::core::ffi::c_long as size_t,
         ) as *const ::core::ffi::c_char;
-    } else if (crate::zend_type_core::value_is_zero(needle_len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    } else if (crate::zend_type_core::value_is_zero(needle_len)) {
         return p;
     }
     off_s = end.offset_from(p) as ::core::ffi::c_long as size_t;

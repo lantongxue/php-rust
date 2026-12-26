@@ -1190,7 +1190,7 @@ unsafe extern "C" fn zend_call_stack_limit(
     mut size: size_t,
     mut reserved_size: size_t,
 ) -> *mut ::core::ffi::c_void {
-    if (size > base as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (size > base as size_t) {
         return ::core::ptr::null_mut::<::core::ffi::c_void>();
     }
     base = (base as *mut int8_t).offset(-(size as isize)) as *mut ::core::ffi::c_void;
@@ -1232,7 +1232,7 @@ pub unsafe extern "C" fn zend_call_stack_init() {
         0 => {
             let mut base: *mut ::core::ffi::c_void = executor_globals.call_stack.base;
             let mut size: size_t = executor_globals.call_stack.max_size;
-            if crate::zend_type_core::ptr_is_absent(base.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if crate::zend_type_core::ptr_is_absent(base.is_null()) {
                 base = zend_call_stack_position();
                 size = zend_call_stack_default_size();
                 size = size.wrapping_sub(
@@ -1249,7 +1249,7 @@ pub unsafe extern "C" fn zend_call_stack_init() {
         }
         _ => {
             let mut base_0: *mut ::core::ffi::c_void = executor_globals.call_stack.base;
-            if crate::zend_type_core::ptr_is_absent(base_0.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if crate::zend_type_core::ptr_is_absent(base_0.is_null()) {
                 base_0 = zend_call_stack_position();
             }
             executor_globals.stack_base = base_0;
@@ -1270,11 +1270,11 @@ unsafe extern "C" fn zend_call_stack_get_linux_pthread(mut stack: *mut zend_call
     let mut addr: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     let mut max_size: size_t = 0;
     error = pthread_getattr_np(pthread_self(), &raw mut attr);
-    if (crate::zend_type_core::value_is_nonzero(error)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (crate::zend_type_core::value_is_nonzero(error)) {
         return false_0 != 0;
     }
     error = pthread_attr_getstack(&raw mut attr, &raw mut addr, &raw mut max_size);
-    if (crate::zend_type_core::value_is_nonzero(error)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (crate::zend_type_core::value_is_nonzero(error)) {
         pthread_attr_destroy(&raw mut attr);
         return false_0 != 0;
     }

@@ -2126,7 +2126,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && crate::zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2238,7 +2238,7 @@ unsafe extern "C" fn zend_string_frealloc(
             } else {
                 1 as ::core::ffi::c_int
             }) != 0
-                && crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                && crate::zend_type_core::ptr_is_absent(ret.is_null())
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -2253,7 +2253,7 @@ unsafe extern "C" fn zend_string_frealloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && crate::zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -2645,8 +2645,8 @@ pub unsafe extern "C" fn zim_Attribute___construct(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_42: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if crate::zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -2659,7 +2659,7 @@ pub unsafe extern "C" fn zim_Attribute___construct(
         _optional = true;
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_42 = 11626999923138678822;
             } else {
                 current_block_42 = 4808432441040389987;
@@ -2691,7 +2691,7 @@ pub unsafe extern "C" fn zim_Attribute___construct(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if crate::zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
@@ -2774,8 +2774,8 @@ pub unsafe extern "C" fn zim_SensitiveParameterValue___construct(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_40: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if crate::zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -2787,7 +2787,7 @@ pub unsafe extern "C" fn zim_SensitiveParameterValue___construct(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_40 = 2543120759711851213;
             } else {
                 current_block_40 = 12124785117276362961;
@@ -2804,7 +2804,7 @@ pub unsafe extern "C" fn zim_SensitiveParameterValue___construct(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if crate::zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
@@ -2896,8 +2896,8 @@ pub unsafe extern "C" fn zim_Deprecated___construct(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_71: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if crate::zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -2910,7 +2910,7 @@ pub unsafe extern "C" fn zim_Deprecated___construct(
         _optional = true;
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_71 = 2168227384378665163;
             } else {
                 current_block_71 = 224731115979188411;
@@ -2936,7 +2936,7 @@ pub unsafe extern "C" fn zim_Deprecated___construct(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_71 = 2168227384378665163;
                         } else {
                             current_block_71 = 13619784596304402172;
@@ -2972,7 +2972,7 @@ pub unsafe extern "C" fn zim_Deprecated___construct(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if crate::zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
@@ -2998,7 +2998,7 @@ pub unsafe extern "C" fn zim_Deprecated___construct(
             as *mut zend_string,
         &raw mut value,
     );
-    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return;
     }
     if crate::zend_type_core::ptr_is_present(since.is_null()) {
@@ -3021,7 +3021,7 @@ pub unsafe extern "C" fn zim_Deprecated___construct(
             as *mut zend_string,
         &raw mut value,
     );
-    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return;
     }
 }
@@ -3070,8 +3070,8 @@ pub unsafe extern "C" fn zim_NoDiscard___construct(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_42: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if crate::zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -3084,7 +3084,7 @@ pub unsafe extern "C" fn zim_NoDiscard___construct(
         _optional = true;
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_42 = 2122094917359643297;
             } else {
                 current_block_42 = 11584701595673473500;
@@ -3111,7 +3111,7 @@ pub unsafe extern "C" fn zim_NoDiscard___construct(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if crate::zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
@@ -3137,7 +3137,7 @@ pub unsafe extern "C" fn zim_NoDiscard___construct(
             as *mut zend_string,
         &raw mut value,
     );
-    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return;
     }
 }
@@ -6522,11 +6522,11 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if crate::zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_absent((*str).s.is_null()) {
         current_block_11 = 13513313485015141255;
     } else {
         len = len.wrapping_add((*(*str).s).len);
-        if (len >= (*str).a) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if (len >= (*str).a) {
             current_block_11 = 13513313485015141255;
         } else {
             current_block_11 = 11050875288958768710;

@@ -1015,7 +1015,7 @@ unsafe extern "C" fn tsrm_realpath_r(
             || i.wrapping_add(1 as size_t) == len
                 && *path.offset(i as isize) as ::core::ffi::c_int == '.' as i32
         {
-            len = if (crate::zend_type_core::value_is_positive(i)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            len = if (crate::zend_type_core::value_is_positive(i)) {
                 i.wrapping_sub(1 as size_t)
             } else {
                 0 as size_t
@@ -1221,7 +1221,7 @@ unsafe extern "C" fn tsrm_realpath_r(
                     j = readlink(tmp, path, 4096 as size_t) as size_t;
                     j == -(1 as ::core::ffi::c_int) as size_t
                 } {
-                    if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if use_heap {
                         _efree(tmp as *mut ::core::ffi::c_void);
                     }
                     return -(1 as ::core::ffi::c_int) as size_t;
@@ -1241,14 +1241,14 @@ unsafe extern "C" fn tsrm_realpath_r(
                         &raw mut directory,
                     );
                     if j == -(1 as ::core::ffi::c_int) as size_t {
-                        if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if use_heap {
                             _efree(tmp as *mut ::core::ffi::c_void);
                         }
                         return -(1 as ::core::ffi::c_int) as size_t;
                     }
                 } else {
                     if i.wrapping_add(j) >= (MAXPATHLEN - 1 as ::core::ffi::c_int) as size_t {
-                        if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if use_heap {
                             _efree(tmp as *mut ::core::ffi::c_void);
                         }
                         return -(1 as ::core::ffi::c_int) as size_t;
@@ -1276,7 +1276,7 @@ unsafe extern "C" fn tsrm_realpath_r(
                         &raw mut directory,
                     );
                     if j == -(1 as ::core::ffi::c_int) as size_t {
-                        if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if use_heap {
                             _efree(tmp as *mut ::core::ffi::c_void);
                         }
                         return -(1 as ::core::ffi::c_int) as size_t;
@@ -1293,7 +1293,7 @@ unsafe extern "C" fn tsrm_realpath_r(
                         *link_is_dir = directory;
                     }
                     if crate::zend_type_core::value_is_nonzero(is_dir as ::core::ffi::c_int) && crate::zend_type_core::value_is_zero(directory) {
-                        if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if use_heap {
                             _efree(tmp as *mut ::core::ffi::c_void);
                         }
                         return -(1 as ::core::ffi::c_int) as size_t;
@@ -1326,7 +1326,7 @@ unsafe extern "C" fn tsrm_realpath_r(
                     || j.wrapping_add(len)
                         >= ((MAXPATHLEN - 1 as ::core::ffi::c_int) as size_t).wrapping_add(i)
                 {
-                    if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if use_heap {
                         _efree(tmp as *mut ::core::ffi::c_void);
                     }
                     return -(1 as ::core::ffi::c_int) as size_t;
@@ -1341,7 +1341,7 @@ unsafe extern "C" fn tsrm_realpath_r(
             if crate::zend_type_core::value_is_nonzero(save) && crate::zend_type_core::value_is_nonzero(start) && crate::zend_type_core::value_is_nonzero(cwd_globals.realpath_cache_size_limit) {
                 realpath_cache_add(tmp, len, path, j, directory, *t);
             }
-            if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if use_heap {
                 _efree(tmp as *mut ::core::ffi::c_void);
             }
             return j;
@@ -1712,7 +1712,7 @@ pub unsafe extern "C" fn virtual_chdir_file(
     );
     *temp.offset(length as isize) = 0 as ::core::ffi::c_char;
     retval = p_chdir.expect("non-null function pointer")(temp);
-    if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if use_heap {
         _efree(temp as *mut ::core::ffi::c_void);
     }
     return retval;

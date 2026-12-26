@@ -245,12 +245,12 @@ unsafe extern "C" fn zend_signal_handler_defer(
     let mut errno_save: ::core::ffi::c_int = *__errno_location();
     let mut queue: *mut zend_signal_queue_t = ::core::ptr::null_mut::<zend_signal_queue_t>();
     let mut qtmp: *mut zend_signal_queue_t = ::core::ptr::null_mut::<zend_signal_queue_t>();
-    if (crate::zend_type_core::value_is_nonzero(zend_signal_globals.active)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (crate::zend_type_core::value_is_nonzero(zend_signal_globals.active)) {
         if (zend_signal_globals.depth == 0 as ::core::ffi::c_int) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
-            if (crate::zend_type_core::value_is_nonzero(zend_signal_globals.blocked)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            if (crate::zend_type_core::value_is_nonzero(zend_signal_globals.blocked))
             {
                 zend_signal_globals.blocked = 0 as ::core::ffi::c_int;
             }
@@ -306,7 +306,7 @@ pub unsafe extern "C" fn zend_signal_handler_unblock() {
         siginfo: ::core::ptr::null::<siginfo_t>() as *mut siginfo_t,
         context: ::core::ptr::null::<::core::ffi::c_void>() as *mut ::core::ffi::c_void,
     };
-    if (crate::zend_type_core::value_is_nonzero(zend_signal_globals.active)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (crate::zend_type_core::value_is_nonzero(zend_signal_globals.active)) {
         let mut oldmask: sigset_t = __sigset_t { __val: [0; 16] };
         sigprocmask(
             0 as ::core::ffi::c_int,

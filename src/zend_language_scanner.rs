@@ -2278,7 +2278,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && crate::zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2375,7 +2375,7 @@ unsafe extern "C" fn zend_string_fextend(
             } else {
                 1 as ::core::ffi::c_int
             }) != 0
-                && crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                && crate::zend_type_core::ptr_is_absent(ret.is_null())
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -2390,7 +2390,7 @@ unsafe extern "C" fn zend_string_fextend(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && crate::zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -92613,7 +92613,7 @@ pub unsafe extern "C" fn lex_scan(
                                 language_scanner_globals.on_event_context,
                             );
                         }
-                        if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if crate::zend_type_core::ptr_is_present(elem.is_null()) {
                             start_line = compiler_globals.zend_lineno;
                             continue;
                         } else {
@@ -92868,7 +92868,7 @@ pub unsafe extern "C" fn lex_scan(
                             as ::core::ffi::c_uint;
                         language_scanner_globals.yy_state =
                             yycST_IN_SCRIPTING as ::core::ffi::c_int;
-                        if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if crate::zend_type_core::ptr_is_present(elem.is_null()) {
                             current_block = 16893451956144978743;
                             break;
                         } else {
@@ -93087,7 +93087,7 @@ pub unsafe extern "C" fn lex_scan(
                         language_scanner_globals.yy_state =
                             yycST_IN_SCRIPTING as ::core::ffi::c_int;
                         token = T_OPEN_TAG as ::core::ffi::c_int;
-                        if !(crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0) {
+                        if !(crate::zend_type_core::ptr_is_present(elem.is_null())) {
                             current_block = 112195778610454779;
                             break;
                         }
@@ -93918,7 +93918,7 @@ pub unsafe extern "C" fn lex_scan(
                         {
                             if check_nesting_at_end() as ::core::ffi::c_int
                                 != SUCCESS as ::core::ffi::c_int
-                                && crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                && crate::zend_type_core::ptr_is_present(elem.is_null())
                             {
                                 token = T_ERROR as ::core::ffi::c_int;
                             } else {
@@ -94346,7 +94346,7 @@ pub unsafe extern "C" fn lex_scan(
                         if language_scanner_globals.yy_cursor > language_scanner_globals.yy_limit {
                             if check_nesting_at_end() as ::core::ffi::c_int
                                 != SUCCESS as ::core::ffi::c_int
-                                && crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                && crate::zend_type_core::ptr_is_present(elem.is_null())
                             {
                                 token = T_ERROR as ::core::ffi::c_int;
                             } else {
@@ -95065,7 +95065,7 @@ pub unsafe extern "C" fn lex_scan(
                     if language_scanner_globals.yy_cursor > language_scanner_globals.yy_limit {
                         if check_nesting_at_end() as ::core::ffi::c_int
                             != SUCCESS as ::core::ffi::c_int
-                            && crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            && crate::zend_type_core::ptr_is_present(elem.is_null())
                         {
                             token = T_ERROR as ::core::ffi::c_int;
                         } else {
@@ -95153,7 +95153,7 @@ pub unsafe extern "C" fn lex_scan(
                             == SUCCESS as ::core::ffi::c_int)
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
-                            || crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long == 0
+                            || !(crate::zend_type_core::ptr_is_present(elem.is_null()))
                         {
                             token = T_ENCAPSED_AND_WHITESPACE as ::core::ffi::c_int;
                             current_block = 6429276485037234380;
@@ -95332,7 +95332,7 @@ pub unsafe extern "C" fn lex_scan(
             {
                 compiler_globals.increment_lineno = true;
             }
-            if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if crate::zend_type_core::ptr_is_present(elem.is_null()) {
                 token = ';' as i32;
             } else {
                 token = T_CLOSE_TAG as ::core::ffi::c_int;
@@ -95347,7 +95347,7 @@ pub unsafe extern "C" fn lex_scan(
                 as ::core::ffi::c_uint;
             if language_scanner_globals.yy_cursor > language_scanner_globals.yy_limit {
                 if check_nesting_at_end() as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
-                    && crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    && crate::zend_type_core::ptr_is_present(elem.is_null())
                 {
                     token = T_ERROR as ::core::ffi::c_int;
                 } else {
@@ -96071,7 +96071,7 @@ pub unsafe extern "C" fn lex_scan(
             let mut spacing_1: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
             if language_scanner_globals.yy_cursor > language_scanner_globals.yy_limit {
                 if check_nesting_at_end() as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
-                    && crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    && crate::zend_type_core::ptr_is_present(elem.is_null())
                 {
                     token = T_ERROR as ::core::ffi::c_int;
                 } else {
@@ -96221,7 +96221,7 @@ pub unsafe extern "C" fn lex_scan(
                                     as *const ::core::ffi::c_char,
                                 0 as zend_long,
                             );
-                            if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                            if crate::zend_type_core::ptr_is_present(elem.is_null()) {
                                 token = T_ERROR as ::core::ffi::c_int;
                                 current_block = 112195778610454779;
                                 break;
@@ -96275,7 +96275,7 @@ pub unsafe extern "C" fn lex_scan(
                         (*__z_25).u1.type_info = IS_STRING_EX as uint32_t;
                         if crate::zend_type_core::ptr_is_absent(executor_globals.exception.is_null())
                             && spacing_1 != -(1 as ::core::ffi::c_int)
-                            && crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            && crate::zend_type_core::ptr_is_present(elem.is_null())
                         {
                             let mut newline_at_start_0: bool = *(language_scanner_globals.yy_text
                                 as *mut ::core::ffi::c_char)
@@ -96641,7 +96641,7 @@ pub unsafe extern "C" fn lex_scan(
                             == SUCCESS as ::core::ffi::c_int)
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
-                            || crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long == 0
+                            || !(crate::zend_type_core::ptr_is_present(elem.is_null()))
                         {
                             token = T_CONSTANT_ENCAPSED_STRING as ::core::ffi::c_int;
                             current_block = 6429276485037234380;
@@ -96714,7 +96714,7 @@ pub unsafe extern "C" fn lex_scan(
         }
         10393716428851982524 => {
             if check_nesting_at_end() as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
-                && crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                && crate::zend_type_core::ptr_is_present(elem.is_null())
             {
                 token = T_ERROR as ::core::ffi::c_int;
             } else {
@@ -96814,7 +96814,7 @@ pub unsafe extern "C" fn lex_scan(
                 as ::core::ffi::c_uint;
             if language_scanner_globals.yy_cursor > language_scanner_globals.yy_limit {
                 if check_nesting_at_end() as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
-                    && crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    && crate::zend_type_core::ptr_is_present(elem.is_null())
                 {
                     token = T_ERROR as ::core::ffi::c_int;
                 } else {
@@ -98048,7 +98048,7 @@ pub unsafe extern "C" fn lex_scan(
                             b"Invalid numeric literal\0" as *const u8 as *const ::core::ffi::c_char,
                             0 as zend_long,
                         );
-                        if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if crate::zend_type_core::ptr_is_present(elem.is_null()) {
                             if contains_underscores {
                                 _efree(lnum as *mut ::core::ffi::c_void);
                             }
@@ -98201,7 +98201,7 @@ pub unsafe extern "C" fn lex_scan(
             current_block = 112195778610454779;
         }
         18408456832790287756 => {
-            if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if crate::zend_type_core::ptr_is_present(elem.is_null()) {
                 (*elem).ident = language_scanner_globals.yy_text;
             }
             if language_scanner_globals.on_event.is_some() {
@@ -98437,7 +98437,7 @@ pub unsafe extern "C" fn lex_scan(
                                     as *const ::core::ffi::c_char,
                                 0 as zend_long,
                             );
-                            if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                            if crate::zend_type_core::ptr_is_present(elem.is_null()) {
                                 token = T_ERROR as ::core::ffi::c_int;
                                 current_block = 112195778610454779;
                             } else {
@@ -98597,7 +98597,7 @@ pub unsafe extern "C" fn lex_scan(
                                 false;
                             compiler_globals.increment_lineno = false;
                             compiler_globals.doc_comment = saved_doc_comment;
-                            if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            if crate::zend_type_core::ptr_is_present(elem.is_null())
                                 && crate::zend_type_core::value_is_nonzero(error)
                             {
                                 token = T_ERROR as ::core::ffi::c_int;
@@ -98674,7 +98674,7 @@ pub unsafe extern "C" fn lex_scan(
     loop {
         match current_block {
             6429276485037234380 => {
-                if crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if crate::zend_type_core::ptr_is_present(elem.is_null()) {
                     (*elem).ast =
                         zend_ast_create_zval_with_lineno(zendlval, start_line as uint32_t);
                 }

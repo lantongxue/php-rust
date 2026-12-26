@@ -1566,7 +1566,7 @@ pub unsafe extern "C" fn zend_object_std_dtor(mut object: *mut zend_object) {
     {
         zend_weakrefs_notify(object);
     }
-    if zend_object_is_lazy(object) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if zend_object_is_lazy(object) {
         zend_lazy_object_del_info(object);
     }
     zend_object_dtor_dynamic_properties(object);
@@ -2129,7 +2129,7 @@ pub unsafe extern "C" fn zend_objects_fnew(mut ce: *mut zend_class_entry) -> *mu
                 .wrapping_add(zend_object_properties_size(ce)),
         )
     }) as *mut zend_object;
-    if crate::zend_type_core::ptr_is_absent(object.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_absent(object.is_null()) {
         return ::core::ptr::null_mut::<zend_object>();
     }
     _zend_object_std_init(object, ce);
@@ -2266,7 +2266,7 @@ pub unsafe extern "C" fn zend_objects_clone_members(
                 if has_clone_method {
                     new_prop.u2.extra |= IS_PROP_REINITABLE as uint32_t;
                 }
-                if crate::zend_type_core::ptr_is_present(key.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if crate::zend_type_core::ptr_is_present(key.is_null()) {
                     _zend_hash_append(
                         (*new_object).properties,
                         key as *mut zend_string,
@@ -2305,7 +2305,7 @@ pub unsafe extern "C" fn zend_objects_clone_obj_with(
     let mut new_object: *mut zend_object = (*(*old_object).handlers)
         .clone_obj
         .expect("non-null function pointer")(old_object);
-    if crate::zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
         if crate::zend_type_core::flags_any_set((*(*new_object).ce).ce_flags, ZEND_ACC_HAS_READONLY_PROPS as uint32_t) {
             let mut i: uint32_t = 0 as uint32_t;
             while i < (*(*new_object).ce).default_properties_count as uint32_t {
@@ -2372,7 +2372,7 @@ pub unsafe extern "C" fn zend_objects_clone_obj_with(
                         break;
                     }
                 }
-                if crate::zend_type_core::ptr_is_absent(key.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if crate::zend_type_core::ptr_is_absent(key.is_null()) {
                     key = zend_long_to_str(num_key as zend_long);
                     (*(*new_object).handlers)
                         .write_property
@@ -2420,7 +2420,7 @@ pub unsafe extern "C" fn zend_objects_clone_obj(
     mut old_object: *mut zend_object,
 ) -> *mut zend_object {
     let mut new_object: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
-    if zend_object_is_lazy(old_object) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if zend_object_is_lazy(old_object) {
         return zend_lazy_object_clone(old_object);
     }
     new_object = zend_objects_new((*old_object).ce as *mut zend_class_entry);

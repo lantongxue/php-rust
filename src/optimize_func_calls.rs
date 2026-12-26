@@ -991,7 +991,7 @@ unsafe extern "C" fn zend_check_arg_send_type(
     mut mask: uint32_t,
 ) -> bool {
     arg_num = arg_num.wrapping_sub(1);
-    if (arg_num >= (*zf).common.num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (arg_num >= (*zf).common.num_args) {
         if ((*zf).common.fn_flags
             & ((1 as ::core::ffi::c_int) << 14 as ::core::ffi::c_int) as uint32_t
             == 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
@@ -1214,7 +1214,7 @@ unsafe extern "C" fn zend_arena_calloc(
     let mut size: size_t = 0;
     let mut ret: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     size = zend_safe_address(unit_size, count, 0 as size_t, &raw mut overflow);
-    if overflow as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if overflow {
         zend_error_noreturn(
             E_ERROR,
             b"Possible integer overflow in zend_arena_calloc() (%zu * %zu)\0" as *const u8

@@ -1947,7 +1947,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && crate::zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2950,7 +2950,7 @@ pub unsafe extern "C" fn zend_get_constant_ex(
         );
         c = zend_hash_str_find_ptr(executor_globals.zend_constants, lcname, lcname_len)
             as *mut zend_constant;
-        if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if use_heap {
             _efree(lcname as *mut ::core::ffi::c_void);
         }
         if crate::zend_type_core::const_unqualified_fallback(crate::zend_type_core::ptr_is_absent(c.is_null()), flags) {

@@ -1559,7 +1559,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && crate::zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2073,7 +2073,7 @@ pub unsafe extern "C" fn zend_close_rsrc_list(mut ht: *mut HashTable) {
             break;
         }
         executor_globals.bailout = __orig_bailout;
-        if ((*ht).nNumUsed != num) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if ((*ht).nNumUsed != num) {
             num = (*ht).nNumUsed;
             i = num;
         }
@@ -2104,7 +2104,7 @@ pub unsafe extern "C" fn zend_close_rsrc_list(mut ht: *mut HashTable) {
             let mut res: *mut zend_resource = (*p).value.ptr as *mut zend_resource;
             if (*res).type_0 >= 0 as ::core::ffi::c_int {
                 zend_resource_dtor(res);
-                if ((*ht).nNumUsed != num) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if ((*ht).nNumUsed != num) {
                     num = (*ht).nNumUsed;
                     i = num;
                 }

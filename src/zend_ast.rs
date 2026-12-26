@@ -3031,7 +3031,7 @@ pub unsafe extern "C" fn zend_ast_evaluate_inner(
         65 => {
             let mut name: *mut zend_string = zend_ast_get_constant_name(ast) as *mut zend_string;
             let mut zv_0: *mut zval = zend_get_constant_ex(name, scope, (*ast).attr as uint32_t);
-            if crate::zend_type_core::ptr_is_absent(zv_0.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if crate::zend_type_core::ptr_is_absent(zv_0.is_null()) {
                 (*result).u1.type_info = IS_UNDEF as uint32_t;
                 return FAILURE;
             }
@@ -3699,7 +3699,7 @@ pub unsafe extern "C" fn zend_ast_evaluate_inner(
                 executor_globals.filename_override = previous_filename;
                 executor_globals.lineno_override = previous_lineno;
             }
-            if crate::zend_type_core::ptr_is_absent(zv_1.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if crate::zend_type_core::ptr_is_absent(zv_1.is_null()) {
                 (*result).u1.type_info = IS_UNDEF as uint32_t;
                 zval_ptr_dtor_nogc(&raw mut op2);
                 return FAILURE;
@@ -4025,7 +4025,7 @@ pub unsafe extern "C" fn zend_ast_evaluate_inner(
                             zval_ptr_dtor(args_0.offset(j as isize) as *mut zval);
                             j = j.wrapping_add(1);
                         }
-                        if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if use_heap {
                             _efree(args_0 as *mut ::core::ffi::c_void);
                         }
                         zval_ptr_dtor(result as *mut zval);
@@ -4052,7 +4052,7 @@ pub unsafe extern "C" fn zend_ast_evaluate_inner(
                     zval_ptr_dtor(args_0.offset(i_2 as isize) as *mut zval);
                     i_2 = i_2.wrapping_add(1);
                 }
-                if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if use_heap {
                     _efree(args_0 as *mut ::core::ffi::c_void);
                 }
             }
@@ -4657,7 +4657,7 @@ pub unsafe extern "C" fn zend_ast_destroy(mut ast: *mut zend_ast) {
         {
             zval_ptr_dtor_nogc(zend_ast_get_zval(ast));
             break;
-        } else if zend_ast_is_list(ast) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        } else if zend_ast_is_list(ast) {
             let mut list: *const zend_ast_list = zend_ast_get_list(ast);
             if !(crate::zend_type_core::value_is_nonzero((*list).children)) {
                 break;
@@ -4688,7 +4688,7 @@ pub unsafe extern "C" fn zend_ast_destroy(mut ast: *mut zend_ast) {
             destroy_op_array((*zend_ast_get_op_array(ast)).op_array as *mut zend_op_array);
             break;
         } else {
-            if !(zend_ast_is_decl(ast) as ::core::ffi::c_int as ::core::ffi::c_long != 0) {
+            if !(zend_ast_is_decl(ast)) {
                 break;
             }
             let mut decl: *const zend_ast_decl = ast as *const zend_ast_decl;
@@ -8748,11 +8748,11 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if crate::zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_absent((*str).s.is_null()) {
         current_block_11 = 4855177773798711356;
     } else {
         len = len.wrapping_add((*(*str).s).len);
-        if (len >= (*str).a) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if (len >= (*str).a) {
             current_block_11 = 4855177773798711356;
         } else {
             current_block_11 = 11050875288958768710;

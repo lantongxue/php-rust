@@ -1449,7 +1449,7 @@ unsafe extern "C" fn zend_build_equi_escape_sets(
         *parent.offset(i as isize) = union_find_root(parent, i);
         i += 1;
     }
-    if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if use_heap {
         _efree(size as *mut ::core::ffi::c_void);
     }
     return SUCCESS;
@@ -1981,7 +1981,7 @@ pub unsafe extern "C" fn zend_ssa_escape_analysis(
     if zend_build_equi_escape_sets(ees, op_array, ssa) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
-        if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if use_heap {
             _efree(ees as *mut ::core::ffi::c_void);
         }
         return FAILURE;
@@ -2209,7 +2209,7 @@ pub unsafe extern "C" fn zend_ssa_escape_analysis(
         }
         i += 1;
     }
-    if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if use_heap {
         _efree(ees as *mut ::core::ffi::c_void);
     }
     return SUCCESS;

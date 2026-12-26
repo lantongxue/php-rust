@@ -1636,7 +1636,7 @@ pub unsafe extern "C" fn zend_build_dfg(
             }
         }
     }
-    if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if use_heap {
         _efree(worklist as *mut ::core::ffi::c_void);
     }
 }

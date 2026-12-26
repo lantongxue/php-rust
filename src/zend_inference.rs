@@ -4342,7 +4342,7 @@ pub unsafe extern "C" fn zend_ssa_find_sccs(
         j += 1;
     }
     let mut current_block_115: u64;
-    if stack_use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if stack_use_heap {
         current_block_115 = 14155412868135599428;
     } else {
         current_block_115 = 2652804691515851435;
@@ -4354,7 +4354,7 @@ pub unsafe extern "C" fn zend_ssa_find_sccs(
         _ => {}
     }
     let mut current_block_119: u64;
-    if vstack_use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if vstack_use_heap {
         current_block_119 = 3575278370434307847;
     } else {
         current_block_119 = 16590946904645350046;
@@ -4366,7 +4366,7 @@ pub unsafe extern "C" fn zend_ssa_find_sccs(
         _ => {}
     }
     let mut current_block_123: u64;
-    if iterators_use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if iterators_use_heap {
         current_block_123 = 1677945370889843322;
     } else {
         current_block_123 = 17702298541784679949;
@@ -4762,7 +4762,7 @@ pub unsafe extern "C" fn zend_ssa_find_false_dependencies(
         }
     }
     let mut current_block_51: u64;
-    if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if use_heap {
         current_block_51 = 9627623479216730126;
     } else {
         current_block_51 = 12556861819962772176;
@@ -9327,7 +9327,7 @@ unsafe extern "C" fn zend_infer_ranges_warmup(
         n += 1;
     }
     let mut current_block_119: u64;
-    if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if use_heap {
         current_block_119 = 14913924298693586572;
     } else {
         current_block_119 = 5195798230510548452;
@@ -12315,7 +12315,7 @@ unsafe extern "C" fn zend_infer_ranges(
         scc += 1;
     }
     let mut current_block_456: u64;
-    if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if use_heap {
         current_block_456 = 9597311902561453971;
     } else {
         current_block_456 = 9702449740693257971;
@@ -42489,7 +42489,7 @@ unsafe extern "C" fn zend_type_narrowing(
         2873832966593178012 => {}
         _ => {
             let mut current_block_25: u64;
-            if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if use_heap {
                 current_block_25 = 5494826135382683477;
             } else {
                 current_block_25 = 18377268871191777778;
@@ -42515,7 +42515,7 @@ unsafe extern "C" fn zend_type_narrowing(
         7427571413727699167 => {}
         _ => {
             let mut current_block_32: u64;
-            if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if use_heap {
                 current_block_32 = 8845338526596852646;
             } else {
                 current_block_32 = 5529461102203738653;
@@ -42530,7 +42530,7 @@ unsafe extern "C" fn zend_type_narrowing(
         }
     }
     let mut current_block_39: u64;
-    if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if use_heap {
         current_block_39 = 3222590281903869779;
     } else {
         current_block_39 = 2543120759711851213;
@@ -43457,7 +43457,7 @@ unsafe extern "C" fn zend_infer_types(
         7651349459974463963 => {}
         _ => {
             let mut current_block_7: u64;
-            if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if use_heap {
                 current_block_7 = 8515828400728868193;
             } else {
                 current_block_7 = 13183875560443969876;
@@ -43507,7 +43507,7 @@ unsafe extern "C" fn zend_infer_types(
         _ => {}
     }
     let mut current_block_20: u64;
-    if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if use_heap {
         current_block_20 = 5948590327928692120;
     } else {
         current_block_20 = 13242334135786603907;
@@ -44162,7 +44162,7 @@ unsafe extern "C" fn zend_mark_cv_references(
         }
     }
     let mut current_block_62: u64;
-    if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if use_heap {
         current_block_62 = 6540614962658479183;
     } else {
         current_block_62 = 14141370668937312244;
@@ -45906,7 +45906,7 @@ unsafe extern "C" fn zend_arena_calloc(
     >();
     size = zend_safe_address(unit_size, count, 0 as size_t, &raw mut overflow);
     let mut current_block_2: u64;
-    if overflow as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if overflow {
         current_block_2 = 16559507199688588974;
     } else {
         current_block_2 = 12675440807659640239;

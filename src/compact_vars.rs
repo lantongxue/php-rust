@@ -1365,11 +1365,11 @@ pub unsafe extern "C" fn zend_optimizer_compact_vars(mut op_array: *mut zend_op_
         }
         i += 1;
     }
-    if use_heap1 as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if use_heap1 {
         _efree(used_vars as *mut ::core::ffi::c_void);
     }
     if num_cvs == (*op_array).last_var as uint32_t && num_tmps == (*op_array).T {
-        if use_heap2 as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if use_heap2 {
             _efree(vars_map as *mut ::core::ffi::c_void);
         }
         return;
@@ -1470,7 +1470,7 @@ pub unsafe extern "C" fn zend_optimizer_compact_vars(mut op_array: *mut zend_op_
         (zend_observer_fcall_op_array_extension != -(1 as ::core::ffi::c_int)) as ::core::ffi::c_int
             as uint32_t,
     );
-    if use_heap2 as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if use_heap2 {
         _efree(vars_map as *mut ::core::ffi::c_void);
     }
 }

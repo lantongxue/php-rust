@@ -6087,10 +6087,10 @@ unsafe extern "C" fn zend_ssa_rename(
             _ => {}
         }
     }
-    if save_vars_use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if save_vars_use_heap {
         _efree(save_vars as *mut ::core::ffi::c_void);
     }
-    if work_use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if work_use_heap {
         _efree(work.buf as *mut ::core::ffi::c_void);
     }
     return SUCCESS;
@@ -6706,7 +6706,7 @@ pub unsafe extern "C" fn zend_build_ssa(
         alloca_allocations.last_mut().unwrap().as_mut_ptr() as *mut ::core::ffi::c_void
     }) as *mut ::core::ffi::c_int;
     if crate::zend_type_core::ptr_is_absent(var.is_null()) {
-        if dfg_use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if dfg_use_heap {
             _efree(dfg.tmp as *mut ::core::ffi::c_void);
         }
         return FAILURE;
@@ -6850,18 +6850,18 @@ pub unsafe extern "C" fn zend_build_ssa(
         as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
-        if var_use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if var_use_heap {
             _efree(var as *mut ::core::ffi::c_void);
         }
-        if dfg_use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if dfg_use_heap {
             _efree(dfg.tmp as *mut ::core::ffi::c_void);
         }
         return FAILURE;
     }
-    if var_use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if var_use_heap {
         _efree(var as *mut ::core::ffi::c_void);
     }
-    if dfg_use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if dfg_use_heap {
         _efree(dfg.tmp as *mut ::core::ffi::c_void);
     }
     return SUCCESS;
@@ -7985,7 +7985,7 @@ unsafe extern "C" fn zend_arena_calloc(
     let mut size: size_t = 0;
     let mut ret: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     size = zend_safe_address(unit_size, count, 0 as size_t, &raw mut overflow);
-    if overflow as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if overflow {
         zend_error_noreturn(
             E_ERROR,
             b"Possible integer overflow in zend_arena_calloc() (%zu * %zu)\0" as *const u8

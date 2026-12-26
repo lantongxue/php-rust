@@ -1447,7 +1447,7 @@ pub unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && crate::zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -1513,7 +1513,7 @@ pub unsafe extern "C" fn zend_string_safe_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && crate::zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -1559,7 +1559,7 @@ pub unsafe extern "C" fn zend_string_finit(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && crate::zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -2350,7 +2350,7 @@ pub unsafe extern "C" fn zend_string_init_existing_interned_permanent(
         permanent,
         compiler_globals.interned_strings_fallible,
     ) as *mut zend_string;
-    if crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_absent(ret.is_null()) {
         return ::core::ptr::null_mut::<zend_string>();
     }
     (*ret).h = h;
@@ -2402,7 +2402,7 @@ pub unsafe extern "C" fn zend_string_init_existing_interned_request(
         permanent,
         compiler_globals.interned_strings_fallible,
     ) as *mut zend_string;
-    if crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_absent(ret.is_null()) {
         return ::core::ptr::null_mut::<zend_string>();
     }
     (*ret).h = h;

@@ -1945,7 +1945,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && crate::zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2017,7 +2017,7 @@ unsafe extern "C" fn zend_get_gc_buffer_add_zval(
     mut zv: *mut zval,
 ) {
     if crate::zend_type_core::value_is_nonzero((*zv).u1.v.type_flags as ::core::ffi::c_int) {
-        if ((*gc_buffer).cur == (*gc_buffer).end) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if ((*gc_buffer).cur == (*gc_buffer).end)
         {
             zend_get_gc_buffer_grow(gc_buffer);
         }
@@ -2416,13 +2416,13 @@ pub unsafe extern "C" fn zend_call_method(
         }) as *mut zend_class_entry;
     }
     if crate::zend_type_core::ptr_is_absent(fn_proxy.is_null()) || crate::zend_type_core::ptr_is_absent((*fn_proxy).is_null()) {
-        if crate::zend_type_core::ptr_is_present(obj_ce.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if crate::zend_type_core::ptr_is_present(obj_ce.is_null()) {
             fn_0 = zend_hash_str_find_ptr_lc(
                 &raw mut (*obj_ce).function_table,
                 function_name,
                 function_name_len,
             ) as *mut zend_function;
-            if crate::zend_type_core::ptr_is_absent(fn_0.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if crate::zend_type_core::ptr_is_absent(fn_0.is_null()) {
                 zend_error_noreturn(
                     E_CORE_ERROR,
                     b"Couldn't find implementation for method %s::%s\0" as *const u8
@@ -2433,7 +2433,7 @@ pub unsafe extern "C" fn zend_call_method(
             }
         } else {
             fn_0 = zend_fetch_function_str(function_name, function_name_len);
-            if crate::zend_type_core::ptr_is_absent(fn_0.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if crate::zend_type_core::ptr_is_absent(fn_0.is_null()) {
                 zend_error_noreturn(
                     E_CORE_ERROR,
                     b"Couldn't find implementation for function %s\0" as *const u8

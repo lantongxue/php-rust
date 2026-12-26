@@ -1912,7 +1912,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && crate::zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -3180,7 +3180,7 @@ pub unsafe extern "C" fn zim_ErrorException___construct(
             as *mut zend_string,
         &raw mut tmp,
     );
-    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return;
     }
     if crate::zend_type_core::error_exception_update_filename(crate::zend_type_core::ptr_is_present(filename.is_null())) {
@@ -3201,7 +3201,7 @@ pub unsafe extern "C" fn zim_ErrorException___construct(
                 as *mut zend_string,
             &raw mut tmp,
         );
-        if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
             return;
         }
     }
@@ -3217,7 +3217,7 @@ pub unsafe extern "C" fn zim_ErrorException___construct(
                 as *mut zend_string,
             &raw mut tmp,
         );
-        if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
             return;
         }
     } else if crate::zend_type_core::error_exception_zero_lineno(lineno_is_null, crate::zend_type_core::ptr_is_present(filename.is_null())) {
@@ -3232,7 +3232,7 @@ pub unsafe extern "C" fn zim_ErrorException___construct(
                 as *mut zend_string,
             &raw mut tmp,
         );
-        if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
             return;
         }
     }
@@ -7206,11 +7206,11 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if crate::zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_absent((*str).s.is_null()) {
         current_block_11 = 15234599563118894092;
     } else {
         len = len.wrapping_add((*(*str).s).len);
-        if (len >= (*str).a) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if (len >= (*str).a) {
             current_block_11 = 15234599563118894092;
         } else {
             current_block_11 = 11050875288958768710;
@@ -7372,7 +7372,7 @@ unsafe extern "C" fn zend_observer_error_notify(
     mut error_lineno: uint32_t,
     mut message: *mut zend_string,
 ) {
-    if zend_observer_errors_observed as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if zend_observer_errors_observed {
         _zend_observer_error_notify(type_0, error_filename, error_lineno, message);
     }
 }

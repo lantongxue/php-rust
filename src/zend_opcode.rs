@@ -2173,7 +2173,7 @@ pub unsafe extern "C" fn destroy_zend_class(mut zv: *mut zval) {
     if crate::zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_IMMUTABLE as uint32_t) {
         return;
     }
-    if ((*zv).u1.type_info == 14 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if ((*zv).u1.type_info == 14 as uint32_t) {
         return;
     }
     if crate::zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_FILE_CACHED as uint32_t) {
@@ -3376,7 +3376,7 @@ unsafe extern "C" fn zend_calc_live_ranges(
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
-                if !keeps_op1_alive(opline) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if !keeps_op1_alive(opline) {
                     *last_use.offset(var_num_0 as isize) = opnum.wrapping_sub(
                         ((*opline).opcode as ::core::ffi::c_int == ZEND_OP_DATA)
                             as ::core::ffi::c_int as uint32_t,
@@ -3520,7 +3520,7 @@ unsafe extern "C" fn zend_calc_live_ranges(
             }
         }
     }
-    if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if use_heap {
         _efree(last_use as *mut ::core::ffi::c_void);
     }
 }

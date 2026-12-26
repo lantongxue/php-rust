@@ -2135,7 +2135,7 @@ pub const ZEND_WRONG_PROPERTY_INFO: *mut _zend_property_info =
     -(1 as ::core::ffi::c_int) as intptr_t as *mut _zend_property_info;
 #[inline(always)]
 unsafe extern "C" fn zend_std_get_properties_ex(mut object: *mut zend_object) -> *mut HashTable {
-    if zend_lazy_object_must_init(object) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if zend_lazy_object_must_init(object) {
         return zend_lazy_object_get_properties(object);
     }
     if crate::zend_type_core::ptr_is_absent((*object).properties.is_null()) {
@@ -2271,7 +2271,7 @@ unsafe extern "C" fn zend_check_arg_send_type(
     mut mask: uint32_t,
 ) -> bool {
     arg_num = arg_num.wrapping_sub(1);
-    if (arg_num >= (*zf).common.num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (arg_num >= (*zf).common.num_args) {
         if ((*zf).common.fn_flags
             & ((1 as ::core::ffi::c_int) << 14 as ::core::ffi::c_int) as uint32_t
             == 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
@@ -3108,7 +3108,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && crate::zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -3230,7 +3230,7 @@ unsafe extern "C" fn _zend_handle_numeric_str(
     mut idx: *mut zend_ulong,
 ) -> bool {
     let mut tmp: *const ::core::ffi::c_char = key;
-    if (*tmp as ::core::ffi::c_int > '9' as i32) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (*tmp as ::core::ffi::c_int > '9' as i32) {
         return false;
     } else if (*tmp as ::core::ffi::c_int) < '0' as i32 {
         if *tmp as ::core::ffi::c_int != '-' as i32 {
@@ -6293,7 +6293,7 @@ pub unsafe extern "C" fn object_init_with_constructor(
         .expect("non-null function pointer")(obj)
         as *mut zend_function;
     if crate::zend_type_core::ptr_is_absent(constructor.is_null()) {
-        if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
             zval_ptr_dtor(arg as *mut zval);
             (*arg).u1.type_info = IS_UNDEF as uint32_t;
             return FAILURE;
@@ -6392,7 +6392,7 @@ pub unsafe extern "C" fn object_init(mut arg: *mut zval) {
 pub unsafe extern "C" fn object_finit(mut arg: *mut zval) -> bool {
     let mut obj: *mut zend_object =
         zend_objects_fnew(zend_standard_class_def as *mut zend_class_entry);
-    if crate::zend_type_core::ptr_is_absent(obj.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_absent(obj.is_null()) {
         (*arg).u1.type_info = IS_NULL as uint32_t;
         return false_0 != 0;
     }
@@ -9361,7 +9361,7 @@ pub unsafe extern "C" fn zend_post_deactivate_modules() {
                     .c2rust_unnamed
                     .arHash
                     .offset(nIndex as int32_t as isize);
-                if (j != i) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if (j != i) {
                     let mut prev: *mut Bucket = (*__ht_0).c2rust_unnamed.arData.offset(i as isize);
                     while (*prev).val.u2.next != j {
                         i = (*prev).val.u2.next;
@@ -10239,10 +10239,10 @@ unsafe extern "C" fn zend_is_callable_check_class(
             );
         }
     }
-    if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if use_heap {
         _efree(lcname as *mut ::core::ffi::c_void);
     }
-    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return false_0 != 0;
     }
     return ret;
@@ -10648,7 +10648,7 @@ unsafe extern "C" fn zend_is_callable_check_func(
                 (*(*callable).value.str_0).len.wrapping_sub(1 as size_t),
             );
             func = zend_fetch_function(lmname_0);
-            if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if use_heap {
                 _efree(lmname_0 as *mut ::core::ffi::c_void);
             }
         } else {
@@ -11033,12 +11033,12 @@ unsafe extern "C" fn zend_is_callable_check_func(
                     (*(*callable).value.str_0).len,
                 );
                 func = zend_fetch_function(lmname_0);
-                if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if use_heap {
                     _efree(lmname_0 as *mut ::core::ffi::c_void);
                 }
             }
         }
-        if crate::zend_type_core::ptr_is_present(func.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if crate::zend_type_core::ptr_is_present(func.is_null()) {
             (*fcc).function_handler = func;
             return true;
         }
@@ -14080,7 +14080,7 @@ unsafe extern "C" fn zend_arena_calloc(
     let mut size: size_t = 0;
     let mut ret: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     size = zend_safe_address(unit_size, count, 0 as size_t, &raw mut overflow);
-    if overflow as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if overflow {
         zend_error_noreturn(
             E_ERROR,
             b"Possible integer overflow in zend_arena_calloc() (%zu * %zu)\0" as *const u8
@@ -14141,7 +14141,7 @@ unsafe extern "C" fn zend_copy_to_variable(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && crate::zend_type_core::ptr_is_present(ref_0.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && crate::zend_type_core::ptr_is_present(ref_0.is_null())
     {
         if (zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long
@@ -14384,7 +14384,7 @@ unsafe extern "C" fn zval_get_tmp_string(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_tmp_string_release(mut tmp: *mut zend_string) {
-    if crate::zend_type_core::ptr_is_present(tmp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_present(tmp.is_null()) {
         zend_string_release_ex(tmp as *mut zend_string, false);
     }
 }
@@ -14457,7 +14457,7 @@ unsafe extern "C" fn zend_observer_class_linked_notify(
     mut ce: *mut zend_class_entry,
     mut name: *mut zend_string,
 ) {
-    if zend_observer_class_linked_observed as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if zend_observer_class_linked_observed {
         _zend_observer_class_linked_notify(ce, name);
     }
 }

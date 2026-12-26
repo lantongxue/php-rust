@@ -1545,7 +1545,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && crate::zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -1596,7 +1596,7 @@ unsafe extern "C" fn i_smart_str_erealloc(
     mut len: size_t,
     mut fallible: bool,
 ) -> bool {
-    if crate::zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_absent((*str).s.is_null()) {
         let mut a: size_t = if len <= SMART_STR_START_LEN as size_t {
             SMART_STR_START_LEN as size_t
         } else {
@@ -1676,7 +1676,7 @@ unsafe extern "C" fn i_smart_str_realloc(
     mut len: size_t,
     mut fallible: bool,
 ) -> bool {
-    if crate::zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_absent((*str).s.is_null()) {
         let mut a: size_t = if len <= SMART_STR_START_LEN as size_t {
             SMART_STR_START_LEN as size_t
         } else {
@@ -2384,11 +2384,11 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if crate::zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_absent((*str).s.is_null()) {
         current_block_11 = 5458826125410066005;
     } else {
         len = len.wrapping_add((*(*str).s).len);
-        if (len >= (*str).a) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if (len >= (*str).a) {
             current_block_11 = 5458826125410066005;
         } else {
             current_block_11 = 11050875288958768710;

@@ -1469,7 +1469,7 @@ pub unsafe extern "C" fn zend_optimizer_pass3(
         }
         opline = opline.offset(1);
     }
-    if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if use_heap {
         _efree(jmp_hitlist as *mut ::core::ffi::c_void);
     }
 }

@@ -1591,7 +1591,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && crate::zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -1722,7 +1722,7 @@ unsafe extern "C" fn zend_get_gc_buffer_add_zval(
     mut zv: *mut zval,
 ) {
     if crate::zend_type_core::value_is_nonzero((*zv).u1.v.type_flags as ::core::ffi::c_int) {
-        if ((*gc_buffer).cur == (*gc_buffer).end) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if ((*gc_buffer).cur == (*gc_buffer).end)
         {
             zend_get_gc_buffer_grow(gc_buffer);
         }
@@ -2156,9 +2156,9 @@ unsafe extern "C" fn zho_build_properties_ex(
 pub unsafe extern "C" fn zend_hooked_object_build_properties(
     mut zobj: *mut zend_object,
 ) -> *mut zend_array {
-    if zend_lazy_object_must_init(zobj) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if zend_lazy_object_must_init(zobj) {
         zobj = zend_lazy_object_init(zobj);
-        if crate::zend_type_core::ptr_is_absent(zobj.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if crate::zend_type_core::ptr_is_absent(zobj.is_null()) {
             return &raw const zend_empty_array as *mut zend_array;
         }
     }
@@ -2695,9 +2695,9 @@ pub unsafe extern "C" fn zend_hooked_object_get_iterator(
     mut by_ref: ::core::ffi::c_int,
 ) -> *mut zend_object_iterator {
     let mut zobj: *mut zend_object = (*object).value.obj as *mut zend_object;
-    if zend_lazy_object_must_init(zobj) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if zend_lazy_object_must_init(zobj) {
         zobj = zend_lazy_object_init(zobj);
-        if crate::zend_type_core::ptr_is_absent(zobj.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if crate::zend_type_core::ptr_is_absent(zobj.is_null()) {
             return ::core::ptr::null_mut::<zend_object_iterator>();
         }
     }
