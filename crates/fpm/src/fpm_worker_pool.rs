@@ -469,7 +469,7 @@ unsafe extern "C" fn fpm_worker_pool_cleanup(
         wp_next = (*wp).next;
         fpm_worker_pool_config_free((*wp).config);
         fpm_children_free((*wp).children);
-        if which & FPM_CLEANUP_CHILD as ::core::ffi::c_int == 0 as ::core::ffi::c_int
+        if php_zend_type_core::flags_are_clear(which, FPM_CLEANUP_CHILD as ::core::ffi::c_int)
             && fpm_globals.parent_pid == getpid()
         {
             fpm_scoreboard_free(wp);

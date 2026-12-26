@@ -3335,3 +3335,40 @@ lib.rs 12 含 calendar 文档提及），crate 总数 88。
 剩余约 237 处，或 zend 类型层 safe 化设计
 （单独成轮、先设计后试点）。standard offset
 下一片 1520。
+### zend 类型层 safe 化设计（第 70 轮定版）
+
+现状实测：每个翻译单元自带一份 C 布局结构体副本——
+`_zval_struct` 定义 513 份、`_zend_string` 545 份、
+`_zend_array`/`_zend_object` 各 513 份；`type_info`
+出现约 31,303 处，位解码（& 0xff / & 0xff00 / GC 掩码）
+散在各 TU。unsafe 总量主要来自这些副本的裸指针字段
+访问与 extern 声明，判定族接线已基本清完，下一阶段
+按类型层推进，不再无限找小判定族。
+
+目标架构（三层）：
+1. 布局隔离层（sys quarantine）：单一共享 crate 持有
+   repr(C) 布局类型（zval/zend_string/zend_array/
+   zend_object/refcounted 头），unsafe 只允许出现在
+   该层与各扩展 build.rs 的原生库绑定；其余 crate
+   不再自带结构体副本，逐步改用共享布局 + transmute
+   适配（合并冲突面：主线新 TU 先按旧式落地，纯线
+   合并时迁入）。
+2. 安全值层（forbid）：zend-type-core 内的 TypeInfo/
+   ZvalKind（本轮试点）扩展为完整值语义：type_tag/
+   type_flags/gc_type/gc_flags 解码、refcounted/
+   collectable/copyable 判定、构造与掩码清除，全部
+   const fn + 单测；后续加 RefCount 头解码、字符串
+   头（len/hash/flags）与数组头（packed/mixed）纯
+   解码，适配层只负责裸指针读取后把标量喂给内核。
+3. 适配层：各 TU 保留薄适配，裸指针解引用与
+   refcount 增减、分配器/OOM 检查点、错误报告留在
+   适配层（语义敏感，不进 forbid 内核）；判定与
+   解码一律走安全值层。
+
+推进顺序：TypeInfo 解码接线扩面（u1.type_info 掩码
+族）→ type_flags 字节族（u1.v.type_flags 804 处）
+→ GC 头掩码清除族（gc.u.type_info &=）→ 共享布局
+crate 试点（一个小 TU 先行、布局逐字节断言）→
+逐 TU 删副本。验收口径不变：每批 oracle 冒烟逐
+字节 + standard .phpt 切片双边一致 + php -m 核对；
+度量区分合并带入与改造变化，不假装已纯。

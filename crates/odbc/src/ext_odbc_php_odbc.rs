@@ -3571,7 +3571,7 @@ unsafe extern "C" fn free_connection(
     mut conn: *mut odbc_connection,
     mut persistent: bool,
 ) {
-    if core_globals.connection_status as ::core::ffi::c_int & PHP_CONNECTION_TIMEOUT == 0
+    if php_zend_type_core::flags_are_clear(core_globals.connection_status as ::core::ffi::c_int, PHP_CONNECTION_TIMEOUT)
     {
         safe_odbc_disconnect((*conn).hdbc as *mut ::core::ffi::c_void);
         SQLFreeConnect((*conn).hdbc as SQLHDBC);
@@ -3703,7 +3703,7 @@ unsafe extern "C" fn odbc_result_free(mut res: *mut odbc_result) {
         (*res).numcols = 0 as SQLSMALLINT;
     }
     if php_zend_type_core::ptr_is_present((*res).stmt.is_null())
-        && core_globals.connection_status as ::core::ffi::c_int & PHP_CONNECTION_TIMEOUT == 0
+        && php_zend_type_core::flags_are_clear(core_globals.connection_status as ::core::ffi::c_int, PHP_CONNECTION_TIMEOUT)
     {
         SQLFreeStmt((*res).stmt as SQLHSTMT, SQL_DROP as SQLUSMALLINT);
         (*res).stmt = NULL_1 as SQLHANDLE;
