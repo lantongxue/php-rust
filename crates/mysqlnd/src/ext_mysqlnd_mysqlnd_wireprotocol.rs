@@ -6025,7 +6025,7 @@ unsafe extern "C" fn php_mysqlnd_auth_response_read(
                         .size
                         .wrapping_sub(p.offset_from(begin) as ::core::ffi::c_long as size_t),
                 );
-                if !len_ll.has_value as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if !len_ll.has_value {
                     php_error_docref(
                         ::core::ptr::null::<::core::ffi::c_char>(),
                         E_WARNING,
@@ -6043,7 +6043,7 @@ unsafe extern "C" fn php_mysqlnd_auth_response_read(
                             .size
                             .wrapping_sub(p.offset_from(begin) as ::core::ffi::c_long as size_t),
                     );
-                    if !len_ll.has_value as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if !len_ll.has_value {
                         php_error_docref(
                             ::core::ptr::null::<::core::ffi::c_char>(),
                             E_WARNING,
@@ -6316,7 +6316,7 @@ unsafe extern "C" fn php_mysqlnd_ok_read(
                     .size
                     .wrapping_sub(p.offset_from(begin) as ::core::ffi::c_long as size_t),
             );
-            if !len_ll.has_value as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if !len_ll.has_value {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     E_WARNING,
@@ -6333,7 +6333,7 @@ unsafe extern "C" fn php_mysqlnd_ok_read(
                         .size
                         .wrapping_sub(p.offset_from(begin) as ::core::ffi::c_long as size_t),
                 );
-                if !len_ll.has_value as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if !len_ll.has_value {
                     php_error_docref(
                         ::core::ptr::null::<::core::ffi::c_char>(),
                         E_WARNING,
@@ -6823,7 +6823,7 @@ unsafe extern "C" fn php_mysqlnd_rset_header_read(
                             .size
                             .wrapping_sub(p.offset_from(begin) as ::core::ffi::c_long as size_t),
                     );
-                    if !len_ll.has_value as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if !len_ll.has_value {
                         php_error_docref(
                             ::core::ptr::null::<::core::ffi::c_char>(),
                             E_WARNING,
@@ -6841,7 +6841,7 @@ unsafe extern "C" fn php_mysqlnd_rset_header_read(
                                     as ::core::ffi::c_long
                                     as size_t),
                             );
-                        if !len_ll.has_value as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if !len_ll.has_value {
                             php_error_docref(
                                 ::core::ptr::null::<::core::ffi::c_char>(),
                                 E_WARNING,
@@ -9049,7 +9049,7 @@ unsafe extern "C" fn php_mysqlnd_cached_sha2_result_write(
             error_info,
         );
     }
-    if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if use_heap {
         _efree(buffer as *mut ::core::ffi::c_void);
     }
     return sent;

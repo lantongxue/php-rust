@@ -2645,7 +2645,7 @@ unsafe extern "C" fn php_json_parser_array_create(
     mut parser: *mut php_json_parser,
     mut array: *mut zval,
 ) -> ::core::ffi::c_int {
-    if !_array_finit(array, 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if !_array_finit(array, 0 as size_t) {
         return FAILURE as ::core::ffi::c_int;
     }
     return SUCCESS as ::core::ffi::c_int;
