@@ -25057,3 +25057,42 @@ Round 628 (2026-12-27): vm_loop dispatch trim
   16G/39G free, main target 7.1G. Queue: release
   preparation close-out (release notes final, known
   gaps update).
+
+Round 629 (2026-12-27): release preparation close-out
+(release notes final in README, no code change)
+- README current-status section rewritten to round 628
+  measured numbers (was stale at round 626): 75 modules,
+  phpt 22765/22804, rust-only first run 9 same list,
+  local tests 1254/1258, perf bench.php 1.74 / calls
+  1.64 / array 1.34, -S framework 65-89 percent.
+  Ecosystem evidence updated: Composer/Laravel/Symfony/
+  WordPress all groups closed incl. html-api/oembed,
+  sweep six waves (four + Psalm 316468, wave 5 retest
+  55123, wave 6 75020 rust-only 0), H1-H11 closed.
+  Known gaps refreshed (ZTS not scheduled, -S leak fixed
+  with bounded residual, com_dotnet out of scope, phpser
+  missing, swoole not implemented, version/branding
+  display-only 8.5.14-dev (php-rust) vs oracle
+  8.5.15-dev). Release-notes draft finalised (no longer
+  marked draft); version/tag and release channel left
+  as maintainer decisions, git commit is the version
+  identifier until then. Build section gains the explicit
+  codegen-units=1 release option command (php-c2rust +
+  php-c2rust-ext, about 4 percent, slow build, r627).
+- Sync first refused (pure line building on VPS), retried
+  after it finished; VPS tree verified to hold round 629
+  README before validating. Local polling process was
+  interrupted by a runtime restart once during the sync
+  wait; no tree change lost.
+- Validate r629 full (lock wait 0): build-php 95s, local
+  tests first run 1254/1258 (A 826/830, B 339/339 md5
+  81f9e1ac unchanged, small 89/89; fails cli-server
+  wording, enchant provider order, reflection, R65
+  head-size flake -- same known list as r628), phpt 19
+  chunks 1166s merge 22765/22804 oracle 20879/376/1510
+  rust 20875/380 rust-only 9 same list in/out empty vs
+  r628, oracle-only 5, both-fail 371. VPS disk 16G/39G
+  free. Scanner A 830, B 339 unchanged. php-test not
+  refreshed. Push scope: README.md, NOTES.md only.
+  Queue: release decisions (version/tag, channel) for
+  the user; performance and pure-Rust lines continue.

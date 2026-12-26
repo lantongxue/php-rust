@@ -10,113 +10,31 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-26，第 626 轮）
+## 当前状态（2026-12-27，第 629 轮）
 
-- 第 623 轮完成：**redis
-  igbinary/msgpack 序列化路径
-  启用 + WordPress 剩余组**。
-  redis 带 HAVE_REDIS_IGBINARY/
-  HAVE_REDIS_MSGPACK：常量
-  SERIALIZER_IGBINARY=2/
-  MSGPACK=3、setOption、
-  serialize/unserialize、模块
-  依赖与 --ri 可用序列化列表
-  与 C 版逐字节一致；真实
-  redis-server 上五种
-  serializer 往返原始字节
-  双边一致，redis 套件双边
-  268 过/52 跳全过。WordPress
-  html-api-web-platform-tests
-  双边同为 1,725 测试/449 跳
-  全过；oembed-headers Rust
-  develop 模式 1 过，C 版因
-  子进程未加载 xdebug 跳过
-  （在场差异）。第 622 轮
-  **igbinary + msgpack
-  序列化扩展落地**。
-  igbinary 3.2.18-dev（3 TU，
-  4,606 行 C）与 msgpack 3.0.1
-  （5 TU，2,959 行 C）c2rust
-  翻译进 crates/igbinary、
-  crates/msgpack 并注册，
-  75 模块；session + APCu
-  serializer 双边启用，
-  `--ri` 与 C 版逐字节一致，
-  `--re` 仅模块号差（C 版
-  oracle 无 xdebug/event）。
-- **套件对比**（VPS，run-tests
-  双边）：igbinary 193 个
-  C 版 173 过/20 跳/0 失败，
-  Rust 版 172/20/1，唯一差异
-  __serialize_020 的类名
-  Event 与内置 event 扩展
-  final 类冲突（C 版 oracle
-  未加载 event，属在场差异）；
-  msgpack 151 个双边同为
-  142 过/8 跳/0 失败
-  （含 1 个双边 XFAIL）。
-  c2rust 误译 GNU case range
-  曾使 msgpack 反序列化全
-  失败，已关 USE_CASE_RANGE
-  重译修复并记录。
-- **对比口径**：php-src .phpt 与
-  本地测试 Rust 侧
-  XDEBUG_MODE=off；Xdebug/event/
-  igbinary/msgpack 套件单独
-  真跑。oracle-main 已加
-  igbinary/msgpack .so。
-- **构建验证在香港 VPS**：本地
-  测试首跑 1,253/1,256
-  （A 825/828、B 339/339、
-  small 89/89；3 失败为
-  cli-server 文案、enchant、
-  reflection 既有）。
-  VPS 盘剩约 5.1G/39G。
-- .phpt 对比组 **22,765 /
-  22,804**，未覆盖 **39**
-  （com_dotnet 明确不做）。
-- 第 625 轮完成：**修 `-S`
-  每请求内存泄漏**。fast
-  请求跳过一次性 MINIT
-  （RINIT 保留）、tail 按
-  快照计数销毁用户类/函数/
-  常量与主 op_array、
-  restore_table 保留 grown
-  块、引用环 GC 回收。
-  单 worker 300 请求 RSS
-  斜率：echo 0.65、100 类
-  0.65、define 500 0.63、
-  大脚本 0.81 KB/请求
-  （C 版 0）；Laravel 500
-  请求 256M 不死，OPcache
-  斜率 0.10 KB/请求，无
-  OPcache RSS 64→72MB
-  （台阶式 chunk 增长）。
-  VPS 全量合并：C 版 20,876 过
-  / 376 失败 / 1,513 跳过，Rust
-  版 20,872 / 380，Rust 独有
-  失败 **9** = 固定名单 7 +
-  pcntl_exec_2 + proc_open_array
-  已知抖动，与 R625 进出全空。
-- 第 626 轮完成：**无 JIT VM
-  派发优化**。perf 实测
-  trampoline 自身占 VM 负载
-  14–27%；vm_loop 识别
-  trampoline 槽、取出真
-  handler 直接调用，绕过槽
-  跳转与通用 trampoline，
-  非槽 handler（JIT stub/
-  halt/用户 handler）保持
-  HYBRID 跳入不变。微基准
-  倍率（Rust/C 版）：array
-  1.81→1.51、calls
-  2.19→1.77、objects
-  1.52→1.50、bench.php
-  2.44→1.89；JIT tracing
-  仍持平。下一步：性能
-  （handler 本体/codegen
-  实验）与发布准备收尾。
-  php-test 更新已取消。
+- **75 个模块**（`php -m` 实测，含 Zend OPcache 与
+  Xdebug 两个 Zend 扩展）、全部 SAPI（CLI/`-S`/CGI/
+  FastCGI/FPM/phpdbg）、OPcache JIT 真启用。
+- .phpt 对比组 **22,765 / 22,804**，未覆盖 **39**
+  （com_dotnet，Windows-only，明确不做）。第 628 轮
+  全量合并：C 版 20,879 过 / 376 失败 / 1,510 跳过，
+  Rust 版 20,875 / 380；Rust 独有失败首跑 **9** =
+  固定环境名单 7（6 个 mysqli ghsa 假服务器抖动 +
+  1 个 cli-server 文案）+ pcntl_exec_2 +
+  proc_open_array 已知抖动，稳态为 0，进出全空。
+  对比口径：php-src .phpt 与本地测试 Rust 侧
+  `XDEBUG_MODE=off`（C 版 oracle 无 Xdebug），
+  Xdebug/event/igbinary/msgpack 套件单独真跑。
+- 本地测试首跑 **1,254/1,258**（A 826/830、B 339/339、
+  small 89/89；失败为 cli-server 文案、enchant
+  provider 顺序、reflection 既有与 R65 head-size
+  已知抖动）。构建验证在香港 VPS，盘剩 16G/39G。
+- 性能（第 628 轮，详见下节）：无 JIT VM 绑定负载
+  慢 C 版 1.31–1.64 倍，bench.php 1.74 倍，库绑定
+  持平，JIT tracing 持平，启动 0.91 倍；`-S` 框架
+  吞吐为 C 版 65–89%，500 请求内存斜率 KB 级。
+- 第 629 轮：发布准备收尾（本 README 定稿）。
+  php-test 更新已取消，内含停在第 587 轮。
 
 ## 已落地
 
@@ -159,10 +77,14 @@ serializer，193 个 .phpt Rust 172 过/20 跳/1 在场差异）、
 MessagePackUnpacker 两类，151 个 .phpt 双边同为
 142 过/8 跳/0 失败）。
 
-生态验证（C 版同环境基准、逐测试对比、不改项目源码/测试）：
-Composer、Laravel、Symfony、WordPress（含 multisite/ajax 组）
-全部测试组实测收尾；主流开源项目生态扫测四波 + Psalm 合计
-316,468 个测试，交接清单 H1–H11 全部闭合。细节见 NOTES。
+生态验证（C 版同环境基准、逐测试对比含退出码、不改项目
+源码/测试）：Composer、Laravel、Symfony、WordPress
+（含 multisite/ajax/html-api/oembed-headers 组）全部
+测试组实测收尾，Rust 独有失败为 0。主流开源项目生态
+扫测共六波：前四波 + Psalm 合计 316,468 个测试，第五波
+验收复测 55,123 个，第六波（第 620 轮快照）21 组
+75,020 个测试逐测试对比 Rust 独有失败 0；交接清单
+H1–H11 全部闭合。细节见 NOTES。
 
 ## 性能（第 619–628 轮，香港 VPS 实测）
 
@@ -225,8 +147,7 @@ C 版为 php-src 8.5.15-dev + 同组 PECL，Rust 版 8.5.14-dev
   线程模型（embed/FrankenPHP 式）随之改造。估算
   （标明为估算）：数十轮量级、触及每个 crate，
   且与纯 Rust 线的全局量改造互相牵制；CLI/FPM/-S
-  进程模型不需要它。结论：暂不排期，先修 `-S` 泄漏
-  与性能，ZTS 作为发布后议题。
+  进程模型不需要它。结论：暂不排期，ZTS 作为发布后议题。
 - **`-S` 每请求内存泄漏已修**（第 625 轮）：原
   Laravel 无 OPcache 约 122 请求撞 256M 死亡、
   OPcache 约 0.34MB/请求；现 500 请求不死，
@@ -253,7 +174,7 @@ C 版为 php-src 8.5.15-dev + 同组 PECL，Rust 版 8.5.14-dev
   `refactor/pure-rust` 分支持续推进，主分支仍含大量
   c2rust 风格 unsafe 代码，不假装已纯。
 
-## 发布说明（草稿）
+## 发布说明
 
 php-rust 是把 PHP 8.5 的 C 源码机械翻译成 Rust 的实现
 （c2rust + 忠实人工修正，没有手写解释器），全部工作由
@@ -263,8 +184,10 @@ Muse（Meta 的个人 AI 助手）完成。当前状态：75 个模块、
 22,765/22,804（未覆盖仅 com_dotnet 39 个，明确不做），
 Rust 独有失败稳态为 0（VPS 首跑固定环境名单 7 个，见
 当前状态）；Composer/Laravel/Symfony/WordPress 测试与
-生态扫测逐测试对比收尾。已知差距见上节，构建步骤见下节。
-本草稿随发布准备轮次更新，正式发布前以实测数字为准。
+生态扫测六波逐测试对比收尾。性能与已知差距见上两节，
+构建安装见下节。版本号/tag 与
+发布渠道待项目维护者决定；在此之前以 git 提交为版本标识，
+`php --info` 显示 `8.5.14-dev (php-rust)`。
 
 ## 构建与测试
 
@@ -306,6 +229,10 @@ cargo build --release -j8 --bin php --bin php-cgi --bin phpdbg --bin php-fpm
 # 产物 target/release/php、php-cgi、phpdbg、php-fpm
 ./target/release/php -v
 ./target/release/php -m
+# 发布构建可选（约快 4%，构建显著变慢，见性能节）：
+# cargo build --release -j8 --bin php \
+#   --config 'profile.release.package.php-c2rust.codegen-units=1' \
+#   --config 'profile.release.package.php-c2rust-ext.codegen-units=1' 
 cargo build --release -j8 -p php-c2rust-dl-test -p php-c2rust-skeleton -p php-c2rust-zend-test
 # 产物 target/release/libdl_test.so、libskeleton.so、
 # libzend_test.so，拷为 dl_test.so / skeleton.so /
