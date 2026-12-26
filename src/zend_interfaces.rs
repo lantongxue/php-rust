@@ -2016,7 +2016,7 @@ unsafe extern "C" fn zend_get_gc_buffer_add_zval(
     mut gc_buffer: *mut zend_get_gc_buffer,
     mut zv: *mut zval,
 ) {
-    if crate::zend_type_core::value_is_nonzero((*zv).u1.v.type_flags as ::core::ffi::c_int) {
+    if crate::zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_nonzero() {
         if ((*gc_buffer).cur == (*gc_buffer).end)
         {
             zend_get_gc_buffer_grow(gc_buffer);

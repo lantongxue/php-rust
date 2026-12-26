@@ -3396,7 +3396,7 @@ unsafe extern "C" fn _zend_hash_append_ptr(
 }
 #[inline(always)]
 unsafe extern "C" fn i_zval_ptr_dtor(mut zval_ptr: *mut zval) {
-    if crate::zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int) {
+    if crate::zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero() {
         let mut ref_0: *mut zend_refcounted = (*zval_ptr).value.counted;
         if zend_gc_delref(&raw mut (*ref_0).gc) == 0 {
             rc_dtor_func(ref_0);
@@ -3407,7 +3407,7 @@ unsafe extern "C" fn i_zval_ptr_dtor(mut zval_ptr: *mut zval) {
 }
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_str(mut zval_ptr: *mut zval) {
-    if crate::zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int)
+    if crate::zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero()
         && zval_delref_p(zval_ptr) == 0
     {
         _efree((*zval_ptr).value.str_0 as *mut ::core::ffi::c_void);
@@ -3421,7 +3421,7 @@ unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted) {
             as uint32_t)
     {
         let mut zv: *mut zval = &raw mut (*(ref_0 as *mut zend_reference)).val;
-        if !(crate::zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE))
+        if !(crate::zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_collectable())
         {
             return;
         }
@@ -3540,7 +3540,7 @@ pub unsafe extern "C" fn zend_copy_parameters_array(
             break;
         }
         let mut _pz: *mut zval = param_ptr;
-        if crate::zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+        if crate::zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
             zval_addref_p(_pz as *mut zval);
         }
         zend_hash_next_index_insert_new(
@@ -5401,7 +5401,7 @@ pub unsafe extern "C" fn zend_separate_class_constants_table(
                     c = new_c;
                 }
                 let mut _pz: *mut zval = &raw mut (*c).value;
-                if crate::zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+                if crate::zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                     zval_addref_p(_pz as *mut zval);
                 }
             } else if zval_get_type(&raw mut (*c).value) as ::core::ffi::c_int == IS_CONSTANT_AST {
@@ -7115,7 +7115,7 @@ pub unsafe extern "C" fn array_set_zval_key(
     }
     if crate::zend_type_core::ptr_is_present(result.is_null()) {
         let mut _pz: *mut zval = result;
-        if crate::zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+        if crate::zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
             zval_addref_p(_pz as *mut zval);
         }
         return SUCCESS;
@@ -9648,7 +9648,7 @@ pub unsafe extern "C" fn zend_set_hash_symbol(
         symbol_table = symbol_table_list.arg::<*mut HashTable>();
         zend_hash_str_update(symbol_table, name, name_length, symbol as *mut zval);
         let mut _pz: *mut zval = symbol;
-        if crate::zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+        if crate::zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
             zval_addref_p(_pz as *mut zval);
         }
     }
@@ -11816,7 +11816,7 @@ pub unsafe extern "C" fn zend_fcall_info_args_ex(
                 (*params).value.ref_0 = _ref;
                 (*params).u1.type_info = IS_REFERENCE_EX as uint32_t;
                 let mut _pz: *mut zval = arg;
-                if crate::zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+                if crate::zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                     zval_addref_p(_pz as *mut zval);
                 }
             } else {
@@ -12367,7 +12367,7 @@ pub unsafe extern "C" fn zend_declare_typed_property(
                 name as *mut zend_string,
             )) as *mut zend_string;
         }
-        if crate::zend_type_core::value_is_nonzero((*property).u1.v.type_flags as ::core::ffi::c_int) {
+        if crate::zend_type_core::TypeFlags::new((*property).u1.v.type_flags).is_nonzero() {
             zend_error_noreturn(
                 E_CORE_ERROR,
                 b"Internal zvals cannot be refcounted\0" as *const u8 as *const ::core::ffi::c_char,
@@ -13344,7 +13344,7 @@ pub unsafe extern "C" fn zend_update_static_property_ex(
         return FAILURE;
     }
     let mut _pz: *mut zval = value;
-    if crate::zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+    if crate::zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
         zval_addref_p(_pz as *mut zval);
     }
     if (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t != 0 as uint32_t {
@@ -13356,7 +13356,7 @@ pub unsafe extern "C" fn zend_update_static_property_ex(
         (*_z1).u1.type_info = _t;
         if !zend_verify_property_type(prop_info, &raw mut tmp, false) {
             let mut _pz_0: *mut zval = value;
-            if crate::zend_type_core::value_is_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int) {
+            if crate::zend_type_core::TypeFlags::new((*_pz_0).u1.v.type_flags).is_nonzero() {
                 zval_delref_p(_pz_0 as *mut zval);
             }
             return FAILURE;
@@ -14159,7 +14159,7 @@ unsafe extern "C" fn zend_assign_to_variable(
     mut strict: bool,
 ) -> *mut zval {
     let mut current_block_13: u64;
-    if (crate::zend_type_core::value_is_nonzero((*variable_ptr).u1.v.type_flags as ::core::ffi::c_int))
+    if (crate::zend_type_core::TypeFlags::new((*variable_ptr).u1.v.type_flags).is_nonzero())
     {
         let mut garbage: *mut zend_refcounted = ::core::ptr::null_mut::<zend_refcounted>();
         if zval_get_type(variable_ptr) as ::core::ffi::c_int == IS_REFERENCE {
@@ -14170,7 +14170,7 @@ unsafe extern "C" fn zend_assign_to_variable(
                 return zend_assign_to_typed_ref(variable_ptr, value, value_type, strict);
             }
             variable_ptr = &raw mut (*(*variable_ptr).value.ref_0).val as *mut zval;
-            if !(crate::zend_type_core::value_is_nonzero((*variable_ptr).u1.v.type_flags as ::core::ffi::c_int))
+            if !(crate::zend_type_core::TypeFlags::new((*variable_ptr).u1.v.type_flags).is_nonzero())
             {
                 current_block_13 = 8831408221741692167;
             } else {
@@ -14202,7 +14202,7 @@ unsafe extern "C" fn zend_safe_assign_to_variable_noref(
     mut variable_ptr: *mut zval,
     mut value: *mut zval,
 ) {
-    if crate::zend_type_core::value_is_nonzero((*variable_ptr).u1.v.type_flags as ::core::ffi::c_int) {
+    if crate::zend_type_core::TypeFlags::new((*variable_ptr).u1.v.type_flags).is_nonzero() {
         let mut ref_0: *mut zend_refcounted = (*variable_ptr).value.counted;
         let mut _z1: *mut zval = variable_ptr;
         let mut _z2: *const zval = value;

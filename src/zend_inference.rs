@@ -12568,7 +12568,7 @@ pub unsafe extern "C" fn zend_array_type_info(mut zv: *const zval) -> uint32_t {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut current_block_3: u64;
-    if crate::zend_type_core::value_is_nonzero((*zv).u1.v.type_flags as ::core::ffi::c_int) {
+    if crate::zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_nonzero() {
         current_block_3 = 6239978542346980191;
     } else {
         current_block_3 = 16559507199688588974;

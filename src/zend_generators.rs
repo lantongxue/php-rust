@@ -1743,7 +1743,7 @@ unsafe extern "C" fn zend_hash_index_add_new_ptr(
 }
 #[inline(always)]
 unsafe extern "C" fn i_zval_ptr_dtor(mut zval_ptr: *mut zval) {
-    if crate::zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int) {
+    if crate::zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero() {
         let mut ref_0: *mut zend_refcounted = (*zval_ptr).value.counted;
         if zend_gc_delref(&raw mut (*ref_0).gc) == 0 {
             rc_dtor_func(ref_0);
@@ -1760,7 +1760,7 @@ unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted) {
             as uint32_t)
     {
         let mut zv: *mut zval = &raw mut (*(ref_0 as *mut zend_reference)).val;
-        if !(crate::zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE))
+        if !(crate::zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_collectable())
         {
             return;
         }
@@ -1780,7 +1780,7 @@ unsafe extern "C" fn zend_get_gc_buffer_add_zval(
     mut gc_buffer: *mut zend_get_gc_buffer,
     mut zv: *mut zval,
 ) {
-    if crate::zend_type_core::value_is_nonzero((*zv).u1.v.type_flags as ::core::ffi::c_int) {
+    if crate::zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_nonzero() {
         if ((*gc_buffer).cur == (*gc_buffer).end)
         {
             zend_get_gc_buffer_grow(gc_buffer);
@@ -3639,7 +3639,7 @@ pub unsafe extern "C" fn zim_Generator_throw(
         return;
     }
     let mut _pz: *mut zval = exception;
-    if crate::zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+    if crate::zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
         zval_addref_p(_pz as *mut zval);
     }
     generator = (*execute_data).This.value.obj as *mut zend_generator;

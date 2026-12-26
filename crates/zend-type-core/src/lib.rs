@@ -6413,6 +6413,34 @@ impl TypeInfo {
     pub const fn with_gc_flags_set(self, mask: u32) -> Self {
         TypeInfo(self.0 | (mask & 0x3f0))
     }
+    /// Unmasked bit set/clear for GC header words whose flag
+    /// values are already shifted (GC_FLAGS_SHIFT is 0 in the
+    /// translated headers); exact `|=` / `&= !` semantics.
+    pub const fn with_bits_set(self, mask: u32) -> Self {
+        TypeInfo(self.0 | mask)
+    }
+    pub const fn with_bits_cleared(self, mask: u32) -> Self {
+        TypeInfo(self.0 & !mask)
+    }
+}
+
+/// Safe wrapper over a zval `u1.v.type_flags` byte (type-layer
+/// round 71): IS_TYPE_REFCOUNTED=1, IS_TYPE_COLLECTABLE=2,
+/// IS_TYPE_COPYABLE=4 above the type tag byte. The raw byte
+/// stays in the adapter layer; only bit decoding lives here.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub struct TypeFlags(pub u8);
+
+impl TypeFlags {
+    pub const fn new(bits: u8) -> Self { TypeFlags(bits) }
+    pub const fn bits(self) -> u8 { self.0 }
+    pub const fn is_nonzero(self) -> bool { self.0 != 0 }
+    pub const fn is_zero(self) -> bool { self.0 == 0 }
+    pub const fn is_refcounted(self) -> bool { self.0 & 1 != 0 }
+    pub const fn is_collectable(self) -> bool { self.0 & 2 != 0 }
+    pub const fn is_copyable(self) -> bool { self.0 & 4 != 0 }
+    pub const fn any_set(self, mask: u8) -> bool { self.0 & mask != 0 }
+    pub const fn are_clear(self, mask: u8) -> bool { self.0 & mask == 0 }
 }
 
 #[cfg(test)]
@@ -10023,7 +10051,7 @@ mod tests {
 
     #[test]
     fn type_info_cases() {
-        use crate::{TypeInfo, ZvalKind};
+        use crate::{TypeFlags, TypeInfo, ZvalKind};
         // IS_ARRAY_EX-style word: tag 7, refcounted flag above byte
         let ti = TypeInfo::new(7 | (1 << 8));
         assert_eq!(ti.type_tag(), 7);
@@ -10043,5 +10071,14 @@ mod tests {
         assert_eq!(TypeInfo::new(11).kind(), ZvalKind::ConstantAst);
         assert_eq!(TypeInfo::new(200).kind(), ZvalKind::Other(200));
         assert_eq!(TypeInfo::new(0x1234).with_type_tag(4).bits(), 0x1204);
+        assert_eq!(TypeInfo::new(6).with_bits_set(0x200).bits(), 6 | 0x200);
+        assert_eq!(TypeInfo::new(6 | 0x200).with_bits_cleared(0x200).bits(), 6);
+        assert!(TypeFlags::new(3).is_refcounted());
+        assert!(TypeFlags::new(3).is_collectable());
+        assert!(!TypeFlags::new(3).is_copyable());
+        assert!(TypeFlags::new(0).is_zero());
+        assert!(TypeFlags::new(4).is_nonzero());
+        assert!(TypeFlags::new(2).any_set(2));
+        assert!(TypeFlags::new(1).are_clear(2));
     }
 }

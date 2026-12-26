@@ -1937,7 +1937,7 @@ pub unsafe extern "C" fn zend_hash_str_find_ptr(
 }
 #[inline(always)]
 pub unsafe extern "C" fn i_zval_ptr_dtor(mut zval_ptr: *mut zval) {
-    if crate::zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int) {
+    if crate::zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero() {
         let mut ref_0: *mut zend_refcounted = (*zval_ptr).value.counted;
         if zend_gc_delref(&raw mut (*ref_0).gc) == 0 {
             rc_dtor_func(ref_0);
@@ -11637,7 +11637,7 @@ pub unsafe extern "C" fn zend_array_to_list(mut source: *const HashTable) -> *mu
                 entry = &raw mut (*(*entry).value.ref_0).val as *mut zval;
             }
             let mut _pz: *mut zval = entry;
-            if crate::zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+            if crate::zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                 zval_addref_p(_pz as *mut zval);
             }
             let mut _z1: *mut zval = __fill_val;
@@ -13258,7 +13258,7 @@ pub unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted)
             as uint32_t)
     {
         let mut zv: *mut zval = &raw mut (*(ref_0 as *mut zend_reference)).val;
-        if !(crate::zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE))
+        if !(crate::zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_collectable())
         {
             return;
         }

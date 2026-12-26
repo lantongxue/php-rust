@@ -1710,7 +1710,7 @@ unsafe extern "C" fn zend_hash_find_ptr(
 }
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
-    if crate::zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int)
+    if crate::zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero()
         && zval_delref_p(zval_ptr) == 0
     {
         rc_dtor_func((*zval_ptr).value.counted);
@@ -1721,7 +1721,7 @@ unsafe extern "C" fn zend_get_gc_buffer_add_zval(
     mut gc_buffer: *mut zend_get_gc_buffer,
     mut zv: *mut zval,
 ) {
-    if crate::zend_type_core::value_is_nonzero((*zv).u1.v.type_flags as ::core::ffi::c_int) {
+    if crate::zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_nonzero() {
         if ((*gc_buffer).cur == (*gc_buffer).end)
         {
             zend_get_gc_buffer_grow(gc_buffer);
@@ -2136,7 +2136,7 @@ unsafe extern "C" fn zho_build_properties_ex(
                         prop_value as *mut zval,
                     ) as *mut zval;
                     let mut _pz: *mut zval = tmp_1;
-                    if crate::zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+                    if crate::zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                         zval_addref_p(_pz as *mut zval);
                     }
                 }

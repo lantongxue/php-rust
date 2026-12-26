@@ -1425,7 +1425,7 @@ unsafe extern "C" fn zend_string_dup(
 }
 #[inline(always)]
 unsafe extern "C" fn i_zval_ptr_dtor(mut zval_ptr: *mut zval) {
-    if crate::zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int) {
+    if crate::zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero() {
         let mut ref_0: *mut zend_refcounted = (*zval_ptr).value.counted;
         if zend_gc_delref(&raw mut (*ref_0).gc) == 0 {
             rc_dtor_func(ref_0);
@@ -1582,7 +1582,7 @@ pub unsafe extern "C" fn zval_ptr_dtor(mut zval_ptr: *mut zval) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn zval_ptr_safe_dtor(mut zval_ptr: *mut zval) {
-    if crate::zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int) {
+    if crate::zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero() {
         let mut ref_0: *mut zend_refcounted = (*zval_ptr).value.counted;
         if zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t {
             (*zval_ptr).u1.type_info = IS_NULL as uint32_t;
@@ -1594,7 +1594,7 @@ pub unsafe extern "C" fn zval_ptr_safe_dtor(mut zval_ptr: *mut zval) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn zval_internal_ptr_dtor(mut zval_ptr: *mut zval) {
-    if crate::zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int) {
+    if crate::zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero() {
         let mut ref_0: *mut zend_refcounted = (*zval_ptr).value.counted;
         if zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t {
             if crate::zend_type_core::internal_dtor_is_string(zval_get_type(zval_ptr) as i32) {
@@ -1614,7 +1614,7 @@ pub unsafe extern "C" fn zval_internal_ptr_dtor(mut zval_ptr: *mut zval) {
 pub unsafe extern "C" fn zval_add_ref(mut p: *mut zval) {
     // pure-Rust line: decision in forbid zend-type-core.
     match crate::zend_type_core::add_ref_decision(
-        crate::zend_type_core::value_is_nonzero((*p).u1.v.type_flags as ::core::ffi::c_int),
+        crate::zend_type_core::TypeFlags::new((*p).u1.v.type_flags).is_nonzero(),
         zval_get_type(p) as i32,
         &|| zval_refcount_p(p),
     ) {
@@ -1672,7 +1672,7 @@ unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted) {
         as ::core::ffi::c_long != 0
     {
         let mut zv: *mut zval = &raw mut (*(ref_0 as *mut zend_reference)).val;
-        if !(crate::zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE))
+        if !(crate::zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_collectable())
         {
             return;
         }

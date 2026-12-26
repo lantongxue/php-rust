@@ -1592,7 +1592,7 @@ unsafe extern "C" fn zend_get_gc_buffer_add_zval(
     mut gc_buffer: *mut zend_get_gc_buffer,
     mut zv: *mut zval,
 ) {
-    if crate::zend_type_core::value_is_nonzero((*zv).u1.v.type_flags as ::core::ffi::c_int) {
+    if crate::zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_nonzero() {
         if ((*gc_buffer).cur == (*gc_buffer).end)
         {
             zend_get_gc_buffer_grow(gc_buffer);
@@ -2102,7 +2102,7 @@ unsafe extern "C" fn zend_fiber_cleanup(mut context: *mut zend_fiber_context) {
 }
 unsafe extern "C" fn zend_fiber_addref_callable(mut fiber: *mut zend_fiber) {
     let mut _pz: *mut zval = &raw mut (*fiber).fci.function_name;
-    if crate::zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+    if crate::zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
         zval_addref_p(_pz as *mut zval);
     }
     if crate::zend_type_core::ptr_is_present((*fiber).fci.object.is_null()) {

@@ -3085,7 +3085,7 @@ unsafe extern "C" fn zend_closure_call_magic(
                 name = (*_p).key as *mut zend_string;
                 named_param_zval = _z;
                 let mut _pz: *mut zval = named_param_zval;
-                if crate::zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+                if crate::zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                     zval_addref_p(_pz as *mut zval);
                 }
                 zend_hash_add_new(

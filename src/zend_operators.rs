@@ -2697,7 +2697,7 @@ unsafe extern "C" fn zend_array_release(mut array: *mut zend_array) {
 }
 #[inline(always)]
 unsafe extern "C" fn i_zval_ptr_dtor(mut zval_ptr: *mut zval) {
-    if crate::zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int) {
+    if crate::zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero() {
         let mut ref_0: *mut zend_refcounted = (*zval_ptr).value.counted;
         if zend_gc_delref(&raw mut (*ref_0).gc) == 0 {
             rc_dtor_func(ref_0);
@@ -2708,7 +2708,7 @@ unsafe extern "C" fn i_zval_ptr_dtor(mut zval_ptr: *mut zval) {
 }
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_str(mut zval_ptr: *mut zval) {
-    if crate::zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int)
+    if crate::zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero()
         && zval_delref_p(zval_ptr) == 0
     {
         _efree((*zval_ptr).value.str_0 as *mut ::core::ffi::c_void);
@@ -2723,7 +2723,7 @@ unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted) {
         as ::core::ffi::c_long != 0
     {
         let mut zv: *mut zval = &raw mut (*(ref_0 as *mut zend_reference)).val;
-        if !(crate::zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE))
+        if !(crate::zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_collectable())
         {
             return;
         }
@@ -7719,7 +7719,7 @@ unsafe extern "C" fn increment_string(mut str: *mut zval) -> bool {
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return true_0 != 0;
     }
-    if !(crate::zend_type_core::value_is_nonzero((*str).u1.v.type_flags as ::core::ffi::c_int)) {
+    if !(crate::zend_type_core::TypeFlags::new((*str).u1.v.type_flags).is_nonzero()) {
         (*str).value.str_0 = zend_string_init(
             &raw mut (*(*str).value.str_0).val as *mut ::core::ffi::c_char,
             (*(*str).value.str_0).len,

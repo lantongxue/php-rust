@@ -4839,7 +4839,7 @@ unsafe extern "C" fn validate_constant_array_argument(
                 val = &raw mut (*(*val).value.ref_0).val as *mut zval;
             }
             if zval_get_type(val) as ::core::ffi::c_int == IS_ARRAY
-                && crate::zend_type_core::value_is_nonzero((*val).u1.v.type_flags as ::core::ffi::c_int)
+                && crate::zend_type_core::TypeFlags::new((*val).u1.v.type_flags).is_nonzero()
             {
                 if crate::zend_type_core::flags_any_set(zval_gc_flags((*(*val).value.counted).gc.u.type_info), GC_PROTECTED as uint32_t)
                 {
@@ -4936,12 +4936,12 @@ unsafe extern "C" fn copy_constant_array(mut dst: *mut zval, mut src: *mut zval)
                 ) as *mut zval;
             }
             if zval_get_type(val) as ::core::ffi::c_int == IS_ARRAY {
-                if crate::zend_type_core::value_is_nonzero((*val).u1.v.type_flags as ::core::ffi::c_int) {
+                if crate::zend_type_core::TypeFlags::new((*val).u1.v.type_flags).is_nonzero() {
                     copy_constant_array(new_val, val);
                 }
             } else {
                 let mut _pz: *mut zval = val;
-                if crate::zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+                if crate::zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                     zval_addref_p(_pz as *mut zval);
                 }
             }
@@ -5123,7 +5123,7 @@ pub unsafe extern "C" fn zif_define(
     val_free.u1.type_info = IS_UNDEF as uint32_t;
     if crate::zend_type_core::define_array_decision(
         zval_get_type(val) as ::core::ffi::c_int == IS_ARRAY,
-        crate::zend_type_core::value_is_nonzero((*val).u1.v.type_flags as ::core::ffi::c_int),
+        crate::zend_type_core::TypeFlags::new((*val).u1.v.type_flags).is_nonzero(),
     ) == crate::zend_type_core::DefineArrayDecision::ValidateAndCopy
     {
         if true {
@@ -8842,7 +8842,7 @@ unsafe extern "C" fn debug_backtrace_get_args(
                         }
                     } else {
                         let mut _pz: *mut zval = &raw mut original_arg;
-                        if crate::zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+                        if crate::zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                             zval_addref_p(_pz as *mut zval);
                         }
                         let mut _z1_1: *mut zval = __fill_val;
@@ -8925,7 +8925,7 @@ unsafe extern "C" fn debug_backtrace_get_args(
                         }
                     } else {
                         let mut _pz_0: *mut zval = &raw mut original_arg_0;
-                        if crate::zend_type_core::value_is_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int)
+                        if crate::zend_type_core::TypeFlags::new((*_pz_0).u1.v.type_flags).is_nonzero()
                         {
                             zval_addref_p(_pz_0 as *mut zval);
                         }
@@ -9038,7 +9038,7 @@ unsafe extern "C" fn debug_backtrace_get_args(
                         }
                     } else {
                         let mut _pz_1: *mut zval = &raw mut original_arg_1;
-                        if crate::zend_type_core::value_is_nonzero((*_pz_1).u1.v.type_flags as ::core::ffi::c_int)
+                        if crate::zend_type_core::TypeFlags::new((*_pz_1).u1.v.type_flags).is_nonzero()
                         {
                             zval_addref_p(_pz_1 as *mut zval);
                         }

@@ -2774,7 +2774,7 @@ unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted) {
             as uint32_t)
     {
         let mut zv: *mut zval = &raw mut (*(ref_0 as *mut zend_reference)).val;
-        if !(crate::zend_type_core::flags_any_set((*zv).u1.v.type_flags as ::core::ffi::c_int, IS_TYPE_COLLECTABLE))
+        if !(crate::zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_collectable())
         {
             return;
         }
@@ -4510,7 +4510,7 @@ pub unsafe extern "C" fn zend_call_function(
                     }
                 } else {
                     let mut _pz: *mut zval = arg;
-                    if crate::zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+                    if crate::zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                         zval_addref_p(_pz as *mut zval);
                     }
                     let mut _ref: *mut zend_reference = (if false {
@@ -4748,7 +4748,7 @@ pub unsafe extern "C" fn zend_call_function(
                         }
                     } else {
                         let mut _pz_0: *mut zval = arg_0;
-                        if crate::zend_type_core::value_is_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int)
+                        if crate::zend_type_core::TypeFlags::new((*_pz_0).u1.v.type_flags).is_nonzero()
                         {
                             zval_addref_p(_pz_0 as *mut zval);
                         }

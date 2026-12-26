@@ -6272,7 +6272,7 @@ unsafe extern "C" fn zend_do_extended_stmt(mut result: *mut znode) {
     if crate::zend_type_core::ptr_is_present(result.is_null()) {
         if (*result).op_type as ::core::ffi::c_int == IS_CONST {
             let mut _pz: *mut zval = &raw mut (*result).u.constant;
-            if crate::zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+            if crate::zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                 zval_addref_p(_pz as *mut zval);
             }
         }
@@ -7095,7 +7095,7 @@ unsafe extern "C" fn zend_emit_jmp_null(mut obj_node: *mut znode, mut bp_type: u
         let mut _pz: *mut zval = (*compiler_globals.active_op_array)
             .literals
             .offset((*opline).op1.constant as isize);
-        if crate::zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+        if crate::zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
             zval_addref_p(_pz as *mut zval);
         }
     }
@@ -7139,7 +7139,7 @@ unsafe extern "C" fn zend_compile_memoized_expr(mut result: *mut znode, mut expr
         } else {
             if (*result).op_type as ::core::ffi::c_int == IS_CONST {
                 let mut _pz: *mut zval = &raw mut (*result).u.constant;
-                if crate::zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+                if crate::zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                     zval_addref_p(_pz as *mut zval);
                 }
             }
@@ -7160,7 +7160,7 @@ unsafe extern "C" fn zend_compile_memoized_expr(mut result: *mut znode, mut expr
         *result = *memoized_result_0;
         if (*result).op_type as ::core::ffi::c_int == IS_CONST {
             let mut _pz_0: *mut zval = &raw mut (*result).u.constant;
-            if crate::zend_type_core::value_is_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int) {
+            if crate::zend_type_core::TypeFlags::new((*_pz_0).u1.v.type_flags).is_nonzero() {
                 zval_addref_p(_pz_0 as *mut zval);
             }
         }
@@ -8288,7 +8288,7 @@ unsafe extern "C" fn zend_compile_list_assign(
                 }
                 if (*expr_node).op_type as ::core::ffi::c_int == IS_CONST {
                     let mut _pz: *mut zval = &raw mut (*expr_node).u.constant;
-                    if crate::zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+                    if crate::zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                         zval_addref_p(_pz as *mut zval);
                     }
                 }
@@ -12082,7 +12082,7 @@ unsafe extern "C" fn zend_compile_static_var(mut ast: *mut zend_ast) {
             &raw mut executor_globals.uninitialized_zval
         };
         let mut _pz: *mut zval = value_zv;
-        if crate::zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+        if crate::zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
             zval_addref_p(_pz as *mut zval);
         }
         zend_compile_static_var_common(var_name, value_zv, ZEND_BIND_REF as uint32_t);
@@ -13427,7 +13427,7 @@ unsafe extern "C" fn zend_compile_switch(mut ast: *mut zend_ast) {
             let mut _pz: *mut zval = (*compiler_globals.active_op_array)
                 .literals
                 .offset((*opline).op1.constant as isize);
-            if crate::zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+            if crate::zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                 zval_addref_p(_pz as *mut zval);
             }
         }
@@ -13504,7 +13504,7 @@ unsafe extern "C" fn zend_compile_switch(mut ast: *mut zend_ast) {
                     let mut _pz_0: *mut zval = (*compiler_globals.active_op_array)
                         .literals
                         .offset((*opline).op1.constant as isize);
-                    if crate::zend_type_core::value_is_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int) {
+                    if crate::zend_type_core::TypeFlags::new((*_pz_0).u1.v.type_flags).is_nonzero() {
                         zval_addref_p(_pz_0 as *mut zval);
                     }
                 }
@@ -13915,7 +13915,7 @@ unsafe extern "C" fn zend_compile_match(mut result: *mut znode, mut ast: *mut ze
             let mut _pz: *mut zval = (*compiler_globals.active_op_array)
                 .literals
                 .offset((*opline).op1.constant as isize);
-            if crate::zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+            if crate::zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                 zval_addref_p(_pz as *mut zval);
             }
         }
@@ -13975,7 +13975,7 @@ unsafe extern "C" fn zend_compile_match(mut result: *mut znode, mut ast: *mut ze
                         let mut _pz_0: *mut zval = (*compiler_globals.active_op_array)
                             .literals
                             .offset((*opline_0).op1.constant as isize);
-                        if crate::zend_type_core::value_is_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int)
+                        if crate::zend_type_core::TypeFlags::new((*_pz_0).u1.v.type_flags).is_nonzero()
                         {
                             zval_addref_p(_pz_0 as *mut zval);
                         }
@@ -14024,7 +14024,7 @@ unsafe extern "C" fn zend_compile_match(mut result: *mut znode, mut ast: *mut ze
             let mut _pz_1: *mut zval = (*compiler_globals.active_op_array)
                 .literals
                 .offset((*opline_2).op1.constant as isize);
-            if crate::zend_type_core::value_is_nonzero((*_pz_1).u1.v.type_flags as ::core::ffi::c_int) {
+            if crate::zend_type_core::TypeFlags::new((*_pz_1).u1.v.type_flags).is_nonzero() {
                 zval_addref_p(_pz_1 as *mut zval);
             }
         }
@@ -20657,7 +20657,7 @@ unsafe extern "C" fn zend_try_ct_eval_array(mut result: *mut zval, mut ast: *mut
                             return crate::zend_type_core::c_bool_is_true(0);
                         }
                         let mut _pz: *mut zval = val;
-                        if crate::zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+                        if crate::zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                             zval_addref_p(_pz as *mut zval);
                         }
                     }
@@ -20673,7 +20673,7 @@ unsafe extern "C" fn zend_try_ct_eval_array(mut result: *mut zval, mut ast: *mut
             }
         } else {
             let mut _pz_0: *mut zval = value;
-            if crate::zend_type_core::value_is_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int) {
+            if crate::zend_type_core::TypeFlags::new((*_pz_0).u1.v.type_flags).is_nonzero() {
                 zval_addref_p(_pz_0 as *mut zval);
             }
             key_ast = *(&raw mut (*elem_ast_0).child as *mut *mut zend_ast)
@@ -24912,7 +24912,7 @@ unsafe extern "C" fn zend_arena_alloc(
 }
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
-    if crate::zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int)
+    if crate::zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero()
         && zval_delref_p(zval_ptr as *mut zval) == 0
     {
         rc_dtor_func((*zval_ptr).value.counted);
@@ -24920,7 +24920,7 @@ unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
 }
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_str(mut zval_ptr: *mut zval) {
-    if crate::zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int)
+    if crate::zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero()
         && zval_delref_p(zval_ptr as *mut zval) == 0
     {
         _efree((*zval_ptr).value.str_0 as *mut ::core::ffi::c_void);

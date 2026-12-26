@@ -1581,7 +1581,7 @@ unsafe extern "C" fn zend_get_gc_buffer_add_zval(
     mut gc_buffer: *mut zend_get_gc_buffer,
     mut zv: *mut zval,
 ) {
-    if crate::zend_type_core::value_is_nonzero((*zv).u1.v.type_flags as ::core::ffi::c_int) {
+    if crate::zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_nonzero() {
         if ((*gc_buffer).cur == (*gc_buffer).end)
         {
             zend_get_gc_buffer_grow(gc_buffer);
@@ -2716,7 +2716,7 @@ unsafe extern "C" fn zend_weakmap_write_dimension(
     let mut obj_addr: *mut zend_object = (*offset).value.obj as *mut zend_object;
     let mut obj_key: zend_ulong = zend_object_to_weakref_key(obj_addr);
     let mut _pz: *mut zval = value;
-    if crate::zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+    if crate::zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
         zval_addref_p(_pz as *mut zval);
     }
     let mut zv: *mut zval = zend_hash_index_find(&raw mut (*wm).ht, obj_key) as *mut zval;
@@ -2949,7 +2949,7 @@ unsafe extern "C" fn zend_weakmap_get_properties_for(
                 obj,
             );
             let mut _pz: *mut zval = val;
-            if crate::zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+            if crate::zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                 zval_addref_p(_pz as *mut zval);
             }
             add_assoc_zval(
