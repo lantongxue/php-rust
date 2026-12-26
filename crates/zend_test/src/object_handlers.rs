@@ -910,11 +910,7 @@ pub struct C2RustUnnamed_14 {
     pub prop_info: *const zend_property_info,
 }
 pub type zend_ast_ref = _zend_ast_ref;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ast_ref {
-    pub gc: zend_refcounted_h,
-}
+pub type _zend_ast_ref = php_zend_layout::ZendAstRef;
 pub type zend_reference = _zend_reference;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -933,11 +929,7 @@ pub type uintptr_t = usize;
 pub type zend_resource = _zend_resource;
 pub type _zend_resource = php_zend_layout::ZendResource;
 pub type zend_refcounted = _zend_refcounted;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_refcounted {
-    pub gc: zend_refcounted_h,
-}
+pub type _zend_refcounted = php_zend_layout::ZendRefcounted;
 pub type zend_string_init_interned_func_t = Option<
     unsafe extern "C" fn(*const ::core::ffi::c_char, size_t, bool) -> *mut zend_string,
 >;
