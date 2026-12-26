@@ -4569,8 +4569,7 @@ unsafe extern "C" fn mb_convert_buf_result(
     if enc == &raw const mbfl_encoding_utf8
         && (*buf).error_mode != MBFL_OUTPUTFILTER_ILLEGAL_MODE_BADUTF8 as ::core::ffi::c_uint
     {
-        (*ret).gc.u.type_info |=
-            (((1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int) << GC_FLAGS_SHIFT) as uint32_t;
+        (*ret).gc.u.type_info = php_zend_type_core::TypeInfo::new((*ret).gc.u.type_info).with_bits_set(1 << 9).bits();
     }
     return ret;
 }
@@ -9628,9 +9627,7 @@ pub unsafe extern "C" fn zif_mb_substr_count(
             if php_zend_type_core::value_is_zero(num_errors)
                 && php_zend_type_core::flags_are_clear(zval_gc_flags((*haystack).gc.u.type_info), IS_STR_INTERNED as uint32_t)
             {
-                (*haystack).gc.u.type_info |= (((1 as ::core::ffi::c_int)
-                    << 9 as ::core::ffi::c_int)
-                    << GC_FLAGS_SHIFT) as uint32_t;
+                (*haystack).gc.u.type_info = php_zend_type_core::TypeInfo::new((*haystack).gc.u.type_info).with_bits_set(1 << 9).bits();
             }
         }
         if php_zend_type_core::flags_any_set(zval_gc_flags((*needle).gc.u.type_info), IS_STR_VALID_UTF8 as uint32_t) {
@@ -9649,8 +9646,7 @@ pub unsafe extern "C" fn zif_mb_substr_count(
             if php_zend_type_core::value_is_zero(num_errors_0)
                 && php_zend_type_core::flags_are_clear(zval_gc_flags((*needle).gc.u.type_info), IS_STR_INTERNED as uint32_t)
             {
-                (*needle).gc.u.type_info |= (((1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int)
-                    << GC_FLAGS_SHIFT) as uint32_t;
+                (*needle).gc.u.type_info = php_zend_type_core::TypeInfo::new((*needle).gc.u.type_info).with_bits_set(1 << 9).bits();
             }
         }
     } else {
@@ -11001,8 +10997,7 @@ pub unsafe extern "C" fn php_mb_convert_encoding_recursive(
         return ::core::ptr::null_mut::<HashTable>();
     }
     if php_zend_type_core::flags_are_clear(zval_gc_flags((*input).gc.u.type_info), GC_IMMUTABLE as uint32_t) {
-        (*input).gc.u.type_info |=
-            (((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT) as uint32_t;
+        (*input).gc.u.type_info = php_zend_type_core::TypeInfo::new((*input).gc.u.type_info).with_bits_set(1 << 5).bits();
     }
     output = if false {
         if zend_hash_num_elements(input) <= HT_MIN_SIZE as uint32_t {
@@ -11126,10 +11121,7 @@ pub unsafe extern "C" fn php_mb_convert_encoding_recursive(
                                     }
                                     if php_zend_type_core::flags_are_clear(zval_gc_flags((*input).gc.u.type_info), GC_IMMUTABLE as uint32_t)
                                     {
-                                        (*input).gc.u.type_info &= !(((1 as ::core::ffi::c_int)
-                                            << 5 as ::core::ffi::c_int)
-                                            << GC_FLAGS_SHIFT)
-                                            as uint32_t;
+                                        (*input).gc.u.type_info = php_zend_type_core::TypeInfo::new((*input).gc.u.type_info).with_bits_cleared(1 << 5).bits();
                                     }
                                     zend_array_destroy(output);
                                     return ::core::ptr::null_mut::<HashTable>();
@@ -13876,9 +13868,7 @@ unsafe extern "C" fn mb_recursive_count_strings(mut var: *mut zval) -> uint64_t 
             {
                 return count;
             }
-            (*(*var).value.counted).gc.u.type_info |=
-                (((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                    as uint32_t;
+            (*(*var).value.counted).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*var).value.counted).gc.u.type_info).with_bits_set(1 << 5).bits();
         }
         let mut ht: *mut HashTable = if zval_get_type(var) as ::core::ffi::c_int == IS_ARRAY {
             (*var).value.arr as *mut HashTable
@@ -13968,9 +13958,7 @@ unsafe extern "C" fn mb_recursive_find_strings(
             {
                 return php_zend_type_core::value_is_nonzero(true_0);
             }
-            (*(*var).value.counted).gc.u.type_info |=
-                (((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                    as uint32_t;
+            (*(*var).value.counted).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*var).value.counted).gc.u.type_info).with_bits_set(1 << 5).bits();
         }
         let mut ht: *mut HashTable = if zval_get_type(var) as ::core::ffi::c_int == IS_ARRAY {
             (*var).value.arr as *mut HashTable
@@ -14022,9 +14010,7 @@ unsafe extern "C" fn mb_recursive_find_strings(
                     entry = _z;
                     if mb_recursive_find_strings(entry, val_list, len_list, count) {
                         if php_zend_type_core::TypeFlags::new((*var).u1.v.type_flags).is_nonzero() {
-                            (*(*var).value.counted).gc.u.type_info &=
-                                !(((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int)
-                                    << GC_FLAGS_SHIFT) as uint32_t;
+                            (*(*var).value.counted).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*var).value.counted).gc.u.type_info).with_bits_cleared(1 << 5).bits();
                             return php_zend_type_core::value_is_nonzero(true_0);
                         }
                     }
@@ -14097,8 +14083,7 @@ unsafe extern "C" fn mb_recursive_convert_variable(
                 return php_zend_type_core::value_is_nonzero(true_0);
             }
             if php_zend_type_core::flags_are_clear(zval_gc_flags((*ht).gc.u.type_info), GC_IMMUTABLE as uint32_t) {
-                (*ht).gc.u.type_info |= (((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int)
-                    << GC_FLAGS_SHIFT) as uint32_t;
+                (*ht).gc.u.type_info = php_zend_type_core::TypeInfo::new((*ht).gc.u.type_info).with_bits_set(1 << 5).bits();
             }
         }
         if zval_get_type(var) as ::core::ffi::c_int == IS_ARRAY {
@@ -14120,8 +14105,7 @@ unsafe extern "C" fn mb_recursive_convert_variable(
                 && php_zend_type_core::flags_are_clear(zval_gc_flags((*ht).gc.u.type_info), GC_PROTECTED as uint32_t)
             {
                 if php_zend_type_core::flags_are_clear(zval_gc_flags((*ht).gc.u.type_info), GC_IMMUTABLE as uint32_t) {
-                    (*ht).gc.u.type_info |= (((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int)
-                        << GC_FLAGS_SHIFT) as uint32_t;
+                    (*ht).gc.u.type_info = php_zend_type_core::TypeInfo::new((*ht).gc.u.type_info).with_bits_set(1 << 5).bits();
                 }
             }
         }
@@ -14163,19 +14147,13 @@ unsafe extern "C" fn mb_recursive_convert_variable(
                     if mb_recursive_convert_variable(entry, from_encoding, to_encoding) {
                         if php_zend_type_core::ptr_is_present(ht.is_null()) && ht != orig_ht {
                             if php_zend_type_core::flags_are_clear(zval_gc_flags((*ht).gc.u.type_info), GC_IMMUTABLE as uint32_t) {
-                                (*ht).gc.u.type_info &= !(((1 as ::core::ffi::c_int)
-                                    << 5 as ::core::ffi::c_int)
-                                    << GC_FLAGS_SHIFT)
-                                    as uint32_t;
+                                (*ht).gc.u.type_info = php_zend_type_core::TypeInfo::new((*ht).gc.u.type_info).with_bits_cleared(1 << 5).bits();
                             }
                         }
                         if php_zend_type_core::ptr_is_present(orig_ht.is_null()) {
                             if php_zend_type_core::flags_are_clear(zval_gc_flags((*orig_ht).gc.u.type_info), GC_IMMUTABLE as uint32_t)
                             {
-                                (*orig_ht).gc.u.type_info &= !(((1 as ::core::ffi::c_int)
-                                    << 5 as ::core::ffi::c_int)
-                                    << GC_FLAGS_SHIFT)
-                                    as uint32_t;
+                                (*orig_ht).gc.u.type_info = php_zend_type_core::TypeInfo::new((*orig_ht).gc.u.type_info).with_bits_cleared(1 << 5).bits();
                             }
                         }
                         return php_zend_type_core::value_is_nonzero(true_0);
@@ -14187,15 +14165,12 @@ unsafe extern "C" fn mb_recursive_convert_variable(
         }
         if php_zend_type_core::ptr_is_present(ht.is_null()) && ht != orig_ht {
             if php_zend_type_core::flags_are_clear(zval_gc_flags((*ht).gc.u.type_info), GC_IMMUTABLE as uint32_t) {
-                (*ht).gc.u.type_info &= !(((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int)
-                    << GC_FLAGS_SHIFT) as uint32_t;
+                (*ht).gc.u.type_info = php_zend_type_core::TypeInfo::new((*ht).gc.u.type_info).with_bits_cleared(1 << 5).bits();
             }
         }
         if php_zend_type_core::ptr_is_present(orig_ht.is_null()) {
             if php_zend_type_core::flags_are_clear(zval_gc_flags((*orig_ht).gc.u.type_info), GC_IMMUTABLE as uint32_t) {
-                (*orig_ht).gc.u.type_info &= !(((1 as ::core::ffi::c_int)
-                    << 5 as ::core::ffi::c_int)
-                    << GC_FLAGS_SHIFT) as uint32_t;
+                (*orig_ht).gc.u.type_info = php_zend_type_core::TypeInfo::new((*orig_ht).gc.u.type_info).with_bits_cleared(1 << 5).bits();
             }
         }
     }
@@ -16838,8 +16813,7 @@ unsafe extern "C" fn mb_check_str_encoding(
         if php_zend_type_core::value_is_nonzero(result as ::core::ffi::c_int)
             && php_zend_type_core::flags_are_clear(zval_gc_flags((*str).gc.u.type_info), IS_STR_INTERNED as uint32_t)
         {
-            (*str).gc.u.type_info |= (((1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int)
-                << GC_FLAGS_SHIFT) as uint32_t;
+            (*str).gc.u.type_info = php_zend_type_core::TypeInfo::new((*str).gc.u.type_info).with_bits_set(1 << 9).bits();
         }
         return result;
     } else {
@@ -16870,8 +16844,7 @@ unsafe extern "C" fn php_mb_check_encoding_recursive(
         return php_zend_type_core::value_is_nonzero(false_0);
     }
     if php_zend_type_core::flags_are_clear(zval_gc_flags((*vars).gc.u.type_info), GC_IMMUTABLE as uint32_t) {
-        (*vars).gc.u.type_info |=
-            (((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT) as uint32_t;
+        (*vars).gc.u.type_info = php_zend_type_core::TypeInfo::new((*vars).gc.u.type_info).with_bits_set(1 << 5).bits();
     }
     let mut __ht: *const HashTable = vars;
     let mut __h: zend_ulong = 0;
@@ -16937,10 +16910,7 @@ unsafe extern "C" fn php_mb_check_encoding_recursive(
                         {
                             if php_zend_type_core::flags_are_clear(zval_gc_flags((*vars).gc.u.type_info), GC_IMMUTABLE as uint32_t)
                             {
-                                (*vars).gc.u.type_info &= !(((1 as ::core::ffi::c_int)
-                                    << 5 as ::core::ffi::c_int)
-                                    << GC_FLAGS_SHIFT)
-                                    as uint32_t;
+                                (*vars).gc.u.type_info = php_zend_type_core::TypeInfo::new((*vars).gc.u.type_info).with_bits_cleared(1 << 5).bits();
                             }
                             return php_zend_type_core::value_is_nonzero(false_0);
                         }

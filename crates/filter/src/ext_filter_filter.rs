@@ -3682,9 +3682,7 @@ unsafe extern "C" fn php_zval_filter_recursive(
         {
             return;
         }
-        (*(*value).value.counted).gc.u.type_info
-            |= (((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                as uint32_t;
+        (*(*value).value.counted).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*value).value.counted).gc.u.type_info).with_bits_set(1 << 5).bits();
         let mut __ht: *const HashTable = (*value).value.arr;
         let mut _count: uint32_t = (*__ht).nNumUsed;
         let mut _size: size_t = (::core::mem::size_of::<zval>() as size_t)
@@ -3721,9 +3719,7 @@ unsafe extern "C" fn php_zval_filter_recursive(
                     }
                     php_zval_filter_recursive(element, filter, flags, options, charset);
                     if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
-                        (*(*value).value.counted).gc.u.type_info
-                            &= !(((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int)
-                                << GC_FLAGS_SHIFT) as uint32_t;
+                        (*(*value).value.counted).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*value).value.counted).gc.u.type_info).with_bits_cleared(1 << 5).bits();
                         return;
                     }
                 } else {
@@ -3733,9 +3729,7 @@ unsafe extern "C" fn php_zval_filter_recursive(
             _z = (_z as *mut ::core::ffi::c_char).offset(_size as isize) as *mut zval;
             _count = _count.wrapping_sub(1);
         }
-        (*(*value).value.counted).gc.u.type_info
-            &= !(((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int)
-                << GC_FLAGS_SHIFT) as uint32_t;
+        (*(*value).value.counted).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*value).value.counted).gc.u.type_info).with_bits_cleared(1 << 5).bits();
     } else {
         php_zval_filter(value, filter, flags, options, charset);
     };

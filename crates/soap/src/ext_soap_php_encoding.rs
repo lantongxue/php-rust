@@ -9150,18 +9150,14 @@ unsafe extern "C" fn to_xml_object(
                 if php_zend_type_core::ptr_is_present(prop.is_null()) {
                     if php_zend_type_core::flags_are_clear(zval_gc_flags((*prop).gc.u.type_info), GC_IMMUTABLE as uint32_t)
                     {
-                        (*prop).gc.u.type_info
-                            |= (((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int)
-                                << GC_FLAGS_SHIFT) as uint32_t;
+                        (*prop).gc.u.type_info = php_zend_type_core::TypeInfo::new((*prop).gc.u.type_info).with_bits_set(1 << 5).bits();
                     }
                 }
                 xmlParam = master_to_xml((*sdlType).encode, data, style, parent);
                 if php_zend_type_core::ptr_is_present(prop.is_null()) {
                     if php_zend_type_core::flags_are_clear(zval_gc_flags((*prop).gc.u.type_info), GC_IMMUTABLE as uint32_t)
                     {
-                        (*prop).gc.u.type_info
-                            &= !(((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int)
-                                << GC_FLAGS_SHIFT) as uint32_t;
+                        (*prop).gc.u.type_info = php_zend_type_core::TypeInfo::new((*prop).gc.u.type_info).with_bits_cleared(1 << 5).bits();
                     }
                 }
             } else {
@@ -9695,9 +9691,7 @@ unsafe extern "C" fn add_xml_array_elements(
         }
         if php_zend_type_core::flags_are_clear(zval_gc_flags((*(*data).value.arr).gc.u.type_info), GC_IMMUTABLE as uint32_t)
         {
-            (*(*data).value.arr).gc.u.type_info
-                |= (((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int)
-                    << GC_FLAGS_SHIFT) as uint32_t;
+            (*(*data).value.arr).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*data).value.arr).gc.u.type_info).with_bits_set(1 << 5).bits();
         }
         let mut __ht: *const HashTable = (*data).value.arr;
         let mut __h: zend_ulong = 0;
@@ -9830,9 +9824,7 @@ unsafe extern "C" fn add_xml_array_elements(
         }
         if php_zend_type_core::flags_are_clear(zval_gc_flags((*(*data).value.arr).gc.u.type_info), GC_IMMUTABLE as uint32_t)
         {
-            (*(*data).value.arr).gc.u.type_info
-                &= !(((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int)
-                    << GC_FLAGS_SHIFT) as uint32_t;
+            (*(*data).value.arr).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*data).value.arr).gc.u.type_info).with_bits_cleared(1 << 5).bits();
         }
     } else {
         j = 0 as ::core::ffi::c_int;
@@ -11659,9 +11651,7 @@ unsafe extern "C" fn to_xml_map(
         }
         if php_zend_type_core::flags_are_clear(zval_gc_flags((*(*data).value.arr).gc.u.type_info), GC_IMMUTABLE as uint32_t)
         {
-            (*(*data).value.arr).gc.u.type_info
-                |= (((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int)
-                    << GC_FLAGS_SHIFT) as uint32_t;
+            (*(*data).value.arr).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*data).value.arr).gc.u.type_info).with_bits_set(1 << 5).bits();
         }
         let mut __ht: *const HashTable = (*data).value.arr;
         let mut __h: zend_ulong = 0;
@@ -11773,9 +11763,7 @@ unsafe extern "C" fn to_xml_map(
         }
         if php_zend_type_core::flags_are_clear(zval_gc_flags((*(*data).value.arr).gc.u.type_info), GC_IMMUTABLE as uint32_t)
         {
-            (*(*data).value.arr).gc.u.type_info
-                &= !(((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int)
-                    << GC_FLAGS_SHIFT) as uint32_t;
+            (*(*data).value.arr).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*data).value.arr).gc.u.type_info).with_bits_cleared(1 << 5).bits();
         }
     }
     if style == SOAP_ENCODED as ::core::ffi::c_int {

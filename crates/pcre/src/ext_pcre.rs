@@ -5664,9 +5664,7 @@ pub unsafe extern "C" fn php_pcre_match_impl(
                     && php_zend_type_core::flags_are_clear(zval_gc_flags((*subject_str).gc.u.type_info), IS_STR_INTERNED as uint32_t)
                     && php_zend_type_core::value_is_zero(orig_start_offset)
                 {
-                    (*subject_str).gc.u.type_info |=
-                        (((1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                            as uint32_t;
+                    (*subject_str).gc.u.type_info = php_zend_type_core::TypeInfo::new((*subject_str).gc.u.type_info).with_bits_set(1 << 9).bits();
                 }
                 let mut __z_5: *mut zval = return_value;
                 (*__z_5).value.lval = matched as zend_long;

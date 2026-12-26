@@ -6397,16 +6397,10 @@ unsafe extern "C" fn zend_file_cache_unserialize_op_array(
                                     | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int)
                                     << GC_FLAGS_SHIFT) as uint32_t;
                         } else {
-                            (**p_1).gc.u.type_info |=
-                                (((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int)
-                                    << GC_FLAGS_SHIFT) as uint32_t;
-                            (**p_1).gc.u.type_info &=
-                                !(((1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int)
-                                    << GC_FLAGS_SHIFT) as uint32_t;
+                            (**p_1).gc.u.type_info = php_zend_type_core::TypeInfo::new((**p_1).gc.u.type_info).with_bits_set(1 << 6).bits();
+                            (**p_1).gc.u.type_info = php_zend_type_core::TypeInfo::new((**p_1).gc.u.type_info).with_bits_cleared(1 << 8).bits();
                         }
-                        (**p_1).gc.u.type_info &=
-                            !(((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int)
-                                << GC_FLAGS_SHIFT) as uint32_t;
+                        (**p_1).gc.u.type_info = php_zend_type_core::TypeInfo::new((**p_1).gc.u.type_info).with_bits_cleared(1 << 5).bits();
                     }
                 }
             }

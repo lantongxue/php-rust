@@ -1889,8 +1889,7 @@ unsafe extern "C" fn php_json_encode_array(
         }
         if php_zend_type_core::ptr_is_present(obj.is_null()) {
             if php_zend_type_core::flags_are_clear(zval_gc_flags((*obj).gc.u.type_info), GC_IMMUTABLE as uint32_t) {
-                (*obj).gc.u.type_info |= (((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int)
-                    << GC_FLAGS_SHIFT) as uint32_t;
+                (*obj).gc.u.type_info = php_zend_type_core::TypeInfo::new((*obj).gc.u.type_info).with_bits_set(1 << 5).bits();
             }
         }
         smart_str_appendc(buf, '{' as i32 as ::core::ffi::c_char);
@@ -1940,10 +1939,7 @@ unsafe extern "C" fn php_json_encode_array(
                                 if php_zend_type_core::ptr_is_present(obj.is_null()) {
                                     if php_zend_type_core::flags_are_clear(zval_gc_flags((*obj).gc.u.type_info), GC_IMMUTABLE as uint32_t)
                                     {
-                                        (*obj).gc.u.type_info &= !(((1 as ::core::ffi::c_int)
-                                            << 5 as ::core::ffi::c_int)
-                                            << GC_FLAGS_SHIFT)
-                                            as uint32_t;
+                                        (*obj).gc.u.type_info = php_zend_type_core::TypeInfo::new((*obj).gc.u.type_info).with_bits_cleared(1 << 5).bits();
                                     }
                                 }
                                 return FAILURE;
@@ -1966,10 +1962,7 @@ unsafe extern "C" fn php_json_encode_array(
                             if php_zend_type_core::ptr_is_present(obj.is_null()) {
                                 if php_zend_type_core::flags_are_clear(zval_gc_flags((*obj).gc.u.type_info), GC_IMMUTABLE as uint32_t)
                                 {
-                                    (*obj).gc.u.type_info &= !(((1 as ::core::ffi::c_int)
-                                        << 5 as ::core::ffi::c_int)
-                                        << GC_FLAGS_SHIFT)
-                                        as uint32_t;
+                                    (*obj).gc.u.type_info = php_zend_type_core::TypeInfo::new((*obj).gc.u.type_info).with_bits_cleared(1 << 5).bits();
                                 }
                             }
                             return FAILURE;
@@ -1981,8 +1974,7 @@ unsafe extern "C" fn php_json_encode_array(
         }
         if php_zend_type_core::ptr_is_present(obj.is_null()) {
             if php_zend_type_core::flags_are_clear(zval_gc_flags((*obj).gc.u.type_info), GC_IMMUTABLE as uint32_t) {
-                (*obj).gc.u.type_info &= !(((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int)
-                    << GC_FLAGS_SHIFT) as uint32_t;
+                (*obj).gc.u.type_info = php_zend_type_core::TypeInfo::new((*obj).gc.u.type_info).with_bits_cleared(1 << 5).bits();
             }
         }
         if (*encoder).depth > (*encoder).max_depth {
@@ -2025,9 +2017,7 @@ unsafe extern "C" fn php_json_encode_array(
     }
     if php_zend_type_core::ptr_is_present(recursion_rc.is_null()) {
         if php_zend_type_core::flags_are_clear(zval_gc_flags((*recursion_rc).gc.u.type_info), GC_IMMUTABLE as uint32_t) {
-            (*recursion_rc).gc.u.type_info |= (((1 as ::core::ffi::c_int)
-                << 5 as ::core::ffi::c_int)
-                << GC_FLAGS_SHIFT) as uint32_t;
+            (*recursion_rc).gc.u.type_info = php_zend_type_core::TypeInfo::new((*recursion_rc).gc.u.type_info).with_bits_set(1 << 5).bits();
         }
     }
     if !encode_as_object {
@@ -2257,10 +2247,7 @@ unsafe extern "C" fn php_json_encode_array(
                             if php_zend_type_core::ptr_is_present(recursion_rc.is_null()) {
                                 if php_zend_type_core::flags_are_clear(zval_gc_flags((*recursion_rc).gc.u.type_info), GC_IMMUTABLE as uint32_t)
                                 {
-                                    (*recursion_rc).gc.u.type_info &= !(((1 as ::core::ffi::c_int)
-                                        << 5 as ::core::ffi::c_int)
-                                        << GC_FLAGS_SHIFT)
-                                        as uint32_t;
+                                    (*recursion_rc).gc.u.type_info = php_zend_type_core::TypeInfo::new((*recursion_rc).gc.u.type_info).with_bits_cleared(1 << 5).bits();
                                 }
                             }
                             if php_zend_type_core::ptr_is_present(prop_ht.is_null()) {
@@ -2278,9 +2265,7 @@ unsafe extern "C" fn php_json_encode_array(
     }
     if php_zend_type_core::ptr_is_present(recursion_rc.is_null()) {
         if php_zend_type_core::flags_are_clear(zval_gc_flags((*recursion_rc).gc.u.type_info), GC_IMMUTABLE as uint32_t) {
-            (*recursion_rc).gc.u.type_info &= !(((1 as ::core::ffi::c_int)
-                << 5 as ::core::ffi::c_int)
-                << GC_FLAGS_SHIFT) as uint32_t;
+            (*recursion_rc).gc.u.type_info = php_zend_type_core::TypeInfo::new((*recursion_rc).gc.u.type_info).with_bits_cleared(1 << 5).bits();
         }
     }
     if (*encoder).depth > (*encoder).max_depth {

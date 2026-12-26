@@ -514,8 +514,7 @@ unsafe extern "C" fn mb_convert_buf_result(
     if enc == &raw const mbfl_encoding_utf8
         && (*buf).error_mode != MBFL_OUTPUTFILTER_ILLEGAL_MODE_BADUTF8 as ::core::ffi::c_uint
     {
-        (*ret).gc.u.type_info |=
-            (((1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int) << GC_FLAGS_SHIFT) as uint32_t;
+        (*ret).gc.u.type_info = php_zend_type_core::TypeInfo::new((*ret).gc.u.type_info).with_bits_set(1 << 9).bits();
     }
     return ret;
 }

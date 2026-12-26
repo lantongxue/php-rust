@@ -2135,8 +2135,7 @@ pub unsafe extern "C" fn zend_interned_strings_init() {
             strlen(known_strings[i_0 as usize]),
             true_0 != 0,
         );
-        (**zend_known_strings.offset(i_0 as isize)).gc.u.type_info |=
-            (((1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int) << GC_FLAGS_SHIFT) as uint32_t;
+        (**zend_known_strings.offset(i_0 as isize)).gc.u.type_info = crate::zend_type_core::TypeInfo::new((**zend_known_strings.offset(i_0 as isize)).gc.u.type_info).with_bits_set(1 << 9).bits();
         i_0 = i_0.wrapping_add(1);
     }
 }
@@ -2226,9 +2225,7 @@ pub unsafe extern "C" fn zend_add_interned_string(
         u2: C2RustUnnamed { next: 0 },
     };
     zend_gc_set_refcount(&raw mut (*str).gc, 1 as uint32_t);
-    (*str).gc.u.type_info |= (((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
-        | flags)
-        << GC_FLAGS_SHIFT;
+    (*str).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str).gc.u.type_info).with_bits_set(((1 << 6) as u32 | flags) << GC_FLAGS_SHIFT).bits();
     let mut __z: *mut zval = &raw mut val;
     let mut __s: *mut zend_string = str;
     (*__z).value.str_0 = __s as *mut zend_string;
