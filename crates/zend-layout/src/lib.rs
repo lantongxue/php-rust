@@ -74,6 +74,32 @@ pub struct ZendRefcountedH {
     pub u: GcHeaderU,
 }
 
+
+/// zend_string header (zend_types.h): GC header, cached hash,
+/// length, then the inline byte payload starting at `val`.
+/// Closed leaf type: every field is a scalar or the shared GC
+/// header, so all 545 identical TU copies can alias this.
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct ZendString {
+    pub gc: ZendRefcountedH,
+    pub h: u64,
+    pub len: usize,
+    pub val: [core::ffi::c_char; 1],
+}
+
+/// zend_resource (zend_types.h): GC header, handle, resource
+/// type id and the opaque payload pointer. Closed leaf type;
+/// all 513 identical TU copies alias this.
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct ZendResource {
+    pub gc: ZendRefcountedH,
+    pub handle: i64,
+    pub type_0: core::ffi::c_int,
+    pub ptr: *mut core::ffi::c_void,
+}
+
 const _: () = {
     assert!(core::mem::size_of::<ZvalU2>() == 4);
     assert!(core::mem::size_of::<ZvalU1>() == 4);
@@ -86,6 +112,16 @@ const _: () = {
     assert!(core::mem::offset_of!(ZvalU1V, type_flags) == 1);
     assert!(core::mem::offset_of!(ZvalU1V, u) == 2);
     assert!(core::mem::offset_of!(ZendValueWw, w2) == 4);
+    assert!(core::mem::size_of::<ZendString>() == 32);
+    assert!(core::mem::align_of::<ZendString>() == 8);
+    assert!(core::mem::offset_of!(ZendString, h) == 8);
+    assert!(core::mem::offset_of!(ZendString, len) == 16);
+    assert!(core::mem::offset_of!(ZendString, val) == 24);
+    assert!(core::mem::size_of::<ZendResource>() == 32);
+    assert!(core::mem::align_of::<ZendResource>() == 8);
+    assert!(core::mem::offset_of!(ZendResource, handle) == 8);
+    assert!(core::mem::offset_of!(ZendResource, type_0) == 16);
+    assert!(core::mem::offset_of!(ZendResource, ptr) == 24);
 };
 
 #[cfg(test)]
@@ -95,6 +131,13 @@ mod tests {
     fn layout_sizes() {
         assert_eq!(core::mem::size_of::<ZvalU1>(), 4);
         assert_eq!(core::mem::size_of::<ZendRefcountedH>(), 8);
+    }
+    #[test]
+    fn string_and_resource_layout() {
+        assert_eq!(core::mem::size_of::<ZendString>(), 32);
+        assert_eq!(core::mem::offset_of!(ZendString, val), 24);
+        assert_eq!(core::mem::size_of::<ZendResource>(), 32);
+        assert_eq!(core::mem::offset_of!(ZendResource, ptr), 24);
     }
     #[test]
     fn u1_byte_view_offsets() {
