@@ -10,7 +10,7 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-26，第 625 轮）
+## 当前状态（2026-12-26，第 626 轮）
 
 - 第 623 轮完成：**redis
   igbinary/msgpack 序列化路径
@@ -66,13 +66,12 @@
   真跑。oracle-main 已加
   igbinary/msgpack .so。
 - **构建验证在香港 VPS**：本地
-  测试首跑 1,251/1,255
-  （A 823/827、B 339/339、
-  small 89/89；4 失败为
+  测试首跑 1,253/1,256
+  （A 825/828、B 339/339、
+  small 89/89；3 失败为
   cli-server 文案、enchant、
-  reflection 既有 + R65
-  head-size 抖动）。
-  VPS 盘剩约 8.4G/39G。
+  reflection 既有）。
+  VPS 盘剩约 5.1G/39G。
 - .phpt 对比组 **22,765 /
   22,804**，未覆盖 **39**
   （com_dotnet 明确不做）。
@@ -98,9 +97,26 @@
   版 20,872 / 380，Rust 独有
   失败 **9** = 固定名单 7 +
   pcntl_exec_2 + proc_open_array
-  已知抖动，与 R624 进出全空。
-  下一步：性能。php-test
-  更新已取消。
+  已知抖动，与 R625 进出全空。
+- 第 626 轮完成：**无 JIT VM
+  派发优化**。perf 实测
+  trampoline 自身占 VM 负载
+  14–27%；vm_loop 识别
+  trampoline 槽、取出真
+  handler 直接调用，绕过槽
+  跳转与通用 trampoline，
+  非槽 handler（JIT stub/
+  halt/用户 handler）保持
+  HYBRID 跳入不变。微基准
+  倍率（Rust/C 版）：array
+  1.81→1.51、calls
+  2.19→1.77、objects
+  1.52→1.50、bench.php
+  2.44→1.89；JIT tracing
+  仍持平。下一步：性能
+  （handler 本体/codegen
+  实验）与发布准备收尾。
+  php-test 更新已取消。
 
 ## 已落地
 
@@ -148,18 +164,19 @@ Composer、Laravel、Symfony、WordPress（含 multisite/ajax 组）
 全部测试组实测收尾；主流开源项目生态扫测四波 + Psalm 合计
 316,468 个测试，交接清单 H1–H11 全部闭合。细节见 NOTES。
 
-## 性能（第 619–620 轮，香港 VPS 实测）
+## 性能（第 619–626 轮，香港 VPS 实测）
 
 环境：8 核 Xeon Platinum 8269CY、7.8GiB、Ubuntu 24.04.5；
 C 版为 php-src 8.5.15-dev + 同组 PECL，Rust 版 8.5.14-dev
 内置同组模块，`php -m` 双边 77 行。比值 >1 为 Rust 慢。
 
-- 无 JIT 解释器：VM 分发/函数调用/对象路径慢 1.7–2.3 倍
-  （array 1.68、calls 2.33、objects 1.86）；库绑定工作
-  （string/json/hash/regex，同 C 库）基本持平（0.94–1.08）。
-  Zend/bench.php 无 JIT 2.70 倍。
+- 无 JIT 解释器（第 626 轮派发优化后）：VM 分发/函数
+  调用/对象路径慢 1.5–1.8 倍（array 1.51、calls 1.77、
+  objects 1.50；优化前 1.81/2.19/1.52）；库绑定工作
+  （string/json/hash/regex，同 C 库）基本持平（0.91–1.03）。
+  Zend/bench.php 无 JIT 1.89 倍（优化前 2.44）。
 - JIT：tracing/function 在 bench.php 与 C 版持平
-  （0.97/0.98），多数微基准持平；array function-JIT 仍 1.62。
+  （0.99/0.99），多数微基准持平；array function-JIT 1.47。
 - 启动：`php -r echo` Rust 60.15ms vs C 版 66.12ms（0.91）。
 - `-S` HTTP（第 620 轮优化后）：空脚本 593.4 req/s
   （1.69ms/请求），web 负载 431.8 req/s；workers=4 并发 8
@@ -216,7 +233,7 @@ C 版为 php-src 8.5.15-dev + 同组 PECL，Rust 版 8.5.14-dev
   redis 序列化路径均已落地（第 622/623 轮）。
 - **swoole 不实现**（既定决定）：硬依赖 ext-swoole 的项目
   不在支持范围。
-- **性能**：CLI 无 JIT 时 VM 绑定工作慢 1.7–2.3 倍；
+- **性能**：CLI 无 JIT 时 VM 绑定工作慢 1.5–1.8 倍；
   `-S` 吞吐约为 C 版 50–66%，每请求固定开销 1.69ms
   （空脚本）仍高于 C 版。
 - **版本标识**：`php --info`/`phpinfo()`/`--ri core` 显示

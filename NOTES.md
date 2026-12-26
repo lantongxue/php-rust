@@ -24839,3 +24839,102 @@ Push scope: README, NOTES only.
 - Fixes (src/harness.rs; crates/ext soap_error_handler pub): fast requests (snapshot restored) skip one-time MINIT/symbol registration for ~85 module startups and statement-level registrations, keeping every RINIT/request-state reset (zm_activate_* all still run); soap error cb explicitly reinstalled on fast requests because run_script_inner resets zend_error_cb to cli_error_cb per request and soap MINIT used to reinstall over it (first validate run caught this: soap bug73037 + error_handler_keeps_status_line rust-only, fixed, both PASS on rerun). destroy_user_entries_above_snapshot mirrors zend_shutdown_executor_values non-fast path adapted to snapshot counts: constants reverse (skip CONST_PERSISTENT/opcache SHM), user functions destroy_op_array (no efree: arena-allocated, probed heap corruption), classes per-request cleanup (internal statics, mutable data, backed enum table release+null) then destroy_zend_class (IMMUTABLE/alias-safe). Order in tail mirrors C: symbol table destroy -> zend_close_rsrc_list -> destroy user entries + main op_array(s) -> zend_destroy_rsrc_list -> gc_collect_cycles (long-lived only) -> object store destroy later; enum case objects and resource-valued constants (amphp STDOUT=fopen) segfaulted/corrupted at the earlier arena-free placement, probed via gdb/bisect. Main op_array queued at execution, destroyed in tail (shutdown functions/destructors can still call main-script closures; CLI/lib also destroy, like C zend_execute_script). restore_table keeps the grown block and rebuilds arHash under the grown mask, or mallocs snapshot size and frees the old persistent block. Tracked CString registries freed at next same-kind request. Interned strings deactivate deferred (bounded; recorded, not claimed).
 - Acceptance (VPS, shared lock, single worker, memory_limit=256M, XDEBUG_MODE=off, bench-r625 + bench-r624 trees): 300 requests RSS slope KB/req (10->end) rust vs oracle: echo 0.65/0.00, 100 classes+100 functions eval 0.65/0.00, define x500 0.63/0.00, big script (20000x100B strings) 0.81/0.00, DOM+PDO+Reflection+json mix 0.59/0.00; opcache echo 0.47, classes 0.50, define 0.43. Laravel 500 requests alive both tiers: no-opcache RSS 64.1->72.2MB (slope 16.3KB/req, step-wise chunk growth at 50/300/500, compile-side bounded caches), 12.9 req/s single worker; opcache RSS flat 69.3MB (slope 0.10), 60.0 req/s. Oracle laravel no-opcache 100 requests slope 0.18, 16.6 req/s. Symfony opcache 100 requests alive, slope 3.07KB/req, 105.2 req/s single worker. Bodies byte-identical across all requests in every run (30+ repeat consistency; session counter, stream_wrapper_unregister isolation, Xdebug develop/coverage, EventBase/Event instantiation each 30/30 consistent). Throughput spot check vs R624 (4 workers): not directly comparable single-worker; echo 1643 req/s single worker.
 - Validate: r625 first run local 1250/1255 (A 822/827 incl. new e2e failing on its own eval-string escaping, fixed; B 339/339; small 89/89), phpt rust-only 11 (soap 2 new, above). r625b phpt rust-only back to 9 same list (soap out), local scanner build failed on e2e escape syntax (recorded). r625c final full: local tests first run 1251/1255 (A 823/827 incl. round625 e2e ok, B 339/339 md5 81f9e1ac unchanged, small 89/89; fails cli-server wording, enchant provider order, reflection, round65 head-size flake -- same known list), phpt merge 22765/22804 oracle 20876/376/1513 rust 20872/380 rust-only 9 same list in/out empty vs r625b, oracle-only 5, both-fail 371. VPS disk 8.4G/39G free after cleanup of old validate dirs/bench-r619/r620 (held lock). Scanner A 826->827, B 339 unchanged. Queue: performance. php-test not refreshed.
+
+Round 626 (2026-12-26): no-JIT VM dispatch optimization
+(direct handler call in vm_loop, trampoline slot bypass)
+- Profile first (VPS perf, same micro workloads as R619,
+  25 reps calls/objects/array + 15x Zend/bench.php, base
+  config): php_rust_handler_trampoline self time 19.8%
+  calls / 13.6% objects / 13.9% array / 26.6% bench.php,
+  plus php_rust_vm_loop_continue 2-4%. Every opcode paid
+  slot jump (mov imm64 x2 + jmp r10), generic trampoline
+  frame/alignment, call, return-value tests, magic-frame
+  checks and two indirect jumps; upstream HYBRID pays one
+  indirect jmp *IP from the handler label. Handler bodies
+  themselves are at parity (MOD handler absolute cycles
+  below oracle); library-bound work unchanged.
+- Fix (src/zend_execute.rs only): php_rust_vm_loop_continue
+  recognises trampoline slots by address range (base cached
+  in rbx, size in a global set by
+  zend_vm_init_hybrid_trampolines), extracts the real
+  CALL-convention Rust handler from the slot imm64 and
+  calls it directly, handling plain/ENTER/ENTER_CHECK
+  (interrupt helper)/null returns in the loop. Non-slot
+  handlers (JIT stubs, halt trampoline, user handlers)
+  keep the HYBRID jump entry with rsp at the red zone
+  base, unchanged; JIT-called handlers still go through
+  the generic trampoline, whose magic-frame exit reloads
+  the rbx cache (JIT slow path may clobber rbx; the SysV
+  ret path does not touch it). Halt trampoline jumps
+  straight to vm_loop_done for the vm_loop frame, so
+  continue needs no per-opcode null test. No semantic
+  change: same handlers, same return-value protocol,
+  same interrupt check placement.
+- Benchmark (VPS, R619 method/configs, 7 reps interleaved
+  median, checksums identical; before = R625 binary
+  measured this round, after = dispatch2; ratio
+  rust/oracle, >1 rust slower):
+  array    base 1.808->1.508 (.2415->.1968s),
+           opcache 1.704->1.506, tracing 1.011->1.018,
+           function 1.590->1.474
+  calls    base 2.192->1.773 (.2459->.2000s),
+           opcache 2.091->1.618, tracing 1.092->1.105,
+           function 1.112->1.054
+  objects  base 1.521->1.499 (.2018->.1725s),
+           opcache 1.727->1.481, tracing 1.102->1.141,
+           function 1.215->1.171
+  bench.php base 2.436->1.887 (1.1878->.8642s),
+           opcache 2.576->1.869, tracing .984->.991,
+           function .992->.986
+  string/json_hash/regex stay at parity (.91-1.03);
+  startup .916->.924 (60.6->63.1ms, noise band).
+  Absolute rust times: array -18%, calls -19%,
+  objects -15%, bench.php -27%. Remaining gap is the
+  per-opcode call/ret + handler prologue/epilogue and
+  c2rust handler bodies vs upstream single-TU inlined
+  labels; codegen-units=1 / target-cpu experiments not
+  done this round (each forces a full rebuild, ext crate
+  frontend alone ~13 min measured when sync mtimes
+  invalidated it; recorded, queued as candidates).
+- Scanner A 827->828 (round626_vm_direct_dispatch_
+  checksum, base/opcache/jit-tracing), B 339 unchanged
+  md5 81f9e1ac. php-test not refreshed.
+- Validate r626 full (lock wait behind pure r76b5):
+  build-php 99s, local tests first run 1253/1256
+  (A 825/828 incl. round626 e2e ok, B 339/339,
+  small 89/89; fails cli-server wording, enchant
+  provider order, reflection -- same known list,
+  R65 head-size flake out), phpt 19 chunks 1185s
+  merge 22765/22804 oracle 20876/376/1513 rust
+  20872/380 rust-only 9 same list in/out empty vs
+  r625c, oracle-only 5, both-fail 371. VPS disk
+  7.4G/39G free, main target 5.4G. Queue:
+  performance (handler bodies / codegen-units /
+  target-cpu experiments) -> release preparation
+  close-out.
+- JIT group spot check (forced tracing, ext/opcache/
+  tests/jit 603): oracle 589 pass/14 skip/0 fail,
+  rust first run 588/14/1 -- oom_stale_opline_
+  runtime_jit segfaulted in zend_mm_delayed_error_
+  impl reading a stale EX(opline)=1 during first-
+  exec JIT compilation OOM. Root cause not the
+  dispatch change: upstream added a zend_is_frame_
+  opline guard to zend_get_executed_lineno after
+  the translation snapshot (oracle 8.5.15-dev vs
+  snapshot 8.5.14-dev); the translation only
+  null-checked. Ported the guard faithfully into
+  src/zend_execute_API.rs (trampoline frames,
+  opcodes range, exception_op range; fallback to
+  first line). Manual repro then fatals cleanly
+  on line 2, JIT group rerun rust 589/14/0 =
+  oracle. Full validate rerun as r626b.
+- Validate r626b full after the guard port: build
+  6s incremental, local tests 1253/1256 (same 3
+  known fails), phpt 19 chunks 1207s merge
+  22765/22804 oracle 20877/376/1512 rust
+  20873/380 rust-only 9 same list in/out empty vs
+  r626, oracle-only 5, both-fail 371. VPS disk
+  down to 5.1G/39G free (validate dirs + pure
+  target); cleanup due at next idle window.
+  Push scope: src/zend_execute.rs,
+  src/zend_execute_API.rs, README.md, NOTES.md.

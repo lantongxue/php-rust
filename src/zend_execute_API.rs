@@ -4056,6 +4056,25 @@ pub unsafe extern "C" fn zend_get_executed_filename_ex() -> *mut zend_string {
         return ::core::ptr::null_mut::<zend_string>();
     };
 }
+/* Ported from upstream zend_execute_API.c (post-snapshot fix):
+   frames whose opline slot was never saved (e.g. first-exec JIT
+   compilation OOM) must not dereference a stale opline. */
+unsafe fn zend_is_frame_opline(op_array: *const zend_op_array, opline: *const zend_op) -> bool {
+    /* Trampolines and dummy frames (e.g. for attributes) point outside their opcodes */
+    if (*op_array).fn_flags & ZEND_ACC_CALL_VIA_TRAMPOLINE as uint32_t != 0 {
+        return !opline.is_null();
+    }
+    if opline >= (*op_array).opcodes as *const zend_op
+        && opline
+            < (*op_array)
+                .opcodes
+                .offset((*op_array).last as isize) as *const zend_op
+    {
+        return true;
+    }
+    let exception_op = &raw const executor_globals.exception_op as *const zend_op;
+    return opline >= exception_op && opline < exception_op.offset(3);
+}
 #[no_mangle]
 pub unsafe extern "C" fn zend_get_executed_lineno() -> uint32_t {
     let mut lineno_override: zend_long = executor_globals.lineno_override;
@@ -4071,7 +4090,11 @@ pub unsafe extern "C" fn zend_get_executed_lineno() -> uint32_t {
         ex = (*ex).prev_execute_data as *mut zend_execute_data;
     }
     if !ex.is_null() {
-        if (*ex).opline.is_null() {
+        if !zend_is_frame_opline(
+            &raw const (*(*ex).func).op_array,
+            (*ex).opline as *const zend_op,
+        ) {
+            /* Missing SAVE_OPLINE()? Falling back to first line of function */
             return (*(*(*ex).func)
                 .op_array
                 .opcodes
