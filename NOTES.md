@@ -24938,3 +24938,70 @@ Round 626 (2026-12-26): no-JIT VM dispatch optimization
   target); cleanup due at next idle window.
   Push scope: src/zend_execute.rs,
   src/zend_execute_API.rs, README.md, NOTES.md.
+
+Round 627 (2026-12-27): codegen experiments + VPS disk
+cleanup + -S framework throughput retest
+- Disk cleanup first (held shared lock, no build running;
+  pure r76b9 had just released): deleted old
+  validate-main-* dirs keeping validate-main-r626b
+  (merged.json) and archiving r625c/r626/r626b merged.json
+  under bench-r627/merged-archive, removed two old /tmp
+  logs; free 7.1G -> 9.3G. Pure target was 12G (>8G
+  threshold, disk <10G): cargo clean --release in
+  /opt/workspace/php-rust removed 5701 files, 12.2GiB;
+  free 22G/39G after. Main target 5.4G untouched.
+- Codegen experiments (VPS, same tree, three binaries
+  benched interleaved in one run vs oracle, micro
+  array/calls/objects/string base+opcache 7 reps median,
+  bench.php 5 reps, checksums identical all sides,
+  modules 79 all sides):
+  baseline = default profile (main+ext opt3 codegen-units
+  16, split crates opt0 cu16).
+  cu1 = codegen-units=1 for php-c2rust + php-c2rust-ext
+  only: build --bin php 1065s (vs ~99s incremental,
+  clean 4-bin 952s r621). Relative to baseline: array
+  .971/.975, calls .974/.925, objects .956/.932, string
+  .954/.968, bench.php .959/.989 (base/opcache). About
+  4 percent typical gain, but every round touching
+  main/ext would pay serial codegen; not adopted as
+  default, documented in README as a release-build
+  --config option.
+  native = RUSTFLAGS -C target-cpu=native (all crates):
+  build --bin php 1013s, binary 42M vs 41M. Relative:
+  array 1.014/1.003, calls .955/.970, objects
+  .945/.942, string 1.117/1.133, bench.php .967/.975.
+  Mixed and non-portable (string 12-13 percent slower);
+  not adopted.
+  Ratios vs oracle this run (base config): array base
+  1.425 cu1 1.383 native 1.445; calls 1.689/1.646/
+  1.613; objects 1.443/1.380/1.364; bench.php
+  1.836/1.761/1.775. Absolute times a few percent
+  faster than r626 run (machine variance); variant
+  comparison is within-run interleaved.
+- -S framework throughput retest (r624 method: workers=4,
+  concurrency 8, fresh server per script, warmup 40,
+  240x3 median, memory_limit=2G both, bodies identical):
+  no-opcache laravel 66.1/88.2=.749 symfony
+  138.5/174.5=.794 wordpress 14.9/20.4=.730;
+  opcache 366.6/538.1=.681, 774.8/1043.2=.743,
+  141.2/206.5=.684; opcache+jit-tracing 468.0/640.3=
+  .731, 1008.9/1334.9=.756, 155.5/231.9=.671.
+  Rust/oracle 67-79 percent vs r624 44-73/47-56/59-70;
+  gain from r625 leak fix + r626 dispatch. Oracle
+  absolute rates close to r624 (88.2 vs 86.6 laravel
+  no-opcache etc), rust absolute up (laravel opcache
+  269.8->366.6, symfony opcache 480.7->774.8).
+- Scanner A 828->829 (round627_codegen_experiment_
+  checksum), B 339 unchanged md5 81f9e1ac. No source
+  change this round (experiments not adopted); README
+  perf section updated. php-test not refreshed.
+- Validate r627 full (lock wait 0): build-php 95s
+  (both fingerprint artifact sets cached), local tests
+  first run 1254/1257 (A 826/829 incl. round627 e2e ok,
+  B 339/339, small 89/89; 3 fails same known list),
+  phpt 19 chunks merge 22765/22804 oracle
+  20879/376/1510 rust 20875/380 rust-only 9 same list
+  in/out empty vs r626b, oracle-only 5, both-fail 371.
+  VPS disk 17G/39G free, main target 7.1G (experiment
+  artifacts). Queue: performance -> release preparation
+  close-out.
