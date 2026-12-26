@@ -15,4 +15,5 @@ path = "src/lib.rs"
 # MagickWand/MagickCore system libraries are linked from
 # build.rs, exactly as the oracle shared imagick.so links them.
 [dependencies]
+php-zend-layout = { path = "../zend-layout" } # pure-Rust line round 72
 php-zend-type-core = { path = "../zend-type-core" } # pure-Rust line round 60

@@ -140,6 +140,7 @@ dependencies = [
 name = "php-c2rust-apcu"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
@@ -147,6 +148,7 @@ dependencies = [
 name = "php-c2rust-bcmath"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
@@ -154,6 +156,7 @@ dependencies = [
 name = "php-c2rust-bz2"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
@@ -162,6 +165,7 @@ name = "php-c2rust-calendar"
 version = "0.1.0"
 dependencies = [
  "php-calendar-algorithms",
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
@@ -169,6 +173,7 @@ dependencies = [
 name = "php-c2rust-ctype"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
@@ -176,6 +181,7 @@ dependencies = [
 name = "php-c2rust-curl"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
@@ -192,6 +198,7 @@ dependencies = [
 name = "php-c2rust-dba"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
@@ -215,6 +222,7 @@ dependencies = [
 name = "php-c2rust-enchant"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
@@ -230,6 +238,7 @@ dependencies = [
 name = "php-c2rust-exif"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
@@ -286,6 +295,7 @@ dependencies = [
  "php-c2rust-xsl",
  "php-c2rust-zip",
  "php-c2rust-zlib",
+ "php-zend-layout",
  "zlib-rs",
 ]
 
@@ -293,6 +303,7 @@ dependencies = [
 name = "php-c2rust-ffi"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-numeric-core",
  "php-zend-type-core",
 ]
@@ -301,6 +312,7 @@ dependencies = [
 name = "php-c2rust-fileinfo"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
@@ -308,6 +320,7 @@ dependencies = [
 name = "php-c2rust-filter"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-numeric-core",
  "php-zend-type-core",
 ]
@@ -317,6 +330,7 @@ name = "php-c2rust-fpm"
 version = "0.1.0"
 dependencies = [
  "libc",
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
@@ -324,6 +338,7 @@ dependencies = [
 name = "php-c2rust-ftp"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
@@ -339,6 +354,7 @@ dependencies = [
 name = "php-c2rust-gettext"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
@@ -346,6 +362,7 @@ dependencies = [
 name = "php-c2rust-gmp"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
@@ -362,6 +379,7 @@ dependencies = [
 name = "php-c2rust-iconv"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
@@ -369,6 +387,7 @@ dependencies = [
 name = "php-c2rust-imagick"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
@@ -395,6 +414,7 @@ dependencies = [
 name = "php-c2rust-ldap"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
@@ -484,6 +504,7 @@ dependencies = [
 name = "php-c2rust-odbc"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
@@ -501,6 +522,7 @@ dependencies = [
 name = "php-c2rust-openssl"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
@@ -508,6 +530,7 @@ dependencies = [
 name = "php-c2rust-pcntl"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
@@ -549,6 +572,7 @@ name = "php-c2rust-phpdbg"
 version = "0.1.0"
 dependencies = [
  "libc",
+ "php-zend-layout",
  "php-zend-numeric-core",
  "php-zend-type-core",
 ]
@@ -557,6 +581,7 @@ dependencies = [
 name = "php-c2rust-posix"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
@@ -565,6 +590,7 @@ name = "php-c2rust-random"
 version = "0.1.0"
 dependencies = [
  "php-random-algorithms",
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
@@ -572,6 +598,7 @@ dependencies = [
 name = "php-c2rust-readline"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
@@ -597,6 +624,7 @@ dependencies = [
 name = "php-c2rust-session"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-numeric-core",
  "php-zend-type-core",
 ]
@@ -605,6 +633,7 @@ dependencies = [
 name = "php-c2rust-shmop"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
@@ -612,6 +641,7 @@ dependencies = [
 name = "php-c2rust-simplexml"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
@@ -626,6 +656,7 @@ dependencies = [
 name = "php-c2rust-snmp"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
@@ -633,6 +664,7 @@ dependencies = [
 name = "php-c2rust-soap"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-numeric-core",
  "php-zend-type-core",
 ]
@@ -641,6 +673,7 @@ dependencies = [
 name = "php-c2rust-sockets"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
@@ -648,6 +681,7 @@ dependencies = [
 name = "php-c2rust-sodium"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
@@ -664,6 +698,7 @@ dependencies = [
 name = "php-c2rust-sqlite3"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
@@ -686,6 +721,7 @@ dependencies = [
 name = "php-c2rust-sysvmsg"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
@@ -693,6 +729,7 @@ dependencies = [
 name = "php-c2rust-sysvsem"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
@@ -700,6 +737,7 @@ dependencies = [
 name = "php-c2rust-sysvshm"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
@@ -707,6 +745,7 @@ dependencies = [
 name = "php-c2rust-tidy"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-numeric-core",
  "php-zend-type-core",
 ]
@@ -715,6 +754,7 @@ dependencies = [
 name = "php-c2rust-tokenizer"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
@@ -722,6 +762,7 @@ dependencies = [
 name = "php-c2rust-uri"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
@@ -752,6 +793,7 @@ dependencies = [
 name = "php-c2rust-xmlreader"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
@@ -759,6 +801,7 @@ dependencies = [
 name = "php-c2rust-xmlwriter"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
@@ -766,6 +809,7 @@ dependencies = [
 name = "php-c2rust-xsl"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
@@ -773,6 +817,7 @@ dependencies = [
 name = "php-c2rust-zend-test"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-numeric-core",
  "php-zend-type-core",
 ]
@@ -781,6 +826,7 @@ dependencies = [
 name = "php-c2rust-zip"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
@@ -788,6 +834,7 @@ dependencies = [
 name = "php-c2rust-zlib"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-type-core",
  "zlib-rs",
 ]

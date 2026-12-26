@@ -10,4 +10,5 @@ name = "php_c2rust_sysvsem"
 path = "src/lib.rs"
 
 [dependencies]
+php-zend-layout = { path = "../zend-layout" } # pure-Rust line round 72
 php-zend-type-core = { path = "../zend-type-core" } # pure-Rust line round 61

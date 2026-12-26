@@ -12,6 +12,7 @@ path = "src/lib.rs"
 # Pure algorithm crates may be dependencies. Do not depend on the main
 # php-c2rust crate: its harness depends on this crate.
 [dependencies]
+php-zend-layout = { path = "../zend-layout" } # pure-Rust line round 72
 php-c2rust-calendar = { path = "../calendar" }
 php-c2rust-sysvmsg = { path = "../sysvmsg" }
 php-c2rust-sysvsem = { path = "../sysvsem" }

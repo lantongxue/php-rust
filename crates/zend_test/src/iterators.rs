@@ -89,40 +89,12 @@ pub struct _zval_struct {
     pub u1: C2RustUnnamed_0,
     pub u2: C2RustUnnamed,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed {
-    pub next: uint32_t,
-    pub cache_slot: uint32_t,
-    pub opline_num: uint32_t,
-    pub lineno: uint32_t,
-    pub num_args: uint32_t,
-    pub fe_pos: uint32_t,
-    pub fe_iter_idx: uint32_t,
-    pub guard: uint32_t,
-    pub constant_flags: uint32_t,
-    pub extra: uint32_t,
-}
+pub type C2RustUnnamed = php_zend_layout::ZvalU2;
 pub type uint32_t = __uint32_t;
 pub type __uint32_t = u32;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_0 {
-    pub type_info: uint32_t,
-    pub v: C2RustUnnamed_1,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_1 {
-    pub type_0: uint8_t,
-    pub type_flags: uint8_t,
-    pub u: C2RustUnnamed_2,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_2 {
-    pub extra: uint16_t,
-}
+pub type C2RustUnnamed_0 = php_zend_layout::ZvalU1;
+pub type C2RustUnnamed_1 = php_zend_layout::ZvalU1V;
+pub type C2RustUnnamed_2 = php_zend_layout::ZvalU1Extra;
 pub type uint16_t = __uint16_t;
 pub type __uint16_t = u16;
 pub type uint8_t = __uint8_t;
@@ -146,12 +118,7 @@ pub union _zend_value {
     pub func: *mut zend_function,
     pub ww: C2RustUnnamed_3,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_3 {
-    pub w1: uint32_t,
-    pub w2: uint32_t,
-}
+pub type C2RustUnnamed_3 = php_zend_layout::ZendValueWw;
 pub type zend_function = _zend_function;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -321,17 +288,8 @@ pub type zend_ulong = uint64_t;
 pub type uint64_t = __uint64_t;
 pub type __uint64_t = u64;
 pub type zend_refcounted_h = _zend_refcounted_h;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_refcounted_h {
-    pub refcount: uint32_t,
-    pub u: C2RustUnnamed_5,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_5 {
-    pub type_info: uint32_t,
-}
+pub type _zend_refcounted_h = php_zend_layout::ZendRefcountedH;
+pub type C2RustUnnamed_5 = php_zend_layout::GcHeaderU;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_6 {
