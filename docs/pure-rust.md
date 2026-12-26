@@ -3425,3 +3425,56 @@ forbid crate 11 个（grep lib.rs 12 含 calendar
 扩面 → type_flags 字节族 → GC 头族 → 共享布局
 crate 试点（小 TU 先行、布局断言）→ 逐 TU 删
 副本。standard offset 下一片 1880。
+
+## 第 71 轮（2026-12-26 13:58–16:18 CST）
+
+类型层推进：type_flags 字节族 + GC 头族 + 掩码残余：
+- 内核：zend-type-core 新增 `TypeFlags` 安全解码
+  （is_nonzero/is_zero/is_refcounted/is_collectable/
+  is_copyable/any_set/are_clear）与
+  `TypeInfo::with_bits_set/with_bits_cleared`（无掩码
+  精确 |= / &= ! 语义，GC_FLAGS_SHIFT 在译文中为 0），
+  单测断言扩充（239 不变），shim re-export 已补。
+- type_flags 接线 347 处：src 149（`344dff4`）、
+  standard/spl/reflection/xdebug/zend_test/pdo/
+  mysqlnd/redis 137（`ac1eacb`）、其余 crates 61
+  （`ce4b904`）；value_is_nonzero/flags_any_set 形态
+  改走 TypeFlags 解码。
+- GC 头接线 228 处：src/opcache/standard/xdebug 162
+  （`66631fa`）、其余 crates 66（`e15db3b`，含
+  counted 嵌套/双星/offset receiver 与 flags 组合形）；
+  gc.u.type_info |= / &= ! 改走 with_bits_set/cleared。
+  窗口式匹配避免大文件正则回溯（教训）。
+- type_info 掩码残余 33 处（`e587b5e`）：
+  & 0xff 比较/转换与 & 0xff00 改走 type_tag/type_flags。
+  首验构建失败 1 处括号不配平（替换串漏右括号），
+  修复脚本与该处后 finish-batch 重验通过，首跑记录。
+- 构造赋值 `u1.type_info = IS_X as uint32_t` 约 10.5k
+  处评估登记：接 .bits() 只是噪声、不增安全，不硬抽。
+合并：约 16:03 CST 双亲合并主线 R620+R621
+（`83c9d81`，push_merge 全 sha，零冲突，phar 文件
+rename 迁入 crates/phar；README 纯状态 R621）。
+合并验证构建 124 秒、等锁 0、standard offset2080
+32 过/0 失败/8 跳双边一致；收尾零落后、领先 763，
+下个检查点约 18:03 合并 R622+。
+验证：各批 oracle 冒烟逐字节一致；standard
+offset1880–2120 步进 40 双边一致（Rust 独有失败 0，
+双边同失败/同跳过如实记录）；php -m Rust 77 行差
+仅 oracle 缺 apcu/event/imagick/redis/xdebug/Xdebug；
+构建 124–333 秒；等锁 b1 1,736、b5 1,587（同步
+拒绝 10 次）、b4 同步拒绝 14 次，其余 0，未并发；
+sccache 不开，VPS 剩 14G、target 8.9G。
+插曲：b4 后服务重启丢锁（树完好、b4 已推送），
+重拿验证 HELD 后继续，未重复应用。
+度量（grep -raIo src+crates *.rs 出现次数）：
+unsafe 109,354→109,360、extern "C" 106,351→106,353、
+*mut 576,862→576,889（上升为合并 R620+R621 带入，
+改造本身持平——解码进 forbid 内核不改计数）；
+forbid crate 11 个（grep lib.rs 12 含 calendar
+文档提及），crate 总数 88。尚未真正纯 Rust，
+不假装已纯。
+下一步：约 18:03 CST 检查点合并 R622+（双亲、
+全 sha）；类型层继续：共享布局 crate 试点（小 TU
+先行、布局逐字节断言）→ 逐 TU 删结构体副本，或
+RefCount/字符串头/数组头纯解码扩面。standard
+offset 下一片 2160。
