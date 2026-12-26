@@ -1496,8 +1496,7 @@ pub unsafe extern "C" fn zim_ImagickKernel_fromMatrix(
             break;
         } else {
             if (zval_get_type(pzval_outer) as ::core::ffi::c_int
-                == 10 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+                == 10 as ::core::ffi::c_int)
             {
                 pzval_outer = &raw mut (*(*pzval_outer).value.ref_0).val as *mut zval;
             }

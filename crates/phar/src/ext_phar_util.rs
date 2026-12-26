@@ -2662,7 +2662,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -5446,8 +5446,7 @@ pub unsafe extern "C" fn phar_get_entry_info_dir(
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int))
             {
                 str_key = (*_p).key as *mut zend_string;
                 if !((*str_key).len >= path_len
@@ -6978,8 +6977,7 @@ unsafe extern "C" fn phar_copy_cached_phar(mut pphar: *mut *mut phar_archive_dat
         {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int))
         {
             objphar = (*_z).value.ptr as *mut phar_archive_object;
             if (*(*objphar).archive).fname_len == (*phar).fname_len

@@ -2788,7 +2788,6 @@ pub const empty_fcall_info_cache: zend_fcall_info_cache = _zend_fcall_info_cache
 #[inline(always)]
 unsafe extern "C" fn zend_fcc_addref(mut fcc: *mut zend_fcall_info_cache) {
     if ((*fcc).function_handler == &raw mut executor_globals.trampoline)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut copy: *mut zend_function = (if false {
             if ::core::mem::size_of::<zend_function>() as usize <= 8 as usize {
@@ -2924,7 +2923,6 @@ unsafe extern "C" fn zend_call_known_fcc(
     let mut func: *mut zend_function = (*fcc).function_handler;
     if ((*func).common.fn_flags
         & ((1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int) as uint32_t != 0)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         func = (if false {
             if ::core::mem::size_of::<zend_function>() as usize <= 8 as usize {
@@ -3026,7 +3024,6 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
     mut frameless: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.str_0 as *mut zend_string;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -3084,7 +3081,6 @@ unsafe extern "C" fn zend_parse_arg_iterable(
     }
     if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<zval>();
         return true;
@@ -3430,7 +3426,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -3535,7 +3531,6 @@ unsafe extern "C" fn zend_get_gc_buffer_add_obj(
 #[inline(always)]
 unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
     return if (zval_get_type(op) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         (*op).value.lval
     } else {
@@ -3557,7 +3552,6 @@ unsafe extern "C" fn zend_object_release(mut obj: *mut zend_object) {
         & (0xfffffc00 as uint32_t
             | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int)
                 << 0 as ::core::ffi::c_int) as uint32_t) == 0 as uint32_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         gc_possible_root(obj as *mut zend_refcounted);
     }
@@ -4111,8 +4105,7 @@ pub unsafe extern "C" fn pdo_pgsql_close_lob_streams(mut dbh: *mut pdo_dbh_t) {
             .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
         while php_zend_type_core::value_is_positive(_idx) {
             _z = (_z as *mut ::core::ffi::c_char).offset(-(_size as isize)) as *mut zval;
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 res = (*_z).value.ptr as *mut zend_resource;
                 if (*res).type_0 >= 0 as ::core::ffi::c_int {
@@ -4925,7 +4918,7 @@ pub unsafe extern "C" fn pgsqlCopyFromArray_internal(
                     &raw mut table_name_len,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -4936,8 +4929,7 @@ pub unsafe extern "C" fn pgsqlCopyFromArray_internal(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_158 = 10253503901371725554;
                         } else {
@@ -4955,7 +4947,7 @@ pub unsafe extern "C" fn pgsqlCopyFromArray_internal(
                                 _arg,
                                 &raw mut pg_rows,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_ITERABLE_OR_NULL as ::core::ffi::c_int
@@ -4988,7 +4980,7 @@ pub unsafe extern "C" fn pgsqlCopyFromArray_internal(
                                             &raw mut pg_delim_len,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -5020,7 +5012,7 @@ pub unsafe extern "C" fn pgsqlCopyFromArray_internal(
                                                         &raw mut pg_null_as_len,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -5052,7 +5044,7 @@ pub unsafe extern "C" fn pgsqlCopyFromArray_internal(
                                                                     &raw mut pg_fields_len,
                                                                     true,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if true {
                                                                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -5183,8 +5175,7 @@ pub unsafe extern "C" fn pgsqlCopyFromArray_internal(
                 );
             let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
             while php_zend_type_core::value_is_positive(_count) {
-                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
                 {
                     tmp = _z;
                     if !_pdo_pgsql_send_copy_data(H, tmp) {

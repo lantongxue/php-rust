@@ -2647,7 +2647,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2712,7 +2712,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2758,7 +2758,7 @@ unsafe extern "C" fn zend_string_finit(
         fallible,
     );
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -2845,7 +2845,7 @@ unsafe extern "C" fn zend_string_frealloc(
                 fallible as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
-            }) != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            }) != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -2856,7 +2856,7 @@ unsafe extern "C" fn zend_string_frealloc(
     }
     ret = zend_string_falloc(len, persistent, fallible);
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -3161,8 +3161,7 @@ unsafe extern "C" fn odbc_stmt_execute(mut stmt: *mut pdo_stmt_t) -> ::core::ffi
                 );
             let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
             while php_zend_type_core::value_is_positive(_count) {
-                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
                 {
                     param = (*_z).value.ptr as *mut pdo_bound_param_data;
                     if !odbc_bind_param(stmt, param) {

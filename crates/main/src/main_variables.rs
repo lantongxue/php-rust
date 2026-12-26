@@ -2699,7 +2699,7 @@ unsafe extern "C" fn _zend_handle_numeric_str(
     mut idx: *mut zend_ulong,
 ) -> bool {
     let mut tmp: *const ::core::ffi::c_char = key;
-    if (*tmp as ::core::ffi::c_int > '9' as i32) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (*tmp as ::core::ffi::c_int > '9' as i32) {
         return false;
     } else if (*tmp as ::core::ffi::c_int) < '0' as i32 {
         if *tmp as ::core::ffi::c_int != '-' as i32 {
@@ -3047,9 +3047,7 @@ pub unsafe extern "C" fn php_register_variable_ex(
     }
     var_len = strlen(var_name);
     use_heap = (var_len.wrapping_add(1 as size_t)
-        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0;
+        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t);
     var_orig = (if php_zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
         if false {
             if var_len.wrapping_add(1 as size_t) <= 8 as size_t {
@@ -3240,8 +3238,6 @@ pub unsafe extern "C" fn php_register_variable_ex(
             }
             if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
                 != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
             {
                 zval_ptr_dtor_nogc(val as *mut zval);
                 if use_heap {
@@ -3339,8 +3335,6 @@ pub unsafe extern "C" fn php_register_variable_ex(
                         let mut __zv: *mut zval = gpc_element_p;
                         let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
                         if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t)
-                            as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
                         {
                             let mut __arr_2: *mut zend_array =
                                 zend_array_dup(_arr) as *mut zend_array;
@@ -3447,8 +3441,6 @@ unsafe extern "C" fn add_post_var(
     val = _estrndup(ksep, vlen);
     if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         _efree(val as *mut ::core::ffi::c_void);
         return false;
@@ -3468,8 +3460,6 @@ unsafe extern "C" fn add_post_var(
     }
     if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         _efree(val as *mut ::core::ffi::c_void);
         return false;
@@ -3513,16 +3503,12 @@ unsafe extern "C" fn add_post_vars(
         }
         if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
         {
             return FAILURE;
         }
     }
     if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         return FAILURE;
     }
@@ -11768,8 +11754,6 @@ pub unsafe extern "C" fn php_std_post_handler(
                 );
                 if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
                     != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
                 {
                     smart_str_free(&raw mut post_data.str_0);
                     return;
@@ -12330,9 +12314,7 @@ unsafe extern "C" fn php_autoglobal_merge(mut dest: *mut HashTable, mut src: *mu
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             num_key = __h;
             string_key = __key;

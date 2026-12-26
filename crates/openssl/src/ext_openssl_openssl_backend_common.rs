@@ -2502,7 +2502,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2590,7 +2590,6 @@ unsafe extern "C" fn zval_ptr_dtor_str(mut zval_ptr: *mut zval) {
 #[inline(always)]
 unsafe extern "C" fn zval_try_get_string(mut op: *mut zval) -> *mut zend_string {
     if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut ret: *mut zend_string = zend_string_copy(
             (*op).value.str_0 as *mut zend_string,
@@ -4161,8 +4160,7 @@ pub unsafe extern "C" fn php_openssl_setup_verify(
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 item = _z;
                 let mut str: *mut zend_string = zval_try_get_string(item as *mut zval);
@@ -4319,8 +4317,7 @@ pub unsafe extern "C" fn php_openssl_array_to_X509_sk(
                     current_block = 8780555277781410820;
                     break;
                 }
-                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
                 {
                     zcertval = _z;
                     cert = php_openssl_x509_from_zval(
@@ -4543,8 +4540,7 @@ pub unsafe extern "C" fn php_openssl_csr_make(
                     _z = (*_z).value.zv as *mut zval;
                 }
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 strindex = __key;
                 item = _z;
@@ -6024,8 +6020,7 @@ pub unsafe extern "C" fn php_openssl_encrypt(
         as ::core::ffi::c_long != 0
         || (tag_len
             < (-(2147483647 as ::core::ffi::c_int) - 1 as ::core::ffi::c_int)
-                as zend_long) as ::core::ffi::c_int as ::core::ffi::c_long != 0)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                as zend_long))
     {
         zend_value_error(
             b"tag_len is too long\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6287,7 +6282,6 @@ pub unsafe extern "C" fn php_openssl_decrypt(
         return ::core::ptr::null_mut::<zend_string>();
     }
     if (tag_len as size_t > 2147483647 as ::core::ffi::c_int as size_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         zend_value_error(
             b"tag is too long\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6451,7 +6445,6 @@ pub unsafe extern "C" fn php_openssl_random_pseudo_bytes(
         return ::core::ptr::null_mut::<zend_string>();
     }
     if (buffer_length > 2147483647 as ::core::ffi::c_int as zend_long)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         zend_argument_value_error(
             1 as uint32_t,
@@ -6464,11 +6457,9 @@ pub unsafe extern "C" fn php_openssl_random_pseudo_bytes(
     buffer = zend_string_alloc(buffer_length as size_t, false)
         as *mut zend_string;
     if ((buffer_length > 2147483647 as ::core::ffi::c_int as zend_long)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (buffer_length
             < (-(2147483647 as ::core::ffi::c_int) - 1 as ::core::ffi::c_int)
-                as zend_long) as ::core::ffi::c_int as ::core::ffi::c_long != 0)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                as zend_long))
     {
         zend_value_error(
             b"length is too long\0" as *const u8 as *const ::core::ffi::c_char,

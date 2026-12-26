@@ -3430,7 +3430,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -3459,7 +3459,7 @@ unsafe extern "C" fn zend_string_finit(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -3496,8 +3496,6 @@ unsafe extern "C" fn zend_string_init_fast(
 #[inline(always)]
 unsafe extern "C" fn zval_get_double(mut op: *const zval) -> ::core::ffi::c_double {
     return if (zval_get_type(op) as ::core::ffi::c_int == 5 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         (*op).value.dval
     } else {
@@ -3572,7 +3570,7 @@ unsafe extern "C" fn ps_fetch_is_length_too_short(
     length: zend_ulong,
     min_length: ::core::ffi::c_uint,
 ) -> bool {
-    if (length < min_length as zend_ulong) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (length < min_length as zend_ulong) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -3593,8 +3591,6 @@ pub unsafe extern "C" fn ps_fetch_from_1_to_8_bytes(
     mut byte_count: ::core::ffi::c_uint,
 ) {
     if ps_fetch_is_packet_over_read_with_static_length(pack_len, row, byte_count)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         return;
     }
@@ -4129,8 +4125,7 @@ unsafe extern "C" fn ps_fetch_time(
             row,
             p,
             length as ::core::ffi::c_uint,
-        ) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        )
         {
             return;
         }
@@ -4281,8 +4276,7 @@ unsafe extern "C" fn ps_fetch_date(
             row,
             p,
             length as ::core::ffi::c_uint,
-        ) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        )
         {
             return;
         }
@@ -4356,8 +4350,7 @@ unsafe extern "C" fn ps_fetch_datetime(
             row,
             p,
             length as ::core::ffi::c_uint,
-        ) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        )
         {
             return;
         }
@@ -4475,8 +4468,7 @@ unsafe extern "C" fn ps_fetch_string(
         row,
         p,
         length as ::core::ffi::c_uint,
-    ) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+    )
     {
         return;
     }
@@ -4512,8 +4504,7 @@ unsafe extern "C" fn ps_fetch_bit(
         row,
         p,
         length as ::core::ffi::c_uint,
-    ) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+    )
     {
         return;
     }
@@ -5033,8 +5024,6 @@ unsafe extern "C" fn mysqlnd_stmt_execute_prepare_param_types(
             (*(*stmt).param_bind.offset(i as isize)).type_0 as ::core::ffi::c_short;
         let mut parameter: *mut zval = &raw mut (*(*stmt).param_bind.offset(i as isize)).zv;
         if (zval_get_type(parameter) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
         {
             parameter = &raw mut (*(*parameter).value.ref_0).val as *mut zval;
         }
@@ -5110,8 +5099,6 @@ unsafe extern "C" fn mysqlnd_stmt_execute_store_types(
             current_type = MYSQL_TYPE_LONGLONG as ::core::ffi::c_int as ::core::ffi::c_short;
         }
         if (zval_get_type(parameter) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
         {
             parameter = &raw mut (*(*parameter).value.ref_0).val as *mut zval;
         }
@@ -5166,8 +5153,6 @@ unsafe extern "C" fn mysqlnd_stmt_execute_calculate_param_values_size(
         let mut the_var: *mut zval = &raw mut (*(*stmt).param_bind.offset(i as isize)).zv;
         bind_var = the_var;
         if (zval_get_type(the_var) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
         {
             the_var = &raw mut (*(*the_var).value.ref_0).val as *mut zval;
         }
@@ -5990,8 +5975,6 @@ unsafe extern "C" fn mysqlnd_stmt_execute_store_param_values(
         let mut data: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut parameter: *mut zval = &raw mut (*(*stmt).param_bind.offset(i as isize)).zv;
         if (zval_get_type(parameter) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
         {
             parameter = &raw mut (*(*parameter).value.ref_0).val as *mut zval;
         }

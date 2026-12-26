@@ -1619,7 +1619,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -1684,7 +1684,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -1768,7 +1768,7 @@ unsafe extern "C" fn zend_string_frealloc(
                 fallible as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
-            }) != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            }) != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -1779,7 +1779,7 @@ unsafe extern "C" fn zend_string_frealloc(
     }
     ret = zend_string_falloc(len, persistent, fallible);
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ::core::ptr::null_mut::<zend_string>();
     }

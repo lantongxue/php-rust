@@ -2569,8 +2569,6 @@ unsafe extern "C" fn zend_arena_alloc(
         .wrapping_sub(1 as size_t)
         & ZEND_MM_ALIGNMENT_MASK;
     if (size <= (*arena).end.offset_from(ptr) as ::core::ffi::c_long as size_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         (*arena).ptr = ptr.offset(size as isize);
     } else {
@@ -2698,8 +2696,6 @@ unsafe extern "C" fn zend_arena_release(
         as ::core::ffi::c_long
         != 0
         || (checkpoint as *mut ::core::ffi::c_char <= arena as *mut ::core::ffi::c_char)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         let mut prev: *mut zend_arena = (*arena).prev;
         _efree(arena as *mut ::core::ffi::c_void);
@@ -3267,8 +3263,7 @@ unsafe extern "C" fn zend_file_cache_serialize_op_array(
     }
     if php_zend_type_core::ptr_is_present((*op_array).scope.is_null()) {
         if !zend_shared_alloc_get_xlat_entry((*op_array).opcodes as *const ::core::ffi::c_void)
-            .is_null() as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+            .is_null()
         {
             (*op_array).refcount = -(1 as ::core::ffi::c_int) as intptr_t as *mut uint32_t;
             if php_zend_type_core::ptr_is_present((*op_array).static_variables.is_null()) {

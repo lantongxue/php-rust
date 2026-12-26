@@ -1977,7 +1977,6 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
     mut frameless: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.str_0 as *mut zend_string;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -2009,8 +2008,7 @@ unsafe extern "C" fn zend_parse_arg_path_str(
 ) -> bool {
     if !zend_parse_arg_str(arg, dest, check_null, arg_num)
         || php_zend_type_core::ptr_is_present((*dest).is_null())
-            && zend_str_has_nul_byte(*dest) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            && zend_str_has_nul_byte(*dest)
     {
         return false;
     }
@@ -2046,12 +2044,10 @@ unsafe extern "C" fn zend_parse_arg_resource(
     mut check_null: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 9 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = arg;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<zval>();
     } else {
@@ -2398,7 +2394,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2456,7 +2452,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2486,7 +2482,7 @@ unsafe extern "C" fn zend_string_finit(
         fallible,
     );
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -2552,7 +2548,7 @@ unsafe extern "C" fn zend_string_frealloc(
                 fallible as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
-            }) != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            }) != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -2563,7 +2559,7 @@ unsafe extern "C" fn zend_string_frealloc(
     }
     ret = zend_string_falloc(len, persistent, fallible);
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -4824,7 +4820,7 @@ pub unsafe extern "C" fn zim_XMLWriter_toUri(
                     &raw mut source_len,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -5152,7 +5148,7 @@ pub unsafe extern "C" fn zim_XMLWriter_toStream(
                     _arg,
                     &raw mut stream_zv,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int

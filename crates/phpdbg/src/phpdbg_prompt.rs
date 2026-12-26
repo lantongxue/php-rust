@@ -3676,7 +3676,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -3830,7 +3830,6 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 #[inline(always)]
 unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
     return if (zval_get_type(op) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         (*op).value.lval
     } else {
@@ -3840,7 +3839,6 @@ unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
 #[inline(always)]
 unsafe extern "C" fn zval_get_string(mut op: *mut zval) -> *mut zend_string {
     return if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         zend_string_copy((*op).value.str_0 as *mut zend_string) as *mut zend_string
     } else {
@@ -3966,7 +3964,6 @@ unsafe extern "C" fn zend_object_release(mut obj: *mut zend_object) {
         & (0xfffffc00 as uint32_t
             | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int)
                 << 0 as ::core::ffi::c_int) as uint32_t) == 0 as uint32_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         gc_possible_root(obj as *mut zend_refcounted);
     }
@@ -3982,8 +3979,7 @@ static mut ZEND_GENERATOR_CURRENTLY_RUNNING: uint8_t = 0x1 as uint8_t;
 unsafe extern "C" fn zend_generator_get_current(
     mut generator: *mut zend_generator,
 ) -> *mut zend_generator {
-    if php_zend_type_core::ptr_is_absent((*generator).node.parent.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+    if php_zend_type_core::ptr_is_absent((*generator).node.parent.is_null())
     {
         return generator;
     }
@@ -5312,8 +5308,7 @@ unsafe extern "C" fn phpdbg_handle_exception() {
         msg = zend_empty_string as *mut zend_string;
     } else {
         if (zval_get_type(&raw mut tmp) as ::core::ffi::c_int
-            == 10 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+            == 10 as ::core::ffi::c_int)
         {
             zend_unwrap_reference(&raw mut tmp);
         }

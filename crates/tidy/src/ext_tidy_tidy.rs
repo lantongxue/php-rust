@@ -2544,11 +2544,9 @@ unsafe extern "C" fn zend_parse_arg_bool_ex(
         *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 3 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = true;
     } else if (zval_get_type(arg) as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = false;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -2582,7 +2580,6 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
     mut frameless: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.str_0 as *mut zend_string;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -2637,8 +2634,7 @@ unsafe extern "C" fn zend_parse_arg_path_str(
 ) -> bool {
     if !zend_parse_arg_str(arg, dest, check_null, arg_num)
         || php_zend_type_core::ptr_is_present((*dest).is_null())
-            && zend_str_has_nul_byte(*dest) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            && zend_str_has_nul_byte(*dest)
     {
         return false;
     }
@@ -2653,18 +2649,15 @@ unsafe extern "C" fn zend_parse_arg_array_ht_or_str(
     mut arg_num: uint32_t,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest_ht = ::core::ptr::null_mut::<HashTable>();
         *dest_str = (*arg).value.str_0 as *mut zend_string;
     } else if (zval_get_type(arg) as ::core::ffi::c_int == 7 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest_ht = (*arg).value.arr as *mut HashTable;
         *dest_str = ::core::ptr::null_mut::<zend_string>();
     } else if php_zend_type_core::value_is_nonzero(allow_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest_ht = ::core::ptr::null_mut::<HashTable>();
         *dest_str = ::core::ptr::null_mut::<zend_string>();
@@ -3006,7 +2999,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -3128,7 +3121,6 @@ unsafe extern "C" fn is_numeric_string(
 #[inline(always)]
 unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
     return if (zval_get_type(op) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         (*op).value.lval
     } else {
@@ -3141,7 +3133,6 @@ unsafe extern "C" fn zval_get_tmp_string(
     mut tmp: *mut *mut zend_string,
 ) -> *mut zend_string {
     if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *tmp = ::core::ptr::null_mut::<zend_string>();
         return (*op).value.str_0 as *mut zend_string;
@@ -3162,7 +3153,6 @@ unsafe extern "C" fn zval_try_get_tmp_string(
     mut tmp: *mut *mut zend_string,
 ) -> *mut zend_string {
     if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut ret: *mut zend_string = (*op).value.str_0 as *mut zend_string;
         *tmp = ::core::ptr::null_mut::<zend_string>();
@@ -3657,8 +3647,7 @@ unsafe extern "C" fn php_tidy_quick_repair(
         let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
         let mut current_block_130: u64;
         if (_num_args < _min_num_args)
-            || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            || (_num_args > _max_num_args)
         {
             if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -3690,7 +3679,7 @@ unsafe extern "C" fn php_tidy_quick_repair(
                         &raw mut arg1,
                         false,
                         _i,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    )
                     {
                         _expected_type = (if false {
                             Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -3723,7 +3712,7 @@ unsafe extern "C" fn php_tidy_quick_repair(
                                     &raw mut config_str,
                                     true,
                                     _i,
-                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                )
                                 {
                                     _expected_type = (if true {
                                         Z_EXPECTED_ARRAY_OR_STRING_OR_NULL as ::core::ffi::c_int
@@ -3755,7 +3744,7 @@ unsafe extern "C" fn php_tidy_quick_repair(
                                                 &raw mut enc_len,
                                                 true,
                                                 _i,
-                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                            )
                                             {
                                                 _expected_type = (if true {
                                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -3787,7 +3776,7 @@ unsafe extern "C" fn php_tidy_quick_repair(
                                                             &raw mut _dummy,
                                                             false,
                                                             _i,
-                                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                        )
                                                         {
                                                             _expected_type = (if false {
                                                                 Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -3843,8 +3832,7 @@ unsafe extern "C" fn php_tidy_quick_repair(
         let mut _optional_0: bool = false;
         let mut _error_code_0: ::core::ffi::c_int = ZPP_ERROR_OK;
         let mut current_block_250: u64;
-        if (_num_args_0 < _min_num_args_0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (_num_args_0 < _min_num_args_0)
             || (_num_args_0 > _max_num_args_0) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
         {
@@ -3879,7 +3867,7 @@ unsafe extern "C" fn php_tidy_quick_repair(
                         &raw mut arg1,
                         false,
                         _i_0,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    )
                     {
                         _expected_type_0 = (if false {
                             Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -3912,7 +3900,7 @@ unsafe extern "C" fn php_tidy_quick_repair(
                                     &raw mut config_str,
                                     true,
                                     _i_0,
-                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                )
                                 {
                                     _expected_type_0 = (if true {
                                         Z_EXPECTED_ARRAY_OR_STRING_OR_NULL as ::core::ffi::c_int
@@ -3944,7 +3932,7 @@ unsafe extern "C" fn php_tidy_quick_repair(
                                                 &raw mut enc_len,
                                                 true,
                                                 _i_0,
-                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                            )
                                             {
                                                 _expected_type_0 = (if true {
                                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -4901,7 +4889,6 @@ unsafe extern "C" fn php_tidy_set_tidy_opt(
         == TidyInteger as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         if (zval_get_type(value) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             value = &raw mut (*(*value).value.ref_0).val as *mut zval;
         }
@@ -4983,8 +4970,7 @@ unsafe extern "C" fn _php_tidy_apply_config_array(
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 opt_name = (*_p).key as *mut zend_string;
                 opt_val = _z;
@@ -5459,7 +5445,7 @@ pub unsafe extern "C" fn zif_tidy_parse_string(
                     &raw mut input,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -5471,8 +5457,7 @@ pub unsafe extern "C" fn zif_tidy_parse_string(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_101 = 7739940392431776979;
                         } else {
@@ -5492,7 +5477,7 @@ pub unsafe extern "C" fn zif_tidy_parse_string(
                                 &raw mut options_str,
                                 true,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if true {
                                     Z_EXPECTED_ARRAY_OR_STRING_OR_NULL as ::core::ffi::c_int
@@ -5524,7 +5509,7 @@ pub unsafe extern "C" fn zif_tidy_parse_string(
                                             &raw mut enc_len,
                                             true,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if true {
                                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -5724,7 +5709,7 @@ pub unsafe extern "C" fn zif_tidy_parse_file(
                     &raw mut inputfile,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -5736,8 +5721,7 @@ pub unsafe extern "C" fn zif_tidy_parse_file(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_130 = 10256747982273457880;
                         } else {
@@ -5757,7 +5741,7 @@ pub unsafe extern "C" fn zif_tidy_parse_file(
                                 &raw mut options_str,
                                 true,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if true {
                                     Z_EXPECTED_ARRAY_OR_STRING_OR_NULL as ::core::ffi::c_int
@@ -5789,7 +5773,7 @@ pub unsafe extern "C" fn zif_tidy_parse_file(
                                             &raw mut enc_len,
                                             true,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if true {
                                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -5821,7 +5805,7 @@ pub unsafe extern "C" fn zif_tidy_parse_file(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -6532,7 +6516,7 @@ pub unsafe extern "C" fn zim_tidy___construct(
                     &raw mut inputfile,
                     true,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if true {
                         Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -6543,8 +6527,7 @@ pub unsafe extern "C" fn zim_tidy___construct(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_130 = 10256747982273457880;
                         } else {
@@ -6564,7 +6547,7 @@ pub unsafe extern "C" fn zim_tidy___construct(
                                 &raw mut options_str,
                                 true,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if true {
                                     Z_EXPECTED_ARRAY_OR_STRING_OR_NULL as ::core::ffi::c_int
@@ -6596,7 +6579,7 @@ pub unsafe extern "C" fn zim_tidy___construct(
                                             &raw mut enc_len,
                                             true,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if true {
                                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -6628,7 +6611,7 @@ pub unsafe extern "C" fn zim_tidy___construct(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -6783,7 +6766,7 @@ pub unsafe extern "C" fn zim_tidy_parseFile(
                     &raw mut inputfile,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -6795,8 +6778,7 @@ pub unsafe extern "C" fn zim_tidy_parseFile(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_130 = 10256747982273457880;
                         } else {
@@ -6816,7 +6798,7 @@ pub unsafe extern "C" fn zim_tidy_parseFile(
                                 &raw mut options_str,
                                 true,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if true {
                                     Z_EXPECTED_ARRAY_OR_STRING_OR_NULL as ::core::ffi::c_int
@@ -6848,7 +6830,7 @@ pub unsafe extern "C" fn zim_tidy_parseFile(
                                             &raw mut enc_len,
                                             true,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if true {
                                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -6880,7 +6862,7 @@ pub unsafe extern "C" fn zim_tidy_parseFile(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -7018,7 +7000,7 @@ pub unsafe extern "C" fn zim_tidy_parseString(
                     &raw mut input,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -7030,8 +7012,7 @@ pub unsafe extern "C" fn zim_tidy_parseString(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_101 = 7739940392431776979;
                         } else {
@@ -7051,7 +7032,7 @@ pub unsafe extern "C" fn zim_tidy_parseString(
                                 &raw mut options_str,
                                 true,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if true {
                                     Z_EXPECTED_ARRAY_OR_STRING_OR_NULL as ::core::ffi::c_int
@@ -7083,7 +7064,7 @@ pub unsafe extern "C" fn zim_tidy_parseString(
                                             &raw mut enc_len,
                                             true,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if true {
                                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int

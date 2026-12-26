@@ -1538,7 +1538,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -1869,7 +1869,6 @@ pub unsafe extern "C" fn zif_cal_days_in_month(
     if (php_zend_type_core::value_is_nonpositive(month)
         || month
             > (2147483647 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as zend_long)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         zend_argument_value_error(
             2 as uint32_t,
@@ -1879,7 +1878,6 @@ pub unsafe extern "C" fn zif_cal_days_in_month(
         return;
     }
     if (year > (2147483647 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as zend_long)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         zend_argument_value_error(
             3 as uint32_t,
@@ -1962,7 +1960,6 @@ pub unsafe extern "C" fn zif_cal_to_jd(
     if (php_zend_type_core::value_is_nonpositive(month)
         || month
             > (2147483647 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as zend_long)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         zend_argument_value_error(
             2 as uint32_t,
@@ -1975,8 +1972,7 @@ pub unsafe extern "C" fn zif_cal_to_jd(
         as ::core::ffi::c_long != 0
         || (day
             < (-(2147483647 as ::core::ffi::c_int) - 1 as ::core::ffi::c_int)
-                as zend_long) as ::core::ffi::c_int as ::core::ffi::c_long != 0)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0) as ::core::ffi::c_int
+                as zend_long))) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_argument_value_error(
@@ -1988,7 +1984,6 @@ pub unsafe extern "C" fn zif_cal_to_jd(
         return;
     }
     if (year > (2147483647 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as zend_long)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         zend_argument_value_error(
             4 as uint32_t,
@@ -2358,8 +2353,7 @@ pub unsafe extern "C" fn zif_jewishtojd(
         as ::core::ffi::c_long != 0
         || (year
             < (-(2147483647 as ::core::ffi::c_int) - 1 as ::core::ffi::c_int)
-                as zend_long) as ::core::ffi::c_int as ::core::ffi::c_long != 0)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                as zend_long))
     {
         zend_argument_value_error(
             3 as uint32_t,

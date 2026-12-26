@@ -1350,7 +1350,7 @@ unsafe extern "C" fn _zend_handle_numeric_str(
     mut idx: *mut zend_ulong,
 ) -> bool {
     let mut tmp: *const ::core::ffi::c_char = key;
-    if (*tmp as ::core::ffi::c_int > '9' as i32) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (*tmp as ::core::ffi::c_int > '9' as i32) {
         return false;
     } else if (*tmp as ::core::ffi::c_int) < '0' as i32 {
         if *tmp as ::core::ffi::c_int != '-' as i32 {
@@ -2344,8 +2344,6 @@ pub unsafe extern "C" fn php_json_yyparse(mut parser: *mut php_json_parser) -> :
                             .expect("non-null function pointer")(
                             parser, &raw mut yyval.value
                         ) == FAILURE as ::core::ffi::c_int)
-                            as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
                         {
                             current_block = 16098508315428432339;
                         } else if (*parser)
@@ -2479,8 +2477,6 @@ pub unsafe extern "C" fn php_json_yyparse(mut parser: *mut php_json_parser) -> :
                             .expect("non-null function pointer")(
                             parser, &raw mut yyval.value
                         ) == FAILURE as ::core::ffi::c_int)
-                            as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
                         {
                             current_block = 16098508315428432339;
                         } else if ((*parser)
@@ -2509,8 +2505,6 @@ pub unsafe extern "C" fn php_json_yyparse(mut parser: *mut php_json_parser) -> :
                             &raw mut (*yyvsp.offset(-(2 as ::core::ffi::c_int) as isize)).value,
                             &raw mut (*yyvsp.offset(0 as ::core::ffi::c_int as isize)).value,
                         ) == FAILURE as ::core::ffi::c_int)
-                            as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
                         {
                             current_block = 16098508315428432339;
                         } else {
@@ -2726,8 +2720,6 @@ unsafe extern "C" fn php_json_parser_object_update(
         }
         if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
         {
             return FAILURE as ::core::ffi::c_int;
         }

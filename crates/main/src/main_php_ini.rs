@@ -2145,7 +2145,7 @@ unsafe extern "C" fn _zend_handle_numeric_str(
     mut idx: *mut zend_ulong,
 ) -> bool {
     let mut tmp: *const ::core::ffi::c_char = key;
-    if (*tmp as ::core::ffi::c_int > '9' as i32) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (*tmp as ::core::ffi::c_int > '9' as i32) {
         return false;
     } else if (*tmp as ::core::ffi::c_int) < '0' as i32 {
         if *tmp as ::core::ffi::c_int != '-' as i32 {
@@ -2180,8 +2180,6 @@ pub const S_IFDIR: ::core::ffi::c_int = __S_IFDIR;
 #[inline(always)]
 unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
     return if (zval_get_type(op) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         (*op).value.lval
     } else {
@@ -2191,8 +2189,6 @@ unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
 #[inline(always)]
 unsafe extern "C" fn zval_get_double(mut op: *const zval) -> ::core::ffi::c_double {
     return if (zval_get_type(op) as ::core::ffi::c_int == 5 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         (*op).value.dval
     } else {
@@ -2346,9 +2342,7 @@ pub unsafe extern "C" fn display_ini_entries(mut module: *mut zend_module_entry)
         if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             ini_entry = (*_z).value.ptr as *mut zend_ini_entry;
             if !((*ini_entry).module_number != module_number) {
@@ -3521,9 +3515,7 @@ pub unsafe extern "C" fn php_ini_activate_config(
         if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             str = (*_p).key as *mut zend_string;
             data = _z;

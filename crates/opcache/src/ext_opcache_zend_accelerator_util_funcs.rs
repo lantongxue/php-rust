@@ -1883,14 +1883,10 @@ pub unsafe extern "C" fn zend_accel_move_user_functions(
         .offset((*src).nNumUsed as isize);
     p = end.offset(-(count as isize));
     while p != end {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(&raw mut (*p).val) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(&raw mut (*p).val) as ::core::ffi::c_int)))
         {
             function = (*p).val.value.ptr as *mut zend_function;
             if ((*function).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
                 && ((*function).op_array.filename == filename) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
@@ -1933,9 +1929,7 @@ pub unsafe extern "C" fn zend_accel_move_user_classes(
         .offset((*src).nNumUsed as isize);
     p = end.offset(-(count as isize));
     while p != end {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(&raw mut (*p).val) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(&raw mut (*p).val) as ::core::ffi::c_int)))
         {
             ce = (*p).val.value.ptr as *mut zend_class_entry;
             if ((*ce).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int) as ::core::ffi::c_int
@@ -2067,7 +2061,7 @@ unsafe extern "C" fn _zend_accel_class_hash_copy(
     while p != end {
         t = zend_hash_find_known_hash(target, (*p).key) as *mut zval;
         if php_zend_type_core::ptr_is_present(t.is_null()) {
-            if !(((*(*p).key).len > 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            if !(((*(*p).key).len > 0 as size_t)
                 && (*(&raw mut (*(*p).key).val as *mut ::core::ffi::c_char)
                     .offset(0 as ::core::ffi::c_int as isize)
                     as ::core::ffi::c_int
@@ -2115,8 +2109,6 @@ unsafe extern "C" fn _zend_accel_class_hash_copy(
                             .wrapping_div(
                                 ::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize
                             ) < compiler_globals.map_ptr_last)
-                            as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
                     {
                         let ref mut fresh2 = *((compiler_globals.map_ptr_base
                             as *mut ::core::ffi::c_char)

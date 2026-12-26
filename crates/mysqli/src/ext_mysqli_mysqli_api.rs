@@ -3978,7 +3978,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -4044,7 +4044,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -4146,7 +4146,7 @@ unsafe extern "C" fn zend_string_ftruncate(
             } else {
                 1 as ::core::ffi::c_int
             }) != 0
-                && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                && php_zend_type_core::ptr_is_absent(ret.is_null())
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -4161,7 +4161,7 @@ unsafe extern "C" fn zend_string_ftruncate(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -5422,9 +5422,7 @@ pub unsafe extern "C" fn zif_mysqli_stmt_execute(
         );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 tmp = _z;
                 let mut _z1: *mut zval = &raw mut (*params.offset(index as isize)).zv;
@@ -5721,9 +5719,7 @@ pub unsafe extern "C" fn zif_mysqli_execute_query(
         );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 tmp = _z;
                 let mut _z1: *mut zval = &raw mut (*params.offset(index as isize)).zv;
@@ -10023,7 +10019,7 @@ pub unsafe extern "C" fn zif_mysqli_store_result(
             b"Passing the $mode parameter is deprecated since 8.4, as it has been ignored since 8.1\0"
                 as *const u8 as *const ::core::ffi::c_char,
         );
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
             return;
         }
     }
@@ -10395,9 +10391,7 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
             .arPacked
             .offset((*__ht).nNumUsed as isize);
         while _z != _end {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 num_idx = _idx;
                 let fresh0 = expected_idx;
@@ -10426,9 +10420,7 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
             {
                 _z_0 = (*_z_0).value.zv;
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
             {
                 num_idx = (*_p).h;
                 str_idx = (*_p).key as *mut zend_string;

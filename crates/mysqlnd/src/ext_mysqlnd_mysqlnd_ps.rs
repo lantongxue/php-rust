@@ -5334,8 +5334,6 @@ unsafe extern "C" fn mysqlnd_mysqlnd_stmt_fetch_pub(
                     let mut _zv: *mut zval = resultzv;
                     if false
                         || (zval_get_type(_zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                            as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
                     {
                         let mut ref_0: *mut zend_reference = (*_zv).value.ref_0;
                         if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int

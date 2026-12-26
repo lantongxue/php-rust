@@ -2586,7 +2586,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2655,7 +2655,6 @@ unsafe extern "C" fn zend_arena_alloc(
     size = size.wrapping_add(ZEND_MM_ALIGNMENT).wrapping_sub(1 as size_t)
         & ZEND_MM_ALIGNMENT_MASK;
     if (size <= (*arena).end.offset_from(ptr) as ::core::ffi::c_long as size_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         (*arena).ptr = ptr.offset(size as isize);
     } else {
@@ -3019,8 +3018,7 @@ pub unsafe extern "C" fn phpdbg_do_print_class(
                 {
                     _z = (*_z).value.zv as *mut zval;
                 }
-                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
                 {
                     method = (*_z).value.ptr as *mut zend_function;
                     phpdbg_print_function_helper(method);
@@ -3328,8 +3326,7 @@ unsafe extern "C" fn phpdbg_print_opcodes_ce(mut ce: *mut zend_class_entry) {
         {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             method = (*_z).value.ptr as *mut zend_function;
             if first {
@@ -3375,8 +3372,7 @@ unsafe extern "C" fn phpdbg_print_opcodes_ce(mut ce: *mut zend_class_entry) {
         {
             _z_0 = (*_z_0).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
         {
             method = (*_z_0).value.ptr as *mut zend_function;
             phpdbg_print_function_helper(method);
@@ -3432,8 +3428,7 @@ pub unsafe extern "C" fn phpdbg_print_opcodes(mut function: *const ::core::ffi::
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 name = (*_p).key as *mut zend_string;
                 func = (*_z).value.ptr as *mut zend_function;
@@ -3462,8 +3457,7 @@ pub unsafe extern "C" fn phpdbg_print_opcodes(mut function: *const ::core::ffi::
             {
                 _z_0 = (*_z_0).value.zv as *mut zval;
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
             {
                 ce = (*_z_0).value.ptr as *mut zend_class_entry;
                 if (*ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS {

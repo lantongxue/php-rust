@@ -2470,7 +2470,6 @@ pub const empty_fcall_info_cache: zend_fcall_info_cache = _zend_fcall_info_cache
 #[inline(always)]
 unsafe extern "C" fn zend_fcc_addref(mut fcc: *mut zend_fcall_info_cache) {
     if ((*fcc).function_handler == &raw mut executor_globals.trampoline)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut copy: *mut zend_function = (if false {
             if ::core::mem::size_of::<zend_function>() as usize <= 8 as usize {
@@ -2594,7 +2593,6 @@ unsafe extern "C" fn zend_call_known_fcc(
     let mut func: *mut zend_function = (*fcc).function_handler;
     if ((*func).common.fn_flags
         & ((1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int) as uint32_t != 0)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         func = (if false {
             if ::core::mem::size_of::<zend_function>() as usize <= 8 as usize {
@@ -2703,11 +2701,9 @@ unsafe extern "C" fn zend_try_array_init_size(
         _zend_new_array(size) as *mut zend_array
     };
     if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut ref_0: *mut zend_reference = (*zv).value.ref_0;
-        if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null())
         {
             if zend_try_assign_typed_ref_arr(ref_0, arr) as ::core::ffi::c_int
                 == FAILURE as ::core::ffi::c_int
@@ -2745,7 +2741,6 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
         *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.lval;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -2778,15 +2773,12 @@ unsafe extern "C" fn zend_parse_arg_array(
     mut or_object: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 7 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || php_zend_type_core::value_is_nonzero(or_object as ::core::ffi::c_int)
             && (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = arg;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<zval>();
     } else {
@@ -2803,21 +2795,18 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
     mut separate: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 7 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.arr as *mut HashTable;
     } else if php_zend_type_core::value_is_nonzero(or_object as ::core::ffi::c_int)
         && (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut zobj: *mut zend_object = (*arg).value.obj as *mut zend_object;
         if php_zend_type_core::value_is_nonzero(separate as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present((*zobj).properties.is_null())
             && (zend_gc_refcount(&raw mut (*(*zobj).properties).gc) > 1 as uint32_t)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if (zval_gc_flags((*(*zobj).properties).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
-                == 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                == 0)
             {
                 zend_gc_delref(&raw mut (*(*zobj).properties).gc);
             }
@@ -2828,7 +2817,6 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
             .expect("non-null function pointer")(zobj);
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<HashTable>();
     } else {
@@ -2844,7 +2832,6 @@ unsafe extern "C" fn zend_parse_arg_zval_deref(
 ) {
     *dest = if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         ::core::ptr::null_mut::<zval>()
     } else {
@@ -2860,18 +2847,15 @@ unsafe extern "C" fn zend_parse_arg_array_ht_or_str(
     mut arg_num: uint32_t,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest_ht = ::core::ptr::null_mut::<HashTable>();
         *dest_str = (*arg).value.str_0 as *mut zend_string;
     } else if (zval_get_type(arg) as ::core::ffi::c_int == 7 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest_ht = (*arg).value.arr as *mut HashTable;
         *dest_str = ::core::ptr::null_mut::<zend_string>();
     } else if php_zend_type_core::value_is_nonzero(allow_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest_ht = ::core::ptr::null_mut::<HashTable>();
         *dest_str = ::core::ptr::null_mut::<zend_string>();
@@ -3226,7 +3210,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -3339,7 +3323,6 @@ unsafe extern "C" fn zend_hash_str_find_deref(
     let mut zv: *mut zval = zend_hash_str_find(ht, str, len);
     if php_zend_type_core::ptr_is_present(zv.is_null()) {
         if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zv = &raw mut (*(*zv).value.ref_0).val;
         }
@@ -3369,8 +3352,7 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
             .arPacked
             .offset((*__ht).nNumUsed as isize);
         while _z != _end {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 num_idx = _idx;
                 let fresh0 = expected_idx;
@@ -3399,8 +3381,7 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
             {
                 _z_0 = (*_z_0).value.zv;
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
             {
                 num_idx = (*_p).h;
                 str_idx = (*_p).key as *mut zend_string;
@@ -3430,7 +3411,6 @@ unsafe extern "C" fn instanceof_function(
 #[inline(always)]
 unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
     return if (zval_get_type(op) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         (*op).value.lval
     } else {
@@ -3440,7 +3420,6 @@ unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
 #[inline(always)]
 unsafe extern "C" fn zval_get_string(mut op: *mut zval) -> *mut zend_string {
     return if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         zend_string_copy((*op).value.str_0 as *mut zend_string) as *mut zend_string
     } else {
@@ -3450,7 +3429,6 @@ unsafe extern "C" fn zval_get_string(mut op: *mut zval) -> *mut zend_string {
 #[inline(always)]
 unsafe extern "C" fn zval_try_get_string(mut op: *mut zval) -> *mut zend_string {
     if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut ret: *mut zend_string = zend_string_copy(
             (*op).value.str_0 as *mut zend_string,
@@ -3468,7 +3446,6 @@ unsafe extern "C" fn zend_object_release(mut obj: *mut zend_object) {
         & (0xfffffc00 as uint32_t
             | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int)
                 << 0 as ::core::ffi::c_int) as uint32_t) == 0 as uint32_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         gc_possible_root(obj as *mut zend_refcounted);
     }
@@ -3978,8 +3955,7 @@ unsafe extern "C" fn php_ldap_is_numerically_indexed_array(
         {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             str_key = (*_p).key as *mut zend_string;
             if php_zend_type_core::ptr_is_present(str_key.is_null()) {
@@ -5394,8 +5370,7 @@ unsafe extern "C" fn php_ldap_controls_from_array(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             ctrlarray = _z;
             if zval_get_type(ctrlarray) as ::core::ffi::c_int != IS_ARRAY {
@@ -6438,7 +6413,7 @@ unsafe extern "C" fn php_ldap_do_search(
                             &raw mut base_dn_str,
                             false,
                             _i,
-                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                        )
                         {
                             _expected_type = (if false {
                                 Z_EXPECTED_ARRAY_OR_STRING_OR_NULL as ::core::ffi::c_int
@@ -6470,7 +6445,7 @@ unsafe extern "C" fn php_ldap_do_search(
                                         &raw mut filter_str,
                                         false,
                                         _i,
-                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                    )
                                     {
                                         _expected_type = (if false {
                                             Z_EXPECTED_ARRAY_OR_STRING_OR_NULL as ::core::ffi::c_int
@@ -6509,7 +6484,6 @@ unsafe extern "C" fn php_ldap_do_search(
                                                     let mut _arr_2: *mut zend_array = (*__zv_2).value.arr
                                                         as *mut zend_array;
                                                     if (zend_gc_refcount(&raw mut (*_arr_2).gc) > 1 as uint32_t)
-                                                        as ::core::ffi::c_int as ::core::ffi::c_long != 0
                                                     {
                                                         let mut __arr_2: *mut zend_array = zend_array_dup(_arr_2)
                                                             as *mut zend_array;
@@ -6524,7 +6498,7 @@ unsafe extern "C" fn php_ldap_do_search(
                                                     &raw mut attrs,
                                                     false,
                                                     false,
-                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                )
                                                 {
                                                     _expected_type = (if false {
                                                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -6556,7 +6530,7 @@ unsafe extern "C" fn php_ldap_do_search(
                                                                 &raw mut _dummy,
                                                                 false,
                                                                 _i,
-                                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                            )
                                                             {
                                                                 _expected_type = (if false {
                                                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -6588,7 +6562,7 @@ unsafe extern "C" fn php_ldap_do_search(
                                                                             &raw mut _dummy,
                                                                             false,
                                                                             _i,
-                                                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                        )
                                                                         {
                                                                             _expected_type = (if false {
                                                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -6620,7 +6594,7 @@ unsafe extern "C" fn php_ldap_do_search(
                                                                                         &raw mut _dummy,
                                                                                         false,
                                                                                         _i,
-                                                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                    )
                                                                                     {
                                                                                         _expected_type = (if false {
                                                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -6652,7 +6626,7 @@ unsafe extern "C" fn php_ldap_do_search(
                                                                                                     &raw mut _dummy,
                                                                                                     false,
                                                                                                     _i,
-                                                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                                )
                                                                                                 {
                                                                                                     _expected_type = (if false {
                                                                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -6690,7 +6664,6 @@ unsafe extern "C" fn php_ldap_do_search(
                                                                                                                 let mut _arr_7: *mut zend_array = (*__zv_7).value.arr
                                                                                                                     as *mut zend_array;
                                                                                                                 if (zend_gc_refcount(&raw mut (*_arr_7).gc) > 1 as uint32_t)
-                                                                                                                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                                                                                                                 {
                                                                                                                     let mut __arr_7: *mut zend_array = zend_array_dup(_arr_7)
                                                                                                                         as *mut zend_array;
@@ -6706,7 +6679,7 @@ unsafe extern "C" fn php_ldap_do_search(
                                                                                                                 true,
                                                                                                                 false,
                                                                                                                 true,
-                                                                                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                                            )
                                                                                                             {
                                                                                                                 _expected_type = (if true {
                                                                                                                     Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -6826,8 +6799,7 @@ unsafe extern "C" fn php_ldap_do_search(
                     current_block = 3790734079518302164;
                     break;
                 }
-                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
                 {
                     attribute_zv = _z;
                     if (zval_get_type(attribute_zv) as ::core::ffi::c_int
@@ -8400,8 +8372,7 @@ unsafe extern "C" fn php_ldap_do_modify(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             attribute = __key;
             attribute_values = _z;
@@ -8717,7 +8688,6 @@ unsafe extern "C" fn php_ldap_do_modify(
                     let mut __zv: *mut zval = attribute_values;
                     let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
                     if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t)
-                        as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
                         let mut __arr: *mut zend_array = zend_array_dup(_arr)
                             as *mut zend_array;
@@ -9401,13 +9371,11 @@ pub unsafe extern "C" fn zif_ldap_modify_batch(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             modification_zv = _z;
             if (zval_get_type(modification_zv) as ::core::ffi::c_int
-                == 10 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+                == 10 as ::core::ffi::c_int)
             {
                 modification_zv = &raw mut (*(*modification_zv).value.ref_0).val
                     as *mut zval;
@@ -9423,7 +9391,6 @@ pub unsafe extern "C" fn zif_ldap_modify_batch(
             let mut __zv: *mut zval = modification_zv;
             let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
             if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 let mut __arr: *mut zend_array = zend_array_dup(_arr) as *mut zend_array;
                 let mut __z: *mut zval = __zv;
@@ -9455,12 +9422,10 @@ pub unsafe extern "C" fn zif_ldap_modify_batch(
                 return;
             }
             if (zval_get_type(attrib) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 attrib = &raw mut (*(*attrib).value.ref_0).val;
             }
             if (zval_get_type(attrib) as ::core::ffi::c_int != 6 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 zend_argument_type_error(
                     3 as uint32_t,
@@ -9492,14 +9457,12 @@ pub unsafe extern "C" fn zif_ldap_modify_batch(
                 return;
             }
             if (zval_get_type(modtype_zv) as ::core::ffi::c_int
-                == 10 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+                == 10 as ::core::ffi::c_int)
             {
                 modtype_zv = &raw mut (*(*modtype_zv).value.ref_0).val;
             }
             if (zval_get_type(modtype_zv) as ::core::ffi::c_int
-                != 4 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+                != 4 as ::core::ffi::c_int)
             {
                 zend_argument_type_error(
                     3 as uint32_t,
@@ -9570,7 +9533,6 @@ pub unsafe extern "C" fn zif_ldap_modify_batch(
                 let mut __zv_0: *mut zval = modification_values_zv;
                 let mut _arr_0: *mut zend_array = (*__zv_0).value.arr as *mut zend_array;
                 if (zend_gc_refcount(&raw mut (*_arr_0).gc) > 1 as uint32_t)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     let mut __arr_0: *mut zend_array = zend_array_dup(_arr_0)
                         as *mut zend_array;
@@ -9644,8 +9606,7 @@ pub unsafe extern "C" fn zif_ldap_modify_batch(
             current_block = 8412687842335742373;
             break;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
         {
             modification_zv = _z_0;
             let ref mut fresh29 = *ldap_mods.offset(modification_index as isize);
@@ -10100,7 +10061,6 @@ pub unsafe extern "C" fn zif_ldap_get_option(
             let mut _zv: *mut zval = retval;
             if true
                 || (zval_get_type(_zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 let mut ref_0: *mut zend_reference = (*_zv).value.ref_0;
                 if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int
@@ -10494,11 +10454,9 @@ pub unsafe extern "C" fn zif_ldap_set_option(
                 return;
             }
             if ((lval > 2147483647 as ::core::ffi::c_int as zend_long)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 || (lval
                     < (-(2147483647 as ::core::ffi::c_int) - 1 as ::core::ffi::c_int)
-                        as zend_long) as ::core::ffi::c_int as ::core::ffi::c_long != 0)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                        as zend_long))
             {
                 zend_argument_value_error(
                     3 as uint32_t,
@@ -10643,11 +10601,9 @@ pub unsafe extern "C" fn zif_ldap_parse_result(
     let mut _zv: *mut zval = errcode;
     if true
         || (zval_get_type(_zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut ref_0: *mut zend_reference = (*_zv).value.ref_0;
-        if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null())
         {
             zend_try_assign_typed_ref_long(ref_0, lerrcode as zend_long);
             current_block_46 = 17784502470059252271;
@@ -10911,7 +10867,6 @@ pub unsafe extern "C" fn zif_ldap_parse_exop(
             let mut _zv: *mut zval = retoid;
             if true
                 || (zval_get_type(_zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 let mut ref_0: *mut zend_reference = (*_zv).value.ref_0;
                 if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int
@@ -11626,7 +11581,7 @@ unsafe extern "C" fn _ldap_rebind_proc(
         ::core::ptr::null_mut::<HashTable>(),
     );
     if !(zval_get_type(&raw mut cb_retval) as ::core::ffi::c_int
-        == 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        == 0 as ::core::ffi::c_int)
     {
         retval = zval_get_long(&raw mut cb_retval) as ::core::ffi::c_int;
         zval_ptr_dtor(&raw mut cb_retval);

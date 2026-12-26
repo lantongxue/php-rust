@@ -2908,7 +2908,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -3604,8 +3604,7 @@ pub unsafe extern "C" fn phpdbg_reset_breakpoints() {
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             table = (*_z).value.ptr as *mut HashTable;
             let mut brake: *mut phpdbg_breakbase_t = ::core::ptr::null_mut::<
@@ -3705,8 +3704,7 @@ pub unsafe extern "C" fn phpdbg_export_breakpoints_to_string(
                     _z = (*_z).value.zv as *mut zval;
                 }
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 id = __h;
                 table = (*_z).value.ptr as *mut HashTable;
@@ -5365,8 +5363,7 @@ pub unsafe extern "C" fn phpdbg_set_breakpoint_file(
                 {
                     _z = (*_z).value.zv as *mut zval;
                 }
-                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
                 {
                     file = (*_p).key as *mut zend_string;
                     let mut fileht: *mut HashTable = ::core::ptr::null_mut::<
@@ -5519,8 +5516,7 @@ pub unsafe extern "C" fn phpdbg_resolve_pending_file_break_ex(
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 brake = (*_z).value.ptr as *mut phpdbg_breakfile_t;
                 new_brake = *brake;
@@ -5586,8 +5582,7 @@ pub unsafe extern "C" fn phpdbg_resolve_pending_file_break(
         {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             cur = (*_p).key as *mut zend_string;
             fileht = (*_z).value.ptr as *mut HashTable;
@@ -5982,8 +5977,7 @@ pub unsafe extern "C" fn phpdbg_resolve_op_array_breaks(
         {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             brake = (*_z).value.ptr as *mut phpdbg_breakopline_t;
             if phpdbg_resolve_op_array_break(brake, op_array)
@@ -7243,8 +7237,7 @@ unsafe extern "C" fn phpdbg_find_conditional_breakpoint(
         {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             bp = (*_z).value.ptr as *mut phpdbg_breakcond_t;
             let mut retval: zval = _zval_struct {
@@ -9039,8 +9032,7 @@ pub unsafe extern "C" fn phpdbg_find_breakbase_ex(
                     _z = (*_z).value.zv as *mut zval;
                 }
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 *numkey = __h;
                 *strkey = __key;

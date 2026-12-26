@@ -1795,9 +1795,7 @@ unsafe extern "C" fn zend_persist_attributes_calc(mut attributes: *mut HashTable
             .arPacked
             .offset((*__ht).nNumUsed as isize);
         while _z != _end {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 attr = (*_z).value.ptr as *mut zend_attribute;
                 (*accel_globals.current_persistent_script).size =
@@ -2223,9 +2221,7 @@ unsafe extern "C" fn zend_persist_op_array_calc_ex(mut op_array: *mut zend_op_ar
                 {
                     _z = (*_z).value.zv as *mut zval;
                 }
-                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0)
+                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
                 {
                     p = _p;
                     if (*accel_globals.current_persistent_script).corrupted {
@@ -2965,9 +2961,7 @@ pub unsafe extern "C" fn zend_persist_class_entry_calc(mut ce: *mut zend_class_e
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 p = _p;
                 if (*accel_globals.current_persistent_script).corrupted {
@@ -3090,9 +3084,7 @@ pub unsafe extern "C" fn zend_persist_class_entry_calc(mut ce: *mut zend_class_e
             {
                 _z_0 = (*_z_0).value.zv as *mut zval;
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
             {
                 p = _p_0;
                 if (*accel_globals.current_persistent_script).corrupted {
@@ -3147,9 +3139,7 @@ pub unsafe extern "C" fn zend_persist_class_entry_calc(mut ce: *mut zend_class_e
             {
                 _z_1 = (*_z_1).value.zv as *mut zval;
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_1) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_1) as ::core::ffi::c_int)))
             {
                 p = _p_1;
                 let mut prop: *mut zend_property_info =
@@ -4088,9 +4078,7 @@ unsafe extern "C" fn zend_accel_persist_class_table_calc(mut class_table: *mut H
         if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             p = _p;
             if (*accel_globals.current_persistent_script).corrupted {
@@ -4404,9 +4392,7 @@ pub unsafe extern "C" fn zend_accel_script_persist_calc(
         if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             p = _p;
             if (*accel_globals.current_persistent_script).corrupted {

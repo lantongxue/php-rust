@@ -2875,7 +2875,6 @@ unsafe extern "C" fn zend_memnistr(
         return haystack;
     }
     if (needle_len > end.offset_from(haystack) as ::core::ffi::c_long as size_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null::<::core::ffi::c_char>();
     }
@@ -3294,7 +3293,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -4273,8 +4272,7 @@ pub unsafe extern "C" fn phar_destroy_phar_data(mut phar: *mut phar_archive_data
                     _z = (*_z).value.zv as *mut zval;
                 }
             }
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int))
             {
                 key = __h;
                 let mut stream: *mut php_stream = key as uintptr_t as *mut php_stream;
@@ -5273,7 +5271,6 @@ unsafe extern "C" fn phar_parse_pharfile(
         return FAILURE;
     }
     if (buffer.offset(4 as ::core::ffi::c_int as isize) > endbuffer)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         _efree(savebuf as *mut ::core::ffi::c_void);
         if php_zend_type_core::ptr_is_present(mydata.is_null()) {
@@ -5357,7 +5354,6 @@ unsafe extern "C" fn phar_parse_pharfile(
         return FAILURE;
     }
     if (buffer.offset(4 as ::core::ffi::c_int as isize) > endbuffer)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         _efree(savebuf as *mut ::core::ffi::c_void);
         if php_zend_type_core::ptr_is_present(mydata.is_null()) {
@@ -5882,7 +5878,6 @@ unsafe extern "C" fn phar_parse_pharfile(
         sig_len = 0 as size_t;
     }
     if (buffer.offset(4 as ::core::ffi::c_int as isize) > endbuffer)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         _efree(savebuf as *mut ::core::ffi::c_void);
         if php_zend_type_core::ptr_is_present(mydata.is_null()) {
@@ -6047,7 +6042,6 @@ unsafe extern "C" fn phar_parse_pharfile(
     (*mydata).mounted_dirs.u.flags = HASH_FLAG_UNINITIALIZED as uint32_t;
     (*mydata).virtual_dirs.u.flags = HASH_FLAG_UNINITIALIZED as uint32_t;
     if (buffer.offset(4 as ::core::ffi::c_int as isize) > endbuffer)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         _efree(savebuf as *mut ::core::ffi::c_void);
         if php_zend_type_core::ptr_is_present(mydata.is_null()) {
@@ -6083,7 +6077,6 @@ unsafe extern "C" fn phar_parse_pharfile(
     if (*mydata).is_persistent() != 0 {
         if php_zend_type_core::value_is_zero(len) {
             if (buffer.offset(4 as ::core::ffi::c_int as isize) > endbuffer)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 _efree(savebuf as *mut ::core::ffi::c_void);
                 if php_zend_type_core::ptr_is_present(mydata.is_null()) {
@@ -8006,8 +7999,7 @@ pub unsafe extern "C" fn phar_detect_phar_fname_ext(
                 {
                     _z = (*_z).value.zv as *mut zval;
                 }
-                if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+                if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int))
                 {
                     str_key = (*_p).key as *mut zend_string;
                     pphar = (*_z).value.ptr as *mut phar_archive_data;
@@ -9325,8 +9317,7 @@ pub unsafe extern "C" fn phar_flush_ex(
         {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int))
         {
             entry = (*_z).value.ptr as *mut phar_entry_info;
             if php_zend_type_core::ptr_is_present((*entry).cfp.is_null()) {
@@ -10367,8 +10358,7 @@ pub unsafe extern "C" fn phar_flush_ex(
         {
             _z_2 = (*_z_2).value.zv as *mut zval;
         }
-        if !((zval_get_type(_z_2) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((zval_get_type(_z_2) as ::core::ffi::c_int == 0 as ::core::ffi::c_int))
         {
             entry = (*_z_2).value.ptr as *mut phar_entry_info;
             if php_zend_type_core::ptr_is_present((*entry).cfp.is_null()) {
@@ -11247,8 +11237,7 @@ pub unsafe extern "C" fn phar_request_initialize() {
                 {
                     _z = (*_z).value.zv as *mut zval;
                 }
-                if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+                if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int))
                 {
                     pphar = (*_z).value.ptr as *mut phar_archive_data;
                     let ref mut fresh2 = (*stuff.offset((*pphar).phar_pos as isize))

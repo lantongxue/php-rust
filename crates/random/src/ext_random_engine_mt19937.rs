@@ -1404,20 +1404,15 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
         *dest = (*arg).value.arr as *mut HashTable;
     } else if php_zend_type_core::value_is_nonzero(or_object as ::core::ffi::c_int)
         && (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         let mut zobj: *mut zend_object = (*arg).value.obj as *mut zend_object;
         if php_zend_type_core::value_is_nonzero(separate as ::core::ffi::c_int)
             && php_zend_type_core::ptr_is_present((*zobj).properties.is_null())
             && (zend_gc_refcount(&raw mut (*(*zobj).properties).gc) > 1 as uint32_t)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
         {
             if (zval_gc_flags((*(*zobj).properties).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
-                == 0) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+                == 0)
             {
                 zend_gc_delref(&raw mut (*(*zobj).properties).gc);
             }
@@ -1428,8 +1423,6 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
             .expect("non-null function pointer")(zobj);
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         *dest = ::core::ptr::null_mut::<HashTable>();
     } else {
@@ -2145,8 +2138,7 @@ pub unsafe extern "C" fn zim_Random_Engine_Mt19937___construct(
                     &raw mut seed_is_null,
                     true,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if true {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -2194,7 +2186,7 @@ pub unsafe extern "C" fn zim_Random_Engine_Mt19937___construct(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
@@ -2399,8 +2391,7 @@ pub unsafe extern "C" fn zim_Random_Engine_Mt19937___unserialize(
                     false,
                     false,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -2412,7 +2403,7 @@ pub unsafe extern "C" fn zim_Random_Engine_Mt19937___unserialize(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }

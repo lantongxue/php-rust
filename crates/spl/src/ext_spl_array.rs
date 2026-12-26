@@ -2242,7 +2242,7 @@ unsafe extern "C" fn _zend_handle_numeric_str(
     mut idx: *mut zend_ulong,
 ) -> bool {
     let mut tmp: *const ::core::ffi::c_char = key;
-    if (*tmp as ::core::ffi::c_int > '9' as i32) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (*tmp as ::core::ffi::c_int > '9' as i32) {
         return false;
     } else if (*tmp as ::core::ffi::c_int) < '0' as i32 {
         if *tmp as ::core::ffi::c_int != '-' as i32 {
@@ -2325,8 +2325,6 @@ unsafe extern "C" fn zend_dval_to_lval_safe(mut d: ::core::ffi::c_double) -> zen
 #[inline(always)]
 unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
     return if (zval_get_type(op) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         (*op).value.lval
     } else {
@@ -2717,8 +2715,7 @@ unsafe extern "C" fn spl_array_get_hash_table_ptr(
         if zend_gc_refcount(&raw mut (*(*obj).properties).gc) > 1 as uint32_t {
             if (zval_gc_flags((*(*obj).properties).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
-                == 0) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+                == 0)
             {
                 zend_gc_delref(&raw mut (*(*obj).properties).gc);
             }
@@ -2986,8 +2983,6 @@ unsafe extern "C" fn get_hash_key(
             }
             IS_REFERENCE => {
                 if (zval_get_type(offset) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
                 {
                     offset = &raw mut (*(*offset).value.ref_0).val as *mut zval;
                 }
@@ -4233,8 +4228,7 @@ unsafe extern "C" fn spl_array_set_array(
             }
             if ((*(*(*array).value.obj).ce).ce_flags
                 & ((1 as ::core::ffi::c_int) << 28 as ::core::ffi::c_int) as uint32_t
-                != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+                != 0)
             {
                 zend_throw_exception_ex(
                     spl_ce_InvalidArgumentException,
@@ -4360,15 +4354,14 @@ pub unsafe extern "C" fn zim_ArrayObject_setIteratorClass(
                     &raw mut ce_get_iterator,
                     _i,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                 }
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
@@ -4562,9 +4555,7 @@ unsafe extern "C" fn spl_array_object_count_elements_helper(
                     _z = (*_z).value.zv as *mut zval;
                 }
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 key = __key;
                 val = _z;
@@ -5974,8 +5965,6 @@ pub unsafe extern "C" fn zim_RecursiveArrayIterator_hasChildren(
         entry = (*entry).value.zv as *mut zval;
     }
     if (zval_get_type(entry) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         entry = &raw mut (*(*entry).value.ref_0).val as *mut zval;
     }
@@ -6040,8 +6029,6 @@ pub unsafe extern "C" fn zim_RecursiveArrayIterator_getChildren(
         entry = (*entry).value.zv as *mut zval;
     }
     if (zval_get_type(entry) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         entry = &raw mut (*(*entry).value.ref_0).val as *mut zval;
     }

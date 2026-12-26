@@ -58,7 +58,6 @@ pub unsafe extern "C" fn bc_long2num(mut lval: zend_long) -> bc_num {
     }
     let mut negative: bool = php_zend_type_core::value_is_negative(lval);
     if (lval == -(9223372036854775807 as zend_long) - 1 as zend_long)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         num = _bc_new_num_nonzeroed_ex(
             (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)

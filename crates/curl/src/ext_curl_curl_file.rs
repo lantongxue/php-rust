@@ -1255,7 +1255,6 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
     mut frameless: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.str_0 as *mut zend_string;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -1287,8 +1286,7 @@ unsafe extern "C" fn zend_parse_arg_path_str(
 ) -> bool {
     if !zend_parse_arg_str(arg, dest, check_null, arg_num)
         || php_zend_type_core::ptr_is_present((*dest).is_null())
-            && zend_str_has_nul_byte(*dest) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            && zend_str_has_nul_byte(*dest)
     {
         return false;
     }
@@ -1626,7 +1624,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -1742,7 +1740,7 @@ unsafe extern "C" fn curlfile_ctor(
                     &raw mut fname,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -1754,8 +1752,7 @@ unsafe extern "C" fn curlfile_ctor(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_100 = 14116432890150942211;
                         } else {
@@ -1774,7 +1771,7 @@ unsafe extern "C" fn curlfile_ctor(
                                 &raw mut mime,
                                 true,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if true {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -1805,7 +1802,7 @@ unsafe extern "C" fn curlfile_ctor(
                                             &raw mut postname,
                                             true,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if true {
                                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -1905,7 +1902,6 @@ unsafe extern "C" fn curlfile_get_property(
     let mut _z3: *mut zval = res;
     if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
         if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
             if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
@@ -1977,7 +1973,7 @@ unsafe extern "C" fn curlfile_set_property(
                     &raw mut arg,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -2128,7 +2124,7 @@ pub unsafe extern "C" fn zim_CURLStringFile___construct(
                     &raw mut data,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -2139,8 +2135,7 @@ pub unsafe extern "C" fn zim_CURLStringFile___construct(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_101 = 2793352396589381719;
                         } else {
@@ -2159,7 +2154,7 @@ pub unsafe extern "C" fn zim_CURLStringFile___construct(
                                 &raw mut postname,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -2191,7 +2186,7 @@ pub unsafe extern "C" fn zim_CURLStringFile___construct(
                                             &raw mut mime,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int

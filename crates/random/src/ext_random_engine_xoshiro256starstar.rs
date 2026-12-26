@@ -1052,15 +1052,11 @@ unsafe extern "C" fn zend_parse_arg_str_or_long(
     {
         *dest_str = (*arg).value.str_0 as *mut zend_string;
     } else if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         *dest_str = ::core::ptr::null_mut::<zend_string>();
         *dest_long = (*arg).value.lval;
     } else if php_zend_type_core::value_is_nonzero(allow_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         *dest_str = ::core::ptr::null_mut::<zend_string>();
         *is_null = true;
@@ -1190,8 +1186,6 @@ unsafe extern "C" fn unserialize(
         && (*s).state[1 as ::core::ffi::c_int as usize] == 0 as uint64_t
         && (*s).state[2 as ::core::ffi::c_int as usize] == 0 as uint64_t
         && (*s).state[3 as ::core::ffi::c_int as usize] == 0 as uint64_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         return false_0 != 0;
     }
@@ -1327,8 +1321,7 @@ pub unsafe extern "C" fn zim_Random_Engine_Xoshiro256StarStar___construct(
                     &raw mut seed_is_null,
                     true,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if true {
                         Z_EXPECTED_STRING_OR_LONG_OR_NULL as ::core::ffi::c_int
@@ -1340,7 +1333,7 @@ pub unsafe extern "C" fn zim_Random_Engine_Xoshiro256StarStar___construct(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
@@ -1366,9 +1359,7 @@ pub unsafe extern "C" fn zim_Random_Engine_Xoshiro256StarStar___construct(
             if !((t[0 as ::core::ffi::c_int as usize] == 0 as uint64_t
                 && t[1 as ::core::ffi::c_int as usize] == 0 as uint64_t
                 && t[2 as ::core::ffi::c_int as usize] == 0 as uint64_t
-                && t[3 as ::core::ffi::c_int as usize] == 0 as uint64_t)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+                && t[3 as ::core::ffi::c_int as usize] == 0 as uint64_t))
             {
                 break;
             }
@@ -1402,8 +1393,6 @@ pub unsafe extern "C" fn zim_Random_Engine_Xoshiro256StarStar___construct(
                 && t_0[1 as ::core::ffi::c_int as usize] == 0 as uint64_t
                 && t_0[2 as ::core::ffi::c_int as usize] == 0 as uint64_t
                 && t_0[3 as ::core::ffi::c_int as usize] == 0 as uint64_t)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
             {
                 zend_argument_value_error(
                     1 as uint32_t,

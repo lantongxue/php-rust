@@ -1581,20 +1581,15 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
         *dest = (*arg).value.arr as *mut HashTable;
     } else if php_zend_type_core::value_is_nonzero(or_object as ::core::ffi::c_int)
         && (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         let mut zobj: *mut zend_object = (*arg).value.obj as *mut zend_object;
         if php_zend_type_core::value_is_nonzero(separate as ::core::ffi::c_int)
             && php_zend_type_core::ptr_is_present((*zobj).properties.is_null())
             && (zend_gc_refcount(&raw mut (*(*zobj).properties).gc) > 1 as uint32_t)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
         {
             if (zval_gc_flags((*(*zobj).properties).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
-                == 0) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+                == 0)
             {
                 zend_gc_delref(&raw mut (*(*zobj).properties).gc);
             }
@@ -1605,8 +1600,6 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
             .expect("non-null function pointer")(zobj);
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         *dest = ::core::ptr::null_mut::<HashTable>();
     } else {
@@ -1622,8 +1615,6 @@ unsafe extern "C" fn zend_parse_arg_zval_deref(
 ) {
     *dest = if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         ::core::ptr::null_mut::<zval>()
     } else {
@@ -1681,8 +1672,6 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 #[inline(always)]
 unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
     return if (zval_get_type(op) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         (*op).value.lval
     } else {
@@ -2892,7 +2881,7 @@ pub unsafe extern "C" fn zim_SplHeap_insert(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
@@ -2901,8 +2890,7 @@ pub unsafe extern "C" fn zim_SplHeap_insert(
     intern = spl_heap_from_obj((*execute_data).This.value.obj as *mut zend_object);
     if (spl_heap_consistency_validations(intern, true)
         as ::core::ffi::c_int
-        != SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        != SUCCESS as ::core::ffi::c_int)
     {
         return;
     }
@@ -2938,8 +2926,7 @@ pub unsafe extern "C" fn zim_SplHeap_extract(
     intern = spl_heap_from_obj((*execute_data).This.value.obj as *mut zend_object);
     if (spl_heap_consistency_validations(intern, true)
         as ::core::ffi::c_int
-        != SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        != SUCCESS as ::core::ffi::c_int)
     {
         return;
     }
@@ -3043,7 +3030,7 @@ pub unsafe extern "C" fn zim_SplPriorityQueue_insert(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
@@ -3052,8 +3039,7 @@ pub unsafe extern "C" fn zim_SplPriorityQueue_insert(
     intern = spl_heap_from_obj((*execute_data).This.value.obj as *mut zend_object);
     if (spl_heap_consistency_validations(intern, true)
         as ::core::ffi::c_int
-        != SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        != SUCCESS as ::core::ffi::c_int)
     {
         return;
     }
@@ -3159,8 +3145,7 @@ pub unsafe extern "C" fn zim_SplPriorityQueue_extract(
     intern = spl_heap_from_obj((*execute_data).This.value.obj as *mut zend_object);
     if (spl_heap_consistency_validations(intern, true)
         as ::core::ffi::c_int
-        != SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        != SUCCESS as ::core::ffi::c_int)
     {
         return;
     }
@@ -3203,8 +3188,7 @@ pub unsafe extern "C" fn zim_SplPriorityQueue_top(
     intern = spl_heap_from_obj((*execute_data).This.value.obj as *mut zend_object);
     if (spl_heap_consistency_validations(intern, false)
         as ::core::ffi::c_int
-        != SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        != SUCCESS as ::core::ffi::c_int)
     {
         return;
     }
@@ -3367,8 +3351,7 @@ pub unsafe extern "C" fn zim_SplHeap_top(
     intern = spl_heap_from_obj((*execute_data).This.value.obj as *mut zend_object);
     if (spl_heap_consistency_validations(intern, false)
         as ::core::ffi::c_int
-        != SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        != SUCCESS as ::core::ffi::c_int)
     {
         return;
     }
@@ -3473,8 +3456,7 @@ unsafe extern "C" fn spl_heap_it_get_current_data(
         spl_heap_from_obj((*iter).data.value.obj as *mut zend_object);
     if (spl_heap_consistency_validations(object, false)
         as ::core::ffi::c_int
-        != SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        != SUCCESS as ::core::ffi::c_int)
     {
         return ::core::ptr::null_mut::<zval>();
     }
@@ -3492,8 +3474,7 @@ unsafe extern "C" fn spl_pqueue_it_get_current_data(
         spl_heap_from_obj((*iter).data.value.obj as *mut zend_object);
     if (spl_heap_consistency_validations(object, false)
         as ::core::ffi::c_int
-        != SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        != SUCCESS as ::core::ffi::c_int)
     {
         return ::core::ptr::null_mut::<zval>();
     }
@@ -3522,8 +3503,7 @@ unsafe extern "C" fn spl_heap_it_move_forward(mut iter: *mut zend_object_iterato
         spl_heap_from_obj((*iter).data.value.obj as *mut zend_object);
     if (spl_heap_consistency_validations(object, true)
         as ::core::ffi::c_int
-        != SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        != SUCCESS as ::core::ffi::c_int)
     {
         return;
     }
@@ -3578,8 +3558,7 @@ pub unsafe extern "C" fn zim_SplHeap_next(
     }
     if (spl_heap_consistency_validations(intern, true)
         as ::core::ffi::c_int
-        != SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        != SUCCESS as ::core::ffi::c_int)
     {
         return;
     }
@@ -3914,9 +3893,7 @@ unsafe extern "C" fn spl_heap_unserialize_internal_state(
     );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             let mut val: *mut zval = _z;
             if is_pqueue {
@@ -4022,8 +3999,7 @@ unsafe extern "C" fn spl_heap_serialize_internal(
     }
     if (spl_heap_consistency_validations(intern, false)
         as ::core::ffi::c_int
-        != SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        != SUCCESS as ::core::ffi::c_int)
     {
         return;
     }
@@ -4117,8 +4093,7 @@ pub unsafe extern "C" fn zim_SplPriorityQueue___unserialize(
                     false,
                     false,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -4130,7 +4105,7 @@ pub unsafe extern "C" fn zim_SplPriorityQueue___unserialize(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
@@ -4201,8 +4176,7 @@ pub unsafe extern "C" fn zim_SplPriorityQueue___unserialize(
     }
     if (spl_heap_consistency_validations(intern, false)
         as ::core::ffi::c_int
-        != SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        != SUCCESS as ::core::ffi::c_int)
     {
         return;
     }
@@ -4267,8 +4241,7 @@ pub unsafe extern "C" fn zim_SplHeap___unserialize(
                     false,
                     false,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -4280,7 +4253,7 @@ pub unsafe extern "C" fn zim_SplHeap___unserialize(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
@@ -4288,8 +4261,7 @@ pub unsafe extern "C" fn zim_SplHeap___unserialize(
     }
     if (spl_heap_consistency_validations(intern, true)
         as ::core::ffi::c_int
-        != SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        != SUCCESS as ::core::ffi::c_int)
     {
         return;
     }
@@ -4355,8 +4327,7 @@ pub unsafe extern "C" fn zim_SplHeap___unserialize(
     }
     if (spl_heap_consistency_validations(intern, false)
         as ::core::ffi::c_int
-        != SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        != SUCCESS as ::core::ffi::c_int)
     {
         return;
     }

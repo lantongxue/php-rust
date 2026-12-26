@@ -2376,7 +2376,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2439,7 +2439,6 @@ unsafe extern "C" fn zend_string_release_ex(
 #[inline(always)]
 unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
     return if (zval_get_type(op) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         (*op).value.lval
     } else {
@@ -2449,7 +2448,6 @@ unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
 #[inline(always)]
 unsafe extern "C" fn zval_try_get_string(mut op: *mut zval) -> *mut zend_string {
     if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut ret: *mut zend_string = zend_string_copy(
             (*op).value.str_0 as *mut zend_string,
@@ -3754,7 +3752,7 @@ unsafe extern "C" fn firebird_handle_quoter(
                     .wrapping_sub(1 as size_t)
                     & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
             )
-            .wrapping_sub(qcount)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            .wrapping_sub(qcount))
     {
         return ::core::ptr::null_mut::<zend_string>();
     }

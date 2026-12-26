@@ -1409,9 +1409,7 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
             .arPacked
             .offset((*__ht).nNumUsed as isize);
         while _z != _end {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 num_idx = _idx;
                 let fresh0 = expected_idx;
@@ -1440,9 +1438,7 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
             {
                 _z_0 = (*_z_0).value.zv;
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
             {
                 num_idx = (*_p).h;
                 str_idx = (*_p).key as *mut zend_string;
@@ -2082,9 +2078,7 @@ unsafe extern "C" fn php_json_encode_array(
                     _z = (*_z).value.zv as *mut zval;
                 }
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 index = __h;
                 key = __key;
@@ -2359,8 +2353,7 @@ pub unsafe extern "C" fn php_json_escape_string(
         len.wrapping_add(2 as size_t),
         false,
         true,
-    ) == -(1 as ::core::ffi::c_int) as size_t) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+    ) == -(1 as ::core::ffi::c_int) as size_t)
     {
         return FAILURE;
     }
@@ -2387,8 +2380,7 @@ pub unsafe extern "C" fn php_json_escape_string(
                     .wrapping_mul(8 as usize)
                     .wrapping_sub(1 as usize))
             & 1 as uint32_t
-            == 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+            == 0)
         {
             pos = pos.wrapping_add(1);
             len = len.wrapping_sub(1);
@@ -2399,8 +2391,6 @@ pub unsafe extern "C" fn php_json_escape_string(
         } else {
             if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
                 != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
             {
                 (*(*buf).s).len = checkpoint;
                 return FAILURE;
@@ -2412,7 +2402,7 @@ pub unsafe extern "C" fn php_json_escape_string(
             }
             us = *s.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_uchar
                 as ::core::ffi::c_uint;
-            if (us >= 0x80 as ::core::ffi::c_uint) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            if (us >= 0x80 as ::core::ffi::c_uint)
             {
                 let mut status: zend_result = SUCCESS;
                 us = php_next_utf8_char(
@@ -2422,8 +2412,6 @@ pub unsafe extern "C" fn php_json_escape_string(
                     &raw mut status,
                 );
                 if (status as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
                 {
                     if !(php_zend_type_core::flags_any_set(options, PHP_JSON_INVALID_UTF8_IGNORE)) {
                         if php_zend_type_core::flags_any_set(options, PHP_JSON_INVALID_UTF8_SUBSTITUTE) {
@@ -2730,8 +2718,6 @@ pub unsafe extern "C" fn php_json_encode_zval(
 ) -> zend_result {
     if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         return FAILURE;
     }

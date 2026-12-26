@@ -154,7 +154,7 @@ unsafe extern "C" fn check_mb_utf8mb3_sequence(
     end: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_uint {
     let mut c: zend_uchar = 0;
-    if (start >= end) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (start >= end) {
         return 0 as ::core::ffi::c_uint;
     }
     c = *start.offset(0 as ::core::ffi::c_int as isize) as zend_uchar;
@@ -203,7 +203,7 @@ unsafe extern "C" fn check_mb_utf8_sequence(
     end: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_uint {
     let mut c: zend_uchar = 0;
-    if (start >= end) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (start >= end) {
         return 0 as ::core::ffi::c_uint;
     }
     c = *start.offset(0 as ::core::ffi::c_int as isize) as zend_uchar;

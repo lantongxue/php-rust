@@ -2020,7 +2020,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2204,7 +2204,6 @@ unsafe extern "C" fn fcgi_hash_strndup(
         .pos
         .offset(str_len as isize)
         .offset(1 as ::core::ffi::c_int as isize) >= (*(*h).data).end)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut seg_size: ::core::ffi::c_uint = if str_len
             .wrapping_add(1 as ::core::ffi::c_uint)
@@ -2248,8 +2247,7 @@ unsafe extern "C" fn fcgi_hash_set(
         & FCGI_HASH_TABLE_MASK as ::core::ffi::c_uint;
     let mut p: *mut fcgi_hash_bucket = (*h).hash_table[idx as usize];
     while php_zend_type_core::ptr_is_present(p.is_null()) {
-        if ((*p).hash_value == hash_value) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0 && (*p).var_len == var_len
+        if ((*p).hash_value == hash_value) && (*p).var_len == var_len
             && memcmp(
                 (*p).var as *const ::core::ffi::c_void,
                 var as *const ::core::ffi::c_void,
@@ -3012,7 +3010,6 @@ unsafe extern "C" fn fcgi_get_params(
         }
         if (name_len.wrapping_add(val_len)
             > end.offset_from(p) as ::core::ffi::c_long as ::core::ffi::c_uint)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             return 0 as ::core::ffi::c_int;
         }

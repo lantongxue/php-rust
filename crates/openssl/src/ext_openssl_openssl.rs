@@ -3808,11 +3808,9 @@ unsafe extern "C" fn zend_try_array_init_size(
         _zend_new_array(size) as *mut zend_array
     };
     if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut ref_0: *mut zend_reference = (*zv).value.ref_0;
-        if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null())
         {
             if zend_try_assign_typed_ref_arr(ref_0, arr) as ::core::ffi::c_int
                 == FAILURE as ::core::ffi::c_int
@@ -3855,11 +3853,9 @@ unsafe extern "C" fn zend_parse_arg_bool_ex(
         *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 3 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = true;
     } else if (zval_get_type(arg) as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = false;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -3897,7 +3893,6 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
         *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.lval;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -3931,7 +3926,6 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
     mut frameless: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.str_0 as *mut zend_string;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -3986,8 +3980,7 @@ unsafe extern "C" fn zend_parse_arg_path_str(
 ) -> bool {
     if !zend_parse_arg_str(arg, dest, check_null, arg_num)
         || php_zend_type_core::ptr_is_present((*dest).is_null())
-            && zend_str_has_nul_byte(*dest) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            && zend_str_has_nul_byte(*dest)
     {
         return false;
     }
@@ -4024,15 +4017,12 @@ unsafe extern "C" fn zend_parse_arg_array(
     mut or_object: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 7 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || php_zend_type_core::value_is_nonzero(or_object as ::core::ffi::c_int)
             && (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = arg;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<zval>();
     } else {
@@ -4048,16 +4038,13 @@ unsafe extern "C" fn zend_parse_arg_object(
     mut check_null: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
         && (php_zend_type_core::ptr_is_absent(ce.is_null())
             || (instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int
-                != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+                != 0 as ::core::ffi::c_int))
     {
         *dest = arg;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<zval>();
     } else {
@@ -4073,7 +4060,6 @@ unsafe extern "C" fn zend_parse_arg_zval_deref(
 ) {
     *dest = if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         ::core::ptr::null_mut::<zval>()
     } else {
@@ -4093,17 +4079,14 @@ unsafe extern "C" fn zend_parse_arg_str_or_long(
         *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest_str = (*arg).value.str_0 as *mut zend_string;
     } else if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest_str = ::core::ptr::null_mut::<zend_string>();
         *dest_long = (*arg).value.lval;
     } else if php_zend_type_core::value_is_nonzero(allow_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest_str = ::core::ptr::null_mut::<zend_string>();
         *is_null = true;
@@ -4122,7 +4105,6 @@ unsafe extern "C" fn zend_parse_arg_obj_or_str(
     mut arg_num: uint32_t,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         if php_zend_type_core::ptr_is_absent(base_ce.is_null())
             || instanceof_function((*(*arg).value.obj).ce, base_ce) as ::core::ffi::c_int
@@ -4475,7 +4457,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -4540,7 +4522,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -4586,7 +4568,7 @@ unsafe extern "C" fn zend_string_finit(
         fallible,
     );
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -4680,7 +4662,7 @@ unsafe extern "C" fn zend_string_ftruncate(
                 fallible as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
-            }) != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            }) != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -4691,7 +4673,7 @@ unsafe extern "C" fn zend_string_ftruncate(
     }
     ret = zend_string_falloc(len, persistent, fallible);
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -4783,7 +4765,6 @@ unsafe extern "C" fn instanceof_function(
 #[inline(always)]
 unsafe extern "C" fn zval_try_get_string(mut op: *mut zval) -> *mut zend_string {
     if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut ret: *mut zend_string = zend_string_copy(
             (*op).value.str_0 as *mut zend_string,
@@ -5894,7 +5875,7 @@ pub unsafe extern "C" fn zif_openssl_x509_export_to_file(
                     &raw mut cert_str,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(php_openssl_certificate_ce.is_null()) {
                         _error = &raw mut (*(*php_openssl_certificate_ce).name).val
@@ -5915,8 +5896,7 @@ pub unsafe extern "C" fn zif_openssl_x509_export_to_file(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_103 = 12065775993741208975;
                         } else {
@@ -5936,7 +5916,7 @@ pub unsafe extern "C" fn zif_openssl_x509_export_to_file(
                                 &raw mut filename_len,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -5969,7 +5949,7 @@ pub unsafe extern "C" fn zif_openssl_x509_export_to_file(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -6702,7 +6682,7 @@ pub unsafe extern "C" fn zif_openssl_x509_export(
                     &raw mut cert_str,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(php_openssl_certificate_ce.is_null()) {
                         _error = &raw mut (*(*php_openssl_certificate_ce).name).val
@@ -6723,8 +6703,7 @@ pub unsafe extern "C" fn zif_openssl_x509_export(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_102 = 11865390570819897086;
                         } else {
@@ -6767,7 +6746,7 @@ pub unsafe extern "C" fn zif_openssl_x509_export(
                                         &raw mut _dummy,
                                         false,
                                         _i,
-                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                    )
                                     {
                                         _expected_type = (if false {
                                             Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -6928,7 +6907,7 @@ pub unsafe extern "C" fn zif_openssl_x509_fingerprint(
                     &raw mut cert_str,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(php_openssl_certificate_ce.is_null()) {
                         _error = &raw mut (*(*php_openssl_certificate_ce).name).val
@@ -6950,8 +6929,7 @@ pub unsafe extern "C" fn zif_openssl_x509_fingerprint(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_103 = 12065775993741208975;
                         } else {
@@ -6971,7 +6949,7 @@ pub unsafe extern "C" fn zif_openssl_x509_fingerprint(
                                 &raw mut method_len,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -7003,7 +6981,7 @@ pub unsafe extern "C" fn zif_openssl_x509_fingerprint(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -7118,7 +7096,7 @@ pub unsafe extern "C" fn zif_openssl_x509_check_private_key(
                     &raw mut cert_str,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(php_openssl_certificate_ce.is_null()) {
                         _error = &raw mut (*(*php_openssl_certificate_ce).name).val
@@ -7139,8 +7117,7 @@ pub unsafe extern "C" fn zif_openssl_x509_check_private_key(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_72 = 5854763015135596753;
                         } else {
@@ -7259,7 +7236,7 @@ pub unsafe extern "C" fn zif_openssl_x509_verify(
                     &raw mut cert_str,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(php_openssl_certificate_ce.is_null()) {
                         _error = &raw mut (*(*php_openssl_certificate_ce).name).val
@@ -7280,8 +7257,7 @@ pub unsafe extern "C" fn zif_openssl_x509_verify(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_72 = 13723035087248630346;
                         } else {
@@ -7433,7 +7409,7 @@ pub unsafe extern "C" fn zif_openssl_x509_parse(
                     &raw mut cert_str,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(php_openssl_certificate_ce.is_null()) {
                         _error = &raw mut (*(*php_openssl_certificate_ce).name).val
@@ -7455,8 +7431,7 @@ pub unsafe extern "C" fn zif_openssl_x509_parse(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_74 = 5207889489643863322;
                         } else {
@@ -7476,7 +7451,7 @@ pub unsafe extern "C" fn zif_openssl_x509_parse(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -7924,7 +7899,7 @@ pub unsafe extern "C" fn zif_openssl_x509_checkpurpose(
                     &raw mut cert_str,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(php_openssl_certificate_ce.is_null()) {
                         _error = &raw mut (*(*php_openssl_certificate_ce).name).val
@@ -7945,8 +7920,7 @@ pub unsafe extern "C" fn zif_openssl_x509_checkpurpose(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_132 = 9343041660989783267;
                         } else {
@@ -7966,7 +7940,7 @@ pub unsafe extern "C" fn zif_openssl_x509_checkpurpose(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -7998,7 +7972,7 @@ pub unsafe extern "C" fn zif_openssl_x509_checkpurpose(
                                             &raw mut zcainfo,
                                             false,
                                             false,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -8030,7 +8004,7 @@ pub unsafe extern "C" fn zif_openssl_x509_checkpurpose(
                                                         &raw mut untrusted_len,
                                                         true,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if true {
                                                             Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -8180,7 +8154,7 @@ pub unsafe extern "C" fn zif_openssl_x509_read(
                     &raw mut cert_str,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(php_openssl_certificate_ce.is_null()) {
                         _error = &raw mut (*(*php_openssl_certificate_ce).name).val
@@ -8297,7 +8271,7 @@ pub unsafe extern "C" fn zif_openssl_x509_free(
                     &raw mut x509,
                     php_openssl_certificate_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(php_openssl_certificate_ce.is_null()) {
                         _error = &raw mut (*(*php_openssl_certificate_ce).name).val
@@ -8406,7 +8380,7 @@ pub unsafe extern "C" fn zif_openssl_pkcs12_export_to_file(
                     &raw mut cert_str,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(php_openssl_certificate_ce.is_null()) {
                         _error = &raw mut (*(*php_openssl_certificate_ce).name).val
@@ -8427,8 +8401,7 @@ pub unsafe extern "C" fn zif_openssl_pkcs12_export_to_file(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_160 = 6328367678128271922;
                         } else {
@@ -8448,7 +8421,7 @@ pub unsafe extern "C" fn zif_openssl_pkcs12_export_to_file(
                                 &raw mut filename_len,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -8502,7 +8475,7 @@ pub unsafe extern "C" fn zif_openssl_pkcs12_export_to_file(
                                                     &raw mut pass_len,
                                                     false,
                                                     _i,
-                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                )
                                                 {
                                                     _expected_type = (if false {
                                                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -8534,7 +8507,7 @@ pub unsafe extern "C" fn zif_openssl_pkcs12_export_to_file(
                                                                 &raw mut args,
                                                                 false,
                                                                 false,
-                                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                            )
                                                             {
                                                                 _expected_type = (if false {
                                                                     Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -8775,7 +8748,7 @@ pub unsafe extern "C" fn zif_openssl_pkcs12_export(
                     &raw mut cert_str,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(php_openssl_certificate_ce.is_null()) {
                         _error = &raw mut (*(*php_openssl_certificate_ce).name).val
@@ -8796,8 +8769,7 @@ pub unsafe extern "C" fn zif_openssl_pkcs12_export(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_159 = 8953117030348968745;
                         } else {
@@ -8861,7 +8833,7 @@ pub unsafe extern "C" fn zif_openssl_pkcs12_export(
                                                 &raw mut pass_len,
                                                 false,
                                                 _i,
-                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                            )
                                             {
                                                 _expected_type = (if false {
                                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -8893,7 +8865,7 @@ pub unsafe extern "C" fn zif_openssl_pkcs12_export(
                                                             &raw mut args,
                                                             false,
                                                             false,
-                                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                        )
                                                         {
                                                             _expected_type = (if false {
                                                                 Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -9370,7 +9342,7 @@ pub unsafe extern "C" fn zif_openssl_csr_export_to_file(
                     &raw mut csr_str,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(php_openssl_request_ce.is_null()) {
                         _error = &raw mut (*(*php_openssl_request_ce).name).val
@@ -9391,8 +9363,7 @@ pub unsafe extern "C" fn zif_openssl_csr_export_to_file(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_103 = 5706227035632243100;
                         } else {
@@ -9412,7 +9383,7 @@ pub unsafe extern "C" fn zif_openssl_csr_export_to_file(
                                 &raw mut filename_len,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -9445,7 +9416,7 @@ pub unsafe extern "C" fn zif_openssl_csr_export_to_file(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -9583,7 +9554,7 @@ pub unsafe extern "C" fn zif_openssl_csr_export(
                     &raw mut csr_str,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(php_openssl_request_ce.is_null()) {
                         _error = &raw mut (*(*php_openssl_request_ce).name).val
@@ -9604,8 +9575,7 @@ pub unsafe extern "C" fn zif_openssl_csr_export(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_102 = 11865390570819897086;
                         } else {
@@ -9648,7 +9618,7 @@ pub unsafe extern "C" fn zif_openssl_csr_export(
                                         &raw mut _dummy,
                                         false,
                                         _i,
-                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                    )
                                     {
                                         _expected_type = (if false {
                                             Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -9699,7 +9669,6 @@ pub unsafe extern "C" fn zif_openssl_csr_export(
         let mut _zv_2: *mut zval = zout;
         if true
             || (zval_get_type(_zv_2) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             let mut ref_0: *mut zend_reference = (*_zv_2).value.ref_0;
             if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int
@@ -9833,7 +9802,7 @@ pub unsafe extern "C" fn zif_openssl_csr_sign(
                     &raw mut csr_str,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(php_openssl_request_ce.is_null()) {
                         _error = &raw mut (*(*php_openssl_request_ce).name).val
@@ -9854,8 +9823,7 @@ pub unsafe extern "C" fn zif_openssl_csr_sign(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_221 = 14666402909811248417;
                         } else {
@@ -9876,7 +9844,7 @@ pub unsafe extern "C" fn zif_openssl_csr_sign(
                                 &raw mut cert_str,
                                 true,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 if php_zend_type_core::ptr_is_present(php_openssl_certificate_ce.is_null()) {
                                     _error = &raw mut (*(*php_openssl_certificate_ce).name).val
@@ -9940,7 +9908,7 @@ pub unsafe extern "C" fn zif_openssl_csr_sign(
                                                     &raw mut _dummy,
                                                     false,
                                                     _i,
-                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                )
                                                 {
                                                     _expected_type = (if false {
                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -9972,7 +9940,7 @@ pub unsafe extern "C" fn zif_openssl_csr_sign(
                                                                 &raw mut args,
                                                                 true,
                                                                 false,
-                                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                            )
                                                             {
                                                                 _expected_type = (if true {
                                                                     Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -10004,7 +9972,7 @@ pub unsafe extern "C" fn zif_openssl_csr_sign(
                                                                             &raw mut _dummy,
                                                                             false,
                                                                             _i,
-                                                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                        )
                                                                         {
                                                                             _expected_type = (if false {
                                                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -10035,7 +10003,7 @@ pub unsafe extern "C" fn zif_openssl_csr_sign(
                                                                                         &raw mut serial_hex,
                                                                                         true,
                                                                                         _i,
-                                                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                    )
                                                                                     {
                                                                                         _expected_type = (if true {
                                                                                             Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -10416,8 +10384,7 @@ pub unsafe extern "C" fn zif_openssl_csr_new(
         let mut we_made_the_key: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
         let mut out_pkey_val: *mut zval = out_pkey;
         if (zval_get_type(out_pkey_val) as ::core::ffi::c_int
-            == 10 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+            == 10 as ::core::ffi::c_int)
         {
             out_pkey_val = &raw mut (*(*out_pkey_val).value.ref_0).val as *mut zval;
         }
@@ -10617,7 +10584,7 @@ pub unsafe extern "C" fn zif_openssl_csr_get_subject(
                     &raw mut csr_str,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(php_openssl_request_ce.is_null()) {
                         _error = &raw mut (*(*php_openssl_request_ce).name).val
@@ -10639,8 +10606,7 @@ pub unsafe extern "C" fn zif_openssl_csr_get_subject(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_74 = 16231175055492490595;
                         } else {
@@ -10660,7 +10626,7 @@ pub unsafe extern "C" fn zif_openssl_csr_get_subject(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -10769,7 +10735,7 @@ pub unsafe extern "C" fn zif_openssl_csr_get_public_key(
                     &raw mut csr_str,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(php_openssl_request_ce.is_null()) {
                         _error = &raw mut (*(*php_openssl_request_ce).name).val
@@ -10791,8 +10757,7 @@ pub unsafe extern "C" fn zif_openssl_csr_get_public_key(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_74 = 726525485109251713;
                         } else {
@@ -10812,7 +10777,7 @@ pub unsafe extern "C" fn zif_openssl_csr_get_public_key(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -11100,7 +11065,6 @@ pub unsafe extern "C" fn zif_openssl_pkey_export_to_file(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
     if (passphrase_len > 2147483647 as ::core::ffi::c_int as size_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         zend_argument_value_error(
             3 as uint32_t,
@@ -11225,7 +11189,6 @@ pub unsafe extern "C" fn zif_openssl_pkey_export(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
     if (passphrase_len > 2147483647 as ::core::ffi::c_int as size_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         zend_argument_value_error(
             3 as uint32_t,
@@ -11408,7 +11371,6 @@ pub unsafe extern "C" fn zif_openssl_pkey_get_private(
     }
     if php_zend_type_core::ptr_is_present(passphrase.is_null()) {
         if (passphrase_len > 2147483647 as ::core::ffi::c_int as size_t)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_argument_value_error(
                 2 as uint32_t,
@@ -11686,11 +11648,9 @@ pub unsafe extern "C" fn zif_openssl_pbkdf2(
         return;
     }
     if ((key_length > 2147483647 as ::core::ffi::c_int as zend_long)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (key_length
             < (-(2147483647 as ::core::ffi::c_int) - 1 as ::core::ffi::c_int)
-                as zend_long) as ::core::ffi::c_int as ::core::ffi::c_long != 0)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                as zend_long))
     {
         zend_argument_value_error(
             3 as uint32_t,
@@ -11699,11 +11659,9 @@ pub unsafe extern "C" fn zif_openssl_pbkdf2(
         return;
     }
     if ((iterations > 2147483647 as ::core::ffi::c_int as zend_long)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (iterations
             < (-(2147483647 as ::core::ffi::c_int) - 1 as ::core::ffi::c_int)
-                as zend_long) as ::core::ffi::c_int as ::core::ffi::c_long != 0)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                as zend_long))
     {
         zend_argument_value_error(
             4 as uint32_t,
@@ -12548,7 +12506,7 @@ pub unsafe extern "C" fn zif_openssl_pkcs7_sign(
                     &raw mut infilename_len,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -12559,8 +12517,7 @@ pub unsafe extern "C" fn zif_openssl_pkcs7_sign(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_218 = 10644040035716118461;
                         } else {
@@ -12580,7 +12537,7 @@ pub unsafe extern "C" fn zif_openssl_pkcs7_sign(
                                 &raw mut outfilename_len,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -12613,7 +12570,7 @@ pub unsafe extern "C" fn zif_openssl_pkcs7_sign(
                                             &raw mut cert_str,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             if php_zend_type_core::ptr_is_present(php_openssl_certificate_ce.is_null()) {
                                                 _error = &raw mut (*(*php_openssl_certificate_ce).name).val
@@ -12676,7 +12633,7 @@ pub unsafe extern "C" fn zif_openssl_pkcs7_sign(
                                                                 &raw mut zheaders,
                                                                 true,
                                                                 false,
-                                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                            )
                                                             {
                                                                 _expected_type = (if true {
                                                                     Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -12709,7 +12666,7 @@ pub unsafe extern "C" fn zif_openssl_pkcs7_sign(
                                                                             &raw mut _dummy,
                                                                             false,
                                                                             _i,
-                                                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                        )
                                                                         {
                                                                             _expected_type = (if false {
                                                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -12741,7 +12698,7 @@ pub unsafe extern "C" fn zif_openssl_pkcs7_sign(
                                                                                         &raw mut extracertsfilename_len,
                                                                                         true,
                                                                                         _i,
-                                                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                    )
                                                                                     {
                                                                                         _expected_type = (if true {
                                                                                             Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -13076,7 +13033,7 @@ pub unsafe extern "C" fn zif_openssl_pkcs7_decrypt(
                     &raw mut infilename_len,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -13087,8 +13044,7 @@ pub unsafe extern "C" fn zif_openssl_pkcs7_decrypt(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_127 = 11702799181856929651;
                         } else {
@@ -13108,7 +13064,7 @@ pub unsafe extern "C" fn zif_openssl_pkcs7_decrypt(
                                 &raw mut outfilename_len,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -13637,7 +13593,7 @@ pub unsafe extern "C" fn zif_openssl_cms_encrypt(
                     &raw mut infilename_len,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -13648,8 +13604,7 @@ pub unsafe extern "C" fn zif_openssl_cms_encrypt(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_219 = 5159167864558512679;
                         } else {
@@ -13669,7 +13624,7 @@ pub unsafe extern "C" fn zif_openssl_cms_encrypt(
                                 &raw mut outfilename_len,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -13722,7 +13677,7 @@ pub unsafe extern "C" fn zif_openssl_cms_encrypt(
                                                     &raw mut zheaders,
                                                     true,
                                                     false,
-                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                )
                                                 {
                                                     _expected_type = (if true {
                                                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -13755,7 +13710,7 @@ pub unsafe extern "C" fn zif_openssl_cms_encrypt(
                                                                 &raw mut _dummy,
                                                                 false,
                                                                 _i,
-                                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                            )
                                                             {
                                                                 _expected_type = (if false {
                                                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -13787,7 +13742,7 @@ pub unsafe extern "C" fn zif_openssl_cms_encrypt(
                                                                             &raw mut _dummy,
                                                                             false,
                                                                             _i,
-                                                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                        )
                                                                         {
                                                                             _expected_type = (if false {
                                                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -13820,7 +13775,7 @@ pub unsafe extern "C" fn zif_openssl_cms_encrypt(
                                                                                         &raw mut _dummy,
                                                                                         false,
                                                                                         _i,
-                                                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                    )
                                                                                     {
                                                                                         _expected_type = (if false {
                                                                                             Z_EXPECTED_STRING_OR_LONG_OR_NULL as ::core::ffi::c_int
@@ -14477,7 +14432,7 @@ pub unsafe extern "C" fn zif_openssl_cms_sign(
                     &raw mut infilename_len,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -14488,8 +14443,7 @@ pub unsafe extern "C" fn zif_openssl_cms_sign(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_247 = 14065265019409502504;
                         } else {
@@ -14509,7 +14463,7 @@ pub unsafe extern "C" fn zif_openssl_cms_sign(
                                 &raw mut outfilename_len,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -14542,7 +14496,7 @@ pub unsafe extern "C" fn zif_openssl_cms_sign(
                                             &raw mut cert_str,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             if php_zend_type_core::ptr_is_present(php_openssl_certificate_ce.is_null()) {
                                                 _error = &raw mut (*(*php_openssl_certificate_ce).name).val
@@ -14605,7 +14559,7 @@ pub unsafe extern "C" fn zif_openssl_cms_sign(
                                                                 &raw mut zheaders,
                                                                 true,
                                                                 false,
-                                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                            )
                                                             {
                                                                 _expected_type = (if true {
                                                                     Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -14638,7 +14592,7 @@ pub unsafe extern "C" fn zif_openssl_cms_sign(
                                                                             &raw mut _dummy,
                                                                             false,
                                                                             _i,
-                                                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                        )
                                                                         {
                                                                             _expected_type = (if false {
                                                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -14670,7 +14624,7 @@ pub unsafe extern "C" fn zif_openssl_cms_sign(
                                                                                         &raw mut _dummy,
                                                                                         false,
                                                                                         _i,
-                                                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                    )
                                                                                     {
                                                                                         _expected_type = (if false {
                                                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -14702,7 +14656,7 @@ pub unsafe extern "C" fn zif_openssl_cms_sign(
                                                                                                     &raw mut extracertsfilename_len,
                                                                                                     true,
                                                                                                     _i,
-                                                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                                )
                                                                                                 {
                                                                                                     _expected_type = (if true {
                                                                                                         Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -15156,7 +15110,7 @@ pub unsafe extern "C" fn zif_openssl_cms_decrypt(
                     &raw mut infilename_len,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -15167,8 +15121,7 @@ pub unsafe extern "C" fn zif_openssl_cms_decrypt(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_156 = 12265727859147633668;
                         } else {
@@ -15188,7 +15141,7 @@ pub unsafe extern "C" fn zif_openssl_cms_decrypt(
                                 &raw mut outfilename_len,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -15265,7 +15218,7 @@ pub unsafe extern "C" fn zif_openssl_cms_decrypt(
                                                             &raw mut _dummy,
                                                             false,
                                                             _i,
-                                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                        )
                                                         {
                                                             _expected_type = (if false {
                                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -15518,7 +15471,6 @@ pub unsafe extern "C" fn zif_openssl_private_encrypt(
             let mut _zv: *mut zval = crypted;
             if true
                 || (zval_get_type(_zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 let mut ref_0: *mut zend_reference = (*_zv).value.ref_0;
                 if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int
@@ -15644,7 +15596,6 @@ pub unsafe extern "C" fn zif_openssl_private_decrypt(
             let mut _zv: *mut zval = crypted;
             if true
                 || (zval_get_type(_zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 let mut ref_0: *mut zend_reference = (*_zv).value.ref_0;
                 if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int
@@ -15766,7 +15717,6 @@ pub unsafe extern "C" fn zif_openssl_public_encrypt(
             let mut _zv: *mut zval = crypted;
             if true
                 || (zval_get_type(_zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 let mut ref_0: *mut zend_reference = (*_zv).value.ref_0;
                 if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int
@@ -15886,7 +15836,6 @@ pub unsafe extern "C" fn zif_openssl_public_decrypt(
             let mut _zv: *mut zval = crypted;
             if true
                 || (zval_get_type(_zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 let mut ref_0: *mut zend_reference = (*_zv).value.ref_0;
                 if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int
@@ -16077,7 +16026,7 @@ pub unsafe extern "C" fn zif_openssl_sign(
                     &raw mut data_len,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -16088,8 +16037,7 @@ pub unsafe extern "C" fn zif_openssl_sign(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_157 = 7198204517578597543;
                         } else {
@@ -16155,7 +16103,7 @@ pub unsafe extern "C" fn zif_openssl_sign(
                                                 &raw mut _dummy,
                                                 false,
                                                 _i,
-                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                            )
                                             {
                                                 _expected_type = (if false {
                                                     Z_EXPECTED_STRING_OR_LONG_OR_NULL as ::core::ffi::c_int
@@ -16187,7 +16135,7 @@ pub unsafe extern "C" fn zif_openssl_sign(
                                                             &raw mut _dummy,
                                                             false,
                                                             _i,
-                                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                        )
                                                         {
                                                             _expected_type = (if false {
                                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -16293,7 +16241,6 @@ pub unsafe extern "C" fn zif_openssl_sign(
         let mut _zv_4: *mut zval = signature;
         if true
             || (zval_get_type(_zv_4) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             let mut ref_0: *mut zend_reference = (*_zv_4).value.ref_0;
             if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int
@@ -16410,7 +16357,7 @@ pub unsafe extern "C" fn zif_openssl_verify(
                     &raw mut data_len,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -16421,8 +16368,7 @@ pub unsafe extern "C" fn zif_openssl_verify(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_158 = 14052812019694904082;
                         } else {
@@ -16442,7 +16388,7 @@ pub unsafe extern "C" fn zif_openssl_verify(
                                 &raw mut signature_len,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -16498,7 +16444,7 @@ pub unsafe extern "C" fn zif_openssl_verify(
                                                     &raw mut _dummy,
                                                     false,
                                                     _i,
-                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                )
                                                 {
                                                     _expected_type = (if false {
                                                         Z_EXPECTED_STRING_OR_LONG_OR_NULL as ::core::ffi::c_int
@@ -16530,7 +16476,7 @@ pub unsafe extern "C" fn zif_openssl_verify(
                                                                 &raw mut _dummy,
                                                                 false,
                                                                 _i,
-                                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                            )
                                                             {
                                                                 _expected_type = (if false {
                                                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -16780,8 +16726,7 @@ pub unsafe extern "C" fn zif_openssl_seal(
             current_block = 16415152177862271243;
             break;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             pubkey = _z;
             let ref mut fresh6 = *pkeys.offset(i as isize);
@@ -18154,7 +18099,6 @@ pub unsafe extern "C" fn zif_openssl_random_pseudo_bytes(
             let mut _zv: *mut zval = zstrong_result_returned;
             if true
                 || (zval_get_type(_zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 let mut ref_0: *mut zend_reference = (*_zv).value.ref_0;
                 if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int
@@ -18182,7 +18126,6 @@ pub unsafe extern "C" fn zif_openssl_random_pseudo_bytes(
         let mut _zv_0: *mut zval = zstrong_result_returned;
         if true
             || (zval_get_type(_zv_0) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             let mut ref_1: *mut zend_reference = (*_zv_0).value.ref_0;
             if php_zend_type_core::ptr_is_present((*ref_1).sources.ptr.is_null()) as ::core::ffi::c_int

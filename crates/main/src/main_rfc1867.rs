@@ -2735,9 +2735,7 @@ unsafe extern "C" fn add_protected_variable(mut varname: *mut ::core::ffi::c_cha
         strlen(varname),
     );
     return (executor_globals.delayed_oom.state as ::core::ffi::c_uint
-        != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0;
+        != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint) == false;
 }
 unsafe extern "C" fn is_protected_variable(mut varname: *mut ::core::ffi::c_char) -> bool {
     normalize_protected_variable(varname);
@@ -2758,9 +2756,7 @@ unsafe extern "C" fn safe_php_register_variable(
         php_register_variable_safe(var, strval, val_len, track_vars_array);
     }
     return (executor_globals.delayed_oom.state as ::core::ffi::c_uint
-        != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0;
+        != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint) == false;
 }
 unsafe extern "C" fn safe_php_register_variable_ex(
     mut var: *mut ::core::ffi::c_char,
@@ -2772,9 +2768,7 @@ unsafe extern "C" fn safe_php_register_variable_ex(
         php_register_variable_ex(var, val, track_vars_array);
     }
     return (executor_globals.delayed_oom.state as ::core::ffi::c_uint
-        != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0;
+        != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint) == false;
 }
 unsafe extern "C" fn register_http_post_files_variable(
     mut strvar: *mut ::core::ffi::c_char,
@@ -2819,9 +2813,7 @@ pub unsafe extern "C" fn destroy_uploaded_files_hash() {
         if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             el = _z;
             let mut filename: *mut zend_string = (*el).value.str_0 as *mut zend_string;
@@ -3158,8 +3150,6 @@ unsafe extern "C" fn multipart_buffer_headers(
         }
         if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
         {
             current_block = 8045175088174514976;
             break;
@@ -3929,8 +3919,6 @@ pub unsafe extern "C" fn rfc1867_post_handler(
             current_block = 3918111823007403713;
         } else if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
         {
             current_block = 3918111823007403713;
         } else {
@@ -3972,8 +3960,6 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                 zend_llist_clean(&raw mut header);
                 if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
                     != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
                 {
                     current_block = 3918111823007403713;
                     continue;
@@ -4037,8 +4023,6 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                         let mut word: *mut ::core::ffi::c_char = pair;
                         if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
                             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-                            as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
                         {
                             _efree(word as *mut ::core::ffi::c_void);
                             break;
@@ -4155,8 +4139,6 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                     }
                     if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
                         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0
                     {
                         if php_zend_type_core::ptr_is_present(filename.is_null()) {
                             _efree(filename as *mut ::core::ffi::c_void);
@@ -4172,8 +4154,6 @@ pub unsafe extern "C" fn rfc1867_post_handler(
                         let mut new_val_len: size_t = 0;
                         if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
                             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-                            as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
                         {
                             if php_zend_type_core::ptr_is_present(value.is_null()) {
                                 _efree(value as *mut ::core::ffi::c_void);
@@ -5278,8 +5258,7 @@ unsafe extern "C" fn smart_string_alloc(
     mut persistent: bool,
 ) -> size_t {
     if php_zend_type_core::ptr_is_absent((*str).c.is_null())
-        || (len >= (*str).a.wrapping_sub((*str).len)) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        || (len >= (*str).a.wrapping_sub((*str).len))
     {
         if persistent {
             _smart_string_alloc_persistent(str, len);

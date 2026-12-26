@@ -279,13 +279,11 @@ pub unsafe extern "C" fn bc_raise(
     }
     if ((*base).n_len
         > (18446744073709551615 as size_t).wrapping_div(exponent as size_t))
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return BC_RAISE_STATUS_LEN_IS_OVERFLOW;
     }
     if ((*base).n_scale
         > (18446744073709551615 as size_t).wrapping_div(exponent as size_t))
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return BC_RAISE_STATUS_SCALE_IS_OVERFLOW;
     }
@@ -293,7 +291,6 @@ pub unsafe extern "C" fn bc_raise(
     let mut power_len: size_t = (*base).n_len.wrapping_mul(exponent as size_t);
     let mut power_scale: size_t = (*base).n_scale.wrapping_mul(exponent as size_t);
     if (power_len > (18446744073709551615 as size_t).wrapping_sub(power_scale))
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return BC_RAISE_STATUS_FULLLEN_IS_OVERFLOW;
     }

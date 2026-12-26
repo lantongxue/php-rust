@@ -2404,11 +2404,9 @@ unsafe extern "C" fn zend_try_array_init_size(
         _zend_new_array(size) as *mut zend_array
     };
     if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut ref_0: *mut zend_reference = (*zv).value.ref_0;
-        if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null())
         {
             if zend_try_assign_typed_ref_arr(ref_0, arr) as ::core::ffi::c_int
                 == FAILURE as ::core::ffi::c_int
@@ -2444,7 +2442,6 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
         *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.lval;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -2478,7 +2475,6 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
     mut frameless: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.str_0 as *mut zend_string;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -2533,8 +2529,7 @@ unsafe extern "C" fn zend_parse_arg_path_str(
 ) -> bool {
     if !zend_parse_arg_str(arg, dest, check_null, arg_num)
         || php_zend_type_core::ptr_is_present((*dest).is_null())
-            && zend_str_has_nul_byte(*dest) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            && zend_str_has_nul_byte(*dest)
     {
         return false;
     }
@@ -2571,15 +2566,12 @@ unsafe extern "C" fn zend_parse_arg_array(
     mut or_object: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 7 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || php_zend_type_core::value_is_nonzero(or_object as ::core::ffi::c_int)
             && (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = arg;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<zval>();
     } else {
@@ -2595,16 +2587,13 @@ unsafe extern "C" fn zend_parse_arg_object(
     mut check_null: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
         && (php_zend_type_core::ptr_is_absent(ce.is_null())
             || (instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int
-                != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+                != 0 as ::core::ffi::c_int))
     {
         *dest = arg;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<zval>();
     } else {
@@ -2619,12 +2608,10 @@ unsafe extern "C" fn zend_parse_arg_resource(
     mut check_null: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 9 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = arg;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<zval>();
     } else {
@@ -2640,7 +2627,6 @@ unsafe extern "C" fn zend_parse_arg_zval_deref(
 ) {
     *dest = if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         ::core::ptr::null_mut::<zval>()
     } else {
@@ -2986,7 +2972,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -3077,7 +3063,7 @@ unsafe extern "C" fn zend_string_ftruncate(
                 fallible as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
-            }) != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            }) != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -3088,7 +3074,7 @@ unsafe extern "C" fn zend_string_ftruncate(
     }
     ret = zend_string_falloc(len, persistent, fallible);
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -3172,7 +3158,6 @@ unsafe extern "C" fn instanceof_function(
 #[inline(always)]
 unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
     return if (zval_get_type(op) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         (*op).value.lval
     } else {
@@ -3882,12 +3867,10 @@ unsafe extern "C" fn php_sock_array_to_fd_set(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             element = _z;
             if (zval_get_type(element) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 element = &raw mut (*(*element).value.ref_0).val as *mut zval;
             }
@@ -3990,14 +3973,12 @@ unsafe extern "C" fn php_sock_array_from_fd_set(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             num_key = __h;
             key = __key;
             element = _z;
             if (zval_get_type(element) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 element = &raw mut (*(*element).value.ref_0).val as *mut zval;
             }
@@ -4111,7 +4092,7 @@ pub unsafe extern "C" fn zif_socket_select(
                     &raw mut r_array,
                     true,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if true {
                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -4122,8 +4103,7 @@ pub unsafe extern "C" fn zif_socket_select(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_158 = 10253503901371725554;
                         } else {
@@ -4148,7 +4128,7 @@ pub unsafe extern "C" fn zif_socket_select(
                                 &raw mut w_array,
                                 true,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if true {
                                     Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -4185,7 +4165,7 @@ pub unsafe extern "C" fn zif_socket_select(
                                             &raw mut e_array,
                                             true,
                                             false,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if true {
                                                 Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -4217,7 +4197,7 @@ pub unsafe extern "C" fn zif_socket_select(
                                                         &raw mut sec_is_null,
                                                         true,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if true {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -4250,7 +4230,7 @@ pub unsafe extern "C" fn zif_socket_select(
                                                                     &raw mut _dummy,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -4464,7 +4444,7 @@ pub unsafe extern "C" fn zif_socket_create_listen(
                     &raw mut _dummy,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -4476,8 +4456,7 @@ pub unsafe extern "C" fn zif_socket_create_listen(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_71 = 8834769789432328951;
                         } else {
@@ -4497,7 +4476,7 @@ pub unsafe extern "C" fn zif_socket_create_listen(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -4605,7 +4584,7 @@ pub unsafe extern "C" fn zif_socket_accept(
                     &raw mut arg1,
                     socket_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
                         _error = &raw mut (*(*socket_ce).name).val
@@ -4712,7 +4691,7 @@ pub unsafe extern "C" fn zif_socket_set_nonblock(
                     &raw mut arg1,
                     socket_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
                         _error = &raw mut (*(*socket_ce).name).val
@@ -4855,7 +4834,7 @@ pub unsafe extern "C" fn zif_socket_set_block(
                     &raw mut arg1,
                     socket_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
                         _error = &raw mut (*(*socket_ce).name).val
@@ -4999,7 +4978,7 @@ pub unsafe extern "C" fn zif_socket_listen(
                     &raw mut arg1,
                     socket_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
                         _error = &raw mut (*(*socket_ce).name).val
@@ -5021,8 +5000,7 @@ pub unsafe extern "C" fn zif_socket_listen(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_73 = 7318352876044315808;
                         } else {
@@ -5042,7 +5020,7 @@ pub unsafe extern "C" fn zif_socket_listen(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -5153,7 +5131,7 @@ pub unsafe extern "C" fn zif_socket_close(
                     &raw mut arg1,
                     socket_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
                         _error = &raw mut (*(*socket_ce).name).val
@@ -5283,7 +5261,7 @@ pub unsafe extern "C" fn zif_socket_write(
                     &raw mut arg1,
                     socket_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
                         _error = &raw mut (*(*socket_ce).name).val
@@ -5304,8 +5282,7 @@ pub unsafe extern "C" fn zif_socket_write(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_102 = 2432552683059077439;
                         } else {
@@ -5325,7 +5302,7 @@ pub unsafe extern "C" fn zif_socket_write(
                                 &raw mut str_len,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -5358,7 +5335,7 @@ pub unsafe extern "C" fn zif_socket_write(
                                             &raw mut length_is_null,
                                             true,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if true {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -5490,7 +5467,7 @@ pub unsafe extern "C" fn zif_socket_read(
                     &raw mut arg1,
                     socket_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
                         _error = &raw mut (*(*socket_ce).name).val
@@ -5511,8 +5488,7 @@ pub unsafe extern "C" fn zif_socket_read(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_102 = 5697748000427295508;
                         } else {
@@ -5532,7 +5508,7 @@ pub unsafe extern "C" fn zif_socket_read(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -5565,7 +5541,7 @@ pub unsafe extern "C" fn zif_socket_read(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -5740,7 +5716,7 @@ pub unsafe extern "C" fn zif_socket_getsockname(
                     &raw mut arg1,
                     socket_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
                         _error = &raw mut (*(*socket_ce).name).val
@@ -5761,8 +5737,7 @@ pub unsafe extern "C" fn zif_socket_getsockname(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_100 = 2652804691515851435;
                         } else {
@@ -6072,7 +6047,7 @@ pub unsafe extern "C" fn zif_socket_getsockname(
                     (*sll).sll_ifindex as ::core::ffi::c_uint,
                     &raw mut ifrname as *mut ::core::ffi::c_char,
                 )
-                .is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                .is_null()
             {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
@@ -6239,7 +6214,7 @@ pub unsafe extern "C" fn zif_socket_getpeername(
                     &raw mut arg1,
                     socket_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
                         _error = &raw mut (*(*socket_ce).name).val
@@ -6260,8 +6235,7 @@ pub unsafe extern "C" fn zif_socket_getpeername(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_100 = 14851765859726653900;
                         } else {
@@ -6632,7 +6606,7 @@ pub unsafe extern "C" fn zif_socket_create(
                     &raw mut _dummy,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -6643,8 +6617,7 @@ pub unsafe extern "C" fn zif_socket_create(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_99 = 3217137713928741134;
                         } else {
@@ -6664,7 +6637,7 @@ pub unsafe extern "C" fn zif_socket_create(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -6696,7 +6669,7 @@ pub unsafe extern "C" fn zif_socket_create(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -6831,7 +6804,7 @@ pub unsafe extern "C" fn zif_socket_connect(
                     &raw mut resource_socket,
                     socket_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
                         _error = &raw mut (*(*socket_ce).name).val
@@ -6852,8 +6825,7 @@ pub unsafe extern "C" fn zif_socket_connect(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_102 = 5409161009579131794;
                         } else {
@@ -6872,7 +6844,7 @@ pub unsafe extern "C" fn zif_socket_connect(
                                 &raw mut addr,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -6905,7 +6877,7 @@ pub unsafe extern "C" fn zif_socket_connect(
                                             &raw mut port_is_null,
                                             true,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if true {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -7138,7 +7110,7 @@ pub unsafe extern "C" fn zif_socket_strerror(
                     &raw mut _dummy,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -7162,8 +7134,7 @@ pub unsafe extern "C" fn zif_socket_strerror(
         as ::core::ffi::c_long != 0
         || (arg1
             < (-(2147483647 as ::core::ffi::c_int) - 1 as ::core::ffi::c_int)
-                as zend_long) as ::core::ffi::c_int as ::core::ffi::c_long != 0)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                as zend_long))
     {
         zend_argument_value_error(
             1 as uint32_t,
@@ -7249,7 +7220,7 @@ pub unsafe extern "C" fn zif_socket_bind(
                     &raw mut arg1,
                     socket_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
                         _error = &raw mut (*(*socket_ce).name).val
@@ -7270,8 +7241,7 @@ pub unsafe extern "C" fn zif_socket_bind(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_102 = 2432552683059077439;
                         } else {
@@ -7290,7 +7260,7 @@ pub unsafe extern "C" fn zif_socket_bind(
                                 &raw mut addr,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -7323,7 +7293,7 @@ pub unsafe extern "C" fn zif_socket_bind(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -7559,7 +7529,7 @@ pub unsafe extern "C" fn zif_socket_recv(
                     &raw mut php_sock_res,
                     socket_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
                         _error = &raw mut (*(*socket_ce).name).val
@@ -7580,8 +7550,7 @@ pub unsafe extern "C" fn zif_socket_recv(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_129 = 7923086311623215889;
                         } else {
@@ -7623,7 +7592,7 @@ pub unsafe extern "C" fn zif_socket_recv(
                                         &raw mut _dummy,
                                         false,
                                         _i,
-                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                    )
                                     {
                                         _expected_type = (if false {
                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -7655,7 +7624,7 @@ pub unsafe extern "C" fn zif_socket_recv(
                                                     &raw mut _dummy,
                                                     false,
                                                     _i,
-                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                )
                                                 {
                                                     _expected_type = (if false {
                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -7710,7 +7679,6 @@ pub unsafe extern "C" fn zif_socket_recv(
         let mut _zv_3: *mut zval = buf;
         if true
             || (zval_get_type(_zv_3) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             let mut ref_0: *mut zend_reference = (*_zv_3).value.ref_0;
             if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int
@@ -7740,7 +7708,6 @@ pub unsafe extern "C" fn zif_socket_recv(
         let mut _zv_4: *mut zval = buf;
         if true
             || (zval_get_type(_zv_4) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             let mut ref_1: *mut zend_reference = (*_zv_4).value.ref_0;
             if php_zend_type_core::ptr_is_present((*ref_1).sources.ptr.is_null()) as ::core::ffi::c_int
@@ -7850,7 +7817,7 @@ pub unsafe extern "C" fn zif_socket_send(
                     &raw mut arg1,
                     socket_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
                         _error = &raw mut (*(*socket_ce).name).val
@@ -7871,8 +7838,7 @@ pub unsafe extern "C" fn zif_socket_send(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_130 = 11235674318412060590;
                         } else {
@@ -7892,7 +7858,7 @@ pub unsafe extern "C" fn zif_socket_send(
                                 &raw mut buf_len,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -7924,7 +7890,7 @@ pub unsafe extern "C" fn zif_socket_send(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -7956,7 +7922,7 @@ pub unsafe extern "C" fn zif_socket_send(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -8118,7 +8084,7 @@ pub unsafe extern "C" fn zif_socket_recvfrom(
                     &raw mut arg1,
                     socket_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
                         _error = &raw mut (*(*socket_ce).name).val
@@ -8139,8 +8105,7 @@ pub unsafe extern "C" fn zif_socket_recvfrom(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_186 = 13257343756837063659;
                         } else {
@@ -8182,7 +8147,7 @@ pub unsafe extern "C" fn zif_socket_recvfrom(
                                         &raw mut _dummy,
                                         false,
                                         _i,
-                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                    )
                                     {
                                         _expected_type = (if false {
                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -8214,7 +8179,7 @@ pub unsafe extern "C" fn zif_socket_recvfrom(
                                                     &raw mut _dummy,
                                                     false,
                                                     _i,
-                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                )
                                                 {
                                                     _expected_type = (if false {
                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -8855,7 +8820,7 @@ pub unsafe extern "C" fn zif_socket_sendto(
                     &raw mut arg1,
                     socket_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
                         _error = &raw mut (*(*socket_ce).name).val
@@ -8876,8 +8841,7 @@ pub unsafe extern "C" fn zif_socket_sendto(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_189 = 10882604075759663216;
                         } else {
@@ -8897,7 +8861,7 @@ pub unsafe extern "C" fn zif_socket_sendto(
                                 &raw mut buf_len,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -8929,7 +8893,7 @@ pub unsafe extern "C" fn zif_socket_sendto(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -8961,7 +8925,7 @@ pub unsafe extern "C" fn zif_socket_sendto(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -8992,7 +8956,7 @@ pub unsafe extern "C" fn zif_socket_sendto(
                                                                     &raw mut addr,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -9025,7 +8989,7 @@ pub unsafe extern "C" fn zif_socket_sendto(
                                                                                 &raw mut port_is_null,
                                                                                 true,
                                                                                 _i,
-                                                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                            )
                                                                             {
                                                                                 _expected_type = (if true {
                                                                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -9294,7 +9258,7 @@ pub unsafe extern "C" fn zif_socket_get_option(
                     &raw mut arg1,
                     socket_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
                         _error = &raw mut (*(*socket_ce).name).val
@@ -9315,8 +9279,7 @@ pub unsafe extern "C" fn zif_socket_get_option(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_101 = 16593409533420678784;
                         } else {
@@ -9336,7 +9299,7 @@ pub unsafe extern "C" fn zif_socket_get_option(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -9368,7 +9331,7 @@ pub unsafe extern "C" fn zif_socket_get_option(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -9660,7 +9623,6 @@ pub unsafe extern "C" fn zif_socket_get_option(
                     return;
                 }
                 if (optlen as usize != ::core::mem::size_of::<[uint32_t; 9]>() as usize)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     php_error_docref(
                         ::core::ptr::null::<::core::ffi::c_char>(),
@@ -9895,7 +9857,7 @@ pub unsafe extern "C" fn zif_socket_set_option(
                     &raw mut arg1,
                     socket_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
                         _error = &raw mut (*(*socket_ce).name).val
@@ -9916,8 +9878,7 @@ pub unsafe extern "C" fn zif_socket_set_option(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_129 = 11235674318412060590;
                         } else {
@@ -9937,7 +9898,7 @@ pub unsafe extern "C" fn zif_socket_set_option(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -9969,7 +9930,7 @@ pub unsafe extern "C" fn zif_socket_set_option(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -11594,7 +11555,7 @@ pub unsafe extern "C" fn zif_socket_create_pair(
                     &raw mut _dummy,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -11605,8 +11566,7 @@ pub unsafe extern "C" fn zif_socket_create_pair(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_127 = 1966075811433896587;
                         } else {
@@ -11626,7 +11586,7 @@ pub unsafe extern "C" fn zif_socket_create_pair(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -11658,7 +11618,7 @@ pub unsafe extern "C" fn zif_socket_create_pair(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -11850,7 +11810,7 @@ pub unsafe extern "C" fn zif_socket_shutdown(
                     &raw mut arg1,
                     socket_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
                         _error = &raw mut (*(*socket_ce).name).val
@@ -11872,8 +11832,7 @@ pub unsafe extern "C" fn zif_socket_shutdown(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_73 = 7318352876044315808;
                         } else {
@@ -11893,7 +11852,7 @@ pub unsafe extern "C" fn zif_socket_shutdown(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -12015,7 +11974,7 @@ pub unsafe extern "C" fn zif_socket_atmark(
                     &raw mut arg1,
                     socket_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
                         _error = &raw mut (*(*socket_ce).name).val
@@ -12135,7 +12094,7 @@ pub unsafe extern "C" fn zif_socket_last_error(
                     &raw mut arg1,
                     socket_ce,
                     true,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
                         _error = &raw mut (*(*socket_ce).name).val
@@ -12240,7 +12199,7 @@ pub unsafe extern "C" fn zif_socket_clear_error(
                     &raw mut arg1,
                     socket_ce,
                     true,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
                         _error = &raw mut (*(*socket_ce).name).val
@@ -12415,7 +12374,7 @@ pub unsafe extern "C" fn zif_socket_import_stream(
                     _arg,
                     &raw mut zstream,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
@@ -12541,7 +12500,7 @@ pub unsafe extern "C" fn zif_socket_export_stream(
                     &raw mut zsocket,
                     socket_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(socket_ce.is_null()) {
                         _error = &raw mut (*(*socket_ce).name).val
@@ -12765,7 +12724,7 @@ pub unsafe extern "C" fn zif_socket_addrinfo_lookup(
                     &raw mut hostname,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -12777,8 +12736,7 @@ pub unsafe extern "C" fn zif_socket_addrinfo_lookup(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_100 = 9521147444787763968;
                         } else {
@@ -12798,7 +12756,7 @@ pub unsafe extern "C" fn zif_socket_addrinfo_lookup(
                                 &raw mut service_len,
                                 true,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if true {
                                     Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -12829,7 +12787,7 @@ pub unsafe extern "C" fn zif_socket_addrinfo_lookup(
                                             &raw mut zhints,
                                             false,
                                             false,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -12863,7 +12821,7 @@ pub unsafe extern "C" fn zif_socket_addrinfo_lookup(
     if php_zend_type_core::ptr_is_present(zhints.is_null()) && zend_hash_num_elements((*zhints).value.arr) > 0 as uint32_t {
         if ((*(*zhints).value.arr).u.flags
             & ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint32_t
-            != 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            != 0 as uint32_t)
         {
             zend_argument_value_error(
                 3 as uint32_t,
@@ -12888,8 +12846,7 @@ pub unsafe extern "C" fn zif_socket_addrinfo_lookup(
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 key = (*_p).key as *mut zend_string;
                 hint = _z;
@@ -13209,7 +13166,7 @@ pub unsafe extern "C" fn zif_socket_addrinfo_bind(
                     &raw mut arg1,
                     address_info_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(address_info_ce.is_null()) {
                         _error = &raw mut (*(*address_info_ce).name).val
@@ -13351,7 +13308,7 @@ pub unsafe extern "C" fn zif_socket_addrinfo_connect(
                     &raw mut arg1,
                     address_info_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(address_info_ce.is_null()) {
                         _error = &raw mut (*(*address_info_ce).name).val
@@ -13498,7 +13455,7 @@ pub unsafe extern "C" fn zif_socket_addrinfo_explain(
                     &raw mut arg1,
                     address_info_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(address_info_ce.is_null()) {
                         _error = &raw mut (*(*address_info_ce).name).val

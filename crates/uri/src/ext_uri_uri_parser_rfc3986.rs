@@ -2252,8 +2252,6 @@ static mut mm: *mut UriMemoryManager =
 unsafe extern "C" fn handle_pending_oom() -> bool {
     if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         zend_handle_delayed_oom();
         return true_0 != 0;
@@ -2282,8 +2280,7 @@ unsafe extern "C" fn get_normalized_uri(
         if !copy_uri(
             &raw mut (*uriparser_uris).normalized_uri,
             &raw mut (*uriparser_uris).uri,
-        ) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        )
         {
             return ::core::ptr::null_mut::<UriUriA>();
         }
@@ -2292,7 +2289,7 @@ unsafe extern "C" fn get_normalized_uri(
             -(1 as ::core::ffi::c_int) as ::core::ffi::c_uint,
             mm,
         );
-        if (result != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if (result != 0 as ::core::ffi::c_int) {
             uriFreeUriMembersMmA(&raw mut (*uriparser_uris).normalized_uri, mm);
             memset(
                 &raw mut (*uriparser_uris).normalized_uri as *mut ::core::ffi::c_void,
@@ -3188,8 +3185,6 @@ pub unsafe extern "C" fn php_uri_parser_rfc3986_parse_ex(
             10301803938484398197 => {}
             _ => {
                 if (uriMakeOwnerMmA(&raw mut uri, mm) != 0 as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
                 {
                     if !handle_pending_oom() && !silent {
                         zend_throw_exception(
@@ -3262,8 +3257,7 @@ unsafe extern "C" fn php_uri_parser_rfc3986_clone(
     if !copy_uri(
         &raw mut (*new_uriparser_uris).uri,
         &raw const (*uriparser_uris).uri,
-    ) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+    )
     {
         _efree(new_uriparser_uris as *mut ::core::ffi::c_void);
         return NULL_0;
@@ -3302,8 +3296,7 @@ unsafe extern "C" fn php_uri_parser_rfc3986_to_string(
         11875828834189669668 => {
             output_length = 0 as ::core::ffi::c_int;
             result = uriToStringCharsRequiredA(uriparser_uri, &raw mut output_length);
-            if !((result != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((result != 0 as ::core::ffi::c_int))
             {
                 if !((output_length == 2147483647 as ::core::ffi::c_int) as ::core::ffi::c_int
                     as ::core::ffi::c_long

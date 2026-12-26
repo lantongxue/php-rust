@@ -3997,7 +3997,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -4145,8 +4145,7 @@ pub unsafe extern "C" fn mysqli_common_connect(
         }
         if !(*php_mysqli_fetch_object((*object).value.obj as *mut zend_object))
             .ptr
-            .is_null() as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+            .is_null()
         {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
@@ -4186,8 +4185,7 @@ pub unsafe extern "C" fn mysqli_common_connect(
         if (php_zend_type_core::value_is_nonzero(in_ctor as ::core::ffi::c_int)
             && !(*php_mysqli_fetch_object((*object).value.obj as *mut zend_object))
                 .ptr
-                .is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+                .is_null())
         {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
@@ -5712,9 +5710,7 @@ unsafe extern "C" fn mysqlnd_zval_array_to_mysqlnd_array(
     );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             elem = _z;
             i += 1;
@@ -5800,9 +5796,7 @@ unsafe extern "C" fn mysqlnd_zval_array_from_mysqlnd_array(
     );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             elem = _z;
             if !(zval_get_type(elem) as ::core::ffi::c_int != IS_OBJECT
@@ -5883,9 +5877,7 @@ unsafe extern "C" fn mysqlnd_dont_poll_zval_array_from_mysqlnd_array(
         );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 elem = _z;
                 let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();

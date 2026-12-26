@@ -105,7 +105,7 @@ unsafe extern "C" fn bc_standard_vector_mul(
                 .wrapping_div(
                     (100000000 as ::core::ffi::c_int as size_t)
                         .wrapping_mul(100000000 as ::core::ffi::c_int as size_t),
-                )) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                ))
         {
             bc_mul_carry_calc(prod_vector, prod_arr_size);
             count = 0 as size_t;

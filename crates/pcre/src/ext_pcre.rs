@@ -1952,14 +1952,10 @@ unsafe extern "C" fn zend_parse_arg_array(
         != 0
         || php_zend_type_core::value_is_nonzero(or_object as ::core::ffi::c_int)
             && (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
     {
         *dest = arg;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         *dest = ::core::ptr::null_mut::<zval>();
     } else {
@@ -1982,20 +1978,15 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
         *dest = (*arg).value.arr as *mut HashTable;
     } else if php_zend_type_core::value_is_nonzero(or_object as ::core::ffi::c_int)
         && (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         let mut zobj: *mut zend_object = (*arg).value.obj as *mut zend_object;
         if php_zend_type_core::value_is_nonzero(separate as ::core::ffi::c_int)
             && php_zend_type_core::ptr_is_present((*zobj).properties.is_null())
             && (zend_gc_refcount(&raw mut (*(*zobj).properties).gc) > 1 as uint32_t)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
         {
             if (zval_gc_flags((*(*zobj).properties).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
-                == 0) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+                == 0)
             {
                 zend_gc_delref(&raw mut (*(*zobj).properties).gc);
             }
@@ -2006,8 +1997,6 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
             .expect("non-null function pointer")(zobj);
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         *dest = ::core::ptr::null_mut::<HashTable>();
     } else {
@@ -2026,8 +2015,6 @@ unsafe extern "C" fn zend_parse_arg_func(
 ) -> bool {
     if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         (*dest_fci).size = 0 as size_t;
         (*dest_fcc).function_handler = ::core::ptr::null_mut::<zend_function>();
@@ -2040,8 +2027,7 @@ unsafe extern "C" fn zend_parse_arg_func(
         ::core::ptr::null_mut::<*mut zend_string>(),
         error,
     ) as ::core::ffi::c_int
-        != SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        != SUCCESS as ::core::ffi::c_int)
     {
         return false;
     }
@@ -2058,8 +2044,6 @@ unsafe extern "C" fn zend_parse_arg_zval_deref(
 ) {
     *dest = if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         ::core::ptr::null_mut::<zval>()
     } else {
@@ -2081,15 +2065,11 @@ unsafe extern "C" fn zend_parse_arg_array_ht_or_str(
         *dest_ht = ::core::ptr::null_mut::<HashTable>();
         *dest_str = (*arg).value.str_0 as *mut zend_string;
     } else if (zval_get_type(arg) as ::core::ffi::c_int == 7 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         *dest_ht = (*arg).value.arr as *mut HashTable;
         *dest_str = ::core::ptr::null_mut::<zend_string>();
     } else if php_zend_type_core::value_is_nonzero(allow_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         *dest_ht = ::core::ptr::null_mut::<HashTable>();
         *dest_str = ::core::ptr::null_mut::<zend_string>();
@@ -3747,9 +3727,7 @@ pub unsafe extern "C" fn zm_deactivate_pcre(
         if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             pce = (*_z).value.ptr as *mut pcre_cache_entry;
             if php_zend_type_core::ptr_is_present((*pce).subpats_table.is_null()) {
@@ -4223,7 +4201,7 @@ pub unsafe extern "C" fn pcre_get_compiled_regex_cache_ex(
     }
     if pcre_globals.jit {
         rc = php_pcre2_jit_compile(re, PCRE2_JIT_COMPLETE as uint32_t);
-        if (rc >= 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if (rc >= 0 as ::core::ffi::c_int) {
             let mut jit_size: size_t = 0 as size_t;
             if php_pcre2_pattern_info(
                 re,
@@ -4520,8 +4498,7 @@ unsafe extern "C" fn add_offset_pair(
             {
                 if (executor_globals.flags as ::core::ffi::c_int
                     & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                    != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                    != 0)
                 {
                     init_unmatched_null_pair(&raw mut match_pair);
                     current_block_11 = 15652330335145281839;
@@ -4553,8 +4530,7 @@ unsafe extern "C" fn add_offset_pair(
             {
                 if (executor_globals.flags as ::core::ffi::c_int
                     & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                    != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                    != 0)
                 {
                     init_unmatched_empty_pair(&raw mut match_pair);
                     current_block_25 = 18153031941552419006;
@@ -4644,8 +4620,6 @@ unsafe extern "C" fn populate_subpat_array(
                 );
                 if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
                     != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
                 {
                     return FAILURE;
                 }
@@ -4664,8 +4638,6 @@ unsafe extern "C" fn populate_subpat_array(
                     );
                     if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
                         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0
                     {
                         return FAILURE;
                     }
@@ -4694,8 +4666,6 @@ unsafe extern "C" fn populate_subpat_array(
                 zend_hash_next_index_insert_new(subpats_ht, &raw mut val);
                 if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
                     != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
                 {
                     return FAILURE;
                 }
@@ -4715,8 +4685,6 @@ unsafe extern "C" fn populate_subpat_array(
                     zend_hash_next_index_insert_new(subpats_ht, &raw mut val);
                     if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
                         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0
                     {
                         return FAILURE;
                     }
@@ -4737,8 +4705,6 @@ unsafe extern "C" fn populate_subpat_array(
             );
             if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
                 != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
             {
                 return FAILURE;
             }
@@ -4757,8 +4723,6 @@ unsafe extern "C" fn populate_subpat_array(
                 );
                 if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
                     != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
                 {
                     return FAILURE;
                 }
@@ -4778,8 +4742,6 @@ unsafe extern "C" fn populate_subpat_array(
             zend_hash_next_index_insert_new(subpats_ht, &raw mut val);
             if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
                 != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
             {
                 return FAILURE;
             }
@@ -4792,8 +4754,6 @@ unsafe extern "C" fn populate_subpat_array(
                 zend_hash_next_index_insert_new(subpats_ht, &raw mut val);
                 if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
                     != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
                 {
                     return FAILURE;
                 }
@@ -4818,8 +4778,6 @@ unsafe extern "C" fn populate_subpat_array(
     }
     return (if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         FAILURE as ::core::ffi::c_int
     } else {
@@ -4877,8 +4835,6 @@ unsafe extern "C" fn php_do_pcre_match(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !zend_parse_arg_str(_arg, &raw mut regex, false, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -4922,8 +4878,7 @@ unsafe extern "C" fn php_do_pcre_match(
                                 _optional = true;
                                 _i = _i.wrapping_add(1);
                                 if _optional {
-                                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                                        != 0
+                                    if (_i > _num_args)
                                     {
                                         current_block_157 = 12265727859147633668;
                                     } else {
@@ -5039,7 +4994,7 @@ unsafe extern "C" fn php_do_pcre_match(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
@@ -5247,14 +5202,12 @@ pub unsafe extern "C" fn php_pcre_match_impl(
     's_384: loop {
         if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
         {
             current_block = 9222318796790462976;
             break;
         }
         if count >= 0 as ::core::ffi::c_int {
-            if (count == 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            if (count == 0 as ::core::ffi::c_int)
             {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
@@ -5269,8 +5222,6 @@ pub unsafe extern "C" fn php_pcre_match_impl(
                 if php_zend_type_core::ptr_is_present(subpats.is_null()) {
                     if (*offsets.offset(1 as ::core::ffi::c_int as isize)
                         < *offsets.offset(0 as ::core::ffi::c_int as isize))
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0
                     {
                         if php_zend_type_core::ptr_is_present(match_sets.is_null()) {
                             i = 0 as size_t;
@@ -5517,8 +5468,6 @@ pub unsafe extern "C" fn php_pcre_match_impl(
                             flags,
                         );
                         if (result_0 as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int)
-                            as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
                         {
                             current_block = 9222318796790462976;
                             break 's_384;
@@ -5971,13 +5920,9 @@ unsafe extern "C" fn preg_do_repl_func(
     zend_call_function(fci, fcc);
     zval_ptr_dtor(&raw mut arg);
     if (zval_get_type(&raw mut retval) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         return retval.value.str_0 as *mut zend_string;
     } else if (php_zend_type_core::value_is_nonzero(zval_get_type(&raw mut retval) as ::core::ffi::c_int))
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         result_str = zval_try_get_string_func(&raw mut retval);
     }
@@ -6096,7 +6041,7 @@ pub unsafe extern "C" fn php_pcre_replace_impl(
         piece = subject.offset(last_end_offset as isize);
         if count >= 0 as ::core::ffi::c_int && php_zend_type_core::value_is_positive(limit) {
             let mut simple_string: bool = false;
-            if (count == 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            if (count == 0 as ::core::ffi::c_int)
             {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
@@ -6109,8 +6054,6 @@ pub unsafe extern "C" fn php_pcre_replace_impl(
             loop {
                 if (*offsets.offset(1 as ::core::ffi::c_int as isize)
                     < *offsets.offset(0 as ::core::ffi::c_int as isize))
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
                 {
                     pcre_globals.error_code = PHP_PCRE_INTERNAL_ERROR;
                     if php_zend_type_core::ptr_is_present(result.is_null()) {
@@ -6493,7 +6436,7 @@ unsafe extern "C" fn php_pcre_replace_func_impl(
         piece = (&raw mut (*subject_str).val as *mut ::core::ffi::c_char)
             .offset(last_end_offset as isize);
         if count >= 0 as ::core::ffi::c_int && php_zend_type_core::value_is_nonzero(limit) {
-            if (count == 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            if (count == 0 as ::core::ffi::c_int)
             {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
@@ -6506,8 +6449,6 @@ unsafe extern "C" fn php_pcre_replace_func_impl(
             loop {
                 if (*offsets.offset(1 as ::core::ffi::c_int as isize)
                     < *offsets.offset(0 as ::core::ffi::c_int as isize))
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
                 {
                     pcre_globals.error_code = PHP_PCRE_INTERNAL_ERROR;
                     if php_zend_type_core::ptr_is_present(result.is_null()) {
@@ -6785,9 +6726,7 @@ unsafe extern "C" fn php_pcre_replace_array(
         );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 regex_entry = _z;
                 let mut tmp_regex_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -6870,9 +6809,7 @@ unsafe extern "C" fn php_pcre_replace_array(
         );
         let mut _z_0: *mut zval = (*__ht_0).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count_0) {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
             {
                 regex_entry = _z_0;
                 let mut tmp_regex_str_0: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -6964,9 +6901,7 @@ unsafe extern "C" fn php_replace_in_subject_func(
         );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 regex_entry = _z;
                 let mut tmp_regex_entry_str: *mut zend_string =
@@ -7089,9 +7024,7 @@ unsafe extern "C" fn php_preg_replace_func_impl(
                     _z = (*_z).value.zv as *mut zval;
                 }
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 num_key = __h;
                 string_key = __key;
@@ -7248,9 +7181,7 @@ unsafe extern "C" fn _preg_replace_common(
                     _z = (*_z).value.zv as *mut zval;
                 }
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 num_key = __h;
                 string_key = __key;
@@ -7306,8 +7237,6 @@ unsafe extern "C" fn _preg_replace_common(
         let mut _zv: *mut zval = zcount;
         if true
             || (zval_get_type(_zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
         {
             let mut ref_0: *mut zend_reference = (*_zv).value.ref_0;
             if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) {
@@ -7389,8 +7318,7 @@ unsafe extern "C" fn preg_replace_common(
                     &raw mut regex_str,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_ARRAY_OR_STRING_OR_NULL as ::core::ffi::c_int
@@ -7434,8 +7362,7 @@ unsafe extern "C" fn preg_replace_common(
                             } else {
                                 _i = _i.wrapping_add(1);
                                 if _optional {
-                                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                                        != 0
+                                    if (_i > _num_args)
                                     {
                                         current_block_160 = 7198204517578597543;
                                     } else {
@@ -7551,7 +7478,7 @@ unsafe extern "C" fn preg_replace_common(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
@@ -7611,8 +7538,6 @@ pub unsafe extern "C" fn zflf_preg_replace_3(
         regex_str = (*arg1).value.str_0 as *mut zend_string;
         current_block = 11584701595673473500;
     } else if (zval_get_type(arg1) as ::core::ffi::c_int == 7 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         regex_ht = (*arg1).value.arr as *mut HashTable;
         regex_str = ::core::ptr::null_mut::<zend_string>();
@@ -7643,8 +7568,6 @@ pub unsafe extern "C" fn zflf_preg_replace_3(
                 replace_str = (*arg2).value.str_0 as *mut zend_string;
                 current_block = 6450597802325118133;
             } else if (zval_get_type(arg2) as ::core::ffi::c_int == 7 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
             {
                 replace_ht = (*arg2).value.arr as *mut HashTable;
                 replace_str = ::core::ptr::null_mut::<zend_string>();
@@ -7680,8 +7603,6 @@ pub unsafe extern "C" fn zflf_preg_replace_3(
                         subject_str = (*arg3).value.str_0 as *mut zend_string;
                         current_block = 11441799814184323368;
                     } else if (zval_get_type(arg3) as ::core::ffi::c_int == 7 as ::core::ffi::c_int)
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0
                     {
                         subject_ht = (*arg3).value.arr as *mut HashTable;
                         subject_str = ::core::ptr::null_mut::<zend_string>();
@@ -7801,8 +7722,7 @@ pub unsafe extern "C" fn zif_preg_replace_callback(
                     &raw mut regex_str,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_ARRAY_OR_STRING_OR_NULL as ::core::ffi::c_int
@@ -7855,8 +7775,7 @@ pub unsafe extern "C" fn zif_preg_replace_callback(
                             } else {
                                 _i = _i.wrapping_add(1);
                                 if _optional {
-                                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                                        != 0
+                                    if (_i > _num_args)
                                     {
                                         current_block_192 = 7147782476509834402;
                                     } else {
@@ -8017,7 +7936,7 @@ pub unsafe extern "C" fn zif_preg_replace_callback(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
@@ -8039,8 +7958,6 @@ pub unsafe extern "C" fn zif_preg_replace_callback(
         let mut _zv_5: *mut zval = zcount;
         if true
             || (zval_get_type(_zv_5) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
         {
             let mut ref_0: *mut zend_reference = (*_zv_5).value.ref_0;
             if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) {
@@ -8124,8 +8041,7 @@ pub unsafe extern "C" fn zif_preg_replace_callback_array(
                     false,
                     false,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -8170,8 +8086,7 @@ pub unsafe extern "C" fn zif_preg_replace_callback_array(
                                 _optional = true;
                                 _i = _i.wrapping_add(1);
                                 if _optional {
-                                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                                        != 0
+                                    if (_i > _num_args)
                                     {
                                         current_block_158 = 7848525887314104415;
                                     } else {
@@ -8284,7 +8199,7 @@ pub unsafe extern "C" fn zif_preg_replace_callback_array(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
@@ -8331,9 +8246,7 @@ pub unsafe extern "C" fn zif_preg_replace_callback_array(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             str_idx_regex = __key;
             replace = _z;
@@ -8430,12 +8343,9 @@ pub unsafe extern "C" fn zif_preg_replace_callback_array(
                 let mut _zv_4: *mut zval = zcount;
                 if true
                     || (zval_get_type(_zv_4) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0
                 {
                     let mut ref_0: *mut zend_reference = (*_zv_4).value.ref_0;
-                    if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0
+                    if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null())
                     {
                         zend_try_assign_typed_ref_long(ref_0, replace_count as zend_long);
                         current_block_219 = 16304063406973696512;
@@ -8538,8 +8448,6 @@ pub unsafe extern "C" fn zif_preg_split(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !zend_parse_arg_str(_arg, &raw mut regex, false, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -8583,8 +8491,7 @@ pub unsafe extern "C" fn zif_preg_split(
                                 _optional = true;
                                 _i = _i.wrapping_add(1);
                                 if _optional {
-                                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                                        != 0
+                                    if (_i > _num_args)
                                     {
                                         current_block_129 = 13454018412769612774;
                                     } else {
@@ -8669,7 +8576,7 @@ pub unsafe extern "C" fn zif_preg_split(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
@@ -8788,8 +8695,6 @@ pub unsafe extern "C" fn php_pcre_split_impl(
             's_183: loop {
                 if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
                     != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
                 {
                     pcre_globals.error_code = PHP_PCRE_INTERNAL_ERROR;
                     break;
@@ -9086,8 +8991,6 @@ pub unsafe extern "C" fn zif_preg_quote(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !zend_parse_arg_str(_arg, &raw mut str, false, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -9135,7 +9038,7 @@ pub unsafe extern "C" fn zif_preg_quote(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
@@ -9294,8 +9197,6 @@ pub unsafe extern "C" fn zif_preg_grep(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !zend_parse_arg_str(_arg, &raw mut regex, false, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -9339,8 +9240,7 @@ pub unsafe extern "C" fn zif_preg_grep(
                                 _optional = true;
                                 _i = _i.wrapping_add(1);
                                 if _optional {
-                                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                                        != 0
+                                    if (_i > _num_args)
                                     {
                                         current_block_100 = 11995618668192240200;
                                     } else {
@@ -9382,7 +9282,7 @@ pub unsafe extern "C" fn zif_preg_grep(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
@@ -9481,9 +9381,7 @@ pub unsafe extern "C" fn php_pcre_grep_impl(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             num_key = __h;
             string_key = __key;
@@ -9513,8 +9411,7 @@ pub unsafe extern "C" fn php_pcre_grep_impl(
                 );
             }
             if count >= 0 as ::core::ffi::c_int {
-                if (count == 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                if (count == 0 as ::core::ffi::c_int)
                 {
                     php_error_docref(
                         ::core::ptr::null::<::core::ffi::c_char>(),

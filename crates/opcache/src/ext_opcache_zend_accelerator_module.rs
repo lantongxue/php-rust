@@ -3165,8 +3165,6 @@ unsafe extern "C" fn OnUpdateMemoryConsumption(
     if (memsize
         > 9223372036854775807 as zend_long
             / (1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as zend_long)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         *p = (ZEND_LONG_MAX
             & !(1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int - 1 as ::core::ffi::c_int)
@@ -4694,9 +4692,7 @@ pub unsafe extern "C" fn zif_opcache_get_status(
                 {
                     _z = (*_z).value.zv as *mut zval;
                 }
-                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0)
+                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
                 {
                     op_array = (*_z).value.ptr as *mut zend_op_array;
                     add_next_index_str(&raw mut scripts, (*op_array).function_name);
@@ -4744,9 +4740,7 @@ pub unsafe extern "C" fn zif_opcache_get_status(
                 {
                     _z_0 = (*_z_0).value.zv as *mut zval;
                 }
-                if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0)
+                if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
                 {
                     key = (*_p_0).key as *mut zend_string;
                     zv = _z_0;
@@ -5429,8 +5423,7 @@ pub unsafe extern "C" fn zif_opcache_is_script_cached(
                     &raw mut script_name,
                     false,
                     _i as uint32_t,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -5442,7 +5435,7 @@ pub unsafe extern "C" fn zif_opcache_is_script_cached(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -5512,8 +5505,7 @@ pub unsafe extern "C" fn zif_opcache_is_script_cached_in_file_cache(
                     &raw mut script_name,
                     false,
                     _i as uint32_t,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -5525,7 +5517,7 @@ pub unsafe extern "C" fn zif_opcache_is_script_cached_in_file_cache(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }

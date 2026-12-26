@@ -1753,7 +1753,6 @@ unsafe extern "C" fn zend_hash_str_find_ind(
 #[inline(always)]
 unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
     return if (zval_get_type(op) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         (*op).value.lval
     } else {
@@ -1838,7 +1837,6 @@ unsafe extern "C" fn php_zlib_inflate_filter(
         {
             if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
                 != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 break;
             }
@@ -1905,8 +1903,7 @@ unsafe extern "C" fn php_zlib_inflate_filter(
         status = Z_OK;
         while status == Z_OK
             && (executor_globals.delayed_oom.state as ::core::ffi::c_uint
-                != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-                as ::core::ffi::c_int as ::core::ffi::c_long == 0
+                != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint) == false
         {
             status = run_inflate_filter(decoder, zlib_rs::InflateFlush::Finish);
             if ((*decoder).avail_out as size_t) < (*data).outbuf_len {

@@ -2460,7 +2460,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2525,7 +2525,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2571,7 +2571,7 @@ unsafe extern "C" fn zend_string_finit(
         fallible,
     );
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -2669,7 +2669,6 @@ unsafe extern "C" fn zval_ptr_dtor_str(mut zval_ptr: *mut zval) {
 #[inline(always)]
 unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
     return if (zval_get_type(op) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         (*op).value.lval
     } else {
@@ -2679,7 +2678,6 @@ unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
 #[inline(always)]
 unsafe extern "C" fn zval_get_string(mut op: *mut zval) -> *mut zend_string {
     return if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         zend_string_copy((*op).value.str_0 as *mut zend_string) as *mut zend_string
     } else {
@@ -3081,7 +3079,6 @@ unsafe extern "C" fn sxe_prop_dim_read(
         current_block_23 = 7842051104268766466;
     } else {
         if (zval_get_type(member) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             member = &raw mut (*(*member).value.ref_0).val as *mut zval;
         }
@@ -3431,7 +3428,6 @@ unsafe extern "C" fn sxe_prop_dim_write(
         current_block_30 = 1749766547355696898;
     } else {
         if (zval_get_type(member) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             member = &raw mut (*(*member).value.ref_0).val as *mut zval;
         }
@@ -4996,7 +4992,7 @@ unsafe extern "C" fn sxe_get_prop_hash(
                                                 &raw mut value,
                                                 (*sxe).iter.nsprefix,
                                                 (*sxe).iter.isprefix,
-                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                            )
                                             {
                                                 current_block = 15853600605489509777;
                                                 break;
@@ -5205,7 +5201,6 @@ pub unsafe extern "C" fn zim_SimpleXMLElement_xpath(
     }
     if ((*retval).type_0 as ::core::ffi::c_uint
         != XPATH_NODESET as ::core::ffi::c_int as ::core::ffi::c_uint)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -6472,7 +6467,6 @@ pub unsafe extern "C" fn zim_SimpleXMLElement_current(
     let mut _z3: *mut zval = &raw mut (*sxe).iter.data;
     if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
         if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
             if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
@@ -6641,7 +6635,6 @@ pub unsafe extern "C" fn zim_SimpleXMLElement_getChildren(
     let mut _z3: *mut zval = &raw mut (*sxe).iter.data;
     if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
         if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
             if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
@@ -6810,8 +6803,7 @@ pub unsafe extern "C" fn zif_simplexml_load_file(
         as ::core::ffi::c_long != 0
         || (options
             < (-(2147483647 as ::core::ffi::c_int) - 1 as ::core::ffi::c_int)
-                as zend_long) as ::core::ffi::c_int as ::core::ffi::c_long != 0)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                as zend_long))
     {
         zend_argument_value_error(
             3 as uint32_t,
@@ -6931,8 +6923,7 @@ pub unsafe extern "C" fn zif_simplexml_load_string(
         as ::core::ffi::c_long != 0
         || (options
             < (-(2147483647 as ::core::ffi::c_int) - 1 as ::core::ffi::c_int)
-                as zend_long) as ::core::ffi::c_int as ::core::ffi::c_long != 0)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                as zend_long))
     {
         zend_argument_value_error(
             3 as uint32_t,
@@ -7057,8 +7048,7 @@ pub unsafe extern "C" fn zim_SimpleXMLElement___construct(
         as ::core::ffi::c_long != 0
         || (options
             < (-(2147483647 as ::core::ffi::c_int) - 1 as ::core::ffi::c_int)
-                as zend_long) as ::core::ffi::c_int as ::core::ffi::c_long != 0)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                as zend_long))
     {
         zend_argument_error(
             zend_ce_exception,

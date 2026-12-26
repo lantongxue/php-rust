@@ -130,8 +130,7 @@ unsafe extern "C" fn create_segments(
     shmget_flags = IPC_CREAT | SHM_R | SHM_W | IPC_EXCL;
     seg_allocate_size = requested_size;
     first_segment_id = shmget(first_segment_key, seg_allocate_size, shmget_flags);
-    if (first_segment_id == -(1 as ::core::ffi::c_int)) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+    if (first_segment_id == -(1 as ::core::ffi::c_int))
     {
         seg_allocate_size = SEG_ALLOC_SIZE_MIN as size_t;
         while seg_allocate_size < requested_size.wrapping_div(2 as size_t) {

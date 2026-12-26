@@ -4694,7 +4694,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -11483,8 +11483,7 @@ pub unsafe extern "C" fn zim_Imagick___construct(
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 pzval = _z;
                 let mut file_0: php_imagick_file_t = php_imagick_file_t {
@@ -12045,7 +12044,6 @@ pub unsafe extern "C" fn zim_Imagick_current(
         ::core::ptr::null_mut::<zval>()
     };
     if !(zval_get_type(__zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         if true && 0 as ::core::ffi::c_int == 0 {
             let mut _z1: *mut zval = __z;
@@ -12180,8 +12178,7 @@ pub unsafe extern "C" fn zim_Imagick_readImages(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             value = _z;
             let mut file: php_imagick_file_t = php_imagick_file_t {
@@ -12192,7 +12189,6 @@ pub unsafe extern "C" fn zim_Imagick_readImages(
                 filename_len: 0,
             };
             if (zval_get_type(value) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 value = &raw mut (*(*value).value.ref_0).val as *mut zval;
             }

@@ -2503,7 +2503,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2684,8 +2684,7 @@ unsafe extern "C" fn sodium_remove_param_values_from_backtrace(
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 frame = _z;
                 if zval_get_type(frame) as ::core::ffi::c_int == IS_ARRAY {
@@ -2813,7 +2812,6 @@ pub unsafe extern "C" fn zif_sodium_memzero(
         return;
     }
     if (zval_get_type(buf_zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         buf_zv = &raw mut (*(*buf_zv).value.ref_0).val as *mut zval;
     }
@@ -2857,7 +2855,6 @@ pub unsafe extern "C" fn zif_sodium_increment(
         return;
     }
     if (zval_get_type(val_zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         val_zv = &raw mut (*(*val_zv).value.ref_0).val as *mut zval;
     }
@@ -2901,7 +2898,6 @@ pub unsafe extern "C" fn zif_sodium_add(
         return;
     }
     if (zval_get_type(val_zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         val_zv = &raw mut (*(*val_zv).value.ref_0).val as *mut zval;
     }
@@ -3393,7 +3389,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_generichash_update(
         return;
     }
     if (zval_get_type(state_zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         state_zv = &raw mut (*(*state_zv).value.ref_0).val as *mut zval;
     }
@@ -3477,7 +3472,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_generichash_final(
         return;
     }
     if (zval_get_type(state_zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         state_zv = &raw mut (*(*state_zv).value.ref_0).val as *mut zval;
     }
@@ -8893,7 +8887,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_secretstream_xchacha20poly1305_push(
         return;
     }
     if (zval_get_type(state_zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         state_zv = &raw mut (*(*state_zv).value.ref_0).val as *mut zval;
     }
@@ -9124,7 +9117,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_secretstream_xchacha20poly1305_pull(
         return;
     }
     if (zval_get_type(state_zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         state_zv = &raw mut (*(*state_zv).value.ref_0).val as *mut zval;
     }
@@ -9222,7 +9214,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_secretstream_xchacha20poly1305_rekey(
         return;
     }
     if (zval_get_type(state_zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         state_zv = &raw mut (*(*state_zv).value.ref_0).val as *mut zval;
     }

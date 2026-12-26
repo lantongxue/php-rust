@@ -1482,7 +1482,6 @@ unsafe extern "C" fn zval_get_type(mut pz: *const zval) -> uint8_t {
 #[inline(always)]
 unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
     return if (zval_get_type(op) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         (*op).value.lval
     } else {
@@ -1550,8 +1549,7 @@ unsafe extern "C" fn php_gziop_read(
         if gzeof((*self_0).gz_file) != 0 {
             (*stream).set_eof(1 as uint16_t as uint16_t);
         }
-        if (read < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (read < 0 as ::core::ffi::c_int)
         {
             php_gziop_report_errors(
                 stream,

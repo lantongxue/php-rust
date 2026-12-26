@@ -3354,8 +3354,7 @@ unsafe extern "C" fn print_modules() {
         {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             module = (*_z).value.ptr as *mut zend_module_entry;
             php_printf(
@@ -5696,7 +5695,6 @@ unsafe extern "C" fn init_request_info() {
                                     (if ((::core::mem::size_of::<[::core::ffi::c_char; 15]>()
                                         as usize)
                                         .wrapping_sub(1 as usize) < 4 as usize)
-                                        as ::core::ffi::c_int as ::core::ffi::c_long != 0
                                     {
                                         (::core::mem::size_of::<[::core::ffi::c_char; 15]>()
                                             as ::core::ffi::c_uint)
@@ -5756,7 +5754,6 @@ unsafe extern "C" fn init_request_info() {
                                             (if ((::core::mem::size_of::<[::core::ffi::c_char; 17]>()
                                                 as usize)
                                                 .wrapping_sub(1 as usize) < 4 as usize)
-                                                as ::core::ffi::c_int as ::core::ffi::c_long != 0
                                             {
                                                 (::core::mem::size_of::<[::core::ffi::c_char; 17]>()
                                                     as ::core::ffi::c_uint)
@@ -5809,7 +5806,6 @@ unsafe extern "C" fn init_request_info() {
                                         (if ((::core::mem::size_of::<[::core::ffi::c_char; 12]>()
                                             as usize)
                                             .wrapping_sub(1 as usize) < 4 as usize)
-                                            as ::core::ffi::c_int as ::core::ffi::c_long != 0
                                         {
                                             (::core::mem::size_of::<[::core::ffi::c_char; 12]>()
                                                 as ::core::ffi::c_uint)
@@ -5900,7 +5896,6 @@ unsafe extern "C" fn init_request_info() {
                                         (if ((::core::mem::size_of::<[::core::ffi::c_char; 17]>()
                                             as usize)
                                             .wrapping_sub(1 as usize) < 4 as usize)
-                                            as ::core::ffi::c_int as ::core::ffi::c_long != 0
                                         {
                                             (::core::mem::size_of::<[::core::ffi::c_char; 17]>()
                                                 as ::core::ffi::c_uint)
@@ -5955,7 +5950,6 @@ unsafe extern "C" fn init_request_info() {
                                         (if ((::core::mem::size_of::<[::core::ffi::c_char; 12]>()
                                             as usize)
                                             .wrapping_sub(1 as usize) < 4 as usize)
-                                            as ::core::ffi::c_int as ::core::ffi::c_long != 0
                                         {
                                             (::core::mem::size_of::<[::core::ffi::c_char; 12]>()
                                                 as ::core::ffi::c_uint)
@@ -6010,7 +6004,6 @@ unsafe extern "C" fn init_request_info() {
                                     (if ((::core::mem::size_of::<[::core::ffi::c_char; 10]>()
                                         as usize)
                                         .wrapping_sub(1 as usize) < 4 as usize)
-                                        as ::core::ffi::c_int as ::core::ffi::c_long != 0
                                     {
                                         (::core::mem::size_of::<[::core::ffi::c_char; 10]>()
                                             as ::core::ffi::c_uint)
@@ -6064,7 +6057,6 @@ unsafe extern "C" fn init_request_info() {
                                     (if ((::core::mem::size_of::<[::core::ffi::c_char; 10]>()
                                         as usize)
                                         .wrapping_sub(1 as usize) < 4 as usize)
-                                        as ::core::ffi::c_int as ::core::ffi::c_long != 0
                                     {
                                         (::core::mem::size_of::<[::core::ffi::c_char; 10]>()
                                             as ::core::ffi::c_uint)
@@ -6123,7 +6115,6 @@ unsafe extern "C" fn init_request_info() {
                                     (if ((::core::mem::size_of::<[::core::ffi::c_char; 21]>()
                                         as usize)
                                         .wrapping_sub(1 as usize) < 4 as usize)
-                                        as ::core::ffi::c_int as ::core::ffi::c_long != 0
                                     {
                                         (::core::mem::size_of::<[::core::ffi::c_char; 21]>()
                                             as ::core::ffi::c_uint)
@@ -6178,7 +6169,6 @@ unsafe extern "C" fn init_request_info() {
                                 (if ((::core::mem::size_of::<[::core::ffi::c_char; 16]>()
                                     as usize)
                                     .wrapping_sub(1 as usize) < 4 as usize)
-                                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                                 {
                                     (::core::mem::size_of::<[::core::ffi::c_char; 16]>()
                                         as ::core::ffi::c_uint)
@@ -6407,7 +6397,6 @@ unsafe extern "C" fn init_request_info() {
                                     (if ((::core::mem::size_of::<[::core::ffi::c_char; 21]>()
                                         as usize)
                                         .wrapping_sub(1 as usize) < 4 as usize)
-                                        as ::core::ffi::c_int as ::core::ffi::c_long != 0
                                     {
                                         (::core::mem::size_of::<[::core::ffi::c_char; 21]>()
                                             as ::core::ffi::c_uint)
@@ -6462,7 +6451,6 @@ unsafe extern "C" fn init_request_info() {
                                 (if ((::core::mem::size_of::<[::core::ffi::c_char; 16]>()
                                     as usize)
                                     .wrapping_sub(1 as usize) < 4 as usize)
-                                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                                 {
                                     (::core::mem::size_of::<[::core::ffi::c_char; 16]>()
                                         as ::core::ffi::c_uint)
@@ -6686,7 +6674,6 @@ unsafe extern "C" fn init_request_info() {
                                     (if ((::core::mem::size_of::<[::core::ffi::c_char; 21]>()
                                         as usize)
                                         .wrapping_sub(1 as usize) < 4 as usize)
-                                        as ::core::ffi::c_int as ::core::ffi::c_long != 0
                                     {
                                         (::core::mem::size_of::<[::core::ffi::c_char; 21]>()
                                             as ::core::ffi::c_uint)
@@ -6741,7 +6728,6 @@ unsafe extern "C" fn init_request_info() {
                                 (if ((::core::mem::size_of::<[::core::ffi::c_char; 16]>()
                                     as usize)
                                     .wrapping_sub(1 as usize) < 4 as usize)
-                                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                                 {
                                     (::core::mem::size_of::<[::core::ffi::c_char; 16]>()
                                         as ::core::ffi::c_uint)
@@ -6802,7 +6788,6 @@ unsafe extern "C" fn init_request_info() {
                             (if ((::core::mem::size_of::<[::core::ffi::c_char; 21]>()
                                 as usize)
                                 .wrapping_sub(1 as usize) < 4 as usize)
-                                as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
                                 (::core::mem::size_of::<[::core::ffi::c_char; 21]>()
                                     as ::core::ffi::c_uint)
@@ -6917,7 +6902,6 @@ unsafe extern "C" fn init_request_info() {
                                 (if ((::core::mem::size_of::<[::core::ffi::c_char; 17]>()
                                     as usize)
                                     .wrapping_sub(1 as usize) < 4 as usize)
-                                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                                 {
                                     (::core::mem::size_of::<[::core::ffi::c_char; 17]>()
                                         as ::core::ffi::c_uint)
@@ -6970,7 +6954,6 @@ unsafe extern "C" fn init_request_info() {
                             (if ((::core::mem::size_of::<[::core::ffi::c_char; 12]>()
                                 as usize)
                                 .wrapping_sub(1 as usize) < 4 as usize)
-                                as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
                                 (::core::mem::size_of::<[::core::ffi::c_char; 12]>()
                                     as ::core::ffi::c_uint)
@@ -7036,7 +7019,6 @@ unsafe extern "C" fn init_request_info() {
                             (if ((::core::mem::size_of::<[::core::ffi::c_char; 21]>()
                                 as usize)
                                 .wrapping_sub(1 as usize) < 4 as usize)
-                                as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
                                 (::core::mem::size_of::<[::core::ffi::c_char; 21]>()
                                     as ::core::ffi::c_uint)
@@ -7145,7 +7127,6 @@ unsafe extern "C" fn init_request_info() {
                             (if ((::core::mem::size_of::<[::core::ffi::c_char; 15]>()
                                 as usize)
                                 .wrapping_sub(1 as usize) < 4 as usize)
-                                as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
                                 (::core::mem::size_of::<[::core::ffi::c_char; 15]>()
                                     as ::core::ffi::c_uint)
@@ -7197,7 +7178,6 @@ unsafe extern "C" fn init_request_info() {
                             (if ((::core::mem::size_of::<[::core::ffi::c_char; 10]>()
                                 as usize)
                                 .wrapping_sub(1 as usize) < 4 as usize)
-                                as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
                                 (::core::mem::size_of::<[::core::ffi::c_char; 10]>()
                                     as ::core::ffi::c_uint)
@@ -7251,7 +7231,6 @@ unsafe extern "C" fn init_request_info() {
                             (if ((::core::mem::size_of::<[::core::ffi::c_char; 21]>()
                                 as usize)
                                 .wrapping_sub(1 as usize) < 4 as usize)
-                                as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
                                 (::core::mem::size_of::<[::core::ffi::c_char; 21]>()
                                     as ::core::ffi::c_uint)
@@ -7305,7 +7284,6 @@ unsafe extern "C" fn init_request_info() {
                             (if ((::core::mem::size_of::<[::core::ffi::c_char; 16]>()
                                 as usize)
                                 .wrapping_sub(1 as usize) < 4 as usize)
-                                as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
                                 (::core::mem::size_of::<[::core::ffi::c_char; 16]>()
                                     as ::core::ffi::c_uint)
@@ -7361,7 +7339,6 @@ unsafe extern "C" fn init_request_info() {
                             (if ((::core::mem::size_of::<[::core::ffi::c_char; 17]>()
                                 as usize)
                                 .wrapping_sub(1 as usize) < 4 as usize)
-                                as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
                                 (::core::mem::size_of::<[::core::ffi::c_char; 17]>()
                                     as ::core::ffi::c_uint)
@@ -8410,7 +8387,6 @@ unsafe fn main_0(
                     ) == 0 as ::core::ffi::c_int
                     {
                         while (fcgi_accept_request(request) >= 0 as ::core::ffi::c_int)
-                            as ::core::ffi::c_int as ::core::ffi::c_long != 0
                         {
                             let mut primary_script: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
                                 ::core::ffi::c_char,
@@ -8430,14 +8406,11 @@ unsafe fn main_0(
                                 php_module_shutdown();
                                 return FPM_EXIT_SOFTWARE;
                             }
-                            if !(php_zend_type_core::ptr_is_absent(sapi_globals.request_info.request_method.is_null())
-                                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+                            if !(php_zend_type_core::ptr_is_absent(sapi_globals.request_info.request_method.is_null()))
                             {
-                                if !((fpm_status_handle_request() != 0)
-                                    as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+                                if !((fpm_status_handle_request() != 0))
                                 {
                                     if php_zend_type_core::ptr_is_absent(sapi_globals.request_info.path_translated.is_null())
-                                        as ::core::ffi::c_int as ::core::ffi::c_long != 0
                                     {
                                         let mut __orig_bailout_0: *mut sigjmp_buf = executor_globals
                                             .bailout;
@@ -8470,7 +8443,7 @@ unsafe fn main_0(
                                         executor_globals.bailout = __orig_bailout_0;
                                     } else if (fpm_php_limit_extensions(
                                         sapi_globals.request_info.path_translated,
-                                    ) != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                    ) != 0)
                                     {
                                         sapi_globals.sapi_headers.http_response_code = 403
                                             as ::core::ffi::c_int;
@@ -8541,7 +8514,6 @@ unsafe fn main_0(
                                 _efree(primary_script as *mut ::core::ffi::c_void);
                             }
                             if (request_body_fd != -(1 as ::core::ffi::c_int))
-                                as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
                                 close(request_body_fd);
                             }
@@ -8585,8 +8557,7 @@ unsafe fn main_0(
                             );
                             fpm_stdio_flush_child();
                             requests += 1;
-                            if !((php_zend_type_core::value_is_nonzero(max_requests) && requests == max_requests)
-                                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+                            if !((php_zend_type_core::value_is_nonzero(max_requests) && requests == max_requests))
                             {
                                 continue;
                             }

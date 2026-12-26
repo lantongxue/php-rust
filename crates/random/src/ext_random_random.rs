@@ -2710,7 +2710,7 @@ pub unsafe extern "C" fn php_random_range32(
             break;
         }
     }
-    if (umax == 4294967295 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (umax == 4294967295 as uint32_t) {
         return result;
     }
     umax = umax.wrapping_add(1);
@@ -2771,7 +2771,7 @@ pub unsafe extern "C" fn php_random_range64(
             break;
         }
     }
-    if (umax == 18446744073709551615 as uint64_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (umax == 18446744073709551615 as uint64_t)
     {
         return result;
     }
@@ -3043,8 +3043,7 @@ pub unsafe extern "C" fn php_random_hex2bin_le(
                 .wrapping_mul(::core::mem::size_of::<uint32_t>() as usize)
                 .wrapping_sub(1 as usize)
             | is_letter
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+            != 0)
         {
             d = (l as ::core::ffi::c_int
                 - 0x10 as ::core::ffi::c_int
@@ -3068,8 +3067,7 @@ pub unsafe extern "C" fn php_random_hex2bin_le(
                 .wrapping_mul(::core::mem::size_of::<uint32_t>() as usize)
                 .wrapping_sub(1 as usize)
             | is_letter
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+            != 0)
         {
             d = (d as ::core::ffi::c_int
                 | l as ::core::ffi::c_int
@@ -3239,8 +3237,7 @@ pub unsafe extern "C" fn zif_mt_srand(
                     &raw mut seed_is_null,
                     true,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if true {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -3288,7 +3285,7 @@ pub unsafe extern "C" fn zif_mt_srand(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
@@ -3373,8 +3370,7 @@ pub unsafe extern "C" fn zif_mt_rand(
                     &raw mut _dummy,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -3422,7 +3418,7 @@ pub unsafe extern "C" fn zif_mt_rand(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
@@ -3515,8 +3511,7 @@ pub unsafe extern "C" fn zif_rand(
                     &raw mut _dummy,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -3564,7 +3559,7 @@ pub unsafe extern "C" fn zif_rand(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
@@ -3632,8 +3627,7 @@ pub unsafe extern "C" fn zif_random_bytes(
                     &raw mut _dummy,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -3645,7 +3639,7 @@ pub unsafe extern "C" fn zif_random_bytes(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
@@ -3733,8 +3727,7 @@ pub unsafe extern "C" fn zif_random_int(
                     &raw mut _dummy,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -3782,7 +3775,7 @@ pub unsafe extern "C" fn zif_random_int(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }

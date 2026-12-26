@@ -2652,8 +2652,7 @@ unsafe extern "C" fn zend_call_known_fcc(
     let mut func: *mut zend_function = (*fcc).function_handler;
     if ((*func).common.fn_flags
         & ((1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int) as uint32_t
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        != 0)
     {
         func = (if false {
             if ::core::mem::size_of::<zend_function>() as usize <= 8 as usize {
@@ -2878,20 +2877,15 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
         *dest = (*arg).value.arr as *mut HashTable;
     } else if php_zend_type_core::value_is_nonzero(or_object as ::core::ffi::c_int)
         && (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         let mut zobj: *mut zend_object = (*arg).value.obj as *mut zend_object;
         if php_zend_type_core::value_is_nonzero(separate as ::core::ffi::c_int)
             && php_zend_type_core::ptr_is_present((*zobj).properties.is_null())
             && (zend_gc_refcount(&raw mut (*(*zobj).properties).gc) > 1 as uint32_t)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
         {
             if (zval_gc_flags((*(*zobj).properties).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
-                == 0) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+                == 0)
             {
                 zend_gc_delref(&raw mut (*(*zobj).properties).gc);
             }
@@ -2902,8 +2896,6 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
             .expect("non-null function pointer")(zobj);
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         *dest = ::core::ptr::null_mut::<HashTable>();
     } else {
@@ -2930,8 +2922,6 @@ unsafe extern "C" fn zend_parse_arg_object(
         *dest = arg;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         *dest = ::core::ptr::null_mut::<zval>();
     } else {
@@ -2958,8 +2948,6 @@ unsafe extern "C" fn zend_parse_arg_obj(
         *dest = (*arg).value.obj as *mut zend_object;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         *dest = ::core::ptr::null_mut::<zend_object>();
     } else {
@@ -2978,8 +2966,6 @@ unsafe extern "C" fn zend_parse_arg_func(
 ) -> bool {
     if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         (*dest_fci).size = 0 as size_t;
         (*dest_fcc).function_handler = ::core::ptr::null_mut::<zend_function>();
@@ -2992,8 +2978,7 @@ unsafe extern "C" fn zend_parse_arg_func(
         ::core::ptr::null_mut::<*mut zend_string>(),
         error,
     ) as ::core::ffi::c_int
-        != SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        != SUCCESS as ::core::ffi::c_int)
     {
         return false;
     }
@@ -3010,8 +2995,6 @@ unsafe extern "C" fn zend_parse_arg_zval_deref(
 ) {
     *dest = if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         ::core::ptr::null_mut::<zval>()
     } else {
@@ -3036,15 +3019,11 @@ unsafe extern "C" fn zend_parse_arg_str_or_long(
     {
         *dest_str = (*arg).value.str_0 as *mut zend_string;
     } else if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         *dest_str = ::core::ptr::null_mut::<zend_string>();
         *dest_long = (*arg).value.lval;
     } else if php_zend_type_core::value_is_nonzero(allow_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         *dest_str = ::core::ptr::null_mut::<zend_string>();
         *is_null = true;
@@ -3104,7 +3083,7 @@ unsafe extern "C" fn _zend_handle_numeric_str(
     mut idx: *mut zend_ulong,
 ) -> bool {
     let mut tmp: *const ::core::ffi::c_char = key;
-    if (*tmp as ::core::ffi::c_int > '9' as i32) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (*tmp as ::core::ffi::c_int > '9' as i32) {
         return false;
     } else if (*tmp as ::core::ffi::c_int) < '0' as i32 {
         if *tmp as ::core::ffi::c_int != '-' as i32 {
@@ -3184,9 +3163,7 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
             .arPacked
             .offset((*__ht).nNumUsed as isize);
         while _z != _end {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 num_idx = _idx;
                 let fresh0 = expected_idx;
@@ -3215,9 +3192,7 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
             {
                 _z_0 = (*_z_0).value.zv as *mut zval;
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
             {
                 num_idx = (*_p).h;
                 str_idx = (*_p).key as *mut zend_string;
@@ -4547,9 +4522,7 @@ unsafe extern "C" fn _class_string(
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 key = (*_p).key as *mut zend_string;
                 c = (*_z).value.ptr as *mut zend_class_constant;
@@ -4632,9 +4605,7 @@ unsafe extern "C" fn _class_string(
             {
                 _z_0 = (*_z_0).value.zv as *mut zval;
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
             {
                 prop = (*_z_0).value.ptr as *mut zend_property_info;
                 if php_zend_type_core::flags_any_set((*prop).flags, ZEND_ACC_PRIVATE as uint32_t) && (*prop).ce != ce {
@@ -4670,9 +4641,7 @@ unsafe extern "C" fn _class_string(
             {
                 _z_1 = (*_z_1).value.zv as *mut zval;
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_1) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_1) as ::core::ffi::c_int)))
             {
                 prop_0 = (*_z_1).value.ptr as *mut zend_property_info;
                 if php_zend_type_core::flags_any_set((*prop_0).flags, ZEND_ACC_STATIC as uint32_t)
@@ -4713,9 +4682,7 @@ unsafe extern "C" fn _class_string(
             {
                 _z_2 = (*_z_2).value.zv as *mut zval;
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_2) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_2) as ::core::ffi::c_int)))
             {
                 mptr = (*_z_2).value.ptr as *mut zend_function;
                 if php_zend_type_core::flags_any_set((*mptr).common.fn_flags, ZEND_ACC_STATIC as uint32_t)
@@ -4752,9 +4719,7 @@ unsafe extern "C" fn _class_string(
             {
                 _z_3 = (*_z_3).value.zv as *mut zval;
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_3) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_3) as ::core::ffi::c_int)))
             {
                 mptr_0 = (*_z_3).value.ptr as *mut zend_function;
                 if php_zend_type_core::flags_any_set((*mptr_0).common.fn_flags, ZEND_ACC_STATIC as uint32_t)
@@ -4807,9 +4772,7 @@ unsafe extern "C" fn _class_string(
             {
                 _z_4 = (*_z_4).value.zv as *mut zval;
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_4) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_4) as ::core::ffi::c_int)))
             {
                 prop_1 = (*_z_4).value.ptr as *mut zend_property_info;
                 if php_zend_type_core::flags_are_clear((*prop_1).flags, ZEND_ACC_STATIC as uint32_t)
@@ -4874,9 +4837,7 @@ unsafe extern "C" fn _class_string(
                         _z_5 = (*_z_5).value.zv as *mut zval;
                     }
                 }
-                if !((php_zend_type_core::value_is_zero(zval_get_type(_z_5) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0)
+                if !((php_zend_type_core::value_is_zero(zval_get_type(_z_5) as ::core::ffi::c_int)))
                 {
                     prop_name = __key;
                     if php_zend_type_core::ptr_is_present(prop_name.is_null())
@@ -4942,9 +4903,7 @@ unsafe extern "C" fn _class_string(
             {
                 _z_6 = (*_z_6).value.zv as *mut zval;
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_6) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_6) as ::core::ffi::c_int)))
             {
                 mptr_1 = (*_z_6).value.ptr as *mut zend_function;
                 if php_zend_type_core::flags_are_clear((*mptr_1).common.fn_flags, ZEND_ACC_STATIC as uint32_t)
@@ -5263,9 +5222,7 @@ unsafe extern "C" fn format_default_value(mut str: *mut smart_str, mut value: *m
                         _z = (*_z).value.zv as *mut zval;
                     }
                 }
-                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0)
+                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
                 {
                     num_key = __h as zend_long;
                     str_key = __key;
@@ -5488,9 +5445,7 @@ unsafe extern "C" fn _function_closure_string(
         if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             key = (*_p).key;
             let fresh2 = i;
@@ -6122,9 +6077,7 @@ unsafe extern "C" fn _extension_string(
         if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             ini_entry = (*_z).value.ptr as *mut zend_ini_entry;
             _extension_ini_string(ini_entry, &raw mut str_ini, indent, (*module).module_number);
@@ -6165,9 +6118,7 @@ unsafe extern "C" fn _extension_string(
         {
             _z_0 = (*_z_0).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
         {
             constant = (*_z_0).value.ptr as *mut zend_constant;
             if (*constant).value.u2.constant_flags >> 8 as ::core::ffi::c_int
@@ -6215,9 +6166,7 @@ unsafe extern "C" fn _extension_string(
         {
             _z_1 = (*_z_1).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z_1) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z_1) as ::core::ffi::c_int)))
         {
             fptr = (*_z_1).value.ptr as *mut zend_function;
             if (*fptr).common.type_0 as ::core::ffi::c_int == ZEND_INTERNAL_FUNCTION
@@ -6274,9 +6223,7 @@ unsafe extern "C" fn _extension_string(
         {
             _z_2 = (*_z_2).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z_2) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z_2) as ::core::ffi::c_int)))
         {
             key = (*_p_2).key as *mut zend_string;
             ce = (*_z_2).value.ptr as *mut zend_class_entry;
@@ -6443,9 +6390,7 @@ unsafe extern "C" fn read_attributes(
             .arPacked
             .offset((*__ht).nNumUsed as isize);
         while _z != _end {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 attr = (*_z).value.ptr as *mut zend_attribute;
                 if (*attr).offset == offset
@@ -6480,9 +6425,7 @@ unsafe extern "C" fn read_attributes(
         .offset((*__ht_0).nNumUsed as isize);
     let mut current_block_25: u64;
     while _z_0 != _end_0 {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
         {
             attr = (*_z_0).value.ptr as *mut zend_attribute;
             if !((*attr).offset != offset) {
@@ -6866,8 +6809,6 @@ unsafe extern "C" fn get_type_kind(mut type_0: zend_type) -> reflection_type_kin
     }
     if type_0.type_mask & _ZEND_TYPE_KIND_MASK as uint32_t != 0 as uint32_t {
         if (type_0.type_mask & (1 as uint32_t) << 21 as ::core::ffi::c_int != 0 as uint32_t)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
         {
             return NAMED_TYPE;
         }
@@ -8293,7 +8234,7 @@ pub unsafe extern "C" fn zim_ReflectionFunction_invoke(
             named_params = ::core::ptr::null_mut::<HashTable>();
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg as *mut zval);
         }
@@ -10552,8 +10493,7 @@ unsafe extern "C" fn reflection_method_invoke(
                         &raw mut object,
                         ::core::ptr::null_mut::<zend_class_entry>(),
                         true,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0
+                    )
                     {
                         _expected_type = (if true {
                             Z_EXPECTED_OBJECT_OR_NULL as ::core::ffi::c_int
@@ -10583,8 +10523,7 @@ unsafe extern "C" fn reflection_method_invoke(
                 }
             }
         }
-        if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (_error_code != 0 as ::core::ffi::c_int)
         {
             if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 zend_wrong_parameter_error(
@@ -11424,8 +11363,7 @@ pub unsafe extern "C" fn zim_ReflectionClassConstant___construct(
                     &raw mut classname_str,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_OBJECT_OR_STRING_OR_NULL as ::core::ffi::c_int
@@ -11472,7 +11410,7 @@ pub unsafe extern "C" fn zim_ReflectionClassConstant___construct(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg as *mut zval);
         }
@@ -11870,8 +11808,6 @@ pub unsafe extern "C" fn zim_ReflectionClassConstant_getValue(
             & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
             == 0
             || zval_gc_type((*_gc).gc.u.type_info) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
         {
             zend_gc_addref(&raw mut (*_gc).gc);
         } else {
@@ -12114,8 +12050,7 @@ unsafe extern "C" fn reflection_class_object_ctor(
                         &raw mut arg_obj,
                         ::core::ptr::null_mut::<zend_class_entry>(),
                         false,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0
+                    )
                     {
                         _expected_type = (if false {
                             Z_EXPECTED_OBJECT_OR_NULL as ::core::ffi::c_int
@@ -12127,8 +12062,7 @@ unsafe extern "C" fn reflection_class_object_ctor(
                 }
             }
         }
-        if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (_error_code != 0 as ::core::ffi::c_int)
         {
             if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 zend_wrong_parameter_error(
@@ -12189,8 +12123,7 @@ unsafe extern "C" fn reflection_class_object_ctor(
                         &raw mut arg_class,
                         false,
                         _i_0,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0
+                    )
                     {
                         _expected_type_0 = (if false {
                             Z_EXPECTED_OBJECT_OR_STRING_OR_NULL as ::core::ffi::c_int
@@ -12202,8 +12135,7 @@ unsafe extern "C" fn reflection_class_object_ctor(
                 }
             }
         }
-        if (_error_code_0 != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (_error_code_0 != 0 as ::core::ffi::c_int)
         {
             if php_zend_type_core::flags_are_clear(_flags_0, ZEND_PARSE_PARAMS_QUIET) {
                 zend_wrong_parameter_error(
@@ -12300,9 +12232,7 @@ unsafe extern "C" fn add_class_vars(
         if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             key = (*_p).key as *mut zend_string;
             prop_info = (*_z).value.ptr as *mut zend_property_info;
@@ -12313,8 +12243,6 @@ unsafe extern "C" fn add_class_vars(
                     prop = property_get_default(prop_info);
                     if !(php_zend_type_core::ptr_is_absent(prop.is_null()) || zval_get_type(prop) as ::core::ffi::c_int == IS_UNDEF) {
                         if (zval_get_type(prop) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                            as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
                         {
                             prop = &raw mut (*(*prop).value.ref_0).val as *mut zval;
                         }
@@ -12398,8 +12326,6 @@ pub unsafe extern "C" fn zim_ReflectionClass_getStaticProperties(
     }
     ce = (*intern).ptr as *mut zend_class_entry;
     if (zend_update_class_constants(ce) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         return;
     }
@@ -12443,9 +12369,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getStaticProperties(
         if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             key = (*_p).key as *mut zend_string;
             prop_info = (*_z).value.ptr as *mut zend_property_info;
@@ -12471,8 +12395,6 @@ pub unsafe extern "C" fn zim_ReflectionClass_getStaticProperties(
                         && zval_get_type(prop) as ::core::ffi::c_int == IS_UNDEF)
                     {
                         if (zval_get_type(prop) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                            as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
                         {
                             prop = &raw mut (*(*prop).value.ref_0).val as *mut zval;
                         }
@@ -12528,8 +12450,6 @@ pub unsafe extern "C" fn zim_ReflectionClass_getStaticPropertyValue(
     }
     ce = (*intern).ptr as *mut zend_class_entry;
     if (zend_update_class_constants(ce) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         return;
     }
@@ -12708,8 +12628,6 @@ pub unsafe extern "C" fn zim_ReflectionClass_setStaticPropertyValue(
     }
     ce = (*intern).ptr as *mut zend_class_entry;
     if (zend_update_class_constants(ce) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         return;
     }
@@ -12798,8 +12716,6 @@ pub unsafe extern "C" fn zim_ReflectionClass_getDefaultProperties(
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     if (zend_update_class_constants(ce) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         return;
     }
@@ -13555,9 +13471,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getProperty(
                 .wrapping_add(1 as size_t)
                 .wrapping_add((8 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as size_t)
                 & !(8 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as size_t
-                > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0;
+                > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t);
             prop_name_zstr = (if php_zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
                 if false {
                     if (24 as size_t)
@@ -13905,9 +13819,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getProperty(
             .wrapping_add(1 as size_t)
             .wrapping_add((8 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as size_t)
             & !(8 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as size_t
-            > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0;
+            > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t);
         prop_name_zstr_0 = (if php_zend_type_core::value_is_nonzero(use_heap_0 as ::core::ffi::c_int) {
             if false {
                 if (24 as size_t)
@@ -14342,9 +14254,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getProperties(
         if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             key = (*_p).key as *mut zend_string;
             prop_info = (*_z).value.ptr as *mut zend_property_info;
@@ -14399,9 +14309,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getProperties(
                     _z_0 = (*_z_0).value.zv as *mut zval;
                 }
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
             {
                 key = __key;
                 prop = _z_0;
@@ -14521,9 +14429,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getConstants(
         if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             key = (*_p).key as *mut zend_string;
             constant = (*_z).value.ptr as *mut zend_class_constant;
@@ -14632,9 +14538,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getReflectionConstants(
         if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             name = (*_p).key as *mut zend_string;
             constant = (*_z).value.ptr as *mut zend_class_constant;
@@ -14704,9 +14608,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getConstant(
         if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             key = (*_p).key as *mut zend_string;
             c = (*_z).value.ptr as *mut zend_class_constant;
@@ -14743,8 +14645,6 @@ pub unsafe extern "C" fn zim_ReflectionClass_getConstant(
             & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
             == 0
             || zval_gc_type((*_gc).gc.u.type_info) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
         {
             zend_gc_addref(&raw mut (*_gc).gc);
         } else {
@@ -14947,8 +14847,6 @@ pub unsafe extern "C" fn zim_ReflectionClass_isCloneable(
         return;
     } else {
         if (object_init_ex(&raw mut obj, ce) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
         {
             return;
         }
@@ -15105,8 +15003,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_newInstance(
     }
     ce = (*intern).ptr as *mut zend_class_entry;
     if (object_init_ex(return_value as *mut zval, ce) as ::core::ffi::c_int
-        != SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        != SUCCESS as ::core::ffi::c_int)
     {
         return;
     }
@@ -15174,8 +15071,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_newInstance(
                 named_params = ::core::ptr::null_mut::<HashTable>();
             }
         }
-        if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (_error_code != 0 as ::core::ffi::c_int)
         {
             if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 zend_wrong_parameter_error(
@@ -15292,8 +15188,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_newInstanceArgs(
         argc = zend_hash_num_elements(args) as ::core::ffi::c_int;
     }
     if (object_init_ex(return_value as *mut zval, ce) as ::core::ffi::c_int
-        != SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        != SUCCESS as ::core::ffi::c_int)
     {
         return;
     }
@@ -15429,8 +15324,6 @@ pub unsafe extern "C" fn reflection_class_new_lazy(
                     _real_arg = _real_arg.offset(1);
                     _arg = _real_arg;
                     if !zend_parse_arg_obj(_arg, &raw mut obj, ce, false)
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0
                     {
                         if php_zend_type_core::ptr_is_present(ce.is_null()) {
                             _error = &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char;
@@ -15537,8 +15430,7 @@ pub unsafe extern "C" fn reflection_class_new_lazy(
                 }
             }
         }
-        if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (_error_code != 0 as ::core::ffi::c_int)
         {
             if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 zend_wrong_parameter_error(
@@ -15599,8 +15491,7 @@ pub unsafe extern "C" fn reflection_class_new_lazy(
                         false,
                         &raw mut _error_0,
                         true,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0
+                    )
                     {
                         if php_zend_type_core::ptr_is_absent(_error_0.is_null()) {
                             _expected_type_0 = (if false {
@@ -15620,8 +15511,7 @@ pub unsafe extern "C" fn reflection_class_new_lazy(
                         _optional_0 = true;
                         _i_0 = _i_0.wrapping_add(1);
                         if _optional_0 {
-                            if (_i_0 > _num_args_0) as ::core::ffi::c_int as ::core::ffi::c_long
-                                != 0
+                            if (_i_0 > _num_args_0)
                             {
                                 current_block_214 = 6530401058219605690;
                             } else {
@@ -15659,8 +15549,7 @@ pub unsafe extern "C" fn reflection_class_new_lazy(
                 }
             }
         }
-        if (_error_code_0 != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (_error_code_0 != 0 as ::core::ffi::c_int)
         {
             if php_zend_type_core::flags_are_clear(_flags_0, ZEND_PARSE_PARAMS_QUIET) {
                 zend_wrong_parameter_error(
@@ -15846,8 +15735,6 @@ pub unsafe extern "C" fn zim_ReflectionClass_isUninitializedLazyObject(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !zend_parse_arg_obj(_arg, &raw mut object, ce, false)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
                 {
                     if php_zend_type_core::ptr_is_present(ce.is_null()) {
                         _error = &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char;
@@ -15868,7 +15755,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_isUninitializedLazyObject(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg as *mut zval);
         }
@@ -15945,8 +15832,6 @@ pub unsafe extern "C" fn zim_ReflectionClass_initializeLazyObject(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !zend_parse_arg_obj(_arg, &raw mut object, ce, false)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
                 {
                     if php_zend_type_core::ptr_is_present(ce.is_null()) {
                         _error = &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char;
@@ -15967,7 +15852,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_initializeLazyObject(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg as *mut zval);
         }
@@ -16052,8 +15937,6 @@ pub unsafe extern "C" fn zim_ReflectionClass_markLazyObjectAsInitialized(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !zend_parse_arg_obj(_arg, &raw mut object, ce, false)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
                 {
                     if php_zend_type_core::ptr_is_present(ce.is_null()) {
                         _error = &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char;
@@ -16074,7 +15957,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_markLazyObjectAsInitialized(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg as *mut zval);
         }
@@ -16159,8 +16042,6 @@ pub unsafe extern "C" fn zim_ReflectionClass_getLazyInitializer(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !zend_parse_arg_obj(_arg, &raw mut object, ce, false)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
                 {
                     if php_zend_type_core::ptr_is_present(ce.is_null()) {
                         _error = &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char;
@@ -16181,7 +16062,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getLazyInitializer(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg as *mut zval);
         }
@@ -16196,8 +16077,6 @@ pub unsafe extern "C" fn zim_ReflectionClass_getLazyInitializer(
     let mut __z_0: *mut zval = return_value;
     let mut __zv_0: *mut zval = zend_lazy_object_get_initializer_zv(object) as *mut zval;
     if !(zval_get_type(__zv_0) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         if true && 0 as ::core::ffi::c_int == 0 {
             let mut _z1: *mut zval = __z_0;
@@ -16685,8 +16564,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_isSubclassOf(
                     &raw mut class_str,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(reflection_class_ptr.is_null()) {
                         _error = &raw mut (*(*reflection_class_ptr).name).val
@@ -16708,7 +16586,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_isSubclassOf(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg as *mut zval);
         }
@@ -16813,8 +16691,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_implementsInterface(
                     &raw mut interface_str,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(reflection_class_ptr.is_null()) {
                         _error = &raw mut (*(*reflection_class_ptr).name).val
@@ -16836,7 +16713,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_implementsInterface(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg as *mut zval);
         }
@@ -17253,8 +17130,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty___construct(
                     &raw mut classname_str,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_OBJECT_OR_STRING_OR_NULL as ::core::ffi::c_int
@@ -17301,7 +17177,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty___construct(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg as *mut zval);
         }
@@ -17866,8 +17742,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getValue(
                     &raw mut object,
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     true,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if true {
                         Z_EXPECTED_OBJECT_OR_NULL as ::core::ffi::c_int
@@ -17879,7 +17754,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getValue(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg as *mut zval);
         }
@@ -17966,21 +17841,15 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getValue(
                 (*ref_0).cache_slot[1 as ::core::ffi::c_int as usize] as uintptr_t;
             if (prop_offset as intptr_t
                 >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
             {
                 let mut retval: *mut zval = ((*object).value.obj as *mut ::core::ffi::c_char)
                     .offset(prop_offset as isize)
                     as *mut zval;
                 if !(php_zend_type_core::value_is_zero(zval_get_type(retval) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
                 {
                     let mut _z3_0: *mut zval = retval;
                     if php_zend_type_core::flags_any_set((*_z3_0).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
                         if ((*_z3_0).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
-                            as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
                         {
                             _z3_0 = &raw mut (*(*_z3_0).value.ref_0).val as *mut zval;
                             if php_zend_type_core::flags_any_set((*_z3_0).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t)
@@ -18017,8 +17886,6 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getValue(
             let mut _z3_1: *mut zval = member_p;
             if php_zend_type_core::flags_any_set((*_z3_1).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
                 if ((*_z3_1).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
                 {
                     _z3_1 = &raw mut (*(*_z3_1).value.ref_0).val as *mut zval;
                     if php_zend_type_core::flags_any_set((*_z3_1).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
@@ -18119,8 +17986,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_setValue(
                 &raw mut (*method_name_0).val as *mut ::core::ffi::c_char,
             );
             zend_string_release(method_name_0 as *mut zend_string);
-            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             {
                 return;
             }
@@ -18173,8 +18039,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_setValue(
                         &raw mut object,
                         ::core::ptr::null_mut::<zend_class_entry>(),
                         false,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0
+                    )
                     {
                         _expected_type = (if false {
                             Z_EXPECTED_OBJECT_OR_NULL as ::core::ffi::c_int
@@ -18209,8 +18074,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_setValue(
                 }
             }
         }
-        if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (_error_code != 0 as ::core::ffi::c_int)
         {
             if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 zend_wrong_parameter_error(
@@ -18304,8 +18168,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getRawValue(
                     &raw mut object,
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_OBJECT_OR_NULL as ::core::ffi::c_int
@@ -18317,7 +18180,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getRawValue(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg as *mut zval);
         }
@@ -18354,20 +18217,14 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getRawValue(
             (*ref_0).cache_slot[1 as ::core::ffi::c_int as usize] as uintptr_t;
         if (prop_offset as intptr_t
             >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
         {
             let mut retval: *mut zval = ((*object).value.obj as *mut ::core::ffi::c_char)
                 .offset(prop_offset as isize) as *mut zval;
             if !(php_zend_type_core::value_is_zero(zval_get_type(retval) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
             {
                 let mut _z3: *mut zval = retval;
                 if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
                     if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0
                     {
                         _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
                         if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
@@ -18394,8 +18251,6 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getRawValue(
     );
     if (php_zend_type_core::ptr_is_present(prop.is_null())
         && (*prop).flags & ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as uint32_t != 0)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         zend_throw_exception(
             reflection_exception_ptr,
@@ -18433,8 +18288,6 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getRawValue(
             let mut _z3_0: *mut zval = member_p;
             if php_zend_type_core::flags_any_set((*_z3_0).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
                 if ((*_z3_0).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
                 {
                     _z3_0 = &raw mut (*(*_z3_0).value.ref_0).val as *mut zval;
                     if php_zend_type_core::flags_any_set((*_z3_0).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
@@ -18581,8 +18434,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_setRawValue(
                     &raw mut object,
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_OBJECT_OR_NULL as ::core::ffi::c_int
@@ -18617,7 +18469,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_setRawValue(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg as *mut zval);
         }
@@ -18630,8 +18482,6 @@ pub unsafe extern "C" fn zim_ReflectionProperty_setRawValue(
     );
     if (php_zend_type_core::ptr_is_present(prop.is_null())
         && (*prop).flags & ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as uint32_t != 0)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         zend_throw_exception(
             reflection_exception_ptr,
@@ -18704,8 +18554,7 @@ unsafe extern "C" fn reflection_property_check_lazy_compatible(
                     *mut zval,
                     *mut *mut ::core::ffi::c_void,
                 ) -> *mut zval,
-        )) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        ))
     {
         if !zend_class_can_be_lazy((*object).ce) {
             zend_throw_exception_ex(
@@ -18788,8 +18637,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_setRawValueWithoutLazyInitializa
                     &raw mut object,
                     (*intern).ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present((*intern).ce.is_null()) {
                         _error = &raw mut (*(*(*intern).ce).name).val as *mut ::core::ffi::c_char;
@@ -18833,7 +18681,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_setRawValueWithoutLazyInitializa
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg as *mut zval);
         }
@@ -18954,8 +18802,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_skipLazyInitialization(
                     &raw mut object,
                     (*intern).ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present((*intern).ce.is_null()) {
                         _error = &raw mut (*(*(*intern).ce).name).val as *mut ::core::ffi::c_char;
@@ -18976,7 +18823,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_skipLazyInitialization(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg as *mut zval);
         }
@@ -19102,8 +18949,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_isLazy(
                     &raw mut object,
                     (*intern).ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present((*intern).ce.is_null()) {
                         _error = &raw mut (*(*(*intern).ce).name).val as *mut ::core::ffi::c_char;
@@ -19124,7 +18970,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_isLazy(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg as *mut zval);
         }
@@ -19207,8 +19053,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_isInitialized(
                     &raw mut object,
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     true,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if true {
                         Z_EXPECTED_OBJECT_OR_NULL as ::core::ffi::c_int
@@ -19220,7 +19065,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_isInitialized(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg as *mut zval);
         }
@@ -19291,16 +19136,12 @@ pub unsafe extern "C" fn zim_ReflectionProperty_isInitialized(
                 (*ref_0).cache_slot[1 as ::core::ffi::c_int as usize] as uintptr_t;
             if (prop_offset as intptr_t
                 >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
             {
                 let mut value: *mut zval = ((*object).value.obj as *mut ::core::ffi::c_char)
                     .offset(prop_offset as isize)
                     as *mut zval;
                 if (!(php_zend_type_core::value_is_zero(zval_get_type(value) as ::core::ffi::c_int))
                     || !zend_object_is_lazy((*object).value.obj))
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
                 {
                     (*return_value).u1.type_info = (if !(zval_get_type(value) as ::core::ffi::c_int
                         == 0 as ::core::ffi::c_int)
@@ -19764,8 +19605,6 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getDefaultValue(
             & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
             == 0
             || zval_gc_type((*_gc).gc.u.type_info) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
         {
             zend_gc_addref(&raw mut (*_gc).gc);
         } else {
@@ -19969,8 +19808,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_hasHook(
                     &raw mut type_0,
                     reflection_property_hook_type_ptr,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(reflection_property_hook_type_ptr.is_null()) {
                         _error = &raw mut (*(*reflection_property_hook_type_ptr).name).val
@@ -19992,7 +19830,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_hasHook(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg as *mut zval);
         }
@@ -20084,8 +19922,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getHook(
                     &raw mut type_0,
                     reflection_property_hook_type_ptr,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(reflection_property_hook_type_ptr.is_null()) {
                         _error = &raw mut (*(*reflection_property_hook_type_ptr).name).val
@@ -20107,7 +19944,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getHook(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg as *mut zval);
         }
@@ -20188,9 +20025,7 @@ pub unsafe extern "C" fn zim_ReflectionExtension___construct(
     object = &raw mut (*execute_data).This as *mut zval;
     intern = reflection_object_from_obj((*object).value.obj as *mut zend_object);
     use_heap = ((*name_zstr).len.wrapping_add(1 as size_t)
-        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0;
+        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t);
     lcname = (if php_zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
         if false {
             if (*name_zstr).len.wrapping_add(1 as size_t) <= 8 as size_t {
@@ -20486,9 +20321,7 @@ pub unsafe extern "C" fn zim_ReflectionExtension_getFunctions(
         if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             fptr = (*_z).value.ptr as *mut zend_function;
             if (*fptr).common.type_0 as ::core::ffi::c_int == ZEND_INTERNAL_FUNCTION
@@ -20565,9 +20398,7 @@ pub unsafe extern "C" fn zim_ReflectionExtension_getConstants(
         if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             constant = (*_z).value.ptr as *mut zend_constant;
             if (*module).module_number as uint32_t
@@ -20695,9 +20526,7 @@ pub unsafe extern "C" fn zim_ReflectionExtension_getINIEntries(
         if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             ini_entry = (*_z).value.ptr as *mut zend_ini_entry;
             _addinientry(ini_entry, return_value, (*module).module_number);
@@ -20806,9 +20635,7 @@ pub unsafe extern "C" fn zim_ReflectionExtension_getClasses(
         if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             key = (*_p).key as *mut zend_string;
             ce = (*_z).value.ptr as *mut zend_class_entry;
@@ -20874,9 +20701,7 @@ pub unsafe extern "C" fn zim_ReflectionExtension_getClassNames(
         if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             key = (*_p).key as *mut zend_string;
             ce = (*_z).value.ptr as *mut zend_class_entry;
@@ -21487,8 +21312,7 @@ pub unsafe extern "C" fn zim_ReflectionReference_fromArrayElement(
                     false,
                     false,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -21537,7 +21361,7 @@ pub unsafe extern "C" fn zim_ReflectionReference_fromArrayElement(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg as *mut zval);
         }
@@ -22265,9 +22089,7 @@ pub unsafe extern "C" fn zim_ReflectionEnum_getCases(
         if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             name = (*_p).key as *mut zend_string;
             constant = (*_z).value.ptr as *mut zend_class_constant;
@@ -22543,8 +22365,6 @@ pub unsafe extern "C" fn zim_ReflectionEnumBackedCase_getBackingValue(
             & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
             == 0
             || zval_gc_type((*_gc).gc.u.type_info) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
         {
             zend_gc_addref(&raw mut (*_gc).gc);
         } else {
@@ -22606,8 +22426,7 @@ pub unsafe extern "C" fn zim_ReflectionFiber___construct(
                     &raw mut fiber,
                     zend_ce_fiber,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(zend_ce_fiber.is_null()) {
                         _error = &raw mut (*(*zend_ce_fiber).name).val as *mut ::core::ffi::c_char;
@@ -22628,7 +22447,7 @@ pub unsafe extern "C" fn zim_ReflectionFiber___construct(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg as *mut zval);
         }
@@ -22726,8 +22545,7 @@ pub unsafe extern "C" fn zim_ReflectionFiber_getTrace(
                     &raw mut _dummy,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -22739,7 +22557,7 @@ pub unsafe extern "C" fn zim_ReflectionFiber_getTrace(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg as *mut zval);
         }
@@ -23016,8 +22834,7 @@ pub unsafe extern "C" fn zim_ReflectionConstant___construct(
                     &raw mut name,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -23029,7 +22846,7 @@ pub unsafe extern "C" fn zim_ReflectionConstant___construct(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg as *mut zval);
         }
@@ -23418,9 +23235,7 @@ unsafe extern "C" fn reflection_constant_find_ext(
         if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             module = (*_z).value.ptr as *mut zend_module_entry;
             if !((*module).module_number != module_number) {
@@ -41945,9 +41760,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getMethods(
         if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             mptr = (*_z).value.ptr as *mut zend_function;
             _addmethod(mptr, ce, (*return_value).value.arr as *mut HashTable, filter);

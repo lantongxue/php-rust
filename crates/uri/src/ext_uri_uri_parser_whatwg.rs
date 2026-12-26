@@ -2689,8 +2689,6 @@ unsafe extern "C" fn fill_errors(mut errors: *mut zval) -> *const ::core::ffi::c
         add_next_index_zval(errors, &raw mut error);
         if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
         {
             break;
         }
@@ -2703,8 +2701,6 @@ unsafe extern "C" fn throw_invalid_url_exception_during_write(
 ) {
     if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         zend_handle_delayed_oom();
         return;
@@ -2717,8 +2713,6 @@ unsafe extern "C" fn throw_invalid_url_exception_during_write(
     let mut reason: *const ::core::ffi::c_char = fill_errors(&raw mut err);
     if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         zval_ptr_dtor(&raw mut err);
         zend_handle_delayed_oom();
@@ -2939,8 +2933,6 @@ unsafe extern "C" fn php_uri_parser_whatwg_host_read(
         );
         if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
         {
             smart_str_free(&raw mut host_str);
             return FAILURE;
@@ -2972,8 +2964,6 @@ unsafe extern "C" fn php_uri_parser_whatwg_host_read(
         smart_str_appendc(&raw mut host_str_0, ']' as i32 as ::core::ffi::c_char);
         if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
         {
             smart_str_free(&raw mut host_str_0);
             return FAILURE;
@@ -3014,8 +3004,6 @@ unsafe extern "C" fn php_uri_parser_whatwg_host_read(
                 lxb_unicode_idna_clean(&raw mut lexbor_idna);
                 if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
                     != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
                 {
                     smart_str_free(&raw mut host_str_1);
                     return FAILURE;
@@ -3323,8 +3311,6 @@ pub unsafe extern "C" fn php_uri_parser_whatwg_parse_ex(
     );
     if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         zend_handle_delayed_oom();
         return url;
@@ -3338,8 +3324,6 @@ pub unsafe extern "C" fn php_uri_parser_whatwg_parse_ex(
         let mut reason: *const ::core::ffi::c_char = fill_errors(&raw mut err);
         if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
         {
             zval_ptr_dtor(&raw mut err);
             zend_handle_delayed_oom();
@@ -3460,8 +3444,6 @@ unsafe extern "C" fn php_uri_parser_whatwg_to_string(
     }
     if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         smart_str_free(&raw mut uri_str);
         return ::core::ptr::null_mut::<zend_string>();

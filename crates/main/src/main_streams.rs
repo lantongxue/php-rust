@@ -3254,9 +3254,7 @@ pub unsafe extern "C" fn zm_post_zend_deactivate_streams() -> zend_result {
     );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             el = _z;
             forget_persistent_resource_id_numbers(el);
@@ -3303,9 +3301,7 @@ pub unsafe extern "C" fn php_stream_from_persistent_id(
                 );
                 let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
                 while php_zend_type_core::value_is_positive(_count) {
-                    if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0)
+                    if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
                     {
                         regentry = (*_z).value.ptr as *mut zend_resource;
                         if (*regentry).ptr == (*le).ptr {
@@ -4226,8 +4222,7 @@ pub unsafe extern "C" fn _php_stream_fill_read_buffer(
                                     _erealloc((*stream).readbuf as *mut ::core::ffi::c_void, newlen)
                                 })
                                     as *mut ::core::ffi::c_uchar;
-                                if php_zend_type_core::ptr_is_absent(newbuf.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
-                                    != 0
+                                if php_zend_type_core::ptr_is_absent(newbuf.is_null())
                                 {
                                     while php_zend_type_core::ptr_is_present((*brig_inp).head.is_null()) {
                                         bucket = (*brig_inp).head;
@@ -4702,8 +4697,6 @@ pub unsafe extern "C" fn _php_stream_get_line(
             if php_zend_type_core::value_is_nonzero(grow_mode) {
                 if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
                     != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
                 {
                     break;
                 }
@@ -5241,8 +5234,6 @@ pub unsafe extern "C" fn _php_stream_seek(
         match whence {
             SEEK_CUR => {
                 if (offset > 9223372036854775807 as zend_off_t - (*stream).position)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
                 {
                     offset = ZEND_LONG_MAX as zend_off_t;
                 } else {
@@ -5407,9 +5398,7 @@ pub unsafe extern "C" fn _php_stream_passthru(mut stream: *mut php_stream) -> ss
         );
         if php_zend_type_core::ptr_is_present(p.is_null()) {
             while !((executor_globals.delayed_oom.state as ::core::ffi::c_uint
-                != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+                != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint))
             {
                 b = php_output_write(
                     p.offset(bcount as isize),
@@ -5441,8 +5430,6 @@ pub unsafe extern "C" fn _php_stream_passthru(mut stream: *mut php_stream) -> ss
         }
         if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
         {
             break;
         }
@@ -6837,8 +6824,6 @@ pub unsafe extern "C" fn php_stream_context_set_option(
         ) as *mut zval;
     }
     if (zval_get_type(optionvalue) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         optionvalue = &raw mut (*(*optionvalue).value.ref_0).val as *mut zval;
     }

@@ -1041,8 +1041,6 @@ unsafe extern "C" fn zend_hash_str_find_deref(
     let mut zv: *mut zval = zend_hash_str_find(ht, str, len);
     if php_zend_type_core::ptr_is_present(zv.is_null()) {
         if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
         {
             zv = &raw mut (*(*zv).value.ref_0).val;
         }

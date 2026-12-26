@@ -1186,8 +1186,6 @@ unsafe extern "C" fn zend_hash_str_find_deref(
     let mut zv: *mut zval = zend_hash_str_find(ht, str, len);
     if php_zend_type_core::ptr_is_present(zv.is_null()) {
         if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
         {
             zv = &raw mut (*(*zv).value.ref_0).val;
         }
@@ -2064,10 +2062,10 @@ unsafe extern "C" fn XXH3_len_0to16_64b(
     mut secret: *const xxh_u8,
     mut seed: XXH64_hash_t,
 ) -> XXH64_hash_t {
-    if (len > 8 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (len > 8 as size_t) {
         return XXH3_len_9to16_64b(input, len, secret, seed);
     }
-    if (len >= 4 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (len >= 4 as size_t) {
         return XXH3_len_4to8_64b(input, len, secret, seed);
     }
     if php_zend_type_core::value_is_nonzero(len) {

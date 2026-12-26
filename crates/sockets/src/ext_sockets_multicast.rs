@@ -1153,7 +1153,6 @@ unsafe extern "C" fn zval_try_get_tmp_string(
     mut tmp: *mut *mut zend_string,
 ) -> *mut zend_string {
     if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut ret: *mut zend_string = (*op).value.str_0 as *mut zend_string;
         *tmp = ::core::ptr::null_mut::<zend_string>();
@@ -1508,7 +1507,6 @@ unsafe extern "C" fn php_do_mcast_opt(
             let mut glen: socklen_t = 0;
             if zval_get_type(arg4) as ::core::ffi::c_int != IS_ARRAY {
                 if (zval_get_type(arg4) as ::core::ffi::c_int != 8 as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     zend_argument_type_error(
                         4 as uint32_t,
@@ -1567,7 +1565,6 @@ unsafe extern "C" fn php_do_mcast_opt(
             let mut slen: socklen_t = 0;
             if zval_get_type(arg4) as ::core::ffi::c_int != IS_ARRAY {
                 if (zval_get_type(arg4) as ::core::ffi::c_int != 8 as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     zend_argument_type_error(
                         4 as uint32_t,

@@ -1457,7 +1457,6 @@ unsafe extern "C" fn zend_parse_arg_func(
 ) -> bool {
     if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         (*dest_fci).size = 0 as size_t;
         (*dest_fcc).function_handler = ::core::ptr::null_mut::<zend_function>();
@@ -1487,7 +1486,6 @@ unsafe extern "C" fn zend_parse_arg_zval_deref(
 ) {
     *dest = if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         ::core::ptr::null_mut::<zval>()
     } else {
@@ -1586,7 +1584,6 @@ unsafe extern "C" fn zend_object_release(mut obj: *mut zend_object) {
         & (0xfffffc00 as uint32_t
             | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int)
                 << 0 as ::core::ffi::c_int) as uint32_t) == 0 as uint32_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         gc_possible_root(obj as *mut zend_refcounted);
     }
@@ -1657,7 +1654,6 @@ unsafe extern "C" fn zend_test_fiber_switch_to(
     }
     zend_fiber_switch_context(&raw mut transfer);
     if (php_zend_type_core::flags_any_set(transfer.flags as ::core::ffi::c_int, ZEND_FIBER_TRANSFER_FLAG_BAILOUT as ::core::ffi::c_int))
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         _zend_bailout(
             b"/home/hatch/workspace/php-src/ext/zend_test/fiber.c\0" as *const u8
@@ -2029,7 +2025,7 @@ unsafe extern "C" fn zim__ZendTestFiber___construct(
                     false,
                     &raw mut _error,
                     true,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_absent(_error.is_null()) {
                         _expected_type = (if false {
@@ -2099,8 +2095,7 @@ unsafe extern "C" fn zim__ZendTestFiber_start(
                     + (0 as ::core::ffi::c_int - 1 as ::core::ffi::c_int)) as isize,
             );
         let mut _num_varargs: uint32_t = _num_args.wrapping_sub(_i);
-        if (php_zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (php_zend_type_core::value_is_positive(_num_varargs))
         {
             params = _real_arg.offset(1 as ::core::ffi::c_int as isize);
             param_count = _num_varargs;
@@ -2295,7 +2290,7 @@ unsafe extern "C" fn zim__ZendTestFiber_resume(
     fiber = (*execute_data).This.value.obj as *mut zend_test_fiber;
     if ((*fiber).context.status as ::core::ffi::c_uint
         != ZEND_FIBER_STATUS_SUSPENDED as ::core::ffi::c_int as ::core::ffi::c_uint
-        || php_zend_type_core::ptr_is_present((*fiber).caller.is_null())) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        || php_zend_type_core::ptr_is_present((*fiber).caller.is_null()))
     {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -2385,7 +2380,7 @@ unsafe extern "C" fn zim__ZendTestFiber_pipeTo(
                     false,
                     &raw mut _error,
                     true,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_absent(_error.is_null()) {
                         _expected_type = (if false {

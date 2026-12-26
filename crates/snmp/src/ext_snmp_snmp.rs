@@ -2289,11 +2289,9 @@ unsafe extern "C" fn zend_parse_arg_bool_ex(
         *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 3 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = true;
     } else if (zval_get_type(arg) as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = false;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -2331,7 +2329,6 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
         *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.lval;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -2365,7 +2362,6 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
     mut frameless: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.str_0 as *mut zend_string;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -2397,18 +2393,15 @@ unsafe extern "C" fn zend_parse_arg_array_ht_or_str(
     mut arg_num: uint32_t,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest_ht = ::core::ptr::null_mut::<HashTable>();
         *dest_str = (*arg).value.str_0 as *mut zend_string;
     } else if (zval_get_type(arg) as ::core::ffi::c_int == 7 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest_ht = (*arg).value.arr as *mut HashTable;
         *dest_str = ::core::ptr::null_mut::<zend_string>();
     } else if php_zend_type_core::value_is_nonzero(allow_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest_ht = ::core::ptr::null_mut::<HashTable>();
         *dest_str = ::core::ptr::null_mut::<zend_string>();
@@ -2750,7 +2743,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2937,7 +2930,6 @@ unsafe extern "C" fn zend_hash_find_ptr(
 #[inline(always)]
 unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
     return if (zval_get_type(op) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         (*op).value.lval
     } else {
@@ -2947,7 +2939,6 @@ unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
 #[inline(always)]
 unsafe extern "C" fn zval_try_get_string(mut op: *mut zval) -> *mut zend_string {
     if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut ret: *mut zend_string = zend_string_copy(
             (*op).value.str_0 as *mut zend_string,
@@ -4608,8 +4599,7 @@ unsafe extern "C" fn php_snmp_parse_oid(
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 tmp_oid = _z;
                 let mut tmp: *mut zend_string = zval_try_get_string(
@@ -5770,8 +5760,7 @@ unsafe extern "C" fn php_snmp(
                         );
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_368 = 9080448346277817863;
                         } else {
@@ -5790,7 +5779,7 @@ unsafe extern "C" fn php_snmp(
                                 &raw mut a1,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -5821,7 +5810,7 @@ unsafe extern "C" fn php_snmp(
                                             &raw mut a2,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -5852,7 +5841,7 @@ unsafe extern "C" fn php_snmp(
                                                         &raw mut a3,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -5883,7 +5872,7 @@ unsafe extern "C" fn php_snmp(
                                                                     &raw mut a4,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -5914,7 +5903,7 @@ unsafe extern "C" fn php_snmp(
                                                                                 &raw mut a5,
                                                                                 false,
                                                                                 _i,
-                                                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                            )
                                                                             {
                                                                                 _expected_type = (if false {
                                                                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -5945,7 +5934,7 @@ unsafe extern "C" fn php_snmp(
                                                                                             &raw mut a6,
                                                                                             false,
                                                                                             _i,
-                                                                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                        )
                                                                                         {
                                                                                             _expected_type = (if false {
                                                                                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -5976,7 +5965,7 @@ unsafe extern "C" fn php_snmp(
                                                                                                         &raw mut a7,
                                                                                                         false,
                                                                                                         _i,
-                                                                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                                    )
                                                                                                     {
                                                                                                         _expected_type = (if false {
                                                                                                             Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -6008,7 +5997,7 @@ unsafe extern "C" fn php_snmp(
                                                                                                                     &raw mut oid_str,
                                                                                                                     false,
                                                                                                                     _i,
-                                                                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                                                )
                                                                                                                 {
                                                                                                                     _expected_type = (if false {
                                                                                                                         Z_EXPECTED_ARRAY_OR_STRING_OR_NULL as ::core::ffi::c_int
@@ -6040,7 +6029,7 @@ unsafe extern "C" fn php_snmp(
                                                                                                                                 &raw mut type_str,
                                                                                                                                 false,
                                                                                                                                 _i,
-                                                                                                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                                                            )
                                                                                                                             {
                                                                                                                                 _expected_type = (if false {
                                                                                                                                     Z_EXPECTED_ARRAY_OR_STRING_OR_NULL as ::core::ffi::c_int
@@ -6072,7 +6061,7 @@ unsafe extern "C" fn php_snmp(
                                                                                                                                             &raw mut value_str,
                                                                                                                                             false,
                                                                                                                                             _i,
-                                                                                                                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                                                                        )
                                                                                                                                         {
                                                                                                                                             _expected_type = (if false {
                                                                                                                                                 Z_EXPECTED_ARRAY_OR_STRING_OR_NULL as ::core::ffi::c_int
@@ -6105,7 +6094,7 @@ unsafe extern "C" fn php_snmp(
                                                                                                                                                         &raw mut _dummy,
                                                                                                                                                         false,
                                                                                                                                                         _i,
-                                                                                                                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                                                                                    )
                                                                                                                                                     {
                                                                                                                                                         _expected_type = (if false {
                                                                                                                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -6137,7 +6126,7 @@ unsafe extern "C" fn php_snmp(
                                                                                                                                                                     &raw mut _dummy,
                                                                                                                                                                     false,
                                                                                                                                                                     _i,
-                                                                                                                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                                                                                                )
                                                                                                                                                                 {
                                                                                                                                                                     _expected_type = (if false {
                                                                                                                                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -6254,7 +6243,7 @@ unsafe extern "C" fn php_snmp(
                                 &raw mut a1,
                                 false,
                                 _i_0,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type_0 = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -6285,7 +6274,7 @@ unsafe extern "C" fn php_snmp(
                                             &raw mut a2,
                                             false,
                                             _i_0,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type_0 = (if false {
                                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -6316,7 +6305,7 @@ unsafe extern "C" fn php_snmp(
                                                         &raw mut a3,
                                                         false,
                                                         _i_0,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type_0 = (if false {
                                                             Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -6347,7 +6336,7 @@ unsafe extern "C" fn php_snmp(
                                                                     &raw mut a4,
                                                                     false,
                                                                     _i_0,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type_0 = (if false {
                                                                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -6378,7 +6367,7 @@ unsafe extern "C" fn php_snmp(
                                                                                 &raw mut a5,
                                                                                 false,
                                                                                 _i_0,
-                                                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                            )
                                                                             {
                                                                                 _expected_type_0 = (if false {
                                                                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -6409,7 +6398,7 @@ unsafe extern "C" fn php_snmp(
                                                                                             &raw mut a6,
                                                                                             false,
                                                                                             _i_0,
-                                                                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                        )
                                                                                         {
                                                                                             _expected_type_0 = (if false {
                                                                                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -6440,7 +6429,7 @@ unsafe extern "C" fn php_snmp(
                                                                                                         &raw mut a7,
                                                                                                         false,
                                                                                                         _i_0,
-                                                                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                                    )
                                                                                                     {
                                                                                                         _expected_type_0 = (if false {
                                                                                                             Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -6472,7 +6461,7 @@ unsafe extern "C" fn php_snmp(
                                                                                                                     &raw mut oid_str,
                                                                                                                     false,
                                                                                                                     _i_0,
-                                                                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                                                )
                                                                                                                 {
                                                                                                                     _expected_type_0 = (if false {
                                                                                                                         Z_EXPECTED_ARRAY_OR_STRING_OR_NULL as ::core::ffi::c_int
@@ -6505,7 +6494,7 @@ unsafe extern "C" fn php_snmp(
                                                                                                                                 &raw mut _dummy_0,
                                                                                                                                 false,
                                                                                                                                 _i_0,
-                                                                                                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                                                            )
                                                                                                                             {
                                                                                                                                 _expected_type_0 = (if false {
                                                                                                                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -6537,7 +6526,7 @@ unsafe extern "C" fn php_snmp(
                                                                                                                                             &raw mut _dummy_0,
                                                                                                                                             false,
                                                                                                                                             _i_0,
-                                                                                                                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                                                                        )
                                                                                                                                         {
                                                                                                                                             _expected_type_0 = (if false {
                                                                                                                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -6626,8 +6615,7 @@ unsafe extern "C" fn php_snmp(
                     );
                 _i_1 = _i_1.wrapping_add(1);
                 if _optional_1 {
-                    if (_i_1 > _num_args_1) as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0
+                    if (_i_1 > _num_args_1)
                     {
                         current_block_917 = 9341430347713494538;
                     } else {
@@ -6646,7 +6634,7 @@ unsafe extern "C" fn php_snmp(
                             &raw mut a1,
                             false,
                             _i_1,
-                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                        )
                         {
                             _expected_type_1 = (if false {
                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -6677,7 +6665,7 @@ unsafe extern "C" fn php_snmp(
                                         &raw mut a2,
                                         false,
                                         _i_1,
-                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                    )
                                     {
                                         _expected_type_1 = (if false {
                                             Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -6709,7 +6697,7 @@ unsafe extern "C" fn php_snmp(
                                                     &raw mut oid_str,
                                                     false,
                                                     _i_1,
-                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                )
                                                 {
                                                     _expected_type_1 = (if false {
                                                         Z_EXPECTED_ARRAY_OR_STRING_OR_NULL as ::core::ffi::c_int
@@ -6741,7 +6729,7 @@ unsafe extern "C" fn php_snmp(
                                                                 &raw mut type_str,
                                                                 false,
                                                                 _i_1,
-                                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                            )
                                                             {
                                                                 _expected_type_1 = (if false {
                                                                     Z_EXPECTED_ARRAY_OR_STRING_OR_NULL as ::core::ffi::c_int
@@ -6773,7 +6761,7 @@ unsafe extern "C" fn php_snmp(
                                                                             &raw mut value_str,
                                                                             false,
                                                                             _i_1,
-                                                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                        )
                                                                         {
                                                                             _expected_type_1 = (if false {
                                                                                 Z_EXPECTED_ARRAY_OR_STRING_OR_NULL as ::core::ffi::c_int
@@ -6806,7 +6794,7 @@ unsafe extern "C" fn php_snmp(
                                                                                         &raw mut _dummy_1,
                                                                                         false,
                                                                                         _i_1,
-                                                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                    )
                                                                                     {
                                                                                         _expected_type_1 = (if false {
                                                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -6838,7 +6826,7 @@ unsafe extern "C" fn php_snmp(
                                                                                                     &raw mut _dummy_1,
                                                                                                     false,
                                                                                                     _i_1,
-                                                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                                )
                                                                                                 {
                                                                                                     _expected_type_1 = (if false {
                                                                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -6917,8 +6905,7 @@ unsafe extern "C" fn php_snmp(
                     );
                 _i_2 = _i_2.wrapping_add(1);
                 if _optional_2 {
-                    if (_i_2 > _num_args_2) as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0
+                    if (_i_2 > _num_args_2)
                     {
                         current_block_1088 = 1898569000088257308;
                     } else {
@@ -6937,7 +6924,7 @@ unsafe extern "C" fn php_snmp(
                             &raw mut a1,
                             false,
                             _i_2,
-                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                        )
                         {
                             _expected_type_2 = (if false {
                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -6968,7 +6955,7 @@ unsafe extern "C" fn php_snmp(
                                         &raw mut a2,
                                         false,
                                         _i_2,
-                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                    )
                                     {
                                         _expected_type_2 = (if false {
                                             Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -7000,7 +6987,7 @@ unsafe extern "C" fn php_snmp(
                                                     &raw mut oid_str,
                                                     false,
                                                     _i_2,
-                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                )
                                                 {
                                                     _expected_type_2 = (if false {
                                                         Z_EXPECTED_ARRAY_OR_STRING_OR_NULL as ::core::ffi::c_int
@@ -7033,7 +7020,7 @@ unsafe extern "C" fn php_snmp(
                                                                 &raw mut _dummy_2,
                                                                 false,
                                                                 _i_2,
-                                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                            )
                                                             {
                                                                 _expected_type_2 = (if false {
                                                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -7065,7 +7052,7 @@ unsafe extern "C" fn php_snmp(
                                                                             &raw mut _dummy_2,
                                                                             false,
                                                                             _i_2,
-                                                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                        )
                                                                         {
                                                                             _expected_type_2 = (if false {
                                                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -7121,8 +7108,7 @@ unsafe extern "C" fn php_snmp(
         let mut _optional_3: bool = false;
         let mut _error_code_3: ::core::ffi::c_int = ZPP_ERROR_OK;
         let mut current_block_1206: u64;
-        if (_num_args_3 < _min_num_args_3) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (_num_args_3 < _min_num_args_3)
             || (_num_args_3 > _max_num_args_3) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
         {
@@ -7158,7 +7144,7 @@ unsafe extern "C" fn php_snmp(
                         &raw mut oid_str,
                         false,
                         _i_3,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    )
                     {
                         _expected_type_3 = (if false {
                             Z_EXPECTED_ARRAY_OR_STRING_OR_NULL as ::core::ffi::c_int
@@ -7190,7 +7176,7 @@ unsafe extern "C" fn php_snmp(
                                     &raw mut type_str,
                                     false,
                                     _i_3,
-                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                )
                                 {
                                     _expected_type_3 = (if false {
                                         Z_EXPECTED_ARRAY_OR_STRING_OR_NULL as ::core::ffi::c_int
@@ -7222,7 +7208,7 @@ unsafe extern "C" fn php_snmp(
                                                 &raw mut value_str,
                                                 false,
                                                 _i_3,
-                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                            )
                                             {
                                                 _expected_type_3 = (if false {
                                                     Z_EXPECTED_ARRAY_OR_STRING_OR_NULL as ::core::ffi::c_int
@@ -7270,8 +7256,7 @@ unsafe extern "C" fn php_snmp(
         let mut _optional_4: bool = false;
         let mut _error_code_4: ::core::ffi::c_int = ZPP_ERROR_OK;
         let mut current_block_1347: u64;
-        if (_num_args_4 < _min_num_args_4) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (_num_args_4 < _min_num_args_4)
             || (_num_args_4 > _max_num_args_4) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
         {
@@ -7307,7 +7292,7 @@ unsafe extern "C" fn php_snmp(
                         &raw mut oid_str,
                         false,
                         _i_4,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    )
                     {
                         _expected_type_4 = (if false {
                             Z_EXPECTED_ARRAY_OR_STRING_OR_NULL as ::core::ffi::c_int
@@ -7340,7 +7325,7 @@ unsafe extern "C" fn php_snmp(
                                     &raw mut _dummy_4,
                                     false,
                                     _i_4,
-                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                )
                                 {
                                     _expected_type_4 = (if false {
                                         Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -7372,7 +7357,7 @@ unsafe extern "C" fn php_snmp(
                                                 &raw mut _dummy_4,
                                                 false,
                                                 _i_4,
-                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                            )
                                             {
                                                 _expected_type_4 = (if false {
                                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -7404,7 +7389,7 @@ unsafe extern "C" fn php_snmp(
                                                             &raw mut _dummy_4,
                                                             false,
                                                             _i_4,
-                                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                        )
                                                         {
                                                             _expected_type_4 = (if false {
                                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -7458,8 +7443,7 @@ unsafe extern "C" fn php_snmp(
         let mut _optional_5: bool = false;
         let mut _error_code_5: ::core::ffi::c_int = ZPP_ERROR_OK;
         let mut current_block_1433: u64;
-        if (_num_args_5 < _min_num_args_5) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (_num_args_5 < _min_num_args_5)
             || (_num_args_5 > _max_num_args_5) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
         {
@@ -7495,7 +7479,7 @@ unsafe extern "C" fn php_snmp(
                         &raw mut oid_str,
                         false,
                         _i_5,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    )
                     {
                         _expected_type_5 = (if false {
                             Z_EXPECTED_ARRAY_OR_STRING_OR_NULL as ::core::ffi::c_int
@@ -7528,7 +7512,7 @@ unsafe extern "C" fn php_snmp(
                                     &raw mut _dummy_5,
                                     false,
                                     _i_5,
-                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                )
                                 {
                                     _expected_type_5 = (if false {
                                         Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -7576,8 +7560,7 @@ unsafe extern "C" fn php_snmp(
         let mut _optional_6: bool = false;
         let mut _error_code_6: ::core::ffi::c_int = ZPP_ERROR_OK;
         let mut current_block_1489: u64;
-        if (_num_args_6 < _min_num_args_6) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (_num_args_6 < _min_num_args_6)
             || (_num_args_6 > _max_num_args_6) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
         {
@@ -7613,7 +7596,7 @@ unsafe extern "C" fn php_snmp(
                         &raw mut oid_str,
                         false,
                         _i_6,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    )
                     {
                         _expected_type_6 = (if false {
                             Z_EXPECTED_ARRAY_OR_STRING_OR_NULL as ::core::ffi::c_int
@@ -8551,8 +8534,7 @@ unsafe extern "C" fn php_snmp_get_properties(
         {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             key = (*_p).key as *mut zend_string;
             hnd = (*_z).value.ptr as *mut php_snmp_prop_handler;

@@ -1916,7 +1916,6 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
         *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.lval;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -1950,7 +1949,6 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
     mut frameless: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.str_0 as *mut zend_string;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -1981,7 +1979,6 @@ unsafe extern "C" fn zend_parse_arg_zval_deref(
 ) {
     *dest = if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         ::core::ptr::null_mut::<zval>()
     } else {
@@ -2321,7 +2318,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2386,7 +2383,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2432,7 +2429,7 @@ unsafe extern "C" fn zend_string_finit(
         fallible,
     );
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -2669,7 +2666,6 @@ unsafe extern "C" fn php_token_get_id(mut obj: *mut zval) -> *mut zval {
         return ::core::ptr::null_mut::<zval>();
     }
     if (zval_get_type(id) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         id = &raw mut (*(*id).value.ref_0).val as *mut zval;
     }
@@ -2688,7 +2684,6 @@ unsafe extern "C" fn php_token_get_text(mut obj: *mut zval) -> *mut zend_string 
         return ::core::ptr::null_mut::<zend_string>();
     }
     if (zval_get_type(text_zval) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         text_zval = &raw mut (*(*text_zval).value.ref_0).val as *mut zval;
     }
@@ -2752,7 +2747,7 @@ pub unsafe extern "C" fn zim_PhpToken_tokenize(
                     &raw mut source,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -2764,8 +2759,7 @@ pub unsafe extern "C" fn zim_PhpToken_tokenize(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_71 = 2168227384378665163;
                         } else {
@@ -2785,7 +2779,7 @@ pub unsafe extern "C" fn zim_PhpToken_tokenize(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -2886,7 +2880,7 @@ pub unsafe extern "C" fn zim_PhpToken___construct(
                     &raw mut _dummy,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -2897,8 +2891,7 @@ pub unsafe extern "C" fn zim_PhpToken___construct(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_129 = 13454018412769612774;
                         } else {
@@ -2917,7 +2910,7 @@ pub unsafe extern "C" fn zim_PhpToken___construct(
                                 &raw mut text,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -2950,7 +2943,7 @@ pub unsafe extern "C" fn zim_PhpToken___construct(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -2982,7 +2975,7 @@ pub unsafe extern "C" fn zim_PhpToken___construct(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -3146,8 +3139,7 @@ pub unsafe extern "C" fn zim_PhpToken_is(
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 entry = _z;
                 if (zval_get_type(entry) as ::core::ffi::c_int
@@ -3406,7 +3398,6 @@ unsafe extern "C" fn add_token(
             as ::core::ffi::c_long as zend_long;
         (*__z_3).u1.type_info = IS_LONG as uint32_t;
         if ((*token_class).default_properties_count > 4 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             let mut dst: *mut zval = (&raw mut (*obj).properties_table as *mut zval)
                 .offset(4 as ::core::ffi::c_int as isize) as *mut zval;
@@ -3769,7 +3760,7 @@ unsafe extern "C" fn on_event(
                     line,
                     (*ctx).token_class,
                     ::core::ptr::null_mut::<HashTable>(),
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     (*ctx).oom = true_0 != 0;
                 }
@@ -3796,8 +3787,7 @@ unsafe extern "C" fn on_event(
             while php_zend_type_core::value_is_positive(_idx) {
                 _z = (_z as *mut ::core::ffi::c_char).offset(-(_size as isize))
                     as *mut zval;
-                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
                 {
                     token_zv = _z;
                     id_zv = extract_token_id_to_replace(token_zv, text, length);
@@ -4045,7 +4035,7 @@ pub unsafe extern "C" fn zif_token_get_all(
                     &raw mut source,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -4057,8 +4047,7 @@ pub unsafe extern "C" fn zif_token_get_all(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_71 = 8834769789432328951;
                         } else {
@@ -4078,7 +4067,7 @@ pub unsafe extern "C" fn zif_token_get_all(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -4165,7 +4154,7 @@ pub unsafe extern "C" fn zif_token_name(
                     &raw mut _dummy,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int

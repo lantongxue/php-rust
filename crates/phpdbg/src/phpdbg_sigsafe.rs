@@ -2132,7 +2132,6 @@ unsafe extern "C" fn zend_mm_mem_alloc(
         <= ((2 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int
             * 1024 as ::core::ffi::c_int) as size_t)
             .wrapping_mul(2 as size_t) && !phpdbg_globals.sigsafe_mem.allocated)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         phpdbg_globals.sigsafe_mem.allocated = true;
         return (phpdbg_globals.sigsafe_mem.mem as size_t

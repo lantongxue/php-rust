@@ -3142,9 +3142,7 @@ pub unsafe extern "C" fn zval_to_mysqlnd(
         if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             api = (*_z).value.ptr as *mut MYSQLND_REVERSE_API;
             if (*api).conversion_cb.is_some() {

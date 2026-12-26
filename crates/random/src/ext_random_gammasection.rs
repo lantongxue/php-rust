@@ -961,7 +961,7 @@ pub unsafe extern "C" fn php_random_gammasection_closed_open(
 ) -> ::core::ffi::c_double {
     let mut g: ::core::ffi::c_double = gamma_max(min, max);
     let mut hi: uint64_t = ceilint(min, max, g);
-    if (max <= min || hi < 1 as uint64_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (max <= min || hi < 1 as uint64_t) {
         return ::core::f32::NAN as ::core::ffi::c_double;
     }
     let mut k: uint64_t =
@@ -1024,7 +1024,7 @@ pub unsafe extern "C" fn php_random_gammasection_open_closed(
 ) -> ::core::ffi::c_double {
     let mut g: ::core::ffi::c_double = gamma_max(min, max);
     let mut hi: uint64_t = ceilint(min, max, g);
-    if (max <= min || hi < 1 as uint64_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (max <= min || hi < 1 as uint64_t) {
         return ::core::f32::NAN as ::core::ffi::c_double;
     }
     let mut k: uint64_t = php_random_range64(engine, hi.wrapping_sub(1 as uint64_t));
@@ -1054,7 +1054,7 @@ pub unsafe extern "C" fn php_random_gammasection_open_open(
 ) -> ::core::ffi::c_double {
     let mut g: ::core::ffi::c_double = gamma_max(min, max);
     let mut hi: uint64_t = ceilint(min, max, g);
-    if (max <= min || hi < 2 as uint64_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (max <= min || hi < 2 as uint64_t) {
         return ::core::f32::NAN as ::core::ffi::c_double;
     }
     let mut k: uint64_t =

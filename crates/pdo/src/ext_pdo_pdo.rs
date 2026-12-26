@@ -2069,9 +2069,7 @@ pub unsafe extern "C" fn zif_pdo_drivers(
         if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             pdriver = (*_z).value.ptr as *mut pdo_driver_t;
             add_next_index_stringl(
@@ -2542,9 +2540,7 @@ pub unsafe extern "C" fn zm_info_pdo(mut zend_module: *mut zend_module_entry) {
         if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             pdriver = (*_z).value.ptr as *mut pdo_driver_t;
             zend_spprintf(

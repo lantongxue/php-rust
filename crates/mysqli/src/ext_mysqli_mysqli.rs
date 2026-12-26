@@ -4528,7 +4528,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -5286,9 +5286,7 @@ pub unsafe extern "C" fn mysqli_object_get_debug_info(
         if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             name = (*_p).key as *mut zend_string;
             let mut rv: zval = _zval_struct {
@@ -6225,8 +6223,7 @@ pub unsafe extern "C" fn php_mysqli_fetch_into_hash(
                 | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
                 | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
                 | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+            != 0)
         {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),

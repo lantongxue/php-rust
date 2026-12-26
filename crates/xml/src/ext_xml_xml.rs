@@ -2847,7 +2847,6 @@ pub const empty_fcall_info_cache: zend_fcall_info_cache = _zend_fcall_info_cache
 #[inline(always)]
 unsafe extern "C" fn zend_fcc_addref(mut fcc: *mut zend_fcall_info_cache) {
     if ((*fcc).function_handler == &raw mut executor_globals.trampoline)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut copy: *mut zend_function = (if false {
             if ::core::mem::size_of::<zend_function>() as usize <= 8 as usize {
@@ -2983,7 +2982,6 @@ unsafe extern "C" fn zend_call_known_fcc(
     let mut func: *mut zend_function = (*fcc).function_handler;
     if ((*func).common.fn_flags
         & ((1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int) as uint32_t != 0)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         func = (if false {
             if ::core::mem::size_of::<zend_function>() as usize <= 8 as usize {
@@ -3088,11 +3086,9 @@ unsafe extern "C" fn zend_try_array_init_size(
         _zend_new_array(size) as *mut zend_array
     };
     if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut ref_0: *mut zend_reference = (*zv).value.ref_0;
-        if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null())
         {
             if zend_try_assign_typed_ref_arr(ref_0, arr) as ::core::ffi::c_int
                 == FAILURE as ::core::ffi::c_int
@@ -3460,7 +3456,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -3525,7 +3521,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -3616,7 +3612,7 @@ unsafe extern "C" fn zend_string_ftruncate(
                 fallible as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
-            }) != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            }) != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -3627,7 +3623,7 @@ unsafe extern "C" fn zend_string_ftruncate(
     }
     ret = zend_string_falloc(len, persistent, fallible);
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -3846,7 +3842,6 @@ unsafe extern "C" fn zend_hash_index_find_deref(
     let mut zv: *mut zval = zend_hash_index_find(ht, h);
     if php_zend_type_core::ptr_is_present(zv.is_null()) {
         if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zv = &raw mut (*(*zv).value.ref_0).val;
         }
@@ -3909,7 +3904,6 @@ unsafe extern "C" fn zend_get_gc_buffer_use(
 #[inline(always)]
 unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
     return if (zval_get_type(op) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         (*op).value.lval
     } else {
@@ -3931,7 +3925,6 @@ unsafe extern "C" fn zend_object_release(mut obj: *mut zend_object) {
         & (0xfffffc00 as uint32_t
             | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int)
                 << 0 as ::core::ffi::c_int) as uint32_t) == 0 as uint32_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         gc_possible_root(obj as *mut zend_refcounted);
     }
@@ -4832,7 +4825,7 @@ unsafe extern "C" fn xml_stripped_tag(
 }
 unsafe extern "C" fn xml_get_separated_data(mut parser: *mut xml_parser) -> *mut zval {
     if (zval_get_type(&raw mut (*(*parser).data.value.ref_0).val) as ::core::ffi::c_int
-        == 7 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        == 7 as ::core::ffi::c_int)
     {
         let mut __zv: *mut zval = &raw mut (*(*parser).data.value.ref_0).val;
         let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
@@ -4858,12 +4851,10 @@ unsafe extern "C" fn xml_get_ctag(mut parser: *mut xml_parser) -> *mut zval {
         ) as *mut zval;
         if (php_zend_type_core::ptr_is_present(zv.is_null())
             && zval_get_type(zv) as ::core::ffi::c_int == 7 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             let mut __zv: *mut zval = zv;
             let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
             if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 let mut __arr: *mut zend_array = zend_array_dup(_arr) as *mut zend_array;
                 let mut __z: *mut zval = __zv;
@@ -4880,8 +4871,7 @@ unsafe extern "C" fn xml_get_ctag(mut parser: *mut xml_parser) -> *mut zval {
 unsafe extern "C" fn xml_handler_aborted() -> bool {
     return php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
         || (executor_globals.delayed_oom.state as ::core::ffi::c_uint
-            != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0;
+            != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint);
 }
 #[no_mangle]
 pub unsafe extern "C" fn xml_startElementHandler(
@@ -4981,7 +4971,6 @@ pub unsafe extern "C" fn xml_startElementHandler(
             );
             if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
                 != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 zend_string_release_ex(tag_name as *mut zend_string, false_0 != 0);
                 zval_ptr_dtor(
@@ -5124,7 +5113,6 @@ pub unsafe extern "C" fn xml_startElementHandler(
                 );
                 if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
                     != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     zend_string_release_ex(tag_name as *mut zend_string, false_0 != 0);
                     zval_ptr_dtor(&raw mut tag);
@@ -5147,7 +5135,7 @@ pub unsafe extern "C" fn xml_startElementHandler(
             if php_zend_type_core::ptr_is_present(data.is_null()) {
                 let mut arr: *mut zend_array = (*data).value.arr as *mut zend_array;
                 if !zend_hash_next_index_insert(arr as *mut HashTable, &raw mut tag)
-                    .is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    .is_null()
                 {
                     (*parser).ctag_index = (*arr).nNextFreeElement - 1 as zend_long;
                 } else {
@@ -5445,7 +5433,6 @@ pub unsafe extern "C" fn xml_characterDataHandler(
         while php_zend_type_core::value_is_positive(_idx) {
             _z = (_z as *mut ::core::ffi::c_char).offset(-(_size as isize)) as *mut zval;
             if (php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 _idx = _idx.wrapping_sub(1);
             } else {
@@ -5479,7 +5466,6 @@ pub unsafe extern "C" fn xml_characterDataHandler(
                         let mut _arr: *mut zend_array = (*__zv).value.arr
                             as *mut zend_array;
                         if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t)
-                            as ::core::ffi::c_int as ::core::ffi::c_long != 0
                         {
                             let mut __arr: *mut zend_array = zend_array_dup(_arr)
                                 as *mut zend_array;

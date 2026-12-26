@@ -2407,7 +2407,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2461,7 +2461,6 @@ unsafe extern "C" fn zend_hrtime() -> zend_hrtime_t {
         tv_nsec: 0 as __syscall_slong_t,
     };
     if (0 as ::core::ffi::c_int == clock_gettime(1 as clockid_t, &raw mut ts))
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return (ts.tv_sec as zend_hrtime_t)
             .wrapping_mul(1000000000 as ::core::ffi::c_ulong as zend_hrtime_t)
@@ -3818,7 +3817,7 @@ unsafe extern "C" fn ftp_send_stream_to_data_socket(
                 &raw mut (*data).buf as *mut ::core::ffi::c_char
                     as *mut ::core::ffi::c_void,
                 send_size,
-            ) as size_t != send_size) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            ) as size_t != send_size)
             {
                 (*instream).flags = (*instream).flags & !flags_mask | old_flags;
                 return FAILURE;
@@ -3840,7 +3839,7 @@ unsafe extern "C" fn ftp_send_stream_to_data_socket(
                 &raw mut (*data).buf as *mut ::core::ffi::c_char
                     as *mut ::core::ffi::c_void,
                 send_size_0,
-            ) as size_t != send_size_0) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            ) as size_t != send_size_0)
             {
                 return FAILURE;
             }
@@ -3864,7 +3863,7 @@ unsafe extern "C" fn ftp_send_stream_to_data_socket(
                 &raw mut (*data).buf as *mut ::core::ffi::c_char
                     as *mut ::core::ffi::c_void,
                 size as size_t,
-            ) as ssize_t != size) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            ) as ssize_t != size)
             {
                 return FAILURE;
             }

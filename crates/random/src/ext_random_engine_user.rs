@@ -1189,8 +1189,6 @@ unsafe extern "C" fn generate(mut state: *mut ::core::ffi::c_void) -> php_random
         };
     }
     if (zval_get_type(&raw mut retval) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         zstr = (*retval.value.ref_0).val.value.str_0 as *mut zend_string;
     } else {

@@ -2372,7 +2372,6 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
         *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.lval;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -2406,7 +2405,6 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
     mut frameless: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.str_0 as *mut zend_string;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -2437,16 +2435,13 @@ unsafe extern "C" fn zend_parse_arg_object(
     mut check_null: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
         && (php_zend_type_core::ptr_is_absent(ce.is_null())
             || (instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int
-                != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+                != 0 as ::core::ffi::c_int))
     {
         *dest = arg;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<zval>();
     } else {
@@ -2463,18 +2458,15 @@ unsafe extern "C" fn zend_parse_arg_array_ht_or_str(
     mut arg_num: uint32_t,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest_ht = ::core::ptr::null_mut::<HashTable>();
         *dest_str = (*arg).value.str_0 as *mut zend_string;
     } else if (zval_get_type(arg) as ::core::ffi::c_int == 7 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest_ht = (*arg).value.arr as *mut HashTable;
         *dest_str = ::core::ptr::null_mut::<zend_string>();
     } else if php_zend_type_core::value_is_nonzero(allow_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest_ht = ::core::ptr::null_mut::<HashTable>();
         *dest_str = ::core::ptr::null_mut::<zend_string>();
@@ -2816,7 +2808,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2942,7 +2934,6 @@ unsafe extern "C" fn instanceof_function(
 #[inline(always)]
 unsafe extern "C" fn zval_try_get_string(mut op: *mut zval) -> *mut zend_string {
     if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut ret: *mut zend_string = zend_string_copy(
             (*op).value.str_0 as *mut zend_string,
@@ -4068,8 +4059,7 @@ unsafe extern "C" fn dba_info_shares_stream(mut info: *const dba_info) -> bool {
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             let mut le: *mut zend_resource = (*_z).value.ptr as *mut zend_resource;
             if !((*le).type_0 != le_pdb || php_zend_type_core::ptr_is_absent((*le).ptr.is_null())
@@ -4405,7 +4395,7 @@ unsafe extern "C" fn php_dba_update(
                     &raw mut key_str,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_ARRAY_OR_STRING_OR_NULL as ::core::ffi::c_int
@@ -4416,8 +4406,7 @@ unsafe extern "C" fn php_dba_update(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_103 = 16593409533420678784;
                         } else {
@@ -4436,7 +4425,7 @@ unsafe extern "C" fn php_dba_update(
                                 &raw mut value,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -4467,7 +4456,7 @@ unsafe extern "C" fn php_dba_update(
                                             &raw mut id,
                                             dba_connection_ce,
                                             false,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             if php_zend_type_core::ptr_is_present(dba_connection_ce.is_null()) {
                                                 _error = &raw mut (*(*dba_connection_ce).name).val
@@ -4565,8 +4554,7 @@ unsafe extern "C" fn php_dba_find(mut path: *const zend_string) -> *mut dba_info
         {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             zv = _z;
             let mut info: *mut dba_info = (*dba_connection_from_obj(
@@ -4595,8 +4583,7 @@ unsafe extern "C" fn php_dba_find(mut path: *const zend_string) -> *mut dba_info
         );
     let mut _z_0: *mut zval = (*__ht_0).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
         {
             let mut le: *mut zend_resource = (*_z_0).value.ptr as *mut zend_resource;
             if (*le).type_0 == le_pdb
@@ -5459,7 +5446,7 @@ pub unsafe extern "C" fn zif_dba_exists(
                     &raw mut key_str,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_ARRAY_OR_STRING_OR_NULL as ::core::ffi::c_int
@@ -5470,8 +5457,7 @@ pub unsafe extern "C" fn zif_dba_exists(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_74 = 16108440464692313034;
                         } else {
@@ -5490,7 +5476,7 @@ pub unsafe extern "C" fn zif_dba_exists(
                                 &raw mut id,
                                 dba_connection_ce,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 if php_zend_type_core::ptr_is_present(dba_connection_ce.is_null()) {
                                     _error = &raw mut (*(*dba_connection_ce).name).val
@@ -5580,8 +5566,7 @@ pub unsafe extern "C" fn zif_dba_fetch(
         let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
         let mut current_block_103: u64;
         if (_num_args < _min_num_args)
-            || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            || (_num_args > _max_num_args)
         {
             if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -5614,7 +5599,7 @@ pub unsafe extern "C" fn zif_dba_fetch(
                         &raw mut key_str,
                         false,
                         _i,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    )
                     {
                         _expected_type = (if false {
                             Z_EXPECTED_ARRAY_OR_STRING_OR_NULL as ::core::ffi::c_int
@@ -5646,7 +5631,7 @@ pub unsafe extern "C" fn zif_dba_fetch(
                                     &raw mut _dummy,
                                     false,
                                     _i,
-                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                )
                                 {
                                     _expected_type = (if false {
                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -5677,7 +5662,7 @@ pub unsafe extern "C" fn zif_dba_fetch(
                                                 &raw mut id,
                                                 dba_connection_ce,
                                                 false,
-                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                            )
                                             {
                                                 if php_zend_type_core::ptr_is_present(dba_connection_ce.is_null()) {
                                                     _error = &raw mut (*(*dba_connection_ce).name).val
@@ -5769,8 +5754,7 @@ pub unsafe extern "C" fn zif_dba_fetch(
                     );
                 _i_0 = _i_0.wrapping_add(1);
                 if _optional_0 {
-                    if (_i_0 > _num_args_0) as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0
+                    if (_i_0 > _num_args_0)
                     {
                         current_block_221 = 14877673131977174631;
                     } else {
@@ -5790,7 +5774,7 @@ pub unsafe extern "C" fn zif_dba_fetch(
                             &raw mut key_str,
                             false,
                             _i_0,
-                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                        )
                         {
                             _expected_type_0 = (if false {
                                 Z_EXPECTED_ARRAY_OR_STRING_OR_NULL as ::core::ffi::c_int
@@ -5821,7 +5805,7 @@ pub unsafe extern "C" fn zif_dba_fetch(
                                         &raw mut id,
                                         dba_connection_ce,
                                         false,
-                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                    )
                                     {
                                         if php_zend_type_core::ptr_is_present(dba_connection_ce.is_null()) {
                                             _error_0 = &raw mut (*(*dba_connection_ce).name).val
@@ -5864,7 +5848,7 @@ pub unsafe extern "C" fn zif_dba_fetch(
                                                     &raw mut _dummy_0,
                                                     false,
                                                     _i_0,
-                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                )
                                                 {
                                                     _expected_type_0 = (if false {
                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -5903,8 +5887,7 @@ pub unsafe extern "C" fn zif_dba_fetch(
         as ::core::ffi::c_long != 0
         || (skip
             < (-(2147483647 as ::core::ffi::c_int) - 1 as ::core::ffi::c_int)
-                as zend_long) as ::core::ffi::c_int as ::core::ffi::c_long != 0)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                as zend_long))
     {
         zend_argument_value_error(
             3 as uint32_t,
@@ -6221,7 +6204,7 @@ pub unsafe extern "C" fn zif_dba_delete(
                     &raw mut key_str,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_ARRAY_OR_STRING_OR_NULL as ::core::ffi::c_int
@@ -6232,8 +6215,7 @@ pub unsafe extern "C" fn zif_dba_delete(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_74 = 16108440464692313034;
                         } else {
@@ -6252,7 +6234,7 @@ pub unsafe extern "C" fn zif_dba_delete(
                                 &raw mut id,
                                 dba_connection_ce,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 if php_zend_type_core::ptr_is_present(dba_connection_ce.is_null()) {
                                     _error = &raw mut (*(*dba_connection_ce).name).val
@@ -6512,8 +6494,7 @@ pub unsafe extern "C" fn zif_dba_list(
         {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             zv = _z;
             let mut connection: *mut dba_connection = dba_connection_from_obj(

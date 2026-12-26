@@ -2516,7 +2516,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -7118,8 +7118,7 @@ unsafe extern "C" fn phar_zip_applysignature(
             .wrapping_add(1 as usize)
             .wrapping_add((8 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as usize)
             & !(8 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as usize
-            > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0;
+            > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize);
         entry.filename = (if use_heap as ::core::ffi::c_int != 0 {
             if false {
                 if (24 as usize)

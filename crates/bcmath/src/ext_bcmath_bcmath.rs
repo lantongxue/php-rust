@@ -1712,7 +1712,6 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
         *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.lval;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -1746,7 +1745,6 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
     mut frameless: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.str_0 as *mut zend_string;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -1778,21 +1776,18 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
     mut separate: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 7 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.arr as *mut HashTable;
     } else if php_zend_type_core::value_is_nonzero(or_object as ::core::ffi::c_int)
         && (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut zobj: *mut zend_object = (*arg).value.obj as *mut zend_object;
         if php_zend_type_core::value_is_nonzero(separate as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present((*zobj).properties.is_null())
             && (zend_gc_refcount(&raw mut (*(*zobj).properties).gc) > 1 as uint32_t)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if (zval_gc_flags((*(*zobj).properties).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
-                == 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                == 0)
             {
                 zend_gc_delref(&raw mut (*(*zobj).properties).gc);
             }
@@ -1803,7 +1798,6 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
             .expect("non-null function pointer")(zobj);
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<HashTable>();
     } else {
@@ -1819,16 +1813,13 @@ unsafe extern "C" fn zend_parse_arg_obj(
     mut check_null: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
         && (php_zend_type_core::ptr_is_absent(ce.is_null())
             || (instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int
-                != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+                != 0 as ::core::ffi::c_int))
     {
         *dest = (*arg).value.obj as *mut zend_object;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<zend_object>();
     } else {
@@ -1849,17 +1840,14 @@ unsafe extern "C" fn zend_parse_arg_str_or_long(
         *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest_str = (*arg).value.str_0 as *mut zend_string;
     } else if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest_str = ::core::ptr::null_mut::<zend_string>();
         *dest_long = (*arg).value.lval;
     } else if php_zend_type_core::value_is_nonzero(allow_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest_str = ::core::ptr::null_mut::<zend_string>();
         *is_null = true;
@@ -2200,7 +2188,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -3133,7 +3121,7 @@ pub unsafe extern "C" fn zif_bcadd(
                     &raw mut left,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -3144,8 +3132,7 @@ pub unsafe extern "C" fn zif_bcadd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_100 = 6074735043880891984;
                         } else {
@@ -3164,7 +3151,7 @@ pub unsafe extern "C" fn zif_bcadd(
                                 &raw mut right,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -3197,7 +3184,7 @@ pub unsafe extern "C" fn zif_bcadd(
                                             &raw mut scale_param_is_null,
                                             true,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if true {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -3322,7 +3309,7 @@ pub unsafe extern "C" fn zif_bcsub(
                     &raw mut left,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -3333,8 +3320,7 @@ pub unsafe extern "C" fn zif_bcsub(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_100 = 6074735043880891984;
                         } else {
@@ -3353,7 +3339,7 @@ pub unsafe extern "C" fn zif_bcsub(
                                 &raw mut right,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -3386,7 +3372,7 @@ pub unsafe extern "C" fn zif_bcsub(
                                             &raw mut scale_param_is_null,
                                             true,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if true {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -3511,7 +3497,7 @@ pub unsafe extern "C" fn zif_bcmul(
                     &raw mut left,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -3522,8 +3508,7 @@ pub unsafe extern "C" fn zif_bcmul(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_100 = 6074735043880891984;
                         } else {
@@ -3542,7 +3527,7 @@ pub unsafe extern "C" fn zif_bcmul(
                                 &raw mut right,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -3575,7 +3560,7 @@ pub unsafe extern "C" fn zif_bcmul(
                                             &raw mut scale_param_is_null,
                                             true,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if true {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -3700,7 +3685,7 @@ pub unsafe extern "C" fn zif_bcdiv(
                     &raw mut left,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -3711,8 +3696,7 @@ pub unsafe extern "C" fn zif_bcdiv(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_100 = 6074735043880891984;
                         } else {
@@ -3731,7 +3715,7 @@ pub unsafe extern "C" fn zif_bcdiv(
                                 &raw mut right,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -3764,7 +3748,7 @@ pub unsafe extern "C" fn zif_bcdiv(
                                             &raw mut scale_param_is_null,
                                             true,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if true {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -3895,7 +3879,7 @@ pub unsafe extern "C" fn zif_bcmod(
                     &raw mut left,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -3906,8 +3890,7 @@ pub unsafe extern "C" fn zif_bcmod(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_100 = 6074735043880891984;
                         } else {
@@ -3926,7 +3909,7 @@ pub unsafe extern "C" fn zif_bcmod(
                                 &raw mut right,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -3959,7 +3942,7 @@ pub unsafe extern "C" fn zif_bcmod(
                                             &raw mut scale_param_is_null,
                                             true,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if true {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -4101,7 +4084,7 @@ pub unsafe extern "C" fn zif_bcdivmod(
                     &raw mut left,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -4112,8 +4095,7 @@ pub unsafe extern "C" fn zif_bcdivmod(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_100 = 6074735043880891984;
                         } else {
@@ -4132,7 +4114,7 @@ pub unsafe extern "C" fn zif_bcdivmod(
                                 &raw mut right,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -4165,7 +4147,7 @@ pub unsafe extern "C" fn zif_bcdivmod(
                                             &raw mut scale_param_is_null,
                                             true,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if true {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -4328,7 +4310,7 @@ pub unsafe extern "C" fn zif_bcpowmod(
                     &raw mut base_str,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -4339,8 +4321,7 @@ pub unsafe extern "C" fn zif_bcpowmod(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_129 = 13454018412769612774;
                         } else {
@@ -4359,7 +4340,7 @@ pub unsafe extern "C" fn zif_bcpowmod(
                                 &raw mut exponent_str,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -4390,7 +4371,7 @@ pub unsafe extern "C" fn zif_bcpowmod(
                                             &raw mut modulus_str,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -4423,7 +4404,7 @@ pub unsafe extern "C" fn zif_bcpowmod(
                                                         &raw mut scale_param_is_null,
                                                         true,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if true {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -4610,7 +4591,7 @@ pub unsafe extern "C" fn zif_bcpow(
                     &raw mut base_str,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -4621,8 +4602,7 @@ pub unsafe extern "C" fn zif_bcpow(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_100 = 6074735043880891984;
                         } else {
@@ -4641,7 +4621,7 @@ pub unsafe extern "C" fn zif_bcpow(
                                 &raw mut exponent_str,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -4674,7 +4654,7 @@ pub unsafe extern "C" fn zif_bcpow(
                                             &raw mut scale_param_is_null,
                                             true,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if true {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -4746,7 +4726,6 @@ pub unsafe extern "C" fn zif_bcpow(
             ret_status = bc_raise(first, exponent, &raw mut result, scale as size_t);
             if (ret_status as ::core::ffi::c_uint
                 != BC_RAISE_STATUS_OK as ::core::ffi::c_int as ::core::ffi::c_uint)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 bc_pow_err(ret_status, 2 as uint32_t);
             } else {
@@ -4821,7 +4800,7 @@ pub unsafe extern "C" fn zif_bcsqrt(
                     &raw mut left,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -4833,8 +4812,7 @@ pub unsafe extern "C" fn zif_bcsqrt(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_71 = 11796148217846552555;
                         } else {
@@ -4854,7 +4832,7 @@ pub unsafe extern "C" fn zif_bcsqrt(
                                 &raw mut scale_param_is_null,
                                 true,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if true {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -4973,7 +4951,7 @@ pub unsafe extern "C" fn zif_bccomp(
                     &raw mut left,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -4984,8 +4962,7 @@ pub unsafe extern "C" fn zif_bccomp(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_100 = 6074735043880891984;
                         } else {
@@ -5004,7 +4981,7 @@ pub unsafe extern "C" fn zif_bccomp(
                                 &raw mut right,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -5037,7 +5014,7 @@ pub unsafe extern "C" fn zif_bccomp(
                                             &raw mut scale_param_is_null,
                                             true,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if true {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -5165,7 +5142,7 @@ unsafe extern "C" fn bcfloor_or_bcceil(
                     &raw mut numstr,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -5280,7 +5257,7 @@ pub unsafe extern "C" fn zif_bcround(
                     &raw mut numstr,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -5292,8 +5269,7 @@ pub unsafe extern "C" fn zif_bcround(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_102 = 5697748000427295508;
                         } else {
@@ -5313,7 +5289,7 @@ pub unsafe extern "C" fn zif_bcround(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -5344,7 +5320,7 @@ pub unsafe extern "C" fn zif_bcround(
                                             &raw mut mode_object,
                                             rounding_mode_ce,
                                             false,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             if php_zend_type_core::ptr_is_present(rounding_mode_ce.is_null()) {
                                                 _error = &raw mut (*(*rounding_mode_ce).name).val
@@ -5479,7 +5455,7 @@ pub unsafe extern "C" fn zif_bcscale(
                     &raw mut new_scale_is_null,
                     true,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if true {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -6072,8 +6048,7 @@ unsafe extern "C" fn bcmath_number_pow_internal(
         if exponent > 0 as ::core::ffi::c_long {
             *scale = n1_full_scale.wrapping_mul(exponent as size_t);
             if (*scale > 2147483647 as ::core::ffi::c_int as size_t
-                || *scale < n1_full_scale) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+                || *scale < n1_full_scale)
             {
                 zend_value_error(
                     b"scale of the result is too large\0" as *const u8
@@ -6084,7 +6059,6 @@ unsafe extern "C" fn bcmath_number_pow_internal(
         } else if exponent < 0 as ::core::ffi::c_long {
             *scale = n1_full_scale.wrapping_add(BC_MATH_NUMBER_EXPAND_SCALE as size_t);
             if (*scale > 2147483647 as ::core::ffi::c_int as size_t)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 zend_value_error(
                     b"scale of the result is too large\0" as *const u8
@@ -6118,7 +6092,6 @@ unsafe extern "C" fn bcmath_number_pow_internal(
     let mut ret_status: bc_raise_status = bc_raise(n1, exponent, ret, *scale);
     if (ret_status as ::core::ffi::c_uint
         != BC_RAISE_STATUS_OK as ::core::ffi::c_int as ::core::ffi::c_uint)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         bc_pow_err(
             ret_status,
@@ -6280,7 +6253,6 @@ unsafe extern "C" fn bcmath_number_do_operation(
         );
     } else if (n1_full_scale > 2147483647 as ::core::ffi::c_int as size_t
         || n2_full_scale > 2147483647 as ::core::ffi::c_int as size_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         zend_value_error(
             b"scale must be between 0 and %d\0" as *const u8
@@ -6325,7 +6297,6 @@ unsafe extern "C" fn bcmath_number_do_operation(
                     &raw mut scale,
                     true,
                 ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     current_block = 3396472823404953734;
                 } else {
@@ -6341,7 +6312,6 @@ unsafe extern "C" fn bcmath_number_do_operation(
                     &raw mut scale,
                     true,
                 ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     current_block = 3396472823404953734;
                 } else {
@@ -6358,7 +6328,6 @@ unsafe extern "C" fn bcmath_number_do_operation(
                     &raw mut scale,
                     true,
                 ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     current_block = 3396472823404953734;
                 } else {
@@ -6375,7 +6344,6 @@ unsafe extern "C" fn bcmath_number_do_operation(
                     true,
                     true,
                 ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     current_block = 3396472823404953734;
                 } else {
@@ -6452,12 +6420,10 @@ unsafe extern "C" fn bcmath_number_compare(
                     obj2,
                     str2,
                     lval2,
-                ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+                ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int))
             {
                 if (n1_full_scale > 2147483647 as ::core::ffi::c_int as size_t
                     || n2_full_scale > 2147483647 as ::core::ffi::c_int as size_t)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     zend_value_error(
                         b"scale must be between 0 and %d\0" as *const u8
@@ -6578,7 +6544,7 @@ pub unsafe extern "C" fn zim_BcMath_Number___construct(
                     &raw mut _dummy,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_LONG_OR_NULL as ::core::ffi::c_int
@@ -6716,8 +6682,7 @@ unsafe extern "C" fn bcmath_number_calc_method(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_73 = 5658374378798827547;
                         } else {
@@ -6737,7 +6702,7 @@ unsafe extern "C" fn bcmath_number_calc_method(
                                 &raw mut scale_is_null,
                                 true,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if true {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -6812,7 +6777,6 @@ unsafe extern "C" fn bcmath_number_calc_method(
                         &raw mut scale,
                         scale_is_null,
                     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int)
-                        as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
                         current_block = 14722097688593474624;
                     } else {
@@ -6828,7 +6792,6 @@ unsafe extern "C" fn bcmath_number_calc_method(
                         &raw mut scale,
                         scale_is_null,
                     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int)
-                        as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
                         current_block = 14722097688593474624;
                     } else {
@@ -6845,7 +6808,6 @@ unsafe extern "C" fn bcmath_number_calc_method(
                         &raw mut scale,
                         scale_is_null,
                     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int)
-                        as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
                         current_block = 14722097688593474624;
                     } else {
@@ -6862,7 +6824,6 @@ unsafe extern "C" fn bcmath_number_calc_method(
                         scale_is_null,
                         false,
                     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int)
-                        as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
                         current_block = 14722097688593474624;
                     } else {
@@ -7038,8 +6999,7 @@ pub unsafe extern "C" fn zim_BcMath_Number_divmod(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_73 = 5658374378798827547;
                         } else {
@@ -7059,7 +7019,7 @@ pub unsafe extern "C" fn zim_BcMath_Number_divmod(
                                 &raw mut scale_is_null,
                                 true,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if true {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -7245,8 +7205,7 @@ pub unsafe extern "C" fn zim_BcMath_Number_powmod(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_103 = 3812947724376655173;
                         } else {
@@ -7310,7 +7269,7 @@ pub unsafe extern "C" fn zim_BcMath_Number_powmod(
                                             &raw mut scale_is_null,
                                             true,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if true {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -7497,7 +7456,7 @@ pub unsafe extern "C" fn zim_BcMath_Number_sqrt(
                     &raw mut scale_is_null,
                     true,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if true {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -7654,8 +7613,7 @@ pub unsafe extern "C" fn zim_BcMath_Number_compare(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_73 = 5658374378798827547;
                         } else {
@@ -7675,7 +7633,7 @@ pub unsafe extern "C" fn zim_BcMath_Number_compare(
                                 &raw mut scale_is_null,
                                 true,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if true {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -7832,7 +7790,7 @@ pub unsafe extern "C" fn zim_BcMath_Number_round(
                     &raw mut _dummy,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -7843,8 +7801,7 @@ pub unsafe extern "C" fn zim_BcMath_Number_round(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_75 = 10007731352114176167;
                         } else {
@@ -7863,7 +7820,7 @@ pub unsafe extern "C" fn zim_BcMath_Number_round(
                                 &raw mut mode_object,
                                 rounding_mode_ce,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 if php_zend_type_core::ptr_is_present(rounding_mode_ce.is_null()) {
                                     _error = &raw mut (*(*rounding_mode_ce).name).val
@@ -8062,7 +8019,7 @@ pub unsafe extern "C" fn zim_BcMath_Number___unserialize(
                     false,
                     false,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int

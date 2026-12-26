@@ -1192,8 +1192,7 @@ unsafe extern "C" fn smart_string_alloc(
     mut persistent: bool,
 ) -> size_t {
     if php_zend_type_core::ptr_is_absent((*str).c.is_null())
-        || (len >= (*str).a.wrapping_sub((*str).len)) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        || (len >= (*str).a.wrapping_sub((*str).len))
     {
         if persistent {
             _smart_string_alloc_persistent(str, len);

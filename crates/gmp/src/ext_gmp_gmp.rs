@@ -1723,7 +1723,6 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
         *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.lval;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -1757,21 +1756,18 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
     mut separate: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 7 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.arr as *mut HashTable;
     } else if php_zend_type_core::value_is_nonzero(or_object as ::core::ffi::c_int)
         && (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut zobj: *mut zend_object = (*arg).value.obj as *mut zend_object;
         if php_zend_type_core::value_is_nonzero(separate as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present((*zobj).properties.is_null())
             && (zend_gc_refcount(&raw mut (*(*zobj).properties).gc) > 1 as uint32_t)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if (zval_gc_flags((*(*zobj).properties).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
-                == 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                == 0)
             {
                 zend_gc_delref(&raw mut (*(*zobj).properties).gc);
             }
@@ -1782,7 +1778,6 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
             .expect("non-null function pointer")(zobj);
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<HashTable>();
     } else {
@@ -1803,17 +1798,14 @@ unsafe extern "C" fn zend_parse_arg_str_or_long(
         *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest_str = (*arg).value.str_0 as *mut zend_string;
     } else if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest_str = ::core::ptr::null_mut::<zend_string>();
         *dest_long = (*arg).value.lval;
     } else if php_zend_type_core::value_is_nonzero(allow_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest_str = ::core::ptr::null_mut::<zend_string>();
         *is_null = true;
@@ -2154,7 +2146,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2219,7 +2211,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2273,7 +2265,6 @@ unsafe extern "C" fn zval_ptr_dtor_str(mut zval_ptr: *mut zval) {
 #[inline(always)]
 unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
     return if (zval_get_type(op) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         (*op).value.lval
     } else {
@@ -2455,7 +2446,6 @@ unsafe extern "C" fn __gmpz_perfect_square_p(
     __gmp_asize = (*__gmp_a)._mp_size as mp_size_t;
     __gmp_result = (php_zend_type_core::value_is_nonnegative(__gmp_asize)) as ::core::ffi::c_int;
     if ((php_zend_type_core::value_is_positive(__gmp_asize)) as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         __gmp_result = __gmpn_perfect_square_p(
             (*__gmp_a)._mp_d as mp_srcptr,
@@ -2475,7 +2465,6 @@ unsafe extern "C" fn __gmpz_popcount(mut __gmp_u: mpz_srcptr) -> mp_bitcnt_t {
         0 as ::core::ffi::c_int as mp_bitcnt_t
     };
     if ((php_zend_type_core::value_is_positive(__gmp_usize)) as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         __gmp_result = __gmpn_popcount((*__gmp_u)._mp_d as mp_srcptr, __gmp_usize);
     }
@@ -2615,7 +2604,6 @@ unsafe extern "C" fn gmp_zend_parse_arg_into_mpz_ex(
     mut is_operator: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         if ((*(*arg).value.obj).ce == gmp_ce) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
@@ -2917,7 +2905,6 @@ unsafe extern "C" fn shift_operator_helper(
     let mut current_block: u64;
     let mut shift: zend_long = 0 as zend_long;
     if (zval_get_type(op2) as ::core::ffi::c_int != 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         if !(zval_get_type(op2) as ::core::ffi::c_int == 8 as ::core::ffi::c_int
             && (*(*op2).value.obj).ce == gmp_ce) as ::core::ffi::c_int
@@ -2944,7 +2931,6 @@ unsafe extern "C" fn shift_operator_helper(
                         _ => {
                             shift = zval_get_long(op2);
                             if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
-                                as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
                                 return FAILURE;
                             }
@@ -2972,7 +2958,6 @@ unsafe extern "C" fn shift_operator_helper(
                         _ => {
                             shift = zval_get_long(op2);
                             if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
-                                as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
                                 return FAILURE;
                             }
@@ -3734,7 +3719,7 @@ pub unsafe extern "C" fn zif_gmp_init(
                     &raw mut _dummy,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_LONG_OR_NULL as ::core::ffi::c_int
@@ -3746,8 +3731,7 @@ pub unsafe extern "C" fn zif_gmp_init(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_72 = 11739054925370445424;
                         } else {
@@ -3767,7 +3751,7 @@ pub unsafe extern "C" fn zif_gmp_init(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -3953,7 +3937,6 @@ pub unsafe extern "C" fn zif_gmp_export(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnumber, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -3968,8 +3951,7 @@ pub unsafe extern "C" fn zif_gmp_export(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_102 = 14851765859726653900;
                         } else {
@@ -3989,7 +3971,7 @@ pub unsafe extern "C" fn zif_gmp_export(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -4021,7 +4003,7 @@ pub unsafe extern "C" fn zif_gmp_export(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -4157,7 +4139,6 @@ pub unsafe extern "C" fn zif_gmp_intval(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -4235,7 +4216,6 @@ pub unsafe extern "C" fn zif_gmp_strval(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -4250,8 +4230,7 @@ pub unsafe extern "C" fn zif_gmp_strval(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_73 = 10435735846551762309;
                         } else {
@@ -4271,7 +4250,7 @@ pub unsafe extern "C" fn zif_gmp_strval(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -4360,7 +4339,6 @@ pub unsafe extern "C" fn zif_gmp_div_qr(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -4374,8 +4352,7 @@ pub unsafe extern "C" fn zif_gmp_div_qr(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_104 = 11865390570819897086;
                         } else {
@@ -4390,7 +4367,6 @@ pub unsafe extern "C" fn zif_gmp_div_qr(
                             _real_arg = _real_arg.offset(1);
                             _arg = _real_arg;
                             if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_b, _i)
-                                as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
                                 if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -4426,7 +4402,7 @@ pub unsafe extern "C" fn zif_gmp_div_qr(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -4581,7 +4557,6 @@ pub unsafe extern "C" fn zif_gmp_div_r(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -4595,8 +4570,7 @@ pub unsafe extern "C" fn zif_gmp_div_r(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_104 = 11865390570819897086;
                         } else {
@@ -4611,7 +4585,6 @@ pub unsafe extern "C" fn zif_gmp_div_r(
                             _real_arg = _real_arg.offset(1);
                             _arg = _real_arg;
                             if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_b, _i)
-                                as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
                                 if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -4647,7 +4620,7 @@ pub unsafe extern "C" fn zif_gmp_div_r(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -4769,7 +4742,6 @@ pub unsafe extern "C" fn zif_gmp_div_q(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -4783,8 +4755,7 @@ pub unsafe extern "C" fn zif_gmp_div_q(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_104 = 11865390570819897086;
                         } else {
@@ -4799,7 +4770,6 @@ pub unsafe extern "C" fn zif_gmp_div_q(
                             _real_arg = _real_arg.offset(1);
                             _arg = _real_arg;
                             if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_b, _i)
-                                as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
                                 if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -4835,7 +4805,7 @@ pub unsafe extern "C" fn zif_gmp_div_q(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -4956,7 +4926,6 @@ pub unsafe extern "C" fn zif_gmp_mod(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -4970,8 +4939,7 @@ pub unsafe extern "C" fn zif_gmp_mod(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_74 = 5854763015135596753;
                         } else {
@@ -4986,7 +4954,6 @@ pub unsafe extern "C" fn zif_gmp_mod(
                             _real_arg = _real_arg.offset(1);
                             _arg = _real_arg;
                             if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_b, _i)
-                                as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
                                 if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -5084,7 +5051,6 @@ pub unsafe extern "C" fn zif_gmp_divexact(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -5098,8 +5064,7 @@ pub unsafe extern "C" fn zif_gmp_divexact(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_74 = 5854763015135596753;
                         } else {
@@ -5114,7 +5079,6 @@ pub unsafe extern "C" fn zif_gmp_divexact(
                             _real_arg = _real_arg.offset(1);
                             _arg = _real_arg;
                             if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_b, _i)
-                                as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
                                 if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -5211,7 +5175,6 @@ pub unsafe extern "C" fn zif_gmp_neg(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -5288,7 +5251,6 @@ pub unsafe extern "C" fn zif_gmp_abs(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -5365,7 +5327,6 @@ pub unsafe extern "C" fn zif_gmp_com(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -5442,7 +5403,6 @@ pub unsafe extern "C" fn zif_gmp_nextprime(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -5520,7 +5480,6 @@ pub unsafe extern "C" fn zif_gmp_add(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -5534,8 +5493,7 @@ pub unsafe extern "C" fn zif_gmp_add(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_74 = 5854763015135596753;
                         } else {
@@ -5550,7 +5508,6 @@ pub unsafe extern "C" fn zif_gmp_add(
                             _real_arg = _real_arg.offset(1);
                             _arg = _real_arg;
                             if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_b, _i)
-                                as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
                                 if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -5631,7 +5588,6 @@ pub unsafe extern "C" fn zif_gmp_sub(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -5645,8 +5601,7 @@ pub unsafe extern "C" fn zif_gmp_sub(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_74 = 5854763015135596753;
                         } else {
@@ -5661,7 +5616,6 @@ pub unsafe extern "C" fn zif_gmp_sub(
                             _real_arg = _real_arg.offset(1);
                             _arg = _real_arg;
                             if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_b, _i)
-                                as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
                                 if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -5742,7 +5696,6 @@ pub unsafe extern "C" fn zif_gmp_mul(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -5756,8 +5709,7 @@ pub unsafe extern "C" fn zif_gmp_mul(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_74 = 5854763015135596753;
                         } else {
@@ -5772,7 +5724,6 @@ pub unsafe extern "C" fn zif_gmp_mul(
                             _real_arg = _real_arg.offset(1);
                             _arg = _real_arg;
                             if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_b, _i)
-                                as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
                                 if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -5853,7 +5804,6 @@ pub unsafe extern "C" fn zif_gmp_gcd(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -5867,8 +5817,7 @@ pub unsafe extern "C" fn zif_gmp_gcd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_74 = 5854763015135596753;
                         } else {
@@ -5883,7 +5832,6 @@ pub unsafe extern "C" fn zif_gmp_gcd(
                             _real_arg = _real_arg.offset(1);
                             _arg = _real_arg;
                             if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_b, _i)
-                                as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
                                 if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -5964,7 +5912,6 @@ pub unsafe extern "C" fn zif_gmp_lcm(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -5978,8 +5925,7 @@ pub unsafe extern "C" fn zif_gmp_lcm(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_74 = 5854763015135596753;
                         } else {
@@ -5994,7 +5940,6 @@ pub unsafe extern "C" fn zif_gmp_lcm(
                             _real_arg = _real_arg.offset(1);
                             _arg = _real_arg;
                             if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_b, _i)
-                                as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
                                 if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -6075,7 +6020,6 @@ pub unsafe extern "C" fn zif_gmp_and(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -6089,8 +6033,7 @@ pub unsafe extern "C" fn zif_gmp_and(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_74 = 5854763015135596753;
                         } else {
@@ -6105,7 +6048,6 @@ pub unsafe extern "C" fn zif_gmp_and(
                             _real_arg = _real_arg.offset(1);
                             _arg = _real_arg;
                             if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_b, _i)
-                                as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
                                 if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -6186,7 +6128,6 @@ pub unsafe extern "C" fn zif_gmp_xor(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -6200,8 +6141,7 @@ pub unsafe extern "C" fn zif_gmp_xor(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_74 = 5854763015135596753;
                         } else {
@@ -6216,7 +6156,6 @@ pub unsafe extern "C" fn zif_gmp_xor(
                             _real_arg = _real_arg.offset(1);
                             _arg = _real_arg;
                             if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_b, _i)
-                                as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
                                 if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -6297,7 +6236,6 @@ pub unsafe extern "C" fn zif_gmp_or(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -6311,8 +6249,7 @@ pub unsafe extern "C" fn zif_gmp_or(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_74 = 5854763015135596753;
                         } else {
@@ -6327,7 +6264,6 @@ pub unsafe extern "C" fn zif_gmp_or(
                             _real_arg = _real_arg.offset(1);
                             _arg = _real_arg;
                             if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_b, _i)
-                                as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
                                 if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -6407,7 +6343,6 @@ pub unsafe extern "C" fn zif_gmp_fact(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -6498,7 +6433,6 @@ pub unsafe extern "C" fn zif_gmp_binomial(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_n, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -6512,8 +6446,7 @@ pub unsafe extern "C" fn zif_gmp_binomial(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_72 = 17441561948628420366;
                         } else {
@@ -6533,7 +6466,7 @@ pub unsafe extern "C" fn zif_gmp_binomial(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -6619,7 +6552,6 @@ pub unsafe extern "C" fn zif_gmp_pow(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_base, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -6633,8 +6565,7 @@ pub unsafe extern "C" fn zif_gmp_pow(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_72 = 17441561948628420366;
                         } else {
@@ -6654,7 +6585,7 @@ pub unsafe extern "C" fn zif_gmp_pow(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -6741,7 +6672,6 @@ pub unsafe extern "C" fn zif_gmp_powm(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_base, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -6755,8 +6685,7 @@ pub unsafe extern "C" fn zif_gmp_powm(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_105 = 14483658890531361756;
                         } else {
@@ -6774,7 +6703,7 @@ pub unsafe extern "C" fn zif_gmp_powm(
                                 _arg,
                                 &raw mut gmpnum_exp,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
                                 if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -6807,7 +6736,7 @@ pub unsafe extern "C" fn zif_gmp_powm(
                                             _arg,
                                             &raw mut gmpnum_mod,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _error_code = ZPP_ERROR_FAILURE;
                                             if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -6925,7 +6854,6 @@ pub unsafe extern "C" fn zif_gmp_sqrt(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -7026,7 +6954,6 @@ pub unsafe extern "C" fn zif_gmp_sqrtrem(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -7123,7 +7050,6 @@ pub unsafe extern "C" fn zif_gmp_root(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -7137,8 +7063,7 @@ pub unsafe extern "C" fn zif_gmp_root(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_72 = 11796148217846552555;
                         } else {
@@ -7158,7 +7083,7 @@ pub unsafe extern "C" fn zif_gmp_root(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -7268,7 +7193,6 @@ pub unsafe extern "C" fn zif_gmp_rootrem(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -7282,8 +7206,7 @@ pub unsafe extern "C" fn zif_gmp_rootrem(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_72 = 17441561948628420366;
                         } else {
@@ -7303,7 +7226,7 @@ pub unsafe extern "C" fn zif_gmp_rootrem(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -7412,7 +7335,6 @@ pub unsafe extern "C" fn zif_gmp_perfect_square(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -7493,7 +7415,6 @@ pub unsafe extern "C" fn zif_gmp_perfect_power(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -7575,7 +7496,6 @@ pub unsafe extern "C" fn zif_gmp_prob_prime(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -7590,8 +7510,7 @@ pub unsafe extern "C" fn zif_gmp_prob_prime(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_73 = 10435735846551762309;
                         } else {
@@ -7611,7 +7530,7 @@ pub unsafe extern "C" fn zif_gmp_prob_prime(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -7710,7 +7629,6 @@ pub unsafe extern "C" fn zif_gmp_gcdext(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -7724,8 +7642,7 @@ pub unsafe extern "C" fn zif_gmp_gcdext(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_74 = 13723035087248630346;
                         } else {
@@ -7740,7 +7657,6 @@ pub unsafe extern "C" fn zif_gmp_gcdext(
                             _real_arg = _real_arg.offset(1);
                             _arg = _real_arg;
                             if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_b, _i)
-                                as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
                                 if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -7857,7 +7773,6 @@ pub unsafe extern "C" fn zif_gmp_invert(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -7871,8 +7786,7 @@ pub unsafe extern "C" fn zif_gmp_invert(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_74 = 13723035087248630346;
                         } else {
@@ -7887,7 +7801,6 @@ pub unsafe extern "C" fn zif_gmp_invert(
                             _real_arg = _real_arg.offset(1);
                             _arg = _real_arg;
                             if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_b, _i)
-                                as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
                                 if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -7989,7 +7902,6 @@ pub unsafe extern "C" fn zif_gmp_jacobi(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -8003,8 +7915,7 @@ pub unsafe extern "C" fn zif_gmp_jacobi(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_74 = 5854763015135596753;
                         } else {
@@ -8019,7 +7930,6 @@ pub unsafe extern "C" fn zif_gmp_jacobi(
                             _real_arg = _real_arg.offset(1);
                             _arg = _real_arg;
                             if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_b, _i)
-                                as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
                                 if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -8101,7 +8011,6 @@ pub unsafe extern "C" fn zif_gmp_legendre(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -8115,8 +8024,7 @@ pub unsafe extern "C" fn zif_gmp_legendre(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_74 = 5854763015135596753;
                         } else {
@@ -8131,7 +8039,6 @@ pub unsafe extern "C" fn zif_gmp_legendre(
                             _real_arg = _real_arg.offset(1);
                             _arg = _real_arg;
                             if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_b, _i)
-                                as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
                                 if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -8213,7 +8120,6 @@ pub unsafe extern "C" fn zif_gmp_kronecker(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -8227,8 +8133,7 @@ pub unsafe extern "C" fn zif_gmp_kronecker(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_74 = 5854763015135596753;
                         } else {
@@ -8243,7 +8148,6 @@ pub unsafe extern "C" fn zif_gmp_kronecker(
                             _real_arg = _real_arg.offset(1);
                             _arg = _real_arg;
                             if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_b, _i)
-                                as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
                                 if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -8325,7 +8229,6 @@ pub unsafe extern "C" fn zif_gmp_cmp(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -8339,8 +8242,7 @@ pub unsafe extern "C" fn zif_gmp_cmp(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_74 = 5854763015135596753;
                         } else {
@@ -8355,7 +8257,6 @@ pub unsafe extern "C" fn zif_gmp_cmp(
                             _real_arg = _real_arg.offset(1);
                             _arg = _real_arg;
                             if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_b, _i)
-                                as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
                                 if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -8445,7 +8346,6 @@ pub unsafe extern "C" fn zif_gmp_sign(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -8541,7 +8441,6 @@ pub unsafe extern "C" fn zif_gmp_random_seed(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_seed, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -8654,7 +8553,6 @@ pub unsafe extern "C" fn zif_gmp_random_range(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_min, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -8668,8 +8566,7 @@ pub unsafe extern "C" fn zif_gmp_random_range(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_74 = 5854763015135596753;
                         } else {
@@ -8687,7 +8584,7 @@ pub unsafe extern "C" fn zif_gmp_random_range(
                                 _arg,
                                 &raw mut gmpnum_max,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
                                 if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -8868,7 +8765,6 @@ pub unsafe extern "C" fn zif_gmp_testbit(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -8882,8 +8778,7 @@ pub unsafe extern "C" fn zif_gmp_testbit(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_72 = 11796148217846552555;
                         } else {
@@ -8903,7 +8798,7 @@ pub unsafe extern "C" fn zif_gmp_testbit(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -8996,7 +8891,6 @@ pub unsafe extern "C" fn zif_gmp_popcount(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -9074,7 +8968,6 @@ pub unsafe extern "C" fn zif_gmp_hamdist(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -9088,8 +8981,7 @@ pub unsafe extern "C" fn zif_gmp_hamdist(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_74 = 5854763015135596753;
                         } else {
@@ -9104,7 +8996,6 @@ pub unsafe extern "C" fn zif_gmp_hamdist(
                             _real_arg = _real_arg.offset(1);
                             _arg = _real_arg;
                             if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_b, _i)
-                                as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
                                 if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -9186,7 +9077,6 @@ pub unsafe extern "C" fn zif_gmp_scan0(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -9200,8 +9090,7 @@ pub unsafe extern "C" fn zif_gmp_scan0(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_72 = 11796148217846552555;
                         } else {
@@ -9221,7 +9110,7 @@ pub unsafe extern "C" fn zif_gmp_scan0(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -9310,7 +9199,6 @@ pub unsafe extern "C" fn zif_gmp_scan1(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -9324,8 +9212,7 @@ pub unsafe extern "C" fn zif_gmp_scan1(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_72 = 11796148217846552555;
                         } else {
@@ -9345,7 +9232,7 @@ pub unsafe extern "C" fn zif_gmp_scan1(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -9442,7 +9329,7 @@ pub unsafe extern "C" fn zim_GMP___construct(
                     &raw mut _dummy,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_LONG_OR_NULL as ::core::ffi::c_int
@@ -9453,8 +9340,7 @@ pub unsafe extern "C" fn zim_GMP___construct(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_72 = 919954187481050311;
                         } else {
@@ -9474,7 +9360,7 @@ pub unsafe extern "C" fn zim_GMP___construct(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -9620,7 +9506,7 @@ pub unsafe extern "C" fn zim_GMP___unserialize(
                     false,
                     false,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int

@@ -2348,7 +2348,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -3168,7 +3168,6 @@ unsafe extern "C" fn phar_wrapper_open_url(
                 let mut _z3: *mut zval = metadata;
                 if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
                     if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
-                        as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
                         _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
                         if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t)
@@ -3258,7 +3257,6 @@ unsafe extern "C" fn phar_wrapper_open_url(
                 if php_zend_type_core::ptr_is_absent(stream.is_null()) {
                     if (FAILURE as ::core::ffi::c_int
                         == phar_open_archive_fp(phar) as ::core::ffi::c_int)
-                        as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
                         php_stream_wrapper_log_error(
                             wrapper,
@@ -3768,8 +3766,7 @@ unsafe extern "C" fn phar_wrapper_stat(
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int))
             {
                 str_key = (*_p).key as *mut zend_string;
                 if !((*str_key).len >= internal_file_len
@@ -4415,8 +4412,7 @@ unsafe extern "C" fn phar_wrapper_rename(
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int))
             {
                 b = _p;
                 str_key = (*b).key as *mut zend_string;
@@ -4487,8 +4483,7 @@ unsafe extern "C" fn phar_wrapper_rename(
             {
                 _z_0 = (*_z_0).value.zv as *mut zval;
             }
-            if !((zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int))
             {
                 b = _p_0;
                 str_key = (*b).key as *mut zend_string;
@@ -4551,8 +4546,7 @@ unsafe extern "C" fn phar_wrapper_rename(
             {
                 _z_1 = (*_z_1).value.zv as *mut zval;
             }
-            if !((zval_get_type(_z_1) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((zval_get_type(_z_1) as ::core::ffi::c_int == 0 as ::core::ffi::c_int))
             {
                 b = _p_1;
                 str_key = (*b).key as *mut zend_string;

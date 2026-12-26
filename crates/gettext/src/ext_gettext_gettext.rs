@@ -1164,7 +1164,6 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
         *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.lval;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -1198,7 +1197,6 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
     mut frameless: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.str_0 as *mut zend_string;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -1230,8 +1228,7 @@ unsafe extern "C" fn zend_parse_arg_path_str(
 ) -> bool {
     if !zend_parse_arg_str(arg, dest, check_null, arg_num)
         || php_zend_type_core::ptr_is_present((*dest).is_null())
-            && zend_str_has_nul_byte(*dest) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            && zend_str_has_nul_byte(*dest)
     {
         return false;
     }
@@ -1569,7 +1566,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -1725,7 +1722,7 @@ pub unsafe extern "C" fn zif_textdomain(
                     &raw mut domain,
                     true,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if true {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -1746,8 +1743,7 @@ pub unsafe extern "C" fn zif_textdomain(
         return;
     }
     if php_zend_type_core::ptr_is_present(domain.is_null()) {
-        if ((*domain).len > 1024 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if ((*domain).len > 1024 as size_t)
         {
             zend_argument_value_error(
                 1 as uint32_t,
@@ -1840,7 +1836,7 @@ pub unsafe extern "C" fn zif_gettext(
                     &raw mut msgid,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -1860,7 +1856,7 @@ pub unsafe extern "C" fn zif_gettext(
         }
         return;
     }
-    if ((*msgid).len > 4096 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if ((*msgid).len > 4096 as size_t)
     {
         zend_argument_value_error(
             1 as uint32_t,
@@ -1955,7 +1951,7 @@ pub unsafe extern "C" fn zif_dgettext(
                     &raw mut domain,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -1966,8 +1962,7 @@ pub unsafe extern "C" fn zif_dgettext(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_70 = 4746626699541760585;
                         } else {
@@ -1986,7 +1981,7 @@ pub unsafe extern "C" fn zif_dgettext(
                                 &raw mut msgid,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -2009,7 +2004,7 @@ pub unsafe extern "C" fn zif_dgettext(
         }
         return;
     }
-    if ((*domain).len > 1024 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if ((*domain).len > 1024 as size_t)
     {
         zend_argument_value_error(
             1 as uint32_t,
@@ -2020,7 +2015,7 @@ pub unsafe extern "C" fn zif_dgettext(
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
-    if ((*msgid).len > 4096 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if ((*msgid).len > 4096 as size_t)
     {
         zend_argument_value_error(
             2 as uint32_t,
@@ -2116,7 +2111,7 @@ pub unsafe extern "C" fn zif_dcgettext(
                     &raw mut domain,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -2127,8 +2122,7 @@ pub unsafe extern "C" fn zif_dcgettext(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_99 = 15447629348493591490;
                         } else {
@@ -2147,7 +2141,7 @@ pub unsafe extern "C" fn zif_dcgettext(
                                 &raw mut msgid,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -2179,7 +2173,7 @@ pub unsafe extern "C" fn zif_dcgettext(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -2205,7 +2199,7 @@ pub unsafe extern "C" fn zif_dcgettext(
         }
         return;
     }
-    if ((*domain).len > 1024 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if ((*domain).len > 1024 as size_t)
     {
         zend_argument_value_error(
             1 as uint32_t,
@@ -2216,7 +2210,7 @@ pub unsafe extern "C" fn zif_dcgettext(
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
-    if ((*msgid).len > 4096 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if ((*msgid).len > 4096 as size_t)
     {
         zend_argument_value_error(
             2 as uint32_t,
@@ -2322,7 +2316,7 @@ pub unsafe extern "C" fn zif_bindtextdomain(
                     &raw mut domain,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -2334,8 +2328,7 @@ pub unsafe extern "C" fn zif_bindtextdomain(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_71 = 8834769789432328951;
                         } else {
@@ -2354,7 +2347,7 @@ pub unsafe extern "C" fn zif_bindtextdomain(
                                 &raw mut dir,
                                 true,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if true {
                                     Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -2377,7 +2370,7 @@ pub unsafe extern "C" fn zif_bindtextdomain(
         }
         return;
     }
-    if ((*domain).len > 1024 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if ((*domain).len > 1024 as size_t)
     {
         zend_argument_value_error(
             1 as uint32_t,
@@ -2504,7 +2497,7 @@ pub unsafe extern "C" fn zif_ngettext(
                     &raw mut msgid1,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -2515,8 +2508,7 @@ pub unsafe extern "C" fn zif_ngettext(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_99 = 15447629348493591490;
                         } else {
@@ -2535,7 +2527,7 @@ pub unsafe extern "C" fn zif_ngettext(
                                 &raw mut msgid2,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -2567,7 +2559,7 @@ pub unsafe extern "C" fn zif_ngettext(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -2593,7 +2585,7 @@ pub unsafe extern "C" fn zif_ngettext(
         }
         return;
     }
-    if ((*msgid1).len > 4096 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if ((*msgid1).len > 4096 as size_t)
     {
         zend_argument_value_error(
             1 as uint32_t,
@@ -2601,7 +2593,7 @@ pub unsafe extern "C" fn zif_ngettext(
         );
         return;
     }
-    if ((*msgid2).len > 4096 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if ((*msgid2).len > 4096 as size_t)
     {
         zend_argument_value_error(
             2 as uint32_t,
@@ -2686,7 +2678,7 @@ pub unsafe extern "C" fn zif_dngettext(
                     &raw mut domain,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -2697,8 +2689,7 @@ pub unsafe extern "C" fn zif_dngettext(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_128 = 12890877304563811856;
                         } else {
@@ -2717,7 +2708,7 @@ pub unsafe extern "C" fn zif_dngettext(
                                 &raw mut msgid1,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -2748,7 +2739,7 @@ pub unsafe extern "C" fn zif_dngettext(
                                             &raw mut msgid2,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -2780,7 +2771,7 @@ pub unsafe extern "C" fn zif_dngettext(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -2809,7 +2800,7 @@ pub unsafe extern "C" fn zif_dngettext(
         }
         return;
     }
-    if ((*domain).len > 1024 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if ((*domain).len > 1024 as size_t)
     {
         zend_argument_value_error(
             1 as uint32_t,
@@ -2820,7 +2811,7 @@ pub unsafe extern "C" fn zif_dngettext(
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
-    if ((*msgid1).len > 4096 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if ((*msgid1).len > 4096 as size_t)
     {
         zend_argument_value_error(
             2 as uint32_t,
@@ -2828,7 +2819,7 @@ pub unsafe extern "C" fn zif_dngettext(
         );
         return;
     }
-    if ((*msgid2).len > 4096 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if ((*msgid2).len > 4096 as size_t)
     {
         zend_argument_value_error(
             3 as uint32_t,
@@ -2915,7 +2906,7 @@ pub unsafe extern "C" fn zif_dcngettext(
                     &raw mut domain,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -2926,8 +2917,7 @@ pub unsafe extern "C" fn zif_dcngettext(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_160 = 10253503901371725554;
                         } else {
@@ -2946,7 +2936,7 @@ pub unsafe extern "C" fn zif_dcngettext(
                                 &raw mut msgid1,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -2977,7 +2967,7 @@ pub unsafe extern "C" fn zif_dcngettext(
                                             &raw mut msgid2,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -3009,7 +2999,7 @@ pub unsafe extern "C" fn zif_dcngettext(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -3041,7 +3031,7 @@ pub unsafe extern "C" fn zif_dcngettext(
                                                                     &raw mut _dummy,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -3073,7 +3063,7 @@ pub unsafe extern "C" fn zif_dcngettext(
         }
         return;
     }
-    if ((*domain).len > 1024 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if ((*domain).len > 1024 as size_t)
     {
         zend_argument_value_error(
             1 as uint32_t,
@@ -3084,7 +3074,7 @@ pub unsafe extern "C" fn zif_dcngettext(
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
-    if ((*msgid1).len > 4096 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if ((*msgid1).len > 4096 as size_t)
     {
         zend_argument_value_error(
             2 as uint32_t,
@@ -3092,7 +3082,7 @@ pub unsafe extern "C" fn zif_dcngettext(
         );
         return;
     }
-    if ((*msgid2).len > 4096 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if ((*msgid2).len > 4096 as size_t)
     {
         zend_argument_value_error(
             3 as uint32_t,
@@ -3182,7 +3172,7 @@ pub unsafe extern "C" fn zif_bind_textdomain_codeset(
                     &raw mut domain,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -3194,8 +3184,7 @@ pub unsafe extern "C" fn zif_bind_textdomain_codeset(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_71 = 8834769789432328951;
                         } else {
@@ -3214,7 +3203,7 @@ pub unsafe extern "C" fn zif_bind_textdomain_codeset(
                                 &raw mut codeset,
                                 true,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if true {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -3237,7 +3226,7 @@ pub unsafe extern "C" fn zif_bind_textdomain_codeset(
         }
         return;
     }
-    if ((*domain).len > 1024 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if ((*domain).len > 1024 as size_t)
     {
         zend_argument_value_error(
             1 as uint32_t,

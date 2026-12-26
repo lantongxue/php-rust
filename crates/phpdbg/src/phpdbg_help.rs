@@ -2042,7 +2042,7 @@ unsafe extern "C" fn pretty_print(mut text: *const ::core::ffi::c_char) {
     p = text;
     while *p != 0 {
         if (*p.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-            == '*' as i32) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            == '*' as i32)
             && *p.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                 == '*' as i32
         {
@@ -2060,7 +2060,7 @@ unsafe extern "C" fn pretty_print(mut text: *const ::core::ffi::c_char) {
                 as uint32_t;
             p = p.offset(1);
         } else if (*p.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-            == '\\' as i32) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            == '\\' as i32)
         {
             p = p.offset(1);
         }
@@ -2161,7 +2161,7 @@ unsafe extern "C" fn pretty_print(mut text: *const ::core::ffi::c_char) {
             last_blank_count = 0 as uint32_t;
             line_count = 0 as uint32_t;
         } else if (*p.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-            == '*' as i32) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            == '*' as i32)
             && *p.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                 == '*' as i32
         {
@@ -2189,7 +2189,7 @@ unsafe extern "C" fn pretty_print(mut text: *const ::core::ffi::c_char) {
                 as uint32_t;
             p = p.offset(1);
         } else if (*p.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-            == '\\' as i32) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            == '\\' as i32)
         {
             p = p.offset(1);
             let fresh3 = q;

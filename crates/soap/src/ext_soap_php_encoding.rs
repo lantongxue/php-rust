@@ -2274,7 +2274,6 @@ unsafe extern "C" fn is_numeric_string(
 #[inline(always)]
 unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
     return if (zval_get_type(op) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         (*op).value.lval
     } else {
@@ -2284,7 +2283,6 @@ unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
 #[inline(always)]
 unsafe extern "C" fn zval_get_double(mut op: *const zval) -> ::core::ffi::c_double {
     return if (zval_get_type(op) as ::core::ffi::c_int == 5 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         (*op).value.dval
     } else {
@@ -2323,7 +2321,6 @@ unsafe extern "C" fn zend_object_release(mut obj: *mut zend_object) {
         & (0xfffffc00 as uint32_t
             | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int)
                 << 0 as ::core::ffi::c_int) as uint32_t) == 0 as uint32_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         gc_possible_root(obj as *mut zend_refcounted);
     }
@@ -2660,7 +2657,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2850,7 +2847,6 @@ unsafe extern "C" fn zend_hash_find_deref(
     let mut zv: *mut zval = zend_hash_find(ht, str);
     if php_zend_type_core::ptr_is_present(zv.is_null()) {
         if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zv = &raw mut (*(*zv).value.ref_0).val;
         }
@@ -2866,7 +2862,6 @@ unsafe extern "C" fn zend_hash_str_find_deref(
     let mut zv: *mut zval = zend_hash_str_find(ht, str, len);
     if php_zend_type_core::ptr_is_present(zv.is_null()) {
         if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zv = &raw mut (*(*zv).value.ref_0).val;
         }
@@ -2905,8 +2900,7 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
             .arPacked
             .offset((*__ht).nNumUsed as isize);
         while _z != _end {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 num_idx = _idx;
                 let fresh0 = expected_idx;
@@ -2935,8 +2929,7 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
             {
                 _z_0 = (*_z_0).value.zv;
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
             {
                 num_idx = (*_p).h;
                 str_idx = (*_p).key as *mut zend_string;
@@ -3201,7 +3194,6 @@ pub const SOAP_MAX_DECODE_DEPTH: ::core::ffi::c_int = SOAP_MAX_XML_DEPTH
 #[inline(always)]
 unsafe extern "C" fn php_soap_deref(mut zv: *mut zval) -> *mut zval {
     if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return &raw mut (*(*zv).value.ref_0).val;
     }
@@ -5532,8 +5524,7 @@ unsafe extern "C" fn find_encoder_by_type_name(
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 enc = (*_z).value.ptr as encodePtr;
                 if *type_0.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
@@ -5734,7 +5725,6 @@ unsafe extern "C" fn master_to_xml_int(
     let mut add_type: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if php_zend_type_core::ptr_is_present(data.is_null()) {
         if (zval_get_type(data) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             data = &raw mut (*(*data).value.ref_0).val as *mut zval;
         }
@@ -5895,8 +5885,7 @@ unsafe extern "C" fn master_to_xml_int(
                 {
                     _z = (*_z).value.zv as *mut zval;
                 }
-                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
                 {
                     type_name = (*_p).key as *mut zend_string;
                     tmp = _z;
@@ -6800,7 +6789,6 @@ unsafe extern "C" fn get_serialization_string_from_zval(
         IS_OBJECT => {
             if php_zend_type_core::flags_any_set((*(*(*data).value.obj).ce).ce_flags, ZEND_ACC_ENUM as uint32_t) {
                 if ((*(*(*data).value.obj).ce).enum_backing_type == 0 as uint32_t)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     zend_value_error(
                         b"Non-backed enums have no default serialization\0" as *const u8
@@ -6824,7 +6812,6 @@ unsafe extern "C" fn get_serialization_long_from_zval(mut data: *mut zval) -> ze
         IS_OBJECT => {
             if php_zend_type_core::flags_any_set((*(*(*data).value.obj).ce).ce_flags, ZEND_ACC_ENUM as uint32_t) {
                 if ((*(*(*data).value.obj).ce).enum_backing_type != 4 as uint32_t)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     if (*(*(*data).value.obj).ce).enum_backing_type
                         == IS_UNDEF as uint32_t
@@ -7639,7 +7626,6 @@ unsafe extern "C" fn get_zval_property(
             return ::core::ptr::null_mut::<zval>();
         }
         if (zval_get_type(data) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             data = &raw mut (*(*data).value.ref_0).val as *mut zval;
         }
@@ -8081,8 +8067,7 @@ unsafe extern "C" fn model_to_zval_object(
                 );
             let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
             while php_zend_type_core::value_is_positive(_count) {
-                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
                 {
                     tmp = (*_z).value.ptr as sdlContentModelPtr;
                     if (*tmp).kind as ::core::ffi::c_uint
@@ -8402,8 +8387,7 @@ unsafe extern "C" fn to_zval_object_ex(
                 );
             let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
             while php_zend_type_core::value_is_positive(_count) {
-                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
                 {
                     attr = (*_z).value.ptr as sdlAttributePtr;
                     if php_zend_type_core::ptr_is_present((*attr).name.is_null()) {
@@ -8617,7 +8601,6 @@ unsafe extern "C" fn to_zval_object_ex(
                         let mut _arr: *mut zend_array = (*__zv).value.arr
                             as *mut zend_array;
                         if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t)
-                            as ::core::ffi::c_int as ::core::ffi::c_long != 0
                         {
                             let mut __arr_1: *mut zend_array = zend_array_dup(_arr)
                                 as *mut zend_array;
@@ -9703,7 +9686,6 @@ unsafe extern "C" fn add_xml_array_elements(
     if php_zend_type_core::ptr_is_present(data.is_null()) && zval_get_type(data) as ::core::ffi::c_int == IS_ARRAY {
         if (zval_gc_flags((*(*data).value.counted).gc.u.type_info)
             & ((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) as uint32_t != 0)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_value_error(
                 b"Recursive array cannot be encoded\0" as *const u8
@@ -9752,8 +9734,7 @@ unsafe extern "C" fn add_xml_array_elements(
                     _z = (*_z).value.zv as *mut zval;
                 }
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 zdata = _z;
                 if j >= *dims.offset(0 as ::core::ffi::c_int as isize) {
@@ -11597,8 +11578,7 @@ unsafe extern "C" fn to_zval_array(
                 }
                 i += 1;
                 if !((executor_globals.delayed_oom.state as ::core::ffi::c_uint
-                    != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+                    != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint))
                 {
                     continue;
                 }
@@ -11670,7 +11650,6 @@ unsafe extern "C" fn to_xml_map(
     if zval_get_type(data) as ::core::ffi::c_int == IS_ARRAY {
         if (zval_gc_flags((*(*data).value.counted).gc.u.type_info)
             & ((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) as uint32_t != 0)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_value_error(
                 b"Recursive array cannot be encoded\0" as *const u8
@@ -11719,8 +11698,7 @@ unsafe extern "C" fn to_xml_map(
                     _z = (*_z).value.zv as *mut zval;
                 }
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 int_val = __h;
                 key_val = __key;
@@ -12506,7 +12484,6 @@ unsafe extern "C" fn to_xml_list(
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
             if (php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 _z = (_z as *mut ::core::ffi::c_char).offset(_size as isize)
                     as *mut zval;
@@ -12554,8 +12531,7 @@ unsafe extern "C" fn to_xml_list(
             );
         let mut _z_0: *mut zval = (*__ht_0).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count_0) {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
             {
                 tmp = _z_0;
                 let mut dummy: xmlNodePtr = master_to_xml(
@@ -12841,8 +12817,7 @@ unsafe extern "C" fn to_xml_any(
                     _z = (*_z).value.zv as *mut zval;
                 }
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 name = __key;
                 el = _z;
@@ -13421,12 +13396,10 @@ unsafe extern "C" fn get_array_type(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             tmp = _z;
             if (zval_get_type(tmp) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 tmp = &raw mut (*(*tmp).value.ref_0).val as *mut zval;
             }

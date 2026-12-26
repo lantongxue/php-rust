@@ -2530,7 +2530,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2636,7 +2636,7 @@ unsafe extern "C" fn zend_string_frealloc(
                 fallible as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
-            }) != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            }) != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -2647,7 +2647,7 @@ unsafe extern "C" fn zend_string_frealloc(
     }
     ret = zend_string_falloc(len, persistent, fallible);
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -13368,8 +13368,7 @@ unsafe extern "C" fn sdl_serialize_attribute(
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 key = (*_p).key;
                 tmp = (*_z).value.ptr as sdlExtraAttributePtr;
@@ -13461,8 +13460,7 @@ unsafe extern "C" fn sdl_serialize_model(
                 );
             let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
             while php_zend_type_core::value_is_positive(_count) {
-                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
                 {
                     tmp = (*_z).value.ptr as sdlContentModelPtr;
                     sdl_serialize_model(tmp, tmp_types, tmp_elements, out);
@@ -13592,8 +13590,7 @@ unsafe extern "C" fn sdl_serialize_type(
                 {
                     _z = (*_z).value.zv as *mut zval;
                 }
-                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
                 {
                     key = (*_p).key;
                     tmp = (*_z).value.ptr as sdlRestrictionCharPtr;
@@ -13739,8 +13736,7 @@ unsafe extern "C" fn sdl_serialize_type(
                     _z_0 = (*_z_0).value.zv as *mut zval;
                 }
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
             {
                 key_0 = __key;
                 tmp_0 = (*_z_0).value.ptr as sdlTypePtr;
@@ -13816,8 +13812,7 @@ unsafe extern "C" fn sdl_serialize_type(
                     _z_1 = (*_z_1).value.zv as *mut zval;
                 }
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_1) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_1) as ::core::ffi::c_int)))
             {
                 key_1 = __key_0;
                 tmp_1 = (*_z_1).value.ptr as sdlAttributePtr;
@@ -13929,8 +13924,7 @@ unsafe extern "C" fn sdl_serialize_parameters(
                     _z = (*_z).value.zv as *mut zval;
                 }
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 key = __key;
                 tmp = (*_z).value.ptr as sdlParamPtr;
@@ -14016,8 +14010,7 @@ unsafe extern "C" fn sdl_serialize_soap_body(
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 key = (*_p).key;
                 tmp = (*_z).value.ptr as sdlSoapBindingFunctionHeaderPtr;
@@ -14310,8 +14303,7 @@ unsafe extern "C" fn add_sdl_to_cache(
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 tmp = (*_z).value.ptr as sdlTypePtr;
                 let mut __z: *mut zval = &raw mut zv;
@@ -14369,8 +14361,7 @@ unsafe extern "C" fn add_sdl_to_cache(
             );
         let mut _z_0: *mut zval = (*__ht_0).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
             {
                 tmp_0 = (*_z_0).value.ptr as sdlTypePtr;
                 let mut __z_0: *mut zval = &raw mut zv_0;
@@ -14433,8 +14424,7 @@ unsafe extern "C" fn add_sdl_to_cache(
             {
                 _z_1 = (*_z_1).value.zv as *mut zval;
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_1) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_1) as ::core::ffi::c_int)))
             {
                 tmp_1 = (*_z_1).value.ptr as sdlTypePtr;
                 let mut __z_1: *mut zval = &raw mut zv_1;
@@ -14492,8 +14482,7 @@ unsafe extern "C" fn add_sdl_to_cache(
             );
         let mut _z_2: *mut zval = (*__ht_2).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count_0) {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_2) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_2) as ::core::ffi::c_int)))
             {
                 tmp_2 = (*_z_2).value.ptr as encodePtr;
                 let mut __z_2: *mut zval = &raw mut zv_2;
@@ -14550,8 +14539,7 @@ unsafe extern "C" fn add_sdl_to_cache(
             {
                 _z_3 = (*_z_3).value.zv as *mut zval;
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_3) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_3) as ::core::ffi::c_int)))
             {
                 key = (*_p_1).key;
                 tmp_3 = (*_z_3).value.ptr as sdlTypePtr;
@@ -14604,8 +14592,7 @@ unsafe extern "C" fn add_sdl_to_cache(
                     _z_4 = (*_z_4).value.zv as *mut zval;
                 }
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_4) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_4) as ::core::ffi::c_int)))
             {
                 key_0 = __key;
                 tmp_4 = (*_z_4).value.ptr as sdlTypePtr;
@@ -14639,8 +14626,7 @@ unsafe extern "C" fn add_sdl_to_cache(
             {
                 _z_5 = (*_z_5).value.zv as *mut zval;
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_5) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_5) as ::core::ffi::c_int)))
             {
                 key_1 = (*_p_3).key;
                 tmp_5 = (*_z_5).value.ptr as sdlTypePtr;
@@ -14693,8 +14679,7 @@ unsafe extern "C" fn add_sdl_to_cache(
                     _z_6 = (*_z_6).value.zv as *mut zval;
                 }
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_6) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_6) as ::core::ffi::c_int)))
             {
                 key_2 = __key_0;
                 tmp_6 = (*_z_6).value.ptr as encodePtr;
@@ -14750,8 +14735,7 @@ unsafe extern "C" fn add_sdl_to_cache(
             {
                 _z_7 = (*_z_7).value.zv as *mut zval;
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_7) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_7) as ::core::ffi::c_int)))
             {
                 key_3 = (*_p_5).key;
                 tmp_7 = (*_z_7).value.ptr as sdlBindingPtr;
@@ -14827,8 +14811,7 @@ unsafe extern "C" fn add_sdl_to_cache(
             {
                 _z_8 = (*_z_8).value.zv as *mut zval;
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_8) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_8) as ::core::ffi::c_int)))
             {
                 key_4 = (*_p_6).key;
                 tmp_8 = (*_z_8).value.ptr as sdlFunctionPtr;
@@ -15065,8 +15048,7 @@ unsafe extern "C" fn add_sdl_to_cache(
             {
                 _z_10 = (*_z_10).value.zv as *mut zval;
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_10) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_10) as ::core::ffi::c_int)))
             {
                 key_5 = (*_p_8).key;
                 tmp_9 = (*_z_10).value.ptr as sdlFunctionPtr;
@@ -15225,8 +15207,7 @@ unsafe extern "C" fn make_persistent_sdl_function_headers(
         {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             key = (*_p).key as *mut zend_string;
             tmp = (*_z).value.ptr as sdlSoapBindingFunctionHeaderPtr;
@@ -15352,8 +15333,7 @@ unsafe extern "C" fn make_persistent_sdl_parameters(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             key = __key;
             tmp = (*_z).value.ptr as sdlParamPtr;
@@ -15437,8 +15417,7 @@ unsafe extern "C" fn make_persistent_sdl_function_faults(
         {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             key = (*_p).key as *mut zend_string;
             tmp = (*_z).value.ptr as sdlFaultPtr;
@@ -15565,8 +15544,7 @@ unsafe extern "C" fn make_persistent_sdl_attribute(
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 key = (*_p).key as *mut zend_string;
                 tmp = (*_z).value.ptr as sdlExtraAttributePtr;
@@ -15647,8 +15625,7 @@ unsafe extern "C" fn make_persistent_sdl_model(
                 );
             let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
             while php_zend_type_core::value_is_positive(_count) {
-                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
                 {
                     tmp = (*_z).value.ptr as sdlContentModelPtr;
                     pcontent = make_persistent_sdl_model(
@@ -15823,8 +15800,7 @@ unsafe extern "C" fn make_persistent_sdl_type(
                 {
                     _z = (*_z).value.zv as *mut zval;
                 }
-                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
                 {
                     key = (*_p).key as *mut zend_string;
                     tmp = (*_z).value.ptr as sdlRestrictionCharPtr;
@@ -15887,8 +15863,7 @@ unsafe extern "C" fn make_persistent_sdl_type(
                     _z_0 = (*_z_0).value.zv as *mut zval;
                 }
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
             {
                 key = __key;
                 tmp_0 = (*_z_0).value.ptr as sdlTypePtr;
@@ -15962,8 +15937,7 @@ unsafe extern "C" fn make_persistent_sdl_type(
                     _z_1 = (*_z_1).value.zv as *mut zval;
                 }
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_1) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_1) as ::core::ffi::c_int)))
             {
                 key = __key_0;
                 tmp_1 = (*_z_1).value.ptr as sdlAttributePtr;
@@ -16272,8 +16246,7 @@ unsafe extern "C" fn make_persistent_sdl(mut sdl: sdlPtr) -> sdlPtr {
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 key = (*_p).key as *mut zend_string;
                 tmp = (*_z).value.ptr as sdlTypePtr;
@@ -16352,8 +16325,7 @@ unsafe extern "C" fn make_persistent_sdl(mut sdl: sdlPtr) -> sdlPtr {
                     _z_0 = (*_z_0).value.zv as *mut zval;
                 }
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
             {
                 key = __key;
                 tmp_0 = (*_z_0).value.ptr as sdlTypePtr;
@@ -16413,8 +16385,7 @@ unsafe extern "C" fn make_persistent_sdl(mut sdl: sdlPtr) -> sdlPtr {
             {
                 _z_1 = (*_z_1).value.zv as *mut zval;
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_1) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_1) as ::core::ffi::c_int)))
             {
                 key = (*_p_1).key as *mut zend_string;
                 tmp_1 = (*_z_1).value.ptr as sdlTypePtr;
@@ -16493,8 +16464,7 @@ unsafe extern "C" fn make_persistent_sdl(mut sdl: sdlPtr) -> sdlPtr {
                     _z_2 = (*_z_2).value.zv as *mut zval;
                 }
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_2) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_2) as ::core::ffi::c_int)))
             {
                 key = __key_0;
                 tmp_2 = (*_z_2).value.ptr as encodePtr;
@@ -16543,8 +16513,7 @@ unsafe extern "C" fn make_persistent_sdl(mut sdl: sdlPtr) -> sdlPtr {
             );
         let mut _z_3: *mut zval = (*__ht_3).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count_1) {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_3) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_3) as ::core::ffi::c_int)))
             {
                 tmp_3 = (*_z_3).value.ptr as *mut sdlTypePtr;
                 ptype_2 = zend_hash_str_find_ptr(
@@ -16576,8 +16545,7 @@ unsafe extern "C" fn make_persistent_sdl(mut sdl: sdlPtr) -> sdlPtr {
             );
         let mut _z_4: *mut zval = (*__ht_4).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count_2) {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_4) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_4) as ::core::ffi::c_int)))
             {
                 tmp_4 = (*_z_4).value.ptr as *mut encodePtr;
                 penc_0 = zend_hash_str_find_ptr(
@@ -16620,8 +16588,7 @@ unsafe extern "C" fn make_persistent_sdl(mut sdl: sdlPtr) -> sdlPtr {
             {
                 _z_5 = (*_z_5).value.zv as *mut zval;
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_5) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_5) as ::core::ffi::c_int)))
             {
                 key = (*_p_3).key as *mut zend_string;
                 tmp_5 = (*_z_5).value.ptr as sdlBindingPtr;
@@ -16674,8 +16641,7 @@ unsafe extern "C" fn make_persistent_sdl(mut sdl: sdlPtr) -> sdlPtr {
             {
                 _z_6 = (*_z_6).value.zv as *mut zval;
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_6) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_6) as ::core::ffi::c_int)))
             {
                 key = (*_p_4).key as *mut zend_string;
                 tmp_6 = (*_z_6).value.ptr as sdlFunctionPtr;
@@ -16731,8 +16697,7 @@ unsafe extern "C" fn make_persistent_sdl(mut sdl: sdlPtr) -> sdlPtr {
             {
                 _z_7 = (*_z_7).value.zv as *mut zval;
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_7) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_7) as ::core::ffi::c_int)))
             {
                 key = (*_p_5).key as *mut zend_string;
                 zv = _z_7;

@@ -2603,8 +2603,6 @@ unsafe extern "C" fn zend_parse_arg_bool_ex(
     {
         *dest = true;
     } else if (zval_get_type(arg) as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         *dest = false;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -2703,14 +2701,10 @@ unsafe extern "C" fn zend_parse_arg_number(
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int
         || zval_get_type(arg) as ::core::ffi::c_int == 5 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         *dest = arg;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         *dest = ::core::ptr::null_mut::<zval>();
     } else {
@@ -2824,14 +2818,10 @@ unsafe extern "C" fn zend_parse_arg_array(
         != 0
         || php_zend_type_core::value_is_nonzero(or_object as ::core::ffi::c_int)
             && (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
     {
         *dest = arg;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         *dest = ::core::ptr::null_mut::<zval>();
     } else {
@@ -2854,20 +2844,15 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
         *dest = (*arg).value.arr as *mut HashTable;
     } else if php_zend_type_core::value_is_nonzero(or_object as ::core::ffi::c_int)
         && (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         let mut zobj: *mut zend_object = (*arg).value.obj as *mut zend_object;
         if php_zend_type_core::value_is_nonzero(separate as ::core::ffi::c_int)
             && php_zend_type_core::ptr_is_present((*zobj).properties.is_null())
             && (zend_gc_refcount(&raw mut (*(*zobj).properties).gc) > 1 as uint32_t)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
         {
             if (zval_gc_flags((*(*zobj).properties).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
-                == 0) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+                == 0)
             {
                 zend_gc_delref(&raw mut (*(*zobj).properties).gc);
             }
@@ -2878,8 +2863,6 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
             .expect("non-null function pointer")(zobj);
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         *dest = ::core::ptr::null_mut::<HashTable>();
     } else {
@@ -2906,8 +2889,6 @@ unsafe extern "C" fn zend_parse_arg_object(
         *dest = arg;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         *dest = ::core::ptr::null_mut::<zval>();
     } else {
@@ -3591,8 +3572,6 @@ unsafe extern "C" fn zend_dval_to_lval(mut d: ::core::ffi::c_double) -> zend_lon
 #[inline(always)]
 unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
     return if (zval_get_type(op) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         (*op).value.lval
     } else {
@@ -3602,8 +3581,6 @@ unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
 #[inline(always)]
 unsafe extern "C" fn zval_get_double(mut op: *const zval) -> ::core::ffi::c_double {
     return if (zval_get_type(op) as ::core::ffi::c_int == 5 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         (*op).value.dval
     } else {
@@ -3778,8 +3755,7 @@ pub unsafe extern "C" fn php_time() -> time_t {
         tv_usec: 0,
     };
     if (gettimeofday(&raw mut tm, ::core::ptr::null_mut::<::core::ffi::c_void>())
-        != SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        != SUCCESS as ::core::ffi::c_int)
     {
         return time(::core::ptr::null_mut::<time_t>());
     }
@@ -5494,8 +5470,7 @@ unsafe extern "C" fn php_date(
                     &raw mut format,
                     false,
                     _i as uint32_t,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -5544,7 +5519,7 @@ unsafe extern "C" fn php_date(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -5873,8 +5848,7 @@ pub unsafe extern "C" fn zif_idate(
                     &raw mut format,
                     false,
                     _i as uint32_t,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -5923,7 +5897,7 @@ pub unsafe extern "C" fn zif_idate(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -6070,8 +6044,7 @@ pub unsafe extern "C" fn zif_strtotime(
                     &raw mut times,
                     false,
                     _i as uint32_t,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -6120,7 +6093,7 @@ pub unsafe extern "C" fn zif_strtotime(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -6256,8 +6229,7 @@ pub unsafe extern "C" fn php_mktime(
                     &raw mut _dummy,
                     false,
                     _i as uint32_t,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -6302,8 +6274,7 @@ pub unsafe extern "C" fn php_mktime(
                             } else {
                                 _i = _i.wrapping_add(1);
                                 if _optional {
-                                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                                        != 0
+                                    if (_i > _num_args)
                                     {
                                         current_block_187 = 10978411624634224640;
                                     } else {
@@ -6451,7 +6422,7 @@ pub unsafe extern "C" fn php_mktime(
                                                                                 &raw mut yea_is_null,
                                                                                 true,
                                                                                 _i as uint32_t,
-                                                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                            )
                                                                             {
                                                                                 _expected_type = (if true {
                                                                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -6478,7 +6449,7 @@ pub unsafe extern "C" fn php_mktime(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -6606,8 +6577,7 @@ pub unsafe extern "C" fn zif_checkdate(
                     &raw mut _dummy,
                     false,
                     _i as uint32_t,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -6651,8 +6621,7 @@ pub unsafe extern "C" fn zif_checkdate(
                             } else {
                                 _i = _i.wrapping_add(1);
                                 if _optional {
-                                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                                        != 0
+                                    if (_i > _num_args)
                                     {
                                         current_block_99 = 5706507068631705000;
                                     } else {
@@ -6694,7 +6663,7 @@ pub unsafe extern "C" fn zif_checkdate(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -6782,8 +6751,7 @@ pub unsafe extern "C" fn php_strftime(
                     &raw mut format,
                     false,
                     _i as uint32_t,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -6832,7 +6800,7 @@ pub unsafe extern "C" fn php_strftime(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -7003,8 +6971,7 @@ pub unsafe extern "C" fn zif_localtime(
                     &raw mut timestamp_is_null,
                     true,
                     _i as uint32_t,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if true {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -7052,7 +7019,7 @@ pub unsafe extern "C" fn zif_localtime(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -7202,8 +7169,7 @@ pub unsafe extern "C" fn zif_getdate(
                     &raw mut timestamp_is_null,
                     true,
                     _i as uint32_t,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if true {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -7215,7 +7181,7 @@ pub unsafe extern "C" fn zif_getdate(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -8660,9 +8626,7 @@ unsafe extern "C" fn add_common_properties(mut myht: *mut HashTable, mut zobj: *
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             name = __key;
             prop = _z;
@@ -8925,8 +8889,7 @@ pub unsafe extern "C" fn php_date_initialize_from_ts_double(
         || (sec_dval >= 9223372036854775807 as ::core::ffi::c_long as ::core::ffi::c_double
             || sec_dval
                 < (-(9223372036854775807 as ::core::ffi::c_long) - 1 as ::core::ffi::c_long)
-                    as ::core::ffi::c_double)) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+                    as ::core::ffi::c_double))
     {
         zend_argument_error(
             date_ce_date_range_error,
@@ -8944,8 +8907,7 @@ pub unsafe extern "C" fn php_date_initialize_from_ts_double(
         fmod(ts, 1 as ::core::ffi::c_int as ::core::ffi::c_double)
             * 1000000 as ::core::ffi::c_int as ::core::ffi::c_double,
     ) as ::core::ffi::c_int;
-    if (abs(usec) == 1000000 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+    if (abs(usec) == 1000000 as ::core::ffi::c_int)
     {
         sec += (if usec > 0 as ::core::ffi::c_int {
             1 as ::core::ffi::c_int
@@ -8954,7 +8916,7 @@ pub unsafe extern "C" fn php_date_initialize_from_ts_double(
         }) as zend_long;
         usec = 0 as ::core::ffi::c_int;
     }
-    if (usec < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (usec < 0 as ::core::ffi::c_int) {
         if (sec == -(9223372036854775807 as zend_long) - 1 as zend_long) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
@@ -9030,8 +8992,7 @@ pub unsafe extern "C" fn zif_date_create(
                     &raw mut time_str_len,
                     false,
                     _i as uint32_t,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -9088,7 +9049,7 @@ pub unsafe extern "C" fn zif_date_create(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -9162,8 +9123,7 @@ pub unsafe extern "C" fn zif_date_create_immutable(
                     &raw mut time_str_len,
                     false,
                     _i as uint32_t,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -9220,7 +9180,7 @@ pub unsafe extern "C" fn zif_date_create_immutable(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -9295,8 +9255,7 @@ pub unsafe extern "C" fn zif_date_create_from_format(
                     &raw mut format_str_len,
                     false,
                     _i as uint32_t,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -9341,8 +9300,7 @@ pub unsafe extern "C" fn zif_date_create_from_format(
                                 _optional = true;
                                 _i = _i.wrapping_add(1);
                                 if _optional {
-                                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                                        != 0
+                                    if (_i > _num_args)
                                     {
                                         current_block_102 = 5846959088466685742;
                                     } else {
@@ -9393,7 +9351,7 @@ pub unsafe extern "C" fn zif_date_create_from_format(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -9479,8 +9437,7 @@ pub unsafe extern "C" fn zif_date_create_immutable_from_format(
                     &raw mut format_str_len,
                     false,
                     _i as uint32_t,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -9525,8 +9482,7 @@ pub unsafe extern "C" fn zif_date_create_immutable_from_format(
                                 _optional = true;
                                 _i = _i.wrapping_add(1);
                                 if _optional {
-                                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                                        != 0
+                                    if (_i > _num_args)
                                     {
                                         current_block_102 = 5846959088466685742;
                                     } else {
@@ -9577,7 +9533,7 @@ pub unsafe extern "C" fn zif_date_create_immutable_from_format(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -9662,8 +9618,7 @@ pub unsafe extern "C" fn zim_DateTime___construct(
                     &raw mut time_str_len,
                     false,
                     _i as uint32_t,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -9720,7 +9675,7 @@ pub unsafe extern "C" fn zim_DateTime___construct(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -9789,8 +9744,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable___construct(
                     &raw mut time_str_len,
                     false,
                     _i as uint32_t,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -9847,7 +9801,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable___construct(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -9914,8 +9868,7 @@ pub unsafe extern "C" fn zim_DateTime_createFromImmutable(
                     &raw mut datetimeimmutable_object,
                     date_ce_immutable,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(date_ce_immutable.is_null()) {
                         _error =
@@ -9937,7 +9890,7 @@ pub unsafe extern "C" fn zim_DateTime_createFromImmutable(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -10017,8 +9970,7 @@ pub unsafe extern "C" fn zim_DateTime_createFromInterface(
                     &raw mut datetimeinterface_object,
                     date_ce_interface,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(date_ce_interface.is_null()) {
                         _error =
@@ -10040,7 +9992,7 @@ pub unsafe extern "C" fn zim_DateTime_createFromInterface(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -10124,8 +10076,7 @@ pub unsafe extern "C" fn zim_DateTime_createFromTimestamp(
                     &raw mut value,
                     false,
                     _i as uint32_t,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_NUMBER_OR_NULL as ::core::ffi::c_int
@@ -10137,7 +10088,7 @@ pub unsafe extern "C" fn zim_DateTime_createFromTimestamp(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -10230,8 +10181,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_createFromMutable(
                     &raw mut datetime_object,
                     date_ce_date,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(date_ce_date.is_null()) {
                         _error = &raw mut (*(*date_ce_date).name).val as *mut ::core::ffi::c_char;
@@ -10252,7 +10202,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_createFromMutable(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -10330,8 +10280,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_createFromInterface(
                     &raw mut datetimeinterface_object,
                     date_ce_interface,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(date_ce_interface.is_null()) {
                         _error =
@@ -10353,7 +10302,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_createFromInterface(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -10437,8 +10386,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_createFromTimestamp(
                     &raw mut value,
                     false,
                     _i as uint32_t,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_NUMBER_OR_NULL as ::core::ffi::c_int
@@ -10450,7 +10398,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_createFromTimestamp(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -10639,8 +10587,7 @@ pub unsafe extern "C" fn zim_DateTime___set_state(
                     &raw mut array,
                     false,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -10652,7 +10599,7 @@ pub unsafe extern "C" fn zim_DateTime___set_state(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -10722,8 +10669,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable___set_state(
                     &raw mut array,
                     false,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -10735,7 +10681,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable___set_state(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -10889,9 +10835,7 @@ unsafe extern "C" fn restore_custom_datetime_properties(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             prop_name = __key;
             prop_val = _z;
@@ -10958,8 +10902,7 @@ pub unsafe extern "C" fn zim_DateTime___unserialize(
                     false,
                     false,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -10971,7 +10914,7 @@ pub unsafe extern "C" fn zim_DateTime___unserialize(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -11041,8 +10984,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable___unserialize(
                     false,
                     false,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -11054,7 +10996,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable___unserialize(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -11558,8 +11500,7 @@ pub unsafe extern "C" fn zif_date_parse(
                     &raw mut date,
                     false,
                     _i as uint32_t,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -11571,7 +11512,7 @@ pub unsafe extern "C" fn zif_date_parse(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -11651,8 +11592,7 @@ pub unsafe extern "C" fn zif_date_parse_from_format(
                     &raw mut format,
                     false,
                     _i as uint32_t,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -11699,7 +11639,7 @@ pub unsafe extern "C" fn zif_date_parse_from_format(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -11987,8 +11927,7 @@ pub unsafe extern "C" fn zim_DateTime_modify(
                     &raw mut modify_len,
                     false,
                     _i as uint32_t,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -12000,7 +11939,7 @@ pub unsafe extern "C" fn zim_DateTime_modify(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -12085,8 +12024,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_modify(
                     &raw mut modify_len,
                     false,
                     _i as uint32_t,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -12098,7 +12036,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_modify(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -12234,8 +12172,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_add(
                     &raw mut interval,
                     date_ce_interval,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(date_ce_interval.is_null()) {
                         _error =
@@ -12257,7 +12194,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_add(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -12438,8 +12375,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_sub(
                     &raw mut interval,
                     date_ce_interval,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(date_ce_interval.is_null()) {
                         _error =
@@ -12461,7 +12397,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_sub(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -12655,8 +12591,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setTimezone(
                     &raw mut timezone_object,
                     date_ce_timezone,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(date_ce_timezone.is_null()) {
                         _error =
@@ -12678,7 +12613,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setTimezone(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -12868,8 +12803,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setTime(
                     &raw mut _dummy,
                     false,
                     _i as uint32_t,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -12914,8 +12848,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setTime(
                                 _optional = true;
                                 _i = _i.wrapping_add(1);
                                 if _optional {
-                                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                                        != 0
+                                    if (_i > _num_args)
                                     {
                                         current_block_130 = 9437385368411212698;
                                     } else {
@@ -13000,7 +12933,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setTime(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -13124,8 +13057,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setDate(
                     &raw mut _dummy,
                     false,
                     _i as uint32_t,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -13169,8 +13101,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setDate(
                             } else {
                                 _i = _i.wrapping_add(1);
                                 if _optional {
-                                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                                        != 0
+                                    if (_i > _num_args)
                                     {
                                         current_block_100 = 14116432890150942211;
                                     } else {
@@ -13212,7 +13143,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setDate(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -13344,8 +13275,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setISODate(
                     &raw mut _dummy,
                     false,
                     _i as uint32_t,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -13390,8 +13320,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setISODate(
                                 _optional = true;
                                 _i = _i.wrapping_add(1);
                                 if _optional {
-                                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                                        != 0
+                                    if (_i > _num_args)
                                     {
                                         current_block_101 = 2793352396589381719;
                                     } else {
@@ -13433,7 +13362,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setISODate(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -13548,8 +13477,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setTimestamp(
                     &raw mut _dummy,
                     false,
                     _i as uint32_t,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -13561,7 +13489,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setTimestamp(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -13632,8 +13560,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setMicrosecond(
                     &raw mut _dummy,
                     false,
                     _i as uint32_t,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -13645,7 +13572,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setMicrosecond(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -13729,8 +13656,7 @@ pub unsafe extern "C" fn zim_DateTime_setMicrosecond(
                     &raw mut _dummy,
                     false,
                     _i as uint32_t,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -13742,7 +13668,7 @@ pub unsafe extern "C" fn zim_DateTime_setMicrosecond(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -14059,8 +13985,7 @@ pub unsafe extern "C" fn zif_timezone_open(
                     &raw mut tz,
                     false,
                     _i as uint32_t,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -14072,7 +13997,7 @@ pub unsafe extern "C" fn zif_timezone_open(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -14149,8 +14074,7 @@ pub unsafe extern "C" fn zim_DateTimeZone___construct(
                     &raw mut tz,
                     false,
                     _i as uint32_t,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -14162,7 +14086,7 @@ pub unsafe extern "C" fn zim_DateTimeZone___construct(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -14214,8 +14138,7 @@ unsafe extern "C" fn php_date_timezone_initialize_from_hash(
     if zval_get_type(z_timezone) as ::core::ffi::c_int != IS_STRING {
         return false_0 != 0;
     }
-    if zend_str_has_nul_byte((*z_timezone).value.str_0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+    if zend_str_has_nul_byte((*z_timezone).value.str_0)
     {
         return false_0 != 0;
     }
@@ -14277,8 +14200,7 @@ pub unsafe extern "C" fn zim_DateTimeZone___set_state(
                     false,
                     false,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -14290,7 +14212,7 @@ pub unsafe extern "C" fn zim_DateTimeZone___set_state(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -14428,9 +14350,7 @@ unsafe extern "C" fn restore_custom_datetimezone_properties(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             prop_name = __key;
             prop_val = _z;
@@ -14497,8 +14417,7 @@ pub unsafe extern "C" fn zim_DateTimeZone___unserialize(
                     false,
                     false,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -14510,7 +14429,7 @@ pub unsafe extern "C" fn zim_DateTimeZone___unserialize(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -14609,8 +14528,7 @@ pub unsafe extern "C" fn zif_timezone_name_from_abbr(
                     &raw mut abbr,
                     false,
                     _i as uint32_t,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -14655,8 +14573,7 @@ pub unsafe extern "C" fn zif_timezone_name_from_abbr(
                             } else {
                                 _i = _i.wrapping_add(1);
                                 if _optional {
-                                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                                        != 0
+                                    if (_i > _num_args)
                                     {
                                         current_block_100 = 11995618668192240200;
                                     } else {
@@ -14698,7 +14615,7 @@ pub unsafe extern "C" fn zif_timezone_name_from_abbr(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -15804,8 +15721,7 @@ pub unsafe extern "C" fn zim_DateInterval___construct(
                     &raw mut interval_string,
                     false,
                     _i as uint32_t,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -15817,7 +15733,7 @@ pub unsafe extern "C" fn zim_DateInterval___construct(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -16159,8 +16075,7 @@ pub unsafe extern "C" fn zim_DateInterval___set_state(
                     false,
                     false,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -16172,7 +16087,7 @@ pub unsafe extern "C" fn zim_DateInterval___set_state(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -16338,9 +16253,7 @@ unsafe extern "C" fn restore_custom_dateinterval_properties(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             prop_name = __key;
             prop_val = _z;
@@ -16407,8 +16320,7 @@ pub unsafe extern "C" fn zim_DateInterval___unserialize(
                     false,
                     false,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -16420,7 +16332,7 @@ pub unsafe extern "C" fn zim_DateInterval___unserialize(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -16517,8 +16429,7 @@ pub unsafe extern "C" fn zif_date_interval_create_from_date_string(
                     &raw mut time_str,
                     false,
                     _i as uint32_t,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -16530,7 +16441,7 @@ pub unsafe extern "C" fn zif_date_interval_create_from_date_string(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -16651,8 +16562,7 @@ pub unsafe extern "C" fn zim_DateInterval_createFromDateString(
                     &raw mut time_str,
                     false,
                     _i as uint32_t,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -16664,7 +16574,7 @@ pub unsafe extern "C" fn zim_DateInterval_createFromDateString(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -17186,8 +17096,7 @@ pub unsafe extern "C" fn zim_DatePeriod_createFromISO8601String(
                     &raw mut isostr_len,
                     false,
                     _i as uint32_t,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -17236,7 +17145,7 @@ pub unsafe extern "C" fn zim_DatePeriod_createFromISO8601String(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -17371,8 +17280,7 @@ pub unsafe extern "C" fn zim_DatePeriod___construct(
     } else {
         if (*php_date_obj_from_obj((*start).value.obj as *mut zend_object))
             .time
-            .is_null() as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+            .is_null()
         {
             date_throw_uninitialized_error(date_ce_interface);
             return;
@@ -17380,8 +17288,7 @@ pub unsafe extern "C" fn zim_DatePeriod___construct(
         if php_zend_type_core::ptr_is_present(end.is_null()) {
             if (*php_date_obj_from_obj((*end).value.obj as *mut zend_object))
                 .time
-                .is_null() as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+                .is_null()
             {
                 date_throw_uninitialized_error(date_ce_interface);
                 return;
@@ -17714,8 +17621,7 @@ pub unsafe extern "C" fn zif_timezone_identifiers_list(
                     &raw mut _dummy,
                     false,
                     _i as uint32_t,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -17763,7 +17669,7 @@ pub unsafe extern "C" fn zif_timezone_identifiers_list(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -18021,8 +17927,7 @@ pub unsafe extern "C" fn zif_date_default_timezone_set(
                     &raw mut zone_len,
                     false,
                     _i as uint32_t,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -18034,7 +17939,7 @@ pub unsafe extern "C" fn zif_date_default_timezone_set(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -18160,8 +18065,7 @@ unsafe extern "C" fn php_do_date_sunrise_sunset(
                     &raw mut _dummy,
                     false,
                     _i as uint32_t,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -18206,8 +18110,7 @@ unsafe extern "C" fn php_do_date_sunrise_sunset(
                             } else {
                                 _i = _i.wrapping_add(1);
                                 if _optional {
-                                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                                        != 0
+                                    if (_i > _num_args)
                                     {
                                         current_block_187 = 12717620301112128284;
                                     } else {
@@ -18354,7 +18257,7 @@ unsafe extern "C" fn php_do_date_sunrise_sunset(
                                                                                 &raw mut gmt_offset_is_null,
                                                                                 true,
                                                                                 _i as uint32_t,
-                                                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                            )
                                                                             {
                                                                                 _expected_type = (if true {
                                                                                     Z_EXPECTED_DOUBLE_OR_NULL as ::core::ffi::c_int
@@ -18381,7 +18284,7 @@ unsafe extern "C" fn php_do_date_sunrise_sunset(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -18588,8 +18491,7 @@ pub unsafe extern "C" fn zif_date_sun_info(
                     &raw mut _dummy,
                     false,
                     _i as uint32_t,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -18633,8 +18535,7 @@ pub unsafe extern "C" fn zif_date_sun_info(
                             } else {
                                 _i = _i.wrapping_add(1);
                                 if _optional {
-                                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                                        != 0
+                                    if (_i > _num_args)
                                     {
                                         current_block_99 = 7739940392431776979;
                                     } else {
@@ -18676,7 +18577,7 @@ pub unsafe extern "C" fn zif_date_sun_info(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -19216,8 +19117,7 @@ pub unsafe extern "C" fn zim_DatePeriod___set_state(
                     false,
                     false,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -19229,7 +19129,7 @@ pub unsafe extern "C" fn zim_DatePeriod___set_state(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }
@@ -19374,9 +19274,7 @@ unsafe extern "C" fn restore_custom_dateperiod_properties(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             prop_name = __key;
             prop_val = _z;
@@ -19443,8 +19341,7 @@ pub unsafe extern "C" fn zim_DatePeriod___unserialize(
                     false,
                     false,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -19456,7 +19353,7 @@ pub unsafe extern "C" fn zim_DatePeriod___unserialize(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }

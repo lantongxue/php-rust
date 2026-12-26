@@ -2276,8 +2276,6 @@ unsafe extern "C" fn zend_parse_arg_bool_ex(
     {
         *dest = true;
     } else if (zval_get_type(arg) as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         *dest = false;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -6035,8 +6033,7 @@ pub unsafe extern "C" fn zim_RecursiveDirectoryIterator_hasChildren(
                     &raw mut _dummy,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -6048,7 +6045,7 @@ pub unsafe extern "C" fn zim_RecursiveDirectoryIterator_hasChildren(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
@@ -7498,8 +7495,7 @@ unsafe extern "C" fn spl_csv_enclosure_param_handling(
                 b"the $escape parameter must be provided, as its default value will change, either explicitly or via SplFileObject::setCsvControl()\0"
                     as *const u8 as *const ::core::ffi::c_char,
             );
-            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
             {
                 return PHP_CSV_ESCAPE_ERROR;
             }
@@ -8088,8 +8084,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fwrite(
                     &raw mut str_len,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -8138,7 +8133,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fwrite(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }

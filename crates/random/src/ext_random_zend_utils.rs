@@ -1008,9 +1008,7 @@ pub unsafe extern "C" fn php_random_bytes_insecure_for_zend(
             if !((t[0 as ::core::ffi::c_int as usize] == 0 as uint64_t
                 && t[1 as ::core::ffi::c_int as usize] == 0 as uint64_t
                 && t[2 as ::core::ffi::c_int as usize] == 0 as uint64_t
-                && t[3 as ::core::ffi::c_int as usize] == 0 as uint64_t)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+                && t[3 as ::core::ffi::c_int as usize] == 0 as uint64_t))
             {
                 break;
             }

@@ -2493,7 +2493,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -3305,14 +3305,12 @@ pub unsafe extern "C" fn zif_mime_content_type(
     match zval_get_type(path_or_stream) as ::core::ffi::c_int {
         IS_STRING => {
             path = (*path_or_stream).value.str_0;
-            if (php_zend_type_core::value_is_zero((*path).len)) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            if (php_zend_type_core::value_is_zero((*path).len))
             {
                 zend_argument_must_not_be_empty_error(1 as uint32_t);
                 return;
             }
-            if zend_str_has_nul_byte(path) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            if zend_str_has_nul_byte(path)
             {
                 zend_argument_type_error(
                     1 as uint32_t,
@@ -3354,7 +3352,7 @@ pub unsafe extern "C" fn zif_mime_content_type(
         return;
     }
     if (magic_load(magic as magic_t, ::core::ptr::null::<::core::ffi::c_char>())
-        == -(1 as ::core::ffi::c_int)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        == -(1 as ::core::ffi::c_int))
     {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),

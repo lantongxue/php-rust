@@ -2108,8 +2108,7 @@ pub unsafe extern "C" fn phpdbg_vprint(
         phpdbg_globals.err_buf.msglen = msglen;
         return msglen;
     }
-    if (msglen == 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+    if (msglen == 0 as ::core::ffi::c_int)
     {
         len = 0 as ::core::ffi::c_int;
     } else {

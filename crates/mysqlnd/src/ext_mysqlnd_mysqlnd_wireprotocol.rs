@@ -4036,7 +4036,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -4102,7 +4102,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -4147,7 +4147,7 @@ unsafe extern "C" fn zend_string_finit(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -4321,7 +4321,7 @@ pub unsafe extern "C" fn php_mysqlnd_net_field_length(
     mut remaining_size: size_t,
 ) -> zend_ulong {
     let mut p: *const zend_uchar = *packet;
-    if (php_zend_type_core::value_is_zero(remaining_size)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_zero(remaining_size)) {
         return MYSQLND_INVALID_NET_FIELD_LENGTH;
     }
     if (*p as ::core::ffi::c_int) < 251 as ::core::ffi::c_int {
@@ -4334,7 +4334,7 @@ pub unsafe extern "C" fn php_mysqlnd_net_field_length(
             return MYSQLND_NULL_LENGTH;
         }
         252 => {
-            if (remaining_size >= 3 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (remaining_size >= 3 as size_t) {
                 *packet = (*packet).offset(3 as ::core::ffi::c_int as isize);
                 return (*p
                     .offset(1 as ::core::ffi::c_int as isize)
@@ -4350,7 +4350,7 @@ pub unsafe extern "C" fn php_mysqlnd_net_field_length(
             return MYSQLND_INVALID_NET_FIELD_LENGTH;
         }
         253 => {
-            if (remaining_size >= 4 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (remaining_size >= 4 as size_t) {
                 *packet = (*packet).offset(4 as ::core::ffi::c_int as isize);
                 return (*p
                     .offset(1 as ::core::ffi::c_int as isize)
@@ -4371,7 +4371,7 @@ pub unsafe extern "C" fn php_mysqlnd_net_field_length(
             return MYSQLND_INVALID_NET_FIELD_LENGTH;
         }
         _ => {
-            if (remaining_size >= 9 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (remaining_size >= 9 as size_t) {
                 *packet = (*packet).offset(9 as ::core::ffi::c_int as isize);
                 return (*p
                     .offset(1 as ::core::ffi::c_int as isize)
@@ -4411,7 +4411,7 @@ pub unsafe extern "C" fn php_mysqlnd_net_field_length_ll(
     };
     result.has_value = false_0 != 0;
     result.value = 0 as uint64_t;
-    if (php_zend_type_core::value_is_zero(remaining_size)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_zero(remaining_size)) {
         return result;
     }
     if (*p as ::core::ffi::c_int) < 251 as ::core::ffi::c_int {
@@ -4428,7 +4428,7 @@ pub unsafe extern "C" fn php_mysqlnd_net_field_length_ll(
             return result;
         }
         252 => {
-            if (remaining_size >= 3 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (remaining_size >= 3 as size_t) {
                 *packet = (*packet).offset(3 as ::core::ffi::c_int as isize);
                 result.value = (*p
                     .offset(1 as ::core::ffi::c_int as isize)
@@ -4445,7 +4445,7 @@ pub unsafe extern "C" fn php_mysqlnd_net_field_length_ll(
             return result;
         }
         253 => {
-            if (remaining_size >= 4 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (remaining_size >= 4 as size_t) {
                 *packet = (*packet).offset(4 as ::core::ffi::c_int as isize);
                 result.value =
                     (*p.offset(1 as ::core::ffi::c_int as isize)
@@ -4467,7 +4467,7 @@ pub unsafe extern "C" fn php_mysqlnd_net_field_length_ll(
             return result;
         }
         _ => {
-            if (remaining_size >= 9 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (remaining_size >= 9 as size_t) {
                 *packet = (*packet).offset(9 as ::core::ffi::c_int as isize);
                 result.value =
                     ((*p.offset(1 as ::core::ffi::c_int as isize)
@@ -4965,8 +4965,7 @@ unsafe extern "C" fn php_mysqlnd_greet_read(
         return FAIL;
     }
     if ((p.offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
-        > (*packet).header.size) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        > (*packet).header.size)
     {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -4983,8 +4982,7 @@ unsafe extern "C" fn php_mysqlnd_greet_read(
         (*packet).protocol_version = *(p as *mut uint8_t);
         p = p.offset(1);
         if ((p.offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
-            > (*packet).header.size) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+            > (*packet).header.size)
         {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -5770,9 +5768,7 @@ unsafe extern "C" fn php_mysqlnd_auth_write(
                 {
                     _z = (*_z).value.zv as *mut zval;
                 }
-                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0)
+                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
                 {
                     key = (*_p).key as *mut zend_string;
                     entry_value = _z;
@@ -5816,9 +5812,7 @@ unsafe extern "C" fn php_mysqlnd_auth_write(
                     {
                         _z_0 = (*_z_0).value.zv as *mut zval;
                     }
-                    if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0)
+                    if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
                     {
                         key_0 = (*_p_0).key as *mut zend_string;
                         entry_value_0 = _z_0;
@@ -5917,8 +5911,7 @@ unsafe extern "C" fn php_mysqlnd_auth_response_read(
         return FAIL;
     }
     if ((p.offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
-        > (*packet).header.size) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        > (*packet).header.size)
     {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -5931,8 +5924,7 @@ unsafe extern "C" fn php_mysqlnd_auth_response_read(
         (*packet).response_code = *(p as *mut uint8_t);
         p = p.offset(1);
         if ((p.offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
-            > (*packet).header.size) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+            > (*packet).header.size)
         {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -6065,8 +6057,6 @@ unsafe extern "C" fn php_mysqlnd_auth_response_read(
                         if ((p.offset_from(begin) as ::core::ffi::c_long as size_t)
                             .wrapping_add(4 as size_t)
                             > (*packet).header.size)
-                            as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
                         {
                             php_error_docref(
                                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -6281,8 +6271,7 @@ unsafe extern "C" fn php_mysqlnd_ok_read(
         return FAIL;
     }
     if ((p.offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
-        > (*packet).header.size) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        > (*packet).header.size)
     {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -6295,8 +6284,7 @@ unsafe extern "C" fn php_mysqlnd_ok_read(
         (*packet).field_count = *(p as *mut uint8_t);
         p = p.offset(1);
         if ((p.offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
-            > (*packet).header.size) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+            > (*packet).header.size)
         {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -6507,8 +6495,7 @@ unsafe extern "C" fn php_mysqlnd_eof_read(
         return FAIL;
     }
     if ((p.offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
-        > (*packet).header.size) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        > (*packet).header.size)
     {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -6521,8 +6508,7 @@ unsafe extern "C" fn php_mysqlnd_eof_read(
         (*packet).field_count = *(p as *mut uint8_t);
         p = p.offset(1);
         if ((p.offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
-            > (*packet).header.size) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+            > (*packet).header.size)
         {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -6755,8 +6741,7 @@ unsafe extern "C" fn php_mysqlnd_rset_header_read(
         return FAIL;
     }
     if ((p.offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
-        > (*packet).header.size) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        > (*packet).header.size)
     {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -6768,8 +6753,7 @@ unsafe extern "C" fn php_mysqlnd_rset_header_read(
     } else if ERROR_MARKER == *p as ::core::ffi::c_int {
         p = p.offset(1);
         if ((p.offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
-            > (*packet).header.size) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+            > (*packet).header.size)
         {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -7029,8 +7013,7 @@ unsafe extern "C" fn php_mysqlnd_rset_field_read(
         return PASS;
     }
     if ((p.offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
-        > (*packet).header.size) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        > (*packet).header.size)
     {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -7042,8 +7025,7 @@ unsafe extern "C" fn php_mysqlnd_rset_field_read(
     } else if ERROR_MARKER == *p as ::core::ffi::c_int {
         p = p.offset(1);
         if ((p.offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
-            > (*packet).header.size) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+            > (*packet).header.size)
         {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -7093,8 +7075,6 @@ unsafe extern "C" fn php_mysqlnd_rset_field_read(
         if (len_0
             > ((*packet).header.size as zend_ulong)
                 .wrapping_sub(p.offset_from(begin) as ::core::ffi::c_long as zend_ulong))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
         {
             current_block = 3995750950851937307;
         } else {
@@ -7119,8 +7099,6 @@ unsafe extern "C" fn php_mysqlnd_rset_field_read(
             if (len_1
                 > ((*packet).header.size as zend_ulong)
                     .wrapping_sub(p.offset_from(begin) as ::core::ffi::c_long as zend_ulong))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
             {
                 current_block = 3995750950851937307;
             } else {
@@ -7145,8 +7123,6 @@ unsafe extern "C" fn php_mysqlnd_rset_field_read(
                 if (len_2
                     > ((*packet).header.size as zend_ulong)
                         .wrapping_sub(p.offset_from(begin) as ::core::ffi::c_long as zend_ulong))
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
                 {
                     current_block = 3995750950851937307;
                 } else {
@@ -7172,7 +7148,7 @@ unsafe extern "C" fn php_mysqlnd_rset_field_read(
                         > ((*packet).header.size as zend_ulong)
                             .wrapping_sub(
                                 p.offset_from(begin) as ::core::ffi::c_long as zend_ulong,
-                            )) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            ))
                     {
                         current_block = 3995750950851937307;
                     } else {
@@ -7201,7 +7177,7 @@ unsafe extern "C" fn php_mysqlnd_rset_field_read(
                             > ((*packet).header.size as zend_ulong)
                                 .wrapping_sub(
                                     p.offset_from(begin) as ::core::ffi::c_long as zend_ulong,
-                                )) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                ))
                         {
                             current_block = 3995750950851937307;
                         } else {
@@ -7230,7 +7206,7 @@ unsafe extern "C" fn php_mysqlnd_rset_field_read(
                                 > ((*packet).header.size as zend_ulong)
                                     .wrapping_sub(
                                         p.offset_from(begin) as ::core::ffi::c_long as zend_ulong,
-                                    )) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                    ))
                             {
                                 current_block = 3995750950851937307;
                             } else {
@@ -7247,7 +7223,6 @@ unsafe extern "C" fn php_mysqlnd_rset_field_read(
                                     (*meta).org_name_length = 0 as ::core::ffi::c_uint;
                                 }
                                 if (12 as ::core::ffi::c_int != *p as ::core::ffi::c_int)
-                                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                                 {
                                     DBG_ERR_FMT(
                                         b"Protocol error. Server sent false length. Expected 12 got %d\0"
@@ -7354,7 +7329,6 @@ unsafe extern "C" fn php_mysqlnd_rset_field_read(
                                     root_ptr = (*meta).root;
                                     (*meta).root_len = total_len;
                                     if ((*meta).name_length != 0 as ::core::ffi::c_uint)
-                                        as ::core::ffi::c_int as ::core::ffi::c_long != 0
                                     {
                                         (*meta).sname = zend_string_init_interned
                                             .expect(
@@ -7525,8 +7499,6 @@ unsafe extern "C" fn php_mysqlnd_read_row_ex(
     *data_size = 0 as size_t;
     if (FAIL as ::core::ffi::c_int as ::core::ffi::c_uint
         == mysqlnd_read_header(pfc, vio, &raw mut header, stats, error_info) as ::core::ffi::c_uint)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         ret = FAIL;
         (*(*connection_state).m)
@@ -7556,8 +7528,6 @@ unsafe extern "C" fn php_mysqlnd_read_row_ex(
                 error_info,
             );
             if (PASS as ::core::ffi::c_int as ::core::ffi::c_uint != ret as ::core::ffi::c_uint)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
             {
                 DBG_ERR(b"Empty row packet body\0" as *const u8 as *const ::core::ffi::c_char);
                 (*(*connection_state).m)
@@ -7603,8 +7573,6 @@ unsafe extern "C" fn php_mysqlnd_read_row_ex(
             error_info,
         );
         if (PASS as ::core::ffi::c_int as ::core::ffi::c_uint != ret as ::core::ffi::c_uint)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
         {
             DBG_ERR(b"Empty row packet body\0" as *const u8 as *const ::core::ffi::c_char);
             (*(*connection_state).m)
@@ -8372,8 +8340,7 @@ unsafe extern "C" fn php_mysqlnd_prepare_read(
         return FAIL;
     }
     if ((p.offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
-        > (*packet).header.size) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        > (*packet).header.size)
     {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -8387,8 +8354,7 @@ unsafe extern "C" fn php_mysqlnd_prepare_read(
         (*packet).error_code = *(p as *mut uint8_t) as ::core::ffi::c_uchar;
         p = p.offset(1);
         if ((p.offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
-            > (*packet).header.size) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+            > (*packet).header.size)
         {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -8427,8 +8393,7 @@ unsafe extern "C" fn php_mysqlnd_prepare_read(
                 return FAIL;
             }
             if ((p.offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(8 as size_t)
-                > (*packet).header.size) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+                > (*packet).header.size)
             {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
@@ -8555,8 +8520,7 @@ unsafe extern "C" fn php_mysqlnd_chg_user_read(
         return FAIL;
     }
     if ((p.offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
-        > (*packet).header.size) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        > (*packet).header.size)
     {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -8586,8 +8550,7 @@ unsafe extern "C" fn php_mysqlnd_chg_user_read(
             );
         }
         if ((p.offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
-            > (*packet).header.size) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+            > (*packet).header.size)
         {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -8759,8 +8722,7 @@ unsafe extern "C" fn php_mysqlnd_sha256_pk_request_response_read(
         return FAIL;
     }
     if ((p.offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
-        > (*packet).header.size) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        > (*packet).header.size)
     {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -8772,8 +8734,7 @@ unsafe extern "C" fn php_mysqlnd_sha256_pk_request_response_read(
     } else {
         p = p.offset(1);
         if ((p.offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
-            > (*packet).header.size) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+            > (*packet).header.size)
         {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -8842,9 +8803,7 @@ unsafe extern "C" fn php_mysqlnd_cached_sha2_result_write(
     use_heap = ((4 as size_t)
         .wrapping_add((*packet).password_len)
         .wrapping_add(1 as size_t)
-        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0;
+        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t);
     let mut buffer: *mut zend_uchar = (if php_zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
         if false {
             if (4 as size_t)
@@ -9129,8 +9088,7 @@ unsafe extern "C" fn php_mysqlnd_cached_sha2_result_read(
         return FAIL;
     }
     if ((p.offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
-        > (*packet).header.size) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        > (*packet).header.size)
     {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -9143,8 +9101,7 @@ unsafe extern "C" fn php_mysqlnd_cached_sha2_result_read(
         (*packet).response_code = *(p as *mut uint8_t);
         p = p.offset(1);
         if ((p.offset_from(begin) as ::core::ffi::c_long as size_t).wrapping_add(1 as size_t)
-            > (*packet).header.size) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+            > (*packet).header.size)
         {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),

@@ -3380,9 +3380,7 @@ pub unsafe extern "C" fn php_output_handler_start(
             .arPacked
             .offset((*__ht).nNumUsed as isize);
         while _z != _end {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 conflict = ::core::mem::transmute::<
                     *mut ::core::ffi::c_void,

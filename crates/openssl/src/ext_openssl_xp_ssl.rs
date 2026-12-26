@@ -2940,7 +2940,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -3035,7 +3035,6 @@ unsafe extern "C" fn zend_hash_num_elements(mut ht: *const HashTable) -> uint32_
 #[inline(always)]
 unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
     return if (zval_get_type(op) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         (*op).value.lval
     } else {
@@ -3045,7 +3044,6 @@ unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
 #[inline(always)]
 unsafe extern "C" fn zval_try_get_string(mut op: *mut zval) -> *mut zend_string {
     if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut ret: *mut zend_string = zend_string_copy(
             (*op).value.str_0 as *mut zend_string,
@@ -3408,8 +3406,7 @@ unsafe extern "C" fn php_openssl_is_http_stream_talking_to_iis(
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 tmp = _z;
                 if (*(*tmp).value.str_0).len
@@ -3739,8 +3736,7 @@ unsafe extern "C" fn php_openssl_x509_fingerprint_match(
                     _z = (*_z).value.zv as *mut zval;
                 }
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 key = __key;
                 current = _z;
@@ -5449,8 +5445,7 @@ unsafe extern "C" fn php_openssl_enable_server_sni(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             key_index = __h;
             key = __key;
@@ -5465,7 +5460,6 @@ unsafe extern "C" fn php_openssl_enable_server_sni(
                 return FAILURE;
             }
             if (zval_get_type(current) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 current = &raw mut (*(*current).value.ref_0).val as *mut zval;
             }
@@ -5496,8 +5490,7 @@ unsafe extern "C" fn php_openssl_enable_server_sni(
                     return FAILURE;
                 }
                 local_cert_str = zval_try_get_string(local_cert as *mut zval);
-                if php_zend_type_core::ptr_is_absent(local_cert_str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                if php_zend_type_core::ptr_is_absent(local_cert_str.is_null())
                 {
                     return FAILURE;
                 }
@@ -5537,8 +5530,7 @@ unsafe extern "C" fn php_openssl_enable_server_sni(
                     return FAILURE;
                 }
                 local_pk_str = zval_try_get_string(local_pk as *mut zval);
-                if php_zend_type_core::ptr_is_absent(local_pk_str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                if php_zend_type_core::ptr_is_absent(local_pk_str.is_null())
                 {
                     return FAILURE;
                 }
@@ -6329,7 +6321,6 @@ unsafe extern "C" fn php_openssl_set_blocking(
 ) -> zend_result {
     let mut result: zend_result = php_set_sock_blocking((*sslsock).s.socket, php_zend_type_core::value_is_nonzero(block));
     if (SUCCESS as ::core::ffi::c_int == result as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         (*sslsock).s.is_blocked = php_zend_type_core::value_is_nonzero(block);
     }

@@ -2633,7 +2633,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2698,7 +2698,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -3591,8 +3591,7 @@ pub unsafe extern "C" fn http_context_headers(
                 );
             let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
             while php_zend_type_core::value_is_positive(_count) {
-                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
                 {
                     value = _z;
                     if zval_get_type(value) as ::core::ffi::c_int == IS_STRING
@@ -4762,7 +4761,6 @@ pub unsafe extern "C" fn make_http_soap_request(
                         &raw mut nonce as *mut ::core::ffi::c_void,
                         ::core::mem::size_of::<[::core::ffi::c_uchar; 16]>() as size_t,
                     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
-                        as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
                         (*(&raw mut (*(*this_ptr).value.obj).properties_table
                             as *mut zval)
@@ -5704,7 +5702,6 @@ pub unsafe extern "C" fn make_http_soap_request(
             let mut __zv: *mut zval = cookies_0;
             let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
             if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 let mut __arr: *mut zend_array = zend_array_dup(_arr) as *mut zend_array;
                 let mut __z_8: *mut zval = __zv;
@@ -6941,8 +6938,7 @@ unsafe extern "C" fn get_http_body(
                     false_0 != 0,
                     true_0 != 0,
                 ) as *mut zend_string;
-                if php_zend_type_core::ptr_is_absent(new_http_buf_0.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                if php_zend_type_core::ptr_is_absent(new_http_buf_0.is_null())
                 {
                     zend_string_release_ex(http_buf as *mut zend_string, false_0 != 0);
                     return ::core::ptr::null_mut::<zend_string>();
@@ -7005,7 +7001,6 @@ unsafe extern "C" fn get_http_headers(mut stream: *mut php_stream) -> *mut zend_
         );
         if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             break;
         }

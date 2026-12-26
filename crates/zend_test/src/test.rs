@@ -3411,7 +3411,6 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
         *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.lval;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -3446,12 +3445,10 @@ unsafe extern "C" fn zend_parse_arg_number_or_str(
     if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int
         || zval_get_type(arg) as ::core::ffi::c_int == 5 as ::core::ffi::c_int
         || zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = arg;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<zval>();
     } else {
@@ -3468,7 +3465,6 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
     mut frameless: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.str_0 as *mut zend_string;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -3523,8 +3519,7 @@ unsafe extern "C" fn zend_parse_arg_path_str(
 ) -> bool {
     if !zend_parse_arg_str(arg, dest, check_null, arg_num)
         || php_zend_type_core::ptr_is_present((*dest).is_null())
-            && zend_str_has_nul_byte(*dest) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            && zend_str_has_nul_byte(*dest)
     {
         return false;
     }
@@ -3542,7 +3537,6 @@ unsafe extern "C" fn zend_parse_arg_iterable(
     }
     if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<zval>();
         return true;
@@ -3557,15 +3551,12 @@ unsafe extern "C" fn zend_parse_arg_array(
     mut or_object: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 7 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || php_zend_type_core::value_is_nonzero(or_object as ::core::ffi::c_int)
             && (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = arg;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<zval>();
     } else {
@@ -3582,21 +3573,18 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
     mut separate: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 7 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.arr as *mut HashTable;
     } else if php_zend_type_core::value_is_nonzero(or_object as ::core::ffi::c_int)
         && (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut zobj: *mut zend_object = (*arg).value.obj as *mut zend_object;
         if php_zend_type_core::value_is_nonzero(separate as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present((*zobj).properties.is_null())
             && (zend_gc_refcount(&raw mut (*(*zobj).properties).gc) > 1 as uint32_t)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if (zval_gc_flags((*(*zobj).properties).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
-                == 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                == 0)
             {
                 zend_gc_delref(&raw mut (*(*zobj).properties).gc);
             }
@@ -3607,7 +3595,6 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
             .expect("non-null function pointer")(zobj);
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<HashTable>();
     } else {
@@ -3623,16 +3610,13 @@ unsafe extern "C" fn zend_parse_arg_obj(
     mut check_null: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
         && (php_zend_type_core::ptr_is_absent(ce.is_null())
             || (instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int
-                != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+                != 0 as ::core::ffi::c_int))
     {
         *dest = (*arg).value.obj as *mut zend_object;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<zend_object>();
     } else {
@@ -3647,12 +3631,10 @@ unsafe extern "C" fn zend_parse_arg_resource(
     mut check_null: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 9 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = arg;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<zval>();
     } else {
@@ -3671,7 +3653,6 @@ unsafe extern "C" fn zend_parse_arg_func(
 ) -> bool {
     if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         (*dest_fci).size = 0 as size_t;
         (*dest_fcc).function_handler = ::core::ptr::null_mut::<zend_function>();
@@ -3701,7 +3682,6 @@ unsafe extern "C" fn zend_parse_arg_zval_deref(
 ) {
     *dest = if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         ::core::ptr::null_mut::<zval>()
     } else {
@@ -3718,7 +3698,6 @@ unsafe extern "C" fn zend_parse_arg_obj_or_str(
     mut arg_num: uint32_t,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         if php_zend_type_core::ptr_is_absent(base_ce.is_null())
             || instanceof_function((*(*arg).value.obj).ce, base_ce) as ::core::ffi::c_int
@@ -4071,7 +4050,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -4181,12 +4160,12 @@ unsafe extern "C" fn zend_call_stack_limit(
     mut size: size_t,
     mut reserved_size: size_t,
 ) -> *mut ::core::ffi::c_void {
-    if (size > base as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (size > base as size_t) {
         return ::core::ptr::null_mut::<::core::ffi::c_void>();
     }
     base = (base as *mut int8_t).offset(-(size as isize)) as *mut ::core::ffi::c_void;
     if ((18446744073709551615 as uintptr_t).wrapping_sub(base as uintptr_t)
-        < reserved_size as uintptr_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        < reserved_size as uintptr_t)
     {
         return UINTPTR_MAX as *mut ::core::ffi::c_void;
     }
@@ -4732,7 +4711,7 @@ unsafe extern "C" fn zif_zend_test_erealloc_block_size(
                     &raw mut _dummy,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -4743,8 +4722,7 @@ unsafe extern "C" fn zif_zend_test_erealloc_block_size(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_70 = 9437375157805982253;
                         } else {
@@ -4764,7 +4742,7 @@ unsafe extern "C" fn zif_zend_test_erealloc_block_size(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -5020,7 +4998,7 @@ unsafe extern "C" fn zif_zend_test_emalloc(
                     &raw mut _dummy,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -5168,7 +5146,7 @@ unsafe extern "C" fn zif_zend_test_callback(
                     false,
                     &raw mut _error,
                     true,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_absent(_error.is_null()) {
                         _expected_type = (if false {
@@ -5307,7 +5285,7 @@ unsafe extern "C" fn zif_zend_string_or_object(
                     &raw mut str,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_OBJECT_OR_STRING_OR_NULL as ::core::ffi::c_int
@@ -5403,7 +5381,7 @@ unsafe extern "C" fn zif_zend_string_or_object_or_null(
                     &raw mut str,
                     true,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if true {
                         Z_EXPECTED_OBJECT_OR_STRING_OR_NULL as ::core::ffi::c_int
@@ -5502,7 +5480,7 @@ unsafe extern "C" fn zif_zend_string_or_stdclass(
                     &raw mut str,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(zend_standard_class_def.is_null()) {
                         _error = &raw mut (*(*zend_standard_class_def).name).val
@@ -5608,7 +5586,7 @@ unsafe extern "C" fn zif_zend_test_compile_string(
                     &raw mut source_string,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -5619,8 +5597,7 @@ unsafe extern "C" fn zif_zend_test_compile_string(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_99 = 15447629348493591490;
                         } else {
@@ -5639,7 +5616,7 @@ unsafe extern "C" fn zif_zend_test_compile_string(
                                 &raw mut filename,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -5671,7 +5648,7 @@ unsafe extern "C" fn zif_zend_test_compile_string(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -5993,7 +5970,7 @@ unsafe extern "C" fn zif_zend_string_or_stdclass_or_null(
                     &raw mut str,
                     true,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(zend_standard_class_def.is_null()) {
                         _error = &raw mut (*(*zend_standard_class_def).name).val
@@ -6099,7 +6076,7 @@ unsafe extern "C" fn zif_zend_number_or_string(
                     &raw mut input,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_NUMBER_OR_STRING_OR_NULL as ::core::ffi::c_int
@@ -6202,7 +6179,7 @@ unsafe extern "C" fn zif_zend_number_or_string_or_null(
                     &raw mut input,
                     true,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if true {
                         Z_EXPECTED_NUMBER_OR_STRING_OR_NULL as ::core::ffi::c_int
@@ -6310,7 +6287,7 @@ unsafe extern "C" fn zif_zend_weakmap_attach(
                     &raw mut obj,
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_OBJECT_OR_NULL as ::core::ffi::c_int
@@ -6321,8 +6298,7 @@ unsafe extern "C" fn zif_zend_weakmap_attach(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_69 = 777662472977924419;
                         } else {
@@ -6418,7 +6394,7 @@ unsafe extern "C" fn zif_zend_weakmap_remove(
                     &raw mut obj,
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_OBJECT_OR_NULL as ::core::ffi::c_int
@@ -6557,7 +6533,7 @@ unsafe extern "C" fn zif_zend_iterable(
                     _arg,
                     &raw mut arg1,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_ITERABLE_OR_NULL as ::core::ffi::c_int
@@ -6569,8 +6545,7 @@ unsafe extern "C" fn zif_zend_iterable(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_71 = 17239133558811367971;
                         } else {
@@ -6588,7 +6563,7 @@ unsafe extern "C" fn zif_zend_iterable(
                                 _arg,
                                 &raw mut arg2,
                                 true,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if true {
                                     Z_EXPECTED_ITERABLE_OR_NULL as ::core::ffi::c_int
@@ -6665,7 +6640,7 @@ unsafe extern "C" fn zif_zend_iterable_legacy(
                     _arg,
                     &raw mut arg1,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_ITERABLE_OR_NULL as ::core::ffi::c_int
@@ -6677,8 +6652,7 @@ unsafe extern "C" fn zif_zend_iterable_legacy(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_71 = 17239133558811367971;
                         } else {
@@ -6696,7 +6670,7 @@ unsafe extern "C" fn zif_zend_iterable_legacy(
                                 _arg,
                                 &raw mut arg2,
                                 true,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if true {
                                     Z_EXPECTED_ITERABLE_OR_NULL as ::core::ffi::c_int
@@ -6827,7 +6801,7 @@ unsafe extern "C" fn zif_zend_call_method(
                             &raw mut method_name,
                             false,
                             _i,
-                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                        )
                         {
                             _expected_type = (if false {
                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -6989,7 +6963,7 @@ unsafe extern "C" fn zif_zend_object_init_with_constructor(
                     &raw mut ce,
                     _i,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                 } else {
@@ -7098,14 +7072,13 @@ unsafe extern "C" fn zif_zend_object_init_with_constructor_array(
                     &raw mut ce,
                     _i,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_69 = 7385833325316299293;
                         } else {
@@ -7125,7 +7098,7 @@ unsafe extern "C" fn zif_zend_object_init_with_constructor_array(
                                 false,
                                 false,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -7226,7 +7199,7 @@ unsafe extern "C" fn zif_zend_call_method_if_exists(
                     &raw mut obj,
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_OBJECT_OR_NULL as ::core::ffi::c_int
@@ -7237,8 +7210,7 @@ unsafe extern "C" fn zif_zend_call_method_if_exists(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_81 = 15587532755333643506;
                         } else {
@@ -7257,7 +7229,7 @@ unsafe extern "C" fn zif_zend_call_method_if_exists(
                                 &raw mut method_name,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -7390,7 +7362,7 @@ unsafe extern "C" fn zif_zend_test_zend_ini_parse_quantity(
                     &raw mut str,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -7476,7 +7448,7 @@ unsafe extern "C" fn zif_zend_test_zend_ini_parse_uquantity(
                     &raw mut str,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -7581,7 +7553,7 @@ unsafe extern "C" fn zif_zend_test_is_string_marked_as_valid_utf8(
                     &raw mut str,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -7708,7 +7680,7 @@ unsafe extern "C" fn zif_zend_test_parameter_with_attribute(
                     &raw mut parameter,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -7930,7 +7902,7 @@ unsafe extern "C" fn zif_zend_test_crash(
                     &raw mut message,
                     true,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if true {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -8014,7 +7986,7 @@ unsafe extern "C" fn zif_zend_test_uri_parser(
                     &raw mut uri_string,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -8025,8 +7997,7 @@ unsafe extern "C" fn zif_zend_test_uri_parser(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_70 = 4746626699541760585;
                         } else {
@@ -8045,7 +8016,7 @@ unsafe extern "C" fn zif_zend_test_uri_parser(
                                 &raw mut parser_name,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -8489,7 +8460,7 @@ unsafe extern "C" fn zif_zend_test_raise_and_throw(
                     &raw mut _dummy,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -8660,7 +8631,6 @@ unsafe extern "C" fn zif_zend_test_fill_packed_array(
                     let mut __zv: *mut zval = _zv;
                     let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
                     if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t)
-                        as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
                         let mut __arr: *mut zend_array = zend_array_dup(_arr)
                             as *mut zend_array;
@@ -8676,7 +8646,7 @@ unsafe extern "C" fn zif_zend_test_fill_packed_array(
                     false,
                     false,
                     true,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -8862,7 +8832,7 @@ unsafe extern "C" fn zif_zend_test_cast_fread(
                     _arg,
                     &raw mut stream_zv,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
@@ -8983,7 +8953,7 @@ unsafe extern "C" fn zif_zend_test_is_zend_ptr(
                     &raw mut _dummy,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -9064,7 +9034,7 @@ unsafe extern "C" fn zif_zend_test_log_err_debug(
                     &raw mut str,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -9197,7 +9167,7 @@ unsafe extern "C" fn zif_zend_test_handle_post_data(
                     _arg,
                     &raw mut stream_zv,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
@@ -9208,8 +9178,7 @@ unsafe extern "C" fn zif_zend_test_handle_post_data(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_102 = 8140372313878014523;
                         } else {
@@ -9229,7 +9198,7 @@ unsafe extern "C" fn zif_zend_test_handle_post_data(
                                 &raw mut content_type_len,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -9261,7 +9230,7 @@ unsafe extern "C" fn zif_zend_test_handle_post_data(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -9459,7 +9428,7 @@ unsafe extern "C" fn zif_zend_test_set_local_var(
                     &raw mut name,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -9470,8 +9439,7 @@ unsafe extern "C" fn zif_zend_test_set_local_var(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_69 = 777662472977924419;
                         } else {
@@ -9545,7 +9513,6 @@ unsafe extern "C" fn zend_test_class_method_get(
             zend_internal_function,
         >();
         if php_zend_type_core::ptr_is_absent(executor_globals.trampoline.common.function_name.is_null())
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             fptr = &raw mut executor_globals.trampoline as *mut zend_internal_function;
         } else {
@@ -9724,7 +9691,6 @@ unsafe extern "C" fn zend_test_class_static_method_get(
             zend_internal_function,
         >();
         if php_zend_type_core::ptr_is_absent(executor_globals.trampoline.common.function_name.is_null())
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             fptr = &raw mut executor_globals.trampoline as *mut zend_internal_function;
         } else {
@@ -9997,8 +9963,7 @@ unsafe extern "C" fn zim__ZendTestClass_variadicTest(
         let mut _num_varargs: uint32_t = _num_args
             .wrapping_sub(_i)
             .wrapping_sub(0 as uint32_t);
-        if (php_zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (php_zend_type_core::value_is_positive(_num_varargs))
         {
             args = _real_arg.offset(1 as ::core::ffi::c_int as isize);
             argc = _num_varargs as ::core::ffi::c_int;
@@ -10010,7 +9975,6 @@ unsafe extern "C" fn zim__ZendTestClass_variadicTest(
         }
         if ((*execute_data).This.u1.type_info
             & ((1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int) as uint32_t != 0)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             _error_code = ZPP_ERROR_UNEXPECTED_EXTRA_NAMED;
         }
@@ -10196,7 +10160,7 @@ unsafe extern "C" fn zim_ZendTestParameterAttribute___construct(
                     &raw mut parameter,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -10281,7 +10245,7 @@ unsafe extern "C" fn zim_ZendTestPropertyAttribute___construct(
                     &raw mut parameter,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -10443,7 +10407,7 @@ unsafe extern "C" fn zim_ZendTestClassWithMethodWithParameterAttribute_no_overri
                     &raw mut parameter,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -10520,7 +10484,7 @@ unsafe extern "C" fn zim_ZendTestClassWithMethodWithParameterAttribute_override(
                     &raw mut parameter,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -10597,7 +10561,7 @@ unsafe extern "C" fn zim_ZendTestChildClassWithMethodWithParameterAttribute_over
                     &raw mut parameter,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -10699,7 +10663,7 @@ unsafe extern "C" fn zim__ZendTestMagicCall___call(
                     &raw mut name,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -10710,8 +10674,7 @@ unsafe extern "C" fn zim__ZendTestMagicCall___call(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_70 = 4746626699541760585;
                         } else {
@@ -10730,7 +10693,7 @@ unsafe extern "C" fn zim__ZendTestMagicCall___call(
                                 &raw mut arguments,
                                 false,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -10832,7 +10795,7 @@ unsafe extern "C" fn zim__ZendTestMagicCallForward___call(
                     &raw mut name,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -10843,8 +10806,7 @@ unsafe extern "C" fn zim__ZendTestMagicCallForward___call(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_70 = 4746626699541760585;
                         } else {
@@ -10863,7 +10825,7 @@ unsafe extern "C" fn zim__ZendTestMagicCallForward___call(
                                 &raw mut arguments,
                                 false,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -10919,7 +10881,6 @@ unsafe extern "C" fn zim__ZendTestMagicCallForward___call(
     let mut _z3: *mut zval = &raw mut rv;
     if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
         if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
             if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
@@ -11029,7 +10990,7 @@ unsafe extern "C" fn zim__ZendTestClass_takesUnionType(
                     &raw mut obj,
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_OBJECT_OR_NULL as ::core::ffi::c_int
@@ -11249,7 +11210,7 @@ unsafe extern "C" fn zend_test_internal_dnf_arguments(
                     &raw mut obj,
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_OBJECT_OR_NULL as ::core::ffi::c_int
@@ -12062,7 +12023,7 @@ unsafe extern "C" fn zif_zend_test_compile_to_ast(
                     &raw mut str,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int

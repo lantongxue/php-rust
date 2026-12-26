@@ -155,14 +155,12 @@ pub unsafe extern "C" fn bc_str2num(
     } else {
         ::core::ptr::null::<::core::ffi::c_char>()
     };
-    if !((php_zend_type_core::ptr_is_absent(decimal_point.is_null()) && *ptr as ::core::ffi::c_int != '\0' as i32)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+    if !((php_zend_type_core::ptr_is_absent(decimal_point.is_null()) && *ptr as ::core::ffi::c_int != '\0' as i32))
     {
         if php_zend_type_core::ptr_is_present(decimal_point.is_null()) {
             fractional_end = decimal_point.offset(1 as ::core::ffi::c_int as isize);
             fractional_ptr = fractional_end;
             if (*fractional_ptr as ::core::ffi::c_int == '\0' as i32)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 if php_zend_type_core::ptr_is_present(full_scale.is_null()) {
                     *full_scale = 0 as size_t;
@@ -171,7 +169,6 @@ pub unsafe extern "C" fn bc_str2num(
             } else {
                 fractional_end = bc_count_digits(fractional_ptr, end);
                 if (*fractional_end as ::core::ffi::c_int != '\0' as i32)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     current_block = 8814961983132439004;
                 } else {

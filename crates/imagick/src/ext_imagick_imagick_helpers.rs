@@ -2063,7 +2063,6 @@ unsafe extern "C" fn instanceof_function(
 #[inline(always)]
 unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
     return if (zval_get_type(op) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         (*op).value.lval
     } else {
@@ -2073,7 +2072,6 @@ unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
 #[inline(always)]
 unsafe extern "C" fn zval_get_double(mut op: *const zval) -> ::core::ffi::c_double {
     return if (zval_get_type(op) as ::core::ffi::c_int == 5 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         (*op).value.dval
     } else {
@@ -2396,12 +2394,10 @@ pub unsafe extern "C" fn php_imagick_zval_to_double_array(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             pzvalue = _z;
             if (zval_get_type(pzvalue) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 pzvalue = &raw mut (*(*pzvalue).value.ref_0).val as *mut zval;
             }
@@ -2442,12 +2438,10 @@ pub unsafe extern "C" fn php_imagick_zval_to_long_array(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             pzvalue = _z;
             if (zval_get_type(pzvalue) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 pzvalue = &raw mut (*(*pzvalue).value.ref_0).val as *mut zval;
             }
@@ -2490,12 +2484,10 @@ pub unsafe extern "C" fn php_imagick_zval_to_char_array(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             pzvalue = _z;
             if (zval_get_type(pzvalue) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 pzvalue = &raw mut (*(*pzvalue).value.ref_0).val as *mut zval;
             }
@@ -2831,14 +2823,12 @@ pub unsafe extern "C" fn php_imagick_zval_to_pointinfo_array(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             pzvalue = _z;
             let mut pz_x: *mut zval = ::core::ptr::null_mut::<zval>();
             let mut pz_y: *mut zval = ::core::ptr::null_mut::<zval>();
             if (zval_get_type(pzvalue) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 pzvalue = &raw mut (*(*pzvalue).value.ref_0).val as *mut zval;
             }
@@ -3023,7 +3013,6 @@ pub unsafe extern "C" fn php_imagick_zval_to_pixelwand(
     let mut pixel_wand: *mut PixelWand = ::core::ptr::null_mut::<PixelWand>();
     *allocated = false;
     if (zval_get_type(param) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         param = &raw mut (*(*param).value.ref_0).val as *mut zval;
     }
@@ -3097,7 +3086,6 @@ pub unsafe extern "C" fn php_imagick_zval_to_opacity(
     let mut pixel_wand: *mut PixelWand = ::core::ptr::null_mut::<PixelWand>();
     *allocated = false;
     if (zval_get_type(param) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         param = &raw mut (*(*param).value.ref_0).val as *mut zval;
     }

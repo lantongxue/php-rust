@@ -2399,7 +2399,6 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
         *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.lval;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -2433,7 +2432,6 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
     mut frameless: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.str_0 as *mut zend_string;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -2487,16 +2485,13 @@ unsafe extern "C" fn zend_parse_arg_object(
     mut check_null: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
         && (php_zend_type_core::ptr_is_absent(ce.is_null())
             || (instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int
-                != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+                != 0 as ::core::ffi::c_int))
     {
         *dest = arg;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<zval>();
     } else {
@@ -2836,7 +2831,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -3033,7 +3028,6 @@ unsafe extern "C" fn php_stream_zend_parse_arg_into_stream(
     mut arg_num: uint32_t,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 9 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut res: *mut zend_resource = (*arg).value.res;
         if ((*res).type_0 == php_file_le_stream()
@@ -3052,7 +3046,6 @@ unsafe extern "C" fn php_stream_zend_parse_arg_into_stream(
         }
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *destination_stream_ptr = ::core::ptr::null_mut::<php_stream>();
     } else {
@@ -3817,7 +3810,6 @@ pub unsafe extern "C" fn zif_ftp_alloc(
         let mut _zv: *mut zval = zresponse;
         if true
             || (zval_get_type(_zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             let mut ref_0: *mut zend_reference = (*_zv).value.ref_0;
             if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int
@@ -4183,7 +4175,7 @@ pub unsafe extern "C" fn zif_ftp_fget(
                     &raw mut z_ftp,
                     php_ftp_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(php_ftp_ce.is_null()) {
                         _error = &raw mut (*(*php_ftp_ce).name).val
@@ -4204,8 +4196,7 @@ pub unsafe extern "C" fn zif_ftp_fget(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_163 = 9822987968968565122;
                         } else {
@@ -4224,7 +4215,7 @@ pub unsafe extern "C" fn zif_ftp_fget(
                                 &raw mut stream,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
                                 if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -4259,7 +4250,7 @@ pub unsafe extern "C" fn zif_ftp_fget(
                                             &raw mut file_len,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -4292,7 +4283,7 @@ pub unsafe extern "C" fn zif_ftp_fget(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -4324,7 +4315,7 @@ pub unsafe extern "C" fn zif_ftp_fget(
                                                                     &raw mut _dummy,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -4466,7 +4457,7 @@ pub unsafe extern "C" fn zif_ftp_nb_fget(
                     &raw mut z_ftp,
                     php_ftp_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(php_ftp_ce.is_null()) {
                         _error = &raw mut (*(*php_ftp_ce).name).val
@@ -4487,8 +4478,7 @@ pub unsafe extern "C" fn zif_ftp_nb_fget(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_163 = 9822987968968565122;
                         } else {
@@ -4507,7 +4497,7 @@ pub unsafe extern "C" fn zif_ftp_nb_fget(
                                 &raw mut stream,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
                                 if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -4542,7 +4532,7 @@ pub unsafe extern "C" fn zif_ftp_nb_fget(
                                             &raw mut file_len,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -4575,7 +4565,7 @@ pub unsafe extern "C" fn zif_ftp_nb_fget(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -4607,7 +4597,7 @@ pub unsafe extern "C" fn zif_ftp_nb_fget(
                                                                     &raw mut _dummy,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -5160,7 +5150,7 @@ pub unsafe extern "C" fn zif_ftp_fput(
                     &raw mut z_ftp,
                     php_ftp_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(php_ftp_ce.is_null()) {
                         _error = &raw mut (*(*php_ftp_ce).name).val
@@ -5181,8 +5171,7 @@ pub unsafe extern "C" fn zif_ftp_fput(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_163 = 9822987968968565122;
                         } else {
@@ -5202,7 +5191,7 @@ pub unsafe extern "C" fn zif_ftp_fput(
                                 &raw mut remote_len,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -5233,7 +5222,7 @@ pub unsafe extern "C" fn zif_ftp_fput(
                                             &raw mut stream,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _error_code = ZPP_ERROR_FAILURE;
                                             if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -5269,7 +5258,7 @@ pub unsafe extern "C" fn zif_ftp_fput(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -5301,7 +5290,7 @@ pub unsafe extern "C" fn zif_ftp_fput(
                                                                     &raw mut _dummy,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -5446,7 +5435,7 @@ pub unsafe extern "C" fn zif_ftp_nb_fput(
                     &raw mut z_ftp,
                     php_ftp_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(php_ftp_ce.is_null()) {
                         _error = &raw mut (*(*php_ftp_ce).name).val
@@ -5467,8 +5456,7 @@ pub unsafe extern "C" fn zif_ftp_nb_fput(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_163 = 14217554310789445237;
                         } else {
@@ -5488,7 +5476,7 @@ pub unsafe extern "C" fn zif_ftp_nb_fput(
                                 &raw mut remote_len,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -5519,7 +5507,7 @@ pub unsafe extern "C" fn zif_ftp_nb_fput(
                                             &raw mut stream,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _error_code = ZPP_ERROR_FAILURE;
                                             if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -5555,7 +5543,7 @@ pub unsafe extern "C" fn zif_ftp_nb_fput(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -5587,7 +5575,7 @@ pub unsafe extern "C" fn zif_ftp_nb_fput(
                                                                     &raw mut _dummy,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int

@@ -5056,8 +5056,6 @@ pub unsafe extern "C" fn php_verror(
     let mut is_function: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         return;
     }
@@ -6800,9 +6798,7 @@ pub unsafe extern "C" fn php_execute_script_ex(
     let mut old_cwd: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut use_heap: bool = false;
     let mut result: bool = true_0 != 0;
-    use_heap = (4096 as ::core::ffi::c_int > 32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0;
+    use_heap = (4096 as ::core::ffi::c_int > 32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int);
     old_cwd = (if php_zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
         if false {
             if 4096 as ::core::ffi::c_int <= 8 as ::core::ffi::c_int {
@@ -7035,9 +7031,7 @@ pub unsafe extern "C" fn php_execute_simple_script(
     let mut old_cwd: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut use_heap: bool = false;
     executor_globals.exit_status = 0 as ::core::ffi::c_int;
-    use_heap = (4096 as ::core::ffi::c_int > 32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0;
+    use_heap = (4096 as ::core::ffi::c_int > 32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int);
     old_cwd = (if php_zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
         if false {
             if 4096 as ::core::ffi::c_int <= 8 as ::core::ffi::c_int {
@@ -7315,8 +7309,7 @@ unsafe extern "C" fn smart_string_alloc(
     mut persistent: bool,
 ) -> size_t {
     if php_zend_type_core::ptr_is_absent((*str).c.is_null())
-        || (len >= (*str).a.wrapping_sub((*str).len)) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        || (len >= (*str).a.wrapping_sub((*str).len))
     {
         if persistent {
             _smart_string_alloc_persistent(str, len);

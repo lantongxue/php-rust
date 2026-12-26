@@ -3416,7 +3416,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -3539,7 +3539,6 @@ pub const SA_NODEFER: ::core::ffi::c_int = 0x40000000 as ::core::ffi::c_int;
 #[inline(always)]
 unsafe extern "C" fn zval_get_string(mut op: *mut zval) -> *mut zend_string {
     return if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         zend_string_copy((*op).value.str_0 as *mut zend_string) as *mut zend_string
     } else {
@@ -4880,8 +4879,7 @@ pub unsafe extern "C" fn zif_phpdbg_get_executable(
         }
     {
         if (zval_get_type(option_buffer) as ::core::ffi::c_int
-            == 10 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+            == 10 as ::core::ffi::c_int)
         {
             option_buffer = &raw mut (*(*option_buffer).value.ref_0).val as *mut zval;
         }
@@ -4904,8 +4902,7 @@ pub unsafe extern "C" fn zif_phpdbg_get_executable(
                 );
             let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
             while php_zend_type_core::value_is_positive(_count) {
-                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
                 {
                     filename = _z;
                     zend_hash_add_empty_element(
@@ -4951,8 +4948,7 @@ pub unsafe extern "C" fn zif_phpdbg_get_executable(
         {
             _z_0 = (*_z_0).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
         {
             name = (*_p).key as *mut zend_string;
             func = (*_z_0).value.ptr as *mut zend_function;
@@ -4994,8 +4990,7 @@ pub unsafe extern "C" fn zif_phpdbg_get_executable(
         {
             _z_1 = (*_z_1).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z_1) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z_1) as ::core::ffi::c_int)))
         {
             name = (*_p_0).key as *mut zend_string;
             ce = (*_z_1).value.ptr as *mut zend_class_entry;
@@ -5081,8 +5076,7 @@ pub unsafe extern "C" fn zif_phpdbg_get_executable(
         {
             _z_3 = (*_z_3).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z_3) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z_3) as ::core::ffi::c_int)))
         {
             name = (*_p_2).key as *mut zend_string;
             let mut source: *mut phpdbg_file_source = zend_hash_find_ptr(
@@ -6143,8 +6137,7 @@ pub unsafe extern "C" fn phpdbg_malloc_wrapper(
 #[no_mangle]
 pub unsafe extern "C" fn phpdbg_free_wrapper(mut p: *mut ::core::ffi::c_void) {
     let mut heap: *mut zend_mm_heap = zend_mm_get_heap();
-    if !((heap == p as *mut zend_mm_heap) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0)
+    if !((heap == p as *mut zend_mm_heap))
     {
         phpdbg_watch_efree(p);
         _zend_mm_free(heap, p);

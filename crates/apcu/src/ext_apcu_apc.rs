@@ -1117,12 +1117,10 @@ pub unsafe extern "C" fn apc_flip_hash(mut hash: *mut HashTable) -> *mut HashTab
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             entry = _z;
             if (zval_get_type(entry) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 entry = &raw mut (*(*entry).value.ref_0).val as *mut zval;
             }

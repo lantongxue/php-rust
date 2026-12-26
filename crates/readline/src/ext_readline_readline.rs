@@ -1565,7 +1565,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -1622,7 +1622,6 @@ unsafe extern "C" fn zend_hash_num_elements(mut ht: *const HashTable) -> uint32_
 #[inline(always)]
 unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
     return if (zval_get_type(op) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         (*op).value.lval
     } else {
@@ -1937,8 +1936,7 @@ pub unsafe extern "C" fn zif_readline_info(
                 (*(*value).value.str_0).len.wrapping_add(1 as size_t)
                     as ::core::ffi::c_int,
             );
-            if php_zend_type_core::ptr_is_present(rl_line_buffer.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            if php_zend_type_core::ptr_is_present(rl_line_buffer.is_null())
             {
                 memcpy(
                     rl_line_buffer as *mut ::core::ffi::c_void,
@@ -2454,7 +2452,6 @@ pub unsafe extern "C" fn php_readline_completion_cb(
             let mut __zv: *mut zval = &raw mut _readline_array;
             let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
             if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 let mut __arr: *mut zend_array = zend_array_dup(_arr) as *mut zend_array;
                 let mut __z_1: *mut zval = __zv;

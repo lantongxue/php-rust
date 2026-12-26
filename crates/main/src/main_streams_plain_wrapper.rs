@@ -3383,8 +3383,6 @@ unsafe extern "C" fn php_plain_files_dirstream_read(
     if php_zend_type_core::ptr_is_present(result.is_null()) {
         let mut len: size_t = strlen(&raw mut (*result).d_name as *mut ::core::ffi::c_char);
         if (len >= ::core::mem::size_of::<[::core::ffi::c_char; 4096]>() as usize)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
         {
             return -(1 as ::core::ffi::c_int) as ssize_t;
         }
