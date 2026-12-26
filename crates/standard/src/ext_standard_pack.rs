@@ -1620,7 +1620,7 @@ unsafe extern "C" fn zend_parse_arg_string(
     }
     let mut current_block_8: u64;
     if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null())
     {
         current_block_8 = 14916268686031723178;
     } else {
@@ -2319,7 +2319,7 @@ unsafe extern "C" fn zval_get_tmp_string(
 #[inline(always)]
 unsafe extern "C" fn zend_tmp_string_release(mut tmp: *mut zend_string) {
     let mut current_block_1: u64;
-    if php_zend_type_core::ptr_is_present(tmp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(tmp.is_null()) {
         current_block_1 = 18088007599891946824;
     } else {
         current_block_1 = 6239978542346980191;
@@ -2473,8 +2473,8 @@ pub unsafe extern "C" fn zif_pack(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_52: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         current_block_52 = 17860125682698302841;
     } else {
@@ -2510,7 +2510,7 @@ pub unsafe extern "C" fn zif_pack(
             }
             match current_block_52 {
                 5783071609795492627 => {
-                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    if (_i > _num_args)
                     {
                         current_block_52 = 11441799814184323368;
                     } else {
@@ -4063,8 +4063,8 @@ pub unsafe extern "C" fn zif_unpack(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_100: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         current_block_100 = 1856101646708284338;
     } else {
@@ -4100,7 +4100,7 @@ pub unsafe extern "C" fn zif_unpack(
             }
             match current_block_100 {
                 7175849428784450219 => {
-                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    if (_i > _num_args)
                     {
                         current_block_100 = 6074735043880891984;
                     } else {

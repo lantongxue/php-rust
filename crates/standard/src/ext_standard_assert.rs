@@ -1893,7 +1893,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2296,8 +2296,8 @@ pub unsafe extern "C" fn zif_assert(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_81: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -2309,7 +2309,7 @@ pub unsafe extern "C" fn zif_assert(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_81 = 17711149709958600598;
             } else {
                 current_block_81 = 7056779235015430508;
@@ -2326,7 +2326,7 @@ pub unsafe extern "C" fn zif_assert(
                 _optional = true;
                 _i = _i.wrapping_add(1);
                 if _optional {
-                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if (_i > _num_args) {
                         current_block_81 = 17711149709958600598;
                     } else {
                         current_block_81 = 1724319918354933278;
@@ -2410,7 +2410,7 @@ pub unsafe extern "C" fn zif_assert(
         };
         let mut lineno: uint32_t = zend_get_executed_lineno();
         let mut filename: *mut zend_string = zend_get_executed_filename_ex();
-        if php_zend_type_core::ptr_is_absent(filename.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_absent(filename.is_null()) {
             filename = *zend_known_strings
                 .offset(ZEND_STR_UNKNOWN_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string;
@@ -2524,8 +2524,8 @@ pub unsafe extern "C" fn zif_assert_options(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_70: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -2537,7 +2537,7 @@ pub unsafe extern "C" fn zif_assert_options(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_70 = 3229571381435211107;
             } else {
                 current_block_70 = 5601891728916014340;
@@ -2569,7 +2569,7 @@ pub unsafe extern "C" fn zif_assert_options(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_70 = 3229571381435211107;
                         } else {
                             current_block_70 = 14945149239039849694;
@@ -2604,7 +2604,7 @@ pub unsafe extern "C" fn zif_assert_options(
             oldint = assert_globals.active;
             if ac == 2 as uint32_t {
                 let mut value_str: *mut zend_string = zval_try_get_string(value as *mut zval);
-                if php_zend_type_core::ptr_is_absent(value_str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if php_zend_type_core::ptr_is_absent(value_str.is_null()) {
                     return;
                 }
                 key = zend_string_init(
@@ -2631,7 +2631,7 @@ pub unsafe extern "C" fn zif_assert_options(
             oldint = assert_globals.bail;
             if ac == 2 as uint32_t {
                 let mut value_str_0: *mut zend_string = zval_try_get_string(value as *mut zval);
-                if php_zend_type_core::ptr_is_absent(value_str_0.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if php_zend_type_core::ptr_is_absent(value_str_0.is_null()) {
                     return;
                 }
                 key = zend_string_init(
@@ -2661,7 +2661,7 @@ pub unsafe extern "C" fn zif_assert_options(
             oldint = assert_globals.warning;
             if ac == 2 as uint32_t {
                 let mut value_str_1: *mut zend_string = zval_try_get_string(value as *mut zval);
-                if php_zend_type_core::ptr_is_absent(value_str_1.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if php_zend_type_core::ptr_is_absent(value_str_1.is_null()) {
                     return;
                 }
                 key = zend_string_init(
@@ -2731,7 +2731,7 @@ pub unsafe extern "C" fn zif_assert_options(
             oldint = assert_globals.exception;
             if ac == 2 as uint32_t {
                 let mut val: *mut zend_string = zval_try_get_string(value as *mut zval);
-                if php_zend_type_core::ptr_is_absent(val.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if php_zend_type_core::ptr_is_absent(val.is_null()) {
                     return;
                 }
                 key = zend_string_init(

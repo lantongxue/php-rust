@@ -1933,7 +1933,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2206,7 +2206,7 @@ unsafe extern "C" fn zend_memnstr(
             *needle as ::core::ffi::c_int,
             end.offset_from(p) as ::core::ffi::c_long as size_t,
         ) as *const ::core::ffi::c_char;
-    } else if (php_zend_type_core::value_is_zero(needle_len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    } else if (php_zend_type_core::value_is_zero(needle_len)) {
         return p;
     }
     off_s = end.offset_from(p) as ::core::ffi::c_long as size_t;
@@ -2716,7 +2716,7 @@ unsafe extern "C" fn browscap_intern_str_ci(
             interned as *mut ::core::ffi::c_void,
         );
     }
-    if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if use_heap {
         _efree(lcname as *mut ::core::ffi::c_void);
     }
     return interned;
@@ -4027,7 +4027,7 @@ unsafe extern "C" fn browser_reg_compare(
                     .offset((*agent_name).len as isize),
             );
             if php_zend_type_core::ptr_is_absent(cur.is_null()) {
-                if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if use_heap {
                     _efree(pattern_lc as *mut ::core::ffi::c_void);
                 }
                 return 0 as ::core::ffi::c_int;
@@ -4038,7 +4038,7 @@ unsafe extern "C" fn browser_reg_compare(
     }
     if zend_string_equals(agent_name as *const zend_string, pattern_lc) {
         *found_entry_ptr = entry;
-        if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if use_heap {
             _efree(pattern_lc as *mut ::core::ffi::c_void);
         }
         return 1 as ::core::ffi::c_int;
@@ -4076,7 +4076,7 @@ unsafe extern "C" fn browser_reg_compare(
             *cached_prev_len = curr_len;
         }
     }
-    if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if use_heap {
         _efree(pattern_lc as *mut ::core::ffi::c_void);
     }
     return 0 as ::core::ffi::c_int;
@@ -4105,8 +4105,8 @@ pub unsafe extern "C" fn zif_get_browser(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_71: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -4119,7 +4119,7 @@ pub unsafe extern "C" fn zif_get_browser(
         _optional = true;
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_71 = 11796148217846552555;
             } else {
                 current_block_71 = 5783071609795492627;
@@ -4145,7 +4145,7 @@ pub unsafe extern "C" fn zif_get_browser(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_71 = 11796148217846552555;
                         } else {
                             current_block_71 = 14945149239039849694;

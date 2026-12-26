@@ -1506,8 +1506,8 @@ unsafe extern "C" fn _php_gettimeofday(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_42: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         current_block_42 = 7746791466490516765;
     } else {
@@ -1547,7 +1547,7 @@ unsafe extern "C" fn _php_gettimeofday(
             }
             match current_block_42 {
                 6057473163062296781 => {
-                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    if (_i > _num_args)
                     {
                         current_block_42 = 2122094917359643297;
                     } else {
@@ -1754,8 +1754,8 @@ pub unsafe extern "C" fn zif_getrusage(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_42: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         current_block_42 = 12209867499936983673;
     } else {
@@ -1795,7 +1795,7 @@ pub unsafe extern "C" fn zif_getrusage(
             }
             match current_block_42 {
                 13242334135786603907 => {
-                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    if (_i > _num_args)
                     {
                         current_block_42 = 1345366029464561491;
                     } else {

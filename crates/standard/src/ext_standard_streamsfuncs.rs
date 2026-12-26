@@ -2457,7 +2457,7 @@ unsafe extern "C" fn zend_parse_arg_string(
         return false;
     }
     if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null())
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -2476,7 +2476,7 @@ unsafe extern "C" fn zend_parse_arg_path_str(
 ) -> bool {
     if !zend_parse_arg_str(arg, dest, check_null, arg_num)
         || php_zend_type_core::ptr_is_present((*dest).is_null())
-            && zend_str_has_nul_byte(*dest) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && zend_str_has_nul_byte(*dest)
     {
         return false;
     }
@@ -2971,7 +2971,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -3184,8 +3184,8 @@ pub unsafe extern "C" fn zif_stream_socket_pair(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_99: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -3197,7 +3197,7 @@ pub unsafe extern "C" fn zif_stream_socket_pair(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_99 = 15447629348493591490;
             } else {
                 current_block_99 = 26972500619410423;
@@ -3228,7 +3228,7 @@ pub unsafe extern "C" fn zif_stream_socket_pair(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_99 = 15447629348493591490;
                         } else {
                             current_block_99 = 16738040538446813684;
@@ -3414,8 +3414,8 @@ pub unsafe extern "C" fn zif_stream_socket_client(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_185: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -3427,7 +3427,7 @@ pub unsafe extern "C" fn zif_stream_socket_client(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_185 = 13391418783698890455;
             } else {
                 current_block_185 = 11298138898191919651;
@@ -3454,7 +3454,7 @@ pub unsafe extern "C" fn zif_stream_socket_client(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_185 = 13391418783698890455;
                         } else {
                             current_block_185 = 13321564401369230990;
@@ -3694,7 +3694,7 @@ pub unsafe extern "C" fn zif_stream_socket_client(
                 != 0
         {
             let mut ref_0: *mut zend_reference = (*_zv_5).value.ref_0;
-            if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) {
                 zend_try_assign_typed_ref_long(ref_0, 0 as zend_long);
                 current_block_228 = 8193737063574930042;
             } else {
@@ -3723,7 +3723,7 @@ pub unsafe extern "C" fn zif_stream_socket_client(
                 != 0
         {
             let mut ref_1: *mut zend_reference = (*_zv_6).value.ref_0;
-            if php_zend_type_core::ptr_is_present((*ref_1).sources.ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_present((*ref_1).sources.ptr.is_null()) {
                 zend_try_assign_typed_ref_empty_string(ref_1);
                 current_block_243 = 2627007089909013891;
             } else {
@@ -3796,7 +3796,7 @@ pub unsafe extern "C" fn zif_stream_socket_client(
                     != 0
             {
                 let mut ref_2: *mut zend_reference = (*_zv_7).value.ref_0;
-                if php_zend_type_core::ptr_is_present((*ref_2).sources.ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                if php_zend_type_core::ptr_is_present((*ref_2).sources.ptr.is_null())
                 {
                     zend_try_assign_typed_ref_long(ref_2, err as zend_long);
                     current_block_264 = 9190931632177426379;
@@ -3826,7 +3826,7 @@ pub unsafe extern "C" fn zif_stream_socket_client(
                     != 0
             {
                 let mut ref_3: *mut zend_reference = (*_zv_8).value.ref_0;
-                if php_zend_type_core::ptr_is_present((*ref_3).sources.ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                if php_zend_type_core::ptr_is_present((*ref_3).sources.ptr.is_null())
                 {
                     zend_try_assign_typed_ref_str(ref_3, errstr);
                     current_block_277 = 11353886201549099807;
@@ -3895,8 +3895,8 @@ pub unsafe extern "C" fn zif_stream_socket_server(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_159: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -3908,7 +3908,7 @@ pub unsafe extern "C" fn zif_stream_socket_server(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_159 = 8552664524913350887;
             } else {
                 current_block_159 = 15768484401365413375;
@@ -3940,7 +3940,7 @@ pub unsafe extern "C" fn zif_stream_socket_server(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_159 = 8552664524913350887;
                         } else {
                             current_block_159 = 7018308795614528254;
@@ -4099,7 +4099,7 @@ pub unsafe extern "C" fn zif_stream_socket_server(
                 != 0
         {
             let mut ref_0: *mut zend_reference = (*_zv_4).value.ref_0;
-            if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) {
                 zend_try_assign_typed_ref_long(ref_0, 0 as zend_long);
                 current_block_177 = 10720305954121010852;
             } else {
@@ -4128,7 +4128,7 @@ pub unsafe extern "C" fn zif_stream_socket_server(
                 != 0
         {
             let mut ref_1: *mut zend_reference = (*_zv_5).value.ref_0;
-            if php_zend_type_core::ptr_is_present((*ref_1).sources.ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_present((*ref_1).sources.ptr.is_null()) {
                 zend_try_assign_typed_ref_empty_string(ref_1);
                 current_block_192 = 12227374774078719326;
             } else {
@@ -4183,7 +4183,7 @@ pub unsafe extern "C" fn zif_stream_socket_server(
                     != 0
             {
                 let mut ref_2: *mut zend_reference = (*_zv_6).value.ref_0;
-                if php_zend_type_core::ptr_is_present((*ref_2).sources.ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                if php_zend_type_core::ptr_is_present((*ref_2).sources.ptr.is_null())
                 {
                     zend_try_assign_typed_ref_long(ref_2, err as zend_long);
                     current_block_209 = 444129604713740910;
@@ -4213,7 +4213,7 @@ pub unsafe extern "C" fn zif_stream_socket_server(
                     != 0
             {
                 let mut ref_3: *mut zend_reference = (*_zv_7).value.ref_0;
-                if php_zend_type_core::ptr_is_present((*ref_3).sources.ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                if php_zend_type_core::ptr_is_present((*ref_3).sources.ptr.is_null())
                 {
                     zend_try_assign_typed_ref_str(ref_3, errstr);
                     current_block_222 = 6160215453157368027;
@@ -4282,8 +4282,8 @@ pub unsafe extern "C" fn zif_stream_socket_accept(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_102: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -4295,7 +4295,7 @@ pub unsafe extern "C" fn zif_stream_socket_accept(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_102 = 8140372313878014523;
             } else {
                 current_block_102 = 2668756484064249700;
@@ -4329,7 +4329,7 @@ pub unsafe extern "C" fn zif_stream_socket_accept(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_102 = 8140372313878014523;
                         } else {
                             current_block_102 = 2290177392965769716;
@@ -4440,7 +4440,7 @@ pub unsafe extern "C" fn zif_stream_socket_accept(
                     != 0
             {
                 let mut ref_0: *mut zend_reference = (*_zv_2).value.ref_0;
-                if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null())
                 {
                     zend_try_assign_typed_ref_str(ref_0, peername);
                     current_block_137 = 92352228884877657;
@@ -4513,8 +4513,8 @@ pub unsafe extern "C" fn zif_stream_socket_get_name(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_73: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -4526,7 +4526,7 @@ pub unsafe extern "C" fn zif_stream_socket_get_name(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_73 = 11052029508375673978;
             } else {
                 current_block_73 = 26972500619410423;
@@ -4559,7 +4559,7 @@ pub unsafe extern "C" fn zif_stream_socket_get_name(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_73 = 11052029508375673978;
                         } else {
                             current_block_73 = 7990025728955927862;
@@ -4664,8 +4664,8 @@ pub unsafe extern "C" fn zif_stream_socket_sendto(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_132: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -4677,7 +4677,7 @@ pub unsafe extern "C" fn zif_stream_socket_sendto(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_132 = 11235674318412060590;
             } else {
                 current_block_132 = 15089075282327824602;
@@ -4710,7 +4710,7 @@ pub unsafe extern "C" fn zif_stream_socket_sendto(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_132 = 11235674318412060590;
                         } else {
                             current_block_132 = 5892776923941496671;
@@ -4896,8 +4896,8 @@ pub unsafe extern "C" fn zif_stream_socket_recvfrom(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_131: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -4909,7 +4909,7 @@ pub unsafe extern "C" fn zif_stream_socket_recvfrom(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_131 = 7370318721998929769;
             } else {
                 current_block_131 = 2668756484064249700;
@@ -4942,7 +4942,7 @@ pub unsafe extern "C" fn zif_stream_socket_recvfrom(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_131 = 7370318721998929769;
                         } else {
                             current_block_131 = 13826291924415791078;
@@ -5060,7 +5060,7 @@ pub unsafe extern "C" fn zif_stream_socket_recvfrom(
                 != 0
         {
             let mut ref_0: *mut zend_reference = (*_zv_3).value.ref_0;
-            if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_present((*ref_0).sources.ptr.is_null()) {
                 zend_try_assign_typed_ref_null(ref_0);
                 current_block_147 = 658414293874898657;
             } else {
@@ -5110,7 +5110,7 @@ pub unsafe extern "C" fn zif_stream_socket_recvfrom(
                     != 0
             {
                 let mut ref_1: *mut zend_reference = (*_zv_4).value.ref_0;
-                if php_zend_type_core::ptr_is_present((*ref_1).sources.ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                if php_zend_type_core::ptr_is_present((*ref_1).sources.ptr.is_null())
                 {
                     zend_try_assign_typed_ref_str(ref_1, remote_addr);
                     current_block_170 = 8475228230479806961;
@@ -5173,8 +5173,8 @@ pub unsafe extern "C" fn zif_stream_get_contents(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_103: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -5186,7 +5186,7 @@ pub unsafe extern "C" fn zif_stream_get_contents(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_103 = 15586796709793571329;
             } else {
                 current_block_103 = 12147880666119273379;
@@ -5220,7 +5220,7 @@ pub unsafe extern "C" fn zif_stream_get_contents(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_103 = 15586796709793571329;
                         } else {
                             current_block_103 = 2516253395664191498;
@@ -5380,8 +5380,8 @@ pub unsafe extern "C" fn zif_stream_copy_to_stream(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_135: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -5393,7 +5393,7 @@ pub unsafe extern "C" fn zif_stream_copy_to_stream(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_135 = 7157669805658135323;
             } else {
                 current_block_135 = 12147880666119273379;
@@ -5426,7 +5426,7 @@ pub unsafe extern "C" fn zif_stream_copy_to_stream(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_135 = 7157669805658135323;
                         } else {
                             current_block_135 = 11777552016271000781;
@@ -5601,8 +5601,8 @@ pub unsafe extern "C" fn zif_stream_get_meta_data(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_44: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -5614,7 +5614,7 @@ pub unsafe extern "C" fn zif_stream_get_meta_data(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_44 = 10150597327160359210;
             } else {
                 current_block_44 = 12124785117276362961;
@@ -6164,8 +6164,8 @@ pub unsafe extern "C" fn zif_stream_select(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_158: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -6177,7 +6177,7 @@ pub unsafe extern "C" fn zif_stream_select(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_158 = 12969817083969514432;
             } else {
                 current_block_158 = 1109700713171191020;
@@ -6213,7 +6213,7 @@ pub unsafe extern "C" fn zif_stream_select(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_158 = 12969817083969514432;
                         } else {
                             current_block_158 = 7990025728955927862;
@@ -6905,8 +6905,8 @@ pub unsafe extern "C" fn zif_stream_context_get_options(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -6918,7 +6918,7 @@ pub unsafe extern "C" fn zif_stream_context_get_options(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_41 = 6717214610478484138;
             } else {
                 current_block_41 = 13797916685926291137;
@@ -6987,7 +6987,7 @@ pub unsafe extern "C" fn zif_stream_context_set_option(
             b"Calling stream_context_set_option() with 2 arguments is deprecated, use stream_context_set_options() instead\0"
                 as *const u8 as *const ::core::ffi::c_char,
         );
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
             return;
         }
     }
@@ -7004,8 +7004,8 @@ pub unsafe extern "C" fn zif_stream_context_set_option(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_139: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -7017,7 +7017,7 @@ pub unsafe extern "C" fn zif_stream_context_set_option(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_139 = 355541881813056170;
             } else {
                 current_block_139 = 4775909272756257391;
@@ -7043,7 +7043,7 @@ pub unsafe extern "C" fn zif_stream_context_set_option(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_139 = 355541881813056170;
                         } else {
                             current_block_139 = 6528285054092551010;
@@ -7232,8 +7232,8 @@ pub unsafe extern "C" fn zif_stream_context_set_options(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_70: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -7245,7 +7245,7 @@ pub unsafe extern "C" fn zif_stream_context_set_options(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_70 = 5873035170358615968;
             } else {
                 current_block_70 = 26972500619410423;
@@ -7271,7 +7271,7 @@ pub unsafe extern "C" fn zif_stream_context_set_options(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_70 = 5873035170358615968;
                         } else {
                             current_block_70 = 16738040538446813684;
@@ -7350,8 +7350,8 @@ pub unsafe extern "C" fn zif_stream_context_set_params(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_70: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -7363,7 +7363,7 @@ pub unsafe extern "C" fn zif_stream_context_set_params(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_70 = 5873035170358615968;
             } else {
                 current_block_70 = 26972500619410423;
@@ -7389,7 +7389,7 @@ pub unsafe extern "C" fn zif_stream_context_set_params(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_70 = 5873035170358615968;
                         } else {
                             current_block_70 = 16738040538446813684;
@@ -7466,8 +7466,8 @@ pub unsafe extern "C" fn zif_stream_context_get_params(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -7479,7 +7479,7 @@ pub unsafe extern "C" fn zif_stream_context_get_params(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_41 = 6717214610478484138;
             } else {
                 current_block_41 = 13797916685926291137;
@@ -7595,8 +7595,8 @@ pub unsafe extern "C" fn zif_stream_context_get_default(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_42: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -7609,7 +7609,7 @@ pub unsafe extern "C" fn zif_stream_context_get_default(
         _optional = true;
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_42 = 2122094917359643297;
             } else {
                 current_block_42 = 11584701595673473500;
@@ -7683,8 +7683,8 @@ pub unsafe extern "C" fn zif_stream_context_set_default(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -7696,7 +7696,7 @@ pub unsafe extern "C" fn zif_stream_context_set_default(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_41 = 6717214610478484138;
             } else {
                 current_block_41 = 13797916685926291137;
@@ -7769,8 +7769,8 @@ pub unsafe extern "C" fn zif_stream_context_create(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_71: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -7783,7 +7783,7 @@ pub unsafe extern "C" fn zif_stream_context_create(
         _optional = true;
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_71 = 2168227384378665163;
             } else {
                 current_block_71 = 224731115979188411;
@@ -7814,7 +7814,7 @@ pub unsafe extern "C" fn zif_stream_context_create(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_71 = 2168227384378665163;
                         } else {
                             current_block_71 = 13619784596304402172;
@@ -7900,8 +7900,8 @@ unsafe extern "C" fn apply_filter_to_stream(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_131: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -7913,7 +7913,7 @@ unsafe extern "C" fn apply_filter_to_stream(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_131 = 7923086311623215889;
             } else {
                 current_block_131 = 15089075282327824602;
@@ -7946,7 +7946,7 @@ unsafe extern "C" fn apply_filter_to_stream(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_131 = 7923086311623215889;
                         } else {
                             current_block_131 = 5892776923941496671;
@@ -8181,8 +8181,8 @@ pub unsafe extern "C" fn zif_stream_filter_remove(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -8194,7 +8194,7 @@ pub unsafe extern "C" fn zif_stream_filter_remove(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_41 = 6717214610478484138;
             } else {
                 current_block_41 = 13797916685926291137;
@@ -8299,8 +8299,8 @@ pub unsafe extern "C" fn zif_stream_get_line(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_103: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -8312,7 +8312,7 @@ pub unsafe extern "C" fn zif_stream_get_line(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_103 = 11865390570819897086;
             } else {
                 current_block_103 = 5601891728916014340;
@@ -8345,7 +8345,7 @@ pub unsafe extern "C" fn zif_stream_get_line(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_103 = 11865390570819897086;
                         } else {
                             current_block_103 = 7420279277351916581;
@@ -8475,8 +8475,8 @@ pub unsafe extern "C" fn zif_stream_set_blocking(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_73: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -8488,7 +8488,7 @@ pub unsafe extern "C" fn zif_stream_set_blocking(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_73 = 10435735846551762309;
             } else {
                 current_block_73 = 13797916685926291137;
@@ -8521,7 +8521,7 @@ pub unsafe extern "C" fn zif_stream_set_blocking(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_73 = 10435735846551762309;
                         } else {
                             current_block_73 = 5141539773904409130;
@@ -8602,8 +8602,8 @@ pub unsafe extern "C" fn zif_stream_set_timeout(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_103: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -8615,7 +8615,7 @@ pub unsafe extern "C" fn zif_stream_set_timeout(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_103 = 15586796709793571329;
             } else {
                 current_block_103 = 12147880666119273379;
@@ -8648,7 +8648,7 @@ pub unsafe extern "C" fn zif_stream_set_timeout(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_103 = 15586796709793571329;
                         } else {
                             current_block_103 = 11777552016271000781;
@@ -8772,8 +8772,8 @@ pub unsafe extern "C" fn zif_stream_set_write_buffer(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_73: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -8785,7 +8785,7 @@ pub unsafe extern "C" fn zif_stream_set_write_buffer(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_73 = 5854763015135596753;
             } else {
                 current_block_73 = 12147880666119273379;
@@ -8818,7 +8818,7 @@ pub unsafe extern "C" fn zif_stream_set_write_buffer(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_73 = 5854763015135596753;
                         } else {
                             current_block_73 = 11777552016271000781;
@@ -8906,8 +8906,8 @@ pub unsafe extern "C" fn zif_stream_set_chunk_size(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_73: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -8919,7 +8919,7 @@ pub unsafe extern "C" fn zif_stream_set_chunk_size(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_73 = 11052029508375673978;
             } else {
                 current_block_73 = 26972500619410423;
@@ -8952,7 +8952,7 @@ pub unsafe extern "C" fn zif_stream_set_chunk_size(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_73 = 11052029508375673978;
                         } else {
                             current_block_73 = 7990025728955927862;
@@ -9045,8 +9045,8 @@ pub unsafe extern "C" fn zif_stream_set_read_buffer(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_73: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -9058,7 +9058,7 @@ pub unsafe extern "C" fn zif_stream_set_read_buffer(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_73 = 5854763015135596753;
             } else {
                 current_block_73 = 12147880666119273379;
@@ -9091,7 +9091,7 @@ pub unsafe extern "C" fn zif_stream_set_read_buffer(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_73 = 5854763015135596753;
                         } else {
                             current_block_73 = 11777552016271000781;
@@ -9182,8 +9182,8 @@ pub unsafe extern "C" fn zif_stream_socket_enable_crypto(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_135: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -9195,7 +9195,7 @@ pub unsafe extern "C" fn zif_stream_socket_enable_crypto(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_135 = 7157669805658135323;
             } else {
                 current_block_135 = 12147880666119273379;
@@ -9228,7 +9228,7 @@ pub unsafe extern "C" fn zif_stream_socket_enable_crypto(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_135 = 7157669805658135323;
                         } else {
                             current_block_135 = 11777552016271000781;
@@ -9435,8 +9435,8 @@ pub unsafe extern "C" fn zif_stream_resolve_include_path(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -9448,7 +9448,7 @@ pub unsafe extern "C" fn zif_stream_resolve_include_path(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_41 = 6717214610478484138;
             } else {
                 current_block_41 = 13797916685926291137;
@@ -9521,8 +9521,8 @@ pub unsafe extern "C" fn zif_stream_is_local(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_40: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -9534,7 +9534,7 @@ pub unsafe extern "C" fn zif_stream_is_local(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_40 = 1847472278776910194;
             } else {
                 current_block_40 = 26972500619410423;
@@ -9604,8 +9604,8 @@ pub unsafe extern "C" fn zif_stream_supports_lock(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_44: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -9617,7 +9617,7 @@ pub unsafe extern "C" fn zif_stream_supports_lock(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_44 = 10150597327160359210;
             } else {
                 current_block_44 = 12124785117276362961;
@@ -9694,8 +9694,8 @@ pub unsafe extern "C" fn zif_stream_isatty(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_44: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -9707,7 +9707,7 @@ pub unsafe extern "C" fn zif_stream_isatty(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_44 = 12497913735442871383;
             } else {
                 current_block_44 = 13797916685926291137;
@@ -9805,8 +9805,8 @@ pub unsafe extern "C" fn zif_stream_socket_shutdown(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_73: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -9818,7 +9818,7 @@ pub unsafe extern "C" fn zif_stream_socket_shutdown(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_73 = 10435735846551762309;
             } else {
                 current_block_73 = 13797916685926291137;
@@ -9851,7 +9851,7 @@ pub unsafe extern "C" fn zif_stream_socket_shutdown(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_73 = 10435735846551762309;
                         } else {
                             current_block_73 = 5141539773904409130;

@@ -1055,8 +1055,8 @@ pub unsafe extern "C" fn zif_hrtime(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_42: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -1069,7 +1069,7 @@ pub unsafe extern "C" fn zif_hrtime(
         _optional = true;
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_42 = 2122094917359643297;
             } else {
                 current_block_42 = 11584701595673473500;
@@ -1107,7 +1107,7 @@ pub unsafe extern "C" fn zif_hrtime(
         }
         return;
     }
-    if get_as_num as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if get_as_num {
         let mut __z_0: *mut zval = return_value;
         (*__z_0).value.lval = t as zend_long;
         (*__z_0).u1.type_info = IS_LONG as uint32_t;

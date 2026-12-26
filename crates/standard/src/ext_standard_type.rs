@@ -2296,8 +2296,8 @@ pub unsafe extern "C" fn zif_gettype(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_40: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         current_block_40 = 7746791466490516765;
     } else {
@@ -2333,7 +2333,7 @@ pub unsafe extern "C" fn zif_gettype(
             }
             match current_block_40 {
                 5689001924483802034 => {
-                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    if (_i > _num_args)
                     {
                         current_block_40 = 790185930182612747;
                     } else {
@@ -2390,7 +2390,7 @@ pub unsafe extern "C" fn zif_gettype(
     }
     type_0 = zend_zval_get_legacy_type(arg);
     let mut current_block_70: u64;
-    if php_zend_type_core::ptr_is_present(type_0.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(type_0.is_null()) {
         current_block_70 = 5891011138178424807;
     } else {
         current_block_70 = 11793792312832361944;
@@ -2442,8 +2442,8 @@ pub unsafe extern "C" fn zif_get_debug_type(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_40: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         current_block_40 = 7746791466490516765;
     } else {
@@ -2479,7 +2479,7 @@ pub unsafe extern "C" fn zif_get_debug_type(
             }
             match current_block_40 {
                 5689001924483802034 => {
-                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    if (_i > _num_args)
                     {
                         current_block_40 = 790185930182612747;
                     } else {
@@ -2737,8 +2737,8 @@ pub unsafe extern "C" fn zif_settype(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_69: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         current_block_69 = 12209867499936983673;
     } else {
@@ -2774,7 +2774,7 @@ pub unsafe extern "C" fn zif_settype(
             }
             match current_block_69 {
                 15904375183555213903 => {
-                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    if (_i > _num_args)
                     {
                         current_block_69 = 13910774313357589740;
                     } else {
@@ -3280,8 +3280,8 @@ pub unsafe extern "C" fn zif_intval(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_70: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         current_block_70 = 7746791466490516765;
     } else {
@@ -3317,7 +3317,7 @@ pub unsafe extern "C" fn zif_intval(
             }
             match current_block_70 {
                 5689001924483802034 => {
-                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    if (_i > _num_args)
                     {
                         current_block_70 = 16029476503615101993;
                     } else {
@@ -3473,8 +3473,8 @@ pub unsafe extern "C" fn zif_floatval(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_40: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         current_block_40 = 13536709405535804910;
     } else {
@@ -3510,7 +3510,7 @@ pub unsafe extern "C" fn zif_floatval(
             }
             match current_block_40 {
                 8457315219000651999 => {
-                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    if (_i > _num_args)
                     {
                         current_block_40 = 2543120759711851213;
                     } else {
@@ -3590,8 +3590,8 @@ pub unsafe extern "C" fn zif_boolval(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_40: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         current_block_40 = 13536709405535804910;
     } else {
@@ -3627,7 +3627,7 @@ pub unsafe extern "C" fn zif_boolval(
             }
             match current_block_40 {
                 8457315219000651999 => {
-                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    if (_i > _num_args)
                     {
                         current_block_40 = 2543120759711851213;
                     } else {
@@ -3709,8 +3709,8 @@ pub unsafe extern "C" fn zif_strval(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_40: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         current_block_40 = 13536709405535804910;
     } else {
@@ -3746,7 +3746,7 @@ pub unsafe extern "C" fn zif_strval(
             }
             match current_block_40 {
                 8457315219000651999 => {
-                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    if (_i > _num_args)
                     {
                         current_block_40 = 2543120759711851213;
                     } else {
@@ -3833,8 +3833,8 @@ unsafe extern "C" fn php_is_type(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_40: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         current_block_40 = 13536709405535804910;
     } else {
@@ -3870,7 +3870,7 @@ unsafe extern "C" fn php_is_type(
             }
             match current_block_40 {
                 8457315219000651999 => {
-                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    if (_i > _num_args)
                     {
                         current_block_40 = 2543120759711851213;
                     } else {
@@ -4004,8 +4004,8 @@ pub unsafe extern "C" fn zif_is_bool(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_40: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         current_block_40 = 13536709405535804910;
     } else {
@@ -4041,7 +4041,7 @@ pub unsafe extern "C" fn zif_is_bool(
             }
             match current_block_40 {
                 8457315219000651999 => {
-                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    if (_i > _num_args)
                     {
                         current_block_40 = 2543120759711851213;
                     } else {
@@ -4154,8 +4154,8 @@ pub unsafe extern "C" fn zif_array_is_list(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         current_block_41 = 13536709405535804910;
     } else {
@@ -4191,7 +4191,7 @@ pub unsafe extern "C" fn zif_array_is_list(
             }
             match current_block_41 {
                 8457315219000651999 => {
-                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    if (_i > _num_args)
                     {
                         current_block_41 = 14447253356787937536;
                     } else {
@@ -4353,8 +4353,8 @@ pub unsafe extern "C" fn zif_is_numeric(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_40: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         current_block_40 = 13536709405535804910;
     } else {
@@ -4390,7 +4390,7 @@ pub unsafe extern "C" fn zif_is_numeric(
             }
             match current_block_40 {
                 8457315219000651999 => {
-                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    if (_i > _num_args)
                     {
                         current_block_40 = 2543120759711851213;
                     } else {
@@ -4477,8 +4477,8 @@ pub unsafe extern "C" fn zif_is_scalar(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_40: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         current_block_40 = 13536709405535804910;
     } else {
@@ -4514,7 +4514,7 @@ pub unsafe extern "C" fn zif_is_scalar(
             }
             match current_block_40 {
                 8457315219000651999 => {
-                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    if (_i > _num_args)
                     {
                         current_block_40 = 2543120759711851213;
                     } else {
@@ -4627,8 +4627,8 @@ pub unsafe extern "C" fn zif_is_callable(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_98: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         current_block_98 = 1856101646708284338;
     } else {
@@ -4664,7 +4664,7 @@ pub unsafe extern "C" fn zif_is_callable(
             }
             match current_block_98 {
                 7175849428784450219 => {
-                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    if (_i > _num_args)
                     {
                         current_block_98 = 796174441944384681;
                     } else {
@@ -4915,8 +4915,8 @@ pub unsafe extern "C" fn zif_is_iterable(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_40: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         current_block_40 = 13536709405535804910;
     } else {
@@ -4952,7 +4952,7 @@ pub unsafe extern "C" fn zif_is_iterable(
             }
             match current_block_40 {
                 8457315219000651999 => {
-                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    if (_i > _num_args)
                     {
                         current_block_40 = 2543120759711851213;
                     } else {
@@ -5034,8 +5034,8 @@ pub unsafe extern "C" fn zif_is_countable(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_40: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         current_block_40 = 13536709405535804910;
     } else {
@@ -5071,7 +5071,7 @@ pub unsafe extern "C" fn zif_is_countable(
             }
             match current_block_40 {
                 8457315219000651999 => {
-                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    if (_i > _num_args)
                     {
                         current_block_40 = 2543120759711851213;
                     } else {

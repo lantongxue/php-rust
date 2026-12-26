@@ -1168,7 +1168,7 @@ unsafe extern "C" fn zend_parse_arg_string(
     }
     let mut current_block_8: u64;
     if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null())
     {
         current_block_8 = 14916268686031723178;
     } else {
@@ -1260,8 +1260,8 @@ pub unsafe extern "C" fn zif_version_compare(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_100: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         current_block_100 = 5399440093318478209;
     } else {
@@ -1297,7 +1297,7 @@ pub unsafe extern "C" fn zif_version_compare(
             }
             match current_block_100 {
                 2370887241019905314 => {
-                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    if (_i > _num_args)
                     {
                         current_block_100 = 11995618668192240200;
                     } else {
