@@ -542,24 +542,9 @@ pub struct smart_str {
     pub a: size_t,
 }
 pub type php_stream_context = _php_stream_context;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_stream_context {
-    pub notifier: *mut php_stream_notifier,
-    pub options: zval,
-    pub res: *mut zend_resource,
-}
+pub type _php_stream_context = php_zend_layout::PhpStreamContext<zval, zend_resource, isize>;
 pub type php_stream_notifier = _php_stream_notifier;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_stream_notifier {
-    pub func: php_stream_notification_func,
-    pub dtor: Option<unsafe extern "C" fn(*mut php_stream_notifier) -> ()>,
-    pub ptr: *mut ::core::ffi::c_void,
-    pub mask: ::core::ffi::c_int,
-    pub progress: size_t,
-    pub progress_max: size_t,
-}
+pub type _php_stream_notifier = php_zend_layout::PhpStreamNotifier<zval, zend_resource, isize>;
 pub type php_stream_notification_func = Option<
     unsafe extern "C" fn(
         *mut php_stream_context,

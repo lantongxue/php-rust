@@ -506,28 +506,12 @@ pub type zend_object_clone_obj_t = Option<
 >;
 pub type zend_object_dtor_obj_t = Option<unsafe extern "C" fn(*mut zend_object) -> ()>;
 pub type zend_object_free_obj_t = Option<unsafe extern "C" fn(*mut zend_object) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_llist_element {
-    pub next: *mut _zend_llist_element,
-    pub prev: *mut _zend_llist_element,
-    pub data: [::core::ffi::c_char; 1],
-}
+pub type _zend_llist_element = php_zend_layout::ZendLlistElement;
 pub type zend_llist_element = _zend_llist_element;
 pub type llist_dtor_func_t = Option<
     unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_llist {
-    pub head: *mut zend_llist_element,
-    pub tail: *mut zend_llist_element,
-    pub count: size_t,
-    pub size: size_t,
-    pub dtor: llist_dtor_func_t,
-    pub persistent: ::core::ffi::c_uchar,
-    pub traverse_ptr: *mut zend_llist_element,
-}
+pub type _zend_llist = php_zend_layout::ZendLlist;
 pub type zend_llist = _zend_llist;
 pub type socklen_t = __socklen_t;
 #[derive(Copy, Clone)]
