@@ -738,11 +738,7 @@ pub struct C2RustUnnamed_11 {
     pub prop_info: *const zend_property_info,
 }
 pub type zend_ast_ref = _zend_ast_ref;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ast_ref {
-    pub gc: zend_refcounted_h,
-}
+pub type _zend_ast_ref = php_zend_layout::ZendAstRef;
 pub type zend_reference = _zend_reference;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -760,11 +756,7 @@ pub union zend_property_info_source_list {
 pub type zend_resource = _zend_resource;
 pub type _zend_resource = php_zend_layout::ZendResource;
 pub type zend_refcounted = _zend_refcounted;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_refcounted {
-    pub gc: zend_refcounted_h,
-}
+pub type _zend_refcounted = php_zend_layout::ZendRefcounted;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_12 {
