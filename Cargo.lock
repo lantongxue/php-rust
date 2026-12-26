@@ -131,6 +131,7 @@ dependencies = [
  "php-c2rust-xdebug",
  "php-hash-algorithms",
  "php-random-algorithms",
+ "php-zend-layout",
  "php-zend-numeric-core",
  "php-zend-type-core",
 ]
@@ -803,6 +804,10 @@ version = "0.1.0"
 
 [[package]]
 name = "php-uuencode"
+version = "0.1.0"
+
+[[package]]
+name = "php-zend-layout"
 version = "0.1.0"
 
 [[package]]

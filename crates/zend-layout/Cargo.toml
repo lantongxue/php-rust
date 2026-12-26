@@ -1,0 +1,12 @@
+[package]
+name = "php-zend-layout"
+version = "0.1.0"
+edition = "2021"
+description = "Shared repr(C) Zend layout types (zval u1/u2, GC header) replacing per-TU copies (pure-Rust line round 72)"
+license = "PHP-3.01"
+
+[lib]
+name = "php_zend_layout"
+path = "src/lib.rs"
+
+[dependencies]
