@@ -3614,3 +3614,45 @@ unsafe 110,164→110,165、extern "C"
 共享布局设计试点（ZendValue<Ce,Func,Ast> 小 TU
 先行）或 RefCount/字符串头纯解码扩面。
 standard offset 下一片 3000。
+
+### 第 75 轮（2026-12-26 21:54–2026-12-27 00:01 CST）
+泛型参数化共享布局落地：zend-layout 新增
+ZendValue<Counted,Str,Arr,Obj,Res,Ref,Ast,Zv,Ce,Func>、
+Zval<Value>、ZendArray<Bucket,Zv>（含 ZendArrayData/U/UV）、
+ZendBucket<Zv,Str>、ZendObject<Ce,Handlers,Props,Zv>、
+ZendReference<Zv,Sources>、ZendPropertyInfoSourceList<PropInfo>
+（单测 4→5，const 布局断言）。锚点模式：每 TU 保留最小的
+_zval_struct 真定义打破别名递归环（全别名 E0391 实测），
+其余 9 处定义（_zend_value/_zend_array/_Bucket/
+_zend_object/_zend_reference/source_list + array 三件套）
+全量别名删除：试点 a3e8fbe2、src d237ee64、standard 组
+285d1aa8、dom 组 8db6fd98（含移位 u1/u2/ww 链 6 文件）、
+opcache 组 906fccc9、其余 crates 078133db，剩余副本
+0 份，净删约 37k 行。叶子批：ZendType/ZnodeOp/
+ZendFramelessFunctionInfo/ZendModuleDep/
+ZendTryCatchElement/ZendLiveRange 各 519 份别名删除
+（3114 处，520 文件分 4 段推送 68c4b23c..eba90847，
+净删约 19.7k 行；zend_type 带 _pad 变体 5 份保留登记）。
+合并：无（23:32 检查点主线仍 R624、无新提交），
+零落后、领先 798，下个检查点主线新提交后批次边界合并。
+验证：zend-type-core 单测 239、zend-layout 单测 5；
+各批 oracle 冒烟逐字节一致；standard offset3000–3240
+步进 40 双边一致、Rust 独有失败 0；php -m Rust 79 行
+差仅 oracle 缺 apcu/event/igbinary/imagick/msgpack/
+redis/xdebug/Xdebug。构建 90–293 秒；等锁 b2 9、b4 1、
+b7 1,503 秒（主线长验证），其余 0，未并发；sccache
+不开。VPS 剩 9.0G、target 12G，超清理阈值。
+插曲：b5/b6/b7 推送首试 HTTP 422（tree 创建，
+144/157/520 文件），b5/b6 原样重试成功，b7 分 4 段
+推送成功；树完好、未 reset 未验证内容。
+度量（grep -raIo 出现次数）：unsafe 110,165→110,170、
+extern "C" 107,153→107,157、*mut 581,978→571,635
+（*mut 大降为副本删除，unsafe 微升为新布局文档文字，
+改造本身不增 unsafe 面）；forbid crate 13 个（实测
+grep 含 calendar）、crate 总数 91。尚未真正纯 Rust，
+不假装已纯。
+下一步：主线 R625+ 推送后批次边界双亲合并（新文件补
+layout/generic/leaf 别名）；下一布局族 _zend_function/
+_zend_op_array/_zend_property_info/_zend_class_entry
+互递归组泛型化，或 RefCount/字符串头纯解码扩面。
+standard offset 下一片 3280。
