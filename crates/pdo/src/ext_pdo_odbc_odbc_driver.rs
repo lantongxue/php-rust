@@ -2188,7 +2188,7 @@ unsafe extern "C" fn zend_memnistr(
     mut needle_len: size_t,
     mut end: *const ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {
-    if (php_zend_type_core::value_is_zero(needle_len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_zero(needle_len)) {
         return haystack;
     }
     if (needle_len > end.offset_from(haystack) as ::core::ffi::c_long as size_t)

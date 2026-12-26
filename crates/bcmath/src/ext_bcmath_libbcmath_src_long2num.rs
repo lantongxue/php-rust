@@ -52,7 +52,7 @@ pub const BC_LONG_MAX_DIGITS: usize = (::core::mem::size_of::<
 #[no_mangle]
 pub unsafe extern "C" fn bc_long2num(mut lval: zend_long) -> bc_num {
     let mut num: bc_num = ::core::ptr::null_mut::<bc_struct>();
-    if (php_zend_type_core::value_is_zero(lval)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_zero(lval)) {
         num = bc_copy_num(bcmath_globals._zero_);
         return num;
     }

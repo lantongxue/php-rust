@@ -4166,7 +4166,7 @@ pub unsafe extern "C" fn php_openssl_setup_verify(
             {
                 item = _z;
                 let mut str: *mut zend_string = zval_try_get_string(item as *mut zval);
-                if php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if php_zend_type_core::ptr_is_absent(str.is_null()) {
                     X509_STORE_free(store);
                     return ::core::ptr::null_mut::<X509_STORE>();
                 }
@@ -4413,7 +4413,7 @@ pub unsafe extern "C" fn php_openssl_csr_add_subj_entry(
     mut nid: ::core::ffi::c_int,
 ) -> zend_result {
     let mut str_item: *mut zend_string = zval_try_get_string(item as *mut zval);
-    if php_zend_type_core::ptr_is_absent(str_item.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(str_item.is_null()) {
         return FAILURE;
     }
     if X509_NAME_add_entry_by_NID(

@@ -2145,7 +2145,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2235,7 +2235,7 @@ unsafe extern "C" fn zend_string_frealloc(
             } else {
                 1 as ::core::ffi::c_int
             }) != 0
-                && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                && php_zend_type_core::ptr_is_absent(ret.is_null())
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -2250,7 +2250,7 @@ unsafe extern "C" fn zend_string_frealloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -2650,7 +2650,7 @@ unsafe extern "C" fn zend_get_gc_buffer_add_zval(
     mut zv: *mut zval,
 ) {
     if php_zend_type_core::value_is_nonzero((*zv).u1.v.type_flags as ::core::ffi::c_int) {
-        if ((*gc_buffer).cur == (*gc_buffer).end) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if ((*gc_buffer).cur == (*gc_buffer).end)
         {
             zend_get_gc_buffer_grow(gc_buffer);
         }
@@ -2668,7 +2668,7 @@ unsafe extern "C" fn zend_get_gc_buffer_add_obj(
     mut gc_buffer: *mut zend_get_gc_buffer,
     mut obj: *mut zend_object,
 ) {
-    if ((*gc_buffer).cur == (*gc_buffer).end) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if ((*gc_buffer).cur == (*gc_buffer).end) {
         zend_get_gc_buffer_grow(gc_buffer);
     }
     let mut __z: *mut zval = (*gc_buffer).cur;
@@ -2872,11 +2872,11 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) {
         current_block_11 = 11391045513539193376;
     } else {
         len = len.wrapping_add((*(*str).s).len);
-        if (len >= (*str).a) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if (len >= (*str).a) {
             current_block_11 = 11391045513539193376;
         } else {
             current_block_11 = 11050875288958768710;
@@ -3159,7 +3159,7 @@ unsafe extern "C" fn spl_object_storage_get_hash(
     mut intern: *mut spl_SplObjectStorage,
     mut obj: *mut zend_object,
 ) -> zend_result {
-    if php_zend_type_core::ptr_is_present((*intern).fptr_get_hash.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present((*intern).fptr_get_hash.is_null()) {
         let mut param: zval = _zval_struct {
             value: _zend_value { lval: 0 },
             u1: C2RustUnnamed_0 { type_info: 0 },
@@ -3379,7 +3379,7 @@ unsafe extern "C" fn spl_object_storage_attach(
     mut obj: *mut zend_object,
     mut inf: *mut zval,
 ) -> *mut spl_SplObjectStorageElement {
-    if ((*intern).flags & 2 as zend_long == 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if ((*intern).flags & 2 as zend_long == 0) {
         return spl_object_storage_attach_handle(intern, obj, inf);
     }
     let mut pelement: *mut spl_SplObjectStorageElement =
@@ -3468,7 +3468,7 @@ unsafe extern "C" fn spl_object_storage_detach(
     mut intern: *mut spl_SplObjectStorage,
     mut obj: *mut zend_object,
 ) -> zend_result {
-    if ((*intern).flags & 4 as zend_long == 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if ((*intern).flags & 4 as zend_long == 0) {
         return zend_hash_index_del(&raw mut (*intern).storage, (*obj).handle as zend_ulong);
     }
     let mut ret: zend_result = FAILURE;
@@ -3832,7 +3832,7 @@ unsafe extern "C" fn spl_object_storage_contains(
     mut intern: *mut spl_SplObjectStorage,
     mut obj: *mut zend_object,
 ) -> bool {
-    if php_zend_type_core::ptr_is_absent((*intern).fptr_get_hash.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*intern).fptr_get_hash.is_null()) {
         return !zend_hash_index_find(&raw mut (*intern).storage, (*obj).handle as zend_ulong)
             .is_null();
     }
@@ -3871,8 +3871,8 @@ pub unsafe extern "C" fn zim_SplObjectStorage_attach(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_70: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -3884,7 +3884,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_attach(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_70 = 6367734732029634840;
             } else {
                 current_block_70 = 26972500619410423;
@@ -3915,7 +3915,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_attach(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_70 = 6367734732029634840;
                         } else {
                             current_block_70 = 13619784596304402172;
@@ -4112,8 +4112,8 @@ pub unsafe extern "C" fn zim_SplObjectStorage_detach(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -4125,7 +4125,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_detach(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_41 = 6717214610478484138;
             } else {
                 current_block_41 = 13797916685926291137;
@@ -4185,8 +4185,8 @@ pub unsafe extern "C" fn zim_SplObjectStorage_getHash(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -4198,7 +4198,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_getHash(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_41 = 14447253356787937536;
             } else {
                 current_block_41 = 12124785117276362961;
@@ -4267,8 +4267,8 @@ pub unsafe extern "C" fn zim_SplObjectStorage_offsetGet(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -4280,7 +4280,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_offsetGet(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_41 = 1434579379687443766;
             } else {
                 current_block_41 = 12147880666119273379;
@@ -4506,8 +4506,8 @@ pub unsafe extern "C" fn zim_SplObjectStorage_contains(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -4519,7 +4519,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_contains(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_41 = 6717214610478484138;
             } else {
                 current_block_41 = 13797916685926291137;
@@ -4582,7 +4582,7 @@ pub unsafe extern "C" fn zim_SplObjectStorage_count(
     }
     if mode == PHP_COUNT_RECURSIVE as zend_long {
         let mut count: zend_long = php_count_recursive(&raw mut (*intern).storage);
-        if (php_zend_type_core::value_is_negative(count)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if (php_zend_type_core::value_is_negative(count)) {
             return;
         }
         let mut __z: *mut zval = return_value;
@@ -5487,8 +5487,8 @@ pub unsafe extern "C" fn zim_MultipleIterator_attachIterator(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_74: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -5500,7 +5500,7 @@ pub unsafe extern "C" fn zim_MultipleIterator_attachIterator(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_74 = 17787701279558130514;
             } else {
                 current_block_74 = 15089075282327824602;
@@ -5541,7 +5541,7 @@ pub unsafe extern "C" fn zim_MultipleIterator_attachIterator(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_74 = 17787701279558130514;
                         } else {
                             current_block_74 = 7018308795614528254;

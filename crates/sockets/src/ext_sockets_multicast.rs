@@ -1143,7 +1143,7 @@ unsafe extern "C" fn zend_string_release_ex(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_tmp_string_release(mut tmp: *mut zend_string) {
-    if php_zend_type_core::ptr_is_present(tmp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(tmp.is_null()) {
         zend_string_release_ex(tmp as *mut zend_string, false);
     }
 }
@@ -1223,7 +1223,7 @@ unsafe extern "C" fn php_get_if_index_from_zval(
             val as *mut zval,
             &raw mut tmp_str,
         );
-        if php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_absent(str.is_null()) {
             return FAILURE;
         }
         ret = php_string_to_if_index(
@@ -1268,7 +1268,7 @@ unsafe extern "C" fn php_get_address_from_array(
         return FAILURE;
     }
     str = zval_try_get_tmp_string(val as *mut zval, &raw mut tmp_str);
-    if php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(str.is_null()) {
         return FAILURE;
     }
     if php_set_inet46_addr(ss, ss_len, str, sock) == 0 {

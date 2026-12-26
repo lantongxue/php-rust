@@ -966,7 +966,7 @@ pub unsafe extern "C" fn php_random_bytes_insecure_for_zend(
 ) {
     let mut state: *mut php_random_bytes_insecure_state_for_zend =
         opaque_state as *mut php_random_bytes_insecure_state_for_zend;
-    if !(*state).initialized as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if !(*state).initialized {
         let mut t: [uint64_t; 4] = [0; 4];
         let mut fallback_state: php_random_fallback_seed_state = _php_random_fallback_seed_state {
             initialized: false,

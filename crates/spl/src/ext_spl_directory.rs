@@ -2222,7 +2222,7 @@ unsafe extern "C" fn zval_delref_p(mut pz: *mut zval) -> uint32_t {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_std_get_properties_ex(mut object: *mut zend_object) -> *mut HashTable {
-    if zend_lazy_object_must_init(object) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if zend_lazy_object_must_init(object) {
         return zend_lazy_object_get_properties(object);
     }
     if php_zend_type_core::ptr_is_absent((*object).properties.is_null()) {
@@ -2387,7 +2387,7 @@ unsafe extern "C" fn zend_parse_arg_string(
         return false;
     }
     if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null())
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -2733,7 +2733,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -6002,8 +6002,8 @@ pub unsafe extern "C" fn zim_RecursiveDirectoryIterator_hasChildren(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_42: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -6016,7 +6016,7 @@ pub unsafe extern "C" fn zim_RecursiveDirectoryIterator_hasChildren(
         _optional = true;
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_42 = 2122094917359643297;
             } else {
                 current_block_42 = 11584701595673473500;
@@ -6335,7 +6335,7 @@ pub unsafe extern "C" fn zim_GlobIterator_count(
     {
         return;
     }
-    if spl_intern_is_glob(intern) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if spl_intern_is_glob(intern) {
         let mut __z: *mut zval = return_value;
         (*__z).value.lval = _php_glob_stream_get_count(
             (*intern).u.dir.dirp,
@@ -6978,7 +6978,7 @@ pub unsafe extern "C" fn zim_SplFileObject___construct(
     {
         return;
     }
-    if php_zend_type_core::ptr_is_present((*intern).u.file.stream.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present((*intern).u.file.stream.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Cannot call constructor twice\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7047,7 +7047,7 @@ pub unsafe extern "C" fn zim_SplTempFileObject___construct(
     {
         return;
     }
-    if php_zend_type_core::ptr_is_present((*intern).u.file.stream.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present((*intern).u.file.stream.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Cannot call constructor twice\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8056,8 +8056,8 @@ pub unsafe extern "C" fn zim_SplFileObject_fwrite(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_71: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -8069,7 +8069,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fwrite(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_71 = 17441561948628420366;
             } else {
                 current_block_71 = 15089075282327824602;
@@ -8101,7 +8101,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fwrite(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_71 = 17441561948628420366;
                         } else {
                             current_block_71 = 11793792312832361944;

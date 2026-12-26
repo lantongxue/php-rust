@@ -994,7 +994,7 @@ pub unsafe extern "C" fn php_random_gammasection_closed_closed(
 ) -> ::core::ffi::c_double {
     let mut g: ::core::ffi::c_double = gamma_max(min, max);
     let mut hi: uint64_t = ceilint(min, max, g);
-    if (max < min) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (max < min) {
         return ::core::f32::NAN as ::core::ffi::c_double;
     }
     let mut k: uint64_t = php_random_range64(engine, hi);

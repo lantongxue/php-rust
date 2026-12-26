@@ -2430,7 +2430,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2504,7 +2504,7 @@ unsafe extern "C" fn zend_string_frealloc(
             } else {
                 1 as ::core::ffi::c_int
             }) != 0
-                && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                && php_zend_type_core::ptr_is_absent(ret.is_null())
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -2519,7 +2519,7 @@ unsafe extern "C" fn zend_string_frealloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -5354,7 +5354,7 @@ unsafe extern "C" fn zend_file_cache_script_write(
         (::core::mem::size_of::<[iovec; 3]>() as usize)
             .wrapping_div(::core::mem::size_of::<iovec>() as usize) as ::core::ffi::c_int,
     );
-    if (written == total_size) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (written == total_size) {
         return true_0 != 0;
     }
     *__errno_location() = if written == -(1 as ::core::ffi::c_int) as ssize_t {
@@ -5562,7 +5562,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_hash(
 ) {
     (*ht).pDestructor = dtor;
     if php_zend_type_core::flags_any_set((*ht).u.flags, HASH_FLAG_UNINITIALIZED as uint32_t) {
-        if !file_cache_only as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if !file_cache_only {
             (*ht).c2rust_unnamed.arData = (&raw mut (*accel_shared_globals).uninitialized_bucket
                 as *mut ::core::ffi::c_char)
                 .offset(
@@ -5625,7 +5625,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_hash(
                             .offset((*p_0).key as size_t as isize)
                             as *mut ::core::ffi::c_void
                             as *mut zend_string;
-                        if !(*script).corrupted as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if !(*script).corrupted {
                             (*(*p_0).key).gc.u.type_info |=
                                 (((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
                                     | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int)
@@ -5775,7 +5775,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_zval(
                             .offset((*zv).value.str_0 as size_t as isize)
                             as *mut ::core::ffi::c_void
                             as *mut zend_string;
-                        if !(*script).corrupted as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if !(*script).corrupted {
                             (*(*zv).value.str_0).gc.u.type_info |=
                                 (((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
                                     | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int)
@@ -5886,7 +5886,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_attribute(
         } else {
             (*attr).name = (buf as *mut ::core::ffi::c_char).offset((*attr).name as size_t as isize)
                 as *mut ::core::ffi::c_void as *mut zend_string;
-            if !(*script).corrupted as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if !(*script).corrupted {
                 (*(*attr).name).gc.u.type_info |=
                     (((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
                         | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int)
@@ -5913,7 +5913,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_attribute(
             (*attr).lcname = (buf as *mut ::core::ffi::c_char)
                 .offset((*attr).lcname as size_t as isize)
                 as *mut ::core::ffi::c_void as *mut zend_string;
-            if !(*script).corrupted as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if !(*script).corrupted {
                 (*(*attr).lcname).gc.u.type_info |=
                     (((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
                         | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int)
@@ -5942,7 +5942,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_attribute(
                 .offset((*attr).validation_error as size_t as isize)
                 as *mut ::core::ffi::c_void
                 as *mut zend_string;
-            if !(*script).corrupted as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if !(*script).corrupted {
                 (*(*attr).validation_error).gc.u.type_info |=
                     (((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
                         | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int)
@@ -5984,7 +5984,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_attribute(
                     (*(&raw mut (*attr).args as *mut zend_attribute_arg).offset(i as isize)).name
                         as size_t as isize,
                 ) as *mut ::core::ffi::c_void as *mut zend_string;
-                if !(*script).corrupted as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if !(*script).corrupted {
                     (*(*(&raw mut (*attr).args as *mut zend_attribute_arg).offset(i as isize))
                         .name)
                         .gc
@@ -6051,7 +6051,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_type(
             } else {
                 type_name = (buf as *mut ::core::ffi::c_char).offset(type_name as size_t as isize)
                     as *mut ::core::ffi::c_void as *mut zend_string;
-                if !(*script).corrupted as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if !(*script).corrupted {
                     (*type_name).gc.u.type_info |=
                         (((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
                             | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int)
@@ -6146,7 +6146,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_op_array(
                     .offset((*op_array).function_name as size_t as isize)
                     as *mut ::core::ffi::c_void
                     as *mut zend_string;
-                if !(*script).corrupted as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if !(*script).corrupted {
                     (*(*op_array).function_name).gc.u.type_info |=
                         (((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
                             | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int)
@@ -6175,7 +6175,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_op_array(
                     .offset((*op_array).filename as size_t as isize)
                     as *mut ::core::ffi::c_void
                     as *mut zend_string;
-                if !(*script).corrupted as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if !(*script).corrupted {
                     (*(*op_array).filename).gc.u.type_info |=
                         (((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
                             | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int)
@@ -6214,7 +6214,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_op_array(
                     .offset((*op_array).doc_comment as size_t as isize)
                     as *mut ::core::ffi::c_void
                     as *mut zend_string;
-                if !(*script).corrupted as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if !(*script).corrupted {
                     (*(*op_array).doc_comment).gc.u.type_info |=
                         (((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
                             | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int)
@@ -6431,7 +6431,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_op_array(
                             .offset((*p_0).name as size_t as isize)
                             as *mut ::core::ffi::c_void
                             as *mut zend_string;
-                        if !(*script).corrupted as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if !(*script).corrupted {
                             (*(*p_0).name).gc.u.type_info |=
                                 (((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
                                     | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int)
@@ -6490,7 +6490,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_op_array(
                         *p_1 = (buf as *mut ::core::ffi::c_char).offset(*p_1 as size_t as isize)
                             as *mut ::core::ffi::c_void
                             as *mut zend_string;
-                        if !(*script).corrupted as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if !(*script).corrupted {
                             (**p_1).gc.u.type_info |=
                                 (((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
                                     | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int)
@@ -6546,7 +6546,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_op_array(
                 .offset((*op_array).function_name as size_t as isize)
                 as *mut ::core::ffi::c_void
                 as *mut zend_string;
-            if !(*script).corrupted as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if !(*script).corrupted {
                 (*(*op_array).function_name).gc.u.type_info |=
                     (((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
                         | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int)
@@ -6573,7 +6573,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_op_array(
             (*op_array).filename = (buf as *mut ::core::ffi::c_char)
                 .offset((*op_array).filename as size_t as isize)
                 as *mut ::core::ffi::c_void as *mut zend_string;
-            if !(*script).corrupted as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if !(*script).corrupted {
                 (*(*op_array).filename).gc.u.type_info |=
                     (((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
                         | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int)
@@ -6606,7 +6606,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_op_array(
                 .offset((*op_array).doc_comment as size_t as isize)
                 as *mut ::core::ffi::c_void
                 as *mut zend_string;
-            if !(*script).corrupted as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if !(*script).corrupted {
                 (*(*op_array).doc_comment).gc.u.type_info |=
                     (((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
                         | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int)
@@ -6729,7 +6729,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_prop_info(
                     (*prop).name =
                         (buf as *mut ::core::ffi::c_char).offset((*prop).name as size_t as isize)
                             as *mut ::core::ffi::c_void as *mut zend_string;
-                    if !(*script).corrupted as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if !(*script).corrupted {
                         (*(*prop).name).gc.u.type_info |=
                             (((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
                                 | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int)
@@ -6759,7 +6759,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_prop_info(
                             .offset((*prop).doc_comment as size_t as isize)
                             as *mut ::core::ffi::c_void
                             as *mut zend_string;
-                        if !(*script).corrupted as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if !(*script).corrupted {
                             (*(*prop).doc_comment).gc.u.type_info |=
                                 (((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
                                     | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int)
@@ -6895,7 +6895,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_class_constant(
                             .offset((*c).doc_comment as size_t as isize)
                             as *mut ::core::ffi::c_void
                             as *mut zend_string;
-                        if !(*script).corrupted as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if !(*script).corrupted {
                             (*(*c).doc_comment).gc.u.type_info |=
                                 (((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
                                     | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int)
@@ -6973,7 +6973,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_class(
         } else {
             (*ce).name = (buf as *mut ::core::ffi::c_char).offset((*ce).name as size_t as isize)
                 as *mut ::core::ffi::c_void as *mut zend_string;
-            if !(*script).corrupted as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if !(*script).corrupted {
                 (*(*ce).name).gc.u.type_info |= (((1 as ::core::ffi::c_int)
                     << 6 as ::core::ffi::c_int
                     | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int)
@@ -7011,7 +7011,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_class(
                         .offset((*ce).c2rust_unnamed.parent_name as size_t as isize)
                         as *mut ::core::ffi::c_void
                         as *mut zend_string;
-                    if !(*script).corrupted as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if !(*script).corrupted {
                         (*(*ce).c2rust_unnamed.parent_name).gc.u.type_info |=
                             (((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
                                 | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int)
@@ -7107,7 +7107,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_class(
                 .offset((*ce).info.user.filename as size_t as isize)
                 as *mut ::core::ffi::c_void
                 as *mut zend_string;
-            if !(*script).corrupted as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if !(*script).corrupted {
                 (*(*ce).info.user.filename).gc.u.type_info |=
                     (((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
                         | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int)
@@ -7134,7 +7134,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_class(
             (*ce).doc_comment = (buf as *mut ::core::ffi::c_char)
                 .offset((*ce).doc_comment as size_t as isize)
                 as *mut ::core::ffi::c_void as *mut zend_string;
-            if !(*script).corrupted as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if !(*script).corrupted {
                 (*(*ce).doc_comment).gc.u.type_info |=
                     (((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
                         | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int)
@@ -7250,7 +7250,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_class(
                             as size_t as isize,
                     ) as *mut ::core::ffi::c_void
                         as *mut zend_string;
-                    if !(*script).corrupted as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if !(*script).corrupted {
                         (*(*(*ce).c2rust_unnamed_1.interface_names.offset(i_0 as isize)).name)
                             .gc
                             .u
@@ -7301,7 +7301,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_class(
                             as size_t as isize,
                     ) as *mut ::core::ffi::c_void
                         as *mut zend_string;
-                    if !(*script).corrupted as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if !(*script).corrupted {
                         (*(*(*ce).c2rust_unnamed_1.interface_names.offset(i_0 as isize))
                             .lc_name)
                             .gc
@@ -7358,7 +7358,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_class(
                         .offset((*(*ce).trait_names.offset(i_1 as isize)).name as size_t as isize)
                         as *mut ::core::ffi::c_void
                         as *mut zend_string;
-                    if !(*script).corrupted as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if !(*script).corrupted {
                         (*(*(*ce).trait_names.offset(i_1 as isize)).name)
                             .gc
                             .u
@@ -7400,7 +7400,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_class(
                         (*(*ce).trait_names.offset(i_1 as isize)).lc_name as size_t as isize,
                     ) as *mut ::core::ffi::c_void
                         as *mut zend_string;
-                    if !(*script).corrupted as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if !(*script).corrupted {
                         (*(*(*ce).trait_names.offset(i_1 as isize)).lc_name)
                             .gc
                             .u
@@ -7935,7 +7935,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_warnings(
                         (**(*script).warnings.offset(i as isize)).filename as size_t as isize,
                     ) as *mut ::core::ffi::c_void
                         as *mut zend_string;
-                    if !(*script).corrupted as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if !(*script).corrupted {
                         (*(**(*script).warnings.offset(i as isize)).filename)
                             .gc
                             .u
@@ -7977,7 +7977,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_warnings(
                         (**(*script).warnings.offset(i as isize)).message as size_t as isize,
                     ) as *mut ::core::ffi::c_void
                         as *mut zend_string;
-                    if !(*script).corrupted as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if !(*script).corrupted {
                         (*(**(*script).warnings.offset(i as isize)).message)
                             .gc
                             .u
@@ -8041,7 +8041,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_early_bindings(
                         (*(*script).early_bindings.offset(i as isize)).lcname as size_t as isize,
                     ) as *mut ::core::ffi::c_void
                         as *mut zend_string;
-                    if !(*script).corrupted as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if !(*script).corrupted {
                         (*(*(*script).early_bindings.offset(i as isize)).lcname)
                             .gc
                             .u
@@ -8088,7 +8088,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_early_bindings(
                         (*(*script).early_bindings.offset(i as isize)).rtd_key as size_t as isize,
                     ) as *mut ::core::ffi::c_void
                         as *mut zend_string;
-                    if !(*script).corrupted as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if !(*script).corrupted {
                         (*(*(*script).early_bindings.offset(i as isize)).rtd_key)
                             .gc
                             .u
@@ -8139,7 +8139,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_early_bindings(
                             as isize,
                     ) as *mut ::core::ffi::c_void
                         as *mut zend_string;
-                    if !(*script).corrupted as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if !(*script).corrupted {
                         (*(*(*script).early_bindings.offset(i as isize)).lc_parent_name)
                             .gc
                             .u
@@ -8188,7 +8188,7 @@ unsafe extern "C" fn zend_file_cache_unserialize(
                 .offset((*script).script.filename as size_t as isize)
                 as *mut ::core::ffi::c_void
                 as *mut zend_string;
-            if !(*script).corrupted as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if !(*script).corrupted {
                 (*(*script).script.filename).gc.u.type_info |=
                     (((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
                         | (1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int)

@@ -2409,7 +2409,7 @@ unsafe extern "C" fn zval_delref_p(mut pz: *mut zval) -> uint32_t {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_std_get_properties_ex(mut object: *mut zend_object) -> *mut HashTable {
-    if zend_lazy_object_must_init(object) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if zend_lazy_object_must_init(object) {
         return zend_lazy_object_get_properties(object);
     }
     if php_zend_type_core::ptr_is_absent((*object).properties.is_null()) {
@@ -3069,7 +3069,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -3504,7 +3504,7 @@ unsafe extern "C" fn zend_get_gc_buffer_add_zval(
     mut zv: *mut zval,
 ) {
     if php_zend_type_core::value_is_nonzero((*zv).u1.v.type_flags as ::core::ffi::c_int) {
-        if ((*gc_buffer).cur == (*gc_buffer).end) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if ((*gc_buffer).cur == (*gc_buffer).end)
         {
             zend_get_gc_buffer_grow(gc_buffer);
         }
@@ -3522,7 +3522,7 @@ unsafe extern "C" fn zend_get_gc_buffer_add_obj(
     mut gc_buffer: *mut zend_get_gc_buffer,
     mut obj: *mut zend_object,
 ) {
-    if ((*gc_buffer).cur == (*gc_buffer).end) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if ((*gc_buffer).cur == (*gc_buffer).end) {
         zend_get_gc_buffer_grow(gc_buffer);
     }
     let mut __z: *mut zval = (*gc_buffer).cur;
@@ -3538,7 +3538,7 @@ unsafe extern "C" fn zend_get_gc_buffer_add_ht(
     if php_zend_type_core::flags_any_set(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
         return;
     }
-    if ((*gc_buffer).cur == (*gc_buffer).end) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if ((*gc_buffer).cur == (*gc_buffer).end) {
         zend_get_gc_buffer_grow(gc_buffer);
     }
     let mut __arr: *mut zend_array = ht as *mut zend_array;
@@ -3559,7 +3559,7 @@ unsafe extern "C" fn zend_get_gc_buffer_use(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_tmp_string_release(mut tmp: *mut zend_string) {
-    if php_zend_type_core::ptr_is_present(tmp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(tmp.is_null()) {
         zend_string_release_ex(tmp as *mut zend_string, false);
     }
 }
@@ -3863,7 +3863,7 @@ unsafe extern "C" fn rewrite_name_to_position(
     return true;
 }
 unsafe extern "C" fn pdo_stmt_disallow_reentrant_param_event(mut stmt: *mut pdo_stmt_t) -> bool {
-    if ((*stmt).in_param_event() != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if ((*stmt).in_param_event() != 0) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Cannot modify a PDOStatement while parameter hooks are running\0" as *const u8
@@ -4337,8 +4337,8 @@ pub unsafe extern "C" fn zim_PDOStatement_execute(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_42: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -4351,7 +4351,7 @@ pub unsafe extern "C" fn zim_PDOStatement_execute(
         _optional = true;
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_42 = 2122094917359643297;
             } else {
                 current_block_42 = 11584701595673473500;
@@ -5085,7 +5085,7 @@ unsafe extern "C" fn do_fetch(
                 }
                 zval_ptr_dtor(&raw mut ce_name_from_column);
                 current_block = 1868291631715963762;
-            } else if php_zend_type_core::ptr_is_absent(ce.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            } else if php_zend_type_core::ptr_is_absent(ce.is_null()) {
                 pdo_raise_impl_error(
                     (*stmt).dbh,
                     stmt,
@@ -5129,7 +5129,7 @@ unsafe extern "C" fn do_fetch(
                             ctor_arguments,
                             return_value,
                         );
-                        if failed as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if failed {
                             zval_ptr_dtor(return_value as *mut zval);
                             current_block = 14960403409846511386;
                         } else {
@@ -5411,7 +5411,7 @@ unsafe extern "C" fn do_fetch(
                             ctor_arguments,
                             return_value,
                         );
-                        if failed_0 as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if failed_0 {
                             zval_ptr_dtor(return_value as *mut zval);
                             current_block = 14960403409846511386;
                         } else {
@@ -5575,8 +5575,8 @@ pub unsafe extern "C" fn zim_PDOStatement_fetch(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_100: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -5589,7 +5589,7 @@ pub unsafe extern "C" fn zim_PDOStatement_fetch(
         _optional = true;
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_100 = 17372050596571538954;
             } else {
                 current_block_100 = 224731115979188411;
@@ -5620,7 +5620,7 @@ pub unsafe extern "C" fn zim_PDOStatement_fetch(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_100 = 17372050596571538954;
                         } else {
                             current_block_100 = 13619784596304402172;
@@ -5802,8 +5802,8 @@ pub unsafe extern "C" fn zim_PDOStatement_fetchObject(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_70: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -5816,7 +5816,7 @@ pub unsafe extern "C" fn zim_PDOStatement_fetchObject(
         _optional = true;
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_70 = 5873035170358615968;
             } else {
                 current_block_70 = 224731115979188411;
@@ -5837,7 +5837,7 @@ pub unsafe extern "C" fn zim_PDOStatement_fetchObject(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_70 = 5873035170358615968;
                         } else {
                             current_block_70 = 16738040538446813684;
@@ -5951,8 +5951,8 @@ pub unsafe extern "C" fn zim_PDOStatement_fetchColumn(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_42: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -5965,7 +5965,7 @@ pub unsafe extern "C" fn zim_PDOStatement_fetchColumn(
         _optional = true;
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_42 = 11626999923138678822;
             } else {
                 current_block_42 = 4808432441040389987;
@@ -6097,8 +6097,8 @@ pub unsafe extern "C" fn zim_PDOStatement_fetchAll(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_99: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -6111,7 +6111,7 @@ pub unsafe extern "C" fn zim_PDOStatement_fetchAll(
         _optional = true;
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_99 = 722119776535234387;
             } else {
                 current_block_99 = 4495394744059808450;
@@ -6142,7 +6142,7 @@ pub unsafe extern "C" fn zim_PDOStatement_fetchAll(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_99 = 722119776535234387;
                         } else {
                             current_block_99 = 13678349939556791712;
@@ -6521,8 +6521,8 @@ unsafe extern "C" fn register_bound_param(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_158: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -6534,7 +6534,7 @@ unsafe extern "C" fn register_bound_param(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_158 = 2415422468722899689;
             } else {
                 current_block_158 = 224731115979188411;
@@ -6566,7 +6566,7 @@ unsafe extern "C" fn register_bound_param(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_158 = 2415422468722899689;
                         } else {
                             current_block_158 = 1423531122933789233;
@@ -6809,8 +6809,8 @@ pub unsafe extern "C" fn zim_PDOStatement_bindValue(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_101: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -6822,7 +6822,7 @@ pub unsafe extern "C" fn zim_PDOStatement_bindValue(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_101 = 2705889988320590074;
             } else {
                 current_block_101 = 224731115979188411;
@@ -6854,7 +6854,7 @@ pub unsafe extern "C" fn zim_PDOStatement_bindValue(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_101 = 2705889988320590074;
                         } else {
                             current_block_101 = 1423531122933789233;
@@ -7132,8 +7132,8 @@ pub unsafe extern "C" fn zim_PDOStatement_setAttribute(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_69: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -7145,7 +7145,7 @@ pub unsafe extern "C" fn zim_PDOStatement_setAttribute(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_69 = 777662472977924419;
             } else {
                 current_block_69 = 13797916685926291137;
@@ -7176,7 +7176,7 @@ pub unsafe extern "C" fn zim_PDOStatement_setAttribute(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_69 = 777662472977924419;
                         } else {
                             current_block_69 = 1924505913685386279;
@@ -7289,8 +7289,8 @@ pub unsafe extern "C" fn zim_PDOStatement_getAttribute(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -7302,7 +7302,7 @@ pub unsafe extern "C" fn zim_PDOStatement_getAttribute(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_41 = 14447253356787937536;
             } else {
                 current_block_41 = 12124785117276362961;
@@ -7450,8 +7450,8 @@ pub unsafe extern "C" fn zim_PDOStatement_getColumnMeta(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -7463,7 +7463,7 @@ pub unsafe extern "C" fn zim_PDOStatement_getColumnMeta(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_41 = 6717214610478484138;
             } else {
                 current_block_41 = 13797916685926291137;
@@ -7585,7 +7585,7 @@ pub unsafe extern "C" fn pdo_stmt_free_default_fetch_mode(mut stmt: *mut pdo_stm
     if default_fetch_mode as ::core::ffi::c_uint
         == PDO_FETCH_INTO as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        if php_zend_type_core::ptr_is_present((*stmt).fetch.into.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_present((*stmt).fetch.into.is_null()) {
             zend_object_release((*stmt).fetch.into);
         }
     } else if default_fetch_mode as ::core::ffi::c_uint
@@ -8953,7 +8953,7 @@ unsafe extern "C" fn row_prop_read(
     } else {
         retval = row_read_column_name(stmt, name, rv);
     }
-    if php_zend_type_core::ptr_is_absent(retval.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(retval.is_null()) {
         (*rv).u1.type_info = IS_NULL as uint32_t;
         return rv;
     }
@@ -8965,7 +8965,7 @@ unsafe extern "C" fn row_dim_read(
     mut type_0: ::core::ffi::c_int,
     mut rv: *mut zval,
 ) -> *mut zval {
-    if php_zend_type_core::ptr_is_absent(offset.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(offset.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Cannot append to PDORow offset\0" as *const u8 as *const ::core::ffi::c_char,

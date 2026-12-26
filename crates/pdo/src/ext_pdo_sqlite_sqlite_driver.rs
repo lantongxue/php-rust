@@ -2783,7 +2783,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2845,7 +2845,7 @@ unsafe extern "C" fn zend_get_gc_buffer_add_obj(
     mut gc_buffer: *mut zend_get_gc_buffer,
     mut obj: *mut zend_object,
 ) {
-    if ((*gc_buffer).cur == (*gc_buffer).end) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if ((*gc_buffer).cur == (*gc_buffer).end) {
         zend_get_gc_buffer_grow(gc_buffer);
     }
     let mut __z: *mut zval = (*gc_buffer).cur;
@@ -3202,7 +3202,7 @@ unsafe extern "C" fn sqlite_handle_quoter(
     if (*unquoted).len > ((INT_MAX - 3 as ::core::ffi::c_int) / 2 as ::core::ffi::c_int) as size_t {
         return ::core::ptr::null_mut::<zend_string>();
     }
-    if zend_str_has_nul_byte(unquoted) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if zend_str_has_nul_byte(unquoted) {
         if (*dbh).error_mode as ::core::ffi::c_int == PDO_ERRMODE_EXCEPTION as ::core::ffi::c_int {
             zend_throw_exception_ex(
                 php_pdo_get_exception(),
@@ -3760,8 +3760,8 @@ pub unsafe extern "C" fn pdo_sqlite_create_function_internal(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_133: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -3773,7 +3773,7 @@ pub unsafe extern "C" fn pdo_sqlite_create_function_internal(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_133 = 9587810615301548814;
             } else {
                 current_block_133 = 1109700713171191020;
@@ -3799,7 +3799,7 @@ pub unsafe extern "C" fn pdo_sqlite_create_function_internal(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_133 = 9587810615301548814;
                         } else {
                             current_block_133 = 7990025728955927862;
@@ -4015,8 +4015,8 @@ pub unsafe extern "C" fn pdo_sqlite_create_aggregate_internal(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_137: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -4028,7 +4028,7 @@ pub unsafe extern "C" fn pdo_sqlite_create_aggregate_internal(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_137 = 16974974966130203269;
             } else {
                 current_block_137 = 5634871135123216486;
@@ -4054,7 +4054,7 @@ pub unsafe extern "C" fn pdo_sqlite_create_aggregate_internal(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_137 = 16974974966130203269;
                         } else {
                             current_block_137 = 11777552016271000781;
@@ -4282,8 +4282,8 @@ pub unsafe extern "C" fn pdo_sqlite_create_collation_internal(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_74: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -4295,7 +4295,7 @@ pub unsafe extern "C" fn pdo_sqlite_create_collation_internal(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_74 = 16108440464692313034;
             } else {
                 current_block_74 = 2668756484064249700;
@@ -4325,7 +4325,7 @@ pub unsafe extern "C" fn pdo_sqlite_create_collation_internal(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_74 = 16108440464692313034;
                         } else {
                             current_block_74 = 5891011138178424807;

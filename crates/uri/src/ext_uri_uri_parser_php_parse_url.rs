@@ -1372,7 +1372,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -1603,7 +1603,7 @@ unsafe extern "C" fn uri_parser_php_parse_url_parse(
 }
 unsafe extern "C" fn uri_parser_php_parse_url_destroy(mut uri: *mut ::core::ffi::c_void) {
     let mut parse_url_uri: *mut php_url = uri as *mut php_url;
-    if php_zend_type_core::ptr_is_absent(parse_url_uri.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(parse_url_uri.is_null()) {
         return;
     }
     php_url_free(parse_url_uri);

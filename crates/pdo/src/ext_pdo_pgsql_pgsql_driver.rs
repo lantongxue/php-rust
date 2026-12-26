@@ -3062,7 +3062,7 @@ unsafe extern "C" fn zend_parse_arg_string(
         return false;
     }
     if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null())
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -3078,7 +3078,7 @@ unsafe extern "C" fn zend_parse_arg_iterable(
     mut dest: *mut *mut zval,
     mut check_null: bool,
 ) -> bool {
-    if zend_is_iterable(arg) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if zend_is_iterable(arg) {
         *dest = arg;
         return true;
     }
@@ -3627,7 +3627,7 @@ unsafe extern "C" fn _pdo_pgsql_trim_message(
     let mut tmp: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if (php_zend_type_core::value_is_zero(i)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (php_zend_type_core::value_is_zero(i)) {
         tmp = (if php_zend_type_core::value_is_nonzero(persistent) {
             __zend_malloc(1 as size_t)
         } else if false {
@@ -4891,8 +4891,8 @@ pub unsafe extern "C" fn pgsqlCopyFromArray_internal(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_158: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -4906,7 +4906,7 @@ pub unsafe extern "C" fn pgsqlCopyFromArray_internal(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_158 = 10253503901371725554;
             } else {
                 current_block_158 = 18317007320854588510;
@@ -7162,11 +7162,11 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) {
         current_block_11 = 4388319513061198584;
     } else {
         len = len.wrapping_add((*(*str).s).len);
-        if (len >= (*str).a) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if (len >= (*str).a) {
             current_block_11 = 4388319513061198584;
         } else {
             current_block_11 = 11050875288958768710;

@@ -1837,7 +1837,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2560,7 +2560,7 @@ unsafe extern "C" fn spl_fixedarray_init_non_empty_struct(
                 0 as size_t,
             )
         }) as *mut zval;
-        if php_zend_type_core::ptr_is_absent((*array).elements.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_absent((*array).elements.is_null()) {
             return FAILURE;
         }
         (*array).size = size;
@@ -2662,7 +2662,7 @@ unsafe extern "C" fn spl_fixedarray_resize(
     if size == (*array).size {
         return SUCCESS;
     }
-    if (php_zend_type_core::value_is_nonnegative((*array).cached_resize)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (php_zend_type_core::value_is_nonnegative((*array).cached_resize))
     {
         (*array).cached_resize = size;
         return SUCCESS;
@@ -2689,7 +2689,7 @@ unsafe extern "C" fn spl_fixedarray_resize(
                 0 as size_t,
             )
         }) as *mut zval;
-        if php_zend_type_core::ptr_is_absent(elements.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_absent(elements.is_null()) {
             (*array).cached_resize = -(1 as ::core::ffi::c_int) as zend_long;
             return FAILURE;
         }
@@ -2840,7 +2840,7 @@ unsafe extern "C" fn spl_fixedarray_object_new_ex(
     } else {
         spl_fixedarray_default_ctor(&raw mut (*intern).array);
     }
-    if (class_type != spl_ce_SplFixedArray) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (class_type != spl_ce_SplFixedArray) {
         let mut fptr_count: *mut zend_function = zend_hash_find_ptr(
             &raw mut (*class_type).function_table,
             *zend_known_strings.offset(ZEND_STR_COUNT as ::core::ffi::c_int as isize),
@@ -2925,7 +2925,7 @@ unsafe extern "C" fn spl_fixedarray_object_read_dimension_helper(
     mut intern: *mut spl_fixedarray_object,
     mut offset: *mut zval,
 ) -> *mut zval {
-    if php_zend_type_core::ptr_is_absent(offset.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(offset.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"[] operator not supported for SplFixedArray\0" as *const u8
@@ -2934,7 +2934,7 @@ unsafe extern "C" fn spl_fixedarray_object_read_dimension_helper(
         return ::core::ptr::null_mut::<zval>();
     }
     let mut index: zend_ulong = spl_offset_convert_to_ulong(offset);
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return ::core::ptr::null_mut::<zval>();
     }
     if (index >= (*intern).array.size as zend_ulong) as ::core::ffi::c_int as ::core::ffi::c_long
@@ -2996,7 +2996,7 @@ unsafe extern "C" fn spl_fixedarray_object_write_dimension_helper(
     mut offset: *mut zval,
     mut value: *mut zval,
 ) {
-    if php_zend_type_core::ptr_is_absent(offset.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(offset.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"[] operator not supported for SplFixedArray\0" as *const u8
@@ -3005,7 +3005,7 @@ unsafe extern "C" fn spl_fixedarray_object_write_dimension_helper(
         return;
     }
     let mut index: zend_ulong = spl_offset_convert_to_ulong(offset);
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return;
     }
     if (index >= (*intern).array.size as zend_ulong) as ::core::ffi::c_int as ::core::ffi::c_long
@@ -3063,7 +3063,7 @@ unsafe extern "C" fn spl_fixedarray_object_unset_dimension_helper(
     mut offset: *mut zval,
 ) {
     let mut index: zend_ulong = spl_offset_convert_to_ulong(offset);
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return;
     }
     if (index >= (*intern).array.size as zend_ulong) as ::core::ffi::c_int as ::core::ffi::c_long
@@ -3118,7 +3118,7 @@ unsafe extern "C" fn spl_fixedarray_object_has_dimension_helper(
     mut check_empty: bool,
 ) -> bool {
     let mut index: zend_ulong = spl_offset_convert_to_ulong(offset);
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return false_0 != 0;
     }
     if index >= (*intern).array.size as zend_ulong {
@@ -3168,7 +3168,7 @@ unsafe extern "C" fn spl_fixedarray_object_count_elements(
 ) -> zend_result {
     let mut intern: *mut spl_fixedarray_object = ::core::ptr::null_mut::<spl_fixedarray_object>();
     intern = spl_fixed_array_from_obj(object);
-    if php_zend_type_core::ptr_is_present((*intern).fptr_count.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present((*intern).fptr_count.is_null()) {
         let mut rv: zval = _zval_struct {
             value: _zend_value { lval: 0 },
             u1: C2RustUnnamed_0 { type_info: 0 },

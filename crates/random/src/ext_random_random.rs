@@ -2191,7 +2191,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2257,7 +2257,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2721,7 +2721,7 @@ pub unsafe extern "C" fn php_random_range32(
         .wrapping_sub((UINT32_MAX as uint32_t).wrapping_rem(umax))
         .wrapping_sub(1 as uint32_t);
     let mut count: uint32_t = 0 as uint32_t;
-    while (result > limit) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    while (result > limit) {
         count = count.wrapping_add(1);
         if count > PHP_RANDOM_RANGE_ATTEMPTS as uint32_t {
             zend_throw_error(
@@ -2783,7 +2783,7 @@ pub unsafe extern "C" fn php_random_range64(
         .wrapping_sub((UINT64_MAX as uint64_t).wrapping_rem(umax))
         .wrapping_sub(1 as uint64_t);
     let mut count: uint32_t = 0 as uint32_t;
-    while (result > limit) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    while (result > limit) {
         count = count.wrapping_add(1);
         if count > PHP_RANDOM_RANGE_ATTEMPTS as uint32_t {
             zend_throw_error(
@@ -3206,8 +3206,8 @@ pub unsafe extern "C" fn zif_mt_srand(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_71: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -3220,7 +3220,7 @@ pub unsafe extern "C" fn zif_mt_srand(
         _optional = true;
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_71 = 17020603795727957434;
             } else {
                 current_block_71 = 4495394744059808450;
@@ -3251,7 +3251,7 @@ pub unsafe extern "C" fn zif_mt_srand(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_71 = 17020603795727957434;
                         } else {
                             current_block_71 = 13678349939556791712;
@@ -3341,8 +3341,8 @@ pub unsafe extern "C" fn zif_mt_rand(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_79: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -3354,7 +3354,7 @@ pub unsafe extern "C" fn zif_mt_rand(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_79 = 2472048668343472511;
             } else {
                 current_block_79 = 14818589718467733107;
@@ -3385,7 +3385,7 @@ pub unsafe extern "C" fn zif_mt_rand(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_79 = 2472048668343472511;
                         } else {
                             current_block_79 = 10753070352654377903;
@@ -3428,7 +3428,7 @@ pub unsafe extern "C" fn zif_mt_rand(
         }
         return;
     }
-    if (max < min) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (max < min) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than or equal to argument #1 ($min)\0" as *const u8
@@ -3483,8 +3483,8 @@ pub unsafe extern "C" fn zif_rand(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_79: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -3496,7 +3496,7 @@ pub unsafe extern "C" fn zif_rand(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_79 = 2472048668343472511;
             } else {
                 current_block_79 = 14818589718467733107;
@@ -3527,7 +3527,7 @@ pub unsafe extern "C" fn zif_rand(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_79 = 2472048668343472511;
                         } else {
                             current_block_79 = 10753070352654377903;
@@ -3600,8 +3600,8 @@ pub unsafe extern "C" fn zif_random_bytes(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -3613,7 +3613,7 @@ pub unsafe extern "C" fn zif_random_bytes(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_41 = 6717214610478484138;
             } else {
                 current_block_41 = 13797916685926291137;
@@ -3701,8 +3701,8 @@ pub unsafe extern "C" fn zif_random_int(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_70: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -3714,7 +3714,7 @@ pub unsafe extern "C" fn zif_random_int(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_70 = 9437375157805982253;
             } else {
                 current_block_70 = 12124785117276362961;
@@ -3745,7 +3745,7 @@ pub unsafe extern "C" fn zif_random_int(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                        if (_i > _num_args) {
                             current_block_70 = 9437375157805982253;
                         } else {
                             current_block_70 = 11763295167351361500;

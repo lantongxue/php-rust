@@ -1684,7 +1684,7 @@ unsafe extern "C" fn zval_addref_p(mut pz: *mut zval) -> uint32_t {
 pub const ZEND_PROPERTY_EXISTS: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
 #[inline(always)]
 unsafe extern "C" fn zend_std_get_properties_ex(mut object: *mut zend_object) -> *mut HashTable {
-    if zend_lazy_object_must_init(object) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if zend_lazy_object_must_init(object) {
         return zend_lazy_object_get_properties(object);
     }
     if php_zend_type_core::ptr_is_absent((*object).properties.is_null()) {
@@ -2072,7 +2072,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2142,7 +2142,7 @@ unsafe extern "C" fn zend_string_frealloc(
             } else {
                 1 as ::core::ffi::c_int
             }) != 0
-                && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                && php_zend_type_core::ptr_is_absent(ret.is_null())
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -2157,7 +2157,7 @@ unsafe extern "C" fn zend_string_frealloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -2433,11 +2433,11 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) {
         current_block_11 = 10749962275376457512;
     } else {
         len = len.wrapping_add((*(*str).s).len);
-        if (len >= (*str).a) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if (len >= (*str).a) {
             current_block_11 = 10749962275376457512;
         } else {
             current_block_11 = 11050875288958768710;
@@ -2696,9 +2696,9 @@ unsafe extern "C" fn spl_array_get_hash_table_ptr(
         return &raw mut (*intern).array.value.arr;
     } else {
         let mut obj: *mut zend_object = (*intern).array.value.obj as *mut zend_object;
-        if zend_lazy_object_must_init(obj) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if zend_lazy_object_must_init(obj) {
             obj = zend_lazy_object_init(obj);
-            if php_zend_type_core::ptr_is_absent(obj.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_absent(obj.is_null()) {
                 if php_zend_type_core::ptr_is_absent((*intern).sentinel_array.is_null()) {
                     (*intern).sentinel_array = if false {
                         if 0 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
@@ -2775,7 +2775,7 @@ unsafe extern "C" fn spl_array_object_free_storage(mut object: *mut zend_object)
     if (*intern).ht_iter != -(1 as ::core::ffi::c_int) as uint32_t {
         zend_hash_iterator_del((*intern).ht_iter);
     }
-    if php_zend_type_core::ptr_is_present((*intern).sentinel_array.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present((*intern).sentinel_array.is_null()) {
         zend_array_release((*intern).sentinel_array as *mut zend_array);
     }
     zend_object_std_dtor(&raw mut (*intern).std);
@@ -3383,7 +3383,7 @@ unsafe extern "C" fn spl_array_write_dimension_ex(
     }
     if php_zend_type_core::ptr_is_absent(offset.is_null()) || zval_get_type(offset) as ::core::ffi::c_int == IS_NULL {
         ht = spl_array_get_hash_table(intern);
-        if (ht == (*intern).sentinel_array) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if (ht == (*intern).sentinel_array) {
             return;
         }
         zend_hash_next_index_insert(ht, value as *mut zval);
@@ -3397,7 +3397,7 @@ unsafe extern "C" fn spl_array_write_dimension_ex(
         return;
     }
     ht = spl_array_get_hash_table(intern);
-    if (ht == (*intern).sentinel_array) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (ht == (*intern).sentinel_array) {
         spl_hash_key_release(&raw mut key);
         return;
     }
@@ -4176,7 +4176,7 @@ unsafe extern "C" fn spl_array_set_array(
                 b"ArrayObject\0" as *const u8 as *const ::core::ffi::c_char
             },
         );
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
             return;
         }
         if (*(*array).value.obj).handlers
@@ -4329,8 +4329,8 @@ pub unsafe extern "C" fn zim_ArrayObject_setIteratorClass(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_40: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -4342,7 +4342,7 @@ pub unsafe extern "C" fn zim_ArrayObject_setIteratorClass(
         );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_40 = 16799951812150840583;
             } else {
                 current_block_40 = 26972500619410423;
@@ -4670,7 +4670,7 @@ unsafe extern "C" fn spl_array_method(
     let mut fn_0: *mut zend_function =
         zend_hash_str_find_ptr(executor_globals.function_table, fname, fname_len)
             as *mut zend_function;
-    if php_zend_type_core::ptr_is_absent(fn_0.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(fn_0.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Cannot call method %s when function %s is disabled\0" as *const u8
@@ -5443,7 +5443,7 @@ unsafe extern "C" fn spl_array_it_get_current_data(
             (*(*object).array.value.obj).ce as *mut zend_class_entry;
         let mut prop_info: *mut zend_property_info =
             zend_get_property_info(ce, key, true_0) as *mut zend_property_info;
-        if php_zend_type_core::ptr_is_present(prop_info.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if php_zend_type_core::ptr_is_present(prop_info.is_null())
             && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t != 0 as uint32_t
         {
             if php_zend_type_core::flags_any_set((*prop_info).flags, ZEND_ACC_READONLY as uint32_t) {

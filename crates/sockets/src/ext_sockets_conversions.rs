@@ -2394,7 +2394,7 @@ unsafe extern "C" fn zval_get_tmp_string(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_tmp_string_release(mut tmp: *mut zend_string) {
-    if php_zend_type_core::ptr_is_present(tmp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(tmp.is_null()) {
         zend_string_release_ex(tmp as *mut zend_string, false);
     }
 }
@@ -3883,7 +3883,7 @@ unsafe extern "C" fn from_zval_write_sockaddr_aux(
         family = 0 as ::core::ffi::c_int;
         from_zval_write_int(elem, &raw mut family as *mut ::core::ffi::c_char, ctx);
         zend_llist_remove_tail(&raw mut (*ctx).keys);
-        if (php_zend_type_core::value_is_nonzero((*ctx).err.has_error)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if (php_zend_type_core::value_is_nonzero((*ctx).err.has_error))
         {
             return;
         }
@@ -5896,11 +5896,11 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) {
         current_block_11 = 12454567488504559551;
     } else {
         len = len.wrapping_add((*(*str).s).len);
-        if (len >= (*str).a) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if (len >= (*str).a) {
             current_block_11 = 12454567488504559551;
         } else {
             current_block_11 = 11050875288958768710;

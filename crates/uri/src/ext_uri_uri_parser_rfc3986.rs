@@ -1830,7 +1830,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -1920,7 +1920,7 @@ unsafe extern "C" fn zend_string_frealloc(
             } else {
                 1 as ::core::ffi::c_int
             }) != 0
-                && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                && php_zend_type_core::ptr_is_absent(ret.is_null())
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -1935,7 +1935,7 @@ unsafe extern "C" fn zend_string_frealloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -2012,7 +2012,7 @@ unsafe extern "C" fn zend_string_ftruncate(
             } else {
                 1 as ::core::ffi::c_int
             }) != 0
-                && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                && php_zend_type_core::ptr_is_absent(ret.is_null())
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -2027,7 +2027,7 @@ unsafe extern "C" fn zend_string_ftruncate(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -2329,7 +2329,7 @@ unsafe extern "C" fn php_uri_parser_rfc3986_scheme_read(
 ) -> zend_result {
     let mut uriparser_uri: *const UriUriA =
         get_uri_for_reading(uri as *mut php_uri_parser_rfc3986_uris, read_mode);
-    if php_zend_type_core::ptr_is_absent(uriparser_uri.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(uriparser_uri.is_null()) {
         return FAILURE;
     }
     if has_text_range(&raw const (*uriparser_uri).scheme) {
@@ -2401,7 +2401,7 @@ pub unsafe extern "C" fn php_uri_parser_rfc3986_userinfo_read(
 ) -> zend_result {
     let mut uriparser_uri: *const UriUriA =
         get_uri_for_reading(uri as *mut php_uri_parser_rfc3986_uris, read_mode);
-    if php_zend_type_core::ptr_is_absent(uriparser_uri.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(uriparser_uri.is_null()) {
         return FAILURE;
     }
     if has_text_range(&raw const (*uriparser_uri).userInfo) {
@@ -2482,7 +2482,7 @@ unsafe extern "C" fn php_uri_parser_rfc3986_username_read(
 ) -> zend_result {
     let mut uriparser_uri: *const UriUriA =
         get_uri_for_reading(uri as *mut php_uri_parser_rfc3986_uris, read_mode);
-    if php_zend_type_core::ptr_is_absent(uriparser_uri.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(uriparser_uri.is_null()) {
         return FAILURE;
     }
     if has_text_range(&raw const (*uriparser_uri).userInfo) {
@@ -2531,7 +2531,7 @@ unsafe extern "C" fn php_uri_parser_rfc3986_password_read(
 ) -> zend_result {
     let mut uriparser_uri: *const UriUriA =
         get_uri_for_reading(uri as *mut php_uri_parser_rfc3986_uris, read_mode);
-    if php_zend_type_core::ptr_is_absent(uriparser_uri.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(uriparser_uri.is_null()) {
         return FAILURE;
     }
     if has_text_range(&raw const (*uriparser_uri).userInfo) {
@@ -2572,7 +2572,7 @@ unsafe extern "C" fn php_uri_parser_rfc3986_host_read(
 ) -> zend_result {
     let mut uriparser_uri: *const UriUriA =
         get_uri_for_reading(uri as *mut php_uri_parser_rfc3986_uris, read_mode);
-    if php_zend_type_core::ptr_is_absent(uriparser_uri.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(uriparser_uri.is_null()) {
         return FAILURE;
     }
     if has_text_range(&raw const (*uriparser_uri).hostText) {
@@ -2708,7 +2708,7 @@ unsafe extern "C" fn php_uri_parser_rfc3986_port_read(
 ) -> zend_result {
     let mut uriparser_uri: *const UriUriA =
         get_uri_for_reading(uri as *mut php_uri_parser_rfc3986_uris, read_mode);
-    if php_zend_type_core::ptr_is_absent(uriparser_uri.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(uriparser_uri.is_null()) {
         return FAILURE;
     }
     if php_zend_type_core::value_is_nonzero(has_text_range(&raw const (*uriparser_uri).portText) as ::core::ffi::c_int)
@@ -2789,7 +2789,7 @@ unsafe extern "C" fn php_uri_parser_rfc3986_path_read(
 ) -> zend_result {
     let mut uriparser_uri: *const UriUriA =
         get_uri_for_reading(uri as *mut php_uri_parser_rfc3986_uris, read_mode);
-    if php_zend_type_core::ptr_is_absent(uriparser_uri.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(uriparser_uri.is_null()) {
         return FAILURE;
     }
     if php_zend_type_core::ptr_is_present((*uriparser_uri).pathHead.is_null()) {
@@ -2884,7 +2884,7 @@ unsafe extern "C" fn php_uri_parser_rfc3986_query_read(
 ) -> zend_result {
     let mut uriparser_uri: *const UriUriA =
         get_uri_for_reading(uri as *mut php_uri_parser_rfc3986_uris, read_mode);
-    if php_zend_type_core::ptr_is_absent(uriparser_uri.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(uriparser_uri.is_null()) {
         return FAILURE;
     }
     if has_text_range(&raw const (*uriparser_uri).query) {
@@ -2955,7 +2955,7 @@ unsafe extern "C" fn php_uri_parser_rfc3986_fragment_read(
 ) -> zend_result {
     let mut uriparser_uri: *const UriUriA =
         get_uri_for_reading(uri as *mut php_uri_parser_rfc3986_uris, read_mode);
-    if php_zend_type_core::ptr_is_absent(uriparser_uri.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(uriparser_uri.is_null()) {
         return FAILURE;
     }
     if has_text_range(&raw const (*uriparser_uri).fragment) {
@@ -3292,7 +3292,7 @@ unsafe extern "C" fn php_uri_parser_rfc3986_to_string(
         current_block = 11875828834189669668;
     } else {
         uriparser_uri = get_normalized_uri(uriparser_uris);
-        if php_zend_type_core::ptr_is_absent(uriparser_uri.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_absent(uriparser_uri.is_null()) {
             current_block = 2425438915763924218;
         } else {
             current_block = 11875828834189669668;
@@ -3360,7 +3360,7 @@ unsafe extern "C" fn php_uri_parser_rfc3986_to_string(
 unsafe extern "C" fn php_uri_parser_rfc3986_destroy(mut uri: *mut ::core::ffi::c_void) {
     let mut uriparser_uris: *mut php_uri_parser_rfc3986_uris =
         uri as *mut php_uri_parser_rfc3986_uris;
-    if php_zend_type_core::ptr_is_absent(uriparser_uris.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(uriparser_uris.is_null()) {
         return;
     }
     uriFreeUriMembersMmA(&raw mut (*uriparser_uris).uri, mm);
@@ -3545,11 +3545,11 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) {
         current_block_11 = 7827225483719254306;
     } else {
         len = len.wrapping_add((*(*str).s).len);
-        if (len >= (*str).a) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if (len >= (*str).a) {
             current_block_11 = 7827225483719254306;
         } else {
             current_block_11 = 11050875288958768710;
