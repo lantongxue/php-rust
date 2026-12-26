@@ -27,12 +27,7 @@ pub struct timeval {
     pub tv_sec: __time_t,
     pub tv_usec: __suseconds_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct timespec {
-    pub tv_sec: __time_t,
-    pub tv_nsec: __syscall_slong_t,
-}
+pub type timespec = php_zend_layout::Timespec;
 pub const ZLOG_ERROR: C2RustUnnamed = 4;
 pub type C2RustUnnamed = ::core::ffi::c_uint;
 pub const ZLOG_ALERT: C2RustUnnamed = 5;

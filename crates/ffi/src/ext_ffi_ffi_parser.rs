@@ -172,11 +172,7 @@ pub type __uint32_t = u32;
 pub type __int64_t = i64;
 pub type __uint64_t = u64;
 pub type int64_t = __int64_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct __sigset_t {
-    pub __val: [::core::ffi::c_ulong; 16],
-}
+pub type __sigset_t = php_zend_layout::Sigset;
 pub type uint8_t = __uint8_t;
 pub type uint16_t = __uint16_t;
 pub type uint32_t = __uint32_t;
@@ -471,13 +467,7 @@ pub type zend_object_clone_obj_t = Option<
 pub type zend_object_dtor_obj_t = Option<unsafe extern "C" fn(*mut zend_object) -> ()>;
 pub type zend_object_free_obj_t = Option<unsafe extern "C" fn(*mut zend_object) -> ()>;
 pub type __jmp_buf = [::core::ffi::c_long; 8];
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct __jmp_buf_tag {
-    pub __jmpbuf: __jmp_buf,
-    pub __mask_was_saved: ::core::ffi::c_int,
-    pub __saved_mask: __sigset_t,
-}
+pub type __jmp_buf_tag = php_zend_layout::JmpBufTag;
 pub type sigjmp_buf = [__jmp_buf_tag; 1];
 pub type _zend_ffi_api_restriction = ::core::ffi::c_uint;
 pub const ZEND_FFI_PRELOAD: _zend_ffi_api_restriction = 2;

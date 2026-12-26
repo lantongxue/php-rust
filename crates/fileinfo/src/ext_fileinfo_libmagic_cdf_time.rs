@@ -18,12 +18,7 @@ pub type __time_t = ::core::ffi::c_long;
 pub type __syscall_slong_t = ::core::ffi::c_long;
 pub type time_t = __time_t;
 pub type int64_t = __int64_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct timespec {
-    pub tv_sec: __time_t,
-    pub tv_nsec: __syscall_slong_t,
-}
+pub type timespec = php_zend_layout::Timespec;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct tm {

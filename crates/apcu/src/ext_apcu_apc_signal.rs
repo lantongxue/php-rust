@@ -78,11 +78,7 @@ pub type __time_t = ::core::ffi::c_long;
 pub type pid_t = __pid_t;
 pub type time_t = __time_t;
 pub type int64_t = __int64_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct __sigset_t {
-    pub __val: [::core::ffi::c_ulong; 16],
-}
+pub type __sigset_t = php_zend_layout::Sigset;
 pub type sigset_t = __sigset_t;
 #[derive(Copy, Clone)]
 #[repr(C)]

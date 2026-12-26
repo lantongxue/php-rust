@@ -66,11 +66,7 @@ pub type __pid_t = ::core::ffi::c_int;
 pub type __clock_t = ::core::ffi::c_long;
 pub type pid_t = __pid_t;
 pub type ssize_t = isize;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct __sigset_t {
-    pub __val: [::core::ffi::c_ulong; 16],
-}
+pub type __sigset_t = php_zend_layout::Sigset;
 pub type sigset_t = __sigset_t;
 pub type __socket_type = ::core::ffi::c_uint;
 pub const SOCK_NONBLOCK: __socket_type = 2048;

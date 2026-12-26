@@ -1,18 +1,9 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct _IO_wide_data {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct _IO_codecvt {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct _IO_marker {
-    _private: [u8; 0],
-}
+pub type _IO_wide_data = php_zend_layout::IoWideData;
+pub type _IO_codecvt = php_zend_layout::IoCodecvt;
+pub type _IO_marker = php_zend_layout::IoMarker;
 extern "C" {
     fn strtoull(
         __nptr: *const ::core::ffi::c_char,
@@ -115,12 +106,7 @@ pub type mode_t = __mode_t;
 pub type time_t = __time_t;
 pub type int32_t = __int32_t;
 pub type int64_t = __int64_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct timespec {
-    pub tv_sec: __time_t,
-    pub tv_nsec: __syscall_slong_t,
-}
+pub type timespec = php_zend_layout::Timespec;
 pub type uint8_t = __uint8_t;
 pub type uint16_t = __uint16_t;
 pub type uint32_t = __uint32_t;
@@ -128,39 +114,7 @@ pub type uint64_t = __uint64_t;
 pub type intmax_t = i64;
 pub type uintmax_t = u64;
 pub type __gnuc_va_list = __builtin_va_list;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _IO_FILE {
-    pub _flags: ::core::ffi::c_int,
-    pub _IO_read_ptr: *mut ::core::ffi::c_char,
-    pub _IO_read_end: *mut ::core::ffi::c_char,
-    pub _IO_read_base: *mut ::core::ffi::c_char,
-    pub _IO_write_base: *mut ::core::ffi::c_char,
-    pub _IO_write_ptr: *mut ::core::ffi::c_char,
-    pub _IO_write_end: *mut ::core::ffi::c_char,
-    pub _IO_buf_base: *mut ::core::ffi::c_char,
-    pub _IO_buf_end: *mut ::core::ffi::c_char,
-    pub _IO_save_base: *mut ::core::ffi::c_char,
-    pub _IO_backup_base: *mut ::core::ffi::c_char,
-    pub _IO_save_end: *mut ::core::ffi::c_char,
-    pub _markers: *mut _IO_marker,
-    pub _chain: *mut _IO_FILE,
-    pub _fileno: ::core::ffi::c_int,
-    pub _flags2: ::core::ffi::c_int,
-    pub _old_offset: __off_t,
-    pub _cur_column: ::core::ffi::c_ushort,
-    pub _vtable_offset: ::core::ffi::c_schar,
-    pub _shortbuf: [::core::ffi::c_char; 1],
-    pub _lock: *mut ::core::ffi::c_void,
-    pub _offset: __off64_t,
-    pub _codecvt: *mut _IO_codecvt,
-    pub _wide_data: *mut _IO_wide_data,
-    pub _freeres_list: *mut _IO_FILE,
-    pub _freeres_buf: *mut ::core::ffi::c_void,
-    pub __pad5: size_t,
-    pub _mode: ::core::ffi::c_int,
-    pub _unused2: [::core::ffi::c_char; 20],
-}
+pub type _IO_FILE = php_zend_layout::IoFile;
 pub type _IO_lock_t = ();
 pub type FILE = _IO_FILE;
 pub type va_list = __gnuc_va_list;
