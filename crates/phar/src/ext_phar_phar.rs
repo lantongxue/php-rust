@@ -11121,6 +11121,23 @@ pub unsafe extern "C" fn zm_startup_phar(
             type_0,
         );
     }
+    // Round 620: fast request in a long-lived SAPI — the
+    // registration snapshot already holds the phar classes
+    // and the 22 interceptor handlers, and phar_orig_* still
+    // hold the real handlers from module startup. Re-running
+    // phar_save_orig_functions here would capture the
+    // interceptors as the originals (infinite recursion in
+    // file_get_contents etc). Only the phar:// wrapper needs
+    // per-request registration (wrappers hash is rebuilt).
+    extern "C" {
+        fn php_c2rust_fast_registration() -> bool;
+    }
+    if php_c2rust_fast_registration() {
+        return php_register_url_stream_wrapper(
+            b"phar\0" as *const u8 as *const ::core::ffi::c_char,
+            &raw const php_stream_phar_wrapper,
+        );
+    }
     phar_orig_compile_file = zend_compile_file;
     zend_compile_file = Some(
         phar_compile_file

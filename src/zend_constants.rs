@@ -2256,6 +2256,34 @@ pub unsafe extern "C" fn zend_register_null_constant(
     ) as *mut zend_string;
     return zend_register_constant(&raw mut c);
 }
+// Round 620: existing-constant lookup for the fast path.
+unsafe fn fast_existing_constant(
+    name: *const ::core::ffi::c_char,
+    name_len: size_t,
+) -> *mut zend_constant {
+    if name_len > 255 {
+        return ::core::ptr::null_mut();
+    }
+    let mut buf = [0u8; 256];
+    let mut last_slash: Option<usize> = None;
+    for i in 0..name_len {
+        let b = *name.add(i) as u8;
+        if b == b'\\' {
+            last_slash = Some(i);
+        }
+        buf[i] = b;
+    }
+    if let Some(slash) = last_slash {
+        for b in buf.iter_mut().take(slash) {
+            *b = b.to_ascii_lowercase();
+        }
+    }
+    zend_hash_str_find_ptr(
+        executor_globals.zend_constants,
+        buf.as_ptr() as *const ::core::ffi::c_char,
+        name_len,
+    ) as *mut zend_constant
+}
 #[no_mangle]
 pub unsafe extern "C" fn zend_register_bool_constant(
     mut name: *const ::core::ffi::c_char,
@@ -2264,6 +2292,9 @@ pub unsafe extern "C" fn zend_register_bool_constant(
     mut flags: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> *mut zend_constant {
+    if crate::harness::fast_registration() {
+        return fast_existing_constant(name, name_len);
+    }
     let mut c: zend_constant = _zend_constant {
         value: _zval_struct {
             value: _zend_value { lval: 0 },
@@ -2292,6 +2323,9 @@ pub unsafe extern "C" fn zend_register_long_constant(
     mut flags: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> *mut zend_constant {
+    if crate::harness::fast_registration() {
+        return fast_existing_constant(name, name_len);
+    }
     let mut c: zend_constant = _zend_constant {
         value: _zval_struct {
             value: _zend_value { lval: 0 },
@@ -2322,6 +2356,9 @@ pub unsafe extern "C" fn zend_register_double_constant(
     mut flags: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> *mut zend_constant {
+    if crate::harness::fast_registration() {
+        return fast_existing_constant(name, name_len);
+    }
     let mut c: zend_constant = _zend_constant {
         value: _zval_struct {
             value: _zend_value { lval: 0 },
@@ -2353,6 +2390,9 @@ pub unsafe extern "C" fn zend_register_stringl_constant(
     mut flags: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> *mut zend_constant {
+    if crate::harness::fast_registration() {
+        return fast_existing_constant(name, name_len);
+    }
     let mut c: zend_constant = _zend_constant {
         value: _zval_struct {
             value: _zend_value { lval: 0 },
@@ -2389,6 +2429,9 @@ pub unsafe extern "C" fn zend_register_string_constant(
     mut flags: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> *mut zend_constant {
+    if crate::harness::fast_registration() {
+        return fast_existing_constant(name, name_len);
+    }
     return zend_register_stringl_constant(
         name,
         name_len,
@@ -3089,6 +3132,38 @@ unsafe extern "C" fn zend_hash_add_constant(
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_register_constant(mut c: *mut zend_constant) -> *mut zend_constant {
+    if crate::harness::fast_registration() {
+        // Round 620: the constants table was restored from the
+        // module-startup snapshot; return the existing entry
+        // (keys are the name with the namespace part lowercased,
+        // or the name verbatim when there is no namespace).
+        let name = (*c).name;
+        let len = (*name).len;
+        let mut buf = [0u8; 256];
+        let mut last_slash: Option<usize> = None;
+        for i in 0..len.min(256) {
+            let b = *(&raw mut (*name).val as *mut u8).add(i);
+            if b == b'\\' {
+                last_slash = Some(i);
+            }
+            buf[i] = b;
+        }
+        if let Some(slash) = last_slash {
+            for b in buf.iter_mut().take(slash) {
+                *b = b.to_ascii_lowercase();
+            }
+        }
+        if len <= 255 {
+            let existing = zend_hash_str_find_ptr(
+                executor_globals.zend_constants,
+                buf.as_ptr() as *const ::core::ffi::c_char,
+                len,
+            ) as *mut zend_constant;
+            if !existing.is_null() {
+                return existing;
+            }
+        }
+    }
     let mut lowercase_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut ret: *mut zend_constant = ::core::ptr::null_mut::<zend_constant>();

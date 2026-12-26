@@ -24663,3 +24663,170 @@ Queue: PHP-community release preparation next
 (user 2026-12-26), before igbinary/msgpack and
 ZTS/WordPress remaining. php-test not refreshed.
 Push scope: 3 Rust src files, README, NOTES.
+
+Round 620 (2026-12-26): per-request fixed-overhead
+optimization (release preparation, biggest benchmark
+debt from R619). Profile first (VPS, -S workers=1,
+tiny.php echo ok, per-request connection, median of
+3x500): rust default 110.0 req/s 9.09ms/req, web.php
+(20k loop + json) 98.1 req/s 10.20ms; opcache jit=off
+tiny 113.5, web 101.8. perf record top:
+zend_string_init_interned_permanent 17.1%, kernel
+clear_page_erms 13.1%, _int_malloc 5.7%,
+zend_register_functions 5.5%, memcmp 3.0%,
+zend_new_interned_string_permanent 2.8%, malloc
+2.4%, zend_hash_add 2.4%, strlen 2.4%,
+zend_string_tolower_ex 1.7%: essentially all of it
+was the harness re-running the whole module-startup
+region (73 MINITs, thousands of function/class/
+constant registrations into fresh tables) on every
+request, where C runs MINIT once per process and
+only RINIT per request. Keep-alive evaluated and
+rejected: upstream php_cli_server.c
+append_essential_headers always sends
+"Connection: close" and closes per request (R619
+note corrected); implementing keep-alive would
+diverge from the C oracle.
+Fix (long-lived SAPIs only: -S cli-server and
+php-cgi FastCGI accept loop; CLI/lib-test processes
+keep the exact old behaviour): at module startup
+the harness snapshots the four registration tables
+(function/class/auto_globals/constants, bucket+hash
+bytes and header fields); each later request
+restores the snapshot into the same table structs
+(undoing user entries, disable_functions deletions
+and opcache handler overrides) and runs the startup
+region with a FAST_REGISTRATION flag that makes the
+central registration entry points return the
+already-registered entries (zend_register_functions,
+zend_register_internal_class{,_ex,_with_flags},
+zend_register_internal_interface,
+zend_class_implements, zend_register_class_alias_ex,
+zend_declare{,_typed}_property{,_ex,...},
+zend_declare{,_typed}_class_constant{,_ex,...},
+zend_register_constant and the
+zend_register_{bool,long,double,string,stringl}_
+constant wrappers, zend_register_auto_global).
+Interleaved RINITs still run per request in the
+original order, opcache re-arm unchanged; the flag
+clears at the per-request boundary so user code
+(define/class/function/dl) registers normally.
+Also zend_call_stack_init's /proc/self/maps scan is
+cached per process keyed by the two stack ini
+values. FPM (translated php_request_startup) out
+of scope. Incidents on the way, recorded honestly:
+helper insertion stole #[no_mangle] from
+zend_register_bool_constant (link error, fixed);
+declare_class_constant_ex fast path first returned
+NULL and pdo_dblib's deprecated-constant helper
+dereferenced it in zend_add_attribute (gdb
+backtrace, fixed to return the existing entry);
+call-stack cache first keyed only by the ini pair,
+so lib-test threads inherited the main thread's
+stack limit and 118 scanner-A tests fatalled
+(fixed by keying on ThreadId too); phar MINIT
+re-captured its own interceptors from the snapshot
+as the original handlers, so file_get_contents
+recursed to stack overflow on -S (8 cli-server e2e
++ 9 server .phpt rust-only in the first two
+validations, fixed by skipping phar MINIT capture
+in fast requests, wrapper registration only).
+After (same口径): tiny default 593.4 req/s
+1.69ms/req (5.4x), web 431.8 req/s 2.32ms;
+opcache jit=off tiny 582.5, web 436.3. Workers=4:
+rust default tiny conc1 544.0 conc8 1480.2, web
+conc1 417.2 conc8 1560.9; rust opcache tiny
+629.3/1611.7, web 415.4/1305.6; rust jit-tracing
+tiny 584.5/1557.8, web 507.1/1672.4; oracle
+(oracle-main.sh, redis/apcu/imagick .so, no
+xdebug/event so slightly fewer modules) tiny
+3265.1/2901.0, web 1999.9/2365.6. So -S throughput
+is now roughly 50-66% of oracle at conc8 (was
+~10% in R619); remaining per-request cost is the
+MINIT region still executing with short-circuited
+registration (interned-string lookups from MINIT
+call sites dominate the new profile), a future
+RINIT-only fast path is the next step there.
+Correctness smoke: 30 repeated -S requests of a
+script declaring a class/function/constant each
+time return byte-identical bodies (static reset,
+internal function/class counts stable); new e2e
+round620_fast_request_isolation in scanner A
+(823 tests, B 339 unchanged).
+VPS validation r620 first run: local tests scanner
+A 705/823 (call-stack cache thread bug above),
+phpt merge 22765/22804 oracle 20880/375/1510 rust
+20867/388 rust-only 18 (fixed 7 + pcntl_exec_2 +
+proc_open_array + 9 phar-recursion server tests:
+curl_pause_001, opcache gh24534, soap bug55639/
+bug73182/bug76232/custom_content_type, http
+gh11274, cli ghsa-4w77, bug67198). r620b after the
+ThreadId fix: scanner A 812/823 (8 cli-server e2e
++ cgi fastcgi phar recursion + reflection +
+enchant), phpt rust-only 18 same list. r620c after
+the phar fix: build-php 8s incremental (ext crate
+rebuild 16m08s for the phar guard), local tests
+1247/1251 (A 819/823 incl round620 e2e, B 339/339,
+small 89/89; 4 fails cli-server wording, enchant
+provider order, reflection, head_size flake),
+phpt chunks 1241s merge 22765/22804 oracle
+20880/374/1511 rust 20875/379 rust-only 9 (fixed
+7 + pcntl_exec_2 + proc_open_array, same list as
+R619; the 9 phar-recursion tests out), oracle-only
+4, both-fail 370. Xdebug/event spot checks
+rust side 780 pass / 111 skip / 4 fail
+(= oracle baseline, diff 0; first spot attempt
+used plain run-tests.php without the xdebug test
+wrapper and got 757/106/29+3 borked, invocation
+error, rerun with run-xdebug-tests.php), event
+61 rust side 55 pass / 6 skip / 0 fail. VPS disk 12G free/39G.
+Queue: release-preparation remainder (README
+accuracy, release notes, build/install, known
+gaps) -> igbinary/msgpack -> ZTS/WordPress
+remaining groups. php-test refresh cancelled,
+not refreshed.
+Push scope: Rust src (harness, zend_API,
+zend_constants, zend_compile), crates/ext phar,
+README, NOTES.
+
+Round 621 (2026-12-26): release-preparation remainder
+(user decision 2026-12-26: benchmark and PHP-community
+release preparation after event; R619 benchmark, R620
+per-request overhead, this round docs). README accuracy
+audit and rewrite: landed list updated to 73 modules
+(OPcache JIT truly enabled, Xdebug, event; stale
+"JIT still blocked" text removed), new performance
+summary section (R619/R620 measured numbers), known
+gaps list (ZTS/tls untranslated, com_dotnet explicitly
+not done, igbinary/msgpack/phpser missing, swoole not
+implemented, -S remaining overhead 1.69ms/req and
+50-66% throughput, CLI no-JIT 1.7-2.3x slower,
+phpinfo (php-rust) display identifier, 8.5.14-dev
+snapshot vs 8.5.15-dev oracle), release-notes draft
+section in README, build section completed with the
+full dependency list (apt dev packages, DBA compat
+symlinks, PCRE2 10.44 source build into ~/.local/pcre2,
+Rust 1.99, no llvm/clang needed to build).
+Clean-clone build measured on the VPS under the shared
+lock (queued behind pure line): git clone --depth 1 of
+github main at R620 943a883, 12s, 349M tree; cargo
+build --release -j8 four binaries 952s exit 0, target
+1.1G, php binary 42.5MB; php -v 8.5.14-dev (NTS),
+php -m 79 lines (73 modules, Zend Modules Xdebug +
+Zend OPcache), php --info shows 8.5.14-dev (php-rust),
+PHP_VERSION/phpversion() plain 8.5.14-dev,
+extension_loaded xdebug/event both true, ldd 101 libs.
+Clone directory left on VPS for locked cleanup when no
+build runs (disk 8.0G free/39G after validation).
+Validation r621 full (docs-only change, sync queued
+behind pure line): build-php 950s (tree resync),
+local tests 1248/1251 (A 820/823, B 339/339, small
+89/89; 3 fails cli-server wording, enchant provider
+order, reflection, same list), phpt merge 22765/22804
+oracle 20879/375/1511 rust 20875/379 rust-only 9
+(fixed 7 + pcntl_exec_2 + proc_open_array flake,
+in/out empty vs r620c), oracle-only 5, both-fail 370.
+Queue: igbinary/msgpack -> ZTS/WordPress remaining
+groups -> framework benchmark. php-test refresh
+cancelled, not refreshed.
+Push scope: README, NOTES only.

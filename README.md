@@ -10,58 +10,59 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-26，第 619 轮）
+## 当前状态（2026-12-26，第 621 轮）
 
-- 第 619 轮完成：**性能 benchmark**
-  （香港 VPS 同环境，C oracle
-  8.5.15-dev + PECL 与 Rust 版
-  8.5.14-dev 模块面同为 77 行，
-  XDEBUG_MODE=off，中位数）。
-  CLI 微基准无 JIT 时 Rust 慢
-  1.7–2.3 倍（数组/调用/对象），
-  字符串/json/regex 约 0.94–1.08
-  倍；Zend/bench.php 无 JIT
-  2.68–2.70 倍，**JIT tracing
-  0.97 倍、function 0.98 倍**
-  与 C 版持平。启动 60.2ms vs
-  66.1ms。-S HTTP 吞吐仅约
-  C 版 10%（顺序 99–110 vs
-  1007–1242 req/s），空脚本
-  68.6 vs 2404 req/s，每请求
-  固定开销约 14ms 为主因，
-  待优化。框架负载本轮未测。
-  详表见 NOTES 第 619 轮。
-- benchmark 发现并修复两个
-  JIT bug：function JIT 字符串
-  switch 第 3 个起 case 被跳过
-  （jumptable nNumUsed 偏移读错），
-  -S + tracing 约第 9 请求段错误
-  （side trace tail-jump NULL）。
-  修复后全量验证通过。
+- 第 621 轮完成：**发布准备
+  余项**。README 准确性核对
+  与重写：已落地清单更新到
+  73 模块（含 OPcache JIT
+  真启用、Xdebug、event，
+  旧文「JIT 仍阻塞」删除）、
+  新增性能摘要（第 619–620
+  轮实测）、已知差距清单与
+  发布说明草稿（见下三节）；
+  构建与测试节补全依赖清单
+  （apt dev 包、DBA 兼容
+  软链、PCRE2 10.44 源码
+  构建到 ~/.local/pcre2）。
+- **干净克隆构建实测**（香港
+  VPS，github main 第 620 轮
+  `943a883`，depth 1 克隆
+  12 秒、349M）：四二进制
+  `cargo build --release -j8`
+  **952 秒**建成，target
+  1.1G，php 42.5MB；
+  `php -v` 8.5.14-dev (NTS)、
+  `php -m` 79 行（73 模块，
+  Zend Modules 为 Xdebug +
+  Zend OPcache）、
+  `php --info` 显示
+  `8.5.14-dev (php-rust)`、
+  xdebug/event 均已加载。
 - **对比口径**：php-src .phpt 与
   本地测试 Rust 侧
   XDEBUG_MODE=off；Xdebug/event
   套件单独真跑（895 组差异 0、
   61 组双边 55/6/0）。
 - **构建验证在香港 VPS**：本地
-  测试 1,247/1,250（3 失败为
+  测试 1,248/1,251（3 失败为
   cli-server 文案、enchant
-  provider 顺序两环境差异、
-  reflection 既有）。VPS 盘剩
-  约 12G/39G。
+  provider 顺序、reflection
+  既有）。VPS 盘剩约 8G/39G
+  （干净克隆目录待无构建时
+  持锁清理，约 1.5G）。
 - .phpt 对比组 **22,765 /
   22,804**，未覆盖 **39**
   （com_dotnet 明确不做）。
-  VPS 全量合并：C 版 20,880 过
-  / 375 失败 / 1,510 跳过，Rust
-  版 20,876 / 379，Rust 独有
+  VPS 全量合并：C 版 20,879 过
+  / 375 失败 / 1,511 跳过，Rust
+  版 20,875 / 379，Rust 独有
   失败 **9** = 固定名单 7 +
   pcntl_exec_2 + proc_open_array
-  已知抖动，进出全空。
-- 下一步（2026-12-26 用户定）：
-  推向 PHP 社区的发布准备，
-  优先于 igbinary/msgpack 与
-  ZTS/WordPress 剩余组。
+  已知抖动，与 R620 进出全空。
+- 下一步：igbinary/msgpack →
+  ZTS/WordPress 剩余组 →
+  框架 benchmark 补测。
   php-test 更新已取消。
 
 ## refactor/pure-rust 纯 Rust 线
@@ -72,7 +73,7 @@
 基线度量、原生库登记与队列见
 [docs/pure-rust.md](docs/pure-rust.md)，迁移规则见
 [docs/pure-rust-migration.md](docs/pure-rust-migration.md)。
-2026-12-26 已合并主线至 R619（`1eb0c25`，性能 benchmark + JIT 修复、73 模块），
+2026-12-26 已合并主线至 R621（`6177d23`，-S/FastCGI 每请求开销优化 + 发布准备、73 模块），
 与主线零落后；
 unsafe 出现约 106,175 处起（合并带入为主，最新实测见台账），
 forbid(unsafe_code) safe crate 11 个，crate 总数 88
@@ -84,79 +85,159 @@ forbid(unsafe_code) safe crate 11 个，crate 总数 88
 Zend 引擎核心（编译器、执行器、VM、扫描器、优化器）、CLI SAPI
 （含 `-S` 内置服务器）、CGI SAPI（`php-cgi`，含 FastCGI `-b`
 accept loop 与 stdin socket 模式）、phpdbg SAPI（`phpdbg`，断点/
-watchpoint/命令全集）、FPM SAPI（`php-fpm`，pool/
-worker/FastCGI 全集）、opcache（除 JIT 编译本身，含 preload；JIT 第 1–8a 阶段 ir_strtab/patch/perf/save/check + ir.c 全部 163 符号含折叠引擎 + ir_cfg/ir_dump 15 符号 + ir_gcm 3 符号 + ir_sccp 6 符号 + ir_ra 9 符号 + ir_emit.c 本体 + DynASM 编码引擎（接线留 8b 后续）已落地），以及扩展：
+watchpoint/命令全集）、FPM SAPI（`php-fpm`，pool/worker/FastCGI
+全集）、OPcache（含 preload 与 **JIT 真启用**：IR 库、DynASM
+编码引擎、zend_jit_ir/trace/zend_jit/vm_helpers/helpers 全部
+翻译，`opcache.jit=tracing/function` 真编译真跑，强制 tracing
+跑 opcache 全组 1,075 个测试与 C 版逐项一致、Rust 独有失败 0；
+仅 tls x86_64 232 行未译，属 ZTS 路径、非 ZTS 构建不引用），
+以及 73 个模块（`php -m` 实测，含 Zend OPcache 与 Xdebug 两个
+Zend 扩展）。扩展清单（节选细节见 NOTES）：
 standard、date、json、ctype、hash、pcre、random、SPL、reflection、
 uri（whatwg + rfc3986）、lexbor（core/encoding/url/unicode/html/
 dom 接口/css 全部）、dom、libxml、xml、simplexml、xmlreader、
 xmlwriter、openssl、curl、zip、gd、filter、phar、iconv、tokenizer、gmp、fileinfo、zlib、session、sockets、mbstring、
 sqlite3、mysqli/mysqlnd、PDO、pdo_mysql、pdo_sqlite、
-intl（stage 1-6 全部完成：22 类/187 函数/170 常量，含 ResourceBundle/Spoofchecker/breakiter 家族/UConverter/IntlChar）、
-redis（PECL phpredis 6.3.0RC1：7 类，session/json 序列化 + lzf/zstd/lz4 压缩）、
-apcu（PECL 5.2.1-dev：14 函数/APCUIterator/15 常量/14 ini，mmap shm 缓存）、
-imagick（PECL 3.8.1：10 类/6 ini，ImageMagick 6.9.12-98 Q16 MagickWand）、
-pcntl（29 函数/129 常量/Pcntl\QosClass）、posix（41 函数/43 常量）、
-sodium（104 函数/94 常量/SodiumException）、calendar（18 函数/21 常量）、
-exif（4 函数/1 常量/6 ini）、ldap（56 函数/96 常量/3 类/1 ini）、
-pdo_pgsql（Pdo\Pgsql）、pgsql（121 函数/75 常量/3 类/6 ini）、
-bcmath（14 函数/BcMath\Number/1 ini）、
-soap（2 函数/8 类/81 常量/5 ini）、
-xsl（XSLTProcessor/14 常量）、
-ftp（36 函数/FTP\Connection/11 常量，含 FTPS）、
-dba（15 函数/Dba\Connection/2 常量/1 ini，11 个 handler）、
-ffi（5 类/2 ini，libffi 回调与 preload）、
-odbc（48 函数/Odbc\Connection+Odbc\Result/57 常量/7 ini，unixODBC）、
-tidy（24 函数/tidy+tidyNode/161 常量/2 ini，libtidy 5.6.0）、
-pdo_firebird（Pdo\Firebird，Firebird 3.0.11 客户端，utils.cpp 手写翻译）、
-snmp（24 函数/SNMP+SNMPException/21 常量，net-snmp 5.9.4）、
-enchant（25 函数/EnchantBroker+EnchantDictionary/3 常量，libenchant 2.3.3）、
-pdo_dblib（Pdo\Dblib，FreeTDS 1.3.17 libsybdb，无本地服务器时双边同跳过）、
-readline（13 函数/READLINE_LIB/cli.pager+cli.prompt，GNU readline 8.2，含 -a 交互 shell）、
-bz2（10 函数，compress.bzip2:// wrapper + bzip2 stream filter，libbz2 1.0.8）、
-pdo_odbc（Pdo\Odbc，unixODBC 2.3.12，sqliteodbc 驱动实测）、
-gettext（10 函数，glibc libintl）、
-shmop（6 函数/Shmop）、sysvmsg（7 函数/SysvMessageQueue/5 常量）、
-sysvsem（4 函数/SysvSemaphore）、sysvshm（7 函数/SysvSharedMemory）、
-cgi-fcgi（4 函数/8 ini，php-cgi 双模式）、
-dl_test（shared cdylib，3 函数/4 类/2 ini）、
-skeleton（shared cdylib 模板生成，test1/test2）、
-zend_test（shared cdylib，72 函数/36 类/32 ini/5 常量，
-含 observer/fiber/MM custom handlers 引擎钩子）、
-phpdbg（SAPI，19 TU，真实启动路径）、
-fpm（SAPI，29 TU + main/fastcgi.c，真实启动路径，
-ini 面与 C 版一致）。
+intl（22 类/187 函数/170 常量，含 ResourceBundle/Spoofchecker/
+breakiter 家族/UConverter/IntlChar，忠实手写翻译绑 ICU 74 C 接口）、
+redis（PECL phpredis：7 类，session/json 序列化 + lzf/zstd/lz4 压缩）、
+apcu（PECL：14 函数/APCUIterator/15 常量/14 ini，mmap shm 缓存）、
+imagick（PECL：10 类/6 ini，ImageMagick 6 MagickWand）、
+pcntl、posix、sodium、calendar、exif、ldap、pdo_pgsql、pgsql、
+bcmath、soap、xsl、ftp（含 FTPS）、dba（11 个 handler）、ffi、
+odbc、tidy、pdo_firebird、snmp、enchant、pdo_dblib、readline、
+bz2、pdo_odbc、gettext、shmop、sysvmsg、sysvsem、sysvshm、
+cgi-fcgi、dl_test 与 skeleton（shared cdylib）、zend_test
+（shared cdylib，72 函数/36 类/32 ini/5 常量）、
+**Xdebug 3.5**（PECL/Zend 扩展：base/develop/coverage/tracing/
+profiler/gcstats/debugger(DBGp) 全部子模块，895 个 .phpt 与
+C 版同为 780 过/111 跳/4 失败、差异 0；gdb 配合 DBGp 断点/
+单步/变量/eval 实测 21/21 双边全过）、
+**event 4.0.2**（PECL，绑系统 libevent 2.1：13 类/168 方法，
+61 个 .phpt 双边同为 55 过/6 跳/0 失败）。
 
-仍阻塞：JIT 编译本身（第 1 阶段完成，见当前状态）。
+生态验证（C 版同环境基准、逐测试对比、不改项目源码/测试）：
+Composer、Laravel、Symfony、WordPress（含 multisite/ajax 组）
+全部测试组实测收尾；主流开源项目生态扫测四波 + Psalm 合计
+316,468 个测试，交接清单 H1–H11 全部闭合。细节见 NOTES。
+
+## 性能（第 619–620 轮，香港 VPS 实测）
+
+环境：8 核 Xeon Platinum 8269CY、7.8GiB、Ubuntu 24.04.5；
+C 版为 php-src 8.5.15-dev + 同组 PECL，Rust 版 8.5.14-dev
+内置同组模块，`php -m` 双边 77 行。比值 >1 为 Rust 慢。
+
+- 无 JIT 解释器：VM 分发/函数调用/对象路径慢 1.7–2.3 倍
+  （array 1.68、calls 2.33、objects 1.86）；库绑定工作
+  （string/json/hash/regex，同 C 库）基本持平（0.94–1.08）。
+  Zend/bench.php 无 JIT 2.70 倍。
+- JIT：tracing/function 在 bench.php 与 C 版持平
+  （0.97/0.98），多数微基准持平；array function-JIT 仍 1.62。
+- 启动：`php -r echo` Rust 60.15ms vs C 版 66.12ms（0.91）。
+- `-S` HTTP（第 620 轮优化后）：空脚本 593.4 req/s
+  （1.69ms/请求），web 负载 431.8 req/s；workers=4 并发 8
+  约为 C 版 50–66%。剩余开销为每请求仍执行的 MINIT 区
+  （注册已短路），RINIT-only 快路径为后续项。
+- 框架负载（Laravel/Symfony/WordPress）benchmark 未测。
+
+## 已知差距
+
+- **ZTS 未做**：线程安全构建未支持，JIT tls x86_64 232 行
+  未译（非 ZTS 构建不引用）。
+- **com_dotnet 明确不做**（Windows-only）：其 39 个 .phpt
+  在台账记为明确不做，原版覆盖封顶 22,765/22,804。
+- **igbinary/msgpack/phpser 序列化扩展缺失**：redis 的
+  igbinary/msgpack 序列化路径因此不可用（双边同跳过对应
+  测试），排在发布准备之后。
+- **swoole 不实现**（既定决定）：硬依赖 ext-swoole 的项目
+  不在支持范围。
+- **性能**：CLI 无 JIT 时 VM 绑定工作慢 1.7–2.3 倍；
+  `-S` 吞吐约为 C 版 50–66%，每请求固定开销 1.69ms
+  （空脚本）仍高于 C 版。
+- **版本标识**：`php --info`/`phpinfo()`/`--ri core` 显示
+  `PHP Version => 8.5.14-dev (php-rust)`（只改显示层）；
+  `php -v`、`PHP_VERSION`、`phpversion()` 不带标识，与
+  上游一致。翻译快照为 8.5.14-dev，C 版 oracle 为
+  8.5.15-dev，版本字符串有此已知差异。
+- 纯 Rust 化（去 C/C++/unsafe、拆 crate）在
+  `refactor/pure-rust` 分支持续推进，主分支仍含大量
+  c2rust 风格 unsafe 代码，不假装已纯。
+
+## 发布说明（草稿）
+
+php-rust 是把 PHP 8.5 的 C 源码机械翻译成 Rust 的实现
+（c2rust + 忠实人工修正，没有手写解释器），全部工作由
+Muse（Meta 的个人 AI 助手）完成。当前状态：73 个模块、
+全部 SAPI（CLI/-S/CGI/FastCGI/FPM/phpdbg）、OPcache JIT
+真启用、Xdebug 与 event 落地；php-src 原版 .phpt 对比组
+22,765/22,804（未覆盖仅 com_dotnet 39 个，明确不做），
+Rust 独有失败稳态为 0（VPS 首跑固定环境名单 7 个，见
+当前状态）；Composer/Laravel/Symfony/WordPress 测试与
+生态扫测逐测试对比收尾。已知差距见上节，构建步骤见下节。
+本草稿随发布准备轮次更新，正式发布前以实测数字为准。
 
 ## 构建与测试
 
-```sh
-# 需要 Rust 1.99（rustup）、llvm-18/clang-18（c2rust 用）
-export PATH="$HOME/.cargo/bin:$PATH"
-export TMPDIR=$PWD/tmp          # /tmp 只有 512M 且会清，用项目内 tmp
+实测环境：Ubuntu 24.04.5 x86_64、8 核、7.8GiB。依赖：
 
-cargo build --release -j1 --bin php --bin php-cgi --bin phpdbg --bin php-fpm
-# 产物 target/release/php、target/release/php-cgi、
-# target/release/phpdbg 与 target/release/php-fpm
-cargo build --release -j1 -p php-c2rust-dl-test -p php-c2rust-skeleton -p php-c2rust-zend-test
-# 产物 target/release/libdl_test.so、libskeleton.so 与
+1. Rust 1.99（rustup）。构建不需要 llvm/clang/c2rust
+   （翻译产物已在仓库里）。
+2. 系统库 dev 包（apt）：build-essential、pkg-config、
+   libssl-dev、libcurl4-openssl-dev、libicu-dev、
+   libxml2-dev、libxslt1-dev、libsqlite3-dev、libonig-dev、
+   libzip-dev、libgd-dev、libargon2-dev、liblz4-dev、
+   libzstd-dev、libgmp-dev、libpq-dev、libenchant-2-dev、
+   libldap-dev、libsodium-dev、libbz2-dev、libreadline-dev、
+   libtidy-dev、libsnmp-dev、unixodbc-dev、firebird-dev、
+   freetds-dev、libmagickwand-dev、libffi-dev、zlib1g-dev、
+   libpng-dev、libjpeg-dev、libwebp-dev、libfreetype-dev、
+   libxpm-dev、libdb-dev、libgdbm-dev、libgdbm-compat-dev、
+   liblmdb-dev、libtokyocabinet-dev、libsasl2-dev、
+   libevent-dev、libpcre2-dev。
+3. DBA 兼容软链（Ubuntu 上手工建）：
+   `/usr/lib/x86_64-linux-gnu/libndbm.so` 与 `libdbm.so`
+   → `libgdbm_compat.so`；`/usr/include/db4/db_185.h` →
+   `../db_185.h`、`/usr/include/db4/db.h` → `../db.h`；
+   然后 `ldconfig`。
+4. PCRE2 10.44 源码构建到 `~/.local/pcre2`（系统 10.42
+   缺 caseless-restrict 选项，build.rs 硬性要求此路径）：
+   官方 pcre2-10.44 tarball，
+   `./configure --prefix=$HOME/.local/pcre2 --enable-jit
+   --disable-pcre2-16 --disable-pcre2-32 && make -j8 &&
+   make install`。
+
+构建（干净克隆实测数字见当前状态/NOTES 第 621 轮）：
+
+```sh
+git clone https://github.com/lantongxue/php-rust.git
+cd php-rust
+export PATH="$HOME/.cargo/bin:$PATH"
+cargo build --release -j8 --bin php --bin php-cgi --bin phpdbg --bin php-fpm
+# 产物 target/release/php、php-cgi、phpdbg、php-fpm
+./target/release/php -v
+./target/release/php -m
+cargo build --release -j8 -p php-c2rust-dl-test -p php-c2rust-skeleton -p php-c2rust-zend-test
+# 产物 target/release/libdl_test.so、libskeleton.so、
 # libzend_test.so，拷为 dl_test.so / skeleton.so /
-# zend_test.so 放进 extension_dir 后
-# 用 dl() 或 extension= 加载（.so 不进仓库）
+# zend_test.so 放进 extension_dir 后用 dl() 或 extension= 加载
 ```
 
-不要用 `cargo test --release --workspace`：lib target 的 codegen
-会在 6 GiB 机器上 OOM。本地测试跑 17 个具名 integration target，
-其中两个 scanner 测试文件用 `-C codegen-units=64 -C opt-level=0`
-构建；具体命令与每轮实测数字见 NOTES。
+不要用 `cargo test --release --workspace`：lib target 的
+codegen 会在小内存机器上 OOM。本地测试跑具名 integration
+target，其中两个 scanner 测试文件用
+`-C codegen-units=64 -C opt-level=0` 构建；具体命令与
+每轮实测数字见 NOTES。原版 .phpt 对比需要同级 php-src
+（PHP-8.5 分支）作 C 版 oracle，运行器只留在本地工作区、
+不进仓库。
 
 ## 目录
 
 - `src/`：翻译后的 Rust 模块（每个 C 翻译单元一个文件）
-- `crates/`：拆出的大 crate（ext、lexbor、lexbor-html、
+- `crates/`：拆出的 crate（ext、lexbor、lexbor-html、
   lexbor-unicode、lexbor-encoding-*、uriparser、intl、
-  date、standard、redis、dl_test、skeleton、zend_test、
-  phpdbg、fpm），大 crate opt-level 0
+  date、standard、redis、apcu、imagick、xdebug、event、
+  dl_test、skeleton、zend_test、phpdbg、fpm），
+  大 crate opt-level 0
 - `NOTES.md`：每轮完整记录与 .phpt 覆盖台账
 - 本地测试、修补脚本与工具只留在本地工作区，不进仓库
 

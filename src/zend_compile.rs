@@ -6341,6 +6341,10 @@ pub unsafe extern "C" fn zend_register_auto_global(
     mut jit: bool,
     mut auto_global_callback: zend_auto_global_callback,
 ) -> zend_result {
+    if crate::harness::fast_registration() {
+        // Round 620: auto-globals table restored from snapshot.
+        return SUCCESS;
+    }
     let mut auto_global: zend_auto_global = _zend_auto_global {
         name: ::core::ptr::null_mut::<zend_string>(),
         auto_global_callback: None,
