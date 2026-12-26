@@ -5236,10 +5236,15 @@ pub unsafe fn zend_jit_case_start(
         // ZEND_HASH_FOREACH_VAL(jumptable, zv): packed
         // iterates arPacked zvals, non-packed Bucket.val
         // (Bucket sizeof 32, val@0 measured); HashTable
-        // u.flags@8, arData/arPacked@16 (measured).
-        let ht_flags = *((jumptable as *const u8).add(8) as *const u32);
-        let ar_packed = *((jumptable as *const u8).add(16) as *const *mut zval);
-        let n_used = *(jumptable as *const u32) as usize; // nNumUsed@0
+        // u.flags@8, arData/arPacked@16, nNumUsed@24
+        // (measured; offset 0 is gc.refcount, which for an
+        // opcache-cached jumptable is 2 and truncated the
+        // iteration to the first two buckets).
+        let ht_flags = *((jumptable as *const u8).add(HASH_TABLE_U_FLAGS_OFFSET) as *const u32);
+        let ar_packed =
+            *((jumptable as *const u8).add(HASH_TABLE_AR_PACKED_OFFSET) as *const *mut zval);
+        let n_used =
+            *((jumptable as *const u8).add(HASH_TABLE_N_NUM_USED_OFFSET) as *const u32) as usize;
         let mut idx_i = 0usize;
         while idx_i < n_used {
             let zv: *mut zval = if php_zend_type_core::flags_any_set(ht_flags, HASH_FLAG_PACKED) {
