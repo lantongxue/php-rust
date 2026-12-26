@@ -373,3 +373,70 @@ mod generic_layout_tests {
         assert_eq!(core::mem::size_of::<Zval<V>>(), 16);
     }
 }
+
+/// zend_type (zend_types.h): type pointer plus mask. Leaf type.
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct ZendType {
+    pub ptr: *mut core::ffi::c_void,
+    pub type_mask: u32,
+}
+
+/// znode_op (zend_compile.h): operand slot union. Leaf type.
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub union ZnodeOp {
+    pub constant: u32,
+    pub var: u32,
+    pub num: u32,
+    pub opline_num: u32,
+    pub jmp_offset: u32,
+}
+
+/// zend_frameless_function_info (zend_API.h). Leaf type.
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct ZendFramelessFunctionInfo {
+    pub handler: *mut core::ffi::c_void,
+    pub num_args: u32,
+}
+
+/// zend_module_dep (zend_modules.h). Leaf type.
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct ZendModuleDep {
+    pub name: *const core::ffi::c_char,
+    pub rel: *const core::ffi::c_char,
+    pub version: *const core::ffi::c_char,
+    pub type_0: core::ffi::c_uchar,
+}
+
+/// zend_try_catch_element (zend_compile.h). Leaf type.
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct ZendTryCatchElement {
+    pub try_op: u32,
+    pub catch_op: u32,
+    pub finally_op: u32,
+    pub finally_end: u32,
+}
+
+/// zend_live_range (zend_compile.h). Leaf type.
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct ZendLiveRange {
+    pub var: u32,
+    pub start: u32,
+    pub end: u32,
+}
+
+const _: () = {
+    assert!(core::mem::size_of::<ZendType>() == 16);
+    assert!(core::mem::offset_of!(ZendType, type_mask) == 8);
+    assert!(core::mem::size_of::<ZnodeOp>() == 4);
+    assert!(core::mem::size_of::<ZendFramelessFunctionInfo>() == 16);
+    assert!(core::mem::size_of::<ZendModuleDep>() == 32);
+    assert!(core::mem::offset_of!(ZendModuleDep, type_0) == 24);
+    assert!(core::mem::size_of::<ZendTryCatchElement>() == 16);
+    assert!(core::mem::size_of::<ZendLiveRange>() == 12);
+};
