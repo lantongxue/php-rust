@@ -10074,7 +10074,7 @@ unsafe extern "C" fn soap_real_error_handler(
         }
     };
 }
-unsafe extern "C" fn soap_error_handler(
+pub unsafe extern "C" fn soap_error_handler(
     mut error_num: ::core::ffi::c_int,
     mut error_filename: *mut zend_string,
     error_lineno: uint32_t,

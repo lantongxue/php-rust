@@ -10,7 +10,7 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-26，第 624 轮）
+## 当前状态（2026-12-26，第 625 轮）
 
 - 第 623 轮完成：**redis
   igbinary/msgpack 序列化路径
@@ -66,27 +66,41 @@
   真跑。oracle-main 已加
   igbinary/msgpack .so。
 - **构建验证在香港 VPS**：本地
-  测试首跑 1,250/1,254
-  （cli-server 文案、enchant、
+  测试首跑 1,251/1,255
+  （A 823/827、B 339/339、
+  small 89/89；4 失败为
+  cli-server 文案、enchant、
   reflection 既有 + R65
   head-size 抖动）。
-  VPS 盘剩约 7.4G/39G。
+  VPS 盘剩约 8.4G/39G。
 - .phpt 对比组 **22,765 /
   22,804**，未覆盖 **39**
   （com_dotnet 明确不做）。
+- 第 625 轮完成：**修 `-S`
+  每请求内存泄漏**。fast
+  请求跳过一次性 MINIT
+  （RINIT 保留）、tail 按
+  快照计数销毁用户类/函数/
+  常量与主 op_array、
+  restore_table 保留 grown
+  块、引用环 GC 回收。
+  单 worker 300 请求 RSS
+  斜率：echo 0.65、100 类
+  0.65、define 500 0.63、
+  大脚本 0.81 KB/请求
+  （C 版 0）；Laravel 500
+  请求 256M 不死，OPcache
+  斜率 0.10 KB/请求，无
+  OPcache RSS 64→72MB
+  （台阶式 chunk 增长）。
   VPS 全量合并：C 版 20,876 过
   / 376 失败 / 1,513 跳过，Rust
   版 20,872 / 380，Rust 独有
   失败 **9** = 固定名单 7 +
   pcntl_exec_2 + proc_open_array
-  已知抖动，与 R623 进出全空。
-- 第 624 轮完成：**框架
-  benchmark 补测 + ZTS/tls
-  评估**（数字见性能节与
-  已知差距）。下一步：修
-  `-S` 每请求内存泄漏
-  （本轮实测发现，见已知
-  差距）。php-test 更新已取消。
+  已知抖动，与 R624 进出全空。
+  下一步：性能。php-test
+  更新已取消。
 
 ## 已落地
 
@@ -188,13 +202,14 @@ C 版为 php-src 8.5.15-dev + 同组 PECL，Rust 版 8.5.14-dev
   且与纯 Rust 线的全局量改造互相牵制；CLI/FPM/-S
   进程模型不需要它。结论：暂不排期，先修 `-S` 泄漏
   与性能，ZTS 作为发布后议题。
-- **`-S` 每请求内存泄漏**（第 624 轮实测发现）：
-  cli-server worker RSS 随请求线性增长，C 版恒定。
-  单 worker Laravel 负载：无 OPcache 约 1.5–3.4MB/请求，
-  约 122 个请求撞 256M 硬限死亡（master 随之退出）；
-  OPcache 下约 0.34MB/请求（49→165MB/300 请求）仍
-  线性增长。C 版同负载恒定 48MB。长驻 `-S` 部署
-  目前不可靠，下一轮优先修请求生命周期释放。
+- **`-S` 每请求内存泄漏已修**（第 625 轮）：原
+  Laravel 无 OPcache 约 122 请求撞 256M 死亡、
+  OPcache 约 0.34MB/请求；现 500 请求不死，
+  OPcache 斜率 0.10 KB/请求。残余：无 OPcache
+  Laravel RSS 台阶式增长（64→72MB/500 请求，
+  编译期 interned strings 等有界缓存未
+  deactivate，明记后置）；echo 等斜率约
+  0.6 KB/请求（C 版 0），未完全归零。
 - **com_dotnet 明确不做**（Windows-only）：其 39 个 .phpt
   在台账记为明确不做，原版覆盖封顶 22,765/22,804。
 - **phpser 序列化扩展缺失**；igbinary/msgpack 本身与
