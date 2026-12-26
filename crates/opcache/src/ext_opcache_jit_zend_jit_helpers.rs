@@ -1562,10 +1562,10 @@ unsafe fn helpb_zval_copy_value(z: *mut zval, v: *mut zval) {
 /// counted pointer. Note IS_INDIRECT elements are
 /// copied as-is, exactly as upstream.
 unsafe fn helpb_zval_copy_deref(z: *mut zval, mut v: *mut zval) {
-    if (*v).u1.type_info & 0xff00 != 0 {
+    if php_zend_type_core::TypeInfo::new((*v).u1.type_info).type_flags() != 0 {
         if z_type_p(v) == IS_REFERENCE {
             v = helpb_z_refval_p(v);
-            if (*v).u1.type_info & 0xff00 != 0 {
+            if php_zend_type_core::TypeInfo::new((*v).u1.type_info).type_flags() != 0 {
                 helpb_gc_addref((*v).value.ptr);
             }
         } else {
@@ -5911,10 +5911,10 @@ unsafe fn help603b_zval_copy(z: *mut zval, v: *const zval) {
 /// IS_INDIRECT elements are copied as-is, exactly
 /// as upstream.
 unsafe fn help603b_zval_copy_deref(z: *mut zval, mut v: *mut zval) {
-    if (*v).u1.type_info & 0xff00 != 0 {
+    if php_zend_type_core::TypeInfo::new((*v).u1.type_info).type_flags() != 0 {
         if z_type_p(v) == IS_REFERENCE {
             v = help603b_z_refval_p(v);
-            if (*v).u1.type_info & 0xff00 != 0 {
+            if php_zend_type_core::TypeInfo::new((*v).u1.type_info).type_flags() != 0 {
                 help603b_gc_addref((*v).value.ptr);
             }
         } else {
@@ -6058,17 +6058,17 @@ unsafe fn help603b_zend_copy_to_variable(
     }
     help603b_zval_copy_value(variable_ptr, value);
     if value_type == IS_CONST {
-        if (*variable_ptr).u1.type_info & 0xff00 != 0 {
+        if php_zend_type_core::TypeInfo::new((*variable_ptr).u1.type_info).type_flags() != 0 {
             help603b_gc_addref((*variable_ptr).value.ptr);
         }
     } else if value_type & (IS_CONST | IS_CV) != 0 {
-        if (*variable_ptr).u1.type_info & 0xff00 != 0 {
+        if php_zend_type_core::TypeInfo::new((*variable_ptr).u1.type_info).type_flags() != 0 {
             help603b_gc_addref((*variable_ptr).value.ptr);
         }
     } else if value_type == IS_VAR && php_zend_type_core::ptr_is_present(ref_.is_null()) {
         if help603b_gc_delref(ref_) == 0 {
             _efree(ref_);
-        } else if (*variable_ptr).u1.type_info & 0xff00 != 0 {
+        } else if php_zend_type_core::TypeInfo::new((*variable_ptr).u1.type_info).type_flags() != 0 {
             help603b_gc_addref((*variable_ptr).value.ptr);
         }
     }
