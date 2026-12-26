@@ -1510,16 +1510,25 @@ unsafe fn snapshot_table(table: *mut h::HashTable) -> TableSnapshot {
 }
 
 unsafe fn restore_table(snap: &TableSnapshot) {
+    // Round 625: keep a grown table block instead of leaking it
+    // (the old code malloc'd a fresh snapshot-size block on every
+    // request whose predecessor grew the table, leaking the grown
+    // block each time). The snapshot buckets are copied into the
+    // existing block and the hash chains rebuilt for its (larger)
+    // mask; only a shrunk table reallocates, freeing the old
+    // persistent (malloc) block.
     let table = snap.table as *mut h::HashTable;
     let hash_bytes =
         (-(snap.n_table_mask as i32) as usize) * std::mem::size_of::<u32>();
-    if (*table).nTableSize != snap.n_table_size
-        || (*table).c2rust_unnamed.arData.is_null()
-    {
-        // The previous request grew (or shrank) the table past
-        // the snapshot capacity: allocate a fresh HT block of
-        // the snapshot size. The old block is leaked, like the
-        // fresh tables the harness used to malloc per request.
+    let cur_size = (*table).nTableSize;
+    let cur_mask = (*table).nTableMask;
+    if (*table).c2rust_unnamed.arData.is_null() || cur_size < snap.n_table_size {
+        let old = if (*table).c2rust_unnamed.arData.is_null() {
+            std::ptr::null_mut()
+        } else {
+            ((*table).c2rust_unnamed.arData as *mut u8)
+                .sub((-(cur_mask as i32) as usize) * std::mem::size_of::<u32>())
+        };
         let block = libc::malloc(snap.bytes.len()) as *mut u8;
         std::ptr::copy_nonoverlapping(
             snap.bytes.as_ptr(),
@@ -1528,21 +1537,313 @@ unsafe fn restore_table(snap: &TableSnapshot) {
         );
         (*table).c2rust_unnamed.arData =
             block.add(hash_bytes) as *mut h::Bucket;
-    } else {
+        if !old.is_null() {
+            libc::free(old as *mut std::ffi::c_void);
+        }
+        (*table).nTableMask = snap.n_table_mask;
+        (*table).nTableSize = snap.n_table_size;
+    } else if cur_size == snap.n_table_size {
         std::ptr::copy_nonoverlapping(
             snap.bytes.as_ptr(),
             ((*table).c2rust_unnamed.arData as *mut u8).sub(hash_bytes),
             snap.bytes.len(),
         );
+        (*table).nTableMask = snap.n_table_mask;
+        (*table).nTableSize = snap.n_table_size;
+    } else {
+        // Grown block: copy only the snapshot buckets, rebuild
+        // arHash for the grown mask (HT_INVALID_IDX = -1 fill,
+        // then prepend each live bucket to its chain).
+        let ar_data = (*table).c2rust_unnamed.arData;
+        std::ptr::copy_nonoverlapping(
+            snap.bytes.as_ptr().add(hash_bytes),
+            ar_data as *mut u8,
+            snap.n_num_used as usize * std::mem::size_of::<h::Bucket>(),
+        );
+        let hash_count = (-(cur_mask as i32)) as usize;
+        std::ptr::write_bytes(
+            (ar_data as *mut u32).sub(hash_count),
+            0xff,
+            hash_count,
+        );
+        for i in 0..snap.n_num_used {
+            let bucket = ar_data.add(i as usize);
+            if (*bucket).val.u1.type_info & 0xff == 0 {
+                continue;
+            }
+            let idx = ((*bucket).h | cur_mask as u64) as i32;
+            (*bucket).val.u2.next =
+                *(ar_data as *mut u32).offset(idx as isize);
+            *(ar_data as *mut u32).offset(idx as isize) = i;
+        }
+        // nTableMask / nTableSize keep the grown values.
     }
     (*table).gc.refcount = 1;
     (*table).gc.u.type_info = snap.gc_flags;
-    (*table).nTableMask = snap.n_table_mask;
     (*table).nNumUsed = snap.n_num_used;
     (*table).nNumOfElements = snap.n_num_of_elements;
-    (*table).nTableSize = snap.n_table_size;
     (*table).nInternalPointer = 0;
     (*table).nNextFreeElement = snap.n_next_free_element;
+}
+
+/// Round 625: destroy the user entries a request added above the
+/// registration snapshot (classes / functions / constants), the
+/// non-fast path of C's shutdown_executor +
+/// zend_shutdown_executor_values (Zend/zend_execute_API.c)
+/// adapted to the snapshot counts. The harness never shut the MM
+/// down, so restore_table's memcpy simply discarded these
+/// entries and every served request leaked its whole user
+/// symbol surface (Laravel: ~6.3MB/request no-opcache, death at
+/// ~44 requests under 256M). OPcache SHM entries are not
+/// destroyed: immutable classes return inside destroy_zend_class,
+/// persistent constants are skipped by flag, and internal
+/// functions (dl() temporaries, already unloaded by the tail)
+/// are skipped by type. Runs in request_tail (long-lived SAPIs
+/// only) after shutdown functions, destructors and the symbol
+/// table destroy, before the arena free.
+/// Round 625: zend_hash_release (zend_types.h inline, no
+/// exported symbol) for constant attributes.
+unsafe fn hash_release(ht: *mut h::HashTable) {
+    if ht.is_null() {
+        return;
+    }
+    // IS_ARRAY_IMMUTABLE (GC_IMMUTABLE) in the gc flags byte.
+    if (*ht).gc.u.type_info & (1 << 6) != 0 {
+        return;
+    }
+    (*ht).gc.refcount -= 1;
+    if (*ht).gc.refcount == 0 {
+        zend_hash_destroy(std::mem::transmute(ht));
+        if (*ht).gc.u.type_info & (1 << 7) != 0 {
+            libc::free(ht as *mut std::ffi::c_void);
+        } else {
+            crate::zend_alloc::_efree(ht as *mut std::ffi::c_void);
+        }
+    }
+}
+
+unsafe fn destroy_user_entries_above_snapshot() {
+    if !long_lived_sapi() {
+        return;
+    }
+    let (fn_used, class_used, const_used) = {
+        let slot = REGISTRATION_SNAPSHOT.lock().unwrap();
+        let Some(snap) = slot.as_ref() else {
+            return;
+        };
+        (
+            snap.function_table.n_num_used,
+            snap.class_table.n_num_used,
+            snap.constants.n_num_used,
+        )
+    };
+    // Constants (reverse, like C): non-persistent only.
+    {
+        let ht = ea::executor_globals.zend_constants as *mut h::HashTable;
+        if !ht.is_null() && !(*ht).c2rust_unnamed.arData.is_null() {
+            let mut idx = (*ht).nNumUsed;
+            while idx > const_used {
+                idx -= 1;
+                let bucket = (*ht).c2rust_unnamed.arData.add(idx as usize);
+                if (*bucket).val.u1.type_info & 0xff == 0 {
+                    continue;
+                }
+                let cst = (*bucket).val.value.ptr as *mut zc::zend_constant;
+                if cst.is_null()
+                    || (*cst).value.u2.constant_flags & 0xff & 1 != 0
+                {
+                    // CONST_PERSISTENT: OPcache/preload entry.
+                    continue;
+                }
+                crate::zend_variables::zval_ptr_dtor(std::mem::transmute(
+                    &raw mut (*cst).value,
+                ));
+                if !(*cst).name.is_null() {
+                    crate::zend_hash::zend_string_release_ex(
+                        std::mem::transmute((*cst).name),
+                        false,
+                    );
+                }
+                if !(*cst).filename.is_null() {
+                    crate::zend_hash::zend_string_release_ex(
+                        std::mem::transmute((*cst).filename),
+                        false,
+                    );
+                }
+                if !(*cst).attributes.is_null() {
+                    hash_release(std::mem::transmute((*cst).attributes));
+                }
+                crate::zend_alloc::_efree(cst as *mut std::ffi::c_void);
+                if !(*bucket).key.is_null() {
+                    crate::zend_hash::zend_string_release_ex(
+                        std::mem::transmute((*bucket).key),
+                        false,
+                    );
+                }
+            }
+        }
+    }
+    // Functions: user op_arrays only (internal = dl() temporary
+    // or a re-registered handler, not ours to free).
+    {
+        let ht = c::compiler_globals.function_table as *mut h::HashTable;
+        if !ht.is_null() && !(*ht).c2rust_unnamed.arData.is_null() {
+            let mut idx = (*ht).nNumUsed;
+            while idx > fn_used {
+                idx -= 1;
+                let bucket = (*ht).c2rust_unnamed.arData.add(idx as usize);
+                if (*bucket).val.u1.type_info & 0xff == 0 {
+                    continue;
+                }
+                let func = (*bucket).val.value.ptr as *mut c::zend_op_array;
+                if func.is_null()
+                    || (*func).type_0 as i32 != c::ZEND_USER_FUNCTION
+                {
+                    continue;
+                }
+                crate::zend_opcode::zend_destroy_static_vars(
+                    std::mem::transmute(func),
+                );
+                crate::zend_opcode::destroy_op_array(std::mem::transmute(
+                    func,
+                ));
+                // No efree(func): user function op_arrays are
+                // arena-allocated (zend_compile_func_decl_ex),
+                // freed with the arena in the tail.
+                if !(*bucket).key.is_null() {
+                    crate::zend_hash::zend_string_release_ex(
+                        std::mem::transmute((*bucket).key),
+                        false,
+                    );
+                }
+            }
+        }
+    }
+    // Classes: first the per-request cleanup C runs over the
+    // whole table (mutable data / internal static members /
+    // method statics), then destroy the user classes above the
+    // snapshot. Aliases share a ce: the cleanup helpers null
+    // their map_ptr slots, so a second visit is a no-op, and
+    // destroy_zend_class is refcounted per bucket like C.
+    {
+        let ht = c::compiler_globals.class_table as *mut h::HashTable;
+        if !ht.is_null() && !(*ht).c2rust_unnamed.arData.is_null() {
+            let used = (*ht).nNumUsed;
+            for idx in (0..used).rev() {
+                let bucket = (*ht).c2rust_unnamed.arData.add(idx as usize);
+                if (*bucket).val.u1.type_info & 0xff == 0 {
+                    continue;
+                }
+                let ce =
+                    (*bucket).val.value.ptr as *mut c::zend_class_entry;
+                if ce.is_null() {
+                    continue;
+                }
+                if (*ce).default_static_members_count != 0 {
+                    crate::zend_opcode::zend_cleanup_internal_class_data(
+                        std::mem::transmute(ce),
+                    );
+                }
+                if !(*ce).mutable_data__ptr.is_null() {
+                    crate::zend_opcode::zend_cleanup_mutable_class_data(
+                        std::mem::transmute(ce),
+                    );
+                }
+                // C zend_shutdown_executor_values releases the
+                // backed enum table (case objects) and nulls
+                // the field before destroy_zend_class runs.
+                if (*ce).type_0 as i32 == c::ZEND_USER_CLASS
+                    && !(*ce).backed_enum_table.is_null()
+                {
+                    hash_release(std::mem::transmute(
+                        (*ce).backed_enum_table,
+                    ));
+                    (*ce).backed_enum_table = std::ptr::null_mut();
+                }
+                if idx < class_used {
+                    continue;
+                }
+                if (*ce).type_0 as i32 != c::ZEND_USER_CLASS {
+                    continue;
+                }
+                // Method statics (C: ZEND_HAS_STATIC_IN_METHODS
+                // loop in zend_shutdown_executor_values).
+                let ft = &raw mut (*ce).function_table as *mut h::HashTable;
+                if !(*ft).c2rust_unnamed.arData.is_null() {
+                    for mi in 0..(*ft).nNumUsed {
+                        let mb = (*ft).c2rust_unnamed.arData.add(mi as usize);
+                        if (*mb).val.u1.type_info & 0xff == 0 {
+                            continue;
+                        }
+                        let m = (*mb).val.value.ptr as *mut c::zend_op_array;
+                        if !m.is_null()
+                            && (*m).type_0 as i32 == c::ZEND_USER_FUNCTION
+                        {
+                            crate::zend_opcode::zend_destroy_static_vars(
+                                std::mem::transmute(m),
+                            );
+                        }
+                    }
+                }
+                crate::zend_opcode::destroy_zend_class(std::mem::transmute(
+                    &raw mut (*bucket).val,
+                ));
+                if !(*bucket).key.is_null() {
+                    crate::zend_hash::zend_string_release_ex(
+                        std::mem::transmute((*bucket).key),
+                        false,
+                    );
+                }
+            }
+        }
+    }
+}
+
+/// Round 625: main-script op_arrays of the current request,
+/// destroyed in request_tail (C destroys in zend_execute_script
+/// right after execution; the harness defers to the tail so
+/// shutdown functions/destructors can still call closures from
+/// the main script, and a fatal bailout still frees it). The
+/// old code never destroyed it at all.
+static MAIN_OP_ARRAYS: Mutex<Vec<usize>> = Mutex::new(Vec::new());
+
+unsafe fn destroy_main_op_arrays() {
+    let ops: Vec<usize> = std::mem::take(&mut *MAIN_OP_ARRAYS.lock().unwrap());
+    for op in ops {
+        let op = op as *mut c::zend_op_array;
+        if op.is_null() {
+            continue;
+        }
+        crate::zend_opcode::zend_destroy_static_vars(std::mem::transmute(op));
+        crate::zend_opcode::destroy_op_array(std::mem::transmute(op));
+        crate::zend_alloc::_efree(op as *mut std::ffi::c_void);
+    }
+}
+
+
+/// Round 625: tracked CString leaks. The argv threading and
+/// set_server_request used to into_raw() fresh CStrings every
+/// request and leak them (~hundreds of bytes/request under -S).
+/// Each registry is freed at the start of the next request of
+/// the same kind, when nothing can still reference it.
+static ARGV_CSTRINGS: Mutex<Vec<usize>> = Mutex::new(Vec::new());
+static ARGV_VEC: Mutex<Option<(usize, usize, usize)>> = Mutex::new(None);
+static SERVER_CSTRINGS: Mutex<Vec<usize>> = Mutex::new(Vec::new());
+
+fn tracked_cstring(
+    registry: &Mutex<Vec<usize>>,
+    cs: CString,
+) -> *mut c_char {
+    let ptr = cs.into_raw();
+    registry.lock().unwrap().push(ptr as usize);
+    ptr
+}
+
+unsafe fn free_tracked_cstrings(registry: &Mutex<Vec<usize>>) {
+    let ptrs: Vec<usize> = std::mem::take(&mut *registry.lock().unwrap());
+    for ptr in ptrs {
+        drop(CString::from_raw(ptr as *mut c_char));
+    }
 }
 
 fn long_lived_sapi() -> bool {
@@ -2060,7 +2361,9 @@ pub unsafe fn request_startup() {
     // (STDIN/STDOUT/STDERR are NOT here: the CLI SAPI builds them
     // from the stdio streams with php_stream_to_zval, which is not
     // translated — recorded gap.)
+    if !fast_request {
     mm::register_main_symbols(CORE_MODULE_NUMBER);
+    }
     // Round 19: run the translated `php_init_config` (main/php_ini.c)
     // — the round-9 hash-only init above is subsumed by it: it does
     // the same `zend_hash_init(&configuration_hash, 8, NULL,
@@ -2895,7 +3198,9 @@ pub unsafe fn request_startup() {
     // top (like C's zend_activate, which copies the global table
     // into a fresh one), so a Once registration would be lost on
     // the next request.
+    if !fast_request {
     mv::php_startup_auto_globals();
+    }
     // Round 505: zend_startup also registers $GLOBALS as an
     // auto-global (Zend/zend.c:1068, jit=1, callback above). The
     // harness's fresh per-request CG(auto_globals) table lost it,
@@ -2903,18 +3208,20 @@ pub unsafe fn request_startup() {
     // `function () use ($GLOBALS)` compiled instead of the
     // "Cannot use auto-global as lexical variable" compile error
     // (Zend/tests/closures/closure_use_auto_global.phpt).
+    if !fast_request {
     c::zend_register_auto_global(
-        std::mem::transmute::<
-            *mut crate::zend_string::zend_string,
-            *mut c::zend_string,
-        >(crate::zend_string::zend_string_init_interned_request(
-            b"GLOBALS\0".as_ptr() as *const c_char,
-            7,
-            false,
-        )),
-        true,
-        Some(php_auto_globals_create_globals),
-    );
+            std::mem::transmute::<
+                *mut crate::zend_string::zend_string,
+                *mut c::zend_string,
+            >(crate::zend_string::zend_string_init_interned_request(
+                b"GLOBALS\0".as_ptr() as *const c_char,
+                7,
+                false,
+            )),
+            true,
+            Some(php_auto_globals_create_globals),
+        );
+    }
     // Round 12: the 19 math constants (M_E/M_PI/.../INF/NAN) are
     // now registered by `bf::register_basic_functions_symbols(STANDARD_MODULE_NUMBER)` (round 22: was 0, which is Core's)
     // below (the standard extension's generated constants
@@ -2993,7 +3300,9 @@ pub unsafe fn request_startup() {
     // once-only inits here): the dtors table is re-init'd and the
     // stream types re-registered with the same ids (1/2/3), so the
     // state stays consistent across tests.
+    if !fast_request {
     zl::zend_init_rsrc_list_dtors();
+    }
     // Round 19: register the stream-context resource type (the
     // `zend_register_list_destructors_ex` half of zm_startup_file).
     // The dtors table above is re-init'd every request, so this
@@ -3004,14 +3313,18 @@ pub unsafe fn request_startup() {
     // zm_startup_file is NOT repeated here: the file ini table is
     // already registered once in the INI_INIT block, and
     // re-registering would fail.
+    if !fast_request {
     ef::php_register_stream_context_dtor();
+    }
     // Round 18 note: EG(regular_list) is re-init'd per request by
     // init_compiler above (Zend/zend_compile.c:460 calls
     // zend_init_rsrc_list) — that is what makes the tail's
     // close+destroy safe: the next request starts with a fresh
     // table instead of registering resources into the destroyed
     // one (which corrupted the MM heap before this was understood).
+    if !fast_request {
     ms::php_init_stream_wrappers(0);
+    }
     // Round 13: `zend_init_rsrc_plist()` — inits EG(persistent_list).
     // In C it runs once in zend_startup (Zend/zend.c:1153 area);
     // the harness never called it, so the table stayed zeroed and
@@ -3070,7 +3383,9 @@ pub unsafe fn request_startup() {
     // so the registration must be redone each request, same as
     // php_init_stream_wrappers re-registering the stream types
     // with stable ids (1/2/3 for streams, then "process").
+    if !fast_request {
     po::zm_startup_proc_open(0, STANDARD_MODULE_NUMBER);
+    }
     // Round 18: putenv_ht RINIT (ext/standard/basic_functions.c,
     // PHP_RINIT_FUNCTION(basic): zend_hash_init(&BG(putenv_ht), 1,
     // php_putenv_destructor)). The harness never runs
@@ -3092,15 +3407,15 @@ pub unsafe fn request_startup() {
     // and php/file/glob/data/http/ftp (oracle-probed). Hand-register
     // here like compress.zlib below; the per-request openssl MINIT's
     // own registration then finds them present and is ignored.
-    let result = ms::php_register_url_stream_wrapper(
+    let result = if fast_request { ms::SUCCESS } else { ms::php_register_url_stream_wrapper(
         b"https\0".as_ptr() as *const c_char,
         std::mem::transmute(&raw const hfw::php_stream_http_wrapper),
-    );
+    ) };
     assert_eq!(result, ms::SUCCESS);
-    let result = ms::php_register_url_stream_wrapper(
+    let result = if fast_request { ms::SUCCESS } else { ms::php_register_url_stream_wrapper(
         b"ftps\0".as_ptr() as *const c_char,
         std::mem::transmute(&raw const ffw::php_stream_ftp_wrapper),
-    );
+    ) };
     assert_eq!(result, ms::SUCCESS);
     // Round 488: "compress.zlib" first. In C the sorted MINIT order
     // runs ext/zlib before ext/standard, so stream_get_wrappers()
@@ -3110,10 +3425,10 @@ pub unsafe fn request_startup() {
     // gzip wrapper here too; the MINIT's own registration then
     // finds it already present and is ignored, like a duplicate
     // zend_hash_add.
-    let result = ms::php_register_url_stream_wrapper(
+    let result = if fast_request { ms::SUCCESS } else { ms::php_register_url_stream_wrapper(
         b"compress.zlib\0".as_ptr() as *const c_char,
         std::mem::transmute(&raw const zw::php_stream_gzip_wrapper),
-    );
+    ) };
     assert_eq!(result, ms::SUCCESS);
     // Round 543: "compress.bzip2" right after compress.zlib
     // (probed oracle stream_get_wrappers: https,ftps,
@@ -3121,10 +3436,10 @@ pub unsafe fn request_startup() {
     // hand-registration pattern as compress.zlib above; the
     // per-request bz2 MINIT's own registration then finds it
     // already present and is ignored.
-    let result = ms::php_register_url_stream_wrapper(
+    let result = if fast_request { ms::SUCCESS } else { ms::php_register_url_stream_wrapper(
         b"compress.bzip2\0".as_ptr() as *const c_char,
         std::mem::transmute(&raw const bz2::php_stream_bzip2_wrapper),
-    );
+    ) };
     assert_eq!(result, ms::SUCCESS);
     // Mirror `zm_startup_basic` (ext/standard/basic_functions.c:344):
     // register the "php" URL wrapper. The full MINIT is not called,
@@ -3133,10 +3448,10 @@ pub unsafe fn request_startup() {
     // fails: `php_stream_locate_url_wrapper` finds no "php" scheme.
     // The wrapper struct type is layout-identical but distinct per
     // module, so the pointer is transmuted.
-    let result = ms::php_register_url_stream_wrapper(
+    let result = if fast_request { ms::SUCCESS } else { ms::php_register_url_stream_wrapper(
         b"php\0".as_ptr() as *const c_char,
         std::mem::transmute(&raw const fw::php_stream_php_wrapper),
-    );
+    ) };
     assert_eq!(result, ms::SUCCESS);
     // Round 17: same for "file" (ext/standard/
     // basic_functions.c `zm_startup_basic` :345). The "file"
@@ -3148,10 +3463,10 @@ pub unsafe fn request_startup() {
     // (that is what broke every userspace-wrapper test in the
     // .phpt baseline, e.g. bug27508, and stream_wrapper_unregister
     // ("file")). Per request like php/http/ftp above.
-    let result = ms::php_register_url_stream_wrapper(
+    let result = if fast_request { ms::SUCCESS } else { ms::php_register_url_stream_wrapper(
         b"file\0".as_ptr() as *const c_char,
         std::mem::transmute(&raw const mpw::php_plain_files_wrapper),
-    );
+    ) };
     assert_eq!(result, ms::SUCCESS);
     // Round 18: same for "glob" (ext/standard/basic_functions.c
     // `zm_startup_basic` :346 — the harness registers the wrappers
@@ -3159,19 +3474,19 @@ pub unsafe fn request_startup() {
     // (main/streams/glob_wrapper.c) landed this round; the wrapper
     // struct is transmuted like the others. Without it every
     // glob:// use warns "Unable to find the wrapper".
-    let result = ms::php_register_url_stream_wrapper(
+    let result = if fast_request { ms::SUCCESS } else { ms::php_register_url_stream_wrapper(
         b"glob\0".as_ptr() as *const c_char,
         std::mem::transmute(&raw const mgw::php_glob_stream_wrapper),
-    );
+    ) };
     assert_eq!(result, ms::SUCCESS);
     // Round 17: same for "data" (ext/standard/
     // basic_functions.c `zm_startup_basic` :347) — the "data"
     // wrapper is php_stream_rfc2397_wrapper (main/streams/memory.c).
     // Registered here, after "glob", for C's order (see above).
-    let result = ms::php_register_url_stream_wrapper(
+    let result = if fast_request { ms::SUCCESS } else { ms::php_register_url_stream_wrapper(
         b"data\0".as_ptr() as *const c_char,
         std::mem::transmute(&raw const msm::php_stream_rfc2397_wrapper),
-    );
+    ) };
     assert_eq!(result, ms::SUCCESS);
     // Round 19: "http" and "ftp" last (ext/standard/
     // http_fopen_wrapper.c + ftp_fopen_wrapper.c) — C registers the
@@ -3181,15 +3496,15 @@ pub unsafe fn request_startup() {
     // harness must register in the same order (they were registered
     // second here until round 19, giving php, http, ftp, file,
     // data, glob). Same transmute as "php" above.
-    let result = ms::php_register_url_stream_wrapper(
+    let result = if fast_request { ms::SUCCESS } else { ms::php_register_url_stream_wrapper(
         b"http\0".as_ptr() as *const c_char,
         std::mem::transmute(&raw const hfw::php_stream_http_wrapper),
-    );
+    ) };
     assert_eq!(result, ms::SUCCESS);
-    let result = ms::php_register_url_stream_wrapper(
+    let result = if fast_request { ms::SUCCESS } else { ms::php_register_url_stream_wrapper(
         b"ftp\0".as_ptr() as *const c_char,
         std::mem::transmute(&raw const ffw::php_stream_ftp_wrapper),
-    );
+    ) };
     assert_eq!(result, ms::SUCCESS);
     // Mirror `file_globals_ctor` (ext/standard/file.c): the file
     // module's globals ctor sets `def_chunk_size =
@@ -3230,7 +3545,7 @@ pub unsafe fn request_startup() {
     // zend_startup_module_ex (Zend/zend_API.c:2490): E_CORE_ERROR
     // "Unable to start standard module" — the cli_error_cb bailout
     // turns it into exit 255, as in C.
-    if bc::zm_startup_browscap(0, STANDARD_MODULE_NUMBER) as ::core::ffi::c_int
+    if !fast_request && bc::zm_startup_browscap(0, STANDARD_MODULE_NUMBER) as ::core::ffi::c_int
         != bc::SUCCESS as ::core::ffi::c_int
     {
         z::zend_error(
@@ -4043,7 +4358,9 @@ pub unsafe fn request_startup() {
     // standard-module classes (AssertionError, __PHP_Incomplete_Class,
     // RoundingMode).
     set_current_module(core_module_entry());
+    if !fast_request {
     dc::zend_register_default_classes();
+    }
     // Round 9: stdClass (`register_class_stdClass`, from
     // `zm_startup_core` in zend_builtin_functions.c) — sets
     // `zend_standard_class_def`, which `object_init`/`object_finit`
@@ -4058,7 +4375,9 @@ pub unsafe fn request_startup() {
     // two modules define their own (layout-identical)
     // `_zend_class_entry`, so the pointer is transmuted — the same
     // pattern as the `ext_functions` tables below.
+    if !fast_request {
     z::zend_standard_class_def = std::mem::transmute(zbf::register_class_stdClass());
+    }
     // Round 19: back to standard — the classes below are standard's
     // (see the Core note above).
     set_current_module(standard_module_entry());
@@ -4079,7 +4398,9 @@ pub unsafe fn request_startup() {
     // is the date entry for this call, so the classes carry
     // module "date" (ReflectionExtension::getClasses("date")).
     set_current_module(std::mem::transmute(&raw mut dt::date_module_entry));
+    if !fast_request {
     dt::date_register_classes();
+    }
     set_current_module(standard_module_entry());
     ea::init_executor();
     // Round 47: PHASE 1 — function tables, in C's php_modules[]
@@ -4876,7 +5197,7 @@ pub unsafe fn request_startup() {
     // module after zip, before the dl/additional tail (probed
     // oracle php-cgi get_defined_functions order). Arginfo
     // hand-built like dl's below (void = 1<<14, array = 1<<7).
-    if CGI_MODE.load(std::sync::atomic::Ordering::SeqCst) {
+    if !fast_request && CGI_MODE.load(std::sync::atomic::Ordering::SeqCst) {
         set_current_module(cgi_module_entry());
         let void_arginfo = Box::leak(Box::new([bf::_zend_internal_arg_info {
             name: 0 as usize as *const c_char,
@@ -5041,7 +5362,8 @@ pub unsafe fn request_startup() {
     // (cgi_main.c: additional_functions is set only when
     // !cgi && !fastcgi && !bindpath; the driver sets CGI_DL).
     let cgi_mode = CGI_MODE.load(std::sync::atomic::Ordering::SeqCst);
-    if !server_mode
+    if !fast_request
+        && !server_mode
         && (!cgi_mode || CGI_DL.load(std::sync::atomic::Ordering::SeqCst))
     {
     // The arginfo is hand-built because c2rust dropped `arginfo_dl`
@@ -5118,6 +5440,7 @@ pub unsafe fn request_startup() {
     // (first entry's name = required_num_args; type masks are
     // _IS_* bits: bool (1<<2)|(1<<3), ?string (1<<6)|(1<<1),
     // array 1<<7, string param 1<<6).
+    if !fast_request {
     let set_title_arginfo = Box::leak(Box::new([
         bf::_zend_internal_arg_info {
             name: 1 as usize as *const c_char,
@@ -5251,6 +5574,7 @@ pub unsafe fn request_startup() {
         crate::zend::MODULE_PERSISTENT,
     );
     assert_eq!(result, api::SUCCESS);
+    }
 
     // Round 66: load `-d extension=` / `-d zend_extension=` (and php.ini
     // extension= lines) — C's php_module_startup calls
@@ -5358,7 +5682,9 @@ pub unsafe fn request_startup() {
     // for "strftime" returning NULL). The table stays below
     // in insertion order; only the symbols moved up to keep
     // the constant order date, pcre, sqlite3, hash.
+    if !fast_request {
     dt::register_php_date_symbols(DATE_MODULE_NUMBER);
+    }
     // Round 500: lexbor MINIT, per request, right after the date
     // symbols and before openssl (probed oracle loaded order
     // Core,date,lexbor,openssl,...). No functions/constants/
@@ -5368,7 +5694,7 @@ pub unsafe fn request_startup() {
     // which is idempotent, so re-running it per request like the
     // other MINITs is exact.
     set_current_module(std::mem::transmute(&raw mut lexb::lexbor_module_entry));
-    let result = lexb::zm_startup_lexbor(0, LEXBOR_MODULE_NUMBER);
+    let result = if fast_request { lexb::SUCCESS } else { lexb::zm_startup_lexbor(0, LEXBOR_MODULE_NUMBER) };
     assert_eq!(result, lexb::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 496: openssl MINIT, per request, right after the date
@@ -5380,7 +5706,7 @@ pub unsafe fn request_startup() {
     // above, duplicate ignored). No RINIT/RSHUTDOWN in the C module
     // entry; ini table registered Once in INI_INIT (stripped).
     set_current_module(std::mem::transmute(&raw mut ossl::openssl_module_entry));
-    let result = ossl::zm_startup_openssl(0, OPENSSL_MODULE_NUMBER);
+    let result = if fast_request { ossl::SUCCESS } else { ossl::zm_startup_openssl(0, OPENSSL_MODULE_NUMBER) };
     assert_eq!(result, ossl::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 46: pcre GINIT + MINIT moved here (right after the
@@ -5402,7 +5728,9 @@ pub unsafe fn request_startup() {
     // Round 46: pcre symbols run here, right after the pcre
     // MINIT above (see there) and after the date symbols —
     // keeping the constant order date, pcre, sqlite3, hash.
+    if !fast_request {
     pc::register_php_pcre_symbols(PCRE_MODULE_NUMBER);
+    }
     // Round 46: moved here (after the date/pcre symbols) — C's
     // sorted order has sqlite3 right after pcre; it used to run
     // after pdo_sqlite. (No table dependency: the MINIT only
@@ -5413,7 +5741,7 @@ pub unsafe fn request_startup() {
     // The module has no function table (methods are class methods).
     // current_module is the sqlite3 entry.
     set_current_module(std::mem::transmute(&raw mut sq::sqlite3_module_entry));
-    let result = sq::zm_startup_sqlite3(0, SQLITE3_MODULE_NUMBER);
+    let result = if fast_request { sq::SUCCESS } else { sq::zm_startup_sqlite3(0, SQLITE3_MODULE_NUMBER) };
     assert_eq!(result, sq::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 488: zlib MINIT + RINIT, per request (registers the
@@ -5423,7 +5751,7 @@ pub unsafe fn request_startup() {
     // oracle is date, pcre, sqlite3, zlib, hash). INI entries are
     // registered Once in INI_INIT (stripped from the MINIT).
     set_current_module(std::mem::transmute(&raw mut zb::php_zlib_module_entry));
-    let result = zb::zm_startup_zlib(0, ZLIB_MODULE_NUMBER);
+    let result = if fast_request { zb::SUCCESS } else { zb::zm_startup_zlib(0, ZLIB_MODULE_NUMBER) };
     assert_eq!(result, zb::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 529: bcmath MINIT, per request, between zlib and
@@ -5436,7 +5764,7 @@ pub unsafe fn request_startup() {
     // entry, MSHUTDOWN (unregister ini) never called like
     // gd/curl. GINIT Once in INI_INIT (persistent _zero_ etc.).
     set_current_module(std::mem::transmute(&raw mut bcmath::bcmath_module_entry));
-    let result = bcmath::zm_startup_bcmath(0, BCMATH_MODULE_NUMBER);
+    let result = if fast_request { bcmath::SUCCESS } else { bcmath::zm_startup_bcmath(0, BCMATH_MODULE_NUMBER) };
     assert_eq!(result, bcmath::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 543: bz2 MINIT, per request, between bcmath and
@@ -5449,7 +5777,7 @@ pub unsafe fn request_startup() {
     // RINIT/RSHUTDOWN in the C module entry, MSHUTDOWN
     // (unregister wrapper/factory) never called like gd/curl.
     set_current_module(std::mem::transmute(&raw mut bz2::bz2_module_entry));
-    let result = bz2::zm_startup_bz2(0, BZ2_MODULE_NUMBER);
+    let result = if fast_request { bz2::SUCCESS } else { bz2::zm_startup_bz2(0, BZ2_MODULE_NUMBER) };
     assert_eq!(result, bz2::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 527: calendar MINIT, per request, between zlib and
@@ -5458,7 +5786,7 @@ pub unsafe fn request_startup() {
     // no ini entries, no RINIT/RSHUTDOWN/MSHUTDOWN in the C
     // module entry.
     set_current_module(std::mem::transmute(&raw mut cal::calendar_module_entry));
-    let result = cal::zm_startup_calendar(0, CALENDAR_MODULE_NUMBER);
+    let result = if fast_request { cal::SUCCESS } else { cal::zm_startup_calendar(0, CALENDAR_MODULE_NUMBER) };
     assert_eq!(result, cal::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 497: curl MINIT, per request, right after the zlib
@@ -5472,7 +5800,7 @@ pub unsafe fn request_startup() {
     // (curl_global_cleanup) never called like sockets/session;
     // ini table registered Once in INI_INIT (stripped).
     set_current_module(std::mem::transmute(&raw mut cu::curl_module_entry));
-    let result = cu::zm_startup_curl(0, CURL_MODULE_NUMBER);
+    let result = if fast_request { cu::SUCCESS } else { cu::zm_startup_curl(0, CURL_MODULE_NUMBER) };
     assert_eq!(result, cu::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 534: dba MINIT, per request, between curl and
@@ -5485,7 +5813,7 @@ pub unsafe fn request_startup() {
     // there too; no RINIT/RSHUTDOWN in the C module entry,
     // MSHUTDOWN (unregister ini) never called like curl.
     set_current_module(std::mem::transmute(&raw mut dba::dba_module_entry));
-    let result = dba::zm_startup_dba(0, DBA_MODULE_NUMBER);
+    let result = if fast_request { dba::SUCCESS } else { dba::zm_startup_dba(0, DBA_MODULE_NUMBER) };
     assert_eq!(result, dba::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 499: MINIT order re-sorted by adding dom (probed
@@ -5506,7 +5834,7 @@ pub unsafe fn request_startup() {
     // the stream stack uses the php_parse_url parser. Round 16:
     // current_module is the uri entry for this MINIT.
     set_current_module(std::mem::transmute(&raw mut uri::uri_module_entry));
-    let result = uri::zm_startup_uri(0, URI_MODULE_NUMBER);
+    let result = if fast_request { uri::SUCCESS } else { uri::zm_startup_uri(0, URI_MODULE_NUMBER) };
     assert_eq!(result, uri::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 46: moved here (after the hash symbols) — C's sorted
@@ -5520,7 +5848,9 @@ pub unsafe fn request_startup() {
     // the json entry first, and pass its module number so the JSON_*
     // constants attribute to json. Restored to standard after.
     set_current_module(std::mem::transmute(&raw mut js::json_module_entry));
+    if !fast_request {
     js::zm_startup_json(0, JSON_MODULE_NUMBER);
+    }
     set_current_module(standard_module_entry());
     // Round 540: enchant MINIT, per request, between json and
     // SPL (probed oracle classes ...,JsonException,
@@ -5531,7 +5861,7 @@ pub unsafe fn request_startup() {
     // no GINIT, no ini, no RINIT/RSHUTDOWN/MSHUTDOWN in the C
     // module entry.
     set_current_module(std::mem::transmute(&raw mut enchant::enchant_module_entry));
-    let result = enchant::zm_startup_enchant(0, ENCHANT_MODULE_NUMBER);
+    let result = if fast_request { enchant::SUCCESS } else { enchant::zm_startup_enchant(0, ENCHANT_MODULE_NUMBER) };
     assert_eq!(result, enchant::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 527: SPL sub-MINITs + mbstring MINIT/symbols moved
@@ -5564,21 +5894,21 @@ pub unsafe fn request_startup() {
     // sub-MINITs — set explicitly below (round 47: the table
     // that used to set it moved to phase 1 above).
     set_current_module(std::mem::transmute(&raw mut spl::spl_module_entry));
-    let result = se::zm_startup_spl_exceptions(0, SPL_MODULE_NUMBER);
+    let result = if fast_request { se::SUCCESS } else { se::zm_startup_spl_exceptions(0, SPL_MODULE_NUMBER) };
     assert_eq!(result, se::SUCCESS);
-    let result = si::zm_startup_spl_iterators(0, SPL_MODULE_NUMBER);
+    let result = if fast_request { si::SUCCESS } else { si::zm_startup_spl_iterators(0, SPL_MODULE_NUMBER) };
     assert_eq!(result, si::SUCCESS);
-    let result = sa::zm_startup_spl_array(0, SPL_MODULE_NUMBER);
+    let result = if fast_request { sa::SUCCESS } else { sa::zm_startup_spl_array(0, SPL_MODULE_NUMBER) };
     assert_eq!(result, sa::SUCCESS);
-    let result = sd::zm_startup_spl_directory(0, SPL_MODULE_NUMBER);
+    let result = if fast_request { sd::SUCCESS } else { sd::zm_startup_spl_directory(0, SPL_MODULE_NUMBER) };
     assert_eq!(result, sd::SUCCESS);
-    let result = sdl::zm_startup_spl_dllist(0, SPL_MODULE_NUMBER);
+    let result = if fast_request { sdl::SUCCESS } else { sdl::zm_startup_spl_dllist(0, SPL_MODULE_NUMBER) };
     assert_eq!(result, sdl::SUCCESS);
-    let result = sh::zm_startup_spl_heap(0, SPL_MODULE_NUMBER);
+    let result = if fast_request { sh::SUCCESS } else { sh::zm_startup_spl_heap(0, SPL_MODULE_NUMBER) };
     assert_eq!(result, sh::SUCCESS);
-    let result = sfa::zm_startup_spl_fixedarray(0, SPL_MODULE_NUMBER);
+    let result = if fast_request { sfa::SUCCESS } else { sfa::zm_startup_spl_fixedarray(0, SPL_MODULE_NUMBER) };
     assert_eq!(result, sfa::SUCCESS);
-    let result = so::zm_startup_spl_observer(0, SPL_MODULE_NUMBER);
+    let result = if fast_request { so::SUCCESS } else { so::zm_startup_spl_observer(0, SPL_MODULE_NUMBER) };
     assert_eq!(result, so::SUCCESS);
     set_current_module(standard_module_entry());
     // (fn item is zero-sized — coerce to a fn pointer first.)
@@ -5627,7 +5957,9 @@ pub unsafe fn request_startup() {
     // has mbstring after json; they run right after the mbstring
     // MINIT above (see there: MB_ONIGURUMA_VERSION needs it).
     // The mbstring table + RINIT stay below.
+    if !fast_request {
     mb::register_mbstring_symbols(MBSTRING_MODULE_NUMBER);
+    }
     // Round 535: ffi MINIT, per request, between SPL/mbstring
     // and fileinfo (probed oracle classes ...,MultipleIterator,
     // FFI\\Exception,FFI\\ParserException,FFI,FFI\\CData,
@@ -5646,7 +5978,7 @@ pub unsafe fn request_startup() {
     // runs in request_tail; no MSHUTDOWN in the C entry.
     let saved_post_startup_cb = crate::zend::zend_post_startup_cb;
     set_current_module(std::mem::transmute(&raw mut ffi::ffi_module_entry));
-    let result = ffi::zm_startup_ffi(0, FFI_MODULE_NUMBER);
+    let result = if fast_request { ffi::SUCCESS } else { ffi::zm_startup_ffi(0, FFI_MODULE_NUMBER) };
     assert_eq!(result, ffi::SUCCESS);
     crate::zend::zend_post_startup_cb = saved_post_startup_cb;
     set_current_module(standard_module_entry());
@@ -5660,7 +5992,7 @@ pub unsafe fn request_startup() {
     // (MINIT + MINFO only). Depends on pcre (convert_libmagic_
     // pattern builds PCRE2 patterns for libmagic regex matches).
     set_current_module(std::mem::transmute(&raw mut finfo::fileinfo_module_entry));
-    let result = finfo::zm_startup_finfo(0, FILEINFO_MODULE_NUMBER);
+    let result = if fast_request { finfo::SUCCESS } else { finfo::zm_startup_finfo(0, FILEINFO_MODULE_NUMBER) };
     assert_eq!(result, finfo::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 508: filter MINIT, per request, right after the json
@@ -5676,7 +6008,7 @@ pub unsafe fn request_startup() {
     // runs in request_tail; MSHUTDOWN (unregister ini) never
     // called like gd/curl/session.
     set_current_module(std::mem::transmute(&raw mut filt::filter_module_entry));
-    let result = filt::zm_startup_filter(0, FILTER_MODULE_NUMBER);
+    let result = if fast_request { filt::SUCCESS } else { filt::zm_startup_filter(0, FILTER_MODULE_NUMBER) };
     assert_eq!(result, filt::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 533: ftp MINIT, per request, between filter and
@@ -5689,7 +6021,7 @@ pub unsafe fn request_startup() {
     // and ftps:// stream wrappers are standard's
     // (ftp_fopen_wrapper.c), already registered.
     set_current_module(std::mem::transmute(&raw mut ftp::php_ftp_module_entry));
-    let result = ftp::zm_startup_ftp(0, FTP_MODULE_NUMBER);
+    let result = if fast_request { ftp::SUCCESS } else { ftp::zm_startup_ftp(0, FTP_MODULE_NUMBER) };
     assert_eq!(result, ftp::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 504: gd MINIT, per request, right after the json
@@ -5703,7 +6035,7 @@ pub unsafe fn request_startup() {
     // in request_tail, MSHUTDOWN (unregister ini) never called
     // like curl/session.
     set_current_module(std::mem::transmute(&raw mut gd::gd_module_entry));
-    let result = gd::zm_startup_gd(0, GD_MODULE_NUMBER);
+    let result = if fast_request { gd::SUCCESS } else { gd::zm_startup_gd(0, GD_MODULE_NUMBER) };
     assert_eq!(result, gd::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 513: gmp MINIT (zm_startup_gmp), per request,
@@ -5716,7 +6048,7 @@ pub unsafe fn request_startup() {
     // (zm_deactivate_gmp, clears the rand state) runs in
     // request_tail, GINIT Once in INI_INIT above.
     set_current_module(std::mem::transmute(&raw mut gmp::gmp_module_entry));
-    let result = gmp::zm_startup_gmp(0, GMP_MODULE_NUMBER);
+    let result = if fast_request { gmp::SUCCESS } else { gmp::zm_startup_gmp(0, GMP_MODULE_NUMBER) };
     assert_eq!(result, gmp::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 46: moved here (after the sqlite3 MINIT) — C's
@@ -5731,7 +6063,9 @@ pub unsafe fn request_startup() {
     // zm_startup_hash below. Round 16: current_module is the hash
     // entry for this call.
     set_current_module(std::mem::transmute(&raw mut hh::hash_module_entry));
+    if !fast_request {
     hh::hash_register_classes();
+    }
     set_current_module(standard_module_entry());
     // Round 14: ext/hash (hash.c) `ext_functions` table (15
     // entries) + the hash MINIT + HASH_HMAC constant. The MINIT
@@ -5755,7 +6089,9 @@ pub unsafe fn request_startup() {
         let result = hh::zm_startup_hash(0, HASH_MODULE_NUMBER);
         assert_eq!(result, hh::SUCCESS);
     });
+    if !fast_request {
     hh::register_hash_symbols(HASH_MODULE_NUMBER);
+    }
     set_current_module(standard_module_entry());
     // Round 511: iconv MINIT (zm_startup_miconv), per request,
     // right after the hash symbols and before pcre (probed
@@ -5773,7 +6109,7 @@ pub unsafe fn request_startup() {
     // module entry, MSHUTDOWN (unregister factory/ini) never
     // called like gd/curl/session.
     set_current_module(std::mem::transmute(&raw mut icv::iconv_module_entry));
-    let result = icv::zm_startup_miconv(0, ICONV_MODULE_NUMBER);
+    let result = if fast_request { icv::SUCCESS } else { icv::zm_startup_miconv(0, ICONV_MODULE_NUMBER) };
     assert_eq!(result, icv::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 518: intl MINIT (zm_startup_intl), per request, right
@@ -5787,7 +6123,7 @@ pub unsafe fn request_startup() {
     // (zm_deactivate_intl, resets the global error) runs in
     // request_tail; MSHUTDOWN never called like gd/curl/session.
     set_current_module(std::mem::transmute(&raw mut intl::intl_module_entry));
-    let result = intl::zm_startup_intl(0, INTL_MODULE_NUMBER);
+    let result = if fast_request { intl::SUCCESS } else { intl::zm_startup_intl(0, INTL_MODULE_NUMBER) };
     assert_eq!(result, intl::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 14: ext/pcre (php_pcre.c) `ext_functions` table (11
@@ -5859,17 +6195,17 @@ pub unsafe fn request_startup() {
         std::sync::atomic::AtomicUsize::new(0);
     static SESSION_RFC1867_SAVED: std::sync::atomic::AtomicBool =
         std::sync::atomic::AtomicBool::new(false);
-    if SESSION_RFC1867_SAVED.swap(true, std::sync::atomic::Ordering::SeqCst) {
+    if !fast_request && SESSION_RFC1867_SAVED.swap(true, std::sync::atomic::Ordering::SeqCst) {
         crate::main_rfc1867::php_rfc1867_callback =
             std::mem::transmute(SESSION_RFC1867_ORIG.load(std::sync::atomic::Ordering::SeqCst));
-    } else {
+    } else if !fast_request {
         SESSION_RFC1867_ORIG.store(
             std::mem::transmute(crate::main_rfc1867::php_rfc1867_callback),
             std::sync::atomic::Ordering::SeqCst,
         );
     }
     set_current_module(std::mem::transmute(&raw mut sess::session_module_entry));
-    let result = sess::zm_startup_session(0, SESSION_MODULE_NUMBER);
+    let result = if fast_request { sess::SUCCESS } else { sess::zm_startup_session(0, SESSION_MODULE_NUMBER) };
     assert_eq!(result, sess::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 528: ldap MINIT, per request, between session and
@@ -5884,7 +6220,7 @@ pub unsafe fn request_startup() {
     // type = MODULE_PERSISTENT: the MINIT stores it into
     // ldap_module_entry.type, which --re prints as <persistent>.
     set_current_module(std::mem::transmute(&raw mut ldap::ldap_module_entry));
-    let result = ldap::zm_startup_ldap(crate::zend::MODULE_PERSISTENT, LDAP_MODULE_NUMBER);
+    let result = if fast_request { ldap::SUCCESS } else { ldap::zm_startup_ldap(crate::zend::MODULE_PERSISTENT, LDAP_MODULE_NUMBER) };
     assert_eq!(result, ldap::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 46: moved here (right after SPL) — C's sorted MINIT
@@ -5905,7 +6241,9 @@ pub unsafe fn request_startup() {
     // the request bailed out with empty output). It also closes
     // the round-11 CRYPT_* MINIT gap (those constants were
     // translated but never registered).
+    if !fast_request {
     bf::register_basic_functions_symbols(STANDARD_MODULE_NUMBER);
+    }
     // Round 13: the file symbols (`register_file_symbols`,
     // file.c `zm_startup_file`) — SEEK_SET/SEEK_CUR/SEEK_END,
     // LOCK_SH/LOCK_EX/LOCK_UN/LOCK_NB, STREAM_NOTIFY_* (19
@@ -5924,7 +6262,9 @@ pub unsafe fn request_startup() {
     // (BASIC_MINIT_SUBMODULE(file) is 2nd, dir is much later),
     // so it moves up here — otherwise SEEK_*/FILE_* land after
     // GLOB_*/STREAM_* in `--re standard`.
+    if !fast_request {
     ef::register_file_symbols(STANDARD_MODULE_NUMBER);
+    }
     // Round 46: moved into the standard unit, before the filters
     // MINITs — C's zm_startup_basic registers these classes here
     // (basic_functions.c:297-302); they used to run up with the
@@ -5952,8 +6292,12 @@ pub unsafe fn request_startup() {
     // `zm_startup_basic` order (incomplete class, then
     // AssertionError, then RoundingMode) — it used to run after
     // AssertionError, which put it second in `--re standard`.
+    if !fast_request {
     ic::php_ce_incomplete_class = std::mem::transmute(bf::register_class___PHP_Incomplete_Class());
+    }
+    if !fast_request {
     ic::php_register_incomplete_class_handlers();
+    }
     // Round 13: AssertionError (`register_class_AssertionError`,
     // ext/standard/basic_functions.c `zm_startup_basic`) — the
     // harness cannot run the full basic MINIT (it also
@@ -5978,9 +6322,11 @@ pub unsafe fn request_startup() {
     // assignment is the harness's job. (First attempt without
     // the assignment still printed nothing after bool(true):
     // the throw used a NULL ce.)
+    if !fast_request {
     ast::assertion_error_ce = std::mem::transmute(bf::register_class_AssertionError(
-        std::mem::transmute(ex::zend_ce_error),
-    ));
+            std::mem::transmute(ex::zend_ce_error),
+        ));
+    }
     // Round 17: RoundingMode enum (`register_class_RoundingMode`,
     // ext/standard/basic_functions.c `zm_startup_basic`) — same
     // spot as AssertionError above: the full basic MINIT cannot
@@ -5993,7 +6339,9 @@ pub unsafe fn request_startup() {
     // use is a class-not-found Error.
     // (register_class_RoundingMode made pub in
     // ext_standard_basic_functions.rs, round 17.)
+    if !fast_request {
     em::rounding_mode_ce = std::mem::transmute(bf::register_class_RoundingMode());
+    }
     // Round 13 (moved in round 45): standard-filters +
     // user-filters MINITs (ext/standard/filters.c,
     // user_filters.c). They MUST run AFTER a current_module
@@ -6020,9 +6368,9 @@ pub unsafe fn request_startup() {
     // (right after the first set_current_module), which put
     // PSFS_* first in `--re standard`; C runs them after the
     // file submodule, so they move here.
-    let result = sf::zm_startup_standard_filters(0, STANDARD_MODULE_NUMBER);
+    let result = if fast_request { sf::SUCCESS } else { sf::zm_startup_standard_filters(0, STANDARD_MODULE_NUMBER) };
     assert_eq!(result, sf::SUCCESS);
-    let result = uf::zm_startup_user_filters(0, STANDARD_MODULE_NUMBER);
+    let result = if fast_request { uf::SUCCESS } else { uf::zm_startup_user_filters(0, STANDARD_MODULE_NUMBER) };
     assert_eq!(result, uf::SUCCESS);
     // Round 12 (fix): the PASSWORD_* constants
     // (PASSWORD_BCRYPT/PASSWORD_DEFAULT/...), per request like
@@ -6031,7 +6379,9 @@ pub unsafe fn request_startup() {
     // vanished after the first request (fresh constants table
     // per request) and the password e2e failed with empty output
     // in the full suite while passing alone.
+    if !fast_request {
     pw::register_password_symbols(STANDARD_MODULE_NUMBER);
+    }
     // Round 16: the dir symbols (GLOB_*/SCANDIR_* via zm_startup_dir,
     // which also registers the Directory class — per request like the
     // date classes) + the userspace stream symbols (STREAM_* via
@@ -6051,9 +6401,9 @@ pub unsafe fn request_startup() {
     // DIRECTORY_SEPARATOR/GLOB_*/SCANDIR_*/STREAM_* in the middle
     // of `--re standard`; C runs the dir submodule after password
     // and user_streams last, so they move here.
-    let result = dr::zm_startup_dir(0, STANDARD_MODULE_NUMBER);
+    let result = if fast_request { dr::SUCCESS } else { dr::zm_startup_dir(0, STANDARD_MODULE_NUMBER) };
     assert_eq!(result, dr::SUCCESS);
-    let result = mus::zm_startup_user_streams(0, STANDARD_MODULE_NUMBER);
+    let result = if fast_request { mus::SUCCESS } else { mus::zm_startup_user_streams(0, STANDARD_MODULE_NUMBER) };
     assert_eq!(result, mus::SUCCESS);
     // Round 527: libxml MINIT moved here, after standard and
     // before mysqlnd (the exif re-sort; probed oracle classes
@@ -6064,7 +6414,7 @@ pub unsafe fn request_startup() {
     // LibXMLError, inits libxml2, registers the SVG image
     // handler; no ini entries.
     set_current_module(std::mem::transmute(&raw mut lx::libxml_module_entry));
-    let result = lx::zm_startup_libxml(0, LIBXML_MODULE_NUMBER);
+    let result = if fast_request { lx::SUCCESS } else { lx::zm_startup_libxml(0, LIBXML_MODULE_NUMBER) };
     assert_eq!(result, lx::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 20: mysqlnd + mysqli + PDO + pdo_mysql. C startup
@@ -6118,7 +6468,7 @@ pub unsafe fn request_startup() {
     // probed via get_defined_constants categories and class
     // positions mysqli_stmt, Socket, AddressInfo, LibXMLError).
     set_current_module(std::mem::transmute(&raw mut mi::mysqli_module_entry));
-    let result = mi::zm_startup_mysqli(0, MYSQLI_MODULE_NUMBER);
+    let result = if fast_request { mi::SUCCESS } else { mi::zm_startup_mysqli(0, MYSQLI_MODULE_NUMBER) };
     assert_eq!(result, mi::SUCCESS);
     let result = mi::zm_activate_mysqli(0, 0);
     assert_eq!(result, mi::SUCCESS);
@@ -6135,7 +6485,7 @@ pub unsafe fn request_startup() {
     // MODULE_PERSISTENT as type: the MINIT writes it into
     // odbc_module_entry.type (like ldap), and Reflection
     // prints <persistent> from it.
-    let result = odbc::zm_startup_odbc(crate::zend::MODULE_PERSISTENT, ODBC_MODULE_NUMBER);
+    let result = if fast_request { odbc::SUCCESS } else { odbc::zm_startup_odbc(crate::zend::MODULE_PERSISTENT, ODBC_MODULE_NUMBER) };
     assert_eq!(result, odbc::SUCCESS);
     let result = odbc::zm_activate_odbc(0, ODBC_MODULE_NUMBER);
     assert_eq!(result, odbc::SUCCESS);
@@ -6154,7 +6504,7 @@ pub unsafe fn request_startup() {
     #[cfg(unix)]
     {
         set_current_module(std::mem::transmute(&raw mut pcntl::pcntl_module_entry));
-        let result = pcntl::zm_startup_pcntl(0, PCNTL_MODULE_NUMBER);
+        let result = if fast_request { pcntl::SUCCESS } else { pcntl::zm_startup_pcntl(0, PCNTL_MODULE_NUMBER) };
         assert_eq!(result, pcntl::SUCCESS);
         set_current_module(standard_module_entry());
     }
@@ -6165,7 +6515,7 @@ pub unsafe fn request_startup() {
     // explicitly below (round 47: the table that used to set it
     // moved to phase 1 above).
     set_current_module(std::mem::transmute(&raw mut pd::pdo_module_entry));
-    let result = pd::zm_startup_pdo(0, PDO_MODULE_NUMBER);
+    let result = if fast_request { pd::SUCCESS } else { pd::zm_startup_pdo(0, PDO_MODULE_NUMBER) };
     assert_eq!(result, pd::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 541: pdo_dblib MINIT, per request, between PDO
@@ -6182,7 +6532,7 @@ pub unsafe fn request_startup() {
     // driver + dbexit) never called like the other PDO
     // drivers.
     set_current_module(std::mem::transmute(&raw mut pdodblib::pdo_dblib_module_entry));
-    let result = pdodblib::zm_startup_pdo_dblib(0, PDO_DBLIB_MODULE_NUMBER);
+    let result = if fast_request { pdodblib::SUCCESS } else { pdodblib::zm_startup_pdo_dblib(0, PDO_DBLIB_MODULE_NUMBER) };
     assert_eq!(result, pdodblib::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 538: PDO_Firebird MINIT, per request, between PDO
@@ -6197,7 +6547,7 @@ pub unsafe fn request_startup() {
     // module entry; MSHUTDOWN (unregister driver) never called
     // like the other PDO drivers.
     set_current_module(std::mem::transmute(&raw mut pdofb::pdo_firebird_module_entry));
-    let result = pdofb::zm_startup_pdo_firebird(0, PDO_FIREBIRD_MODULE_NUMBER);
+    let result = if fast_request { pdofb::SUCCESS } else { pdofb::zm_startup_pdo_firebird(0, PDO_FIREBIRD_MODULE_NUMBER) };
     assert_eq!(result, pdofb::SUCCESS);
     set_current_module(standard_module_entry());
     // pdo_mysql MINIT, per request (registers the mysql driver
@@ -6210,7 +6560,7 @@ pub unsafe fn request_startup() {
     // has no function table. current_module is the pdo_mysql
     // entry.
     set_current_module(std::mem::transmute(&raw mut pm::pdo_mysql_module_entry));
-    let result = pm::zm_startup_pdo_mysql(0, PDO_MYSQL_MODULE_NUMBER);
+    let result = if fast_request { pm::SUCCESS } else { pm::zm_startup_pdo_mysql(0, PDO_MYSQL_MODULE_NUMBER) };
     assert_eq!(result, pm::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 544: PDO_ODBC MINIT, per request, between
@@ -6228,7 +6578,7 @@ pub unsafe fn request_startup() {
     // (unregister driver) never called like the other PDO
     // drivers.
     set_current_module(std::mem::transmute(&raw mut pdoodbc::pdo_odbc_module_entry));
-    let result = pdoodbc::zm_startup_pdo_odbc(0, PDO_ODBC_MODULE_NUMBER);
+    let result = if fast_request { pdoodbc::SUCCESS } else { pdoodbc::zm_startup_pdo_odbc(0, PDO_ODBC_MODULE_NUMBER) };
     assert_eq!(result, pdoodbc::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 528: pdo_pgsql MINIT, per request, between pdo_mysql
@@ -6240,7 +6590,7 @@ pub unsafe fn request_startup() {
     // functions, no module constants, no ini entries, no
     // RINIT/RSHUTDOWN in the C module entry.
     set_current_module(std::mem::transmute(&raw mut pdopg::pdo_pgsql_module_entry));
-    let result = pdopg::zm_startup_pdo_pgsql(0, PDO_PGSQL_MODULE_NUMBER);
+    let result = if fast_request { pdopg::SUCCESS } else { pdopg::zm_startup_pdo_pgsql(0, PDO_PGSQL_MODULE_NUMBER) };
     assert_eq!(result, pdopg::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 21: pdo_sqlite MINIT, per request, AFTER the pdo MINIT
@@ -6249,7 +6599,7 @@ pub unsafe fn request_startup() {
     // The module has no function table and no ini entries.
     // current_module is the pdo_sqlite entry.
     set_current_module(std::mem::transmute(&raw mut ps::pdo_sqlite_module_entry));
-    let result = ps::zm_startup_pdo_sqlite(0, PDO_SQLITE_MODULE_NUMBER);
+    let result = if fast_request { ps::SUCCESS } else { ps::zm_startup_pdo_sqlite(0, PDO_SQLITE_MODULE_NUMBER) };
     assert_eq!(result, ps::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 528: pgsql MINIT, per request, between pdo_sqlite
@@ -6265,7 +6615,7 @@ pub unsafe fn request_startup() {
     // (unregister ini, destroy connections hash + regexes) never
     // called like gd/curl/session.
     set_current_module(std::mem::transmute(&raw mut pgsql::pgsql_module_entry));
-    let result = pgsql::zm_startup_pgsql(0, PGSQL_MODULE_NUMBER);
+    let result = if fast_request { pgsql::SUCCESS } else { pgsql::zm_startup_pgsql(0, PGSQL_MODULE_NUMBER) };
     assert_eq!(result, pgsql::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 509: Phar MINIT, per request, right after pdo_sqlite
@@ -6331,7 +6681,7 @@ pub unsafe fn request_startup() {
         }
     });
     set_current_module(std::mem::transmute(&raw mut phar::phar_module_entry));
-    let result = phar::zm_startup_phar(0, PHAR_MODULE_NUMBER);
+    let result = if fast_request { phar::SUCCESS } else { phar::zm_startup_phar(0, PHAR_MODULE_NUMBER) };
     assert_eq!(result, phar::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 526: posix MINIT, per request, between phar and
@@ -6342,7 +6692,7 @@ pub unsafe fn request_startup() {
     #[cfg(unix)]
     {
         set_current_module(std::mem::transmute(&raw mut posix::posix_module_entry));
-        let result = posix::zm_startup_posix(0, POSIX_MODULE_NUMBER);
+        let result = if fast_request { posix::SUCCESS } else { posix::zm_startup_posix(0, POSIX_MODULE_NUMBER) };
         assert_eq!(result, posix::SUCCESS);
         set_current_module(standard_module_entry());
     }
@@ -6354,8 +6704,12 @@ pub unsafe fn request_startup() {
     // is the random entry here (the classes/symbols attribute
     // to it) — set explicitly below.
     set_current_module(std::mem::transmute(&raw mut rr::random_module_entry));
+    if !fast_request {
     rr::random_register_classes();
+    }
+    if !fast_request {
     rr::register_random_symbols(RANDOM_MODULE_NUMBER);
+    }
     let result = rr::zm_activate_random(0, 0);
     assert_eq!(result, rr::SUCCESS);
     set_current_module(standard_module_entry());
@@ -6371,7 +6725,7 @@ pub unsafe fn request_startup() {
     // MSHUTDOWN (unregister ini + clear callbacks) never
     // called like the other extensions.
     set_current_module(std::mem::transmute(&raw mut readline::readline_module_entry));
-    let result = readline::zm_startup_readline(0, READLINE_MODULE_NUMBER);
+    let result = if fast_request { readline::SUCCESS } else { readline::zm_startup_readline(0, READLINE_MODULE_NUMBER) };
     assert_eq!(result, readline::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 46: moved here (after random, before the mysqli
@@ -6396,7 +6750,7 @@ pub unsafe fn request_startup() {
     // constants, so there is nothing else to register. Round 16:
     // current_module is the reflection entry for this MINIT.
     set_current_module(std::mem::transmute(&raw mut rf::reflection_module_entry));
-    let result = rf::zm_startup_reflection(0, REFLECTION_MODULE_NUMBER);
+    let result = if fast_request { rf::SUCCESS } else { rf::zm_startup_reflection(0, REFLECTION_MODULE_NUMBER) };
     assert_eq!(result, rf::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 527: exif MINIT, per request, between Reflection
@@ -6408,7 +6762,7 @@ pub unsafe fn request_startup() {
     // the C module entry, MSHUTDOWN (unregister ini + destroy
     // the tag-table cache) never called like gd/curl/session.
     set_current_module(std::mem::transmute(&raw mut exif::exif_module_entry));
-    let result = exif::zm_startup_exif(0, EXIF_MODULE_NUMBER);
+    let result = if fast_request { exif::SUCCESS } else { exif::zm_startup_exif(0, EXIF_MODULE_NUMBER) };
     assert_eq!(result, exif::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 546: shmop MINIT, per request, between exif and
@@ -6418,7 +6772,7 @@ pub unsafe fn request_startup() {
     // no constants/ini/GINIT/RINIT/RSHUTDOWN/MSHUTDOWN in
     // the C module entry.
     set_current_module(std::mem::transmute(&raw mut shmop::shmop_module_entry));
-    let result = shmop::zm_startup_shmop(0, SHMOP_MODULE_NUMBER);
+    let result = if fast_request { shmop::SUCCESS } else { shmop::zm_startup_shmop(0, SHMOP_MODULE_NUMBER) };
     assert_eq!(result, shmop::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 493: SimpleXML MINIT, per request (deps: libxml + spl
@@ -6426,7 +6780,7 @@ pub unsafe fn request_startup() {
     // and the libxml export handler; no constants, no ini
     // entries, no RINIT/RSHUTDOWN in the C module entry.
     set_current_module(std::mem::transmute(&raw mut sx::simplexml_module_entry));
-    let result = sx::zm_startup_simplexml(0, SIMPLEXML_MODULE_NUMBER);
+    let result = if fast_request { sx::SUCCESS } else { sx::zm_startup_simplexml(0, SIMPLEXML_MODULE_NUMBER) };
     assert_eq!(result, sx::SUCCESS);
     // Round 539: snmp MINIT, per request, between SimpleXML and
     // soap (probed oracle classes ...,SimpleXMLIterator,SNMP,
@@ -6439,7 +6793,7 @@ pub unsafe fn request_startup() {
     // entry; MSHUTDOWN (snmp_shutdown + destroy properties
     // hash) never called like the other extensions.
     set_current_module(std::mem::transmute(&raw mut snmp::snmp_module_entry));
-    let result = snmp::zm_startup_snmp(0, SNMP_MODULE_NUMBER);
+    let result = if fast_request { snmp::SUCCESS } else { snmp::zm_startup_snmp(0, SNMP_MODULE_NUMBER) };
     assert_eq!(result, snmp::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 531: soap MINIT, per request, between SimpleXML and
@@ -6455,14 +6809,22 @@ pub unsafe fn request_startup() {
     // persistent hashes/mem_cache, restore error handler,
     // unregister ini) never called like gd/curl/session.
     set_current_module(std::mem::transmute(&raw mut soap::soap_module_entry));
-    let result = soap::zm_startup_soap(0, SOAP_MODULE_NUMBER);
+    let result = if fast_request {
+        // Round 625: run_script_inner resets zend_error_cb to
+        // cli_error_cb per request and the soap MINIT used to
+        // reinstall soap_error_handler over it; with MINIT
+        // skipped on fast requests, reinstall explicitly
+        // (old_error_handler already captured cli_error_cb).
+        z::zend_error_cb = Some(std::mem::transmute(soap::soap_error_handler as usize));
+        soap::SUCCESS
+    } else { soap::zm_startup_soap(0, SOAP_MODULE_NUMBER) };
     assert_eq!(result, soap::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 490: sockets MINIT, per request. Registers
     // Socket/AddressInfo classes and the 243 AF_*/SOCK_*/MSG_*
     // constants; no ini entries.
     set_current_module(std::mem::transmute(&raw mut sock::sockets_module_entry));
-    let result = sock::zm_startup_sockets(0, SOCKETS_MODULE_NUMBER);
+    let result = if fast_request { sock::SUCCESS } else { sock::zm_startup_sockets(0, SOCKETS_MODULE_NUMBER) };
     assert_eq!(result, sock::SUCCESS);
     // Round 527: sodium MINIT, per request, between sockets and
     // tokenizer (probed oracle classes ...,AddressInfo,
@@ -6478,7 +6840,7 @@ pub unsafe fn request_startup() {
     // MSHUTDOWN (randombytes_close) never called like
     // gd/curl/session.
     set_current_module(std::mem::transmute(&raw mut sodium::sodium_module_entry));
-    let result = sodium::zm_startup_sodium(0, SODIUM_MODULE_NUMBER);
+    let result = if fast_request { sodium::SUCCESS } else { sodium::zm_startup_sodium(0, SODIUM_MODULE_NUMBER) };
     assert_eq!(result, sodium::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 546: sysvmsg MINIT, per request, between sodium
@@ -6489,7 +6851,7 @@ pub unsafe fn request_startup() {
     // ini/GINIT/RINIT/RSHUTDOWN/MSHUTDOWN in the C module
     // entry.
     set_current_module(std::mem::transmute(&raw mut sysvmsg::sysvmsg_module_entry));
-    let result = sysvmsg::zm_startup_sysvmsg(0, SYSVMSG_MODULE_NUMBER);
+    let result = if fast_request { sysvmsg::SUCCESS } else { sysvmsg::zm_startup_sysvmsg(0, SYSVMSG_MODULE_NUMBER) };
     assert_eq!(result, sysvmsg::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 546: sysvsem MINIT, per request, between
@@ -6499,7 +6861,7 @@ pub unsafe fn request_startup() {
     // GINIT/RINIT/RSHUTDOWN/MSHUTDOWN in the C module
     // entry.
     set_current_module(std::mem::transmute(&raw mut sysvsem::sysvsem_module_entry));
-    let result = sysvsem::zm_startup_sysvsem(0, SYSVSEM_MODULE_NUMBER);
+    let result = if fast_request { sysvsem::SUCCESS } else { sysvsem::zm_startup_sysvsem(0, SYSVSEM_MODULE_NUMBER) };
     assert_eq!(result, sysvsem::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 546: sysvshm MINIT, per request, between
@@ -6510,7 +6872,7 @@ pub unsafe fn request_startup() {
     // 10000; not an ini entry); no constants/ini/GINIT/
     // RINIT/RSHUTDOWN/MSHUTDOWN in the C module entry.
     set_current_module(std::mem::transmute(&raw mut sysvshm::sysvshm_module_entry));
-    let result = sysvshm::zm_startup_sysvshm(0, SYSVSHM_MODULE_NUMBER);
+    let result = if fast_request { sysvshm::SUCCESS } else { sysvshm::zm_startup_sysvshm(0, SYSVSHM_MODULE_NUMBER) };
     assert_eq!(result, sysvshm::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 537: tidy MINIT, per request, between sodium and
@@ -6526,7 +6888,7 @@ pub unsafe fn request_startup() {
     // (clean_output = INI_ORIG_BOOL) in request_tail, MSHUTDOWN
     // (unregister ini) never called like gd/curl/session.
     set_current_module(std::mem::transmute(&raw mut tidy::tidy_module_entry));
-    let result = tidy::zm_startup_tidy(0, TIDY_MODULE_NUMBER);
+    let result = if fast_request { tidy::SUCCESS } else { tidy::zm_startup_tidy(0, TIDY_MODULE_NUMBER) };
     assert_eq!(result, tidy::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 512: tokenizer MINIT (zm_startup_tokenizer), per
@@ -6537,7 +6899,7 @@ pub unsafe fn request_startup() {
     // ini entries, no RINIT/RSHUTDOWN/MSHUTDOWN in the C module
     // entry.
     set_current_module(std::mem::transmute(&raw mut tok::tokenizer_module_entry));
-    let result = tok::zm_startup_tokenizer(0, TOKENIZER_MODULE_NUMBER);
+    let result = if fast_request { tok::SUCCESS } else { tok::zm_startup_tokenizer(0, TOKENIZER_MODULE_NUMBER) };
     assert_eq!(result, tok::SUCCESS);
     // Round 499: dom MINIT, per request (deps: libxml + lexbor
     // Required, domxml Conflicts — probed --re dom; lexbor is
@@ -6550,12 +6912,12 @@ pub unsafe fn request_startup() {
     // so the hashes are destroyed instead of leaking.
     static DOM_MINIT_DONE: std::sync::atomic::AtomicBool =
         std::sync::atomic::AtomicBool::new(false);
-    if DOM_MINIT_DONE.swap(true, std::sync::atomic::Ordering::SeqCst) {
+    if !fast_request && DOM_MINIT_DONE.swap(true, std::sync::atomic::Ordering::SeqCst) {
         let result = dom::zm_shutdown_dom(0, DOM_MODULE_NUMBER);
         assert_eq!(result, dom::SUCCESS);
     }
     set_current_module(std::mem::transmute(&raw mut dom::dom_module_entry));
-    let result = dom::zm_startup_dom(0, DOM_MODULE_NUMBER);
+    let result = if fast_request { dom::SUCCESS } else { dom::zm_startup_dom(0, DOM_MODULE_NUMBER) };
     assert_eq!(result, dom::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 492: xml MINIT, per request, last (deps: libxml
@@ -6563,7 +6925,7 @@ pub unsafe fn request_startup() {
     // xml the last constants category). Registers XMLParser +
     // the 28 XML_* constants; no ini entries, no RINIT/RSHUTDOWN.
     set_current_module(std::mem::transmute(&raw mut xm::xml_module_entry));
-    let result = xm::zm_startup_xml(0, XML_MODULE_NUMBER);
+    let result = if fast_request { xm::SUCCESS } else { xm::zm_startup_xml(0, XML_MODULE_NUMBER) };
     assert_eq!(result, xm::SUCCESS);
     // Round 494: xmlreader MINIT, per request, last (deps: libxml
     // Required; probed XMLReader is the last declared class, no
@@ -6581,13 +6943,13 @@ pub unsafe fn request_startup() {
     // map pointers MINIT's memcpy already copied.
     static XMLREADER_MINIT_DONE: std::sync::atomic::AtomicBool =
         std::sync::atomic::AtomicBool::new(false);
-    if XMLREADER_MINIT_DONE.swap(true, std::sync::atomic::Ordering::SeqCst) {
+    if !fast_request && XMLREADER_MINIT_DONE.swap(true, std::sync::atomic::Ordering::SeqCst) {
         let result = xr::zm_shutdown_xmlreader(0, XMLREADER_MODULE_NUMBER);
         assert_eq!(result, xr::SUCCESS);
     }
     let saved_post_startup_cb = crate::zend::zend_post_startup_cb;
     set_current_module(std::mem::transmute(&raw mut xr::xmlreader_module_entry));
-    let result = xr::zm_startup_xmlreader(0, XMLREADER_MODULE_NUMBER);
+    let result = if fast_request { xr::SUCCESS } else { xr::zm_startup_xmlreader(0, XMLREADER_MODULE_NUMBER) };
     assert_eq!(result, xr::SUCCESS);
     crate::zend::zend_post_startup_cb = saved_post_startup_cb;
     // Round 495: xmlwriter MINIT, per request, last (deps: libxml
@@ -6596,7 +6958,7 @@ pub unsafe fn request_startup() {
     // post-startup chaining in the C module entry — MINIT only
     // memcpys object handlers and registers the class).
     set_current_module(std::mem::transmute(&raw mut xw::xmlwriter_module_entry));
-    let result = xw::zm_startup_xmlwriter(0, XMLWRITER_MODULE_NUMBER);
+    let result = if fast_request { xw::SUCCESS } else { xw::zm_startup_xmlwriter(0, XMLWRITER_MODULE_NUMBER) };
     assert_eq!(result, xw::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 532: xsl MINIT, per request, between xmlwriter and
@@ -6610,7 +6972,7 @@ pub unsafe fn request_startup() {
     // libxslt registrations); MSHUTDOWN never called like
     // soap/gd.
     set_current_module(std::mem::transmute(&raw mut xsl::xsl_module_entry));
-    let result = xsl::zm_startup_xsl(0, XSL_MODULE_NUMBER);
+    let result = if fast_request { xsl::SUCCESS } else { xsl::zm_startup_xsl(0, XSL_MODULE_NUMBER) };
     assert_eq!(result, xsl::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 498: zip MINIT, per request, last (deps: pcre
@@ -6627,12 +6989,12 @@ pub unsafe fn request_startup() {
     // the wrapper re-registration is a duplicate.
     static ZIP_MINIT_DONE: std::sync::atomic::AtomicBool =
         std::sync::atomic::AtomicBool::new(false);
-    if ZIP_MINIT_DONE.swap(true, std::sync::atomic::Ordering::SeqCst) {
+    if !fast_request && ZIP_MINIT_DONE.swap(true, std::sync::atomic::Ordering::SeqCst) {
         let result = zp::zm_shutdown_zip(0, ZIP_MODULE_NUMBER);
         assert_eq!(result, zp::SUCCESS);
     }
     set_current_module(std::mem::transmute(&raw mut zp::zip_module_entry));
-    let result = zp::zm_startup_zip(0, ZIP_MODULE_NUMBER);
+    let result = if fast_request { zp::SUCCESS } else { zp::zm_startup_zip(0, ZIP_MODULE_NUMBER) };
     assert_eq!(result, zp::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 525: redis MINIT, per request, after zip (probed
@@ -6648,7 +7010,7 @@ pub unsafe fn request_startup() {
     // constants, no GINIT/RINIT/RSHUTDOWN/MSHUTDOWN in the C
     // module entry (MINIT + MINFO only).
     set_current_module(std::mem::transmute(&raw mut redis::redis_module_entry));
-    let result = redis::zm_startup_redis(0, redis_module_number());
+    let result = if fast_request { redis::SUCCESS } else { redis::zm_startup_redis(0, redis_module_number()) };
     assert_eq!(result, redis::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 553: apcu MINIT + RINIT, per request, after redis
@@ -6665,7 +7027,7 @@ pub unsafe fn request_startup() {
     // php_apc.c. No RSHUTDOWN in the C module entry; MSHUTDOWN
     // (shm detach) is process-exit only, like redis.
     set_current_module(std::mem::transmute(&raw mut apcu::apcu_module_entry));
-    let result = apcu::zm_startup_apcu(0, apcu_module_number());
+    let result = if fast_request { apcu::SUCCESS } else { apcu::zm_startup_apcu(0, apcu_module_number()) };
     assert_eq!(result, apcu::SUCCESS);
     let result = apcu::zm_activate_apcu(0, apcu_module_number());
     assert_eq!(result, apcu::SUCCESS);
@@ -6687,7 +7049,7 @@ pub unsafe fn request_startup() {
     // MSHUTDOWN (MagickWandTerminus) is process-exit only,
     // like redis/apcu. No module functions/constants.
     set_current_module(std::mem::transmute(&raw mut imagick::imagick_module_entry));
-    let result = imagick::zm_startup_imagick(0, imagick_module_number());
+    let result = if fast_request { imagick::SUCCESS } else { imagick::zm_startup_imagick(0, imagick_module_number()) };
     assert_eq!(result, imagick::SUCCESS);
     let result = imagick::zm_activate_imagick(0, imagick_module_number());
     assert_eq!(result, imagick::SUCCESS);
@@ -6755,7 +7117,7 @@ pub unsafe fn request_startup() {
         ea::zend_execute_ex = Some(std::mem::transmute(execute_ex_fn));
     }
     set_current_module(std::mem::transmute(&raw mut xdebug::xdebug_module_entry));
-    let result = xdebug::zm_startup_xdebug(0, xdebug_module_number());
+    let result = if fast_request { xdebug::SUCCESS } else { xdebug::zm_startup_xdebug(0, xdebug_module_number()) };
     assert_eq!(result, xdebug::SUCCESS);
     set_current_module(standard_module_entry());
     // Mode off: zm_startup_xdebug returns before base_minit,
@@ -6780,7 +7142,7 @@ pub unsafe fn request_startup() {
     // MSHUTDOWN (libevent_global_shutdown, hash destroys)
     // is process-exit only, like redis/apcu.
     set_current_module(std::mem::transmute(&raw mut event::event_module_entry));
-    let result = event::zm_startup_event(0, event_module_number());
+    let result = if fast_request { event::SUCCESS } else { event::zm_startup_event(0, event_module_number()) };
     assert_eq!(result, event::SUCCESS);
     let result = event::zm_activate_event(0, event_module_number());
     assert_eq!(result, event::SUCCESS);
@@ -6802,12 +7164,12 @@ pub unsafe fn request_startup() {
     set_current_module(std::mem::transmute(
         &raw mut igbinary::igbinary_module_entry,
     ));
-    let result = igbinary::zm_startup_igbinary(0, igbinary_module_number());
+    let result = if fast_request { igbinary::SUCCESS } else { igbinary::zm_startup_igbinary(0, igbinary_module_number()) };
     assert_eq!(result, igbinary::SUCCESS);
     set_current_module(std::mem::transmute(
         &raw mut msgpack::msgpack_module_entry,
     ));
-    let result = msgpack::zm_startup_msgpack(0, msgpack_module_number());
+    let result = if fast_request { msgpack::SUCCESS } else { msgpack::zm_startup_msgpack(0, msgpack_module_number()) };
     assert_eq!(result, msgpack::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 36: mbstring RINIT (the table runs in phase 1 above).
@@ -6835,7 +7197,7 @@ pub unsafe fn request_startup() {
     // basic MINIT it can run here — mirroring what `zm_startup_basic`
     // does via BASIC_MINIT_SUBMODULE(string_intrin). Without it
     // `php_addslashes_ptr` stays None and addslashes() panics.
-    let result = ss::zm_startup_string_intrin(0, STANDARD_MODULE_NUMBER);
+    let result = if fast_request { ss::SUCCESS } else { ss::zm_startup_string_intrin(0, STANDARD_MODULE_NUMBER) };
     assert_eq!(result, ss::SUCCESS);
     // Same for the crc32-intrin submodule MINIT
     // (`zm_startup_crc32_x86_intrin`, ext/standard/crc32_x86.c,
@@ -6846,7 +7208,7 @@ pub unsafe fn request_startup() {
     // functions could not be translated — c2rust lacks
     // __builtin_ia32_pclmulqdq128), so crc32() still goes through
     // the scalar table loop with identical results.
-    let result = php_c2rust_standard::ext_standard_crc32_x86::zm_startup_crc32_x86_intrin(0, STANDARD_MODULE_NUMBER);
+    let result = if fast_request { php_c2rust_standard::ext_standard_crc32_x86::SUCCESS } else { php_c2rust_standard::ext_standard_crc32_x86::zm_startup_crc32_x86_intrin(0, STANDARD_MODULE_NUMBER) };
     assert_eq!(
         result,
         php_c2rust_standard::ext_standard_crc32_x86::SUCCESS
@@ -6860,7 +7222,7 @@ pub unsafe fn request_startup() {
     // functions could not be translated), so results are identical
     // on any CPU. Without it the encode/decode function pointers
     // stay None and base64_encode() panics.
-    let result = php_c2rust_standard::ext_standard_base64::zm_startup_base64_intrin(0, STANDARD_MODULE_NUMBER);
+    let result = if fast_request { php_c2rust_standard::ext_standard_base64::SUCCESS } else { php_c2rust_standard::ext_standard_base64::zm_startup_base64_intrin(0, STANDARD_MODULE_NUMBER) };
     assert_eq!(
         result,
         php_c2rust_standard::ext_standard_base64::SUCCESS
@@ -10502,6 +10864,9 @@ unsafe fn eval_code_unit_full(
     // `zend_optimizer_startup()` still runs once in
     // `request_startup` — harmless, it only builds the
     // func_info database.
+    // Round 625: queue the main op_array for destruction in
+    // request_tail (see MAIN_OP_ARRAYS).
+    MAIN_OP_ARRAYS.lock().unwrap().push(op_array as usize);
     let mut retval: e::zval = std::mem::zeroed();
     e::zend_execute(op_array as *mut e::zend_op_array, &mut retval);
     // Round 506: mirror zend_execute_script (Zend/zend.c:1999-2002) —
@@ -10985,20 +11350,37 @@ unsafe fn run_script_inner(
     // $_SERVER when argc!=0). The bin passes an empty argv for -i;
     // do NOT force a script_path entry here (the old code did,
     // giving -i $argv=["Standard input code"]).
+    // Round 625: free the previous request's argv CStrings.
+    free_tracked_cstrings(&ARGV_CSTRINGS);
+    if let Some((ptr, len, cap)) = ARGV_VEC.lock().unwrap().take() {
+        drop(Vec::from_raw_parts(ptr as *mut *mut c_char, len, cap));
+    }
     let (argc, argv_ptr) = if argv.is_empty() {
         (0, std::ptr::null_mut())
     } else {
         let mut argv_ptrs: Vec<*mut c_char> = Vec::with_capacity(argv.len());
         for a in argv {
-            argv_ptrs.push(CString::new(a.as_str()).unwrap().into_raw());
+            argv_ptrs.push(tracked_cstring(
+                &ARGV_CSTRINGS,
+                CString::new(a.as_str()).unwrap(),
+            ));
         }
         let argc = argv_ptrs.len() as ::core::ffi::c_int;
-        (argc, argv_ptrs.leak().as_mut_ptr())
+        let (ptr, len, cap) = (
+            argv_ptrs.as_mut_ptr(),
+            argv_ptrs.len(),
+            argv_ptrs.capacity(),
+        );
+        std::mem::forget(argv_ptrs);
+        *ARGV_VEC.lock().unwrap() = Some((ptr as usize, len, cap));
+        (argc, ptr)
     };
     shim::sapi_globals.request_info.argc = argc;
     shim::sapi_globals.request_info.argv = argv_ptr;
-    crate::zend_alloc_shim::CLI_PHP_SELF =
-        CString::new(script_path).unwrap().into_raw();
+    crate::zend_alloc_shim::CLI_PHP_SELF = tracked_cstring(
+        &ARGV_CSTRINGS,
+        CString::new(script_path).unwrap(),
+    );
     // Round 33: CLI_SCRIPT_FILENAME is the script FILE (C's
     // script_filename, set only when a file was opened via
     // cli_seek_file_begin; "filenames are empty for stdin",
@@ -11039,8 +11421,10 @@ unsafe fn run_script_inner(
     } else {
         filename
     };
-    crate::zend_alloc_shim::CLI_SCRIPT_FILENAME =
-        CString::new(script_filename).unwrap().into_raw();
+    crate::zend_alloc_shim::CLI_SCRIPT_FILENAME = tracked_cstring(
+        &ARGV_CSTRINGS,
+        CString::new(script_filename).unwrap(),
+    );
     // Round 505: C's do_cli sets SG(request_info).path_translated =
     // translated_path ? translated_path : php_self (php_cli.c:925),
     // where translated_path is VCWD_REALPATH(script_file) (:901-904).
@@ -11061,8 +11445,10 @@ unsafe fn run_script_inner(
                 .map(|p| p.to_string_lossy().into_owned())
                 .unwrap_or_else(|_| script_filename.to_string())
         };
-        shim::sapi_globals.request_info.path_translated =
-            CString::new(path_translated).unwrap().into_raw();
+        shim::sapi_globals.request_info.path_translated = tracked_cstring(
+            &ARGV_CSTRINGS,
+            CString::new(path_translated).unwrap(),
+        );
     }
     // CLI `-d` overrides (see `run_script_named`). Values pass
     // through normalize_ini_value_fallback first: the C CLI parses
@@ -12167,8 +12553,68 @@ unsafe fn request_tail() {
     // test process): the user close callbacks ran with the symbol
     // table already destroyed. After the close every entry is
     // marked type=-1, so the destroy only frees the structs.
+    // Round 506: destroy the symbol table, like
+    // zend_shutdown_executor_values' non-fast path
+    // (Zend/zend_execute_API.c:291). Release C takes the fast
+    // path and shutdown_memory_manager reclaims the whole heap
+    // instead; the harness never shuts the MM down (its
+    // per-request rebuild design keeps process state in the
+    // heap), so user variables leaked every request — a served
+    // script's $a of 12000 strings stayed allocated across
+    // requests, real_size grew by chunks per request, and the
+    // fourth heavy request hit the hard limit and killed the
+    // server (gh24777). Destroying the table frees the values
+    // (arrays/strings/superglobals; objects were already
+    // destructed above) so their pages/chunks return to the
+    // allocator and check_limit can free cached chunks. Guarded
+    // on arData and zeroed after, so a tail that runs before
+    // init_executor (startup fatal) or twice cannot double-free;
+    // init_executor re-inits the table next request.
+    // Server mode only: in the CLI/e2e in-process flow the
+    // destroy corrupts the heap over many sequential requests
+    // (probed: scanner A aborts with "zend_mm_heap corrupted"
+    // after ~544 tests; resource/superglobal zvals in the
+    // table outlive the tail's resource-list destroy in ways
+    // the harness's leak-by-design lifecycle relied on). A
+    // served request is a real request boundary, and the
+    // symbol values must be freed there or heavy scripts leak
+    // across requests (gh24777).
+    if (SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst)
+        || FCGI_MODE.load(std::sync::atomic::Ordering::SeqCst))
+        && !ea::executor_globals.symbol_table.c2rust_unnamed.arData.is_null()
+    {
+        // Round 552: a FastCGI request is the same real request
+        // boundary as a served -S request; without the destroy,
+        // user variables leak across accept-loop requests.
+        crate::zend_hash::zend_hash_graceful_reverse_destroy(std::mem::transmute(
+            &raw mut ea::executor_globals.symbol_table,
+        ));
+        std::ptr::write_bytes(&raw mut ea::executor_globals.symbol_table, 0, 1);
+    }
     zend_close_rsrc_list(&raw mut ea::executor_globals.regular_list);
+    // Round 625: destroy user entries + main op_array(s) here,
+    // mirroring C order (zend_shutdown_executor_values: symbol
+    // table, close_rsrc_list, constants/functions/classes;
+    // zend_deactivate then destroys the rsrc list and, later,
+    // the object store). Resource-valued constants (STDOUT =
+    // fopen(...) in amphp) dtor through the still-live rsrc
+    // list; enum case objects through the still-live object
+    // store. Both segfaulted/corrupted when this ran at the
+    // arena free, after those destroys.
+    destroy_user_entries_above_snapshot();
+    destroy_main_op_arrays();
     zend_destroy_rsrc_list(&raw mut ea::executor_globals.regular_list);
+    // Round 625: collect reference cycles left by the symbol /
+    // static / constant destroys above. Release C reclaims
+    // them with the MM heap shutdown the harness cannot run;
+    // without a collect, closure<->object cycles (framework
+    // container/router graphs) leaked ~160KB/request in
+    // probes and Laravel ~239KB/request. C's non-fast path
+    // gc_collect_cycles()s at the same point of
+    // zend_shutdown_executor_values (debug builds).
+    if long_lived_sapi() {
+        crate::zend_gc::zend_gc_collect_cycles();
+    }
     // Round 548: when dl() loaded a temporary module this
     // request, run the real zend_post_deactivate_modules
     // (full-tables-cleanup branch): it calls every module's
@@ -12228,44 +12674,6 @@ unsafe fn request_tail() {
     // lib-test process) and set vm_interrupt on unrelated code.
     ea::zend_unset_timeout();
     zsig::zend_signal_deactivate();
-    // Round 506: destroy the symbol table, like
-    // zend_shutdown_executor_values' non-fast path
-    // (Zend/zend_execute_API.c:291). Release C takes the fast
-    // path and shutdown_memory_manager reclaims the whole heap
-    // instead; the harness never shuts the MM down (its
-    // per-request rebuild design keeps process state in the
-    // heap), so user variables leaked every request — a served
-    // script's $a of 12000 strings stayed allocated across
-    // requests, real_size grew by chunks per request, and the
-    // fourth heavy request hit the hard limit and killed the
-    // server (gh24777). Destroying the table frees the values
-    // (arrays/strings/superglobals; objects were already
-    // destructed above) so their pages/chunks return to the
-    // allocator and check_limit can free cached chunks. Guarded
-    // on arData and zeroed after, so a tail that runs before
-    // init_executor (startup fatal) or twice cannot double-free;
-    // init_executor re-inits the table next request.
-    // Server mode only: in the CLI/e2e in-process flow the
-    // destroy corrupts the heap over many sequential requests
-    // (probed: scanner A aborts with "zend_mm_heap corrupted"
-    // after ~544 tests; resource/superglobal zvals in the
-    // table outlive the tail's resource-list destroy in ways
-    // the harness's leak-by-design lifecycle relied on). A
-    // served request is a real request boundary, and the
-    // symbol values must be freed there or heavy scripts leak
-    // across requests (gh24777).
-    if (SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst)
-        || FCGI_MODE.load(std::sync::atomic::Ordering::SeqCst))
-        && crate::zend_type_core::ptr_is_present(ea::executor_globals.symbol_table.c2rust_unnamed.arData.is_null())
-    {
-        // Round 552: a FastCGI request is the same real request
-        // boundary as a served -S request; without the destroy,
-        // user variables leak across accept-loop requests.
-        crate::zend_hash::zend_hash_graceful_reverse_destroy(std::mem::transmute(
-            &raw mut ea::executor_globals.symbol_table,
-        ));
-        std::ptr::write_bytes(&raw mut ea::executor_globals.symbol_table, 0, 1);
-    }
     // Round 506: in server mode, trim cached MM chunks and
     // re-apply the memory limit at request end, mirroring
     // php_request_shutdown step 15 (main/main.c:2083-2092:
@@ -12416,6 +12824,10 @@ unsafe fn request_tail() {
         // PG(memory_limit) after the -d loop, before execution.
         crate::zend_alloc::zend_mm_force_memory_limit(usize::MAX);
     }
+    // Round 625: CLI/lib requests destroy the main op_array
+    // here (the long-lived block above already did, before the
+    // arena free; this is then a no-op).
+    destroy_main_op_arrays();
     // Round 506: end-of-shutdown delayed-OOM reset (see the entry
     // reset above; main/main.c:2087).
     ea::executor_globals.delayed_oom.state = ea::ZEND_OOM_STATE_NONE;
@@ -12911,20 +13323,25 @@ pub unsafe fn set_server_request(
     headers_only: bool,
     body: &[u8],
 ) {
+    // Round 625: free the previous request's CStrings.
+    free_tracked_cstrings(&SERVER_CSTRINGS);
     let ri = &raw mut shim::sapi_globals.request_info;
-    (*ri).request_method = cstr_trunc(method).into_raw();
-    (*ri).request_uri = cstr_trunc(request_uri).into_raw();
-    (*ri).path_translated = cstr_trunc(path_translated).into_raw();
+    (*ri).request_method =
+        tracked_cstring(&SERVER_CSTRINGS, cstr_trunc(method));
+    (*ri).request_uri =
+        tracked_cstring(&SERVER_CSTRINGS, cstr_trunc(request_uri));
+    (*ri).path_translated =
+        tracked_cstring(&SERVER_CSTRINGS, cstr_trunc(path_translated));
     (*ri).query_string = match query_string {
-        Some(q) => cstr_trunc(q).into_raw(),
+        Some(q) => tracked_cstring(&SERVER_CSTRINGS, cstr_trunc(q)),
         None => std::ptr::null_mut(),
     };
     (*ri).content_type = match content_type {
-        Some(t) => cstr_trunc(t).into_raw(),
+        Some(t) => tracked_cstring(&SERVER_CSTRINGS, cstr_trunc(t)) as *const c_char,
         None => std::ptr::null(),
     };
     (*ri).cookie_data = match cookie_data {
-        Some(c) => cstr_trunc(c).into_raw(),
+        Some(c) => tracked_cstring(&SERVER_CSTRINGS, cstr_trunc(c)),
         None => std::ptr::null_mut(),
     };
     (*ri).content_length = content_length;
