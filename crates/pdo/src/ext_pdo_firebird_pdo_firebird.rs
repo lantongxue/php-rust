@@ -592,15 +592,7 @@ pub struct _zend_signal_globals_t {
     pub pavail: *mut zend_signal_queue_t,
 }
 pub type zend_signal_globals_t = _zend_signal_globals_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_fcall_info_cache {
-    pub function_handler: *mut zend_function,
-    pub calling_scope: *mut zend_class_entry,
-    pub called_scope: *mut zend_class_entry,
-    pub object: *mut zend_object,
-    pub closure: *mut zend_object,
-}
+pub type _zend_fcall_info_cache = php_zend_layout::ZendFcallInfoCache<zend_function, zend_class_entry, zend_object>;
 pub type zend_fcall_info_cache = _zend_fcall_info_cache;
 #[derive(Copy, Clone)]
 #[repr(C)]

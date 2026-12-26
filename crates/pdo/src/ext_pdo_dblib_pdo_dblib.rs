@@ -467,15 +467,7 @@ pub const ZEND_STR_CLASS: _zend_known_string_id = 3;
 pub const ZEND_STR_FUNCTION: _zend_known_string_id = 2;
 pub const ZEND_STR_LINE: _zend_known_string_id = 1;
 pub const ZEND_STR_FILE: _zend_known_string_id = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_fcall_info_cache {
-    pub function_handler: *mut zend_function,
-    pub calling_scope: *mut zend_class_entry,
-    pub called_scope: *mut zend_class_entry,
-    pub object: *mut zend_object,
-    pub closure: *mut zend_object,
-}
+pub type _zend_fcall_info_cache = php_zend_layout::ZendFcallInfoCache<zend_function, zend_class_entry, zend_object>;
 pub type zend_fcall_info_cache = _zend_fcall_info_cache;
 #[derive(Copy, Clone)]
 #[repr(C)]
