@@ -2097,8 +2097,7 @@ pub unsafe extern "C" fn zend_object_make_lazy(
                 }
             }
         }
-        (*obj).gc.u.type_info &=
-            !(((1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int) << GC_FLAGS_SHIFT) as uint32_t;
+        (*obj).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*obj).gc.u.type_info).with_gc_flags_cleared(1 << 8).bits();
         if crate::zend_type_core::ptr_is_present((*obj).properties.is_null()) {
             if (zend_gc_refcount(&raw mut (*(*obj).properties).gc) > 1 as uint32_t)
             {

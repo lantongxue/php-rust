@@ -2120,8 +2120,7 @@ unsafe extern "C" fn zend_parse_arg_zval_deref(
 #[inline(always)]
 unsafe extern "C" fn zend_string_forget_hash_val(mut s: *mut zend_string) {
     (*s).h = 0 as zend_ulong;
-    (*s).gc.u.type_info &=
-        !(((1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int) << GC_FLAGS_SHIFT) as uint32_t;
+    (*s).gc.u.type_info = php_zend_type_core::TypeInfo::new((*s).gc.u.type_info).with_gc_flags_cleared(1 << 9).bits();
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_falloc(
@@ -3226,9 +3225,7 @@ pub unsafe extern "C" fn php_var_dump(mut struc: *mut zval, mut level: ::core::f
                     _count = _count.wrapping_sub(1);
                 }
                 if php_zend_type_core::flags_are_clear(zval_gc_flags((*myht).gc.u.type_info), GC_IMMUTABLE as uint32_t) {
-                    (*myht).gc.u.type_info &=
-                        !(((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                            as uint32_t;
+                    (*myht).gc.u.type_info = php_zend_type_core::TypeInfo::new((*myht).gc.u.type_info).with_gc_flags_cleared(1 << 5).bits();
                     let mut _p_0: *mut zend_refcounted_h = &raw mut (*myht).gc;
                     if zend_gc_delref(_p_0) == 0 as uint32_t {
                         rc_dtor_func(_p_0 as *mut zend_refcounted);
@@ -3392,9 +3389,7 @@ pub unsafe extern "C" fn php_var_dump(mut struc: *mut zval, mut level: ::core::f
                 if php_zend_type_core::ptr_is_present(guard.is_null()) {
                     *guard &= !ZEND_GUARD_RECURSION_DEBUG as uint32_t;
                 } else {
-                    (*zobj).gc.u.type_info &=
-                        !(((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                            as uint32_t;
+                    (*zobj).gc.u.type_info = php_zend_type_core::TypeInfo::new((*zobj).gc.u.type_info).with_gc_flags_cleared(1 << 5).bits();
                 }
                 break;
             }
@@ -4348,9 +4343,7 @@ pub unsafe extern "C" fn php_var_export_ex(
                     _count = _count.wrapping_sub(1);
                 }
                 if php_zend_type_core::flags_are_clear(zval_gc_flags((*myht).gc.u.type_info), GC_IMMUTABLE as uint32_t) {
-                    (*myht).gc.u.type_info &=
-                        !(((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                            as uint32_t;
+                    (*myht).gc.u.type_info = php_zend_type_core::TypeInfo::new((*myht).gc.u.type_info).with_gc_flags_cleared(1 << 5).bits();
                     zend_gc_delref(&raw mut (*myht).gc);
                 }
                 if crate::var_core::export_indent(level) {
@@ -4618,9 +4611,7 @@ pub unsafe extern "C" fn php_var_export_ex(
                 if php_zend_type_core::ptr_is_present(guard.is_null()) {
                     *guard &= !ZEND_GUARD_RECURSION_EXPORT as uint32_t;
                 } else {
-                    (*zobj).gc.u.type_info &=
-                        !(((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                            as uint32_t;
+                    (*zobj).gc.u.type_info = php_zend_type_core::TypeInfo::new((*zobj).gc.u.type_info).with_gc_flags_cleared(1 << 5).bits();
                 }
                 if crate::var_core::export_object_tail_indent(level, is_enum) {
                     let mut tmp_spaces_2: *mut ::core::ffi::c_char =

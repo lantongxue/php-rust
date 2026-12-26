@@ -3328,9 +3328,7 @@ pub unsafe extern "C" fn zend_print_flat_zval_r_to_buf(
             print_flat_hash(buf, (*expr).value.arr as *mut HashTable);
             smart_str_appendc(buf, ')' as i32 as ::core::ffi::c_char);
             if crate::zend_type_core::flags_are_clear(zval_gc_flags((*(*expr).value.arr).gc.u.type_info), GC_IMMUTABLE as uint32_t) {
-                (*(*expr).value.arr).gc.u.type_info &=
-                    !(((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                        as uint32_t;
+                (*(*expr).value.arr).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*(*expr).value.arr).gc.u.type_info).with_gc_flags_cleared(1 << 5).bits();
             }
         }
         crate::zend_print_core::PrintFlatKind::Object => {
@@ -3365,9 +3363,7 @@ pub unsafe extern "C" fn zend_print_flat_zval_r_to_buf(
                     (((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
                         as uint32_t;
                 print_flat_hash(buf, properties);
-                (*(*expr).value.obj).gc.u.type_info &=
-                    !(((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                        as uint32_t;
+                (*(*expr).value.obj).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*(*expr).value.obj).gc.u.type_info).with_gc_flags_cleared(1 << 5).bits();
             }
             smart_str_appendc(buf, ')' as i32 as ::core::ffi::c_char);
         }
@@ -3431,9 +3427,7 @@ unsafe extern "C" fn zend_print_zval_r_to_buf(
                 false,
             );
             if crate::zend_type_core::flags_are_clear(zval_gc_flags((*(*expr).value.arr).gc.u.type_info), GC_IMMUTABLE as uint32_t) {
-                (*(*expr).value.arr).gc.u.type_info &=
-                    !(((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                        as uint32_t;
+                (*(*expr).value.arr).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*(*expr).value.arr).gc.u.type_info).with_gc_flags_cleared(1 << 5).bits();
             }
         }
         crate::zend_print_core::PrintKind::Object => {
@@ -3507,9 +3501,7 @@ unsafe extern "C" fn zend_print_zval_r_to_buf(
                 if crate::zend_type_core::ptr_is_present(guard.is_null()) {
                     *guard &= !ZEND_GUARD_RECURSION_DEBUG as uint32_t;
                 } else {
-                    (*zobj).gc.u.type_info &=
-                        !(((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                            as uint32_t;
+                    (*zobj).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*zobj).gc.u.type_info).with_gc_flags_cleared(1 << 5).bits();
                 }
                 if crate::zend_type_core::ptr_is_present(properties.is_null()) {
                     zend_array_release(properties as *mut zend_array);
@@ -5874,8 +5866,7 @@ pub const ZEND_MM_MAX_LARGE_SIZE: size_t =
 #[inline(always)]
 unsafe extern "C" fn zend_string_forget_hash_val(mut s: *mut zend_string) {
     (*s).h = 0 as zend_ulong;
-    (*s).gc.u.type_info &=
-        !(((1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int) << GC_FLAGS_SHIFT) as uint32_t;
+    (*s).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*s).gc.u.type_info).with_gc_flags_cleared(1 << 9).bits();
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_falloc(

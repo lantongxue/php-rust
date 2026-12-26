@@ -2091,8 +2091,7 @@ unsafe extern "C" fn zend_weakref_unregister(
     let mut tag: uintptr_t = tagged_ptr as uintptr_t & 3 as ::core::ffi::c_int as uintptr_t;
     if tag != ZEND_WEAKREF_TAG_HT as uintptr_t {
         zend_hash_index_del(&raw mut executor_globals.weakrefs, obj_key);
-        (*object).gc.u.type_info &=
-            !(((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) << GC_FLAGS_SHIFT) as uint32_t;
+        (*object).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*object).gc.u.type_info).with_gc_flags_cleared(1 << 7).bits();
         if weakref_free {
             zend_weakref_unref_single(ptr, tag, object);
         }
@@ -2101,8 +2100,7 @@ unsafe extern "C" fn zend_weakref_unregister(
     let mut ht: *mut HashTable = ptr as *mut HashTable;
     zend_hash_index_del(ht, payload as zend_ulong);
     if zend_hash_num_elements(ht) == 0 as uint32_t {
-        (*object).gc.u.type_info &=
-            !(((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) << GC_FLAGS_SHIFT) as uint32_t;
+        (*object).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*object).gc.u.type_info).with_gc_flags_cleared(1 << 7).bits();
         zend_hash_destroy(ht);
         if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {

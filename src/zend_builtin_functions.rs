@@ -4862,8 +4862,7 @@ unsafe extern "C" fn validate_constant_array_argument(
         _z = (_z as *mut ::core::ffi::c_char).offset(_size as isize) as *mut zval;
         _count = _count.wrapping_sub(1);
     }
-    (*ht).gc.u.type_info &=
-        !(((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT) as uint32_t;
+    (*ht).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*ht).gc.u.type_info).with_gc_flags_cleared(1 << 5).bits();
     return ret;
 }
 unsafe extern "C" fn copy_constant_array(mut dst: *mut zval, mut src: *mut zval) {

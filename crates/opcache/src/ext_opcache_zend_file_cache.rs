@@ -2091,8 +2091,7 @@ pub const _ZSTR_HEADER_SIZE: ::core::ffi::c_ulong = 24 as ::core::ffi::c_ulong;
 #[inline(always)]
 unsafe extern "C" fn zend_string_forget_hash_val(mut s: *mut zend_string) {
     (*s).h = 0 as zend_ulong;
-    (*s).gc.u.type_info &=
-        !(((1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int) << GC_FLAGS_SHIFT) as uint32_t;
+    (*s).gc.u.type_info = php_zend_type_core::TypeInfo::new((*s).gc.u.type_info).with_gc_flags_cleared(1 << 9).bits();
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_falloc(
@@ -5890,9 +5889,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_attribute(
                 (*(*attr).name).gc.u.type_info |=
                     (((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
                         as uint32_t;
-                (*(*attr).name).gc.u.type_info &=
-                    !(((1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                        as uint32_t;
+                (*(*attr).name).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*attr).name).gc.u.type_info).with_gc_flags_cleared(1 << 8).bits();
             }
             (*(*attr).name).gc.u.type_info &= !(((1 as ::core::ffi::c_int)
                 << 5 as ::core::ffi::c_int)
@@ -5917,9 +5914,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_attribute(
                 (*(*attr).lcname).gc.u.type_info |=
                     (((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
                         as uint32_t;
-                (*(*attr).lcname).gc.u.type_info &=
-                    !(((1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                        as uint32_t;
+                (*(*attr).lcname).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*attr).lcname).gc.u.type_info).with_gc_flags_cleared(1 << 8).bits();
             }
             (*(*attr).lcname).gc.u.type_info &= !(((1 as ::core::ffi::c_int)
                 << 5 as ::core::ffi::c_int)
@@ -5946,13 +5941,9 @@ unsafe extern "C" fn zend_file_cache_unserialize_attribute(
                 (*(*attr).validation_error).gc.u.type_info |=
                     (((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
                         as uint32_t;
-                (*(*attr).validation_error).gc.u.type_info &=
-                    !(((1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                        as uint32_t;
+                (*(*attr).validation_error).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*attr).validation_error).gc.u.type_info).with_gc_flags_cleared(1 << 8).bits();
             }
-            (*(*attr).validation_error).gc.u.type_info &=
-                !(((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                    as uint32_t;
+            (*(*attr).validation_error).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*attr).validation_error).gc.u.type_info).with_gc_flags_cleared(1 << 5).bits();
         }
     }
     i = 0 as uint32_t;
@@ -6055,9 +6046,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_type(
                     (*type_name).gc.u.type_info |=
                         (((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
                             as uint32_t;
-                    (*type_name).gc.u.type_info &=
-                        !(((1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                            as uint32_t;
+                    (*type_name).gc.u.type_info = php_zend_type_core::TypeInfo::new((*type_name).gc.u.type_info).with_gc_flags_cleared(1 << 8).bits();
                 }
                 (*type_name).gc.u.type_info &= !(((1 as ::core::ffi::c_int)
                     << 5 as ::core::ffi::c_int)
@@ -6150,13 +6139,9 @@ unsafe extern "C" fn zend_file_cache_unserialize_op_array(
                     (*(*op_array).function_name).gc.u.type_info |=
                         (((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
                             as uint32_t;
-                    (*(*op_array).function_name).gc.u.type_info &=
-                        !(((1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                            as uint32_t;
+                    (*(*op_array).function_name).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*op_array).function_name).gc.u.type_info).with_gc_flags_cleared(1 << 8).bits();
                 }
-                (*(*op_array).function_name).gc.u.type_info &=
-                    !(((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                        as uint32_t;
+                (*(*op_array).function_name).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*op_array).function_name).gc.u.type_info).with_gc_flags_cleared(1 << 5).bits();
             }
         }
         if php_zend_type_core::ptr_is_present((*op_array).filename.is_null()) {
@@ -6179,13 +6164,9 @@ unsafe extern "C" fn zend_file_cache_unserialize_op_array(
                     (*(*op_array).filename).gc.u.type_info |=
                         (((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
                             as uint32_t;
-                    (*(*op_array).filename).gc.u.type_info &=
-                        !(((1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                            as uint32_t;
+                    (*(*op_array).filename).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*op_array).filename).gc.u.type_info).with_gc_flags_cleared(1 << 8).bits();
                 }
-                (*(*op_array).filename).gc.u.type_info &=
-                    !(((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                        as uint32_t;
+                (*(*op_array).filename).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*op_array).filename).gc.u.type_info).with_gc_flags_cleared(1 << 5).bits();
             }
         }
         if php_zend_type_core::ptr_is_present((*op_array).live_range.is_null()) {
@@ -6218,13 +6199,9 @@ unsafe extern "C" fn zend_file_cache_unserialize_op_array(
                     (*(*op_array).doc_comment).gc.u.type_info |=
                         (((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
                             as uint32_t;
-                    (*(*op_array).doc_comment).gc.u.type_info &=
-                        !(((1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                            as uint32_t;
+                    (*(*op_array).doc_comment).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*op_array).doc_comment).gc.u.type_info).with_gc_flags_cleared(1 << 8).bits();
                 }
-                (*(*op_array).doc_comment).gc.u.type_info &=
-                    !(((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                        as uint32_t;
+                (*(*op_array).doc_comment).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*op_array).doc_comment).gc.u.type_info).with_gc_flags_cleared(1 << 5).bits();
             }
         }
         if php_zend_type_core::ptr_is_present((*op_array).attributes.is_null())
@@ -6550,13 +6527,9 @@ unsafe extern "C" fn zend_file_cache_unserialize_op_array(
                 (*(*op_array).function_name).gc.u.type_info |=
                     (((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
                         as uint32_t;
-                (*(*op_array).function_name).gc.u.type_info &=
-                    !(((1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                        as uint32_t;
+                (*(*op_array).function_name).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*op_array).function_name).gc.u.type_info).with_gc_flags_cleared(1 << 8).bits();
             }
-            (*(*op_array).function_name).gc.u.type_info &=
-                !(((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                    as uint32_t;
+            (*(*op_array).function_name).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*op_array).function_name).gc.u.type_info).with_gc_flags_cleared(1 << 5).bits();
         }
     }
     if php_zend_type_core::ptr_is_present((*op_array).filename.is_null()) {
@@ -6577,13 +6550,9 @@ unsafe extern "C" fn zend_file_cache_unserialize_op_array(
                 (*(*op_array).filename).gc.u.type_info |=
                     (((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
                         as uint32_t;
-                (*(*op_array).filename).gc.u.type_info &=
-                    !(((1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                        as uint32_t;
+                (*(*op_array).filename).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*op_array).filename).gc.u.type_info).with_gc_flags_cleared(1 << 8).bits();
             }
-            (*(*op_array).filename).gc.u.type_info &=
-                !(((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                    as uint32_t;
+            (*(*op_array).filename).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*op_array).filename).gc.u.type_info).with_gc_flags_cleared(1 << 5).bits();
         }
     }
     if php_zend_type_core::ptr_is_present((*op_array).live_range.is_null()) {
@@ -6610,13 +6579,9 @@ unsafe extern "C" fn zend_file_cache_unserialize_op_array(
                 (*(*op_array).doc_comment).gc.u.type_info |=
                     (((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
                         as uint32_t;
-                (*(*op_array).doc_comment).gc.u.type_info &=
-                    !(((1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                        as uint32_t;
+                (*(*op_array).doc_comment).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*op_array).doc_comment).gc.u.type_info).with_gc_flags_cleared(1 << 8).bits();
             }
-            (*(*op_array).doc_comment).gc.u.type_info &=
-                !(((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                    as uint32_t;
+            (*(*op_array).doc_comment).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*op_array).doc_comment).gc.u.type_info).with_gc_flags_cleared(1 << 5).bits();
         }
     }
     if php_zend_type_core::ptr_is_present((*op_array).attributes.is_null())
@@ -6737,9 +6702,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_prop_info(
                             !(((1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int)
                                 << GC_FLAGS_SHIFT) as uint32_t;
                     }
-                    (*(*prop).name).gc.u.type_info &=
-                        !(((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                            as uint32_t;
+                    (*(*prop).name).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*prop).name).gc.u.type_info).with_gc_flags_cleared(1 << 5).bits();
                 }
             }
             if php_zend_type_core::ptr_is_present((*prop).doc_comment.is_null()) {
@@ -7019,9 +6982,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_class(
                             !(((1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int)
                                 << GC_FLAGS_SHIFT) as uint32_t;
                     }
-                    (*(*ce).c2rust_unnamed.parent_name).gc.u.type_info &=
-                        !(((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                            as uint32_t;
+                    (*(*ce).c2rust_unnamed.parent_name).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*ce).c2rust_unnamed.parent_name).gc.u.type_info).with_gc_flags_cleared(1 << 5).bits();
                 }
             }
         } else if php_zend_type_core::ptr_is_present((*ce).c2rust_unnamed.parent.is_null()) {
@@ -7111,13 +7072,9 @@ unsafe extern "C" fn zend_file_cache_unserialize_class(
                 (*(*ce).info.user.filename).gc.u.type_info |=
                     (((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
                         as uint32_t;
-                (*(*ce).info.user.filename).gc.u.type_info &=
-                    !(((1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                        as uint32_t;
+                (*(*ce).info.user.filename).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*ce).info.user.filename).gc.u.type_info).with_gc_flags_cleared(1 << 8).bits();
             }
-            (*(*ce).info.user.filename).gc.u.type_info &=
-                !(((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                    as uint32_t;
+            (*(*ce).info.user.filename).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*ce).info.user.filename).gc.u.type_info).with_gc_flags_cleared(1 << 5).bits();
         }
     }
     if php_zend_type_core::ptr_is_present((*ce).doc_comment.is_null()) {
@@ -7138,9 +7095,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_class(
                 (*(*ce).doc_comment).gc.u.type_info |=
                     (((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
                         as uint32_t;
-                (*(*ce).doc_comment).gc.u.type_info &=
-                    !(((1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                        as uint32_t;
+                (*(*ce).doc_comment).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*ce).doc_comment).gc.u.type_info).with_gc_flags_cleared(1 << 8).bits();
             }
             (*(*ce).doc_comment).gc.u.type_info &= !(((1 as ::core::ffi::c_int)
                 << 5 as ::core::ffi::c_int)
@@ -8192,13 +8147,9 @@ unsafe extern "C" fn zend_file_cache_unserialize(
                 (*(*script).script.filename).gc.u.type_info |=
                     (((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
                         as uint32_t;
-                (*(*script).script.filename).gc.u.type_info &=
-                    !(((1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                        as uint32_t;
+                (*(*script).script.filename).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*script).script.filename).gc.u.type_info).with_gc_flags_cleared(1 << 8).bits();
             }
-            (*(*script).script.filename).gc.u.type_info &=
-                !(((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                    as uint32_t;
+            (*(*script).script.filename).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*script).script.filename).gc.u.type_info).with_gc_flags_cleared(1 << 5).bits();
         }
     }
     zend_file_cache_unserialize_hash(

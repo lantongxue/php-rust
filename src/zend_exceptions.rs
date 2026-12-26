@@ -4071,8 +4071,7 @@ pub unsafe extern "C" fn zim_Exception___toString(
         {
             break;
         }
-        (*(*exception).value.counted).gc.u.type_info &=
-            !(((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT) as uint32_t;
+        (*(*exception).value.counted).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*(*exception).value.counted).gc.u.type_info).with_gc_flags_cleared(1 << 5).bits();
         exception = zend_read_property_ex(
             i_get_exception_base((*exception).value.obj),
             (*exception).value.obj as *mut zend_object,
