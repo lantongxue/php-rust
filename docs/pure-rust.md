@@ -3520,3 +3520,53 @@ crate 总数 89。尚未真正纯 Rust，不假装已纯。
 共享（闭包更大，先评估）、编号移位变体 82 份逐个核，
 或 RefCount/字符串头纯解码扩面。standard offset
 下一片 2400。
+
+### 第 73 轮（2026-12-26 18:30–20:25 CST）
+叶子布局类型共享（7 批 + 合并）：
+- zend-layout 新增 ZendString/ZendResource（闭包完整
+  叶子：字段全标量/共享 GC 头，const 布局断言 +
+  单测 2→3）。_zend_string 545 份、_zend_resource
+  513 份逐字相同副本全量别名删除（试点 zend_float
+  2，src 132，standard 组 182+GC 移位 8，dom 组
+  198，opcache 组 303，其余扩展 317，尾批 GC 2；
+  含移位 GC 头组别名约 40 处），净删约 8k 行；
+  剩余 _zend_string/_zend_resource/_zend_refcounted_h
+  结构体副本 0 份。dl_test/skeleton/lexbor-ext/
+  igbinary/msgpack 补 zend-layout 依赖、Cargo.lock 同步。
+- 教训：叶子别名后 gc 字段变 ZendRefcountedH，本地
+  未别名的移位 GC 头（C2RustUnnamed_6/无后缀等）
+  签名不匹配 E0308（b3 standard 22 处、合并
+  igbinary hash_si 2 处）；wireleaf 已加移位 GC 组
+  整组别名守卫（u union 须 type_info-only）。
+合并：约 19:32 CST 双亲合并主线 R622（`8419a47f`，
+push_merge 全 sha，冲突 Cargo.toml members union +
+harness union，igbinary/msgpack 新 crate 补 layout/
+leaf 别名 55 处，README 纯状态 R622，crate 总数
+89→91）。合并首验构建失败为 igbinary GC 移位
+（见上）+ 一次同步竞态 standard 误报，修复后
+重验构建 68 秒、等锁 8、standard offset2520
+37 过/0 失败/3 跳双边一致，php -m Rust 79 行差
+仅 oracle 缺 apcu/event/igbinary/imagick/msgpack/
+redis/xdebug/Xdebug。收尾落后 1（R623）、领先 779，
+下个检查点约 21:32 合并 R623+。
+验证：zend-type-core 单测 239、zend-layout 单测 3；
+各批 oracle 冒烟逐字节一致；standard
+offset2400–2680 步进 40 双边一致、Rust 独有失败 0
+（双边同失败/同跳过如实记录）；php -m 合并前
+77 行、合并后 79 行。构建 68–258 秒；等锁 b3
+1,660、b5 1,583、b7 97 秒（主线长验证占用），
+其余 0，未并发；sccache 不开。VPS 剩 7.6G、
+target 12G，超清理阈值，待无构建时日检清理。
+度量（grep -raIo src+crates *.rs 出现次数）：
+unsafe 109,363→110,164、extern "C"
+106,354→107,152、*mut 576,897→581,956（上升为
+合并 R622 igbinary/msgpack 带入，改造本身持平）；
+forbid crate 12 个，crate 总数 91。尚未真正纯
+Rust，不假装已纯。
+下一步：约 21:32 CST 检查点合并 R623+（双亲、
+全 sha、新文件补 layout/leaf 别名）；布局层继续：
+_zval_struct/_zend_array 519 份（闭包含
+zend_value union/dtor 指针，须整组评估）、
+_zend_object/_zend_reference 等互递归组，或
+RefCount/字符串头纯解码扩面。standard offset
+下一片 2720。
