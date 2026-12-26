@@ -1,0 +1,12 @@
+[package]
+name = "php-c2rust-event"
+version = "0.1.0"
+edition = "2021"
+description = "Round-617 PECL event 4.0.2 translation chunk 1 (src/fe, src/pe, src/util, classes/event_config, classes/event_util, c2rust); own crate like crates/xdebug"
+license = "PHP-3.01"
+
+[lib]
+name = "php_c2rust_event"
+path = "src/lib.rs"
+
+[dependencies]

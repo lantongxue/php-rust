@@ -10,7 +10,7 @@ license = "PHP-3.01"
 # extension modules live in crates/ext (php-c2rust-ext); the main
 # crate is back to its round-19 size. See crates/ext/src/lib.rs.
 [workspace]
-members = [".", "crates/ext", "crates/lexbor", "crates/lexbor-unicode", "crates/lexbor-encoding-multi", "crates/lexbor-encoding-single", "crates/uriparser", "crates/lexbor-html", "crates/intl", "crates/date", "crates/standard", "crates/redis", "crates/dl_test", "crates/skeleton", "crates/zend_test", "crates/phpdbg", "crates/fpm", "crates/apcu", "crates/imagick", "crates/xdebug"]
+members = [".", "crates/ext", "crates/lexbor", "crates/lexbor-unicode", "crates/lexbor-encoding-multi", "crates/lexbor-encoding-single", "crates/uriparser", "crates/lexbor-html", "crates/intl", "crates/date", "crates/standard", "crates/redis", "crates/dl_test", "crates/skeleton", "crates/zend_test", "crates/phpdbg", "crates/fpm", "crates/apcu", "crates/imagick", "crates/xdebug", "crates/event"]
 
 [lib]
 name = "php_c2rust"
@@ -92,6 +92,11 @@ php-c2rust-imagick = { path = "crates/imagick" }
 # its own crate at opt-level 0, same split pattern as
 # round 553 apcu. Not yet registered as a module.
 php-c2rust-xdebug = { path = "crates/xdebug" }
+# Round 617: PECL event 4.0.2 chunk 1 (src/fe,pe,util +
+# classes/event_config,event_util) in its own crate at
+# opt-level 0, same split pattern as round 607 xdebug.
+# Not yet registered as a module.
+php-c2rust-event = { path = "crates/event" }
 
 [profile.release.package.php-c2rust-lexbor]
 opt-level = 0
@@ -150,5 +155,9 @@ opt-level = 0
 codegen-units = 16
 
 [profile.release.package.php-c2rust-xdebug]
+opt-level = 0
+codegen-units = 16
+
+[profile.release.package.php-c2rust-event]
 opt-level = 0
 codegen-units = 16

@@ -24447,3 +24447,55 @@ event. php-test refresh cancelled, not
 refreshed.
 Push scope: Rust src, README, NOTES.
 
+
+Round 617 (2026-12-26): Xdebug closing (bug02381) + PECL
+event 4.0.2 chunk 1. bug02381 root cause: harness
+cli_error_cb round-16 error_reporting gate returned early,
+swallowing php_error_cb's fatal tail (C main/main.c:1434
+gate only skips display/log; bailout tail unconditional,
+same class as round-68 display_errors gate). xdebug_do_eval
+sets EG(error_reporting)=0 around zend_eval_string, so DBGp
+eval isset($this->a[0]::class) E_COMPILE_ERROR via
+zend_error_noreturn returned from the cb and hit its
+abort() (SIGABRT, gdb bt zend_error_noreturn_unchecked <-
+zend_compile_isset_or_empty <- xdebug_do_eval) instead of
+bailing to the zend_first_try catch. Fix: gate log/show
+blocks on `reported`, fatal tail unconditional. Minimal
+repro: DBGp eval isset(1) also disconnected, parse errors
+and runtime fatals were fine. Xdebug 895 retest on VPS:
+oracle 780 pass/111 skip/4 fail (ctrl-socket env), rust
+780/111/4, diff 0. Event inventory (event-ext 6b428cc):
+11529 C/H lines, 16 TUs, 13 classes, 168 methods, 129
+class-constant registrations, 0 ini, 61 phpt; config.m4
+defaults core+extra+openssl+sockets, pthreads/debug/ns
+off. VPS oracle: libevent-dev 2.1.12 installed, event.so
+built via php-prefix phpize, --ri event 4.0.2 sockets/
+extra/openssl enabled, 61 phpt oracle 55 pass/6 skip/0
+fail (win32/pre-8.2/ssl/socket skips). Chunk 1: src/fe.c
+30 + src/pe.c 340 + src/util.c 229 +
+classes/event_config.c 166 + classes/event_util.c 279 =
+1044 C lines c2rust into new crates/event (pe 2309, util
+2599, event_config 1228, event_util 1806 Rust lines; fe
+includes-only placeholder; 23 exports 1:1 vs gcc nm, no
+dropped bodies). Deferred loud stubs: php_event_get_
+exception, php_event_buffer_ce (php_event.c),
+_ssl_ctx_set_local_cert/private_key (ssl_context.c).
+Wiring: workspace member + dep + opt0 profile, pub use in
+src/lib.rs, build.rs links event_core/event_extra/
+event_openssl; module entry not registered,
+extension_loaded('event') false (e2e round617 asserts
+fatal-under-error_reporting(0) exit 255 no display plus
+xdebug-yes/event-no). Remaining event 8036 C lines
+(php_event.c 1463 + 10 classes TUs). VPS validation r617
+(lock wait 0): build 100s, local tests 1244/1247 (A
+816/819 incl round617, B 339/339, small 89/89; 3 fails
+cli-server wording, enchant provider order, reflection,
+same list as r616), phpt 19 chunks 1153s merge
+22765/22804 oracle 20880/375/1510 rust 20876/379
+rust-only 9 (fixed 7 + pcntl_exec_2 + proc_open_array
+flake, in/out empty vs r616b), oracle-only 5, both-fail
+370. VPS disk 13G free/39G (target 4.3G). Next: event
+remaining chunks. php-test refresh cancelled, not
+refreshed.
+Push scope: Rust src, crates/event, Cargo.toml/lock,
+build.rs, README, NOTES.

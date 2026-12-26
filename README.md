@@ -10,50 +10,50 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-26，第 616 轮）
+## 当前状态（2026-12-26，第 617 轮）
 
-- 第 616 轮完成：**Xdebug
-  handler_dbgp.c 落地，debugger
-  子模块全译**。3,296 行 C c2rust
-  进 crates/xdebug（14,414 行
-  Rust，15 导出与 gcc .o 逐一
-  一致，丢弃 0），deferred 占位
-  清空。harness 补
-  xdebug_debugger_zend_startup
-  ub_write 钩子，DBGp stdout
-  stream 重定向生效。
-- **gdb 配合实测（用户
-  2026-12-25 要求）VPS 完成**：
-  DBGp 客户端同场景双边驱动，
-  行断点命中、变量查看、eval、
-  step into/over/out、
-  xdebug_break 命中、detach，
-  21/21 检查双边全过，规范化
-  记录逐字节一致，php 退出码
-  双边 0；gdb launch-dbgp 双边
-  正常退出，attach 到断点暂停
-  进程 backtrace 显示 DBGp
-  cmdloop 帧。
-- Xdebug 895 .phpt：oracle
-  780 过 / 111 跳 / 4 失败，
-  Rust 779 / 111 / 5，差异 1
-  （bug02381 eval ::class
-  断开，待收尾轮）。PECL 不计
+- 第 617 轮完成：**Xdebug 收尾，
+  895 组差异归零**。bug02381
+  （DBGp eval `isset($this->a[0]::class)`
+  断开）根因是 harness
+  cli_error_cb 的 error_reporting
+  门提前 return 吞掉 fatal tail，
+  xdebug_do_eval 设
+  error_reporting=0 时编译 fatal
+  撞上 zend_error_noreturn 的
+  abort；改门只 gate 显示/日志
+  （同 Round 68 先例）。Xdebug
+  895 .phpt 双边同为 780 过 /
+  111 跳 / 4 失败（ctrl-socket
+  环境失败），差异 0。PECL 不计
   台账。
+- **event 4.0.2 开工**：清点
+  11,529 行 C/H、16 TU、13 类、
+  168 方法、129 类常量注册、
+  ini 0、61 .phpt；VPS C oracle
+  基线 55 过 / 6 跳 / 0 失败
+  （libevent 2.1.12，extra/
+  openssl/sockets 开）。第一块
+  src/fe+pe+util +
+  classes/event_config+event_util
+  共 1,044 行 C c2rust 进新
+  crates/event（23 导出 1:1，
+  漏译 0），延后 stub 4 明记；
+  模块入口尚未注册，
+  extension_loaded('event') 为
+  false。剩余 8,036 行 C。
 - **对比口径**：php-src .phpt 与
   本地测试 Rust 侧
-  XDEBUG_MODE=off；Xdebug 套件
-  单独真跑。
+  XDEBUG_MODE=off；Xdebug/event
+  套件单独真跑。
 - **构建验证在香港 VPS**：本地
-  测试 1,242/1,246（A 814/818
-  含新 e2e round616 通过、
+  测试 1,244/1,247（A 816/819
+  含新 e2e round617 通过、
   B 339/339、小目标 89/89；
-  4 失败为 cli-server 文案、
+  3 失败为 cli-server 文案、
   enchant provider 顺序两环境
-  差异、reflection 既有、R65
-  head-size 已知抖动）。
-  VPS 盘剩约 15G/39G（旧
-  validate 目录已清理）。
+  差异、reflection 既有）。
+  VPS 盘剩约 13G/39G。
 - .phpt 对比组 **22,765 /
   22,804**，未覆盖 **39**
   （com_dotnet 明确不做）。
@@ -64,8 +64,7 @@
   pcntl_exec_2 + proc_open_array
   已知抖动；oracle 独有 5，
   双边同失败 370，进出全空。
-- 下一步：Xdebug 收尾
-  （bug02381），再 event。
+- 下一步：event 余块。
   php-test 更新已取消。
 
 ## 已落地

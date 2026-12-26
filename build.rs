@@ -53,6 +53,13 @@ fn main() {
     // re-transpiled password module needs argon2_hash/verify/
     // encodedlen/error_message.
     println!("cargo:rustc-link-lib=argon2");
+    // Round 617: system libevent 2.1 for PECL event 4.0.2
+    // (crates/event; core/extra/openssl per config.m4 defaults,
+    // libevent-dev installed via apt on the VPS build machine,
+    // the C oracle event.so links the same three libraries).
+    println!("cargo:rustc-link-lib=event_core");
+    println!("cargo:rustc-link-lib=event_extra");
+    println!("cargo:rustc-link-lib=event_openssl");
     // Bake the library dir into the binary so it runs without
     // LD_LIBRARY_PATH (propagates to every final binary/test binary
     // that depends on this crate, like the fcontext objects below).
