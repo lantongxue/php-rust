@@ -3290,3 +3290,48 @@ forbid crate 11 个（grep lib.rs 12 含 calendar
 约 4,228 处多行 join，或 flag 剩余约 237 处，或
 zend 类型层 safe 化设计（单独成轮、先设计后
 试点）。standard offset 下一片 1320。
+
+## 第 69 轮（2026-12-26 09:55–11:41 CST）
+
+双 cast 多行括号 receiver 整批简化：
+`(RECV) as c_int as c_long != 0` 还原为 `(RECV)`，
+`== 0` 还原为 `(RECV) == false`，共约 11,267 处
+（src 4,128、standard 1,443、redis/gd/dom/
+mbstring/pgsql/event/xdebug 2,491、其余 crates
+3,205）。wiredouble2.py 有界回扫匹配括号（4,000
+字符）、守卫前置算术/位/比较运算符（守卫操作数
+不可简化）、内层 cast receiver（顶层 bool 运算符
+除外）、宏 $、尾随算术/单 &|；`== 0 as c_long`
+尾随 cast 须一并消费（b2 首验 2 处 E0308 由此
+而来，修复脚本与 2 处后重验通过，首跑如实记录）。
+剩余双 cast 约 138 处为守卫/内层/static 等登记。
+合并：约 11:20 CST 双亲合并主线 R618
+（`b1af09f`，push_merge 全 sha，冲突仅
+src/harness.rs union：event use + pcntl cfg(unix)；
+README 纯状态 R618，event 注册 73 模块、php -m
+Rust 77 行差仅 oracle 缺 apcu/event/imagick/
+redis/xdebug/Xdebug）。合并验证冒烟 30 行逐字节
+一致、standard offset1400 37 通过/1 双边失败/
+2 跳过；收尾主线已推 R619（benchmark），落后 1、
+领先 745，下个检查点约 13:20 合并 R619+。
+验证：zend-type-core 单测 238；各批 oracle 冒烟
+stdout/stderr 逐字节一致；standard offset1320–
+1480 步进 40 双边一致（Rust 独有失败 0）；构建
+7–233 秒；等锁 b1 1,618、b2 1,546、b3 35、b4 0、
+合并 4 秒，未并发；sccache 不开，VPS 剩 14G、
+target 8.6G（留意清理阈值）。
+插曲：合并验证中服务重启丢锁，树完好（合并提交
+未推送），重拿验证 HELD 后重验（构建 7 秒为中断
+前 VPS 已构建），未重复应用。
+度量（grep -raIo src+crates *.rs 出现次数）：
+unsafe 107,925→109,353、extern "C" 104,916→
+106,351、*mut 568,739→576,862（上升为合并
+R618 event 全译带入，改造本身持平——bool 简化
+不改 unsafe 计数）；forbid crate 11 个（grep
+lib.rs 12 含 calendar 文档提及），crate 总数 88。
+尚未真正纯 Rust，不假装已纯。
+下一步：约 13:20 CST 检查点合并 R619+（双亲、
+全 sha）；双 cast 剩余约 138 处守卫族，或 flag
+剩余约 237 处，或 zend 类型层 safe 化设计
+（单独成轮、先设计后试点）。standard offset
+下一片 1520。
