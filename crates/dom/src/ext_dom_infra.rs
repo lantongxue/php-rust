@@ -79,26 +79,10 @@ pub type uint32_t = __uint32_t;
 pub type uint64_t = __uint64_t;
 pub type zend_ulong = uint64_t;
 pub type zend_string = _zend_string;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_string {
-    pub gc: zend_refcounted_h,
-    pub h: zend_ulong,
-    pub len: size_t,
-    pub val: [::core::ffi::c_char; 1],
-}
+pub type _zend_string = php_zend_layout::ZendString;
 pub type zend_refcounted_h = _zend_refcounted_h;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_refcounted_h {
-    pub refcount: uint32_t,
-    pub u: C2RustUnnamed,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed {
-    pub type_info: uint32_t,
-}
+pub type _zend_refcounted_h = php_zend_layout::ZendRefcountedH;
+pub type C2RustUnnamed = php_zend_layout::GcHeaderU;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
