@@ -63,12 +63,7 @@ pub type lexbor_serialize_cb_f = Option<
         *mut ::core::ffi::c_void,
     ) -> lxb_status_t,
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_str_t {
-    pub data: *mut lxb_char_t,
-    pub length: size_t,
-}
+pub type lexbor_str_t = php_lexbor_layout::LexborStr;
 pub type lxb_css_type_t = uint32_t;
 #[derive(Copy, Clone)]
 #[repr(C)]

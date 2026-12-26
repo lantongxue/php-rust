@@ -113,12 +113,7 @@ pub type lexbor_serialize_cb_cp_f = Option<
         *mut ::core::ffi::c_void,
     ) -> lxb_status_t,
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_str_t {
-    pub data: *mut lxb_char_t,
-    pub length: size_t,
-}
+pub type lexbor_str_t = php_lexbor_layout::LexborStr;
 pub type lxb_unicode_quick_type_t = uint8_t;
 pub type C2RustUnnamed_0 = ::core::ffi::c_uint;
 pub const LXB_UNICODE_IDNA_VALID: C2RustUnnamed_0 = 5;

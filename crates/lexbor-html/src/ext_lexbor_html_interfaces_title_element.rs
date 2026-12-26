@@ -136,89 +136,26 @@ pub struct lxb_dom_document {
 }
 pub type lxb_dom_document_css_t = lxb_dom_document_css;
 pub type lexbor_hash_t = lexbor_hash;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_hash {
-    pub entries: *mut lexbor_dobject_t,
-    pub mraw: *mut lexbor_mraw_t,
-    pub table: *mut *mut lexbor_hash_entry_t,
-    pub table_size: size_t,
-    pub struct_size: size_t,
-}
+pub type lexbor_hash = php_lexbor_layout::LexborHash;
 pub type lexbor_hash_entry_t = lexbor_hash_entry;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_hash_entry {
-    pub u: C2RustUnnamed,
-    pub length: size_t,
-    pub next: *mut lexbor_hash_entry_t,
-}
+pub type lexbor_hash_entry = php_lexbor_layout::LexborHashEntry;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed {
     pub long_str: *mut lxb_char_t,
     pub short_str: [lxb_char_t; 17],
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_mraw_t {
-    pub mem: *mut lexbor_mem_t,
-    pub cache: *mut lexbor_bst_t,
-    pub ref_count: size_t,
-}
+pub type lexbor_mraw_t = php_lexbor_layout::LexborMraw;
 pub type lexbor_bst_t = lexbor_bst;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_bst {
-    pub dobject: *mut lexbor_dobject_t,
-    pub root: *mut lexbor_bst_entry_t,
-    pub tree_length: size_t,
-}
+pub type lexbor_bst = php_lexbor_layout::LexborBst;
 pub type lexbor_bst_entry_t = lexbor_bst_entry;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_bst_entry {
-    pub value: *mut ::core::ffi::c_void,
-    pub right: *mut lexbor_bst_entry_t,
-    pub left: *mut lexbor_bst_entry_t,
-    pub next: *mut lexbor_bst_entry_t,
-    pub parent: *mut lexbor_bst_entry_t,
-    pub size: size_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_dobject_t {
-    pub mem: *mut lexbor_mem_t,
-    pub cache: *mut lexbor_array_t,
-    pub allocated: size_t,
-    pub struct_size: size_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_array_t {
-    pub list: *mut *mut ::core::ffi::c_void,
-    pub size: size_t,
-    pub length: size_t,
-}
+pub type lexbor_bst_entry = php_lexbor_layout::LexborBstEntry;
+pub type lexbor_dobject_t = php_lexbor_layout::LexborDobject;
+pub type lexbor_array_t = php_lexbor_layout::LexborArray;
 pub type lexbor_mem_t = lexbor_mem;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_mem {
-    pub chunk: *mut lexbor_mem_chunk_t,
-    pub chunk_first: *mut lexbor_mem_chunk_t,
-    pub chunk_min_size: size_t,
-    pub chunk_length: size_t,
-}
+pub type lexbor_mem = php_lexbor_layout::LexborMem;
 pub type lexbor_mem_chunk_t = lexbor_mem_chunk;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_mem_chunk {
-    pub data: *mut uint8_t,
-    pub length: size_t,
-    pub size: size_t,
-    pub next: *mut lexbor_mem_chunk_t,
-    pub prev: *mut lexbor_mem_chunk_t,
-}
+pub type lexbor_mem_chunk = php_lexbor_layout::LexborMemChunk;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct lxb_dom_document_node_cb_t {
@@ -300,12 +237,7 @@ pub struct lxb_dom_attr {
     pub next: *mut lxb_dom_attr_t,
     pub prev: *mut lxb_dom_attr_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_str_t {
-    pub data: *mut lxb_char_t,
-    pub length: size_t,
-}
+pub type lexbor_str_t = php_lexbor_layout::LexborStr;
 pub type lxb_dom_attr_id_t = uintptr_t;
 pub type lxb_dom_document_type_t = lxb_dom_document_type;
 pub type lxb_dom_document_dtype_t = ::core::ffi::c_uint;

@@ -23,48 +23,14 @@ pub type __uint8_t = u8;
 pub type uint8_t = __uint8_t;
 pub type uintptr_t = usize;
 pub type lxb_char_t = ::core::ffi::c_uchar;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_mem_chunk {
-    pub data: *mut uint8_t,
-    pub length: size_t,
-    pub size: size_t,
-    pub next: *mut lexbor_mem_chunk_t,
-    pub prev: *mut lexbor_mem_chunk_t,
-}
+pub type lexbor_mem_chunk = php_lexbor_layout::LexborMemChunk;
 pub type lexbor_mem_chunk_t = lexbor_mem_chunk;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_mem {
-    pub chunk: *mut lexbor_mem_chunk_t,
-    pub chunk_first: *mut lexbor_mem_chunk_t,
-    pub chunk_min_size: size_t,
-    pub chunk_length: size_t,
-}
+pub type lexbor_mem = php_lexbor_layout::LexborMem;
 pub type lexbor_mem_t = lexbor_mem;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_array_t {
-    pub list: *mut *mut ::core::ffi::c_void,
-    pub size: size_t,
-    pub length: size_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_dobject_t {
-    pub mem: *mut lexbor_mem_t,
-    pub cache: *mut lexbor_array_t,
-    pub allocated: size_t,
-    pub struct_size: size_t,
-}
+pub type lexbor_array_t = php_lexbor_layout::LexborArray;
+pub type lexbor_dobject_t = php_lexbor_layout::LexborDobject;
 pub type lexbor_hash_entry_t = lexbor_hash_entry;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_hash_entry {
-    pub u: C2RustUnnamed,
-    pub length: size_t,
-    pub next: *mut lexbor_hash_entry_t,
-}
+pub type lexbor_hash_entry = php_lexbor_layout::LexborHashEntry;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed {

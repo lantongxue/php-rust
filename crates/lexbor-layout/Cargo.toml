@@ -1,0 +1,12 @@
+[package]
+name = "php-lexbor-layout"
+version = "0.1.0"
+edition = "2021"
+description = "Shared repr(C) lexbor layout types replacing per-TU copies (pure-Rust line round 78)"
+license = "PHP-3.01"
+
+[lib]
+name = "php_lexbor_layout"
+path = "src/lib.rs"
+
+[dependencies]

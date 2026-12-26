@@ -14,12 +14,7 @@ pub type __uint8_t = u8;
 pub type uint8_t = __uint8_t;
 pub type uintptr_t = usize;
 pub type lxb_char_t = ::core::ffi::c_uchar;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_str_t {
-    pub data: *mut lxb_char_t,
-    pub length: size_t,
-}
+pub type lexbor_str_t = php_lexbor_layout::LexborStr;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct lexbor_array_obj_t {
@@ -29,13 +24,7 @@ pub struct lexbor_array_obj_t {
     pub struct_size: size_t,
 }
 pub type lexbor_hash_entry_t = lexbor_hash_entry;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_hash_entry {
-    pub u: C2RustUnnamed,
-    pub length: size_t,
-    pub next: *mut lexbor_hash_entry_t,
-}
+pub type lexbor_hash_entry = php_lexbor_layout::LexborHashEntry;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed {

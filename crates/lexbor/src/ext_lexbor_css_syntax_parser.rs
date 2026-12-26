@@ -85,72 +85,18 @@ pub const LXB_STATUS_ERROR_OBJECT_IS_NULL: C2RustUnnamed = 3;
 pub const LXB_STATUS_ERROR_MEMORY_ALLOCATION: C2RustUnnamed = 2;
 pub const LXB_STATUS_ERROR: C2RustUnnamed = 1;
 pub const LXB_STATUS_OK: C2RustUnnamed = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_mem_chunk {
-    pub data: *mut uint8_t,
-    pub length: size_t,
-    pub size: size_t,
-    pub next: *mut lexbor_mem_chunk_t,
-    pub prev: *mut lexbor_mem_chunk_t,
-}
+pub type lexbor_mem_chunk = php_lexbor_layout::LexborMemChunk;
 pub type lexbor_mem_chunk_t = lexbor_mem_chunk;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_mem {
-    pub chunk: *mut lexbor_mem_chunk_t,
-    pub chunk_first: *mut lexbor_mem_chunk_t,
-    pub chunk_min_size: size_t,
-    pub chunk_length: size_t,
-}
+pub type lexbor_mem = php_lexbor_layout::LexborMem;
 pub type lexbor_mem_t = lexbor_mem;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_array_t {
-    pub list: *mut *mut ::core::ffi::c_void,
-    pub size: size_t,
-    pub length: size_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_dobject_t {
-    pub mem: *mut lexbor_mem_t,
-    pub cache: *mut lexbor_array_t,
-    pub allocated: size_t,
-    pub struct_size: size_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_bst_entry {
-    pub value: *mut ::core::ffi::c_void,
-    pub right: *mut lexbor_bst_entry_t,
-    pub left: *mut lexbor_bst_entry_t,
-    pub next: *mut lexbor_bst_entry_t,
-    pub parent: *mut lexbor_bst_entry_t,
-    pub size: size_t,
-}
+pub type lexbor_array_t = php_lexbor_layout::LexborArray;
+pub type lexbor_dobject_t = php_lexbor_layout::LexborDobject;
+pub type lexbor_bst_entry = php_lexbor_layout::LexborBstEntry;
 pub type lexbor_bst_entry_t = lexbor_bst_entry;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_bst {
-    pub dobject: *mut lexbor_dobject_t,
-    pub root: *mut lexbor_bst_entry_t,
-    pub tree_length: size_t,
-}
+pub type lexbor_bst = php_lexbor_layout::LexborBst;
 pub type lexbor_bst_t = lexbor_bst;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_mraw_t {
-    pub mem: *mut lexbor_mem_t,
-    pub cache: *mut lexbor_bst_t,
-    pub ref_count: size_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_str_t {
-    pub data: *mut lxb_char_t,
-    pub length: size_t,
-}
+pub type lexbor_mraw_t = php_lexbor_layout::LexborMraw;
+pub type lexbor_str_t = php_lexbor_layout::LexborStr;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct lxb_css_memory {
