@@ -6410,6 +6410,9 @@ impl TypeInfo {
     pub const fn with_gc_flags_cleared(self, mask: u32) -> Self {
         TypeInfo(self.0 & !(mask & 0x3f0))
     }
+    pub const fn with_gc_flags_set(self, mask: u32) -> Self {
+        TypeInfo(self.0 | (mask & 0x3f0))
+    }
 }
 
 #[cfg(test)]
@@ -10035,6 +10038,7 @@ mod tests {
         assert_eq!(ti.gc_type(), 6);
         assert_eq!(ti.gc_flags(), 0x10);
         assert_eq!(ti.with_gc_flags_cleared(0x10).bits(), 6);
+        assert_eq!(TypeInfo::new(6).with_gc_flags_set(0x200).bits(), 6 | 0x200);
         assert_eq!(TypeInfo::new(0).kind(), ZvalKind::Undef);
         assert_eq!(TypeInfo::new(11).kind(), ZvalKind::ConstantAst);
         assert_eq!(TypeInfo::new(200).kind(), ZvalKind::Other(200));

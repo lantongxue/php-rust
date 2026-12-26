@@ -1573,8 +1573,7 @@ pub unsafe extern "C" fn zend_objects_store_del(mut object: *mut zend_object) {
         return;
     }
     if crate::zend_type_core::flags_are_clear(zval_gc_flags((*object).gc.u.type_info), IS_OBJ_DESTRUCTOR_CALLED as uint32_t) {
-        (*object).gc.u.type_info |=
-            (((1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int) << GC_FLAGS_SHIFT) as uint32_t;
+        (*object).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*object).gc.u.type_info).with_gc_flags_set(1 << 8).bits();
         if (*(*object).handlers).dtor_obj
             != Some(zend_objects_destroy_object as unsafe extern "C" fn(*mut zend_object) -> ())
             || !(*(*object).ce).destructor.is_null()

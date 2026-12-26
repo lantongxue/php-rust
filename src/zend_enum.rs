@@ -3032,8 +3032,7 @@ pub unsafe extern "C" fn zend_enum_new(
     mut backing_value_zv: *mut zval,
 ) -> *mut zend_object {
     let mut zobj: *mut zend_object = zend_objects_new(ce);
-    (*zobj).gc.u.type_info |=
-        (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) << GC_FLAGS_SHIFT) as uint32_t;
+    (*zobj).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*zobj).gc.u.type_info).with_gc_flags_set(1 << 4).bits();
     let mut __z: *mut zval = result;
     (*__z).value.obj = zobj as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;

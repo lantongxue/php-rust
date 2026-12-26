@@ -2806,8 +2806,7 @@ pub unsafe extern "C" fn zend_lazy_object_clone(mut old_obj: *mut zend_object) -
             u2: C2RustUnnamed { next: 0 },
         };
         object_init_ex(&raw mut zv, (*old_obj).ce as *mut zend_class_entry);
-        (*zv.value.obj).gc.u.type_info |=
-            (((1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int) << GC_FLAGS_SHIFT) as uint32_t;
+        (*zv.value.obj).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*zv.value.obj).gc.u.type_info).with_gc_flags_set(1 << 8).bits();
         return zv.value.obj as *mut zend_object;
     }
     if !zend_object_is_lazy_proxy(old_obj) {

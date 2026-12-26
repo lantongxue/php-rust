@@ -3738,8 +3738,7 @@ pub unsafe extern "C" fn zend_create_fake_closure(
     closure = (*res).value.obj as *mut zend_closure;
     (*closure).func.common.fn_flags |= ZEND_ACC_FAKE_CLOSURE as uint32_t;
     if zval_get_type(&raw mut (*closure).this_ptr) as ::core::ffi::c_int != IS_OBJECT {
-        (*closure).std.gc.u.type_info |=
-            (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) << GC_FLAGS_SHIFT) as uint32_t;
+        (*closure).std.gc.u.type_info = crate::zend_type_core::TypeInfo::new((*closure).std.gc.u.type_info).with_gc_flags_set(1 << 4).bits();
     }
 }
 static mut trampoline_arg_info: [zend_internal_arg_info; 1] = [_zend_internal_arg_info {

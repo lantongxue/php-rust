@@ -7148,8 +7148,7 @@ pub unsafe extern "C" fn zend_std_compare_objects(
             );
             return ZEND_UNCOMPARABLE;
         }
-        (*(*o1).value.counted).gc.u.type_info |=
-            (((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT) as uint32_t;
+        (*(*o1).value.counted).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*(*o1).value.counted).gc.u.type_info).with_gc_flags_set(1 << 5).bits();
         zend_gc_addref(&raw mut (*zobj1).gc);
         zend_gc_addref(&raw mut (*zobj2).gc);
         let mut ret_0: ::core::ffi::c_int = 0;
@@ -8156,8 +8155,7 @@ unsafe extern "C" fn zend_assign_to_variable_ex(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_object_store_ctor_failed(mut obj: *mut zend_object) {
-    (*obj).gc.u.type_info |=
-        (((1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int) << GC_FLAGS_SHIFT) as uint32_t;
+    (*obj).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*obj).gc.u.type_info).with_gc_flags_set(1 << 8).bits();
 }
 #[inline(always)]
 unsafe extern "C" fn zend_object_release(mut obj: *mut zend_object) {

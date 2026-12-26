@@ -3170,9 +3170,7 @@ pub unsafe extern "C" fn php_var_dump(mut struc: *mut zval, mut level: ::core::f
                         return;
                     }
                     zend_gc_addref(&raw mut (*myht).gc);
-                    (*myht).gc.u.type_info |=
-                        (((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                            as uint32_t;
+                    (*myht).gc.u.type_info = php_zend_type_core::TypeInfo::new((*myht).gc.u.type_info).with_gc_flags_set(1 << 5).bits();
                 }
                 count = zend_hash_num_elements(myht);
                 php_printf(
@@ -3277,9 +3275,7 @@ pub unsafe extern "C" fn php_var_dump(mut struc: *mut zval, mut level: ::core::f
                 if php_zend_type_core::ptr_is_present(guard.is_null()) {
                     *guard |= ZEND_GUARD_RECURSION_DEBUG as uint32_t;
                 } else {
-                    (*zobj).gc.u.type_info |=
-                        (((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                            as uint32_t;
+                    (*zobj).gc.u.type_info = php_zend_type_core::TypeInfo::new((*zobj).gc.u.type_info).with_gc_flags_set(1 << 5).bits();
                 }
                 myht = zend_get_properties_for(struc as *mut zval, ZEND_PROP_PURPOSE_DEBUG);
                 class_name =
@@ -4261,9 +4257,7 @@ pub unsafe extern "C" fn php_var_export_ex(
                         return SUCCESS;
                     }
                     zend_gc_addref(&raw mut (*myht).gc);
-                    (*myht).gc.u.type_info |=
-                        (((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                            as uint32_t;
+                    (*myht).gc.u.type_info = php_zend_type_core::TypeInfo::new((*myht).gc.u.type_info).with_gc_flags_set(1 << 5).bits();
                 }
                 if crate::var_core::export_indent(level) {
                     smart_str_appendc(buf, '\n' as i32 as ::core::ffi::c_char);
@@ -4390,9 +4384,7 @@ pub unsafe extern "C" fn php_var_export_ex(
                 if php_zend_type_core::ptr_is_present(guard.is_null()) {
                     *guard |= ZEND_GUARD_RECURSION_EXPORT as uint32_t;
                 } else {
-                    (*zobj).gc.u.type_info |=
-                        (((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                            as uint32_t;
+                    (*zobj).gc.u.type_info = php_zend_type_core::TypeInfo::new((*zobj).gc.u.type_info).with_gc_flags_set(1 << 5).bits();
                 }
                 myht = zend_get_properties_for(struc as *mut zval, ZEND_PROP_PURPOSE_VAR_EXPORT);
                 if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int

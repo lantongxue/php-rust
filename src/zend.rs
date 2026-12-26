@@ -3321,9 +3321,7 @@ pub unsafe extern "C" fn zend_print_flat_zval_r_to_buf(
                     );
                     return;
                 }
-                (*(*expr).value.arr).gc.u.type_info |=
-                    (((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                        as uint32_t;
+                (*(*expr).value.arr).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*(*expr).value.arr).gc.u.type_info).with_gc_flags_set(1 << 5).bits();
             }
             print_flat_hash(buf, (*expr).value.arr as *mut HashTable);
             smart_str_appendc(buf, ')' as i32 as ::core::ffi::c_char);
@@ -3359,9 +3357,7 @@ pub unsafe extern "C" fn zend_print_flat_zval_r_to_buf(
                 (*expr).value.obj as *mut zend_object
             );
             if crate::zend_type_core::ptr_is_present(properties.is_null()) {
-                (*(*expr).value.obj).gc.u.type_info |=
-                    (((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                        as uint32_t;
+                (*(*expr).value.obj).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*(*expr).value.obj).gc.u.type_info).with_gc_flags_set(1 << 5).bits();
                 print_flat_hash(buf, properties);
                 (*(*expr).value.obj).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*(*expr).value.obj).gc.u.type_info).with_gc_flags_cleared(1 << 5).bits();
             }
@@ -3416,9 +3412,7 @@ unsafe extern "C" fn zend_print_zval_r_to_buf(
                     );
                     return;
                 }
-                (*(*expr).value.arr).gc.u.type_info |=
-                    (((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                        as uint32_t;
+                (*(*expr).value.arr).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*(*expr).value.arr).gc.u.type_info).with_gc_flags_set(1 << 5).bits();
             }
             print_hash(
                 buf,
@@ -3493,9 +3487,7 @@ unsafe extern "C" fn zend_print_zval_r_to_buf(
                 if crate::zend_type_core::ptr_is_present(guard.is_null()) {
                     *guard |= ZEND_GUARD_RECURSION_DEBUG as uint32_t;
                 } else {
-                    (*zobj).gc.u.type_info |=
-                        (((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                            as uint32_t;
+                    (*zobj).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*zobj).gc.u.type_info).with_gc_flags_set(1 << 5).bits();
                 }
                 print_hash(buf, properties, indent, true);
                 if crate::zend_type_core::ptr_is_present(guard.is_null()) {

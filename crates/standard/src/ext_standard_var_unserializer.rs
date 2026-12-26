@@ -3361,9 +3361,7 @@ pub unsafe extern "C" fn var_destroy(mut var_hashx: *mut php_unserialize_data_t)
                     basic_globals.serialize_lock = basic_globals.serialize_lock.wrapping_sub(1);
                     zval_ptr_dtor(&raw mut retval);
                 } else {
-                    (*(*zv).value.obj).gc.u.type_info |=
-                        (((1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                            as uint32_t;
+                    (*(*zv).value.obj).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*zv).value.obj).gc.u.type_info).with_gc_flags_set(1 << 8).bits();
                 }
             } else if (*zv).u2.extra == VAR_UNSERIALIZE_FLAG as uint32_t {
                 if !delayed_call_failed {
@@ -3402,9 +3400,7 @@ pub unsafe extern "C" fn var_destroy(mut var_hashx: *mut php_unserialize_data_t)
                     basic_globals.serialize_lock = basic_globals.serialize_lock.wrapping_sub(1);
                     zval_ptr_dtor(&raw mut param);
                 } else {
-                    (*(*zv).value.obj).gc.u.type_info |=
-                        (((1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                            as uint32_t;
+                    (*(*zv).value.obj).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*zv).value.obj).gc.u.type_info).with_gc_flags_set(1 << 8).bits();
                 }
             }
             i_zval_ptr_dtor(zv as *mut zval);

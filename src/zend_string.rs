@@ -1848,8 +1848,7 @@ pub unsafe extern "C" fn zend_interned_strings_init() {
         0 as size_t,
         true_0 != 0,
     );
-    (*zend_empty_string).gc.u.type_info |=
-        (((1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int) << GC_FLAGS_SHIFT) as uint32_t;
+    (*zend_empty_string).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*zend_empty_string).gc.u.type_info).with_gc_flags_set(1 << 9).bits();
     s[1 as ::core::ffi::c_int as usize] = 0 as ::core::ffi::c_char;
     let mut i: size_t = 0 as size_t;
     while i < 256 as size_t {
@@ -1860,9 +1859,7 @@ pub unsafe extern "C" fn zend_interned_strings_init() {
             true_0 != 0,
         );
         if i < 0x80 as size_t {
-            (*zend_one_char_string[i as usize]).gc.u.type_info |=
-                (((1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                    as uint32_t;
+            (*zend_one_char_string[i as usize]).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*zend_one_char_string[i as usize]).gc.u.type_info).with_gc_flags_set(1 << 9).bits();
         }
         i = i.wrapping_add(1);
     }

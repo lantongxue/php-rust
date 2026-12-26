@@ -8676,8 +8676,7 @@ unsafe extern "C" fn zend_cast_zval_to_array(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_object_store_ctor_failed(mut obj: *mut zend_object) {
-    (*obj).gc.u.type_info |=
-        (((1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int) << GC_FLAGS_SHIFT) as uint32_t;
+    (*obj).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*obj).gc.u.type_info).with_gc_flags_set(1 << 8).bits();
 }
 #[inline(always)]
 unsafe extern "C" fn zend_check_method_accessible(

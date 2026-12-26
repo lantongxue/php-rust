@@ -2560,9 +2560,7 @@ unsafe extern "C" fn zend_persist_zval(mut z: *mut zval) {
                 }
                 (*z).u1.v.type_flags = 0 as uint8_t;
                 zend_gc_set_refcount(&raw mut (*(*z).value.counted).gc, 2 as uint32_t);
-                (*(*z).value.counted).gc.u.type_info |=
-                    (((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                        as uint32_t;
+                (*(*z).value.counted).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*z).value.counted).gc.u.type_info).with_gc_flags_set(1 << 6).bits();
             }
         }
         IS_CONSTANT_AST => {
@@ -2587,9 +2585,7 @@ unsafe extern "C" fn zend_persist_zval(mut z: *mut zval) {
                 );
                 (*z).u1.v.type_flags = 0 as uint8_t;
                 zend_gc_set_refcount(&raw mut (*(*z).value.counted).gc, 1 as uint32_t);
-                (*(*z).value.counted).gc.u.type_info |=
-                    (((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                        as uint32_t;
+                (*(*z).value.counted).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*z).value.counted).gc.u.type_info).with_gc_flags_set(1 << 6).bits();
                 _efree(old_ref as *mut ::core::ffi::c_void);
             }
         }

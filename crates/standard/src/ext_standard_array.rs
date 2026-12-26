@@ -4929,8 +4929,7 @@ pub unsafe extern "C" fn php_count_recursive(mut ht: *mut HashTable) -> zend_lon
                 0 as ::core::ffi::c_int
             }) as zend_long;
         }
-        (*ht).gc.u.type_info |=
-            (((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT) as uint32_t;
+        (*ht).gc.u.type_info = php_zend_type_core::TypeInfo::new((*ht).gc.u.type_info).with_gc_flags_set(1 << 5).bits();
     }
     cnt = zend_hash_num_elements(ht) as zend_long;
     let mut __ht: *const HashTable = ht;
@@ -13432,9 +13431,7 @@ unsafe extern "C" fn php_compact_var(
                 );
                 return FAILURE;
             }
-            (*(*entry).value.counted).gc.u.type_info |=
-                (((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
-                    as uint32_t;
+            (*(*entry).value.counted).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*entry).value.counted).gc.u.type_info).with_gc_flags_set(1 << 5).bits();
         }
         let mut __ht: *const HashTable = (*entry).value.arr;
         let mut _count: uint32_t = (*__ht).nNumUsed;

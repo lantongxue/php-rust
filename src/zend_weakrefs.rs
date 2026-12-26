@@ -1981,8 +1981,7 @@ unsafe extern "C" fn zend_weakref_register(
     mut object: *mut zend_object,
     mut payload: *mut ::core::ffi::c_void,
 ) {
-    (*object).gc.u.type_info |=
-        (((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) << GC_FLAGS_SHIFT) as uint32_t;
+    (*object).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*object).gc.u.type_info).with_gc_flags_set(1 << 7).bits();
     let mut obj_key: zend_ulong = zend_object_to_weakref_key(object);
     let mut zv: *mut zval =
         zend_hash_index_lookup(&raw mut executor_globals.weakrefs, obj_key) as *mut zval;

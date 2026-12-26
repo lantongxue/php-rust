@@ -4819,8 +4819,7 @@ unsafe extern "C" fn validate_constant_array_argument(
 ) -> bool {
     let mut ret: bool = true;
     let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
-    (*ht).gc.u.type_info |=
-        (((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT) as uint32_t;
+    (*ht).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*ht).gc.u.type_info).with_gc_flags_set(1 << 5).bits();
     let mut __ht: *const HashTable = ht;
     let mut _count: uint32_t = (*__ht).nNumUsed;
     let mut _size: size_t = (::core::mem::size_of::<zval>() as size_t).wrapping_add(

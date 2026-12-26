@@ -12850,8 +12850,7 @@ pub unsafe extern "C" fn zend_hash_compare(
         return ZEND_UNCOMPARABLE;
     }
     if crate::zend_type_core::flags_are_clear(zval_gc_flags((*ht1).gc.u.type_info), GC_IMMUTABLE as uint32_t) {
-        (*ht1).gc.u.type_info |=
-            (((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT) as uint32_t;
+        (*ht1).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*ht1).gc.u.type_info).with_gc_flags_set(1 << 5).bits();
     }
     result = zend_hash_compare_impl(ht1, ht2, compar, ordered);
     if crate::zend_type_core::flags_are_clear(zval_gc_flags((*ht1).gc.u.type_info), GC_IMMUTABLE as uint32_t) {
