@@ -1726,8 +1726,7 @@ pub const ZPP_ERROR_FAILURE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 #[inline(always)]
 unsafe extern "C" fn zend_string_forget_hash_val(mut s: *mut zend_string) {
     (*s).h = 0 as zend_ulong;
-    (*s).gc.u.type_info &=
-        !(((1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int) << GC_FLAGS_SHIFT) as uint32_t;
+    (*s).gc.u.type_info = php_zend_type_core::TypeInfo::new((*s).gc.u.type_info).with_gc_flags_cleared(1 << 9).bits();
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_addref(mut s: *mut zend_string) -> uint32_t {
@@ -3643,7 +3642,7 @@ pub unsafe extern "C" fn zim_ArrayObject_offsetGet(
     if value != return_value {
         let mut _z3: *mut zval = value;
         if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
-            if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
+            if (php_zend_type_core::TypeInfo::new((*_z3).u1.type_info).type_tag() == 10) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -5828,7 +5827,7 @@ pub unsafe extern "C" fn zim_ArrayIterator_current(
     }
     let mut _z3: *mut zval = entry;
     if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
-        if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
+        if (php_zend_type_core::TypeInfo::new((*_z3).u1.type_info).type_tag() == 10) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {

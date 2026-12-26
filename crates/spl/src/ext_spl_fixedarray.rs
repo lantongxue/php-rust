@@ -3464,7 +3464,7 @@ pub unsafe extern "C" fn zim_SplFixedArray___unserialize(
                 if php_zend_type_core::ptr_is_absent(key.is_null()) {
                     let mut _z3: *mut zval = elem;
                     if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
-                        if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
+                        if (php_zend_type_core::TypeInfo::new((*_z3).u1.type_info).type_tag() == 10)
                         {
                             _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
                             if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t)
@@ -3736,7 +3736,7 @@ pub unsafe extern "C" fn zim_SplFixedArray_fromArray(
                 element = _z_0;
                 let mut _z3: *mut zval = element;
                 if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
-                    if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
+                    if (php_zend_type_core::TypeInfo::new((*_z3).u1.type_info).type_tag() == 10)
                     {
                         _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
                         if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
@@ -3781,7 +3781,7 @@ pub unsafe extern "C" fn zim_SplFixedArray_fromArray(
                 element_0 = _z_1;
                 let mut _z3_0: *mut zval = element_0;
                 if php_zend_type_core::flags_any_set((*_z3_0).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
-                    if ((*_z3_0).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
+                    if (php_zend_type_core::TypeInfo::new((*_z3_0).u1.type_info).type_tag() == 10)
                     {
                         _z3_0 = &raw mut (*(*_z3_0).value.ref_0).val as *mut zval;
                         if php_zend_type_core::flags_any_set((*_z3_0).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {

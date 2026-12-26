@@ -3167,7 +3167,7 @@ unsafe extern "C" fn phar_wrapper_open_url(
                 metadata = pzoption;
                 let mut _z3: *mut zval = metadata;
                 if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
-                    if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
+                    if (php_zend_type_core::TypeInfo::new((*_z3).u1.type_info).type_tag() == 10)
                     {
                         _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
                         if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t)

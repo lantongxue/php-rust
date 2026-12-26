@@ -1341,8 +1341,7 @@ unsafe extern "C" fn add_index_zval(
 #[inline(always)]
 unsafe extern "C" fn zend_string_forget_hash_val(mut s: *mut zend_string) {
     (*s).h = 0 as zend_ulong;
-    (*s).gc.u.type_info &=
-        !(((1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int) << GC_FLAGS_SHIFT) as uint32_t;
+    (*s).gc.u.type_info = php_zend_type_core::TypeInfo::new((*s).gc.u.type_info).with_gc_flags_cleared(1 << 9).bits();
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_falloc(
@@ -2896,7 +2895,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_top(
     }
     let mut _z3: *mut zval = value;
     if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
-        if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
+        if (php_zend_type_core::TypeInfo::new((*_z3).u1.type_info).type_tag() == 10) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -2946,7 +2945,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_bottom(
     }
     let mut _z3: *mut zval = value;
     if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
-        if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
+        if (php_zend_type_core::TypeInfo::new((*_z3).u1.type_info).type_tag() == 10) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -3138,7 +3137,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_offsetGet(
     }
     let mut _z3: *mut zval = &raw mut (*element).data;
     if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
-        if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
+        if (php_zend_type_core::TypeInfo::new((*_z3).u1.type_info).type_tag() == 10) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -3583,7 +3582,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_current(
     } else {
         let mut _z3: *mut zval = &raw mut (*element).data;
         if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
-            if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
+            if (php_zend_type_core::TypeInfo::new((*_z3).u1.type_info).type_tag() == 10) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {

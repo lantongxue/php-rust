@@ -4283,7 +4283,7 @@ pub unsafe extern "C" fn zim_RecursiveIteratorIterator_current(
     if php_zend_type_core::ptr_is_present(data.is_null()) {
         let mut _z3: *mut zval = data;
         if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
-            if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
+            if (php_zend_type_core::TypeInfo::new((*_z3).u1.type_info).type_tag() == 10) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -4375,7 +4375,7 @@ pub unsafe extern "C" fn zim_RecursiveIteratorIterator_getSubIterator(
     value = &raw mut (*(*object).iterators.offset(level as isize)).zobject;
     let mut _z3: *mut zval = value;
     if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
-        if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
+        if (php_zend_type_core::TypeInfo::new((*_z3).u1.type_info).type_tag() == 10) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -4420,7 +4420,7 @@ pub unsafe extern "C" fn zim_RecursiveIteratorIterator_getInnerIterator(
     zobject = &raw mut (*(*object).iterators.offset((*object).level as isize)).zobject;
     let mut _z3: *mut zval = zobject;
     if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
-        if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
+        if (php_zend_type_core::TypeInfo::new((*_z3).u1.type_info).type_tag() == 10) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -5089,7 +5089,7 @@ pub unsafe extern "C" fn zim_RecursiveTreeIterator_current(
         if php_zend_type_core::ptr_is_present(data.is_null()) {
             let mut _z3: *mut zval = data;
             if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
-                if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
+                if (php_zend_type_core::TypeInfo::new((*_z3).u1.type_info).type_tag() == 10) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
@@ -5604,7 +5604,7 @@ pub unsafe extern "C" fn zim_IteratorIterator_getInnerIterator(
         let mut value: *mut zval = &raw mut (*intern).inner.zobject;
         let mut _z3: *mut zval = value;
         if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
-            if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
+            if (php_zend_type_core::TypeInfo::new((*_z3).u1.type_info).type_tag() == 10) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -5849,7 +5849,7 @@ pub unsafe extern "C" fn zim_IteratorIterator_key(
     if zval_get_type(&raw mut (*intern).current.key) as ::core::ffi::c_int != IS_UNDEF {
         let mut _z3: *mut zval = &raw mut (*intern).current.key;
         if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
-            if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
+            if (php_zend_type_core::TypeInfo::new((*_z3).u1.type_info).type_tag() == 10) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -5900,7 +5900,7 @@ pub unsafe extern "C" fn zim_IteratorIterator_current(
     if zval_get_type(&raw mut (*intern).current.data) as ::core::ffi::c_int != IS_UNDEF {
         let mut _z3: *mut zval = &raw mut (*intern).current.data;
         if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
-            if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
+            if (php_zend_type_core::TypeInfo::new((*_z3).u1.type_info).type_tag() == 10) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -7673,7 +7673,7 @@ pub unsafe extern "C" fn zim_CachingIterator_offsetGet(
     }
     let mut _z3: *mut zval = value;
     if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
-        if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
+        if (php_zend_type_core::TypeInfo::new((*_z3).u1.type_info).type_tag() == 10) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -8039,7 +8039,7 @@ pub unsafe extern "C" fn zim_RecursiveCachingIterator_getChildren(
         let mut value: *mut zval = &raw mut (*intern).u.caching.zchildren;
         let mut _z3: *mut zval = value;
         if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
-            if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
+            if (php_zend_type_core::TypeInfo::new((*_z3).u1.type_info).type_tag() == 10) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -8210,7 +8210,7 @@ pub unsafe extern "C" fn zim_NoRewindIterator_current(
     if php_zend_type_core::ptr_is_present(data.is_null()) {
         let mut _z3: *mut zval = data;
         if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
-            if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
+            if (php_zend_type_core::TypeInfo::new((*_z3).u1.type_info).type_tag() == 10) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -8565,7 +8565,7 @@ pub unsafe extern "C" fn zim_AppendIterator_current(
     if zval_get_type(&raw mut (*intern).current.data) as ::core::ffi::c_int != IS_UNDEF {
         let mut _z3: *mut zval = &raw mut (*intern).current.data;
         if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
-            if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
+            if (php_zend_type_core::TypeInfo::new((*_z3).u1.type_info).type_tag() == 10) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -8746,7 +8746,7 @@ pub unsafe extern "C" fn zim_AppendIterator_getArrayIterator(
     value = &raw mut (*intern).u.append.zarrayit;
     let mut _z3: *mut zval = value;
     if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
-        if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
+        if (php_zend_type_core::TypeInfo::new((*_z3).u1.type_info).type_tag() == 10) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
