@@ -77,38 +77,10 @@ pub struct _zval_struct {
     pub u1: C2RustUnnamed_0,
     pub u2: C2RustUnnamed,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed {
-    pub next: uint32_t,
-    pub cache_slot: uint32_t,
-    pub opline_num: uint32_t,
-    pub lineno: uint32_t,
-    pub num_args: uint32_t,
-    pub fe_pos: uint32_t,
-    pub fe_iter_idx: uint32_t,
-    pub guard: uint32_t,
-    pub constant_flags: uint32_t,
-    pub extra: uint32_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_0 {
-    pub type_info: uint32_t,
-    pub v: C2RustUnnamed_1,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_1 {
-    pub type_0: uint8_t,
-    pub type_flags: uint8_t,
-    pub u: C2RustUnnamed_2,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_2 {
-    pub extra: uint16_t,
-}
+pub type C2RustUnnamed = php_zend_layout::ZvalU2;
+pub type C2RustUnnamed_0 = php_zend_layout::ZvalU1;
+pub type C2RustUnnamed_1 = php_zend_layout::ZvalU1V;
+pub type C2RustUnnamed_2 = php_zend_layout::ZvalU1Extra;
 pub type zend_value = _zend_value;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -128,12 +100,7 @@ pub union _zend_value {
     pub func: *mut zend_function,
     pub ww: C2RustUnnamed_3,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_3 {
-    pub w1: uint32_t,
-    pub w2: uint32_t,
-}
+pub type C2RustUnnamed_3 = php_zend_layout::ZendValueWw;
 pub type zend_function = _zend_function;
 #[derive(Copy, Clone)]
 #[repr(C)]

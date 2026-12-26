@@ -10,5 +10,6 @@ name = "php_c2rust_mysqlnd"
 path = "src/lib.rs"
 
 [dependencies]
+php-zend-layout = { path = "../zend-layout" } # pure-Rust line round 72
 php-zend-type-core = { path = "../zend-type-core" } # pure-Rust line round 60
 zlib-rs = { version = "=0.6.10", default-features = false, features = ["std", "__internal-api"] }
