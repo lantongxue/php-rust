@@ -400,12 +400,7 @@ pub type __syscall_slong_t = ::core::ffi::c_long;
 pub type ssize_t = isize;
 pub type int64_t = __int64_t;
 pub type __sigset_t = php_zend_layout::Sigset;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct timeval {
-    pub tv_sec: __time_t,
-    pub tv_usec: __suseconds_t,
-}
+pub type timeval = php_zend_layout::Timeval;
 pub type timespec = php_zend_layout::Timespec;
 pub type __compar_fn_t = Option<
     unsafe extern "C" fn(
@@ -979,95 +974,9 @@ pub struct hostent {
     pub h_length: ::core::ffi::c_int,
     pub h_addr_list: *mut *mut ::core::ffi::c_char,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_core_globals {
-    pub output_buffering: zend_long,
-    pub implicit_flush: bool,
-    pub enable_dl: bool,
-    pub display_errors: uint8_t,
-    pub display_startup_errors: bool,
-    pub log_errors: bool,
-    pub ignore_repeated_errors: bool,
-    pub ignore_repeated_source: bool,
-    pub report_memleaks: bool,
-    pub output_handler: *mut ::core::ffi::c_char,
-    pub unserialize_callback_func: *mut ::core::ffi::c_char,
-    pub serialize_precision: zend_long,
-    pub memory_limit: zend_long,
-    pub max_memory_limit: zend_long,
-    pub max_input_time: zend_long,
-    pub error_log: *mut ::core::ffi::c_char,
-    pub doc_root: *mut ::core::ffi::c_char,
-    pub user_dir: *mut ::core::ffi::c_char,
-    pub include_path: *mut ::core::ffi::c_char,
-    pub open_basedir: *mut ::core::ffi::c_char,
-    pub open_basedir_modified: bool,
-    pub extension_dir: *mut ::core::ffi::c_char,
-    pub php_binary: *mut ::core::ffi::c_char,
-    pub sys_temp_dir: *mut ::core::ffi::c_char,
-    pub upload_tmp_dir: *mut ::core::ffi::c_char,
-    pub upload_max_filesize: zend_long,
-    pub error_append_string: *mut ::core::ffi::c_char,
-    pub error_prepend_string: *mut ::core::ffi::c_char,
-    pub auto_prepend_file: *mut ::core::ffi::c_char,
-    pub auto_append_file: *mut ::core::ffi::c_char,
-    pub input_encoding: *mut ::core::ffi::c_char,
-    pub internal_encoding: *mut ::core::ffi::c_char,
-    pub output_encoding: *mut ::core::ffi::c_char,
-    pub arg_separator: arg_separators,
-    pub variables_order: *mut ::core::ffi::c_char,
-    pub rfc1867_protected_variables: HashTable,
-    pub connection_status: ::core::ffi::c_short,
-    pub ignore_user_abort: bool,
-    pub header_is_being_sent: ::core::ffi::c_uchar,
-    pub tick_functions: zend_llist,
-    pub http_globals: [zval; 6],
-    pub expose_php: bool,
-    pub register_argc_argv: bool,
-    pub auto_globals_jit: bool,
-    pub html_errors: bool,
-    pub xmlrpc_errors: bool,
-    pub docref_root: *mut ::core::ffi::c_char,
-    pub docref_ext: *mut ::core::ffi::c_char,
-    pub xmlrpc_error_number: zend_long,
-    pub activated_auto_globals: [bool; 8],
-    pub modules_activated: bool,
-    pub file_uploads: bool,
-    pub during_request_startup: bool,
-    pub allow_url_fopen: bool,
-    pub enable_post_data_reading: bool,
-    pub report_zend_debug: bool,
-    pub last_error_type: ::core::ffi::c_int,
-    pub last_error_lineno: ::core::ffi::c_int,
-    pub last_error_message: *mut zend_string,
-    pub last_error_file: *mut zend_string,
-    pub php_sys_temp_dir: *mut ::core::ffi::c_char,
-    pub max_input_nesting_level: zend_long,
-    pub max_input_vars: zend_long,
-    pub user_ini_filename: *mut ::core::ffi::c_char,
-    pub user_ini_cache_ttl: zend_long,
-    pub request_order: *mut ::core::ffi::c_char,
-    pub mail_log: *mut ::core::ffi::c_char,
-    pub mail_cr_lf_mode: *mut zend_string,
-    pub mail_x_header: bool,
-    pub mail_mixed_lf_and_crlf: bool,
-    pub in_error_log: bool,
-    pub allow_url_include: bool,
-    pub in_user_include: bool,
-    pub have_called_openlog: bool,
-    pub syslog_facility: zend_long,
-    pub syslog_ident: *mut ::core::ffi::c_char,
-    pub syslog_filter: zend_long,
-    pub error_log_mode: zend_long,
-}
+pub type _php_core_globals = php_zend_layout::PhpCoreGlobals<zend_string, HashTable, zval>;
 pub type arg_separators = _arg_separators;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _arg_separators {
-    pub output: *mut zend_string,
-    pub input: *mut zend_string,
-}
+pub type _arg_separators = php_zend_layout::ArgSeparators<zend_string>;
 pub type php_stream_mmap_access_t = ::core::ffi::c_uint;
 pub const PHP_STREAM_MAP_MODE_SHARED_READWRITE: php_stream_mmap_access_t = 3;
 pub const PHP_STREAM_MAP_MODE_SHARED_READONLY: php_stream_mmap_access_t = 2;

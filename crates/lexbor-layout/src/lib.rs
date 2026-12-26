@@ -137,3 +137,31 @@ mod tests {
         assert_eq!(core::mem::offset_of!(LexborHash, table), 16);
     }
 }
+
+/// lexbor_avl_node_t (lexbor/core/avl.h).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct LexborAvlNode {
+    pub type_0: usize,
+    pub height: core::ffi::c_short,
+    pub value: *mut core::ffi::c_void,
+    pub left: *mut LexborAvlNode,
+    pub right: *mut LexborAvlNode,
+    pub parent: *mut LexborAvlNode,
+}
+
+/// lexbor_array_obj_t (lexbor/core/array_obj.h).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct LexborArrayObj {
+    pub list: *mut u8,
+    pub size: usize,
+    pub length: usize,
+    pub struct_size: usize,
+}
+
+const _: () = {
+    assert!(core::mem::size_of::<LexborAvlNode>() == 48);
+    assert!(core::mem::offset_of!(LexborAvlNode, value) == 16);
+    assert!(core::mem::size_of::<LexborArrayObj>() == 32);
+};

@@ -82,14 +82,7 @@ pub const LXB_STATUS_ERROR_OBJECT_IS_NULL: C2RustUnnamed = 3;
 pub const LXB_STATUS_ERROR_MEMORY_ALLOCATION: C2RustUnnamed = 2;
 pub const LXB_STATUS_ERROR: C2RustUnnamed = 1;
 pub const LXB_STATUS_OK: C2RustUnnamed = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_array_obj_t {
-    pub list: *mut uint8_t,
-    pub size: size_t,
-    pub length: size_t,
-    pub struct_size: size_t,
-}
+pub type lexbor_array_obj_t = php_lexbor_layout::LexborArrayObj;
 pub type lexbor_mem_chunk = php_lexbor_layout::LexborMemChunk;
 pub type lexbor_mem_chunk_t = lexbor_mem_chunk;
 pub type lexbor_mem = php_lexbor_layout::LexborMem;

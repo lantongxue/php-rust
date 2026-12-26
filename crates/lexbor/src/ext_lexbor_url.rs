@@ -226,14 +226,7 @@ pub type lexbor_bst = php_lexbor_layout::LexborBst;
 pub type lexbor_bst_t = lexbor_bst;
 pub type lexbor_mraw_t = php_lexbor_layout::LexborMraw;
 pub type lexbor_str_t = php_lexbor_layout::LexborStr;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_array_obj_t {
-    pub list: *mut uint8_t,
-    pub size: size_t,
-    pub length: size_t,
-    pub struct_size: size_t,
-}
+pub type lexbor_array_obj_t = php_lexbor_layout::LexborArrayObj;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct lexbor_plog_entry_t {

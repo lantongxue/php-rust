@@ -222,14 +222,7 @@ pub struct lxb_css_syntax_token_dimension {
     pub str_0: lxb_css_syntax_token_string_t,
 }
 pub type lxb_css_syntax_token_comment_t = lxb_css_syntax_token_string_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_array_obj_t {
-    pub list: *mut uint8_t,
-    pub size: size_t,
-    pub length: size_t,
-    pub struct_size: size_t,
-}
+pub type lexbor_array_obj_t = php_lexbor_layout::LexborArrayObj;
 pub type lxb_css_syntax_tokenizer_t = lxb_css_syntax_tokenizer;
 #[derive(Copy, Clone)]
 #[repr(C)]

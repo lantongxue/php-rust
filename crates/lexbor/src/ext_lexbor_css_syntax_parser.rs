@@ -154,14 +154,7 @@ pub struct lxb_css_log_t {
     pub mraw: *mut lexbor_mraw_t,
     pub self_mraw: bool,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_array_obj_t {
-    pub list: *mut uint8_t,
-    pub size: size_t,
-    pub length: size_t,
-    pub struct_size: size_t,
-}
+pub type lexbor_array_obj_t = php_lexbor_layout::LexborArrayObj;
 pub type lxb_css_syntax_token_t = lxb_css_syntax_token;
 #[derive(Copy, Clone)]
 #[repr(C)]

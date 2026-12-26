@@ -179,16 +179,7 @@ pub const LXB_DOM_ELEMENT_CUSTOM_STATE_UNCUSTOMIZED: lxb_dom_element_custom_stat
 pub const LXB_DOM_ELEMENT_CUSTOM_STATE_FAILED: lxb_dom_element_custom_state_t = 1;
 pub const LXB_DOM_ELEMENT_CUSTOM_STATE_UNDEFINED: lxb_dom_element_custom_state_t = 0;
 pub type lexbor_avl_node_t = lexbor_avl_node;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_avl_node {
-    pub type_0: size_t,
-    pub height: ::core::ffi::c_short,
-    pub value: *mut ::core::ffi::c_void,
-    pub left: *mut lexbor_avl_node_t,
-    pub right: *mut lexbor_avl_node_t,
-    pub parent: *mut lexbor_avl_node_t,
-}
+pub type lexbor_avl_node = php_lexbor_layout::LexborAvlNode;
 pub type lxb_dom_attr_t = lxb_dom_attr;
 #[derive(Copy, Clone)]
 #[repr(C)]

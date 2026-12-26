@@ -117,14 +117,7 @@ pub type lexbor_bst = php_lexbor_layout::LexborBst;
 pub type lexbor_bst_t = lexbor_bst;
 pub type lexbor_mraw_t = php_lexbor_layout::LexborMraw;
 pub type lexbor_str_t = php_lexbor_layout::LexborStr;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_array_obj_t {
-    pub list: *mut uint8_t,
-    pub size: size_t,
-    pub length: size_t,
-    pub struct_size: size_t,
-}
+pub type lexbor_array_obj_t = php_lexbor_layout::LexborArrayObj;
 pub type lxb_css_log_type_t = ::core::ffi::c_uint;
 pub const LXB_CSS_LOG_SYNTAX_ERROR: lxb_css_log_type_t = 3;
 pub const LXB_CSS_LOG_ERROR: lxb_css_log_type_t = 2;
