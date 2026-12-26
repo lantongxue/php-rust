@@ -164886,12 +164886,73 @@ pub unsafe extern "C" fn php_rust_interrupt_helper(
     "mov qword ptr [rsp + 64], rax",
     "mov rax, 0x5048525553544d47",
     "mov qword ptr [rsp + 72], rax",
-    ".globl php_rust_vm_loop_continue",
-    "php_rust_vm_loop_continue:",
+    // rbx caches the trampoline slot base for the direct
+    // dispatch range check. Rust handlers preserve rbx
+    // (callee-saved); the trampoline/halt magic exits reload
+    // it before jumping back here, since JIT code entered via
+    // the slow jump may clobber it. Continue is only reached
+    // with a non-null opline: null results and the halt
+    // trampoline go straight to the done label.
+    "mov rbx, qword ptr [rip + php_rust_trampoline_base]",
     "test r15, r15",
     "jz 3f",
+    ".globl php_rust_vm_loop_continue",
+    "php_rust_vm_loop_continue:",
+    // Round 626: direct dispatch. When the opline handler is one
+    // of our trampoline slots, extract the real CALL-convention
+    // Rust handler from the slot imm64 and call it directly,
+    // handling its return value here; this skips the slot jump,
+    // the generic trampoline frame/alignment/magic checks and
+    // two indirect jumps per opcode (perf: trampoline self time
+    // was 14-27% of VM-bound work). Non-slot handlers (JIT stubs,
+    // halt trampoline, user handlers) keep the HYBRID jump entry
+    // with rsp at the red zone base, exactly as before. rsp is
+    // 16-aligned at the red zone base, so the direct call needs
+    // no adjustment; its return address sits below the red zone.
+    "mov rax, qword ptr [r15]",
+    "mov rcx, rax",
+    "sub rcx, rbx",
+    "cmp rcx, qword ptr [rip + php_rust_trampoline_size]",
+    "jae 10f",
+    "mov rax, qword ptr [rax + 2]",
+    "test rax, rax",
+    "jz 10f",
+    "mov rdi, r14",
+    "mov rsi, r15",
+    "call rax",
+    "test rax, rax",
+    "jz 3f",
+    "test al, 1",
+    "jz 11f",
+    "test al, 2",
+    "jz 12f",
+    "and rax, -4",
+    "jz 3f",
+    "lea rcx, [rip + executor_globals]",
+    "mov r14, qword ptr [rcx + 512]",
+    "cmp byte ptr [rcx + 574], 0",
+    "je 11f",
+    "mov rdi, r14",
+    "mov rsi, rax",
+    "call php_rust_interrupt_helper",
+    "and rax, -2",
+    "jz 3f",
+    "lea rcx, [rip + executor_globals]",
+    "mov r14, qword ptr [rcx + 512]",
+    "jmp 11f",
+    "12:",
+    "and rax, -2",
+    "jz 3f",
+    "lea rcx, [rip + executor_globals]",
+    "mov r14, qword ptr [rcx + 512]",
+    "11:",
+    "mov r15, rax",
+    "jmp php_rust_vm_loop_continue",
+    "10:",
     "jmp qword ptr [r15]",
     "3:",
+    ".globl php_rust_vm_loop_done",
+    "php_rust_vm_loop_done:",
     "add rsp, 88",
     "pop r15",
     "pop r14",
@@ -164910,11 +164971,10 @@ pub unsafe extern "C" fn php_rust_interrupt_helper(
     "jne 8f",
     "lea rax, [rip + php_rust_vm_loop_continue]",
     "cmp qword ptr [rsp + 64], rax",
-    "je 9f",
+    "je php_rust_vm_loop_done",
     "lea rax, [rip + php_rust_call_hybrid_continue]",
     "cmp qword ptr [rsp + 64], rax",
     "jne 8f",
-    "9:",
     "jmp qword ptr [rsp + 64]",
     "8:",
     "ret",
@@ -164993,6 +165053,11 @@ pub unsafe extern "C" fn php_rust_interrupt_helper(
     "cmp qword ptr [rsp + 64], r10",
     "jne 8f",
     "9:",
+    // Magic-frame exit back into vm_loop/call_hybrid (not a
+    // SysV return): restore the vm_loop rbx cache, which JIT
+    // code on the slow path may have clobbered. The ret path
+    // below must not touch rbx (callee-saved for JIT callers).
+    "mov rbx, qword ptr [rip + php_rust_trampoline_base]",
     "jmp qword ptr [rsp + 64]",
     "8:",
     "ret",
@@ -165009,6 +165074,12 @@ extern "C" {
 static mut hybrid_halt_op: zend_op = unsafe { ::core::mem::zeroed() };
 static mut hybrid_trampoline_handlers: [zend_vm_opcode_handler_t; 3494] =
     [None; 3494];
+// Round 626: trampoline slot range for the vm_loop direct
+// dispatch fast path (see php_rust_vm_loop_continue).
+#[no_mangle]
+static mut php_rust_trampoline_base: usize = 0;
+#[no_mangle]
+static mut php_rust_trampoline_size: usize = 0;
 
 unsafe fn zend_vm_init_hybrid_trampolines(
     funcs: *const zend_vm_opcode_handler_func_t,
@@ -165027,6 +165098,8 @@ unsafe fn zend_vm_init_hybrid_trampolines(
         0,
     );
     assert!(mem != libc::MAP_FAILED, "handler trampoline mmap failed");
+    php_rust_trampoline_base = mem as usize;
+    php_rust_trampoline_size = size;
     let generic = php_rust_handler_trampoline as usize;
     for i in 0..count {
         let slot = (mem as *mut u8).add(i * 32);

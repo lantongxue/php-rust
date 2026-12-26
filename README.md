@@ -10,7 +10,7 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-26，第 625 轮）
+## 当前状态（2026-12-26，第 626 轮）
 
 - 第 623 轮完成：**redis
   igbinary/msgpack 序列化路径
@@ -66,13 +66,12 @@
   真跑。oracle-main 已加
   igbinary/msgpack .so。
 - **构建验证在香港 VPS**：本地
-  测试首跑 1,251/1,255
-  （A 823/827、B 339/339、
-  small 89/89；4 失败为
+  测试首跑 1,253/1,256
+  （A 825/828、B 339/339、
+  small 89/89；3 失败为
   cli-server 文案、enchant、
-  reflection 既有 + R65
-  head-size 抖动）。
-  VPS 盘剩约 8.4G/39G。
+  reflection 既有）。
+  VPS 盘剩约 5.1G/39G。
 - .phpt 对比组 **22,765 /
   22,804**，未覆盖 **39**
   （com_dotnet 明确不做）。
@@ -98,9 +97,26 @@
   版 20,872 / 380，Rust 独有
   失败 **9** = 固定名单 7 +
   pcntl_exec_2 + proc_open_array
-  已知抖动，与 R624 进出全空。
-  下一步：性能。php-test
-  更新已取消。
+  已知抖动，与 R625 进出全空。
+- 第 626 轮完成：**无 JIT VM
+  派发优化**。perf 实测
+  trampoline 自身占 VM 负载
+  14–27%；vm_loop 识别
+  trampoline 槽、取出真
+  handler 直接调用，绕过槽
+  跳转与通用 trampoline，
+  非槽 handler（JIT stub/
+  halt/用户 handler）保持
+  HYBRID 跳入不变。微基准
+  倍率（Rust/C 版）：array
+  1.81→1.51、calls
+  2.19→1.77、objects
+  1.52→1.50、bench.php
+  2.44→1.89；JIT tracing
+  仍持平。下一步：性能
+  （handler 本体/codegen
+  实验）与发布准备收尾。
+  php-test 更新已取消。
 
 ## refactor/pure-rust 纯 Rust 线
 
@@ -110,7 +126,7 @@
 基线度量、原生库登记与队列见
 [docs/pure-rust.md](docs/pure-rust.md)，迁移规则见
 [docs/pure-rust-migration.md](docs/pure-rust-migration.md)。
-2026-12-27 已合并主线至 R625（`5d19e5b`，cli-server 每请求泄漏修复），
+2026-12-27 已合并主线至 R627（`666fc06`，no-JIT VM 直接派发与 codegen 实验），
 与主线零落后；
 unsafe 出现约 106,175 处起（合并带入为主，最新实测见台账），
 forbid(unsafe_code) safe crate 12 个，crate 总数 91
@@ -163,42 +179,49 @@ Composer、Laravel、Symfony、WordPress（含 multisite/ajax 组）
 全部测试组实测收尾；主流开源项目生态扫测四波 + Psalm 合计
 316,468 个测试，交接清单 H1–H11 全部闭合。细节见 NOTES。
 
-## 性能（第 619–620 轮，香港 VPS 实测）
+## 性能（第 619–627 轮，香港 VPS 实测）
 
 环境：8 核 Xeon Platinum 8269CY、7.8GiB、Ubuntu 24.04.5；
 C 版为 php-src 8.5.15-dev + 同组 PECL，Rust 版 8.5.14-dev
 内置同组模块，`php -m` 双边 77 行。比值 >1 为 Rust 慢。
 
-- 无 JIT 解释器：VM 分发/函数调用/对象路径慢 1.7–2.3 倍
-  （array 1.68、calls 2.33、objects 1.86）；库绑定工作
-  （string/json/hash/regex，同 C 库）基本持平（0.94–1.08）。
-  Zend/bench.php 无 JIT 2.70 倍。
+- 无 JIT 解释器（第 626 轮派发优化后）：VM 分发/函数
+  调用/对象路径慢 1.5–1.8 倍（array 1.51、calls 1.77、
+  objects 1.50；优化前 1.81/2.19/1.52）；库绑定工作
+  （string/json/hash/regex，同 C 库）基本持平（0.91–1.03）。
+  Zend/bench.php 无 JIT 1.89 倍（优化前 2.44）。
 - JIT：tracing/function 在 bench.php 与 C 版持平
-  （0.97/0.98），多数微基准持平；array function-JIT 仍 1.62。
+  （0.99/0.99），多数微基准持平；array function-JIT 1.47。
 - 启动：`php -r echo` Rust 60.15ms vs C 版 66.12ms（0.91）。
 - `-S` HTTP（第 620 轮优化后）：空脚本 593.4 req/s
   （1.69ms/请求），web 负载 431.8 req/s；workers=4 并发 8
   约为 C 版 50–66%。剩余开销为每请求仍执行的 MINIT 区
   （注册已短路），RINIT-only 快路径为后续项。
-- 框架负载（第 624 轮，香港 VPS，同机 C 版 oracle 对比；
+- 框架负载（第 627 轮复测，香港 VPS，同机 C 版 oracle 对比；
   harness 为框架组件引导+代表性工作：Laravel 容器/路由/
   Eloquent sqlite/Collection，Symfony DI 编译/路由匹配/
   HttpFoundation，WordPress 真实 wp-load+MariaDB 查询渲染；
-  双边输出校验和一致。CLI 为进程冷启动+工作 11 次中位数；
-  `-S` 为 workers=4、并发 8、每脚本 fresh server、240 请求
-  ×3 中位数，双边同设 memory_limit=2G）：
-  - CLI 引导耗时 Rust/C 版倍率：无 OPcache Laravel 0.94
-    （135.8/144.6ms）、Symfony 1.08（99.0/91.7）、
-    WordPress 1.08（373.6/346.2）；OPcache 冷 SHM 双边都
-    变慢，倍率 1.06–1.11；OPcache+JIT tracing 冷启动
-    倍率 1.06–1.20（JIT 编译成本在单进程内摊不回来）。
-  - `-S` 吞吐 Rust 为 C 版的：无 OPcache 44–73%
-    （Laravel 58.5/86.6、Symfony 123.5/169.9、
-    WordPress 8.5/19.3 req/s）；OPcache 47–56%
-    （269.8/528.6、480.7/1022.1、101.4/180.1）；
-    OPcache+JIT tracing 59–70%（365.0/614.6、
-    754.3/1189.3、133.0/188.9）。JIT 对框架负载
-    双边都有正收益，Rust 侧相对提升更大。
+  双边响应体一致。`-S` 为 workers=4、并发 8、每脚本
+  fresh server、240 请求 ×3 中位数，双边同设
+  memory_limit=2G；CLI 引导倍率见第 624 轮记录）：
+  - `-S` 吞吐 Rust 为 C 版的：无 OPcache 73–79%
+    （Laravel 66.1/88.2、Symfony 138.5/174.5、
+    WordPress 14.9/20.4 req/s）；OPcache 68–74%
+    （366.6/538.1、774.8/1043.2、141.2/206.5）；
+    OPcache+JIT tracing 67–76%（468.0/640.3、
+    1008.9/1334.9、155.5/231.9）。第 624 轮为
+    44–73% / 47–56% / 59–70%，提升来自第 625 轮
+    `-S` 泄漏修复与第 626 轮派发优化。
+- codegen 实验（第 627 轮，同口径微基准交错 7 次中位数，
+  校验和一致）：主 crate+ext `codegen-units=1` 约快
+  3–7%（array 0.971、calls 0.925–0.974、objects
+  0.932–0.956、bench.php 0.959–0.989，相对默认构建），
+  但仅 `--bin php` 构建 1,065 秒（增量约 99 秒），
+  不作默认；发布构建可自行加
+  `--config 'profile.release.package.php-c2rust.codegen-units=1'`
+  与 ext 同名项。`target-cpu=native` 结果不稳定
+  （calls/objects 快 3–6%，array 慢 0–1%，string
+  慢 12–13%）且不可移植，不采纳。
 
 ## 已知差距
 
@@ -231,9 +254,9 @@ C 版为 php-src 8.5.15-dev + 同组 PECL，Rust 版 8.5.14-dev
   redis 序列化路径均已落地（第 622/623 轮）。
 - **swoole 不实现**（既定决定）：硬依赖 ext-swoole 的项目
   不在支持范围。
-- **性能**：CLI 无 JIT 时 VM 绑定工作慢 1.7–2.3 倍；
-  `-S` 吞吐约为 C 版 50–66%，每请求固定开销 1.69ms
-  （空脚本）仍高于 C 版。
+- **性能**：CLI 无 JIT 时 VM 绑定工作慢 1.4–1.8 倍；
+  `-S` 框架吞吐约为 C 版 67–79%（第 627 轮），
+  每请求固定开销仍高于 C 版。
 - **版本标识**：`php --info`/`phpinfo()`/`--ri core` 显示
   `PHP Version => 8.5.14-dev (php-rust)`（只改显示层）；
   `php -v`、`PHP_VERSION`、`phpversion()` 不带标识，与
