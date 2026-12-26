@@ -1871,7 +1871,7 @@ unsafe extern "C" fn php_dom_next_in_tree_order(
             if nodep == basep {
                 return ::core::ptr::null_mut::<xmlNode>();
             }
-            if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     b"Current node in traversal is not in the document. Please report this as a bug in php-src.\0"
@@ -2087,7 +2087,7 @@ unsafe extern "C" fn php_dom_libxml_ns_mapper_ensure_cached_ns(
     mut length: size_t,
     mut token: *const php_dom_ns_magic_token,
 ) -> xmlNsPtr {
-    if php_zend_type_core::ptr_is_present((*ptr).is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present((*ptr).is_null()) {
         return *ptr;
     }
     let mut uri_str: *mut zend_string = zend_string_init(uri, length, false_0 != 0)

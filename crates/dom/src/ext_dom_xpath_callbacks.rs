@@ -2625,7 +2625,7 @@ unsafe extern "C" fn zval_get_tmp_string(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_tmp_string_release(mut tmp: *mut zend_string) {
-    if php_zend_type_core::ptr_is_present(tmp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(tmp.is_null()) {
         zend_string_release_ex(tmp as *mut zend_string, false);
     }
 }
@@ -4505,7 +4505,7 @@ pub unsafe extern "C" fn php_dom_xpath_callbacks_call_php_ns(
             proxy_factory,
         );
         obj = valuePop(ctxt);
-        if php_zend_type_core::ptr_is_absent((*obj).stringval.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_absent((*obj).stringval.is_null()) {
             zend_type_error(
                 b"Handler name must be a string\0" as *const u8
                     as *const ::core::ffi::c_char,

@@ -1727,7 +1727,7 @@ pub unsafe extern "C" fn dom_processinginstruction_target_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
-    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -1748,7 +1748,7 @@ pub unsafe extern "C" fn dom_processinginstruction_data_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
-    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -1761,7 +1761,7 @@ pub unsafe extern "C" fn dom_processinginstruction_data_write(
     mut newval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
-    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }

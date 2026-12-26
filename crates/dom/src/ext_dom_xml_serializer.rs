@@ -3177,7 +3177,7 @@ unsafe extern "C" fn dom_xml_serialize_comment_node(
     {
         return -(1 as ::core::ffi::c_int);
     }
-    if php_zend_type_core::ptr_is_present((*comment).content.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present((*comment).content.is_null()) {
         if (xmlOutputBufferWriteString(
             out,
             (*comment).content as *const ::core::ffi::c_char,
@@ -3244,7 +3244,7 @@ unsafe extern "C" fn dom_xml_serialize_processing_instruction(
     {
         return -(1 as ::core::ffi::c_int);
     }
-    if php_zend_type_core::ptr_is_present((*pi).content.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present((*pi).content.is_null()) {
         if (xmlOutputBufferWriteString(out, (*pi).content as *const ::core::ffi::c_char)
             < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
@@ -3270,7 +3270,7 @@ unsafe extern "C" fn dom_xml_serialize_cdata_section_node(
     {
         return -(1 as ::core::ffi::c_int);
     }
-    if php_zend_type_core::ptr_is_present((*cdata).content.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present((*cdata).content.is_null()) {
         if (xmlOutputBufferWriteString(
             out,
             (*cdata).content as *const ::core::ffi::c_char,

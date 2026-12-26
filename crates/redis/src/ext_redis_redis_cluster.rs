@@ -3756,7 +3756,7 @@ unsafe extern "C" fn zend_parse_arg_string(
         return false;
     }
     if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null())
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -4275,7 +4275,7 @@ unsafe extern "C" fn zval_get_tmp_string(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_tmp_string_release(mut tmp: *mut zend_string) {
-    if php_zend_type_core::ptr_is_present(tmp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(tmp.is_null()) {
         zend_string_release_ex(tmp as *mut zend_string, false);
     }
 }
@@ -4523,7 +4523,7 @@ unsafe extern "C" fn cluster_enqueue_response(
     (*item).ctx = ctx;
     (*item).next = ::core::ptr::null_mut::<clusterFoldItem>();
     (*item).flags = (*(*c).flags).flags;
-    if php_zend_type_core::ptr_is_absent((*c).multi_head.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*c).multi_head.is_null()) {
         (*c).multi_head = item;
         (*c).multi_curr = item;
     } else {
@@ -5271,8 +5271,8 @@ pub unsafe extern "C" fn zim_RedisCluster___construct(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_215: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -5286,7 +5286,7 @@ pub unsafe extern "C" fn zim_RedisCluster___construct(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_215 = 3906822848181906220;
             } else {
                 current_block_215 = 2668756484064249700;
@@ -6346,8 +6346,8 @@ unsafe extern "C" fn cluster_mset_cmd(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -6361,7 +6361,7 @@ unsafe extern "C" fn cluster_mset_cmd(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_41 = 12497913735442871383;
             } else {
                 current_block_41 = 18317007320854588510;
@@ -7541,8 +7541,8 @@ pub unsafe extern "C" fn zim_RedisCluster_keys(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -7556,7 +7556,7 @@ pub unsafe extern "C" fn zim_RedisCluster_keys(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_41 = 10399321362245223758;
             } else {
                 current_block_41 = 15089075282327824602;
@@ -14968,8 +14968,8 @@ pub unsafe extern "C" fn zim_RedisCluster_multi(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_42: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -14984,7 +14984,7 @@ pub unsafe extern "C" fn zim_RedisCluster_multi(
         _optional = true;
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_42 = 2122094917359643297;
             } else {
                 current_block_42 = 11584701595673473500;
@@ -15139,8 +15139,8 @@ pub unsafe extern "C" fn zim_RedisCluster_watch(
     let mut _dummy: bool = false;
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -15609,8 +15609,8 @@ unsafe extern "C" fn cluster_empty_node_cmd(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_40: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -15624,7 +15624,7 @@ unsafe extern "C" fn cluster_empty_node_cmd(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_40 = 1847472278776910194;
             } else {
                 current_block_40 = 26972500619410423;
@@ -15721,8 +15721,8 @@ unsafe extern "C" fn cluster_flush_cmd(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_70: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -15736,7 +15736,7 @@ unsafe extern "C" fn cluster_flush_cmd(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_70 = 7385833325316299293;
             } else {
                 current_block_70 = 12147880666119273379;
@@ -15757,7 +15757,7 @@ unsafe extern "C" fn cluster_flush_cmd(
                 _optional = true;
                 _i = _i.wrapping_add(1);
                 if _optional {
-                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    if (_i > _num_args)
                     {
                         current_block_70 = 7385833325316299293;
                     } else {
@@ -15884,8 +15884,8 @@ unsafe extern "C" fn cluster_raw_cmd(
     let mut _dummy: bool = false;
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -16011,8 +16011,8 @@ unsafe extern "C" fn cluster_kscan_cmd(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_137: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -16026,7 +16026,7 @@ unsafe extern "C" fn cluster_kscan_cmd(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_137 = 2473505634946569239;
             } else {
                 current_block_137 = 7205609094909031804;
@@ -16382,8 +16382,8 @@ pub unsafe extern "C" fn zim_RedisCluster_acl(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_81: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -16397,7 +16397,7 @@ pub unsafe extern "C" fn zim_RedisCluster_acl(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_81 = 2310077433060450808;
             } else {
                 current_block_81 = 15089075282327824602;
@@ -16417,7 +16417,7 @@ pub unsafe extern "C" fn zim_RedisCluster_acl(
                 );
                 _i = _i.wrapping_add(1);
                 if _optional {
-                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    if (_i > _num_args)
                     {
                         current_block_81 = 2310077433060450808;
                     } else {
@@ -16627,8 +16627,8 @@ pub unsafe extern "C" fn zim_RedisCluster_scan(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_137: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -16642,7 +16642,7 @@ pub unsafe extern "C" fn zim_RedisCluster_scan(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_137 = 18221534353613080499;
             } else {
                 current_block_137 = 8693738493027456495;
@@ -16683,7 +16683,7 @@ pub unsafe extern "C" fn zim_RedisCluster_scan(
                 );
                 _i = _i.wrapping_add(1);
                 if _optional {
-                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    if (_i > _num_args)
                     {
                         current_block_137 = 18221534353613080499;
                     } else {
@@ -17070,8 +17070,8 @@ pub unsafe extern "C" fn zim_RedisCluster_info(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_52: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -17085,7 +17085,7 @@ pub unsafe extern "C" fn zim_RedisCluster_info(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_52 = 12829669402821218572;
             } else {
                 current_block_52 = 12147880666119273379;
@@ -17225,8 +17225,8 @@ pub unsafe extern "C" fn zim_RedisCluster_client(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_99: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -17240,7 +17240,7 @@ pub unsafe extern "C" fn zim_RedisCluster_client(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_99 = 2705889988320590074;
             } else {
                 current_block_99 = 15089075282327824602;
@@ -17260,7 +17260,7 @@ pub unsafe extern "C" fn zim_RedisCluster_client(
                 );
                 _i = _i.wrapping_add(1);
                 if _optional {
-                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    if (_i > _num_args)
                     {
                         current_block_99 = 2705889988320590074;
                     } else {
@@ -18117,8 +18117,8 @@ unsafe extern "C" fn cluster_gen_wait_cmd(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_127: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -18132,7 +18132,7 @@ unsafe extern "C" fn cluster_gen_wait_cmd(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_127 = 18201902862271706575;
             } else {
                 current_block_127 = 5601891728916014340;
@@ -18401,8 +18401,8 @@ pub unsafe extern "C" fn zim_RedisCluster_ping(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_70: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -18416,7 +18416,7 @@ pub unsafe extern "C" fn zim_RedisCluster_ping(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_70 = 7385833325316299293;
             } else {
                 current_block_70 = 12147880666119273379;
@@ -18437,7 +18437,7 @@ pub unsafe extern "C" fn zim_RedisCluster_ping(
                 _optional = true;
                 _i = _i.wrapping_add(1);
                 if _optional {
-                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    if (_i > _num_args)
                     {
                         current_block_70 = 7385833325316299293;
                     } else {
@@ -19827,8 +19827,8 @@ pub unsafe extern "C" fn zim_RedisCluster_echo(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_69: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -19842,7 +19842,7 @@ pub unsafe extern "C" fn zim_RedisCluster_echo(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_69 = 7158658067966855297;
             } else {
                 current_block_69 = 12147880666119273379;
@@ -19862,7 +19862,7 @@ pub unsafe extern "C" fn zim_RedisCluster_echo(
                 );
                 _i = _i.wrapping_add(1);
                 if _optional {
-                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    if (_i > _num_args)
                     {
                         current_block_69 = 7158658067966855297;
                     } else {

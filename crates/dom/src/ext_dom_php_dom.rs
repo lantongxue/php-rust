@@ -6131,7 +6131,7 @@ pub unsafe extern "C" fn dom_write_property(
     let mut obj: *mut dom_object = php_dom_obj_from_obj(object);
     let mut hnd: *const dom_prop_handler = dom_get_prop_handler(obj, name, cache_slot);
     if php_zend_type_core::ptr_is_present(hnd.is_null()) {
-        if (*hnd).write_func.is_none() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if (*hnd).write_func.is_none()
         {
             zend_readonly_property_modification_error_ex(
                 &raw mut (*(*(*object).ce).name).val as *mut ::core::ffi::c_char,
@@ -11575,7 +11575,7 @@ pub unsafe extern "C" fn dom_get_elements_by_tag_name_ns_raw(
     mut cur: *mut zend_long,
     mut index: zend_long,
 ) -> *mut xmlNode {
-    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         return ::core::ptr::null_mut::<xmlNode>();
     }
     let mut ret: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
@@ -11941,7 +11941,7 @@ pub unsafe extern "C" fn dom_get_ns_resolve_prefix_conflict(
     mut uri: *const ::core::ffi::c_char,
 ) -> xmlNsPtr {
     let mut doc: xmlDocPtr = (*tree).doc as xmlDocPtr;
-    if php_zend_type_core::ptr_is_absent(doc.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(doc.is_null()) {
         return ::core::ptr::null_mut::<xmlNs>();
     }
     let mut prefix: [::core::ffi::c_char; 50] = [0; 50];
@@ -11991,7 +11991,7 @@ pub unsafe extern "C" fn dom_get_ns_unchecked(
         uri as *mut xmlChar,
         prefix as *mut xmlChar,
     );
-    if php_zend_type_core::ptr_is_absent(nsptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nsptr.is_null()) {
         return dom_get_ns_resolve_prefix_conflict(nodep, uri);
     }
     return nsptr;
@@ -12015,7 +12015,7 @@ pub unsafe extern "C" fn dom_get_ns(
                 != 0)
     {
         nsptr = dom_get_ns_unchecked(nodep, uri, prefix);
-        if !(php_zend_type_core::ptr_is_absent(nsptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0) {
+        if !(php_zend_type_core::ptr_is_absent(nsptr.is_null())) {
             *errorcode = 0 as ::core::ffi::c_int;
             return nsptr;
         }
@@ -12146,7 +12146,7 @@ unsafe extern "C" fn dom_nodelist_read_dimension(
     mut type_0: ::core::ffi::c_int,
     mut rv: *mut zval,
 ) -> *mut zval {
-    if php_zend_type_core::ptr_is_absent(offset.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(offset.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Cannot access %s without offset\0" as *const u8
@@ -12309,7 +12309,7 @@ unsafe extern "C" fn dom_nodemap_read_dimension(
     mut type_0: ::core::ffi::c_int,
     mut rv: *mut zval,
 ) -> *mut zval {
-    if php_zend_type_core::ptr_is_absent(offset.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(offset.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Cannot access %s without offset\0" as *const u8
@@ -12388,7 +12388,7 @@ unsafe extern "C" fn dom_modern_nodemap_read_dimension(
     mut type_0: ::core::ffi::c_int,
     mut rv: *mut zval,
 ) -> *mut zval {
-    if php_zend_type_core::ptr_is_absent(offset.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(offset.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Cannot append to %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -12504,7 +12504,7 @@ unsafe extern "C" fn dom_clone_container_helper(
         dst_doc,
         0 as ::core::ffi::c_int,
     );
-    if php_zend_type_core::ptr_is_present(clone.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(clone.is_null()) {
         (*clone).ns = (*src_node).ns;
         if (*src_node).type_0 as ::core::ffi::c_uint
             == XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -12535,7 +12535,7 @@ unsafe extern "C" fn dom_clone_container_helper(
                     dst_doc,
                     0 as ::core::ffi::c_int,
                 ) as xmlAttrPtr;
-                if php_zend_type_core::ptr_is_absent(new_attr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if php_zend_type_core::ptr_is_absent(new_attr.is_null()) {
                     xmlFreeNode(clone);
                     return ::core::ptr::null_mut::<xmlNode>();
                 }
@@ -12617,7 +12617,7 @@ unsafe extern "C" fn dom_clone_helper(
         } else {
             cloned = xmlDocCopyNode(src_node, dst_doc, 1 as ::core::ffi::c_int);
         }
-        if php_zend_type_core::ptr_is_present(cloned.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_present(cloned.is_null()) {
             if php_zend_type_core::ptr_is_absent((*cloned_parent).children.is_null()) {
                 (*cloned_parent).children = cloned as *mut _xmlNode;
             } else {
@@ -12668,7 +12668,7 @@ pub unsafe extern "C" fn dom_clone_node(
     if php_zend_type_core::ptr_is_present(ns_mapper.is_null()) {
         let mut clone: xmlNodePtr = dom_clone_helper(ns_mapper, node, doc, recursive);
         doc = ::core::ptr::null_mut::<xmlDoc>();
-        if php_zend_type_core::ptr_is_present(clone.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        if php_zend_type_core::ptr_is_present(clone.is_null())
             && (*clone).doc != (*node).doc
         {
             if (*clone).type_0 as ::core::ffi::c_uint
@@ -12806,7 +12806,7 @@ pub unsafe extern "C" fn php_dom_libxml_fix_file_path(
             let mut new_path: *mut xmlChar = xmlStrdup(
                 b"file:///\0" as *const u8 as *const ::core::ffi::c_char as *mut xmlChar,
             );
-            if php_zend_type_core::ptr_is_absent(new_path.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_absent(new_path.is_null()) {
                 return path;
             }
             new_path = xmlStrcat(
@@ -12826,7 +12826,7 @@ pub unsafe extern "C" fn php_dom_create_html_doc() -> xmlDocPtr {
         ::core::ptr::null::<xmlChar>(),
         ::core::ptr::null::<xmlChar>(),
     ) as xmlDocPtr;
-    if php_zend_type_core::ptr_is_present(lxml_doc.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(lxml_doc.is_null()) {
         (*lxml_doc).dict = xmlDictCreate() as *mut _xmlDict;
     }
     return lxml_doc;
@@ -12866,7 +12866,7 @@ unsafe extern "C" fn php_dom_next_in_tree_order(
             if nodep == basep {
                 return ::core::ptr::null_mut::<xmlNode>();
             }
-            if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     b"Current node in traversal is not in the document. Please report this as a bug in php-src.\0"

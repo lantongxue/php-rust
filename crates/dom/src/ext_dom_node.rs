@@ -2392,7 +2392,7 @@ unsafe extern "C" fn zend_parse_arg_string(
         return false;
     }
     if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
-        && php_zend_type_core::ptr_is_absent(str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && php_zend_type_core::ptr_is_absent(str.is_null())
     {
         *dest = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *dest_len = 0 as size_t;
@@ -3012,7 +3012,7 @@ unsafe extern "C" fn php_dom_next_in_tree_order(
             if nodep == basep {
                 return ::core::ptr::null_mut::<xmlNode>();
             }
-            if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     b"Current node in traversal is not in the document. Please report this as a bug in php-src.\0"
@@ -3117,7 +3117,7 @@ pub unsafe extern "C" fn dom_node_node_name_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
-    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -3282,7 +3282,7 @@ pub unsafe extern "C" fn dom_node_node_value_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
-    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -3340,7 +3340,7 @@ pub unsafe extern "C" fn dom_node_node_value_write(
     mut newval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
-    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -3405,7 +3405,7 @@ pub unsafe extern "C" fn dom_node_node_type_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
-    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -3428,7 +3428,7 @@ unsafe extern "C" fn dom_node_parent_get(
     mut only_element: bool,
 ) -> zend_result {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
-    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -3464,7 +3464,7 @@ pub unsafe extern "C" fn dom_node_child_nodes_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
-    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -3488,7 +3488,7 @@ pub unsafe extern "C" fn dom_modern_node_child_nodes_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
-    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -3512,7 +3512,7 @@ pub unsafe extern "C" fn dom_node_first_child_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
-    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -3529,7 +3529,7 @@ pub unsafe extern "C" fn dom_node_last_child_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
-    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -3546,7 +3546,7 @@ pub unsafe extern "C" fn dom_node_previous_sibling_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
-    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -3560,7 +3560,7 @@ pub unsafe extern "C" fn dom_node_next_sibling_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
-    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -3574,7 +3574,7 @@ pub unsafe extern "C" fn dom_node_previous_element_sibling_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
-    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -3594,7 +3594,7 @@ pub unsafe extern "C" fn dom_node_next_element_sibling_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
-    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -3614,7 +3614,7 @@ pub unsafe extern "C" fn dom_node_attributes_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
-    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -3644,7 +3644,7 @@ pub unsafe extern "C" fn dom_node_is_connected_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
-    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -3663,7 +3663,7 @@ pub unsafe extern "C" fn dom_node_owner_document_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
-    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -3688,7 +3688,7 @@ pub unsafe extern "C" fn dom_node_namespace_uri_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
-    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -3724,7 +3724,7 @@ pub unsafe extern "C" fn dom_node_prefix_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
-    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -3764,7 +3764,7 @@ pub unsafe extern "C" fn dom_modern_node_prefix_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
-    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -3801,7 +3801,7 @@ pub unsafe extern "C" fn dom_node_prefix_write(
         ::core::ffi::c_char,
     >();
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
-    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -3886,7 +3886,7 @@ pub unsafe extern "C" fn dom_node_prefix_write(
                             (*(*nodep).ns).href,
                             prefix as *mut xmlChar,
                         );
-                        if php_zend_type_core::ptr_is_absent(ns.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                        if php_zend_type_core::ptr_is_absent(ns.is_null())
                         {
                             php_dom_throw_error(NAMESPACE_ERR, true_0 != 0);
                             return FAILURE;
@@ -3906,7 +3906,7 @@ pub unsafe extern "C" fn dom_node_local_name_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
-    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -3938,7 +3938,7 @@ pub unsafe extern "C" fn dom_node_base_uri_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
-    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -3968,7 +3968,7 @@ pub unsafe extern "C" fn dom_modern_node_base_uri_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
-    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -4037,7 +4037,7 @@ pub unsafe extern "C" fn dom_node_text_content_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
-    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -4054,7 +4054,7 @@ pub unsafe extern "C" fn dom_node_text_content_write(
     mut newval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
-    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -4276,7 +4276,7 @@ unsafe extern "C" fn dom_node_insert_before_legacy(
     if php_zend_type_core::ptr_is_present(ref_0.is_null()) {
         let mut refpobj: *mut dom_object = ::core::ptr::null_mut::<dom_object>();
         refpobj = php_dom_obj_from_obj((*ref_0).value.obj as *mut zend_object);
-        if php_zend_type_core::ptr_is_absent((*refpobj).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_absent((*refpobj).ptr.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4355,7 +4355,7 @@ unsafe extern "C" fn dom_node_insert_before_legacy(
                 }
             }
             new_child = xmlAddPrevSibling(refp, child);
-            if php_zend_type_core::ptr_is_absent(new_child.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_absent(new_child.is_null()) {
                 current_block = 5369820724401935856;
             } else {
                 current_block = 5265702136860997526;
@@ -4375,7 +4375,7 @@ unsafe extern "C" fn dom_node_insert_before_legacy(
             current_block = 5265702136860997526;
         } else {
             new_child = xmlAddPrevSibling(refp, child);
-            if php_zend_type_core::ptr_is_absent(new_child.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_absent(new_child.is_null()) {
                 current_block = 5369820724401935856;
             } else {
                 dom_reconcile_ns((*parentp).doc as xmlDocPtr, new_child);
@@ -4434,7 +4434,7 @@ unsafe extern "C" fn dom_node_insert_before_legacy(
                 }
             }
             new_child = xmlAddChild(parentp, child);
-            if php_zend_type_core::ptr_is_absent(new_child.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_absent(new_child.is_null()) {
                 current_block = 5369820724401935856;
             } else {
                 current_block = 5265702136860997526;
@@ -4454,7 +4454,7 @@ unsafe extern "C" fn dom_node_insert_before_legacy(
             current_block = 5265702136860997526;
         } else {
             new_child = xmlAddChild(parentp, child);
-            if php_zend_type_core::ptr_is_absent(new_child.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_absent(new_child.is_null()) {
                 current_block = 5369820724401935856;
             } else {
                 dom_reconcile_ns((*parentp).doc as xmlDocPtr, new_child);
@@ -4492,7 +4492,7 @@ unsafe extern "C" fn dom_node_insert_before_modern(
     }
     if php_zend_type_core::ptr_is_present(ref_0.is_null()) {
         refobjp = php_dom_obj_from_obj((*ref_0).value.obj as *mut zend_object);
-        if php_zend_type_core::ptr_is_absent((*refobjp).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_absent((*refobjp).ptr.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4531,7 +4531,7 @@ unsafe extern "C" fn dom_node_insert_before(
         return;
     }
     intern = php_dom_obj_from_obj((*id).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4541,7 +4541,7 @@ unsafe extern "C" fn dom_node_insert_before(
     }
     parentp = (*((*intern).ptr as *mut php_libxml_node_ptr)).node;
     childobj = php_dom_obj_from_obj((*node).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*childobj).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*childobj).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4717,7 +4717,7 @@ unsafe extern "C" fn dom_node_replace_child(
         return;
     }
     intern = php_dom_obj_from_obj((*id).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4727,7 +4727,7 @@ unsafe extern "C" fn dom_node_replace_child(
     }
     nodep = (*((*intern).ptr as *mut php_libxml_node_ptr)).node;
     newchildobj = php_dom_obj_from_obj((*newnode).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*newchildobj).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*newchildobj).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4737,7 +4737,7 @@ unsafe extern "C" fn dom_node_replace_child(
     }
     newchild = (*((*newchildobj).ptr as *mut php_libxml_node_ptr)).node;
     oldchildobj = php_dom_obj_from_obj((*oldnode).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*oldchildobj).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*oldchildobj).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4872,8 +4872,8 @@ unsafe extern "C" fn dom_node_remove_child(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_43: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -4887,7 +4887,7 @@ unsafe extern "C" fn dom_node_remove_child(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_43 = 14220266465818359136;
             } else {
                 current_block_43 = 26972500619410423;
@@ -4936,7 +4936,7 @@ unsafe extern "C" fn dom_node_remove_child(
         return;
     }
     intern = php_dom_obj_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4946,7 +4946,7 @@ unsafe extern "C" fn dom_node_remove_child(
     }
     nodep = (*((*intern).ptr as *mut php_libxml_node_ptr)).node;
     childobj = php_dom_obj_from_obj((*node).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*childobj).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*childobj).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5062,7 +5062,7 @@ unsafe extern "C" fn dom_node_append_child_legacy(
                 }
             }
             new_child = xmlAddChild(nodep, child);
-            if php_zend_type_core::ptr_is_absent(new_child.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_absent(new_child.is_null()) {
                 current_block = 1940287908633038921;
             } else {
                 php_dom_reconcile_attribute_namespace_after_insertion(
@@ -5097,7 +5097,7 @@ unsafe extern "C" fn dom_node_append_child_legacy(
                 return;
             }
             new_child = xmlAddChild(nodep, child);
-            if php_zend_type_core::ptr_is_absent(new_child.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_absent(new_child.is_null()) {
                 current_block = 1940287908633038921;
             } else {
                 (*(*nodep).doc).intSubset = new_child as xmlDtdPtr as *mut _xmlDtd;
@@ -5105,7 +5105,7 @@ unsafe extern "C" fn dom_node_append_child_legacy(
             }
         } else {
             new_child = xmlAddChild(nodep, child);
-            if php_zend_type_core::ptr_is_absent(new_child.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_absent(new_child.is_null()) {
                 current_block = 1940287908633038921;
             } else {
                 dom_reconcile_ns((*nodep).doc as xmlDocPtr, new_child);
@@ -5149,8 +5149,8 @@ pub unsafe extern "C" fn zim_DOMNode_appendChild(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_43: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -5164,7 +5164,7 @@ pub unsafe extern "C" fn zim_DOMNode_appendChild(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_43 = 14220266465818359136;
             } else {
                 current_block_43 = 26972500619410423;
@@ -5213,7 +5213,7 @@ pub unsafe extern "C" fn zim_DOMNode_appendChild(
         return;
     }
     intern = php_dom_obj_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5223,7 +5223,7 @@ pub unsafe extern "C" fn zim_DOMNode_appendChild(
     }
     nodep = (*((*intern).ptr as *mut php_libxml_node_ptr)).node;
     childobj = php_dom_obj_from_obj((*node).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*childobj).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*childobj).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5259,8 +5259,8 @@ pub unsafe extern "C" fn zim_Dom_Node_appendChild(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_43: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -5274,7 +5274,7 @@ pub unsafe extern "C" fn zim_Dom_Node_appendChild(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_43 = 14220266465818359136;
             } else {
                 current_block_43 = 26972500619410423;
@@ -5323,7 +5323,7 @@ pub unsafe extern "C" fn zim_Dom_Node_appendChild(
         return;
     }
     intern = php_dom_obj_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5333,7 +5333,7 @@ pub unsafe extern "C" fn zim_Dom_Node_appendChild(
     }
     nodep = (*((*intern).ptr as *mut php_libxml_node_ptr)).node;
     childobj = php_dom_obj_from_obj((*node).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*childobj).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*childobj).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5364,7 +5364,7 @@ pub unsafe extern "C" fn zim_DOMNode_hasChildNodes(
         return;
     }
     intern = php_dom_obj_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5401,7 +5401,7 @@ pub unsafe extern "C" fn zim_DOMNode_cloneNode(
         return;
     }
     intern = php_dom_obj_from_obj((*id).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5502,7 +5502,7 @@ pub unsafe extern "C" fn zim_DOMNode_normalize(
         return;
     }
     intern = php_dom_obj_from_obj((*id).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5555,7 +5555,7 @@ pub unsafe extern "C" fn zim_DOMNode_hasAttributes(
         return;
     }
     intern = php_dom_obj_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5585,7 +5585,7 @@ unsafe extern "C" fn dom_node_is_same_node(
     let mut nodeotherobj: *mut dom_object = ::core::ptr::null_mut::<dom_object>();
     id = &raw mut (*execute_data).This;
     intern = php_dom_obj_from_obj((*id).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5595,7 +5595,7 @@ unsafe extern "C" fn dom_node_is_same_node(
     }
     nodep = (*((*intern).ptr as *mut php_libxml_node_ptr)).node;
     nodeotherobj = php_dom_obj_from_obj((*node).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*nodeotherobj).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*nodeotherobj).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5633,8 +5633,8 @@ pub unsafe extern "C" fn zim_DOMNode_isSameNode(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_43: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -5648,7 +5648,7 @@ pub unsafe extern "C" fn zim_DOMNode_isSameNode(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_43 = 1924505913685386279;
             } else {
                 current_block_43 = 12124785117276362961;
@@ -5719,8 +5719,8 @@ pub unsafe extern "C" fn zim_Dom_Node_isSameNode(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_43: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -5734,7 +5734,7 @@ pub unsafe extern "C" fn zim_Dom_Node_isSameNode(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_43 = 1924505913685386279;
             } else {
                 current_block_43 = 12124785117276362961;
@@ -6084,8 +6084,8 @@ unsafe extern "C" fn dom_node_is_equal_node_common(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_44: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -6099,7 +6099,7 @@ unsafe extern "C" fn dom_node_is_equal_node_common(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_44 = 14945149239039849694;
             } else {
                 current_block_44 = 4495394744059808450;
@@ -6156,7 +6156,7 @@ unsafe extern "C" fn dom_node_is_equal_node_common(
         return;
     }
     intern = php_dom_obj_from_obj((*node).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6167,7 +6167,7 @@ unsafe extern "C" fn dom_node_is_equal_node_common(
     otherp = (*((*intern).ptr as *mut php_libxml_node_ptr)).node;
     id = &raw mut (*execute_data).This;
     intern = php_dom_obj_from_obj((*id).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6286,7 +6286,7 @@ unsafe extern "C" fn dom_node_lookup_prefix(
         return;
     }
     intern = php_dom_obj_from_obj((*id).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6472,7 +6472,7 @@ pub unsafe extern "C" fn dom_locate_a_namespace(
     {
         node = xmlDocGetRootElement(node as xmlDocPtr as *const xmlDoc)
             as *const xmlNode;
-        if php_zend_type_core::ptr_is_absent(node.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_absent(node.is_null()) {
             return ::core::ptr::null::<::core::ffi::c_char>();
         }
         return dom_locate_a_namespace(node, prefix);
@@ -6520,8 +6520,8 @@ pub unsafe extern "C" fn zim_DOMNode_isDefaultNamespace(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -6535,7 +6535,7 @@ pub unsafe extern "C" fn zim_DOMNode_isDefaultNamespace(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_41 = 10399321362245223758;
             } else {
                 current_block_41 = 15089075282327824602;
@@ -6576,7 +6576,7 @@ pub unsafe extern "C" fn zim_DOMNode_isDefaultNamespace(
     }
     id = &raw mut (*execute_data).This;
     intern = php_dom_obj_from_obj((*id).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6636,8 +6636,8 @@ pub unsafe extern "C" fn zim_Dom_Node_isDefaultNamespace(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -6651,7 +6651,7 @@ pub unsafe extern "C" fn zim_Dom_Node_isDefaultNamespace(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_41 = 3160140712158701372;
             } else {
                 current_block_41 = 5601891728916014340;
@@ -6692,7 +6692,7 @@ pub unsafe extern "C" fn zim_Dom_Node_isDefaultNamespace(
     }
     id = &raw mut (*execute_data).This;
     intern = php_dom_obj_from_obj((*id).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6744,8 +6744,8 @@ pub unsafe extern "C" fn zim_DOMNode_lookupNamespaceURI(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_42: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -6759,7 +6759,7 @@ pub unsafe extern "C" fn zim_DOMNode_lookupNamespaceURI(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_42 = 14775119014532381840;
             } else {
                 current_block_42 = 5783071609795492627;
@@ -6798,7 +6798,7 @@ pub unsafe extern "C" fn zim_DOMNode_lookupNamespaceURI(
         return;
     }
     intern = php_dom_obj_from_obj((*id).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6938,7 +6938,7 @@ unsafe extern "C" fn dom_canonicalization(
         return
     }
     intern = php_dom_obj_from_obj((*id).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7314,7 +7314,7 @@ unsafe extern "C" fn dom_node_get_node_path(
     }
     id = &raw mut (*execute_data).This;
     intern = php_dom_obj_from_obj((*id).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7374,7 +7374,7 @@ pub unsafe extern "C" fn zim_DOMNode_getLineNo(
     }
     id = &raw mut (*execute_data).This;
     intern = php_dom_obj_from_obj((*id).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7427,8 +7427,8 @@ pub unsafe extern "C" fn zim_DOMNode_contains(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -7442,7 +7442,7 @@ pub unsafe extern "C" fn zim_DOMNode_contains(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_41 = 12381812505308290051;
             } else {
                 current_block_41 = 26972500619410423;
@@ -7499,7 +7499,7 @@ pub unsafe extern "C" fn zim_DOMNode_contains(
         return;
     }
     unused_intern = php_dom_obj_from_obj((*other).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*unused_intern).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*unused_intern).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7510,7 +7510,7 @@ pub unsafe extern "C" fn zim_DOMNode_contains(
     otherp = (*((*unused_intern).ptr as *mut php_libxml_node_ptr)).node;
     id = &raw mut (*execute_data).This;
     unused_intern = php_dom_obj_from_obj((*id).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*unused_intern).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*unused_intern).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7552,8 +7552,8 @@ pub unsafe extern "C" fn zim_Dom_Node_contains(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_43: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -7567,7 +7567,7 @@ pub unsafe extern "C" fn zim_Dom_Node_contains(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_43 = 14220266465818359136;
             } else {
                 current_block_43 = 26972500619410423;
@@ -7620,7 +7620,7 @@ pub unsafe extern "C" fn zim_Dom_Node_contains(
         return;
     }
     unused_intern = php_dom_obj_from_obj((*other).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*unused_intern).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*unused_intern).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7631,7 +7631,7 @@ pub unsafe extern "C" fn zim_Dom_Node_contains(
     otherp = (*((*unused_intern).ptr as *mut php_libxml_node_ptr)).node;
     id = &raw mut (*execute_data).This;
     unused_intern = php_dom_obj_from_obj((*id).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*unused_intern).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*unused_intern).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7672,8 +7672,8 @@ pub unsafe extern "C" fn zim_DOMNode_getRootNode(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_42: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -7688,7 +7688,7 @@ pub unsafe extern "C" fn zim_DOMNode_getRootNode(
         _optional = true;
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_42 = 6174974146017752131;
             } else {
                 current_block_42 = 4495394744059808450;
@@ -7728,7 +7728,7 @@ pub unsafe extern "C" fn zim_DOMNode_getRootNode(
     }
     id = &raw mut (*execute_data).This;
     intern = php_dom_obj_from_obj((*id).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7776,8 +7776,8 @@ unsafe extern "C" fn dom_node_compare_document_position(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_43: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -7791,7 +7791,7 @@ unsafe extern "C" fn dom_node_compare_document_position(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_43 = 14220266465818359136;
             } else {
                 current_block_43 = 26972500619410423;
@@ -7841,7 +7841,7 @@ unsafe extern "C" fn dom_node_compare_document_position(
     }
     id = &raw mut (*execute_data).This;
     this_intern = php_dom_obj_from_obj((*id).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*this_intern).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*this_intern).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7851,7 +7851,7 @@ unsafe extern "C" fn dom_node_compare_document_position(
     }
     this = (*((*this_intern).ptr as *mut php_libxml_node_ptr)).node;
     other_intern = php_dom_obj_from_obj((*node_zval).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*other_intern).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*other_intern).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,

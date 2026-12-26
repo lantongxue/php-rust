@@ -1721,7 +1721,7 @@ pub unsafe extern "C" fn zim_DOMDocumentFragment_appendXML(
         return;
     }
     intern = php_dom_obj_from_obj((*id).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,

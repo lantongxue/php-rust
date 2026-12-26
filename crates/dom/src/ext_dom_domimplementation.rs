@@ -1535,7 +1535,7 @@ pub unsafe extern "C" fn zim_Dom_Implementation_createDocumentType(
             ::core::ptr::null_mut::<xmlChar>()
         },
     );
-    if php_zend_type_core::ptr_is_absent(doctype.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(doctype.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return;
     }
@@ -1587,7 +1587,7 @@ pub unsafe extern "C" fn zim_DOMImplementation_createDocument(
     }
     if php_zend_type_core::ptr_is_present(node.is_null()) {
         doctobj = php_dom_obj_from_obj((*node).value.obj as *mut zend_object);
-        if php_zend_type_core::ptr_is_absent((*doctobj).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_absent((*doctobj).ptr.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1734,7 +1734,7 @@ pub unsafe extern "C" fn zim_Dom_Implementation_createDocument(
     }
     if php_zend_type_core::ptr_is_present(dtd.is_null()) {
         doctobj = php_dom_obj_from_obj((*dtd).value.obj as *mut zend_object);
-        if php_zend_type_core::ptr_is_absent((*doctobj).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_absent((*doctobj).ptr.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1754,7 +1754,7 @@ pub unsafe extern "C" fn zim_Dom_Implementation_createDocument(
     document = xmlNewDoc(
         b"1.0\0" as *const u8 as *const ::core::ffi::c_char as *mut xmlChar,
     );
-    if php_zend_type_core::ptr_is_absent(document.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(document.is_null()) {
         current_block = 10242585452487516661;
     } else {
         (*document).encoding = xmlStrdup(
@@ -1783,7 +1783,7 @@ pub unsafe extern "C" fn zim_Dom_Implementation_createDocument(
                     localname,
                     ::core::ptr::null::<xmlChar>(),
                 );
-                if php_zend_type_core::ptr_is_absent(element.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if php_zend_type_core::ptr_is_absent(element.is_null()) {
                     current_block = 10242585452487516661;
                 } else {
                     xmlFree
@@ -1862,7 +1862,7 @@ pub unsafe extern "C" fn zim_Dom_Implementation_createHTMLDocument(
         return;
     }
     let mut doc: xmlDocPtr = php_dom_create_html_doc();
-    if php_zend_type_core::ptr_is_absent(doc.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(doc.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return;
     }

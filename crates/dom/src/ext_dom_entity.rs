@@ -1885,7 +1885,7 @@ pub unsafe extern "C" fn dom_entity_public_id_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlEntityPtr = dom_object_get_node(obj) as xmlEntityPtr;
-    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -1914,7 +1914,7 @@ pub unsafe extern "C" fn dom_entity_system_id_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlEntityPtr = dom_object_get_node(obj) as xmlEntityPtr;
-    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -1943,7 +1943,7 @@ pub unsafe extern "C" fn dom_entity_notation_name_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlEntityPtr = dom_object_get_node(obj) as xmlEntityPtr;
-    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -1976,7 +1976,7 @@ pub unsafe extern "C" fn dom_entity_actual_encoding_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
-    if !dom_globals.suppress_warnings as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if !dom_globals.suppress_warnings {
         zend_error(
             E_DEPRECATED,
             b"Property DOMEntity::$actualEncoding is deprecated\0" as *const u8
@@ -1996,7 +1996,7 @@ pub unsafe extern "C" fn dom_entity_encoding_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
-    if !dom_globals.suppress_warnings as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if !dom_globals.suppress_warnings {
         zend_error(
             E_DEPRECATED,
             b"Property DOMEntity::$encoding is deprecated\0" as *const u8
@@ -2016,7 +2016,7 @@ pub unsafe extern "C" fn dom_entity_version_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
-    if !dom_globals.suppress_warnings as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if !dom_globals.suppress_warnings {
         zend_error(
             E_DEPRECATED,
             b"Property DOMEntity::$version is deprecated\0" as *const u8

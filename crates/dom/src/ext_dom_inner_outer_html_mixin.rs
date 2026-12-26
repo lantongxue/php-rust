@@ -3754,11 +3754,11 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) {
         current_block_11 = 16149848969199850203;
     } else {
         len = len.wrapping_add((*(*str).s).len);
-        if (len >= (*str).a) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if (len >= (*str).a) {
             current_block_11 = 16149848969199850203;
         } else {
             current_block_11 = 11050875288958768710;
@@ -3990,7 +3990,7 @@ unsafe extern "C" fn dom_element_html_fragment_serialize(
             b"UTF-8\0" as *const u8 as *const ::core::ffi::c_char,
             XML_SAVE_AS_XML as ::core::ffi::c_int,
         );
-        if php_zend_type_core::ptr_is_present(ctxt.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_present(ctxt.is_null()) {
             let mut handler: xmlCharEncodingHandlerPtr = xmlFindCharEncodingHandler(
                 b"UTF-8\0" as *const u8 as *const ::core::ffi::c_char,
             );
@@ -4007,7 +4007,7 @@ unsafe extern "C" fn dom_element_html_fragment_serialize(
                 &raw mut str as *mut ::core::ffi::c_void,
                 handler,
             );
-            if php_zend_type_core::ptr_is_present(out.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_present(out.is_null()) {
                 let mut private_data: *mut php_dom_private_data = php_dom_get_private_data(
                     obj,
                 ) as *mut php_dom_private_data;
@@ -4053,7 +4053,7 @@ pub unsafe extern "C" fn dom_element_inner_html_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut node: xmlNodePtr = dom_object_get_node(obj);
-    if php_zend_type_core::ptr_is_absent(node.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(node.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -4409,7 +4409,7 @@ unsafe extern "C" fn dom_xml_fragment_parsing_algorithm(
         0 as ::core::ffi::c_int,
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
-    if php_zend_type_core::ptr_is_absent(parser.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(parser.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return ::core::ptr::null_mut::<xmlNode>();
     }
@@ -4450,7 +4450,7 @@ unsafe extern "C" fn dom_xml_fragment_parsing_algorithm(
     }
     let mut doc: xmlDocPtr = (*parser).myDoc;
     xmlFreeParserCtxt(parser);
-    if php_zend_type_core::ptr_is_present(doc.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(doc.is_null()) {
         (*doc).dict = ::core::ptr::null_mut::<_xmlDict>();
         let mut document_element: xmlNodePtr = (*doc).children as xmlNodePtr;
         if php_zend_type_core::ptr_is_absent(document_element.is_null()) || php_zend_type_core::ptr_is_present((*document_element).next.is_null()) {
@@ -4466,7 +4466,7 @@ unsafe extern "C" fn dom_xml_fragment_parsing_algorithm(
         let mut fragment: xmlNodePtr = xmlNewDocFragment(
             (*context_node).doc as xmlDocPtr,
         );
-        if php_zend_type_core::ptr_is_present(fragment.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_present(fragment.is_null()) {
             let mut child: xmlNodePtr = (*document_element).children as xmlNodePtr;
             xmlSetTreeDoc(document_element, (*context_node).doc as xmlDocPtr);
             xmlAddChildList(fragment, child);
@@ -4520,7 +4520,7 @@ pub unsafe extern "C" fn dom_element_inner_html_write(
     mut newval: *mut zval,
 ) -> zend_result {
     let mut context_node: xmlNodePtr = dom_object_get_node(obj);
-    if php_zend_type_core::ptr_is_absent(context_node.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(context_node.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -4571,7 +4571,7 @@ pub unsafe extern "C" fn dom_element_outer_html_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut this: xmlNodePtr = dom_object_get_node(obj);
-    if php_zend_type_core::ptr_is_absent(this.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(this.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -4632,7 +4632,7 @@ pub unsafe extern "C" fn dom_element_outer_html_write(
     mut newval: *mut zval,
 ) -> zend_result {
     let mut this: xmlNodePtr = dom_object_get_node(obj);
-    if php_zend_type_core::ptr_is_absent(this.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(this.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -4662,7 +4662,7 @@ pub unsafe extern "C" fn dom_element_outer_html_write(
             ::core::ptr::null::<xmlChar>(),
         );
         created_parent = true_0 != 0;
-        if php_zend_type_core::ptr_is_absent(parent.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_absent(parent.is_null()) {
             php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
             return FAILURE;
         }

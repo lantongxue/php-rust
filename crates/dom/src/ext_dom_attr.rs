@@ -1780,7 +1780,7 @@ pub unsafe extern "C" fn dom_attr_name_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut attrp: xmlAttrPtr = dom_object_get_node(obj) as xmlAttrPtr;
-    if php_zend_type_core::ptr_is_absent(attrp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(attrp.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -1834,7 +1834,7 @@ pub unsafe extern "C" fn dom_attr_value_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut attrp: xmlNodePtr = dom_object_get_node(obj);
-    if php_zend_type_core::ptr_is_absent(attrp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(attrp.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -1847,7 +1847,7 @@ pub unsafe extern "C" fn dom_attr_value_write(
     mut newval: *mut zval,
 ) -> zend_result {
     let mut attrp: xmlAttrPtr = dom_object_get_node(obj) as xmlAttrPtr;
-    if php_zend_type_core::ptr_is_absent(attrp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(attrp.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -1876,7 +1876,7 @@ pub unsafe extern "C" fn dom_attr_owner_element_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
-    if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -1906,7 +1906,7 @@ pub unsafe extern "C" fn zim_DOMAttr_isId(
         return;
     }
     intern = php_dom_obj_from_obj((*execute_data).This.value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*intern).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,

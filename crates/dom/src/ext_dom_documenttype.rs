@@ -1965,11 +1965,11 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) {
         current_block_11 = 16149848969199850203;
     } else {
         len = len.wrapping_add((*(*str).s).len);
-        if (len >= (*str).a) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if (len >= (*str).a) {
             current_block_11 = 16149848969199850203;
         } else {
             current_block_11 = 11050875288958768710;
@@ -2095,7 +2095,7 @@ pub unsafe extern "C" fn dom_documenttype_name_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut dtdptr: xmlDtdPtr = dom_object_get_node(obj) as xmlDtdPtr;
-    if php_zend_type_core::ptr_is_absent(dtdptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(dtdptr.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -2120,7 +2120,7 @@ pub unsafe extern "C" fn dom_documenttype_entities_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut dtdptr: xmlDtdPtr = dom_object_get_node(obj) as xmlDtdPtr;
-    if php_zend_type_core::ptr_is_absent(dtdptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(dtdptr.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -2150,7 +2150,7 @@ pub unsafe extern "C" fn dom_documenttype_notations_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut dtdptr: xmlDtdPtr = dom_object_get_node(obj) as xmlDtdPtr;
-    if php_zend_type_core::ptr_is_absent(dtdptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(dtdptr.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -2180,7 +2180,7 @@ pub unsafe extern "C" fn dom_documenttype_public_id_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut dtdptr: xmlDtdPtr = dom_object_get_node(obj) as xmlDtdPtr;
-    if php_zend_type_core::ptr_is_absent(dtdptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(dtdptr.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -2209,7 +2209,7 @@ pub unsafe extern "C" fn dom_documenttype_system_id_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut dtdptr: xmlDtdPtr = dom_object_get_node(obj) as xmlDtdPtr;
-    if php_zend_type_core::ptr_is_absent(dtdptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(dtdptr.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -2238,7 +2238,7 @@ pub unsafe extern "C" fn dom_documenttype_internal_subset_read(
     mut retval: *mut zval,
 ) -> zend_result {
     let mut dtdptr: xmlDtdPtr = dom_object_get_node(obj) as xmlDtdPtr;
-    if php_zend_type_core::ptr_is_absent(dtdptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(dtdptr.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }

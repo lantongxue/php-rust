@@ -1489,7 +1489,7 @@ unsafe extern "C" fn php_dom_next_in_tree_order(
             if nodep == basep {
                 return ::core::ptr::null_mut::<xmlNode>();
             }
-            if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     b"Current node in traversal is not in the document. Please report this as a bug in php-src.\0"
@@ -2099,7 +2099,7 @@ pub unsafe extern "C" fn php_dom_create_obj_map(
     (*mapptr).handler = handler;
     (*mapptr).baseobj = basenode;
     (*mapptr).c2rust_unnamed.ht = ht as *mut xmlHashTable;
-    if php_zend_type_core::ptr_is_present(doc.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(doc.is_null()) {
         (*mapptr).dict = (*doc).dict as xmlDictPtr;
         xmlDictReference((*doc).dict as xmlDictPtr);
     }
@@ -2156,7 +2156,7 @@ pub unsafe extern "C" fn php_dom_obj_map_get_item_into_zval(
     mut index: zend_long,
     mut return_value: *mut zval,
 ) {
-    if php_zend_type_core::ptr_is_present(objmap.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(objmap.is_null()) {
         (*(*objmap).handler)
             .get_item
             .expect(

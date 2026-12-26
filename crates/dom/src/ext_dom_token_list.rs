@@ -2358,7 +2358,7 @@ pub unsafe extern "C" fn dom_ordered_set_all_contained(
                 length,
             );
             zv = zend_hash_str_find(token_set, lc_str, length) as *mut zval;
-            if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if use_heap {
                 _efree(lc_str as *mut ::core::ffi::c_void);
             }
         } else {
@@ -2743,7 +2743,7 @@ pub unsafe extern "C" fn dom_token_list_ctor(
 pub unsafe extern "C" fn dom_token_list_free_obj(mut object: *mut zend_object) {
     let mut intern: *mut dom_token_list_object = php_dom_token_list_from_obj(object);
     zend_object_std_dtor(object);
-    if php_zend_type_core::ptr_is_present((*intern).dom.ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present((*intern).dom.ptr.is_null()) {
         let mut node: xmlNodePtr = dom_token_list_get_element(intern) as xmlNodePtr;
         if php_libxml_decrement_node_ptr_ref(
             (*intern).dom.ptr as *mut php_libxml_node_ptr,
@@ -2861,7 +2861,7 @@ pub unsafe extern "C" fn dom_token_list_read_dimension(
         offset,
         &raw mut failed,
     );
-    if failed as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if failed {
         zend_illegal_container_offset((*(*object).ce).name, offset, type_0);
         return ::core::ptr::null_mut::<zval>();
     } else {
@@ -2880,7 +2880,7 @@ pub unsafe extern "C" fn dom_token_list_has_dimension(
         offset,
         &raw mut failed,
     );
-    if failed as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if failed {
         zend_illegal_container_offset((*(*object).ce).name, offset, BP_VAR_IS);
         return 0 as ::core::ffi::c_int;
     } else {
@@ -2993,8 +2993,8 @@ pub unsafe extern "C" fn zim_Dom_TokenList_item(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -3008,7 +3008,7 @@ pub unsafe extern "C" fn zim_Dom_TokenList_item(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_41 = 14447253356787937536;
             } else {
                 current_block_41 = 12124785117276362961;
@@ -3074,8 +3074,8 @@ pub unsafe extern "C" fn zim_Dom_TokenList_contains(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -3089,7 +3089,7 @@ pub unsafe extern "C" fn zim_Dom_TokenList_contains(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_41 = 14447253356787937536;
             } else {
                 current_block_41 = 12124785117276362961;
@@ -3218,8 +3218,8 @@ pub unsafe extern "C" fn zim_Dom_TokenList_add(
     let mut _dummy: bool = false;
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -3299,8 +3299,8 @@ pub unsafe extern "C" fn zim_Dom_TokenList_remove(
     let mut _dummy: bool = false;
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -3382,8 +3382,8 @@ pub unsafe extern "C" fn zim_Dom_TokenList_toggle(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_71: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -3397,7 +3397,7 @@ pub unsafe extern "C" fn zim_Dom_TokenList_toggle(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_71 = 8834769789432328951;
             } else {
                 current_block_71 = 13797916685926291137;
@@ -3523,8 +3523,8 @@ pub unsafe extern "C" fn zim_Dom_TokenList_replace(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_70: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -3538,7 +3538,7 @@ pub unsafe extern "C" fn zim_Dom_TokenList_replace(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_70 = 9437375157805982253;
             } else {
                 current_block_70 = 12124785117276362961;
@@ -3664,8 +3664,8 @@ pub unsafe extern "C" fn zim_Dom_TokenList_supports(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_41: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -3679,7 +3679,7 @@ pub unsafe extern "C" fn zim_Dom_TokenList_supports(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_41 = 14447253356787937536;
             } else {
                 current_block_41 = 12124785117276362961;

@@ -2667,11 +2667,11 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) {
         current_block_11 = 16149848969199850203;
     } else {
         len = len.wrapping_add((*(*str).s).len);
-        if (len >= (*str).a) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if (len >= (*str).a) {
             current_block_11 = 16149848969199850203;
         } else {
             current_block_11 = 11050875288958768710;
@@ -2819,7 +2819,7 @@ unsafe extern "C" fn php_dom_next_in_tree_order(
             if nodep == basep {
                 return ::core::ptr::null_mut::<xmlNode>();
             }
-            if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     b"Current node in traversal is not in the document. Please report this as a bug in php-src.\0"
@@ -2920,7 +2920,7 @@ pub unsafe extern "C" fn zim_Dom_XMLDocument_createEmpty(
         return;
     }
     let mut lxml_doc: xmlDocPtr = xmlNewDoc(version as *const xmlChar);
-    if php_zend_type_core::ptr_is_absent(lxml_doc.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(lxml_doc.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return;
     } else {
@@ -3168,7 +3168,7 @@ unsafe extern "C" fn php_new_dom_dump_node_to_str_ex(
         encoding,
         XML_SAVE_AS_XML as ::core::ffi::c_int | options,
     );
-    if php_zend_type_core::ptr_is_present(ctxt.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(ctxt.is_null()) {
         let mut handler: xmlCharEncodingHandlerPtr = xmlFindCharEncodingHandler(
             encoding,
         );
@@ -3185,7 +3185,7 @@ unsafe extern "C" fn php_new_dom_dump_node_to_str_ex(
             &raw mut str as *mut ::core::ffi::c_void,
             handler,
         );
-        if php_zend_type_core::ptr_is_present(out.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_present(out.is_null()) {
             status = dom_xml_serialize(
                 ctxt,
                 out,
@@ -3261,7 +3261,7 @@ pub unsafe extern "C" fn php_new_dom_dump_node_to_file(
         encoding,
         XML_SAVE_AS_XML as ::core::ffi::c_int,
     );
-    if php_zend_type_core::ptr_is_present(ctxt.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(ctxt.is_null()) {
         status = dom_xml_serialize(
             ctxt,
             out,

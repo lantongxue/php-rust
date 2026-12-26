@@ -1235,7 +1235,7 @@ unsafe extern "C" fn php_dom_next_in_tree_order(
             if nodep == basep {
                 return ::core::ptr::null_mut::<xmlNode>();
             }
-            if php_zend_type_core::ptr_is_absent(nodep.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     b"Current node in traversal is not in the document. Please report this as a bug in php-src.\0"
@@ -1681,7 +1681,7 @@ pub unsafe extern "C" fn php_dom_ensure_templated_content(
     );
     if php_zend_type_core::ptr_is_absent(result.is_null()) {
         result = xmlNewDocFragment((*template_node).doc as xmlDocPtr);
-        if php_zend_type_core::ptr_is_present(result.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_present(result.is_null()) {
             (*result).parent = template_node as *mut _xmlNode;
             dom_add_element_ns_hook(private_data, template_node);
             php_dom_add_templated_content(

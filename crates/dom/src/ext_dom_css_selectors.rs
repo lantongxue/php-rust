@@ -2111,7 +2111,7 @@ unsafe extern "C" fn dom_parse_selector(
             as *const lxb_char_t,
         (*selectors_str).len,
     );
-    if php_zend_type_core::ptr_is_absent(list.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(list.is_null()) {
         let mut nr_of_messages: size_t = lexbor_array_obj_length(
             &raw mut (*(*parser).log).messages,
         );
@@ -2236,7 +2236,7 @@ unsafe extern "C" fn dom_query_selector_common(
         options,
         intern,
     );
-    if php_zend_type_core::ptr_is_absent(list.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(list.is_null()) {
         status = LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
     } else {
         status = lxb_selectors_find(&raw mut selectors, root, list, cb, ctx);
@@ -2312,7 +2312,7 @@ unsafe extern "C" fn dom_query_matches(
         LXB_SELECTORS_OPT_MATCH_FIRST,
         intern,
     );
-    if php_zend_type_core::ptr_is_absent(list.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(list.is_null()) {
         status = LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
     } else {
         status = lxb_selectors_match_node(
@@ -2400,7 +2400,7 @@ unsafe extern "C" fn dom_query_closest(
         LXB_SELECTORS_OPT_MATCH_FIRST,
         intern,
     );
-    if php_zend_type_core::ptr_is_present(list.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(list.is_null()) {
         let mut current: *const xmlNode = root;
         while php_zend_type_core::ptr_is_present(current.is_null()) {
             let mut ctx: dom_query_selector_matches_ctx = dom_query_selector_matches_ctx {
@@ -2558,7 +2558,7 @@ pub unsafe extern "C" fn dom_element_closest(
         intern,
         selectors_str,
     );
-    if php_zend_type_core::ptr_is_present(result.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_present(result.is_null()) {
         php_dom_create_object(result as xmlNodePtr, return_value, intern);
     }
 }

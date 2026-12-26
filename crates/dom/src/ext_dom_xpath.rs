@@ -2821,11 +2821,11 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*str).s.is_null()) {
         current_block_11 = 16149848969199850203;
     } else {
         len = len.wrapping_add((*(*str).s).len);
-        if (len >= (*str).a) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if (len >= (*str).a) {
             current_block_11 = 16149848969199850203;
         } else {
             current_block_11 = 11050875288958768710;
@@ -3120,7 +3120,7 @@ unsafe extern "C" fn dom_xpath_proxy_factory(
 unsafe extern "C" fn dom_xpath_ext_fetch_intern(
     mut ctxt: xmlXPathParserContextPtr,
 ) -> *mut dom_xpath_object {
-    if !zend_is_executing() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if !zend_is_executing() {
         (*__xmlGenericError())
             .expect(
                 "non-null function pointer",
@@ -3133,7 +3133,7 @@ unsafe extern "C" fn dom_xpath_ext_fetch_intern(
     }
     let mut intern: *mut dom_xpath_object = (*(*ctxt).context).userData
         as *mut dom_xpath_object;
-    if php_zend_type_core::ptr_is_absent(intern.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         (*__xmlGenericError())
             .expect(
                 "non-null function pointer",
@@ -3246,7 +3246,7 @@ unsafe extern "C" fn dom_xpath_construct(
         return;
     }
     docobj = php_dom_obj_from_obj((*doc).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*docobj).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent((*docobj).ptr.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3332,7 +3332,7 @@ pub unsafe extern "C" fn dom_xpath_document_read(
     if php_zend_type_core::ptr_is_present(ctx.is_null()) {
         docp = (*ctx).doc as *mut xmlDoc;
     }
-    if php_zend_type_core::ptr_is_absent(docp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if php_zend_type_core::ptr_is_absent(docp.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
@@ -3477,7 +3477,7 @@ unsafe extern "C" fn php_xpath_eval(
     }
     if php_zend_type_core::ptr_is_present(context.is_null()) {
         nodeobj = php_dom_obj_from_obj((*context).value.obj as *mut zend_object);
-        if php_zend_type_core::ptr_is_absent((*nodeobj).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_absent((*nodeobj).ptr.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3780,8 +3780,8 @@ pub unsafe extern "C" fn zim_DOMXPath_registerPhpFunctions(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_43: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -3796,7 +3796,7 @@ pub unsafe extern "C" fn zim_DOMXPath_registerPhpFunctions(
         _optional = true;
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_43 = 10399321362245223758;
             } else {
                 current_block_43 = 224731115979188411;
@@ -3908,8 +3908,8 @@ pub unsafe extern "C" fn zim_DOMXPath_registerPhpFunctionNS(
     let mut _optional: bool = false;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_103: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -3923,7 +3923,7 @@ pub unsafe extern "C" fn zim_DOMXPath_registerPhpFunctionNS(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_103 = 11865390570819897086;
             } else {
                 current_block_103 = 12147880666119273379;
@@ -4099,7 +4099,7 @@ pub unsafe extern "C" fn zim_DOMXPath_quote(
             false_0 != 0,
             true_0 != 0,
         ) as *mut zend_string;
-        if php_zend_type_core::ptr_is_absent(output.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_absent(output.is_null()) {
             return;
         }
         *(&raw mut (*output).val as *mut ::core::ffi::c_char)
@@ -4132,7 +4132,7 @@ pub unsafe extern "C" fn zim_DOMXPath_quote(
             false_0 != 0,
             true_0 != 0,
         ) as *mut zend_string;
-        if php_zend_type_core::ptr_is_absent(output_0.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::ptr_is_absent(output_0.is_null()) {
             return;
         }
         *(&raw mut (*output_0).val as *mut ::core::ffi::c_char)
