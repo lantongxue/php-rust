@@ -10,10 +10,30 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-26，第 622 轮）
+## 当前状态（2026-12-26，第 623 轮）
 
-- 第 622 轮完成：**igbinary +
-  msgpack 序列化扩展落地**。
+- 第 623 轮完成：**redis
+  igbinary/msgpack 序列化路径
+  启用 + WordPress 剩余组**。
+  redis 带 HAVE_REDIS_IGBINARY/
+  HAVE_REDIS_MSGPACK：常量
+  SERIALIZER_IGBINARY=2/
+  MSGPACK=3、setOption、
+  serialize/unserialize、模块
+  依赖与 --ri 可用序列化列表
+  与 C 版逐字节一致；真实
+  redis-server 上五种
+  serializer 往返原始字节
+  双边一致，redis 套件双边
+  268 过/52 跳全过。WordPress
+  html-api-web-platform-tests
+  双边同为 1,725 测试/449 跳
+  全过；oembed-headers Rust
+  develop 模式 1 过，C 版因
+  子进程未加载 xdebug 跳过
+  （在场差异）。第 622 轮
+  **igbinary + msgpack
+  序列化扩展落地**。
   igbinary 3.2.18-dev（3 TU，
   4,606 行 C）与 msgpack 3.0.1
   （5 TU，2,959 行 C）c2rust
@@ -24,13 +44,6 @@
   `--ri` 与 C 版逐字节一致，
   `--re` 仅模块号差（C 版
   oracle 无 xdebug/event）。
-  redis 的 igbinary/msgpack
-  序列化路径仍未启用
-  （crates/redis 未带
-  HAVE_REDIS_IGBINARY/
-  HAVE_REDIS_MSGPACK 翻译，
-  与 oracle 探针构建一致，
-  另轮重译才亮）。
 - **套件对比**（VPS，run-tests
   双边）：igbinary 193 个
   C 版 173 过/20 跳/0 失败，
@@ -53,10 +66,11 @@
   真跑。oracle-main 已加
   igbinary/msgpack .so。
 - **构建验证在香港 VPS**：本地
-  测试 1,249/1,252（3 失败为
-  cli-server 文案、enchant
-  provider 顺序、reflection
-  既有）。VPS 盘剩约 9.5G/39G。
+  测试首跑 1,248/1,253
+  （cli-server 文案、enchant、
+  reflection 既有 + round525
+  期望更新 + Date 秒抖动）。
+  VPS 盘剩约 8.5G/39G。
 - .phpt 对比组 **22,765 /
   22,804**，未覆盖 **39**
   （com_dotnet 明确不做）。
@@ -141,9 +155,8 @@ C 版为 php-src 8.5.15-dev + 同组 PECL，Rust 版 8.5.14-dev
   未译（非 ZTS 构建不引用）。
 - **com_dotnet 明确不做**（Windows-only）：其 39 个 .phpt
   在台账记为明确不做，原版覆盖封顶 22,765/22,804。
-- **phpser 序列化扩展缺失**；igbinary/msgpack 本身已
-  落地，但 redis 的 igbinary/msgpack 序列化路径未启用
-  （crates/redis 未带对应宏翻译），另轮重译才亮。
+- **phpser 序列化扩展缺失**；igbinary/msgpack 本身与
+  redis 序列化路径均已落地（第 622/623 轮）。
 - **swoole 不实现**（既定决定）：硬依赖 ext-swoole 的项目
   不在支持范围。
 - **性能**：CLI 无 JIT 时 VM 绑定工作慢 1.7–2.3 倍；
