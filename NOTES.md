@@ -24766,3 +24766,45 @@ not refreshed.
 Push scope: Rust src (harness, zend_API,
 zend_constants, zend_compile), crates/ext phar,
 README, NOTES.
+
+Round 621 (2026-12-26): release-preparation remainder
+(user decision 2026-12-26: benchmark and PHP-community
+release preparation after event; R619 benchmark, R620
+per-request overhead, this round docs). README accuracy
+audit and rewrite: landed list updated to 73 modules
+(OPcache JIT truly enabled, Xdebug, event; stale
+"JIT still blocked" text removed), new performance
+summary section (R619/R620 measured numbers), known
+gaps list (ZTS/tls untranslated, com_dotnet explicitly
+not done, igbinary/msgpack/phpser missing, swoole not
+implemented, -S remaining overhead 1.69ms/req and
+50-66% throughput, CLI no-JIT 1.7-2.3x slower,
+phpinfo (php-rust) display identifier, 8.5.14-dev
+snapshot vs 8.5.15-dev oracle), release-notes draft
+section in README, build section completed with the
+full dependency list (apt dev packages, DBA compat
+symlinks, PCRE2 10.44 source build into ~/.local/pcre2,
+Rust 1.99, no llvm/clang needed to build).
+Clean-clone build measured on the VPS under the shared
+lock (queued behind pure line): git clone --depth 1 of
+github main at R620 943a883, 12s, 349M tree; cargo
+build --release -j8 four binaries 952s exit 0, target
+1.1G, php binary 42.5MB; php -v 8.5.14-dev (NTS),
+php -m 79 lines (73 modules, Zend Modules Xdebug +
+Zend OPcache), php --info shows 8.5.14-dev (php-rust),
+PHP_VERSION/phpversion() plain 8.5.14-dev,
+extension_loaded xdebug/event both true, ldd 101 libs.
+Clone directory left on VPS for locked cleanup when no
+build runs (disk 8.0G free/39G after validation).
+Validation r621 full (docs-only change, sync queued
+behind pure line): build-php 950s (tree resync),
+local tests 1248/1251 (A 820/823, B 339/339, small
+89/89; 3 fails cli-server wording, enchant provider
+order, reflection, same list), phpt merge 22765/22804
+oracle 20879/375/1511 rust 20875/379 rust-only 9
+(fixed 7 + pcntl_exec_2 + proc_open_array flake,
+in/out empty vs r620c), oracle-only 5, both-fail 370.
+Queue: igbinary/msgpack -> ZTS/WordPress remaining
+groups -> framework benchmark. php-test refresh
+cancelled, not refreshed.
+Push scope: README, NOTES only.
