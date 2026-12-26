@@ -6418,6 +6418,12 @@ pub unsafe fn request_startup() {
         );
         assert_eq!(result, zi::SUCCESS);
         xdebug_lib::xdebug_library_zend_startup();
+        // Round 616: xdebug_zend_startup also runs
+        // xdebug_debugger_zend_startup, which hooks
+        // sapi_module.ub_write for DBGp stdout stream
+        // redirection (debugger.c); without it the stdout
+        // command had no effect (bug00790 et al).
+        php_c2rust_xdebug::ext_xdebug_debugger_debugger::xdebug_debugger_zend_startup();
         xdebug::zend_xdebug_initialised = 1;
         xdebug_base::xdebug_base_post_startup();
     });
@@ -7972,11 +7978,20 @@ unsafe extern "C" fn cli_error_cb(
     // the type is in EG(error_reporting) (or is a core error). Without
     // this, `@` and error_reporting(0) suppress nothing: lcg_value()
     // printed 200 deprecations the oracle suppresses.
-    if (ea::executor_globals.error_reporting & type_) == 0
-        && (type_ & (z::E_CORE_ERROR | z::E_CORE_WARNING)) == 0
-    {
-        return;
-    }
+    // Round 617: this gate must NOT return early either (same class
+    // as the round-68 display_errors gate below). C's gate
+    // (main/main.c:1434) only skips the display/log block; the fatal
+    // tail ("Bail out if we can't recover") runs unconditionally.
+    // The old `return` swallowed fatals raised while
+    // error_reporting=0 — xdebug_do_eval sets exactly that around
+    // zend_eval_string, so a DBGp eval of isset($this->a[0]::class)
+    // (E_COMPILE_ERROR via zend_error_noreturn) returned from here
+    // and hit zend_error_noreturn's abort() instead of bailing out
+    // to xdebug's zend_first_try catch (Xdebug bug02381, the last
+    // 895-suite difference). Gate the log and show blocks on
+    // `reported` instead; the fatal tail below runs regardless.
+    let reported = (ea::executor_globals.error_reporting & type_) != 0
+        || (type_ & (z::E_CORE_ERROR | z::E_CORE_WARNING)) != 0;
     // Round 17: the other half of php_error_cb's gate (main/main.c
     // 1366-1545): display only when display_errors is on, and log to
     // the SAPI log when log_errors is on. display_errors is a uint8
@@ -8088,7 +8103,8 @@ unsafe extern "C" fn cli_error_cb(
     // Round 71: the log half of C's gate also needs `display`
     // (see the Round 71 note at the store above): a repeated
     // error is neither displayed nor logged.
-    if display
+    if reported
+        && display
         && (log_errors
             || (!mm::php_get_module_initialized()
                 && (!mm::core_globals.display_startup_errors || crate::zend_type_core::value_is_zero(display_errors))))
@@ -8155,7 +8171,8 @@ unsafe extern "C" fn cli_error_cb(
     // Round 71: `show` also needs `display` (repeated errors
     // are dropped before display — see the Round 71 note at the
     // store above).
-    let show = display
+    let show = reported
+        && display
         && crate::zend_type_core::value_is_nonzero(display_errors)
         && ((mm::php_get_module_initialized() && !mm::core_globals.during_request_startup)
             || mm::core_globals.display_startup_errors);

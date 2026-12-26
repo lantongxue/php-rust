@@ -9,10 +9,9 @@
 //! Own crate at opt-level 0 like crates/apcu. Round 610
 //! registers the module entry (observer/execute_ex/compile_file
 //! hooks from base.c wired in the harness); coverage landed round 612, tracing round 613,
-//! profiler+gcstats round 614; debugger submodule is not yet
-//! translated: their PHP functions are loud abort stubs and
-//! lifecycle/hook stubs are recorded no-ops in deferred.rs,
-//! never claimed working. See NOTES round 610.
+//! profiler+gcstats round 614; debugger chunk 1 round 615
+//! and handler_dbgp round 616 complete the debugger
+//! submodule; deferred.rs is now an empty shell. See NOTES.
 #![allow(dead_code, non_camel_case_types, non_snake_case,
         non_upper_case_globals, unused_assignments, unused_mut,
         unused_imports, unused_variables, clippy::all)]
@@ -64,3 +63,8 @@ pub mod ext_xdebug_tracing_trace_computerized;
 pub mod ext_xdebug_tracing_trace_flamegraph;
 pub mod ext_xdebug_profiler_profiler;
 pub mod ext_xdebug_gcstats_gc_stats;
+pub mod ext_xdebug_debugger_com;
+pub mod ext_xdebug_debugger_debugger;
+pub mod ext_xdebug_debugger_handlers;
+pub mod ext_xdebug_debugger_ip_info;
+pub mod ext_xdebug_debugger_handler_dbgp;

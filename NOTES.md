@@ -24357,3 +24357,167 @@ eval test vs C oracle, user 2026-12-25),
 then event. php-test refresh cancelled, not
 refreshed.
 Push scope: Rust src, README, NOTES.
+
+Round 615: Xdebug debugger chunk 1. com.c (857),
+debugger.c (1279), handlers.c (85), ip_info.c
+(290) = 2511 C lines c2rust into crates/xdebug
+(4 modules, 11012 Rust lines), three parallel
+parts, export audit vs gcc .o nm exact (12+29+5+3
+= 49, no drops, no hand restores). All 21
+deferred stubs replaced by real bodies (4 zif
+functions incl. xdebug_break/connect_to_client/
+is_debugger_active/notify, 17 lifecycle/hooks).
+Remaining handler_dbgp.c (3296 lines) not yet
+translated: xdebug_handler_dbgp table (10 slots)
+in deferred.rs is loud abort functions, never
+claimed working. gdb DBGp breakpoint/step/
+variable/eval acceptance (user 2026-12-25) NOT
+done this round, runs with handler_dbgp chunk
+next round, recorded honestly. e2e round615:
+debug mode, no client, active-no connect-ok
+notify-no break-no, byte-identical stdout/exit
+vs C oracle on VPS (stderr connect-failure
+notice both sides). VPS validation: r615 first
+build failed (fn pointer cast to usize in const
+static, 10 errors, recorded), fixed to fn
+pointer array; r615b build 102s, local tests
+1241/1245 (A 813/817 incl round615, B 339/339,
+small 89/89; 4 fails cli-server wording,
+enchant provider order, reflection, R65
+head-size flake first run kept), phpt merge
+22765/22804 oracle 20879/375/1511 rust
+20875/379 rust-only 9 (fixed 7 + pcntl_exec_2
++ proc_open_array flake; arginfo presence out
+vs r614c), oracle-only 5, both-fail 370.
+Xdebug 895: oracle 780/111/4, rust 541/111/243,
+diff 239 all debugger (was diff 261).
+VPS disk 8.3G free. Next: handler_dbgp.c + gdb
+DBGp breakpoint/step/variable/eval vs C oracle,
+then event. php-test refresh cancelled, not
+refreshed.
+Push scope: Rust src, README, NOTES.
+Round 616: Xdebug handler_dbgp.c (3296 C
+lines) c2rust into crates/xdebug
+(ext_xdebug_debugger_handler_dbgp, 14414
+Rust lines), debugger submodule complete,
+deferred.rs placeholder table removed (empty
+shell). Export audit vs gcc handler_dbgp.o
+exact (10 T + 5 D incl. xdebug_handler_dbgp
+table), no drops, no hand restores; one
+va_arg site converted via VaListImpl::
+from_va_list in cleanup. Harness fix:
+xdebug_debugger_zend_startup now called in
+XDEBUG_ZEND_STARTUP Once (xdebug_zend_startup
+parity), hooking sapi_module.ub_write for
+DBGp stdout stream redirection; without it
+stdout command was inert (bug00790-001/002,
+bug02326, skip-single-line). e2e round616
+no-client debugger inactive byte-parity.
+gdb DBGp acceptance (user 2026-12-25) done
+on VPS: DBGp client same scenario both
+sides, line breakpoint hit at compute:16,
+stack/context/property ($sum=15), eval
+$a+$b+$sum=30, step_over ($product=50),
+step_out, step_into helper, step_over,
+step_out, breakpoint_remove, run to
+xdebug_break pause (next statement line 40
+both sides), context $total=63
+$message=HELLO WORLD, eval
+$total+$result=128, detach; 21/21 checks
+both sides, normalized records byte-
+identical, php exit 0 both, stdout
+result=65/message/total=63/done. gdb
+15.1 launch-dbgp both sides exited
+normally with main breakpoint + bt;
+attach-dbgp to breakpoint-paused process
+both sides bt through xdebug_dbgp_cmdloop
+/ xdebug_dbgp_breakpoint (rust frames
+php_c2rust_xdebug::...handler_dbgp),
+gdb attach exit 0, session completed.
+First script run recorded honestly:
+xdebug_break lineno expectation 37 vs
+actual 40 both sides + client summary
+KeyError, script fixed and rerun clean;
+only normalized diff was breakpoint id pid
+in sent line, sanitized, rerun diff 0.
+VPS validation: r616 build 100s, local
+tests 1243/1246 (A 815/818 incl round616,
+B 339/339, small 89/89; 3 fails cli-server
+wording, enchant provider order,
+reflection), phpt 19 chunks 1155s merge
+22765/22804 oracle 20880/375/1510 rust
+20876/379 rust-only 9 (fixed 7 +
+pcntl_exec_2 + proc_open_array flake,
+in/out empty vs r615b), oracle-only 5,
+both-fail 370. Xdebug 895 then rust
+775/111/9 diff 5 (4 stdout stream +
+bug02381). After ub_write hook fix r616b
+build 94s, local tests 1242/1246 (A
+814/818; same 3 + R65 head-size flake
+first run kept; local polling killed by
+runtime restart, numbers from VPS log),
+phpt chunks 1144s merge identical
+rust-only 9 in/out empty. Xdebug 895
+final: oracle 780/111/4 (ctrl-socket env
+fails), rust 779/111/5, diff 1
+(bug02381 eval ::class disconnects,
+next Xdebug closing round). VPS disk:
+old validate-main dirs cleaned under lock
+9.6G -> 17G free, 15G after r616b.
+Next: Xdebug closing (bug02381), then
+event. php-test refresh cancelled, not
+refreshed.
+Push scope: Rust src, README, NOTES.
+
+
+Round 617 (2026-12-26): Xdebug closing (bug02381) + PECL
+event 4.0.2 chunk 1. bug02381 root cause: harness
+cli_error_cb round-16 error_reporting gate returned early,
+swallowing php_error_cb's fatal tail (C main/main.c:1434
+gate only skips display/log; bailout tail unconditional,
+same class as round-68 display_errors gate). xdebug_do_eval
+sets EG(error_reporting)=0 around zend_eval_string, so DBGp
+eval isset($this->a[0]::class) E_COMPILE_ERROR via
+zend_error_noreturn returned from the cb and hit its
+abort() (SIGABRT, gdb bt zend_error_noreturn_unchecked <-
+zend_compile_isset_or_empty <- xdebug_do_eval) instead of
+bailing to the zend_first_try catch. Fix: gate log/show
+blocks on `reported`, fatal tail unconditional. Minimal
+repro: DBGp eval isset(1) also disconnected, parse errors
+and runtime fatals were fine. Xdebug 895 retest on VPS:
+oracle 780 pass/111 skip/4 fail (ctrl-socket env), rust
+780/111/4, diff 0. Event inventory (event-ext 6b428cc):
+11529 C/H lines, 16 TUs, 13 classes, 168 methods, 129
+class-constant registrations, 0 ini, 61 phpt; config.m4
+defaults core+extra+openssl+sockets, pthreads/debug/ns
+off. VPS oracle: libevent-dev 2.1.12 installed, event.so
+built via php-prefix phpize, --ri event 4.0.2 sockets/
+extra/openssl enabled, 61 phpt oracle 55 pass/6 skip/0
+fail (win32/pre-8.2/ssl/socket skips). Chunk 1: src/fe.c
+30 + src/pe.c 340 + src/util.c 229 +
+classes/event_config.c 166 + classes/event_util.c 279 =
+1044 C lines c2rust into new crates/event (pe 2309, util
+2599, event_config 1228, event_util 1806 Rust lines; fe
+includes-only placeholder; 23 exports 1:1 vs gcc nm, no
+dropped bodies). Deferred loud stubs: php_event_get_
+exception, php_event_buffer_ce (php_event.c),
+_ssl_ctx_set_local_cert/private_key (ssl_context.c).
+Wiring: workspace member + dep + opt0 profile, pub use in
+src/lib.rs, build.rs links event_core/event_extra/
+event_openssl; module entry not registered,
+extension_loaded('event') false (e2e round617 asserts
+fatal-under-error_reporting(0) exit 255 no display plus
+xdebug-yes/event-no). Remaining event 8036 C lines
+(php_event.c 1463 + 10 classes TUs). VPS validation r617
+(lock wait 0): build 100s, local tests 1244/1247 (A
+816/819 incl round617, B 339/339, small 89/89; 3 fails
+cli-server wording, enchant provider order, reflection,
+same list as r616), phpt 19 chunks 1153s merge
+22765/22804 oracle 20880/375/1510 rust 20876/379
+rust-only 9 (fixed 7 + pcntl_exec_2 + proc_open_array
+flake, in/out empty vs r616b), oracle-only 5, both-fail
+370. VPS disk 13G free/39G (target 4.3G). Next: event
+remaining chunks. php-test refresh cancelled, not
+refreshed.
+Push scope: Rust src, crates/event, Cargo.toml/lock,
+build.rs, README, NOTES.
