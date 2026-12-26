@@ -681,18 +681,7 @@ pub struct zend_attribute_arg {
     pub value: zval,
 }
 pub type zend_attribute = _zend_attribute;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_attribute {
-    pub name: *mut zend_string,
-    pub lcname: *mut zend_string,
-    pub validation_error: *mut zend_string,
-    pub flags: uint32_t,
-    pub lineno: uint32_t,
-    pub offset: uint32_t,
-    pub argc: uint32_t,
-    pub args: [zend_attribute_arg; 1],
-}
+pub type _zend_attribute = php_zend_layout::ZendAttribute<zend_string, zend_attribute_arg>;
 pub const _ZEND_TYPE_NAME_BIT: ::core::ffi::c_uint =
     (1 as ::core::ffi::c_uint) << 24 as ::core::ffi::c_int;
 pub const _ZEND_TYPE_LIST_BIT: ::core::ffi::c_uint =
