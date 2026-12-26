@@ -1,0 +1,13 @@
+[package]
+name = "php-c2rust-igbinary"
+version = "0.1.0"
+edition = "2021"
+description = "Round-622 PECL igbinary 3.2.18-dev translation (3 TUs, c2rust); own crate like crates/event"
+license = "BSD-3-Clause"
+
+[lib]
+name = "php_c2rust_igbinary"
+path = "src/lib.rs"
+
+[dependencies]
+libc = "0.2"

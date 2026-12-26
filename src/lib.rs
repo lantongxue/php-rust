@@ -157,6 +157,8 @@ pub use php_c2rust_uriparser;
 pub use php_c2rust_lexbor_html;
 pub use php_c2rust_xdebug;
 pub use php_c2rust_event;
+pub use php_c2rust_igbinary;
+pub use php_c2rust_msgpack;
 pub mod cli_server;
 pub mod cgi;
 pub mod ps_title;

@@ -1,0 +1,13 @@
+[package]
+name = "php-c2rust-msgpack"
+version = "0.1.0"
+edition = "2021"
+description = "Round-622 PECL msgpack 3.0.1 translation (5 TUs, c2rust); own crate like crates/event"
+license = "PHP-3.01"
+
+[lib]
+name = "php_c2rust_msgpack"
+path = "src/lib.rs"
+
+[dependencies]
+libc = "0.2"
