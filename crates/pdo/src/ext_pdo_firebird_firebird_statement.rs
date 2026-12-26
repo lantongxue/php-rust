@@ -13,14 +13,8 @@ pub struct _IO_codecvt {
 pub struct _IO_marker {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct _zend_unserialize_data {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct _zend_serialize_data {
-    _private: [u8; 0],
-}
+pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
+pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
@@ -434,24 +428,8 @@ pub type _zend_internal_function = php_zend_layout::ZendInternalFunction<zend_st
 pub type zend_frameless_function_info = php_zend_layout::ZendFramelessFunctionInfo;
 pub type _zend_module_entry = php_zend_layout::ZendModuleEntry<_zend_ini_entry, _zend_module_dep, _zend_function_entry, zend_result>;
 pub type zend_module_entry = _zend_module_entry;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_function_entry {
-    pub fname: *const ::core::ffi::c_char,
-    pub handler: zif_handler,
-    pub arg_info: *const _zend_internal_arg_info,
-    pub num_args: uint32_t,
-    pub flags: uint32_t,
-    pub frameless_function_infos: *const zend_frameless_function_info,
-    pub doc_comment: *const ::core::ffi::c_char,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_internal_arg_info {
-    pub name: *const ::core::ffi::c_char,
-    pub type_0: zend_type,
-    pub default_value: *const ::core::ffi::c_char,
-}
+pub type _zend_function_entry = php_zend_layout::ZendFunctionEntry<zif_handler, _zend_internal_arg_info, zend_frameless_function_info>;
+pub type _zend_internal_arg_info = php_zend_layout::ZendInternalArgInfo<zend_type>;
 pub type zend_type = php_zend_layout::ZendType;
 pub type zif_handler = Option<
     unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
@@ -477,34 +455,7 @@ pub type znode_op = _znode_op;
 pub type _znode_op = php_zend_layout::ZnodeOp;
 pub type zend_vm_opcode_handler_t = *const ::core::ffi::c_void;
 pub type _zend_module_dep = php_zend_layout::ZendModuleDep;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ini_entry {
-    pub name: *mut zend_string,
-    pub on_modify: Option<
-        unsafe extern "C" fn(
-            *mut zend_ini_entry,
-            *mut zend_string,
-            *mut ::core::ffi::c_void,
-            *mut ::core::ffi::c_void,
-            *mut ::core::ffi::c_void,
-            ::core::ffi::c_int,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub mh_arg1: *mut ::core::ffi::c_void,
-    pub mh_arg2: *mut ::core::ffi::c_void,
-    pub mh_arg3: *mut ::core::ffi::c_void,
-    pub value: *mut zend_string,
-    pub orig_value: *mut zend_string,
-    pub displayer: Option<
-        unsafe extern "C" fn(*mut zend_ini_entry, ::core::ffi::c_int) -> (),
-    >,
-    pub module_number: ::core::ffi::c_int,
-    pub modifiable: uint8_t,
-    pub orig_modifiable: uint8_t,
-    pub modified: uint8_t,
-    pub def: *const zend_ini_entry_def,
-}
+pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string, zend_ini_entry_def>;
 pub type zend_ini_entry_def = _zend_ini_entry_def;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -535,138 +486,40 @@ pub type zend_ini_entry = _zend_ini_entry;
 pub type zend_property_info = _zend_property_info;
 pub type _zend_property_info = php_zend_layout::ZendPropertyInfo<zend_string, HashTable, zend_class_entry, zend_type, zend_function>;
 pub type zend_class_entry = _zend_class_entry;
-pub type _zend_class_entry = php_zend_layout::ZendClassEntry<zend_string, zval, HashTable, zend_class_mutable_data, zend_inheritance_cache_entry, zend_type, zend_function, zend_object_handlers, zend_class_iterator_funcs, zend_class_arrayaccess_funcs, zend_object_iterator, zend_serialize_data, zend_unserialize_data, zend_class_name, zend_trait_alias, zend_trait_precedence, _zend_function_entry, _zend_module_entry>;
+pub type _zend_class_entry = php_zend_layout::ZendClassEntry<zend_string, zval, HashTable, zend_class_mutable_data, zend_error_info, zend_type, zend_function, zend_object_handlers, zend_class_iterator_funcs, zend_class_arrayaccess_funcs, zend_result, zend_serialize_data, zend_unserialize_data, zend_class_name, zend_trait_alias, zend_trait_precedence, _zend_function_entry, _zend_module_entry>;
 pub type C2RustUnnamed_8 = php_zend_layout::ZendClassInfo<C2RustUnnamed_10, C2RustUnnamed_9>;
 pub type C2RustUnnamed_9 = php_zend_layout::ZendClassInfoInternal<_zend_function_entry, _zend_module_entry>;
 pub type C2RustUnnamed_10 = php_zend_layout::ZendClassInfoUser<zend_string>;
 pub type HashTable = _zend_array;
 pub type zend_trait_precedence = _zend_trait_precedence;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_trait_precedence {
-    pub trait_method: zend_trait_method_reference,
-    pub num_excludes: uint32_t,
-    pub exclude_class_names: [*mut zend_string; 1],
-}
+pub type _zend_trait_precedence = php_zend_layout::ZendTraitPrecedence<zend_string>;
 pub type zend_trait_method_reference = _zend_trait_method_reference;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_trait_method_reference {
-    pub method_name: *mut zend_string,
-    pub class_name: *mut zend_string,
-}
+pub type _zend_trait_method_reference = php_zend_layout::ZendTraitMethodReference<zend_string>;
 pub type zend_trait_alias = _zend_trait_alias;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_trait_alias {
-    pub trait_method: zend_trait_method_reference,
-    pub alias: *mut zend_string,
-    pub modifiers: uint32_t,
-}
+pub type _zend_trait_alias = php_zend_layout::ZendTraitAlias<zend_string>;
 pub type zend_class_name = _zend_class_name;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_class_name {
-    pub name: *mut zend_string,
-    pub lc_name: *mut zend_string,
-}
+pub type _zend_class_name = php_zend_layout::ZendClassName<zend_string>;
 pub type C2RustUnnamed_11 = php_zend_layout::ZendClassInterfaces<zend_class_entry, zend_class_name>;
 pub type zend_unserialize_data = _zend_unserialize_data;
 pub type zend_serialize_data = _zend_serialize_data;
 pub type zend_object_iterator = _zend_object_iterator;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_object_iterator {
-    pub std: zend_object,
-    pub data: zval,
-    pub funcs: *const zend_object_iterator_funcs,
-    pub index: zend_ulong,
-}
+pub type _zend_object_iterator = php_zend_layout::ZendObjectIterator<zend_object, zval, zend_object_iterator_funcs>;
 pub type zend_object_iterator_funcs = _zend_object_iterator_funcs;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_object_iterator_funcs {
-    pub dtor: Option<unsafe extern "C" fn(*mut zend_object_iterator) -> ()>,
-    pub valid: Option<unsafe extern "C" fn(*mut zend_object_iterator) -> zend_result>,
-    pub get_current_data: Option<
-        unsafe extern "C" fn(*mut zend_object_iterator) -> *mut zval,
-    >,
-    pub get_current_key: Option<
-        unsafe extern "C" fn(*mut zend_object_iterator, *mut zval) -> (),
-    >,
-    pub move_forward: Option<unsafe extern "C" fn(*mut zend_object_iterator) -> ()>,
-    pub rewind: Option<unsafe extern "C" fn(*mut zend_object_iterator) -> ()>,
-    pub invalidate_current: Option<
-        unsafe extern "C" fn(*mut zend_object_iterator) -> (),
-    >,
-    pub get_gc: Option<
-        unsafe extern "C" fn(
-            *mut zend_object_iterator,
-            *mut *mut zval,
-            *mut ::core::ffi::c_int,
-        ) -> *mut HashTable,
-    >,
-}
+pub type _zend_object_iterator_funcs = php_zend_layout::ZendObjectIteratorFuncs<zend_object, zval, HashTable, zend_result>;
 pub type C2RustUnnamed_12 = php_zend_layout::ZendClassCreateObject<zend_class_entry, zend_object>;
 pub type zend_class_arrayaccess_funcs = _zend_class_arrayaccess_funcs;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_class_arrayaccess_funcs {
-    pub zf_offsetget: *mut zend_function,
-    pub zf_offsetexists: *mut zend_function,
-    pub zf_offsetset: *mut zend_function,
-    pub zf_offsetunset: *mut zend_function,
-}
+pub type _zend_class_arrayaccess_funcs = php_zend_layout::ZendClassArrayAccessFuncs<zend_function>;
 pub type zend_class_iterator_funcs = _zend_class_iterator_funcs;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_class_iterator_funcs {
-    pub zf_new_iterator: *mut zend_function,
-    pub zf_valid: *mut zend_function,
-    pub zf_current: *mut zend_function,
-    pub zf_key: *mut zend_function,
-    pub zf_next: *mut zend_function,
-    pub zf_rewind: *mut zend_function,
-}
+pub type _zend_class_iterator_funcs = php_zend_layout::ZendClassIteratorFuncs<zend_function>;
 pub type zend_object_handlers = _zend_object_handlers;
 pub type zend_inheritance_cache_entry = _zend_inheritance_cache_entry;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_inheritance_cache_entry {
-    pub next: *mut zend_inheritance_cache_entry,
-    pub ce: *mut zend_class_entry,
-    pub parent: *mut zend_class_entry,
-    pub dependencies: *mut zend_class_dependency,
-    pub dependencies_count: uint32_t,
-    pub num_warnings: uint32_t,
-    pub warnings: *mut *mut zend_error_info,
-    pub traits_and_interfaces: [*mut zend_class_entry; 1],
-}
+pub type _zend_inheritance_cache_entry = php_zend_layout::ZendInheritanceCacheEntry<zend_class_entry, zend_string, zend_error_info>;
 pub type zend_error_info = _zend_error_info;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_error_info {
-    pub type_0: ::core::ffi::c_int,
-    pub lineno: uint32_t,
-    pub filename: *mut zend_string,
-    pub message: *mut zend_string,
-}
+pub type _zend_error_info = php_zend_layout::ZendErrorInfo<zend_string>;
 pub type zend_class_dependency = _zend_class_dependency;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_class_dependency {
-    pub name: *mut zend_string,
-    pub ce: *mut zend_class_entry,
-}
+pub type _zend_class_dependency = php_zend_layout::ZendClassDependency<zend_string, zend_class_entry>;
 pub type zend_class_mutable_data = _zend_class_mutable_data;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_class_mutable_data {
-    pub default_properties_table: *mut zval,
-    pub constants_table: *mut HashTable,
-    pub ce_flags: uint32_t,
-    pub backed_enum_table: *mut HashTable,
-}
+pub type _zend_class_mutable_data = php_zend_layout::ZendClassMutableData<zval, HashTable>;
 pub type C2RustUnnamed_13 = php_zend_layout::ZendClassParent<zend_class_entry, zend_string>;
 pub type zend_internal_arg_info = _zend_internal_arg_info;
 pub type zend_op_array = _zend_op_array;
