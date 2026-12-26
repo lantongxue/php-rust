@@ -490,12 +490,7 @@ pub struct _zend_internal_function {
     pub frameless_function_infos: *const zend_frameless_function_info,
     pub reserved: [*mut ::core::ffi::c_void; 6],
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zend_frameless_function_info {
-    pub handler: *mut ::core::ffi::c_void,
-    pub num_args: uint32_t,
-}
+pub type zend_frameless_function_info = php_zend_layout::ZendFramelessFunctionInfo;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _zend_module_entry {
@@ -547,12 +542,7 @@ pub struct _zend_internal_arg_info {
     pub type_0: zend_type,
     pub default_value: *const ::core::ffi::c_char,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zend_type {
-    pub ptr: *mut ::core::ffi::c_void,
-    pub type_mask: uint32_t,
-}
+pub type zend_type = php_zend_layout::ZendType;
 pub type zif_handler = Option<unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> ()>;
 pub type zend_execute_data = _zend_execute_data;
 #[derive(Copy, Clone)]
@@ -597,24 +587,9 @@ pub struct _zend_op {
     pub result_type: uint8_t,
 }
 pub type znode_op = _znode_op;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union _znode_op {
-    pub constant: uint32_t,
-    pub var: uint32_t,
-    pub num: uint32_t,
-    pub opline_num: uint32_t,
-    pub jmp_offset: uint32_t,
-}
+pub type _znode_op = php_zend_layout::ZnodeOp;
 pub type zend_vm_opcode_handler_t = *const ::core::ffi::c_void;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_module_dep {
-    pub name: *const ::core::ffi::c_char,
-    pub rel: *const ::core::ffi::c_char,
-    pub version: *const ::core::ffi::c_char,
-    pub type_0: ::core::ffi::c_uchar,
-}
+pub type _zend_module_dep = php_zend_layout::ZendModuleDep;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _zend_ini_entry {
@@ -957,22 +932,9 @@ pub struct _zend_op_array {
     pub reserved: [*mut ::core::ffi::c_void; 6],
 }
 pub type zend_try_catch_element = _zend_try_catch_element;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_try_catch_element {
-    pub try_op: uint32_t,
-    pub catch_op: uint32_t,
-    pub finally_op: uint32_t,
-    pub finally_end: uint32_t,
-}
+pub type _zend_try_catch_element = php_zend_layout::ZendTryCatchElement;
 pub type zend_live_range = _zend_live_range;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_live_range {
-    pub var: uint32_t,
-    pub start: uint32_t,
-    pub end: uint32_t,
-}
+pub type _zend_live_range = php_zend_layout::ZendLiveRange;
 pub type zend_arg_info = _zend_arg_info;
 #[derive(Copy, Clone)]
 #[repr(C)]
