@@ -562,12 +562,7 @@ pub type zend_llist_position = *mut zend_llist_element;
 pub type socklen_t = __socklen_t;
 pub type stat = php_zend_layout::Stat;
 pub type zend_stat_t = stat;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct smart_str {
-    pub s: *mut zend_string,
-    pub a: size_t,
-}
+pub type smart_str = php_zend_layout::SmartStr<zend_string>;
 pub type _php_stream = php_zend_layout::PhpStream<zval, zend_resource, zend_string, ssize_t>;
 // Hand-written bitfield accessors (round 490): c2rust-bitfields derive dropped, layout mirrors C.
 pub type php_stream_wrapper = _php_stream_wrapper;

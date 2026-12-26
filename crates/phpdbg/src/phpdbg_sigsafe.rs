@@ -14,10 +14,7 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub struct _zend_mm_heap {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct _zend_strtod_bigint {
-    _private: [u8; 0],
-}
+pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {

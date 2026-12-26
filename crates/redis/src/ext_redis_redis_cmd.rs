@@ -395,12 +395,7 @@ pub type zend_object_dtor_obj_t = Option<unsafe extern "C" fn(*mut zend_object) 
 pub type zend_object_free_obj_t = Option<unsafe extern "C" fn(*mut zend_object) -> ()>;
 pub type stat = php_zend_layout::Stat;
 pub type zend_stat_t = stat;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct smart_str {
-    pub s: *mut zend_string,
-    pub a: size_t,
-}
+pub type smart_str = php_zend_layout::SmartStr<zend_string>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct smart_string {
