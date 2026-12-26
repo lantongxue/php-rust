@@ -608,26 +608,10 @@ pub struct _Bucket {
     pub key: *mut zend_string,
 }
 pub type zend_string = _zend_string;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_string {
-    pub gc: zend_refcounted_h,
-    pub h: zend_ulong,
-    pub len: size_t,
-    pub val: [::core::ffi::c_char; 1],
-}
+pub type _zend_string = php_zend_layout::ZendString;
 pub type zend_refcounted_h = _zend_refcounted_h;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_refcounted_h {
-    pub refcount: uint32_t,
-    pub u: C2RustUnnamed_6,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_6 {
-    pub type_info: uint32_t,
-}
+pub type _zend_refcounted_h = php_zend_layout::ZendRefcountedH;
+pub type C2RustUnnamed_6 = php_zend_layout::GcHeaderU;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_7 {
@@ -1100,14 +1084,7 @@ pub union zend_property_info_source_list {
     pub list: uintptr_t,
 }
 pub type zend_resource = _zend_resource;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_resource {
-    pub gc: zend_refcounted_h,
-    pub handle: zend_long,
-    pub type_0: ::core::ffi::c_int,
-    pub ptr: *mut ::core::ffi::c_void,
-}
+pub type _zend_resource = php_zend_layout::ZendResource;
 pub type zend_refcounted = _zend_refcounted;
 #[derive(Copy, Clone)]
 #[repr(C)]

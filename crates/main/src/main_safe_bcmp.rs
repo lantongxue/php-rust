@@ -5,26 +5,10 @@ pub type uint32_t = __uint32_t;
 pub type uint64_t = __uint64_t;
 pub type zend_ulong = uint64_t;
 pub type zend_string = _zend_string;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_string {
-    pub gc: zend_refcounted_h,
-    pub h: zend_ulong,
-    pub len: size_t,
-    pub val: [::core::ffi::c_char; 1],
-}
+pub type _zend_string = php_zend_layout::ZendString;
 pub type zend_refcounted_h = _zend_refcounted_h;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_refcounted_h {
-    pub refcount: uint32_t,
-    pub u: C2RustUnnamed,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed {
-    pub type_info: uint32_t,
-}
+pub type _zend_refcounted_h = php_zend_layout::ZendRefcountedH;
+pub type C2RustUnnamed = php_zend_layout::GcHeaderU;
 #[no_mangle]
 pub unsafe extern "C" fn php_safe_bcmp(
     mut a: *const zend_string,
