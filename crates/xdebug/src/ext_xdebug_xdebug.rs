@@ -538,17 +538,7 @@ pub const ZEND_PROP_PURPOSE_SERIALIZE: _zend_prop_purpose = 2;
 pub const ZEND_PROP_PURPOSE_ARRAY_CAST: _zend_prop_purpose = 1;
 pub const ZEND_PROP_PURPOSE_DEBUG: _zend_prop_purpose = 0;
 pub type zend_object = _zend_object;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_object {
-    pub gc: zend_refcounted_h,
-    pub handle: uint32_t,
-    pub extra_flags: uint32_t,
-    pub ce: *mut zend_class_entry,
-    pub handlers: *const zend_object_handlers,
-    pub properties: *mut HashTable,
-    pub properties_table: [zval; 1],
-}
+pub type _zend_object = php_zend_layout::ZendObject<zend_class_entry, zend_object_handlers, HashTable, zval>;
 pub type zval = _zval_struct;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -562,24 +552,7 @@ pub type C2RustUnnamed_0 = php_zend_layout::ZvalU1;
 pub type C2RustUnnamed_1 = php_zend_layout::ZvalU1V;
 pub type C2RustUnnamed_2 = php_zend_layout::ZvalU1Extra;
 pub type zend_value = _zend_value;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union _zend_value {
-    pub lval: zend_long,
-    pub dval: ::core::ffi::c_double,
-    pub counted: *mut zend_refcounted,
-    pub str_0: *mut zend_string,
-    pub arr: *mut zend_array,
-    pub obj: *mut zend_object,
-    pub res: *mut zend_resource,
-    pub ref_0: *mut zend_reference,
-    pub ast: *mut zend_ast_ref,
-    pub zv: *mut zval,
-    pub ptr: *mut ::core::ffi::c_void,
-    pub ce: *mut zend_class_entry,
-    pub func: *mut zend_function,
-    pub ww: C2RustUnnamed_3,
-}
+pub type _zend_value = php_zend_layout::ZendValue<zend_refcounted, zend_string, zend_array, zend_object, zend_resource, zend_reference, zend_ast_ref, zval, zend_class_entry, zend_function>;
 pub type C2RustUnnamed_3 = php_zend_layout::ZendValueWw;
 pub type zend_function = _zend_function;
 #[derive(Copy, Clone)]
@@ -699,55 +672,18 @@ pub struct _zend_execute_data {
     pub extra_named_params: *mut zend_array,
 }
 pub type zend_array = _zend_array;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_array {
-    pub gc: zend_refcounted_h,
-    pub u: C2RustUnnamed_6,
-    pub nTableMask: uint32_t,
-    pub c2rust_unnamed: C2RustUnnamed_4,
-    pub nNumUsed: uint32_t,
-    pub nNumOfElements: uint32_t,
-    pub nTableSize: uint32_t,
-    pub nInternalPointer: uint32_t,
-    pub nNextFreeElement: zend_long,
-    pub pDestructor: dtor_func_t,
-}
+pub type _zend_array = php_zend_layout::ZendArray<Bucket, zval>;
 pub type dtor_func_t = Option<unsafe extern "C" fn(*mut zval) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_4 {
-    pub arHash: *mut uint32_t,
-    pub arData: *mut Bucket,
-    pub arPacked: *mut zval,
-}
+pub type C2RustUnnamed_4 = php_zend_layout::ZendArrayData<Bucket, zval>;
 pub type Bucket = _Bucket;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _Bucket {
-    pub val: zval,
-    pub h: zend_ulong,
-    pub key: *mut zend_string,
-}
+pub type _Bucket = php_zend_layout::ZendBucket<zval, zend_string>;
 pub type zend_string = _zend_string;
 pub type _zend_string = php_zend_layout::ZendString;
 pub type zend_refcounted_h = _zend_refcounted_h;
 pub type _zend_refcounted_h = php_zend_layout::ZendRefcountedH;
 pub type C2RustUnnamed_5 = php_zend_layout::GcHeaderU;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_6 {
-    pub v: C2RustUnnamed_7,
-    pub flags: uint32_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_7 {
-    pub flags: uint8_t,
-    pub _unused: uint8_t,
-    pub nIteratorsCount: uint8_t,
-    pub _unused2: uint8_t,
-}
+pub type C2RustUnnamed_6 = php_zend_layout::ZendArrayU;
+pub type C2RustUnnamed_7 = php_zend_layout::ZendArrayUV;
 pub type zend_op = _zend_op;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -1188,19 +1124,8 @@ pub struct C2RustUnnamed_14 {
 pub type zend_ast_ref = _zend_ast_ref;
 pub type _zend_ast_ref = php_zend_layout::ZendAstRef;
 pub type zend_reference = _zend_reference;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_reference {
-    pub gc: zend_refcounted_h,
-    pub val: zval,
-    pub sources: zend_property_info_source_list,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union zend_property_info_source_list {
-    pub ptr: *mut _zend_property_info,
-    pub list: uintptr_t,
-}
+pub type _zend_reference = php_zend_layout::ZendReference<zval, zend_property_info_source_list>;
+pub type zend_property_info_source_list = php_zend_layout::ZendPropertyInfoSourceList<_zend_property_info>;
 pub type zend_resource = _zend_resource;
 pub type _zend_resource = php_zend_layout::ZendResource;
 pub type zend_refcounted = _zend_refcounted;
