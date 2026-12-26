@@ -3703,3 +3703,50 @@ layout/generic/leaf 别名）；下一布局族 _zend_object_handlers
 锚点评估（handler 别名环）/ _zend_attribute/_zend_constant
 等中型族 / RefCount·字符串头纯解码扩面。
 standard offset 下一片 3640。
+
+第 77 轮（2026-12-27）：中型布局族全量别名。zend-layout
+新增 ZendTraitMethodReference/ZendTraitAlias/
+ZendTraitPrecedence/ZendSerializeData/ZendUnserializeData/
+ZendObjectIterator/ZendObjectIteratorFuncs/
+ZendInternalArgInfo/ZendIniEntry/
+ZendInheritanceCacheEntry/ZendFunctionEntry/ZendErrorInfo/
+ZendClassName/ZendClassMutableData/ZendClassIteratorFuncs/
+ZendClassDependency/ZendClassArrayAccessFuncs（单测 6→7，
+const 布局断言），17 族共 8,681 处副本别名删除、净删
+约 72k 行（分 5 段推送 b39411f3..daca4101）；opaque 变体
+（ini_entry 65、function_entry 19）保留登记。别名环三处
+以 layout 内 Self 构造打破：class_entry 的
+inheritance_cache（ZendInheritanceCacheEntry<Self, Str, Err>，
+dependencies 内嵌 ZendClassDependency<Str, Ce>）、
+get_iterator 返回内嵌 ZendObjectIterator 构造、
+ini_entry.def 内嵌 ZendIniEntryDef<Self, Str>。
+合并：双亲合并主线 R626+R627（7e61a989，冲突
+zend_execute_API 一处取主线 zend_is_frame_opline 逻辑 +
+ptr_is_present 安全内核，README 纯状态 R627）。
+续批：ZendIniEntryDef/ZendStack/ZendGetGcBuffer/
+ZendAttribute/ZendConstant 入 layout，1,046 处别名删除
+（分 5 段推送 113a55dd..bff99e88）。
+验证：zend-type-core 单测 239、zend-layout 单测 7；
+各批 oracle 冒烟逐字节一致；standard offset3640
+39 过/0 失败/1 跳、offset3680 与 offset3720 均
+40 过/0 失败/0 跳双边一致、Rust 独有失败 0；
+php -m Rust 79 行差仅 oracle 缺 apcu/event/igbinary/
+imagick/msgpack/redis/xdebug/Xdebug。构建 222 秒×2、
+合并增量 7 秒；等锁 b1 1,515、b3 首验 1,513 秒
+（主线 R627–R629 长验证），未并发；sccache 不开。
+VPS 剩 18G、target 1.1G（主线 R627 清理后）。
+插曲：b1 首验 standard 类型不匹配为同步竞态陈旧树，
+本地 check 通过后重验；E0391 别名环三轮本地定位修复
+（inheritance/dependency、object_iterator、ini_entry_def），
+首跑如实记录；验证中服务重启丢锁两次，重拿 HELD 后
+finish-batch，未重复应用。
+度量（grep -raIo 出现次数）：unsafe 102,928→96,981、
+extern "C" 99,911→93,963、*mut 511,606→478,070
+（大降为副本删除，合并 R626+R627 带入少量）；
+forbid crate 13 个，crate 总数 91。尚未真正纯 Rust，
+不假装已纯。
+下一步：约 07:40 CST 检查点合并 R628+（新文件补
+layout 别名）；_zend_object_handlers 锚点评估（handler
+别名环，须 ZendObject 签名改造）/ _IO_FILE 族 253 /
+executor globals 族 213 / php_stream 族 184。
+standard offset 下一片 3760。
