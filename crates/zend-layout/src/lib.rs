@@ -171,3 +171,205 @@ mod tests {
         assert_eq!(core::mem::offset_of!(ZvalU1V, type_flags), 1);
     }
 }
+
+/// zend_value union (zend_types.h), generic over the TU-local
+/// pointer target types (class entry, function, array, object,
+/// reference) that each translated TU still defines itself.
+/// Layout is identical for every instantiation: one 8-byte word.
+#[repr(C)]
+pub union ZendValue<Counted, Str, Arr, Obj, Res, Ref, Ast, Zv, Ce, Func> {
+    pub lval: i64,
+    pub dval: core::ffi::c_double,
+    pub counted: *mut Counted,
+    pub str_0: *mut Str,
+    pub arr: *mut Arr,
+    pub obj: *mut Obj,
+    pub res: *mut Res,
+    pub ref_0: *mut Ref,
+    pub ast: *mut Ast,
+    pub zv: *mut Zv,
+    pub ptr: *mut core::ffi::c_void,
+    pub ce: *mut Ce,
+    pub func: *mut Func,
+    pub ww: ZendValueWw,
+}
+impl<C, S, A, O, R, F, T, Z, E, U> Copy for ZendValue<C, S, A, O, R, F, T, Z, E, U> {}
+impl<C, S, A, O, R, F, T, Z, E, U> Clone for ZendValue<C, S, A, O, R, F, T, Z, E, U> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// zval (zend_types.h): value word plus u1/u2, generic over the
+/// TU-local zend_value instantiation.
+#[repr(C)]
+pub struct Zval<Value> {
+    pub value: Value,
+    pub u1: ZvalU1,
+    pub u2: ZvalU2,
+}
+impl<V: Copy> Copy for Zval<V> {}
+impl<V: Copy> Clone for Zval<V> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// zend_array data union: hash table, bucket array or packed zvals.
+#[repr(C)]
+pub union ZendArrayData<Bucket, Zv> {
+    pub arHash: *mut u32,
+    pub arData: *mut Bucket,
+    pub arPacked: *mut Zv,
+}
+impl<B, Z> Copy for ZendArrayData<B, Z> {}
+impl<B, Z> Clone for ZendArrayData<B, Z> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// zend_array flags byte view.
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct ZendArrayUV {
+    pub flags: u8,
+    pub _unused: u8,
+    pub nIteratorsCount: u8,
+    pub _unused2: u8,
+}
+
+/// zend_array flags union (byte view or word).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub union ZendArrayU {
+    pub v: ZendArrayUV,
+    pub flags: u32,
+}
+
+/// Bucket (zend_hash.h): value, hash, key.
+#[repr(C)]
+pub struct ZendBucket<Zv, Str> {
+    pub val: Zv,
+    pub h: u64,
+    pub key: *mut Str,
+}
+impl<Z: Copy, S> Copy for ZendBucket<Z, S> {}
+impl<Z: Copy, S> Clone for ZendBucket<Z, S> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// zend_array / HashTable (zend_types.h), generic over the
+/// TU-local Bucket and zval instantiations.
+#[repr(C)]
+pub struct ZendArray<Bucket, Zv> {
+    pub gc: ZendRefcountedH,
+    pub u: ZendArrayU,
+    pub nTableMask: u32,
+    pub c2rust_unnamed: ZendArrayData<Bucket, Zv>,
+    pub nNumUsed: u32,
+    pub nNumOfElements: u32,
+    pub nTableSize: u32,
+    pub nInternalPointer: u32,
+    pub nNextFreeElement: i64,
+    pub pDestructor: Option<unsafe extern "C" fn(*mut Zv)>,
+}
+impl<B, Z> Copy for ZendArray<B, Z> {}
+impl<B, Z> Clone for ZendArray<B, Z> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// zend_object (zend_types.h), generic over TU-local class entry,
+/// handlers, properties table and zval types.
+#[repr(C)]
+pub struct ZendObject<Ce, Handlers, Props, Zv> {
+    pub gc: ZendRefcountedH,
+    pub handle: u32,
+    pub extra_flags: u32,
+    pub ce: *mut Ce,
+    pub handlers: *const Handlers,
+    pub properties: *mut Props,
+    pub properties_table: [Zv; 1],
+}
+impl<C, H, P, Z: Copy> Copy for ZendObject<C, H, P, Z> {}
+impl<C, H, P, Z: Copy> Clone for ZendObject<C, H, P, Z> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// zend_property_info_source_list: single pointer or tagged list.
+#[repr(C)]
+pub union ZendPropertyInfoSourceList<PropInfo> {
+    pub ptr: *mut PropInfo,
+    pub list: usize,
+}
+impl<P> Copy for ZendPropertyInfoSourceList<P> {}
+impl<P> Clone for ZendPropertyInfoSourceList<P> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// zend_reference (zend_types.h), generic over TU-local zval and
+/// property-info source list types.
+#[repr(C)]
+pub struct ZendReference<Zv, Sources> {
+    pub gc: ZendRefcountedH,
+    pub val: Zv,
+    pub sources: Sources,
+}
+impl<Z: Copy, S: Copy> Copy for ZendReference<Z, S> {}
+impl<Z: Copy, S: Copy> Clone for ZendReference<Z, S> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+const _: () = {
+    assert!(core::mem::size_of::<ZendValue<u8, u8, u8, u8, u8, u8, u8, u8, u8, u8>>() == 8);
+    assert!(core::mem::align_of::<ZendValue<u8, u8, u8, u8, u8, u8, u8, u8, u8, u8>>() == 8);
+    assert!(core::mem::size_of::<ZendArrayU>() == 4);
+    assert!(core::mem::size_of::<ZendArrayUV>() == 4);
+    assert!(core::mem::offset_of!(ZendArrayUV, nIteratorsCount) == 2);
+};
+
+#[cfg(test)]
+mod generic_layout_tests {
+    use super::*;
+    // Anchor pattern used by TUs: one real definition (zval)
+    // breaks the alias cycle; the rest alias generic layouts.
+    type V = ZendValue<ZendRefcounted, ZendString, A, O, ZendResource, R, ZendAstRef, Z, u8, u8>;
+    #[repr(C)]
+    struct Z {
+        value: V,
+        u1: ZvalU1,
+        u2: ZvalU2,
+    }
+    impl Copy for Z {}
+    impl Clone for Z {
+        fn clone(&self) -> Self {
+            *self
+        }
+    }
+    type A = ZendArray<ZendBucket<Z, ZendString>, Z>;
+    type O = ZendObject<u8, u8, A, Z>;
+    type R = ZendReference<Z, ZendPropertyInfoSourceList<u8>>;
+    #[test]
+    fn generic_value_layout() {
+        assert_eq!(core::mem::size_of::<V>(), 8);
+        assert_eq!(core::mem::size_of::<Z>(), 16);
+        assert_eq!(core::mem::offset_of!(Z, u1), 8);
+        assert_eq!(core::mem::offset_of!(Z, u2), 12);
+        assert_eq!(core::mem::size_of::<ZendBucket<Z, ZendString>>(), 32);
+        assert_eq!(core::mem::size_of::<A>(), 56);
+        assert_eq!(core::mem::offset_of!(A, pDestructor), 48);
+        assert_eq!(core::mem::size_of::<O>(), 56);
+        assert_eq!(core::mem::size_of::<R>(), 32);
+        assert_eq!(core::mem::size_of::<Zval<V>>(), 16);
+    }
+}
