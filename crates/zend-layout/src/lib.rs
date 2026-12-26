@@ -1173,3 +1173,227 @@ const _: () = {
     assert!(core::mem::offset_of!(ZendAttribute<u8, u8>, args) == 40);
     assert!(core::mem::offset_of!(ZendConstant<Zval<ZendValue<u8, u8, u8, u8, u8, u8, u8, u8, u8, u8>>, u8, u8>, attributes) == 32);
 };
+
+/// glibc _IO_FILE (stdio.h), as translated in every TU that
+/// mentions FILE. Self-referential chain stays concrete.
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct IoFile {
+    pub _flags: core::ffi::c_int,
+    pub _IO_read_ptr: *mut core::ffi::c_char,
+    pub _IO_read_end: *mut core::ffi::c_char,
+    pub _IO_read_base: *mut core::ffi::c_char,
+    pub _IO_write_base: *mut core::ffi::c_char,
+    pub _IO_write_ptr: *mut core::ffi::c_char,
+    pub _IO_write_end: *mut core::ffi::c_char,
+    pub _IO_buf_base: *mut core::ffi::c_char,
+    pub _IO_buf_end: *mut core::ffi::c_char,
+    pub _IO_save_base: *mut core::ffi::c_char,
+    pub _IO_backup_base: *mut core::ffi::c_char,
+    pub _IO_save_end: *mut core::ffi::c_char,
+    pub _markers: *mut IoMarker,
+    pub _chain: *mut IoFile,
+    pub _fileno: core::ffi::c_int,
+    pub _flags2: core::ffi::c_int,
+    pub _old_offset: core::ffi::c_long,
+    pub _cur_column: core::ffi::c_ushort,
+    pub _vtable_offset: core::ffi::c_schar,
+    pub _shortbuf: [core::ffi::c_char; 1],
+    pub _lock: *mut core::ffi::c_void,
+    pub _offset: core::ffi::c_long,
+    pub _codecvt: *mut IoCodecvt,
+    pub _wide_data: *mut IoWideData,
+    pub _freeres_list: *mut IoFile,
+    pub _freeres_buf: *mut core::ffi::c_void,
+    pub __pad5: usize,
+    pub _mode: core::ffi::c_int,
+    pub _unused2: [core::ffi::c_char; 20],
+}
+
+/// Opaque glibc _IO_wide_data.
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct IoWideData {
+    _private: [u8; 0],
+}
+
+/// Opaque glibc _IO_codecvt.
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct IoCodecvt {
+    _private: [u8; 0],
+}
+
+/// Opaque glibc _IO_marker.
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct IoMarker {
+    _private: [u8; 0],
+}
+
+/// struct timespec (time.h).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct Timespec {
+    pub tv_sec: core::ffi::c_long,
+    pub tv_nsec: core::ffi::c_long,
+}
+
+/// __sigset_t (signal.h).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct Sigset {
+    pub __val: [core::ffi::c_ulong; 16],
+}
+
+/// struct stat (sys/stat.h, x86_64 glibc layout).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct Stat {
+    pub st_dev: core::ffi::c_ulong,
+    pub st_ino: core::ffi::c_ulong,
+    pub st_nlink: core::ffi::c_ulong,
+    pub st_mode: core::ffi::c_uint,
+    pub st_uid: core::ffi::c_uint,
+    pub st_gid: core::ffi::c_uint,
+    pub __pad0: core::ffi::c_int,
+    pub st_rdev: core::ffi::c_ulong,
+    pub st_size: core::ffi::c_long,
+    pub st_blksize: core::ffi::c_long,
+    pub st_blocks: core::ffi::c_long,
+    pub st_atim: Timespec,
+    pub st_mtim: Timespec,
+    pub st_ctim: Timespec,
+    pub __glibc_reserved: [core::ffi::c_long; 3],
+}
+
+/// __jmp_buf_tag (setjmp.h).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct JmpBufTag {
+    pub __jmpbuf: [core::ffi::c_long; 8],
+    pub __mask_was_saved: core::ffi::c_int,
+    pub __saved_mask: Sigset,
+}
+
+/// zend_atomic_bool (zend_atomic.h).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct ZendAtomicBool {
+    pub value: bool,
+}
+
+/// HashTableIterator (zend_hash.h).
+#[repr(C)]
+pub struct HashTableIterator<Hash> {
+    pub ht: *mut Hash,
+    pub pos: u32,
+    pub next_copy: u32,
+}
+
+/// zend_oom_info (zend_globals.h).
+#[repr(C)]
+pub struct ZendOomInfo<Str> {
+    pub state: core::ffi::c_uint,
+    pub lineno: u32,
+    pub message: *mut Str,
+    pub filename: *mut Str,
+}
+
+/// zend_lazy_objects_store (zend_lazy_objects.h).
+#[repr(C)]
+pub struct ZendLazyObjectsStore<Hash> {
+    pub infos: Hash,
+}
+
+/// zend_strtod_state (zend_strtod.h).
+#[repr(C)]
+pub struct ZendStrtodState<Bigint> {
+    pub freelist: [*mut Bigint; 8],
+    pub p5s: *mut Bigint,
+    pub result: *mut core::ffi::c_char,
+}
+
+/// zend_call_stack (zend_call_stack.h).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct ZendCallStack {
+    pub base: *mut core::ffi::c_void,
+    pub max_size: usize,
+}
+
+/// zend_objects_store (zend_objects_API.h).
+#[repr(C)]
+pub struct ZendObjectsStore<Obj> {
+    pub object_buckets: *mut *mut Obj,
+    pub top: u32,
+    pub size: u32,
+    pub free_list_head: core::ffi::c_int,
+}
+
+/// zend_vm_stack (zend_vm_stack.h); prev is the TU-local
+/// `zend_vm_stack` pointer alias, i.e. *mut of this struct.
+#[repr(C)]
+pub struct ZendVmStack<Zv> {
+    pub top: *mut Zv,
+    pub end: *mut Zv,
+    pub prev: *mut ZendVmStack<Zv>,
+}
+
+/// Opaque zend_fiber_context (zend_fiber.h).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct ZendFiberContext {
+    _private: [u8; 0],
+}
+
+/// Opaque zend_fiber (zend_fiber.h).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct ZendFiber {
+    _private: [u8; 0],
+}
+
+impl<Hash> Copy for HashTableIterator<Hash> {}
+impl<Hash> Clone for HashTableIterator<Hash> { fn clone(&self) -> Self { *self } }
+impl<Str> Copy for ZendOomInfo<Str> {}
+impl<Str> Clone for ZendOomInfo<Str> { fn clone(&self) -> Self { *self } }
+impl<Bigint> Copy for ZendStrtodState<Bigint> {}
+impl<Bigint> Clone for ZendStrtodState<Bigint> { fn clone(&self) -> Self { *self } }
+impl<Obj> Copy for ZendObjectsStore<Obj> {}
+impl<Obj> Clone for ZendObjectsStore<Obj> { fn clone(&self) -> Self { *self } }
+impl<Zv> Copy for ZendVmStack<Zv> {}
+impl<Zv> Clone for ZendVmStack<Zv> { fn clone(&self) -> Self { *self } }
+impl<Hash: Copy> Copy for ZendLazyObjectsStore<Hash> {}
+impl<Hash: Copy> Clone for ZendLazyObjectsStore<Hash> { fn clone(&self) -> Self { *self } }
+
+const _: () = {
+    assert!(core::mem::size_of::<IoFile>() == 216);
+    assert!(core::mem::offset_of!(IoFile, _chain) == 104);
+    assert!(core::mem::offset_of!(IoFile, _offset) == 144);
+    assert!(core::mem::size_of::<Timespec>() == 16);
+    assert!(core::mem::size_of::<Sigset>() == 128);
+    assert!(core::mem::size_of::<Stat>() == 144);
+    assert!(core::mem::offset_of!(Stat, st_atim) == 72);
+    assert!(core::mem::size_of::<JmpBufTag>() == 200);
+    assert!(core::mem::offset_of!(JmpBufTag, __saved_mask) == 72);
+    assert!(core::mem::size_of::<ZendAtomicBool>() == 1);
+    assert!(core::mem::size_of::<HashTableIterator<u8>>() == 16);
+    assert!(core::mem::size_of::<ZendOomInfo<u8>>() == 24);
+    assert!(core::mem::size_of::<ZendStrtodState<u8>>() == 80);
+    assert!(core::mem::size_of::<ZendCallStack>() == 16);
+    assert!(core::mem::size_of::<ZendObjectsStore<u8>>() == 24);
+    assert!(core::mem::size_of::<ZendVmStack<u8>>() == 24);
+};
+
+#[cfg(test)]
+mod tests_r78 {
+    use super::*;
+    #[test]
+    fn io_libc_executor_small_layout() {
+        assert_eq!(core::mem::size_of::<IoFile>(), 216);
+        assert_eq!(core::mem::size_of::<Stat>(), 144);
+        assert_eq!(core::mem::size_of::<JmpBufTag>(), 200);
+        assert_eq!(core::mem::offset_of!(ZendVmStack<u8>, prev), 16);
+    }
+}

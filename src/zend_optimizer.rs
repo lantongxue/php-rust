@@ -27,18 +27,12 @@ pub struct _zend_encoding {
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct _zend_fiber {
-    _private: [u8; 0],
-}
+pub type _zend_fiber = php_zend_layout::ZendFiber;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct _zend_fiber_context {
-    _private: [u8; 0],
-}
+pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
     fn free(__ptr: *mut ::core::ffi::c_void);
@@ -216,11 +210,7 @@ pub type __int64_t = i64;
 pub type __uint64_t = u64;
 pub type int32_t = __int32_t;
 pub type int64_t = __int64_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct __sigset_t {
-    pub __val: [::core::ffi::c_ulong; 16],
-}
+pub type __sigset_t = php_zend_layout::Sigset;
 pub type uint8_t = __uint8_t;
 pub type uint16_t = __uint16_t;
 pub type uint32_t = __uint32_t;
@@ -229,11 +219,7 @@ pub type intptr_t = isize;
 pub type uintptr_t = usize;
 pub type zend_long = int64_t;
 pub type zend_ulong = uint64_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zend_atomic_bool_s {
-    pub value: bool,
-}
+pub type zend_atomic_bool_s = php_zend_layout::ZendAtomicBool;
 pub type zend_atomic_bool = zend_atomic_bool_s;
 pub type ZEND_RESULT_CODE = ::core::ffi::c_int;
 pub const FAILURE: ZEND_RESULT_CODE = -1;
@@ -506,13 +492,7 @@ pub type zend_ast = _zend_ast;
 pub type zend_ast_attr = uint16_t;
 pub type zend_ast_kind = uint16_t;
 pub type HashPosition = uint32_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _HashTableIterator {
-    pub ht: *mut HashTable,
-    pub pos: HashPosition,
-    pub next_copy: uint32_t,
-}
+pub type _HashTableIterator = php_zend_layout::HashTableIterator<HashTable>;
 pub type HashTableIterator = _HashTableIterator;
 pub type _zend_oom_state = ::core::ffi::c_uint;
 pub const ZEND_OOM_STATE_HANDLED: _zend_oom_state = 3;
@@ -520,14 +500,7 @@ pub const ZEND_OOM_STATE_HANDLING: _zend_oom_state = 2;
 pub const ZEND_OOM_STATE_PENDING: _zend_oom_state = 1;
 pub const ZEND_OOM_STATE_NONE: _zend_oom_state = 0;
 pub type zend_oom_state = _zend_oom_state;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_oom_info {
-    pub state: zend_oom_state,
-    pub lineno: uint32_t,
-    pub message: *mut zend_string,
-    pub filename: *mut zend_string,
-}
+pub type _zend_oom_info = php_zend_layout::ZendOomInfo<zend_string>;
 pub type zend_oom_info = _zend_oom_info;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -557,20 +530,10 @@ pub const EH_NORMAL: zend_error_handling_t = 0;
 pub type zend_property_hook_kind = ::core::ffi::c_uint;
 pub const ZEND_PROPERTY_HOOK_SET: zend_property_hook_kind = 1;
 pub const ZEND_PROPERTY_HOOK_GET: zend_property_hook_kind = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_lazy_objects_store {
-    pub infos: HashTable,
-}
+pub type _zend_lazy_objects_store = php_zend_layout::ZendLazyObjectsStore<HashTable>;
 pub type zend_lazy_objects_store = _zend_lazy_objects_store;
 pub type zend_strtod_bigint = _zend_strtod_bigint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_strtod_state {
-    pub freelist: [*mut zend_strtod_bigint; 8],
-    pub p5s: *mut zend_strtod_bigint,
-    pub result: *mut ::core::ffi::c_char,
-}
+pub type _zend_strtod_state = php_zend_layout::ZendStrtodState<zend_strtod_bigint>;
 pub type zend_strtod_state = _zend_strtod_state;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -632,13 +595,7 @@ pub struct _zend_class_constant {
 }
 pub type zend_class_constant = _zend_class_constant;
 pub type __jmp_buf = [::core::ffi::c_long; 8];
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct __jmp_buf_tag {
-    pub __jmpbuf: __jmp_buf,
-    pub __mask_was_saved: ::core::ffi::c_int,
-    pub __saved_mask: __sigset_t,
-}
+pub type __jmp_buf_tag = php_zend_layout::JmpBufTag;
 pub type sigjmp_buf = [__jmp_buf_tag; 1];
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -815,31 +772,13 @@ pub struct _zend_executor_globals {
     pub delayed_oom: zend_oom_info,
 }
 pub type zend_call_stack = _zend_call_stack;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_call_stack {
-    pub base: *mut ::core::ffi::c_void,
-    pub max_size: size_t,
-}
+pub type _zend_call_stack = php_zend_layout::ZendCallStack;
 pub type zend_fiber = _zend_fiber;
 pub type zend_fiber_context = _zend_fiber_context;
 pub type zend_objects_store = _zend_objects_store;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_objects_store {
-    pub object_buckets: *mut *mut zend_object,
-    pub top: uint32_t,
-    pub size: uint32_t,
-    pub free_list_head: ::core::ffi::c_int,
-}
+pub type _zend_objects_store = php_zend_layout::ZendObjectsStore<zend_object>;
 pub type zend_vm_stack = *mut _zend_vm_stack;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_vm_stack {
-    pub top: *mut zval,
-    pub end: *mut zval,
-    pub prev: zend_vm_stack,
-}
+pub type _zend_vm_stack = php_zend_layout::ZendVmStack<zval>;
 pub type zend_executor_globals = _zend_executor_globals;
 pub type unary_op_type = Option<unsafe extern "C" fn(*mut zval, *mut zval) -> zend_result>;
 pub type binary_op_type =
