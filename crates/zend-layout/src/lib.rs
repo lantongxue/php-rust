@@ -691,8 +691,8 @@ pub union ZendClassInfo<User: Copy, Internal: Copy> {
 /// zend_class_entry (zend_compile.h).
 #[repr(C)]
 pub struct ZendClassEntry<
-    Str, Zv, Hash, MutableData, InheritanceCache, Type, Func, Handlers,
-    IteratorFuncs, ArrayAccessFuncs, ObjectIterator, SerializeData,
+    Str, Zv, Hash, MutableData, Err, Type, Func, Handlers,
+    IteratorFuncs, ArrayAccessFuncs, Res, SerializeData,
     UnserializeData, ClassName, TraitAlias, TraitPrecedence,
     FunctionEntry, Module,
 > {
@@ -710,7 +710,7 @@ pub struct ZendClassEntry<
     pub properties_info: Hash,
     pub constants_table: Hash,
     pub mutable_data__ptr: *mut MutableData,
-    pub inheritance_cache: *mut InheritanceCache,
+    pub inheritance_cache: *mut ZendInheritanceCacheEntry<Self, Str, Err>,
     pub properties_info_table: *mut *mut ZendPropertyInfo<Str, Hash, Self, Type, Func>,
     pub constructor: *mut Func,
     pub destructor: *mut Func,
@@ -730,7 +730,15 @@ pub struct ZendClassEntry<
     pub arrayaccess_funcs_ptr: *mut ArrayAccessFuncs,
     pub c2rust_unnamed_0: ZendClassCreateObject<Self, ZendObject<Self, Handlers, Hash, Zv>>,
     pub get_iterator: Option<
-        unsafe extern "C" fn(*mut Self, *mut Zv, core::ffi::c_int) -> *mut ObjectIterator,
+        unsafe extern "C" fn(
+            *mut Self,
+            *mut Zv,
+            core::ffi::c_int,
+        ) -> *mut ZendObjectIterator<
+            ZendObject<Self, Handlers, Hash, Zv>,
+            Zv,
+            ZendObjectIteratorFuncs<ZendObject<Self, Handlers, Hash, Zv>, Zv, Hash, Res>,
+        >,
     >,
     pub get_static_method:
         Option<unsafe extern "C" fn(*mut Self, *mut Str) -> *mut Func>,
@@ -796,8 +804,8 @@ impl<FunctionEntry, Module> Copy for ZendClassInfoInternal<FunctionEntry, Module
 impl<FunctionEntry, Module> Clone for ZendClassInfoInternal<FunctionEntry, Module> { fn clone(&self) -> Self { *self } }
 impl<User: Copy, Internal: Copy> Copy for ZendClassInfo<User, Internal> {}
 impl<User: Copy, Internal: Copy> Clone for ZendClassInfo<User, Internal> { fn clone(&self) -> Self { *self } }
-impl<Str, Zv: Copy, Hash: Copy, MutableData, InheritanceCache, Type, Func, Handlers, IteratorFuncs, ArrayAccessFuncs, ObjectIterator, SerializeData, UnserializeData, ClassName, TraitAlias, TraitPrecedence, FunctionEntry, Module> Copy for ZendClassEntry<Str, Zv, Hash, MutableData, InheritanceCache, Type, Func, Handlers, IteratorFuncs, ArrayAccessFuncs, ObjectIterator, SerializeData, UnserializeData, ClassName, TraitAlias, TraitPrecedence, FunctionEntry, Module> {}
-impl<Str, Zv: Copy, Hash: Copy, MutableData, InheritanceCache, Type, Func, Handlers, IteratorFuncs, ArrayAccessFuncs, ObjectIterator, SerializeData, UnserializeData, ClassName, TraitAlias, TraitPrecedence, FunctionEntry, Module> Clone for ZendClassEntry<Str, Zv, Hash, MutableData, InheritanceCache, Type, Func, Handlers, IteratorFuncs, ArrayAccessFuncs, ObjectIterator, SerializeData, UnserializeData, ClassName, TraitAlias, TraitPrecedence, FunctionEntry, Module> { fn clone(&self) -> Self { *self } }
+impl<Str, Zv: Copy, Hash: Copy, MutableData, Err, Type, Func, Handlers, IteratorFuncs, ArrayAccessFuncs, Res, SerializeData, UnserializeData, ClassName, TraitAlias, TraitPrecedence, FunctionEntry, Module> Copy for ZendClassEntry<Str, Zv, Hash, MutableData, Err, Type, Func, Handlers, IteratorFuncs, ArrayAccessFuncs, Res, SerializeData, UnserializeData, ClassName, TraitAlias, TraitPrecedence, FunctionEntry, Module> {}
+impl<Str, Zv: Copy, Hash: Copy, MutableData, Err, Type, Func, Handlers, IteratorFuncs, ArrayAccessFuncs, Res, SerializeData, UnserializeData, ClassName, TraitAlias, TraitPrecedence, FunctionEntry, Module> Clone for ZendClassEntry<Str, Zv, Hash, MutableData, Err, Type, Func, Handlers, IteratorFuncs, ArrayAccessFuncs, Res, SerializeData, UnserializeData, ClassName, TraitAlias, TraitPrecedence, FunctionEntry, Module> { fn clone(&self) -> Self { *self } }
 
 const _: () = {
     assert!(core::mem::size_of::<ZendFunctionCommon<u8, u8, u8, u8, u8, u8>>() == 88);
@@ -838,5 +846,248 @@ mod function_layout_tests {
         assert_eq!(core::mem::offset_of!(Ce, get_iterator), 392);
         assert_eq!(core::mem::offset_of!(Ce, info), 504);
         assert_eq!(core::mem::size_of::<Ce>(), 520);
+    }
+}
+
+/// zend_trait_method_reference (zend_types.h).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct ZendTraitMethodReference<Str> {
+    pub method_name: *mut Str,
+    pub class_name: *mut Str,
+}
+
+/// zend_trait_alias (zend_types.h).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct ZendTraitAlias<Str> {
+    pub trait_method: ZendTraitMethodReference<Str>,
+    pub alias: *mut Str,
+    pub modifiers: u32,
+}
+
+/// zend_trait_precedence (zend_types.h).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct ZendTraitPrecedence<Str> {
+    pub trait_method: ZendTraitMethodReference<Str>,
+    pub num_excludes: u32,
+    pub exclude_class_names: [*mut Str; 1],
+}
+
+/// Opaque zend_serialize_data (zend_types.h forward declaration).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct ZendSerializeData {
+    _private: [u8; 0],
+}
+
+/// Opaque zend_unserialize_data (zend_types.h forward declaration).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct ZendUnserializeData {
+    _private: [u8; 0],
+}
+
+/// zend_object_iterator (zend_types.h).
+#[repr(C)]
+pub struct ZendObjectIterator<Obj, Zv, Funcs> {
+    pub std: Obj,
+    pub data: Zv,
+    pub funcs: *const Funcs,
+    pub index: u64,
+}
+
+/// zend_object_iterator_funcs (zend_types.h).
+#[repr(C)]
+pub struct ZendObjectIteratorFuncs<Obj, Zv, Hash, Res> {
+    pub dtor: Option<unsafe extern "C" fn(*mut ZendObjectIterator<Obj, Zv, Self>)>,
+    pub valid: Option<unsafe extern "C" fn(*mut ZendObjectIterator<Obj, Zv, Self>) -> Res>,
+    pub get_current_data:
+        Option<unsafe extern "C" fn(*mut ZendObjectIterator<Obj, Zv, Self>) -> *mut Zv>,
+    pub get_current_key:
+        Option<unsafe extern "C" fn(*mut ZendObjectIterator<Obj, Zv, Self>, *mut Zv)>,
+    pub move_forward: Option<unsafe extern "C" fn(*mut ZendObjectIterator<Obj, Zv, Self>)>,
+    pub rewind: Option<unsafe extern "C" fn(*mut ZendObjectIterator<Obj, Zv, Self>)>,
+    pub invalidate_current:
+        Option<unsafe extern "C" fn(*mut ZendObjectIterator<Obj, Zv, Self>)>,
+    pub get_gc: Option<
+        unsafe extern "C" fn(
+            *mut ZendObjectIterator<Obj, Zv, Self>,
+            *mut *mut Zv,
+            *mut core::ffi::c_int,
+        ) -> *mut Hash,
+    >,
+}
+
+/// zend_internal_arg_info (zend_types.h).
+#[repr(C)]
+pub struct ZendInternalArgInfo<Type> {
+    pub name: *const core::ffi::c_char,
+    pub type_0: Type,
+    pub default_value: *const core::ffi::c_char,
+}
+
+/// zend_ini_entry (zend_ini.h).
+#[repr(C)]
+pub struct ZendIniEntry<Str, Def> {
+    pub name: *mut Str,
+    pub on_modify: Option<
+        unsafe extern "C" fn(
+            *mut Self,
+            *mut Str,
+            *mut core::ffi::c_void,
+            *mut core::ffi::c_void,
+            *mut core::ffi::c_void,
+            core::ffi::c_int,
+        ) -> core::ffi::c_int,
+    >,
+    pub mh_arg1: *mut core::ffi::c_void,
+    pub mh_arg2: *mut core::ffi::c_void,
+    pub mh_arg3: *mut core::ffi::c_void,
+    pub value: *mut Str,
+    pub orig_value: *mut Str,
+    pub displayer: Option<unsafe extern "C" fn(*mut Self, core::ffi::c_int)>,
+    pub module_number: core::ffi::c_int,
+    pub modifiable: u8,
+    pub orig_modifiable: u8,
+    pub modified: u8,
+    pub def: *const Def,
+}
+
+/// zend_inheritance_cache_entry (zend_types.h).
+#[repr(C)]
+pub struct ZendInheritanceCacheEntry<Ce, Str, Err> {
+    pub next: *mut Self,
+    pub ce: *mut Ce,
+    pub parent: *mut Ce,
+    pub dependencies: *mut ZendClassDependency<Str, Ce>,
+    pub dependencies_count: u32,
+    pub num_warnings: u32,
+    pub warnings: *mut *mut Err,
+    pub traits_and_interfaces: [*mut Ce; 1],
+}
+
+/// zend_function_entry (zend_types.h).
+#[repr(C)]
+pub struct ZendFunctionEntry<Handler, InternalArgInfo, Frameless> {
+    pub fname: *const core::ffi::c_char,
+    pub handler: Handler,
+    pub arg_info: *const InternalArgInfo,
+    pub num_args: u32,
+    pub flags: u32,
+    pub frameless_function_infos: *const Frameless,
+    pub doc_comment: *const core::ffi::c_char,
+}
+
+/// zend_error_info (zend_types.h).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct ZendErrorInfo<Str> {
+    pub type_0: core::ffi::c_int,
+    pub lineno: u32,
+    pub filename: *mut Str,
+    pub message: *mut Str,
+}
+
+/// zend_class_name (zend_types.h).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct ZendClassName<Str> {
+    pub name: *mut Str,
+    pub lc_name: *mut Str,
+}
+
+/// zend_class_mutable_data (zend_types.h).
+#[repr(C)]
+pub struct ZendClassMutableData<Zv, Hash> {
+    pub default_properties_table: *mut Zv,
+    pub constants_table: *mut Hash,
+    pub ce_flags: u32,
+    pub backed_enum_table: *mut Hash,
+}
+
+/// zend_class_iterator_funcs (zend_types.h).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct ZendClassIteratorFuncs<Func> {
+    pub zf_new_iterator: *mut Func,
+    pub zf_valid: *mut Func,
+    pub zf_current: *mut Func,
+    pub zf_key: *mut Func,
+    pub zf_next: *mut Func,
+    pub zf_rewind: *mut Func,
+}
+
+/// zend_class_dependency (zend_types.h).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct ZendClassDependency<Str, Ce> {
+    pub name: *mut Str,
+    pub ce: *mut Ce,
+}
+
+/// zend_class_arrayaccess_funcs (zend_types.h).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct ZendClassArrayAccessFuncs<Func> {
+    pub zf_offsetget: *mut Func,
+    pub zf_offsetexists: *mut Func,
+    pub zf_offsetset: *mut Func,
+    pub zf_offsetunset: *mut Func,
+}
+
+impl<Obj: Copy, Zv: Copy, Funcs> Copy for ZendObjectIterator<Obj, Zv, Funcs> {}
+impl<Obj: Copy, Zv: Copy, Funcs> Clone for ZendObjectIterator<Obj, Zv, Funcs> { fn clone(&self) -> Self { *self } }
+impl<Obj, Zv, Hash, Res: Copy> Copy for ZendObjectIteratorFuncs<Obj, Zv, Hash, Res> {}
+impl<Obj, Zv, Hash, Res: Copy> Clone for ZendObjectIteratorFuncs<Obj, Zv, Hash, Res> { fn clone(&self) -> Self { *self } }
+impl<Type: Copy> Copy for ZendInternalArgInfo<Type> {}
+impl<Type: Copy> Clone for ZendInternalArgInfo<Type> { fn clone(&self) -> Self { *self } }
+impl<Str, Def> Copy for ZendIniEntry<Str, Def> {}
+impl<Str, Def> Clone for ZendIniEntry<Str, Def> { fn clone(&self) -> Self { *self } }
+impl<Ce, Str, Err> Copy for ZendInheritanceCacheEntry<Ce, Str, Err> {}
+impl<Ce, Str, Err> Clone for ZendInheritanceCacheEntry<Ce, Str, Err> { fn clone(&self) -> Self { *self } }
+impl<Handler: Copy, InternalArgInfo, Frameless> Copy for ZendFunctionEntry<Handler, InternalArgInfo, Frameless> {}
+impl<Handler: Copy, InternalArgInfo, Frameless> Clone for ZendFunctionEntry<Handler, InternalArgInfo, Frameless> { fn clone(&self) -> Self { *self } }
+impl<Zv, Hash> Copy for ZendClassMutableData<Zv, Hash> {}
+impl<Zv, Hash> Clone for ZendClassMutableData<Zv, Hash> { fn clone(&self) -> Self { *self } }
+
+const _: () = {
+    assert!(core::mem::size_of::<ZendTraitMethodReference<u8>>() == 16);
+    assert!(core::mem::size_of::<ZendTraitAlias<u8>>() == 32);
+    assert!(core::mem::offset_of!(ZendTraitAlias<u8>, modifiers) == 24);
+    assert!(core::mem::size_of::<ZendTraitPrecedence<u8>>() == 32);
+    assert!(core::mem::offset_of!(ZendTraitPrecedence<u8>, exclude_class_names) == 24);
+    assert!(core::mem::size_of::<ZendSerializeData>() == 0);
+    assert!(core::mem::size_of::<ZendUnserializeData>() == 0);
+    assert!(core::mem::size_of::<ZendObjectIteratorFuncs<u8, u8, u8, i32>>() == 64);
+    assert!(core::mem::size_of::<ZendInternalArgInfo<ZendType>>() == 32);
+    assert!(core::mem::offset_of!(ZendInternalArgInfo<ZendType>, default_value) == 24);
+    assert!(core::mem::size_of::<ZendIniEntry<u8, u8>>() == 80);
+    assert!(core::mem::offset_of!(ZendIniEntry<u8, u8>, def) == 72);
+    assert!(core::mem::size_of::<ZendInheritanceCacheEntry<u8, u8, u8>>() == 56);
+    assert!(core::mem::offset_of!(ZendInheritanceCacheEntry<u8, u8, u8>, warnings) == 40);
+    assert!(core::mem::size_of::<ZendFunctionEntry<usize, u8, u8>>() == 48);
+    assert!(core::mem::offset_of!(ZendFunctionEntry<usize, u8, u8>, frameless_function_infos) == 32);
+    assert!(core::mem::size_of::<ZendErrorInfo<u8>>() == 24);
+    assert!(core::mem::size_of::<ZendClassName<u8>>() == 16);
+    assert!(core::mem::size_of::<ZendClassMutableData<u8, u8>>() == 32);
+    assert!(core::mem::offset_of!(ZendClassMutableData<u8, u8>, backed_enum_table) == 24);
+    assert!(core::mem::size_of::<ZendClassIteratorFuncs<u8>>() == 48);
+    assert!(core::mem::size_of::<ZendClassDependency<u8, u8>>() == 16);
+    assert!(core::mem::size_of::<ZendClassArrayAccessFuncs<u8>>() == 32);
+};
+
+#[cfg(test)]
+mod mid_family_layout_tests {
+    use super::*;
+    #[test]
+    fn object_iterator_layout() {
+        type Obj = ZendObject<u8, u8, u8, Zval<ZendValue<u8, u8, u8, u8, u8, u8, u8, u8, u8, u8>>>;
+        type Iter = ZendObjectIterator<Obj, Zval<ZendValue<u8, u8, u8, u8, u8, u8, u8, u8, u8, u8>>, u8>;
+        assert_eq!(core::mem::size_of::<Obj>(), 56);
+        assert_eq!(core::mem::offset_of!(Iter, data), 56);
+        assert_eq!(core::mem::offset_of!(Iter, index), 80);
+        assert_eq!(core::mem::size_of::<Iter>(), 88);
     }
 }
