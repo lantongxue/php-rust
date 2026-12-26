@@ -1336,7 +1336,6 @@ unsafe extern "C" fn zend_parse_arg_bool_ex(
     }
     let mut current_block_17: u64;
     if (zval_get_type(arg) as ::core::ffi::c_int == 3 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         current_block_17 = 14916268686031723178;
     } else {
@@ -1346,7 +1345,6 @@ unsafe extern "C" fn zend_parse_arg_bool_ex(
         14155750587950065367 => {
             let mut current_block_16: u64;
             if (zval_get_type(arg) as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 current_block_16 = 735147466149431745;
             } else {
@@ -1427,7 +1425,6 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
     }
     let mut current_block_14: u64;
     if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         current_block_14 = 14916268686031723178;
     } else {
@@ -1567,7 +1564,7 @@ unsafe extern "C" fn _php_gettimeofday(
                         &raw mut _dummy,
                         false,
                         _i as uint32_t,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    )
                     {
                         current_block_42 = 2480299350034459858;
                     } else {
@@ -1815,7 +1812,7 @@ pub unsafe extern "C" fn zif_getrusage(
                         &raw mut _dummy,
                         false,
                         _i as uint32_t,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    )
                     {
                         current_block_42 = 12997042908615822766;
                     } else {

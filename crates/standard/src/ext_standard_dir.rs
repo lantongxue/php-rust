@@ -2321,8 +2321,6 @@ unsafe extern "C" fn zend_parse_arg_resource(
         *dest = arg;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         *dest = ::core::ptr::null_mut::<zval>();
     } else {
@@ -2736,8 +2734,6 @@ unsafe extern "C" fn php_stream_zend_parse_arg_into_stream(
     {
         let mut res: *mut zend_resource = (*arg).value.res;
         if ((*res).type_0 == php_file_le_stream() || (*res).type_0 == php_file_le_pstream())
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
         {
             *destination_stream_ptr = (*res).ptr as *mut php_stream;
             return php_zend_type_core::value_is_nonzero(true_0);
@@ -2750,8 +2746,6 @@ unsafe extern "C" fn php_stream_zend_parse_arg_into_stream(
         }
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         *destination_stream_ptr = ::core::ptr::null_mut::<php_stream>();
     } else {
@@ -2901,8 +2895,7 @@ unsafe extern "C" fn _php_do_opendir(
                     &raw mut dir_len,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -2949,7 +2942,7 @@ unsafe extern "C" fn _php_do_opendir(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
@@ -3031,8 +3024,7 @@ unsafe extern "C" fn php_dir_get_directory_stream_from_user_arg(
         let mut res: *mut zend_resource = dir_globals.default_dir;
         dir_stream = (*res).ptr as *mut php_stream;
     }
-    if ((*dir_stream).flags & 0x40 as uint32_t != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0 as ::core::ffi::c_long
+    if ((*dir_stream).flags & 0x40 as uint32_t != 0) == false
     {
         zend_argument_type_error(
             1 as uint32_t,
@@ -3048,8 +3040,6 @@ unsafe extern "C" fn php_dir_get_directory_stream_from_this(
     let mut handle_zv: *mut zval = (&raw mut (*(*this_z).value.obj).properties_table as *mut zval)
         .offset(1 as ::core::ffi::c_int as isize) as *mut zval;
     if (zval_get_type(handle_zv) as ::core::ffi::c_int != 9 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -3068,8 +3058,7 @@ unsafe extern "C" fn php_dir_get_directory_stream_from_this(
         return ::core::ptr::null_mut::<php_stream>();
     }
     let mut dir_stream: *mut php_stream = (*res).ptr as *mut php_stream;
-    if ((*dir_stream).flags & 0x40 as uint32_t != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0 as ::core::ffi::c_long
+    if ((*dir_stream).flags & 0x40 as uint32_t != 0) == false
     {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -3131,8 +3120,7 @@ pub unsafe extern "C" fn zif_closedir(
                     &raw mut dirp,
                     true,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -3147,7 +3135,7 @@ pub unsafe extern "C" fn zif_closedir(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
@@ -3237,8 +3225,7 @@ pub unsafe extern "C" fn zif_rewinddir(
                     &raw mut dirp,
                     true,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -3253,7 +3240,7 @@ pub unsafe extern "C" fn zif_rewinddir(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
@@ -3335,8 +3322,7 @@ pub unsafe extern "C" fn zif_readdir(
                     &raw mut dirp,
                     true,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -3351,7 +3337,7 @@ pub unsafe extern "C" fn zif_readdir(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
@@ -3461,8 +3447,7 @@ pub unsafe extern "C" fn zif_chroot(
                     &raw mut str_len,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -3474,7 +3459,7 @@ pub unsafe extern "C" fn zif_chroot(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
@@ -3564,8 +3549,7 @@ pub unsafe extern "C" fn zif_chdir(
                     &raw mut str_len,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -3577,7 +3561,7 @@ pub unsafe extern "C" fn zif_chdir(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
@@ -3721,8 +3705,7 @@ pub unsafe extern "C" fn zif_glob(
                     &raw mut pattern_len,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -3771,7 +3754,7 @@ pub unsafe extern "C" fn zif_glob(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
@@ -3982,8 +3965,7 @@ pub unsafe extern "C" fn zif_scandir(
                     &raw mut dirn_len,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -4028,8 +4010,7 @@ pub unsafe extern "C" fn zif_scandir(
                             } else {
                                 _i = _i.wrapping_add(1);
                                 if _optional {
-                                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                                        != 0
+                                    if (_i > _num_args)
                                     {
                                         current_block_100 = 2904036176499606090;
                                     } else {
@@ -4069,7 +4050,7 @@ pub unsafe extern "C" fn zif_scandir(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }

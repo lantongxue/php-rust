@@ -2491,8 +2491,6 @@ pub const HASH_FLAG_PACKED: ::core::ffi::c_int =
 #[inline(always)]
 unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
     return if (zval_get_type(op) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         (*op).value.lval
     } else {
@@ -2502,8 +2500,6 @@ unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
 #[inline(always)]
 unsafe extern "C" fn zval_get_double(mut op: *const zval) -> ::core::ffi::c_double {
     return if (zval_get_type(op) as ::core::ffi::c_int == 5 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         (*op).value.dval
     } else {
@@ -3691,9 +3687,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
                 );
                 let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
                 while php_zend_type_core::value_is_positive(_count) {
-                    if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0)
+                    if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
                     {
                         tmpheader = _z;
                         if zval_get_type(tmpheader) as ::core::ffi::c_int == IS_STRING {
@@ -3957,9 +3951,7 @@ unsafe extern "C" fn php_stream_url_wrap_http_ex(
                 );
                 let mut _z_0: *mut zval = (*__ht_0).c2rust_unnamed.arPacked as *mut zval;
                 while php_zend_type_core::value_is_positive(_count_0) {
-                    if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0)
+                    if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
                     {
                         tmpheader_0 = _z_0;
                         if zval_get_type(tmpheader_0) as ::core::ffi::c_int == IS_STRING {

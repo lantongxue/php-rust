@@ -2278,8 +2278,6 @@ unsafe extern "C" fn zend_parse_arg_object(
         *dest = arg;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         *dest = ::core::ptr::null_mut::<zval>();
     } else {
@@ -2300,8 +2298,6 @@ unsafe extern "C" fn zend_parse_arg_resource(
         *dest = arg;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         *dest = ::core::ptr::null_mut::<zval>();
     } else {
@@ -2762,8 +2758,6 @@ unsafe extern "C" fn instanceof_function(
 #[inline(always)]
 unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
     return if (zval_get_type(op) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         (*op).value.lval
     } else {
@@ -2784,8 +2778,6 @@ unsafe extern "C" fn php_stream_zend_parse_arg_into_stream(
     {
         let mut res: *mut zend_resource = (*arg).value.res;
         if ((*res).type_0 == php_file_le_stream() || (*res).type_0 == php_file_le_pstream())
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
         {
             *destination_stream_ptr = (*res).ptr as *mut php_stream;
             return php_zend_type_core::value_is_nonzero(true_0);
@@ -2798,8 +2790,6 @@ unsafe extern "C" fn php_stream_zend_parse_arg_into_stream(
         }
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         *destination_stream_ptr = ::core::ptr::null_mut::<php_stream>();
     } else {
@@ -3007,8 +2997,6 @@ unsafe extern "C" fn userfilter_filter(
             u2: C2RustUnnamed { next: 0 },
         };
         if (php_zend_type_core::ptr_is_present((*stream).res.is_null()) && (*(*stream).res).type_0 >= 0 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
         {
             let mut __z: *mut zval = &raw mut stream_zval;
             (*__z).value.res = (*stream).res;
@@ -3463,8 +3451,6 @@ pub unsafe extern "C" fn zif_stream_bucket_make_writeable(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !zend_parse_arg_resource(_arg, &raw mut zbrigade, false)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
@@ -3476,7 +3462,7 @@ pub unsafe extern "C" fn zif_stream_bucket_make_writeable(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
@@ -3593,8 +3579,6 @@ unsafe extern "C" fn php_stream_bucket_attach(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !zend_parse_arg_resource(_arg, &raw mut zbrigade, false)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
@@ -3651,7 +3635,7 @@ unsafe extern "C" fn php_stream_bucket_attach(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
@@ -3682,8 +3666,6 @@ unsafe extern "C" fn php_stream_bucket_attach(
         return;
     }
     if (zval_get_type(pzbucket) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         pzbucket = &raw mut (*(*pzbucket).value.ref_0).val as *mut zval;
     }
@@ -3705,8 +3687,6 @@ unsafe extern "C" fn php_stream_bucket_attach(
             return;
         }
         if (zval_get_type(pzdata) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
         {
             pzdata = &raw mut (*(*pzdata).value.ref_0).val as *mut zval;
         }
@@ -3826,8 +3806,7 @@ pub unsafe extern "C" fn zif_stream_bucket_new(
                     &raw mut stream,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -3878,7 +3857,7 @@ pub unsafe extern "C" fn zif_stream_bucket_new(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
@@ -4049,9 +4028,7 @@ pub unsafe extern "C" fn zif_stream_get_filters(
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 filter_name = (*_p).key as *mut zend_string;
                 if php_zend_type_core::ptr_is_present(filter_name.is_null()) {
@@ -4118,8 +4095,6 @@ pub unsafe extern "C" fn zif_stream_filter_register(
                 _real_arg = _real_arg.offset(1);
                 _arg = _real_arg;
                 if !zend_parse_arg_str(_arg, &raw mut filtername, false, _i)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -4166,7 +4141,7 @@ pub unsafe extern "C" fn zif_stream_filter_register(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }

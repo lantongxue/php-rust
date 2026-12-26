@@ -1244,7 +1244,6 @@ unsafe extern "C" fn zend_parse_arg_bool_ex(
     }
     let mut current_block_17: u64;
     if (zval_get_type(arg) as ::core::ffi::c_int == 3 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         current_block_17 = 14916268686031723178;
     } else {
@@ -1254,7 +1253,6 @@ unsafe extern "C" fn zend_parse_arg_bool_ex(
         14155750587950065367 => {
             let mut current_block_16: u64;
             if (zval_get_type(arg) as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 current_block_16 = 735147466149431745;
             } else {
@@ -1322,7 +1320,6 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
 ) -> bool {
     let mut current_block_10: u64;
     if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         current_block_10 = 18088007599891946824;
     } else {
@@ -1745,7 +1742,7 @@ unsafe extern "C" fn zend_string_falloc(
     }) as *mut zend_string;
     let mut current_block_1: u64;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         current_block_1 = 792017965103506125;
     } else {
@@ -1817,7 +1814,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     }) as *mut zend_string;
     let mut current_block_1: u64;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         current_block_1 = 792017965103506125;
     } else {
@@ -2808,7 +2805,7 @@ pub unsafe extern "C" fn php_base64_decode_ex_ssse3(
                 _mm_and_si128(lo, hi),
                 _mm_set1_epi8(0 as ::core::ffi::c_char),
             ),
-        ) != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        ) != 0)
         {
             break;
         }
@@ -2987,7 +2984,7 @@ pub unsafe extern "C" fn zif_base64_encode(
                         &raw mut str_len,
                         false,
                         _i,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    )
                     {
                         current_block_41 = 10758786907990354186;
                     } else {
@@ -3134,7 +3131,7 @@ pub unsafe extern "C" fn zif_base64_decode(
                         &raw mut str_len,
                         false,
                         _i,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    )
                     {
                         current_block_71 = 2543120759711851213;
                     } else {
@@ -3180,7 +3177,7 @@ pub unsafe extern "C" fn zif_base64_decode(
                                         &raw mut _dummy,
                                         false,
                                         _i,
-                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                    )
                                     {
                                         current_block_71 = 12961834331865314435;
                                     } else {

@@ -128,11 +128,11 @@ dependencies = [
  "php-c2rust-standard",
  "php-c2rust-uri",
  "php-c2rust-uriparser",
+ "php-c2rust-xdebug",
  "php-hash-algorithms",
  "php-random-algorithms",
  "php-zend-numeric-core",
  "php-zend-type-core",
- "php-c2rust-xdebug",
 ]
 
 [[package]]
@@ -216,15 +216,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "php-c2rust-event"
+version = "0.1.0"
+
+[[package]]
 name = "php-c2rust-exif"
 version = "0.1.0"
 dependencies = [
  "php-zend-type-core",
 ]
-
-[[package]]
-name = "php-c2rust-event"
-version = "0.1.0"
 
 [[package]]
 name = "php-c2rust-ext"
@@ -708,6 +708,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "php-c2rust-xdebug"
+version = "0.1.0"
+dependencies = [
+ "php-zend-type-core",
+]
+
+[[package]]
 name = "php-c2rust-xml"
 version = "0.1.0"
 dependencies = [
@@ -730,13 +737,6 @@ dependencies = [
 
 [[package]]
 name = "php-c2rust-xsl"
-version = "0.1.0"
-dependencies = [
- "php-zend-type-core",
-]
-
-[[package]]
-name = "php-c2rust-xdebug"
 version = "0.1.0"
 dependencies = [
  "php-zend-type-core",

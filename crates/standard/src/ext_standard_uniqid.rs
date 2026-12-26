@@ -1106,7 +1106,6 @@ unsafe extern "C" fn zend_parse_arg_bool_ex(
     }
     let mut current_block_17: u64;
     if (zval_get_type(arg) as ::core::ffi::c_int == 3 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         current_block_17 = 14916268686031723178;
     } else {
@@ -1116,7 +1115,6 @@ unsafe extern "C" fn zend_parse_arg_bool_ex(
         14155750587950065367 => {
             let mut current_block_16: u64;
             if (zval_get_type(arg) as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 current_block_16 = 735147466149431745;
             } else {
@@ -1184,7 +1182,6 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
 ) -> bool {
     let mut current_block_10: u64;
     if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         current_block_10 = 18088007599891946824;
     } else {
@@ -1371,7 +1368,7 @@ pub unsafe extern "C" fn zif_uniqid(
                         &raw mut prefix_len,
                         false,
                         _i,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    )
                     {
                         current_block_71 = 1622411330066726685;
                     } else {
@@ -1416,7 +1413,7 @@ pub unsafe extern "C" fn zif_uniqid(
                                         &raw mut _dummy,
                                         false,
                                         _i,
-                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                    )
                                     {
                                         current_block_71 = 6367734732029634840;
                                     } else {

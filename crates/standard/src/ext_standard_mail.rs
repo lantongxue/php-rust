@@ -1940,15 +1940,11 @@ unsafe extern "C" fn zend_parse_arg_array_ht_or_str(
         *dest_ht = ::core::ptr::null_mut::<HashTable>();
         *dest_str = (*arg).value.str_0 as *mut zend_string;
     } else if (zval_get_type(arg) as ::core::ffi::c_int == 7 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
     {
         *dest_ht = (*arg).value.arr as *mut HashTable;
         *dest_str = ::core::ptr::null_mut::<zend_string>();
     } else if php_zend_type_core::value_is_nonzero(allow_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
     {
         *dest_ht = ::core::ptr::null_mut::<HashTable>();
         *dest_str = ::core::ptr::null_mut::<zend_string>();
@@ -2289,9 +2285,7 @@ unsafe extern "C" fn php_mail_build_headers_elems(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             tmp_key = __key;
             tmp_val = _z;
@@ -2305,8 +2299,6 @@ unsafe extern "C" fn php_mail_build_headers_elems(
                 break;
             } else {
                 if (zval_get_type(tmp_val) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
                 {
                     tmp_val = &raw mut (*(*tmp_val).value.ref_0).val as *mut zval;
                 }
@@ -2367,9 +2359,7 @@ pub unsafe extern "C" fn php_mail_build_headers(mut headers: *mut HashTable) -> 
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             idx = __h;
             key = __key;
@@ -2384,8 +2374,6 @@ pub unsafe extern "C" fn php_mail_build_headers(mut headers: *mut HashTable) -> 
                 return ::core::ptr::null_mut::<zend_string>();
             }
             if (zval_get_type(val) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
             {
                 val = &raw mut (*(*val).value.ref_0).val as *mut zval;
             }
@@ -2875,8 +2863,7 @@ pub unsafe extern "C" fn zif_mail(
                     &raw mut to_len,
                     false,
                     _i as uint32_t,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -2920,8 +2907,7 @@ pub unsafe extern "C" fn zif_mail(
                             } else {
                                 _i = _i.wrapping_add(1);
                                 if _optional {
-                                    if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                                        != 0
+                                    if (_i > _num_args)
                                     {
                                         current_block_159 = 11226769033371074123;
                                     } else {
@@ -3055,7 +3041,7 @@ pub unsafe extern "C" fn zif_mail(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i as uint32_t, _error, _expected_type, _arg);
         }

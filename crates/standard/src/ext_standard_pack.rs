@@ -1485,7 +1485,6 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
     }
     let mut current_block_14: u64;
     if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         current_block_14 = 14916268686031723178;
     } else {
@@ -1548,7 +1547,6 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
 ) -> bool {
     let mut current_block_10: u64;
     if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         current_block_10 = 18088007599891946824;
     } else {
@@ -1971,7 +1969,7 @@ unsafe extern "C" fn zend_string_falloc(
     }) as *mut zend_string;
     let mut current_block_1: u64;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         current_block_1 = 792017965103506125;
     } else {
@@ -2043,7 +2041,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
     }) as *mut zend_string;
     let mut current_block_1: u64;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         current_block_1 = 792017965103506125;
     } else {
@@ -2096,7 +2094,7 @@ unsafe extern "C" fn zend_string_finit(
     );
     let mut current_block_1: u64;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         current_block_1 = 792017965103506125;
     } else {
@@ -2275,7 +2273,6 @@ unsafe extern "C" fn zend_symtable_update(
 #[inline(always)]
 unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
     return if (zval_get_type(op) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         (*op).value.lval
     } else {
@@ -2285,7 +2282,6 @@ unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
 #[inline(always)]
 unsafe extern "C" fn zval_get_double(mut op: *const zval) -> ::core::ffi::c_double {
     return if (zval_get_type(op) as ::core::ffi::c_int == 5 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         (*op).value.dval
     } else {
@@ -2299,7 +2295,6 @@ unsafe extern "C" fn zval_get_tmp_string(
 ) -> *mut zend_string {
     let mut current_block_4: u64;
     if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         current_block_4 = 18088007599891946824;
     } else {
@@ -2530,7 +2525,7 @@ pub unsafe extern "C" fn zif_pack(
                         &raw mut formatlen,
                         false,
                         _i,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    )
                     {
                         current_block_52 = 12381812505308290051;
                     } else {
@@ -4119,7 +4114,7 @@ pub unsafe extern "C" fn zif_unpack(
                         &raw mut formatarg,
                         false,
                         _i,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    )
                     {
                         current_block_100 = 790185930182612747;
                     } else {
@@ -4163,7 +4158,7 @@ pub unsafe extern "C" fn zif_unpack(
                                         &raw mut inputarg,
                                         false,
                                         _i,
-                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                    )
                                     {
                                         current_block_100 = 777662472977924419;
                                     } else {
@@ -4201,7 +4196,7 @@ pub unsafe extern "C" fn zif_unpack(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         current_block_100 = 5700653730392116747;
                                                     } else {

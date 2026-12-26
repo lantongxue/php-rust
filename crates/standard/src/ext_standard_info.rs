@@ -2173,8 +2173,6 @@ unsafe extern "C" fn zend_hash_find_deref(
     let mut zv: *mut zval = zend_hash_find(ht, str);
     if php_zend_type_core::ptr_is_present(zv.is_null()) {
         if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
         {
             zv = &raw mut (*(*zv).value.ref_0).val;
         }
@@ -2279,9 +2277,7 @@ unsafe extern "C" fn php_info_print_stream_hash(
                     {
                         _z = (*_z).value.zv as *mut zval;
                     }
-                    if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0)
+                    if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
                     {
                         key = (*_p).key as *mut zend_string;
                         if php_zend_type_core::ptr_is_present(key.is_null()) {
@@ -2423,9 +2419,7 @@ unsafe extern "C" fn php_print_gpcse_array(
                     _z = (*_z).value.zv as *mut zval;
                 }
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 num_key = __h;
                 string_key = __key;
@@ -2460,8 +2454,6 @@ unsafe extern "C" fn php_print_gpcse_array(
                     php_info_print(b" => \0" as *const u8 as *const ::core::ffi::c_char);
                 }
                 if (zval_get_type(tmp) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
                 {
                     tmp = &raw mut (*(*tmp).value.ref_0).val as *mut zval;
                 }
@@ -2982,9 +2974,7 @@ pub unsafe extern "C" fn php_print_info(mut flag: ::core::ffi::c_int) {
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 module = (*_z).value.ptr as *mut zend_module_entry;
                 if (*module).info_func.is_some() || php_zend_type_core::ptr_is_present((*module).version.is_null()) {
@@ -3026,9 +3016,7 @@ pub unsafe extern "C" fn php_print_info(mut flag: ::core::ffi::c_int) {
             {
                 _z_0 = (*_z_0).value.zv as *mut zval;
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
             {
                 module = (*_z_0).value.ptr as *mut zend_module_entry;
                 if (*module).info_func.is_none() && php_zend_type_core::ptr_is_absent((*module).version.is_null()) {
@@ -3512,8 +3500,7 @@ pub unsafe extern "C" fn zif_phpinfo(
                     &raw mut _dummy,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -3525,7 +3512,7 @@ pub unsafe extern "C" fn zif_phpinfo(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
@@ -3589,8 +3576,7 @@ pub unsafe extern "C" fn zif_phpversion(
                     &raw mut ext_name_len,
                     true,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if true {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -3602,7 +3588,7 @@ pub unsafe extern "C" fn zif_phpversion(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
@@ -3685,8 +3671,7 @@ pub unsafe extern "C" fn zif_phpcredits(
                     &raw mut _dummy,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -3698,7 +3683,7 @@ pub unsafe extern "C" fn zif_phpcredits(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
@@ -3787,8 +3772,7 @@ pub unsafe extern "C" fn zif_php_uname(
                     &raw mut modelen,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -3800,7 +3784,7 @@ pub unsafe extern "C" fn zif_php_uname(
             }
         }
     }
-    if (_error_code != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (_error_code != 0 as ::core::ffi::c_int) {
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }

@@ -971,8 +971,7 @@ pub unsafe extern "C" fn zif_levenshtein(
         cost_rep,
         cost_del,
         &raw mut distance,
-    ) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+    )
     {
         return;
     }
