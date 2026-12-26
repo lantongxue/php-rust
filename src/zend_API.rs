@@ -8599,6 +8599,34 @@ unsafe extern "C" fn zend_normalize_internal_type(mut type_0: *mut zend_type) {
         }
     }
 }
+
+// Round 620: fast-registration short-circuit (see harness.rs
+// capture_registration_snapshot). In a long-lived SAPI the
+// registration tables are restored from the module-startup
+// snapshot each request, so re-registering an internal class
+// must return the existing entry instead of registering a
+// duplicate. Lookup by lowercased name in the class table.
+unsafe fn fast_existing_class(
+    name: *mut zend_string,
+) -> *mut zend_class_entry {
+    if name.is_null() || compiler_globals.class_table.is_null() {
+        return ::core::ptr::null_mut();
+    }
+    let len = (*name).len;
+    if len > 255 {
+        return ::core::ptr::null_mut();
+    }
+    let mut buf = [0u8; 256];
+    for i in 0..len {
+        buf[i] = (*(&raw mut (*name).val as *mut u8).add(i))
+            .to_ascii_lowercase();
+    }
+    zend_hash_str_find_ptr(
+        compiler_globals.class_table,
+        buf.as_ptr() as *const ::core::ffi::c_char,
+        len,
+    ) as *mut zend_class_entry
+}
 #[no_mangle]
 pub unsafe extern "C" fn zend_register_functions(
     mut scope: *mut zend_class_entry,
@@ -8606,6 +8634,9 @@ pub unsafe extern "C" fn zend_register_functions(
     mut function_table: *mut HashTable,
     mut type_0: ::core::ffi::c_int,
 ) -> zend_result {
+    if crate::harness::fast_registration() {
+        return SUCCESS;
+    }
     let mut ptr: *const zend_function_entry = functions;
     let mut function: zend_function = _zend_function { type_0: 0 };
     let mut reg_function: *mut zend_internal_function =
@@ -9676,6 +9707,12 @@ pub unsafe extern "C" fn zend_register_internal_class_with_flags(
     mut parent_ce: *mut zend_class_entry,
     mut ce_flags: uint32_t,
 ) -> *mut zend_class_entry {
+    if crate::harness::fast_registration() {
+        let existing = fast_existing_class((*class_entry).name);
+        if !existing.is_null() {
+            return existing;
+        }
+    }
     let mut register_class: *mut zend_class_entry =
         do_register_internal_class(class_entry, ce_flags);
     if !parent_ce.is_null() {
@@ -9690,6 +9727,9 @@ pub unsafe extern "C" fn zend_class_implements(
     mut num_interfaces: ::core::ffi::c_int,
     mut args: ...
 ) {
+    if crate::harness::fast_registration() {
+        return;
+    }
     let mut interface_entry: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut interface_list: VaListImpl;
     interface_list = VaListImpl::from_va_list(args.clone());
@@ -9714,12 +9754,24 @@ pub unsafe extern "C" fn zend_class_implements(
 pub unsafe extern "C" fn zend_register_internal_class(
     mut orig_class_entry: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    if crate::harness::fast_registration() {
+        let existing = fast_existing_class((*orig_class_entry).name);
+        if !existing.is_null() {
+            return existing;
+        }
+    }
     return do_register_internal_class(orig_class_entry, 0 as uint32_t);
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_register_internal_interface(
     mut orig_class_entry: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    if crate::harness::fast_registration() {
+        let existing = fast_existing_class((*orig_class_entry).name);
+        if !existing.is_null() {
+            return existing;
+        }
+    }
     return do_register_internal_class(orig_class_entry, ZEND_ACC_INTERFACE as uint32_t);
 }
 #[no_mangle]
@@ -9729,6 +9781,26 @@ pub unsafe extern "C" fn zend_register_class_alias_ex(
     mut ce: *mut zend_class_entry,
     mut persistent: bool,
 ) -> zend_result {
+    if crate::harness::fast_registration() {
+        // Round 620: alias already in the restored class table.
+        if name_len > 255 {
+            return SUCCESS;
+        }
+        let mut buf = [0u8; 256];
+        for i in 0..name_len {
+            buf[i] = (*name.add(i) as u8).to_ascii_lowercase();
+        }
+        let start = if buf.first() == Some(&b'\\') { 1 } else { 0 };
+        if !zend_hash_str_find_ptr(
+            compiler_globals.class_table,
+            buf.as_ptr().add(start) as *const ::core::ffi::c_char,
+            name_len - start,
+        )
+        .is_null()
+        {
+            return SUCCESS;
+        }
+    }
     let mut lcname: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut zv: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -12296,6 +12368,15 @@ pub unsafe extern "C" fn zend_declare_typed_property(
     mut doc_comment: *mut zend_string,
     mut type_0: zend_type,
 ) -> *mut zend_property_info {
+    if crate::harness::fast_registration() {
+        let existing = zend_hash_find_ptr(
+            &raw mut (*ce).properties_info,
+            name,
+        ) as *mut zend_property_info;
+        if !existing.is_null() {
+            return existing;
+        }
+    }
     let mut current_block: u64;
     let mut property_info: *mut zend_property_info = ::core::ptr::null_mut::<zend_property_info>();
     let mut property_info_ptr: *mut zend_property_info =
@@ -12923,6 +13004,9 @@ pub unsafe extern "C" fn zend_declare_property_ex(
     mut access_type: ::core::ffi::c_int,
     mut doc_comment: *mut zend_string,
 ) {
+    if crate::harness::fast_registration() {
+        return;
+    }
     zend_declare_typed_property(
         ce,
         name,
@@ -12943,6 +13027,9 @@ pub unsafe extern "C" fn zend_declare_property(
     mut property: *mut zval,
     mut access_type: ::core::ffi::c_int,
 ) {
+    if crate::harness::fast_registration() {
+        return;
+    }
     let mut key: *mut zend_string =
         zend_string_init(name, name_length, is_persistent_class(ce)) as *mut zend_string;
     zend_declare_property_ex(
@@ -12961,6 +13048,9 @@ pub unsafe extern "C" fn zend_declare_property_null(
     mut name_length: size_t,
     mut access_type: ::core::ffi::c_int,
 ) {
+    if crate::harness::fast_registration() {
+        return;
+    }
     let mut property: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -12977,6 +13067,9 @@ pub unsafe extern "C" fn zend_declare_property_bool(
     mut value: zend_long,
     mut access_type: ::core::ffi::c_int,
 ) {
+    if crate::harness::fast_registration() {
+        return;
+    }
     let mut property: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -12993,6 +13086,9 @@ pub unsafe extern "C" fn zend_declare_property_long(
     mut value: zend_long,
     mut access_type: ::core::ffi::c_int,
 ) {
+    if crate::harness::fast_registration() {
+        return;
+    }
     let mut property: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -13011,6 +13107,9 @@ pub unsafe extern "C" fn zend_declare_property_double(
     mut value: ::core::ffi::c_double,
     mut access_type: ::core::ffi::c_int,
 ) {
+    if crate::harness::fast_registration() {
+        return;
+    }
     let mut property: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -13029,6 +13128,9 @@ pub unsafe extern "C" fn zend_declare_property_string(
     mut value: *const ::core::ffi::c_char,
     mut access_type: ::core::ffi::c_int,
 ) {
+    if crate::harness::fast_registration() {
+        return;
+    }
     let mut property: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -13053,6 +13155,9 @@ pub unsafe extern "C" fn zend_declare_property_stringl(
     mut value_len: size_t,
     mut access_type: ::core::ffi::c_int,
 ) {
+    if crate::harness::fast_registration() {
+        return;
+    }
     let mut property: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -13077,6 +13182,15 @@ pub unsafe extern "C" fn zend_declare_typed_class_constant(
     mut doc_comment: *mut zend_string,
     mut type_0: zend_type,
 ) -> *mut zend_class_constant {
+    if crate::harness::fast_registration() {
+        let existing = zend_hash_find_ptr(
+            &raw mut (*ce).constants_table,
+            name,
+        ) as *mut zend_class_constant;
+        if !existing.is_null() {
+            return existing;
+        }
+    }
     let mut c: *mut zend_class_constant = ::core::ptr::null_mut::<zend_class_constant>();
     if (*ce).ce_flags & ZEND_ACC_INTERFACE as uint32_t != 0 {
         if flags & ZEND_ACC_PUBLIC == 0 {
@@ -13243,6 +13357,10 @@ pub unsafe extern "C" fn zend_declare_class_constant_ex(
     mut flags: ::core::ffi::c_int,
     mut doc_comment: *mut zend_string,
 ) -> *mut zend_class_constant {
+    if crate::harness::fast_registration() {
+        return zend_hash_find_ptr(&raw mut (*ce).constants_table, name)
+            as *mut zend_class_constant;
+    }
     return zend_declare_typed_class_constant(
         ce,
         name,
@@ -13262,6 +13380,9 @@ pub unsafe extern "C" fn zend_declare_class_constant(
     mut name_length: size_t,
     mut value: *mut zval,
 ) {
+    if crate::harness::fast_registration() {
+        return;
+    }
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if (*ce).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_CLASS {
         key = zend_string_init_interned.expect("non-null function pointer")(
@@ -13287,6 +13408,9 @@ pub unsafe extern "C" fn zend_declare_class_constant_null(
     mut name: *const ::core::ffi::c_char,
     mut name_length: size_t,
 ) {
+    if crate::harness::fast_registration() {
+        return;
+    }
     let mut constant: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -13302,6 +13426,9 @@ pub unsafe extern "C" fn zend_declare_class_constant_long(
     mut name_length: size_t,
     mut value: zend_long,
 ) {
+    if crate::harness::fast_registration() {
+        return;
+    }
     let mut constant: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -13319,6 +13446,9 @@ pub unsafe extern "C" fn zend_declare_class_constant_bool(
     mut name_length: size_t,
     mut value: bool,
 ) {
+    if crate::harness::fast_registration() {
+        return;
+    }
     let mut constant: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -13338,6 +13468,9 @@ pub unsafe extern "C" fn zend_declare_class_constant_double(
     mut name_length: size_t,
     mut value: ::core::ffi::c_double,
 ) {
+    if crate::harness::fast_registration() {
+        return;
+    }
     let mut constant: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -13356,6 +13489,9 @@ pub unsafe extern "C" fn zend_declare_class_constant_stringl(
     mut value: *const ::core::ffi::c_char,
     mut value_length: size_t,
 ) {
+    if crate::harness::fast_registration() {
+        return;
+    }
     let mut constant: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -13378,6 +13514,9 @@ pub unsafe extern "C" fn zend_declare_class_constant_string(
     mut name_length: size_t,
     mut value: *const ::core::ffi::c_char,
 ) {
+    if crate::harness::fast_registration() {
+        return;
+    }
     zend_declare_class_constant_stringl(ce, name, name_length, value, strlen(value));
 }
 #[no_mangle]

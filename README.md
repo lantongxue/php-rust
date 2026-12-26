@@ -10,57 +10,65 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-26，第 619 轮）
+## 当前状态（2026-12-26，第 620 轮）
 
-- 第 619 轮完成：**性能 benchmark**
-  （香港 VPS 同环境，C oracle
-  8.5.15-dev + PECL 与 Rust 版
-  8.5.14-dev 模块面同为 77 行，
-  XDEBUG_MODE=off，中位数）。
-  CLI 微基准无 JIT 时 Rust 慢
-  1.7–2.3 倍（数组/调用/对象），
-  字符串/json/regex 约 0.94–1.08
-  倍；Zend/bench.php 无 JIT
-  2.68–2.70 倍，**JIT tracing
-  0.97 倍、function 0.98 倍**
-  与 C 版持平。启动 60.2ms vs
-  66.1ms。-S HTTP 吞吐仅约
-  C 版 10%（顺序 99–110 vs
-  1007–1242 req/s），空脚本
-  68.6 vs 2404 req/s，每请求
-  固定开销约 14ms 为主因，
-  待优化。框架负载本轮未测。
-  详表见 NOTES 第 619 轮。
-- benchmark 发现并修复两个
-  JIT bug：function JIT 字符串
-  switch 第 3 个起 case 被跳过
-  （jumptable nNumUsed 偏移读错），
-  -S + tracing 约第 9 请求段错误
-  （side trace tail-jump NULL）。
-  修复后全量验证通过。
+- 第 620 轮完成：**每请求固定
+  开销优化**（R619 benchmark
+  最大欠账）。profile 定位：
+  harness 每请求重跑 73 模块
+  MINIT 注册（interned 字符串
+  17%、清页 13%、malloc/注册
+  等）。长驻 SAPI（-S 与
+  php-cgi FastCGI）改为模块
+  启动时快照四张注册表
+  （函数/类/常量/auto-globals）、
+  每请求恢复快照并短路中央
+  注册入口，RINIT 仍逐请求
+  按原序跑；CLI 行为不变。
+  keep-alive 评估后不做：
+  上游 cli-server 恒发
+  `Connection: close`，做
+  了反而与 C 版不一致。
+- 效果（香港 VPS，-S
+  workers=1，空脚本，中位数）：
+  110.0 → **593.4 req/s**
+  （9.09 → 1.69ms/请求，5.4
+  倍）；web 负载 98.1 →
+  431.8 req/s。workers=4
+  并发 8：空脚本 1480 vs
+  C 版 2901 req/s，web
+  1561 vs 2366，约为 C 版
+  50–66%（R619 约 10%）。
+  剩余开销为 MINIT 区仍执行
+  （注册已短路、interned
+  查找为主），RINIT-only
+  快路径为后续项。详表见
+  NOTES 第 620 轮。
 - **对比口径**：php-src .phpt 与
   本地测试 Rust 侧
   XDEBUG_MODE=off；Xdebug/event
   套件单独真跑（895 组差异 0、
   61 组双边 55/6/0）。
 - **构建验证在香港 VPS**：本地
-  测试 1,247/1,250（3 失败为
+  测试 1,247/1,251（4 失败为
   cli-server 文案、enchant
-  provider 顺序两环境差异、
-  reflection 既有）。VPS 盘剩
-  约 12G/39G。
+  provider 顺序、reflection
+  既有与 head_size 已知抖动）。
+  VPS 盘剩约 12G/39G。
 - .phpt 对比组 **22,765 /
   22,804**，未覆盖 **39**
   （com_dotnet 明确不做）。
   VPS 全量合并：C 版 20,880 过
-  / 375 失败 / 1,510 跳过，Rust
-  版 20,876 / 379，Rust 独有
+  / 374 失败 / 1,511 跳过，Rust
+  版 20,875 / 379，Rust 独有
   失败 **9** = 固定名单 7 +
   pcntl_exec_2 + proc_open_array
-  已知抖动，进出全空。
+  已知抖动，与 R619 同名单。
 - 下一步（2026-12-26 用户定）：
-  推向 PHP 社区的发布准备，
-  优先于 igbinary/msgpack 与
+  推向 PHP 社区的发布准备
+  余项（README/发布说明/
+  构建安装/已知差距），其后
+  igbinary/msgpack 与
   ZTS/WordPress 剩余组。
   php-test 更新已取消。
 

@@ -1391,6 +1391,197 @@ static XDEBUG_HOOKS_INSTALLED: std::sync::atomic::AtomicBool =
 static XDEBUG_RINIT_DONE: std::sync::atomic::AtomicBool =
     std::sync::atomic::AtomicBool::new(false);
 
+// Round 620: per-request fixed overhead. The harness re-runs the
+// whole MINIT region on every request (fresh function/class/
+// constants/auto-globals tables, ~100 zm_startup_* calls
+// re-registering thousands of functions/classes/constants).
+// Measured on the VPS (R619/R620 profile): a tiny -S script ran
+// ~99-110 req/s single-worker (~9-10ms/req) against the oracle's
+// ~0.4ms, with interned-string init, page clearing, malloc and
+// zend_register_functions dominating the profile — all of it
+// re-registration. C runs MINIT once per process and each
+// request only activates/deactivates (zend_deactivate discards
+// the user entries above the persistent counts).
+//
+// Long-lived SAPIs only (cli-server -S, php-cgi FastCGI accept
+// loop): the module-startup-only pass at process start captures
+// a byte snapshot of the four registration tables; every later
+// request restores the snapshot into the same table structs
+// (undoing user functions/classes/constants, disable_functions
+// deletions and opcache handler overrides from the previous
+// request) and runs the startup region with FAST_REGISTRATION
+// set, which short-circuits the central registration entry
+// points (zend_register_functions, internal-class registration,
+// class constants/properties, constants, auto-globals) to
+// return the already-registered entry. The RINITs interleaved
+// in the region still run per request in their original order,
+// as do the opcache re-arm and every other per-request reset.
+// The flag is cleared at the per-request boundary, so user code
+// (define(), class/function declarations, dl()) registers
+// normally. CLI and lib-test processes never take the snapshot
+// and keep the exact old behaviour (each lib test simulates a
+// fresh CLI invocation whose -d values may affect registration).
+static FAST_REGISTRATION: std::sync::atomic::AtomicBool =
+    std::sync::atomic::AtomicBool::new(false);
+
+pub fn fast_registration() -> bool {
+    FAST_REGISTRATION.load(std::sync::atomic::Ordering::Relaxed)
+}
+
+/// C ABI for extension crates (phar MINIT must not re-capture
+/// its own interceptors as the original handlers when the
+/// registration snapshot already contains them).
+#[no_mangle]
+pub extern "C" fn php_c2rust_fast_registration() -> bool {
+    fast_registration()
+}
+
+struct TableSnapshot {
+    table: usize, // *mut h::HashTable, kept alive for the process
+    gc_flags: u32,
+    n_table_mask: u32,
+    n_num_used: u32,
+    n_num_of_elements: u32,
+    n_table_size: u32,
+    n_next_free_element: i64,
+    // arHash (n_table_size u32) followed by the bucket array
+    // (n_table_size Buckets), exactly the HT allocation layout.
+    bytes: Vec<u8>,
+}
+
+struct RegistrationSnapshot {
+    function_table: TableSnapshot,
+    class_table: TableSnapshot,
+    constants: TableSnapshot,
+    auto_globals: TableSnapshot,
+}
+
+static REGISTRATION_SNAPSHOT: Mutex<Option<RegistrationSnapshot>> =
+    Mutex::new(None);
+
+unsafe fn snapshot_table(table: *mut h::HashTable) -> TableSnapshot {
+    // HT layout (zend_types.h): the union stores arData; the
+    // hash array sits before it, HT_HASH_SIZE(nTableMask) =
+    // (-nTableMask) * 4 bytes, then nTableSize buckets.
+    let n_table_size = (*table).nTableSize;
+    let hash_bytes =
+        (-((*table).nTableMask as i32) as usize) * std::mem::size_of::<u32>();
+    let bucket_bytes =
+        n_table_size as usize * std::mem::size_of::<h::Bucket>();
+    let mut bytes = vec![0u8; hash_bytes + bucket_bytes];
+    std::ptr::copy_nonoverlapping(
+        ((*table).c2rust_unnamed.arData as *const u8).sub(hash_bytes),
+        bytes.as_mut_ptr(),
+        hash_bytes + bucket_bytes,
+    );
+    TableSnapshot {
+        table: table as usize,
+        gc_flags: (*table).gc.u.type_info,
+        n_table_mask: (*table).nTableMask,
+        n_num_used: (*table).nNumUsed,
+        n_num_of_elements: (*table).nNumOfElements,
+        n_table_size,
+        n_next_free_element: (*table).nNextFreeElement,
+        bytes,
+    }
+}
+
+unsafe fn restore_table(snap: &TableSnapshot) {
+    let table = snap.table as *mut h::HashTable;
+    let hash_bytes =
+        (-(snap.n_table_mask as i32) as usize) * std::mem::size_of::<u32>();
+    if (*table).nTableSize != snap.n_table_size
+        || (*table).c2rust_unnamed.arData.is_null()
+    {
+        // The previous request grew (or shrank) the table past
+        // the snapshot capacity: allocate a fresh HT block of
+        // the snapshot size. The old block is leaked, like the
+        // fresh tables the harness used to malloc per request.
+        let block = libc::malloc(snap.bytes.len()) as *mut u8;
+        std::ptr::copy_nonoverlapping(
+            snap.bytes.as_ptr(),
+            block,
+            snap.bytes.len(),
+        );
+        (*table).c2rust_unnamed.arData =
+            block.add(hash_bytes) as *mut h::Bucket;
+    } else {
+        std::ptr::copy_nonoverlapping(
+            snap.bytes.as_ptr(),
+            ((*table).c2rust_unnamed.arData as *mut u8).sub(hash_bytes),
+            snap.bytes.len(),
+        );
+    }
+    (*table).gc.refcount = 1;
+    (*table).gc.u.type_info = snap.gc_flags;
+    (*table).nTableMask = snap.n_table_mask;
+    (*table).nNumUsed = snap.n_num_used;
+    (*table).nNumOfElements = snap.n_num_of_elements;
+    (*table).nTableSize = snap.n_table_size;
+    (*table).nInternalPointer = 0;
+    (*table).nNextFreeElement = snap.n_next_free_element;
+}
+
+fn long_lived_sapi() -> bool {
+    SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst)
+        || FCGI_MODE.load(std::sync::atomic::Ordering::SeqCst)
+}
+
+/// Round 620: capture the registration snapshot at the end of
+/// the module-startup-only pass (see above). No-op outside the
+/// long-lived SAPIs or when already captured.
+unsafe fn capture_registration_snapshot() {
+    if !long_lived_sapi() {
+        return;
+    }
+    let mut slot = REGISTRATION_SNAPSHOT.lock().unwrap();
+    if slot.is_some() {
+        return;
+    }
+    *slot = Some(RegistrationSnapshot {
+        function_table: snapshot_table(
+            c::compiler_globals.function_table as *mut h::HashTable,
+        ),
+        class_table: snapshot_table(
+            c::compiler_globals.class_table as *mut h::HashTable,
+        ),
+        constants: snapshot_table(
+            ea::executor_globals.zend_constants as *mut h::HashTable,
+        ),
+        auto_globals: snapshot_table(
+            c::compiler_globals.auto_globals as *mut h::HashTable,
+        ),
+    });
+}
+
+/// Round 620: restore the snapshot tables for a fast request.
+/// Returns true when the snapshot exists (the caller then skips
+/// the fresh-table allocation and the standard-constants
+/// registration, and sets FAST_REGISTRATION for the region).
+unsafe fn restore_registration_snapshot() -> bool {
+    if !long_lived_sapi() {
+        return false;
+    }
+    let slot = REGISTRATION_SNAPSHOT.lock().unwrap();
+    let Some(snap) = slot.as_ref() else {
+        return false;
+    };
+    restore_table(&snap.function_table);
+    restore_table(&snap.class_table);
+    restore_table(&snap.constants);
+    restore_table(&snap.auto_globals);
+    c::compiler_globals.function_table =
+        snap.function_table.table as *mut c::_zend_array;
+    c::compiler_globals.class_table =
+        snap.class_table.table as *mut c::_zend_array;
+    c::compiler_globals.auto_globals =
+        snap.auto_globals.table as *mut c::_zend_array;
+    ea::executor_globals.zend_constants =
+        snap.constants.table as *mut ea::HashTable;
+    FAST_REGISTRATION.store(true, std::sync::atomic::Ordering::Relaxed);
+    true
+}
+
 pub unsafe fn request_startup() {
     // Round 605: the harness re-runs the MINIT region every
     // request; C runs MINIT under permanent interned storage
@@ -1659,15 +1850,23 @@ pub unsafe fn request_startup() {
     // zend_opcode.rs, but the tables are never destroyed in tests,
     // so NULL is fine. Without this, init_executor() segfaults on
     // EG(function_table)->nNumUsed.
-    let ft = libc::malloc(std::mem::size_of::<h::HashTable>()) as *mut h::HashTable;
-    h::_zend_hash_init(ft, 1024, None, true);
-    let ct = libc::malloc(std::mem::size_of::<h::HashTable>()) as *mut h::HashTable;
-    h::_zend_hash_init(ct, 64, None, true);
-    let ag = libc::malloc(std::mem::size_of::<h::HashTable>()) as *mut h::HashTable;
-    h::_zend_hash_init(ag, 8, None, true);
-    c::compiler_globals.function_table = ft as *mut c::_zend_array;
-    c::compiler_globals.class_table = ct as *mut c::_zend_array;
-    c::compiler_globals.auto_globals = ag as *mut c::_zend_array;
+    // Round 620: fast request in a long-lived SAPI — restore
+    // the registration snapshot instead of fresh tables (see
+    // capture_registration_snapshot). The region below then
+    // runs with FAST_REGISTRATION set: registration entry
+    // points return the existing entries, RINITs still run.
+    let fast_request = restore_registration_snapshot();
+    if !fast_request {
+        let ft = libc::malloc(std::mem::size_of::<h::HashTable>()) as *mut h::HashTable;
+        h::_zend_hash_init(ft, 1024, None, true);
+        let ct = libc::malloc(std::mem::size_of::<h::HashTable>()) as *mut h::HashTable;
+        h::_zend_hash_init(ct, 64, None, true);
+        let ag = libc::malloc(std::mem::size_of::<h::HashTable>()) as *mut h::HashTable;
+        h::_zend_hash_init(ag, 8, None, true);
+        c::compiler_globals.function_table = ft as *mut c::_zend_array;
+        c::compiler_globals.class_table = ct as *mut c::_zend_array;
+        c::compiler_globals.auto_globals = ag as *mut c::_zend_array;
+    }
     // Mirror php_module_startup (main/main.c:2268): init the observer
     // lists and set both observer extensions to -1. Without this the
     // extension stays 0 (its C zero-initial value) and zend_execute
@@ -1693,8 +1892,10 @@ pub unsafe fn request_startup() {
     // Mirror zend_startup (Zend/zend.c:1017-1065): malloc + init the
     // global constants table, register TRUE/FALSE/NULL etc. Without
     // this, init_executor() segfaults on EG(zend_constants)->nNumUsed.
-    zc::zend_startup_constants();
-    zc::zend_register_standard_constants();
+    if !fast_request {
+        zc::zend_startup_constants();
+        zc::zend_register_standard_constants();
+    }
     // Round 21: mirror php_module_startup (main/main.c:2289-2290):
     // right after zend_startup, C calls zend_reset_lc_ctype_locale()
     // (LC_CTYPE -> "C.UTF-8", so mblen/mbrlen understand UTF-8) and
@@ -7174,8 +7375,14 @@ pub unsafe fn request_startup() {
         }
     }
     if MODULE_STARTUP_ONLY.load(std::sync::atomic::Ordering::SeqCst) {
+        // Round 620: snapshot the registration tables for the
+        // fast requests that follow (long-lived SAPIs only).
+        capture_registration_snapshot();
         return;
     }
+    // Round 620: registration short-circuit ends at the
+    // boundary — user code registers normally from here.
+    FAST_REGISTRATION.store(false, std::sync::atomic::Ordering::Relaxed);
     // Round 49: the per-request boundary. Everything above is
     // module startup (INI_INIT, MINITs — C's php_module_startup,
     // once per process, whose output goes to the process's
@@ -10869,9 +11076,48 @@ unsafe fn run_script_inner(
     // the limit; the harness applies -d after request_startup, and
     // the on_modify handlers only update the size numbers — a
     // `-d zend.max_allowed_stack_size=256K` test would otherwise
-    // still run with the 8 MiB default limit. Cheap (one
-    // /proc/self/maps scan) and idempotent, so per request is fine.
-    crate::zend_call_stack::zend_call_stack_init();
+    // still run with the 8 MiB default limit. Round 620: the
+    // /proc/self/maps scan inside is not cheap at -S request
+    // rates (vfscanf/strtoull showed in the profile), and the
+    // result only depends on the two ini values and the main
+    // thread stack, so cache it per process keyed by the ini
+    // pair; a changed value re-runs the init exactly as before.
+    {
+        // Keyed by thread too: the detected stack base/limit
+        // are per-thread (lib tests run scripts on many
+        // threads; applying the main thread's cached limit
+        // there fatals compilation). Server workers are
+        // forked processes on their main thread, so they hit.
+        static CALL_STACK_CACHE: Mutex<
+            Option<(std::thread::ThreadId, i64, u64, usize, usize)>,
+        > = Mutex::new(None);
+        let key = (
+            std::thread::current().id(),
+            ea::executor_globals.max_allowed_stack_size,
+            ea::executor_globals.reserved_stack_size,
+        );
+        let mut cache = CALL_STACK_CACHE.lock().unwrap();
+        match *cache {
+            Some((tid, max_allowed, reserved, base, limit))
+                if (tid, max_allowed, reserved) == key =>
+            {
+                ea::executor_globals.stack_base =
+                    base as *mut std::ffi::c_void;
+                ea::executor_globals.stack_limit =
+                    limit as *mut std::ffi::c_void;
+            }
+            _ => {
+                crate::zend_call_stack::zend_call_stack_init();
+                *cache = Some((
+                    key.0,
+                    key.1,
+                    key.2,
+                    ea::executor_globals.stack_base as usize,
+                    ea::executor_globals.stack_limit as usize,
+                ));
+            }
+        }
+    }
     // Round 506: re-apply the script memory limit in server
     // mode (the tail lifted it for the startup region — see
     // request_tail). After the -d loop so PG(memory_limit)
