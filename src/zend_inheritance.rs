@@ -6187,7 +6187,7 @@ pub unsafe extern "C" fn zend_do_inheritance_ex(
                 dst = dst.offset(-1);
                 src = src.offset(-1);
                 *dst = *src;
-                if (*dst).u1.type_info & Z_TYPE_MASK as uint32_t == IS_CONSTANT_AST as uint32_t {
+                if crate::zend_type_core::TypeInfo::new((*dst).u1.type_info).type_tag() == IS_CONSTANT_AST as u8 {
                     (*ce).ce_flags &= !ZEND_ACC_CONSTANTS_UPDATED as uint32_t;
                     (*ce).ce_flags |= ZEND_ACC_HAS_AST_PROPERTIES as uint32_t;
                 }
@@ -6209,7 +6209,7 @@ pub unsafe extern "C" fn zend_do_inheritance_ex(
                     zend_gc_addref(&raw mut (*_gc).gc);
                 }
                 (*dst).u2.extra = (*src).u2.extra;
-                if (*dst).u1.type_info & Z_TYPE_MASK as uint32_t == IS_CONSTANT_AST as uint32_t {
+                if crate::zend_type_core::TypeInfo::new((*dst).u1.type_info).type_tag() == IS_CONSTANT_AST as u8 {
                     (*ce).ce_flags &= !ZEND_ACC_CONSTANTS_UPDATED as uint32_t;
                     (*ce).ce_flags |= ZEND_ACC_HAS_AST_PROPERTIES as uint32_t;
                 }

@@ -14049,7 +14049,7 @@ unsafe extern "C" fn zend_copy_to_variable(
         0 as ::core::ffi::c_int
     } != 0
     {
-        if ((*variable_ptr).u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+        if (crate::zend_type_core::TypeInfo::new((*variable_ptr).u1.type_info).type_flags() != 0)
         {
             zval_addref_p(variable_ptr as *mut zval);
         }

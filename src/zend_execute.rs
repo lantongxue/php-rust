@@ -7595,7 +7595,7 @@ unsafe extern "C" fn zend_post_incdec_overloaded_property(
         (*_z3).u1.type_info,
     ) {
         if crate::zend_type_core::ztype_is_reference(
-            ((*_z3).u1.type_info & 0xff) as ::core::ffi::c_int,
+            crate::zend_type_core::TypeInfo::new((*_z3).u1.type_info).type_tag() as ::core::ffi::c_int,
         ) {
             _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
             if crate::zend_type_core::type_info_has_flags(
@@ -7686,7 +7686,7 @@ unsafe extern "C" fn zend_pre_incdec_overloaded_property(
         (*_z3).u1.type_info,
     ) {
         if crate::zend_type_core::ztype_is_reference(
-            ((*_z3).u1.type_info & 0xff) as ::core::ffi::c_int,
+            crate::zend_type_core::TypeInfo::new((*_z3).u1.type_info).type_tag() as ::core::ffi::c_int,
         ) {
             _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
             if crate::zend_type_core::type_info_has_flags(
@@ -33741,7 +33741,7 @@ unsafe extern "C" fn ZEND_DECLARE_CONST_SPEC_CONST_CONST_HANDLER(
     if crate::zend_type_core::type_info_has_flags(_t) {
         zend_gc_addref(&raw mut (*_gc).gc);
     }
-    if c.value.u1.type_info & Z_TYPE_MASK as uint32_t == IS_CONSTANT_AST as uint32_t {
+    if crate::zend_type_core::TypeInfo::new(c.value.u1.type_info).type_tag() == IS_CONSTANT_AST as u8 {
         if (zval_update_constant_ex(&raw mut c.value, (*(*execute_data).func).op_array.scope)
             as ::core::ffi::c_int
             != SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int
@@ -33794,7 +33794,7 @@ unsafe extern "C" fn ZEND_DECLARE_ATTRIBUTED_CONST_SPEC_CONST_CONST_HANDLER(
     if crate::zend_type_core::type_info_has_flags(_t) {
         zend_gc_addref(&raw mut (*_gc).gc);
     }
-    if c.value.u1.type_info & Z_TYPE_MASK as uint32_t == IS_CONSTANT_AST as uint32_t {
+    if crate::zend_type_core::TypeInfo::new(c.value.u1.type_info).type_tag() == IS_CONSTANT_AST as u8 {
         if (zval_update_constant_ex(&raw mut c.value, (*(*execute_data).func).op_array.scope)
             as ::core::ffi::c_int
             != SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int

@@ -3376,7 +3376,7 @@ pub unsafe extern "C" fn zim_Generator_current(
     {
         let mut _z3: *mut zval = &raw mut (*root).value;
         if crate::zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
-            if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
+            if (crate::zend_type_core::TypeInfo::new((*_z3).u1.type_info).type_tag() == 10) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -3419,7 +3419,7 @@ pub unsafe extern "C" fn zim_Generator_key(
     {
         let mut _z3: *mut zval = &raw mut (*root).key;
         if crate::zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
-            if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
+            if (crate::zend_type_core::TypeInfo::new((*_z3).u1.type_info).type_tag() == 10) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -3538,7 +3538,7 @@ pub unsafe extern "C" fn zim_Generator_send(
     if crate::zend_type_core::ptr_is_present((*generator).execute_data.is_null()) {
         let mut _z3: *mut zval = &raw mut (*root).value;
         if crate::zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
-            if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
+            if (crate::zend_type_core::TypeInfo::new((*_z3).u1.type_info).type_tag() == 10) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -3656,7 +3656,7 @@ pub unsafe extern "C" fn zim_Generator_throw(
         if crate::zend_type_core::ptr_is_present((*generator).execute_data.is_null()) {
             let mut _z3: *mut zval = &raw mut (*root).value;
             if crate::zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
-                if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
+                if (crate::zend_type_core::TypeInfo::new((*_z3).u1.type_info).type_tag() == 10) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
@@ -3818,7 +3818,7 @@ unsafe extern "C" fn zend_generator_iterator_get_key(
         let mut zv: *mut zval = &raw mut (*root).key;
         let mut _z3: *mut zval = zv;
         if crate::zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
-            if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
+            if (crate::zend_type_core::TypeInfo::new((*_z3).u1.type_info).type_tag() == 10) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {

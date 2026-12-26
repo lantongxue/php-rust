@@ -6334,7 +6334,7 @@ unsafe extern "C" fn php_array_iter_return_current(
     if php_zend_type_core::ptr_is_present(entry.is_null()) {
         let mut _z3: *mut zval = entry;
         if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
-            if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
+            if (php_zend_type_core::TypeInfo::new((*_z3).u1.type_info).type_tag() == 10) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -6997,7 +6997,7 @@ pub unsafe extern "C" fn zif_min(
             if php_zend_type_core::ptr_is_present(result.is_null()) {
                 let mut _z3: *mut zval = result;
                 if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
-                    if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
+                    if (php_zend_type_core::TypeInfo::new((*_z3).u1.type_info).type_tag() == 10)
                     {
                         _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
                         if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
@@ -7320,7 +7320,7 @@ pub unsafe extern "C" fn zif_max(
             if php_zend_type_core::ptr_is_present(result.is_null()) {
                 let mut _z3: *mut zval = result;
                 if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
-                    if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
+                    if (php_zend_type_core::TypeInfo::new((*_z3).u1.type_info).type_tag() == 10)
                     {
                         _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
                         if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
@@ -10519,7 +10519,7 @@ unsafe extern "C" fn php_extract_prefix_if_exists(
                             let mut _z3: *mut zval = entry;
                             if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t)
                             {
-                                if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
+                                if (php_zend_type_core::TypeInfo::new((*_z3).u1.type_info).type_tag() == 10)
                                     as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
@@ -11345,7 +11345,7 @@ unsafe extern "C" fn php_extract_prefix_same(
                                 let mut _z3: *mut zval = entry;
                                 if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t)
                                 {
-                                    if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
+                                    if (php_zend_type_core::TypeInfo::new((*_z3).u1.type_info).type_tag() == 10)
                                         as ::core::ffi::c_int
                                         as ::core::ffi::c_long
                                         != 0
@@ -18878,7 +18878,7 @@ pub unsafe extern "C" fn zif_array_first(
             let mut zv: *mut zval = _z;
             let mut _z3: *mut zval = zv;
             if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
-                if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
+                if (php_zend_type_core::TypeInfo::new((*_z3).u1.type_info).type_tag() == 10) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
@@ -18990,7 +18990,7 @@ pub unsafe extern "C" fn zif_array_last(
             let mut zv: *mut zval = _z;
             let mut _z3: *mut zval = zv;
             if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
-                if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
+                if (php_zend_type_core::TypeInfo::new((*_z3).u1.type_info).type_tag() == 10) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
@@ -25279,7 +25279,7 @@ unsafe extern "C" fn php_array_find(
                         .offset(0 as ::core::ffi::c_int as isize)
                         as *mut zval;
                     if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
-                        if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
+                        if (php_zend_type_core::TypeInfo::new((*_z3).u1.type_info).type_tag() == 10)
                         {
                             _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
                             if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t)

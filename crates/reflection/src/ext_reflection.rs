@@ -11563,7 +11563,7 @@ pub unsafe extern "C" fn zim_ReflectionClassConstant_getName(
     }
     let mut _z3: *mut zval = name;
     if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
-        if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
+        if (php_zend_type_core::TypeInfo::new((*_z3).u1.type_info).type_tag() == 10) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -12460,7 +12460,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getStaticPropertyValue(
     if php_zend_type_core::ptr_is_present(prop.is_null()) && !(zval_get_type(prop) as ::core::ffi::c_int == IS_UNDEF) {
         let mut _z3: *mut zval = prop;
         if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
-            if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
+            if (php_zend_type_core::TypeInfo::new((*_z3).u1.type_info).type_tag() == 10) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -17784,7 +17784,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getValue(
         if php_zend_type_core::ptr_is_present(member_p.is_null()) {
             let mut _z3: *mut zval = member_p;
             if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
-                if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
+                if (php_zend_type_core::TypeInfo::new((*_z3).u1.type_info).type_tag() == 10) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
@@ -17849,7 +17849,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getValue(
                 {
                     let mut _z3_0: *mut zval = retval;
                     if php_zend_type_core::flags_any_set((*_z3_0).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
-                        if ((*_z3_0).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
+                        if (php_zend_type_core::TypeInfo::new((*_z3_0).u1.type_info).type_tag() == 10)
                         {
                             _z3_0 = &raw mut (*(*_z3_0).value.ref_0).val as *mut zval;
                             if php_zend_type_core::flags_any_set((*_z3_0).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t)
@@ -17885,7 +17885,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getValue(
         if member_p != &raw mut rv {
             let mut _z3_1: *mut zval = member_p;
             if php_zend_type_core::flags_any_set((*_z3_1).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
-                if ((*_z3_1).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
+                if (php_zend_type_core::TypeInfo::new((*_z3_1).u1.type_info).type_tag() == 10)
                 {
                     _z3_1 = &raw mut (*(*_z3_1).value.ref_0).val as *mut zval;
                     if php_zend_type_core::flags_any_set((*_z3_1).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
@@ -18224,7 +18224,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getRawValue(
             {
                 let mut _z3: *mut zval = retval;
                 if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
-                    if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
+                    if (php_zend_type_core::TypeInfo::new((*_z3).u1.type_info).type_tag() == 10)
                     {
                         _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
                         if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
@@ -18287,7 +18287,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_getRawValue(
         if member_p != &raw mut rv {
             let mut _z3_0: *mut zval = member_p;
             if php_zend_type_core::flags_any_set((*_z3_0).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
-                if ((*_z3_0).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
+                if (php_zend_type_core::TypeInfo::new((*_z3_0).u1.type_info).type_tag() == 10)
                 {
                     _z3_0 = &raw mut (*(*_z3_0).value.ref_0).val as *mut zval;
                     if php_zend_type_core::flags_any_set((*_z3_0).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {

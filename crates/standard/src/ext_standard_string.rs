@@ -7751,7 +7751,7 @@ pub unsafe extern "C" fn zif_pathinfo(
         if php_zend_type_core::ptr_is_present(element.is_null()) {
             let mut _z3: *mut zval = element;
             if php_zend_type_core::flags_any_set((*_z3).u1.type_info, Z_TYPE_FLAGS_MASK as uint32_t) {
-                if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
+                if (php_zend_type_core::TypeInfo::new((*_z3).u1.type_info).type_tag() == 10) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {

@@ -8570,7 +8570,7 @@ unsafe extern "C" fn zend_cast_zval_to_object(
             expr as *mut zval,
         ) as *mut zval;
         if op1_type as ::core::ffi::c_int == IS_CONST {
-            if ((*expr).u1.type_info & 0xff00 as uint32_t != 0 as uint32_t) as ::core::ffi::c_int
+            if (crate::zend_type_core::TypeInfo::new((*expr).u1.type_info).type_flags() != 0) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -8620,7 +8620,7 @@ unsafe extern "C" fn zend_cast_zval_to_array(
                 expr as *mut zval,
             ) as *mut zval;
             if op1_type as ::core::ffi::c_int == IS_CONST {
-                if ((*expr).u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                if (crate::zend_type_core::TypeInfo::new((*expr).u1.type_info).type_flags() != 0)
                 {
                     zval_addref_p(expr as *mut zval);
                 }
