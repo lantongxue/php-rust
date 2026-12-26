@@ -417,15 +417,7 @@ pub type zend_object_clone_obj_t = Option<
 >;
 pub type zend_object_dtor_obj_t = Option<unsafe extern "C" fn(*mut zend_object) -> ()>;
 pub type zend_object_free_obj_t = Option<unsafe extern "C" fn(*mut zend_object) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_fcall_info_cache {
-    pub function_handler: *mut zend_function,
-    pub calling_scope: *mut zend_class_entry,
-    pub called_scope: *mut zend_class_entry,
-    pub object: *mut zend_object,
-    pub closure: *mut zend_object,
-}
+pub type _zend_fcall_info_cache = php_zend_layout::ZendFcallInfoCache<zend_function, zend_class_entry, zend_object>;
 pub type zend_fcall_info_cache = _zend_fcall_info_cache;
 pub type zend_bool = bool;
 #[derive(Copy, Clone)]

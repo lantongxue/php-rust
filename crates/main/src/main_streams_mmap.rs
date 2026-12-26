@@ -329,147 +329,15 @@ pub type zend_object_dtor_obj_t = Option<unsafe extern "C" fn(*mut zend_object) 
 pub type zend_object_free_obj_t = Option<unsafe extern "C" fn(*mut zend_object) -> ()>;
 pub type stat = php_zend_layout::Stat;
 pub type zend_stat_t = stat;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_stream {
-    pub ops: *const php_stream_ops,
-    pub abstract_0: *mut ::core::ffi::c_void,
-    pub readfilters: php_stream_filter_chain,
-    pub writefilters: php_stream_filter_chain,
-    pub wrapper: *mut php_stream_wrapper,
-    pub wrapperthis: *mut ::core::ffi::c_void,
-    pub wrapperdata: zval,
-    pub is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error:
-        [u8; 2],
-    pub mode: [::core::ffi::c_char; 16],
-    pub flags: uint32_t,
-    pub res: *mut zend_resource,
-    pub stdiocast: *mut FILE,
-    pub orig_path: *mut ::core::ffi::c_char,
-    pub ctx: *mut zend_resource,
-    pub position: zend_off_t,
-    pub readbuf: *mut ::core::ffi::c_uchar,
-    pub readbuflen: size_t,
-    pub readpos: zend_off_t,
-    pub writepos: zend_off_t,
-    pub chunk_size: size_t,
-    pub enclosing_stream: *mut _php_stream,
-}
+pub type _php_stream = php_zend_layout::PhpStream<zval, zend_resource, zend_string, ssize_t>;
 pub type php_stream_wrapper = _php_stream_wrapper;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_stream_wrapper {
-    pub wops: *const php_stream_wrapper_ops,
-    pub abstract_0: *mut ::core::ffi::c_void,
-    pub is_url: ::core::ffi::c_int,
-}
+pub type _php_stream_wrapper = php_zend_layout::PhpStreamWrapper<zval, zend_resource, zend_string, ssize_t>;
 pub type php_stream_wrapper_ops = _php_stream_wrapper_ops;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_stream_wrapper_ops {
-    pub stream_opener: Option<
-        unsafe extern "C" fn(
-            *mut php_stream_wrapper,
-            *const ::core::ffi::c_char,
-            *const ::core::ffi::c_char,
-            ::core::ffi::c_int,
-            *mut *mut zend_string,
-            *mut php_stream_context,
-        ) -> *mut php_stream,
-    >,
-    pub stream_closer: Option<
-        unsafe extern "C" fn(*mut php_stream_wrapper, *mut php_stream) -> ::core::ffi::c_int,
-    >,
-    pub stream_stat: Option<
-        unsafe extern "C" fn(
-            *mut php_stream_wrapper,
-            *mut php_stream,
-            *mut php_stream_statbuf,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub url_stat: Option<
-        unsafe extern "C" fn(
-            *mut php_stream_wrapper,
-            *const ::core::ffi::c_char,
-            ::core::ffi::c_int,
-            *mut php_stream_statbuf,
-            *mut php_stream_context,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub dir_opener: Option<
-        unsafe extern "C" fn(
-            *mut php_stream_wrapper,
-            *const ::core::ffi::c_char,
-            *const ::core::ffi::c_char,
-            ::core::ffi::c_int,
-            *mut *mut zend_string,
-            *mut php_stream_context,
-        ) -> *mut php_stream,
-    >,
-    pub label: *const ::core::ffi::c_char,
-    pub unlink: Option<
-        unsafe extern "C" fn(
-            *mut php_stream_wrapper,
-            *const ::core::ffi::c_char,
-            ::core::ffi::c_int,
-            *mut php_stream_context,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub rename: Option<
-        unsafe extern "C" fn(
-            *mut php_stream_wrapper,
-            *const ::core::ffi::c_char,
-            *const ::core::ffi::c_char,
-            ::core::ffi::c_int,
-            *mut php_stream_context,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub stream_mkdir: Option<
-        unsafe extern "C" fn(
-            *mut php_stream_wrapper,
-            *const ::core::ffi::c_char,
-            ::core::ffi::c_int,
-            ::core::ffi::c_int,
-            *mut php_stream_context,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub stream_rmdir: Option<
-        unsafe extern "C" fn(
-            *mut php_stream_wrapper,
-            *const ::core::ffi::c_char,
-            ::core::ffi::c_int,
-            *mut php_stream_context,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub stream_metadata: Option<
-        unsafe extern "C" fn(
-            *mut php_stream_wrapper,
-            *const ::core::ffi::c_char,
-            ::core::ffi::c_int,
-            *mut ::core::ffi::c_void,
-            *mut php_stream_context,
-        ) -> ::core::ffi::c_int,
-    >,
-}
+pub type _php_stream_wrapper_ops = php_zend_layout::PhpStreamWrapperOps<zval, zend_resource, zend_string, ssize_t>;
 pub type php_stream_context = _php_stream_context;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_stream_context {
-    pub notifier: *mut php_stream_notifier,
-    pub options: zval,
-    pub res: *mut zend_resource,
-}
+pub type _php_stream_context = php_zend_layout::PhpStreamContext<zval, zend_resource, ssize_t>;
 pub type php_stream_notifier = _php_stream_notifier;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_stream_notifier {
-    pub func: php_stream_notification_func,
-    pub dtor: Option<unsafe extern "C" fn(*mut php_stream_notifier) -> ()>,
-    pub ptr: *mut ::core::ffi::c_void,
-    pub mask: ::core::ffi::c_int,
-    pub progress: size_t,
-    pub progress_max: size_t,
-}
+pub type _php_stream_notifier = php_zend_layout::PhpStreamNotifier<zval, zend_resource, ssize_t>;
 pub type php_stream_notification_func = Option<
     unsafe extern "C" fn(
         *mut php_stream_context,
@@ -484,113 +352,23 @@ pub type php_stream_notification_func = Option<
 >;
 pub type php_stream = _php_stream;
 pub type php_stream_statbuf = _php_stream_statbuf;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_stream_statbuf {
-    pub sb: zend_stat_t,
-}
+pub type _php_stream_statbuf = php_zend_layout::PhpStreamStatbuf;
 pub type php_stream_filter_chain = _php_stream_filter_chain;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_stream_filter_chain {
-    pub head: *mut php_stream_filter,
-    pub tail: *mut php_stream_filter,
-    pub stream: *mut php_stream,
-}
+pub type _php_stream_filter_chain = php_zend_layout::PhpStreamFilterChain<zval, zend_resource, zend_string, ssize_t>;
 pub type php_stream_filter = _php_stream_filter;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_stream_filter {
-    pub fops: *const php_stream_filter_ops,
-    pub abstract_0: zval,
-    pub next: *mut php_stream_filter,
-    pub prev: *mut php_stream_filter,
-    pub is_persistent: ::core::ffi::c_int,
-    pub chain: *mut php_stream_filter_chain,
-    pub buffer: php_stream_bucket_brigade,
-    pub res: *mut zend_resource,
-}
+pub type _php_stream_filter = php_zend_layout::PhpStreamFilter<zval, zend_resource, zend_string, ssize_t>;
 pub type php_stream_bucket_brigade = _php_stream_bucket_brigade;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_stream_bucket_brigade {
-    pub head: *mut php_stream_bucket,
-    pub tail: *mut php_stream_bucket,
-}
+pub type _php_stream_bucket_brigade = php_zend_layout::PhpStreamBucketBrigade;
 pub type php_stream_bucket = _php_stream_bucket;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_stream_bucket {
-    pub next: *mut php_stream_bucket,
-    pub prev: *mut php_stream_bucket,
-    pub brigade: *mut php_stream_bucket_brigade,
-    pub buf: *mut ::core::ffi::c_char,
-    pub buflen: size_t,
-    pub own_buf: bool,
-    pub is_persistent: bool,
-    pub refcount: ::core::ffi::c_int,
-}
+pub type _php_stream_bucket = php_zend_layout::PhpStreamBucket;
 pub type php_stream_filter_ops = _php_stream_filter_ops;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_stream_filter_ops {
-    pub filter: Option<
-        unsafe extern "C" fn(
-            *mut php_stream,
-            *mut php_stream_filter,
-            *mut php_stream_bucket_brigade,
-            *mut php_stream_bucket_brigade,
-            *mut size_t,
-            ::core::ffi::c_int,
-        ) -> php_stream_filter_status_t,
-    >,
-    pub dtor: Option<unsafe extern "C" fn(*mut php_stream_filter) -> ()>,
-    pub label: *const ::core::ffi::c_char,
-}
+pub type _php_stream_filter_ops = php_zend_layout::PhpStreamFilterOps<zval, zend_resource, zend_string, ssize_t>;
 pub type php_stream_filter_status_t = ::core::ffi::c_uint;
 pub const PSFS_PASS_ON: php_stream_filter_status_t = 2;
 pub const PSFS_FEED_ME: php_stream_filter_status_t = 1;
 pub const PSFS_ERR_FATAL: php_stream_filter_status_t = 0;
 pub type php_stream_ops = _php_stream_ops;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_stream_ops {
-    pub write: Option<
-        unsafe extern "C" fn(*mut php_stream, *const ::core::ffi::c_char, size_t) -> ssize_t,
-    >,
-    pub read:
-        Option<unsafe extern "C" fn(*mut php_stream, *mut ::core::ffi::c_char, size_t) -> ssize_t>,
-    pub close:
-        Option<unsafe extern "C" fn(*mut php_stream, ::core::ffi::c_int) -> ::core::ffi::c_int>,
-    pub flush: Option<unsafe extern "C" fn(*mut php_stream) -> ::core::ffi::c_int>,
-    pub label: *const ::core::ffi::c_char,
-    pub seek: Option<
-        unsafe extern "C" fn(
-            *mut php_stream,
-            zend_off_t,
-            ::core::ffi::c_int,
-            *mut zend_off_t,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub cast: Option<
-        unsafe extern "C" fn(
-            *mut php_stream,
-            ::core::ffi::c_int,
-            *mut *mut ::core::ffi::c_void,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub stat: Option<
-        unsafe extern "C" fn(*mut php_stream, *mut php_stream_statbuf) -> ::core::ffi::c_int,
-    >,
-    pub set_option: Option<
-        unsafe extern "C" fn(
-            *mut php_stream,
-            ::core::ffi::c_int,
-            ::core::ffi::c_int,
-            *mut ::core::ffi::c_void,
-        ) -> ::core::ffi::c_int,
-    >,
-}
+pub type _php_stream_ops = php_zend_layout::PhpStreamOps<zval, zend_resource, zend_string, ssize_t>;
 pub type C2RustUnnamed_15 = ::core::ffi::c_uint;
 pub const PHP_STREAM_MMAP_UNMAP: C2RustUnnamed_15 = 2;
 pub const PHP_STREAM_MMAP_MAP_RANGE: C2RustUnnamed_15 = 1;

@@ -672,28 +672,12 @@ pub type zend_object_clone_obj_t = Option<
 >;
 pub type zend_object_dtor_obj_t = Option<unsafe extern "C" fn(*mut zend_object) -> ()>;
 pub type zend_object_free_obj_t = Option<unsafe extern "C" fn(*mut zend_object) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_llist_element {
-    pub next: *mut _zend_llist_element,
-    pub prev: *mut _zend_llist_element,
-    pub data: [::core::ffi::c_char; 1],
-}
+pub type _zend_llist_element = php_zend_layout::ZendLlistElement;
 pub type zend_llist_element = _zend_llist_element;
 pub type llist_dtor_func_t = Option<
     unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_llist {
-    pub head: *mut zend_llist_element,
-    pub tail: *mut zend_llist_element,
-    pub count: size_t,
-    pub size: size_t,
-    pub dtor: llist_dtor_func_t,
-    pub persistent: ::core::ffi::c_uchar,
-    pub traverse_ptr: *mut zend_llist_element,
-}
+pub type _zend_llist = php_zend_layout::ZendLlist;
 pub type zend_llist = _zend_llist;
 pub type zend_new_interned_string_func_t = Option<
     unsafe extern "C" fn(*mut zend_string) -> *mut zend_string,
@@ -717,15 +701,7 @@ pub struct _zend_fcall_info {
     pub named_params: *mut HashTable,
 }
 pub type zend_fcall_info = _zend_fcall_info;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_fcall_info_cache {
-    pub function_handler: *mut zend_function,
-    pub calling_scope: *mut zend_class_entry,
-    pub called_scope: *mut zend_class_entry,
-    pub object: *mut zend_object,
-    pub closure: *mut zend_object,
-}
+pub type _zend_fcall_info_cache = php_zend_layout::ZendFcallInfoCache<zend_function, zend_class_entry, zend_object>;
 pub type zend_fcall_info_cache = _zend_fcall_info_cache;
 pub type _zend_constant = php_zend_layout::ZendConstant<zval, zend_string, HashTable>;
 pub type zend_constant = _zend_constant;
