@@ -24499,3 +24499,43 @@ remaining chunks. php-test refresh cancelled, not
 refreshed.
 Push scope: Rust src, crates/event, Cargo.toml/lock,
 build.rs, README, NOTES.
+
+Round 618 (2026-12-26): PECL event 4.0.2 chunk 2, remaining
+8036 C lines in four parallel parts (php_event.c 1463 +
+base 438; event 712 + buffer 753 + dns 317; listener 566 +
+ssl_context 625 + http 588; buffer_event 1332 +
+http_request 791 + http_connection 451), c2rust into
+crates/event (about 62800 Rust lines total), exports 1:1
+per TU vs gcc nm, no dropped bodies, no hand restores.
+Deferred stubs removed (php_event_get_exception,
+php_event_buffer_ce, ssl cert/key now real). Module
+registered in harness after xdebug (#72, #73 in CGI,
+73 modules, cli_server 73): registry_add, entry stamp,
+MINIT+RINIT per request after xdebug MINIT (13 classes,
+129 class constants, EVENT_NS, no ini, no functions;
+MSHUTDOWN process-exit only). Smoke on VPS: timer fires
+through libevent loop; --re event 1822 lines identical
+to C oracle except module number (oracle standalone
+#68), --ri event byte-identical. Event suite 61 .phpt
+both sides 55 pass / 6 skip / 0 fail, list diff 0
+(oracle php + event.so vs rust built-in, run-tests.php).
+VPS validation r618 first run: local tests 1214/1248
+(scanner A 786/820, 34 fails = 31 event-presence
+expectations module count 72->73/lists + cli-server
+wording + reflection + round618 e2e arity), phpt merge
+22765/22804 oracle 20880/375/1510 rust 20876/379
+rust-only 9 (fixed 7 + pcntl_exec_2 + proc_open_array
+flake, in/out empty). Expectations updated anchored
+(int(72)->int(73) x23, lists append event, cgi 73->74);
+r618b: build 6s incremental, local tests 1245/1248
+(A 817/820 incl round618, B 339/339, small 89/89;
+3 fails cli-server wording, enchant provider order,
+reflection, same list as r617), phpt chunks 1146s
+merge 22765/22804 oracle 20880/375/1510 rust
+20876/379 rust-only 9 same list in/out empty,
+oracle-only 5, both-fail 370. VPS disk 12G free/39G.
+Queue (user decision 2026-12-26): performance benchmark
+and PHP-community release preparation next, before
+igbinary/msgpack and ZTS/WordPress remaining groups.
+php-test refresh cancelled, not refreshed.
+Push scope: Rust src, crates/event, README, NOTES.
