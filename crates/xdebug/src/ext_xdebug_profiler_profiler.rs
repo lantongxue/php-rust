@@ -2951,14 +2951,14 @@ unsafe extern "C" fn zend_string_init(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_addref(&raw mut (*s).gc);
     }
     return s;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
@@ -3076,7 +3076,7 @@ pub unsafe extern "C" fn xdebug_profiler_init_if_requested(
     if xdebug_globals.globals.profiler.active {
         return;
     }
-    if executor_globals.flags as ::core::ffi::c_int & EG_FLAGS_IN_SHUTDOWN != 0 {
+    if php_zend_type_core::flags_any_set(executor_globals.flags as ::core::ffi::c_int, EG_FLAGS_IN_SHUTDOWN) {
         return;
     }
     if xdebug_lib_start_with_request(XDEBUG_MODE_PROFILING) != 0

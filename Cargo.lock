@@ -218,6 +218,9 @@ dependencies = [
 [[package]]
 name = "php-c2rust-event"
 version = "0.1.0"
+dependencies = [
+ "php-zend-type-core",
+]
 
 [[package]]
 name = "php-c2rust-exif"

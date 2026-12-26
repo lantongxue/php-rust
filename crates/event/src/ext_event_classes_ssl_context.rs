@@ -1380,7 +1380,7 @@ unsafe extern "C" fn set_ssl_ctx_options(mut ectx: *mut php_event_ssl_context_t)
     let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
     while _count > 0 as uint32_t {
         let mut _z: *mut zval = __z;
-        if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+        if php_zend_type_core::flags_any_set((*__ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
             __z = __z.offset(1);
             __h = _idx as zend_ulong;
             _idx = _idx.wrapping_add(1);

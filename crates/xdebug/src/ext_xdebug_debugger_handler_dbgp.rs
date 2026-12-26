@@ -3302,14 +3302,14 @@ unsafe extern "C" fn zend_string_init(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_addref(&raw mut (*s).gc);
     }
     return s;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
@@ -6860,7 +6860,7 @@ unsafe extern "C" fn xdebug_dbgp_handle_breakpoint_set(
             );
             tmp_name_0 = xdebug_sprintf(
                 b"%c/%s::%s\0" as *const u8 as *const ::core::ffi::c_char,
-                if (*brk_info).function_break_type & XDEBUG_BREAKPOINT_TYPE_CALL != 0 {
+                if php_zend_type_core::flags_any_set((*brk_info).function_break_type, XDEBUG_BREAKPOINT_TYPE_CALL) {
                     'C' as i32
                 } else {
                     'R' as i32
@@ -6879,7 +6879,7 @@ unsafe extern "C" fn xdebug_dbgp_handle_breakpoint_set(
         } else {
             tmp_name_0 = xdebug_sprintf(
                 b"%c/%s\0" as *const u8 as *const ::core::ffi::c_char,
-                if (*brk_info).function_break_type & XDEBUG_BREAKPOINT_TYPE_CALL != 0 {
+                if php_zend_type_core::flags_any_set((*brk_info).function_break_type, XDEBUG_BREAKPOINT_TYPE_CALL) {
                     'C' as i32
                 } else {
                     'R' as i32
@@ -7030,7 +7030,7 @@ unsafe extern "C" fn xdebug_dbgp_handle_breakpoint_set(
             xdebug_xml_add_child(error_8, message_8);
             xdebug_xml_add_child(*retval, error_8);
             return;
-        } else if (*brk_info).function_break_type & XDEBUG_BREAKPOINT_TYPE_CALL != 0 {
+        } else if php_zend_type_core::flags_any_set((*brk_info).function_break_type, XDEBUG_BREAKPOINT_TYPE_CALL) {
             (*brk_info).id = breakpoint_admin_add(
                 context,
                 XDEBUG_BREAKPOINT_TYPE_CALL,
@@ -11119,7 +11119,7 @@ unsafe extern "C" fn attach_context_vars(
         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
         while _count > 0 as uint32_t {
             let mut _z: *mut zval = __z;
-            if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+            if php_zend_type_core::flags_any_set((*__ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
                 __z = __z.offset(1);
                 __h = _idx as zend_ulong;
                 _idx = _idx.wrapping_add(1);
@@ -11192,7 +11192,7 @@ unsafe extern "C" fn attach_context_vars(
         let mut _count_0: uint32_t = (*__ht_0).nNumUsed.wrapping_sub(_idx_0);
         while _count_0 > 0 as uint32_t {
             let mut _z_0: *mut zval = __z_0;
-            if (*__ht_0).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+            if php_zend_type_core::flags_any_set((*__ht_0).u.flags, HASH_FLAG_PACKED as uint32_t) {
                 __z_0 = __z_0.offset(1);
                 __h_0 = _idx_0 as zend_ulong;
                 _idx_0 = _idx_0.wrapping_add(1);
@@ -11483,7 +11483,7 @@ unsafe extern "C" fn attach_context_vars(
                 ZEND_FETCH_CLASS_DEFAULT as uint32_t,
             );
             if (*ce).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_CLASS
-                || (*ce).ce_flags & ZEND_ACC_IMMUTABLE as uint32_t != 0
+                || php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_IMMUTABLE as uint32_t)
             {
                 zend_class_init_statics(ce);
             }
@@ -12269,7 +12269,7 @@ unsafe extern "C" fn xdebug_dbgp_parse_option(
             );
             if xdebug_globals.globals.debugger.status != DBGP_STATUS_STOPPING
                 || xdebug_globals.globals.debugger.status == DBGP_STATUS_STOPPING
-                    && (*command).flags & XDEBUG_DBGP_POST_MORTEM != 0
+                    && php_zend_type_core::flags_any_set((*command).flags, XDEBUG_DBGP_POST_MORTEM)
             {
                 (*command)
                     .handler

@@ -3416,14 +3416,14 @@ unsafe extern "C" fn zend_string_init(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         zend_gc_addref(&raw mut (*s).gc);
     }
     return s;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_string_release(mut s: *mut zend_string) {
-    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
             if zval_gc_flags((*s).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t != 0
@@ -3868,7 +3868,7 @@ unsafe extern "C" fn log_map_result(
         );
         return;
     }
-    if result & XDEBUG_PATH_MAP_FLAGS_SKIP != 0 {
+    if php_zend_type_core::flags_any_set(result, XDEBUG_PATH_MAP_FLAGS_SKIP) {
         xdebug_log_ex(
             XLOG_CHAN_PATHMAP,
             XLOG_INFO,
@@ -3924,7 +3924,7 @@ pub unsafe extern "C" fn xdebug_debugger_map_remote_to_local(
             *local_line,
         );
         if !(result == XDEBUG_PATH_MAP_TYPE_UNKNOWN) {
-            if result & XDEBUG_PATH_MAP_FLAGS_SKIP != 0 {
+            if php_zend_type_core::flags_any_set(result, XDEBUG_PATH_MAP_FLAGS_SKIP) {
                 *local_path = xdebug_str_create(
                     &raw mut (*remote_filename).val as *mut ::core::ffi::c_char,
                     (*remote_filename).len,
@@ -3995,7 +3995,7 @@ pub unsafe extern "C" fn xdebug_debugger_statement_call(
         (*xdebug_globals.globals.base.stack).count.wrapping_sub(1 as size_t),
     ) as *mut function_stack_entry;
     if (*fse).user_defined() as ::core::ffi::c_int != 0
-        && (*fse).function.type_0 & XFUNC_INCLUDES != 0
+        && php_zend_type_core::flags_any_set((*fse).function.type_0, XFUNC_INCLUDES)
         && !(*executor_globals.current_execute_data).func.is_null()
         && (*(*executor_globals.current_execute_data).func).op_array.last
             >= 2 as uint32_t
@@ -4440,7 +4440,7 @@ unsafe extern "C" fn handle_function_breakpoints(
             tmp_name,
             tmp_len,
             b"%c/%s\0" as *const u8 as *const ::core::ffi::c_char,
-            if breakpoint_type & XDEBUG_BREAKPOINT_TYPE_CALL != 0 {
+            if php_zend_type_core::flags_any_set(breakpoint_type, XDEBUG_BREAKPOINT_TYPE_CALL) {
                 'C' as i32
             } else {
                 'R' as i32
@@ -4461,7 +4461,7 @@ unsafe extern "C" fn handle_function_breakpoints(
             tmp_name,
             tmp_len,
             b"%c/%s::%s\0" as *const u8 as *const ::core::ffi::c_char,
-            if breakpoint_type & XDEBUG_BREAKPOINT_TYPE_CALL != 0 {
+            if php_zend_type_core::flags_any_set(breakpoint_type, XDEBUG_BREAKPOINT_TYPE_CALL) {
                 'C' as i32
             } else {
                 'R' as i32
@@ -4490,7 +4490,7 @@ unsafe extern "C" fn handle_function_breakpoints(
                 {
                     if xdebug_handle_hit_value(extra_brk_info) != 0 {
                         if (*fse).user_defined() as ::core::ffi::c_int == XDEBUG_BUILT_IN
-                            || breakpoint_type & XDEBUG_BREAKPOINT_TYPE_RETURN != 0
+                            || php_zend_type_core::flags_any_set(breakpoint_type, XDEBUG_BREAKPOINT_TYPE_RETURN)
                         {
                             if (*xdebug_globals.globals.debugger.context.handler)
                                 .remote_breakpoint
@@ -4638,7 +4638,7 @@ unsafe extern "C" fn handle_breakpoints(
         return false_0 != 0;
     }
     if xdebug_globals.globals.debugger.context.breakpoint_include_return_value == 0
-        || breakpoint_type & XDEBUG_BREAKPOINT_TYPE_RETURN == 0
+        || php_zend_type_core::flags_are_clear(breakpoint_type, XDEBUG_BREAKPOINT_TYPE_RETURN)
         || xdebug_globals.globals.debugger.suppress_return_value_step
             as ::core::ffi::c_int != 0 || return_value.is_null()
     {

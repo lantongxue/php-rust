@@ -2382,16 +2382,16 @@ unsafe extern "C" fn xdebug_select_trace_handler(
             tmp = &raw mut xdebug_trace_handler_textual;
         }
     }
-    if options & XDEBUG_TRACE_OPTION_FLAMEGRAPH_COST != 0 {
+    if php_zend_type_core::flags_any_set(options, XDEBUG_TRACE_OPTION_FLAMEGRAPH_COST) {
         tmp = &raw mut xdebug_trace_handler_flamegraph_cost;
     }
-    if options & XDEBUG_TRACE_OPTION_FLAMEGRAPH_MEM != 0 {
+    if php_zend_type_core::flags_any_set(options, XDEBUG_TRACE_OPTION_FLAMEGRAPH_MEM) {
         tmp = &raw mut xdebug_trace_handler_flamegraph_mem;
     }
-    if options & XDEBUG_TRACE_OPTION_COMPUTERIZED != 0 {
+    if php_zend_type_core::flags_any_set(options, XDEBUG_TRACE_OPTION_COMPUTERIZED) {
         tmp = &raw mut xdebug_trace_handler_computerized;
     }
-    if options & XDEBUG_TRACE_OPTION_HTML != 0 {
+    if php_zend_type_core::flags_any_set(options, XDEBUG_TRACE_OPTION_HTML) {
         tmp = &raw mut xdebug_trace_handler_html;
     }
     if (*tmp).init.is_none() || (*tmp).deinit.is_none() || (*tmp).get_filename.is_none()
@@ -2455,12 +2455,12 @@ pub unsafe extern "C" fn xdebug_trace_open_file(
     if xdebug_file_open(
         file,
         filename_to_use,
-        if options & XDEBUG_TRACE_OPTION_NAKED_FILENAME as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::flags_any_set(options, XDEBUG_TRACE_OPTION_NAKED_FILENAME as ::core::ffi::c_long) {
             ::core::ptr::null::<::core::ffi::c_char>()
         } else {
             b"xt\0" as *const u8 as *const ::core::ffi::c_char
         },
-        if options & XDEBUG_TRACE_OPTION_APPEND as ::core::ffi::c_long != 0 {
+        if php_zend_type_core::flags_any_set(options, XDEBUG_TRACE_OPTION_APPEND as ::core::ffi::c_long) {
             b"ab\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"wb\0" as *const u8 as *const ::core::ffi::c_char
@@ -4027,7 +4027,7 @@ pub unsafe extern "C" fn xdebug_tracing_execute_ex_end(
     if execute_data.is_null() || (*execute_data).return_value.is_null() {
         return;
     }
-    if (*op_array).fn_flags & ZEND_ACC_GENERATOR as uint32_t != 0 {
+    if php_zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_GENERATOR as uint32_t) {
         if (*xdebug_globals.globals.tracing.trace_handler)
             .generator_return_value
             .is_some()
