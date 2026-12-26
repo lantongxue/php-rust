@@ -25005,3 +25005,55 @@ cleanup + -S framework throughput retest
   VPS disk 17G/39G free, main target 7.1G (experiment
   artifacts). Queue: performance -> release preparation
   close-out.
+
+Round 628 (2026-12-27): vm_loop dispatch trim
+(call/ret + handler prologue profile)
+- Profile first (VPS perf, php-base = r627 binary, 25x
+  micro / 15x bench.php, XDEBUG_MODE=off): vm_loop_continue
+  self 19.7% calls, 12.1% objects, 12.2% array; hot
+  handlers lean (MOD handler disasm: no prologue frame,
+  fast path ~25 instr, ret tail add/mov/ret), so the
+  remaining gap is dispatch + call/ret + indirect-branch
+  prediction, not handler prologue/epilogue. Annotate
+  samples smear across the dispatch sequence (mov handler,
+  range cmp, jae, mov imm64, call, test/test, mov r15).
+- Trim (src/zend_execute.rs asm only, semantics unchanged):
+  slot range size cached in r13 beside base rbx (was a
+  rip-relative memory cmp every opcode), null-handler test
+  dropped (zend_vm_init table has zero None entries,
+  invalid specs point at ZEND_NULL_HANDLER), continue label
+  32-byte aligned, plain (non-ENTER) return falls through
+  instead of jumping to the shared mov r15 tail. rbx/r13
+  both reload on the trampoline magic exit (JIT slow path
+  may clobber; call_hybrid saves/restores both).
+- Micro bench (VPS, interleaved oracle/base/new, 7 reps
+  median, checksums identical 752/96353113/67986730/
+  2980018): new/base array .961/.951, calls .965/.933,
+  objects .898/.907, string .957/.969 (base/opcache);
+  bench.php .967/.945. Ratios vs oracle base config:
+  array 1.394->1.340, calls 1.696->1.637, objects
+  1.454->1.307, string 1.070->1.023, bench.php
+  1.800->1.742. JIT tracing within noise (.984-1.080).
+- Framework -S retest (r624/r627 method, bodies
+  identical): no-opcache laravel 66.8/88.0=.759 symfony
+  142.4/172.2=.827 wordpress 15.4/20.9=.737; opcache
+  367.2/513.3=.715, 769.9/1048.6=.734, 133.6/197.8=.675;
+  opcache+jit-tracing 485.9/660.2=.736,
+  1098.2/1230.6=.892, 153.1/235.1=.651. Rust/oracle
+  65-89 percent vs r627 67-79 (wordpress jit down is
+  run variance, oracle absolute up 231.9->235.1).
+- Scanner A 829->830 (round628_vm_dispatch_trim_
+  checksum, base/opcache/jit-tracing), B 339 unchanged
+  md5 81f9e1ac. php-test not refreshed.
+- Validate r628 full (lock wait 0): build-php 7s
+  incremental, local tests first run 1254/1258
+  (A 826/830 incl. round628 e2e ok, B 339/339,
+  small 89/89; fails cli-server wording, enchant
+  provider order, reflection -- same known list --
+  plus R65 head-size flake), phpt 19 chunks 1161s
+  merge 22765/22804 oracle 20879/376/1510 rust
+  20875/380 rust-only 9 same list in/out empty vs
+  r627, oracle-only 5, both-fail 371. VPS disk
+  16G/39G free, main target 7.1G. Queue: release
+  preparation close-out (release notes final, known
+  gaps update).

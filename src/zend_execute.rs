@@ -172702,8 +172702,10 @@ pub unsafe extern "C" fn php_rust_interrupt_helper(
     // with a non-null opline: null results and the halt
     // trampoline go straight to the done label.
     "mov rbx, qword ptr [rip + php_rust_trampoline_base]",
+    "mov r13, qword ptr [rip + php_rust_trampoline_size]",
     "test r15, r15",
     "jz 3f",
+    ".p2align 5",
     ".globl php_rust_vm_loop_continue",
     "php_rust_vm_loop_continue:",
     // Round 626: direct dispatch. When the opline handler is one
@@ -172714,24 +172716,29 @@ pub unsafe extern "C" fn php_rust_interrupt_helper(
     // two indirect jumps per opcode (perf: trampoline self time
     // was 14-27% of VM-bound work). Non-slot handlers (JIT stubs,
     // halt trampoline, user handlers) keep the HYBRID jump entry
-    // with rsp at the red zone base, exactly as before. rsp is
+    // with rsp at the red zone base, exactly as before. Every
+    // slot imm64 is non-null (zend_vm_init table has no None
+    // entries; invalid specs point at ZEND_NULL_HANDLER), so no
+    // null check here. r13 caches the slot range size beside
+    // rbx; both reload on the trampoline magic exit. rsp is
     // 16-aligned at the red zone base, so the direct call needs
     // no adjustment; its return address sits below the red zone.
     "mov rax, qword ptr [r15]",
     "mov rcx, rax",
     "sub rcx, rbx",
-    "cmp rcx, qword ptr [rip + php_rust_trampoline_size]",
+    "cmp rcx, r13",
     "jae 10f",
     "mov rax, qword ptr [rax + 2]",
-    "test rax, rax",
-    "jz 10f",
     "mov rdi, r14",
     "mov rsi, r15",
     "call rax",
     "test rax, rax",
     "jz 3f",
     "test al, 1",
-    "jz 11f",
+    "jnz 13f",
+    "mov r15, rax",
+    "jmp php_rust_vm_loop_continue",
+    "13:",
     "test al, 2",
     "jz 12f",
     "and rax, -4",
@@ -172866,6 +172873,7 @@ pub unsafe extern "C" fn php_rust_interrupt_helper(
     // code on the slow path may have clobbered. The ret path
     // below must not touch rbx (callee-saved for JIT callers).
     "mov rbx, qword ptr [rip + php_rust_trampoline_base]",
+    "mov r13, qword ptr [rip + php_rust_trampoline_size]",
     "jmp qword ptr [rsp + 64]",
     "8:",
     "ret",

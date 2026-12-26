@@ -164,17 +164,18 @@ Composer、Laravel、Symfony、WordPress（含 multisite/ajax 组）
 全部测试组实测收尾；主流开源项目生态扫测四波 + Psalm 合计
 316,468 个测试，交接清单 H1–H11 全部闭合。细节见 NOTES。
 
-## 性能（第 619–627 轮，香港 VPS 实测）
+## 性能（第 619–628 轮，香港 VPS 实测）
 
 环境：8 核 Xeon Platinum 8269CY、7.8GiB、Ubuntu 24.04.5；
 C 版为 php-src 8.5.15-dev + 同组 PECL，Rust 版 8.5.14-dev
 内置同组模块，`php -m` 双边 77 行。比值 >1 为 Rust 慢。
 
-- 无 JIT 解释器（第 626 轮派发优化后）：VM 分发/函数
-  调用/对象路径慢 1.5–1.8 倍（array 1.51、calls 1.77、
-  objects 1.50；优化前 1.81/2.19/1.52）；库绑定工作
-  （string/json/hash/regex，同 C 库）基本持平（0.91–1.03）。
-  Zend/bench.php 无 JIT 1.89 倍（优化前 2.44）。
+- 无 JIT 解释器（第 628 轮派发瘦身后）：VM 分发/函数
+  调用/对象路径慢 1.3–1.6 倍（array 1.34、calls 1.64、
+  objects 1.31；第 626 轮 1.51/1.77/1.50，优化前
+  1.81/2.19/1.52）；库绑定工作（string/json/hash/regex，
+  同 C 库）基本持平（0.91–1.03）。
+  Zend/bench.php 无 JIT 1.74 倍（第 626 轮 1.89）。
 - JIT：tracing/function 在 bench.php 与 C 版持平
   （0.99/0.99），多数微基准持平；array function-JIT 1.47。
 - 启动：`php -r echo` Rust 60.15ms vs C 版 66.12ms（0.91）。
@@ -189,12 +190,13 @@ C 版为 php-src 8.5.15-dev + 同组 PECL，Rust 版 8.5.14-dev
   双边响应体一致。`-S` 为 workers=4、并发 8、每脚本
   fresh server、240 请求 ×3 中位数，双边同设
   memory_limit=2G；CLI 引导倍率见第 624 轮记录）：
-  - `-S` 吞吐 Rust 为 C 版的：无 OPcache 73–79%
-    （Laravel 66.1/88.2、Symfony 138.5/174.5、
-    WordPress 14.9/20.4 req/s）；OPcache 68–74%
-    （366.6/538.1、774.8/1043.2、141.2/206.5）；
-    OPcache+JIT tracing 67–76%（468.0/640.3、
-    1008.9/1334.9、155.5/231.9）。第 624 轮为
+  - `-S` 吞吐 Rust 为 C 版的（第 628 轮复测）：
+    无 OPcache 74–83%
+    （Laravel 66.8/88.0、Symfony 142.4/172.2、
+    WordPress 15.4/20.9 req/s）；OPcache 68–73%
+    （367.2/513.3、769.9/1048.6、133.6/197.8）；
+    OPcache+JIT tracing 65–89%（485.9/660.2、
+    1098.2/1230.6、153.1/235.1）。第 624 轮为
     44–73% / 47–56% / 59–70%，提升来自第 625 轮
     `-S` 泄漏修复与第 626 轮派发优化。
 - codegen 实验（第 627 轮，同口径微基准交错 7 次中位数，
@@ -239,8 +241,8 @@ C 版为 php-src 8.5.15-dev + 同组 PECL，Rust 版 8.5.14-dev
   redis 序列化路径均已落地（第 622/623 轮）。
 - **swoole 不实现**（既定决定）：硬依赖 ext-swoole 的项目
   不在支持范围。
-- **性能**：CLI 无 JIT 时 VM 绑定工作慢 1.4–1.8 倍；
-  `-S` 框架吞吐约为 C 版 67–79%（第 627 轮），
+- **性能**：CLI 无 JIT 时 VM 绑定工作慢 1.3–1.6 倍；
+  `-S` 框架吞吐约为 C 版 65–89%（第 628 轮），
   每请求固定开销仍高于 C 版。
 - **版本标识**：`php --info`/`phpinfo()`/`--ri core` 显示
   `PHP Version => 8.5.14-dev (php-rust)`（只改显示层）；
