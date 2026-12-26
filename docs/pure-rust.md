@@ -3478,3 +3478,45 @@ forbid crate 11 个（grep lib.rs 12 含 calendar
 先行、布局逐字节断言）→ 逐 TU 删结构体副本，或
 RefCount/字符串头/数组头纯解码扩面。standard
 offset 下一片 2160。
+
+### 第 72 轮（2026-12-26 16:19–18:28 CST）
+共享布局 crate 落地并全量扩面（6 批，无合并：
+18:03 检查点主线仍 R621、无新提交可合）：
+- 新 crate `crates/zend-layout`（`#![forbid(unsafe_code)]`，
+  指针字段布局定义本身是安全代码）：ZvalU2/ZvalU1/
+  ZvalU1V/ZvalU1Extra/ZendValueWw/GcHeaderU/
+  ZendRefcountedH，const 布局断言（size/align/offset）
+  + 单测 2。crate 总数 88→89，forbid crate 11→12。
+- 试点 zend_float 7 处别名（`8440265e`），随后 src
+  460（`f9b507e7`）、standard/spl/reflection/pcre/
+  json/hash 约 615（`6c737940`）、dom/mbstring/date/
+  gd/pgsql/redis/xml/libxml/intl 420（`54753306`）、
+  opcache/xdebug/event/main/mysqli/mysqlnd/pdo/phar
+  992（`a3174484`）、其余扩展 crates 1,036
+  （`65d8782f`）：共约 3,530 处结构体副本定义删除、
+  改别名共享类型，净删约 24k 行。组守卫：u1 组/
+  GC 组须整组 canonical 才替换，防构造类型错位；
+  剩余 C2RustUnnamed_0 定义 82 份为 lexbor/date 等
+  非 zval 同名或编号移位变体，登记待逐个核。
+- 各扩展 crate 补 php-zend-layout 依赖，Cargo.lock 同步。
+验证：zend-type-core 单测 239、zend-layout 单测 2；
+各批 oracle 冒烟逐字节一致；standard offset2160–2360
+步进 40：Rust 独有失败除 offset2240 首跑 1 个
+（oracle 36 过/Rust 35 过，疑似已知抖动、如实记录，
+其余片 0）外双边一致；php -m Rust 77 行差仅 oracle
+缺 apcu/event/imagick/redis/xdebug/Xdebug。构建
+67–296 秒；等锁 b4 1,686、b5 1,572、b6 1,620 秒
+（主线 R622 长验证占用），其余 0，未并发；sccache
+不开。VPS 剩 9.6G、target 11G，超清理阈值，
+待无构建时日检清理。
+度量（grep -raIo src+crates *.rs 出现次数）：
+unsafe 109,360→109,363、extern "C" 106,353→106,354、
+*mut 576,889→576,897（微升为新 crate 文档/断言文字，
+改造本身删副本不改 unsafe 面）；forbid crate 12 个，
+crate 总数 89。尚未真正纯 Rust，不假装已纯。
+下一步：主线 R622+ 推送后在批次边界双亲合并
+（全 sha、新 src/ext_* 迁入已拆 crate 并补 layout
+别名）；布局层继续：_zend_string/_zend_array 头
+共享（闭包更大，先评估）、编号移位变体 82 份逐个核，
+或 RefCount/字符串头纯解码扩面。standard offset
+下一片 2400。
