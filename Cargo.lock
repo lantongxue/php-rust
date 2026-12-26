@@ -350,6 +350,7 @@ name = "php-c2rust-hash"
 version = "0.1.0"
 dependencies = [
  "php-hash-algorithms",
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
@@ -380,6 +381,7 @@ name = "php-c2rust-json"
 version = "0.1.0"
 dependencies = [
  "libc",
+ "php-zend-layout",
  "php-zend-numeric-core",
  "php-zend-type-core",
 ]
@@ -502,6 +504,7 @@ dependencies = [
 name = "php-c2rust-pcre"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-type-core",
 ]
 
@@ -570,6 +573,7 @@ dependencies = [
 name = "php-c2rust-reflection"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-numeric-core",
  "php-zend-type-core",
 ]
@@ -636,6 +640,7 @@ dependencies = [
 name = "php-c2rust-spl"
 version = "0.1.0"
 dependencies = [
+ "php-zend-layout",
  "php-zend-numeric-core",
  "php-zend-type-core",
 ]
@@ -657,6 +662,7 @@ dependencies = [
  "php-password-kdf",
  "php-quoted-printable",
  "php-uuencode",
+ "php-zend-layout",
  "php-zend-numeric-core",
  "php-zend-type-core",
 ]
