@@ -109,6 +109,7 @@ dependencies = [
  "php-c2rust-ext",
  "php-c2rust-fpm",
  "php-c2rust-hash",
+ "php-c2rust-igbinary",
  "php-c2rust-imagick",
  "php-c2rust-intl",
  "php-c2rust-json",
@@ -118,6 +119,7 @@ dependencies = [
  "php-c2rust-lexbor-html",
  "php-c2rust-lexbor-unicode",
  "php-c2rust-main",
+ "php-c2rust-msgpack",
  "php-c2rust-opcache",
  "php-c2rust-pcre",
  "php-c2rust-phpdbg",
@@ -384,6 +386,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "php-c2rust-igbinary"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "php-zend-layout",
+]
+
+[[package]]
 name = "php-c2rust-imagick"
 version = "0.1.0"
 dependencies = [
@@ -481,6 +491,14 @@ version = "0.1.0"
 dependencies = [
  "php-zend-layout",
  "php-zend-type-core",
+]
+
+[[package]]
+name = "php-c2rust-msgpack"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "php-zend-layout",
 ]
 
 [[package]]

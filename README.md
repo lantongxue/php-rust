@@ -10,60 +10,65 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-26，第 621 轮）
+## 当前状态（2026-12-26，第 622 轮）
 
-- 第 621 轮完成：**发布准备
-  余项**。README 准确性核对
-  与重写：已落地清单更新到
-  73 模块（含 OPcache JIT
-  真启用、Xdebug、event，
-  旧文「JIT 仍阻塞」删除）、
-  新增性能摘要（第 619–620
-  轮实测）、已知差距清单与
-  发布说明草稿（见下三节）；
-  构建与测试节补全依赖清单
-  （apt dev 包、DBA 兼容
-  软链、PCRE2 10.44 源码
-  构建到 ~/.local/pcre2）。
-- **干净克隆构建实测**（香港
-  VPS，github main 第 620 轮
-  `943a883`，depth 1 克隆
-  12 秒、349M）：四二进制
-  `cargo build --release -j8`
-  **952 秒**建成，target
-  1.1G，php 42.5MB；
-  `php -v` 8.5.14-dev (NTS)、
-  `php -m` 79 行（73 模块，
-  Zend Modules 为 Xdebug +
-  Zend OPcache）、
-  `php --info` 显示
-  `8.5.14-dev (php-rust)`、
-  xdebug/event 均已加载。
+- 第 622 轮完成：**igbinary +
+  msgpack 序列化扩展落地**。
+  igbinary 3.2.18-dev（3 TU，
+  4,606 行 C）与 msgpack 3.0.1
+  （5 TU，2,959 行 C）c2rust
+  翻译进 crates/igbinary、
+  crates/msgpack 并注册，
+  75 模块；session + APCu
+  serializer 双边启用，
+  `--ri` 与 C 版逐字节一致，
+  `--re` 仅模块号差（C 版
+  oracle 无 xdebug/event）。
+  redis 的 igbinary/msgpack
+  序列化路径仍未启用
+  （crates/redis 未带
+  HAVE_REDIS_IGBINARY/
+  HAVE_REDIS_MSGPACK 翻译，
+  与 oracle 探针构建一致，
+  另轮重译才亮）。
+- **套件对比**（VPS，run-tests
+  双边）：igbinary 193 个
+  C 版 173 过/20 跳/0 失败，
+  Rust 版 172/20/1，唯一差异
+  __serialize_020 的类名
+  Event 与内置 event 扩展
+  final 类冲突（C 版 oracle
+  未加载 event，属在场差异）；
+  msgpack 151 个双边同为
+  142 过/8 跳/0 失败
+  （含 1 个双边 XFAIL）。
+  c2rust 误译 GNU case range
+  曾使 msgpack 反序列化全
+  失败，已关 USE_CASE_RANGE
+  重译修复并记录。
 - **对比口径**：php-src .phpt 与
   本地测试 Rust 侧
-  XDEBUG_MODE=off；Xdebug/event
-  套件单独真跑（895 组差异 0、
-  61 组双边 55/6/0）。
+  XDEBUG_MODE=off；Xdebug/event/
+  igbinary/msgpack 套件单独
+  真跑。oracle-main 已加
+  igbinary/msgpack .so。
 - **构建验证在香港 VPS**：本地
-  测试 1,248/1,251（3 失败为
+  测试 1,249/1,252（3 失败为
   cli-server 文案、enchant
   provider 顺序、reflection
-  既有）。VPS 盘剩约 8G/39G
-  （干净克隆目录待无构建时
-  持锁清理，约 1.5G）。
+  既有）。VPS 盘剩约 9.5G/39G。
 - .phpt 对比组 **22,765 /
   22,804**，未覆盖 **39**
   （com_dotnet 明确不做）。
   VPS 全量合并：C 版 20,879 过
   / 375 失败 / 1,511 跳过，Rust
-  版 20,875 / 379，Rust 独有
+  版 20,874 / 380，Rust 独有
   失败 **9** = 固定名单 7 +
   pcntl_exec_2 + proc_open_array
-  已知抖动，与 R620 进出全空。
-- 下一步：igbinary/msgpack →
-  ZTS/WordPress 剩余组 →
-  框架 benchmark 补测。
-  php-test 更新已取消。
+  已知抖动，与 R621 进出全空。
+- 下一步：ZTS/WordPress
+  剩余组 → 框架 benchmark
+  补测。php-test 更新已取消。
 
 ## refactor/pure-rust 纯 Rust 线
 
@@ -73,10 +78,10 @@
 基线度量、原生库登记与队列见
 [docs/pure-rust.md](docs/pure-rust.md)，迁移规则见
 [docs/pure-rust-migration.md](docs/pure-rust-migration.md)。
-2026-12-26 已合并主线至 R621（`6177d23`，-S/FastCGI 每请求开销优化 + 发布准备、73 模块），
+2026-12-26 已合并主线至 R622（`9430bff`，igbinary/msgpack 落地、75 模块），
 与主线零落后；
 unsafe 出现约 106,175 处起（合并带入为主，最新实测见台账），
-forbid(unsafe_code) safe crate 11 个，crate 总数 88
+forbid(unsafe_code) safe crate 12 个，crate 总数 91
 （扩展已逐个拆独立 crate，crates/ext 与 src/ 的 ext_*
 文件归零）。
 
@@ -91,7 +96,7 @@ watchpoint/命令全集）、FPM SAPI（`php-fpm`，pool/worker/FastCGI
 翻译，`opcache.jit=tracing/function` 真编译真跑，强制 tracing
 跑 opcache 全组 1,075 个测试与 C 版逐项一致、Rust 独有失败 0；
 仅 tls x86_64 232 行未译，属 ZTS 路径、非 ZTS 构建不引用），
-以及 73 个模块（`php -m` 实测，含 Zend OPcache 与 Xdebug 两个
+以及 75 个模块（`php -m` 实测，含 Zend OPcache 与 Xdebug 两个
 Zend 扩展）。扩展清单（节选细节见 NOTES）：
 standard、date、json、ctype、hash、pcre、random、SPL、reflection、
 uri（whatwg + rfc3986）、lexbor（core/encoding/url/unicode/html/
@@ -114,7 +119,12 @@ profiler/gcstats/debugger(DBGp) 全部子模块，895 个 .phpt 与
 C 版同为 780 过/111 跳/4 失败、差异 0；gdb 配合 DBGp 断点/
 单步/变量/eval 实测 21/21 双边全过）、
 **event 4.0.2**（PECL，绑系统 libevent 2.1：13 类/168 方法，
-61 个 .phpt 双边同为 55 过/6 跳/0 失败）。
+61 个 .phpt 双边同为 55 过/6 跳/0 失败）、
+**igbinary 3.2.18-dev**（PECL：2 函数/2 ini，session+APCu
+serializer，193 个 .phpt Rust 172 过/20 跳/1 在场差异）、
+**msgpack 3.0.1**（PECL：4 函数/3 常量/6 ini/MessagePack +
+MessagePackUnpacker 两类，151 个 .phpt 双边同为
+142 过/8 跳/0 失败）。
 
 生态验证（C 版同环境基准、逐测试对比、不改项目源码/测试）：
 Composer、Laravel、Symfony、WordPress（含 multisite/ajax 组）
@@ -146,9 +156,9 @@ C 版为 php-src 8.5.15-dev + 同组 PECL，Rust 版 8.5.14-dev
   未译（非 ZTS 构建不引用）。
 - **com_dotnet 明确不做**（Windows-only）：其 39 个 .phpt
   在台账记为明确不做，原版覆盖封顶 22,765/22,804。
-- **igbinary/msgpack/phpser 序列化扩展缺失**：redis 的
-  igbinary/msgpack 序列化路径因此不可用（双边同跳过对应
-  测试），排在发布准备之后。
+- **phpser 序列化扩展缺失**；igbinary/msgpack 本身已
+  落地，但 redis 的 igbinary/msgpack 序列化路径未启用
+  （crates/redis 未带对应宏翻译），另轮重译才亮。
 - **swoole 不实现**（既定决定）：硬依赖 ext-swoole 的项目
   不在支持范围。
 - **性能**：CLI 无 JIT 时 VM 绑定工作慢 1.7–2.3 倍；
@@ -167,9 +177,9 @@ C 版为 php-src 8.5.15-dev + 同组 PECL，Rust 版 8.5.14-dev
 
 php-rust 是把 PHP 8.5 的 C 源码机械翻译成 Rust 的实现
 （c2rust + 忠实人工修正，没有手写解释器），全部工作由
-Muse（Meta 的个人 AI 助手）完成。当前状态：73 个模块、
+Muse（Meta 的个人 AI 助手）完成。当前状态：75 个模块、
 全部 SAPI（CLI/-S/CGI/FastCGI/FPM/phpdbg）、OPcache JIT
-真启用、Xdebug 与 event 落地；php-src 原版 .phpt 对比组
+真启用、Xdebug、event、igbinary 与 msgpack 落地；php-src 原版 .phpt 对比组
 22,765/22,804（未覆盖仅 com_dotnet 39 个，明确不做），
 Rust 独有失败稳态为 0（VPS 首跑固定环境名单 7 个，见
 当前状态）；Composer/Laravel/Symfony/WordPress 测试与
@@ -235,7 +245,7 @@ target，其中两个 scanner 测试文件用
 - `src/`：翻译后的 Rust 模块（每个 C 翻译单元一个文件）
 - `crates/`：拆出的 crate（ext、lexbor、lexbor-html、
   lexbor-unicode、lexbor-encoding-*、uriparser、intl、
-  date、standard、redis、apcu、imagick、xdebug、event、
+  date、standard、redis、apcu、imagick、xdebug、event、igbinary、msgpack、
   dl_test、skeleton、zend_test、phpdbg、fpm），
   大 crate opt-level 0
 - `NOTES.md`：每轮完整记录与 .phpt 覆盖台账

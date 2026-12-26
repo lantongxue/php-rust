@@ -10,7 +10,7 @@ license = "PHP-3.01"
 # extension modules live in crates/ext (php-c2rust-ext); the main
 # crate is back to its round-19 size. See crates/ext/src/lib.rs.
 [workspace]
-members = [".", "crates/hash-algorithms", "crates/calendar-algorithms", "crates/random-algorithms", "crates/password-kdf", "crates/ext", "crates/lexbor", "crates/lexbor-unicode", "crates/lexbor-encoding-multi", "crates/lexbor-encoding-single", "crates/uriparser", "crates/lexbor-html", "crates/intl", "crates/date", "crates/standard", "crates/redis", "crates/quoted-printable", "crates/uuencode", "crates/metaphone", "crates/dl_test", "crates/skeleton", "crates/zend_test", "crates/phpdbg", "crates/fpm", "crates/apcu", "crates/imagick", "crates/calendar", "crates/sysvmsg", "crates/sysvsem", "crates/sysvshm", "crates/shmop", "crates/gettext", "crates/enchant", "crates/tidy", "crates/iconv", "crates/bz2", "crates/ftp", "crates/zip", "crates/exif", "crates/gmp", "crates/posix", "crates/simplexml", "crates/xmlreader", "crates/xmlwriter", "crates/ldap", "crates/pgsql", "crates/snmp", "crates/sqlite3", "crates/gd", "crates/odbc", "crates/pcntl", "crates/ffi", "crates/readline", "crates/sodium", "crates/tokenizer", "crates/xml", "crates/xsl", "crates/libxml", "crates/curl", "crates/filter", "crates/zlib", "crates/session", "crates/sockets", "crates/openssl", "crates/soap", "crates/phar", "crates/mysqli", "crates/dba", "crates/fileinfo", "crates/bcmath", "crates/mysqlnd", "crates/pdo", "crates/lexbor-ext", "crates/dom", "crates/mbstring", "crates/ctype", "crates/json", "crates/pcre", "crates/uri", "crates/random", "crates/spl", "crates/hash", "crates/reflection", "crates/opcache", "crates/main", "crates/zend-numeric-core", "crates/zend-type-core", "crates/xdebug", "crates/event", "crates/zend-layout"]
+members = [".", "crates/hash-algorithms", "crates/calendar-algorithms", "crates/random-algorithms", "crates/password-kdf", "crates/ext", "crates/lexbor", "crates/lexbor-unicode", "crates/lexbor-encoding-multi", "crates/lexbor-encoding-single", "crates/uriparser", "crates/lexbor-html", "crates/intl", "crates/date", "crates/standard", "crates/redis", "crates/quoted-printable", "crates/uuencode", "crates/metaphone", "crates/dl_test", "crates/skeleton", "crates/zend_test", "crates/phpdbg", "crates/fpm", "crates/apcu", "crates/imagick", "crates/calendar", "crates/sysvmsg", "crates/sysvsem", "crates/sysvshm", "crates/shmop", "crates/gettext", "crates/enchant", "crates/tidy", "crates/iconv", "crates/bz2", "crates/ftp", "crates/zip", "crates/exif", "crates/gmp", "crates/posix", "crates/simplexml", "crates/xmlreader", "crates/xmlwriter", "crates/ldap", "crates/pgsql", "crates/snmp", "crates/sqlite3", "crates/gd", "crates/odbc", "crates/pcntl", "crates/ffi", "crates/readline", "crates/sodium", "crates/tokenizer", "crates/xml", "crates/xsl", "crates/libxml", "crates/curl", "crates/filter", "crates/zlib", "crates/session", "crates/sockets", "crates/openssl", "crates/soap", "crates/phar", "crates/mysqli", "crates/dba", "crates/fileinfo", "crates/bcmath", "crates/mysqlnd", "crates/pdo", "crates/lexbor-ext", "crates/dom", "crates/mbstring", "crates/ctype", "crates/json", "crates/pcre", "crates/uri", "crates/random", "crates/spl", "crates/hash", "crates/reflection", "crates/opcache", "crates/main", "crates/zend-numeric-core", "crates/zend-type-core", "crates/xdebug", "crates/event", "crates/zend-layout", "crates/igbinary", "crates/msgpack"]
 
 [lib]
 name = "php_c2rust"
@@ -112,6 +112,11 @@ php-c2rust-xdebug = { path = "crates/xdebug" }
 # opt-level 0, same split pattern as round 607 xdebug.
 # Not yet registered as a module.
 php-c2rust-event = { path = "crates/event" }
+# Round 622: PECL igbinary 3.2.18-dev (3 TUs) + msgpack 3.0.1
+# (5 TUs) in own crates at opt-level 0, same split pattern as
+# round 617 event.
+php-c2rust-igbinary = { path = "crates/igbinary" }
+php-c2rust-msgpack = { path = "crates/msgpack" }
 
 [profile.release.package.php-c2rust-lexbor]
 opt-level = 0
@@ -174,5 +179,13 @@ opt-level = 0
 codegen-units = 16
 
 [profile.release.package.php-c2rust-event]
+opt-level = 0
+codegen-units = 16
+
+[profile.release.package.php-c2rust-igbinary]
+opt-level = 0
+codegen-units = 16
+
+[profile.release.package.php-c2rust-msgpack]
 opt-level = 0
 codegen-units = 16

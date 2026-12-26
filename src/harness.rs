@@ -120,6 +120,8 @@ use php_c2rust_xdebug::ext_xdebug_xdebug as xdebug;
 use php_c2rust_xdebug::ext_xdebug_base_base as xdebug_base;
 use php_c2rust_xdebug::ext_xdebug_lib_lib as xdebug_lib;
 use php_c2rust_event::ext_event_php_event as event;
+use php_c2rust_igbinary::ext_igbinary_igbinary as igbinary;
+use php_c2rust_msgpack::ext_msgpack_msgpack as msgpack;
 #[cfg(unix)]
 use php_c2rust_ext::ext_pcntl_pcntl as pcntl;
 #[cfg(unix)]
@@ -602,13 +604,30 @@ const XDEBUG_MODULE_NUMBER: ::core::ffi::c_int = 71;
 // 73 modules). cli_server 72 -> 73 (unobservable). In CGI
 // mode cgi-fcgi #68 shifts event to #73.
 const EVENT_MODULE_NUMBER: ::core::ffi::c_int = 72;
-const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 73;
+// Round 622: igbinary #73 + msgpack #74 (PECL serializers,
+// loaded after event in the oracle probe order
+// redis/apcu/imagick/xdebug/event/igbinary/msgpack;
+// get_loaded_extensions lists ...,event,igbinary,msgpack
+// last, 75 modules). cli_server 73 -> 75 (unobservable).
+// In CGI mode cgi-fcgi #68 shifts igbinary to #74 and
+// msgpack to #75.
+const IGBINARY_MODULE_NUMBER: ::core::ffi::c_int = 73;
+const MSGPACK_MODULE_NUMBER: ::core::ffi::c_int = 74;
+const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 75;
 fn xdebug_module_number() -> ::core::ffi::c_int {
     XDEBUG_MODULE_NUMBER
         + CGI_MODE.load(std::sync::atomic::Ordering::SeqCst) as ::core::ffi::c_int
 }
 fn event_module_number() -> ::core::ffi::c_int {
     EVENT_MODULE_NUMBER
+        + CGI_MODE.load(std::sync::atomic::Ordering::SeqCst) as ::core::ffi::c_int
+}
+fn igbinary_module_number() -> ::core::ffi::c_int {
+    IGBINARY_MODULE_NUMBER
+        + CGI_MODE.load(std::sync::atomic::Ordering::SeqCst) as ::core::ffi::c_int
+}
+fn msgpack_module_number() -> ::core::ffi::c_int {
+    MSGPACK_MODULE_NUMBER
         + CGI_MODE.load(std::sync::atomic::Ordering::SeqCst) as ::core::ffi::c_int
 }
 fn apcu_module_number() -> ::core::ffi::c_int {
@@ -2665,6 +2684,32 @@ pub unsafe fn request_startup() {
             crate::zend::MODULE_PERSISTENT,
         );
         assert_eq!(result, zi::SUCCESS);
+        // Round 622: igbinary table (2 entries:
+        // compact_strings, unserialize_max_depth) + msgpack
+        // table (6 entries: error_display, php_only, assoc,
+        // illegal_key_insert, use_str8_serialization,
+        // force_f32), Once; stripped from the per-request
+        // MINITs. init_globals first (apcu pattern) so -d
+        // values survive; msgpack_init_globals reads
+        // PG(display_errors) like C's MINIT.
+        igbinary::php_igbinary_init_globals(&raw mut igbinary::igbinary_globals);
+        let igbinary_ini =
+            &raw const igbinary::ini_entries as *const zi::zend_ini_entry_def;
+        let result = zi::zend_register_ini_entries_ex(
+            igbinary_ini,
+            igbinary_module_number(),
+            crate::zend::MODULE_PERSISTENT,
+        );
+        assert_eq!(result, zi::SUCCESS);
+        msgpack::msgpack_init_globals(&raw mut msgpack::msgpack_globals);
+        let msgpack_ini =
+            &raw const msgpack::ini_entries as *const zi::zend_ini_entry_def;
+        let result = zi::zend_register_ini_entries_ex(
+            msgpack_ini,
+            msgpack_module_number(),
+            crate::zend::MODULE_PERSISTENT,
+        );
+        assert_eq!(result, zi::SUCCESS);
         // Round 542: readline table (2 entries: cli.pager,
         // cli.prompt), Once; stripped from the per-request
         // MINIT. cli_readline_init_globals runs first (C's
@@ -3374,6 +3419,14 @@ pub unsafe fn request_startup() {
         event::event_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         event::event_module_entry.module_number = event_module_number();
+        // Round 622: igbinary (#73) + msgpack (#74) entries,
+        // stamped like the others.
+        igbinary::igbinary_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        igbinary::igbinary_module_entry.module_number = igbinary_module_number();
+        msgpack::msgpack_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        msgpack::msgpack_module_entry.module_number = msgpack_module_number();
         // Round 526: pcntl (#25) + posix (#30) entries, stamped
         // like the others.
         #[cfg(unix)]
@@ -3924,6 +3977,17 @@ pub unsafe fn request_startup() {
         registry_add(
             "event",
             std::mem::transmute(&raw mut event::event_module_entry),
+        );
+        // Round 622: igbinary + msgpack after event, last
+        // before cli_server (oracle probe order
+        // ...,xdebug,event,igbinary,msgpack).
+        registry_add(
+            "igbinary",
+            std::mem::transmute(&raw mut igbinary::igbinary_module_entry),
+        );
+        registry_add(
+            "msgpack",
+            std::mem::transmute(&raw mut msgpack::msgpack_module_entry),
         );
         // Round 35: the cli_server module, registered LAST and
         // only in server mode — C registers it at SAPI startup
@@ -4928,6 +4992,34 @@ pub unsafe fn request_startup() {
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
         std::mem::transmute(xdebugtable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+    set_current_module(standard_module_entry());
+    // Round 622: igbinary table (2 entries) + msgpack table
+    // (4 entries incl. pack/unpack aliases), after xdebug
+    // (event has no functions), before the dl/cli tail.
+    set_current_module(std::mem::transmute(
+        &raw mut igbinary::igbinary_module_entry,
+    ));
+    let igbinarytable =
+        &raw const igbinary::igbinary_functions as *const igbinary::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(igbinarytable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+    set_current_module(std::mem::transmute(
+        &raw mut msgpack::msgpack_module_entry,
+    ));
+    let msgpacktable =
+        &raw const msgpack::msgpack_functions as *const msgpack::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(msgpacktable),
         std::ptr::null_mut(),
         crate::zend::MODULE_PERSISTENT,
     );
@@ -6692,6 +6784,31 @@ pub unsafe fn request_startup() {
     assert_eq!(result, event::SUCCESS);
     let result = event::zm_activate_event(0, event_module_number());
     assert_eq!(result, event::SUCCESS);
+    set_current_module(standard_module_entry());
+    // Round 622: igbinary + msgpack MINITs, per request,
+    // after event (MessagePack/MessagePackUnpacker last in
+    // declared classes). Globals + ini tables registered
+    // Once in INI_INIT (stripped from the MINITs); session +
+    // apcu serializer registration is Once-guarded inside
+    // each MINIT (append-only registries). msgpack MINIT
+    // re-registers its 2 classes + 3 constants per request.
+    // No RINIT/RSHUTDOWN in either C module entry;
+    // MSHUTDOWN (ini unregister) is process-exit only.
+    // redis serializer integration is NOT lit up: crates/
+    // redis was translated without HAVE_REDIS_IGBINARY /
+    // HAVE_REDIS_MSGPACK, so Redis::SERIALIZER_* for these
+    // stays absent exactly as in the oracle probe build
+    // without those redis flags.
+    set_current_module(std::mem::transmute(
+        &raw mut igbinary::igbinary_module_entry,
+    ));
+    let result = igbinary::zm_startup_igbinary(0, igbinary_module_number());
+    assert_eq!(result, igbinary::SUCCESS);
+    set_current_module(std::mem::transmute(
+        &raw mut msgpack::msgpack_module_entry,
+    ));
+    let result = msgpack::zm_startup_msgpack(0, msgpack_module_number());
+    assert_eq!(result, msgpack::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 36: mbstring RINIT (the table runs in phase 1 above).
     // (The MINIT moved up after the json MINIT in round 46 — the
