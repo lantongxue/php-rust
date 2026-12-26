@@ -3,14 +3,8 @@ pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-#[repr(C)]
-pub struct _zend_strtod_bigint {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct _zend_encoding {
-    _private: [u8; 0],
-}
+pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
+pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 #[repr(C)]
@@ -872,14 +866,7 @@ pub type zend_object_clone_obj_t = Option<
 >;
 pub type zend_object_dtor_obj_t = Option<unsafe extern "C" fn(*mut zend_object) -> ()>;
 pub type zend_object_free_obj_t = Option<unsafe extern "C" fn(*mut zend_object) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ast {
-    pub kind: zend_ast_kind,
-    pub attr: zend_ast_attr,
-    pub lineno: uint32_t,
-    pub child: [*mut zend_ast; 1],
-}
+pub type _zend_ast = php_zend_layout::ZendAst;
 pub type zend_ast = _zend_ast;
 pub type zend_ast_attr = uint16_t;
 pub type zend_ast_kind = uint16_t;
@@ -997,12 +984,7 @@ pub const ZEND_STR_LINE: _zend_known_string_id = 1;
 pub const ZEND_STR_FILE: _zend_known_string_id = 0;
 pub type stat = php_zend_layout::Stat;
 pub type zend_stat_t = stat;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct smart_str {
-    pub s: *mut zend_string,
-    pub a: size_t,
-}
+pub type smart_str = php_zend_layout::SmartStr<zend_string>;
 pub type zend_error_handling_t = ::core::ffi::c_uint;
 pub const EH_THROW: zend_error_handling_t = 1;
 pub const EH_NORMAL: zend_error_handling_t = 0;
@@ -1016,111 +998,18 @@ pub type zend_fcall_info_cache = _zend_fcall_info_cache;
 pub type zend_strtod_bigint = _zend_strtod_bigint;
 pub type _zend_strtod_state = php_zend_layout::ZendStrtodState<zend_strtod_bigint>;
 pub type zend_strtod_state = _zend_strtod_state;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_declarables {
-    pub ticks: zend_long,
-}
+pub type _zend_declarables = php_zend_layout::ZendDeclarables;
 pub type zend_declarables = _zend_declarables;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_file_context {
-    pub declarables: zend_declarables,
-    pub current_namespace: *mut zend_string,
-    pub in_namespace: bool,
-    pub has_bracketed_namespaces: bool,
-    pub imports: *mut HashTable,
-    pub imports_function: *mut HashTable,
-    pub imports_const: *mut HashTable,
-    pub seen_symbols: HashTable,
-}
+pub type _zend_file_context = php_zend_layout::ZendFileContext<zend_string, HashTable>;
 pub type zend_file_context = _zend_file_context;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_brk_cont_element {
-    pub start: ::core::ffi::c_int,
-    pub cont: ::core::ffi::c_int,
-    pub brk: ::core::ffi::c_int,
-    pub parent: ::core::ffi::c_int,
-    pub is_switch: bool,
-}
+pub type _zend_brk_cont_element = php_zend_layout::ZendBrkContElement;
 pub type zend_brk_cont_element = _zend_brk_cont_element;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_oparray_context {
-    pub prev: *mut _zend_oparray_context,
-    pub op_array: *mut zend_op_array,
-    pub opcodes_size: uint32_t,
-    pub vars_size: ::core::ffi::c_int,
-    pub literals_size: ::core::ffi::c_int,
-    pub fast_call_var: uint32_t,
-    pub try_catch_offset: uint32_t,
-    pub current_brk_cont: ::core::ffi::c_int,
-    pub last_brk_cont: ::core::ffi::c_int,
-    pub brk_cont_array: *mut zend_brk_cont_element,
-    pub labels: *mut HashTable,
-    pub active_property_info_name: *mut zend_string,
-    pub active_property_hook_kind: zend_property_hook_kind,
-    pub in_jmp_frameless_branch: bool,
-    pub has_assigned_to_http_response_header: bool,
-}
+pub type _zend_oparray_context = php_zend_layout::ZendOparrayContext<zend_op_array, HashTable, zend_string>;
 pub type zend_oparray_context = _zend_oparray_context;
 pub type __jmp_buf = [::core::ffi::c_long; 8];
 pub type __jmp_buf_tag = php_zend_layout::JmpBufTag;
 pub type sigjmp_buf = [__jmp_buf_tag; 1];
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_compiler_globals {
-    pub loop_var_stack: zend_stack,
-    pub active_class_entry: *mut zend_class_entry,
-    pub compiled_filename: *mut zend_string,
-    pub zend_lineno: ::core::ffi::c_int,
-    pub active_op_array: *mut zend_op_array,
-    pub function_table: *mut HashTable,
-    pub class_table: *mut HashTable,
-    pub auto_globals: *mut HashTable,
-    pub parse_error: uint8_t,
-    pub in_compilation: bool,
-    pub short_tags: bool,
-    pub unclean_shutdown: bool,
-    pub ini_parser_unbuffered_errors: bool,
-    pub open_files: zend_llist,
-    pub ini_parser_param: *mut _zend_ini_parser_param,
-    pub skip_shebang: bool,
-    pub increment_lineno: bool,
-    pub variable_width_locale: bool,
-    pub ascii_compatible_locale: bool,
-    pub doc_comment: *mut zend_string,
-    pub extra_fn_flags: uint32_t,
-    pub compiler_options: uint32_t,
-    pub context: zend_oparray_context,
-    pub file_context: zend_file_context,
-    pub arena: *mut zend_arena,
-    pub interned_strings: HashTable,
-    pub script_encoding_list: *mut *const zend_encoding,
-    pub script_encoding_list_size: size_t,
-    pub multibyte: bool,
-    pub detect_unicode: bool,
-    pub encoding_declared: bool,
-    pub interned_strings_fallible: bool,
-    pub ast: *mut zend_ast,
-    pub ast_arena: *mut zend_arena,
-    pub delayed_oplines_stack: zend_stack,
-    pub memoized_exprs: *mut HashTable,
-    pub memoize_mode: zend_memoize_mode,
-    pub map_ptr_real_base: *mut ::core::ffi::c_void,
-    pub map_ptr_base: *mut ::core::ffi::c_void,
-    pub map_ptr_size: size_t,
-    pub map_ptr_last: size_t,
-    pub delayed_variance_obligations: *mut HashTable,
-    pub delayed_autoloads: *mut HashTable,
-    pub unlinked_uses: *mut HashTable,
-    pub current_linking_class: *mut zend_class_entry,
-    pub rtd_key_counter: uint32_t,
-    pub internal_run_time_cache: *mut ::core::ffi::c_void,
-    pub internal_run_time_cache_size: uint32_t,
-    pub short_circuiting_opnums: zend_stack,
-}
+pub type _zend_compiler_globals = php_zend_layout::ZendCompilerGlobals<zend_class_entry, zend_string, zend_op_array, HashTable, _zend_ini_parser_param>;
 pub type zend_stack = _zend_stack;
 pub type _zend_stack = php_zend_layout::ZendStack;
 pub type zend_memoize_mode = ::core::ffi::c_uint;

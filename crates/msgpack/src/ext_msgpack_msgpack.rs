@@ -573,12 +573,7 @@ pub type llist_dtor_func_t = Option<
 >;
 pub type _zend_llist = php_zend_layout::ZendLlist;
 pub type zend_llist = _zend_llist;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct smart_str {
-    pub s: *mut zend_string,
-    pub a: size_t,
-}
+pub type smart_str = php_zend_layout::SmartStr<zend_string>;
 pub type _zend_constant = php_zend_layout::ZendConstant<zval, zend_string, HashTable>;
 pub type zend_constant = _zend_constant;
 pub type zend_function_entry = _zend_function_entry;

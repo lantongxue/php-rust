@@ -472,17 +472,7 @@ pub type zend_object_clone_obj_t = Option<
 >;
 pub type zend_object_dtor_obj_t = Option<unsafe extern "C" fn(*mut zend_object) -> ()>;
 pub type zend_object_free_obj_t = Option<unsafe extern "C" fn(*mut zend_object) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_fcall_info {
-    pub size: size_t,
-    pub function_name: zval,
-    pub retval: *mut zval,
-    pub params: *mut zval,
-    pub object: *mut zend_object,
-    pub param_count: uint32_t,
-    pub named_params: *mut HashTable,
-}
+pub type _zend_fcall_info = php_zend_layout::ZendFcallInfo<zval, zend_object, HashTable>;
 pub type zend_fcall_info = _zend_fcall_info;
 pub type _zend_fcall_info_cache = php_zend_layout::ZendFcallInfoCache<zend_function, zend_class_entry, zend_object>;
 pub type zend_fcall_info_cache = _zend_fcall_info_cache;
