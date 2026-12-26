@@ -2047,7 +2047,7 @@ unsafe extern "C" fn zval_copy_ctor(mut zvalue: *mut zval) {
         let mut __z: *mut zval = zvalue;
         (*__z).value.arr = __arr;
         (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    } else if php_zend_type_core::value_is_nonzero((*zvalue).u1.v.type_flags as ::core::ffi::c_int)
+    } else if php_zend_type_core::TypeFlags::new((*zvalue).u1.v.type_flags).is_nonzero()
     {
         zval_addref_p(zvalue);
     }

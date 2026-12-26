@@ -5923,7 +5923,7 @@ pub unsafe extern "C" fn zif_pcntl_signal(
         handle as *mut zval,
     ) as *mut zval;
     let mut _pz: *mut zval = handle;
-    if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+    if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
         zval_addref_p(_pz as *mut zval);
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;

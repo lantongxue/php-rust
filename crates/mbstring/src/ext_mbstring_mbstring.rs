@@ -3965,7 +3965,7 @@ unsafe extern "C" fn zend_array_release(mut array: *mut zend_array) {
 }
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_str(mut zval_ptr: *mut zval) {
-    if php_zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int)
+    if php_zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero()
         && zval_delref_p(zval_ptr) == 0
     {
         _efree((*zval_ptr).value.str_0 as *mut ::core::ffi::c_void);
@@ -13871,7 +13871,7 @@ unsafe extern "C" fn mb_recursive_count_strings(mut var: *mut zval) -> uint64_t 
     } else if zval_get_type(var) as ::core::ffi::c_int == IS_ARRAY
         || zval_get_type(var) as ::core::ffi::c_int == IS_OBJECT
     {
-        if php_zend_type_core::value_is_nonzero((*var).u1.v.type_flags as ::core::ffi::c_int) {
+        if php_zend_type_core::TypeFlags::new((*var).u1.v.type_flags).is_nonzero() {
             if php_zend_type_core::flags_any_set(zval_gc_flags((*(*var).value.counted).gc.u.type_info), GC_PROTECTED as uint32_t)
             {
                 return count;
@@ -13933,7 +13933,7 @@ unsafe extern "C" fn mb_recursive_count_strings(mut var: *mut zval) -> uint64_t 
                 _count = _count.wrapping_sub(1);
             }
         }
-        if php_zend_type_core::value_is_nonzero((*var).u1.v.type_flags as ::core::ffi::c_int) {
+        if php_zend_type_core::TypeFlags::new((*var).u1.v.type_flags).is_nonzero() {
             (*(*var).value.counted).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*var).value.counted).gc.u.type_info).with_gc_flags_cleared(1 << 5).bits();
         }
     }
@@ -13963,7 +13963,7 @@ unsafe extern "C" fn mb_recursive_find_strings(
     } else if zval_get_type(var) as ::core::ffi::c_int == IS_ARRAY
         || zval_get_type(var) as ::core::ffi::c_int == IS_OBJECT
     {
-        if php_zend_type_core::value_is_nonzero((*var).u1.v.type_flags as ::core::ffi::c_int) {
+        if php_zend_type_core::TypeFlags::new((*var).u1.v.type_flags).is_nonzero() {
             if php_zend_type_core::flags_any_set(zval_gc_flags((*(*var).value.counted).gc.u.type_info), GC_PROTECTED as uint32_t)
             {
                 return php_zend_type_core::value_is_nonzero(true_0);
@@ -14021,7 +14021,7 @@ unsafe extern "C" fn mb_recursive_find_strings(
                 {
                     entry = _z;
                     if mb_recursive_find_strings(entry, val_list, len_list, count) {
-                        if php_zend_type_core::value_is_nonzero((*var).u1.v.type_flags as ::core::ffi::c_int) {
+                        if php_zend_type_core::TypeFlags::new((*var).u1.v.type_flags).is_nonzero() {
                             (*(*var).value.counted).gc.u.type_info &=
                                 !(((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int)
                                     << GC_FLAGS_SHIFT) as uint32_t;
@@ -14032,7 +14032,7 @@ unsafe extern "C" fn mb_recursive_find_strings(
                 _count = _count.wrapping_sub(1);
             }
         }
-        if php_zend_type_core::value_is_nonzero((*var).u1.v.type_flags as ::core::ffi::c_int) {
+        if php_zend_type_core::TypeFlags::new((*var).u1.v.type_flags).is_nonzero() {
             (*(*var).value.counted).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*var).value.counted).gc.u.type_info).with_gc_flags_cleared(1 << 5).bits();
         }
     }

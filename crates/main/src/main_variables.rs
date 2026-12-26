@@ -2785,7 +2785,7 @@ unsafe extern "C" fn zend_symtable_str_exists(
 }
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
-    if php_zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int)
+    if php_zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero()
         && zval_delref_p(zval_ptr) == 0
     {
         rc_dtor_func((*zval_ptr).value.counted);
@@ -12331,7 +12331,7 @@ unsafe extern "C" fn php_autoglobal_merge(mut dest: *mut HashTable, mut src: *mu
                 || zval_get_type(dest_entry) as ::core::ffi::c_int != IS_ARRAY
             {
                 let mut _pz: *mut zval = src_entry;
-                if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+                if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                     zval_addref_p(_pz as *mut zval);
                 }
                 if php_zend_type_core::ptr_is_present(string_key.is_null()) {
@@ -12350,7 +12350,7 @@ unsafe extern "C" fn php_autoglobal_merge(mut dest: *mut HashTable, mut src: *mu
                         );
                     } else {
                         let mut _pz_0: *mut zval = src_entry;
-                        if php_zend_type_core::value_is_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int)
+                        if php_zend_type_core::TypeFlags::new((*_pz_0).u1.v.type_flags).is_nonzero()
                         {
                             zval_delref_p(_pz_0 as *mut zval);
                         }

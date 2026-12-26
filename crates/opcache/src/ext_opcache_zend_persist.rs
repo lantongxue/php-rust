@@ -2422,7 +2422,7 @@ unsafe extern "C" fn zend_persist_zval(mut z: *mut zval) {
                     != 0)
             {
                 let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-                if !(php_zend_type_core::value_is_nonzero((*z).u1.v.type_flags as ::core::ffi::c_int)) {
+                if !(php_zend_type_core::TypeFlags::new((*z).u1.v.type_flags).is_nonzero()) {
                     ht = zend_shared_memdup_put(
                         (*z).value.arr as *mut ::core::ffi::c_void,
                         ::core::mem::size_of::<zend_array>() as size_t,

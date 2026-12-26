@@ -3977,7 +3977,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 }
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_str(mut zval_ptr: *mut zval) {
-    if php_zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int)
+    if php_zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero()
         && zval_delref_p(zval_ptr) == 0
     {
         _efree((*zval_ptr).value.str_0 as *mut ::core::ffi::c_void);
@@ -11371,7 +11371,7 @@ unsafe extern "C" fn php_session_rfc1867_update(
         (*progress).cancel_upload = ((*progress).cancel_upload as ::core::ffi::c_int
             | php_check_cancel_upload(progress) as ::core::ffi::c_int) != 0;
         let mut _pz: *mut zval = &raw mut (*progress).data;
-        if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+        if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
             zval_addref_p(_pz as *mut zval);
         }
         zend_hash_update(

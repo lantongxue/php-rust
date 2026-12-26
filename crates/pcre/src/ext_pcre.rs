@@ -4471,7 +4471,7 @@ unsafe extern "C" fn add_named(
         return;
     }
     let mut _pz: *mut zval = val;
-    if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+    if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
         zval_addref_p(_pz as *mut zval);
     }
 }
@@ -9421,7 +9421,7 @@ pub unsafe extern "C" fn php_pcre_grep_impl(
                 }
                 if !invert {
                     let mut _pz: *mut zval = entry;
-                    if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+                    if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                         zval_addref_p(_pz as *mut zval);
                     }
                     if php_zend_type_core::ptr_is_present(string_key.is_null()) {
@@ -9437,7 +9437,7 @@ pub unsafe extern "C" fn php_pcre_grep_impl(
             } else if count == PCRE2_ERROR_NOMATCH {
                 if invert {
                     let mut _pz_0: *mut zval = entry;
-                    if php_zend_type_core::value_is_nonzero((*_pz_0).u1.v.type_flags as ::core::ffi::c_int) {
+                    if php_zend_type_core::TypeFlags::new((*_pz_0).u1.v.type_flags).is_nonzero() {
                         zval_addref_p(_pz_0 as *mut zval);
                     }
                     if php_zend_type_core::ptr_is_present(string_key.is_null()) {

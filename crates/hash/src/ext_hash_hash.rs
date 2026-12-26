@@ -6283,7 +6283,7 @@ pub unsafe extern "C" fn zim_HashContext___serialize(
             (*__z_3).value.arr = __arr_0 as *mut zend_array;
             (*__z_3).u1.type_info = IS_ARRAY_EX as uint32_t;
             let mut _pz: *mut zval = &raw mut tmp;
-            if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+            if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                 zval_addref_p(_pz as *mut zval);
             }
             zend_hash_next_index_insert((*return_value).value.arr as *mut HashTable, &raw mut tmp);

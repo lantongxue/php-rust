@@ -2823,7 +2823,7 @@ pub unsafe extern "C" fn parse_packet_soap(
             );
         }
         zend_string_release_ex(lang as *mut zend_string, false_0 != 0);
-        if php_zend_type_core::value_is_nonzero(details.u1.v.type_flags as ::core::ffi::c_int) {
+        if php_zend_type_core::TypeFlags::new(details.u1.v.type_flags).is_nonzero() {
             zval_delref_p(&raw mut details);
         }
         xmlFreeDoc(response);

@@ -2262,7 +2262,7 @@ pub unsafe extern "C" fn php_filter_string(
         0,
         0,
     ];
-    if !(php_zend_type_core::value_is_nonzero((*value).u1.v.type_flags as ::core::ffi::c_int)) {
+    if !(php_zend_type_core::TypeFlags::new((*value).u1.v.type_flags).is_nonzero()) {
         let mut __z: *mut zval = value;
         let mut __s: *mut zend_string = zend_string_init(
             &raw mut (*(*value).value.str_0).val as *mut ::core::ffi::c_char,

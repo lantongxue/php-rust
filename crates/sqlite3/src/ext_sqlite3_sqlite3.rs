@@ -8528,7 +8528,7 @@ unsafe extern "C" fn php_sqlite3_fetch_one(
         if php_zend_type_core::flags_any_set(mode, PHP_SQLITE3_ASSOC as zend_long) {
             if php_zend_type_core::flags_any_set(mode, PHP_SQLITE3_NUM as zend_long) {
                 let mut _pz: *mut zval = &raw mut data;
-                if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+                if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
                     zval_addref_p(_pz as *mut zval);
                 }
             }

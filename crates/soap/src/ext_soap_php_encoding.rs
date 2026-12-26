@@ -2950,7 +2950,7 @@ unsafe extern "C" fn zend_array_is_list(mut array: *const zend_array) -> bool {
 }
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_str(mut zval_ptr: *mut zval) {
-    if php_zend_type_core::value_is_nonzero((*zval_ptr).u1.v.type_flags as ::core::ffi::c_int)
+    if php_zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero()
         && zval_delref_p(zval_ptr) == 0
     {
         _efree((*zval_ptr).value.str_0 as *mut ::core::ffi::c_void);
@@ -5704,7 +5704,7 @@ unsafe extern "C" fn soap_check_xml_ref(
 unsafe extern "C" fn soap_add_xml_ref(mut data: *mut zval, mut node: xmlNodePtr) {
     if php_zend_type_core::ptr_is_present(soap_globals.ref_map.is_null()) {
         let mut _pz: *mut zval = data;
-        if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+        if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
             zval_addref_p(_pz as *mut zval);
         }
         zend_hash_index_update(
@@ -7604,7 +7604,7 @@ unsafe extern "C" fn set_zval_property(
         val,
     );
     let mut _pz: *mut zval = val;
-    if php_zend_type_core::value_is_nonzero((*_pz).u1.v.type_flags as ::core::ffi::c_int) {
+    if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
         zval_delref_p(_pz as *mut zval);
     }
 }
