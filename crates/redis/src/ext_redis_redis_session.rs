@@ -2568,7 +2568,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -3098,7 +3098,6 @@ unsafe extern "C" fn redis_simple_cmd(
 unsafe extern "C" fn weighted_seed(mut key: *mut zend_string) -> ::core::ffi::c_uint {
     let mut u: C2RustUnnamed_17 = C2RustUnnamed_17 { pos: 0 };
     if ((*key).len >= ::core::mem::size_of::<::core::ffi::c_uint>() as usize)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         memcpy(
             &raw mut u.pos as *mut ::core::ffi::c_void,

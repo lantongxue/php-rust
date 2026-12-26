@@ -2492,7 +2492,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && ret.is_null()
     {
         return ret;
     }
@@ -2789,8 +2789,7 @@ unsafe extern "C" fn dump_hash(
                         _z = (*_z).value.zv as *mut zval;
                     }
                 }
-                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
                 {
                     num = __h;
                     key = __key;

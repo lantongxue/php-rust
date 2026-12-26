@@ -3619,11 +3619,9 @@ unsafe extern "C" fn zend_parse_arg_bool_ex(
         *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 3 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = true;
     } else if (zval_get_type(arg) as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = false;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -3661,7 +3659,6 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
         *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.lval;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -3698,7 +3695,6 @@ unsafe extern "C" fn zend_parse_arg_double(
         *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 5 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.dval;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -3720,7 +3716,6 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
     mut frameless: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.str_0 as *mut zend_string;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -3774,15 +3769,12 @@ unsafe extern "C" fn zend_parse_arg_array(
     mut or_object: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 7 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || php_zend_type_core::value_is_nonzero(or_object as ::core::ffi::c_int)
             && (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = arg;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<zval>();
     } else {
@@ -3798,7 +3790,6 @@ unsafe extern "C" fn zend_parse_arg_zval_deref(
 ) {
     *dest = if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         ::core::ptr::null_mut::<zval>()
     } else {
@@ -4137,7 +4128,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -4251,7 +4242,6 @@ unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
 #[inline(always)]
 unsafe extern "C" fn zval_get_string(mut op: *mut zval) -> *mut zend_string {
     return if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         zend_string_copy((*op).value.str_0 as *mut zend_string) as *mut zend_string
     } else {
@@ -4264,7 +4254,6 @@ unsafe extern "C" fn zval_get_tmp_string(
     mut tmp: *mut *mut zend_string,
 ) -> *mut zend_string {
     if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *tmp = ::core::ptr::null_mut::<zend_string>();
         return (*op).value.str_0 as *mut zend_string;
@@ -4558,8 +4547,7 @@ unsafe extern "C" fn cluster_reset_multi(mut c: *mut redisCluster) {
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             node = (*_z).value.ptr as *const redisClusterNode;
             if php_zend_type_core::ptr_is_present(node.is_null()) {
@@ -4616,7 +4604,6 @@ pub unsafe extern "C" fn cluster_process_cmd(
             ::core::ptr::null_mut::<zval>()
         };
         if !(zval_get_type(__zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if true && 0 as ::core::ffi::c_int == 0 {
                 let mut _z1: *mut zval = __z;
@@ -4702,7 +4689,6 @@ pub unsafe extern "C" fn cluster_process_kw_cmd(
             ::core::ptr::null_mut::<zval>()
         };
         if !(zval_get_type(__zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if true && 0 as ::core::ffi::c_int == 0 {
                 let mut _z1: *mut zval = __z;
@@ -5305,7 +5291,7 @@ pub unsafe extern "C" fn zim_RedisCluster___construct(
                     &raw mut name_len,
                     true,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if true {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -5317,8 +5303,7 @@ pub unsafe extern "C" fn zim_RedisCluster___construct(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_215 = 3906822848181906220;
                         } else {
@@ -5337,7 +5322,7 @@ pub unsafe extern "C" fn zim_RedisCluster___construct(
                                 &raw mut z_seeds,
                                 true,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if true {
                                     Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -5369,7 +5354,7 @@ pub unsafe extern "C" fn zim_RedisCluster___construct(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_DOUBLE_OR_NULL as ::core::ffi::c_int
@@ -5401,7 +5386,7 @@ pub unsafe extern "C" fn zim_RedisCluster___construct(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_DOUBLE_OR_NULL as ::core::ffi::c_int
@@ -5433,7 +5418,7 @@ pub unsafe extern "C" fn zim_RedisCluster___construct(
                                                                     &raw mut _dummy,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -5486,7 +5471,7 @@ pub unsafe extern "C" fn zim_RedisCluster___construct(
                                                                                         &raw mut context,
                                                                                         true,
                                                                                         false,
-                                                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                    )
                                                                                     {
                                                                                         _expected_type = (if true {
                                                                                             Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -5965,8 +5950,7 @@ unsafe extern "C" fn get_key_val_ht(
         &raw mut (*kv).val,
         &raw mut (*kv).val_len,
     );
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
     {
         if php_zend_type_core::value_is_nonzero((*kv).key_free) {
             _efree((*kv).key as *mut ::core::ffi::c_void);
@@ -6255,7 +6239,6 @@ unsafe extern "C" fn cluster_mkey_cmd(
             ::core::ptr::null_mut::<zval>()
         };
         if !(zval_get_type(__zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if true && 0 as ::core::ffi::c_int == 0 {
                 let mut _z1: *mut zval = __z;
@@ -6379,7 +6362,7 @@ unsafe extern "C" fn cluster_mset_cmd(
                     &raw mut z_arr,
                     false,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -6492,7 +6475,6 @@ unsafe extern "C" fn cluster_mset_cmd(
             ::core::ptr::null_mut::<zval>()
         };
         if !(zval_get_type(__zv_0) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if true && 0 as ::core::ffi::c_int == 0 {
                 let mut _z1: *mut zval = __z_0;
@@ -7574,7 +7556,7 @@ pub unsafe extern "C" fn zim_RedisCluster_keys(
                     &raw mut pat,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -7628,8 +7610,7 @@ pub unsafe extern "C" fn zim_RedisCluster_keys(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             node = (*_z).value.ptr as *const redisClusterNode;
             if !(php_zend_type_core::ptr_is_absent(node.is_null()) || !cluster_node_is_master(c, node)) {
@@ -14491,8 +14472,7 @@ unsafe extern "C" fn redisSumNodeBytes(
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 slave = (*_z).value.ptr as *const redisClusterNode;
                 *tx = (*tx as size_t).wrapping_add((*(*slave).sock).txBytes) as zend_long
@@ -14523,8 +14503,7 @@ unsafe extern "C" fn redisClearNodeBytes(mut node: *mut redisClusterNode) {
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 slave = (*_z).value.ptr as *mut redisClusterNode;
                 (*(*slave).sock).txBytes = 0 as size_t;
@@ -14566,8 +14545,7 @@ pub unsafe extern "C" fn zim_RedisCluster_gettransferredbytes(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             node = (*_z).value.ptr as *const redisClusterNode;
             redisSumNodeBytes(node, &raw mut tx, &raw mut rx);
@@ -14619,8 +14597,7 @@ pub unsafe extern "C" fn zim_RedisCluster_cleartransferredbytes(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             node = (*_z).value.ptr as *mut redisClusterNode;
             redisClearNodeBytes(node);
@@ -14855,8 +14832,7 @@ pub unsafe extern "C" fn zim_RedisCluster__masters(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             node = (*_z).value.ptr as *const redisClusterNode;
             if php_zend_type_core::ptr_is_absent(node.is_null()) {
@@ -15003,7 +14979,7 @@ pub unsafe extern "C" fn zim_RedisCluster_multi(
                     &raw mut _dummy,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -15053,7 +15029,6 @@ pub unsafe extern "C" fn zim_RedisCluster_multi(
         ::core::ptr::null_mut::<zval>()
     };
     if !(zval_get_type(__zv_0) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         if true && 0 as ::core::ffi::c_int == 0 {
             let mut _z1: *mut zval = __z_0;
@@ -15155,8 +15130,7 @@ pub unsafe extern "C" fn zim_RedisCluster_watch(
         let mut _num_varargs: uint32_t = _num_args
             .wrapping_sub(_i)
             .wrapping_sub(0 as uint32_t);
-        if (php_zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (php_zend_type_core::value_is_positive(_num_varargs))
         {
             argv = _real_arg.offset(1 as ::core::ffi::c_int as isize);
             argc = _num_varargs as ::core::ffi::c_int;
@@ -15168,7 +15142,6 @@ pub unsafe extern "C" fn zim_RedisCluster_watch(
         }
         if ((*execute_data).This.u1.type_info
             & ((1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int) as uint32_t != 0)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             _error_code = ZPP_ERROR_UNEXPECTED_EXTRA_NAMED;
         }
@@ -15251,8 +15224,7 @@ pub unsafe extern "C" fn zim_RedisCluster_watch(
                         _z = (*_z).value.zv as *mut zval;
                     }
                 }
-                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
                 {
                     slot = __h;
                     dl = (*_z).value.ptr as *const clusterDistList;
@@ -15538,7 +15510,6 @@ unsafe extern "C" fn cluster_process_directed_response(
             ::core::ptr::null_mut::<zval>()
         };
         if !(zval_get_type(__zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if true && 0 as ::core::ffi::c_int == 0 {
                 let mut _z1: *mut zval = __z;
@@ -15777,7 +15748,7 @@ unsafe extern "C" fn cluster_flush_cmd(
                             &raw mut _dummy,
                             false,
                             _i,
-                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                        )
                         {
                             _expected_type = (if false {
                                 Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -15900,8 +15871,7 @@ unsafe extern "C" fn cluster_raw_cmd(
         let mut _num_varargs: uint32_t = _num_args
             .wrapping_sub(_i)
             .wrapping_sub(0 as uint32_t);
-        if (php_zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (php_zend_type_core::value_is_positive(_num_varargs))
         {
             argv = _real_arg.offset(1 as ::core::ffi::c_int as isize);
             argc = _num_varargs as ::core::ffi::c_int;
@@ -15913,7 +15883,6 @@ unsafe extern "C" fn cluster_raw_cmd(
         }
         if ((*execute_data).This.u1.type_info
             & ((1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int) as uint32_t != 0)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             _error_code = ZPP_ERROR_UNEXPECTED_EXTRA_NAMED;
         }
@@ -16045,7 +16014,7 @@ unsafe extern "C" fn cluster_kscan_cmd(
                     &raw mut key_len,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -16056,8 +16025,7 @@ unsafe extern "C" fn cluster_kscan_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_137 = 2473505634946569239;
                         } else {
@@ -16083,7 +16051,6 @@ unsafe extern "C" fn cluster_kscan_cmd(
                                 let mut _arr_0: *mut zend_array = (*__zv_0).value.arr
                                     as *mut zend_array;
                                 if (zend_gc_refcount(&raw mut (*_arr_0).gc) > 1 as uint32_t)
-                                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                                 {
                                     let mut __arr_0: *mut zend_array = zend_array_dup(_arr_0)
                                         as *mut zend_array;
@@ -16122,7 +16089,7 @@ unsafe extern "C" fn cluster_kscan_cmd(
                                         &raw mut pat_len,
                                         true,
                                         _i,
-                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                    )
                                     {
                                         _expected_type = (if true {
                                             Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -16154,7 +16121,7 @@ unsafe extern "C" fn cluster_kscan_cmd(
                                                     &raw mut _dummy,
                                                     false,
                                                     _i,
-                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                )
                                                 {
                                                     _expected_type = (if false {
                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -16436,7 +16403,7 @@ pub unsafe extern "C" fn zim_RedisCluster_acl(
                             &raw mut op,
                             false,
                             _i,
-                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                        )
                         {
                             _expected_type = (if false {
                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -16666,7 +16633,6 @@ pub unsafe extern "C" fn zim_RedisCluster_scan(
                     let mut __zv: *mut zval = _zv;
                     let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
                     if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t)
-                        as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
                         let mut __arr: *mut zend_array = zend_array_dup(_arr)
                             as *mut zend_array;
@@ -16726,7 +16692,7 @@ pub unsafe extern "C" fn zim_RedisCluster_scan(
                                     &raw mut pat_len,
                                     true,
                                     _i,
-                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                )
                                 {
                                     _expected_type = (if true {
                                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -16758,7 +16724,7 @@ pub unsafe extern "C" fn zim_RedisCluster_scan(
                                                 &raw mut _dummy,
                                                 false,
                                                 _i,
-                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                            )
                                             {
                                                 _expected_type = (if false {
                                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -17120,7 +17086,7 @@ pub unsafe extern "C" fn zim_RedisCluster_info(
                 }
                 if ((*execute_data).This.u1.type_info
                     & ((1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int) as uint32_t
-                    != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    != 0)
                 {
                     _error_code = ZPP_ERROR_UNEXPECTED_EXTRA_NAMED;
                 }
@@ -17279,7 +17245,7 @@ pub unsafe extern "C" fn zim_RedisCluster_client(
                             &raw mut op,
                             false,
                             _i,
-                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                        )
                         {
                             _expected_type = (if false {
                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -17311,7 +17277,7 @@ pub unsafe extern "C" fn zim_RedisCluster_client(
                                         &raw mut arg,
                                         false,
                                         _i,
-                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                    )
                                     {
                                         _expected_type = (if false {
                                             Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -18153,8 +18119,7 @@ unsafe extern "C" fn cluster_gen_wait_cmd(
                 if has_local {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_127 = 18201902862271706575;
                         } else {
@@ -18174,7 +18139,7 @@ unsafe extern "C" fn cluster_gen_wait_cmd(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -18217,7 +18182,7 @@ unsafe extern "C" fn cluster_gen_wait_cmd(
                                     &raw mut _dummy,
                                     false,
                                     _i,
-                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                )
                                 {
                                     _expected_type = (if false {
                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -18249,7 +18214,7 @@ unsafe extern "C" fn cluster_gen_wait_cmd(
                                                 &raw mut _dummy,
                                                 false,
                                                 _i,
-                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                            )
                                             {
                                                 _expected_type = (if false {
                                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -18456,7 +18421,7 @@ pub unsafe extern "C" fn zim_RedisCluster_ping(
                             &raw mut arg,
                             true,
                             _i,
-                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                        )
                         {
                             _expected_type = (if true {
                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -18562,7 +18527,6 @@ pub unsafe extern "C" fn zim_RedisCluster_ping(
             ::core::ptr::null_mut::<zval>()
         };
         if !(zval_get_type(__zv_1) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if true && 0 as ::core::ffi::c_int == 0 {
                 let mut _z1: *mut zval = __z_1;
@@ -19881,7 +19845,7 @@ pub unsafe extern "C" fn zim_RedisCluster_echo(
                             &raw mut msg,
                             false,
                             _i,
-                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                        )
                         {
                             _expected_type = (if false {
                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int

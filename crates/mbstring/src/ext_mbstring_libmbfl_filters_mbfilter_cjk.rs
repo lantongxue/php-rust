@@ -1627,8 +1627,7 @@ unsafe extern "C" fn mb_wchar_to_iso2022jp(
         &raw mut limit,
         len.wrapping_mul(2 as size_t),
     ) as ::core::ffi::c_int
-        == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0
+        == SUCCESS as ::core::ffi::c_int) == false
     {
         return;
     }
@@ -1877,8 +1876,7 @@ unsafe extern "C" fn mb_wchar_to_jis(
         &raw mut limit,
         len.wrapping_mul(2 as size_t),
     ) as ::core::ffi::c_int
-        == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0
+        == SUCCESS as ::core::ffi::c_int) == false
     {
         return;
     }
@@ -3212,8 +3210,7 @@ unsafe extern "C" fn mb_wchar_to_iso2022jp_kddi(
     out = (*buf).out;
     limit = (*buf).limit;
     if (mb_convert_buf_ensure(buf, &raw mut out, &raw mut limit, len) as ::core::ffi::c_int
-        == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0
+        == SUCCESS as ::core::ffi::c_int) == false
     {
         return;
     }
@@ -5116,8 +5113,7 @@ unsafe extern "C" fn mb_wchar_to_iso2022jp2004(
     out = (*buf).out;
     limit = (*buf).limit;
     if (mb_convert_buf_ensure(buf, &raw mut out, &raw mut limit, len) as ::core::ffi::c_int
-        == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0
+        == SUCCESS as ::core::ffi::c_int) == false
     {
         return;
     }
@@ -5286,9 +5282,7 @@ unsafe extern "C" fn mb_wchar_to_iso2022jp2004(
                     limit = (*buf).limit;
                     if (mb_convert_buf_ensure(buf, &raw mut out, &raw mut limit, len)
                         as ::core::ffi::c_int
-                        == SUCCESS as ::core::ffi::c_int)
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        == 0
+                        == SUCCESS as ::core::ffi::c_int) == false
                     {
                         return;
                     }
@@ -5300,9 +5294,7 @@ unsafe extern "C" fn mb_wchar_to_iso2022jp2004(
                             &raw mut limit,
                             len.wrapping_add(4 as size_t),
                         ) as ::core::ffi::c_int
-                            == SUCCESS as ::core::ffi::c_int)
-                            as ::core::ffi::c_int as ::core::ffi::c_long
-                            == 0
+                            == SUCCESS as ::core::ffi::c_int) == false
                         {
                             return;
                         }
@@ -5335,9 +5327,7 @@ unsafe extern "C" fn mb_wchar_to_iso2022jp2004(
                     limit = (*buf).limit;
                     if (mb_convert_buf_ensure(buf, &raw mut out, &raw mut limit, len)
                         as ::core::ffi::c_int
-                        == SUCCESS as ::core::ffi::c_int)
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        == 0
+                        == SUCCESS as ::core::ffi::c_int) == false
                     {
                         return;
                     }
@@ -5349,9 +5339,7 @@ unsafe extern "C" fn mb_wchar_to_iso2022jp2004(
                             &raw mut limit,
                             len.wrapping_add(6 as size_t),
                         ) as ::core::ffi::c_int
-                            == SUCCESS as ::core::ffi::c_int)
-                            as ::core::ffi::c_int as ::core::ffi::c_long
-                            == 0
+                            == SUCCESS as ::core::ffi::c_int) == false
                         {
                             return;
                         }
@@ -5369,9 +5357,7 @@ unsafe extern "C" fn mb_wchar_to_iso2022jp2004(
                         &raw mut limit,
                         len.wrapping_add(2 as size_t),
                     ) as ::core::ffi::c_int
-                        == SUCCESS as ::core::ffi::c_int)
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        == 0
+                        == SUCCESS as ::core::ffi::c_int) == false
                     {
                         return;
                     }
@@ -5389,9 +5375,7 @@ unsafe extern "C" fn mb_wchar_to_iso2022jp2004(
                             &raw mut limit,
                             len.wrapping_add(6 as size_t),
                         ) as ::core::ffi::c_int
-                            == SUCCESS as ::core::ffi::c_int)
-                            as ::core::ffi::c_int as ::core::ffi::c_long
-                            == 0
+                            == SUCCESS as ::core::ffi::c_int) == false
                         {
                             return;
                         }
@@ -5409,9 +5393,7 @@ unsafe extern "C" fn mb_wchar_to_iso2022jp2004(
                         &raw mut limit,
                         len.wrapping_add(2 as size_t),
                     ) as ::core::ffi::c_int
-                        == SUCCESS as ::core::ffi::c_int)
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        == 0
+                        == SUCCESS as ::core::ffi::c_int) == false
                     {
                         return;
                     }
@@ -7637,8 +7619,7 @@ unsafe extern "C" fn mb_wchar_to_cp50220(
     out = (*buf).out;
     limit = (*buf).limit;
     if (mb_convert_buf_ensure(buf, &raw mut out, &raw mut limit, len) as ::core::ffi::c_int
-        == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0
+        == SUCCESS as ::core::ffi::c_int) == false
     {
         return;
     }
@@ -7708,9 +7689,7 @@ unsafe extern "C" fn mb_wchar_to_cp50220(
                             &raw mut limit,
                             len.wrapping_add(4 as size_t),
                         ) as ::core::ffi::c_int
-                            == SUCCESS as ::core::ffi::c_int)
-                            as ::core::ffi::c_int as ::core::ffi::c_long
-                            == 0
+                            == SUCCESS as ::core::ffi::c_int) == false
                         {
                             return;
                         }
@@ -7731,9 +7710,7 @@ unsafe extern "C" fn mb_wchar_to_cp50220(
                             &raw mut limit,
                             len.wrapping_add(4 as size_t),
                         ) as ::core::ffi::c_int
-                            == SUCCESS as ::core::ffi::c_int)
-                            as ::core::ffi::c_int as ::core::ffi::c_long
-                            == 0
+                            == SUCCESS as ::core::ffi::c_int) == false
                         {
                             return;
                         }
@@ -7757,9 +7734,7 @@ unsafe extern "C" fn mb_wchar_to_cp50220(
                             &raw mut limit,
                             len.wrapping_add(5 as size_t),
                         ) as ::core::ffi::c_int
-                            == SUCCESS as ::core::ffi::c_int)
-                            as ::core::ffi::c_int as ::core::ffi::c_long
-                            == 0
+                            == SUCCESS as ::core::ffi::c_int) == false
                         {
                             return;
                         }
@@ -7785,9 +7760,7 @@ unsafe extern "C" fn mb_wchar_to_cp50220(
                             &raw mut limit,
                             len.wrapping_add(4 as size_t),
                         ) as ::core::ffi::c_int
-                            == SUCCESS as ::core::ffi::c_int)
-                            as ::core::ffi::c_int as ::core::ffi::c_long
-                            == 0
+                            == SUCCESS as ::core::ffi::c_int) == false
                         {
                             return;
                         }
@@ -7859,8 +7832,7 @@ unsafe extern "C" fn mb_wchar_to_cp50221(
     out = (*buf).out;
     limit = (*buf).limit;
     if (mb_convert_buf_ensure(buf, &raw mut out, &raw mut limit, len) as ::core::ffi::c_int
-        == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0
+        == SUCCESS as ::core::ffi::c_int) == false
     {
         return;
     }
@@ -8044,8 +8016,7 @@ unsafe extern "C" fn mb_wchar_to_cp50222(
     out = (*buf).out;
     limit = (*buf).limit;
     if (mb_convert_buf_ensure(buf, &raw mut out, &raw mut limit, len) as ::core::ffi::c_int
-        == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0
+        == SUCCESS as ::core::ffi::c_int) == false
     {
         return;
     }
@@ -9192,8 +9163,7 @@ unsafe extern "C" fn mb_wchar_to_iso2022jpms(
     out = (*buf).out;
     limit = (*buf).limit;
     if (mb_convert_buf_ensure(buf, &raw mut out, &raw mut limit, len) as ::core::ffi::c_int
-        == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0
+        == SUCCESS as ::core::ffi::c_int) == false
     {
         return;
     }
@@ -10007,8 +9977,7 @@ unsafe extern "C" fn mb_wchar_to_iso2022kr(
         );
         (*buf).state |= EMITTED_ESC_SEQUENCE as uint32_t;
     } else if (mb_convert_buf_ensure(buf, &raw mut out, &raw mut limit, len) as ::core::ffi::c_int
-        == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0
+        == SUCCESS as ::core::ffi::c_int) == false
     {
         return;
     }
@@ -11664,8 +11633,7 @@ unsafe extern "C" fn mb_wchar_to_sjis(
         &raw mut limit,
         len.wrapping_mul(2 as size_t),
     ) as ::core::ffi::c_int
-        == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0
+        == SUCCESS as ::core::ffi::c_int) == false
     {
         return;
     }
@@ -13300,8 +13268,7 @@ unsafe extern "C" fn mb_wchar_to_sjismac(
     out = (*buf).out;
     limit = (*buf).limit;
     if (mb_convert_buf_ensure(buf, &raw mut out, &raw mut limit, len) as ::core::ffi::c_int
-        == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0
+        == SUCCESS as ::core::ffi::c_int) == false
     {
         return;
     }
@@ -15244,8 +15211,7 @@ unsafe extern "C" fn mb_wchar_to_sjis_docomo(
             }) as size_t,
         ),
     ) as ::core::ffi::c_int
-        == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0
+        == SUCCESS as ::core::ffi::c_int) == false
     {
         return;
     }
@@ -15494,9 +15460,7 @@ unsafe extern "C" fn mb_wchar_to_sjis_docomo(
                     limit = (*buf).limit;
                     if (mb_convert_buf_ensure(buf, &raw mut out, &raw mut limit, len)
                         as ::core::ffi::c_int
-                        == SUCCESS as ::core::ffi::c_int)
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        == 0
+                        == SUCCESS as ::core::ffi::c_int) == false
                     {
                         return;
                     }
@@ -15531,9 +15495,7 @@ unsafe extern "C" fn mb_wchar_to_sjis_docomo(
                         &raw mut limit,
                         len.wrapping_add(2 as size_t),
                     ) as ::core::ffi::c_int
-                        == SUCCESS as ::core::ffi::c_int)
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        == 0
+                        == SUCCESS as ::core::ffi::c_int) == false
                     {
                         return;
                     }
@@ -15725,8 +15687,7 @@ unsafe extern "C" fn mb_wchar_to_sjis_kddi(
             }) as size_t,
         ),
     ) as ::core::ffi::c_int
-        == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0
+        == SUCCESS as ::core::ffi::c_int) == false
     {
         return;
     }
@@ -16078,9 +16039,7 @@ unsafe extern "C" fn mb_wchar_to_sjis_kddi(
                     limit = (*buf).limit;
                     if (mb_convert_buf_ensure(buf, &raw mut out, &raw mut limit, len)
                         as ::core::ffi::c_int
-                        == SUCCESS as ::core::ffi::c_int)
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        == 0
+                        == SUCCESS as ::core::ffi::c_int) == false
                     {
                         return;
                     }
@@ -16115,9 +16074,7 @@ unsafe extern "C" fn mb_wchar_to_sjis_kddi(
                         &raw mut limit,
                         len.wrapping_add(2 as size_t),
                     ) as ::core::ffi::c_int
-                        == SUCCESS as ::core::ffi::c_int)
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        == 0
+                        == SUCCESS as ::core::ffi::c_int) == false
                     {
                         return;
                     }
@@ -16469,8 +16426,7 @@ unsafe extern "C" fn mb_wchar_to_sjis_sb(
             }) as size_t,
         ),
     ) as ::core::ffi::c_int
-        == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0
+        == SUCCESS as ::core::ffi::c_int) == false
     {
         return;
     }
@@ -16822,9 +16778,7 @@ unsafe extern "C" fn mb_wchar_to_sjis_sb(
                     limit = (*buf).limit;
                     if (mb_convert_buf_ensure(buf, &raw mut out, &raw mut limit, len)
                         as ::core::ffi::c_int
-                        == SUCCESS as ::core::ffi::c_int)
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        == 0
+                        == SUCCESS as ::core::ffi::c_int) == false
                     {
                         return;
                     }
@@ -16859,9 +16813,7 @@ unsafe extern "C" fn mb_wchar_to_sjis_sb(
                         &raw mut limit,
                         len.wrapping_add(2 as size_t),
                     ) as ::core::ffi::c_int
-                        == SUCCESS as ::core::ffi::c_int)
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        == 0
+                        == SUCCESS as ::core::ffi::c_int) == false
                     {
                         return;
                     }
@@ -16993,8 +16945,7 @@ unsafe extern "C" fn mb_wchar_to_sjis2004(
     out = (*buf).out;
     limit = (*buf).limit;
     if (mb_convert_buf_ensure(buf, &raw mut out, &raw mut limit, len) as ::core::ffi::c_int
-        == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0
+        == SUCCESS as ::core::ffi::c_int) == false
     {
         return;
     }
@@ -17157,9 +17108,7 @@ unsafe extern "C" fn mb_wchar_to_sjis2004(
                     limit = (*buf).limit;
                     if (mb_convert_buf_ensure(buf, &raw mut out, &raw mut limit, len)
                         as ::core::ffi::c_int
-                        == SUCCESS as ::core::ffi::c_int)
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        == 0
+                        == SUCCESS as ::core::ffi::c_int) == false
                     {
                         return;
                     }
@@ -17194,9 +17143,7 @@ unsafe extern "C" fn mb_wchar_to_sjis2004(
                         &raw mut limit,
                         len.wrapping_add(2 as size_t),
                     ) as ::core::ffi::c_int
-                        == SUCCESS as ::core::ffi::c_int)
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        == 0
+                        == SUCCESS as ::core::ffi::c_int) == false
                     {
                         return;
                     }
@@ -17691,8 +17638,7 @@ unsafe extern "C" fn mb_wchar_to_cp932(
         &raw mut limit,
         len.wrapping_mul(2 as size_t),
     ) as ::core::ffi::c_int
-        == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0
+        == SUCCESS as ::core::ffi::c_int) == false
     {
         return;
     }
@@ -17810,9 +17756,7 @@ unsafe extern "C" fn mb_wchar_to_cp932(
                         &raw mut limit,
                         len.wrapping_mul(2 as size_t),
                     ) as ::core::ffi::c_int
-                        == SUCCESS as ::core::ffi::c_int)
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        == 0
+                        == SUCCESS as ::core::ffi::c_int) == false
                     {
                         return;
                     }
@@ -17864,8 +17808,7 @@ unsafe extern "C" fn mb_wchar_to_sjiswin(
         &raw mut limit,
         len.wrapping_mul(2 as size_t),
     ) as ::core::ffi::c_int
-        == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0
+        == SUCCESS as ::core::ffi::c_int) == false
     {
         return;
     }
@@ -17981,9 +17924,7 @@ unsafe extern "C" fn mb_wchar_to_sjiswin(
                         &raw mut limit,
                         len.wrapping_mul(2 as size_t),
                     ) as ::core::ffi::c_int
-                        == SUCCESS as ::core::ffi::c_int)
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        == 0
+                        == SUCCESS as ::core::ffi::c_int) == false
                     {
                         return;
                     }
@@ -20120,8 +20061,7 @@ unsafe extern "C" fn mb_wchar_to_eucjp(
         &raw mut limit,
         len.wrapping_mul(2 as size_t),
     ) as ::core::ffi::c_int
-        == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0
+        == SUCCESS as ::core::ffi::c_int) == false
     {
         return;
     }
@@ -20859,8 +20799,7 @@ unsafe extern "C" fn mb_wchar_to_eucjpwin(
         &raw mut limit,
         len.wrapping_mul(2 as size_t),
     ) as ::core::ffi::c_int
-        == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0
+        == SUCCESS as ::core::ffi::c_int) == false
     {
         return;
     }
@@ -21456,8 +21395,7 @@ unsafe extern "C" fn mb_wchar_to_cp51932(
         &raw mut limit,
         len.wrapping_mul(2 as size_t),
     ) as ::core::ffi::c_int
-        == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0
+        == SUCCESS as ::core::ffi::c_int) == false
     {
         return;
     }
@@ -21824,8 +21762,7 @@ unsafe extern "C" fn mb_wchar_to_eucjp2004(
     out = (*buf).out;
     limit = (*buf).limit;
     if (mb_convert_buf_ensure(buf, &raw mut out, &raw mut limit, len) as ::core::ffi::c_int
-        == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0
+        == SUCCESS as ::core::ffi::c_int) == false
     {
         return;
     }
@@ -21988,9 +21925,7 @@ unsafe extern "C" fn mb_wchar_to_eucjp2004(
                     limit = (*buf).limit;
                     if (mb_convert_buf_ensure(buf, &raw mut out, &raw mut limit, len)
                         as ::core::ffi::c_int
-                        == SUCCESS as ::core::ffi::c_int)
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        == 0
+                        == SUCCESS as ::core::ffi::c_int) == false
                     {
                         return;
                     }
@@ -22003,9 +21938,7 @@ unsafe extern "C" fn mb_wchar_to_eucjp2004(
                         &raw mut limit,
                         len.wrapping_add(2 as size_t),
                     ) as ::core::ffi::c_int
-                        == SUCCESS as ::core::ffi::c_int)
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        == 0
+                        == SUCCESS as ::core::ffi::c_int) == false
                     {
                         return;
                     }
@@ -22021,9 +21954,7 @@ unsafe extern "C" fn mb_wchar_to_eucjp2004(
                         &raw mut limit,
                         len.wrapping_add(2 as size_t),
                     ) as ::core::ffi::c_int
-                        == SUCCESS as ::core::ffi::c_int)
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        == 0
+                        == SUCCESS as ::core::ffi::c_int) == false
                     {
                         return;
                     }
@@ -22050,9 +21981,7 @@ unsafe extern "C" fn mb_wchar_to_eucjp2004(
                         &raw mut limit,
                         len.wrapping_add(3 as size_t),
                     ) as ::core::ffi::c_int
-                        == SUCCESS as ::core::ffi::c_int)
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        == 0
+                        == SUCCESS as ::core::ffi::c_int) == false
                     {
                         return;
                     }
@@ -22364,8 +22293,7 @@ unsafe extern "C" fn mb_wchar_to_euccn(
         &raw mut limit,
         len.wrapping_mul(2 as size_t),
     ) as ::core::ffi::c_int
-        == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0
+        == SUCCESS as ::core::ffi::c_int) == false
     {
         return;
     }
@@ -22956,8 +22884,7 @@ unsafe extern "C" fn mb_wchar_to_euctw(
         &raw mut limit,
         len.wrapping_mul(2 as size_t),
     ) as ::core::ffi::c_int
-        == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0
+        == SUCCESS as ::core::ffi::c_int) == false
     {
         return;
     }
@@ -23343,8 +23270,7 @@ unsafe extern "C" fn mb_wchar_to_euckr(
     out = (*buf).out;
     limit = (*buf).limit;
     if (mb_convert_buf_ensure(buf, &raw mut out, &raw mut limit, len) as ::core::ffi::c_int
-        == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0
+        == SUCCESS as ::core::ffi::c_int) == false
     {
         return;
     }
@@ -23702,8 +23628,7 @@ unsafe extern "C" fn mb_wchar_to_uhc(
     out = (*buf).out;
     limit = (*buf).limit;
     if (mb_convert_buf_ensure(buf, &raw mut out, &raw mut limit, len) as ::core::ffi::c_int
-        == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0
+        == SUCCESS as ::core::ffi::c_int) == false
     {
         return;
     }
@@ -26117,8 +26042,7 @@ unsafe extern "C" fn mb_wchar_to_gb18030(
     out = (*buf).out;
     limit = (*buf).limit;
     if (mb_convert_buf_ensure(buf, &raw mut out, &raw mut limit, len) as ::core::ffi::c_int
-        == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0
+        == SUCCESS as ::core::ffi::c_int) == false
     {
         return;
     }
@@ -26891,8 +26815,7 @@ unsafe extern "C" fn mb_wchar_to_cp936(
         &raw mut limit,
         len.wrapping_mul(2 as size_t),
     ) as ::core::ffi::c_int
-        == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0
+        == SUCCESS as ::core::ffi::c_int) == false
     {
         return;
     }
@@ -27448,8 +27371,7 @@ unsafe extern "C" fn mb_wchar_to_gb18030_2022(
     out = (*buf).out;
     limit = (*buf).limit;
     if (mb_convert_buf_ensure(buf, &raw mut out, &raw mut limit, len) as ::core::ffi::c_int
-        == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0
+        == SUCCESS as ::core::ffi::c_int) == false
     {
         return;
     }
@@ -28553,8 +28475,7 @@ unsafe extern "C" fn mb_wchar_to_big5(
     out = (*buf).out;
     limit = (*buf).limit;
     if (mb_convert_buf_ensure(buf, &raw mut out, &raw mut limit, len) as ::core::ffi::c_int
-        == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0
+        == SUCCESS as ::core::ffi::c_int) == false
     {
         return;
     }
@@ -28811,8 +28732,7 @@ unsafe extern "C" fn mb_wchar_to_cp950(
     out = (*buf).out;
     limit = (*buf).limit;
     if (mb_convert_buf_ensure(buf, &raw mut out, &raw mut limit, len) as ::core::ffi::c_int
-        == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0
+        == SUCCESS as ::core::ffi::c_int) == false
     {
         return;
     }
@@ -29640,8 +29560,7 @@ unsafe extern "C" fn mb_wchar_to_hz(
     out = (*buf).out;
     limit = (*buf).limit;
     if (mb_convert_buf_ensure(buf, &raw mut out, &raw mut limit, len) as ::core::ffi::c_int
-        == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0
+        == SUCCESS as ::core::ffi::c_int) == false
     {
         return;
     }

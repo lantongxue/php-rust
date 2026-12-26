@@ -2356,7 +2356,6 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
     mut frameless: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.str_0 as *mut zend_string;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -2410,15 +2409,12 @@ unsafe extern "C" fn zend_parse_arg_array(
     mut or_object: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 7 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || php_zend_type_core::value_is_nonzero(or_object as ::core::ffi::c_int)
             && (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = arg;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<zval>();
     } else {
@@ -2434,16 +2430,13 @@ unsafe extern "C" fn zend_parse_arg_object(
     mut check_null: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
         && (php_zend_type_core::ptr_is_absent(ce.is_null())
             || (instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int
-                != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+                != 0 as ::core::ffi::c_int))
     {
         *dest = arg;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<zval>();
     } else {
@@ -2783,7 +2776,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2848,7 +2841,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2916,7 +2909,6 @@ unsafe extern "C" fn zend_hash_find_deref(
     let mut zv: *mut zval = zend_hash_find(ht, str);
     if php_zend_type_core::ptr_is_present(zv.is_null()) {
         if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zv = &raw mut (*(*zv).value.ref_0).val;
         }
@@ -2932,7 +2924,6 @@ unsafe extern "C" fn zend_hash_str_find_deref(
     let mut zv: *mut zval = zend_hash_str_find(ht, str, len);
     if php_zend_type_core::ptr_is_present(zv.is_null()) {
         if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zv = &raw mut (*(*zv).value.ref_0).val;
         }
@@ -4905,7 +4896,7 @@ unsafe extern "C" fn dom_node_remove_child(
                     &raw mut node,
                     node_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(node_ce.is_null()) {
                         _error = &raw mut (*(*node_ce).name).val
@@ -5182,7 +5173,7 @@ pub unsafe extern "C" fn zim_DOMNode_appendChild(
                     &raw mut node,
                     dom_node_class_entry,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(dom_node_class_entry.is_null()) {
                         _error = &raw mut (*(*dom_node_class_entry).name).val
@@ -5292,7 +5283,7 @@ pub unsafe extern "C" fn zim_Dom_Node_appendChild(
                     &raw mut node,
                     dom_modern_node_class_entry,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(dom_modern_node_class_entry.is_null()) {
                         _error = &raw mut (*(*dom_modern_node_class_entry).name).val
@@ -5666,7 +5657,7 @@ pub unsafe extern "C" fn zim_DOMNode_isSameNode(
                     &raw mut node,
                     dom_node_class_entry,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(dom_node_class_entry.is_null()) {
                         _error = &raw mut (*(*dom_node_class_entry).name).val
@@ -5752,7 +5743,7 @@ pub unsafe extern "C" fn zim_Dom_Node_isSameNode(
                     &raw mut node,
                     dom_modern_node_class_entry,
                     true,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(dom_modern_node_class_entry.is_null()) {
                         _error = &raw mut (*(*dom_modern_node_class_entry).name).val
@@ -6117,7 +6108,7 @@ unsafe extern "C" fn dom_node_is_equal_node_common(
                     &raw mut node,
                     dom_get_node_ce(modern),
                     true,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if !dom_get_node_ce(modern).is_null() {
                         _error = &raw mut (*(*(dom_get_node_ce
@@ -6193,8 +6184,7 @@ unsafe extern "C" fn dom_node_is_equal_node_common(
         otherp as *const xmlNode,
         modern,
     );
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
     {
         return;
     }
@@ -6554,7 +6544,7 @@ pub unsafe extern "C" fn zim_DOMNode_isDefaultNamespace(
                     &raw mut uri_len,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -6670,7 +6660,7 @@ pub unsafe extern "C" fn zim_Dom_Node_isDefaultNamespace(
                     &raw mut uri_len,
                     true,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if true {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -6777,7 +6767,7 @@ pub unsafe extern "C" fn zim_DOMNode_lookupNamespaceURI(
                     &raw mut prefix,
                     true,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if true {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -6982,7 +6972,6 @@ unsafe extern "C" fn dom_canonicalization(
             != XML_DOCUMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
             && (*root).type_0 as ::core::ffi::c_uint
                 != XML_HTML_DOCUMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             php_dom_throw_error_with_message(
                 HIERARCHY_REQUEST_ERR,
@@ -7460,7 +7449,7 @@ pub unsafe extern "C" fn zim_DOMNode_contains(
                     &raw mut other,
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     true,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if true {
                         Z_EXPECTED_OBJECT_OR_NULL as ::core::ffi::c_int
@@ -7488,7 +7477,7 @@ pub unsafe extern "C" fn zim_DOMNode_contains(
         && !instanceof_function(
             (*(*other).value.obj).ce,
             dom_namespace_node_class_entry,
-        )) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        ))
     {
         zend_argument_type_error(
             1 as uint32_t,
@@ -7585,7 +7574,7 @@ pub unsafe extern "C" fn zim_Dom_Node_contains(
                     &raw mut other,
                     dom_modern_node_class_entry,
                     true,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(dom_modern_node_class_entry.is_null()) {
                         _error = &raw mut (*(*dom_modern_node_class_entry).name).val
@@ -7706,7 +7695,7 @@ pub unsafe extern "C" fn zim_DOMNode_getRootNode(
                     &raw mut options,
                     true,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if true {
                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -7809,7 +7798,7 @@ unsafe extern "C" fn dom_node_compare_document_position(
                     &raw mut node_zval,
                     node_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(node_ce.is_null()) {
                         _error = &raw mut (*(*node_ce).name).val

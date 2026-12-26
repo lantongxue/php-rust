@@ -1861,8 +1861,7 @@ unsafe extern "C" fn mb_wchar_to_utf8(
     out = (*buf).out;
     limit = (*buf).limit;
     if (mb_convert_buf_ensure(buf, &raw mut out, &raw mut limit, len) as ::core::ffi::c_int
-        == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0
+        == SUCCESS as ::core::ffi::c_int) == false
     {
         return;
     }
@@ -2666,8 +2665,7 @@ unsafe extern "C" fn mb_wchar_to_utf8_docomo(
     out = (*buf).out;
     limit = (*buf).limit;
     if (mb_convert_buf_ensure(buf, &raw mut out, &raw mut limit, len) as ::core::ffi::c_int
-        == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0
+        == SUCCESS as ::core::ffi::c_int) == false
     {
         return;
     }
@@ -2888,8 +2886,7 @@ unsafe extern "C" fn mb_wchar_to_utf8_kddi(
     out = (*buf).out;
     limit = (*buf).limit;
     if (mb_convert_buf_ensure(buf, &raw mut out, &raw mut limit, len) as ::core::ffi::c_int
-        == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0
+        == SUCCESS as ::core::ffi::c_int) == false
     {
         return;
     }
@@ -2986,9 +2983,7 @@ unsafe extern "C" fn mb_wchar_to_utf8_kddi(
                         limit = (*buf).limit;
                         if (mb_convert_buf_ensure(buf, &raw mut out, &raw mut limit, len)
                             as ::core::ffi::c_int
-                            == SUCCESS as ::core::ffi::c_int)
-                            as ::core::ffi::c_int as ::core::ffi::c_long
-                            == 0
+                            == SUCCESS as ::core::ffi::c_int) == false
                         {
                             return;
                         }
@@ -3225,8 +3220,7 @@ unsafe extern "C" fn mb_wchar_to_utf8_sb(
     out = (*buf).out;
     limit = (*buf).limit;
     if (mb_convert_buf_ensure(buf, &raw mut out, &raw mut limit, len) as ::core::ffi::c_int
-        == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0
+        == SUCCESS as ::core::ffi::c_int) == false
     {
         return;
     }
@@ -3336,9 +3330,7 @@ unsafe extern "C" fn mb_wchar_to_utf8_sb(
                         limit = (*buf).limit;
                         if (mb_convert_buf_ensure(buf, &raw mut out, &raw mut limit, len)
                             as ::core::ffi::c_int
-                            == SUCCESS as ::core::ffi::c_int)
-                            as ::core::ffi::c_int as ::core::ffi::c_long
-                            == 0
+                            == SUCCESS as ::core::ffi::c_int) == false
                         {
                             return;
                         }

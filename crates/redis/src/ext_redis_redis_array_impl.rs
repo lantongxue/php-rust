@@ -2103,7 +2103,6 @@ unsafe extern "C" fn zend_hash_num_elements(mut ht: *const HashTable) -> uint32_
 #[inline(always)]
 unsafe extern "C" fn zval_get_string(mut op: *mut zval) -> *mut zend_string {
     return if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         zend_string_copy((*op).value.str_0 as *mut zend_string) as *mut zend_string
     } else {
@@ -2450,7 +2449,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2579,8 +2578,7 @@ unsafe extern "C" fn ra_load_hosts(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             zpData = _z;
             if zval_get_type(zpData) as ::core::ffi::c_int != IS_STRING {
@@ -3729,7 +3727,6 @@ pub unsafe extern "C" fn ra_make_array(
     let mut __z: *mut zval = &raw mut (*ra).z_fun;
     let mut __zv: *mut zval = z_fun;
     if !(zval_get_type(__zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         if true && 0 as ::core::ffi::c_int == 0 {
             let mut _z1: *mut zval = __z;
@@ -3766,7 +3763,6 @@ pub unsafe extern "C" fn ra_make_array(
     let mut __z_0: *mut zval = &raw mut (*ra).z_dist;
     let mut __zv_0: *mut zval = z_dist;
     if !(zval_get_type(__zv_0) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         if true && 0 as ::core::ffi::c_int == 0 {
             let mut _z1_2: *mut zval = __z_0;
@@ -4399,8 +4395,7 @@ pub unsafe extern "C" fn ra_index_keys(mut z_pairs: *mut zval, mut z_redis: *mut
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             idx = __h;
             zkey = __key;
@@ -4895,8 +4890,7 @@ unsafe extern "C" fn ra_get_key_type(
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 z_data = _z;
                 if php_zend_type_core::ptr_is_absent(z_data.is_null())
@@ -5258,8 +5252,7 @@ unsafe extern "C" fn ra_move_zset(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             idx = __h;
             zkey = __key;
@@ -5674,14 +5667,12 @@ unsafe extern "C" fn ra_move_collection(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             z_data_p = _z;
             let mut __z_4: *mut zval = z_sadd_args.offset(i as isize) as *mut zval;
             let mut __zv: *mut zval = z_data_p;
             if !(zval_get_type(__zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 if true && 0 as ::core::ffi::c_int == 0 {
                     let mut _z1: *mut zval = __z_4;
@@ -5986,8 +5977,7 @@ unsafe extern "C" fn ra_rehash_server(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             z_ele = _z;
             let mut pos: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

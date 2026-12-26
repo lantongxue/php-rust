@@ -1440,8 +1440,7 @@ unsafe extern "C" fn mb_wchar_to_htmlent(
     out = (*buf).out;
     limit = (*buf).limit;
     if (mb_convert_buf_ensure(buf, &raw mut out, &raw mut limit, len) as ::core::ffi::c_int
-        == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0
+        == SUCCESS as ::core::ffi::c_int) == false
     {
         return;
     }
@@ -1479,9 +1478,7 @@ unsafe extern "C" fn mb_wchar_to_htmlent(
                         len.wrapping_add(1 as size_t)
                             .wrapping_add(strlen((*entity).name)),
                     ) as ::core::ffi::c_int
-                        == SUCCESS as ::core::ffi::c_int)
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        == 0
+                        == SUCCESS as ::core::ffi::c_int) == false
                     {
                         return;
                     }
@@ -1506,9 +1503,7 @@ unsafe extern "C" fn mb_wchar_to_htmlent(
                         &raw mut limit,
                         len.wrapping_add(12 as size_t),
                     ) as ::core::ffi::c_int
-                        == SUCCESS as ::core::ffi::c_int)
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        == 0
+                        == SUCCESS as ::core::ffi::c_int) == false
                     {
                         return;
                     }

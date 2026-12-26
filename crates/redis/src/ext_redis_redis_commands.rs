@@ -2536,11 +2536,9 @@ unsafe extern "C" fn zend_parse_arg_bool_ex(
         *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 3 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = true;
     } else if (zval_get_type(arg) as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = false;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -2578,7 +2576,6 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
         *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.lval;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -2615,7 +2612,6 @@ unsafe extern "C" fn zend_parse_arg_double(
         *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 5 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.dval;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -2637,12 +2633,10 @@ unsafe extern "C" fn zend_parse_arg_number(
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int
         || zval_get_type(arg) as ::core::ffi::c_int == 5 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = arg;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<zval>();
     } else {
@@ -2659,7 +2653,6 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
     mut frameless: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.str_0 as *mut zend_string;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -2713,15 +2706,12 @@ unsafe extern "C" fn zend_parse_arg_array(
     mut or_object: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 7 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || php_zend_type_core::value_is_nonzero(or_object as ::core::ffi::c_int)
             && (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = arg;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<zval>();
     } else {
@@ -2738,21 +2728,18 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
     mut separate: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 7 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.arr as *mut HashTable;
     } else if php_zend_type_core::value_is_nonzero(or_object as ::core::ffi::c_int)
         && (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut zobj: *mut zend_object = (*arg).value.obj as *mut zend_object;
         if php_zend_type_core::value_is_nonzero(separate as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present((*zobj).properties.is_null())
             && (zend_gc_refcount(&raw mut (*(*zobj).properties).gc) > 1 as uint32_t)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if (zval_gc_flags((*(*zobj).properties).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
-                == 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                == 0)
             {
                 zend_gc_delref(&raw mut (*(*zobj).properties).gc);
             }
@@ -2763,7 +2750,6 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
             .expect("non-null function pointer")(zobj);
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<HashTable>();
     } else {
@@ -2782,7 +2768,6 @@ unsafe extern "C" fn zend_parse_arg_func(
 ) -> bool {
     if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         (*dest_fci).size = 0 as size_t;
         (*dest_fcc).function_handler = ::core::ptr::null_mut::<zend_function>();
@@ -2812,7 +2797,6 @@ unsafe extern "C" fn zend_parse_arg_zval_deref(
 ) {
     *dest = if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         ::core::ptr::null_mut::<zval>()
     } else {
@@ -3151,7 +3135,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -3216,7 +3200,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -3350,7 +3334,6 @@ unsafe extern "C" fn is_numeric_string(
 #[inline(always)]
 unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
     return if (zval_get_type(op) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         (*op).value.lval
     } else {
@@ -3360,7 +3343,6 @@ unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
 #[inline(always)]
 unsafe extern "C" fn zval_get_double(mut op: *const zval) -> ::core::ffi::c_double {
     return if (zval_get_type(op) as ::core::ffi::c_int == 5 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         (*op).value.dval
     } else {
@@ -3370,7 +3352,6 @@ unsafe extern "C" fn zval_get_double(mut op: *const zval) -> ::core::ffi::c_doub
 #[inline(always)]
 unsafe extern "C" fn zval_get_string(mut op: *mut zval) -> *mut zend_string {
     return if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         zend_string_copy((*op).value.str_0 as *mut zend_string) as *mut zend_string
     } else {
@@ -3383,7 +3364,6 @@ unsafe extern "C" fn zval_get_tmp_string(
     mut tmp: *mut *mut zend_string,
 ) -> *mut zend_string {
     if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *tmp = ::core::ptr::null_mut::<zend_string>();
         return (*op).value.str_0 as *mut zend_string;
@@ -3911,7 +3891,7 @@ pub unsafe extern "C" fn redis_opt_str_cmd(
                     &raw mut arg,
                     true,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if true {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -3995,7 +3975,7 @@ pub unsafe extern "C" fn redis_str_cmd(
                     &raw mut arg,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -4078,7 +4058,7 @@ pub unsafe extern "C" fn redis_key_long_val_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -4089,8 +4069,7 @@ pub unsafe extern "C" fn redis_key_long_val_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_98 = 4899250571165509867;
                         } else {
@@ -4110,7 +4089,7 @@ pub unsafe extern "C" fn redis_key_long_val_cmd(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -4228,7 +4207,7 @@ pub unsafe extern "C" fn redis_key_long_str_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -4239,8 +4218,7 @@ pub unsafe extern "C" fn redis_key_long_str_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_99 = 15447629348493591490;
                         } else {
@@ -4260,7 +4238,7 @@ pub unsafe extern "C" fn redis_key_long_str_cmd(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -4291,7 +4269,7 @@ pub unsafe extern "C" fn redis_key_long_str_cmd(
                                             &raw mut val,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -4381,7 +4359,7 @@ pub unsafe extern "C" fn redis_kv_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -4392,8 +4370,7 @@ pub unsafe extern "C" fn redis_kv_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_69 = 777662472977924419;
                         } else {
@@ -4493,7 +4470,7 @@ pub unsafe extern "C" fn redis_key_str_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -4504,8 +4481,7 @@ pub unsafe extern "C" fn redis_key_str_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_70 = 9437375157805982253;
                         } else {
@@ -4524,7 +4500,7 @@ pub unsafe extern "C" fn redis_key_str_cmd(
                                 &raw mut val,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -4616,7 +4592,7 @@ pub unsafe extern "C" fn redis_key_str_str_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -4627,8 +4603,7 @@ pub unsafe extern "C" fn redis_key_str_str_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_99 = 3217137713928741134;
                         } else {
@@ -4647,7 +4622,7 @@ pub unsafe extern "C" fn redis_key_str_str_cmd(
                                 &raw mut str1,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -4678,7 +4653,7 @@ pub unsafe extern "C" fn redis_key_str_str_cmd(
                                             &raw mut str2,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -4769,7 +4744,7 @@ pub unsafe extern "C" fn redis_key_key_cmd(
                     &raw mut key1,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -4780,8 +4755,7 @@ pub unsafe extern "C" fn redis_key_key_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_70 = 4746626699541760585;
                         } else {
@@ -4800,7 +4774,7 @@ pub unsafe extern "C" fn redis_key_key_cmd(
                                 &raw mut key2,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -4890,7 +4864,7 @@ pub unsafe extern "C" fn redis_key_long_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -4901,8 +4875,7 @@ pub unsafe extern "C" fn redis_key_long_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_70 = 4746626699541760585;
                         } else {
@@ -4922,7 +4895,7 @@ pub unsafe extern "C" fn redis_key_long_cmd(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -5013,7 +4986,7 @@ pub unsafe extern "C" fn redis_long_long_cmd(
                     &raw mut _dummy,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -5024,8 +4997,7 @@ pub unsafe extern "C" fn redis_long_long_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_70 = 9437375157805982253;
                         } else {
@@ -5045,7 +5017,7 @@ pub unsafe extern "C" fn redis_long_long_cmd(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -5136,7 +5108,7 @@ pub unsafe extern "C" fn redis_key_long_long_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -5147,8 +5119,7 @@ pub unsafe extern "C" fn redis_key_long_long_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_99 = 3217137713928741134;
                         } else {
@@ -5168,7 +5139,7 @@ pub unsafe extern "C" fn redis_key_long_long_cmd(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -5200,7 +5171,7 @@ pub unsafe extern "C" fn redis_key_long_long_cmd(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -5293,7 +5264,7 @@ pub unsafe extern "C" fn redis_key_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -5385,7 +5356,7 @@ pub unsafe extern "C" fn redis_failover_cmd(
                     &raw mut z_to,
                     true,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if true {
                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -5396,8 +5367,7 @@ pub unsafe extern "C" fn redis_failover_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_100 = 9521147444787763968;
                         } else {
@@ -5417,7 +5387,7 @@ pub unsafe extern "C" fn redis_failover_cmd(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -5449,7 +5419,7 @@ pub unsafe extern "C" fn redis_failover_cmd(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -5511,8 +5481,7 @@ pub unsafe extern "C" fn redis_failover_cmd(
                     _z = (*_z).value.zv as *mut zval;
                 }
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 zkey = __key;
                 z_ele = _z;
@@ -5685,7 +5654,7 @@ pub unsafe extern "C" fn redis_flush_cmd(
                     &raw mut is_null,
                     true,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if true {
                         Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -5783,7 +5752,7 @@ pub unsafe extern "C" fn redis_key_dbl_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -5794,8 +5763,7 @@ pub unsafe extern "C" fn redis_key_dbl_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_70 = 4746626699541760585;
                         } else {
@@ -5815,7 +5783,7 @@ pub unsafe extern "C" fn redis_key_dbl_cmd(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_DOUBLE_OR_NULL as ::core::ffi::c_int
@@ -5968,13 +5936,11 @@ unsafe extern "C" fn redis_get_zcmd_options(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             key = __key;
             zv = _z;
             if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 zv = &raw mut (*(*zv).value.ref_0).val as *mut zval;
             }
@@ -6373,7 +6339,7 @@ pub unsafe extern "C" fn redis_zrange_cmd(
                         &raw mut dst,
                         false,
                         _i,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    )
                     {
                         _expected_type = (if false {
                             Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -6414,7 +6380,7 @@ pub unsafe extern "C" fn redis_zrange_cmd(
                             &raw mut src,
                             false,
                             _i,
-                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                        )
                         {
                             _expected_type = (if false {
                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -6447,7 +6413,7 @@ pub unsafe extern "C" fn redis_zrange_cmd(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -6480,7 +6446,7 @@ pub unsafe extern "C" fn redis_zrange_cmd(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -6733,12 +6699,10 @@ unsafe extern "C" fn redis_build_config_get_cmd(
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 zv = _z;
                 if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     zv = &raw mut (*(*zv).value.ref_0).val as *mut zval;
                 }
@@ -6843,8 +6807,7 @@ unsafe extern "C" fn redis_build_config_set_cmd(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             zkey = __key;
             zv = _z;
@@ -6853,7 +6816,6 @@ unsafe extern "C" fn redis_build_config_set_cmd(
                 break;
             }
             if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 zv = &raw mut (*(*zv).value.ref_0).val as *mut zval;
             }
@@ -6937,7 +6899,7 @@ pub unsafe extern "C" fn redis_config_cmd(
                     &raw mut op,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -6949,8 +6911,7 @@ pub unsafe extern "C" fn redis_config_cmd(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_99 = 722119776535234387;
                         } else {
@@ -6991,7 +6952,7 @@ pub unsafe extern "C" fn redis_config_cmd(
                                         &raw mut arg,
                                         true,
                                         _i,
-                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                    )
                                     {
                                         _expected_type = (if true {
                                             Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -7146,7 +7107,7 @@ pub unsafe extern "C" fn redis_function_cmd(
                     &raw mut op,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -7564,7 +7525,7 @@ pub unsafe extern "C" fn redis_fcall_cmd(
                     &raw mut fn_0,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -7576,8 +7537,7 @@ pub unsafe extern "C" fn redis_fcall_cmd(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_100 = 11995618668192240200;
                         } else {
@@ -7597,7 +7557,7 @@ pub unsafe extern "C" fn redis_fcall_cmd(
                                 false,
                                 false,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -7629,7 +7589,7 @@ pub unsafe extern "C" fn redis_fcall_cmd(
                                             false,
                                             false,
                                             false,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -7676,8 +7636,7 @@ pub unsafe extern "C" fn redis_fcall_cmd(
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 zv = _z;
                 if !redis_cmd_cat_key_zval(cmd, zv) {
@@ -7704,8 +7663,7 @@ pub unsafe extern "C" fn redis_fcall_cmd(
             );
         let mut _z_0: *mut zval = (*__ht_0).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count_0) {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
             {
                 zv = _z_0;
                 redis_cmd_cat_zval(cmd, zv);
@@ -7782,7 +7740,7 @@ pub unsafe extern "C" fn redis_zrandmember_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -7794,8 +7752,7 @@ pub unsafe extern "C" fn redis_zrandmember_cmd(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_71 = 5658374378798827547;
                         } else {
@@ -7815,7 +7772,7 @@ pub unsafe extern "C" fn redis_zrandmember_cmd(
                                 false,
                                 false,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -7874,8 +7831,7 @@ pub unsafe extern "C" fn redis_zrandmember_cmd(
                     _z = (*_z).value.zv as *mut zval;
                 }
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 zstr = __key;
                 z_ele = _z;
@@ -8013,7 +7969,7 @@ pub unsafe extern "C" fn redis_zdiff_cmd(
                     &raw mut z_keys,
                     false,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -8025,8 +7981,7 @@ pub unsafe extern "C" fn redis_zdiff_cmd(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_71 = 17020603795727957434;
                         } else {
@@ -8045,7 +8000,7 @@ pub unsafe extern "C" fn redis_zdiff_cmd(
                                 &raw mut z_opts,
                                 false,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -8098,12 +8053,10 @@ pub unsafe extern "C" fn redis_zdiff_cmd(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             z_key = _z;
             if (zval_get_type(z_key) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 z_key = &raw mut (*(*z_key).value.ref_0).val as *mut zval;
             }
@@ -8257,7 +8210,7 @@ pub unsafe extern "C" fn redis_intercard_cmd(
                     false,
                     false,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -8269,8 +8222,7 @@ pub unsafe extern "C" fn redis_intercard_cmd(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_71 = 17020603795727957434;
                         } else {
@@ -8290,7 +8242,7 @@ pub unsafe extern "C" fn redis_intercard_cmd(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -8344,8 +8296,7 @@ pub unsafe extern "C" fn redis_intercard_cmd(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             zv = _z;
             if !redis_cmd_cat_key_zval(cmd, zv) {
@@ -8428,7 +8379,7 @@ pub unsafe extern "C" fn redis_replicaof_cmd(
                     &raw mut host,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -8439,8 +8390,7 @@ pub unsafe extern "C" fn redis_replicaof_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_71 = 2168227384378665163;
                         } else {
@@ -8460,7 +8410,7 @@ pub unsafe extern "C" fn redis_replicaof_cmd(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -8587,7 +8537,7 @@ pub unsafe extern "C" fn redis_zinterunion_cmd(
                     &raw mut z_keys,
                     false,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -8599,8 +8549,7 @@ pub unsafe extern "C" fn redis_zinterunion_cmd(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_100 = 11995618668192240200;
                         } else {
@@ -8619,7 +8568,7 @@ pub unsafe extern "C" fn redis_zinterunion_cmd(
                                 &raw mut z_weights,
                                 true,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if true {
                                     Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -8650,7 +8599,7 @@ pub unsafe extern "C" fn redis_zinterunion_cmd(
                                             &raw mut z_opts,
                                             false,
                                             false,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -8708,12 +8657,10 @@ pub unsafe extern "C" fn redis_zinterunion_cmd(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             z_ele = _z;
             if (zval_get_type(z_ele) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 z_ele = &raw mut (*(*z_ele).value.ref_0).val as *mut zval;
             }
@@ -8746,8 +8693,7 @@ pub unsafe extern "C" fn redis_zinterunion_cmd(
             );
         let mut _z_0: *mut zval = (*__ht_0).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count_0) {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
             {
                 z_ele = _z_0;
                 if (zval_get_type(z_ele) as ::core::ffi::c_int
@@ -8845,7 +8791,7 @@ pub unsafe extern "C" fn redis_zdiffstore_cmd(
                     &raw mut dst,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -8856,8 +8802,7 @@ pub unsafe extern "C" fn redis_zdiffstore_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_70 = 3736434875406665187;
                         } else {
@@ -8877,7 +8822,7 @@ pub unsafe extern "C" fn redis_zdiffstore_cmd(
                                 false,
                                 false,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -8925,12 +8870,10 @@ pub unsafe extern "C" fn redis_zdiffstore_cmd(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             zkey = _z;
             if (zval_get_type(zkey) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 zkey = &raw mut (*(*zkey).value.ref_0).val as *mut zval;
             }
@@ -9008,7 +8951,7 @@ pub unsafe extern "C" fn redis_zinterunionstore_cmd(
                     &raw mut dst,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -9019,8 +8962,7 @@ pub unsafe extern "C" fn redis_zinterunionstore_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_129 = 15460309861373144675;
                         } else {
@@ -9040,7 +8982,7 @@ pub unsafe extern "C" fn redis_zinterunionstore_cmd(
                                 false,
                                 false,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -9073,7 +9015,7 @@ pub unsafe extern "C" fn redis_zinterunionstore_cmd(
                                             true,
                                             false,
                                             false,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if true {
                                                 Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -9104,7 +9046,7 @@ pub unsafe extern "C" fn redis_zinterunionstore_cmd(
                                                         &raw mut agg,
                                                         true,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if true {
                                                             Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -9212,12 +9154,10 @@ pub unsafe extern "C" fn redis_zinterunionstore_cmd(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             zv = _z;
             if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 zv = &raw mut (*(*zv).value.ref_0).val as *mut zval;
             }
@@ -9250,12 +9190,10 @@ pub unsafe extern "C" fn redis_zinterunionstore_cmd(
             );
         let mut _z_0: *mut zval = (*__ht_0).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count_0) {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
             {
                 zv = _z_0;
                 if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     zv = &raw mut (*(*zv).value.ref_0).val as *mut zval;
                 }
@@ -9341,7 +9279,7 @@ pub unsafe extern "C" fn redis_pubsub_cmd(
                     &raw mut op,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -9353,8 +9291,7 @@ pub unsafe extern "C" fn redis_pubsub_cmd(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_70 = 3229571381435211107;
                         } else {
@@ -9500,8 +9437,7 @@ pub unsafe extern "C" fn redis_pubsub_cmd(
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 z_chan = _z;
                 redis_cmd_cat_channel_zval(cmd, z_chan);
@@ -9596,7 +9532,7 @@ pub unsafe extern "C" fn redis_subscribe_cmd(
                     &raw mut z_arr,
                     false,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -9607,8 +9543,7 @@ pub unsafe extern "C" fn redis_subscribe_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_74 = 16108440464692313034;
                         } else {
@@ -9629,7 +9564,7 @@ pub unsafe extern "C" fn redis_subscribe_cmd(
                                 false,
                                 &raw mut _error,
                                 true,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 if php_zend_type_core::ptr_is_absent(_error.is_null()) {
                                     _expected_type = (if false {
@@ -9701,8 +9636,7 @@ pub unsafe extern "C" fn redis_subscribe_cmd(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             z_chan = _z;
             if !redis_cmd_cat_key_zval(cmd, z_chan)
@@ -9797,7 +9731,7 @@ pub unsafe extern "C" fn redis_unsubscribe_cmd(
                     false,
                     false,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -9843,8 +9777,7 @@ pub unsafe extern "C" fn redis_unsubscribe_cmd(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             channel = _z;
             redis_cmd_cat_channel_zval(cmd, channel);
@@ -9927,7 +9860,7 @@ pub unsafe extern "C" fn redis_zrangebylex_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -9938,8 +9871,7 @@ pub unsafe extern "C" fn redis_zrangebylex_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_162 = 14052812019694904082;
                         } else {
@@ -9958,7 +9890,7 @@ pub unsafe extern "C" fn redis_zrangebylex_cmd(
                                 &raw mut min,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -9989,7 +9921,7 @@ pub unsafe extern "C" fn redis_zrangebylex_cmd(
                                             &raw mut max,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -10022,7 +9954,7 @@ pub unsafe extern "C" fn redis_zrangebylex_cmd(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -10054,7 +9986,7 @@ pub unsafe extern "C" fn redis_zrangebylex_cmd(
                                                                     &raw mut _dummy,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -10175,7 +10107,7 @@ pub unsafe extern "C" fn redis_gen_zlex_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -10186,8 +10118,7 @@ pub unsafe extern "C" fn redis_gen_zlex_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_99 = 5706507068631705000;
                         } else {
@@ -10206,7 +10137,7 @@ pub unsafe extern "C" fn redis_gen_zlex_cmd(
                                 &raw mut min,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -10237,7 +10168,7 @@ pub unsafe extern "C" fn redis_gen_zlex_cmd(
                                             &raw mut max,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -10343,7 +10274,7 @@ pub unsafe extern "C" fn redis_eval_cmd(
                     &raw mut lua,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -10355,8 +10286,7 @@ pub unsafe extern "C" fn redis_eval_cmd(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_100 = 6074735043880891984;
                         } else {
@@ -10376,7 +10306,7 @@ pub unsafe extern "C" fn redis_eval_cmd(
                                 true,
                                 false,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if true {
                                     Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -10408,7 +10338,7 @@ pub unsafe extern "C" fn redis_eval_cmd(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -10453,8 +10383,7 @@ pub unsafe extern "C" fn redis_eval_cmd(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             zv = _z;
             let fresh0 = num_keys;
@@ -10538,7 +10467,7 @@ pub unsafe extern "C" fn redis_key_varval_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -10649,7 +10578,7 @@ unsafe extern "C" fn gen_key_arr_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -10660,8 +10589,7 @@ unsafe extern "C" fn gen_key_arr_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_70 = 17515716450947708786;
                         } else {
@@ -10681,7 +10609,7 @@ unsafe extern "C" fn gen_key_arr_cmd(
                                 false,
                                 false,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -10722,8 +10650,7 @@ unsafe extern "C" fn gen_key_arr_cmd(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             zv = _z;
             if pack_values {
@@ -10814,8 +10741,7 @@ pub unsafe extern "C" fn gen_vararg_cmd(
         let mut _num_varargs: uint32_t = _num_args
             .wrapping_sub(_i)
             .wrapping_sub(0 as uint32_t);
-        if (php_zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (php_zend_type_core::value_is_positive(_num_varargs))
         {
             argv = _real_arg.offset(1 as ::core::ffi::c_int as isize);
             argc = _num_varargs as ::core::ffi::c_int;
@@ -10827,7 +10753,6 @@ pub unsafe extern "C" fn gen_vararg_cmd(
         }
         if ((*execute_data).This.u1.type_info
             & ((1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int) as uint32_t != 0)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             _error_code = ZPP_ERROR_UNEXPECTED_EXTRA_NAMED;
         }
@@ -10890,14 +10815,12 @@ unsafe extern "C" fn redis_cmd_cat_mset_kvals(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             idx = __h;
             key = __key;
             zv = _z;
             if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 zv = &raw mut (*(*zv).value.ref_0).val as *mut zval;
             }
@@ -10973,7 +10896,7 @@ pub unsafe extern "C" fn redis_mset_cmd(
                     false,
                     false,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -11058,8 +10981,7 @@ unsafe extern "C" fn gen_varkey_cmd(
         let mut _num_varargs: uint32_t = _num_args
             .wrapping_sub(_i)
             .wrapping_sub(0 as uint32_t);
-        if (php_zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (php_zend_type_core::value_is_positive(_num_varargs))
         {
             argv = _real_arg.offset(1 as ::core::ffi::c_int as isize);
             argc = _num_varargs as ::core::ffi::c_int;
@@ -11071,7 +10993,6 @@ unsafe extern "C" fn gen_varkey_cmd(
         }
         if ((*execute_data).This.u1.type_info
             & ((1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int) as uint32_t != 0)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             _error_code = ZPP_ERROR_UNEXPECTED_EXTRA_NAMED;
         }
@@ -11145,8 +11066,7 @@ unsafe extern "C" fn gen_varkey_cmd(
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 zv = _z;
                 if !redis_cmd_cat_key_zval(cmd, zv) {
@@ -11284,7 +11204,7 @@ pub unsafe extern "C" fn redis_mpop_cmd(
                         &raw mut _dummy,
                         false,
                         _i,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    )
                     {
                         _expected_type = (if false {
                             Z_EXPECTED_DOUBLE_OR_NULL as ::core::ffi::c_int
@@ -11326,7 +11246,7 @@ pub unsafe extern "C" fn redis_mpop_cmd(
                             false,
                             false,
                             false,
-                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                        )
                         {
                             _expected_type = (if false {
                                 Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -11357,7 +11277,7 @@ pub unsafe extern "C" fn redis_mpop_cmd(
                                         &raw mut from,
                                         false,
                                         _i,
-                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                    )
                                     {
                                         _expected_type = (if false {
                                             Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -11390,7 +11310,7 @@ pub unsafe extern "C" fn redis_mpop_cmd(
                                                     &raw mut _dummy,
                                                     false,
                                                     _i,
-                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                )
                                                 {
                                                     _expected_type = (if false {
                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -11509,8 +11429,7 @@ pub unsafe extern "C" fn redis_mpop_cmd(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             zv = _z;
             if !redis_cmd_cat_key_zval(cmd, zv) {
@@ -11596,8 +11515,7 @@ pub unsafe extern "C" fn redis_script_cmd(
         let mut _num_varargs: uint32_t = _num_args
             .wrapping_sub(_i)
             .wrapping_sub(0 as uint32_t);
-        if (php_zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (php_zend_type_core::value_is_positive(_num_varargs))
         {
             argv = _real_arg.offset(1 as ::core::ffi::c_int as isize);
             argc = _num_varargs as ::core::ffi::c_int;
@@ -11609,7 +11527,6 @@ pub unsafe extern "C" fn redis_script_cmd(
         }
         if ((*execute_data).This.u1.type_info
             & ((1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int) as uint32_t != 0)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             _error_code = ZPP_ERROR_UNEXPECTED_EXTRA_NAMED;
         }
@@ -11700,7 +11617,7 @@ pub unsafe extern "C" fn redis_pop_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -11712,8 +11629,7 @@ pub unsafe extern "C" fn redis_pop_cmd(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_71 = 2168227384378665163;
                         } else {
@@ -11733,7 +11649,7 @@ pub unsafe extern "C" fn redis_pop_cmd(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -11825,7 +11741,7 @@ pub unsafe extern "C" fn redis_acl_cmd(
                     &raw mut op,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -12147,7 +12063,7 @@ pub unsafe extern "C" fn redis_waitaof_cmd(
                     &raw mut _dummy,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -12158,8 +12074,7 @@ pub unsafe extern "C" fn redis_waitaof_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_99 = 3217137713928741134;
                         } else {
@@ -12179,7 +12094,7 @@ pub unsafe extern "C" fn redis_waitaof_cmd(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -12211,7 +12126,7 @@ pub unsafe extern "C" fn redis_waitaof_cmd(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -12446,13 +12361,11 @@ unsafe extern "C" fn fill_set_options_ht(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             key = __key;
             zv = _z;
             if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 zv = &raw mut (*(*zv).value.ref_0).val as *mut zval;
             }
@@ -12813,7 +12726,7 @@ pub unsafe extern "C" fn redis_msetex_cmd(
                     false,
                     false,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -12825,8 +12738,7 @@ pub unsafe extern "C" fn redis_msetex_cmd(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_70 = 7385833325316299293;
                         } else {
@@ -12960,7 +12872,7 @@ pub unsafe extern "C" fn redis_set_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -12971,8 +12883,7 @@ pub unsafe extern "C" fn redis_set_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_98 = 1765866445182206997;
                         } else {
@@ -13148,7 +13059,7 @@ pub unsafe extern "C" fn redis_mget_cmd(
                     false,
                     false,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -13190,12 +13101,10 @@ pub unsafe extern "C" fn redis_mget_cmd(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             zkey = _z;
             if (zval_get_type(zkey) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 zkey = &raw mut (*(*zkey).value.ref_0).val as *mut zval;
             }
@@ -13274,7 +13183,7 @@ pub unsafe extern "C" fn redis_getex_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -13286,8 +13195,7 @@ pub unsafe extern "C" fn redis_getex_cmd(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_71 = 10809827304263610514;
                         } else {
@@ -13306,7 +13214,7 @@ pub unsafe extern "C" fn redis_getex_cmd(
                                 &raw mut z_opts,
                                 false,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -13365,8 +13273,7 @@ pub unsafe extern "C" fn redis_getex_cmd(
                     _z = (*_z).value.zv as *mut zval;
                 }
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 zkey = __key;
                 z_ele = _z;
@@ -13551,7 +13458,7 @@ pub unsafe extern "C" fn redis_brpoplpush_cmd(
                     &raw mut src,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -13562,8 +13469,7 @@ pub unsafe extern "C" fn redis_brpoplpush_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_99 = 15447629348493591490;
                         } else {
@@ -13582,7 +13488,7 @@ pub unsafe extern "C" fn redis_brpoplpush_cmd(
                                 &raw mut dst,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -13614,7 +13520,7 @@ pub unsafe extern "C" fn redis_brpoplpush_cmd(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_DOUBLE_OR_NULL as ::core::ffi::c_int
@@ -13739,7 +13645,7 @@ unsafe extern "C" fn redis_atomic_increment(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -13751,8 +13657,7 @@ unsafe extern "C" fn redis_atomic_increment(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_71 = 8834769789432328951;
                         } else {
@@ -13772,7 +13677,7 @@ unsafe extern "C" fn redis_atomic_increment(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -13923,13 +13828,11 @@ unsafe extern "C" fn get_increx_options(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             key = __key;
             zv = _z;
             if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 zv = &raw mut (*(*zv).value.ref_0).val as *mut zval;
             }
@@ -14187,7 +14090,7 @@ pub unsafe extern "C" fn redis_increx_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -14199,8 +14102,7 @@ pub unsafe extern "C" fn redis_increx_cmd(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_100 = 6074735043880891984;
                         } else {
@@ -14219,7 +14121,7 @@ pub unsafe extern "C" fn redis_increx_cmd(
                                 &raw mut zby,
                                 true,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if true {
                                     Z_EXPECTED_NUMBER_OR_NULL as ::core::ffi::c_int
@@ -14251,7 +14153,7 @@ pub unsafe extern "C" fn redis_increx_cmd(
                                             true,
                                             false,
                                             false,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if true {
                                                 Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -14415,7 +14317,7 @@ pub unsafe extern "C" fn redis_bless_op(
                     &raw mut op,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -14505,7 +14407,7 @@ pub unsafe extern "C" fn redis_bless_parse(
                     &raw mut (*args).op,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -14517,8 +14419,7 @@ pub unsafe extern "C" fn redis_bless_parse(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_157 = 6186816898867308296;
                         } else {
@@ -14559,7 +14460,7 @@ pub unsafe extern "C" fn redis_bless_parse(
                                         &raw mut (*args).directive,
                                         true,
                                         _i,
-                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                    )
                                     {
                                         _expected_type = (if true {
                                             Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -14591,7 +14492,7 @@ pub unsafe extern "C" fn redis_bless_parse(
                                                     true,
                                                     false,
                                                     false,
-                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                )
                                                 {
                                                     _expected_type = (if true {
                                                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -14808,8 +14709,7 @@ pub unsafe extern "C" fn redis_bless_parse(
                     _z = (*_z).value.zv as *mut zval;
                 }
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 name = __key;
                 value = _z;
@@ -14980,7 +14880,7 @@ pub unsafe extern "C" fn redis_delex_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -14992,8 +14892,7 @@ pub unsafe extern "C" fn redis_delex_cmd(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_71 = 10809827304263610514;
                         } else {
@@ -15013,7 +14912,7 @@ pub unsafe extern "C" fn redis_delex_cmd(
                                 true,
                                 false,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if true {
                                     Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -15072,8 +14971,7 @@ pub unsafe extern "C" fn redis_delex_cmd(
                     _z = (*_z).value.zv as *mut zval;
                 }
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 idx = __h;
                 ztype = __key;
@@ -15186,7 +15084,7 @@ pub unsafe extern "C" fn redis_hincrby_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -15197,8 +15095,7 @@ pub unsafe extern "C" fn redis_hincrby_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_99 = 3217137713928741134;
                         } else {
@@ -15217,7 +15114,7 @@ pub unsafe extern "C" fn redis_hincrby_cmd(
                                 &raw mut mem,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -15249,7 +15146,7 @@ pub unsafe extern "C" fn redis_hincrby_cmd(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -15341,7 +15238,7 @@ pub unsafe extern "C" fn redis_hincrbyfloat_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -15352,8 +15249,7 @@ pub unsafe extern "C" fn redis_hincrbyfloat_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_99 = 3217137713928741134;
                         } else {
@@ -15372,7 +15268,7 @@ pub unsafe extern "C" fn redis_hincrbyfloat_cmd(
                                 &raw mut mem,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -15404,7 +15300,7 @@ pub unsafe extern "C" fn redis_hincrbyfloat_cmd(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_DOUBLE_OR_NULL as ::core::ffi::c_int
@@ -15580,12 +15476,10 @@ unsafe extern "C" fn build_hash_context_ht(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             zv = _z;
             if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 zv = &raw mut (*(*zv).value.ref_0).val as *mut zval;
             }
@@ -15735,8 +15629,7 @@ unsafe extern "C" fn redis_cmd_cat_hash_fields(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             idx = __h;
             key = __key;
@@ -15814,7 +15707,7 @@ pub unsafe extern "C" fn redis_hmget_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -15825,8 +15718,7 @@ pub unsafe extern "C" fn redis_hmget_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_70 = 5873035170358615968;
                         } else {
@@ -15846,7 +15738,7 @@ pub unsafe extern "C" fn redis_hmget_cmd(
                                 false,
                                 false,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -15962,7 +15854,7 @@ pub unsafe extern "C" fn redis_hmset_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -15973,8 +15865,7 @@ pub unsafe extern "C" fn redis_hmset_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_70 = 919954187481050311;
                         } else {
@@ -15994,7 +15885,7 @@ pub unsafe extern "C" fn redis_hmset_cmd(
                                 false,
                                 false,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -16063,8 +15954,7 @@ pub unsafe extern "C" fn redis_hmset_cmd(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             idx = __h;
             key = __key;
@@ -16136,7 +16026,7 @@ pub unsafe extern "C" fn redis_hstrlen_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -16147,8 +16037,7 @@ pub unsafe extern "C" fn redis_hstrlen_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_70 = 9437375157805982253;
                         } else {
@@ -16167,7 +16056,7 @@ pub unsafe extern "C" fn redis_hstrlen_cmd(
                                 &raw mut field,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -16247,8 +16136,7 @@ unsafe extern "C" fn redis_get_lcs_options(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             key = __key;
             zv = _z;
@@ -16421,7 +16309,7 @@ pub unsafe extern "C" fn redis_lcs_cmd(
                     &raw mut key1,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -16432,8 +16320,7 @@ pub unsafe extern "C" fn redis_lcs_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_100 = 11995618668192240200;
                         } else {
@@ -16452,7 +16339,7 @@ pub unsafe extern "C" fn redis_lcs_cmd(
                                 &raw mut key2,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -16485,7 +16372,7 @@ pub unsafe extern "C" fn redis_lcs_cmd(
                                             true,
                                             false,
                                             false,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if true {
                                                 Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -16617,7 +16504,7 @@ pub unsafe extern "C" fn redis_slowlog_cmd(
                     &raw mut op,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -16629,8 +16516,7 @@ pub unsafe extern "C" fn redis_slowlog_cmd(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_71 = 17020603795727957434;
                         } else {
@@ -16650,7 +16536,7 @@ pub unsafe extern "C" fn redis_slowlog_cmd(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -16787,13 +16673,11 @@ pub unsafe extern "C" fn redis_get_restore_options(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             key = __key;
             zv = _z;
             if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 zv = &raw mut (*(*zv).value.ref_0).val as *mut zval;
             }
@@ -16957,7 +16841,7 @@ pub unsafe extern "C" fn redis_restore_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -16968,8 +16852,7 @@ pub unsafe extern "C" fn redis_restore_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_129 = 914440069034635393;
                         } else {
@@ -16989,7 +16872,7 @@ pub unsafe extern "C" fn redis_restore_cmd(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -17020,7 +16903,7 @@ pub unsafe extern "C" fn redis_restore_cmd(
                                             &raw mut value,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -17053,7 +16936,7 @@ pub unsafe extern "C" fn redis_restore_cmd(
                                                         true,
                                                         false,
                                                         false,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if true {
                                                             Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -17188,7 +17071,7 @@ pub unsafe extern "C" fn redis_bitpos_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -17199,8 +17082,7 @@ pub unsafe extern "C" fn redis_bitpos_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_158 = 10975999085361321042;
                         } else {
@@ -17220,7 +17102,7 @@ pub unsafe extern "C" fn redis_bitpos_cmd(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -17253,7 +17135,7 @@ pub unsafe extern "C" fn redis_bitpos_cmd(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -17285,7 +17167,7 @@ pub unsafe extern "C" fn redis_bitpos_cmd(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -17317,7 +17199,7 @@ pub unsafe extern "C" fn redis_bitpos_cmd(
                                                                     &raw mut _dummy,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -17435,7 +17317,7 @@ pub unsafe extern "C" fn redis_bitrangeintarray_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -17446,8 +17328,7 @@ pub unsafe extern "C" fn redis_bitrangeintarray_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_129 = 15460309861373144675;
                         } else {
@@ -17467,7 +17348,7 @@ pub unsafe extern "C" fn redis_bitrangeintarray_cmd(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -17499,7 +17380,7 @@ pub unsafe extern "C" fn redis_bitrangeintarray_cmd(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -17532,7 +17413,7 @@ pub unsafe extern "C" fn redis_bitrangeintarray_cmd(
                                                         true,
                                                         false,
                                                         false,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if true {
                                                             Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -17597,13 +17478,11 @@ pub unsafe extern "C" fn redis_bitrangeintarray_cmd(
                     _z = (*_z).value.zv as *mut zval;
                 }
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 name = __key;
                 zv = _z;
                 if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     zv = &raw mut (*(*zv).value.ref_0).val as *mut zval;
                 }
@@ -17799,7 +17678,7 @@ pub unsafe extern "C" fn redis_bitop_cmd(
                     &raw mut op,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -17810,8 +17689,7 @@ pub unsafe extern "C" fn redis_bitop_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_110 = 6478348674394853609;
                         } else {
@@ -17830,7 +17708,7 @@ pub unsafe extern "C" fn redis_bitop_cmd(
                                 &raw mut dstkey,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -17861,7 +17739,7 @@ pub unsafe extern "C" fn redis_bitop_cmd(
                                             &raw mut srckey,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -17992,7 +17870,7 @@ pub unsafe extern "C" fn redis_bitcount_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -18004,8 +17882,7 @@ pub unsafe extern "C" fn redis_bitcount_cmd(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_129 = 17294538769010429813;
                         } else {
@@ -18025,7 +17902,7 @@ pub unsafe extern "C" fn redis_bitcount_cmd(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -18057,7 +17934,7 @@ pub unsafe extern "C" fn redis_bitcount_cmd(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -18089,7 +17966,7 @@ pub unsafe extern "C" fn redis_bitcount_cmd(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -18197,7 +18074,7 @@ unsafe extern "C" fn redis_gen_pf_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -18208,8 +18085,7 @@ unsafe extern "C" fn redis_gen_pf_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_70 = 17515716450947708786;
                         } else {
@@ -18229,7 +18105,7 @@ unsafe extern "C" fn redis_gen_pf_cmd(
                                 false,
                                 false,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -18270,8 +18146,7 @@ unsafe extern "C" fn redis_gen_pf_cmd(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             z_ele = _z;
             if php_zend_type_core::value_is_nonzero(is_keys) {
@@ -18417,8 +18292,7 @@ pub unsafe extern "C" fn redis_pfcount_cmd(
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 zv = _z;
                 if !redis_cmd_cat_key_zval(cmd, zv) {
@@ -18595,7 +18469,7 @@ pub unsafe extern "C" fn redis_setbit_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -18606,8 +18480,7 @@ pub unsafe extern "C" fn redis_setbit_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_99 = 562309032768341766;
                         } else {
@@ -18627,7 +18500,7 @@ pub unsafe extern "C" fn redis_setbit_cmd(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -18659,7 +18532,7 @@ pub unsafe extern "C" fn redis_setbit_cmd(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -18790,7 +18663,7 @@ pub unsafe extern "C" fn redis_lmove_cmd(
                     &raw mut src,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -18801,8 +18674,7 @@ pub unsafe extern "C" fn redis_lmove_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_157 = 12655303178690906525;
                         } else {
@@ -18821,7 +18693,7 @@ pub unsafe extern "C" fn redis_lmove_cmd(
                                 &raw mut dst,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -18852,7 +18724,7 @@ pub unsafe extern "C" fn redis_lmove_cmd(
                                             &raw mut from,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -18883,7 +18755,7 @@ pub unsafe extern "C" fn redis_lmove_cmd(
                                                         &raw mut to,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -18915,7 +18787,7 @@ pub unsafe extern "C" fn redis_lmove_cmd(
                                                                     &raw mut _dummy,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_DOUBLE_OR_NULL as ::core::ffi::c_int
@@ -19069,8 +18941,7 @@ unsafe extern "C" fn redis_get_lmovem_options(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             key = __key;
             zv = _z;
@@ -19122,7 +18993,6 @@ unsafe extern "C" fn redis_get_lmovem_options(
                 return FAILURE as ::core::ffi::c_int;
             }
             if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 zv = &raw mut (*(*zv).value.ref_0).val;
             }
@@ -19154,7 +19024,6 @@ unsafe extern "C" fn redis_get_lmovem_options(
                 return FAILURE as ::core::ffi::c_int;
             }
             if (zval_get_type(zcount) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 zcount = &raw mut (*(*zcount).value.ref_0).val;
             }
@@ -19171,7 +19040,6 @@ unsafe extern "C" fn redis_get_lmovem_options(
             }
             (*dst).count = (*zcount).value.lval;
             if (zval_get_type(zmove) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 zmove = &raw mut (*(*zmove).value.ref_0).val;
             }
@@ -19292,7 +19160,7 @@ unsafe extern "C" fn redis_lmovem_cmd_impl(
                     &raw mut src,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -19303,8 +19171,7 @@ unsafe extern "C" fn redis_lmovem_cmd_impl(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_187 = 3620302738604709257;
                         } else {
@@ -19323,7 +19190,7 @@ unsafe extern "C" fn redis_lmovem_cmd_impl(
                                 &raw mut dst,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -19354,7 +19221,7 @@ unsafe extern "C" fn redis_lmovem_cmd_impl(
                                             &raw mut from,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -19385,7 +19252,7 @@ unsafe extern "C" fn redis_lmovem_cmd_impl(
                                                         &raw mut to,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -19418,7 +19285,7 @@ unsafe extern "C" fn redis_lmovem_cmd_impl(
                                                                         &raw mut _dummy,
                                                                         false,
                                                                         _i,
-                                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                    )
                                                                     {
                                                                         _expected_type = (if false {
                                                                             Z_EXPECTED_DOUBLE_OR_NULL as ::core::ffi::c_int
@@ -19462,7 +19329,7 @@ unsafe extern "C" fn redis_lmovem_cmd_impl(
                                                                             true,
                                                                             false,
                                                                             false,
-                                                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                        )
                                                                         {
                                                                             _expected_type = (if true {
                                                                                 Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -19703,7 +19570,7 @@ pub unsafe extern "C" fn redis_linsert_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -19714,8 +19581,7 @@ pub unsafe extern "C" fn redis_linsert_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_126 = 6584656659744957450;
                         } else {
@@ -19734,7 +19600,7 @@ pub unsafe extern "C" fn redis_linsert_cmd(
                                 &raw mut pos,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -19905,7 +19771,7 @@ pub unsafe extern "C" fn redis_lrem_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -19916,8 +19782,7 @@ pub unsafe extern "C" fn redis_lrem_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_99 = 722119776535234387;
                         } else {
@@ -19960,7 +19825,7 @@ pub unsafe extern "C" fn redis_lrem_cmd(
                                         &raw mut _dummy,
                                         false,
                                         _i,
-                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                    )
                                     {
                                         _expected_type = (if false {
                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -20060,7 +19925,7 @@ pub unsafe extern "C" fn redis_lpos_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -20071,8 +19936,7 @@ pub unsafe extern "C" fn redis_lpos_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_99 = 14116432890150942211;
                         } else {
@@ -20115,7 +19979,7 @@ pub unsafe extern "C" fn redis_lpos_cmd(
                                         true,
                                         false,
                                         false,
-                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                    )
                                     {
                                         _expected_type = (if true {
                                             Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -20176,8 +20040,7 @@ pub unsafe extern "C" fn redis_lpos_cmd(
                     _z = (*_z).value.zv as *mut zval;
                 }
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 zkey = __key;
                 z_ele = _z;
@@ -20330,7 +20193,7 @@ pub unsafe extern "C" fn redis_smove_cmd(
                     &raw mut src,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -20341,8 +20204,7 @@ pub unsafe extern "C" fn redis_smove_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_98 = 15622658527355336244;
                         } else {
@@ -20361,7 +20223,7 @@ pub unsafe extern "C" fn redis_smove_cmd(
                                 &raw mut dst,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -20474,13 +20336,11 @@ unsafe extern "C" fn fill_sunioncard_options(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             key = __key;
             zv = _z;
             if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 zv = &raw mut (*(*zv).value.ref_0).val as *mut zval;
             }
@@ -20592,7 +20452,7 @@ unsafe extern "C" fn gen_suniondiffcard_cmd(
                     false,
                     false,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -20604,8 +20464,7 @@ unsafe extern "C" fn gen_suniondiffcard_cmd(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_71 = 11739054925370445424;
                         } else {
@@ -20625,7 +20484,7 @@ unsafe extern "C" fn gen_suniondiffcard_cmd(
                                 true,
                                 false,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if true {
                                     Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -20675,8 +20534,7 @@ unsafe extern "C" fn gen_suniondiffcard_cmd(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             zkey = _z;
             if !redis_cmd_cat_key_zval(cmd, zkey) {
@@ -20801,7 +20659,7 @@ pub unsafe extern "C" fn redis_hset_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -20891,8 +20749,7 @@ pub unsafe extern "C" fn redis_hset_cmd(
                     _z = (*_z).value.zv as *mut zval;
                 }
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 idx = __h;
                 zkey = __key;
@@ -20993,7 +20850,7 @@ pub unsafe extern "C" fn redis_hsetnx_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -21004,8 +20861,7 @@ pub unsafe extern "C" fn redis_hsetnx_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_98 = 4899250571165509867;
                         } else {
@@ -21024,7 +20880,7 @@ pub unsafe extern "C" fn redis_hsetnx_cmd(
                                 &raw mut mem,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -21145,7 +21001,7 @@ pub unsafe extern "C" fn redis_hrandfield_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -21157,8 +21013,7 @@ pub unsafe extern "C" fn redis_hrandfield_cmd(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_71 = 5658374378798827547;
                         } else {
@@ -21178,7 +21033,7 @@ pub unsafe extern "C" fn redis_hrandfield_cmd(
                                 true,
                                 false,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if true {
                                     Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -21237,8 +21092,7 @@ pub unsafe extern "C" fn redis_hrandfield_cmd(
                     _z = (*_z).value.zv as *mut zval;
                 }
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 zkey = __key;
                 z_ele = _z;
@@ -21380,7 +21234,7 @@ pub unsafe extern "C" fn redis_select_cmd(
                     &raw mut _dummy,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -21473,7 +21327,7 @@ pub unsafe extern "C" fn redis_randmember_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -21485,8 +21339,7 @@ pub unsafe extern "C" fn redis_randmember_cmd(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_71 = 17020603795727957434;
                         } else {
@@ -21506,7 +21359,7 @@ pub unsafe extern "C" fn redis_randmember_cmd(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -21597,7 +21450,7 @@ pub unsafe extern "C" fn redis_zincrby_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -21608,8 +21461,7 @@ pub unsafe extern "C" fn redis_zincrby_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_98 = 13003737910779602957;
                         } else {
@@ -21629,7 +21481,7 @@ pub unsafe extern "C" fn redis_zincrby_cmd(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_DOUBLE_OR_NULL as ::core::ffi::c_int
@@ -21748,7 +21600,7 @@ pub unsafe extern "C" fn redis_sort_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -21760,8 +21612,7 @@ pub unsafe extern "C" fn redis_sort_cmd(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_71 = 17020603795727957434;
                         } else {
@@ -21781,7 +21632,7 @@ pub unsafe extern "C" fn redis_sort_cmd(
                                 false,
                                 false,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -21954,8 +21805,7 @@ pub unsafe extern "C" fn redis_sort_cmd(
                 );
             let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
             while php_zend_type_core::value_is_positive(_count) {
-                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
                 {
                     zv = _z;
                     if !(zval_get_type(zv) as ::core::ffi::c_int != IS_STRING) {
@@ -22138,7 +21988,7 @@ pub unsafe extern "C" fn redis_hdel_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -22259,7 +22109,7 @@ pub unsafe extern "C" fn redis_zadd_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -22322,8 +22172,7 @@ pub unsafe extern "C" fn redis_zadd_cmd(
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 z_opt = _z;
                 if zval_get_type(z_opt) as ::core::ffi::c_int == IS_STRING {
@@ -22520,7 +22369,7 @@ pub unsafe extern "C" fn redis_object_cmd(
                     &raw mut subcmd,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -22531,8 +22380,7 @@ pub unsafe extern "C" fn redis_object_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_70 = 5873035170358615968;
                         } else {
@@ -22551,7 +22399,7 @@ pub unsafe extern "C" fn redis_object_cmd(
                                 &raw mut key,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -22679,8 +22527,7 @@ pub unsafe extern "C" fn redis_geoadd_cmd(
         let mut _num_varargs: uint32_t = _num_args
             .wrapping_sub(_i)
             .wrapping_sub(0 as uint32_t);
-        if (php_zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (php_zend_type_core::value_is_positive(_num_varargs))
         {
             args = _real_arg.offset(1 as ::core::ffi::c_int as isize);
             argc = _num_varargs as ::core::ffi::c_int;
@@ -22692,7 +22539,6 @@ pub unsafe extern "C" fn redis_geoadd_cmd(
         }
         if ((*execute_data).This.u1.type_info
             & ((1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int) as uint32_t != 0)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             _error_code = ZPP_ERROR_UNEXPECTED_EXTRA_NAMED;
         }
@@ -22730,8 +22576,7 @@ pub unsafe extern "C" fn redis_geoadd_cmd(
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 z_ele = _z;
                 if (zval_get_type(z_ele) as ::core::ffi::c_int
@@ -22876,7 +22721,7 @@ pub unsafe extern "C" fn redis_geodist_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -22887,8 +22732,7 @@ pub unsafe extern "C" fn redis_geodist_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_129 = 18201902862271706575;
                         } else {
@@ -22907,7 +22751,7 @@ pub unsafe extern "C" fn redis_geodist_cmd(
                                 &raw mut source,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -22938,7 +22782,7 @@ pub unsafe extern "C" fn redis_geodist_cmd(
                                             &raw mut dest,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -22970,7 +22814,7 @@ pub unsafe extern "C" fn redis_geodist_cmd(
                                                         &raw mut unit,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -23148,8 +22992,7 @@ unsafe extern "C" fn append_geosearch_position(
                 );
             let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
             while php_zend_type_core::value_is_positive(_count) {
-                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
                 {
                     z_ele = _z;
                     if (zval_get_type(z_ele) as ::core::ffi::c_int
@@ -23203,8 +23046,7 @@ unsafe extern "C" fn append_geosearch_shape(
                 );
             let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
             while php_zend_type_core::value_is_positive(_count) {
-                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
                 {
                     z_ele = _z;
                     if (zval_get_type(z_ele) as ::core::ffi::c_int
@@ -23363,13 +23205,11 @@ unsafe extern "C" fn get_georadius_opts(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             zkey = __key;
             optval = _z;
             if (zval_get_type(optval) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 optval = &raw mut (*(*optval).value.ref_0).val as *mut zval;
             }
@@ -23624,7 +23464,7 @@ pub unsafe extern "C" fn redis_georadius_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -23635,8 +23475,7 @@ pub unsafe extern "C" fn redis_georadius_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_187 = 2149547614657787525;
                         } else {
@@ -23656,7 +23495,7 @@ pub unsafe extern "C" fn redis_georadius_cmd(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_DOUBLE_OR_NULL as ::core::ffi::c_int
@@ -23688,7 +23527,7 @@ pub unsafe extern "C" fn redis_georadius_cmd(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_DOUBLE_OR_NULL as ::core::ffi::c_int
@@ -23720,7 +23559,7 @@ pub unsafe extern "C" fn redis_georadius_cmd(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_DOUBLE_OR_NULL as ::core::ffi::c_int
@@ -23751,7 +23590,7 @@ pub unsafe extern "C" fn redis_georadius_cmd(
                                                                     &raw mut unit,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -23784,7 +23623,7 @@ pub unsafe extern "C" fn redis_georadius_cmd(
                                                                                 true,
                                                                                 false,
                                                                                 false,
-                                                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                            )
                                                                             {
                                                                                 _expected_type = (if true {
                                                                                     Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -23912,7 +23751,7 @@ pub unsafe extern "C" fn redis_georadiusbymember_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -23923,8 +23762,7 @@ pub unsafe extern "C" fn redis_georadiusbymember_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_158 = 18316056106135622027;
                         } else {
@@ -23943,7 +23781,7 @@ pub unsafe extern "C" fn redis_georadiusbymember_cmd(
                                 &raw mut mem,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -23975,7 +23813,7 @@ pub unsafe extern "C" fn redis_georadiusbymember_cmd(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_DOUBLE_OR_NULL as ::core::ffi::c_int
@@ -24006,7 +23844,7 @@ pub unsafe extern "C" fn redis_georadiusbymember_cmd(
                                                         &raw mut unit,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -24039,7 +23877,7 @@ pub unsafe extern "C" fn redis_georadiusbymember_cmd(
                                                                     true,
                                                                     false,
                                                                     false,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if true {
                                                                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -24175,7 +24013,7 @@ pub unsafe extern "C" fn redis_geosearch_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -24186,8 +24024,7 @@ pub unsafe extern "C" fn redis_geosearch_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_156 = 4459663504651627985;
                         } else {
@@ -24250,7 +24087,7 @@ pub unsafe extern "C" fn redis_geosearch_cmd(
                                                 &raw mut unit,
                                                 false,
                                                 _i,
-                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                            )
                                             {
                                                 _expected_type = (if false {
                                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -24283,7 +24120,7 @@ pub unsafe extern "C" fn redis_geosearch_cmd(
                                                             true,
                                                             false,
                                                             false,
-                                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                        )
                                                         {
                                                             _expected_type = (if true {
                                                                 Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -24352,8 +24189,7 @@ pub unsafe extern "C" fn redis_geosearch_cmd(
                     _z = (*_z).value.zv as *mut zval;
                 }
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 zkey = __key;
                 z_ele = _z;
@@ -24623,7 +24459,7 @@ pub unsafe extern "C" fn redis_geosearchstore_cmd(
                     &raw mut dest,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -24634,8 +24470,7 @@ pub unsafe extern "C" fn redis_geosearchstore_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_185 = 8551376836414271792;
                         } else {
@@ -24654,7 +24489,7 @@ pub unsafe extern "C" fn redis_geosearchstore_cmd(
                                 &raw mut src,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -24729,7 +24564,7 @@ pub unsafe extern "C" fn redis_geosearchstore_cmd(
                                                             &raw mut unit,
                                                             false,
                                                             _i,
-                                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                        )
                                                         {
                                                             _expected_type = (if false {
                                                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -24762,7 +24597,7 @@ pub unsafe extern "C" fn redis_geosearchstore_cmd(
                                                                         true,
                                                                         false,
                                                                         false,
-                                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                    )
                                                                     {
                                                                         _expected_type = (if true {
                                                                             Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -24834,8 +24669,7 @@ pub unsafe extern "C" fn redis_geosearchstore_cmd(
                     _z = (*_z).value.zv as *mut zval;
                 }
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 zkey = __key;
                 z_ele = _z;
@@ -25015,7 +24849,7 @@ pub unsafe extern "C" fn redis_httl_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -25026,8 +24860,7 @@ pub unsafe extern "C" fn redis_httl_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_70 = 17515716450947708786;
                         } else {
@@ -25047,7 +24880,7 @@ pub unsafe extern "C" fn redis_httl_cmd(
                                 false,
                                 false,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -25100,8 +24933,7 @@ pub unsafe extern "C" fn redis_httl_cmd(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             zv = _z;
             redis_cmd_cat_zval_zstr(cmd, zv);
@@ -25177,8 +25009,7 @@ unsafe extern "C" fn get_hgetex_expiry_opts(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             zkey = __key;
             zexp = _z;
@@ -25265,7 +25096,7 @@ pub unsafe extern "C" fn redis_hgetex_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -25276,8 +25107,7 @@ pub unsafe extern "C" fn redis_hgetex_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_100 = 15447629348493591490;
                         } else {
@@ -25297,7 +25127,7 @@ pub unsafe extern "C" fn redis_hgetex_cmd(
                                 false,
                                 false,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -25453,8 +25283,7 @@ pub unsafe extern "C" fn get_hsetex_expiry_options(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             key = __key;
             zv = _z;
@@ -25625,7 +25454,7 @@ pub unsafe extern "C" fn redis_hsetex_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -25636,8 +25465,7 @@ pub unsafe extern "C" fn redis_hsetex_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_101 = 14155412868135599428;
                         } else {
@@ -25657,7 +25485,7 @@ pub unsafe extern "C" fn redis_hsetex_cmd(
                                 false,
                                 false,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -25690,7 +25518,7 @@ pub unsafe extern "C" fn redis_hsetex_cmd(
                                             true,
                                             false,
                                             false,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if true {
                                                 Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -25783,8 +25611,7 @@ pub unsafe extern "C" fn redis_hsetex_cmd(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             idx = __h;
             key = __key;
@@ -25858,7 +25685,7 @@ pub unsafe extern "C" fn redis_hgetdel_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -25869,8 +25696,7 @@ pub unsafe extern "C" fn redis_hgetdel_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_72 = 919954187481050311;
                         } else {
@@ -25890,7 +25716,7 @@ pub unsafe extern "C" fn redis_hgetdel_cmd(
                                 false,
                                 false,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -26200,8 +26026,7 @@ pub unsafe extern "C" fn redis_himport_cmd(
         let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
         let mut current_block_129: u64;
         if (_num_args < _min_num_args)
-            || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            || (_num_args > _max_num_args)
         {
             if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -26233,7 +26058,7 @@ pub unsafe extern "C" fn redis_himport_cmd(
                         &raw mut op,
                         false,
                         _i,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    )
                     {
                         _expected_type = (if false {
                             Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -26264,7 +26089,7 @@ pub unsafe extern "C" fn redis_himport_cmd(
                                     &raw mut hash,
                                     false,
                                     _i,
-                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                )
                                 {
                                     _expected_type = (if false {
                                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -26296,7 +26121,7 @@ pub unsafe extern "C" fn redis_himport_cmd(
                                                 &raw mut fieldset,
                                                 true,
                                                 _i,
-                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                            )
                                             {
                                                 _expected_type = (if true {
                                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -26328,7 +26153,7 @@ pub unsafe extern "C" fn redis_himport_cmd(
                                                             false,
                                                             false,
                                                             false,
-                                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                        )
                                                         {
                                                             _expected_type = (if false {
                                                                 Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -26379,8 +26204,7 @@ pub unsafe extern "C" fn redis_himport_cmd(
         let mut _optional_0: bool = false;
         let mut _error_code_0: ::core::ffi::c_int = ZPP_ERROR_OK;
         let mut current_block_269: u64;
-        if (_num_args_0 < _min_num_args_0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (_num_args_0 < _min_num_args_0)
             || (_num_args_0 > _max_num_args_0) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
         {
@@ -26415,7 +26239,7 @@ pub unsafe extern "C" fn redis_himport_cmd(
                         &raw mut op,
                         false,
                         _i_0,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    )
                     {
                         _expected_type_0 = (if false {
                             Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -26447,7 +26271,7 @@ pub unsafe extern "C" fn redis_himport_cmd(
                                     &raw mut hash,
                                     true,
                                     _i_0,
-                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                )
                                 {
                                     _expected_type_0 = (if true {
                                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -26478,7 +26302,7 @@ pub unsafe extern "C" fn redis_himport_cmd(
                                                 &raw mut fieldset,
                                                 true,
                                                 _i_0,
-                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                            )
                                             {
                                                 _expected_type_0 = (if true {
                                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -26510,7 +26334,7 @@ pub unsafe extern "C" fn redis_himport_cmd(
                                                             false,
                                                             false,
                                                             false,
-                                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                        )
                                                         {
                                                             _expected_type_0 = (if false {
                                                                 Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -26589,8 +26413,7 @@ pub unsafe extern "C" fn redis_himport_cmd(
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 zv = _z;
                 if hop as ::core::ffi::c_uint
@@ -26676,7 +26499,7 @@ pub unsafe extern "C" fn redis_hexpire_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -26687,8 +26510,7 @@ pub unsafe extern "C" fn redis_hexpire_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_129 = 13454018412769612774;
                         } else {
@@ -26708,7 +26530,7 @@ pub unsafe extern "C" fn redis_hexpire_cmd(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -26740,7 +26562,7 @@ pub unsafe extern "C" fn redis_hexpire_cmd(
                                             false,
                                             false,
                                             false,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -26772,7 +26594,7 @@ pub unsafe extern "C" fn redis_hexpire_cmd(
                                                         &raw mut option,
                                                         true,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if true {
                                                             Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -26835,8 +26657,7 @@ pub unsafe extern "C" fn redis_hexpire_cmd(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             zv = _z;
             redis_cmd_cat_zval_zstr(cmd, zv);
@@ -26912,7 +26733,7 @@ pub unsafe extern "C" fn redis_migrate_cmd(
                     &raw mut host,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -26923,8 +26744,7 @@ pub unsafe extern "C" fn redis_migrate_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_243 = 18078460720374183796;
                         } else {
@@ -26944,7 +26764,7 @@ pub unsafe extern "C" fn redis_migrate_cmd(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -26998,7 +26818,7 @@ pub unsafe extern "C" fn redis_migrate_cmd(
                                                     &raw mut _dummy,
                                                     false,
                                                     _i,
-                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                )
                                                 {
                                                     _expected_type = (if false {
                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -27030,7 +26850,7 @@ pub unsafe extern "C" fn redis_migrate_cmd(
                                                                 &raw mut _dummy,
                                                                 false,
                                                                 _i,
-                                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                            )
                                                             {
                                                                 _expected_type = (if false {
                                                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -27063,7 +26883,7 @@ pub unsafe extern "C" fn redis_migrate_cmd(
                                                                             &raw mut _dummy,
                                                                             false,
                                                                             _i,
-                                                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                        )
                                                                         {
                                                                             _expected_type = (if false {
                                                                                 Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -27095,7 +26915,7 @@ pub unsafe extern "C" fn redis_migrate_cmd(
                                                                                         &raw mut _dummy,
                                                                                         false,
                                                                                         _i,
-                                                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                    )
                                                                                     {
                                                                                         _expected_type = (if false {
                                                                                             Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -27268,8 +27088,7 @@ pub unsafe extern "C" fn redis_migrate_cmd(
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 zkey = _z;
                 if !redis_cmd_cat_key_zval(cmd, zkey) {
@@ -27355,8 +27174,7 @@ unsafe extern "C" fn redis_build_client_list_command(
                     _z = (*_z).value.zv as *mut zval;
                 }
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 zkey = __key;
                 z_ele = _z;
@@ -27607,8 +27425,7 @@ unsafe extern "C" fn redis_build_client_kill_command(
                         _z = (*_z).value.zv as *mut zval;
                     }
                 }
-                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
                 {
                     zkey = __key;
                     z_ele = _z;
@@ -27942,8 +27759,7 @@ unsafe extern "C" fn redis_build_client_tracking_command(
                     _z = (*_z).value.zv as *mut zval;
                 }
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 zkey = __key;
                 z_ele = _z;
@@ -28263,7 +28079,7 @@ pub unsafe extern "C" fn redis_client_cmd(
                     &raw mut op,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -29006,7 +28822,7 @@ pub unsafe extern "C" fn redis_command_cmd(
                     &raw mut op,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -29212,7 +29028,7 @@ pub unsafe extern "C" fn redis_copy_cmd(
                     &raw mut src,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -29223,8 +29039,7 @@ pub unsafe extern "C" fn redis_copy_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_100 = 2904036176499606090;
                         } else {
@@ -29243,7 +29058,7 @@ pub unsafe extern "C" fn redis_copy_cmd(
                                 &raw mut dst,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -29276,7 +29091,7 @@ pub unsafe extern "C" fn redis_copy_cmd(
                                             true,
                                             false,
                                             false,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if true {
                                                 Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -29338,8 +29153,7 @@ pub unsafe extern "C" fn redis_copy_cmd(
                     _z = (*_z).value.zv as *mut zval;
                 }
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 zkey = __key;
                 zv = _z;
@@ -29572,7 +29386,7 @@ pub unsafe extern "C" fn redis_xdelex_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -29583,8 +29397,7 @@ pub unsafe extern "C" fn redis_xdelex_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_100 = 6074735043880891984;
                         } else {
@@ -29604,7 +29417,7 @@ pub unsafe extern "C" fn redis_xdelex_cmd(
                                 false,
                                 false,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -29636,7 +29449,7 @@ pub unsafe extern "C" fn redis_xdelex_cmd(
                                             &raw mut mstr,
                                             true,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if true {
                                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -29702,8 +29515,7 @@ pub unsafe extern "C" fn redis_xdelex_cmd(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             id = _z;
             redis_cmd_cat_zval_zstr(cmd, id);
@@ -29774,7 +29586,7 @@ pub unsafe extern "C" fn redis_xackdel_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -29785,8 +29597,7 @@ pub unsafe extern "C" fn redis_xackdel_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_129 = 13454018412769612774;
                         } else {
@@ -29805,7 +29616,7 @@ pub unsafe extern "C" fn redis_xackdel_cmd(
                                 &raw mut group,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -29837,7 +29648,7 @@ pub unsafe extern "C" fn redis_xackdel_cmd(
                                             false,
                                             false,
                                             false,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -29869,7 +29680,7 @@ pub unsafe extern "C" fn redis_xackdel_cmd(
                                                         &raw mut mode,
                                                         true,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if true {
                                                             Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -29939,8 +29750,7 @@ pub unsafe extern "C" fn redis_xackdel_cmd(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             id = _z;
             redis_cmd_cat_zval_zstr(cmd, id);
@@ -30014,7 +29824,7 @@ pub unsafe extern "C" fn redis_xadd_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -30025,8 +29835,7 @@ pub unsafe extern "C" fn redis_xadd_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_187 = 14557636130817708122;
                         } else {
@@ -30045,7 +29854,7 @@ pub unsafe extern "C" fn redis_xadd_cmd(
                                 &raw mut id,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -30077,7 +29886,7 @@ pub unsafe extern "C" fn redis_xadd_cmd(
                                             false,
                                             false,
                                             false,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -30110,7 +29919,7 @@ pub unsafe extern "C" fn redis_xadd_cmd(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -30142,7 +29951,7 @@ pub unsafe extern "C" fn redis_xadd_cmd(
                                                                     &raw mut _dummy,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -30174,7 +29983,7 @@ pub unsafe extern "C" fn redis_xadd_cmd(
                                                                                 &raw mut _dummy,
                                                                                 false,
                                                                                 _i,
-                                                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                            )
                                                                             {
                                                                                 _expected_type = (if false {
                                                                                     Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -30291,8 +30100,7 @@ pub unsafe extern "C" fn redis_xadd_cmd(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             idx = __h;
             arrkey = __key;
@@ -30366,7 +30174,7 @@ pub unsafe extern "C" fn redis_xpending_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -30377,8 +30185,7 @@ pub unsafe extern "C" fn redis_xpending_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_216 = 18001984906674336099;
                         } else {
@@ -30397,7 +30204,7 @@ pub unsafe extern "C" fn redis_xpending_cmd(
                                 &raw mut group,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -30429,7 +30236,7 @@ pub unsafe extern "C" fn redis_xpending_cmd(
                                             &raw mut start,
                                             true,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if true {
                                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -30460,7 +30267,7 @@ pub unsafe extern "C" fn redis_xpending_cmd(
                                                         &raw mut end,
                                                         true,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if true {
                                                             Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -30492,7 +30299,7 @@ pub unsafe extern "C" fn redis_xpending_cmd(
                                                                     &raw mut _dummy,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -30523,7 +30330,7 @@ pub unsafe extern "C" fn redis_xpending_cmd(
                                                                                 &raw mut consumer,
                                                                                 true,
                                                                                 _i,
-                                                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                            )
                                                                             {
                                                                                 _expected_type = (if true {
                                                                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -30555,7 +30362,7 @@ pub unsafe extern "C" fn redis_xpending_cmd(
                                                                                             &raw mut _dummy,
                                                                                             false,
                                                                                             _i,
-                                                                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                        )
                                                                                         {
                                                                                             _expected_type = (if false {
                                                                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -30690,7 +30497,7 @@ unsafe extern "C" fn redis_xrange_generic_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -30701,8 +30508,7 @@ unsafe extern "C" fn redis_xrange_generic_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_129 = 10945915984064580713;
                         } else {
@@ -30721,7 +30527,7 @@ unsafe extern "C" fn redis_xrange_generic_cmd(
                                 &raw mut start,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -30752,7 +30558,7 @@ unsafe extern "C" fn redis_xrange_generic_cmd(
                                             &raw mut end,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -30785,7 +30591,7 @@ unsafe extern "C" fn redis_xrange_generic_cmd(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -30913,8 +30719,7 @@ unsafe extern "C" fn redis_cmd_cat_stream_args(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             idx = __h;
             key = __key;
@@ -30939,8 +30744,7 @@ unsafe extern "C" fn redis_cmd_cat_stream_args(
         );
     let mut _z_0: *mut zval = (*__ht_0).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count_0) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
         {
             zid = _z_0;
             redis_cmd_cat_zval_zstr(cmd, zid);
@@ -31009,7 +30813,7 @@ pub unsafe extern "C" fn redis_xread_cmd(
                     false,
                     false,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -31021,8 +30825,7 @@ pub unsafe extern "C" fn redis_xread_cmd(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_100 = 17372050596571538954;
                         } else {
@@ -31042,7 +30845,7 @@ pub unsafe extern "C" fn redis_xread_cmd(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -31074,7 +30877,7 @@ pub unsafe extern "C" fn redis_xread_cmd(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -31195,7 +30998,7 @@ pub unsafe extern "C" fn redis_xreadgroup_cmd(
                     &raw mut group,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -31206,8 +31009,7 @@ pub unsafe extern "C" fn redis_xreadgroup_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_158 = 18316056106135622027;
                         } else {
@@ -31226,7 +31028,7 @@ pub unsafe extern "C" fn redis_xreadgroup_cmd(
                                 &raw mut consumer,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -31258,7 +31060,7 @@ pub unsafe extern "C" fn redis_xreadgroup_cmd(
                                             false,
                                             false,
                                             false,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -31291,7 +31093,7 @@ pub unsafe extern "C" fn redis_xreadgroup_cmd(
                                                         &raw mut count_is_null,
                                                         true,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if true {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -31323,7 +31125,7 @@ pub unsafe extern "C" fn redis_xreadgroup_cmd(
                                                                     &raw mut block_is_null,
                                                                     true,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if true {
                                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -31467,7 +31269,7 @@ pub unsafe extern "C" fn redis_xack_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -31478,8 +31280,7 @@ pub unsafe extern "C" fn redis_xack_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_99 = 562309032768341766;
                         } else {
@@ -31498,7 +31299,7 @@ pub unsafe extern "C" fn redis_xack_cmd(
                                 &raw mut group,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -31529,7 +31330,7 @@ pub unsafe extern "C" fn redis_xack_cmd(
                                             &raw mut z_ids,
                                             false,
                                             false,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -31580,8 +31381,7 @@ pub unsafe extern "C" fn redis_xack_cmd(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             z_id = _z;
             redis_cmd_cat_zval_zstr(cmd, z_id);
@@ -31695,8 +31495,7 @@ unsafe extern "C" fn get_xclaim_options(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             zkey = __key;
             zv = _z;
@@ -31877,7 +31676,7 @@ pub unsafe extern "C" fn redis_xautoclaim_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -31888,8 +31687,7 @@ pub unsafe extern "C" fn redis_xautoclaim_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_216 = 4497948414247713119;
                         } else {
@@ -31908,7 +31706,7 @@ pub unsafe extern "C" fn redis_xautoclaim_cmd(
                                 &raw mut group,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -31939,7 +31737,7 @@ pub unsafe extern "C" fn redis_xautoclaim_cmd(
                                             &raw mut consumer,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -31971,7 +31769,7 @@ pub unsafe extern "C" fn redis_xautoclaim_cmd(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -32002,7 +31800,7 @@ pub unsafe extern "C" fn redis_xautoclaim_cmd(
                                                                     &raw mut start,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -32035,7 +31833,7 @@ pub unsafe extern "C" fn redis_xautoclaim_cmd(
                                                                                 &raw mut _dummy,
                                                                                 false,
                                                                                 _i,
-                                                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                            )
                                                                             {
                                                                                 _expected_type = (if false {
                                                                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -32067,7 +31865,7 @@ pub unsafe extern "C" fn redis_xautoclaim_cmd(
                                                                                             &raw mut _dummy,
                                                                                             false,
                                                                                             _i,
-                                                                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                        )
                                                                                         {
                                                                                             _expected_type = (if false {
                                                                                                 Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -32207,7 +32005,7 @@ pub unsafe extern "C" fn redis_xclaim_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -32218,8 +32016,7 @@ pub unsafe extern "C" fn redis_xclaim_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_187 = 10978411624634224640;
                         } else {
@@ -32238,7 +32035,7 @@ pub unsafe extern "C" fn redis_xclaim_cmd(
                                 &raw mut group,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -32269,7 +32066,7 @@ pub unsafe extern "C" fn redis_xclaim_cmd(
                                             &raw mut consumer,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -32301,7 +32098,7 @@ pub unsafe extern "C" fn redis_xclaim_cmd(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -32333,7 +32130,7 @@ pub unsafe extern "C" fn redis_xclaim_cmd(
                                                                     false,
                                                                     false,
                                                                     false,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -32366,7 +32163,7 @@ pub unsafe extern "C" fn redis_xclaim_cmd(
                                                                                 true,
                                                                                 false,
                                                                                 false,
-                                                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                            )
                                                                             {
                                                                                 _expected_type = (if true {
                                                                                     Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -32428,8 +32225,7 @@ pub unsafe extern "C" fn redis_xclaim_cmd(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             zv = _z;
             redis_cmd_cat_zval_zstr(cmd, zv);
@@ -32504,7 +32300,7 @@ pub unsafe extern "C" fn redis_xgroup_cmd(
                     &raw mut op,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -32516,8 +32312,7 @@ pub unsafe extern "C" fn redis_xgroup_cmd(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_187 = 2149547614657787525;
                         } else {
@@ -32536,7 +32331,7 @@ pub unsafe extern "C" fn redis_xgroup_cmd(
                                 &raw mut key,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -32567,7 +32362,7 @@ pub unsafe extern "C" fn redis_xgroup_cmd(
                                             &raw mut group,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -32598,7 +32393,7 @@ pub unsafe extern "C" fn redis_xgroup_cmd(
                                                         &raw mut id_or_consumer,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -32630,7 +32425,7 @@ pub unsafe extern "C" fn redis_xgroup_cmd(
                                                                     &raw mut _dummy,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -32662,7 +32457,7 @@ pub unsafe extern "C" fn redis_xgroup_cmd(
                                                                                 &raw mut _dummy,
                                                                                 false,
                                                                                 _i,
-                                                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                            )
                                                                             {
                                                                                 _expected_type = (if false {
                                                                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -32900,7 +32695,7 @@ pub unsafe extern "C" fn redis_xinfo_cmd(
                     &raw mut op,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -32912,8 +32707,7 @@ pub unsafe extern "C" fn redis_xinfo_cmd(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_129 = 10945915984064580713;
                         } else {
@@ -32932,7 +32726,7 @@ pub unsafe extern "C" fn redis_xinfo_cmd(
                                 &raw mut key,
                                 true,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if true {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -32963,7 +32757,7 @@ pub unsafe extern "C" fn redis_xinfo_cmd(
                                             &raw mut arg,
                                             true,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if true {
                                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -32995,7 +32789,7 @@ pub unsafe extern "C" fn redis_xinfo_cmd(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -33136,7 +32930,7 @@ pub unsafe extern "C" fn redis_xtrim_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -33147,8 +32941,7 @@ pub unsafe extern "C" fn redis_xtrim_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_158 = 10975999085361321042;
                         } else {
@@ -33167,7 +32960,7 @@ pub unsafe extern "C" fn redis_xtrim_cmd(
                                 &raw mut threshold,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -33200,7 +32993,7 @@ pub unsafe extern "C" fn redis_xtrim_cmd(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -33232,7 +33025,7 @@ pub unsafe extern "C" fn redis_xtrim_cmd(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -33264,7 +33057,7 @@ pub unsafe extern "C" fn redis_xtrim_cmd(
                                                                     &raw mut _dummy,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -33420,7 +33213,7 @@ pub unsafe extern "C" fn redis_expire_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -33431,8 +33224,7 @@ pub unsafe extern "C" fn redis_expire_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_100 = 17372050596571538954;
                         } else {
@@ -33452,7 +33244,7 @@ pub unsafe extern "C" fn redis_expire_cmd(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -33484,7 +33276,7 @@ pub unsafe extern "C" fn redis_expire_cmd(
                                             &raw mut mode,
                                             true,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if true {
                                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -33634,7 +33426,7 @@ unsafe extern "C" fn generic_expiremember_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -33645,8 +33437,7 @@ unsafe extern "C" fn generic_expiremember_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_129 = 914440069034635393;
                         } else {
@@ -33665,7 +33456,7 @@ unsafe extern "C" fn generic_expiremember_cmd(
                                 &raw mut mem,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -33697,7 +33488,7 @@ unsafe extern "C" fn generic_expiremember_cmd(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -33729,7 +33520,7 @@ unsafe extern "C" fn generic_expiremember_cmd(
                                                         &raw mut unit,
                                                         true,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if true {
                                                             Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -33883,7 +33674,7 @@ pub unsafe extern "C" fn redis_sentinel_str_cmd(
                     &raw mut name,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -34002,8 +33793,7 @@ unsafe extern "C" fn parse_vadd_options(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             key = __key;
             zv = _z;
@@ -34183,8 +33973,7 @@ unsafe extern "C" fn redis_cmd_cat_fp32(mut cmd: *mut RedisCmd, mut ht: *mut Has
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             zv = _z;
             let fresh1 = i;
@@ -34219,8 +34008,7 @@ unsafe extern "C" fn redis_cmd_cat_fp32_values(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             zv = _z;
             redis_cmd_cat_double(dst, zval_get_double(zv));
@@ -34297,7 +34085,7 @@ pub unsafe extern "C" fn redis_vadd_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -34308,8 +34096,7 @@ pub unsafe extern "C" fn redis_vadd_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_128 = 11702799181856929651;
                         } else {
@@ -34329,7 +34116,7 @@ pub unsafe extern "C" fn redis_vadd_cmd(
                                 false,
                                 false,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -34384,7 +34171,7 @@ pub unsafe extern "C" fn redis_vadd_cmd(
                                                     true,
                                                     false,
                                                     false,
-                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                )
                                                 {
                                                     _expected_type = (if true {
                                                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -34584,8 +34371,7 @@ unsafe extern "C" fn parse_vsim_options(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             key = __key;
             zv = _z;
@@ -34754,8 +34540,7 @@ unsafe extern "C" fn detect_vsim_type(mut zv: *const zval) -> redisVSimMemberTyp
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             ele = _z;
             if zval_get_type(ele) as ::core::ffi::c_int != IS_LONG
@@ -34837,7 +34622,7 @@ pub unsafe extern "C" fn redis_vsim_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -34848,8 +34633,7 @@ pub unsafe extern "C" fn redis_vsim_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_99 = 15447629348493591490;
                         } else {
@@ -34892,7 +34676,7 @@ pub unsafe extern "C" fn redis_vsim_cmd(
                                         true,
                                         false,
                                         false,
-                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                    )
                                     {
                                         _expected_type = (if true {
                                             Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -35107,7 +34891,7 @@ pub unsafe extern "C" fn redis_vemb_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -35118,8 +34902,7 @@ pub unsafe extern "C" fn redis_vemb_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_100 = 14116432890150942211;
                         } else {
@@ -35162,7 +34945,7 @@ pub unsafe extern "C" fn redis_vemb_cmd(
                                         &raw mut _dummy,
                                         false,
                                         _i,
-                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                    )
                                     {
                                         _expected_type = (if false {
                                             Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -35263,7 +35046,7 @@ pub unsafe extern "C" fn redis_vlinks_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -35274,8 +35057,7 @@ pub unsafe extern "C" fn redis_vlinks_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_99 = 3217137713928741134;
                         } else {
@@ -35318,7 +35100,7 @@ pub unsafe extern "C" fn redis_vlinks_cmd(
                                         &raw mut _dummy,
                                         false,
                                         _i,
-                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                    )
                                     {
                                         _expected_type = (if false {
                                             Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -35420,7 +35202,7 @@ pub unsafe extern "C" fn redis_vgetattr_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -35431,8 +35213,7 @@ pub unsafe extern "C" fn redis_vgetattr_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_99 = 3217137713928741134;
                         } else {
@@ -35475,7 +35256,7 @@ pub unsafe extern "C" fn redis_vgetattr_cmd(
                                         &raw mut _dummy,
                                         false,
                                         _i,
-                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                    )
                                     {
                                         _expected_type = (if false {
                                             Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -35577,7 +35358,7 @@ pub unsafe extern "C" fn redis_vsetattr_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -35588,8 +35369,7 @@ pub unsafe extern "C" fn redis_vsetattr_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_97 = 1417769144978639029;
                         } else {
@@ -35722,7 +35502,7 @@ pub unsafe extern "C" fn redis_gcra_cmd(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -35733,8 +35513,7 @@ pub unsafe extern "C" fn redis_gcra_cmd(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_158 = 14874642226861704653;
                         } else {
@@ -35754,7 +35533,7 @@ pub unsafe extern "C" fn redis_gcra_cmd(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -35786,7 +35565,7 @@ pub unsafe extern "C" fn redis_gcra_cmd(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -35818,7 +35597,7 @@ pub unsafe extern "C" fn redis_gcra_cmd(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -35851,7 +35630,7 @@ pub unsafe extern "C" fn redis_gcra_cmd(
                                                                     &raw mut _dummy,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -35961,7 +35740,7 @@ pub unsafe extern "C" fn redis_getoption_handler(
                     &raw mut _dummy,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -36166,7 +35945,7 @@ pub unsafe extern "C" fn redis_setoption_handler(
                     &raw mut _dummy,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -36177,8 +35956,7 @@ pub unsafe extern "C" fn redis_setoption_handler(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_69 = 2723324002591448311;
                         } else {
@@ -36466,7 +36244,7 @@ pub unsafe extern "C" fn redis_prefix_handler(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -36647,7 +36425,7 @@ pub unsafe extern "C" fn redis_unserialize_handler(
                     &raw mut value_len,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -36705,7 +36483,6 @@ pub unsafe extern "C" fn redis_unserialize_handler(
     let mut __z_1: *mut zval = return_value;
     let mut __zv_0: *mut zval = &raw mut z_ret;
     if !(zval_get_type(__zv_0) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         if false && 0 as ::core::ffi::c_int == 0 {
             let mut _z1: *mut zval = __z_1;
@@ -36799,7 +36576,7 @@ pub unsafe extern "C" fn redis_compress_handler(
                     &raw mut zstr,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -36899,7 +36676,7 @@ pub unsafe extern "C" fn redis_uncompress_handler(
                     &raw mut zstr,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -37393,7 +37170,7 @@ pub unsafe extern "C" fn redis_unpack_handler(
                     &raw mut str,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int

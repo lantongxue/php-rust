@@ -611,8 +611,6 @@ unsafe extern "C" fn php_unicode_toupper_raw(
     if code < 0xb5 as ::core::ffi::c_uint {
         if code >= 0x61 as ::core::ffi::c_uint && code <= 0x7a as ::core::ffi::c_uint {
             if (enc == &raw const mbfl_encoding_8859_9 && code == 0x69 as ::core::ffi::c_uint)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
             {
                 return 0x130 as ::core::ffi::c_uint;
             }
@@ -641,8 +639,6 @@ unsafe extern "C" fn php_unicode_tolower_raw(
         if code >= 0x41 as ::core::ffi::c_uint && code <= 0x5a as ::core::ffi::c_uint {
             if (enc == &raw const mbfl_encoding_8859_9
                 && code as ::core::ffi::c_long == 0x49 as ::core::ffi::c_long)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
             {
                 return 0x131 as ::core::ffi::c_uint;
             }
@@ -659,8 +655,6 @@ unsafe extern "C" fn php_unicode_tolower_raw(
         );
         if new_code != CODE_NOT_FOUND {
             if (enc == &raw const mbfl_encoding_8859_9 && code == 0x130 as ::core::ffi::c_uint)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
             {
                 return 0x69 as ::core::ffi::c_uint;
             }
@@ -692,8 +686,6 @@ unsafe extern "C" fn php_unicode_tofold_raw(
     if code < 0x80 as ::core::ffi::c_uint {
         if code >= 0x41 as ::core::ffi::c_uint && code <= 0x5a as ::core::ffi::c_uint {
             if (enc == &raw const mbfl_encoding_8859_9 && code == 0x49 as ::core::ffi::c_uint)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
             {
                 return 0x131 as ::core::ffi::c_uint;
             }
@@ -710,8 +702,6 @@ unsafe extern "C" fn php_unicode_tofold_raw(
         );
         if new_code != CODE_NOT_FOUND {
             if (enc == &raw const mbfl_encoding_8859_9 && code == 0x130 as ::core::ffi::c_uint)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
             {
                 return 0x69 as ::core::ffi::c_uint;
             }
@@ -950,8 +940,7 @@ pub unsafe extern "C" fn php_unicode_convert_case(
                 let mut i_2: size_t = 0 as size_t;
                 while i_2 < out_len {
                     let mut w_2: uint32_t = wchar_buf[i_2 as usize];
-                    if (w_2 > 0xffffff as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0
+                    if (w_2 > 0xffffff as uint32_t)
                     {
                         let fresh3 = p;
                         p = p.offset(1);
@@ -976,8 +965,7 @@ pub unsafe extern "C" fn php_unicode_convert_case(
                 let mut i_3: size_t = 0 as size_t;
                 while i_3 < out_len {
                     let mut w_3: uint32_t = wchar_buf[i_3 as usize];
-                    if (w_3 > 0xffffff as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0
+                    if (w_3 > 0xffffff as uint32_t)
                     {
                         let fresh5 = p;
                         p = p.offset(1);
@@ -985,8 +973,7 @@ pub unsafe extern "C" fn php_unicode_convert_case(
                     } else {
                         w_3 = php_unicode_toupper_raw(w_3 as ::core::ffi::c_uint, src_encoding)
                             as uint32_t;
-                        if (w_3 > 0xffffff as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (w_3 > 0xffffff as uint32_t)
                         {
                             p = emit_special_casing_sequence(w_3, p);
                         } else {
@@ -1003,8 +990,7 @@ pub unsafe extern "C" fn php_unicode_convert_case(
                 let mut i_4: size_t = 0 as size_t;
                 while i_4 < out_len {
                     let mut w_4: uint32_t = wchar_buf[i_4 as usize];
-                    if (w_4 > 0xffffff as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0
+                    if (w_4 > 0xffffff as uint32_t)
                     {
                         let fresh7 = p;
                         p = p.offset(1);
@@ -1091,8 +1077,7 @@ pub unsafe extern "C" fn php_unicode_convert_case(
                 let mut i_5: size_t = 0 as size_t;
                 while i_5 < out_len {
                     let mut w_5: uint32_t = wchar_buf[i_5 as usize];
-                    if (w_5 > 0xffffff as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0
+                    if (w_5 > 0xffffff as uint32_t)
                     {
                         let fresh10 = p;
                         p = p.offset(1);
@@ -1100,8 +1085,7 @@ pub unsafe extern "C" fn php_unicode_convert_case(
                     } else {
                         w_5 = php_unicode_tofold_raw(w_5 as ::core::ffi::c_uint, src_encoding)
                             as uint32_t;
-                        if (w_5 > 0xffffff as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (w_5 > 0xffffff as uint32_t)
                         {
                             p = emit_special_casing_sequence(w_5, p);
                         } else {
@@ -1118,8 +1102,7 @@ pub unsafe extern "C" fn php_unicode_convert_case(
                 let mut i_6: size_t = 0 as size_t;
                 while i_6 < out_len {
                     let mut w_6: uint32_t = wchar_buf[i_6 as usize];
-                    if (w_6 > 0xffffff as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0
+                    if (w_6 > 0xffffff as uint32_t)
                     {
                         let fresh12 = p;
                         p = p.offset(1);

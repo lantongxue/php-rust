@@ -1915,7 +1915,6 @@ pub unsafe extern "C" fn zim_Dom_Implementation_createHTMLDocument(
     xmlAddChild(html_element, body_element);
     if (php_zend_type_core::ptr_is_absent(dtd.is_null()) || php_zend_type_core::ptr_is_absent(html_element.is_null()) || php_zend_type_core::ptr_is_absent(head_element.is_null())
         || php_zend_type_core::ptr_is_present(title.is_null()) && php_zend_type_core::ptr_is_absent(title_element.is_null()) || php_zend_type_core::ptr_is_absent(body_element.is_null()))
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         xmlFreeDoc(doc);

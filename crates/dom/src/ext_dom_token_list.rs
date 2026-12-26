@@ -1595,11 +1595,9 @@ unsafe extern "C" fn zend_parse_arg_bool_ex(
         *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 3 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = true;
     } else if (zval_get_type(arg) as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = false;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -1637,7 +1635,6 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
         *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.lval;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -1671,7 +1668,6 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
     mut frameless: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.str_0 as *mut zend_string;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -1703,8 +1699,7 @@ unsafe extern "C" fn zend_parse_arg_path_str(
 ) -> bool {
     if !zend_parse_arg_str(arg, dest, check_null, arg_num)
         || php_zend_type_core::ptr_is_present((*dest).is_null())
-            && zend_str_has_nul_byte(*dest) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            && zend_str_has_nul_byte(*dest)
     {
         return false;
     }
@@ -2042,7 +2037,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2269,8 +2264,7 @@ pub unsafe extern "C" fn dom_ordered_set_all_contained(
         if to_lowercase {
             let mut use_heap: bool = false;
             use_heap = (length.wrapping_add(1 as size_t)
-                > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0;
+                > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t);
             let mut lc_str: *mut ::core::ffi::c_char = zend_str_tolower_copy(
                 (if php_zend_type_core::value_is_nonzero(use_heap as ::core::ffi::c_int) {
                     if false {
@@ -2389,8 +2383,7 @@ pub unsafe extern "C" fn dom_ordered_set_all_contained(
         {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             k = (*_p).key as *mut zend_string;
             zv = _z;
@@ -2423,8 +2416,7 @@ unsafe extern "C" fn dom_ordered_set_serializer(
         {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             token = (*_p).key as *mut zend_string;
             let mut needed_size: size_t = (*token).len.wrapping_add(1 as size_t);
@@ -2608,8 +2600,7 @@ unsafe extern "C" fn dom_ordered_set_serializer(
         {
             _z_0 = (*_z_0).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
         {
             token = (*_p_0).key as *mut zend_string;
             memcpy(
@@ -3027,7 +3018,7 @@ pub unsafe extern "C" fn zim_Dom_TokenList_item(
                     &raw mut _dummy,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -3107,7 +3098,7 @@ pub unsafe extern "C" fn zim_Dom_TokenList_contains(
                     &raw mut token,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -3234,8 +3225,7 @@ pub unsafe extern "C" fn zim_Dom_TokenList_add(
         let mut _num_varargs: uint32_t = _num_args
             .wrapping_sub(_i)
             .wrapping_sub(0 as uint32_t);
-        if (php_zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (php_zend_type_core::value_is_positive(_num_varargs))
         {
             args = _real_arg.offset(1 as ::core::ffi::c_int as isize);
             argc = _num_varargs;
@@ -3247,7 +3237,6 @@ pub unsafe extern "C" fn zim_Dom_TokenList_add(
         }
         if ((*execute_data).This.u1.type_info
             & ((1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int) as uint32_t != 0)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             _error_code = ZPP_ERROR_UNEXPECTED_EXTRA_NAMED;
         }
@@ -3315,8 +3304,7 @@ pub unsafe extern "C" fn zim_Dom_TokenList_remove(
         let mut _num_varargs: uint32_t = _num_args
             .wrapping_sub(_i)
             .wrapping_sub(0 as uint32_t);
-        if (php_zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (php_zend_type_core::value_is_positive(_num_varargs))
         {
             args = _real_arg.offset(1 as ::core::ffi::c_int as isize);
             argc = _num_varargs;
@@ -3328,7 +3316,6 @@ pub unsafe extern "C" fn zim_Dom_TokenList_remove(
         }
         if ((*execute_data).This.u1.type_info
             & ((1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int) as uint32_t != 0)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             _error_code = ZPP_ERROR_UNEXPECTED_EXTRA_NAMED;
         }
@@ -3415,7 +3402,7 @@ pub unsafe extern "C" fn zim_Dom_TokenList_toggle(
                     &raw mut token,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -3427,8 +3414,7 @@ pub unsafe extern "C" fn zim_Dom_TokenList_toggle(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_71 = 8834769789432328951;
                         } else {
@@ -3448,7 +3434,7 @@ pub unsafe extern "C" fn zim_Dom_TokenList_toggle(
                                 &raw mut force_not_given,
                                 true,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if true {
                                     Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -3556,7 +3542,7 @@ pub unsafe extern "C" fn zim_Dom_TokenList_replace(
                     &raw mut token,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -3567,8 +3553,7 @@ pub unsafe extern "C" fn zim_Dom_TokenList_replace(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_70 = 9437375157805982253;
                         } else {
@@ -3587,7 +3572,7 @@ pub unsafe extern "C" fn zim_Dom_TokenList_replace(
                                 &raw mut new_token,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -3697,7 +3682,7 @@ pub unsafe extern "C" fn zim_Dom_TokenList_supports(
                     &raw mut token,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -3810,7 +3795,7 @@ unsafe extern "C" fn dom_token_list_it_get_current_key(
     if php_libxml_is_cache_tag_stale(
         &raw mut (*object).cache_tag,
         &raw mut (*iterator).cache_tag,
-    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    )
     {
         (*iter).index = 0 as zend_ulong;
         let mut pos: HashPosition = 0;

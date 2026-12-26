@@ -1731,8 +1731,7 @@ unsafe extern "C" fn mb_wchar_to_utf7(
     out = (*buf).out;
     limit = (*buf).limit;
     if (mb_convert_buf_ensure(buf, &raw mut out, &raw mut limit, len) as ::core::ffi::c_int
-        == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0
+        == SUCCESS as ::core::ffi::c_int) == false
     {
         return;
     }
@@ -1820,9 +1819,7 @@ unsafe extern "C" fn mb_wchar_to_utf7(
                 if w >= MBFL_WCSPLANE_SUPMIN as uint32_t {
                     if (mb_convert_buf_ensure(buf, &raw mut out, &raw mut limit, 7 as size_t)
                         as ::core::ffi::c_int
-                        == SUCCESS as ::core::ffi::c_int)
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        == 0
+                        == SUCCESS as ::core::ffi::c_int) == false
                     {
                         return;
                     }
@@ -1836,9 +1833,7 @@ unsafe extern "C" fn mb_wchar_to_utf7(
                 } else {
                     if (mb_convert_buf_ensure(buf, &raw mut out, &raw mut limit, 4 as size_t)
                         as ::core::ffi::c_int
-                        == SUCCESS as ::core::ffi::c_int)
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        == 0
+                        == SUCCESS as ::core::ffi::c_int) == false
                     {
                         return;
                     }

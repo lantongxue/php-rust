@@ -3046,7 +3046,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && ret.is_null()
     {
         return ret;
     }
@@ -3735,8 +3735,7 @@ unsafe extern "C" fn xdebug_find_jumps(
                     _z = (*_z).value.zv as *mut zval;
                 }
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 val = _z;
                 if *jump_count
@@ -4017,8 +4016,7 @@ unsafe extern "C" fn prefill_from_class_table(
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while _count > 0 as uint32_t {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 val = (*_z).value.ptr as *mut zend_op_array;
                 prefill_from_function_table(val);
@@ -4058,8 +4056,7 @@ unsafe extern "C" fn xdebug_prefill_code_coverage(mut op_array: *mut zend_op_arr
         .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
     while _idx > 0 as uint32_t {
         _z = (_z as *mut ::core::ffi::c_char).offset(-(_size as isize)) as *mut zval;
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             function_op_array = (*_z).value.ptr as *mut zend_op_array;
             if _idx as size_t == xdebug_globals.globals.coverage.prefill_function_count {
@@ -4089,8 +4086,7 @@ unsafe extern "C" fn xdebug_prefill_code_coverage(mut op_array: *mut zend_op_arr
     while _idx_0 > 0 as uint32_t {
         _z_0 = (_z_0 as *mut ::core::ffi::c_char).offset(-(_size_0 as isize))
             as *mut zval;
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
         {
             class_entry = (*_z_0).value.ptr as *mut zend_class_entry;
             if _idx_0 as size_t == xdebug_globals.globals.coverage.prefill_class_count {

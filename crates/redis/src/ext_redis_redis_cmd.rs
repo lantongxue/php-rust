@@ -1647,7 +1647,6 @@ unsafe extern "C" fn zval_get_tmp_string(
     mut tmp: *mut *mut zend_string,
 ) -> *mut zend_string {
     if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *tmp = ::core::ptr::null_mut::<zend_string>();
         return (*op).value.str_0 as *mut zend_string;
@@ -2054,7 +2053,6 @@ unsafe extern "C" fn redis_cmd_finalize(mut cmd: *mut RedisCmd) {
     {
         if (((*cmd).slot as ::core::ffi::c_int) < 0 as ::core::ffi::c_int
             || (*cmd).slot as ::core::ffi::c_int >= 16384 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_error_noreturn(
                 E_ERROR,
@@ -2090,7 +2088,6 @@ pub unsafe extern "C" fn redis_cmd_cat_str(
     if (len
         < (::core::mem::size_of::<[RespHeader; 33]>() as usize)
             .wrapping_div(::core::mem::size_of::<RespHeader>() as usize))
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         hdr = bulk_header_get(len);
         smart_string_appendl_ex(

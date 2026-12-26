@@ -1600,7 +1600,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && ret.is_null()
     {
         return ret;
     }
@@ -1673,7 +1673,7 @@ unsafe extern "C" fn php_event_copy_callback(
 unsafe extern "C" fn php_event_buffer_fetch_object(
     mut obj: *mut zend_object,
 ) -> *mut php_event_buffer_t {
-    return if !obj.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    return if !obj.is_null() {
         (obj as *mut ::core::ffi::c_char).offset(-(24 as ::core::ffi::c_ulong as isize))
             as *mut php_event_buffer_t
     } else {
@@ -1684,7 +1684,7 @@ unsafe extern "C" fn php_event_buffer_fetch_object(
 unsafe extern "C" fn php_event_bevent_fetch_object(
     mut obj: *mut zend_object,
 ) -> *mut php_event_bevent_t {
-    return if !obj.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    return if !obj.is_null() {
         (obj as *mut ::core::ffi::c_char).offset(-(272 as ::core::ffi::c_ulong as isize))
             as *mut php_event_bevent_t
     } else {
@@ -1695,7 +1695,7 @@ unsafe extern "C" fn php_event_bevent_fetch_object(
 unsafe extern "C" fn php_event_http_conn_fetch_object(
     mut obj: *mut zend_object,
 ) -> *mut php_event_http_conn_t {
-    return if !obj.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    return if !obj.is_null() {
         (obj as *mut ::core::ffi::c_char).offset(-(144 as ::core::ffi::c_ulong as isize))
             as *mut php_event_http_conn_t
     } else {
@@ -1706,7 +1706,7 @@ unsafe extern "C" fn php_event_http_conn_fetch_object(
 unsafe extern "C" fn php_event_http_req_fetch_object(
     mut obj: *mut zend_object,
 ) -> *mut php_event_http_req_t {
-    return if !obj.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    return if !obj.is_null() {
         (obj as *mut ::core::ffi::c_char).offset(-(112 as ::core::ffi::c_ulong as isize))
             as *mut php_event_http_req_t
     } else {
@@ -1891,7 +1891,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest___construct(
     {
         return;
     }
-    http_req = if !zself.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    http_req = if !zself.is_null() {
         php_event_http_req_fetch_object((*zself).value.obj as *mut zend_object)
     } else {
         ::core::ptr::null_mut::<php_event_http_req_t>()
@@ -1946,7 +1946,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_free(
     } else {
         ::core::ptr::null_mut::<zval>()
     }
-        .is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        .is_null()
     {
         php_event_http_req_fetch_object(
             (*if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
@@ -1999,7 +1999,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_getCommand(
     } else {
         ::core::ptr::null_mut::<zval>()
     }
-        .is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        .is_null()
     {
         php_event_http_req_fetch_object(
             (*if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
@@ -2055,7 +2055,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_getHost(
     } else {
         ::core::ptr::null_mut::<zval>()
     }
-        .is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        .is_null()
     {
         php_event_http_req_fetch_object(
             (*if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
@@ -2122,7 +2122,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_getUri(
     } else {
         ::core::ptr::null_mut::<zval>()
     }
-        .is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        .is_null()
     {
         php_event_http_req_fetch_object(
             (*if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
@@ -2188,7 +2188,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_getResponseCode(
     } else {
         ::core::ptr::null_mut::<zval>()
     }
-        .is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        .is_null()
     {
         php_event_http_req_fetch_object(
             (*if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
@@ -2245,7 +2245,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_getInputHeaders(
     } else {
         ::core::ptr::null_mut::<zval>()
     }
-        .is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        .is_null()
     {
         php_event_http_req_fetch_object(
             (*if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
@@ -2317,7 +2317,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_getOutputHeaders(
     } else {
         ::core::ptr::null_mut::<zval>()
     }
-        .is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        .is_null()
     {
         php_event_http_req_fetch_object(
             (*if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
@@ -2388,7 +2388,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_getInputBuffer(
     } else {
         ::core::ptr::null_mut::<zval>()
     }
-        .is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        .is_null()
     {
         php_event_http_req_fetch_object(
             (*if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
@@ -2414,7 +2414,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_getInputBuffer(
         return;
     }
     object_init_ex(return_value, php_event_buffer_ce);
-    b = if !return_value.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    b = if !return_value.is_null() {
         php_event_buffer_fetch_object((*return_value).value.obj as *mut zend_object)
     } else {
         ::core::ptr::null_mut::<php_event_buffer_t>()
@@ -2449,7 +2449,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_getOutputBuffer(
     } else {
         ::core::ptr::null_mut::<zval>()
     }
-        .is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        .is_null()
     {
         php_event_http_req_fetch_object(
             (*if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
@@ -2475,7 +2475,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_getOutputBuffer(
         return;
     }
     object_init_ex(return_value, php_event_buffer_ce);
-    b = if !return_value.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    b = if !return_value.is_null() {
         php_event_buffer_fetch_object((*return_value).value.obj as *mut zend_object)
     } else {
         ::core::ptr::null_mut::<php_event_buffer_t>()
@@ -2511,7 +2511,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_getBufferEvent(
     } else {
         ::core::ptr::null_mut::<zval>()
     }
-        .is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        .is_null()
     {
         php_event_http_req_fetch_object(
             (*if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
@@ -2542,7 +2542,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_getBufferEvent(
         return;
     }
     object_init_ex(return_value, php_event_bevent_ce);
-    bev = if !return_value.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    bev = if !return_value.is_null() {
         php_event_bevent_fetch_object((*return_value).value.obj as *mut zend_object)
     } else {
         ::core::ptr::null_mut::<php_event_bevent_t>()
@@ -2591,7 +2591,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_getConnection(
     } else {
         ::core::ptr::null_mut::<zval>()
     }
-        .is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        .is_null()
     {
         php_event_http_req_fetch_object(
             (*if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
@@ -2622,7 +2622,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_getConnection(
         return;
     }
     object_init_ex(return_value, php_event_http_conn_ce);
-    evcon = if !return_value.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    evcon = if !return_value.is_null()
     {
         php_event_http_conn_fetch_object((*return_value).value.obj as *mut zend_object)
     } else {
@@ -2667,7 +2667,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_closeConnection(
     } else {
         ::core::ptr::null_mut::<zval>()
     }
-        .is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        .is_null()
     {
         php_event_http_req_fetch_object(
             (*if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
@@ -2728,7 +2728,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_sendError(
     } else {
         ::core::ptr::null_mut::<zval>()
     }
-        .is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        .is_null()
     {
         php_event_http_req_fetch_object(
             (*if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
@@ -2789,7 +2789,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_sendReply(
     } else {
         ::core::ptr::null_mut::<zval>()
     }
-        .is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        .is_null()
     {
         php_event_http_req_fetch_object(
             (*if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
@@ -2815,7 +2815,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_sendReply(
         return;
     }
     if !zbuf.is_null() {
-        b = if !zbuf.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        b = if !zbuf.is_null() {
             php_event_buffer_fetch_object((*zbuf).value.obj as *mut zend_object)
         } else {
             ::core::ptr::null_mut::<php_event_buffer_t>()
@@ -2854,7 +2854,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_sendReplyChunk(
     } else {
         ::core::ptr::null_mut::<zval>()
     }
-        .is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        .is_null()
     {
         php_event_http_req_fetch_object(
             (*if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
@@ -2880,7 +2880,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_sendReplyChunk(
         return;
     }
     if !zbuf.is_null() {
-        b = if !zbuf.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        b = if !zbuf.is_null() {
             php_event_buffer_fetch_object((*zbuf).value.obj as *mut zend_object)
         } else {
             ::core::ptr::null_mut::<php_event_buffer_t>()
@@ -2914,7 +2914,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_sendReplyEnd(
     } else {
         ::core::ptr::null_mut::<zval>()
     }
-        .is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        .is_null()
     {
         php_event_http_req_fetch_object(
             (*if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
@@ -2971,7 +2971,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_sendReplyStart(
     } else {
         ::core::ptr::null_mut::<zval>()
     }
-        .is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        .is_null()
     {
         php_event_http_req_fetch_object(
             (*if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
@@ -3024,7 +3024,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_cancel(
     } else {
         ::core::ptr::null_mut::<zval>()
     }
-        .is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        .is_null()
     {
         php_event_http_req_fetch_object(
             (*if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
@@ -3088,7 +3088,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_addHeader(
     } else {
         ::core::ptr::null_mut::<zval>()
     }
-        .is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        .is_null()
     {
         php_event_http_req_fetch_object(
             (*if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
@@ -3147,7 +3147,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_clearHeaders(
     } else {
         ::core::ptr::null_mut::<zval>()
     }
-        .is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        .is_null()
     {
         php_event_http_req_fetch_object(
             (*if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
@@ -3206,7 +3206,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_removeHeader(
     } else {
         ::core::ptr::null_mut::<zval>()
     }
-        .is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        .is_null()
     {
         php_event_http_req_fetch_object(
             (*if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
@@ -3284,7 +3284,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_findHeader(
     } else {
         ::core::ptr::null_mut::<zval>()
     }
-        .is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        .is_null()
     {
         php_event_http_req_fetch_object(
             (*if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int

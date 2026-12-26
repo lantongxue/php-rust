@@ -99,8 +99,7 @@ pub unsafe extern "C" fn lzf_compress(
             op = op.offset(-((php_zend_type_core::value_is_zero(lit)) as ::core::ffi::c_int as isize));
             let mut current_block_33: u64;
             if ((maxlen > 16 as ::core::ffi::c_uint) as ::core::ffi::c_int
-                != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+                != 0 as ::core::ffi::c_int)
             {
                 len = len.wrapping_add(1);
                 if *ref_0.offset(len as isize) as ::core::ffi::c_int
@@ -287,7 +286,6 @@ pub unsafe extern "C" fn lzf_compress(
             ip = ip.offset(1);
         } else {
             if ((op >= out_end) as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 return 0 as ::core::ffi::c_uint;
             }

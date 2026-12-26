@@ -3376,7 +3376,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && ret.is_null()
     {
         return ret;
     }
@@ -3463,7 +3463,6 @@ unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
 #[inline(always)]
 unsafe extern "C" fn zval_get_string(mut op: *mut zval) -> *mut zend_string {
     return if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         zend_string_copy((*op).value.str_0 as *mut zend_string) as *mut zend_string
     } else {
@@ -5073,8 +5072,7 @@ unsafe extern "C" fn resolve_breakpoints_for_property_hooks(
         {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int))
         {
             prop_info = (*_z).value.ptr as *mut zend_property_info;
             if !(*prop_info).hooks.is_null() {
@@ -5134,8 +5132,7 @@ unsafe extern "C" fn resolve_breakpoints_for_class(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while _count > 0 as uint32_t {
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int))
         {
             function_op_array = (*_z).value.ptr as *mut zend_op_array;
             if (*function_op_array).type_0 as ::core::ffi::c_int
@@ -5200,8 +5197,7 @@ pub unsafe extern "C" fn xdebug_debugger_compile_file(mut op_array: *mut zend_op
         .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
     while _idx > 0 as uint32_t {
         _z = (_z as *mut ::core::ffi::c_char).offset(-(_size as isize)) as *mut zval;
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int))
         {
             function_op_array = (*_z).value.ptr as *mut zend_op_array;
             if _idx as size_t == xdebug_globals.globals.debugger.function_count {
@@ -5237,8 +5233,7 @@ pub unsafe extern "C" fn xdebug_debugger_compile_file(mut op_array: *mut zend_op
     while _idx_0 > 0 as uint32_t {
         _z_0 = (_z_0 as *mut ::core::ffi::c_char).offset(-(_size_0 as isize))
             as *mut zval;
-        if !((zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int))
         {
             class_entry = (*_z_0).value.ptr as *mut zend_class_entry;
             if _idx_0 as size_t == xdebug_globals.globals.debugger.class_count {

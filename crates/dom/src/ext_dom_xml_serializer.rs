@@ -1945,7 +1945,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2222,8 +2222,7 @@ unsafe extern "C" fn dom_xml_ns_prefix_map_destroy(mut map: *mut dom_xml_ns_pref
         {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             list = (*_z).value.ptr as *mut HashTable;
             if zend_gc_delref(&raw mut (*list).gc) == 0 as uint32_t {
@@ -2373,8 +2372,7 @@ unsafe extern "C" fn dom_xml_ns_prefix_map_add(
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 list = (*_z).value.ptr as *mut HashTable;
                 zend_gc_addref(&raw mut (*list).gc);
@@ -2480,8 +2478,7 @@ unsafe extern "C" fn dom_xml_ns_prefix_map_add(
             .arPacked
             .offset((*__ht_0).nNumUsed as isize);
         while _z_0 != _end_0 {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
             {
                 let mut val: *mut zval = _z_0;
                 (*val).value.zv = (*val).value.ptr as *mut zval;
@@ -2540,8 +2537,7 @@ unsafe extern "C" fn dom_prefix_in_candidate_list(
         .arPacked
         .offset((*__ht).nNumUsed as isize);
     while _z != _end {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             tmp = (*_z).value.ptr as *const ::core::ffi::c_char;
             if dom_xml_str_equals_treat_nulls_as_empty(tmp as *mut xmlChar, prefix) {
@@ -2675,7 +2671,6 @@ unsafe extern "C" fn dom_retrieve_a_preferred_prefix_string(
         _z = _z.offset(-1);
         _idx = _idx.wrapping_sub(1);
         if (php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             continue;
         }
@@ -2822,7 +2817,7 @@ unsafe extern "C" fn dom_xml_output_qname(
         if (xmlOutputBufferWriteString(
             out,
             (*qname).prefix as *const ::core::ffi::c_char,
-        ) < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        ) < 0 as ::core::ffi::c_int)
         {
             return -(1 as ::core::ffi::c_int);
         }
@@ -2831,7 +2826,7 @@ unsafe extern "C" fn dom_xml_output_qname(
             strlen(b":\0" as *const u8 as *const ::core::ffi::c_char)
                 as ::core::ffi::c_int,
             b":\0" as *const u8 as *const ::core::ffi::c_char,
-        ) < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        ) < 0 as ::core::ffi::c_int)
         {
             return -(1 as ::core::ffi::c_int);
         }
@@ -2865,7 +2860,7 @@ unsafe extern "C" fn dom_xml_common_text_serialization(
             content.offset_from(last_output) as ::core::ffi::c_long
                 as ::core::ffi::c_int,
             last_output,
-        ) < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        ) < 0 as ::core::ffi::c_int)
         {
             return -(1 as ::core::ffi::c_int);
         }
@@ -2876,8 +2871,7 @@ unsafe extern "C" fn dom_xml_common_text_serialization(
                     strlen(b"&amp;\0" as *const u8 as *const ::core::ffi::c_char)
                         as ::core::ffi::c_int,
                     b"&amp;\0" as *const u8 as *const ::core::ffi::c_char,
-                ) < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                ) < 0 as ::core::ffi::c_int)
                 {
                     return -(1 as ::core::ffi::c_int);
                 }
@@ -2888,8 +2882,7 @@ unsafe extern "C" fn dom_xml_common_text_serialization(
                     strlen(b"&lt;\0" as *const u8 as *const ::core::ffi::c_char)
                         as ::core::ffi::c_int,
                     b"&lt;\0" as *const u8 as *const ::core::ffi::c_char,
-                ) < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                ) < 0 as ::core::ffi::c_int)
                 {
                     return -(1 as ::core::ffi::c_int);
                 }
@@ -2900,8 +2893,7 @@ unsafe extern "C" fn dom_xml_common_text_serialization(
                     strlen(b"&gt;\0" as *const u8 as *const ::core::ffi::c_char)
                         as ::core::ffi::c_int,
                     b"&gt;\0" as *const u8 as *const ::core::ffi::c_char,
-                ) < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                ) < 0 as ::core::ffi::c_int)
                 {
                     return -(1 as ::core::ffi::c_int);
                 }
@@ -2912,8 +2904,7 @@ unsafe extern "C" fn dom_xml_common_text_serialization(
                     strlen(b"&quot;\0" as *const u8 as *const ::core::ffi::c_char)
                         as ::core::ffi::c_int,
                     b"&quot;\0" as *const u8 as *const ::core::ffi::c_char,
-                ) < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                ) < 0 as ::core::ffi::c_int)
                 {
                     return -(1 as ::core::ffi::c_int);
                 }
@@ -2924,8 +2915,7 @@ unsafe extern "C" fn dom_xml_common_text_serialization(
                     strlen(b"&#9;\0" as *const u8 as *const ::core::ffi::c_char)
                         as ::core::ffi::c_int,
                     b"&#9;\0" as *const u8 as *const ::core::ffi::c_char,
-                ) < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                ) < 0 as ::core::ffi::c_int)
                 {
                     return -(1 as ::core::ffi::c_int);
                 }
@@ -2936,8 +2926,7 @@ unsafe extern "C" fn dom_xml_common_text_serialization(
                     strlen(b"&#10;\0" as *const u8 as *const ::core::ffi::c_char)
                         as ::core::ffi::c_int,
                     b"&#10;\0" as *const u8 as *const ::core::ffi::c_char,
-                ) < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                ) < 0 as ::core::ffi::c_int)
                 {
                     return -(1 as ::core::ffi::c_int);
                 }
@@ -2948,8 +2937,7 @@ unsafe extern "C" fn dom_xml_common_text_serialization(
                     strlen(b"&#13;\0" as *const u8 as *const ::core::ffi::c_char)
                         as ::core::ffi::c_int,
                     b"&#13;\0" as *const u8 as *const ::core::ffi::c_char,
-                ) < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                ) < 0 as ::core::ffi::c_int)
                 {
                     return -(1 as ::core::ffi::c_int);
                 }
@@ -3002,7 +2990,6 @@ unsafe extern "C" fn dom_xml_serialize_text_node(
 ) -> ::core::ffi::c_int {
     if php_zend_type_core::value_is_nonzero(require_well_formed as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present((*text).content.is_null()) {
         if (dom_xml_check_char_production((*text).content) < 0 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             return -(1 as ::core::ffi::c_int);
         }
@@ -3028,7 +3015,7 @@ unsafe extern "C" fn dom_xml_serialize_attribute_node_value(
     mut attr: xmlAttrPtr,
 ) -> ::core::ffi::c_int {
     if (xmlOutputBufferWriteString(out, (*attr).name as *const ::core::ffi::c_char)
-        < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        < 0 as ::core::ffi::c_int)
     {
         return -(1 as ::core::ffi::c_int);
     }
@@ -3037,7 +3024,7 @@ unsafe extern "C" fn dom_xml_serialize_attribute_node_value(
         strlen(b"=\"\0" as *const u8 as *const ::core::ffi::c_char)
             as ::core::ffi::c_int,
         b"=\"\0" as *const u8 as *const ::core::ffi::c_char,
-    ) < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    ) < 0 as ::core::ffi::c_int)
     {
         return -(1 as ::core::ffi::c_int);
     }
@@ -3051,8 +3038,7 @@ unsafe extern "C" fn dom_xml_serialize_attribute_node_value(
                     out,
                     (*child).content as *const ::core::ffi::c_char,
                     true,
-                ) < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                ) < 0 as ::core::ffi::c_int)
                 {
                     return -(1 as ::core::ffi::c_int);
                 }
@@ -3065,8 +3051,7 @@ unsafe extern "C" fn dom_xml_serialize_attribute_node_value(
                 strlen(b"&\0" as *const u8 as *const ::core::ffi::c_char)
                     as ::core::ffi::c_int,
                 b"&\0" as *const u8 as *const ::core::ffi::c_char,
-            ) < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            ) < 0 as ::core::ffi::c_int)
             {
                 return -(1 as ::core::ffi::c_int);
             }
@@ -3074,8 +3059,7 @@ unsafe extern "C" fn dom_xml_serialize_attribute_node_value(
                 out,
                 (*child).name as *const ::core::ffi::c_char,
                 true,
-            ) < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            ) < 0 as ::core::ffi::c_int)
             {
                 return -(1 as ::core::ffi::c_int);
             }
@@ -3084,8 +3068,7 @@ unsafe extern "C" fn dom_xml_serialize_attribute_node_value(
                 strlen(b";\0" as *const u8 as *const ::core::ffi::c_char)
                     as ::core::ffi::c_int,
                 b";\0" as *const u8 as *const ::core::ffi::c_char,
-            ) < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            ) < 0 as ::core::ffi::c_int)
             {
                 return -(1 as ::core::ffi::c_int);
             }
@@ -3122,7 +3105,7 @@ unsafe extern "C" fn dom_xml_serialize_attribute_node(
         if (xmlOutputBufferWriteString(
             out,
             (*(*attr).ns).prefix as *const ::core::ffi::c_char,
-        ) < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        ) < 0 as ::core::ffi::c_int)
         {
             return -(1 as ::core::ffi::c_int);
         }
@@ -3131,7 +3114,7 @@ unsafe extern "C" fn dom_xml_serialize_attribute_node(
             strlen(b":\0" as *const u8 as *const ::core::ffi::c_char)
                 as ::core::ffi::c_int,
             b":\0" as *const u8 as *const ::core::ffi::c_char,
-        ) < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        ) < 0 as ::core::ffi::c_int)
         {
             return -(1 as ::core::ffi::c_int);
         }
@@ -3147,7 +3130,6 @@ unsafe extern "C" fn dom_xml_serialize_comment_node(
         let mut ptr: *const xmlChar = (*comment).content;
         if php_zend_type_core::ptr_is_present(ptr.is_null()) {
             if (dom_xml_check_char_production(ptr) < 0 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 return -(1 as ::core::ffi::c_int);
             }
@@ -3173,7 +3155,7 @@ unsafe extern "C" fn dom_xml_serialize_comment_node(
         strlen(b"<!--\0" as *const u8 as *const ::core::ffi::c_char)
             as ::core::ffi::c_int,
         b"<!--\0" as *const u8 as *const ::core::ffi::c_char,
-    ) < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    ) < 0 as ::core::ffi::c_int)
     {
         return -(1 as ::core::ffi::c_int);
     }
@@ -3181,7 +3163,7 @@ unsafe extern "C" fn dom_xml_serialize_comment_node(
         if (xmlOutputBufferWriteString(
             out,
             (*comment).content as *const ::core::ffi::c_char,
-        ) < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        ) < 0 as ::core::ffi::c_int)
         {
             return -(1 as ::core::ffi::c_int);
         }
@@ -3209,7 +3191,6 @@ unsafe extern "C" fn dom_xml_serialize_processing_instruction(
         }
         if php_zend_type_core::ptr_is_present((*pi).content.is_null()) {
             if (dom_xml_check_char_production((*pi).content) < 0 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 return -(1 as ::core::ffi::c_int);
             }
@@ -3227,12 +3208,12 @@ unsafe extern "C" fn dom_xml_serialize_processing_instruction(
         out,
         strlen(b"<?\0" as *const u8 as *const ::core::ffi::c_char) as ::core::ffi::c_int,
         b"<?\0" as *const u8 as *const ::core::ffi::c_char,
-    ) < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    ) < 0 as ::core::ffi::c_int)
     {
         return -(1 as ::core::ffi::c_int);
     }
     if (xmlOutputBufferWriteString(out, (*pi).name as *const ::core::ffi::c_char)
-        < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        < 0 as ::core::ffi::c_int)
     {
         return -(1 as ::core::ffi::c_int);
     }
@@ -3240,13 +3221,13 @@ unsafe extern "C" fn dom_xml_serialize_processing_instruction(
         out,
         strlen(b" \0" as *const u8 as *const ::core::ffi::c_char) as ::core::ffi::c_int,
         b" \0" as *const u8 as *const ::core::ffi::c_char,
-    ) < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    ) < 0 as ::core::ffi::c_int)
     {
         return -(1 as ::core::ffi::c_int);
     }
     if php_zend_type_core::ptr_is_present((*pi).content.is_null()) {
         if (xmlOutputBufferWriteString(out, (*pi).content as *const ::core::ffi::c_char)
-            < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            < 0 as ::core::ffi::c_int)
         {
             return -(1 as ::core::ffi::c_int);
         }
@@ -3266,7 +3247,7 @@ unsafe extern "C" fn dom_xml_serialize_cdata_section_node(
         strlen(b"<![CDATA[\0" as *const u8 as *const ::core::ffi::c_char)
             as ::core::ffi::c_int,
         b"<![CDATA[\0" as *const u8 as *const ::core::ffi::c_char,
-    ) < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    ) < 0 as ::core::ffi::c_int)
     {
         return -(1 as ::core::ffi::c_int);
     }
@@ -3274,7 +3255,7 @@ unsafe extern "C" fn dom_xml_serialize_cdata_section_node(
         if (xmlOutputBufferWriteString(
             out,
             (*cdata).content as *const ::core::ffi::c_char,
-        ) < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        ) < 0 as ::core::ffi::c_int)
         {
             return -(1 as ::core::ffi::c_int);
         }
@@ -3508,8 +3489,7 @@ unsafe extern "C" fn dom_xml_serialize_attributes(
                     strlen(b" xmlns:\0" as *const u8 as *const ::core::ffi::c_char)
                         as ::core::ffi::c_int,
                     b" xmlns:\0" as *const u8 as *const ::core::ffi::c_char,
-                ) < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                ) < 0 as ::core::ffi::c_int)
                 {
                     current_block = 4540680201270246145;
                     break;
@@ -3517,8 +3497,7 @@ unsafe extern "C" fn dom_xml_serialize_attributes(
                 if (xmlOutputBufferWriteString(
                     out,
                     candidate_prefix as *const ::core::ffi::c_char,
-                ) < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                ) < 0 as ::core::ffi::c_int)
                 {
                     current_block = 4540680201270246145;
                     break;
@@ -3528,8 +3507,7 @@ unsafe extern "C" fn dom_xml_serialize_attributes(
                     strlen(b"=\"\0" as *const u8 as *const ::core::ffi::c_char)
                         as ::core::ffi::c_int,
                     b"=\"\0" as *const u8 as *const ::core::ffi::c_char,
-                ) < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                ) < 0 as ::core::ffi::c_int)
                 {
                     current_block = 4540680201270246145;
                     break;
@@ -3538,8 +3516,7 @@ unsafe extern "C" fn dom_xml_serialize_attributes(
                     out,
                     attribute_namespace as *const ::core::ffi::c_char,
                     true,
-                ) < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                ) < 0 as ::core::ffi::c_int)
                 {
                     current_block = 4540680201270246145;
                     break;
@@ -3549,8 +3526,7 @@ unsafe extern "C" fn dom_xml_serialize_attributes(
                     strlen(b"\"\0" as *const u8 as *const ::core::ffi::c_char)
                         as ::core::ffi::c_int,
                     b"\"\0" as *const u8 as *const ::core::ffi::c_char,
-                ) < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                ) < 0 as ::core::ffi::c_int)
                 {
                     current_block = 4540680201270246145;
                     break;
@@ -3569,8 +3545,7 @@ unsafe extern "C" fn dom_xml_serialize_attributes(
                     strlen(b" \0" as *const u8 as *const ::core::ffi::c_char)
                         as ::core::ffi::c_int,
                     b" \0" as *const u8 as *const ::core::ffi::c_char,
-                ) < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                ) < 0 as ::core::ffi::c_int)
                 {
                     current_block = 4540680201270246145;
                     break;
@@ -3661,7 +3636,7 @@ unsafe extern "C" fn dom_xml_output_indents(
         out,
         strlen(b"\n\0" as *const u8 as *const ::core::ffi::c_char) as ::core::ffi::c_int,
         b"\n\0" as *const u8 as *const ::core::ffi::c_char,
-    ) < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    ) < 0 as ::core::ffi::c_int)
     {
         return -(1 as ::core::ffi::c_int);
     }
@@ -3672,7 +3647,7 @@ unsafe extern "C" fn dom_xml_output_indents(
             strlen(b"  \0" as *const u8 as *const ::core::ffi::c_char)
                 as ::core::ffi::c_int,
             b"  \0" as *const u8 as *const ::core::ffi::c_char,
-        ) < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        ) < 0 as ::core::ffi::c_int)
         {
             return -(1 as ::core::ffi::c_int);
         }
@@ -3704,7 +3679,7 @@ unsafe extern "C" fn dom_xml_serialize_element_node(
         (*ctx).out,
         strlen(b"<\0" as *const u8 as *const ::core::ffi::c_char) as ::core::ffi::c_int,
         b"<\0" as *const u8 as *const ::core::ffi::c_char,
-    ) < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    ) < 0 as ::core::ffi::c_int)
     {
         return -(1 as ::core::ffi::c_int);
     }
@@ -3768,7 +3743,7 @@ unsafe extern "C" fn dom_xml_serialize_element_node(
             qualified_name.name = (*element).name;
         }
         if (dom_xml_output_qname((*ctx).out, &raw mut qualified_name)
-            < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            < 0 as ::core::ffi::c_int)
         {
             current_block = 6804055127596479137;
         } else {
@@ -4007,8 +3982,7 @@ unsafe extern "C" fn dom_xml_serialize_element_node(
                 prefix_index,
                 ignore_namespace_definition_attribute,
                 require_well_formed,
-            ) < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            ) < 0 as ::core::ffi::c_int))
             {
                 if php_zend_type_core::ptr_is_absent((*element).children.is_null()) {
                     let mut saveNoEmptyTags: ::core::ffi::c_int = *__xmlSaveNoEmptyTags();
@@ -4355,7 +4329,7 @@ unsafe extern "C" fn dom_xml_serializing_a_document_fragment_node(
             prefix_index,
             indent,
             require_well_formed,
-        ) < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        ) < 0 as ::core::ffi::c_int)
         {
             return -(1 as ::core::ffi::c_int);
         }
@@ -4381,7 +4355,6 @@ unsafe extern "C" fn dom_xml_serializing_a_document_node(
     declaration_doc.last = ::core::ptr::null_mut::<_xmlNode>();
     declaration_doc.children = declaration_doc.last;
     if (xmlSaveDoc((*ctx).ctxt, &raw mut declaration_doc) < 0 as ::core::ffi::c_long)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return -(1 as ::core::ffi::c_int);
     }
@@ -4400,7 +4373,7 @@ unsafe extern "C" fn dom_xml_serializing_a_document_node(
             prefix_index,
             indent,
             require_well_formed,
-        ) < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        ) < 0 as ::core::ffi::c_int)
         {
             return -(1 as ::core::ffi::c_int);
         }
@@ -4421,8 +4394,7 @@ unsafe extern "C" fn dom_xml_serialization_algorithm(
     mut indent: ::core::ffi::c_int,
     mut require_well_formed: bool,
 ) -> ::core::ffi::c_int {
-    if dom_xml_serialize_check_stack_limit() as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+    if dom_xml_serialize_check_stack_limit()
     {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -4478,17 +4450,14 @@ unsafe extern "C" fn dom_xml_serialization_algorithm(
         2 => return dom_xml_serialize_attribute_node((*ctx).out, node),
         _ => {
             if (xmlOutputBufferFlush((*ctx).out) < 0 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 return -(1 as ::core::ffi::c_int);
             }
             if (xmlSaveTree((*ctx).ctxt, node) < 0 as ::core::ffi::c_long)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 return -(1 as ::core::ffi::c_int);
             }
             if (xmlSaveFlush((*ctx).ctxt) < 0 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 return -(1 as ::core::ffi::c_int);
             }

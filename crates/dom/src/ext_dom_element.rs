@@ -1938,7 +1938,6 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
     mut frameless: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.str_0 as *mut zend_string;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -1992,16 +1991,13 @@ unsafe extern "C" fn zend_parse_arg_object(
     mut check_null: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
         && (php_zend_type_core::ptr_is_absent(ce.is_null())
             || (instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int
-                != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+                != 0 as ::core::ffi::c_int))
     {
         *dest = arg;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<zval>();
     } else {
@@ -2341,7 +2337,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2910,7 +2906,7 @@ pub unsafe extern "C" fn zim_DOMElement_getAttribute(
                     &raw mut name_len,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -3180,7 +3176,7 @@ pub unsafe extern "C" fn zim_DOMElement_setAttribute(
                     &raw mut name_len,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -3191,8 +3187,7 @@ pub unsafe extern "C" fn zim_DOMElement_setAttribute(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_70 = 3736434875406665187;
                         } else {
@@ -3212,7 +3207,7 @@ pub unsafe extern "C" fn zim_DOMElement_setAttribute(
                                 &raw mut value_len,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -3524,7 +3519,7 @@ unsafe extern "C" fn dom_deep_ns_redef(
                             .wrapping_mul(2 as usize)
                             .wrapping_div(
                                 ::core::mem::size_of::<dom_deep_ns_redef_item>() as usize,
-                            )) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            ))
                     {
                         break 's_13;
                     }
@@ -3748,7 +3743,7 @@ pub unsafe extern "C" fn zim_DOMElement_getAttributeNode(
                     &raw mut name_len,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -3975,7 +3970,7 @@ unsafe extern "C" fn dom_element_remove_attribute_node(
                     &raw mut node,
                     node_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(node_ce.is_null()) {
                         _error = &raw mut (*(*node_ce).name).val
@@ -5396,8 +5391,7 @@ pub unsafe extern "C" fn zim_DOMElement_after(
         let mut _num_varargs: uint32_t = _num_args
             .wrapping_sub(_i)
             .wrapping_sub(0 as uint32_t);
-        if (php_zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (php_zend_type_core::value_is_positive(_num_varargs))
         {
             args = _real_arg.offset(1 as ::core::ffi::c_int as isize);
             argc = _num_varargs;
@@ -5409,7 +5403,6 @@ pub unsafe extern "C" fn zim_DOMElement_after(
         }
         if ((*execute_data).This.u1.type_info
             & ((1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int) as uint32_t != 0)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             _error_code = ZPP_ERROR_UNEXPECTED_EXTRA_NAMED;
         }
@@ -5471,8 +5464,7 @@ pub unsafe extern "C" fn zim_DOMElement_before(
         let mut _num_varargs: uint32_t = _num_args
             .wrapping_sub(_i)
             .wrapping_sub(0 as uint32_t);
-        if (php_zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (php_zend_type_core::value_is_positive(_num_varargs))
         {
             args = _real_arg.offset(1 as ::core::ffi::c_int as isize);
             argc = _num_varargs;
@@ -5484,7 +5476,6 @@ pub unsafe extern "C" fn zim_DOMElement_before(
         }
         if ((*execute_data).This.u1.type_info
             & ((1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int) as uint32_t != 0)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             _error_code = ZPP_ERROR_UNEXPECTED_EXTRA_NAMED;
         }
@@ -5546,8 +5537,7 @@ pub unsafe extern "C" fn zim_DOMElement_append(
         let mut _num_varargs: uint32_t = _num_args
             .wrapping_sub(_i)
             .wrapping_sub(0 as uint32_t);
-        if (php_zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (php_zend_type_core::value_is_positive(_num_varargs))
         {
             args = _real_arg.offset(1 as ::core::ffi::c_int as isize);
             argc = _num_varargs;
@@ -5559,7 +5549,6 @@ pub unsafe extern "C" fn zim_DOMElement_append(
         }
         if ((*execute_data).This.u1.type_info
             & ((1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int) as uint32_t != 0)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             _error_code = ZPP_ERROR_UNEXPECTED_EXTRA_NAMED;
         }
@@ -5621,8 +5610,7 @@ pub unsafe extern "C" fn zim_DOMElement_prepend(
         let mut _num_varargs: uint32_t = _num_args
             .wrapping_sub(_i)
             .wrapping_sub(0 as uint32_t);
-        if (php_zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (php_zend_type_core::value_is_positive(_num_varargs))
         {
             args = _real_arg.offset(1 as ::core::ffi::c_int as isize);
             argc = _num_varargs;
@@ -5634,7 +5622,6 @@ pub unsafe extern "C" fn zim_DOMElement_prepend(
         }
         if ((*execute_data).This.u1.type_info
             & ((1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int) as uint32_t != 0)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             _error_code = ZPP_ERROR_UNEXPECTED_EXTRA_NAMED;
         }
@@ -5696,8 +5683,7 @@ pub unsafe extern "C" fn zim_DOMElement_replaceWith(
         let mut _num_varargs: uint32_t = _num_args
             .wrapping_sub(_i)
             .wrapping_sub(0 as uint32_t);
-        if (php_zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (php_zend_type_core::value_is_positive(_num_varargs))
         {
             args = _real_arg.offset(1 as ::core::ffi::c_int as isize);
             argc = _num_varargs;
@@ -5709,7 +5695,6 @@ pub unsafe extern "C" fn zim_DOMElement_replaceWith(
         }
         if ((*execute_data).This.u1.type_info
             & ((1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int) as uint32_t != 0)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             _error_code = ZPP_ERROR_UNEXPECTED_EXTRA_NAMED;
         }
@@ -5771,8 +5756,7 @@ pub unsafe extern "C" fn zim_DOMElement_replaceChildren(
         let mut _num_varargs: uint32_t = _num_args
             .wrapping_sub(_i)
             .wrapping_sub(0 as uint32_t);
-        if (php_zend_type_core::value_is_positive(_num_varargs)) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (php_zend_type_core::value_is_positive(_num_varargs))
         {
             args = _real_arg.offset(1 as ::core::ffi::c_int as isize);
             argc = _num_varargs;
@@ -5784,7 +5768,6 @@ pub unsafe extern "C" fn zim_DOMElement_replaceChildren(
         }
         if ((*execute_data).This.u1.type_info
             & ((1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int) as uint32_t != 0)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             _error_code = ZPP_ERROR_UNEXPECTED_EXTRA_NAMED;
         }
@@ -6092,7 +6075,7 @@ pub unsafe extern "C" fn zim_Dom_Element_insertAdjacentElement(
                     &raw mut where_zv,
                     dom_adjacent_position_class_entry,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(dom_adjacent_position_class_entry.is_null()) {
                         _error = &raw mut (*(*dom_adjacent_position_class_entry).name)
@@ -6113,8 +6096,7 @@ pub unsafe extern "C" fn zim_Dom_Element_insertAdjacentElement(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_74 = 993425571616822999;
                         } else {
@@ -6133,7 +6115,7 @@ pub unsafe extern "C" fn zim_Dom_Element_insertAdjacentElement(
                                 &raw mut element_zval,
                                 dom_modern_element_class_entry,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 if php_zend_type_core::ptr_is_present(dom_modern_element_class_entry.is_null()) {
                                     _error = &raw mut (*(*dom_modern_element_class_entry).name)
@@ -6199,7 +6181,7 @@ unsafe extern "C" fn dom_element_insert_adjacent_text(
     }
     thisp = (*((*this_intern).ptr as *mut php_libxml_node_ptr)).node;
     if (((*data).len > 2147483647 as ::core::ffi::c_int as size_t) as ::core::ffi::c_int
-        as ::core::ffi::c_long != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        as ::core::ffi::c_long != 0)
     {
         zend_argument_value_error(
             2 as uint32_t,
@@ -6295,7 +6277,7 @@ pub unsafe extern "C" fn zim_Dom_Element_insertAdjacentText(
                     &raw mut where_zv,
                     dom_adjacent_position_class_entry,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(dom_adjacent_position_class_entry.is_null()) {
                         _error = &raw mut (*(*dom_adjacent_position_class_entry).name)
@@ -6316,8 +6298,7 @@ pub unsafe extern "C" fn zim_Dom_Element_insertAdjacentText(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_72 = 5793491756164225964;
                         } else {
@@ -6336,7 +6317,7 @@ pub unsafe extern "C" fn zim_Dom_Element_insertAdjacentText(
                                 &raw mut data,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -6427,7 +6408,7 @@ pub unsafe extern "C" fn zim_Dom_Element_insertAdjacentHTML(
                     &raw mut where_zv,
                     dom_adjacent_position_class_entry,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(dom_adjacent_position_class_entry.is_null()) {
                         _error = &raw mut (*(*dom_adjacent_position_class_entry).name)
@@ -6448,8 +6429,7 @@ pub unsafe extern "C" fn zim_Dom_Element_insertAdjacentHTML(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_72 = 726525485109251713;
                         } else {
@@ -6468,7 +6448,7 @@ pub unsafe extern "C" fn zim_Dom_Element_insertAdjacentHTML(
                                 &raw mut string,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -6792,7 +6772,7 @@ unsafe extern "C" fn php_dom_dispatch_query_selector(
                     &raw mut selectors_str,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -6900,7 +6880,7 @@ pub unsafe extern "C" fn zim_Dom_Element_matches(
                     &raw mut selectors_str,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -6990,7 +6970,7 @@ pub unsafe extern "C" fn zim_Dom_Element_closest(
                     &raw mut selectors_str,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -7183,8 +7163,7 @@ unsafe extern "C" fn dom_element_get_in_scope_namespace_info(
         {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             prefix_0 = (*_p).key as *mut zend_string;
             ns_0 = (*_z).value.ptr as xmlNsPtr;
@@ -7413,7 +7392,7 @@ pub unsafe extern "C" fn zim_Dom_Element_rename(
                     &raw mut namespace_uri,
                     true,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if true {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -7424,8 +7403,7 @@ pub unsafe extern "C" fn zim_Dom_Element_rename(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_70 = 9437375157805982253;
                         } else {
@@ -7444,7 +7422,7 @@ pub unsafe extern "C" fn zim_Dom_Element_rename(
                                 &raw mut qualified_name,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int

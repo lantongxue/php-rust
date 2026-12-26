@@ -1129,16 +1129,13 @@ unsafe extern "C" fn zend_parse_arg_object(
     mut check_null: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
         && (ce.is_null()
             || (instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int
-                != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+                != 0 as ::core::ffi::c_int))
     {
         *dest = arg;
     } else if check_null as ::core::ffi::c_int != 0
         && (zval_get_type(arg) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<zval>();
     } else {
@@ -1154,7 +1151,6 @@ unsafe extern "C" fn zend_parse_arg_zval_deref(
 ) {
     *dest = if check_null as ::core::ffi::c_int != 0
         && (zval_get_type(arg) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         ::core::ptr::null_mut::<zval>()
     } else {
@@ -1177,7 +1173,6 @@ unsafe extern "C" fn zend_object_release(mut obj: *mut zend_object) {
         & (0xfffffc00 as uint32_t
             | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int)
                 << 0 as ::core::ffi::c_int) as uint32_t) == 0 as uint32_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         gc_possible_root(obj as *mut zend_refcounted);
     }
@@ -1199,7 +1194,7 @@ pub const EVDNS_BASE_NAMESERVERS_NO_DEFAULT: ::core::ffi::c_int = 0x10000
 unsafe extern "C" fn php_event_base_fetch_object(
     mut obj: *mut zend_object,
 ) -> *mut php_event_base_t {
-    return if !obj.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    return if !obj.is_null() {
         (obj as *mut ::core::ffi::c_char).offset(-(32 as ::core::ffi::c_ulong as isize))
             as *mut php_event_base_t
     } else {
@@ -1210,7 +1205,7 @@ unsafe extern "C" fn php_event_base_fetch_object(
 unsafe extern "C" fn php_event_dns_base_fetch_object(
     mut obj: *mut zend_object,
 ) -> *mut php_event_dns_base_t {
-    return if !obj.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    return if !obj.is_null() {
         (obj as *mut ::core::ffi::c_char).offset(-(24 as ::core::ffi::c_ulong as isize))
             as *mut php_event_dns_base_t
     } else {
@@ -1271,8 +1266,8 @@ pub unsafe extern "C" fn zim_EventDnsBase___construct(
     let mut _optional: bool = 0 as ::core::ffi::c_int != 0;
     let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
     let mut current_block_71: u64;
-    if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    if (_num_args < _min_num_args)
+        || (_num_args > _max_num_args)
     {
         if _flags & ZEND_PARSE_PARAMS_QUIET == 0 {
             zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -1286,7 +1281,7 @@ pub unsafe extern "C" fn zim_EventDnsBase___construct(
             );
         _i = _i.wrapping_add(1);
         if _optional {
-            if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if (_i > _num_args) {
                 current_block_71 = 10809827304263610514;
             } else {
                 current_block_71 = 5601891728916014340;
@@ -1304,7 +1299,7 @@ pub unsafe extern "C" fn zim_EventDnsBase___construct(
                     &raw mut zbase,
                     php_event_base_ce,
                     0 as ::core::ffi::c_int != 0,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if !php_event_base_ce.is_null() {
                         _error = &raw mut (*(*php_event_base_ce).name).val
@@ -1325,8 +1320,7 @@ pub unsafe extern "C" fn zim_EventDnsBase___construct(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_71 = 10809827304263610514;
                         } else {
@@ -1359,7 +1353,7 @@ pub unsafe extern "C" fn zim_EventDnsBase___construct(
         }
         return;
     }
-    base = if !zbase.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    base = if !zbase.is_null() {
         php_event_base_fetch_object((*zbase).value.obj as *mut zend_object)
     } else {
         ::core::ptr::null_mut::<php_event_base_t>()
@@ -1371,7 +1365,7 @@ pub unsafe extern "C" fn zim_EventDnsBase___construct(
     } else {
         ::core::ptr::null_mut::<zval>()
     }
-        .is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        .is_null()
     {
         php_event_dns_base_fetch_object(
             (*if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
@@ -1477,7 +1471,7 @@ pub unsafe extern "C" fn zim_EventDnsBase_parseResolvConf(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    dnsb = if !zdns_base.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    dnsb = if !zdns_base.is_null() {
         php_event_dns_base_fetch_object((*zdns_base).value.obj as *mut zend_object)
     } else {
         ::core::ptr::null_mut::<php_event_dns_base_t>()
@@ -1572,7 +1566,7 @@ pub unsafe extern "C" fn zim_EventDnsBase_addNameserverIp(
     {
         return;
     }
-    dnsb = if !zdns_base.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    dnsb = if !zdns_base.is_null() {
         php_event_dns_base_fetch_object((*zdns_base).value.obj as *mut zend_object)
     } else {
         ::core::ptr::null_mut::<php_event_dns_base_t>()
@@ -1611,7 +1605,7 @@ pub unsafe extern "C" fn zim_EventDnsBase_loadHosts(
     {
         return;
     }
-    dnsb = if !zdns_base.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    dnsb = if !zdns_base.is_null() {
         php_event_dns_base_fetch_object((*zdns_base).value.obj as *mut zend_object)
     } else {
         ::core::ptr::null_mut::<php_event_dns_base_t>()
@@ -1648,7 +1642,7 @@ pub unsafe extern "C" fn zim_EventDnsBase_clearSearch(
     {
         return;
     }
-    dnsb = if !zdns_base.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    dnsb = if !zdns_base.is_null() {
         php_event_dns_base_fetch_object((*zdns_base).value.obj as *mut zend_object)
     } else {
         ::core::ptr::null_mut::<php_event_dns_base_t>()
@@ -1683,7 +1677,7 @@ pub unsafe extern "C" fn zim_EventDnsBase_addSearch(
     {
         return;
     }
-    dnsb = if !zdns_base.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    dnsb = if !zdns_base.is_null() {
         php_event_dns_base_fetch_object((*zdns_base).value.obj as *mut zend_object)
     } else {
         ::core::ptr::null_mut::<php_event_dns_base_t>()
@@ -1714,7 +1708,7 @@ pub unsafe extern "C" fn zim_EventDnsBase_setSearchNdots(
     {
         return;
     }
-    dnsb = if !zdns_base.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    dnsb = if !zdns_base.is_null() {
         php_event_dns_base_fetch_object((*zdns_base).value.obj as *mut zend_object)
     } else {
         ::core::ptr::null_mut::<php_event_dns_base_t>()
@@ -1755,7 +1749,7 @@ pub unsafe extern "C" fn zim_EventDnsBase_setOption(
     {
         return;
     }
-    dnsb = if !zdns_base.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    dnsb = if !zdns_base.is_null() {
         php_event_dns_base_fetch_object((*zdns_base).value.obj as *mut zend_object)
     } else {
         ::core::ptr::null_mut::<php_event_dns_base_t>()
@@ -1792,7 +1786,7 @@ pub unsafe extern "C" fn zim_EventDnsBase_countNameservers(
     {
         return;
     }
-    dnsb = if !zdns_base.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    dnsb = if !zdns_base.is_null() {
         php_event_dns_base_fetch_object((*zdns_base).value.obj as *mut zend_object)
     } else {
         ::core::ptr::null_mut::<php_event_dns_base_t>()

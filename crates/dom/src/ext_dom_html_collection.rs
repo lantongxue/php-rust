@@ -1433,7 +1433,6 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
     mut frameless: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.str_0 as *mut zend_string;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -1623,7 +1622,7 @@ pub unsafe extern "C" fn zim_Dom_HTMLCollection_namedItem(
                     &raw mut key,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -1667,7 +1666,6 @@ pub unsafe extern "C" fn dom_html_collection_read_dimension(
     let mut index: dom_nodelist_dimension_index = dom_modern_nodelist_get_index(offset);
     if (index.type_0 as ::core::ffi::c_uint
         == DOM_NODELIST_DIM_ILLEGAL as ::core::ffi::c_int as ::core::ffi::c_uint)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         zend_illegal_container_offset((*(*object).ce).name, offset, type_0);
         return ::core::ptr::null_mut::<zval>();
@@ -1697,7 +1695,6 @@ pub unsafe extern "C" fn dom_html_collection_has_dimension(
     let mut index: dom_nodelist_dimension_index = dom_modern_nodelist_get_index(member);
     if (index.type_0 as ::core::ffi::c_uint
         == DOM_NODELIST_DIM_ILLEGAL as ::core::ffi::c_int as ::core::ffi::c_uint)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         zend_illegal_container_offset((*(*object).ce).name, member, BP_VAR_IS);
         return 0 as ::core::ffi::c_int;

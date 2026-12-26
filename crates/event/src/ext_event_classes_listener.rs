@@ -1638,7 +1638,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && ret.is_null()
     {
         return ret;
     }
@@ -1698,7 +1698,6 @@ unsafe extern "C" fn zend_object_release(mut obj: *mut zend_object) {
         & (0xfffffc00 as uint32_t
             | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int)
                 << 0 as ::core::ffi::c_int) as uint32_t) == 0 as uint32_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         gc_possible_root(obj as *mut zend_refcounted);
     }
@@ -1774,7 +1773,7 @@ unsafe extern "C" fn php_event_replace_zval(mut zdst: *mut zval, mut zsrc: *mut 
 unsafe extern "C" fn php_event_base_fetch_object(
     mut obj: *mut zend_object,
 ) -> *mut php_event_base_t {
-    return if !obj.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    return if !obj.is_null() {
         (obj as *mut ::core::ffi::c_char).offset(-(32 as ::core::ffi::c_ulong as isize))
             as *mut php_event_base_t
     } else {
@@ -1785,7 +1784,7 @@ unsafe extern "C" fn php_event_base_fetch_object(
 unsafe extern "C" fn php_event_listener_fetch_object(
     mut obj: *mut zend_object,
 ) -> *mut php_event_listener_t {
-    return if !obj.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    return if !obj.is_null() {
         (obj as *mut ::core::ffi::c_char).offset(-(168 as ::core::ffi::c_ulong as isize))
             as *mut php_event_listener_t
     } else {
@@ -1921,11 +1920,10 @@ unsafe extern "C" fn event_listener_func_call_cleanup(
 ) {
     let mut cleanup_data: *mut php_event_listener_cb_cleanup = data
         as *mut php_event_listener_cb_cleanup;
-    if cleanup_data.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if cleanup_data.is_null() {
         return;
     }
-    if (*cleanup_data).listener.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+    if (*cleanup_data).listener.is_null()
     {
         return;
     }
@@ -2252,7 +2250,7 @@ pub unsafe extern "C" fn zim_EventListener___construct(
     {
         return;
     }
-    base = if !zbase.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    base = if !zbase.is_null() {
         php_event_base_fetch_object((*zbase).value.obj as *mut zend_object)
     } else {
         ::core::ptr::null_mut::<php_event_base_t>()
@@ -2306,7 +2304,7 @@ pub unsafe extern "C" fn zim_EventListener___construct(
             );
             return;
         }
-        l = if !zself.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        l = if !zself.is_null() {
             php_event_listener_fetch_object((*zself).value.obj as *mut zend_object)
         } else {
             ::core::ptr::null_mut::<php_event_listener_t>()
@@ -2338,7 +2336,7 @@ pub unsafe extern "C" fn zim_EventListener___construct(
         if flags & !LEV_OPT_LEAVE_SOCKETS_BLOCKING as zend_long != 0 {
             evutil_make_socket_nonblocking(fd);
         }
-        l = if !zself.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        l = if !zself.is_null() {
             php_event_listener_fetch_object((*zself).value.obj as *mut zend_object)
         } else {
             ::core::ptr::null_mut::<php_event_listener_t>()
@@ -2430,7 +2428,7 @@ pub unsafe extern "C" fn zim_EventListener_free(
     {
         return;
     }
-    l = if !self_0.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    l = if !self_0.is_null() {
         php_event_listener_fetch_object((*self_0).value.obj as *mut zend_object)
     } else {
         ::core::ptr::null_mut::<php_event_listener_t>()
@@ -2467,7 +2465,7 @@ pub unsafe extern "C" fn zim_EventListener_enable(
     {
         return;
     }
-    l = if !zlistener.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    l = if !zlistener.is_null() {
         php_event_listener_fetch_object((*zlistener).value.obj as *mut zend_object)
     } else {
         ::core::ptr::null_mut::<php_event_listener_t>()
@@ -2514,7 +2512,7 @@ pub unsafe extern "C" fn zim_EventListener_disable(
     {
         return;
     }
-    l = if !zlistener.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    l = if !zlistener.is_null() {
         php_event_listener_fetch_object((*zlistener).value.obj as *mut zend_object)
     } else {
         ::core::ptr::null_mut::<php_event_listener_t>()
@@ -2581,7 +2579,7 @@ pub unsafe extern "C" fn zim_EventListener_setCallback(
     } else {
         ::core::ptr::null_mut::<zval>()
     }
-        .is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        .is_null()
     {
         php_event_listener_fetch_object(
             (*if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
@@ -2654,7 +2652,7 @@ pub unsafe extern "C" fn zim_EventListener_setErrorCallback(
     } else {
         ::core::ptr::null_mut::<zval>()
     }
-        .is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        .is_null()
     {
         php_event_listener_fetch_object(
             (*if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
@@ -2719,7 +2717,7 @@ pub unsafe extern "C" fn zim_EventListener_getBase(
     {
         return;
     }
-    l = if !zlistener.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    l = if !zlistener.is_null() {
         php_event_listener_fetch_object((*zlistener).value.obj as *mut zend_object)
     } else {
         ::core::ptr::null_mut::<php_event_listener_t>()
@@ -2735,7 +2733,7 @@ pub unsafe extern "C" fn zim_EventListener_getBase(
         return;
     }
     object_init_ex(return_value, php_event_base_ce);
-    b = if !return_value.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    b = if !return_value.is_null() {
         php_event_base_fetch_object((*return_value).value.obj as *mut zend_object)
     } else {
         ::core::ptr::null_mut::<php_event_base_t>()
@@ -2770,7 +2768,7 @@ pub unsafe extern "C" fn zim_EventListener_getSocketName(
     {
         return;
     }
-    l = if !zlistener.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    l = if !zlistener.is_null() {
         php_event_listener_fetch_object((*zlistener).value.obj as *mut zend_object)
     } else {
         ::core::ptr::null_mut::<php_event_listener_t>()

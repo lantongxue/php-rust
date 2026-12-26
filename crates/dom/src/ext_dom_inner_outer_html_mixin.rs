@@ -3605,7 +3605,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -3673,7 +3673,7 @@ unsafe extern "C" fn zend_string_frealloc(
                 fallible as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
-            }) != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            }) != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -3684,7 +3684,7 @@ unsafe extern "C" fn zend_string_frealloc(
     }
     ret = zend_string_falloc(len, persistent, fallible);
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -4116,7 +4116,6 @@ unsafe extern "C" fn dom_html_fragment_lexbor_parse(
     if php_zend_type_core::flags_any_set(zval_gc_flags((*input).gc.u.type_info), IS_STR_VALID_UTF8 as uint32_t) {
         status = lxb_html_document_parse_fragment_chunk(document, buf_ref, (*input).len);
         if (status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             return ::core::ptr::null_mut::<lxb_dom_node_t>();
         }
@@ -4137,8 +4136,7 @@ unsafe extern "C" fn dom_html_fragment_lexbor_parse(
                 );
                 if (codepoint
                     > LXB_ENCODING_MAX_CODEPOINT as ::core::ffi::c_int
-                        as lxb_codepoint_t) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                        as lxb_codepoint_t)
                 {
                     status = lxb_html_document_parse_fragment_chunk(
                         document,
@@ -4147,7 +4145,6 @@ unsafe extern "C" fn dom_html_fragment_lexbor_parse(
                             as size_t,
                     );
                     if (status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t)
-                        as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
                         return ::core::ptr::null_mut::<lxb_dom_node_t>();
                     }
@@ -4157,7 +4154,6 @@ unsafe extern "C" fn dom_html_fragment_lexbor_parse(
                         LXB_ENCODING_REPLACEMENT_SIZE as ::core::ffi::c_int as size_t,
                     );
                     if (status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t)
-                        as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
                         return ::core::ptr::null_mut::<lxb_dom_node_t>();
                     }
@@ -4172,7 +4168,6 @@ unsafe extern "C" fn dom_html_fragment_lexbor_parse(
                 buf_ref.offset_from(last_output) as ::core::ffi::c_long as size_t,
             );
             if (status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 return ::core::ptr::null_mut::<lxb_dom_node_t>();
             }
@@ -4258,7 +4253,7 @@ unsafe extern "C" fn dom_html_fragment_parsing_algorithm(
         );
         if (status as ::core::ffi::c_uint
             != LEXBOR_LIBXML2_BRIDGE_STATUS_OK as ::core::ffi::c_int
-                as ::core::ffi::c_uint) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                as ::core::ffi::c_uint)
         {
             php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         }

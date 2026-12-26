@@ -1873,8 +1873,7 @@ unsafe extern "C" fn init_function_monitor_hash(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while _count > 0 as uint32_t {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             val = _z;
             if zval_get_type(val) as ::core::ffi::c_int == IS_STRING {

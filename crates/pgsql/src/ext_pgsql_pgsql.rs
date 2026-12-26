@@ -3107,11 +3107,9 @@ unsafe extern "C" fn zend_parse_arg_bool_ex(
         *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 3 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = true;
     } else if (zval_get_type(arg) as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = false;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -3149,7 +3147,6 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
         *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.lval;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -3183,7 +3180,6 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
     mut frameless: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.str_0 as *mut zend_string;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -3238,8 +3234,7 @@ unsafe extern "C" fn zend_parse_arg_path_str(
 ) -> bool {
     if !zend_parse_arg_str(arg, dest, check_null, arg_num)
         || php_zend_type_core::ptr_is_present((*dest).is_null())
-            && zend_str_has_nul_byte(*dest) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            && zend_str_has_nul_byte(*dest)
     {
         return false;
     }
@@ -3280,7 +3275,6 @@ unsafe extern "C" fn zend_parse_arg_iterable(
     }
     if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<zval>();
         return true;
@@ -3295,15 +3289,12 @@ unsafe extern "C" fn zend_parse_arg_array(
     mut or_object: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 7 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || php_zend_type_core::value_is_nonzero(or_object as ::core::ffi::c_int)
             && (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = arg;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<zval>();
     } else {
@@ -3320,21 +3311,18 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
     mut separate: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 7 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.arr as *mut HashTable;
     } else if php_zend_type_core::value_is_nonzero(or_object as ::core::ffi::c_int)
         && (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut zobj: *mut zend_object = (*arg).value.obj as *mut zend_object;
         if php_zend_type_core::value_is_nonzero(separate as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present((*zobj).properties.is_null())
             && (zend_gc_refcount(&raw mut (*(*zobj).properties).gc) > 1 as uint32_t)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if (zval_gc_flags((*(*zobj).properties).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
-                == 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                == 0)
             {
                 zend_gc_delref(&raw mut (*(*zobj).properties).gc);
             }
@@ -3345,7 +3333,6 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
             .expect("non-null function pointer")(zobj);
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<HashTable>();
     } else {
@@ -3361,16 +3348,13 @@ unsafe extern "C" fn zend_parse_arg_object(
     mut check_null: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
         && (php_zend_type_core::ptr_is_absent(ce.is_null())
             || (instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int
-                != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+                != 0 as ::core::ffi::c_int))
     {
         *dest = arg;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<zval>();
     } else {
@@ -3386,7 +3370,6 @@ unsafe extern "C" fn zend_parse_arg_zval_deref(
 ) {
     *dest = if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         ::core::ptr::null_mut::<zval>()
     } else {
@@ -3406,17 +3389,14 @@ unsafe extern "C" fn zend_parse_arg_str_or_long(
         *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest_str = (*arg).value.str_0 as *mut zend_string;
     } else if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest_str = ::core::ptr::null_mut::<zend_string>();
         *dest_long = (*arg).value.lval;
     } else if php_zend_type_core::value_is_nonzero(allow_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest_str = ::core::ptr::null_mut::<zend_string>();
         *is_null = true;
@@ -3771,7 +3751,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -3836,7 +3816,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -3936,7 +3916,7 @@ unsafe extern "C" fn zend_string_ftruncate(
                 fallible as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
-            }) != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            }) != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -3947,7 +3927,7 @@ unsafe extern "C" fn zend_string_ftruncate(
     }
     ret = zend_string_falloc(len, persistent, fallible);
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -4124,7 +4104,6 @@ unsafe extern "C" fn zval_get_tmp_string(
     mut tmp: *mut *mut zend_string,
 ) -> *mut zend_string {
     if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *tmp = ::core::ptr::null_mut::<zend_string>();
         return (*op).value.str_0 as *mut zend_string;
@@ -4142,7 +4121,6 @@ unsafe extern "C" fn zend_tmp_string_release(mut tmp: *mut zend_string) {
 #[inline(always)]
 unsafe extern "C" fn zval_try_get_string(mut op: *mut zval) -> *mut zend_string {
     if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut ret: *mut zend_string = zend_string_copy(
             (*op).value.str_0 as *mut zend_string,
@@ -4184,7 +4162,6 @@ unsafe extern "C" fn zend_object_release(mut obj: *mut zend_object) {
         & (0xfffffc00 as uint32_t
             | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int)
                 << 0 as ::core::ffi::c_int) as uint32_t) == 0 as uint32_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         gc_possible_root(obj as *mut zend_refcounted);
     }
@@ -4331,7 +4308,6 @@ unsafe extern "C" fn php_stream_zend_parse_arg_into_stream(
     mut arg_num: uint32_t,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 9 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut res: *mut zend_resource = (*arg).value.res;
         if ((*res).type_0 == php_file_le_stream()
@@ -4350,7 +4326,6 @@ unsafe extern "C" fn php_stream_zend_parse_arg_into_stream(
         }
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *destination_stream_ptr = ::core::ptr::null_mut::<php_stream>();
     } else {
@@ -5549,7 +5524,7 @@ unsafe extern "C" fn php_pgsql_do_connect(
                     &raw mut connstring_len,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -5561,8 +5536,7 @@ unsafe extern "C" fn php_pgsql_do_connect(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_71 = 10809827304263610514;
                         } else {
@@ -5582,7 +5556,7 @@ unsafe extern "C" fn php_pgsql_do_connect(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -5971,7 +5945,7 @@ pub unsafe extern "C" fn zif_pg_connect_poll(
                     &raw mut pgsql_link,
                     pgsql_link_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
@@ -6079,7 +6053,7 @@ pub unsafe extern "C" fn zif_pg_close(
                     &raw mut pgsql_link,
                     pgsql_link_ce,
                     true,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
@@ -6224,7 +6198,7 @@ unsafe extern "C" fn php_pgsql_get_link_info(
                     &raw mut pgsql_link,
                     pgsql_link_ce,
                     true,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
@@ -6687,8 +6661,7 @@ pub unsafe extern "C" fn zif_pg_parameter_status(
         let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
         let mut current_block_41: u64;
         if (_num_args < _min_num_args)
-            || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            || (_num_args > _max_num_args)
         {
             if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -6721,7 +6694,7 @@ pub unsafe extern "C" fn zif_pg_parameter_status(
                         &raw mut len,
                         false,
                         _i,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    )
                     {
                         _expected_type = (if false {
                             Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -6853,7 +6826,7 @@ pub unsafe extern "C" fn zif_pg_ping(
                     &raw mut pgsql_link,
                     pgsql_link_ce,
                     true,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
@@ -6964,8 +6937,7 @@ pub unsafe extern "C" fn zif_pg_query(
         let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
         let mut current_block_41: u64;
         if (_num_args < _min_num_args)
-            || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            || (_num_args > _max_num_args)
         {
             if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -6998,7 +6970,7 @@ pub unsafe extern "C" fn zif_pg_query(
                         &raw mut query_len,
                         false,
                         _i,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    )
                     {
                         _expected_type = (if false {
                             Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -7059,8 +7031,7 @@ pub unsafe extern "C" fn zif_pg_query(
         let mut _optional_0: bool = false;
         let mut _error_code_0: ::core::ffi::c_int = ZPP_ERROR_OK;
         let mut current_block_135: u64;
-        if (_num_args_0 < _min_num_args_0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (_num_args_0 < _min_num_args_0)
             || (_num_args_0 > _max_num_args_0) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
         {
@@ -7095,7 +7066,7 @@ pub unsafe extern "C" fn zif_pg_query(
                         &raw mut pgsql_link,
                         pgsql_link_ce,
                         false,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    )
                     {
                         if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                             _error_0 = &raw mut (*(*pgsql_link_ce).name).val
@@ -7137,7 +7108,7 @@ pub unsafe extern "C" fn zif_pg_query(
                                     &raw mut query_len,
                                     false,
                                     _i_0,
-                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                )
                                 {
                                     _expected_type_0 = (if false {
                                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -7308,8 +7279,7 @@ pub unsafe extern "C" fn zif_pg_query_params(
         let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
         let mut current_block_70: u64;
         if (_num_args < _min_num_args)
-            || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            || (_num_args > _max_num_args)
         {
             if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -7342,7 +7312,7 @@ pub unsafe extern "C" fn zif_pg_query_params(
                         &raw mut query_len,
                         false,
                         _i,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    )
                     {
                         _expected_type = (if false {
                             Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -7373,7 +7343,7 @@ pub unsafe extern "C" fn zif_pg_query_params(
                                     &raw mut pv_param_arr,
                                     false,
                                     false,
-                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                )
                                 {
                                     _expected_type = (if false {
                                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -7437,8 +7407,7 @@ pub unsafe extern "C" fn zif_pg_query_params(
         let mut _optional_0: bool = false;
         let mut _error_code_0: ::core::ffi::c_int = ZPP_ERROR_OK;
         let mut current_block_193: u64;
-        if (_num_args_0 < _min_num_args_0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (_num_args_0 < _min_num_args_0)
             || (_num_args_0 > _max_num_args_0) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
         {
@@ -7473,7 +7442,7 @@ pub unsafe extern "C" fn zif_pg_query_params(
                         &raw mut pgsql_link,
                         pgsql_link_ce,
                         false,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    )
                     {
                         if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                             _error_0 = &raw mut (*(*pgsql_link_ce).name).val
@@ -7515,7 +7484,7 @@ pub unsafe extern "C" fn zif_pg_query_params(
                                     &raw mut query_len,
                                     false,
                                     _i_0,
-                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                )
                                 {
                                     _expected_type_0 = (if false {
                                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -7546,7 +7515,7 @@ pub unsafe extern "C" fn zif_pg_query_params(
                                                 &raw mut pv_param_arr,
                                                 false,
                                                 false,
-                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                            )
                                             {
                                                 _expected_type_0 = (if false {
                                                     Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -7639,12 +7608,10 @@ pub unsafe extern "C" fn zif_pg_query_params(
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 tmp = _z;
                 if (zval_get_type(tmp) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     tmp = &raw mut (*(*tmp).value.ref_0).val as *mut zval;
                 }
@@ -7777,8 +7744,7 @@ pub unsafe extern "C" fn zif_pg_prepare(
         let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
         let mut current_block_70: u64;
         if (_num_args < _min_num_args)
-            || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            || (_num_args > _max_num_args)
         {
             if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -7811,7 +7777,7 @@ pub unsafe extern "C" fn zif_pg_prepare(
                         &raw mut stmtname_len,
                         false,
                         _i,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    )
                     {
                         _expected_type = (if false {
                             Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -7843,7 +7809,7 @@ pub unsafe extern "C" fn zif_pg_prepare(
                                     &raw mut query_len,
                                     false,
                                     _i,
-                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                )
                                 {
                                     _expected_type = (if false {
                                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -7907,8 +7873,7 @@ pub unsafe extern "C" fn zif_pg_prepare(
         let mut _optional_0: bool = false;
         let mut _error_code_0: ::core::ffi::c_int = ZPP_ERROR_OK;
         let mut current_block_193: u64;
-        if (_num_args_0 < _min_num_args_0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (_num_args_0 < _min_num_args_0)
             || (_num_args_0 > _max_num_args_0) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
         {
@@ -7943,7 +7908,7 @@ pub unsafe extern "C" fn zif_pg_prepare(
                         &raw mut pgsql_link,
                         pgsql_link_ce,
                         false,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    )
                     {
                         if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                             _error_0 = &raw mut (*(*pgsql_link_ce).name).val
@@ -7985,7 +7950,7 @@ pub unsafe extern "C" fn zif_pg_prepare(
                                     &raw mut stmtname_len,
                                     false,
                                     _i_0,
-                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                )
                                 {
                                     _expected_type_0 = (if false {
                                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -8017,7 +7982,7 @@ pub unsafe extern "C" fn zif_pg_prepare(
                                                 &raw mut query_len,
                                                 false,
                                                 _i_0,
-                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                            )
                                             {
                                                 _expected_type_0 = (if false {
                                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -8189,8 +8154,7 @@ pub unsafe extern "C" fn zif_pg_execute(
         let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
         let mut current_block_70: u64;
         if (_num_args < _min_num_args)
-            || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            || (_num_args > _max_num_args)
         {
             if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -8223,7 +8187,7 @@ pub unsafe extern "C" fn zif_pg_execute(
                         &raw mut stmtname_len,
                         false,
                         _i,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    )
                     {
                         _expected_type = (if false {
                             Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -8254,7 +8218,7 @@ pub unsafe extern "C" fn zif_pg_execute(
                                     &raw mut pv_param_arr,
                                     false,
                                     false,
-                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                )
                                 {
                                     _expected_type = (if false {
                                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -8318,8 +8282,7 @@ pub unsafe extern "C" fn zif_pg_execute(
         let mut _optional_0: bool = false;
         let mut _error_code_0: ::core::ffi::c_int = ZPP_ERROR_OK;
         let mut current_block_193: u64;
-        if (_num_args_0 < _min_num_args_0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (_num_args_0 < _min_num_args_0)
             || (_num_args_0 > _max_num_args_0) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
         {
@@ -8354,7 +8317,7 @@ pub unsafe extern "C" fn zif_pg_execute(
                         &raw mut pgsql_link,
                         pgsql_link_ce,
                         false,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    )
                     {
                         if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                             _error_0 = &raw mut (*(*pgsql_link_ce).name).val
@@ -8396,7 +8359,7 @@ pub unsafe extern "C" fn zif_pg_execute(
                                     &raw mut stmtname_len,
                                     false,
                                     _i_0,
-                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                )
                                 {
                                     _expected_type_0 = (if false {
                                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -8427,7 +8390,7 @@ pub unsafe extern "C" fn zif_pg_execute(
                                                 &raw mut pv_param_arr,
                                                 false,
                                                 false,
-                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                            )
                                             {
                                                 _expected_type_0 = (if false {
                                                     Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -8520,12 +8483,10 @@ pub unsafe extern "C" fn zif_pg_execute(
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 tmp = _z;
                 if (zval_get_type(tmp) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     tmp = &raw mut (*(*tmp).value.ref_0).val as *mut zval;
                 }
@@ -8678,7 +8639,7 @@ unsafe extern "C" fn php_pgsql_get_result_info(
                     &raw mut result,
                     pgsql_result_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_result_ce).name).val
@@ -8818,7 +8779,7 @@ pub unsafe extern "C" fn zif_pg_last_notice(
                     &raw mut pgsql_link,
                     pgsql_link_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
@@ -8840,8 +8801,7 @@ pub unsafe extern "C" fn zif_pg_last_notice(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_73 = 851619935621435220;
                         } else {
@@ -8861,7 +8821,7 @@ pub unsafe extern "C" fn zif_pg_last_notice(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -9114,7 +9074,7 @@ pub unsafe extern "C" fn zif_pg_field_table(
                     &raw mut result,
                     pgsql_result_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_result_ce).name).val
@@ -9135,8 +9095,7 @@ pub unsafe extern "C" fn zif_pg_field_table(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_102 = 3812947724376655173;
                         } else {
@@ -9156,7 +9115,7 @@ pub unsafe extern "C" fn zif_pg_field_table(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -9189,7 +9148,7 @@ pub unsafe extern "C" fn zif_pg_field_table(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -9388,7 +9347,7 @@ unsafe extern "C" fn php_pgsql_get_field_info(
                     &raw mut result,
                     pgsql_result_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_result_ce).name).val
@@ -9409,8 +9368,7 @@ unsafe extern "C" fn php_pgsql_get_field_info(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_72 = 10778260831612459202;
                         } else {
@@ -9430,7 +9388,7 @@ unsafe extern "C" fn php_pgsql_get_field_info(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -9619,7 +9577,7 @@ pub unsafe extern "C" fn zif_pg_field_num(
                     &raw mut result,
                     pgsql_result_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_result_ce).name).val
@@ -9640,8 +9598,7 @@ pub unsafe extern "C" fn zif_pg_field_num(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_72 = 10778260831612459202;
                         } else {
@@ -9661,7 +9618,7 @@ pub unsafe extern "C" fn zif_pg_field_num(
                                 &raw mut field_len,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -9786,8 +9743,7 @@ pub unsafe extern "C" fn zif_pg_fetch_result(
         let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
         let mut current_block_83: u64;
         if (_num_args < _min_num_args)
-            || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            || (_num_args > _max_num_args)
         {
             if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -9819,7 +9775,7 @@ pub unsafe extern "C" fn zif_pg_fetch_result(
                         &raw mut result,
                         pgsql_result_ce,
                         false,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    )
                     {
                         if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
                             _error = &raw mut (*(*pgsql_result_ce).name).val
@@ -9862,7 +9818,7 @@ pub unsafe extern "C" fn zif_pg_fetch_result(
                                     &raw mut _dummy,
                                     false,
                                     _i,
-                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                )
                                 {
                                     _expected_type = (if false {
                                         Z_EXPECTED_STRING_OR_LONG_OR_NULL as ::core::ffi::c_int
@@ -9907,8 +9863,7 @@ pub unsafe extern "C" fn zif_pg_fetch_result(
         let mut _optional_0: bool = false;
         let mut _error_code_0: ::core::ffi::c_int = ZPP_ERROR_OK;
         let mut current_block_225: u64;
-        if (_num_args_0 < _min_num_args_0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (_num_args_0 < _min_num_args_0)
             || (_num_args_0 > _max_num_args_0) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
         {
@@ -9943,7 +9898,7 @@ pub unsafe extern "C" fn zif_pg_fetch_result(
                         &raw mut result,
                         pgsql_result_ce,
                         false,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    )
                     {
                         if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
                             _error_0 = &raw mut (*(*pgsql_result_ce).name).val
@@ -9994,7 +9949,7 @@ pub unsafe extern "C" fn zif_pg_fetch_result(
                                         &raw mut _dummy_0,
                                         false,
                                         _i_0,
-                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                    )
                                     {
                                         _expected_type_0 = (if false {
                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -10032,7 +9987,7 @@ pub unsafe extern "C" fn zif_pg_fetch_result(
                                         &raw mut row_is_null,
                                         true,
                                         _i_0,
-                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                    )
                                     {
                                         _expected_type_0 = (if true {
                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -10074,7 +10029,7 @@ pub unsafe extern "C" fn zif_pg_fetch_result(
                                             &raw mut _dummy_0,
                                             false,
                                             _i_0,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type_0 = (if false {
                                                 Z_EXPECTED_STRING_OR_LONG_OR_NULL as ::core::ffi::c_int
@@ -10215,8 +10170,7 @@ unsafe extern "C" fn php_pgsql_fetch_hash(
         let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
         let mut current_block_130: u64;
         if (_num_args < _min_num_args)
-            || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            || (_num_args > _max_num_args)
         {
             if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -10248,7 +10202,7 @@ unsafe extern "C" fn php_pgsql_fetch_hash(
                         &raw mut result,
                         pgsql_result_ce,
                         false,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    )
                     {
                         if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
                             _error = &raw mut (*(*pgsql_result_ce).name).val
@@ -10291,7 +10245,7 @@ unsafe extern "C" fn php_pgsql_fetch_hash(
                                     &raw mut row_is_null,
                                     true,
                                     _i,
-                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                )
                                 {
                                     _expected_type = (if true {
                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -10322,7 +10276,7 @@ unsafe extern "C" fn php_pgsql_fetch_hash(
                                                 &raw mut ce,
                                                 _i,
                                                 false,
-                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                            )
                                             {
                                                 _error_code = ZPP_ERROR_FAILURE;
                                             } else {
@@ -10349,7 +10303,7 @@ unsafe extern "C" fn php_pgsql_fetch_hash(
                                                             false,
                                                             false,
                                                             false,
-                                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                        )
                                                         {
                                                             _expected_type = (if false {
                                                                 Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -10404,8 +10358,7 @@ unsafe extern "C" fn php_pgsql_fetch_hash(
         let mut _optional_0: bool = false;
         let mut _error_code_0: ::core::ffi::c_int = ZPP_ERROR_OK;
         let mut current_block_247: u64;
-        if (_num_args_0 < _min_num_args_0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (_num_args_0 < _min_num_args_0)
             || (_num_args_0 > _max_num_args_0) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
         {
@@ -10440,7 +10393,7 @@ unsafe extern "C" fn php_pgsql_fetch_hash(
                         &raw mut result,
                         pgsql_result_ce,
                         false,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    )
                     {
                         if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
                             _error_0 = &raw mut (*(*pgsql_result_ce).name).val
@@ -10483,7 +10436,7 @@ unsafe extern "C" fn php_pgsql_fetch_hash(
                                     &raw mut row_is_null,
                                     true,
                                     _i_0,
-                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                )
                                 {
                                     _expected_type_0 = (if true {
                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -10515,7 +10468,7 @@ unsafe extern "C" fn php_pgsql_fetch_hash(
                                                 &raw mut _dummy_0,
                                                 false,
                                                 _i_0,
-                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                            )
                                             {
                                                 _expected_type_0 = (if false {
                                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -10658,7 +10611,6 @@ unsafe extern "C" fn php_pgsql_fetch_hash(
         (*_z1).u1.type_info = _t;
         let mut obj_initialized: zend_result = object_init_ex(return_value, ce);
         if (obj_initialized as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zval_ptr_dtor(&raw mut dataset);
             return;
@@ -10803,7 +10755,7 @@ pub unsafe extern "C" fn zif_pg_fetch_all(
                     &raw mut result,
                     pgsql_result_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_result_ce).name).val
@@ -10825,8 +10777,7 @@ pub unsafe extern "C" fn zif_pg_fetch_all(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_73 = 6033931424626438518;
                         } else {
@@ -10846,7 +10797,7 @@ pub unsafe extern "C" fn zif_pg_fetch_all(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -10967,7 +10918,7 @@ pub unsafe extern "C" fn zif_pg_fetch_all_columns(
                     &raw mut result,
                     pgsql_result_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_result_ce).name).val
@@ -10989,8 +10940,7 @@ pub unsafe extern "C" fn zif_pg_fetch_all_columns(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_73 = 10007731352114176167;
                         } else {
@@ -11010,7 +10960,7 @@ pub unsafe extern "C" fn zif_pg_fetch_all_columns(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -11153,7 +11103,7 @@ pub unsafe extern "C" fn zif_pg_result_seek(
                     &raw mut result,
                     pgsql_result_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_result_ce).name).val
@@ -11174,8 +11124,7 @@ pub unsafe extern "C" fn zif_pg_result_seek(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_72 = 15514718523126015390;
                         } else {
@@ -11195,7 +11144,7 @@ pub unsafe extern "C" fn zif_pg_result_seek(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -11283,8 +11232,7 @@ unsafe extern "C" fn php_pgsql_data_info(
         let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
         let mut current_block_83: u64;
         if (_num_args < _min_num_args)
-            || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            || (_num_args > _max_num_args)
         {
             if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -11316,7 +11264,7 @@ unsafe extern "C" fn php_pgsql_data_info(
                         &raw mut result,
                         pgsql_result_ce,
                         false,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    )
                     {
                         if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
                             _error = &raw mut (*(*pgsql_result_ce).name).val
@@ -11359,7 +11307,7 @@ unsafe extern "C" fn php_pgsql_data_info(
                                     &raw mut _dummy,
                                     false,
                                     _i,
-                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                )
                                 {
                                     _expected_type = (if false {
                                         Z_EXPECTED_STRING_OR_LONG_OR_NULL as ::core::ffi::c_int
@@ -11404,8 +11352,7 @@ unsafe extern "C" fn php_pgsql_data_info(
         let mut _optional_0: bool = false;
         let mut _error_code_0: ::core::ffi::c_int = ZPP_ERROR_OK;
         let mut current_block_225: u64;
-        if (_num_args_0 < _min_num_args_0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (_num_args_0 < _min_num_args_0)
             || (_num_args_0 > _max_num_args_0) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
         {
@@ -11440,7 +11387,7 @@ unsafe extern "C" fn php_pgsql_data_info(
                         &raw mut result,
                         pgsql_result_ce,
                         false,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    )
                     {
                         if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
                             _error_0 = &raw mut (*(*pgsql_result_ce).name).val
@@ -11483,7 +11430,7 @@ unsafe extern "C" fn php_pgsql_data_info(
                                         &raw mut row_is_null,
                                         true,
                                         _i_0,
-                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                    )
                                     {
                                         _expected_type_0 = (if true {
                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -11521,7 +11468,7 @@ unsafe extern "C" fn php_pgsql_data_info(
                                         &raw mut _dummy_0,
                                         false,
                                         _i_0,
-                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                    )
                                     {
                                         _expected_type_0 = (if false {
                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -11563,7 +11510,7 @@ unsafe extern "C" fn php_pgsql_data_info(
                                             &raw mut _dummy_0,
                                             false,
                                             _i_0,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type_0 = (if false {
                                                 Z_EXPECTED_STRING_OR_LONG_OR_NULL as ::core::ffi::c_int
@@ -11760,7 +11707,7 @@ pub unsafe extern "C" fn zif_pg_free_result(
                     &raw mut result,
                     pgsql_result_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_result_ce).name).val
@@ -11861,7 +11808,7 @@ pub unsafe extern "C" fn zif_pg_last_oid(
                     &raw mut result,
                     pgsql_result_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_result_ce).name).val
@@ -11977,7 +11924,7 @@ pub unsafe extern "C" fn zif_pg_trace(
                     &raw mut z_filename_len,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -11989,8 +11936,7 @@ pub unsafe extern "C" fn zif_pg_trace(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_131 = 12693738997172594219;
                         } else {
@@ -12010,7 +11956,7 @@ pub unsafe extern "C" fn zif_pg_trace(
                                 &raw mut mode_len,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -12041,7 +11987,7 @@ pub unsafe extern "C" fn zif_pg_trace(
                                             &raw mut pgsql_link,
                                             pgsql_link_ce,
                                             true,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                                                 _error = &raw mut (*(*pgsql_link_ce).name).val
@@ -12083,7 +12029,7 @@ pub unsafe extern "C" fn zif_pg_trace(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -12242,7 +12188,7 @@ pub unsafe extern "C" fn zif_pg_untrace(
                     &raw mut pgsql_link,
                     pgsql_link_ce,
                     true,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
@@ -12948,7 +12894,7 @@ pub unsafe extern "C" fn zif_pg_lo_close(
                     &raw mut pgsql_lofp,
                     pgsql_lob_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_lob_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_lob_ce).name).val
@@ -13059,7 +13005,7 @@ pub unsafe extern "C" fn zif_pg_lo_read(
                     &raw mut pgsql_id,
                     pgsql_lob_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_lob_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_lob_ce).name).val
@@ -13081,8 +13027,7 @@ pub unsafe extern "C" fn zif_pg_lo_read(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_73 = 851619935621435220;
                         } else {
@@ -13102,7 +13047,7 @@ pub unsafe extern "C" fn zif_pg_lo_read(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -13227,7 +13172,7 @@ pub unsafe extern "C" fn zif_pg_lo_write(
                     &raw mut pgsql_id,
                     pgsql_lob_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_lob_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_lob_ce).name).val
@@ -13248,8 +13193,7 @@ pub unsafe extern "C" fn zif_pg_lo_write(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_102 = 2432552683059077439;
                         } else {
@@ -13268,7 +13212,7 @@ pub unsafe extern "C" fn zif_pg_lo_write(
                                 &raw mut str,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -13301,7 +13245,7 @@ pub unsafe extern "C" fn zif_pg_lo_write(
                                             &raw mut z_len_is_null,
                                             true,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if true {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -13429,7 +13373,7 @@ pub unsafe extern "C" fn zif_pg_lo_read_all(
                     &raw mut pgsql_id,
                     pgsql_lob_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_lob_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_lob_ce).name).val
@@ -13829,7 +13773,7 @@ pub unsafe extern "C" fn zif_pg_lo_seek(
                     &raw mut pgsql_id,
                     pgsql_lob_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_lob_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_lob_ce).name).val
@@ -13850,8 +13794,7 @@ pub unsafe extern "C" fn zif_pg_lo_seek(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_102 = 5846959088466685742;
                         } else {
@@ -13871,7 +13814,7 @@ pub unsafe extern "C" fn zif_pg_lo_seek(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -13904,7 +13847,7 @@ pub unsafe extern "C" fn zif_pg_lo_seek(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -14028,7 +13971,7 @@ pub unsafe extern "C" fn zif_pg_lo_tell(
                     &raw mut pgsql_id,
                     pgsql_lob_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_lob_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_lob_ce).name).val
@@ -14129,7 +14072,7 @@ pub unsafe extern "C" fn zif_pg_lo_truncate(
                     &raw mut pgsql_id,
                     pgsql_lob_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_lob_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_lob_ce).name).val
@@ -14150,8 +14093,7 @@ pub unsafe extern "C" fn zif_pg_lo_truncate(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_72 = 1352918242886884122;
                         } else {
@@ -14171,7 +14113,7 @@ pub unsafe extern "C" fn zif_pg_lo_truncate(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -14238,8 +14180,7 @@ pub unsafe extern "C" fn zif_pg_set_error_verbosity(
         let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
         let mut current_block_41: u64;
         if (_num_args < _min_num_args)
-            || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            || (_num_args > _max_num_args)
         {
             if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -14272,7 +14213,7 @@ pub unsafe extern "C" fn zif_pg_set_error_verbosity(
                         &raw mut _dummy,
                         false,
                         _i,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    )
                     {
                         _expected_type = (if false {
                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -14333,8 +14274,7 @@ pub unsafe extern "C" fn zif_pg_set_error_verbosity(
         let mut _optional_0: bool = false;
         let mut _error_code_0: ::core::ffi::c_int = ZPP_ERROR_OK;
         let mut current_block_135: u64;
-        if (_num_args_0 < _min_num_args_0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (_num_args_0 < _min_num_args_0)
             || (_num_args_0 > _max_num_args_0) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
         {
@@ -14369,7 +14309,7 @@ pub unsafe extern "C" fn zif_pg_set_error_verbosity(
                         &raw mut pgsql_link,
                         pgsql_link_ce,
                         false,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    )
                     {
                         if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                             _error_0 = &raw mut (*(*pgsql_link_ce).name).val
@@ -14411,7 +14351,7 @@ pub unsafe extern "C" fn zif_pg_set_error_verbosity(
                                     &raw mut _dummy_0,
                                     false,
                                     _i_0,
-                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                )
                                 {
                                     _expected_type_0 = (if false {
                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -14526,7 +14466,7 @@ pub unsafe extern "C" fn zif_pg_set_error_context_visibility(
                     &raw mut pgsql_link,
                     pgsql_link_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
@@ -14547,8 +14487,7 @@ pub unsafe extern "C" fn zif_pg_set_error_context_visibility(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_72 = 1352918242886884122;
                         } else {
@@ -14568,7 +14507,7 @@ pub unsafe extern "C" fn zif_pg_set_error_context_visibility(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -14679,7 +14618,7 @@ pub unsafe extern "C" fn zif_pg_result_memory_size(
                     &raw mut result,
                     pgsql_result_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_result_ce).name).val
@@ -14751,8 +14690,7 @@ pub unsafe extern "C" fn zif_pg_set_client_encoding(
         let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
         let mut current_block_41: u64;
         if (_num_args < _min_num_args)
-            || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            || (_num_args > _max_num_args)
         {
             if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -14785,7 +14723,7 @@ pub unsafe extern "C" fn zif_pg_set_client_encoding(
                         &raw mut encoding_len,
                         false,
                         _i,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    )
                     {
                         _expected_type = (if false {
                             Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -14846,8 +14784,7 @@ pub unsafe extern "C" fn zif_pg_set_client_encoding(
         let mut _optional_0: bool = false;
         let mut _error_code_0: ::core::ffi::c_int = ZPP_ERROR_OK;
         let mut current_block_135: u64;
-        if (_num_args_0 < _min_num_args_0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (_num_args_0 < _min_num_args_0)
             || (_num_args_0 > _max_num_args_0) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
         {
@@ -14882,7 +14819,7 @@ pub unsafe extern "C" fn zif_pg_set_client_encoding(
                         &raw mut pgsql_link,
                         pgsql_link_ce,
                         false,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    )
                     {
                         if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                             _error_0 = &raw mut (*(*pgsql_link_ce).name).val
@@ -14924,7 +14861,7 @@ pub unsafe extern "C" fn zif_pg_set_client_encoding(
                                     &raw mut encoding_len,
                                     false,
                                     _i_0,
-                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                )
                                 {
                                     _expected_type_0 = (if false {
                                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -15028,7 +14965,7 @@ pub unsafe extern "C" fn zif_pg_client_encoding(
                     &raw mut pgsql_link,
                     pgsql_link_ce,
                     true,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
@@ -15159,7 +15096,7 @@ pub unsafe extern "C" fn zif_pg_end_copy(
                     &raw mut pgsql_link,
                     pgsql_link_ce,
                     true,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
@@ -15268,8 +15205,7 @@ pub unsafe extern "C" fn zif_pg_put_line(
         let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
         let mut current_block_41: u64;
         if (_num_args < _min_num_args)
-            || (_num_args > _max_num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            || (_num_args > _max_num_args)
         {
             if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
                 zend_wrong_parameters_count_error(_min_num_args, _max_num_args);
@@ -15302,7 +15238,7 @@ pub unsafe extern "C" fn zif_pg_put_line(
                         &raw mut query_len,
                         false,
                         _i,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    )
                     {
                         _expected_type = (if false {
                             Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -15363,8 +15299,7 @@ pub unsafe extern "C" fn zif_pg_put_line(
         let mut _optional_0: bool = false;
         let mut _error_code_0: ::core::ffi::c_int = ZPP_ERROR_OK;
         let mut current_block_135: u64;
-        if (_num_args_0 < _min_num_args_0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if (_num_args_0 < _min_num_args_0)
             || (_num_args_0 > _max_num_args_0) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
         {
@@ -15399,7 +15334,7 @@ pub unsafe extern "C" fn zif_pg_put_line(
                         &raw mut pgsql_link,
                         pgsql_link_ce,
                         false,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    )
                     {
                         if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                             _error_0 = &raw mut (*(*pgsql_link_ce).name).val
@@ -15441,7 +15376,7 @@ pub unsafe extern "C" fn zif_pg_put_line(
                                     &raw mut query_len,
                                     false,
                                     _i_0,
-                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                )
                                 {
                                     _expected_type_0 = (if false {
                                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -15570,7 +15505,7 @@ pub unsafe extern "C" fn zif_pg_copy_to(
                     &raw mut pgsql_link,
                     pgsql_link_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
@@ -15591,8 +15526,7 @@ pub unsafe extern "C" fn zif_pg_copy_to(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_131 = 92352228884877657;
                         } else {
@@ -15611,7 +15545,7 @@ pub unsafe extern "C" fn zif_pg_copy_to(
                                 &raw mut table_name,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -15643,7 +15577,7 @@ pub unsafe extern "C" fn zif_pg_copy_to(
                                             &raw mut pg_delimiter,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -15675,7 +15609,7 @@ pub unsafe extern "C" fn zif_pg_copy_to(
                                                         &raw mut pg_null_as_len,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -15948,7 +15882,7 @@ pub unsafe extern "C" fn zif_pg_copy_from(
                     &raw mut pgsql_link,
                     pgsql_link_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
@@ -15969,8 +15903,7 @@ pub unsafe extern "C" fn zif_pg_copy_from(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_160 = 9240481512215375588;
                         } else {
@@ -15989,7 +15922,7 @@ pub unsafe extern "C" fn zif_pg_copy_from(
                                 &raw mut table_name,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -16019,7 +15952,7 @@ pub unsafe extern "C" fn zif_pg_copy_from(
                                             _arg,
                                             &raw mut pg_rows,
                                             false,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_ITERABLE_OR_NULL as ::core::ffi::c_int
@@ -16051,7 +15984,7 @@ pub unsafe extern "C" fn zif_pg_copy_from(
                                                         &raw mut pg_delimiter,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -16083,7 +16016,7 @@ pub unsafe extern "C" fn zif_pg_copy_from(
                                                                     &raw mut pg_null_as_len,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -16223,7 +16156,6 @@ pub unsafe extern "C" fn zif_pg_copy_from(
                         0 as ::core::ffi::c_int,
                     ) as *mut zend_object_iterator;
                     if (php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) || php_zend_type_core::ptr_is_absent(iter.is_null()))
-                        as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
                         return;
                     }
@@ -16369,8 +16301,7 @@ pub unsafe extern "C" fn zif_pg_escape_string(
             let mut _optional: bool = false;
             let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
             let mut current_block_41: u64;
-            if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            if (_num_args < _min_num_args)
                 || (_num_args > _max_num_args) as ::core::ffi::c_int
                     as ::core::ffi::c_long != 0
             {
@@ -16406,7 +16337,7 @@ pub unsafe extern "C" fn zif_pg_escape_string(
                             &raw mut from,
                             false,
                             _i,
-                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                        )
                         {
                             _expected_type = (if false {
                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -16478,8 +16409,7 @@ pub unsafe extern "C" fn zif_pg_escape_string(
                     );
                 _i_0 = _i_0.wrapping_add(1);
                 if _optional_0 {
-                    if (_i_0 > _num_args_0) as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0
+                    if (_i_0 > _num_args_0)
                     {
                         current_block_125 = 18201902862271706575;
                     } else {
@@ -16498,7 +16428,7 @@ pub unsafe extern "C" fn zif_pg_escape_string(
                             &raw mut pgsql_link,
                             pgsql_link_ce,
                             false,
-                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                        )
                         {
                             if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                                 _error_0 = &raw mut (*(*pgsql_link_ce).name).val
@@ -16539,7 +16469,7 @@ pub unsafe extern "C" fn zif_pg_escape_string(
                                         &raw mut from,
                                         false,
                                         _i_0,
-                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                    )
                                     {
                                         _expected_type_0 = (if false {
                                             Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -16650,8 +16580,7 @@ pub unsafe extern "C" fn zif_pg_escape_bytea(
             let mut _optional: bool = false;
             let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
             let mut current_block_41: u64;
-            if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            if (_num_args < _min_num_args)
                 || (_num_args > _max_num_args) as ::core::ffi::c_int
                     as ::core::ffi::c_long != 0
             {
@@ -16687,7 +16616,7 @@ pub unsafe extern "C" fn zif_pg_escape_bytea(
                             &raw mut from,
                             false,
                             _i,
-                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                        )
                         {
                             _expected_type = (if false {
                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -16759,8 +16688,7 @@ pub unsafe extern "C" fn zif_pg_escape_bytea(
                     );
                 _i_0 = _i_0.wrapping_add(1);
                 if _optional_0 {
-                    if (_i_0 > _num_args_0) as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0
+                    if (_i_0 > _num_args_0)
                     {
                         current_block_125 = 17294538769010429813;
                     } else {
@@ -16779,7 +16707,7 @@ pub unsafe extern "C" fn zif_pg_escape_bytea(
                             &raw mut pgsql_link,
                             pgsql_link_ce,
                             false,
-                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                        )
                         {
                             if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                                 _error_0 = &raw mut (*(*pgsql_link_ce).name).val
@@ -16820,7 +16748,7 @@ pub unsafe extern "C" fn zif_pg_escape_bytea(
                                         &raw mut from,
                                         false,
                                         _i_0,
-                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                    )
                                     {
                                         _expected_type_0 = (if false {
                                             Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -16956,7 +16884,7 @@ pub unsafe extern "C" fn zif_pg_unescape_bytea(
                     &raw mut from_len,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -17023,8 +16951,7 @@ unsafe extern "C" fn php_pgsql_escape_internal(
             let mut _optional: bool = false;
             let mut _error_code: ::core::ffi::c_int = ZPP_ERROR_OK;
             let mut current_block_41: u64;
-            if (_num_args < _min_num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            if (_num_args < _min_num_args)
                 || (_num_args > _max_num_args) as ::core::ffi::c_int
                     as ::core::ffi::c_long != 0
             {
@@ -17060,7 +16987,7 @@ unsafe extern "C" fn php_pgsql_escape_internal(
                             &raw mut from,
                             false,
                             _i,
-                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                        )
                         {
                             _expected_type = (if false {
                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -17140,8 +17067,7 @@ unsafe extern "C" fn php_pgsql_escape_internal(
                     );
                 _i_0 = _i_0.wrapping_add(1);
                 if _optional_0 {
-                    if (_i_0 > _num_args_0) as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0
+                    if (_i_0 > _num_args_0)
                     {
                         current_block_134 = 16937825661756021828;
                     } else {
@@ -17160,7 +17086,7 @@ unsafe extern "C" fn php_pgsql_escape_internal(
                             &raw mut pgsql_link,
                             pgsql_link_ce,
                             false,
-                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                        )
                         {
                             if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                                 _error_0 = &raw mut (*(*pgsql_link_ce).name).val
@@ -17201,7 +17127,7 @@ unsafe extern "C" fn php_pgsql_escape_internal(
                                         &raw mut from,
                                         false,
                                         _i_0,
-                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                    )
                                     {
                                         _expected_type_0 = (if false {
                                             Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -17350,7 +17276,7 @@ pub unsafe extern "C" fn zif_pg_result_error(
                     &raw mut result,
                     pgsql_result_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_result_ce).name).val
@@ -17459,7 +17385,7 @@ pub unsafe extern "C" fn zif_pg_result_error_field(
                     &raw mut result,
                     pgsql_result_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_result_ce).name).val
@@ -17480,8 +17406,7 @@ pub unsafe extern "C" fn zif_pg_result_error_field(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_72 = 10778260831612459202;
                         } else {
@@ -17501,7 +17426,7 @@ pub unsafe extern "C" fn zif_pg_result_error_field(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -17614,7 +17539,7 @@ pub unsafe extern "C" fn zif_pg_connection_status(
                     &raw mut pgsql_link,
                     pgsql_link_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
@@ -17714,7 +17639,7 @@ pub unsafe extern "C" fn zif_pg_transaction_status(
                     &raw mut pgsql_link,
                     pgsql_link_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
@@ -17814,7 +17739,7 @@ pub unsafe extern "C" fn zif_pg_connection_reset(
                     &raw mut pgsql_link,
                     pgsql_link_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
@@ -17947,7 +17872,7 @@ unsafe extern "C" fn php_pgsql_do_async(
                     &raw mut pgsql_link,
                     pgsql_link_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
@@ -18134,7 +18059,7 @@ pub unsafe extern "C" fn zif_pg_send_query(
                     &raw mut pgsql_link,
                     pgsql_link_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
@@ -18155,8 +18080,7 @@ pub unsafe extern "C" fn zif_pg_send_query(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_72 = 16108440464692313034;
                         } else {
@@ -18176,7 +18100,7 @@ pub unsafe extern "C" fn zif_pg_send_query(
                                 &raw mut len,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -18356,7 +18280,7 @@ pub unsafe extern "C" fn zif_pg_send_query_params(
                     &raw mut pgsql_link,
                     pgsql_link_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
@@ -18377,8 +18301,7 @@ pub unsafe extern "C" fn zif_pg_send_query_params(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_101 = 4751196792806374320;
                         } else {
@@ -18398,7 +18321,7 @@ pub unsafe extern "C" fn zif_pg_send_query_params(
                                 &raw mut query_len,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -18429,7 +18352,7 @@ pub unsafe extern "C" fn zif_pg_send_query_params(
                                             &raw mut pv_param_arr,
                                             false,
                                             false,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -18507,12 +18430,10 @@ pub unsafe extern "C" fn zif_pg_send_query_params(
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 tmp = _z;
                 if (zval_get_type(tmp) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     tmp = &raw mut (*(*tmp).value.ref_0).val as *mut zval;
                 }
@@ -18687,7 +18608,7 @@ pub unsafe extern "C" fn zif_pg_send_prepare(
                     &raw mut pgsql_link,
                     pgsql_link_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
@@ -18708,8 +18629,7 @@ pub unsafe extern "C" fn zif_pg_send_prepare(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_101 = 4983594971376015098;
                         } else {
@@ -18729,7 +18649,7 @@ pub unsafe extern "C" fn zif_pg_send_prepare(
                                 &raw mut stmtname_len,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -18761,7 +18681,7 @@ pub unsafe extern "C" fn zif_pg_send_prepare(
                                             &raw mut query_len,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -18959,7 +18879,7 @@ pub unsafe extern "C" fn zif_pg_send_execute(
                     &raw mut pgsql_link,
                     pgsql_link_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
@@ -18980,8 +18900,7 @@ pub unsafe extern "C" fn zif_pg_send_execute(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_101 = 12065775993741208975;
                         } else {
@@ -19001,7 +18920,7 @@ pub unsafe extern "C" fn zif_pg_send_execute(
                                 &raw mut stmtname_len,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -19032,7 +18951,7 @@ pub unsafe extern "C" fn zif_pg_send_execute(
                                             &raw mut pv_param_arr,
                                             false,
                                             false,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -19110,12 +19029,10 @@ pub unsafe extern "C" fn zif_pg_send_execute(
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 tmp = _z;
                 if (zval_get_type(tmp) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     tmp = &raw mut (*(*tmp).value.ref_0).val as *mut zval;
                 }
@@ -19126,8 +19043,7 @@ pub unsafe extern "C" fn zif_pg_send_execute(
                     let mut tmp_str: *mut zend_string = zval_try_get_string(
                         tmp as *mut zval,
                     );
-                    if php_zend_type_core::ptr_is_absent(tmp_str.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0
+                    if php_zend_type_core::ptr_is_absent(tmp_str.is_null())
                     {
                         _php_pgsql_free_params(params, i);
                         return;
@@ -19284,7 +19200,7 @@ pub unsafe extern "C" fn zif_pg_get_result(
                     &raw mut pgsql_link,
                     pgsql_link_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
@@ -19395,7 +19311,7 @@ pub unsafe extern "C" fn zif_pg_result_status(
                     &raw mut result,
                     pgsql_result_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_result_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_result_ce).name).val
@@ -19417,8 +19333,7 @@ pub unsafe extern "C" fn zif_pg_result_status(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_73 = 851619935621435220;
                         } else {
@@ -19438,7 +19353,7 @@ pub unsafe extern "C" fn zif_pg_result_status(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -19555,7 +19470,7 @@ pub unsafe extern "C" fn zif_pg_get_notify(
                     &raw mut pgsql_link,
                     pgsql_link_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
@@ -19577,8 +19492,7 @@ pub unsafe extern "C" fn zif_pg_get_notify(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_73 = 851619935621435220;
                         } else {
@@ -19598,7 +19512,7 @@ pub unsafe extern "C" fn zif_pg_get_notify(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -19759,7 +19673,7 @@ pub unsafe extern "C" fn zif_pg_get_pid(
                     &raw mut pgsql_link,
                     pgsql_link_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
@@ -19917,7 +19831,7 @@ pub unsafe extern "C" fn zif_pg_socket(
                     &raw mut pgsql_link,
                     pgsql_link_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
@@ -20028,7 +19942,7 @@ pub unsafe extern "C" fn zif_pg_consume_input(
                     &raw mut pgsql_link,
                     pgsql_link_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
@@ -20132,7 +20046,7 @@ pub unsafe extern "C" fn zif_pg_flush(
                     &raw mut pgsql_link,
                     pgsql_link_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
@@ -20528,7 +20442,7 @@ pub unsafe extern "C" fn zif_pg_meta_data(
                     &raw mut pgsql_link,
                     pgsql_link_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
@@ -20549,8 +20463,7 @@ pub unsafe extern "C" fn zif_pg_meta_data(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_102 = 5697748000427295508;
                         } else {
@@ -20569,7 +20482,7 @@ pub unsafe extern "C" fn zif_pg_meta_data(
                                 &raw mut table_name,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -20602,7 +20515,7 @@ pub unsafe extern "C" fn zif_pg_meta_data(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -21172,14 +21085,12 @@ pub unsafe extern "C" fn php_pgsql_convert(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             field = __key;
             val = _z;
             skip_field = false_0 != 0;
             if (zval_get_type(val) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 val = &raw mut (*(*val).value.ref_0).val as *mut zval;
             }
@@ -23006,7 +22917,7 @@ pub unsafe extern "C" fn zif_pg_convert(
                     &raw mut pgsql_link,
                     pgsql_link_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
@@ -23027,8 +22938,7 @@ pub unsafe extern "C" fn zif_pg_convert(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_131 = 16835199615365683821;
                         } else {
@@ -23047,7 +22957,7 @@ pub unsafe extern "C" fn zif_pg_convert(
                                 &raw mut table_name,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -23078,7 +22988,7 @@ pub unsafe extern "C" fn zif_pg_convert(
                                             &raw mut values,
                                             false,
                                             false,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -23111,7 +23021,7 @@ pub unsafe extern "C" fn zif_pg_convert(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -23735,7 +23645,7 @@ pub unsafe extern "C" fn zif_pg_insert(
                     &raw mut pgsql_link,
                     pgsql_link_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
@@ -23756,8 +23666,7 @@ pub unsafe extern "C" fn zif_pg_insert(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_131 = 12693738997172594219;
                         } else {
@@ -23776,7 +23685,7 @@ pub unsafe extern "C" fn zif_pg_insert(
                                 &raw mut table,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -23807,7 +23716,7 @@ pub unsafe extern "C" fn zif_pg_insert(
                                             &raw mut values,
                                             false,
                                             false,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -23840,7 +23749,7 @@ pub unsafe extern "C" fn zif_pg_insert(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -24036,8 +23945,7 @@ unsafe extern "C" fn build_assignment_string(
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             fld = __key;
             val = _z;
@@ -24397,7 +24305,7 @@ pub unsafe extern "C" fn zif_pg_update(
                     &raw mut pgsql_link,
                     pgsql_link_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
@@ -24418,8 +24326,7 @@ pub unsafe extern "C" fn zif_pg_update(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_160 = 3990161529967994542;
                         } else {
@@ -24438,7 +24345,7 @@ pub unsafe extern "C" fn zif_pg_update(
                                 &raw mut table,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -24469,7 +24376,7 @@ pub unsafe extern "C" fn zif_pg_update(
                                             &raw mut values,
                                             false,
                                             false,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -24500,7 +24407,7 @@ pub unsafe extern "C" fn zif_pg_update(
                                                         &raw mut ids,
                                                         false,
                                                         false,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -24533,7 +24440,7 @@ pub unsafe extern "C" fn zif_pg_update(
                                                                     &raw mut _dummy,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -24782,7 +24689,7 @@ pub unsafe extern "C" fn zif_pg_delete(
                     &raw mut pgsql_link,
                     pgsql_link_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
@@ -24803,8 +24710,7 @@ pub unsafe extern "C" fn zif_pg_delete(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_131 = 14579489411542934868;
                         } else {
@@ -24823,7 +24729,7 @@ pub unsafe extern "C" fn zif_pg_delete(
                                 &raw mut table,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -24854,7 +24760,7 @@ pub unsafe extern "C" fn zif_pg_delete(
                                             &raw mut ids,
                                             false,
                                             false,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -24887,7 +24793,7 @@ pub unsafe extern "C" fn zif_pg_delete(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -25238,7 +25144,7 @@ pub unsafe extern "C" fn zif_pg_select(
                     &raw mut pgsql_link,
                     pgsql_link_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
@@ -25259,8 +25165,7 @@ pub unsafe extern "C" fn zif_pg_select(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_160 = 11016644258085151273;
                         } else {
@@ -25279,7 +25184,7 @@ pub unsafe extern "C" fn zif_pg_select(
                                 &raw mut table,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -25311,7 +25216,7 @@ pub unsafe extern "C" fn zif_pg_select(
                                             &raw mut ids,
                                             false,
                                             false,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -25343,7 +25248,7 @@ pub unsafe extern "C" fn zif_pg_select(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -25375,7 +25280,7 @@ pub unsafe extern "C" fn zif_pg_select(
                                                                     &raw mut _dummy,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -25546,7 +25451,7 @@ pub unsafe extern "C" fn zif_pg_change_password(
                     &raw mut pgsql_link,
                     pgsql_link_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
@@ -25567,8 +25472,7 @@ pub unsafe extern "C" fn zif_pg_change_password(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_101 = 11865390570819897086;
                         } else {
@@ -25587,7 +25491,7 @@ pub unsafe extern "C" fn zif_pg_change_password(
                                 &raw mut user,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -25618,7 +25522,7 @@ pub unsafe extern "C" fn zif_pg_change_password(
                                             &raw mut passwd,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -25731,7 +25635,7 @@ pub unsafe extern "C" fn zif_pg_put_copy_data(
                     &raw mut pgsql_link,
                     pgsql_link_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
@@ -25752,8 +25656,7 @@ pub unsafe extern "C" fn zif_pg_put_copy_data(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_72 = 15514718523126015390;
                         } else {
@@ -25772,7 +25675,7 @@ pub unsafe extern "C" fn zif_pg_put_copy_data(
                                 &raw mut cmd,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -25871,7 +25774,7 @@ pub unsafe extern "C" fn zif_pg_put_copy_end(
                     &raw mut pgsql_link,
                     pgsql_link_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(pgsql_link_ce.is_null()) {
                         _error = &raw mut (*(*pgsql_link_ce).name).val
@@ -25893,8 +25796,7 @@ pub unsafe extern "C" fn zif_pg_put_copy_end(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_73 = 6033931424626438518;
                         } else {
@@ -25913,7 +25815,7 @@ pub unsafe extern "C" fn zif_pg_put_copy_end(
                                 &raw mut error,
                                 true,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if true {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -26010,7 +25912,7 @@ pub unsafe extern "C" fn zif_pg_socket_poll(
                     &raw mut stream,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _error_code = ZPP_ERROR_FAILURE;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
@@ -26024,8 +25926,7 @@ pub unsafe extern "C" fn zif_pg_socket_poll(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_132 = 13425230902034816933;
                         } else {
@@ -26045,7 +25946,7 @@ pub unsafe extern "C" fn zif_pg_socket_poll(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -26077,7 +25978,7 @@ pub unsafe extern "C" fn zif_pg_socket_poll(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -26110,7 +26011,7 @@ pub unsafe extern "C" fn zif_pg_socket_poll(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int

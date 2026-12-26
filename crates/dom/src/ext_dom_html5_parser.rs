@@ -2633,7 +2633,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2968,7 +2968,7 @@ unsafe extern "C" fn lexbor_libxml2_bridge_convert(
             root,
             ::core::ptr::null_mut::<xmlNs>(),
             in_template_contents,
-        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        )
         {
             lexbor_array_obj_destroy(&raw mut work_list, false_0 != 0);
             return LEXBOR_LIBXML2_BRIDGE_STATUS_OOM;
@@ -3012,7 +3012,6 @@ unsafe extern "C" fn lexbor_libxml2_bridge_convert(
                 if php_zend_type_core::value_is_nonzero(create_default_ns as ::core::ffi::c_int)
                     && (entering_namespace
                         != (*current_stack_item).current_active_namespace)
-                        as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     if entering_namespace
                         == LXB_NS_HTML as ::core::ffi::c_int as uintptr_t
@@ -3081,7 +3080,7 @@ unsafe extern "C" fn lexbor_libxml2_bridge_convert(
                         lxml_child_parent,
                         current_lxml_ns,
                         child_in_template,
-                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    )
                     {
                         retval = LEXBOR_LIBXML2_BRIDGE_STATUS_OOM;
                         break;
@@ -3110,8 +3109,7 @@ unsafe extern "C" fn lexbor_libxml2_bridge_convert(
                             local_name as *const ::core::ffi::c_char,
                             ':' as i32,
                         );
-                        if php_zend_type_core::ptr_is_present(pos.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if php_zend_type_core::ptr_is_present(pos.is_null())
                         {
                             local_name = (pos as *const lxb_char_t)
                                 .offset(1 as ::core::ffi::c_int as isize);
@@ -3123,7 +3121,6 @@ unsafe extern "C" fn lexbor_libxml2_bridge_convert(
                     );
                     if (local_name_length >= 2147483647 as ::core::ffi::c_int as size_t
                         || value_length >= 2147483647 as ::core::ffi::c_int as size_t)
-                        as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
                         retval = LEXBOR_LIBXML2_BRIDGE_STATUS_OVERFLOW;
                         break;
@@ -3264,7 +3261,6 @@ unsafe extern "C" fn lexbor_libxml2_bridge_convert(
             let mut data: *const lxb_char_t = (*text).char_data.data.data;
             let mut data_length: size_t = (*text).char_data.data.length;
             if (data_length >= 2147483647 as ::core::ffi::c_int as size_t)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 retval = LEXBOR_LIBXML2_BRIDGE_STATUS_OVERFLOW;
                 break;
@@ -3275,8 +3271,7 @@ unsafe extern "C" fn lexbor_libxml2_bridge_convert(
                     data_length,
                     compact_text_nodes,
                 );
-                if php_zend_type_core::ptr_is_absent(lxml_text_0.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                if php_zend_type_core::ptr_is_absent(lxml_text_0.is_null())
                 {
                     retval = LEXBOR_LIBXML2_BRIDGE_STATUS_OOM;
                     break;

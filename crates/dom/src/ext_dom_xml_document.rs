@@ -2516,7 +2516,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2584,7 +2584,7 @@ unsafe extern "C" fn zend_string_frealloc(
                 fallible as ::core::ffi::c_int
             } else {
                 1 as ::core::ffi::c_int
-            }) != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            }) != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -2595,7 +2595,7 @@ unsafe extern "C" fn zend_string_frealloc(
     }
     ret = zend_string_falloc(len, persistent, fallible);
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -3017,7 +3017,6 @@ unsafe extern "C" fn load_from_helper(
         encoding,
     );
     if (php_zend_type_core::ptr_is_absent(lxml_doc.is_null()) || lxml_doc == -(1 as ::core::ffi::c_int) as xmlDocPtr)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
             if lxml_doc == DOM_DOCUMENT_MALFORMED {
@@ -3201,8 +3200,7 @@ unsafe extern "C" fn php_new_dom_dump_node_to_str_ex(
         }
         status |= xmlSaveClose(ctxt);
     }
-    if (status < 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+    if (status < 0 as ::core::ffi::c_int)
     {
         smart_str_free_ex(&raw mut str, false_0 != 0);
         return ::core::ptr::null_mut::<zend_string>();

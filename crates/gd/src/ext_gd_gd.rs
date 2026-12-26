@@ -2886,11 +2886,9 @@ unsafe extern "C" fn zend_parse_arg_bool_ex(
         *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 3 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = true;
     } else if (zval_get_type(arg) as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = false;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -2928,7 +2926,6 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
         *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.lval;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -2965,7 +2962,6 @@ unsafe extern "C" fn zend_parse_arg_double(
         *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 5 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.dval;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -2987,7 +2983,6 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
     mut frameless: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.str_0 as *mut zend_string;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -3019,8 +3014,7 @@ unsafe extern "C" fn zend_parse_arg_path_str(
 ) -> bool {
     if !zend_parse_arg_str(arg, dest, check_null, arg_num)
         || php_zend_type_core::ptr_is_present((*dest).is_null())
-            && zend_str_has_nul_byte(*dest) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            && zend_str_has_nul_byte(*dest)
     {
         return false;
     }
@@ -3057,15 +3051,12 @@ unsafe extern "C" fn zend_parse_arg_array(
     mut or_object: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 7 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || php_zend_type_core::value_is_nonzero(or_object as ::core::ffi::c_int)
             && (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = arg;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<zval>();
     } else {
@@ -3081,16 +3072,13 @@ unsafe extern "C" fn zend_parse_arg_object(
     mut check_null: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
         && (php_zend_type_core::ptr_is_absent(ce.is_null())
             || (instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int
-                != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+                != 0 as ::core::ffi::c_int))
     {
         *dest = arg;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = ::core::ptr::null_mut::<zval>();
     } else {
@@ -3112,19 +3100,16 @@ unsafe extern "C" fn zend_parse_arg_obj_or_long(
         *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
         && (instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int
-            != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            != 0 as ::core::ffi::c_int)
     {
         *dest_obj = (*arg).value.obj as *mut zend_object;
     } else if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest_obj = ::core::ptr::null_mut::<zend_object>();
         *dest_long = (*arg).value.lval;
     } else if php_zend_type_core::value_is_nonzero(allow_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest_obj = ::core::ptr::null_mut::<zend_object>();
         *is_null = true;
@@ -3142,7 +3127,6 @@ unsafe extern "C" fn zend_parse_arg_zval_deref(
 ) {
     *dest = if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         ::core::ptr::null_mut::<zval>()
     } else {
@@ -3481,7 +3465,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -3572,7 +3556,6 @@ unsafe extern "C" fn zend_hash_index_find_deref(
     let mut zv: *mut zval = zend_hash_index_find(ht, h);
     if php_zend_type_core::ptr_is_present(zv.is_null()) {
         if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zv = &raw mut (*(*zv).value.ref_0).val;
         }
@@ -3620,7 +3603,6 @@ unsafe extern "C" fn instanceof_function(
 #[inline(always)]
 unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
     return if (zval_get_type(op) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         (*op).value.lval
     } else {
@@ -3630,7 +3612,6 @@ unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
 #[inline(always)]
 unsafe extern "C" fn zval_get_double(mut op: *const zval) -> ::core::ffi::c_double {
     return if (zval_get_type(op) as ::core::ffi::c_int == 5 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         (*op).value.dval
     } else {
@@ -4418,7 +4399,7 @@ pub unsafe extern "C" fn zif_imageloadfont(
                     &raw mut file,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -4797,7 +4778,7 @@ pub unsafe extern "C" fn zif_imagesetstyle(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -4818,8 +4799,7 @@ pub unsafe extern "C" fn zif_imagesetstyle(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_72 = 10778260831612459202;
                         } else {
@@ -4838,7 +4818,7 @@ pub unsafe extern "C" fn zif_imagesetstyle(
                                 &raw mut styles,
                                 false,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -4885,8 +4865,7 @@ pub unsafe extern "C" fn zif_imagesetstyle(
         );
     let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
     while php_zend_type_core::value_is_positive(_count) {
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             item = _z;
             let fresh5 = index;
@@ -4958,7 +4937,7 @@ pub unsafe extern "C" fn zif_imagecreatetruecolor(
                     &raw mut _dummy,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -4969,8 +4948,7 @@ pub unsafe extern "C" fn zif_imagecreatetruecolor(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_70 = 4746626699541760585;
                         } else {
@@ -4990,7 +4968,7 @@ pub unsafe extern "C" fn zif_imagecreatetruecolor(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -5092,7 +5070,7 @@ pub unsafe extern "C" fn zif_imageistruecolor(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -5186,7 +5164,7 @@ pub unsafe extern "C" fn zif_imagetruecolortopalette(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -5207,8 +5185,7 @@ pub unsafe extern "C" fn zif_imagetruecolortopalette(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_101 = 11865390570819897086;
                         } else {
@@ -5228,7 +5205,7 @@ pub unsafe extern "C" fn zif_imagetruecolortopalette(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -5260,7 +5237,7 @@ pub unsafe extern "C" fn zif_imagetruecolortopalette(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -5289,7 +5266,6 @@ pub unsafe extern "C" fn zif_imagetruecolortopalette(
     im = php_gd_libgdimageptr_from_zval_p(IM) as gdImagePtr;
     if php_zend_type_core::value_is_nonpositive(ncolors)
         || (ncolors > 2147483647 as ::core::ffi::c_int as zend_long)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         zend_argument_value_error(
             3 as uint32_t,
@@ -5371,7 +5347,7 @@ pub unsafe extern "C" fn zif_imagepalettetotruecolor(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -5468,7 +5444,7 @@ pub unsafe extern "C" fn zif_imagecolormatch(
                     &raw mut IM1,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -5489,8 +5465,7 @@ pub unsafe extern "C" fn zif_imagecolormatch(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_74 = 2472048668343472511;
                         } else {
@@ -5509,7 +5484,7 @@ pub unsafe extern "C" fn zif_imagecolormatch(
                                 &raw mut IM2,
                                 gd_image_ce,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                                     _error = &raw mut (*(*gd_image_ce).name).val
@@ -5636,7 +5611,7 @@ pub unsafe extern "C" fn zif_imagesetthickness(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -5657,8 +5632,7 @@ pub unsafe extern "C" fn zif_imagesetthickness(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_72 = 15514718523126015390;
                         } else {
@@ -5678,7 +5652,7 @@ pub unsafe extern "C" fn zif_imagesetthickness(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -5765,7 +5739,7 @@ pub unsafe extern "C" fn zif_imagefilledellipse(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -5786,8 +5760,7 @@ pub unsafe extern "C" fn zif_imagefilledellipse(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_188 = 4466262843398566590;
                         } else {
@@ -5807,7 +5780,7 @@ pub unsafe extern "C" fn zif_imagefilledellipse(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -5839,7 +5812,7 @@ pub unsafe extern "C" fn zif_imagefilledellipse(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -5871,7 +5844,7 @@ pub unsafe extern "C" fn zif_imagefilledellipse(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -5903,7 +5876,7 @@ pub unsafe extern "C" fn zif_imagefilledellipse(
                                                                     &raw mut _dummy,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -5935,7 +5908,7 @@ pub unsafe extern "C" fn zif_imagefilledellipse(
                                                                                 &raw mut _dummy,
                                                                                 false,
                                                                                 _i,
-                                                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                            )
                                                                             {
                                                                                 _expected_type = (if false {
                                                                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -6057,7 +6030,7 @@ pub unsafe extern "C" fn zif_imagefilledarc(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -6078,8 +6051,7 @@ pub unsafe extern "C" fn zif_imagefilledarc(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_275 = 3179191505073644361;
                         } else {
@@ -6099,7 +6071,7 @@ pub unsafe extern "C" fn zif_imagefilledarc(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -6131,7 +6103,7 @@ pub unsafe extern "C" fn zif_imagefilledarc(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -6163,7 +6135,7 @@ pub unsafe extern "C" fn zif_imagefilledarc(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -6195,7 +6167,7 @@ pub unsafe extern "C" fn zif_imagefilledarc(
                                                                     &raw mut _dummy,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -6227,7 +6199,7 @@ pub unsafe extern "C" fn zif_imagefilledarc(
                                                                                 &raw mut _dummy,
                                                                                 false,
                                                                                 _i,
-                                                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                            )
                                                                             {
                                                                                 _expected_type = (if false {
                                                                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -6259,7 +6231,7 @@ pub unsafe extern "C" fn zif_imagefilledarc(
                                                                                             &raw mut _dummy,
                                                                                             false,
                                                                                             _i,
-                                                                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                        )
                                                                                         {
                                                                                             _expected_type = (if false {
                                                                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -6291,7 +6263,7 @@ pub unsafe extern "C" fn zif_imagefilledarc(
                                                                                                         &raw mut _dummy,
                                                                                                         false,
                                                                                                         _i,
-                                                                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                                    )
                                                                                                     {
                                                                                                         _expected_type = (if false {
                                                                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -6323,7 +6295,7 @@ pub unsafe extern "C" fn zif_imagefilledarc(
                                                                                                                     &raw mut _dummy,
                                                                                                                     false,
                                                                                                                     _i,
-                                                                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                                                )
                                                                                                                 {
                                                                                                                     _expected_type = (if false {
                                                                                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -6445,7 +6417,7 @@ pub unsafe extern "C" fn zif_imagealphablending(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -6466,8 +6438,7 @@ pub unsafe extern "C" fn zif_imagealphablending(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_72 = 15514718523126015390;
                         } else {
@@ -6487,7 +6458,7 @@ pub unsafe extern "C" fn zif_imagealphablending(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -6570,7 +6541,7 @@ pub unsafe extern "C" fn zif_imagesavealpha(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -6591,8 +6562,7 @@ pub unsafe extern "C" fn zif_imagesavealpha(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_72 = 15514718523126015390;
                         } else {
@@ -6612,7 +6582,7 @@ pub unsafe extern "C" fn zif_imagesavealpha(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -6695,7 +6665,7 @@ pub unsafe extern "C" fn zif_imagelayereffect(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -6716,8 +6686,7 @@ pub unsafe extern "C" fn zif_imagelayereffect(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_72 = 15514718523126015390;
                         } else {
@@ -6737,7 +6706,7 @@ pub unsafe extern "C" fn zif_imagelayereffect(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -6824,7 +6793,7 @@ pub unsafe extern "C" fn zif_imagecolorallocatealpha(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -6845,8 +6814,7 @@ pub unsafe extern "C" fn zif_imagecolorallocatealpha(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_159 = 11508203296038873488;
                         } else {
@@ -6866,7 +6834,7 @@ pub unsafe extern "C" fn zif_imagecolorallocatealpha(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -6898,7 +6866,7 @@ pub unsafe extern "C" fn zif_imagecolorallocatealpha(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -6930,7 +6898,7 @@ pub unsafe extern "C" fn zif_imagecolorallocatealpha(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -6962,7 +6930,7 @@ pub unsafe extern "C" fn zif_imagecolorallocatealpha(
                                                                     &raw mut _dummy,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -7105,7 +7073,7 @@ pub unsafe extern "C" fn zif_imagecolorresolvealpha(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -7126,8 +7094,7 @@ pub unsafe extern "C" fn zif_imagecolorresolvealpha(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_159 = 17100064147490331435;
                         } else {
@@ -7147,7 +7114,7 @@ pub unsafe extern "C" fn zif_imagecolorresolvealpha(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -7179,7 +7146,7 @@ pub unsafe extern "C" fn zif_imagecolorresolvealpha(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -7211,7 +7178,7 @@ pub unsafe extern "C" fn zif_imagecolorresolvealpha(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -7243,7 +7210,7 @@ pub unsafe extern "C" fn zif_imagecolorresolvealpha(
                                                                     &raw mut _dummy,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -7381,7 +7348,7 @@ pub unsafe extern "C" fn zif_imagecolorclosestalpha(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -7402,8 +7369,7 @@ pub unsafe extern "C" fn zif_imagecolorclosestalpha(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_159 = 17100064147490331435;
                         } else {
@@ -7423,7 +7389,7 @@ pub unsafe extern "C" fn zif_imagecolorclosestalpha(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -7455,7 +7421,7 @@ pub unsafe extern "C" fn zif_imagecolorclosestalpha(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -7487,7 +7453,7 @@ pub unsafe extern "C" fn zif_imagecolorclosestalpha(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -7519,7 +7485,7 @@ pub unsafe extern "C" fn zif_imagecolorclosestalpha(
                                                                     &raw mut _dummy,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -7657,7 +7623,7 @@ pub unsafe extern "C" fn zif_imagecolorexactalpha(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -7678,8 +7644,7 @@ pub unsafe extern "C" fn zif_imagecolorexactalpha(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_159 = 17100064147490331435;
                         } else {
@@ -7699,7 +7664,7 @@ pub unsafe extern "C" fn zif_imagecolorexactalpha(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -7731,7 +7696,7 @@ pub unsafe extern "C" fn zif_imagecolorexactalpha(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -7763,7 +7728,7 @@ pub unsafe extern "C" fn zif_imagecolorexactalpha(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -7795,7 +7760,7 @@ pub unsafe extern "C" fn zif_imagecolorexactalpha(
                                                                     &raw mut _dummy,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -7947,7 +7912,7 @@ pub unsafe extern "C" fn zif_imagecopyresampled(
                     &raw mut DIM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -7968,8 +7933,7 @@ pub unsafe extern "C" fn zif_imagecopyresampled(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_306 = 5600328731811258759;
                         } else {
@@ -7988,7 +7952,7 @@ pub unsafe extern "C" fn zif_imagecopyresampled(
                                 &raw mut SIM,
                                 gd_image_ce,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                                     _error = &raw mut (*(*gd_image_ce).name).val
@@ -8030,7 +7994,7 @@ pub unsafe extern "C" fn zif_imagecopyresampled(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -8062,7 +8026,7 @@ pub unsafe extern "C" fn zif_imagecopyresampled(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -8094,7 +8058,7 @@ pub unsafe extern "C" fn zif_imagecopyresampled(
                                                                     &raw mut _dummy,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -8126,7 +8090,7 @@ pub unsafe extern "C" fn zif_imagecopyresampled(
                                                                                 &raw mut _dummy,
                                                                                 false,
                                                                                 _i,
-                                                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                            )
                                                                             {
                                                                                 _expected_type = (if false {
                                                                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -8158,7 +8122,7 @@ pub unsafe extern "C" fn zif_imagecopyresampled(
                                                                                             &raw mut _dummy,
                                                                                             false,
                                                                                             _i,
-                                                                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                        )
                                                                                         {
                                                                                             _expected_type = (if false {
                                                                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -8190,7 +8154,7 @@ pub unsafe extern "C" fn zif_imagecopyresampled(
                                                                                                         &raw mut _dummy,
                                                                                                         false,
                                                                                                         _i,
-                                                                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                                    )
                                                                                                     {
                                                                                                         _expected_type = (if false {
                                                                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -8222,7 +8186,7 @@ pub unsafe extern "C" fn zif_imagecopyresampled(
                                                                                                                     &raw mut _dummy,
                                                                                                                     false,
                                                                                                                     _i,
-                                                                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                                                )
                                                                                                                 {
                                                                                                                     _expected_type = (if false {
                                                                                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -8254,7 +8218,7 @@ pub unsafe extern "C" fn zif_imagecopyresampled(
                                                                                                                                 &raw mut _dummy,
                                                                                                                                 false,
                                                                                                                                 _i,
-                                                                                                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                                                            )
                                                                                                                             {
                                                                                                                                 _expected_type = (if false {
                                                                                                                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -8372,7 +8336,7 @@ pub unsafe extern "C" fn zif_imagerotate(
                     &raw mut SIM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -8393,8 +8357,7 @@ pub unsafe extern "C" fn zif_imagerotate(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_101 = 11865390570819897086;
                         } else {
@@ -8414,7 +8377,7 @@ pub unsafe extern "C" fn zif_imagerotate(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_DOUBLE_OR_NULL as ::core::ffi::c_int
@@ -8446,7 +8409,7 @@ pub unsafe extern "C" fn zif_imagerotate(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -8552,7 +8515,7 @@ pub unsafe extern "C" fn zif_imagesettile(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -8573,8 +8536,7 @@ pub unsafe extern "C" fn zif_imagesettile(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_74 = 8464383504555462953;
                         } else {
@@ -8593,7 +8555,7 @@ pub unsafe extern "C" fn zif_imagesettile(
                                 &raw mut TILE,
                                 gd_image_ce,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                                     _error = &raw mut (*(*gd_image_ce).name).val
@@ -8701,7 +8663,7 @@ pub unsafe extern "C" fn zif_imagesetbrush(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -8722,8 +8684,7 @@ pub unsafe extern "C" fn zif_imagesetbrush(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_74 = 8464383504555462953;
                         } else {
@@ -8742,7 +8703,7 @@ pub unsafe extern "C" fn zif_imagesetbrush(
                                 &raw mut TILE,
                                 gd_image_ce,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                                     _error = &raw mut (*(*gd_image_ce).name).val
@@ -8850,7 +8811,7 @@ pub unsafe extern "C" fn zif_imagecreate(
                     &raw mut _dummy,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -8861,8 +8822,7 @@ pub unsafe extern "C" fn zif_imagecreate(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_70 = 4746626699541760585;
                         } else {
@@ -8882,7 +8842,7 @@ pub unsafe extern "C" fn zif_imagecreate(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -9125,7 +9085,7 @@ pub unsafe extern "C" fn zif_imagecreatefromstring(
                     &raw mut data,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -9911,7 +9871,7 @@ pub unsafe extern "C" fn zif_imagexbm(
                     &raw mut imgind,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -9932,8 +9892,7 @@ pub unsafe extern "C" fn zif_imagexbm(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_102 = 2432552683059077439;
                         } else {
@@ -9953,7 +9912,7 @@ pub unsafe extern "C" fn zif_imagexbm(
                                 &raw mut file_len,
                                 true,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if true {
                                     Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -9986,7 +9945,7 @@ pub unsafe extern "C" fn zif_imagexbm(
                                             &raw mut foreground_color_is_null,
                                             true,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if true {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -10276,7 +10235,7 @@ pub unsafe extern "C" fn zif_imagewbmp(
                     &raw mut imgind,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -10298,8 +10257,7 @@ pub unsafe extern "C" fn zif_imagewbmp(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_101 = 2652804691515851435;
                         } else {
@@ -10341,7 +10299,7 @@ pub unsafe extern "C" fn zif_imagewbmp(
                                         &raw mut foreground_color_is_null,
                                         true,
                                         _i,
-                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                    )
                                     {
                                         _expected_type = (if true {
                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -10484,7 +10442,7 @@ pub unsafe extern "C" fn zif_imagebmp(
                     &raw mut imgind,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -10506,8 +10464,7 @@ pub unsafe extern "C" fn zif_imagebmp(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_101 = 14851765859726653900;
                         } else {
@@ -10549,7 +10506,7 @@ pub unsafe extern "C" fn zif_imagebmp(
                                         &raw mut _dummy,
                                         false,
                                         _i,
-                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                    )
                                     {
                                         _expected_type = (if false {
                                             Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -10638,7 +10595,7 @@ pub unsafe extern "C" fn zif_imagedestroy(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -10729,7 +10686,7 @@ pub unsafe extern "C" fn zif_imagecolorallocate(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -10750,8 +10707,7 @@ pub unsafe extern "C" fn zif_imagecolorallocate(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_130 = 12608488225262500095;
                         } else {
@@ -10771,7 +10727,7 @@ pub unsafe extern "C" fn zif_imagecolorallocate(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -10803,7 +10759,7 @@ pub unsafe extern "C" fn zif_imagecolorallocate(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -10835,7 +10791,7 @@ pub unsafe extern "C" fn zif_imagecolorallocate(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -10963,7 +10919,7 @@ pub unsafe extern "C" fn zif_imagepalettecopy(
                     &raw mut dstim,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -10984,8 +10940,7 @@ pub unsafe extern "C" fn zif_imagepalettecopy(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_74 = 8464383504555462953;
                         } else {
@@ -11004,7 +10959,7 @@ pub unsafe extern "C" fn zif_imagepalettecopy(
                                 &raw mut srcim,
                                 gd_image_ce,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                                     _error = &raw mut (*(*gd_image_ce).name).val
@@ -11098,7 +11053,7 @@ pub unsafe extern "C" fn zif_imagecolorat(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -11119,8 +11074,7 @@ pub unsafe extern "C" fn zif_imagecolorat(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_101 = 15586796709793571329;
                         } else {
@@ -11140,7 +11094,7 @@ pub unsafe extern "C" fn zif_imagecolorat(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -11172,7 +11126,7 @@ pub unsafe extern "C" fn zif_imagecolorat(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -11298,7 +11252,7 @@ pub unsafe extern "C" fn zif_imagecolorclosest(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -11319,8 +11273,7 @@ pub unsafe extern "C" fn zif_imagecolorclosest(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_130 = 13425230902034816933;
                         } else {
@@ -11340,7 +11293,7 @@ pub unsafe extern "C" fn zif_imagecolorclosest(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -11372,7 +11325,7 @@ pub unsafe extern "C" fn zif_imagecolorclosest(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -11404,7 +11357,7 @@ pub unsafe extern "C" fn zif_imagecolorclosest(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -11528,7 +11481,7 @@ pub unsafe extern "C" fn zif_imagecolorclosesthwb(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -11549,8 +11502,7 @@ pub unsafe extern "C" fn zif_imagecolorclosesthwb(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_130 = 13425230902034816933;
                         } else {
@@ -11570,7 +11522,7 @@ pub unsafe extern "C" fn zif_imagecolorclosesthwb(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -11602,7 +11554,7 @@ pub unsafe extern "C" fn zif_imagecolorclosesthwb(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -11634,7 +11586,7 @@ pub unsafe extern "C" fn zif_imagecolorclosesthwb(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -11757,7 +11709,7 @@ pub unsafe extern "C" fn zif_imagecolordeallocate(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -11778,8 +11730,7 @@ pub unsafe extern "C" fn zif_imagecolordeallocate(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_72 = 1352918242886884122;
                         } else {
@@ -11799,7 +11750,7 @@ pub unsafe extern "C" fn zif_imagecolordeallocate(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -11899,7 +11850,7 @@ pub unsafe extern "C" fn zif_imagecolorresolve(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -11920,8 +11871,7 @@ pub unsafe extern "C" fn zif_imagecolorresolve(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_130 = 13425230902034816933;
                         } else {
@@ -11941,7 +11891,7 @@ pub unsafe extern "C" fn zif_imagecolorresolve(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -11973,7 +11923,7 @@ pub unsafe extern "C" fn zif_imagecolorresolve(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -12005,7 +11955,7 @@ pub unsafe extern "C" fn zif_imagecolorresolve(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -12129,7 +12079,7 @@ pub unsafe extern "C" fn zif_imagecolorexact(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -12150,8 +12100,7 @@ pub unsafe extern "C" fn zif_imagecolorexact(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_130 = 13425230902034816933;
                         } else {
@@ -12171,7 +12120,7 @@ pub unsafe extern "C" fn zif_imagecolorexact(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -12203,7 +12152,7 @@ pub unsafe extern "C" fn zif_imagecolorexact(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -12235,7 +12184,7 @@ pub unsafe extern "C" fn zif_imagecolorexact(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -12362,7 +12311,7 @@ pub unsafe extern "C" fn zif_imagecolorset(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -12383,8 +12332,7 @@ pub unsafe extern "C" fn zif_imagecolorset(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_189 = 14244298717249035578;
                         } else {
@@ -12404,7 +12352,7 @@ pub unsafe extern "C" fn zif_imagecolorset(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -12436,7 +12384,7 @@ pub unsafe extern "C" fn zif_imagecolorset(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -12468,7 +12416,7 @@ pub unsafe extern "C" fn zif_imagecolorset(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -12500,7 +12448,7 @@ pub unsafe extern "C" fn zif_imagecolorset(
                                                                     &raw mut _dummy,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -12533,7 +12481,7 @@ pub unsafe extern "C" fn zif_imagecolorset(
                                                                                 &raw mut _dummy,
                                                                                 false,
                                                                                 _i,
-                                                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                            )
                                                                             {
                                                                                 _expected_type = (if false {
                                                                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -12673,7 +12621,7 @@ pub unsafe extern "C" fn zif_imagecolorsforindex(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -12694,8 +12642,7 @@ pub unsafe extern "C" fn zif_imagecolorsforindex(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_72 = 1352918242886884122;
                         } else {
@@ -12715,7 +12662,7 @@ pub unsafe extern "C" fn zif_imagecolorsforindex(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -12858,7 +12805,7 @@ pub unsafe extern "C" fn zif_imagegammacorrect(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -12879,8 +12826,7 @@ pub unsafe extern "C" fn zif_imagegammacorrect(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_101 = 15586796709793571329;
                         } else {
@@ -12900,7 +12846,7 @@ pub unsafe extern "C" fn zif_imagegammacorrect(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_DOUBLE_OR_NULL as ::core::ffi::c_int
@@ -12932,7 +12878,7 @@ pub unsafe extern "C" fn zif_imagegammacorrect(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_DOUBLE_OR_NULL as ::core::ffi::c_int
@@ -13107,7 +13053,7 @@ pub unsafe extern "C" fn zif_imagesetpixel(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -13128,8 +13074,7 @@ pub unsafe extern "C" fn zif_imagesetpixel(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_130 = 13425230902034816933;
                         } else {
@@ -13149,7 +13094,7 @@ pub unsafe extern "C" fn zif_imagesetpixel(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -13181,7 +13126,7 @@ pub unsafe extern "C" fn zif_imagesetpixel(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -13213,7 +13158,7 @@ pub unsafe extern "C" fn zif_imagesetpixel(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -13311,7 +13256,7 @@ pub unsafe extern "C" fn zif_imageline(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -13332,8 +13277,7 @@ pub unsafe extern "C" fn zif_imageline(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_188 = 4466262843398566590;
                         } else {
@@ -13353,7 +13297,7 @@ pub unsafe extern "C" fn zif_imageline(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -13385,7 +13329,7 @@ pub unsafe extern "C" fn zif_imageline(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -13417,7 +13361,7 @@ pub unsafe extern "C" fn zif_imageline(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -13449,7 +13393,7 @@ pub unsafe extern "C" fn zif_imageline(
                                                                     &raw mut _dummy,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -13481,7 +13425,7 @@ pub unsafe extern "C" fn zif_imageline(
                                                                                 &raw mut _dummy,
                                                                                 false,
                                                                                 _i,
-                                                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                            )
                                                                             {
                                                                                 _expected_type = (if false {
                                                                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -13591,7 +13535,7 @@ pub unsafe extern "C" fn zif_imagedashedline(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -13612,8 +13556,7 @@ pub unsafe extern "C" fn zif_imagedashedline(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_188 = 4466262843398566590;
                         } else {
@@ -13633,7 +13576,7 @@ pub unsafe extern "C" fn zif_imagedashedline(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -13665,7 +13608,7 @@ pub unsafe extern "C" fn zif_imagedashedline(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -13697,7 +13640,7 @@ pub unsafe extern "C" fn zif_imagedashedline(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -13729,7 +13672,7 @@ pub unsafe extern "C" fn zif_imagedashedline(
                                                                     &raw mut _dummy,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -13761,7 +13704,7 @@ pub unsafe extern "C" fn zif_imagedashedline(
                                                                                 &raw mut _dummy,
                                                                                 false,
                                                                                 _i,
-                                                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                            )
                                                                             {
                                                                                 _expected_type = (if false {
                                                                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -13867,7 +13810,7 @@ pub unsafe extern "C" fn zif_imagerectangle(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -13888,8 +13831,7 @@ pub unsafe extern "C" fn zif_imagerectangle(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_188 = 4466262843398566590;
                         } else {
@@ -13909,7 +13851,7 @@ pub unsafe extern "C" fn zif_imagerectangle(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -13941,7 +13883,7 @@ pub unsafe extern "C" fn zif_imagerectangle(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -13973,7 +13915,7 @@ pub unsafe extern "C" fn zif_imagerectangle(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -14005,7 +13947,7 @@ pub unsafe extern "C" fn zif_imagerectangle(
                                                                     &raw mut _dummy,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -14037,7 +13979,7 @@ pub unsafe extern "C" fn zif_imagerectangle(
                                                                                 &raw mut _dummy,
                                                                                 false,
                                                                                 _i,
-                                                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                            )
                                                                             {
                                                                                 _expected_type = (if false {
                                                                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -14143,7 +14085,7 @@ pub unsafe extern "C" fn zif_imagefilledrectangle(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -14164,8 +14106,7 @@ pub unsafe extern "C" fn zif_imagefilledrectangle(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_188 = 4466262843398566590;
                         } else {
@@ -14185,7 +14126,7 @@ pub unsafe extern "C" fn zif_imagefilledrectangle(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -14217,7 +14158,7 @@ pub unsafe extern "C" fn zif_imagefilledrectangle(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -14249,7 +14190,7 @@ pub unsafe extern "C" fn zif_imagefilledrectangle(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -14281,7 +14222,7 @@ pub unsafe extern "C" fn zif_imagefilledrectangle(
                                                                     &raw mut _dummy,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -14313,7 +14254,7 @@ pub unsafe extern "C" fn zif_imagefilledrectangle(
                                                                                 &raw mut _dummy,
                                                                                 false,
                                                                                 _i,
-                                                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                            )
                                                                             {
                                                                                 _expected_type = (if false {
                                                                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -14423,7 +14364,7 @@ pub unsafe extern "C" fn zif_imagearc(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -14444,8 +14385,7 @@ pub unsafe extern "C" fn zif_imagearc(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_246 = 5790442317025579086;
                         } else {
@@ -14465,7 +14405,7 @@ pub unsafe extern "C" fn zif_imagearc(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -14497,7 +14437,7 @@ pub unsafe extern "C" fn zif_imagearc(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -14529,7 +14469,7 @@ pub unsafe extern "C" fn zif_imagearc(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -14561,7 +14501,7 @@ pub unsafe extern "C" fn zif_imagearc(
                                                                     &raw mut _dummy,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -14593,7 +14533,7 @@ pub unsafe extern "C" fn zif_imagearc(
                                                                                 &raw mut _dummy,
                                                                                 false,
                                                                                 _i,
-                                                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                            )
                                                                             {
                                                                                 _expected_type = (if false {
                                                                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -14625,7 +14565,7 @@ pub unsafe extern "C" fn zif_imagearc(
                                                                                             &raw mut _dummy,
                                                                                             false,
                                                                                             _i,
-                                                                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                        )
                                                                                         {
                                                                                             _expected_type = (if false {
                                                                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -14657,7 +14597,7 @@ pub unsafe extern "C" fn zif_imagearc(
                                                                                                         &raw mut _dummy,
                                                                                                         false,
                                                                                                         _i,
-                                                                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                                    )
                                                                                                     {
                                                                                                         _expected_type = (if false {
                                                                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -14779,7 +14719,7 @@ pub unsafe extern "C" fn zif_imageellipse(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -14800,8 +14740,7 @@ pub unsafe extern "C" fn zif_imageellipse(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_188 = 4466262843398566590;
                         } else {
@@ -14821,7 +14760,7 @@ pub unsafe extern "C" fn zif_imageellipse(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -14853,7 +14792,7 @@ pub unsafe extern "C" fn zif_imageellipse(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -14885,7 +14824,7 @@ pub unsafe extern "C" fn zif_imageellipse(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -14917,7 +14856,7 @@ pub unsafe extern "C" fn zif_imageellipse(
                                                                     &raw mut _dummy,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -14949,7 +14888,7 @@ pub unsafe extern "C" fn zif_imageellipse(
                                                                                 &raw mut _dummy,
                                                                                 false,
                                                                                 _i,
-                                                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                            )
                                                                             {
                                                                                 _expected_type = (if false {
                                                                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -15054,7 +14993,7 @@ pub unsafe extern "C" fn zif_imagefilltoborder(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -15075,8 +15014,7 @@ pub unsafe extern "C" fn zif_imagefilltoborder(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_159 = 17100064147490331435;
                         } else {
@@ -15096,7 +15034,7 @@ pub unsafe extern "C" fn zif_imagefilltoborder(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -15128,7 +15066,7 @@ pub unsafe extern "C" fn zif_imagefilltoborder(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -15160,7 +15098,7 @@ pub unsafe extern "C" fn zif_imagefilltoborder(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -15192,7 +15130,7 @@ pub unsafe extern "C" fn zif_imagefilltoborder(
                                                                     &raw mut _dummy,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -15292,7 +15230,7 @@ pub unsafe extern "C" fn zif_imagefill(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -15313,8 +15251,7 @@ pub unsafe extern "C" fn zif_imagefill(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_130 = 13425230902034816933;
                         } else {
@@ -15334,7 +15271,7 @@ pub unsafe extern "C" fn zif_imagefill(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -15366,7 +15303,7 @@ pub unsafe extern "C" fn zif_imagefill(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -15398,7 +15335,7 @@ pub unsafe extern "C" fn zif_imagefill(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -15491,7 +15428,7 @@ pub unsafe extern "C" fn zif_imagecolorstotal(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -15583,7 +15520,7 @@ pub unsafe extern "C" fn zif_imagecolortransparent(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -15605,8 +15542,7 @@ pub unsafe extern "C" fn zif_imagecolortransparent(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_73 = 6033931424626438518;
                         } else {
@@ -15626,7 +15562,7 @@ pub unsafe extern "C" fn zif_imagecolortransparent(
                                 &raw mut COL_IS_NULL,
                                 true,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if true {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -15714,7 +15650,7 @@ pub unsafe extern "C" fn zif_imageinterlace(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -15736,8 +15672,7 @@ pub unsafe extern "C" fn zif_imageinterlace(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_73 = 6033931424626438518;
                         } else {
@@ -15757,7 +15692,7 @@ pub unsafe extern "C" fn zif_imageinterlace(
                                 &raw mut INT_IS_NULL,
                                 true,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if true {
                                     Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -15854,7 +15789,7 @@ unsafe extern "C" fn php_imagepolygon(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -15875,8 +15810,7 @@ unsafe extern "C" fn php_imagepolygon(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_131 = 7293850626974290116;
                         } else {
@@ -15895,7 +15829,7 @@ unsafe extern "C" fn php_imagepolygon(
                                 &raw mut POINTS,
                                 false,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -15927,7 +15861,7 @@ unsafe extern "C" fn php_imagepolygon(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -15960,7 +15894,7 @@ unsafe extern "C" fn php_imagepolygon(
                                                         &raw mut COL_IS_NULL,
                                                         true,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if true {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -16177,7 +16111,7 @@ unsafe extern "C" fn php_imagefontsize(
                     &raw mut _dummy,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _error = &raw mut (*(*gd_font_ce).name).val
                         as *mut ::core::ffi::c_char;
@@ -16321,7 +16255,7 @@ unsafe extern "C" fn php_imagechar(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -16342,8 +16276,7 @@ unsafe extern "C" fn php_imagechar(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_188 = 1300457748618048239;
                         } else {
@@ -16365,7 +16298,7 @@ unsafe extern "C" fn php_imagechar(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _error = &raw mut (*(*gd_font_ce).name).val
                                     as *mut ::core::ffi::c_char;
@@ -16398,7 +16331,7 @@ unsafe extern "C" fn php_imagechar(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -16430,7 +16363,7 @@ unsafe extern "C" fn php_imagechar(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -16461,7 +16394,7 @@ unsafe extern "C" fn php_imagechar(
                                                                     &raw mut C,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -16493,7 +16426,7 @@ unsafe extern "C" fn php_imagechar(
                                                                                 &raw mut _dummy,
                                                                                 false,
                                                                                 _i,
-                                                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                            )
                                                                             {
                                                                                 _expected_type = (if false {
                                                                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -16696,7 +16629,7 @@ pub unsafe extern "C" fn zif_imagecopy(
                     &raw mut DIM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -16717,8 +16650,7 @@ pub unsafe extern "C" fn zif_imagecopy(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_248 = 13139313344577584540;
                         } else {
@@ -16737,7 +16669,7 @@ pub unsafe extern "C" fn zif_imagecopy(
                                 &raw mut SIM,
                                 gd_image_ce,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                                     _error = &raw mut (*(*gd_image_ce).name).val
@@ -16779,7 +16711,7 @@ pub unsafe extern "C" fn zif_imagecopy(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -16811,7 +16743,7 @@ pub unsafe extern "C" fn zif_imagecopy(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -16843,7 +16775,7 @@ pub unsafe extern "C" fn zif_imagecopy(
                                                                     &raw mut _dummy,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -16875,7 +16807,7 @@ pub unsafe extern "C" fn zif_imagecopy(
                                                                                 &raw mut _dummy,
                                                                                 false,
                                                                                 _i,
-                                                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                            )
                                                                             {
                                                                                 _expected_type = (if false {
                                                                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -16907,7 +16839,7 @@ pub unsafe extern "C" fn zif_imagecopy(
                                                                                             &raw mut _dummy,
                                                                                             false,
                                                                                             _i,
-                                                                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                        )
                                                                                         {
                                                                                             _expected_type = (if false {
                                                                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -16939,7 +16871,7 @@ pub unsafe extern "C" fn zif_imagecopy(
                                                                                                         &raw mut _dummy,
                                                                                                         false,
                                                                                                         _i,
-                                                                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                                    )
                                                                                                     {
                                                                                                         _expected_type = (if false {
                                                                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -17062,7 +16994,7 @@ pub unsafe extern "C" fn zif_imagecopymerge(
                     &raw mut DIM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -17083,8 +17015,7 @@ pub unsafe extern "C" fn zif_imagecopymerge(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_277 = 8422527538794739384;
                         } else {
@@ -17103,7 +17034,7 @@ pub unsafe extern "C" fn zif_imagecopymerge(
                                 &raw mut SIM,
                                 gd_image_ce,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                                     _error = &raw mut (*(*gd_image_ce).name).val
@@ -17145,7 +17076,7 @@ pub unsafe extern "C" fn zif_imagecopymerge(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -17177,7 +17108,7 @@ pub unsafe extern "C" fn zif_imagecopymerge(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -17209,7 +17140,7 @@ pub unsafe extern "C" fn zif_imagecopymerge(
                                                                     &raw mut _dummy,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -17241,7 +17172,7 @@ pub unsafe extern "C" fn zif_imagecopymerge(
                                                                                 &raw mut _dummy,
                                                                                 false,
                                                                                 _i,
-                                                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                            )
                                                                             {
                                                                                 _expected_type = (if false {
                                                                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -17273,7 +17204,7 @@ pub unsafe extern "C" fn zif_imagecopymerge(
                                                                                             &raw mut _dummy,
                                                                                             false,
                                                                                             _i,
-                                                                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                        )
                                                                                         {
                                                                                             _expected_type = (if false {
                                                                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -17305,7 +17236,7 @@ pub unsafe extern "C" fn zif_imagecopymerge(
                                                                                                         &raw mut _dummy,
                                                                                                         false,
                                                                                                         _i,
-                                                                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                                    )
                                                                                                     {
                                                                                                         _expected_type = (if false {
                                                                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -17337,7 +17268,7 @@ pub unsafe extern "C" fn zif_imagecopymerge(
                                                                                                                     &raw mut _dummy,
                                                                                                                     false,
                                                                                                                     _i,
-                                                                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                                                )
                                                                                                                 {
                                                                                                                     _expected_type = (if false {
                                                                                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -17464,7 +17395,7 @@ pub unsafe extern "C" fn zif_imagecopymergegray(
                     &raw mut DIM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -17485,8 +17416,7 @@ pub unsafe extern "C" fn zif_imagecopymergegray(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_277 = 8422527538794739384;
                         } else {
@@ -17505,7 +17435,7 @@ pub unsafe extern "C" fn zif_imagecopymergegray(
                                 &raw mut SIM,
                                 gd_image_ce,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                                     _error = &raw mut (*(*gd_image_ce).name).val
@@ -17547,7 +17477,7 @@ pub unsafe extern "C" fn zif_imagecopymergegray(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -17579,7 +17509,7 @@ pub unsafe extern "C" fn zif_imagecopymergegray(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -17611,7 +17541,7 @@ pub unsafe extern "C" fn zif_imagecopymergegray(
                                                                     &raw mut _dummy,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -17643,7 +17573,7 @@ pub unsafe extern "C" fn zif_imagecopymergegray(
                                                                                 &raw mut _dummy,
                                                                                 false,
                                                                                 _i,
-                                                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                            )
                                                                             {
                                                                                 _expected_type = (if false {
                                                                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -17675,7 +17605,7 @@ pub unsafe extern "C" fn zif_imagecopymergegray(
                                                                                             &raw mut _dummy,
                                                                                             false,
                                                                                             _i,
-                                                                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                        )
                                                                                         {
                                                                                             _expected_type = (if false {
                                                                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -17707,7 +17637,7 @@ pub unsafe extern "C" fn zif_imagecopymergegray(
                                                                                                         &raw mut _dummy,
                                                                                                         false,
                                                                                                         _i,
-                                                                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                                    )
                                                                                                     {
                                                                                                         _expected_type = (if false {
                                                                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -17739,7 +17669,7 @@ pub unsafe extern "C" fn zif_imagecopymergegray(
                                                                                                                     &raw mut _dummy,
                                                                                                                     false,
                                                                                                                     _i,
-                                                                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                                                )
                                                                                                                 {
                                                                                                                     _expected_type = (if false {
                                                                                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -17868,7 +17798,7 @@ pub unsafe extern "C" fn zif_imagecopyresized(
                     &raw mut DIM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -17889,8 +17819,7 @@ pub unsafe extern "C" fn zif_imagecopyresized(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_306 = 5600328731811258759;
                         } else {
@@ -17909,7 +17838,7 @@ pub unsafe extern "C" fn zif_imagecopyresized(
                                 &raw mut SIM,
                                 gd_image_ce,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                                     _error = &raw mut (*(*gd_image_ce).name).val
@@ -17951,7 +17880,7 @@ pub unsafe extern "C" fn zif_imagecopyresized(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -17983,7 +17912,7 @@ pub unsafe extern "C" fn zif_imagecopyresized(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -18015,7 +17944,7 @@ pub unsafe extern "C" fn zif_imagecopyresized(
                                                                     &raw mut _dummy,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -18047,7 +17976,7 @@ pub unsafe extern "C" fn zif_imagecopyresized(
                                                                                 &raw mut _dummy,
                                                                                 false,
                                                                                 _i,
-                                                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                            )
                                                                             {
                                                                                 _expected_type = (if false {
                                                                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -18079,7 +18008,7 @@ pub unsafe extern "C" fn zif_imagecopyresized(
                                                                                             &raw mut _dummy,
                                                                                             false,
                                                                                             _i,
-                                                                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                        )
                                                                                         {
                                                                                             _expected_type = (if false {
                                                                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -18111,7 +18040,7 @@ pub unsafe extern "C" fn zif_imagecopyresized(
                                                                                                         &raw mut _dummy,
                                                                                                         false,
                                                                                                         _i,
-                                                                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                                    )
                                                                                                     {
                                                                                                         _expected_type = (if false {
                                                                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -18143,7 +18072,7 @@ pub unsafe extern "C" fn zif_imagecopyresized(
                                                                                                                     &raw mut _dummy,
                                                                                                                     false,
                                                                                                                     _i,
-                                                                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                                                )
                                                                                                                 {
                                                                                                                     _expected_type = (if false {
                                                                                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -18175,7 +18104,7 @@ pub unsafe extern "C" fn zif_imagecopyresized(
                                                                                                                                 &raw mut _dummy,
                                                                                                                                 false,
                                                                                                                                 _i,
-                                                                                                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                                                                            )
                                                                                                                             {
                                                                                                                                 _expected_type = (if false {
                                                                                                                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -18318,7 +18247,7 @@ pub unsafe extern "C" fn zif_imagesx(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -18408,7 +18337,7 @@ pub unsafe extern "C" fn zif_imagesy(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -18502,7 +18431,7 @@ pub unsafe extern "C" fn zif_imagesetclip(
                     &raw mut im_zval,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -18523,8 +18452,7 @@ pub unsafe extern "C" fn zif_imagesetclip(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_159 = 17100064147490331435;
                         } else {
@@ -18544,7 +18472,7 @@ pub unsafe extern "C" fn zif_imagesetclip(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -18576,7 +18504,7 @@ pub unsafe extern "C" fn zif_imagesetclip(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -18608,7 +18536,7 @@ pub unsafe extern "C" fn zif_imagesetclip(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -18640,7 +18568,7 @@ pub unsafe extern "C" fn zif_imagesetclip(
                                                                     &raw mut _dummy,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -18741,7 +18669,7 @@ pub unsafe extern "C" fn zif_imagegetclip(
                     &raw mut im_zval,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -18926,8 +18854,7 @@ unsafe extern "C" fn php_imagettftext_common(
                 {
                     _z = (*_z).value.zv as *mut zval;
                 }
-                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+                if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
                 {
                     key = (*_p).key as *mut zend_string;
                     item = _z;
@@ -19105,7 +19032,7 @@ unsafe extern "C" fn php_image_filter_brightness(
                     &raw mut SIM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -19126,8 +19053,7 @@ unsafe extern "C" fn php_image_filter_brightness(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_101 = 15586796709793571329;
                         } else {
@@ -19147,7 +19073,7 @@ unsafe extern "C" fn php_image_filter_brightness(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -19179,7 +19105,7 @@ unsafe extern "C" fn php_image_filter_brightness(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -19272,7 +19198,7 @@ unsafe extern "C" fn php_image_filter_contrast(
                     &raw mut SIM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -19293,8 +19219,7 @@ unsafe extern "C" fn php_image_filter_contrast(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_101 = 15586796709793571329;
                         } else {
@@ -19314,7 +19239,7 @@ unsafe extern "C" fn php_image_filter_contrast(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -19346,7 +19271,7 @@ unsafe extern "C" fn php_image_filter_contrast(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -19442,7 +19367,7 @@ unsafe extern "C" fn php_image_filter_colorize(
                     &raw mut SIM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -19463,8 +19388,7 @@ unsafe extern "C" fn php_image_filter_colorize(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_189 = 14244298717249035578;
                         } else {
@@ -19484,7 +19408,7 @@ unsafe extern "C" fn php_image_filter_colorize(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -19516,7 +19440,7 @@ unsafe extern "C" fn php_image_filter_colorize(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -19548,7 +19472,7 @@ unsafe extern "C" fn php_image_filter_colorize(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -19580,7 +19504,7 @@ unsafe extern "C" fn php_image_filter_colorize(
                                                                     &raw mut _dummy,
                                                                     false,
                                                                     _i,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -19613,7 +19537,7 @@ unsafe extern "C" fn php_image_filter_colorize(
                                                                                 &raw mut _dummy,
                                                                                 false,
                                                                                 _i,
-                                                                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                            )
                                                                             {
                                                                                 _expected_type = (if false {
                                                                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -19836,7 +19760,7 @@ unsafe extern "C" fn php_image_filter_smooth(
                     &raw mut SIM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -19857,8 +19781,7 @@ unsafe extern "C" fn php_image_filter_smooth(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_101 = 11865390570819897086;
                         } else {
@@ -19878,7 +19801,7 @@ unsafe extern "C" fn php_image_filter_smooth(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -19910,7 +19833,7 @@ unsafe extern "C" fn php_image_filter_smooth(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_DOUBLE_OR_NULL as ::core::ffi::c_int
@@ -20004,7 +19927,7 @@ unsafe extern "C" fn php_image_filter_pixelate(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -20025,8 +19948,7 @@ unsafe extern "C" fn php_image_filter_pixelate(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_131 = 17394276730598727748;
                         } else {
@@ -20046,7 +19968,7 @@ unsafe extern "C" fn php_image_filter_pixelate(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -20078,7 +20000,7 @@ unsafe extern "C" fn php_image_filter_pixelate(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -20111,7 +20033,7 @@ unsafe extern "C" fn php_image_filter_pixelate(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -20210,7 +20132,7 @@ unsafe extern "C" fn php_image_filter_scatter(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -20231,8 +20153,7 @@ unsafe extern "C" fn php_image_filter_scatter(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_160 = 4183419379601546972;
                         } else {
@@ -20252,7 +20173,7 @@ unsafe extern "C" fn php_image_filter_scatter(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -20284,7 +20205,7 @@ unsafe extern "C" fn php_image_filter_scatter(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -20316,7 +20237,7 @@ unsafe extern "C" fn php_image_filter_scatter(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -20348,7 +20269,7 @@ unsafe extern "C" fn php_image_filter_scatter(
                                                                     &raw mut hash_colors,
                                                                     false,
                                                                     false,
-                                                                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                                )
                                                                 {
                                                                     _expected_type = (if false {
                                                                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -20382,7 +20303,6 @@ unsafe extern "C" fn php_image_filter_scatter(
     }
     if php_zend_type_core::value_is_negative(scatter_sub)
         || (scatter_sub as size_t > 2147483647 as ::core::ffi::c_int as size_t)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         zend_argument_value_error(
             3 as uint32_t,
@@ -20393,7 +20313,6 @@ unsafe extern "C" fn php_image_filter_scatter(
     }
     if php_zend_type_core::value_is_negative(scatter_plus)
         || (scatter_plus as size_t > 2147483647 as ::core::ffi::c_int as size_t)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         zend_argument_value_error(
             4 as uint32_t,
@@ -20441,8 +20360,7 @@ unsafe extern "C" fn php_image_filter_scatter(
             );
         let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
         while php_zend_type_core::value_is_positive(_count) {
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 color = _z;
                 let fresh3 = i;
@@ -20557,7 +20475,6 @@ pub unsafe extern "C" fn zif_imagefilter(
         return
     }
     if (php_zend_type_core::value_is_negative(filtertype) || filtertype > 12 as zend_long)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         zend_argument_value_error(
             2 as uint32_t,
@@ -20646,7 +20563,7 @@ pub unsafe extern "C" fn zif_imageconvolution(
                     &raw mut SIM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -20667,8 +20584,7 @@ pub unsafe extern "C" fn zif_imageconvolution(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_130 = 11235674318412060590;
                         } else {
@@ -20687,7 +20603,7 @@ pub unsafe extern "C" fn zif_imageconvolution(
                                 &raw mut hash_matrix,
                                 false,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -20719,7 +20635,7 @@ pub unsafe extern "C" fn zif_imageconvolution(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_DOUBLE_OR_NULL as ::core::ffi::c_int
@@ -20751,7 +20667,7 @@ pub unsafe extern "C" fn zif_imageconvolution(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_DOUBLE_OR_NULL as ::core::ffi::c_int
@@ -20916,7 +20832,7 @@ pub unsafe extern "C" fn zif_imageflip(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -20937,8 +20853,7 @@ pub unsafe extern "C" fn zif_imageflip(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_72 = 15514718523126015390;
                         } else {
@@ -20958,7 +20873,7 @@ pub unsafe extern "C" fn zif_imageflip(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -21059,7 +20974,7 @@ pub unsafe extern "C" fn zif_imageantialias(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -21080,8 +20995,7 @@ pub unsafe extern "C" fn zif_imageantialias(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_72 = 15514718523126015390;
                         } else {
@@ -21101,7 +21015,7 @@ pub unsafe extern "C" fn zif_imageantialias(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_BOOL_OR_NULL as ::core::ffi::c_int
@@ -21194,7 +21108,7 @@ pub unsafe extern "C" fn zif_imagecrop(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -21215,8 +21129,7 @@ pub unsafe extern "C" fn zif_imagecrop(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_72 = 726525485109251713;
                         } else {
@@ -21235,7 +21148,7 @@ pub unsafe extern "C" fn zif_imagecrop(
                                 &raw mut z_rect,
                                 false,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -21417,7 +21330,7 @@ pub unsafe extern "C" fn zif_imagecropauto(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -21439,8 +21352,7 @@ pub unsafe extern "C" fn zif_imagecropauto(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_131 = 14579489411542934868;
                         } else {
@@ -21460,7 +21372,7 @@ pub unsafe extern "C" fn zif_imagecropauto(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -21492,7 +21404,7 @@ pub unsafe extern "C" fn zif_imagecropauto(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_DOUBLE_OR_NULL as ::core::ffi::c_int
@@ -21524,7 +21436,7 @@ pub unsafe extern "C" fn zif_imagecropauto(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -21652,7 +21564,7 @@ pub unsafe extern "C" fn zif_imagescale(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -21673,8 +21585,7 @@ pub unsafe extern "C" fn zif_imagescale(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_131 = 14579489411542934868;
                         } else {
@@ -21694,7 +21605,7 @@ pub unsafe extern "C" fn zif_imagescale(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -21727,7 +21638,7 @@ pub unsafe extern "C" fn zif_imagescale(
                                             &raw mut _dummy,
                                             false,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if false {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -21759,7 +21670,7 @@ pub unsafe extern "C" fn zif_imagescale(
                                                         &raw mut _dummy,
                                                         false,
                                                         _i,
-                                                    ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                                    )
                                                     {
                                                         _expected_type = (if false {
                                                             Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -21839,7 +21750,6 @@ pub unsafe extern "C" fn zif_imagescale(
     }
     if php_zend_type_core::value_is_nonpositive(tmp_w)
         || (tmp_w as size_t > 2147483647 as ::core::ffi::c_int as size_t)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         zend_argument_value_error(
             2 as uint32_t,
@@ -21850,7 +21760,6 @@ pub unsafe extern "C" fn zif_imagescale(
     }
     if php_zend_type_core::value_is_nonpositive(tmp_h)
         || (tmp_h as size_t > 2147483647 as ::core::ffi::c_int as size_t)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         zend_argument_value_error(
             3 as uint32_t,
@@ -21942,7 +21851,7 @@ pub unsafe extern "C" fn zif_imageaffine(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -21963,8 +21872,7 @@ pub unsafe extern "C" fn zif_imageaffine(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_102 = 3575278370434307847;
                         } else {
@@ -21983,7 +21891,7 @@ pub unsafe extern "C" fn zif_imageaffine(
                                 &raw mut z_affine,
                                 false,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -22015,7 +21923,7 @@ pub unsafe extern "C" fn zif_imageaffine(
                                             &raw mut z_rect,
                                             true,
                                             false,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if true {
                                                 Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -22227,7 +22135,7 @@ pub unsafe extern "C" fn zif_imageaffinematrixget(
                     &raw mut _dummy,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -22238,8 +22146,7 @@ pub unsafe extern "C" fn zif_imageaffinematrixget(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_69 = 2723324002591448311;
                         } else {
@@ -22440,7 +22347,7 @@ pub unsafe extern "C" fn zif_imageaffinematrixconcat(
                     &raw mut z_m1,
                     false,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -22451,8 +22358,7 @@ pub unsafe extern "C" fn zif_imageaffinematrixconcat(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_70 = 11739054925370445424;
                         } else {
@@ -22471,7 +22377,7 @@ pub unsafe extern "C" fn zif_imageaffinematrixconcat(
                                 &raw mut z_m2,
                                 false,
                                 false,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_ARRAY_OR_NULL as ::core::ffi::c_int
@@ -22631,7 +22537,7 @@ pub unsafe extern "C" fn zif_imagegetinterpolation(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -22722,7 +22628,7 @@ pub unsafe extern "C" fn zif_imagesetinterpolation(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -22744,8 +22650,7 @@ pub unsafe extern "C" fn zif_imagesetinterpolation(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_73 = 7318352876044315808;
                         } else {
@@ -22765,7 +22670,7 @@ pub unsafe extern "C" fn zif_imagesetinterpolation(
                                 &raw mut _dummy,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -22861,7 +22766,7 @@ pub unsafe extern "C" fn zif_imageresolution(
                     &raw mut IM,
                     gd_image_ce,
                     false,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
                         _error = &raw mut (*(*gd_image_ce).name).val
@@ -22883,8 +22788,7 @@ pub unsafe extern "C" fn zif_imageresolution(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_102 = 3812947724376655173;
                         } else {
@@ -22904,7 +22808,7 @@ pub unsafe extern "C" fn zif_imageresolution(
                                 &raw mut res_x_is_null,
                                 true,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if true {
                                     Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -22936,7 +22840,7 @@ pub unsafe extern "C" fn zif_imageresolution(
                                             &raw mut res_y_is_null,
                                             true,
                                             _i,
-                                        ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                                        )
                                         {
                                             _expected_type = (if true {
                                                 Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -22969,7 +22873,6 @@ pub unsafe extern "C" fn zif_imageresolution(
                 > (2147483647 as ::core::ffi::c_int as ::core::ffi::c_uint)
                     .wrapping_mul(2 as ::core::ffi::c_uint)
                     .wrapping_add(1 as ::core::ffi::c_uint) as size_t)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_argument_value_error(
                 2 as uint32_t,
@@ -22983,7 +22886,6 @@ pub unsafe extern "C" fn zif_imageresolution(
                 > (2147483647 as ::core::ffi::c_int as ::core::ffi::c_uint)
                     .wrapping_mul(2 as ::core::ffi::c_uint)
                     .wrapping_add(1 as ::core::ffi::c_uint) as size_t)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_argument_value_error(
                 3 as uint32_t,
@@ -23005,7 +22907,6 @@ pub unsafe extern "C" fn zif_imageresolution(
                 > (2147483647 as ::core::ffi::c_int as ::core::ffi::c_uint)
                     .wrapping_mul(2 as ::core::ffi::c_uint)
                     .wrapping_add(1 as ::core::ffi::c_uint) as size_t)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_argument_value_error(
                 2 as uint32_t,
@@ -23027,7 +22928,6 @@ pub unsafe extern "C" fn zif_imageresolution(
                 > (2147483647 as ::core::ffi::c_int as ::core::ffi::c_uint)
                     .wrapping_mul(2 as ::core::ffi::c_uint)
                     .wrapping_add(1 as ::core::ffi::c_uint) as size_t)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             zend_argument_value_error(
                 3 as uint32_t,

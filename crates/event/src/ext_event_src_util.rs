@@ -2127,7 +2127,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && ret.is_null()
     {
         return ret;
     }
@@ -2505,7 +2505,6 @@ pub unsafe extern "C" fn _php_event_getsockname(
         let mut _zv_2: *mut zval = pzport;
         if 1 as ::core::ffi::c_int != 0
             || (zval_get_type(_zv_2) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             let mut ref_3: *mut zend_reference = (*_zv_2).value.ref_0;
             if !(*ref_3).sources.ptr.is_null() as ::core::ffi::c_int

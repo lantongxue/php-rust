@@ -2821,7 +2821,6 @@ unsafe extern "C" fn zend_parse_arg_str_ex(
     mut frameless: bool,
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.str_0 as *mut zend_string;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -2876,8 +2875,7 @@ unsafe extern "C" fn zend_parse_arg_path_str(
 ) -> bool {
     if !zend_parse_arg_str(arg, dest, check_null, arg_num)
         || php_zend_type_core::ptr_is_present((*dest).is_null())
-            && zend_str_has_nul_byte(*dest) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            && zend_str_has_nul_byte(*dest)
     {
         return false;
     }
@@ -3215,7 +3213,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -3290,8 +3288,7 @@ unsafe extern "C" fn zend_memnstr(
             *needle as ::core::ffi::c_int,
             end.offset_from(p) as ::core::ffi::c_long as size_t,
         ) as *const ::core::ffi::c_char
-    } else if (php_zend_type_core::value_is_zero(needle_len)) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+    } else if (php_zend_type_core::value_is_zero(needle_len))
     {
         return p
     }
@@ -4006,7 +4003,7 @@ pub unsafe extern "C" fn zim_DOMDocument_createElement(
                     &raw mut name,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -4018,8 +4015,7 @@ pub unsafe extern "C" fn zim_DOMDocument_createElement(
                     _optional = true;
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_71 = 11796148217846552555;
                         } else {
@@ -4039,7 +4035,7 @@ pub unsafe extern "C" fn zim_DOMDocument_createElement(
                                 &raw mut value_len,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -4153,7 +4149,7 @@ pub unsafe extern "C" fn zim_Dom_Document_createElement(
                     &raw mut name,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -4326,7 +4322,7 @@ pub unsafe extern "C" fn zim_DOMDocument_createTextNode(
                     &raw mut value_len,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -4624,7 +4620,7 @@ pub unsafe extern "C" fn zim_DOMDocument_createAttribute(
                     &raw mut name,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int
@@ -5077,7 +5073,7 @@ pub unsafe extern "C" fn zim_Dom_Document_createElementNS(
                     &raw mut uri,
                     true,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if true {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -5088,8 +5084,7 @@ pub unsafe extern "C" fn zim_Dom_Document_createElementNS(
                 } else {
                     _i = _i.wrapping_add(1);
                     if _optional {
-                        if (_i > _num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if (_i > _num_args)
                         {
                             current_block_70 = 5873035170358615968;
                         } else {
@@ -5108,7 +5103,7 @@ pub unsafe extern "C" fn zim_Dom_Document_createElementNS(
                                 &raw mut name,
                                 false,
                                 _i,
-                            ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            )
                             {
                                 _expected_type = (if false {
                                     Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -5304,8 +5299,7 @@ pub unsafe extern "C" fn zim_DOMDocument_createAttributeNS(
                                 b"default\0" as *const u8 as *const ::core::ffi::c_char
                             }) as *mut ::core::ffi::c_char,
                         );
-                        if php_zend_type_core::ptr_is_absent(nsptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
-                            != 0
+                        if php_zend_type_core::ptr_is_absent(nsptr.is_null())
                         {
                             errorcode = NAMESPACE_ERR as ::core::ffi::c_int;
                         }
@@ -5398,7 +5392,7 @@ pub unsafe extern "C" fn zim_DOMDocument_getElementById(
                     &raw mut idname_len,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_STRING_OR_NULL as ::core::ffi::c_int
@@ -5653,8 +5647,7 @@ unsafe extern "C" fn dom_document_adopt_node(
     let mut nodep: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut dom_object_nodep: *mut dom_object = ::core::ptr::null_mut::<dom_object>();
     dom_object_nodep = php_dom_obj_from_obj((*node_zval).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_absent((*dom_object_nodep).ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+    if php_zend_type_core::ptr_is_absent((*dom_object_nodep).ptr.is_null())
     {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -5683,7 +5676,6 @@ unsafe extern "C" fn dom_document_adopt_node(
             == XML_ENTITY_DECL as ::core::ffi::c_int as ::core::ffi::c_uint
         || (*nodep).type_0 as ::core::ffi::c_uint
             == XML_NOTATION_NODE as ::core::ffi::c_int as ::core::ffi::c_uint)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         php_dom_throw_error(
             NOT_SUPPORTED_ERR,
@@ -6151,8 +6143,7 @@ unsafe extern "C" fn dom_parse_document(
         as ::core::ffi::c_long != 0
         || (options
             < (-(2147483647 as ::core::ffi::c_int) - 1 as ::core::ffi::c_int)
-                as zend_long) as ::core::ffi::c_int as ::core::ffi::c_long != 0)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                as zend_long))
     {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -6520,8 +6511,7 @@ pub unsafe extern "C" fn zim_DOMDocument_xinclude(
         as ::core::ffi::c_long != 0
         || (flags
             < (-(2147483647 as ::core::ffi::c_int) - 1 as ::core::ffi::c_int)
-                as zend_long) as ::core::ffi::c_int as ::core::ffi::c_long != 0)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                as zend_long))
     {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -6575,8 +6565,7 @@ pub unsafe extern "C" fn zim_Dom_XMLDocument_xinclude(
         as ::core::ffi::c_long != 0
         || (flags
             < (-(2147483647 as ::core::ffi::c_int) - 1 as ::core::ffi::c_int)
-                as zend_long) as ::core::ffi::c_int as ::core::ffi::c_long != 0)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                as zend_long))
     {
         zend_argument_value_error(
             1 as uint32_t,
@@ -7314,8 +7303,7 @@ unsafe extern "C" fn dom_load_html(
         as ::core::ffi::c_long != 0
         || (options
             < (-(2147483647 as ::core::ffi::c_int) - 1 as ::core::ffi::c_int)
-                as zend_long) as ::core::ffi::c_int as ::core::ffi::c_long != 0)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                as zend_long))
     {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -7340,7 +7328,6 @@ unsafe extern "C" fn dom_load_html(
         );
     } else {
         if (source_len > 2147483647 as ::core::ffi::c_int as size_t)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -7657,7 +7644,7 @@ unsafe extern "C" fn dom_document_register_node_class(
         if php_zend_type_core::ptr_is_present(ce.is_null()) {
             if ((*ce).ce_flags
                 & ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
-                != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                != 0)
             {
                 zend_argument_value_error(
                     2 as uint32_t,

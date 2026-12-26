@@ -1756,7 +1756,6 @@ pub unsafe extern "C" fn sentinel_mbulk_reply_zipped_assoc(
     let mut __z_0: *mut zval = return_value;
     let mut __zv: *mut zval = &raw mut z_ret;
     if !(zval_get_type(__zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         if false && 1 as ::core::ffi::c_int == 0 {
             let mut _z1: *mut zval = __z_0;

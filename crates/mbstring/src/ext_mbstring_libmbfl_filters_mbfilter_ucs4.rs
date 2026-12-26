@@ -945,8 +945,7 @@ unsafe extern "C" fn mb_wchar_to_ucs4be(
         &raw mut limit,
         len.wrapping_mul(4 as size_t),
     ) as ::core::ffi::c_int
-        == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0
+        == SUCCESS as ::core::ffi::c_int) == false
     {
         return;
     }
@@ -1061,8 +1060,7 @@ unsafe extern "C" fn mb_wchar_to_ucs4le(
         &raw mut limit,
         len.wrapping_mul(4 as size_t),
     ) as ::core::ffi::c_int
-        == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0
+        == SUCCESS as ::core::ffi::c_int) == false
     {
         return;
     }

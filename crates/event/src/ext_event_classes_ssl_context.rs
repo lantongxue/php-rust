@@ -1172,7 +1172,7 @@ pub const SSL_CTRL_SET_MAX_PROTO_VERSION: ::core::ffi::c_int = 124 as ::core::ff
 unsafe extern "C" fn php_event_ssl_context_fetch_object(
     mut obj: *mut zend_object,
 ) -> *mut php_event_ssl_context_t {
-    return if !obj.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    return if !obj.is_null() {
         (obj as *mut ::core::ffi::c_char).offset(-(32 as ::core::ffi::c_ulong as isize))
             as *mut php_event_ssl_context_t
     } else {
@@ -1396,8 +1396,7 @@ unsafe extern "C" fn set_ssl_ctx_options(mut ectx: *mut php_event_ssl_context_t)
                 _z = (*_z).value.zv as *mut zval;
             }
         }
-        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int))
         {
             idx = __h;
             key = __key;
@@ -1772,7 +1771,7 @@ pub unsafe extern "C" fn zim_EventSslContext___construct(
     } else {
         ::core::ptr::null_mut::<zval>()
     }
-        .is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        .is_null()
     {
         php_event_ssl_context_fetch_object(
             (*if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
@@ -1905,7 +1904,7 @@ pub unsafe extern "C" fn zim_EventSslContext_setMinProtoVersion(
     } else {
         ::core::ptr::null_mut::<zval>()
     }
-        .is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        .is_null()
     {
         php_event_ssl_context_fetch_object(
             (*if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
@@ -1956,7 +1955,7 @@ pub unsafe extern "C" fn zim_EventSslContext_setMaxProtoVersion(
     } else {
         ::core::ptr::null_mut::<zval>()
     }
-        .is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        .is_null()
     {
         php_event_ssl_context_fetch_object(
             (*if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int

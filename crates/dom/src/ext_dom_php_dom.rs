@@ -3744,7 +3744,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -3809,7 +3809,7 @@ unsafe extern "C" fn zend_string_safe_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -3855,7 +3855,7 @@ unsafe extern "C" fn zend_string_finit(
         fallible,
     );
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -4125,7 +4125,6 @@ unsafe extern "C" fn is_numeric_string(
 #[inline(always)]
 unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {
     return if (zval_get_type(op) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         (*op).value.lval
     } else {
@@ -4140,7 +4139,6 @@ unsafe extern "C" fn zend_object_release(mut obj: *mut zend_object) {
         & (0xfffffc00 as uint32_t
             | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int)
                 << 0 as ::core::ffi::c_int) as uint32_t) == 0 as uint32_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         gc_possible_root(obj as *mut zend_refcounted);
     }
@@ -6278,8 +6276,7 @@ unsafe extern "C" fn dom_get_debug_info_helper(
         {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             string_key = (*_p).key as *mut zend_string;
             entry = (*_z).value.ptr as *mut dom_prop_handler;
@@ -11673,8 +11670,7 @@ unsafe extern "C" fn dom_normalize_check_stack_limit() -> bool {
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_dom_normalize_legacy(mut nodep: xmlNodePtr) {
-    if dom_normalize_check_stack_limit() as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+    if dom_normalize_check_stack_limit()
     {
         return;
     }
@@ -11706,8 +11702,7 @@ pub unsafe extern "C" fn php_dom_normalize_legacy(mut nodep: xmlNodePtr) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_dom_normalize_modern(mut this: xmlNodePtr) {
-    if dom_normalize_check_stack_limit() as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+    if dom_normalize_check_stack_limit()
     {
         return;
     }
@@ -11856,7 +11851,7 @@ pub unsafe extern "C" fn dom_validate_and_extract(
         && xmlStrEqual(
             *prefix,
             b"xml\0" as *const u8 as *const ::core::ffi::c_char as *mut xmlChar,
-        ) != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        ) != 0)
     {
         return NAMESPACE_ERR as ::core::ffi::c_int;
     }
@@ -11876,7 +11871,7 @@ pub unsafe extern "C" fn dom_validate_and_extract(
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 30]>() as size_t)
                 .wrapping_sub(1 as size_t),
-        )) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        ))
     {
         return NAMESPACE_ERR as ::core::ffi::c_int;
     }
@@ -11895,7 +11890,7 @@ pub unsafe extern "C" fn dom_validate_and_extract(
         && xmlStrEqual(
             *prefix,
             b"xmlns\0" as *const u8 as *const ::core::ffi::c_char as *mut xmlChar,
-        ) == 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        ) == 0)
     {
         return NAMESPACE_ERR as ::core::ffi::c_int;
     }
@@ -12156,7 +12151,6 @@ unsafe extern "C" fn dom_nodelist_read_dimension(
         return ::core::ptr::null_mut::<zval>();
     }
     if (zval_get_type(offset) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         offset = &raw mut (*(*offset).value.ref_0).val as *mut zval;
     }
@@ -12178,7 +12172,6 @@ unsafe extern "C" fn dom_nodelist_has_dimension(
     mut check_empty: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     if (zval_get_type(member) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         member = &raw mut (*(*member).value.ref_0).val as *mut zval;
     }
@@ -12319,7 +12312,6 @@ unsafe extern "C" fn dom_nodemap_read_dimension(
         return ::core::ptr::null_mut::<zval>();
     }
     if (zval_get_type(offset) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         offset = &raw mut (*(*offset).value.ref_0).val as *mut zval;
     }
@@ -12335,8 +12327,7 @@ unsafe extern "C" fn dom_nodemap_read_dimension(
     }
     if (php_zend_type_core::value_is_negative(lval)
         || (lval > 2147483647 as ::core::ffi::c_int as zend_long) as ::core::ffi::c_int
-            as ::core::ffi::c_long != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+            as ::core::ffi::c_long != 0)
     {
         zend_value_error(
             b"must be between 0 and %d\0" as *const u8 as *const ::core::ffi::c_char,
@@ -12357,7 +12348,6 @@ unsafe extern "C" fn dom_nodemap_has_dimension(
     mut check_empty: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     if (zval_get_type(member) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         member = &raw mut (*(*member).value.ref_0).val as *mut zval;
     }
@@ -12399,7 +12389,6 @@ unsafe extern "C" fn dom_modern_nodemap_read_dimension(
     let mut map: *mut dom_nnodemap_object = (*php_dom_obj_from_obj(object)).ptr
         as *mut dom_nnodemap_object;
     if (zval_get_type(offset) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         offset = &raw mut (*(*offset).value.ref_0).val as *mut zval;
     }
@@ -12456,7 +12445,6 @@ unsafe extern "C" fn dom_modern_nodemap_has_dimension(
     let mut obj: *mut dom_object = php_dom_obj_from_obj(object);
     let mut map: *mut dom_nnodemap_object = (*obj).ptr as *mut dom_nnodemap_object;
     if (zval_get_type(member) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         member = &raw mut (*(*member).value.ref_0).val as *mut zval;
     }

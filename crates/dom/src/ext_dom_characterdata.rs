@@ -1638,7 +1638,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -1810,9 +1810,7 @@ pub unsafe extern "C" fn zim_DOMCharacterData_substringData(
     let mut cur: *const xmlChar = php_dom_get_content_or_empty(node as *const xmlNode);
     length = xmlUTF8Strlen(cur);
     if (offset_input > 2147483647 as ::core::ffi::c_int as zend_long)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || (count_input > 2147483647 as ::core::ffi::c_int as zend_long)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         php_dom_throw_error(INDEX_SIZE_ERR, dom_get_strict_error((*intern).document));
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
@@ -1947,7 +1945,6 @@ unsafe extern "C" fn dom_character_data_insert_data(
     let mut cur: *const xmlChar = php_dom_get_content_or_empty(node as *const xmlNode);
     length = xmlUTF8Strlen(cur);
     if (offset_input > 2147483647 as ::core::ffi::c_int as zend_long)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         php_dom_throw_error(INDEX_SIZE_ERR, dom_get_strict_error((*intern).document));
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
@@ -2032,7 +2029,6 @@ unsafe extern "C" fn dom_character_data_delete_data(
         || (offset > 2147483647 as ::core::ffi::c_int as zend_long) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         || (count_input > 2147483647 as ::core::ffi::c_int as zend_long)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || offset > length as zend_long
     {
         php_dom_throw_error(INDEX_SIZE_ERR, dom_get_strict_error((*intern).document));
@@ -2129,7 +2125,6 @@ unsafe extern "C" fn dom_character_data_replace_data(
         || (offset > 2147483647 as ::core::ffi::c_int as zend_long) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         || (count_input > 2147483647 as ::core::ffi::c_int as zend_long)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
         || offset > length as zend_long
     {
         php_dom_throw_error(INDEX_SIZE_ERR, dom_get_strict_error((*intern).document));

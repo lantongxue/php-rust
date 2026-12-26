@@ -1510,7 +1510,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && ret.is_null()
     {
         return ret;
     }
@@ -1553,7 +1553,6 @@ unsafe extern "C" fn _prop_write_zval(mut pz: *mut zval, mut value: *mut zval) {
     let mut __z: *mut zval = pz;
     let mut __zv: *mut zval = value;
     if !(zval_get_type(__zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         if 1 as ::core::ffi::c_int != 0 && 0 as ::core::ffi::c_int == 0 {
             let mut _z1: *mut zval = __z;

@@ -3262,7 +3262,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && ret.is_null()
     {
         return ret;
     }
@@ -11135,8 +11135,7 @@ unsafe extern "C" fn attach_context_vars(
                     _z = (*_z).value.zv as *mut zval;
                 }
             }
-            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int))
             {
                 key = __key;
                 if !key.is_null() {
@@ -11209,8 +11208,7 @@ unsafe extern "C" fn attach_context_vars(
                     _z_0 = (*_z_0).value.zv as *mut zval;
                 }
             }
-            if !((zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int))
             {
                 const_name = __key_0;
                 val = (*_z_0).value.ptr as *mut zend_constant;

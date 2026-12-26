@@ -2089,7 +2089,6 @@ unsafe extern "C" fn dom_parse_selector(
         ::core::ptr::null_mut::<lxb_css_syntax_tokenizer_t>(),
     );
     if (status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<lxb_css_selector_list_t>();
     }
@@ -2100,7 +2099,6 @@ unsafe extern "C" fn dom_parse_selector(
     );
     status = lxb_selectors_init(selectors);
     if (status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<lxb_css_selector_list_t>();
     }
@@ -2147,7 +2145,6 @@ unsafe extern "C" fn dom_check_css_execution_status(
 ) -> lxb_status_t {
     if (status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t
         && status != LXB_STATUS_STOP as ::core::ffi::c_int as lxb_status_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         zend_argument_value_error(
             1 as uint32_t,
@@ -2423,7 +2420,6 @@ unsafe extern "C" fn dom_query_closest(
             );
             status = dom_check_css_execution_status(status);
             if (status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 break;
             }

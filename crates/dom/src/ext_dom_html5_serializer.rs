@@ -1338,7 +1338,6 @@ unsafe extern "C" fn dom_html5_escape_string(
                     last_output,
                     content.offset_from(last_output) as ::core::ffi::c_long as size_t,
                 ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     return FAILURE;
                 }
@@ -1351,7 +1350,6 @@ unsafe extern "C" fn dom_html5_escape_string(
                     b"&amp;\0" as *const u8 as *const ::core::ffi::c_char,
                     strlen(b"&amp;\0" as *const u8 as *const ::core::ffi::c_char),
                 ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     return FAILURE;
                 }
@@ -1370,7 +1368,6 @@ unsafe extern "C" fn dom_html5_escape_string(
                         last_output,
                         content.offset_from(last_output) as ::core::ffi::c_long as size_t,
                     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
-                        as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
                         return FAILURE;
                     }
@@ -1383,7 +1380,6 @@ unsafe extern "C" fn dom_html5_escape_string(
                         b"&nbsp;\0" as *const u8 as *const ::core::ffi::c_char,
                         strlen(b"&nbsp;\0" as *const u8 as *const ::core::ffi::c_char),
                     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
-                        as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
                         return FAILURE;
                     }
@@ -1401,7 +1397,6 @@ unsafe extern "C" fn dom_html5_escape_string(
                     last_output,
                     content.offset_from(last_output) as ::core::ffi::c_long as size_t,
                 ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     return FAILURE;
                 }
@@ -1414,7 +1409,6 @@ unsafe extern "C" fn dom_html5_escape_string(
                     b"&quot;\0" as *const u8 as *const ::core::ffi::c_char,
                     strlen(b"&quot;\0" as *const u8 as *const ::core::ffi::c_char),
                 ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     return FAILURE;
                 }
@@ -1430,7 +1424,6 @@ unsafe extern "C" fn dom_html5_escape_string(
                     last_output,
                     content.offset_from(last_output) as ::core::ffi::c_long as size_t,
                 ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     return FAILURE;
                 }
@@ -1443,7 +1436,6 @@ unsafe extern "C" fn dom_html5_escape_string(
                     b"&lt;\0" as *const u8 as *const ::core::ffi::c_char,
                     strlen(b"&lt;\0" as *const u8 as *const ::core::ffi::c_char),
                 ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     return FAILURE;
                 }
@@ -1459,7 +1451,6 @@ unsafe extern "C" fn dom_html5_escape_string(
                     last_output,
                     content.offset_from(last_output) as ::core::ffi::c_long as size_t,
                 ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     return FAILURE;
                 }
@@ -1472,7 +1463,6 @@ unsafe extern "C" fn dom_html5_escape_string(
                     b"&gt;\0" as *const u8 as *const ::core::ffi::c_char,
                     strlen(b"&gt;\0" as *const u8 as *const ::core::ffi::c_char),
                 ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     return FAILURE;
                 }
@@ -1630,8 +1620,7 @@ unsafe extern "C" fn dom_html5_serialize_element_start(
         return FAILURE;
     }
     if (dom_html5_serialize_element_tag_name(ctx, node) as ::core::ffi::c_int
-        != SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        != SUCCESS as ::core::ffi::c_int)
     {
         return FAILURE;
     }
@@ -1657,7 +1646,6 @@ unsafe extern "C" fn dom_html5_serialize_element_start(
                     "non-null function pointer",
                 )((*ctx).application_data, (*attr).name as *const ::core::ffi::c_char)
                 as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 return FAILURE;
             }
@@ -1674,7 +1662,6 @@ unsafe extern "C" fn dom_html5_serialize_element_start(
                 b"xml:\0" as *const u8 as *const ::core::ffi::c_char,
                 strlen(b"xml:\0" as *const u8 as *const ::core::ffi::c_char),
             ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 return FAILURE;
             }
@@ -1684,7 +1671,6 @@ unsafe extern "C" fn dom_html5_serialize_element_start(
                     "non-null function pointer",
                 )((*ctx).application_data, (*attr).name as *const ::core::ffi::c_char)
                 as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 return FAILURE;
             }
@@ -1706,7 +1692,6 @@ unsafe extern "C" fn dom_html5_serialize_element_start(
                     b"xmlns\0" as *const u8 as *const ::core::ffi::c_char,
                     strlen(b"xmlns\0" as *const u8 as *const ::core::ffi::c_char),
                 ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     return FAILURE;
                 }
@@ -1720,7 +1705,6 @@ unsafe extern "C" fn dom_html5_serialize_element_start(
                     b"xmlns:\0" as *const u8 as *const ::core::ffi::c_char,
                     strlen(b"xmlns:\0" as *const u8 as *const ::core::ffi::c_char),
                 ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     return FAILURE;
                 }
@@ -1732,7 +1716,6 @@ unsafe extern "C" fn dom_html5_serialize_element_start(
                     (*ctx).application_data,
                     (*attr).name as *const ::core::ffi::c_char,
                 ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     return FAILURE;
                 }
@@ -1750,7 +1733,6 @@ unsafe extern "C" fn dom_html5_serialize_element_start(
                 b"xlink:\0" as *const u8 as *const ::core::ffi::c_char,
                 strlen(b"xlink:\0" as *const u8 as *const ::core::ffi::c_char),
             ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 return FAILURE;
             }
@@ -1760,7 +1742,6 @@ unsafe extern "C" fn dom_html5_serialize_element_start(
                     "non-null function pointer",
                 )((*ctx).application_data, (*attr).name as *const ::core::ffi::c_char)
                 as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 return FAILURE;
             }
@@ -1771,7 +1752,6 @@ unsafe extern "C" fn dom_html5_serialize_element_start(
                     "non-null function pointer",
                 )((*ctx).application_data, (*attr).name as *const ::core::ffi::c_char)
                 as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 return FAILURE;
             }
@@ -1784,7 +1764,6 @@ unsafe extern "C" fn dom_html5_serialize_element_start(
                 (*ctx).application_data,
                 (*(*attr).ns).prefix as *const ::core::ffi::c_char,
             ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 return FAILURE;
             }
@@ -1797,7 +1776,6 @@ unsafe extern "C" fn dom_html5_serialize_element_start(
                 b":\0" as *const u8 as *const ::core::ffi::c_char,
                 strlen(b":\0" as *const u8 as *const ::core::ffi::c_char),
             ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 return FAILURE;
             }
@@ -1807,7 +1785,6 @@ unsafe extern "C" fn dom_html5_serialize_element_start(
                     "non-null function pointer",
                 )((*ctx).application_data, (*attr).name as *const ::core::ffi::c_char)
                 as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 return FAILURE;
             }
@@ -1836,7 +1813,6 @@ unsafe extern "C" fn dom_html5_serialize_element_start(
                         (*child).content as *const ::core::ffi::c_char,
                         true,
                     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
-                        as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     {
                         return FAILURE;
                     }
@@ -1853,7 +1829,6 @@ unsafe extern "C" fn dom_html5_serialize_element_start(
                     b"&\0" as *const u8 as *const ::core::ffi::c_char,
                     strlen(b"&\0" as *const u8 as *const ::core::ffi::c_char),
                 ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     return FAILURE;
                 }
@@ -1862,7 +1837,6 @@ unsafe extern "C" fn dom_html5_serialize_element_start(
                     (*child).name as *const ::core::ffi::c_char,
                     true,
                 ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     return FAILURE;
                 }
@@ -1875,7 +1849,6 @@ unsafe extern "C" fn dom_html5_serialize_element_start(
                     b";\0" as *const u8 as *const ::core::ffi::c_char,
                     strlen(b";\0" as *const u8 as *const ::core::ffi::c_char),
                 ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     return FAILURE;
                 }
@@ -2070,7 +2043,6 @@ unsafe extern "C" fn dom_html5_serialize_node(
             14 => {
                 if (dom_html5_serialize_doctype(ctx, node as *const xmlDtd)
                     as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     return FAILURE;
                 }
@@ -2086,7 +2058,6 @@ unsafe extern "C" fn dom_html5_serialize_node(
             7 => {
                 if (dom_html5_serialize_processing_instruction(ctx, node)
                     as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     return FAILURE;
                 }
@@ -2127,7 +2098,6 @@ unsafe extern "C" fn dom_html5_serialize_node(
                     }
                 } else if (dom_html5_serialize_element_end(ctx, node)
                     as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     return FAILURE
                 }

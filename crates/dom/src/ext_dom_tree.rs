@@ -2321,8 +2321,7 @@ unsafe extern "C" fn dom_child_removal_preconditions(
 pub unsafe extern "C" fn dom_child_node_remove(mut context: *mut dom_object) {
     let mut child: *mut xmlNode = dom_object_get_node(context) as *mut xmlNode;
     if (dom_child_removal_preconditions(child, context) as ::core::ffi::c_int
-        != SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+        != SUCCESS as ::core::ffi::c_int)
     {
         return;
     }

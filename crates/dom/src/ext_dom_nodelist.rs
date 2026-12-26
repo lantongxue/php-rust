@@ -1443,7 +1443,6 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
         *is_null = false;
     }
     if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *dest = (*arg).value.lval;
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
@@ -1623,7 +1622,7 @@ pub unsafe extern "C" fn zim_DOMNodeList_item(
                     &raw mut _dummy,
                     false,
                     _i,
-                ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                )
                 {
                     _expected_type = (if false {
                         Z_EXPECTED_LONG_OR_NULL as ::core::ffi::c_int
@@ -1672,7 +1671,6 @@ pub unsafe extern "C" fn dom_modern_nodelist_get_index(
         type_0: DOM_NODELIST_DIM_ILLEGAL,
     };
     if (zval_get_type(offset) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         offset = &raw mut (*(*offset).value.ref_0).val;
     }
@@ -1720,7 +1718,6 @@ pub unsafe extern "C" fn dom_modern_nodelist_read_dimension(
         == DOM_NODELIST_DIM_ILLEGAL as ::core::ffi::c_int as ::core::ffi::c_uint
         || index.type_0 as ::core::ffi::c_uint
             == DOM_NODELIST_DIM_STRING as ::core::ffi::c_int as ::core::ffi::c_uint)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         zend_illegal_container_offset((*(*object).ce).name, offset, type_0);
         return ::core::ptr::null_mut::<zval>();
@@ -1746,7 +1743,6 @@ pub unsafe extern "C" fn dom_modern_nodelist_has_dimension(
         == DOM_NODELIST_DIM_ILLEGAL as ::core::ffi::c_int as ::core::ffi::c_uint
         || index.type_0 as ::core::ffi::c_uint
             == DOM_NODELIST_DIM_STRING as ::core::ffi::c_int as ::core::ffi::c_uint)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         zend_illegal_container_offset((*(*object).ce).name, member, BP_VAR_IS);
         return 0 as ::core::ffi::c_int;

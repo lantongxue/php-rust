@@ -1449,7 +1449,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if 0 != 0 { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && ret.is_null()
     {
         return ret;
     }
@@ -1495,7 +1495,7 @@ pub const EV_SIGNAL: ::core::ffi::c_int = 0x8 as ::core::ffi::c_int;
 unsafe extern "C" fn php_event_base_fetch_object(
     mut obj: *mut zend_object,
 ) -> *mut php_event_base_t {
-    return if !obj.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    return if !obj.is_null() {
         (obj as *mut ::core::ffi::c_char).offset(-(32 as ::core::ffi::c_ulong as isize))
             as *mut php_event_base_t
     } else {
@@ -1506,7 +1506,7 @@ unsafe extern "C" fn php_event_base_fetch_object(
 unsafe extern "C" fn php_event_event_fetch_object(
     mut obj: *mut zend_object,
 ) -> *mut php_event_event_t {
-    return if !obj.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    return if !obj.is_null() {
         (obj as *mut ::core::ffi::c_char).offset(-(104 as ::core::ffi::c_ulong as isize))
             as *mut php_event_event_t
     } else {
@@ -1517,7 +1517,7 @@ unsafe extern "C" fn php_event_event_fetch_object(
 unsafe extern "C" fn php_event_config_fetch_object(
     mut obj: *mut zend_object,
 ) -> *mut php_event_config_t {
-    return if !obj.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    return if !obj.is_null() {
         (obj as *mut ::core::ffi::c_char).offset(-(16 as ::core::ffi::c_ulong as isize))
             as *mut php_event_config_t
     } else {
@@ -1548,7 +1548,7 @@ pub unsafe extern "C" fn zim_EventBase___construct(
     } else {
         ::core::ptr::null_mut::<zval>()
     }
-        .is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        .is_null()
     {
         php_event_base_fetch_object(
             (*if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
@@ -1567,7 +1567,7 @@ pub unsafe extern "C" fn zim_EventBase___construct(
     if zcfg.is_null() {
         (*b).base = event_base_new();
     } else {
-        cfg = if !zcfg.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        cfg = if !zcfg.is_null() {
             php_event_config_fetch_object((*zcfg).value.obj as *mut zend_object)
         } else {
             ::core::ptr::null_mut::<php_event_config_t>()
@@ -1631,7 +1631,7 @@ pub unsafe extern "C" fn zim_EventBase_free(
     {
         return;
     }
-    b = if !zbase.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    b = if !zbase.is_null() {
         php_event_base_fetch_object((*zbase).value.obj as *mut zend_object)
     } else {
         ::core::ptr::null_mut::<php_event_base_t>()
@@ -1669,12 +1669,12 @@ pub unsafe extern "C" fn zim_EventBase_getMethod(
     {
         return;
     }
-    b = if !zbase.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    b = if !zbase.is_null() {
         php_event_base_fetch_object((*zbase).value.obj as *mut zend_object)
     } else {
         ::core::ptr::null_mut::<php_event_base_t>()
     };
-    if (*b).base.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (*b).base.is_null() {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"EventBase object is malformed or freed\0" as *const u8
@@ -1717,12 +1717,12 @@ pub unsafe extern "C" fn zim_EventBase_getFeatures(
     {
         return;
     }
-    b = if !zbase.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    b = if !zbase.is_null() {
         php_event_base_fetch_object((*zbase).value.obj as *mut zend_object)
     } else {
         ::core::ptr::null_mut::<php_event_base_t>()
     };
-    if (*b).base.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (*b).base.is_null() {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"EventBase object is malformed or freed\0" as *const u8
@@ -1756,12 +1756,12 @@ pub unsafe extern "C" fn zim_EventBase_priorityInit(
     {
         return;
     }
-    b = if !zbase.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    b = if !zbase.is_null() {
         php_event_base_fetch_object((*zbase).value.obj as *mut zend_object)
     } else {
         ::core::ptr::null_mut::<php_event_base_t>()
     };
-    if (*b).base.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (*b).base.is_null() {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"EventBase object is malformed or freed\0" as *const u8
@@ -1797,12 +1797,12 @@ pub unsafe extern "C" fn zim_EventBase_loop(
     {
         return;
     }
-    b = if !zbase.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    b = if !zbase.is_null() {
         php_event_base_fetch_object((*zbase).value.obj as *mut zend_object)
     } else {
         ::core::ptr::null_mut::<php_event_base_t>()
     };
-    if (*b).base.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (*b).base.is_null() {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"EventBase object is malformed or freed\0" as *const u8
@@ -1847,12 +1847,12 @@ pub unsafe extern "C" fn zim_EventBase_dispatch(
     {
         return;
     }
-    b = if !zbase.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    b = if !zbase.is_null() {
         php_event_base_fetch_object((*zbase).value.obj as *mut zend_object)
     } else {
         ::core::ptr::null_mut::<php_event_base_t>()
     };
-    if (*b).base.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (*b).base.is_null() {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"EventBase object is malformed or freed\0" as *const u8
@@ -1890,12 +1890,12 @@ pub unsafe extern "C" fn zim_EventBase_exit(
     {
         return;
     }
-    b = if !zbase.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    b = if !zbase.is_null() {
         php_event_base_fetch_object((*zbase).value.obj as *mut zend_object)
     } else {
         ::core::ptr::null_mut::<php_event_base_t>()
     };
-    if (*b).base.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (*b).base.is_null() {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"EventBase object is malformed or freed\0" as *const u8
@@ -1942,12 +1942,12 @@ pub unsafe extern "C" fn zim_EventBase_stop(
     {
         return;
     }
-    b = if !zbase.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    b = if !zbase.is_null() {
         php_event_base_fetch_object((*zbase).value.obj as *mut zend_object)
     } else {
         ::core::ptr::null_mut::<php_event_base_t>()
     };
-    if (*b).base.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (*b).base.is_null() {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"EventBase object is malformed or freed\0" as *const u8
@@ -1985,12 +1985,12 @@ pub unsafe extern "C" fn zim_EventBase_set(
     {
         return;
     }
-    e = (if !zevent.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    e = (if !zevent.is_null() {
         php_event_event_fetch_object((*zevent).value.obj as *mut zend_object)
     } else {
         ::core::ptr::null_mut::<php_event_event_t>()
     }) as *mut php_event_t;
-    if (*e).event.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (*e).event.is_null() {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Event object is malformed or freed\0" as *const u8
@@ -1998,12 +1998,12 @@ pub unsafe extern "C" fn zim_EventBase_set(
         );
         return;
     }
-    b = if !zbase.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    b = if !zbase.is_null() {
         php_event_base_fetch_object((*zbase).value.obj as *mut zend_object)
     } else {
         ::core::ptr::null_mut::<php_event_base_t>()
     };
-    if (*b).base.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (*b).base.is_null() {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"EventBase object is malformed or freed\0" as *const u8
@@ -2055,12 +2055,12 @@ pub unsafe extern "C" fn zim_EventBase_gotStop(
     {
         return;
     }
-    b = if !zbase.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    b = if !zbase.is_null() {
         php_event_base_fetch_object((*zbase).value.obj as *mut zend_object)
     } else {
         ::core::ptr::null_mut::<php_event_base_t>()
     };
-    if (*b).base.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (*b).base.is_null() {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"EventBase object is malformed or freed\0" as *const u8
@@ -2098,12 +2098,12 @@ pub unsafe extern "C" fn zim_EventBase_gotExit(
     {
         return;
     }
-    b = if !zbase.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    b = if !zbase.is_null() {
         php_event_base_fetch_object((*zbase).value.obj as *mut zend_object)
     } else {
         ::core::ptr::null_mut::<php_event_base_t>()
     };
-    if (*b).base.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (*b).base.is_null() {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"EventBase object is malformed or freed\0" as *const u8
@@ -2142,12 +2142,12 @@ pub unsafe extern "C" fn zim_EventBase_getTimeOfDayCached(
     {
         return;
     }
-    b = if !zbase.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    b = if !zbase.is_null() {
         php_event_base_fetch_object((*zbase).value.obj as *mut zend_object)
     } else {
         ::core::ptr::null_mut::<php_event_base_t>()
     };
-    if (*b).base.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (*b).base.is_null() {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"EventBase object is malformed or freed\0" as *const u8
@@ -2188,12 +2188,12 @@ pub unsafe extern "C" fn zim_EventBase_updateCacheTime(
     {
         return;
     }
-    b = if !zbase.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    b = if !zbase.is_null() {
         php_event_base_fetch_object((*zbase).value.obj as *mut zend_object)
     } else {
         ::core::ptr::null_mut::<php_event_base_t>()
     };
-    if (*b).base.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (*b).base.is_null() {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"EventBase object is malformed or freed\0" as *const u8
@@ -2231,12 +2231,12 @@ pub unsafe extern "C" fn zim_EventBase_reInit(
     {
         return;
     }
-    b = if !zbase.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    b = if !zbase.is_null() {
         php_event_base_fetch_object((*zbase).value.obj as *mut zend_object)
     } else {
         ::core::ptr::null_mut::<php_event_base_t>()
     };
-    if (*b).base.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (*b).base.is_null() {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"EventBase object is malformed or freed\0" as *const u8
@@ -2274,12 +2274,12 @@ pub unsafe extern "C" fn zim_EventBase_resume(
     {
         return;
     }
-    b = if !zbase.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    b = if !zbase.is_null() {
         php_event_base_fetch_object((*zbase).value.obj as *mut zend_object)
     } else {
         ::core::ptr::null_mut::<php_event_base_t>()
     };
-    if (*b).base.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if (*b).base.is_null() {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"EventBase object is malformed or freed\0" as *const u8

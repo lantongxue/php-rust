@@ -1395,7 +1395,6 @@ unsafe extern "C" fn zend_object_release(mut obj: *mut zend_object) {
         & (0xfffffc00 as uint32_t
             | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int)
                 << 0 as ::core::ffi::c_int) as uint32_t) == 0 as uint32_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         gc_possible_root(obj as *mut zend_refcounted);
     }
@@ -1763,8 +1762,7 @@ unsafe extern "C" fn dom_obj_map_get_start_point(
         )
     {
         let mut cached_obj_xml_node: xmlNodePtr = dom_object_get_node((*map).cached_obj);
-        if php_zend_type_core::ptr_is_absent(cached_obj_xml_node.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if php_zend_type_core::ptr_is_absent(cached_obj_xml_node.is_null())
         {
             reset_objmap_cache(map);
         } else {

@@ -2780,7 +2780,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -3492,7 +3492,6 @@ unsafe extern "C" fn fetch_zval_from_symbol_table(
         value_in = (*value_in).value.zv as *mut zval;
     }
     if (zval_get_type(value_in) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         value_in = &raw mut (*(*value_in).value.ref_0).val as *mut zval;
     }

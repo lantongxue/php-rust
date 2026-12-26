@@ -3280,8 +3280,6 @@ unsafe extern "C" fn mb_regex_substitute(
     while p < eos {
         if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
         {
             return;
         }
@@ -4130,9 +4128,7 @@ pub unsafe extern "C" fn zif_mb_split(
         }
         onig_region_free(regs, 0 as ::core::ffi::c_int);
         if !((executor_globals.delayed_oom.state as ::core::ffi::c_uint
-            != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0)
+            != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint))
         {
             continue;
         }

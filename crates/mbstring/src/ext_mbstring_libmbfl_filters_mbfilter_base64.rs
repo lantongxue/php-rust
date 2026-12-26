@@ -974,8 +974,7 @@ unsafe extern "C" fn mb_wchar_to_base64(
         .wrapping_div(19 as size_t)
         .wrapping_add(2 as size_t),
     ) as ::core::ffi::c_int
-        == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        == 0
+        == SUCCESS as ::core::ffi::c_int) == false
     {
         return;
     }

@@ -1915,7 +1915,6 @@ pub const empty_fcall_info_cache: zend_fcall_info_cache = _zend_fcall_info_cache
 #[inline(always)]
 unsafe extern "C" fn zend_fcc_addref(mut fcc: *mut zend_fcall_info_cache) {
     if ((*fcc).function_handler == &raw mut executor_globals.trampoline)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut copy: *mut zend_function = (if false {
             if ::core::mem::size_of::<zend_function>() as usize <= 8 as usize {
@@ -2051,7 +2050,6 @@ unsafe extern "C" fn zend_call_known_fcc(
     let mut func: *mut zend_function = (*fcc).function_handler;
     if ((*func).common.fn_flags
         & ((1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int) as uint32_t != 0)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         func = (if false {
             if ::core::mem::size_of::<zend_function>() as usize <= 8 as usize {
@@ -2484,7 +2482,7 @@ unsafe extern "C" fn zend_string_falloc(
         )
     }) as *mut zend_string;
     if (if false { fallible as ::core::ffi::c_int } else { 1 as ::core::ffi::c_int })
-        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        != 0 && php_zend_type_core::ptr_is_absent(ret.is_null())
     {
         return ret;
     }
@@ -2614,7 +2612,6 @@ unsafe extern "C" fn zval_get_tmp_string(
     mut tmp: *mut *mut zend_string,
 ) -> *mut zend_string {
     if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         *tmp = ::core::ptr::null_mut::<zend_string>();
         return (*op).value.str_0 as *mut zend_string;
@@ -2635,7 +2632,6 @@ unsafe extern "C" fn zval_try_get_tmp_string(
     mut tmp: *mut *mut zend_string,
 ) -> *mut zend_string {
     if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut ret: *mut zend_string = (*op).value.str_0 as *mut zend_string;
         *tmp = ::core::ptr::null_mut::<zend_string>();
@@ -2653,7 +2649,6 @@ unsafe extern "C" fn zend_object_release(mut obj: *mut zend_object) {
         & (0xfffffc00 as uint32_t
             | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int)
                 << 0 as ::core::ffi::c_int) as uint32_t) == 0 as uint32_t)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         gc_possible_root(obj as *mut zend_refcounted);
     }
@@ -2846,8 +2841,7 @@ pub unsafe extern "C" fn php_dom_xpath_callbacks_dtor(
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 ns = (*_z).value.ptr as *mut php_dom_xpath_callback_ns;
                 php_dom_xpath_callback_ns_dtor(ns);
@@ -2959,8 +2953,7 @@ unsafe extern "C" fn php_dom_xpath_callback_ns_get_gc(
         {
             _z = (*_z).value.zv as *mut zval;
         }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             entry = (*_z).value.ptr as *mut zend_fcall_info_cache;
             zend_get_gc_buffer_add_fcc(gc_buffer, entry);
@@ -2996,8 +2989,7 @@ pub unsafe extern "C" fn php_dom_xpath_callbacks_get_gc(
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 ns = (*_z).value.ptr as *mut php_dom_xpath_callback_ns;
                 php_dom_xpath_callback_ns_get_gc(ns, gc_buffer);
@@ -3110,8 +3102,7 @@ pub unsafe extern "C" fn php_dom_xpath_callbacks_delayed_lib_registration(
             {
                 _z = (*_z).value.zv as *mut zval;
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 namespace = (*_p).key as *mut zend_string;
                 ns = (*_z).value.ptr as *mut php_dom_xpath_callback_ns;
@@ -3199,8 +3190,7 @@ unsafe extern "C" fn php_dom_xpath_callback_ns_update_method_handler(
                     _z = (*_z).value.zv as *mut zval;
                 }
             }
-            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int))
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0)
+            if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 key = __key;
                 entry = _z;
@@ -4327,7 +4317,6 @@ unsafe extern "C" fn php_dom_xpath_callback_dispatch(
     if (php_zend_type_core::ptr_is_absent(ns.is_null())
         || (*ns).mode as ::core::ffi::c_uint
             == PHP_DOM_REG_FUNC_MODE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -4487,8 +4476,7 @@ pub unsafe extern "C" fn php_dom_xpath_callbacks_call_php_ns(
     let mut params: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut obj: xmlXPathObjectPtr = ::core::ptr::null_mut::<xmlXPathObject>();
     let mut result: zend_result = FAILURE;
-    if (num_args == 0 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+    if (num_args == 0 as ::core::ffi::c_int)
     {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -4527,7 +4515,6 @@ pub unsafe extern "C" fn php_dom_xpath_callbacks_call_php_ns(
         php_dom_xpath_callback_cleanup_args(xpath_callbacks, params, param_count);
     }
     if (result as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         valuePush(
             ctxt,
@@ -4576,7 +4563,6 @@ pub unsafe extern "C" fn php_dom_xpath_callbacks_call_custom_ns(
     );
     php_dom_xpath_callback_cleanup_args(xpath_callbacks, params, param_count);
     if (result as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         valuePush(
             ctxt,
