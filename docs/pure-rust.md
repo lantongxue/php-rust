@@ -3656,3 +3656,50 @@ layout/generic/leaf 别名）；下一布局族 _zend_function/
 _zend_op_array/_zend_property_info/_zend_class_entry
 互递归组泛型化，或 RefCount/字符串头纯解码扩面。
 standard offset 下一片 3280。
+
+第 76 轮（2026-12-27）：_zend_function 互递归组泛型化。
+zend-layout 新增 ZendFunctionCommon/ZendOpArray/
+ZendInternalFunction/ZendPropertyInfo/ZendArgInfo/
+ZendExecuteData/ZendOp/ZendObjectHandlers/ZendModuleEntry/
+ZendClassEntry 及 parent/create/interfaces/info 四组 unnamed
+（单测 5→6，const 布局断言，手工 Copy/Clone impl 防参数
+bound 污染）。锚点模式：每 TU 保留 _zend_function union 与
+_zend_object_handlers 真定义（handlers 经 zend_object 别名与
+class_entry 成环 E0391 实测），其余 15 处定义全量别名删除：
+试点 129a03ba、src 1d18a603+caf95861、standard ab552cd1、
+dom/xdebug 4321917f、main/pdo/mysqlnd/phpdbg/hash 62292e74、
+event/dba/opcache/redis/spl/random/mysqli/phar/imagick
+54c0b035、其余 crates 2cc55cc2，共 519 TU、7,784 处，
+_zend_op_array/_zend_class_entry/_zend_property_info/
+_zend_execute_data/_zend_module_entry 副本剩余 0 份
+（zend_execute.rs 的 _zend_op 保留：其 handler 类型引用
+execute_data/op 本身）。class_entry 的 unnamed/prop_info
+字段在 layout 内以 Self 实例化打破别名环。
+合并：双亲合并主线 R625（aff4bf69，冲突 harness 3 处：
+pcntl/posix 取 cfg(unix)+fast_request 并集、symbol-table
+destroy 取主线新位置；README 纯状态 R625），零落后、
+领先 808，下个检查点约 20:10 CST 合并 R626+。
+验证：zend-type-core 单测 239、zend-layout 单测 6；
+各批 oracle 冒烟逐字节一致；standard offset3280–3600
+步进 40 双边一致，唯 offset3320 首跑 Rust 独有失败 1 个
+（oracle 35 过/Rust 34 过，疑似已知抖动、如实记录未替换，
+其余片 0）；php -m Rust 79 行差仅 oracle 缺 apcu/event/
+igbinary/imagick/msgpack/redis/xdebug/Xdebug。构建
+68–283 秒；等锁 b2 1,284、b3 首验 1,631、b6 1,528、
+b9 1,773、合并 180、b5 159 秒（主线 R625/R626 长验证），
+其余 0，未并发；sccache 不开。VPS 剩 7.1G、target 12G，
+超清理阈值，待无构建时日检清理。
+插曲：b1 首验 E0391（class_entry↔handlers 环）改锚点后
+重验；b3 首验 E0391（zend_execute handler 环）守卫后重验；
+合并验证中服务重启丢锁，重拿 HELD 后重验；push_merge
+首试 HTTP 401 且误 reset（合并提交 reflog 恢复后重试成功，
+教训：推送确认前绝不 reset）。
+度量（grep -raIo 出现次数）：unsafe 110,170→102,928、
+extern "C" 107,157→99,911、*mut 571,635→511,606
+（大降为副本删除，合并 R625 带入少量）；forbid crate
+13 个，crate 总数 91。尚未真正纯 Rust，不假装已纯。
+下一步：约 20:10 CST 检查点合并 R626+（新文件补
+layout/generic/leaf 别名）；下一布局族 _zend_object_handlers
+锚点评估（handler 别名环）/ _zend_attribute/_zend_constant
+等中型族 / RefCount·字符串头纯解码扩面。
+standard offset 下一片 3640。
