@@ -10,50 +10,43 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-26，第 617 轮）
+## 当前状态（2026-12-26，第 618 轮）
 
-- 第 617 轮完成：**Xdebug 收尾，
-  895 组差异归零**。bug02381
-  （DBGp eval `isset($this->a[0]::class)`
-  断开）根因是 harness
-  cli_error_cb 的 error_reporting
-  门提前 return 吞掉 fatal tail，
-  xdebug_do_eval 设
-  error_reporting=0 时编译 fatal
-  撞上 zend_error_noreturn 的
-  abort；改门只 gate 显示/日志
-  （同 Round 68 先例）。Xdebug
+- 第 618 轮完成：**PECL event
+  4.0.2 全译并注册**。余
+  8,036 行 C（php_event.c +
+  10 个 classes TU）四组并行
+  c2rust 进 crates/event
+  （全 crate 约 62,800 行
+  Rust），导出逐 TU 1:1、
+  漏译 0，deferred stub 清空。
+  模块注册在 xdebug 之后
+  （#72，73 模块），
+  --re event 1,822 行与 C
+  oracle 仅模块号不同、
+  --ri event 逐字节一致；
+  61 个 .phpt 双边同为
+  55 过 / 6 跳 / 0 失败，
+  名单差异 0。PECL 不计台账。
+- **Xdebug 收尾**（第 617 轮）：
   895 .phpt 双边同为 780 过 /
-  111 跳 / 4 失败（ctrl-socket
-  环境失败），差异 0。PECL 不计
-  台账。
-- **event 4.0.2 开工**：清点
-  11,529 行 C/H、16 TU、13 类、
-  168 方法、129 类常量注册、
-  ini 0、61 .phpt；VPS C oracle
-  基线 55 过 / 6 跳 / 0 失败
-  （libevent 2.1.12，extra/
-  openssl/sockets 开）。第一块
-  src/fe+pe+util +
-  classes/event_config+event_util
-  共 1,044 行 C c2rust 进新
-  crates/event（23 导出 1:1，
-  漏译 0），延后 stub 4 明记；
-  模块入口尚未注册，
-  extension_loaded('event') 为
-  false。剩余 8,036 行 C。
+  111 跳 / 4 失败，差异 0；
+  gdb 配合 DBGp 断点实测
+  双边 21/21 一致（第 616 轮）。
 - **对比口径**：php-src .phpt 与
   本地测试 Rust 侧
   XDEBUG_MODE=off；Xdebug/event
   套件单独真跑。
 - **构建验证在香港 VPS**：本地
-  测试 1,244/1,247（A 816/819
-  含新 e2e round617 通过、
+  测试 1,245/1,248（A 817/820
+  含新 e2e round618 通过、
   B 339/339、小目标 89/89；
   3 失败为 cli-server 文案、
   enchant provider 顺序两环境
-  差异、reflection 既有）。
-  VPS 盘剩约 13G/39G。
+  差异、reflection 既有；首跑
+  1,214，31 个为 event 在场
+  期望更新）。VPS 盘剩约
+  12G/39G。
 - .phpt 对比组 **22,765 /
   22,804**，未覆盖 **39**
   （com_dotnet 明确不做）。
@@ -64,7 +57,11 @@
   pcntl_exec_2 + proc_open_array
   已知抖动；oracle 独有 5，
   双边同失败 370，进出全空。
-- 下一步：event 余块。
+- 下一步（2026-12-26 用户定）：
+  性能 benchmark 与推向 PHP
+  社区的发布准备，优先于
+  igbinary/msgpack 与
+  ZTS/WordPress 剩余组。
   php-test 更新已取消。
 
 ## refactor/pure-rust 纯 Rust 线
@@ -75,7 +72,7 @@
 基线度量、原生库登记与队列见
 [docs/pure-rust.md](docs/pure-rust.md)，迁移规则见
 [docs/pure-rust-migration.md](docs/pure-rust-migration.md)。
-2026-12-26 已合并主线至 R617（`d386efc`，Xdebug debugger+gdb 验收、event chunk 1），
+2026-12-26 已合并主线至 R618（`979530b`，event 全译注册、73 模块），
 与主线零落后；
 unsafe 出现约 106,175 处起（合并带入为主，最新实测见台账），
 forbid(unsafe_code) safe crate 11 个，crate 总数 88

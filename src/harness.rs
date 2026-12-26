@@ -119,6 +119,7 @@ use php_c2rust_imagick::ext_imagick_imagick as imagick;
 use php_c2rust_xdebug::ext_xdebug_xdebug as xdebug;
 use php_c2rust_xdebug::ext_xdebug_base_base as xdebug_base;
 use php_c2rust_xdebug::ext_xdebug_lib_lib as xdebug_lib;
+use php_c2rust_event::ext_event_php_event as event;
 #[cfg(unix)]
 use php_c2rust_ext::ext_pcntl_pcntl as pcntl;
 #[cfg(unix)]
@@ -595,9 +596,19 @@ const IMAGICK_MODULE_NUMBER: ::core::ffi::c_int = 70;
 // In CGI mode cgi-fcgi #68 shifts xdebug to #72, mirroring
 // the oracle load order.
 const XDEBUG_MODULE_NUMBER: ::core::ffi::c_int = 71;
-const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 72;
+// Round 618: event #72 (PECL event 4.0.2, loaded after xdebug
+// in the oracle probe order redis/apcu/imagick/xdebug/event;
+// get_loaded_extensions lists ...,imagick,xdebug,event last,
+// 73 modules). cli_server 72 -> 73 (unobservable). In CGI
+// mode cgi-fcgi #68 shifts event to #73.
+const EVENT_MODULE_NUMBER: ::core::ffi::c_int = 72;
+const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 73;
 fn xdebug_module_number() -> ::core::ffi::c_int {
     XDEBUG_MODULE_NUMBER
+        + CGI_MODE.load(std::sync::atomic::Ordering::SeqCst) as ::core::ffi::c_int
+}
+fn event_module_number() -> ::core::ffi::c_int {
+    EVENT_MODULE_NUMBER
         + CGI_MODE.load(std::sync::atomic::Ordering::SeqCst) as ::core::ffi::c_int
 }
 fn apcu_module_number() -> ::core::ffi::c_int {
@@ -3157,6 +3168,11 @@ pub unsafe fn request_startup() {
         xdebug::xdebug_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         xdebug::xdebug_module_entry.module_number = xdebug_module_number();
+        // Round 618: event entry (#72, #73 in CGI), stamped
+        // like the others.
+        event::event_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        event::event_module_entry.module_number = event_module_number();
         // Round 526: pcntl (#25) + posix (#30) entries, stamped
         // like the others.
         #[cfg(unix)]
@@ -3700,6 +3716,13 @@ pub unsafe fn request_startup() {
         registry_add(
             "xdebug",
             std::mem::transmute(&raw mut xdebug::xdebug_module_entry),
+        );
+        // Round 618: event after xdebug, last before
+        // cli_server (oracle probe order ...,imagick,xdebug,
+        // event).
+        registry_add(
+            "event",
+            std::mem::transmute(&raw mut event::event_module_entry),
         );
         // Round 35: the cli_server module, registered LAST and
         // only in server mode — C registers it at SAPI startup
@@ -6453,6 +6476,22 @@ pub unsafe fn request_startup() {
     // (after php_hash_environment): xdebug_base_rinit reads
     // PG(http_globals)[TRACK_VARS_SERVER], only a real array
     // after auto-global creation (zlib/session precedent).
+    // Round 618: event MINIT + RINIT, per request, after
+    // xdebug (13 classes Event..EventException last in
+    // declared classes). MINIT inits the object handlers,
+    // classes hash, registers classes + 129 class constants
+    // + EVENT_NS, sets libevent fatal/log callbacks and
+    // OpenSSL ex-data index; all idempotent or per-request
+    // class registration in the harness model. No ini, no
+    // module functions. RINIT/RSHUTDOWN are no-ops in C;
+    // MSHUTDOWN (libevent_global_shutdown, hash destroys)
+    // is process-exit only, like redis/apcu.
+    set_current_module(std::mem::transmute(&raw mut event::event_module_entry));
+    let result = event::zm_startup_event(0, event_module_number());
+    assert_eq!(result, event::SUCCESS);
+    let result = event::zm_activate_event(0, event_module_number());
+    assert_eq!(result, event::SUCCESS);
+    set_current_module(standard_module_entry());
     // Round 36: mbstring RINIT (the table runs in phase 1 above).
     // (The MINIT moved up after the json MINIT in round 46 — the
     // symbols need it; see there.) The function table registers per
