@@ -1199,14 +1199,7 @@ pub struct _zend_compiler_globals {
     pub short_circuiting_opnums: zend_stack,
 }
 pub type zend_stack = _zend_stack;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_stack {
-    pub size: ::core::ffi::c_int,
-    pub top: ::core::ffi::c_int,
-    pub max: ::core::ffi::c_int,
-    pub elements: *mut ::core::ffi::c_void,
-}
+pub type _zend_stack = php_zend_layout::ZendStack;
 pub type zend_memoize_mode = ::core::ffi::c_uint;
 pub const ZEND_MEMOIZE_FETCH: zend_memoize_mode = 2;
 pub const ZEND_MEMOIZE_COMPILE: zend_memoize_mode = 1;
@@ -1266,14 +1259,7 @@ pub struct _zend_class_constant {
     pub type_0: zend_type,
 }
 pub type zend_constant = _zend_constant;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_constant {
-    pub value: zval,
-    pub name: *mut zend_string,
-    pub filename: *mut zend_string,
-    pub attributes: *mut HashTable,
-}
+pub type _zend_constant = php_zend_layout::ZendConstant<zval, zend_string, HashTable>;
 pub type zend_executor_globals = _zend_executor_globals;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -1457,13 +1443,7 @@ pub struct _zend_fiber_transfer {
     pub value: zval,
     pub flags: uint8_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zend_get_gc_buffer {
-    pub cur: *mut zval,
-    pub end: *mut zval,
-    pub start: *mut zval,
-}
+pub type zend_get_gc_buffer = php_zend_layout::ZendGetGcBuffer<zval>;
 pub type zend_lazy_objects_store = _zend_lazy_objects_store;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -1536,18 +1516,7 @@ pub struct find_property_usage_context {
     pub uses_property: bool,
 }
 pub type zend_attribute = _zend_attribute;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_attribute {
-    pub name: *mut zend_string,
-    pub lcname: *mut zend_string,
-    pub validation_error: *mut zend_string,
-    pub flags: uint32_t,
-    pub lineno: uint32_t,
-    pub offset: uint32_t,
-    pub argc: uint32_t,
-    pub args: [zend_attribute_arg; 1],
-}
+pub type _zend_attribute = php_zend_layout::ZendAttribute<zend_string, zend_attribute_arg>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct zend_attribute_arg {

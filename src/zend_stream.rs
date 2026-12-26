@@ -622,14 +622,7 @@ pub struct _zend_compiler_globals {
     pub short_circuiting_opnums: zend_stack,
 }
 pub type zend_stack = _zend_stack;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_stack {
-    pub size: ::core::ffi::c_int,
-    pub top: ::core::ffi::c_int,
-    pub max: ::core::ffi::c_int,
-    pub elements: *mut ::core::ffi::c_void,
-}
+pub type _zend_stack = php_zend_layout::ZendStack;
 pub type zend_memoize_mode = ::core::ffi::c_uint;
 pub const ZEND_MEMOIZE_FETCH: zend_memoize_mode = 2;
 pub const ZEND_MEMOIZE_COMPILE: zend_memoize_mode = 1;

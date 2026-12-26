@@ -526,14 +526,7 @@ pub struct __jmp_buf_tag {
 }
 pub type sigjmp_buf = [__jmp_buf_tag; 1];
 pub type zend_stack = _zend_stack;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_stack {
-    pub size: ::core::ffi::c_int,
-    pub top: ::core::ffi::c_int,
-    pub max: ::core::ffi::c_int,
-    pub elements: *mut ::core::ffi::c_void,
-}
+pub type _zend_stack = php_zend_layout::ZendStack;
 pub type zend_arena = _zend_arena;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -651,13 +644,7 @@ pub struct _zend_call_stack {
 }
 pub type zend_fiber = _zend_fiber;
 pub type zend_fiber_context = _zend_fiber_context;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zend_get_gc_buffer {
-    pub cur: *mut zval,
-    pub end: *mut zval,
-    pub start: *mut zval,
-}
+pub type zend_get_gc_buffer = php_zend_layout::ZendGetGcBuffer<zval>;
 pub type zend_lazy_objects_store = _zend_lazy_objects_store;
 #[derive(Copy, Clone)]
 #[repr(C)]

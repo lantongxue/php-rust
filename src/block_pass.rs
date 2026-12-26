@@ -584,13 +584,7 @@ pub struct _zend_llist {
     pub traverse_ptr: *mut zend_llist_element,
 }
 pub type zend_llist = _zend_llist;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zend_get_gc_buffer {
-    pub cur: *mut zval,
-    pub end: *mut zval,
-    pub start: *mut zval,
-}
+pub type zend_get_gc_buffer = php_zend_layout::ZendGetGcBuffer<zval>;
 pub type zend_new_interned_string_func_t =
     Option<unsafe extern "C" fn(*mut zend_string) -> *mut zend_string>;
 pub type zend_error_handling_t = ::core::ffi::c_uint;
@@ -726,14 +720,7 @@ pub struct _zend_compiler_globals {
     pub short_circuiting_opnums: zend_stack,
 }
 pub type zend_stack = _zend_stack;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_stack {
-    pub size: ::core::ffi::c_int,
-    pub top: ::core::ffi::c_int,
-    pub max: ::core::ffi::c_int,
-    pub elements: *mut ::core::ffi::c_void,
-}
+pub type _zend_stack = php_zend_layout::ZendStack;
 pub type zend_memoize_mode = ::core::ffi::c_uint;
 pub const ZEND_MEMOIZE_FETCH: zend_memoize_mode = 2;
 pub const ZEND_MEMOIZE_COMPILE: zend_memoize_mode = 1;
@@ -915,14 +902,7 @@ pub struct _zend_optimizer_ctx {
 }
 pub type zend_optimizer_ctx = _zend_optimizer_ctx;
 pub type zend_constant = _zend_constant;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_constant {
-    pub value: zval,
-    pub name: *mut zend_string,
-    pub filename: *mut zend_string,
-    pub attributes: *mut HashTable,
-}
+pub type _zend_constant = php_zend_layout::ZendConstant<zval, zend_string, HashTable>;
 pub type zend_bitset = *mut zend_ulong;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;

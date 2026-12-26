@@ -590,33 +590,9 @@ pub type znode_op = _znode_op;
 pub type _znode_op = php_zend_layout::ZnodeOp;
 pub type zend_vm_opcode_handler_t = *const ::core::ffi::c_void;
 pub type _zend_module_dep = php_zend_layout::ZendModuleDep;
-pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string, zend_ini_entry_def>;
+pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string>;
 pub type zend_ini_entry_def = _zend_ini_entry_def;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ini_entry_def {
-    pub name: *const ::core::ffi::c_char,
-    pub on_modify: Option<
-        unsafe extern "C" fn(
-            *mut zend_ini_entry,
-            *mut zend_string,
-            *mut ::core::ffi::c_void,
-            *mut ::core::ffi::c_void,
-            *mut ::core::ffi::c_void,
-            ::core::ffi::c_int,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub mh_arg1: *mut ::core::ffi::c_void,
-    pub mh_arg2: *mut ::core::ffi::c_void,
-    pub mh_arg3: *mut ::core::ffi::c_void,
-    pub value: *const ::core::ffi::c_char,
-    pub displayer: Option<
-        unsafe extern "C" fn(*mut zend_ini_entry, ::core::ffi::c_int) -> (),
-    >,
-    pub value_length: uint32_t,
-    pub name_length: uint16_t,
-    pub modifiable: uint8_t,
-}
+pub type _zend_ini_entry_def = php_zend_layout::ZendIniEntryDef<zend_ini_entry, zend_string>;
 pub type zend_ini_entry = _zend_ini_entry;
 pub type zend_property_info = _zend_property_info;
 pub type _zend_property_info = php_zend_layout::ZendPropertyInfo<zend_string, HashTable, zend_class_entry, zend_type, zend_function>;
@@ -853,13 +829,7 @@ pub struct _zend_llist {
     pub traverse_ptr: *mut zend_llist_element,
 }
 pub type zend_llist = _zend_llist;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zend_get_gc_buffer {
-    pub cur: *mut zval,
-    pub end: *mut zval,
-    pub start: *mut zval,
-}
+pub type zend_get_gc_buffer = php_zend_layout::ZendGetGcBuffer<zval>;
 pub type zend_write_func_t = Option<
     unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> size_t,
 >;
@@ -999,14 +969,7 @@ pub struct _zend_compiler_globals {
     pub short_circuiting_opnums: zend_stack,
 }
 pub type zend_stack = _zend_stack;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_stack {
-    pub size: ::core::ffi::c_int,
-    pub top: ::core::ffi::c_int,
-    pub max: ::core::ffi::c_int,
-    pub elements: *mut ::core::ffi::c_void,
-}
+pub type _zend_stack = php_zend_layout::ZendStack;
 pub type zend_memoize_mode = ::core::ffi::c_uint;
 pub const ZEND_MEMOIZE_FETCH: zend_memoize_mode = 2;
 pub const ZEND_MEMOIZE_COMPILE: zend_memoize_mode = 1;

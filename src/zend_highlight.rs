@@ -429,14 +429,7 @@ pub union _zend_parser_stack_elem {
 }
 pub type zend_parser_stack_elem = _zend_parser_stack_elem;
 pub type zend_stack = _zend_stack;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_stack {
-    pub size: ::core::ffi::c_int,
-    pub top: ::core::ffi::c_int,
-    pub max: ::core::ffi::c_int,
-    pub elements: *mut ::core::ffi::c_void,
-}
+pub type _zend_stack = php_zend_layout::ZendStack;
 pub type zend_encoding = _zend_encoding;
 #[derive(Copy, Clone)]
 #[repr(C)]

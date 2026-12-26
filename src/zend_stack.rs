@@ -16,14 +16,7 @@ pub type size_t = usize;
 pub type C2RustUnnamed = ::core::ffi::c_int;
 pub const FAILURE: C2RustUnnamed = -1;
 pub const SUCCESS: C2RustUnnamed = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_stack {
-    pub size: ::core::ffi::c_int,
-    pub top: ::core::ffi::c_int,
-    pub max: ::core::ffi::c_int,
-    pub elements: *mut ::core::ffi::c_void,
-}
+pub type _zend_stack = php_zend_layout::ZendStack;
 pub type zend_stack = _zend_stack;
 pub type zend_stack_apply_direction = ::core::ffi::c_uint;
 pub const ZEND_STACK_APPLY_BOTTOMUP: zend_stack_apply_direction = 1;

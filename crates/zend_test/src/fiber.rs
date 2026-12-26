@@ -467,13 +467,7 @@ pub struct _zend_oom_info {
 }
 pub type zend_oom_info = _zend_oom_info;
 pub type zend_mm_heap = _zend_mm_heap;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zend_get_gc_buffer {
-    pub cur: *mut zval,
-    pub end: *mut zval,
-    pub start: *mut zval,
-}
+pub type zend_get_gc_buffer = php_zend_layout::ZendGetGcBuffer<zval>;
 pub type zend_string_init_interned_func_t = Option<
     unsafe extern "C" fn(*const ::core::ffi::c_char, size_t, bool) -> *mut zend_string,
 >;
@@ -527,14 +521,7 @@ pub struct __jmp_buf_tag {
 }
 pub type sigjmp_buf = [__jmp_buf_tag; 1];
 pub type zend_stack = _zend_stack;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_stack {
-    pub size: ::core::ffi::c_int,
-    pub top: ::core::ffi::c_int,
-    pub max: ::core::ffi::c_int,
-    pub elements: *mut ::core::ffi::c_void,
-}
+pub type _zend_stack = php_zend_layout::ZendStack;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _zend_executor_globals {

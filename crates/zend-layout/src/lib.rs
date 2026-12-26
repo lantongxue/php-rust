@@ -930,7 +930,7 @@ pub struct ZendInternalArgInfo<Type> {
 
 /// zend_ini_entry (zend_ini.h).
 #[repr(C)]
-pub struct ZendIniEntry<Str, Def> {
+pub struct ZendIniEntry<Str> {
     pub name: *mut Str,
     pub on_modify: Option<
         unsafe extern "C" fn(
@@ -952,7 +952,7 @@ pub struct ZendIniEntry<Str, Def> {
     pub modifiable: u8,
     pub orig_modifiable: u8,
     pub modified: u8,
-    pub def: *const Def,
+    pub def: *const ZendIniEntryDef<Self, Str>,
 }
 
 /// zend_inheritance_cache_entry (zend_types.h).
@@ -1043,8 +1043,8 @@ impl<Obj, Zv, Hash, Res: Copy> Copy for ZendObjectIteratorFuncs<Obj, Zv, Hash, R
 impl<Obj, Zv, Hash, Res: Copy> Clone for ZendObjectIteratorFuncs<Obj, Zv, Hash, Res> { fn clone(&self) -> Self { *self } }
 impl<Type: Copy> Copy for ZendInternalArgInfo<Type> {}
 impl<Type: Copy> Clone for ZendInternalArgInfo<Type> { fn clone(&self) -> Self { *self } }
-impl<Str, Def> Copy for ZendIniEntry<Str, Def> {}
-impl<Str, Def> Clone for ZendIniEntry<Str, Def> { fn clone(&self) -> Self { *self } }
+impl<Str> Copy for ZendIniEntry<Str> {}
+impl<Str> Clone for ZendIniEntry<Str> { fn clone(&self) -> Self { *self } }
 impl<Ce, Str, Err> Copy for ZendInheritanceCacheEntry<Ce, Str, Err> {}
 impl<Ce, Str, Err> Clone for ZendInheritanceCacheEntry<Ce, Str, Err> { fn clone(&self) -> Self { *self } }
 impl<Handler: Copy, InternalArgInfo, Frameless> Copy for ZendFunctionEntry<Handler, InternalArgInfo, Frameless> {}
@@ -1063,8 +1063,8 @@ const _: () = {
     assert!(core::mem::size_of::<ZendObjectIteratorFuncs<u8, u8, u8, i32>>() == 64);
     assert!(core::mem::size_of::<ZendInternalArgInfo<ZendType>>() == 32);
     assert!(core::mem::offset_of!(ZendInternalArgInfo<ZendType>, default_value) == 24);
-    assert!(core::mem::size_of::<ZendIniEntry<u8, u8>>() == 80);
-    assert!(core::mem::offset_of!(ZendIniEntry<u8, u8>, def) == 72);
+    assert!(core::mem::size_of::<ZendIniEntry<u8>>() == 80);
+    assert!(core::mem::offset_of!(ZendIniEntry<u8>, def) == 72);
     assert!(core::mem::size_of::<ZendInheritanceCacheEntry<u8, u8, u8>>() == 56);
     assert!(core::mem::offset_of!(ZendInheritanceCacheEntry<u8, u8, u8>, warnings) == 40);
     assert!(core::mem::size_of::<ZendFunctionEntry<usize, u8, u8>>() == 48);
@@ -1091,3 +1091,85 @@ mod mid_family_layout_tests {
         assert_eq!(core::mem::size_of::<Iter>(), 88);
     }
 }
+
+/// zend_ini_entry_def (zend_ini.h).
+#[repr(C)]
+pub struct ZendIniEntryDef<IniEntry, Str> {
+    pub name: *const core::ffi::c_char,
+    pub on_modify: Option<
+        unsafe extern "C" fn(
+            *mut IniEntry,
+            *mut Str,
+            *mut core::ffi::c_void,
+            *mut core::ffi::c_void,
+            *mut core::ffi::c_void,
+            core::ffi::c_int,
+        ) -> core::ffi::c_int,
+    >,
+    pub mh_arg1: *mut core::ffi::c_void,
+    pub mh_arg2: *mut core::ffi::c_void,
+    pub mh_arg3: *mut core::ffi::c_void,
+    pub value: *const core::ffi::c_char,
+    pub displayer: Option<unsafe extern "C" fn(*mut IniEntry, core::ffi::c_int)>,
+    pub value_length: u32,
+    pub name_length: u16,
+    pub modifiable: u8,
+}
+
+/// zend_stack (zend_stack.h).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct ZendStack {
+    pub size: core::ffi::c_int,
+    pub top: core::ffi::c_int,
+    pub max: core::ffi::c_int,
+    pub elements: *mut core::ffi::c_void,
+}
+
+/// zend_get_gc_buffer (zend_types.h).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct ZendGetGcBuffer<Zv> {
+    pub cur: *mut Zv,
+    pub end: *mut Zv,
+    pub start: *mut Zv,
+}
+
+/// zend_attribute (zend_attributes.h).
+#[repr(C)]
+pub struct ZendAttribute<Str, Arg> {
+    pub name: *mut Str,
+    pub lcname: *mut Str,
+    pub validation_error: *mut Str,
+    pub flags: u32,
+    pub lineno: u32,
+    pub offset: u32,
+    pub argc: u32,
+    pub args: [Arg; 1],
+}
+
+/// zend_constant (zend_constants.h).
+#[repr(C)]
+pub struct ZendConstant<Zv, Str, Hash> {
+    pub value: Zv,
+    pub name: *mut Str,
+    pub filename: *mut Str,
+    pub attributes: *mut Hash,
+}
+
+impl<IniEntry, Str> Copy for ZendIniEntryDef<IniEntry, Str> {}
+impl<IniEntry, Str> Clone for ZendIniEntryDef<IniEntry, Str> { fn clone(&self) -> Self { *self } }
+impl<Str, Arg: Copy> Copy for ZendAttribute<Str, Arg> {}
+impl<Str, Arg: Copy> Clone for ZendAttribute<Str, Arg> { fn clone(&self) -> Self { *self } }
+impl<Zv: Copy, Str, Hash> Copy for ZendConstant<Zv, Str, Hash> {}
+impl<Zv: Copy, Str, Hash> Clone for ZendConstant<Zv, Str, Hash> { fn clone(&self) -> Self { *self } }
+
+const _: () = {
+    assert!(core::mem::size_of::<ZendIniEntryDef<u8, u8>>() == 64);
+    assert!(core::mem::offset_of!(ZendIniEntryDef<u8, u8>, value_length) == 56);
+    assert!(core::mem::size_of::<ZendStack>() == 24);
+    assert!(core::mem::offset_of!(ZendStack, elements) == 16);
+    assert!(core::mem::size_of::<ZendGetGcBuffer<u8>>() == 24);
+    assert!(core::mem::offset_of!(ZendAttribute<u8, u8>, args) == 40);
+    assert!(core::mem::offset_of!(ZendConstant<Zval<ZendValue<u8, u8, u8, u8, u8, u8, u8, u8, u8, u8>>, u8, u8>, attributes) == 32);
+};

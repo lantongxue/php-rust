@@ -224,31 +224,9 @@ pub type zend_frameless_function_info = php_zend_layout::ZendFramelessFunctionIn
 pub type _zend_module_entry = php_zend_layout::ZendModuleEntry<_zend_ini_entry, _zend_module_dep, _zend_function_entry, zend_result>;
 pub type zend_module_entry = _zend_module_entry;
 pub type _zend_module_dep = php_zend_layout::ZendModuleDep;
-pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string, zend_ini_entry_def>;
+pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string>;
 pub type zend_ini_entry_def = _zend_ini_entry_def;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ini_entry_def {
-    pub name: *const ::core::ffi::c_char,
-    pub on_modify: Option<
-        unsafe extern "C" fn(
-            *mut zend_ini_entry,
-            *mut zend_string,
-            *mut ::core::ffi::c_void,
-            *mut ::core::ffi::c_void,
-            *mut ::core::ffi::c_void,
-            ::core::ffi::c_int,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub mh_arg1: *mut ::core::ffi::c_void,
-    pub mh_arg2: *mut ::core::ffi::c_void,
-    pub mh_arg3: *mut ::core::ffi::c_void,
-    pub value: *const ::core::ffi::c_char,
-    pub displayer: Option<unsafe extern "C" fn(*mut zend_ini_entry, ::core::ffi::c_int) -> ()>,
-    pub value_length: uint32_t,
-    pub name_length: uint16_t,
-    pub modifiable: uint8_t,
-}
+pub type _zend_ini_entry_def = php_zend_layout::ZendIniEntryDef<zend_ini_entry, zend_string>;
 pub type zend_ini_entry = _zend_ini_entry;
 pub type zend_string = _zend_string;
 pub type _zend_string = php_zend_layout::ZendString;
@@ -598,14 +576,7 @@ pub struct _zend_compiler_globals {
     pub short_circuiting_opnums: zend_stack,
 }
 pub type zend_stack = _zend_stack;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_stack {
-    pub size: ::core::ffi::c_int,
-    pub top: ::core::ffi::c_int,
-    pub max: ::core::ffi::c_int,
-    pub elements: *mut ::core::ffi::c_void,
-}
+pub type _zend_stack = php_zend_layout::ZendStack;
 pub type zend_memoize_mode = ::core::ffi::c_uint;
 pub const ZEND_MEMOIZE_FETCH: zend_memoize_mode = 2;
 pub const ZEND_MEMOIZE_COMPILE: zend_memoize_mode = 1;

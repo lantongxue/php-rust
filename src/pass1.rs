@@ -442,13 +442,7 @@ pub struct _zend_oom_info {
     pub filename: *mut zend_string,
 }
 pub type zend_oom_info = _zend_oom_info;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zend_get_gc_buffer {
-    pub cur: *mut zval,
-    pub end: *mut zval,
-    pub start: *mut zval,
-}
+pub type zend_get_gc_buffer = php_zend_layout::ZendGetGcBuffer<zval>;
 pub type _zend_ast_kind = ::core::ffi::c_uint;
 pub const ZEND_AST_PARAM: _zend_ast_kind = 1536;
 pub const ZEND_AST_PROP_ELEM: _zend_ast_kind = 1027;
@@ -619,14 +613,7 @@ pub struct __jmp_buf_tag {
 }
 pub type sigjmp_buf = [__jmp_buf_tag; 1];
 pub type zend_stack = _zend_stack;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_stack {
-    pub size: ::core::ffi::c_int,
-    pub top: ::core::ffi::c_int,
-    pub max: ::core::ffi::c_int,
-    pub elements: *mut ::core::ffi::c_void,
-}
+pub type _zend_stack = php_zend_layout::ZendStack;
 pub type zend_arena = _zend_arena;
 #[derive(Copy, Clone)]
 #[repr(C)]
