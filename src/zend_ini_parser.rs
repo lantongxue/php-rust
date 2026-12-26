@@ -1425,7 +1425,7 @@ pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline(always)]
 unsafe extern "C" fn zval_gc_type(mut gc_type_info: uint32_t) -> uint8_t {
-    return (gc_type_info & GC_TYPE_MASK as uint32_t) as uint8_t;
+    return crate::zend_type_core::TypeInfo::new(gc_type_info).gc_type();
 }
 #[inline(always)]
 unsafe extern "C" fn zval_gc_flags(mut gc_type_info: uint32_t) -> uint32_t {
@@ -2207,7 +2207,7 @@ unsafe extern "C" fn zend_ini_get_constant(mut result: *mut zval, mut name: *mut
                     zval_copy_ctor_func(_z1 as *mut zval);
                 }
             }
-            if tmp.u1.type_info & Z_TYPE_MASK as uint32_t == IS_CONSTANT_AST as uint32_t {
+            if crate::zend_type_core::TypeInfo::new(tmp.u1.type_info).kind() == crate::zend_type_core::ZvalKind::ConstantAst {
                 zval_update_constant_ex(&raw mut tmp, ::core::ptr::null_mut::<zend_class_entry>());
             }
             if zval_get_type(&raw mut tmp) as ::core::ffi::c_int != IS_STRING {

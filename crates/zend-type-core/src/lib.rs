@@ -6356,6 +6356,62 @@ pub fn zval_type_not_indirect(t: i32) -> bool { t != 12 }
 
 /// Refcount is exactly one (u32).
 pub fn refcount_is_one(rc: u32) -> bool { rc == 1 }
+
+/// Safe wrapper over a zval/GC `type_info` word (type-layer pilot,
+/// round 70). Layout mirrors zend_types.h: low byte is the zval
+/// type tag (Z_TYPE_MASK 0xff), type flags sit above
+/// Z_TYPE_FLAGS_SHIFT (8); for GC headers the low nibble is the
+/// GC type (GC_TYPE_MASK 0xf) and GC flags occupy 0x3f0.
+/// The raw word stays in the adapter layer; only bit decoding
+/// lives here, in the forbid(unsafe_code) core.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub struct TypeInfo(pub u32);
+
+/// Zval type tag decoded from `TypeInfo` (IS_* values).
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum ZvalKind {
+    Undef, Null, False, True, Long, Double, String, Array,
+    Object, Resource, Reference, ConstantAst, Indirect,
+    Ptr, Error, Other(u8),
+}
+
+impl TypeInfo {
+    pub const fn new(bits: u32) -> Self { TypeInfo(bits) }
+    pub const fn bits(self) -> u32 { self.0 }
+    /// Z_TYPE: low byte.
+    pub const fn type_tag(self) -> u8 { (self.0 & 0xff) as u8 }
+    /// Z_TYPE_FLAGS: bits above the tag byte.
+    pub const fn type_flags(self) -> u32 { self.0 >> 8 }
+    /// GC_TYPE: low nibble of a GC header word.
+    pub const fn gc_type(self) -> u8 { (self.0 & 0xf) as u8 }
+    /// GC flags field (GC_FLAGS_MASK 0x3f0, shift 0).
+    pub const fn gc_flags(self) -> u32 { self.0 & 0x3f0 }
+    pub const fn kind(self) -> ZvalKind {
+        match self.type_tag() {
+            0 => ZvalKind::Undef, 1 => ZvalKind::Null,
+            2 => ZvalKind::False, 3 => ZvalKind::True,
+            4 => ZvalKind::Long, 5 => ZvalKind::Double,
+            6 => ZvalKind::String, 7 => ZvalKind::Array,
+            8 => ZvalKind::Object, 9 => ZvalKind::Resource,
+            10 => ZvalKind::Reference, 11 => ZvalKind::ConstantAst,
+            12 => ZvalKind::Indirect, 13 => ZvalKind::Ptr,
+            15 => ZvalKind::Error, t => ZvalKind::Other(t),
+        }
+    }
+    /// IS_TYPE_REFCOUNTED type-flag bit.
+    pub const fn is_refcounted(self) -> bool { self.type_flags() & 1 != 0 }
+    /// IS_TYPE_COLLECTABLE type-flag bit.
+    pub const fn is_collectable(self) -> bool { self.type_flags() & 2 != 0 }
+    /// IS_TYPE_COPYABLE type-flag bit.
+    pub const fn is_copyable(self) -> bool { self.type_flags() & 4 != 0 }
+    pub const fn with_type_tag(self, tag: u8) -> Self {
+        TypeInfo((self.0 & !0xff) | tag as u32)
+    }
+    pub const fn with_gc_flags_cleared(self, mask: u32) -> Self {
+        TypeInfo(self.0 & !(mask & 0x3f0))
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -9960,5 +10016,28 @@ mod tests {
     #[test]
     fn refcount_is_one_cases() {
         assert!(crate::refcount_is_one(1)); assert!(!crate::refcount_is_one(0)); assert!(!crate::refcount_is_one(2));
+    }
+
+    #[test]
+    fn type_info_cases() {
+        use crate::{TypeInfo, ZvalKind};
+        // IS_ARRAY_EX-style word: tag 7, refcounted flag above byte
+        let ti = TypeInfo::new(7 | (1 << 8));
+        assert_eq!(ti.type_tag(), 7);
+        assert_eq!(ti.kind(), ZvalKind::Array);
+        assert!(ti.is_refcounted() && !ti.is_collectable());
+        // IS_OBJECT_EX: tag 8, refcounted+collectable
+        let ti = TypeInfo::new(8 | (3 << 8));
+        assert_eq!(ti.kind(), ZvalKind::Object);
+        assert!(ti.is_refcounted() && ti.is_collectable() && !ti.is_copyable());
+        // GC header: GC_STRING-ish, tag 6 + GC_NOT_COLLECTABLE 0x10
+        let ti = TypeInfo::new(6 | 0x10);
+        assert_eq!(ti.gc_type(), 6);
+        assert_eq!(ti.gc_flags(), 0x10);
+        assert_eq!(ti.with_gc_flags_cleared(0x10).bits(), 6);
+        assert_eq!(TypeInfo::new(0).kind(), ZvalKind::Undef);
+        assert_eq!(TypeInfo::new(11).kind(), ZvalKind::ConstantAst);
+        assert_eq!(TypeInfo::new(200).kind(), ZvalKind::Other(200));
+        assert_eq!(TypeInfo::new(0x1234).with_type_tag(4).bits(), 0x1204);
     }
 }

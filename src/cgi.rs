@@ -668,8 +668,8 @@ unsafe extern "C" fn cgi_import_environment_variables(
                 .add(crate::main_variables::TRACK_VARS_ENV as usize);
             // Z_TYPE == IS_ARRAY (type_info low byte; the
             // array zval carries IS_ARRAY_EX GC flag bits).
-            if (*env_zval).u1.type_info & 0xff
-                != crate::zend::IS_ARRAY as u32
+            if crate::zend_type_core::TypeInfo::new((*env_zval).u1.type_info).type_tag()
+                != crate::zend::IS_ARRAY as u8
             {
                 // zend_is_auto_global(ZSTR_KNOWN(ZEND_STR_AUTOGLOBAL_ENV))
                 let name = crate::zend_string::zend_string_init_interned_request(
@@ -681,8 +681,8 @@ unsafe extern "C" fn cgi_import_environment_variables(
                     std::mem::transmute(name),
                 );
             }
-            if (*env_zval).u1.type_info & 0xff
-                == crate::zend::IS_ARRAY as u32
+            if crate::zend_type_core::TypeInfo::new((*env_zval).u1.type_info).type_tag()
+                == crate::zend::IS_ARRAY as u8
                 && (*array_ptr).value.arr
                     != (*env_zval).value.arr
                         as *mut crate::main_variables::zend_array

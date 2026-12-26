@@ -1337,7 +1337,7 @@ pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline(always)]
 unsafe extern "C" fn zval_gc_type(mut gc_type_info: uint32_t) -> uint8_t {
-    return (gc_type_info & GC_TYPE_MASK as uint32_t) as uint8_t;
+    return crate::zend_type_core::TypeInfo::new(gc_type_info).gc_type();
 }
 #[inline(always)]
 unsafe extern "C" fn zval_gc_flags(mut gc_type_info: uint32_t) -> uint32_t {
