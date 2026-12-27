@@ -2216,13 +2216,7 @@ pub type php_dom_obj_map_collection_iter = php_zend_layout::PhpDomObjMapCollecti
 pub type dom_nnodemap_object = php_zend_layout::DomNnodemapObject<C2RustUnnamed_15, dom_object, php_libxml_cache_tag, xmlDictPtr, php_dom_obj_map_handler>;
 pub type xmlDictPtr = *mut xmlDict;
 pub type xmlDict = _xmlDict;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_15 {
-    pub ht: *mut xmlHashTable,
-    pub array: *mut HashTable,
-    pub c2rust_unnamed: C2RustUnnamed_16,
-}
+pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V6<C2RustUnnamed_16, HashTable, xmlHashTable>;
 pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V5<zend_string, xmlChar>;
 pub type xmlHashTable = _xmlHashTable;
 #[derive(Copy, Clone)]

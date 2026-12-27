@@ -684,12 +684,7 @@ pub const SAPI_HEADER_REPLACE: sapi_header_op_enum = 0;
 pub type sapi_module_struct = _sapi_module_struct;
 pub type sapi_request_info = php_zend_layout::SapiRequestInfo<_php_stream, sapi_post_entry>;
 pub type sapi_request_parse_body_context = php_zend_layout::SapiRequestParseBodyContext<C2RustUnnamed_16>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_16 {
-    pub set: bool,
-    pub value: zend_long,
-}
+pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V6;
 pub type C2RustUnnamed_17 = ::core::ffi::c_uint;
 pub const REQUEST_PARSE_BODY_OPTION_upload_max_filesize: C2RustUnnamed_17 = 4;
 pub const REQUEST_PARSE_BODY_OPTION_post_max_size: C2RustUnnamed_17 = 3;

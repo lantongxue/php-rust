@@ -704,12 +704,7 @@ pub struct C2RustUnnamed_16 {
     pub data: *mut php_unserialize_data,
     pub level: ::core::ffi::c_uint,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_17 {
-    pub data: *mut php_serialize_data,
-    pub level: ::core::ffi::c_uint,
-}
+pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V6<php_serialize_data>;
 pub type php_url = php_zend_layout::PhpUrl<zend_string>;
 pub const STATE_NEXT_ARG: C2RustUnnamed_20 = 2;
 pub const ATTR_ACTION: C2RustUnnamed_19 = 1;

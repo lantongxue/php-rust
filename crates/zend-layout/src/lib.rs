@@ -11797,3 +11797,43 @@ impl<LxbCssFontFamilyType: Copy, LexborStr: Copy> Clone for C2rustunnamed7V2<Lxb
         *self
     }
 }
+
+/// C2RustUnnamed_15 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed15V6<Un: Copy, Hash: Copy, Xmlhashtable> {
+    pub ht: *mut Xmlhashtable,
+    pub array: *mut Hash,
+    pub c2rust_unnamed: Un,
+}
+impl<Un: Copy, Hash: Copy, Xmlhashtable> Copy for C2rustunnamed15V6<Un, Hash, Xmlhashtable> {}
+impl<Un: Copy, Hash: Copy, Xmlhashtable> Clone for C2rustunnamed15V6<Un, Hash, Xmlhashtable> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed16V6 {
+    pub set: bool,
+    pub value: i64,
+}
+impl Copy for C2rustunnamed16V6 {}
+impl Clone for C2rustunnamed16V6 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed17V6<PhpSerializeData> {
+    pub data: *mut PhpSerializeData,
+    pub level: core::ffi::c_uint,
+}
+impl<PhpSerializeData> Copy for C2rustunnamed17V6<PhpSerializeData> {}
+impl<PhpSerializeData> Clone for C2rustunnamed17V6<PhpSerializeData> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

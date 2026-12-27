@@ -969,13 +969,7 @@ pub struct php_dom_obj_map_handler {
     pub nameless: bool,
 }
 pub type php_dom_obj_map_collection_iter = php_zend_layout::PhpDomObjMapCollectionIter<xmlNodePtr>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_15 {
-    pub ht: *mut xmlHashTable,
-    pub array: *mut HashTable,
-    pub c2rust_unnamed: C2RustUnnamed_16,
-}
+pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V6<C2RustUnnamed_16, HashTable, xmlHashTable>;
 pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V5<zend_string, xmlChar>;
 #[derive(Copy, Clone)]
 #[repr(C)]
