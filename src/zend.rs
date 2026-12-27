@@ -1106,12 +1106,7 @@ pub type _zend_signal_queue_t = php_zend_layout::ZendSignalQueue<zend_signal_t>;
 pub type zend_signal_queue_t = _zend_signal_queue_t;
 pub type _zend_signal_globals_t = php_zend_layout::ZendSignalGlobals<zend_signal_entry_t, zend_signal_queue_t>;
 pub type zend_signal_globals_t = _zend_signal_globals_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union zend_random_bytes_insecure_state {
-    pub align: zend_max_align_t,
-    pub opaque: [uint64_t; 5],
-}
+pub type zend_random_bytes_insecure_state = php_zend_layout::ZendRandomBytesInsecureState<zend_max_align_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _zend_utility_functions {
@@ -1260,19 +1255,7 @@ pub const ZEND_COMPILE_POSITION_AFTER_OPEN_TAG: _zend_compile_position = 2;
 pub const ZEND_COMPILE_POSITION_AT_OPEN_TAG: _zend_compile_position = 1;
 pub const ZEND_COMPILE_POSITION_AT_SHEBANG: _zend_compile_position = 0;
 pub type zend_multibyte_functions = _zend_multibyte_functions;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_multibyte_functions {
-    pub provider_name: *const ::core::ffi::c_char,
-    pub encoding_fetcher: zend_encoding_fetcher,
-    pub encoding_name_getter: zend_encoding_name_getter,
-    pub lexer_compatibility_checker: zend_encoding_lexer_compatibility_checker,
-    pub encoding_detector: zend_encoding_detector,
-    pub encoding_converter: zend_encoding_converter,
-    pub encoding_list_parser: zend_encoding_list_parser,
-    pub internal_encoding_getter: zend_encoding_internal_encoding_getter,
-    pub internal_encoding_setter: zend_encoding_internal_encoding_setter,
-}
+pub type _zend_multibyte_functions = php_zend_layout::ZendMultibyteFunctions<zend_encoding_fetcher, zend_encoding_name_getter, zend_encoding_lexer_compatibility_checker, zend_encoding_detector, zend_encoding_converter, zend_encoding_list_parser, zend_encoding_internal_encoding_getter, zend_encoding_internal_encoding_setter>;
 pub type zend_encoding_internal_encoding_setter =
     Option<unsafe extern "C" fn(*const zend_encoding) -> zend_result>;
 pub type zend_encoding_internal_encoding_getter =

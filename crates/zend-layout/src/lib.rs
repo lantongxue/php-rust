@@ -14278,3 +14278,244 @@ impl<StMysqlndObjectFactoryMethods> Clone for StMndObjectFactoryXetters<StMysqln
         *self
     }
 }
+
+/// _zend_jit_globals (shared layout, round 83).
+#[repr(C)]
+pub struct ZendJitGlobals<ZendSymNode, ZendJitTraceRec, ZendJitTraceStackFrame, ZendOp> {
+    pub enabled: bool,
+    pub on: bool,
+    pub trigger: u8,
+    pub opt_level: u8,
+    pub opt_flags: u32,
+    pub options: *const core::ffi::c_char,
+    pub buffer_size: i64,
+    pub debug: i64,
+    pub bisect_limit: i64,
+    pub prof_threshold: core::ffi::c_double,
+    pub max_root_traces: i64,
+    pub max_side_traces: i64,
+    pub max_exit_counters: i64,
+    pub hot_loop: i64,
+    pub hot_func: i64,
+    pub hot_return: i64,
+    pub hot_side_exit: i64,
+    pub blacklist_root_trace: i64,
+    pub blacklist_side_trace: i64,
+    pub max_loop_unrolls: i64,
+    pub max_recursive_calls: i64,
+    pub max_recursive_returns: i64,
+    pub max_polymorphic_calls: i64,
+    pub max_trace_length: i64,
+    pub symbols: *mut ZendSymNode,
+    pub tracing: bool,
+    pub current_trace: *mut ZendJitTraceRec,
+    pub current_frame: *mut ZendJitTraceStackFrame,
+    pub bad_root_cache_opline: [*const ZendOp; 64],
+    pub bad_root_cache_count: [u8; 64],
+    pub bad_root_cache_stop: [u8; 64],
+    pub bad_root_slot: u32,
+    pub exit_counters: *mut u8,
+}
+impl<ZendSymNode, ZendJitTraceRec, ZendJitTraceStackFrame, ZendOp> Copy for ZendJitGlobals<ZendSymNode, ZendJitTraceRec, ZendJitTraceStackFrame, ZendOp> {}
+impl<ZendSymNode, ZendJitTraceRec, ZendJitTraceStackFrame, ZendOp> Clone for ZendJitGlobals<ZendSymNode, ZendJitTraceRec, ZendJitTraceStackFrame, ZendOp> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_jit_trace_stack_frame (shared layout, round 83).
+#[repr(C)]
+pub struct ZendJitTraceStackFrame {
+    _private: [u8; 0],
+}
+impl Copy for ZendJitTraceStackFrame {}
+impl Clone for ZendJitTraceStackFrame {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_jit_trace_rec (shared layout, round 83).
+#[repr(C)]
+pub struct ZendJitTraceRec {
+    _private: [u8; 0],
+}
+impl Copy for ZendJitTraceRec {}
+impl Clone for ZendJitTraceRec {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _sym_node (shared layout, round 83).
+#[repr(C)]
+pub struct SymNode {
+    _private: [u8; 0],
+}
+impl Copy for SymNode {}
+impl Clone for SymNode {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_msgpack_globals (shared layout, round 83).
+#[repr(C)]
+pub struct ZendMsgpackGlobals<Un> {
+    pub error_display: bool,
+    pub php_only: bool,
+    pub assoc: bool,
+    pub illegal_key_insert: bool,
+    pub use_str8_serialization: bool,
+    pub force_f32: bool,
+    pub serialize: Un,
+}
+impl<Un: Copy> Copy for ZendMsgpackGlobals<Un> {}
+impl<Un: Copy> Clone for ZendMsgpackGlobals<Un> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _php_random_engine (shared layout, round 83).
+#[repr(C)]
+pub struct PhpRandomEngine<PhpRandomAlgoWithState, ZendObject> {
+    pub engine: PhpRandomAlgoWithState,
+    pub std: ZendObject,
+}
+impl<PhpRandomAlgoWithState: Copy, ZendObject: Copy> Copy for PhpRandomEngine<PhpRandomAlgoWithState, ZendObject> {}
+impl<PhpRandomAlgoWithState: Copy, ZendObject: Copy> Clone for PhpRandomEngine<PhpRandomAlgoWithState, ZendObject> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// zend_random_bytes_insecure_state (shared layout, round 83).
+#[repr(C)]
+pub union ZendRandomBytesInsecureState<ZendMaxAlign: Copy> {
+    pub align: ZendMaxAlign,
+    pub opaque: [u64; 5],
+}
+impl<ZendMaxAlign: Copy> Copy for ZendRandomBytesInsecureState<ZendMaxAlign> {}
+impl<ZendMaxAlign: Copy> Clone for ZendRandomBytesInsecureState<ZendMaxAlign> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_gc_status (shared layout, round 83).
+#[repr(C)]
+pub struct ZendGcStatus<ZendHrtime> {
+    pub active: bool,
+    pub gc_protected: bool,
+    pub full: bool,
+    pub runs: u32,
+    pub collected: u32,
+    pub threshold: u32,
+    pub buf_size: u32,
+    pub num_roots: u32,
+    pub application_time: ZendHrtime,
+    pub collector_time: ZendHrtime,
+    pub dtor_time: ZendHrtime,
+    pub free_time: ZendHrtime,
+}
+impl<ZendHrtime: Copy> Copy for ZendGcStatus<ZendHrtime> {}
+impl<ZendHrtime: Copy> Clone for ZendGcStatus<ZendHrtime> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_multibyte_functions (shared layout, round 83).
+#[repr(C)]
+pub struct ZendMultibyteFunctions<ZendEncodingFetcher, ZendEncodingNameGetter, ZendEncodingLexerCompatibilityChecker, ZendEncodingDetector, ZendEncodingConverter, ZendEncodingListParser, ZendEncodingInternalEncodingGetter, ZendEncodingInternalEncodingSetter> {
+    pub provider_name: *const core::ffi::c_char,
+    pub encoding_fetcher: ZendEncodingFetcher,
+    pub encoding_name_getter: ZendEncodingNameGetter,
+    pub lexer_compatibility_checker: ZendEncodingLexerCompatibilityChecker,
+    pub encoding_detector: ZendEncodingDetector,
+    pub encoding_converter: ZendEncodingConverter,
+    pub encoding_list_parser: ZendEncodingListParser,
+    pub internal_encoding_getter: ZendEncodingInternalEncodingGetter,
+    pub internal_encoding_setter: ZendEncodingInternalEncodingSetter,
+}
+impl<ZendEncodingFetcher: Copy, ZendEncodingNameGetter: Copy, ZendEncodingLexerCompatibilityChecker: Copy, ZendEncodingDetector: Copy, ZendEncodingConverter: Copy, ZendEncodingListParser: Copy, ZendEncodingInternalEncodingGetter: Copy, ZendEncodingInternalEncodingSetter: Copy> Copy for ZendMultibyteFunctions<ZendEncodingFetcher, ZendEncodingNameGetter, ZendEncodingLexerCompatibilityChecker, ZendEncodingDetector, ZendEncodingConverter, ZendEncodingListParser, ZendEncodingInternalEncodingGetter, ZendEncodingInternalEncodingSetter> {}
+impl<ZendEncodingFetcher: Copy, ZendEncodingNameGetter: Copy, ZendEncodingLexerCompatibilityChecker: Copy, ZendEncodingDetector: Copy, ZendEncodingConverter: Copy, ZendEncodingListParser: Copy, ZendEncodingInternalEncodingGetter: Copy, ZendEncodingInternalEncodingSetter: Copy> Clone for ZendMultibyteFunctions<ZendEncodingFetcher, ZendEncodingNameGetter, ZendEncodingLexerCompatibilityChecker, ZendEncodingDetector, ZendEncodingConverter, ZendEncodingListParser, ZendEncodingInternalEncodingGetter, ZendEncodingInternalEncodingSetter> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_syntax_highlighter_ini (shared layout, round 83).
+#[repr(C)]
+pub struct ZendSyntaxHighlighterIni {
+    pub highlight_html: *mut core::ffi::c_char,
+    pub highlight_comment: *mut core::ffi::c_char,
+    pub highlight_default: *mut core::ffi::c_char,
+    pub highlight_string: *mut core::ffi::c_char,
+    pub highlight_keyword: *mut core::ffi::c_char,
+}
+impl Copy for ZendSyntaxHighlighterIni {}
+impl Clone for ZendSyntaxHighlighterIni {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_ast_op_array (shared layout, round 83).
+#[repr(C)]
+pub struct ZendAstOpArray<OpArray, ZendAstKind, ZendAstAttr> {
+    pub kind: ZendAstKind,
+    pub attr: ZendAstAttr,
+    pub lineno: u32,
+    pub op_array: *mut OpArray,
+}
+impl<OpArray, ZendAstKind: Copy, ZendAstAttr: Copy> Copy for ZendAstOpArray<OpArray, ZendAstKind, ZendAstAttr> {}
+impl<OpArray, ZendAstKind: Copy, ZendAstAttr: Copy> Clone for ZendAstOpArray<OpArray, ZendAstKind, ZendAstAttr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_ast_fcc (shared layout, round 83).
+#[repr(C)]
+pub struct ZendAstFcc<ZendAstKind, ZendAstAttr, ZendFunction> {
+    pub kind: ZendAstKind,
+    pub attr: ZendAstAttr,
+    pub lineno: u32,
+    pub fptr__ptr: *mut ZendFunction,
+}
+impl<ZendAstKind: Copy, ZendAstAttr: Copy, ZendFunction> Copy for ZendAstFcc<ZendAstKind, ZendAstAttr, ZendFunction> {}
+impl<ZendAstKind: Copy, ZendAstAttr: Copy, ZendFunction> Clone for ZendAstFcc<ZendAstKind, ZendAstAttr, ZendFunction> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// zend_type (shared layout, round 83).
+#[repr(C)]
+pub struct ZendTypeV2 {
+    pub ptr: *mut core::ffi::c_void,
+    pub type_mask: u32,
+    pub _pad: u32,
+}
+impl Copy for ZendTypeV2 {}
+impl Clone for ZendTypeV2 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// zend_internal_arg_info (shared layout, round 83).
+#[repr(C)]
+pub struct ZendInternalArgInfoV2<ZendType> {
+    pub name: *const core::ffi::c_char,
+    pub type_0: ZendType,
+    pub default_value: *const core::ffi::c_char,
+}
+impl<ZendType: Copy> Copy for ZendInternalArgInfoV2<ZendType> {}
+impl<ZendType: Copy> Clone for ZendInternalArgInfoV2<ZendType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

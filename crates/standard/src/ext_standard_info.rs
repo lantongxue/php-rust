@@ -603,19 +603,7 @@ pub type zend_encoding_internal_encoding_getter =
     Option<unsafe extern "C" fn() -> *const zend_encoding>;
 pub type zend_encoding_internal_encoding_setter =
     Option<unsafe extern "C" fn(*const zend_encoding) -> zend_result>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_multibyte_functions {
-    pub provider_name: *const ::core::ffi::c_char,
-    pub encoding_fetcher: zend_encoding_fetcher,
-    pub encoding_name_getter: zend_encoding_name_getter,
-    pub lexer_compatibility_checker: zend_encoding_lexer_compatibility_checker,
-    pub encoding_detector: zend_encoding_detector,
-    pub encoding_converter: zend_encoding_converter,
-    pub encoding_list_parser: zend_encoding_list_parser,
-    pub internal_encoding_getter: zend_encoding_internal_encoding_getter,
-    pub internal_encoding_setter: zend_encoding_internal_encoding_setter,
-}
+pub type _zend_multibyte_functions = php_zend_layout::ZendMultibyteFunctions<zend_encoding_fetcher, zend_encoding_name_getter, zend_encoding_lexer_compatibility_checker, zend_encoding_detector, zend_encoding_converter, zend_encoding_list_parser, zend_encoding_internal_encoding_getter, zend_encoding_internal_encoding_setter>;
 pub type zend_multibyte_functions = _zend_multibyte_functions;
 pub type zend_function_entry = _zend_function_entry;
 pub type _zend_expected_type = ::core::ffi::c_uint;

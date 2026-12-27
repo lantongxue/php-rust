@@ -1933,15 +1933,7 @@ pub const IMAGE_FILETYPE_PNG: C2RustUnnamed_18 = 3;
 pub const IMAGE_FILETYPE_JPEG: C2RustUnnamed_18 = 2;
 pub const IMAGE_FILETYPE_GIF: C2RustUnnamed_18 = 1;
 pub const IMAGE_FILETYPE_UNKNOWN: C2RustUnnamed_18 = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_syntax_highlighter_ini {
-    pub highlight_html: *mut ::core::ffi::c_char,
-    pub highlight_comment: *mut ::core::ffi::c_char,
-    pub highlight_default: *mut ::core::ffi::c_char,
-    pub highlight_string: *mut ::core::ffi::c_char,
-    pub highlight_keyword: *mut ::core::ffi::c_char,
-}
+pub type _zend_syntax_highlighter_ini = php_zend_layout::ZendSyntaxHighlighterIni;
 pub type zend_syntax_highlighter_ini = _zend_syntax_highlighter_ini;
 pub type url_adapt_state_ex_t = php_zend_layout::UrlAdaptStateEx<HashTable, smart_str>;
 pub type php_basic_globals = _php_basic_globals;

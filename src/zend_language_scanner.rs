@@ -897,15 +897,7 @@ pub const PREC_ARROW_FUNCTION: zendtokentype = 258;
 pub const ZENDUNDEF: zendtokentype = 257;
 pub const ZENDerror: zendtokentype = 256;
 pub const ZENDEMPTY: zendtokentype = -2;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_syntax_highlighter_ini {
-    pub highlight_html: *mut ::core::ffi::c_char,
-    pub highlight_comment: *mut ::core::ffi::c_char,
-    pub highlight_default: *mut ::core::ffi::c_char,
-    pub highlight_string: *mut ::core::ffi::c_char,
-    pub highlight_keyword: *mut ::core::ffi::c_char,
-}
+pub type _zend_syntax_highlighter_ini = php_zend_layout::ZendSyntaxHighlighterIni;
 pub type zend_syntax_highlighter_ini = _zend_syntax_highlighter_ini;
 pub const SIZEOF_ZEND_LONG: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const MAX_LENGTH_OF_LONG: ::core::ffi::c_int = 20 as ::core::ffi::c_int;

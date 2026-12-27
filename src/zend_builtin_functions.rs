@@ -715,22 +715,7 @@ pub type llist_apply_with_arg_func_t =
 pub type _zend_llist = php_zend_layout::ZendLlist;
 pub type zend_llist = _zend_llist;
 pub type zend_hrtime_t = uint64_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_gc_status {
-    pub active: bool,
-    pub gc_protected: bool,
-    pub full: bool,
-    pub runs: uint32_t,
-    pub collected: uint32_t,
-    pub threshold: uint32_t,
-    pub buf_size: uint32_t,
-    pub num_roots: uint32_t,
-    pub application_time: zend_hrtime_t,
-    pub collector_time: zend_hrtime_t,
-    pub dtor_time: zend_hrtime_t,
-    pub free_time: zend_hrtime_t,
-}
+pub type _zend_gc_status = php_zend_layout::ZendGcStatus<zend_hrtime_t>;
 pub type zend_gc_status = _zend_gc_status;
 pub type zend_get_gc_buffer = php_zend_layout::ZendGetGcBuffer<zval>;
 pub type zend_string_init_interned_func_t =

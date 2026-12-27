@@ -1072,12 +1072,7 @@ pub type zend_file_handle = _zend_file_handle;
 pub type zend_stat_t = stat;
 pub type smart_str = php_zend_layout::SmartStr<zend_string>;
 pub type smart_string = php_zend_layout::SmartString;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union zend_random_bytes_insecure_state {
-    pub align: zend_max_align_t,
-    pub opaque: [uint64_t; 5],
-}
+pub type zend_random_bytes_insecure_state = php_zend_layout::ZendRandomBytesInsecureState<zend_max_align_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _zend_utility_functions {

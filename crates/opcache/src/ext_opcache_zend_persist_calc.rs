@@ -425,23 +425,9 @@ pub type _zend_ast_list = php_zend_layout::ZendAstList<zend_ast_kind, zend_ast_a
 pub type zend_ast_list = _zend_ast_list;
 pub type _zend_ast_zval = php_zend_layout::ZendAstZval<zval, zend_ast_kind, zend_ast_attr>;
 pub type zend_ast_zval = _zend_ast_zval;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ast_op_array {
-    pub kind: zend_ast_kind,
-    pub attr: zend_ast_attr,
-    pub lineno: uint32_t,
-    pub op_array: *mut zend_op_array,
-}
+pub type _zend_ast_op_array = php_zend_layout::ZendAstOpArray<zend_op_array, zend_ast_kind, zend_ast_attr>;
 pub type zend_ast_op_array = _zend_ast_op_array;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ast_fcc {
-    pub kind: zend_ast_kind,
-    pub attr: zend_ast_attr,
-    pub lineno: uint32_t,
-    pub fptr__ptr: *mut zend_function,
-}
+pub type _zend_ast_fcc = php_zend_layout::ZendAstFcc<zend_ast_kind, zend_ast_attr, zend_function>;
 pub type zend_ast_fcc = _zend_ast_fcc;
 pub type _zend_class_constant = php_zend_layout::ZendClassConstant<zval, zend_string, HashTable, zend_class_entry, zend_type>;
 pub type zend_class_constant = _zend_class_constant;

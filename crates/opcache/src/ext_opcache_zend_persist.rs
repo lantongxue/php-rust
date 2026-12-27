@@ -666,23 +666,9 @@ pub type _zend_ast_list = php_zend_layout::ZendAstList<zend_ast_kind, zend_ast_a
 pub type zend_ast_list = _zend_ast_list;
 pub type _zend_ast_zval = php_zend_layout::ZendAstZval<zval, zend_ast_kind, zend_ast_attr>;
 pub type zend_ast_zval = _zend_ast_zval;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ast_op_array {
-    pub kind: zend_ast_kind,
-    pub attr: zend_ast_attr,
-    pub lineno: uint32_t,
-    pub op_array: *mut zend_op_array,
-}
+pub type _zend_ast_op_array = php_zend_layout::ZendAstOpArray<zend_op_array, zend_ast_kind, zend_ast_attr>;
 pub type zend_ast_op_array = _zend_ast_op_array;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ast_fcc {
-    pub kind: zend_ast_kind,
-    pub attr: zend_ast_attr,
-    pub lineno: uint32_t,
-    pub fptr__ptr: *mut zend_function,
-}
+pub type _zend_ast_fcc = php_zend_layout::ZendAstFcc<zend_ast_kind, zend_ast_attr, zend_function>;
 pub type zend_ast_fcc = _zend_ast_fcc;
 pub type zend_error_handling_t = ::core::ffi::c_uint;
 pub const EH_THROW: zend_error_handling_t = 1;
@@ -774,43 +760,7 @@ pub type zend_string_table = _zend_string_table;
 pub type _zend_accel_shared_globals = php_zend_layout::ZendAccelSharedGlobals<zend_accel_hash, time_t, zend_accel_restart_reason, zend_persistent_script, zend_string_table>;
 pub type zend_accel_shared_globals = _zend_accel_shared_globals;
 pub type zend_jit_globals = _zend_jit_globals;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_jit_globals {
-    pub enabled: bool,
-    pub on: bool,
-    pub trigger: uint8_t,
-    pub opt_level: uint8_t,
-    pub opt_flags: uint32_t,
-    pub options: *const ::core::ffi::c_char,
-    pub buffer_size: zend_long,
-    pub debug: zend_long,
-    pub bisect_limit: zend_long,
-    pub prof_threshold: ::core::ffi::c_double,
-    pub max_root_traces: zend_long,
-    pub max_side_traces: zend_long,
-    pub max_exit_counters: zend_long,
-    pub hot_loop: zend_long,
-    pub hot_func: zend_long,
-    pub hot_return: zend_long,
-    pub hot_side_exit: zend_long,
-    pub blacklist_root_trace: zend_long,
-    pub blacklist_side_trace: zend_long,
-    pub max_loop_unrolls: zend_long,
-    pub max_recursive_calls: zend_long,
-    pub max_recursive_returns: zend_long,
-    pub max_polymorphic_calls: zend_long,
-    pub max_trace_length: zend_long,
-    pub symbols: *mut zend_sym_node,
-    pub tracing: bool,
-    pub current_trace: *mut zend_jit_trace_rec,
-    pub current_frame: *mut zend_jit_trace_stack_frame,
-    pub bad_root_cache_opline: [*const zend_op; 64],
-    pub bad_root_cache_count: [uint8_t; 64],
-    pub bad_root_cache_stop: [uint8_t; 64],
-    pub bad_root_slot: uint32_t,
-    pub exit_counters: *mut uint8_t,
-}
+pub type _zend_jit_globals = php_zend_layout::ZendJitGlobals<zend_sym_node, zend_jit_trace_rec, zend_jit_trace_stack_frame, zend_op>;
 pub type zend_jit_trace_stack_frame = _zend_jit_trace_stack_frame;
 pub type zend_jit_trace_rec = _zend_jit_trace_rec;
 pub type zend_sym_node = _sym_node;
@@ -6172,26 +6122,17 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct _zend_jit_trace_stack_frame {
-    _private: [u8; 0],
-}
+pub type _zend_jit_trace_stack_frame = php_zend_layout::ZendJitTraceStackFrame;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct _zend_jit_trace_rec {
-    _private: [u8; 0],
-}
+pub type _zend_jit_trace_rec = php_zend_layout::ZendJitTraceRec;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct _sym_node {
-    _private: [u8; 0],
-}
+pub type _sym_node = php_zend_layout::SymNode;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent

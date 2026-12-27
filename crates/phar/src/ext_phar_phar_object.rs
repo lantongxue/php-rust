@@ -1222,15 +1222,7 @@ pub const SAPI_HEADER_DELETE: sapi_header_op_enum = 2;
 pub const SAPI_HEADER_ADD: sapi_header_op_enum = 1;
 pub const SAPI_HEADER_REPLACE: sapi_header_op_enum = 0;
 pub type zend_syntax_highlighter_ini = _zend_syntax_highlighter_ini;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_syntax_highlighter_ini {
-    pub highlight_html: *mut ::core::ffi::c_char,
-    pub highlight_comment: *mut ::core::ffi::c_char,
-    pub highlight_default: *mut ::core::ffi::c_char,
-    pub highlight_string: *mut ::core::ffi::c_char,
-    pub highlight_keyword: *mut ::core::ffi::c_char,
-}
+pub type _zend_syntax_highlighter_ini = php_zend_layout::ZendSyntaxHighlighterIni;
 pub type sapi_request_info = php_zend_layout::SapiRequestInfo<_php_stream, sapi_post_entry>;
 pub type sapi_post_entry = _sapi_post_entry;
 pub type _sapi_post_entry = php_zend_layout::SapiPostEntry;

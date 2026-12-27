@@ -490,17 +490,7 @@ pub type zend_vm_stack = *mut _zend_vm_stack;
 pub type _zend_vm_stack = php_zend_layout::ZendVmStack<zval>;
 pub type zend_executor_globals = _zend_executor_globals;
 pub type zend_bool = bool;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_msgpack_globals {
-    pub error_display: zend_bool,
-    pub php_only: zend_bool,
-    pub assoc: zend_bool,
-    pub illegal_key_insert: zend_bool,
-    pub use_str8_serialization: zend_bool,
-    pub force_f32: zend_bool,
-    pub serialize: C2RustUnnamed_15,
-}
+pub type _zend_msgpack_globals = php_zend_layout::ZendMsgpackGlobals<C2RustUnnamed_15>;
 pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V13;
 pub type zend_msgpack_globals = _zend_msgpack_globals;
 pub type msgpack_serialize_data_t = *mut HashTable;

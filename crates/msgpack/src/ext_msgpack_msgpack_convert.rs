@@ -480,17 +480,7 @@ pub type zend_fcall_info = _zend_fcall_info;
 pub type _zend_fcall_info_cache = php_zend_layout::ZendFcallInfoCache<zend_function, zend_class_entry, zend_object>;
 pub type zend_fcall_info_cache = _zend_fcall_info_cache;
 pub type zend_bool = bool;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_msgpack_globals {
-    pub error_display: zend_bool,
-    pub php_only: zend_bool,
-    pub assoc: zend_bool,
-    pub illegal_key_insert: zend_bool,
-    pub use_str8_serialization: zend_bool,
-    pub force_f32: zend_bool,
-    pub serialize: C2RustUnnamed_15,
-}
+pub type _zend_msgpack_globals = php_zend_layout::ZendMsgpackGlobals<C2RustUnnamed_15>;
 pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V13;
 pub type zend_msgpack_globals = _zend_msgpack_globals;
 pub const IS_LONG: ::core::ffi::c_int = 4;

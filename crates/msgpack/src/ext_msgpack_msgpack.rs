@@ -664,17 +664,7 @@ pub struct msgpack_unpack_stack {
     pub map_key: *mut zval,
 }
 pub type zend_msgpack_globals = _zend_msgpack_globals;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_msgpack_globals {
-    pub error_display: zend_bool,
-    pub php_only: zend_bool,
-    pub assoc: zend_bool,
-    pub illegal_key_insert: zend_bool,
-    pub use_str8_serialization: zend_bool,
-    pub force_f32: zend_bool,
-    pub serialize: C2RustUnnamed_16,
-}
+pub type _zend_msgpack_globals = php_zend_layout::ZendMsgpackGlobals<C2RustUnnamed_16>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct C2RustUnnamed_16 {

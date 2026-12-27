@@ -7,20 +7,8 @@
 
 use crate::ext_intl_stage2_common::*;
 
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zend_type {
-    pub ptr: *mut ::core::ffi::c_void,
-    pub type_mask: u32,
-    pub _pad: u32,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zend_internal_arg_info {
-    pub name: *const ::core::ffi::c_char,
-    pub type_0: zend_type,
-    pub default_value: *const ::core::ffi::c_char,
-}
+pub type zend_type = php_zend_layout::ZendTypeV2;
+pub type zend_internal_arg_info = php_zend_layout::ZendInternalArgInfoV2<zend_type>;
 pub type zif_handler =
     Option<unsafe extern "C" fn(*mut zend_execute_data, *mut zval)>;
 #[derive(Copy, Clone)]

@@ -317,12 +317,7 @@ pub type zend_object_clone_obj_t =
     Option<unsafe extern "C" fn(*mut zend_object) -> *mut zend_object>;
 pub type zend_object_dtor_obj_t = Option<unsafe extern "C" fn(*mut zend_object) -> ()>;
 pub type zend_object_free_obj_t = Option<unsafe extern "C" fn(*mut zend_object) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union zend_random_bytes_insecure_state {
-    pub align: zend_max_align_t,
-    pub opaque: [uint64_t; 5],
-}
+pub type zend_random_bytes_insecure_state = php_zend_layout::ZendRandomBytesInsecureState<zend_max_align_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _php_random_fallback_seed_state {

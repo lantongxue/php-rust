@@ -375,12 +375,7 @@ pub type _php_random_algo = php_zend_layout::PhpRandomAlgo<HashTable, php_random
 pub type php_random_algo = _php_random_algo;
 pub type _php_random_algo_with_state = php_zend_layout::PhpRandomAlgoWithState<php_random_algo>;
 pub type php_random_algo_with_state = _php_random_algo_with_state;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_random_engine {
-    pub engine: php_random_algo_with_state,
-    pub std: zend_object,
-}
+pub type _php_random_engine = php_zend_layout::PhpRandomEngine<php_random_algo_with_state, zend_object>;
 pub type php_random_engine = _php_random_engine;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;

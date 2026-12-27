@@ -523,12 +523,7 @@ pub struct _zend_mm_heap {
     pub max_allocs: uint64_t,
     pub rand_state: zend_random_bytes_insecure_state,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union zend_random_bytes_insecure_state {
-    pub align: zend_max_align_t,
-    pub opaque: [uint64_t; 5],
-}
+pub type zend_random_bytes_insecure_state = php_zend_layout::ZendRandomBytesInsecureState<zend_max_align_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_15 {
