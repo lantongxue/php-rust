@@ -343,19 +343,7 @@ pub type zend_object_clone_obj_t = Option<
 pub type zend_object_dtor_obj_t = Option<unsafe extern "C" fn(*mut zend_object) -> ()>;
 pub type zend_object_free_obj_t = Option<unsafe extern "C" fn(*mut zend_object) -> ()>;
 pub type xmlChar = ::core::ffi::c_uchar;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xmlParserInputBuffer {
-    pub context: *mut ::core::ffi::c_void,
-    pub readcallback: xmlInputReadCallback,
-    pub closecallback: xmlInputCloseCallback,
-    pub encoder: xmlCharEncodingHandlerPtr,
-    pub buffer: xmlBufPtr,
-    pub raw: xmlBufPtr,
-    pub compressed: ::core::ffi::c_int,
-    pub error: ::core::ffi::c_int,
-    pub rawconsumed: ::core::ffi::c_ulong,
-}
+pub type _xmlParserInputBuffer = php_xml_layout::Xmlparserinputbuffer<xmlInputReadCallback, xmlInputCloseCallback, xmlCharEncodingHandlerPtr, xmlBufPtr>;
 pub type xmlBufPtr = *mut xmlBuf;
 pub type xmlBuf = _xmlBuf;
 pub type xmlCharEncodingHandlerPtr = *mut xmlCharEncodingHandler;
@@ -393,27 +381,7 @@ pub type xmlInputReadCallback = Option<
 >;
 pub type xmlParserInputBuffer = _xmlParserInputBuffer;
 pub type xmlParserInputBufferPtr = *mut xmlParserInputBuffer;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xmlParserInput {
-    pub buf: xmlParserInputBufferPtr,
-    pub filename: *const ::core::ffi::c_char,
-    pub directory: *const ::core::ffi::c_char,
-    pub base: *const xmlChar,
-    pub cur: *const xmlChar,
-    pub end: *const xmlChar,
-    pub length: ::core::ffi::c_int,
-    pub line: ::core::ffi::c_int,
-    pub col: ::core::ffi::c_int,
-    pub consumed: ::core::ffi::c_ulong,
-    pub free: xmlParserInputDeallocate,
-    pub encoding: *const xmlChar,
-    pub version: *const xmlChar,
-    pub standalone: ::core::ffi::c_int,
-    pub id: ::core::ffi::c_int,
-    pub parentConsumed: ::core::ffi::c_ulong,
-    pub entity: xmlEntityPtr,
-}
+pub type _xmlParserInput = php_xml_layout::Xmlparserinput<xmlParserInputBufferPtr, xmlChar, xmlParserInputDeallocate, xmlEntityPtr>;
 pub type xmlEntityPtr = *mut xmlEntity;
 pub type xmlEntity = _xmlEntity;
 pub type _xmlEntity = php_xml_layout::Xmlentity<xmlElementType, xmlChar, _xmlNode, _xmlDtd, _xmlDoc, xmlEntityType>;
@@ -478,42 +446,7 @@ pub type xmlNodePtr = *mut xmlNode;
 pub type xmlNode = _xmlNode;
 pub type xmlDocPtr = *mut xmlDoc;
 pub type xmlDoc = _xmlDoc;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xmlSAXHandler {
-    pub internalSubset: internalSubsetSAXFunc,
-    pub isStandalone: isStandaloneSAXFunc,
-    pub hasInternalSubset: hasInternalSubsetSAXFunc,
-    pub hasExternalSubset: hasExternalSubsetSAXFunc,
-    pub resolveEntity: resolveEntitySAXFunc,
-    pub getEntity: getEntitySAXFunc,
-    pub entityDecl: entityDeclSAXFunc,
-    pub notationDecl: notationDeclSAXFunc,
-    pub attributeDecl: attributeDeclSAXFunc,
-    pub elementDecl: elementDeclSAXFunc,
-    pub unparsedEntityDecl: unparsedEntityDeclSAXFunc,
-    pub setDocumentLocator: setDocumentLocatorSAXFunc,
-    pub startDocument: startDocumentSAXFunc,
-    pub endDocument: endDocumentSAXFunc,
-    pub startElement: startElementSAXFunc,
-    pub endElement: endElementSAXFunc,
-    pub reference: referenceSAXFunc,
-    pub characters: charactersSAXFunc,
-    pub ignorableWhitespace: ignorableWhitespaceSAXFunc,
-    pub processingInstruction: processingInstructionSAXFunc,
-    pub comment: commentSAXFunc,
-    pub warning: warningSAXFunc,
-    pub error: errorSAXFunc,
-    pub fatalError: fatalErrorSAXFunc,
-    pub getParameterEntity: getParameterEntitySAXFunc,
-    pub cdataBlock: cdataBlockSAXFunc,
-    pub externalSubset: externalSubsetSAXFunc,
-    pub initialized: ::core::ffi::c_uint,
-    pub _private: *mut ::core::ffi::c_void,
-    pub startElementNs: startElementNsSAX2Func,
-    pub endElementNs: endElementNsSAX2Func,
-    pub serror: xmlStructuredErrorFunc,
-}
+pub type _xmlSAXHandler = php_xml_layout::Xmlsaxhandler<internalSubsetSAXFunc, isStandaloneSAXFunc, hasInternalSubsetSAXFunc, hasExternalSubsetSAXFunc, resolveEntitySAXFunc, getEntitySAXFunc, entityDeclSAXFunc, notationDeclSAXFunc, attributeDeclSAXFunc, elementDeclSAXFunc, unparsedEntityDeclSAXFunc, setDocumentLocatorSAXFunc, startDocumentSAXFunc, endDocumentSAXFunc, startElementSAXFunc, endElementSAXFunc, referenceSAXFunc, charactersSAXFunc, ignorableWhitespaceSAXFunc, processingInstructionSAXFunc, commentSAXFunc, warningSAXFunc, errorSAXFunc, fatalErrorSAXFunc, getParameterEntitySAXFunc, cdataBlockSAXFunc, externalSubsetSAXFunc, startElementNsSAX2Func, endElementNsSAX2Func, xmlStructuredErrorFunc>;
 pub type xmlStructuredErrorFunc = Option<
     unsafe extern "C" fn(*mut ::core::ffi::c_void, xmlErrorPtr) -> (),
 >;
@@ -610,22 +543,7 @@ pub type setDocumentLocatorSAXFunc = Option<
 >;
 pub type xmlSAXLocatorPtr = *mut xmlSAXLocator;
 pub type xmlSAXLocator = _xmlSAXLocator;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xmlSAXLocator {
-    pub getPublicId: Option<
-        unsafe extern "C" fn(*mut ::core::ffi::c_void) -> *const xmlChar,
-    >,
-    pub getSystemId: Option<
-        unsafe extern "C" fn(*mut ::core::ffi::c_void) -> *const xmlChar,
-    >,
-    pub getLineNumber: Option<
-        unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ::core::ffi::c_int,
-    >,
-    pub getColumnNumber: Option<
-        unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ::core::ffi::c_int,
-    >,
-}
+pub type _xmlSAXLocator = php_xml_layout::Xmlsaxlocator<xmlChar>;
 pub type unparsedEntityDeclSAXFunc = Option<
     unsafe extern "C" fn(
         *mut ::core::ffi::c_void,
@@ -645,17 +563,7 @@ pub type elementDeclSAXFunc = Option<
 >;
 pub type xmlElementContentPtr = *mut xmlElementContent;
 pub type xmlElementContent = _xmlElementContent;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xmlElementContent {
-    pub type_0: xmlElementContentType,
-    pub ocur: xmlElementContentOccur,
-    pub name: *const xmlChar,
-    pub c1: *mut _xmlElementContent,
-    pub c2: *mut _xmlElementContent,
-    pub parent: *mut _xmlElementContent,
-    pub prefix: *const xmlChar,
-}
+pub type _xmlElementContent = php_xml_layout::Xmlelementcontent<xmlElementContentType, xmlElementContentOccur, xmlChar>;
 pub type xmlElementContentOccur = ::core::ffi::c_uint;
 pub const XML_ELEMENT_CONTENT_PLUS: xmlElementContentOccur = 4;
 pub const XML_ELEMENT_CONTENT_MULT: xmlElementContentOccur = 3;
@@ -679,12 +587,7 @@ pub type attributeDeclSAXFunc = Option<
 >;
 pub type xmlEnumerationPtr = *mut xmlEnumeration;
 pub type xmlEnumeration = _xmlEnumeration;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xmlEnumeration {
-    pub next: *mut _xmlEnumeration,
-    pub name: *const xmlChar,
-}
+pub type _xmlEnumeration = php_xml_layout::Xmlenumeration<xmlChar>;
 pub type notationDeclSAXFunc = Option<
     unsafe extern "C" fn(
         *mut ::core::ffi::c_void,

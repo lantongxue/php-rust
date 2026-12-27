@@ -545,18 +545,7 @@ pub type xmlCharEncodingInputFunc = Option<
         *mut ::core::ffi::c_int,
     ) -> ::core::ffi::c_int,
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xmlOutputBuffer {
-    pub context: *mut ::core::ffi::c_void,
-    pub writecallback: xmlOutputWriteCallback,
-    pub closecallback: xmlOutputCloseCallback,
-    pub encoder: xmlCharEncodingHandlerPtr,
-    pub buffer: xmlBufPtr,
-    pub conv: xmlBufPtr,
-    pub written: ::core::ffi::c_int,
-    pub error: ::core::ffi::c_int,
-}
+pub type _xmlOutputBuffer = php_xml_layout::Xmloutputbuffer<xmlOutputWriteCallback, xmlOutputCloseCallback, xmlCharEncodingHandlerPtr, xmlBufPtr>;
 pub type xmlOutputCloseCallback = Option<
     unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ::core::ffi::c_int,
 >;

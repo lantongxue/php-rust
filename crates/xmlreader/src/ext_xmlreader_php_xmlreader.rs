@@ -1019,19 +1019,7 @@ pub struct _xmlreader_object {
 }
 pub type xmlParserInputBufferPtr = *mut xmlParserInputBuffer;
 pub type xmlParserInputBuffer = _xmlParserInputBuffer;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xmlParserInputBuffer {
-    pub context: *mut ::core::ffi::c_void,
-    pub readcallback: xmlInputReadCallback,
-    pub closecallback: xmlInputCloseCallback,
-    pub encoder: xmlCharEncodingHandlerPtr,
-    pub buffer: xmlBufPtr,
-    pub raw: xmlBufPtr,
-    pub compressed: ::core::ffi::c_int,
-    pub error: ::core::ffi::c_int,
-    pub rawconsumed: ::core::ffi::c_ulong,
-}
+pub type _xmlParserInputBuffer = php_xml_layout::Xmlparserinputbuffer<xmlInputReadCallback, xmlInputCloseCallback, xmlCharEncodingHandlerPtr, xmlBufPtr>;
 pub type xmlBufPtr = *mut xmlBuf;
 pub type xmlBuf = _xmlBuf;
 pub type xmlCharEncodingHandlerPtr = *mut xmlCharEncodingHandler;

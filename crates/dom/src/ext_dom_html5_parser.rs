@@ -1,18 +1,9 @@
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
-#[repr(C)]
-pub struct _xmlAutomataState {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct _xmlAutomata {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct _xmlValidState {
-    _private: [u8; 0],
-}
+pub type _xmlAutomataState = php_xml_layout::Xmlautomatastate;
+pub type _xmlAutomata = php_xml_layout::Xmlautomata;
+pub type _xmlValidState = php_xml_layout::Xmlvalidstate;
 pub type php_dom_ns_magic_token = php_zend_layout::PhpDomNsMagicToken;
 #[repr(C)]
 pub struct lxb_dom_document_css {
@@ -536,26 +527,7 @@ pub type xmlNode = _xmlNode;
 pub type xmlDictPtr = *mut xmlDict;
 pub type xmlDict = _xmlDict;
 pub type xmlValidCtxt = _xmlValidCtxt;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xmlValidCtxt {
-    pub userData: *mut ::core::ffi::c_void,
-    pub error: xmlValidityErrorFunc,
-    pub warning: xmlValidityWarningFunc,
-    pub node: xmlNodePtr,
-    pub nodeNr: ::core::ffi::c_int,
-    pub nodeMax: ::core::ffi::c_int,
-    pub nodeTab: *mut xmlNodePtr,
-    pub finishDtd: ::core::ffi::c_uint,
-    pub doc: xmlDocPtr,
-    pub valid: ::core::ffi::c_int,
-    pub vstate: *mut xmlValidState,
-    pub vstateNr: ::core::ffi::c_int,
-    pub vstateMax: ::core::ffi::c_int,
-    pub vstateTab: *mut xmlValidState,
-    pub am: xmlAutomataPtr,
-    pub state: xmlAutomataStatePtr,
-}
+pub type _xmlValidCtxt = php_xml_layout::Xmlvalidctxt<xmlValidityErrorFunc, xmlValidityWarningFunc, xmlNodePtr, xmlDocPtr, xmlValidState, xmlAutomataPtr, xmlAutomataStatePtr>;
 pub type xmlAutomataStatePtr = *mut xmlAutomataState;
 pub type xmlAutomataState = _xmlAutomataState;
 pub type xmlAutomataPtr = *mut xmlAutomata;

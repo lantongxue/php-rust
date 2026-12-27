@@ -377,3 +377,230 @@ impl<Xmlelementtype: Copy, Xmlchar, Xmlnode, Xmldtd, Xmldoc, Xmlentitytype: Copy
         *self
     }
 }
+
+/// _xmlParserInputBuffer (shared layout, round 81).
+#[repr(C)]
+pub struct Xmlparserinputbuffer<Xmlinputreadcallback, Xmlinputclosecallback, Xmlcharencodinghandlerptr, Xmlbufptr> {
+    pub context: *mut core::ffi::c_void,
+    pub readcallback: Xmlinputreadcallback,
+    pub closecallback: Xmlinputclosecallback,
+    pub encoder: Xmlcharencodinghandlerptr,
+    pub buffer: Xmlbufptr,
+    pub raw: Xmlbufptr,
+    pub compressed: core::ffi::c_int,
+    pub error: core::ffi::c_int,
+    pub rawconsumed: core::ffi::c_ulong,
+}
+impl<Xmlinputreadcallback: Copy, Xmlinputclosecallback: Copy, Xmlcharencodinghandlerptr: Copy, Xmlbufptr: Copy> Copy for Xmlparserinputbuffer<Xmlinputreadcallback, Xmlinputclosecallback, Xmlcharencodinghandlerptr, Xmlbufptr> {}
+impl<Xmlinputreadcallback: Copy, Xmlinputclosecallback: Copy, Xmlcharencodinghandlerptr: Copy, Xmlbufptr: Copy> Clone for Xmlparserinputbuffer<Xmlinputreadcallback, Xmlinputclosecallback, Xmlcharencodinghandlerptr, Xmlbufptr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xmlOutputBuffer (shared layout, round 81).
+#[repr(C)]
+pub struct Xmloutputbuffer<Xmloutputwritecallback, Xmloutputclosecallback, Xmlcharencodinghandlerptr, Xmlbufptr> {
+    pub context: *mut core::ffi::c_void,
+    pub writecallback: Xmloutputwritecallback,
+    pub closecallback: Xmloutputclosecallback,
+    pub encoder: Xmlcharencodinghandlerptr,
+    pub buffer: Xmlbufptr,
+    pub conv: Xmlbufptr,
+    pub written: core::ffi::c_int,
+    pub error: core::ffi::c_int,
+}
+impl<Xmloutputwritecallback: Copy, Xmloutputclosecallback: Copy, Xmlcharencodinghandlerptr: Copy, Xmlbufptr: Copy> Copy for Xmloutputbuffer<Xmloutputwritecallback, Xmloutputclosecallback, Xmlcharencodinghandlerptr, Xmlbufptr> {}
+impl<Xmloutputwritecallback: Copy, Xmloutputclosecallback: Copy, Xmlcharencodinghandlerptr: Copy, Xmlbufptr: Copy> Clone for Xmloutputbuffer<Xmloutputwritecallback, Xmloutputclosecallback, Xmlcharencodinghandlerptr, Xmlbufptr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xmlEnumeration (shared layout, round 81).
+#[repr(C)]
+pub struct Xmlenumeration<Xmlchar> {
+    pub next: *mut Self,
+    pub name: *const Xmlchar,
+}
+impl<Xmlchar> Copy for Xmlenumeration<Xmlchar> {}
+impl<Xmlchar> Clone for Xmlenumeration<Xmlchar> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xmlAutomataState (shared layout, round 81).
+#[repr(C)]
+pub struct Xmlautomatastate {
+    _private: [u8; 0],
+}
+impl Copy for Xmlautomatastate {}
+impl Clone for Xmlautomatastate {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xmlAutomata (shared layout, round 81).
+#[repr(C)]
+pub struct Xmlautomata {
+    _private: [u8; 0],
+}
+impl Copy for Xmlautomata {}
+impl Clone for Xmlautomata {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xmlValidState (shared layout, round 81).
+#[repr(C)]
+pub struct Xmlvalidstate {
+    _private: [u8; 0],
+}
+impl Copy for Xmlvalidstate {}
+impl Clone for Xmlvalidstate {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xmlParserInput (shared layout, round 81).
+#[repr(C)]
+pub struct Xmlparserinput<Xmlparserinputbufferptr, Xmlchar, Xmlparserinputdeallocate, Xmlentityptr> {
+    pub buf: Xmlparserinputbufferptr,
+    pub filename: *const core::ffi::c_char,
+    pub directory: *const core::ffi::c_char,
+    pub base: *const Xmlchar,
+    pub cur: *const Xmlchar,
+    pub end: *const Xmlchar,
+    pub length: core::ffi::c_int,
+    pub line: core::ffi::c_int,
+    pub col: core::ffi::c_int,
+    pub consumed: core::ffi::c_ulong,
+    pub free: Xmlparserinputdeallocate,
+    pub encoding: *const Xmlchar,
+    pub version: *const Xmlchar,
+    pub standalone: core::ffi::c_int,
+    pub id: core::ffi::c_int,
+    pub parentConsumed: core::ffi::c_ulong,
+    pub entity: Xmlentityptr,
+}
+impl<Xmlparserinputbufferptr: Copy, Xmlchar, Xmlparserinputdeallocate: Copy, Xmlentityptr: Copy> Copy for Xmlparserinput<Xmlparserinputbufferptr, Xmlchar, Xmlparserinputdeallocate, Xmlentityptr> {}
+impl<Xmlparserinputbufferptr: Copy, Xmlchar, Xmlparserinputdeallocate: Copy, Xmlentityptr: Copy> Clone for Xmlparserinput<Xmlparserinputbufferptr, Xmlchar, Xmlparserinputdeallocate, Xmlentityptr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xmlValidCtxt (shared layout, round 81).
+#[repr(C)]
+pub struct Xmlvalidctxt<Xmlvalidityerrorfunc, Xmlvaliditywarningfunc, Xmlnodeptr, Xmldocptr, Xmlvalidstate, Xmlautomataptr, Xmlautomatastateptr> {
+    pub userData: *mut core::ffi::c_void,
+    pub error: Xmlvalidityerrorfunc,
+    pub warning: Xmlvaliditywarningfunc,
+    pub node: Xmlnodeptr,
+    pub nodeNr: core::ffi::c_int,
+    pub nodeMax: core::ffi::c_int,
+    pub nodeTab: *mut Xmlnodeptr,
+    pub finishDtd: core::ffi::c_uint,
+    pub doc: Xmldocptr,
+    pub valid: core::ffi::c_int,
+    pub vstate: *mut Xmlvalidstate,
+    pub vstateNr: core::ffi::c_int,
+    pub vstateMax: core::ffi::c_int,
+    pub vstateTab: *mut Xmlvalidstate,
+    pub am: Xmlautomataptr,
+    pub state: Xmlautomatastateptr,
+}
+impl<Xmlvalidityerrorfunc: Copy, Xmlvaliditywarningfunc: Copy, Xmlnodeptr: Copy, Xmldocptr: Copy, Xmlvalidstate, Xmlautomataptr: Copy, Xmlautomatastateptr: Copy> Copy for Xmlvalidctxt<Xmlvalidityerrorfunc, Xmlvaliditywarningfunc, Xmlnodeptr, Xmldocptr, Xmlvalidstate, Xmlautomataptr, Xmlautomatastateptr> {}
+impl<Xmlvalidityerrorfunc: Copy, Xmlvaliditywarningfunc: Copy, Xmlnodeptr: Copy, Xmldocptr: Copy, Xmlvalidstate, Xmlautomataptr: Copy, Xmlautomatastateptr: Copy> Clone for Xmlvalidctxt<Xmlvalidityerrorfunc, Xmlvaliditywarningfunc, Xmlnodeptr, Xmldocptr, Xmlvalidstate, Xmlautomataptr, Xmlautomatastateptr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xmlSAXHandler (shared layout, round 81).
+#[repr(C)]
+pub struct Xmlsaxhandler<Internalsubsetsaxfunc, Isstandalonesaxfunc, Hasinternalsubsetsaxfunc, Hasexternalsubsetsaxfunc, Resolveentitysaxfunc, Getentitysaxfunc, Entitydeclsaxfunc, Notationdeclsaxfunc, Attributedeclsaxfunc, Elementdeclsaxfunc, Unparsedentitydeclsaxfunc, Setdocumentlocatorsaxfunc, Startdocumentsaxfunc, Enddocumentsaxfunc, Startelementsaxfunc, Endelementsaxfunc, Referencesaxfunc, Characterssaxfunc, Ignorablewhitespacesaxfunc, Processinginstructionsaxfunc, Commentsaxfunc, Warningsaxfunc, Errorsaxfunc, Fatalerrorsaxfunc, Getparameterentitysaxfunc, Cdatablocksaxfunc, Externalsubsetsaxfunc, Startelementnssax2func, Endelementnssax2func, Xmlstructurederrorfunc> {
+    pub internalSubset: Internalsubsetsaxfunc,
+    pub isStandalone: Isstandalonesaxfunc,
+    pub hasInternalSubset: Hasinternalsubsetsaxfunc,
+    pub hasExternalSubset: Hasexternalsubsetsaxfunc,
+    pub resolveEntity: Resolveentitysaxfunc,
+    pub getEntity: Getentitysaxfunc,
+    pub entityDecl: Entitydeclsaxfunc,
+    pub notationDecl: Notationdeclsaxfunc,
+    pub attributeDecl: Attributedeclsaxfunc,
+    pub elementDecl: Elementdeclsaxfunc,
+    pub unparsedEntityDecl: Unparsedentitydeclsaxfunc,
+    pub setDocumentLocator: Setdocumentlocatorsaxfunc,
+    pub startDocument: Startdocumentsaxfunc,
+    pub endDocument: Enddocumentsaxfunc,
+    pub startElement: Startelementsaxfunc,
+    pub endElement: Endelementsaxfunc,
+    pub reference: Referencesaxfunc,
+    pub characters: Characterssaxfunc,
+    pub ignorableWhitespace: Ignorablewhitespacesaxfunc,
+    pub processingInstruction: Processinginstructionsaxfunc,
+    pub comment: Commentsaxfunc,
+    pub warning: Warningsaxfunc,
+    pub error: Errorsaxfunc,
+    pub fatalError: Fatalerrorsaxfunc,
+    pub getParameterEntity: Getparameterentitysaxfunc,
+    pub cdataBlock: Cdatablocksaxfunc,
+    pub externalSubset: Externalsubsetsaxfunc,
+    pub initialized: core::ffi::c_uint,
+    pub _private: *mut core::ffi::c_void,
+    pub startElementNs: Startelementnssax2func,
+    pub endElementNs: Endelementnssax2func,
+    pub serror: Xmlstructurederrorfunc,
+}
+impl<Internalsubsetsaxfunc: Copy, Isstandalonesaxfunc: Copy, Hasinternalsubsetsaxfunc: Copy, Hasexternalsubsetsaxfunc: Copy, Resolveentitysaxfunc: Copy, Getentitysaxfunc: Copy, Entitydeclsaxfunc: Copy, Notationdeclsaxfunc: Copy, Attributedeclsaxfunc: Copy, Elementdeclsaxfunc: Copy, Unparsedentitydeclsaxfunc: Copy, Setdocumentlocatorsaxfunc: Copy, Startdocumentsaxfunc: Copy, Enddocumentsaxfunc: Copy, Startelementsaxfunc: Copy, Endelementsaxfunc: Copy, Referencesaxfunc: Copy, Characterssaxfunc: Copy, Ignorablewhitespacesaxfunc: Copy, Processinginstructionsaxfunc: Copy, Commentsaxfunc: Copy, Warningsaxfunc: Copy, Errorsaxfunc: Copy, Fatalerrorsaxfunc: Copy, Getparameterentitysaxfunc: Copy, Cdatablocksaxfunc: Copy, Externalsubsetsaxfunc: Copy, Startelementnssax2func: Copy, Endelementnssax2func: Copy, Xmlstructurederrorfunc: Copy> Copy for Xmlsaxhandler<Internalsubsetsaxfunc, Isstandalonesaxfunc, Hasinternalsubsetsaxfunc, Hasexternalsubsetsaxfunc, Resolveentitysaxfunc, Getentitysaxfunc, Entitydeclsaxfunc, Notationdeclsaxfunc, Attributedeclsaxfunc, Elementdeclsaxfunc, Unparsedentitydeclsaxfunc, Setdocumentlocatorsaxfunc, Startdocumentsaxfunc, Enddocumentsaxfunc, Startelementsaxfunc, Endelementsaxfunc, Referencesaxfunc, Characterssaxfunc, Ignorablewhitespacesaxfunc, Processinginstructionsaxfunc, Commentsaxfunc, Warningsaxfunc, Errorsaxfunc, Fatalerrorsaxfunc, Getparameterentitysaxfunc, Cdatablocksaxfunc, Externalsubsetsaxfunc, Startelementnssax2func, Endelementnssax2func, Xmlstructurederrorfunc> {}
+impl<Internalsubsetsaxfunc: Copy, Isstandalonesaxfunc: Copy, Hasinternalsubsetsaxfunc: Copy, Hasexternalsubsetsaxfunc: Copy, Resolveentitysaxfunc: Copy, Getentitysaxfunc: Copy, Entitydeclsaxfunc: Copy, Notationdeclsaxfunc: Copy, Attributedeclsaxfunc: Copy, Elementdeclsaxfunc: Copy, Unparsedentitydeclsaxfunc: Copy, Setdocumentlocatorsaxfunc: Copy, Startdocumentsaxfunc: Copy, Enddocumentsaxfunc: Copy, Startelementsaxfunc: Copy, Endelementsaxfunc: Copy, Referencesaxfunc: Copy, Characterssaxfunc: Copy, Ignorablewhitespacesaxfunc: Copy, Processinginstructionsaxfunc: Copy, Commentsaxfunc: Copy, Warningsaxfunc: Copy, Errorsaxfunc: Copy, Fatalerrorsaxfunc: Copy, Getparameterentitysaxfunc: Copy, Cdatablocksaxfunc: Copy, Externalsubsetsaxfunc: Copy, Startelementnssax2func: Copy, Endelementnssax2func: Copy, Xmlstructurederrorfunc: Copy> Clone for Xmlsaxhandler<Internalsubsetsaxfunc, Isstandalonesaxfunc, Hasinternalsubsetsaxfunc, Hasexternalsubsetsaxfunc, Resolveentitysaxfunc, Getentitysaxfunc, Entitydeclsaxfunc, Notationdeclsaxfunc, Attributedeclsaxfunc, Elementdeclsaxfunc, Unparsedentitydeclsaxfunc, Setdocumentlocatorsaxfunc, Startdocumentsaxfunc, Enddocumentsaxfunc, Startelementsaxfunc, Endelementsaxfunc, Referencesaxfunc, Characterssaxfunc, Ignorablewhitespacesaxfunc, Processinginstructionsaxfunc, Commentsaxfunc, Warningsaxfunc, Errorsaxfunc, Fatalerrorsaxfunc, Getparameterentitysaxfunc, Cdatablocksaxfunc, Externalsubsetsaxfunc, Startelementnssax2func, Endelementnssax2func, Xmlstructurederrorfunc> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xmlSAXLocator (shared layout, round 81).
+#[repr(C)]
+pub struct Xmlsaxlocator<Xmlchar> {
+    pub getPublicId: Option<
+        unsafe extern "C" fn(*mut core::ffi::c_void) -> *const Xmlchar,
+    >,
+    pub getSystemId: Option<
+        unsafe extern "C" fn(*mut core::ffi::c_void) -> *const Xmlchar,
+    >,
+    pub getLineNumber: Option<
+        unsafe extern "C" fn(*mut core::ffi::c_void) -> core::ffi::c_int,
+    >,
+    pub getColumnNumber: Option<
+        unsafe extern "C" fn(*mut core::ffi::c_void) -> core::ffi::c_int,
+    >,
+}
+impl<Xmlchar> Copy for Xmlsaxlocator<Xmlchar> {}
+impl<Xmlchar> Clone for Xmlsaxlocator<Xmlchar> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xmlElementContent (shared layout, round 81).
+#[repr(C)]
+pub struct Xmlelementcontent<Xmlelementcontenttype, Xmlelementcontentoccur, Xmlchar> {
+    pub type_0: Xmlelementcontenttype,
+    pub ocur: Xmlelementcontentoccur,
+    pub name: *const Xmlchar,
+    pub c1: *mut Self,
+    pub c2: *mut Self,
+    pub parent: *mut Self,
+    pub prefix: *const Xmlchar,
+}
+impl<Xmlelementcontenttype: Copy, Xmlelementcontentoccur: Copy, Xmlchar> Copy for Xmlelementcontent<Xmlelementcontenttype, Xmlelementcontentoccur, Xmlchar> {}
+impl<Xmlelementcontenttype: Copy, Xmlelementcontentoccur: Copy, Xmlchar> Clone for Xmlelementcontent<Xmlelementcontenttype, Xmlelementcontentoccur, Xmlchar> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

@@ -785,18 +785,7 @@ pub type xmlwriter_read_one_char_t = Option<
 >;
 pub type xmlOutputBufferPtr = *mut xmlOutputBuffer;
 pub type xmlOutputBuffer = _xmlOutputBuffer;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xmlOutputBuffer {
-    pub context: *mut ::core::ffi::c_void,
-    pub writecallback: xmlOutputWriteCallback,
-    pub closecallback: xmlOutputCloseCallback,
-    pub encoder: xmlCharEncodingHandlerPtr,
-    pub buffer: xmlBufPtr,
-    pub conv: xmlBufPtr,
-    pub written: ::core::ffi::c_int,
-    pub error: ::core::ffi::c_int,
-}
+pub type _xmlOutputBuffer = php_xml_layout::Xmloutputbuffer<xmlOutputWriteCallback, xmlOutputCloseCallback, xmlCharEncodingHandlerPtr, xmlBufPtr>;
 pub type xmlBufPtr = *mut xmlBuf;
 pub type xmlBuf = _xmlBuf;
 pub type xmlCharEncodingHandlerPtr = *mut xmlCharEncodingHandler;

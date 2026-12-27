@@ -866,12 +866,7 @@ pub type xmlDocPtr = *mut xmlDoc;
 pub type xmlDoc = _xmlDoc;
 pub type xmlEnumerationPtr = *mut xmlEnumeration;
 pub type xmlEnumeration = _xmlEnumeration;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xmlEnumeration {
-    pub next: *mut _xmlEnumeration,
-    pub name: *const xmlChar,
-}
+pub type _xmlEnumeration = php_xml_layout::Xmlenumeration<xmlChar>;
 pub type xmlAttributeDefault = ::core::ffi::c_uint;
 pub const XML_ATTRIBUTE_FIXED: xmlAttributeDefault = 4;
 pub const XML_ATTRIBUTE_IMPLIED: xmlAttributeDefault = 3;
