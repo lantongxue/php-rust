@@ -3938,3 +3938,35 @@ layout 别名 + PhpStream ssize_t 守卫 + tree 锚点
 守卫）；剩余 >=10 副本族续清 / _zend_object_handlers
 锚点评估（519 锚点，须 ZendObject 签名改造）。
 standard offset 下一片 600。
+
+### 第 82 轮（2026-12-27）
+5 批、无合并（主线整轮仍 R629，无 R630+ 可合），
+远端 head fc4a74a6（docs 提交前），零落后、领先 874。
+b1 uri 布局族 200 处（12722635）；memory-manager
+环锚点；uriparser 补 zend-layout 依赖。
+b2 pdo/hash 布局族（ecd227fc）；pdo/fiber/mbfl/
+ini-parser/hashcontext/function_entry 环或 opaque
+锚点；hash_ops bitfield impl 移入 layout。
+b3 mysqlnd packet/zlib 布局族（b3407534）；
+packet 完整型以 *Full 入 layout（opaque 型已在）。
+b4 尾部布局族 32 型 243 处（77d0be9c）；
+phar bitfield impl 移入 layout；自引用参数名修复。
+b5 libxml 尾部布局族（fc4a74a6）。
+验证：zend-type-core 单测 239、zend-layout 15、
+lexbor-layout 2、xml-layout 1；各批 oracle 冒烟
+逐字节一致；standard offset600 40 过、
+640 38 过/2 跳、680 40 过、720 40 过、
+760 37 过/3 跳，双边一致 Rust 独有失败 0；
+php -m Rust 79 行差仅 oracle 缺 PECL。
+构建 98–249 秒、等锁 0；sccache 不开。
+VPS 剩 16G、target 2.5G。
+度量（grep -raIo 出现次数）：unsafe 90,815→90,715、
+extern "C" 87,793→87,693、*mut 420,058→418,688
+（下降为副本删除）；forbid crate 15 个，
+crate 总数 93。尚未真正纯 Rust，不假装已纯。
+下一步：批次边界合并 R630+（已到期；新文件补
+layout 别名 + PhpStream ssize_t 守卫 + tree 锚点
+守卫）；剩余 >=3 副本族续清（mysqlnd st_* 环锚点、
+lxb_css/html/dom、pcre2、sockaddr 等）/
+_zend_object_handlers 锚点评估（519 锚点，
+须 ZendObject 签名改造）。standard offset 下一片 800。
