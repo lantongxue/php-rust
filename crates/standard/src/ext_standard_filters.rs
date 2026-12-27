@@ -603,12 +603,7 @@ pub struct _php_chunked_filter_data {
     pub persistent: bool,
 }
 pub type php_chunked_filter_data = _php_chunked_filter_data;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_16 {
-    pub ops: *const php_stream_filter_ops,
-    pub factory: *const php_stream_filter_factory,
-}
+pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V47<php_stream_filter_ops, php_stream_filter_factory>;
 pub const SIZE_MAX: size_t = size_t::MAX;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 #[inline(always)]

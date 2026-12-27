@@ -409,12 +409,7 @@ pub struct ifaddrs {
     pub ifa_ifu: C2RustUnnamed_17,
     pub ifa_data: *mut ::core::ffi::c_void,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_17 {
-    pub ifu_broadaddr: *mut sockaddr,
-    pub ifu_dstaddr: *mut sockaddr,
-}
+pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V46<sockaddr>;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;

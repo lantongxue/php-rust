@@ -21346,3 +21346,29 @@ impl<SyscallSlong: Copy> Clone for C2rustunnamed17V45<SyscallSlong> {
         *self
     }
 }
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed16V47<PhpStreamFilterOps, PhpStreamFilterFactory> {
+    pub ops: *const PhpStreamFilterOps,
+    pub factory: *const PhpStreamFilterFactory,
+}
+impl<PhpStreamFilterOps, PhpStreamFilterFactory> Copy for C2rustunnamed16V47<PhpStreamFilterOps, PhpStreamFilterFactory> {}
+impl<PhpStreamFilterOps, PhpStreamFilterFactory> Clone for C2rustunnamed16V47<PhpStreamFilterOps, PhpStreamFilterFactory> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed17V46<Sockaddr> {
+    pub ifu_broadaddr: *mut Sockaddr,
+    pub ifu_dstaddr: *mut Sockaddr,
+}
+impl<Sockaddr> Copy for C2rustunnamed17V46<Sockaddr> {}
+impl<Sockaddr> Clone for C2rustunnamed17V46<Sockaddr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
