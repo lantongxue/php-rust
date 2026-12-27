@@ -548,12 +548,7 @@ pub struct _zend_scc_iterator {
     pub last: ::core::ffi::c_int,
     pub c2rust_unnamed: C2RustUnnamed_15,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_15 {
-    pub use_0: ::core::ffi::c_int,
-    pub phi: *mut zend_ssa_phi,
-}
+pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V42<zend_ssa_phi>;
 pub type zend_worklist_stack = _zend_worklist_stack;
 pub type _zend_worklist_stack = php_zend_layout::ZendWorklistStack;
 pub type zend_func_info = _zend_func_info;
