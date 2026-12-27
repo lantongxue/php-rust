@@ -3,7 +3,7 @@ name = "php-c2rust"
 version = "0.1.0"
 edition = "2021"
 description = "Mechanical C-to-Rust translation of php-src (PHP 8.5.14-dev), module by module"
-license = "PHP-3.01"
+license = "PHP-3.01 AND Zend-2.0"
 
 # Round 20: workspace with the extension crate. The single lib crate
 # (376 TUs) no longer fits the 6 GiB build cell, so the 40 round-20

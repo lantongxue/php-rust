@@ -261,3 +261,32 @@ target，其中两个 scanner 测试文件用
 上游参考：[php/php-src](https://github.com/php/php-src)
 （PHP-8.5 分支）。本仓库不包含 php-src 源码，只以它为翻译输入
 和测试 oracle（对照的 C 版）。
+
+## 许可证
+
+本仓库是 php-src（PHP-8.5）及所列 PECL 扩展的机械翻译产物，
+按各上游许可证分发：
+
+- 主体（php-src 翻译部分）：PHP License 3.01，全文见
+  根目录 `LICENSE`；Zend Engine 部分另受 Zend Engine
+  License 2.00 约束，见 `LICENSES/Zend-2.0.txt`。
+- redis、apcu、imagick、event 扩展翻译部分：PHP License
+  3.01（与各自上游一致）。
+- xdebug 翻译部分：Xdebug License 1.03，见
+  `LICENSES/Xdebug-1.03.txt`。
+- igbinary、msgpack、uriparser 翻译部分：BSD-3-Clause，
+  各自全文见 `LICENSES/BSD-3-Clause-*.txt`。
+- lexbor 系列 crate：Apache License 2.0，见
+  `LICENSES/Apache-2.0.txt`（含 lexbor NOTICE）。
+- date crate 中的 timelib 部分：MIT License，见
+  `LICENSES/MIT-timelib.txt`。
+- 每个 crate 的 Cargo.toml `license` 字段与上表一致
+  （SPDX 表达式）。
+
+This product includes PHP software, freely available from
+<http://www.php.net/software/>
+
+本项目不是 PHP 官方项目，未获 PHP Group 背书；名称中
+「php」字样与 PHP License 3.01 第 4 条（衍生产品命名）
+的关系已记录在 NOTES 第 630 轮，命名许可申请为待决策项，
+不构成法律结论。
