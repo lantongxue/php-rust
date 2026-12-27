@@ -15942,7 +15942,7 @@ impl Clone for LhConfValueDummy {
 #[repr(C)]
 pub struct ConfMethodSt<ConfMethod, Conf, Bio> {
     pub name: *const core::ffi::c_char,
-    pub create: Option<unsafe extern "C" fn(*mut ConfMethod) -> *mut Conf>,
+    pub create: Option<unsafe extern "C" fn(*mut Self) -> *mut Conf>,
     pub init: Option<unsafe extern "C" fn(*mut Conf) -> core::ffi::c_int>,
     pub destroy: Option<unsafe extern "C" fn(*mut Conf) -> core::ffi::c_int>,
     pub destroy_data: Option<unsafe extern "C" fn(*mut Conf) -> core::ffi::c_int>,
@@ -16406,7 +16406,7 @@ pub struct StMysqliWarning<Zv, MysqliWarning> {
     pub reason: Zv,
     pub sqlstate: Zv,
     pub errorno: core::ffi::c_int,
-    pub next: *mut MysqliWarning,
+    pub next: *mut Self,
 }
 impl<Zv: Copy, MysqliWarning> Copy for StMysqliWarning<Zv, MysqliWarning> {}
 impl<Zv: Copy, MysqliWarning> Clone for StMysqliWarning<Zv, MysqliWarning> {
@@ -21611,3 +21611,35 @@ impl<Zv: Copy, ZendFcallInfoCache: Copy> Clone for C2rustunnamed16V54<Zv, ZendFc
         *self
     }
 }
+
+/// max_align_t (shared layout, round 83).
+#[repr(C)]
+pub struct MaxAlign<U128> {
+    pub __clang_max_align_nonce1: core::ffi::c_longlong,
+    pub __clang_max_align_nonce2: U128, 
+}
+impl<U128: Copy> Copy for MaxAlign<U128> {}
+impl<U128: Copy> Clone for MaxAlign<U128> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+
+
+/// st_mysqli_warning (shared layout, round 83).
+#[repr(C)]
+pub struct StMysqliWarningV2<Zv> {
+    pub reason: Zv,
+    pub sqlstate: Zv,
+    pub errorno: core::ffi::c_int,
+    pub next: *mut Self,
+}
+impl<Zv: Copy> Copy for StMysqliWarningV2<Zv> {}
+impl<Zv: Copy> Clone for StMysqliWarningV2<Zv> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+

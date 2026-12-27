@@ -49,12 +49,7 @@ pub type uint16_t = __uint16_t;
 pub type uint32_t = __uint32_t;
 pub type uint64_t = __uint64_t;
 pub type uintptr_t = usize;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct max_align_t {
-    pub __clang_max_align_nonce1: ::core::ffi::c_longlong,
-    pub __clang_max_align_nonce2: u128, // was the 128-bit float type (no f128 crate)
-}
+pub type max_align_t = php_zend_layout::MaxAlign<u128>;
 pub type zend_long = int64_t;
 pub type zend_ulong = uint64_t;
 pub type zend_max_align_t = max_align_t;

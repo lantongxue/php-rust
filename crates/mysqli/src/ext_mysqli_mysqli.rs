@@ -2284,14 +2284,7 @@ pub type BIND_BUFFER = php_zend_layout::BindBuffer<zval, VAR_BUFFER>;
 pub type VAR_BUFFER = php_zend_layout::VarBuffer;
 pub type mysqli_plist_entry = php_zend_layout::MysqliPlistEntry<zend_ptr_stack>;
 pub type MYSQLI_WARNING = st_mysqli_warning;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqli_warning {
-    pub reason: zval,
-    pub sqlstate: zval,
-    pub errorno: ::core::ffi::c_int,
-    pub next: *mut MYSQLI_WARNING,
-}
+pub type st_mysqli_warning = php_zend_layout::StMysqliWarningV2<zval>;
 pub type C2RustUnnamed_18 = ::core::ffi::c_uint;
 pub const MYSQLND_FETCH_BOTH: C2RustUnnamed_18 = 3;
 pub const MYSQLND_FETCH_NUM: C2RustUnnamed_18 = 2;

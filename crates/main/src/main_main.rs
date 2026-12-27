@@ -671,12 +671,7 @@ pub type _IO_FILE = php_zend_layout::IoFile;
 pub type _IO_lock_t = ();
 pub type FILE = _IO_FILE;
 pub type va_list = __gnuc_va_list;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct max_align_t {
-    pub __clang_max_align_nonce1: ::core::ffi::c_longlong,
-    pub __clang_max_align_nonce2: u128, // was the 128-bit float type (no f128 crate)
-}
+pub type max_align_t = php_zend_layout::MaxAlign<u128>;
 pub type zend_long = int64_t;
 pub type zend_ulong = uint64_t;
 pub type zend_off_t = int64_t;

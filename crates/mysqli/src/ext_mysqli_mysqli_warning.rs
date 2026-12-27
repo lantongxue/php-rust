@@ -1742,14 +1742,7 @@ pub const MYSQLI_STATUS_UNKNOWN: mysqli_status = 0;
 pub type MYSQLI_RESOURCE = php_zend_layout::MysqliResource<mysqli_status>;
 pub type _mysqli_object = php_zend_layout::MysqliObject<HashTable, zend_object>;
 pub type mysqli_object = _mysqli_object;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqli_warning {
-    pub reason: zval,
-    pub sqlstate: zval,
-    pub errorno: ::core::ffi::c_int,
-    pub next: *mut MYSQLI_WARNING,
-}
+pub type st_mysqli_warning = php_zend_layout::StMysqliWarningV2<zval>;
 pub type MYSQLI_WARNING = st_mysqli_warning;
 pub type _mysqli_property_entry = php_zend_layout::MysqliPropertyEntry<zval, mysqli_object, zend_result>;
 pub type mysqli_property_entry = _mysqli_property_entry;
