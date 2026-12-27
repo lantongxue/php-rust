@@ -341,18 +341,7 @@ pub type zend_object_clone_obj_t = Option<
 >;
 pub type zend_object_dtor_obj_t = Option<unsafe extern "C" fn(*mut zend_object) -> ()>;
 pub type zend_object_free_obj_t = Option<unsafe extern "C" fn(*mut zend_object) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct PHP_MD5_CTX {
-    pub lo: uint32_t,
-    pub hi: uint32_t,
-    pub a: uint32_t,
-    pub b: uint32_t,
-    pub c: uint32_t,
-    pub d: uint32_t,
-    pub buffer: [::core::ffi::c_uchar; 64],
-    pub block: [uint32_t; 16],
-}
+pub type PHP_MD5_CTX = php_zend_layout::PhpMd5Ctx;
 #[no_mangle]
 pub unsafe extern "C" fn php_init_crypt_r() {}
 #[no_mangle]

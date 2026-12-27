@@ -987,16 +987,7 @@ pub type FailableResultCallback = Option<
         RedisCmdCtx,
     ) -> ::core::ffi::c_int,
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct RedisCmd {
-    pub redis_sock: *mut RedisSock,
-    pub slot: ::core::ffi::c_short,
-    pub s: smart_string,
-    pub ctx: RedisCmdCtx,
-    pub argc: uint32_t,
-    pub head: *mut ::core::ffi::c_char,
-}
+pub type RedisCmd = php_zend_layout::Rediscmd<RedisSock, smart_string, RedisCmdCtx>;
 pub type C2RustUnnamed_16 = ::core::ffi::c_uint;
 pub const REDIS_GEOSEARCH_WITHHASH: C2RustUnnamed_16 = 4;
 pub const REDIS_GEOSEARCH_WITHDIST: C2RustUnnamed_16 = 2;
@@ -1333,15 +1324,7 @@ pub const REDIS_LMOVEM_COUNT: redisLmovemCountType = 1;
 pub const REDIS_LMOVEM_COUNT_NONE: redisLmovemCountType = 0;
 pub type php_socket_t = ::core::ffi::c_int;
 pub type php_netstream_data_t = _php_netstream_data_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_netstream_data_t {
-    pub socket: php_socket_t,
-    pub is_blocked: bool,
-    pub timeout_event: bool,
-    pub timeout: timeval,
-    pub ownsize: size_t,
-}
+pub type _php_netstream_data_t = php_zend_layout::PhpNetstreamData<php_socket_t, timeval>;
 static mut keywords: [C2RustUnnamed_23; 4] = [C2RustUnnamed_23 {
     str_0: ::core::ptr::null::<::core::ffi::c_char>(),
     len: 0,

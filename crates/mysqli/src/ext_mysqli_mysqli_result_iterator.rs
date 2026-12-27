@@ -1715,13 +1715,7 @@ pub struct MYSQLI_RESOURCE {
     pub info: *mut ::core::ffi::c_void,
     pub status: mysqli_status,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _mysqli_object {
-    pub ptr: *mut ::core::ffi::c_void,
-    pub prop_handler: *mut HashTable,
-    pub zo: zend_object,
-}
+pub type _mysqli_object = php_zend_layout::MysqliObject<HashTable, zend_object>;
 pub type mysqli_object = _mysqli_object;
 pub type my_longlong = int64_t;
 #[derive(Copy, Clone)]

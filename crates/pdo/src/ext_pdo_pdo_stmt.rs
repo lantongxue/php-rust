@@ -1077,12 +1077,7 @@ pub type pdo_dbh_prepare_func = Option<
     unsafe extern "C" fn(*mut pdo_dbh_t, *mut zend_string, *mut pdo_stmt_t, *mut zval) -> bool,
 >;
 pub type pdo_dbh_close_func = Option<unsafe extern "C" fn(*mut pdo_dbh_t) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _pdo_dbh_object_t {
-    pub inner: *mut pdo_dbh_t,
-    pub std: zend_object,
-}
+pub type _pdo_dbh_object_t = php_zend_layout::PdoDbhObject<pdo_dbh_t, zend_object>;
 pub type pdo_dbh_object_t = _pdo_dbh_object_t;
 #[derive(Copy, Clone)]
 #[repr(C)]

@@ -569,45 +569,15 @@ pub struct C2RustUnnamed_15 {
     pub last: ::core::ffi::c_int,
 }
 pub type zend_func_info = _zend_func_info;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_func_info {
-    pub num: ::core::ffi::c_int,
-    pub flags: uint32_t,
-    pub ssa: zend_ssa,
-    pub caller_info: *mut zend_call_info,
-    pub callee_info: *mut zend_call_info,
-    pub call_map: *mut *mut zend_call_info,
-    pub return_info: zend_ssa_var_info,
-}
+pub type _zend_func_info = php_zend_layout::ZendFuncInfo<zend_ssa, zend_call_info, zend_ssa_var_info>;
 pub type zend_ssa_var_info = _zend_ssa_var_info;
 pub type _zend_ssa_var_info = php_zend_layout::ZendSsaVarInfo<zend_ssa_range, zend_class_entry>;
 pub type zend_ssa_range = _zend_ssa_range;
 pub type _zend_ssa_range = php_zend_layout::ZendSsaRange;
 pub type zend_call_info = _zend_call_info;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_call_info {
-    pub caller_op_array: *mut zend_op_array,
-    pub caller_init_opline: *mut zend_op,
-    pub caller_call_opline: *mut zend_op,
-    pub callee_func: *mut zend_function,
-    pub next_caller: *mut zend_call_info,
-    pub next_callee: *mut zend_call_info,
-    pub recursive: bool,
-    pub send_unpack: bool,
-    pub named_args: bool,
-    pub is_prototype: bool,
-    pub is_frameless: bool,
-    pub num_args: ::core::ffi::c_int,
-    pub arg_info: [zend_send_arg_info; 1],
-}
+pub type _zend_call_info = php_zend_layout::ZendCallInfo<zend_op_array, zend_op, zend_function, zend_send_arg_info>;
 pub type zend_send_arg_info = _zend_send_arg_info;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_send_arg_info {
-    pub opline: *mut zend_op,
-}
+pub type _zend_send_arg_info = php_zend_layout::ZendSendArgInfo<zend_op>;
 pub type zend_ssa = _zend_ssa;
 pub type _zend_ssa = php_zend_layout::ZendSsa<zend_cfg, zend_ssa_block, zend_ssa_op, zend_ssa_var, zend_ssa_var_info>;
 pub type zend_ssa_var = _zend_ssa_var;

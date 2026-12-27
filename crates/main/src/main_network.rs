@@ -749,15 +749,7 @@ pub union C2RustUnnamed_17 {
     pub in4: sockaddr_in,
     pub in6: sockaddr_in6,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_netstream_data_t {
-    pub socket: php_socket_t,
-    pub is_blocked: bool,
-    pub timeout_event: bool,
-    pub timeout: timeval,
-    pub ownsize: size_t,
-}
+pub type _php_netstream_data_t = php_zend_layout::PhpNetstreamData<php_socket_t, timeval>;
 pub type php_netstream_data_t = _php_netstream_data_t;
 pub type php_file_globals = php_zend_layout::PhpFileGlobals<HashTable, php_stream_context, hostent>;
 #[inline]

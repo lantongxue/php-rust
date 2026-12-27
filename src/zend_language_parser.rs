@@ -641,15 +641,7 @@ pub const ZEND_AST_ZNODE: _zend_ast_kind = 67;
 pub const ZEND_AST_OP_ARRAY: _zend_ast_kind = 66;
 pub const ZEND_AST_CONSTANT: _zend_ast_kind = 65;
 pub const ZEND_AST_ZVAL: _zend_ast_kind = 64;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ast_list {
-    pub kind: zend_ast_kind,
-    pub attr: zend_ast_attr,
-    pub lineno: uint32_t,
-    pub children: uint32_t,
-    pub child: [*mut zend_ast; 1],
-}
+pub type _zend_ast_list = php_zend_layout::ZendAstList<zend_ast_kind, zend_ast_attr, zend_ast>;
 pub type zend_ast_list = _zend_ast_list;
 pub type _zend_ast_zval = php_zend_layout::ZendAstZval<zval, zend_ast_kind, zend_ast_attr>;
 pub type zend_ast_zval = _zend_ast_zval;
@@ -702,44 +694,7 @@ pub type zend_oparray_context = _zend_oparray_context;
 pub type _zend_oparray_context = php_zend_layout::ZendOparrayContext<zend_op_array, HashTable, zend_string>;
 pub type zend_brk_cont_element = _zend_brk_cont_element;
 pub type _zend_brk_cont_element = php_zend_layout::ZendBrkContElement;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_php_scanner_globals {
-    pub yy_in: *mut zend_file_handle,
-    pub yy_out: *mut zend_file_handle,
-    pub yy_leng: ::core::ffi::c_uint,
-    pub yy_start: *mut ::core::ffi::c_uchar,
-    pub yy_text: *mut ::core::ffi::c_uchar,
-    pub yy_cursor: *mut ::core::ffi::c_uchar,
-    pub yy_marker: *mut ::core::ffi::c_uchar,
-    pub yy_limit: *mut ::core::ffi::c_uchar,
-    pub yy_state: ::core::ffi::c_int,
-    pub state_stack: zend_stack,
-    pub heredoc_label_stack: zend_ptr_stack,
-    pub nest_location_stack: zend_stack,
-    pub heredoc_scan_ahead: bool,
-    pub heredoc_indentation: ::core::ffi::c_int,
-    pub heredoc_indentation_uses_spaces: bool,
-    pub script_org: *mut ::core::ffi::c_uchar,
-    pub script_org_size: size_t,
-    pub script_filtered: *mut ::core::ffi::c_uchar,
-    pub script_filtered_size: size_t,
-    pub input_filter: zend_encoding_filter,
-    pub output_filter: zend_encoding_filter,
-    pub script_encoding: *const zend_encoding,
-    pub scanned_string_len: ::core::ffi::c_int,
-    pub on_event: Option<
-        unsafe extern "C" fn(
-            zend_php_scanner_event,
-            ::core::ffi::c_int,
-            ::core::ffi::c_int,
-            *const ::core::ffi::c_char,
-            size_t,
-            *mut ::core::ffi::c_void,
-        ) -> (),
-    >,
-    pub on_event_context: *mut ::core::ffi::c_void,
-}
+pub type _zend_php_scanner_globals = php_zend_layout::ZendPhpScannerGlobals<zend_file_handle, zend_stack, zend_ptr_stack, zend_encoding_filter, zend_encoding, zend_php_scanner_event>;
 pub type zend_php_scanner_event = ::core::ffi::c_uint;
 pub const ON_STOP: zend_php_scanner_event = 2;
 pub const ON_FEEDBACK: zend_php_scanner_event = 1;

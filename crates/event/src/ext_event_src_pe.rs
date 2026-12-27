@@ -16,10 +16,7 @@ pub struct evbuffer {
 pub struct evconnlistener {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct ssl_ctx_st {
-    _private: [u8; 0],
-}
+pub type ssl_ctx_st = php_zend_layout::SslCtxSt;
 extern "C" {
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,

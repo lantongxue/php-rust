@@ -991,13 +991,7 @@ pub struct C2RustUnnamed_16 {
 }
 pub type _sapi_globals_struct = php_zend_layout::SapiGlobals<sapi_request_info, sapi_headers_struct, zend_stat_t, HashTable, zval, zend_fcall_info_cache, sapi_request_parse_body_context>;
 pub type sapi_globals_struct = _sapi_globals_struct;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct sapi_header_line {
-    pub line: *const ::core::ffi::c_char,
-    pub line_len: size_t,
-    pub c2rust_unnamed: C2RustUnnamed_17,
-}
+pub type sapi_header_line = php_zend_layout::SapiHeaderLine<C2RustUnnamed_17>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_17 {

@@ -1822,13 +1822,7 @@ pub struct MYSQLI_RESOURCE {
     pub info: *mut ::core::ffi::c_void,
     pub status: mysqli_status,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _mysqli_object {
-    pub ptr: *mut ::core::ffi::c_void,
-    pub prop_handler: *mut HashTable,
-    pub zo: zend_object,
-}
+pub type _mysqli_object = php_zend_layout::MysqliObject<HashTable, zend_object>;
 pub type mysqli_object = _mysqli_object;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -1839,27 +1833,7 @@ pub struct _mysqli_property_entry {
     pub w_func: Option<unsafe extern "C" fn(*mut mysqli_object, *mut zval) -> zend_result>,
 }
 pub type mysqli_property_entry = _mysqli_property_entry;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_mysqli_globals {
-    pub num_links: zend_long,
-    pub max_links: zend_long,
-    pub num_active_persistent: zend_long,
-    pub num_inactive_persistent: zend_long,
-    pub max_persistent: zend_long,
-    pub allow_persistent: bool,
-    pub default_port: zend_ulong,
-    pub default_host: *mut ::core::ffi::c_char,
-    pub default_user: *mut ::core::ffi::c_char,
-    pub default_pw: *mut ::core::ffi::c_char,
-    pub default_socket: *mut ::core::ffi::c_char,
-    pub allow_local_infile: bool,
-    pub local_infile_directory: *mut ::core::ffi::c_char,
-    pub error_no: zend_long,
-    pub error_msg: *mut ::core::ffi::c_char,
-    pub report_mode: zend_long,
-    pub rollback_on_cached_plink: bool,
-}
+pub type _zend_mysqli_globals = php_zend_layout::ZendMysqliGlobals;
 pub type zend_mysqli_globals = _zend_mysqli_globals;
 pub const INT64_MAX: i64 = i64::MAX;
 pub const ZEND_LONG_MAX: zend_long = zend_long::MAX;

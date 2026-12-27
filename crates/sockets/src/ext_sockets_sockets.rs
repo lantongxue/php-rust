@@ -1063,15 +1063,7 @@ pub struct addrinfo {
 }
 pub type php_socket_t = ::core::ffi::c_int;
 pub type php_sockaddr_storage = sockaddr_storage;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_netstream_data_t {
-    pub socket: php_socket_t,
-    pub is_blocked: bool,
-    pub timeout_event: bool,
-    pub timeout: timeval,
-    pub ownsize: size_t,
-}
+pub type _php_netstream_data_t = php_zend_layout::PhpNetstreamData<php_socket_t, timeval>;
 pub type php_netstream_data_t = _php_netstream_data_t;
 pub type php_file_globals = php_zend_layout::PhpFileGlobals<HashTable, php_stream_context, hostent>;
 pub type zend_sockets_globals = _zend_sockets_globals;
@@ -1087,16 +1079,7 @@ pub struct php_addrinfo {
     pub addrinfo: addrinfo,
     pub std: zend_object,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_socket {
-    pub bsd_socket: PHP_SOCKET,
-    pub type_0: ::core::ffi::c_int,
-    pub error: ::core::ffi::c_int,
-    pub blocking: ::core::ffi::c_int,
-    pub zstream: zval,
-    pub std: zend_object,
-}
+pub type php_socket = php_zend_layout::PhpSocket<zval, PHP_SOCKET, zend_object>;
 pub type PHP_SOCKET = ::core::ffi::c_int;
 #[derive(Copy, Clone)]
 #[repr(C)]

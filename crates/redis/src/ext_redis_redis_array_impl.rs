@@ -813,18 +813,7 @@ pub struct RedisArray_ {
     pub prev: *mut RedisArray_,
 }
 pub type RedisArray = RedisArray_;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct PHP_MD5_CTX {
-    pub lo: uint32_t,
-    pub hi: uint32_t,
-    pub a: uint32_t,
-    pub b: uint32_t,
-    pub c: uint32_t,
-    pub d: uint32_t,
-    pub buffer: [::core::ffi::c_uchar; 64],
-    pub block: [uint32_t; 16],
-}
+pub type PHP_MD5_CTX = php_zend_layout::PhpMd5Ctx;
 pub type sapi_module_struct = _sapi_module_struct;
 pub type _sapi_module_struct = php_zend_layout::SapiModuleStruct<zval, HashTable, zend_stat_t, sapi_header_struct, sapi_header_op_enum, sapi_headers_struct, zend_result, uid_t, gid_t, zend_function_entry>;
 pub type sapi_header_struct = php_zend_layout::SapiHeader;

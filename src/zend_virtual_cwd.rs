@@ -187,12 +187,7 @@ pub struct utimbuf {
     pub modtime: __time_t,
 }
 pub type DIR = __dirstream;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _cwd_state {
-    pub cwd: *mut ::core::ffi::c_char,
-    pub cwd_length: size_t,
-}
+pub type _cwd_state = php_zend_layout::CwdState;
 pub type cwd_state = _cwd_state;
 pub type verify_path_func = Option<unsafe extern "C" fn(*const cwd_state) -> ::core::ffi::c_int>;
 pub type virtual_cwd_globals = _virtual_cwd_globals;

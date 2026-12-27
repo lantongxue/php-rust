@@ -534,18 +534,7 @@ pub type pcre2_match_context_8 = pcre2_real_match_context_8;
 pub type PCRE2_SPTR8 = *const PCRE2_UCHAR8;
 pub type PCRE2_UCHAR8 = uint8_t;
 pub type pcre2_code_8 = pcre2_real_code_8;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_uri {
-    pub scheme: *mut zend_string,
-    pub user: *mut zend_string,
-    pub password: *mut zend_string,
-    pub host: *mut zend_string,
-    pub port: zend_long,
-    pub path: *mut zend_string,
-    pub query: *mut zend_string,
-    pub fragment: *mut zend_string,
-}
+pub type php_uri = php_zend_layout::PhpUri<zend_string>;
 pub const INT64_MIN: i64 = i64::MIN;
 pub const INT64_MAX: i64 = i64::MAX;
 pub const ZEND_LONG_MAX: zend_long = zend_long::MAX;

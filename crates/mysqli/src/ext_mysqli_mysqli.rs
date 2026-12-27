@@ -938,27 +938,7 @@ pub const PSFS_ERR_FATAL: php_stream_filter_status_t = 0;
 pub type php_stream_ops = _php_stream_ops;
 pub type _php_stream_ops = php_zend_layout::PhpStreamOps<zval, zend_resource, zend_string, ssize_t>;
 pub type zend_mysqli_globals = _zend_mysqli_globals;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_mysqli_globals {
-    pub num_links: zend_long,
-    pub max_links: zend_long,
-    pub num_active_persistent: zend_long,
-    pub num_inactive_persistent: zend_long,
-    pub max_persistent: zend_long,
-    pub allow_persistent: bool,
-    pub default_port: zend_ulong,
-    pub default_host: *mut ::core::ffi::c_char,
-    pub default_user: *mut ::core::ffi::c_char,
-    pub default_pw: *mut ::core::ffi::c_char,
-    pub default_socket: *mut ::core::ffi::c_char,
-    pub allow_local_infile: bool,
-    pub local_infile_directory: *mut ::core::ffi::c_char,
-    pub error_no: zend_long,
-    pub error_msg: *mut ::core::ffi::c_char,
-    pub report_mode: zend_long,
-    pub rollback_on_cached_plink: bool,
-}
+pub type _zend_mysqli_globals = php_zend_layout::ZendMysqliGlobals;
 pub type MYSQLND_REVERSE_API = st_mysqlnd_reverse_api;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -2315,13 +2295,7 @@ pub const MYSQLI_STATUS_VALID: mysqli_status = 2;
 pub const MYSQLI_STATUS_INITIALIZED: mysqli_status = 1;
 pub const MYSQLI_STATUS_UNKNOWN: mysqli_status = 0;
 pub type mysqli_object = _mysqli_object;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _mysqli_object {
-    pub ptr: *mut ::core::ffi::c_void,
-    pub prop_handler: *mut HashTable,
-    pub zo: zend_object,
-}
+pub type _mysqli_object = php_zend_layout::MysqliObject<HashTable, zend_object>;
 pub type zend_attribute_arg = php_zend_layout::ZendAttributeArg<zend_string, zval>;
 pub type zend_attribute = _zend_attribute;
 pub type _zend_attribute = php_zend_layout::ZendAttribute<zend_string, zend_attribute_arg>;

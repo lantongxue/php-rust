@@ -663,18 +663,7 @@ pub const DT_FIFO: C2RustUnnamed_17 = 1;
 pub const DT_UNKNOWN: C2RustUnnamed_17 = 0;
 pub type hostent = php_zend_layout::Hostent;
 pub type php_file_globals = php_zend_layout::PhpFileGlobals<HashTable, php_stream_context, hostent>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_uri {
-    pub scheme: *mut zend_string,
-    pub user: *mut zend_string,
-    pub password: *mut zend_string,
-    pub host: *mut zend_string,
-    pub port: zend_long,
-    pub path: *mut zend_string,
-    pub query: *mut zend_string,
-    pub fragment: *mut zend_string,
-}
+pub type php_uri = php_zend_layout::PhpUri<zend_string>;
 pub type php_ftp_dirstream_data = _php_ftp_dirstream_data;
 #[derive(Copy, Clone)]
 #[repr(C)]

@@ -55,10 +55,7 @@ pub struct ossl_lib_ctx_st {
 pub struct ossl_init_settings_st {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct ssl_ctx_st {
-    _private: [u8; 0],
-}
+pub type ssl_ctx_st = php_zend_layout::SslCtxSt;
 #[repr(C)]
 pub struct stack_st_void {
     _private: [u8; 0],
@@ -1547,16 +1544,7 @@ pub struct _php_event_config_t {
     pub zo: zend_object,
 }
 pub type php_event_base_t = _php_event_base_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_event_base_t {
-    pub base: *mut event_base,
-    pub deferred: *mut event_base,
-    pub bound_events: ::core::ffi::c_uint,
-    pub internal: zend_bool,
-    pub prop_handler: *mut HashTable,
-    pub zo: zend_object,
-}
+pub type _php_event_base_t = php_zend_layout::PhpEventBase<HashTable, event_base, zend_object>;
 pub type php_event_event_t = php_event_t;
 pub type php_event_t = _php_event_t;
 #[derive(Copy, Clone)]

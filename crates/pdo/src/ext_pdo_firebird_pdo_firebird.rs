@@ -541,43 +541,13 @@ pub struct C2RustUnnamed_24 {
     pub si_pid: __pid_t,
     pub si_uid: __uid_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_signal_entry_t {
-    pub flags: ::core::ffi::c_int,
-    pub handler: *mut ::core::ffi::c_void,
-}
+pub type _zend_signal_entry_t = php_zend_layout::ZendSignalEntry;
 pub type zend_signal_entry_t = _zend_signal_entry_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_signal_t {
-    pub signo: ::core::ffi::c_int,
-    pub siginfo: *mut siginfo_t,
-    pub context: *mut ::core::ffi::c_void,
-}
+pub type _zend_signal_t = php_zend_layout::ZendSignal<siginfo_t>;
 pub type zend_signal_t = _zend_signal_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_signal_queue_t {
-    pub zend_signal: zend_signal_t,
-    pub next: *mut _zend_signal_queue_t,
-}
+pub type _zend_signal_queue_t = php_zend_layout::ZendSignalQueue<zend_signal_t>;
 pub type zend_signal_queue_t = _zend_signal_queue_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_signal_globals_t {
-    pub depth: ::core::ffi::c_int,
-    pub blocked: ::core::ffi::c_int,
-    pub running: ::core::ffi::c_int,
-    pub active: ::core::ffi::c_int,
-    pub check: bool,
-    pub reset: bool,
-    pub handlers: [zend_signal_entry_t; 65],
-    pub pstorage: [zend_signal_queue_t; 64],
-    pub phead: *mut zend_signal_queue_t,
-    pub ptail: *mut zend_signal_queue_t,
-    pub pavail: *mut zend_signal_queue_t,
-}
+pub type _zend_signal_globals_t = php_zend_layout::ZendSignalGlobals<zend_signal_entry_t, zend_signal_queue_t>;
 pub type zend_signal_globals_t = _zend_signal_globals_t;
 pub type _zend_fcall_info_cache = php_zend_layout::ZendFcallInfoCache<zend_function, zend_class_entry, zend_object>;
 pub type zend_fcall_info_cache = _zend_fcall_info_cache;

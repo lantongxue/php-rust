@@ -1059,43 +1059,13 @@ pub struct C2RustUnnamed_26 {
     pub si_pid: __pid_t,
     pub si_uid: __uid_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_signal_entry_t {
-    pub flags: ::core::ffi::c_int,
-    pub handler: *mut ::core::ffi::c_void,
-}
+pub type _zend_signal_entry_t = php_zend_layout::ZendSignalEntry;
 pub type zend_signal_entry_t = _zend_signal_entry_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_signal_t {
-    pub signo: ::core::ffi::c_int,
-    pub siginfo: *mut siginfo_t,
-    pub context: *mut ::core::ffi::c_void,
-}
+pub type _zend_signal_t = php_zend_layout::ZendSignal<siginfo_t>;
 pub type zend_signal_t = _zend_signal_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_signal_queue_t {
-    pub zend_signal: zend_signal_t,
-    pub next: *mut _zend_signal_queue_t,
-}
+pub type _zend_signal_queue_t = php_zend_layout::ZendSignalQueue<zend_signal_t>;
 pub type zend_signal_queue_t = _zend_signal_queue_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_signal_globals_t {
-    pub depth: ::core::ffi::c_int,
-    pub blocked: ::core::ffi::c_int,
-    pub running: ::core::ffi::c_int,
-    pub active: ::core::ffi::c_int,
-    pub check: bool,
-    pub reset: bool,
-    pub handlers: [zend_signal_entry_t; 65],
-    pub pstorage: [zend_signal_queue_t; 64],
-    pub phead: *mut zend_signal_queue_t,
-    pub ptail: *mut zend_signal_queue_t,
-    pub pavail: *mut zend_signal_queue_t,
-}
+pub type _zend_signal_globals_t = php_zend_layout::ZendSignalGlobals<zend_signal_entry_t, zend_signal_queue_t>;
 pub type zend_signal_globals_t = _zend_signal_globals_t;
 pub type zend_error_handling_t = ::core::ffi::c_uint;
 pub const EH_THROW: zend_error_handling_t = 1;
@@ -1191,17 +1161,7 @@ pub type zend_auto_global = _zend_auto_global;
 pub type _zend_constant = php_zend_layout::ZendConstant<zval, zend_string, HashTable>;
 pub type zend_constant = _zend_constant;
 pub type zend_function_entry = _zend_function_entry;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct passwd {
-    pub pw_name: *mut ::core::ffi::c_char,
-    pub pw_passwd: *mut ::core::ffi::c_char,
-    pub pw_uid: __uid_t,
-    pub pw_gid: __gid_t,
-    pub pw_gecos: *mut ::core::ffi::c_char,
-    pub pw_dir: *mut ::core::ffi::c_char,
-    pub pw_shell: *mut ::core::ffi::c_char,
-}
+pub type passwd = php_zend_layout::Passwd<__uid_t, __gid_t>;
 pub type _php_stream = php_zend_layout::PhpStream<zval, zend_resource, zend_string, ssize_t>;
 pub type php_stream_wrapper = _php_stream_wrapper;
 pub type _php_stream_wrapper = php_zend_layout::PhpStreamWrapper<zval, zend_resource, zend_string, ssize_t>;
@@ -1589,41 +1549,11 @@ pub const SAPI_HEADER_DELETE: sapi_header_op_enum = 2;
 pub const SAPI_HEADER_ADD: sapi_header_op_enum = 1;
 pub const SAPI_HEADER_REPLACE: sapi_header_op_enum = 0;
 pub type zend_call_info = _zend_call_info;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_call_info {
-    pub caller_op_array: *mut zend_op_array,
-    pub caller_init_opline: *mut zend_op,
-    pub caller_call_opline: *mut zend_op,
-    pub callee_func: *mut zend_function,
-    pub next_caller: *mut zend_call_info,
-    pub next_callee: *mut zend_call_info,
-    pub recursive: bool,
-    pub send_unpack: bool,
-    pub named_args: bool,
-    pub is_prototype: bool,
-    pub is_frameless: bool,
-    pub num_args: ::core::ffi::c_int,
-    pub arg_info: [zend_send_arg_info; 1],
-}
+pub type _zend_call_info = php_zend_layout::ZendCallInfo<zend_op_array, zend_op, zend_function, zend_send_arg_info>;
 pub type zend_send_arg_info = _zend_send_arg_info;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_send_arg_info {
-    pub opline: *mut zend_op,
-}
+pub type _zend_send_arg_info = php_zend_layout::ZendSendArgInfo<zend_op>;
 pub type zend_func_info = _zend_func_info;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_func_info {
-    pub num: ::core::ffi::c_int,
-    pub flags: uint32_t,
-    pub ssa: zend_ssa,
-    pub caller_info: *mut zend_call_info,
-    pub callee_info: *mut zend_call_info,
-    pub call_map: *mut *mut zend_call_info,
-    pub return_info: zend_ssa_var_info,
-}
+pub type _zend_func_info = php_zend_layout::ZendFuncInfo<zend_ssa, zend_call_info, zend_ssa_var_info>;
 pub type zend_ssa_var_info = _zend_ssa_var_info;
 pub type _zend_ssa_var_info = php_zend_layout::ZendSsaVarInfo<zend_ssa_range, zend_class_entry>;
 pub type zend_ssa_range = _zend_ssa_range;

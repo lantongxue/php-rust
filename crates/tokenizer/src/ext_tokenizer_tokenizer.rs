@@ -668,44 +668,7 @@ pub type zend_ini_parser_cb_t = Option<
         *mut ::core::ffi::c_void,
     ) -> (),
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_php_scanner_globals {
-    pub yy_in: *mut zend_file_handle,
-    pub yy_out: *mut zend_file_handle,
-    pub yy_leng: ::core::ffi::c_uint,
-    pub yy_start: *mut ::core::ffi::c_uchar,
-    pub yy_text: *mut ::core::ffi::c_uchar,
-    pub yy_cursor: *mut ::core::ffi::c_uchar,
-    pub yy_marker: *mut ::core::ffi::c_uchar,
-    pub yy_limit: *mut ::core::ffi::c_uchar,
-    pub yy_state: ::core::ffi::c_int,
-    pub state_stack: zend_stack,
-    pub heredoc_label_stack: zend_ptr_stack,
-    pub nest_location_stack: zend_stack,
-    pub heredoc_scan_ahead: bool,
-    pub heredoc_indentation: ::core::ffi::c_int,
-    pub heredoc_indentation_uses_spaces: bool,
-    pub script_org: *mut ::core::ffi::c_uchar,
-    pub script_org_size: size_t,
-    pub script_filtered: *mut ::core::ffi::c_uchar,
-    pub script_filtered_size: size_t,
-    pub input_filter: zend_encoding_filter,
-    pub output_filter: zend_encoding_filter,
-    pub script_encoding: *const zend_encoding,
-    pub scanned_string_len: ::core::ffi::c_int,
-    pub on_event: Option<
-        unsafe extern "C" fn(
-            zend_php_scanner_event,
-            ::core::ffi::c_int,
-            ::core::ffi::c_int,
-            *const ::core::ffi::c_char,
-            size_t,
-            *mut ::core::ffi::c_void,
-        ) -> (),
-    >,
-    pub on_event_context: *mut ::core::ffi::c_void,
-}
+pub type _zend_php_scanner_globals = php_zend_layout::ZendPhpScannerGlobals<zend_file_handle, zend_stack, zend_ptr_stack, zend_encoding_filter, zend_encoding, zend_php_scanner_event>;
 pub type zend_php_scanner_event = ::core::ffi::c_uint;
 pub const ON_STOP: zend_php_scanner_event = 2;
 pub const ON_FEEDBACK: zend_php_scanner_event = 1;

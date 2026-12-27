@@ -1223,17 +1223,7 @@ pub type rsrc_dtor_func_t = Option<unsafe extern "C" fn(*mut zend_resource) -> (
 pub type _zend_constant = php_zend_layout::ZendConstant<zval, zend_string, HashTable>;
 pub type zend_constant = _zend_constant;
 pub type zend_function_entry = _zend_function_entry;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct passwd {
-    pub pw_name: *mut ::core::ffi::c_char,
-    pub pw_passwd: *mut ::core::ffi::c_char,
-    pub pw_uid: __uid_t,
-    pub pw_gid: __gid_t,
-    pub pw_gecos: *mut ::core::ffi::c_char,
-    pub pw_dir: *mut ::core::ffi::c_char,
-    pub pw_shell: *mut ::core::ffi::c_char,
-}
+pub type passwd = php_zend_layout::Passwd<__uid_t, __gid_t>;
 pub type php_core_globals = _php_core_globals;
 pub type _php_core_globals = php_zend_layout::PhpCoreGlobals<zend_string, HashTable, zval>;
 pub type arg_separators = _arg_separators;
@@ -1307,12 +1297,7 @@ pub struct C2RustUnnamed_17 {
     pub set: bool,
     pub value: zend_long,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _cwd_state {
-    pub cwd: *mut ::core::ffi::c_char,
-    pub cwd_length: size_t,
-}
+pub type _cwd_state = php_zend_layout::CwdState;
 pub type cwd_state = _cwd_state;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -1338,13 +1323,7 @@ pub struct _virtual_cwd_globals {
     pub realpath_cache: [*mut realpath_cache_bucket; 1024],
 }
 pub type virtual_cwd_globals = _virtual_cwd_globals;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct sapi_header_line {
-    pub line: *const ::core::ffi::c_char,
-    pub line_len: size_t,
-    pub c2rust_unnamed: C2RustUnnamed_18,
-}
+pub type sapi_header_line = php_zend_layout::SapiHeaderLine<C2RustUnnamed_18>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_18 {

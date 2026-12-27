@@ -166,67 +166,7 @@ pub struct utimbuf {
 }
 pub type dirent = php_zend_layout::Dirent<__ino_t, __off_t>;
 pub type DIR = __dirstream;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct ps_module_struct {
-    pub s_name: *const ::core::ffi::c_char,
-    pub s_open: Option<
-        unsafe extern "C" fn(
-            *mut *mut ::core::ffi::c_void,
-            *const ::core::ffi::c_char,
-            *const ::core::ffi::c_char,
-        ) -> zend_result,
-    >,
-    pub s_close: Option<
-        unsafe extern "C" fn(*mut *mut ::core::ffi::c_void) -> zend_result,
-    >,
-    pub s_read: Option<
-        unsafe extern "C" fn(
-            *mut *mut ::core::ffi::c_void,
-            *mut zend_string,
-            *mut *mut zend_string,
-            zend_long,
-        ) -> zend_result,
-    >,
-    pub s_write: Option<
-        unsafe extern "C" fn(
-            *mut *mut ::core::ffi::c_void,
-            *mut zend_string,
-            *mut zend_string,
-            zend_long,
-        ) -> zend_result,
-    >,
-    pub s_destroy: Option<
-        unsafe extern "C" fn(
-            *mut *mut ::core::ffi::c_void,
-            *mut zend_string,
-        ) -> zend_result,
-    >,
-    pub s_gc: Option<
-        unsafe extern "C" fn(
-            *mut *mut ::core::ffi::c_void,
-            zend_long,
-            *mut zend_long,
-        ) -> zend_long,
-    >,
-    pub s_create_sid: Option<
-        unsafe extern "C" fn(*mut *mut ::core::ffi::c_void) -> *mut zend_string,
-    >,
-    pub s_validate_sid: Option<
-        unsafe extern "C" fn(
-            *mut *mut ::core::ffi::c_void,
-            *mut zend_string,
-        ) -> zend_result,
-    >,
-    pub s_update_timestamp: Option<
-        unsafe extern "C" fn(
-            *mut *mut ::core::ffi::c_void,
-            *mut zend_string,
-            *mut zend_string,
-            zend_long,
-        ) -> zend_result,
-    >,
-}
+pub type ps_module_struct = php_zend_layout::PsModuleStruct<zend_string, zend_result>;
 pub type ps_module = ps_module_struct;
 #[derive(Copy, Clone)]
 #[repr(C)]

@@ -402,16 +402,7 @@ pub struct linger {
 pub type zend_bool = bool;
 pub type php_socket_t = ::core::ffi::c_int;
 pub type PHP_SOCKET = ::core::ffi::c_int;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_socket {
-    pub bsd_socket: PHP_SOCKET,
-    pub type_0: ::core::ffi::c_int,
-    pub error: ::core::ffi::c_int,
-    pub blocking: ::core::ffi::c_int,
-    pub zstream: zval,
-    pub std: zend_object,
-}
+pub type php_socket = php_zend_layout::PhpSocket<zval, PHP_SOCKET, zend_object>;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_TRUE: ::core::ffi::c_int = 3;
 pub const IS_LONG: ::core::ffi::c_int = 4;

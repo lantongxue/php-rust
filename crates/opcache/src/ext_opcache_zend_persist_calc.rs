@@ -421,15 +421,7 @@ pub const ZEND_AST_ZNODE: _zend_ast_kind = 67;
 pub const ZEND_AST_OP_ARRAY: _zend_ast_kind = 66;
 pub const ZEND_AST_CONSTANT: _zend_ast_kind = 65;
 pub const ZEND_AST_ZVAL: _zend_ast_kind = 64;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ast_list {
-    pub kind: zend_ast_kind,
-    pub attr: zend_ast_attr,
-    pub lineno: uint32_t,
-    pub children: uint32_t,
-    pub child: [*mut zend_ast; 1],
-}
+pub type _zend_ast_list = php_zend_layout::ZendAstList<zend_ast_kind, zend_ast_attr, zend_ast>;
 pub type zend_ast_list = _zend_ast_list;
 pub type _zend_ast_zval = php_zend_layout::ZendAstZval<zval, zend_ast_kind, zend_ast_attr>;
 pub type zend_ast_zval = _zend_ast_zval;

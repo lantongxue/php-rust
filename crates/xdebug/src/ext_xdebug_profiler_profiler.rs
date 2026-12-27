@@ -729,13 +729,7 @@ pub struct _xdebug_call_entry {
     pub nanotime_taken: uint64_t,
     pub mem_used: ::core::ffi::c_long,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct sapi_header_line {
-    pub line: *const ::core::ffi::c_char,
-    pub line_len: size_t,
-    pub c2rust_unnamed: C2RustUnnamed_23,
-}
+pub type sapi_header_line = php_zend_layout::SapiHeaderLine<C2RustUnnamed_23>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_23 {

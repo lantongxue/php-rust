@@ -7723,3 +7723,859 @@ impl<MysqlndPacketHeader: Copy, MysqlndString: Copy> Clone for StMysqlndPacketGr
         *self
     }
 }
+
+/// _zend_signal_entry_t (shared layout, round 81).
+#[repr(C)]
+pub struct ZendSignalEntry {
+    pub flags: core::ffi::c_int,
+    pub handler: *mut core::ffi::c_void,
+}
+impl Copy for ZendSignalEntry {}
+impl Clone for ZendSignalEntry {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_signal_t (shared layout, round 81).
+#[repr(C)]
+pub struct ZendSignal<Siginfo> {
+    pub signo: core::ffi::c_int,
+    pub siginfo: *mut Siginfo,
+    pub context: *mut core::ffi::c_void,
+}
+impl<Siginfo> Copy for ZendSignal<Siginfo> {}
+impl<Siginfo> Clone for ZendSignal<Siginfo> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_signal_queue_t (shared layout, round 81).
+#[repr(C)]
+pub struct ZendSignalQueue<ZendSignal> {
+    pub zend_signal: ZendSignal,
+    pub next: *mut Self,
+}
+impl<ZendSignal: Copy> Copy for ZendSignalQueue<ZendSignal> {}
+impl<ZendSignal: Copy> Clone for ZendSignalQueue<ZendSignal> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_signal_globals_t (shared layout, round 81).
+#[repr(C)]
+pub struct ZendSignalGlobals<ZendSignalEntry, ZendSignalQueue> {
+    pub depth: core::ffi::c_int,
+    pub blocked: core::ffi::c_int,
+    pub running: core::ffi::c_int,
+    pub active: core::ffi::c_int,
+    pub check: bool,
+    pub reset: bool,
+    pub handlers: [ZendSignalEntry; 65],
+    pub pstorage: [ZendSignalQueue; 64],
+    pub phead: *mut ZendSignalQueue,
+    pub ptail: *mut ZendSignalQueue,
+    pub pavail: *mut ZendSignalQueue,
+}
+impl<ZendSignalEntry: Copy, ZendSignalQueue: Copy> Copy for ZendSignalGlobals<ZendSignalEntry, ZendSignalQueue> {}
+impl<ZendSignalEntry: Copy, ZendSignalQueue: Copy> Clone for ZendSignalGlobals<ZendSignalEntry, ZendSignalQueue> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_func_info (shared layout, round 81).
+#[repr(C)]
+pub struct ZendFuncInfo<ZendSsa, ZendCallInfo, ZendSsaVarInfo> {
+    pub num: core::ffi::c_int,
+    pub flags: u32,
+    pub ssa: ZendSsa,
+    pub caller_info: *mut ZendCallInfo,
+    pub callee_info: *mut ZendCallInfo,
+    pub call_map: *mut *mut ZendCallInfo,
+    pub return_info: ZendSsaVarInfo,
+}
+impl<ZendSsa: Copy, ZendCallInfo, ZendSsaVarInfo: Copy> Copy for ZendFuncInfo<ZendSsa, ZendCallInfo, ZendSsaVarInfo> {}
+impl<ZendSsa: Copy, ZendCallInfo, ZendSsaVarInfo: Copy> Clone for ZendFuncInfo<ZendSsa, ZendCallInfo, ZendSsaVarInfo> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_call_info (shared layout, round 81).
+#[repr(C)]
+pub struct ZendCallInfo<OpArray, ZendOp, ZendFunction, ZendSendArgInfo> {
+    pub caller_op_array: *mut OpArray,
+    pub caller_init_opline: *mut ZendOp,
+    pub caller_call_opline: *mut ZendOp,
+    pub callee_func: *mut ZendFunction,
+    pub next_caller: *mut Self,
+    pub next_callee: *mut Self,
+    pub recursive: bool,
+    pub send_unpack: bool,
+    pub named_args: bool,
+    pub is_prototype: bool,
+    pub is_frameless: bool,
+    pub num_args: core::ffi::c_int,
+    pub arg_info: [ZendSendArgInfo; 1],
+}
+impl<OpArray, ZendOp, ZendFunction, ZendSendArgInfo: Copy> Copy for ZendCallInfo<OpArray, ZendOp, ZendFunction, ZendSendArgInfo> {}
+impl<OpArray, ZendOp, ZendFunction, ZendSendArgInfo: Copy> Clone for ZendCallInfo<OpArray, ZendOp, ZendFunction, ZendSendArgInfo> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_send_arg_info (shared layout, round 81).
+#[repr(C)]
+pub struct ZendSendArgInfo<ZendOp> {
+    pub opline: *mut ZendOp,
+}
+impl<ZendOp> Copy for ZendSendArgInfo<ZendOp> {}
+impl<ZendOp> Clone for ZendSendArgInfo<ZendOp> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// zend_error_handling (shared layout, round 81).
+#[repr(C)]
+pub struct ZendErrorHandling<Handling, ZendClassEntry> {
+    pub handling: Handling,
+    pub exception: *mut ZendClassEntry,
+}
+impl<Handling: Copy, ZendClassEntry> Copy for ZendErrorHandling<Handling, ZendClassEntry> {}
+impl<Handling: Copy, ZendClassEntry> Clone for ZendErrorHandling<Handling, ZendClassEntry> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// RedisCmd (shared layout, round 81).
+#[repr(C)]
+pub struct Rediscmd<Redissock, SmartString, Rediscmdctx> {
+    pub redis_sock: *mut Redissock,
+    pub slot: core::ffi::c_short,
+    pub s: SmartString,
+    pub ctx: Rediscmdctx,
+    pub argc: u32,
+    pub head: *mut core::ffi::c_char,
+}
+impl<Redissock, SmartString: Copy, Rediscmdctx: Copy> Copy for Rediscmd<Redissock, SmartString, Rediscmdctx> {}
+impl<Redissock, SmartString: Copy, Rediscmdctx: Copy> Clone for Rediscmd<Redissock, SmartString, Rediscmdctx> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// ps_module_struct (shared layout, round 81).
+#[repr(C)]
+pub struct PsModuleStruct<Str, ZendResult> {
+    pub s_name: *const core::ffi::c_char,
+    pub s_open: Option<
+        unsafe extern "C" fn(
+            *mut *mut core::ffi::c_void,
+            *const core::ffi::c_char,
+            *const core::ffi::c_char,
+        ) -> ZendResult,
+    >,
+    pub s_close: Option<
+        unsafe extern "C" fn(*mut *mut core::ffi::c_void) -> ZendResult,
+    >,
+    pub s_read: Option<
+        unsafe extern "C" fn(
+            *mut *mut core::ffi::c_void,
+            *mut Str,
+            *mut *mut Str,
+            i64,
+        ) -> ZendResult,
+    >,
+    pub s_write: Option<
+        unsafe extern "C" fn(
+            *mut *mut core::ffi::c_void,
+            *mut Str,
+            *mut Str,
+            i64,
+        ) -> ZendResult,
+    >,
+    pub s_destroy: Option<
+        unsafe extern "C" fn(
+            *mut *mut core::ffi::c_void,
+            *mut Str,
+        ) -> ZendResult,
+    >,
+    pub s_gc: Option<
+        unsafe extern "C" fn(
+            *mut *mut core::ffi::c_void,
+            i64,
+            *mut i64,
+        ) -> i64,
+    >,
+    pub s_create_sid: Option<
+        unsafe extern "C" fn(*mut *mut core::ffi::c_void) -> *mut Str,
+    >,
+    pub s_validate_sid: Option<
+        unsafe extern "C" fn(
+            *mut *mut core::ffi::c_void,
+            *mut Str,
+        ) -> ZendResult,
+    >,
+    pub s_update_timestamp: Option<
+        unsafe extern "C" fn(
+            *mut *mut core::ffi::c_void,
+            *mut Str,
+            *mut Str,
+            i64,
+        ) -> ZendResult,
+    >,
+}
+impl<Str, ZendResult> Copy for PsModuleStruct<Str, ZendResult> {}
+impl<Str, ZendResult> Clone for PsModuleStruct<Str, ZendResult> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _php_stream_filter_factory (shared layout, round 81).
+#[repr(C)]
+pub struct PhpStreamFilterFactory<Zv, PhpStreamFilter> {
+    pub create_filter: Option<
+        unsafe extern "C" fn(
+            *const core::ffi::c_char,
+            *mut Zv,
+            u8,
+        ) -> *mut PhpStreamFilter,
+    >,
+}
+impl<Zv: Copy, PhpStreamFilter> Copy for PhpStreamFilterFactory<Zv, PhpStreamFilter> {}
+impl<Zv: Copy, PhpStreamFilter> Clone for PhpStreamFilterFactory<Zv, PhpStreamFilter> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// ssl_ctx_st (shared layout, round 81).
+#[repr(C)]
+pub struct SslCtxSt {
+    _private: [u8; 0],
+}
+impl Copy for SslCtxSt {}
+impl Clone for SslCtxSt {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _phar_entry_fp (shared layout, round 81).
+#[repr(C)]
+pub struct PharEntryFp<PhpStream, PharEntryFpInfo> {
+    pub fp: *mut PhpStream,
+    pub ufp: *mut PhpStream,
+    pub manifest: *mut PharEntryFpInfo,
+}
+impl<PhpStream, PharEntryFpInfo> Copy for PharEntryFp<PhpStream, PharEntryFpInfo> {}
+impl<PhpStream, PharEntryFpInfo> Clone for PharEntryFp<PhpStream, PharEntryFpInfo> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _phar_entry_fp_info (shared layout, round 81).
+#[repr(C)]
+pub struct PharEntryFpInfo<PharFpType> {
+    pub fp_type: PharFpType,
+    pub offset: i64,
+}
+impl<PharFpType: Copy> Copy for PharEntryFpInfo<PharFpType> {}
+impl<PharFpType: Copy> Clone for PharEntryFpInfo<PharFpType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _phar_archive_data (shared layout, round 81).
+#[repr(C)]
+pub struct PharArchiveData<Hash, PhpStream, PharMetadataTracker> {
+    pub fname: *mut core::ffi::c_char,
+    pub fname_len: u32,
+    pub ext: *mut core::ffi::c_char,
+    pub ext_len: u32,
+    pub alias: *mut core::ffi::c_char,
+    pub alias_len: u32,
+    pub version: [core::ffi::c_char; 12],
+    pub halt_offset: usize,
+    pub manifest: Hash,
+    pub virtual_dirs: Hash,
+    pub mounted_dirs: Hash,
+    pub flags: u32,
+    pub min_timestamp: u32,
+    pub max_timestamp: u32,
+    pub fp: *mut PhpStream,
+    pub ufp: *mut PhpStream,
+    pub fp_refs: *mut Hash,
+    pub refcount: core::ffi::c_int,
+    pub sig_flags: u32,
+    pub sig_len: u32,
+    pub signature: *mut core::ffi::c_char,
+    pub metadata_tracker: PharMetadataTracker,
+    pub phar_pos: u32,
+    pub is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent: [u8; 2],
+    pub c2rust_padding: [u8; 2],
+}
+impl<Hash: Copy, PhpStream, PharMetadataTracker: Copy> Copy for PharArchiveData<Hash, PhpStream, PharMetadataTracker> {}
+impl<Hash: Copy, PhpStream, PharMetadataTracker: Copy> Clone for PharArchiveData<Hash, PhpStream, PharMetadataTracker> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _phar_metadata_tracker (shared layout, round 81).
+#[repr(C)]
+pub struct PharMetadataTracker<Str, Zv> {
+    pub val: Zv,
+    pub str_0: *mut Str,
+}
+impl<Str, Zv: Copy> Copy for PharMetadataTracker<Str, Zv> {}
+impl<Str, Zv: Copy> Clone for PharMetadataTracker<Str, Zv> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_phar_globals (shared layout, round 81).
+#[repr(C)]
+pub struct ZendPharGlobals<Str, Hash, PharEntryFp, ZifHandler, PharArchiveData> {
+    pub phar_persist_map: Hash,
+    pub phar_fname_map: Hash,
+    pub cached_fp: *mut PharEntryFp,
+    pub phar_alias_map: Hash,
+    pub phar_SERVER_mung_list: core::ffi::c_int,
+    pub cache_list: *mut core::ffi::c_char,
+    pub readonly: bool,
+    pub manifest_cached: bool,
+    pub persist: bool,
+    pub has_zlib: bool,
+    pub has_bz2: bool,
+    pub readonly_orig: bool,
+    pub require_hash_orig: bool,
+    pub intercepted: bool,
+    pub request_init: bool,
+    pub require_hash: bool,
+    pub request_done: bool,
+    pub request_ends: bool,
+    pub orig_fopen: ZifHandler,
+    pub orig_file_get_contents: ZifHandler,
+    pub orig_is_file: ZifHandler,
+    pub orig_is_link: ZifHandler,
+    pub orig_is_dir: ZifHandler,
+    pub orig_opendir: ZifHandler,
+    pub orig_file_exists: ZifHandler,
+    pub orig_fileperms: ZifHandler,
+    pub orig_fileinode: ZifHandler,
+    pub orig_filesize: ZifHandler,
+    pub orig_fileowner: ZifHandler,
+    pub orig_filegroup: ZifHandler,
+    pub orig_fileatime: ZifHandler,
+    pub orig_filemtime: ZifHandler,
+    pub orig_filectime: ZifHandler,
+    pub orig_filetype: ZifHandler,
+    pub orig_is_writable: ZifHandler,
+    pub orig_is_readable: ZifHandler,
+    pub orig_is_executable: ZifHandler,
+    pub orig_lstat: ZifHandler,
+    pub orig_readfile: ZifHandler,
+    pub orig_stat: ZifHandler,
+    pub cwd: *mut core::ffi::c_char,
+    pub cwd_len: u32,
+    pub cwd_init: bool,
+    pub openssl_privatekey: *mut Str,
+    pub last_phar_name: *mut core::ffi::c_char,
+    pub last_phar_name_len: u32,
+    pub last_alias: *mut core::ffi::c_char,
+    pub last_alias_len: u32,
+    pub last_phar: *mut PharArchiveData,
+    pub mime_types: Hash,
+}
+impl<Str, Hash: Copy, PharEntryFp, ZifHandler: Copy, PharArchiveData> Copy for ZendPharGlobals<Str, Hash, PharEntryFp, ZifHandler, PharArchiveData> {}
+impl<Str, Hash: Copy, PharEntryFp, ZifHandler: Copy, PharArchiveData> Clone for ZendPharGlobals<Str, Hash, PharEntryFp, ZifHandler, PharArchiveData> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _phar_entry_info (shared layout, round 81).
+#[repr(C)]
+pub struct PharEntryInfo<Str, PharMetadataTracker, PharFpType, PhpStream, PharArchiveData> {
+    pub uncompressed_filesize: u32,
+    pub timestamp: u32,
+    pub compressed_filesize: u32,
+    pub crc32: u32,
+    pub flags: u32,
+    pub old_flags: u32,
+    pub metadata_tracker: PharMetadataTracker,
+    pub filename: *mut Str,
+    pub fp_type: PharFpType,
+    pub offset_abs: i64,
+    pub offset: i64,
+    pub header_offset: i64,
+    pub fp: *mut PhpStream,
+    pub cfp: *mut PhpStream,
+    pub fp_refcount: core::ffi::c_int,
+    pub fileinfo_lock_count: core::ffi::c_uint,
+    pub tmp: *mut core::ffi::c_char,
+    pub phar: *mut PharArchiveData,
+    pub link: *mut core::ffi::c_char,
+    pub tar_type: core::ffi::c_char,
+    pub manifest_pos: u32,
+    pub inode: core::ffi::c_ushort,
+    pub is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent: [u8; 2],
+    pub c2rust_padding: [u8; 4],
+}
+impl<Str, PharMetadataTracker: Copy, PharFpType: Copy, PhpStream, PharArchiveData> Copy for PharEntryInfo<Str, PharMetadataTracker, PharFpType, PhpStream, PharArchiveData> {}
+impl<Str, PharMetadataTracker: Copy, PharFpType: Copy, PhpStream, PharArchiveData> Clone for PharEntryInfo<Str, PharMetadataTracker, PharFpType, PhpStream, PharArchiveData> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_mysqlnd_globals (shared layout, round 81).
+#[repr(C)]
+pub struct ZendMysqlndGlobals<MysqlndDebug> {
+    pub debug: *mut core::ffi::c_char,
+    pub trace_alloc_settings: *mut core::ffi::c_char,
+    pub dbg: *mut MysqlndDebug,
+    pub trace_alloc: *mut MysqlndDebug,
+    pub net_cmd_buffer_size: i64,
+    pub net_read_buffer_size: i64,
+    pub log_mask: i64,
+    pub net_read_timeout: i64,
+    pub mempool_default_size: i64,
+    pub sha256_server_public_key: *mut core::ffi::c_char,
+    pub collect_statistics: bool,
+    pub collect_memory_statistics: bool,
+}
+impl<MysqlndDebug> Copy for ZendMysqlndGlobals<MysqlndDebug> {}
+impl<MysqlndDebug> Clone for ZendMysqlndGlobals<MysqlndDebug> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _php_event_base_t (shared layout, round 81).
+#[repr(C)]
+pub struct PhpEventBase<Hash, EventBase, ZendObject> {
+    pub base: *mut EventBase,
+    pub deferred: *mut EventBase,
+    pub bound_events: core::ffi::c_uint,
+    pub internal: bool,
+    pub prop_handler: *mut Hash,
+    pub zo: ZendObject,
+}
+impl<Hash: Copy, EventBase, ZendObject: Copy> Copy for PhpEventBase<Hash, EventBase, ZendObject> {}
+impl<Hash: Copy, EventBase, ZendObject: Copy> Clone for PhpEventBase<Hash, EventBase, ZendObject> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// PHP_MD5_CTX (shared layout, round 81).
+#[repr(C)]
+pub struct PhpMd5Ctx {
+    pub lo: u32,
+    pub hi: u32,
+    pub a: u32,
+    pub b: u32,
+    pub c: u32,
+    pub d: u32,
+    pub buffer: [core::ffi::c_uchar; 64],
+    pub block: [u32; 16],
+}
+impl Copy for PhpMd5Ctx {}
+impl Clone for PhpMd5Ctx {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _cwd_state (shared layout, round 81).
+#[repr(C)]
+pub struct CwdState {
+    pub cwd: *mut core::ffi::c_char,
+    pub cwd_length: usize,
+}
+impl Copy for CwdState {}
+impl Clone for CwdState {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_php_scanner_globals (shared layout, round 81).
+#[repr(C)]
+pub struct ZendPhpScannerGlobals<ZendFileHandle, ZendStack, ZendPtrStack, ZendEncodingFilter, ZendEncoding, ZendPhpScannerEvent> {
+    pub yy_in: *mut ZendFileHandle,
+    pub yy_out: *mut ZendFileHandle,
+    pub yy_leng: core::ffi::c_uint,
+    pub yy_start: *mut core::ffi::c_uchar,
+    pub yy_text: *mut core::ffi::c_uchar,
+    pub yy_cursor: *mut core::ffi::c_uchar,
+    pub yy_marker: *mut core::ffi::c_uchar,
+    pub yy_limit: *mut core::ffi::c_uchar,
+    pub yy_state: core::ffi::c_int,
+    pub state_stack: ZendStack,
+    pub heredoc_label_stack: ZendPtrStack,
+    pub nest_location_stack: ZendStack,
+    pub heredoc_scan_ahead: bool,
+    pub heredoc_indentation: core::ffi::c_int,
+    pub heredoc_indentation_uses_spaces: bool,
+    pub script_org: *mut core::ffi::c_uchar,
+    pub script_org_size: usize,
+    pub script_filtered: *mut core::ffi::c_uchar,
+    pub script_filtered_size: usize,
+    pub input_filter: ZendEncodingFilter,
+    pub output_filter: ZendEncodingFilter,
+    pub script_encoding: *const ZendEncoding,
+    pub scanned_string_len: core::ffi::c_int,
+    pub on_event: Option<
+        unsafe extern "C" fn(
+            ZendPhpScannerEvent,
+            core::ffi::c_int,
+            core::ffi::c_int,
+            *const core::ffi::c_char,
+            usize,
+            *mut core::ffi::c_void,
+        ) -> (),
+    >,
+    pub on_event_context: *mut core::ffi::c_void,
+}
+impl<ZendFileHandle, ZendStack: Copy, ZendPtrStack: Copy, ZendEncodingFilter: Copy, ZendEncoding, ZendPhpScannerEvent> Copy for ZendPhpScannerGlobals<ZendFileHandle, ZendStack, ZendPtrStack, ZendEncodingFilter, ZendEncoding, ZendPhpScannerEvent> {}
+impl<ZendFileHandle, ZendStack: Copy, ZendPtrStack: Copy, ZendEncodingFilter: Copy, ZendEncoding, ZendPhpScannerEvent> Clone for ZendPhpScannerGlobals<ZendFileHandle, ZendStack, ZendPtrStack, ZendEncodingFilter, ZendEncoding, ZendPhpScannerEvent> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_ast_list (shared layout, round 81).
+#[repr(C)]
+pub struct ZendAstList<ZendAstKind, ZendAstAttr, ZendAst> {
+    pub kind: ZendAstKind,
+    pub attr: ZendAstAttr,
+    pub lineno: u32,
+    pub children: u32,
+    pub child: [*mut ZendAst; 1],
+}
+impl<ZendAstKind: Copy, ZendAstAttr: Copy, ZendAst> Copy for ZendAstList<ZendAstKind, ZendAstAttr, ZendAst> {}
+impl<ZendAstKind: Copy, ZendAstAttr: Copy, ZendAst> Clone for ZendAstList<ZendAstKind, ZendAstAttr, ZendAst> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _php_netstream_data_t (shared layout, round 81).
+#[repr(C)]
+pub struct PhpNetstreamData<PhpSocket, Timeval> {
+    pub socket: PhpSocket,
+    pub is_blocked: bool,
+    pub timeout_event: bool,
+    pub timeout: Timeval,
+    pub ownsize: usize,
+}
+impl<PhpSocket: Copy, Timeval: Copy> Copy for PhpNetstreamData<PhpSocket, Timeval> {}
+impl<PhpSocket: Copy, Timeval: Copy> Clone for PhpNetstreamData<PhpSocket, Timeval> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// sapi_header_line (shared layout, round 81).
+#[repr(C)]
+pub struct SapiHeaderLine<Un> {
+    pub line: *const core::ffi::c_char,
+    pub line_len: usize,
+    pub c2rust_unnamed: Un,
+}
+impl<Un: Copy> Copy for SapiHeaderLine<Un> {}
+impl<Un: Copy> Clone for SapiHeaderLine<Un> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// passwd (shared layout, round 81).
+#[repr(C)]
+pub struct Passwd<Uid, Gid> {
+    pub pw_name: *mut core::ffi::c_char,
+    pub pw_passwd: *mut core::ffi::c_char,
+    pub pw_uid: Uid,
+    pub pw_gid: Gid,
+    pub pw_gecos: *mut core::ffi::c_char,
+    pub pw_dir: *mut core::ffi::c_char,
+    pub pw_shell: *mut core::ffi::c_char,
+}
+impl<Uid: Copy, Gid: Copy> Copy for Passwd<Uid, Gid> {}
+impl<Uid: Copy, Gid: Copy> Clone for Passwd<Uid, Gid> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// php_uri (shared layout, round 81).
+#[repr(C)]
+pub struct PhpUri<Str> {
+    pub scheme: *mut Str,
+    pub user: *mut Str,
+    pub password: *mut Str,
+    pub host: *mut Str,
+    pub port: i64,
+    pub path: *mut Str,
+    pub query: *mut Str,
+    pub fragment: *mut Str,
+}
+impl<Str> Copy for PhpUri<Str> {}
+impl<Str> Clone for PhpUri<Str> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// php_socket (shared layout, round 81).
+#[repr(C)]
+pub struct PhpSocket<Zv, BsdSocket, ZendObject> {
+    pub bsd_socket: BsdSocket,
+    pub type_0: core::ffi::c_int,
+    pub error: core::ffi::c_int,
+    pub blocking: core::ffi::c_int,
+    pub zstream: Zv,
+    pub std: ZendObject,
+}
+impl<Zv: Copy, BsdSocket: Copy, ZendObject: Copy> Copy for PhpSocket<Zv, BsdSocket, ZendObject> {}
+impl<Zv: Copy, BsdSocket: Copy, ZendObject: Copy> Clone for PhpSocket<Zv, BsdSocket, ZendObject> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _mysqli_object (shared layout, round 81).
+#[repr(C)]
+pub struct MysqliObject<Hash, ZendObject> {
+    pub ptr: *mut core::ffi::c_void,
+    pub prop_handler: *mut Hash,
+    pub zo: ZendObject,
+}
+impl<Hash: Copy, ZendObject: Copy> Copy for MysqliObject<Hash, ZendObject> {}
+impl<Hash: Copy, ZendObject: Copy> Clone for MysqliObject<Hash, ZendObject> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_mysqli_globals (shared layout, round 81).
+#[repr(C)]
+pub struct ZendMysqliGlobals {
+    pub num_links: i64,
+    pub max_links: i64,
+    pub num_active_persistent: i64,
+    pub num_inactive_persistent: i64,
+    pub max_persistent: i64,
+    pub allow_persistent: bool,
+    pub default_port: u64,
+    pub default_host: *mut core::ffi::c_char,
+    pub default_user: *mut core::ffi::c_char,
+    pub default_pw: *mut core::ffi::c_char,
+    pub default_socket: *mut core::ffi::c_char,
+    pub allow_local_infile: bool,
+    pub local_infile_directory: *mut core::ffi::c_char,
+    pub error_no: i64,
+    pub error_msg: *mut core::ffi::c_char,
+    pub report_mode: i64,
+    pub rollback_on_cached_plink: bool,
+}
+impl Copy for ZendMysqliGlobals {}
+impl Clone for ZendMysqliGlobals {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _pdo_dbh_object_t (shared layout, round 81).
+#[repr(C)]
+pub struct PdoDbhObject<PdoDbh, ZendObject> {
+    pub inner: *mut PdoDbh,
+    pub std: ZendObject,
+}
+impl<PdoDbh, ZendObject: Copy> Copy for PdoDbhObject<PdoDbh, ZendObject> {}
+impl<PdoDbh, ZendObject: Copy> Clone for PdoDbhObject<PdoDbh, ZendObject> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+impl<H, S, M> PharArchiveData<H, S, M> {
+    pub fn is_temporary_alias(&self) -> u32 {
+        ((u16::from_le_bytes(self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent) >> 0) & 1) as u32
+    }
+    pub fn set_is_temporary_alias(&mut self, value: u32) {
+        let value = value as u16;
+        let mut bits = u16::from_le_bytes(self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent);
+        bits = (bits & !(1 << 0)) | ((value & 1) << 0);
+        self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent = bits.to_le_bytes();
+    }
+    pub fn is_modified(&self) -> u32 {
+        ((u16::from_le_bytes(self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent) >> 1) & 1) as u32
+    }
+    pub fn set_is_modified(&mut self, value: u32) {
+        let value = value as u16;
+        let mut bits = u16::from_le_bytes(self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent);
+        bits = (bits & !(1 << 1)) | ((value & 1) << 1);
+        self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent = bits.to_le_bytes();
+    }
+    pub fn is_writeable(&self) -> u32 {
+        ((u16::from_le_bytes(self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent) >> 2) & 1) as u32
+    }
+    pub fn set_is_writeable(&mut self, value: u32) {
+        let value = value as u16;
+        let mut bits = u16::from_le_bytes(self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent);
+        bits = (bits & !(1 << 2)) | ((value & 1) << 2);
+        self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent = bits.to_le_bytes();
+    }
+    pub fn is_brandnew(&self) -> u32 {
+        ((u16::from_le_bytes(self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent) >> 3) & 1) as u32
+    }
+    pub fn set_is_brandnew(&mut self, value: u32) {
+        let value = value as u16;
+        let mut bits = u16::from_le_bytes(self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent);
+        bits = (bits & !(1 << 3)) | ((value & 1) << 3);
+        self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent = bits.to_le_bytes();
+    }
+    pub fn donotflush(&self) -> u32 {
+        ((u16::from_le_bytes(self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent) >> 4) & 1) as u32
+    }
+    pub fn set_donotflush(&mut self, value: u32) {
+        let value = value as u16;
+        let mut bits = u16::from_le_bytes(self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent);
+        bits = (bits & !(1 << 4)) | ((value & 1) << 4);
+        self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent = bits.to_le_bytes();
+    }
+    pub fn is_zip(&self) -> u32 {
+        ((u16::from_le_bytes(self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent) >> 5) & 1) as u32
+    }
+    pub fn set_is_zip(&mut self, value: u32) {
+        let value = value as u16;
+        let mut bits = u16::from_le_bytes(self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent);
+        bits = (bits & !(1 << 5)) | ((value & 1) << 5);
+        self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent = bits.to_le_bytes();
+    }
+    pub fn is_tar(&self) -> u32 {
+        ((u16::from_le_bytes(self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent) >> 6) & 1) as u32
+    }
+    pub fn set_is_tar(&mut self, value: u32) {
+        let value = value as u16;
+        let mut bits = u16::from_le_bytes(self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent);
+        bits = (bits & !(1 << 6)) | ((value & 1) << 6);
+        self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent = bits.to_le_bytes();
+    }
+    pub fn is_data(&self) -> u32 {
+        ((u16::from_le_bytes(self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent) >> 7) & 1) as u32
+    }
+    pub fn set_is_data(&mut self, value: u32) {
+        let value = value as u16;
+        let mut bits = u16::from_le_bytes(self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent);
+        bits = (bits & !(1 << 7)) | ((value & 1) << 7);
+        self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent = bits.to_le_bytes();
+    }
+    pub fn is_persistent(&self) -> u32 {
+        ((u16::from_le_bytes(self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent) >> 8) & 1) as u32
+    }
+    pub fn set_is_persistent(&mut self, value: u32) {
+        let value = value as u16;
+        let mut bits = u16::from_le_bytes(self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent);
+        bits = (bits & !(1 << 8)) | ((value & 1) << 8);
+        self.is_temporary_alias_is_modified_is_writeable_is_brandnew_donotflush_is_zip_is_tar_is_data_is_persistent = bits.to_le_bytes();
+    }
+}
+
+impl<A, B, C, D, E> PharEntryInfo<A, B, C, D, E> {
+    pub fn is_crc_checked(&self) -> u32 {
+        ((u16::from_le_bytes(self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent) >> 0) & 1) as u32
+    }
+    pub fn set_is_crc_checked(&mut self, value: u32) {
+        let value = value as u16;
+        let mut bits = u16::from_le_bytes(self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent);
+        bits = (bits & !(1 << 0)) | ((value & 1) << 0);
+        self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent = bits.to_le_bytes();
+    }
+    pub fn is_modified(&self) -> u32 {
+        ((u16::from_le_bytes(self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent) >> 1) & 1) as u32
+    }
+    pub fn set_is_modified(&mut self, value: u32) {
+        let value = value as u16;
+        let mut bits = u16::from_le_bytes(self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent);
+        bits = (bits & !(1 << 1)) | ((value & 1) << 1);
+        self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent = bits.to_le_bytes();
+    }
+    pub fn is_deleted(&self) -> u32 {
+        ((u16::from_le_bytes(self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent) >> 2) & 1) as u32
+    }
+    pub fn set_is_deleted(&mut self, value: u32) {
+        let value = value as u16;
+        let mut bits = u16::from_le_bytes(self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent);
+        bits = (bits & !(1 << 2)) | ((value & 1) << 2);
+        self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent = bits.to_le_bytes();
+    }
+    pub fn is_dir(&self) -> u32 {
+        ((u16::from_le_bytes(self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent) >> 3) & 1) as u32
+    }
+    pub fn set_is_dir(&mut self, value: u32) {
+        let value = value as u16;
+        let mut bits = u16::from_le_bytes(self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent);
+        bits = (bits & !(1 << 3)) | ((value & 1) << 3);
+        self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent = bits.to_le_bytes();
+    }
+    pub fn is_mounted(&self) -> u32 {
+        ((u16::from_le_bytes(self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent) >> 4) & 1) as u32
+    }
+    pub fn set_is_mounted(&mut self, value: u32) {
+        let value = value as u16;
+        let mut bits = u16::from_le_bytes(self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent);
+        bits = (bits & !(1 << 4)) | ((value & 1) << 4);
+        self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent = bits.to_le_bytes();
+    }
+    pub fn is_temp_dir(&self) -> u32 {
+        ((u16::from_le_bytes(self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent) >> 5) & 1) as u32
+    }
+    pub fn set_is_temp_dir(&mut self, value: u32) {
+        let value = value as u16;
+        let mut bits = u16::from_le_bytes(self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent);
+        bits = (bits & !(1 << 5)) | ((value & 1) << 5);
+        self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent = bits.to_le_bytes();
+    }
+    pub fn is_tar(&self) -> u32 {
+        ((u16::from_le_bytes(self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent) >> 6) & 1) as u32
+    }
+    pub fn set_is_tar(&mut self, value: u32) {
+        let value = value as u16;
+        let mut bits = u16::from_le_bytes(self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent);
+        bits = (bits & !(1 << 6)) | ((value & 1) << 6);
+        self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent = bits.to_le_bytes();
+    }
+    pub fn is_zip(&self) -> u32 {
+        ((u16::from_le_bytes(self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent) >> 7) & 1) as u32
+    }
+    pub fn set_is_zip(&mut self, value: u32) {
+        let value = value as u16;
+        let mut bits = u16::from_le_bytes(self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent);
+        bits = (bits & !(1 << 7)) | ((value & 1) << 7);
+        self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent = bits.to_le_bytes();
+    }
+    pub fn is_persistent(&self) -> u32 {
+        ((u16::from_le_bytes(self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent) >> 8) & 1) as u32
+    }
+    pub fn set_is_persistent(&mut self, value: u32) {
+        let value = value as u16;
+        let mut bits = u16::from_le_bytes(self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent);
+        bits = (bits & !(1 << 8)) | ((value & 1) << 8);
+        self.is_crc_checked_is_modified_is_deleted_is_dir_is_mounted_is_temp_dir_is_tar_is_zip_is_persistent = bits.to_le_bytes();
+    }
+}

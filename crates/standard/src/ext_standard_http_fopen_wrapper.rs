@@ -749,18 +749,7 @@ pub const STREAM_CRYPTO_METHOD_TLSv1_0_CLIENT: php_stream_xport_crypt_method_t =
 pub const STREAM_CRYPTO_METHOD_SSLv23_CLIENT: php_stream_xport_crypt_method_t = 57;
 pub const STREAM_CRYPTO_METHOD_SSLv3_CLIENT: php_stream_xport_crypt_method_t = 5;
 pub const STREAM_CRYPTO_METHOD_SSLv2_CLIENT: php_stream_xport_crypt_method_t = 3;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_uri {
-    pub scheme: *mut zend_string,
-    pub user: *mut zend_string,
-    pub password: *mut zend_string,
-    pub host: *mut zend_string,
-    pub port: zend_long,
-    pub path: *mut zend_string,
-    pub query: *mut zend_string,
-    pub fragment: *mut zend_string,
-}
+pub type php_uri = php_zend_layout::PhpUri<zend_string>;
 pub type hostent = php_zend_layout::Hostent;
 pub type url_adapt_state_ex_t = php_zend_layout::UrlAdaptStateEx<HashTable, smart_str>;
 pub type _php_basic_globals = php_zend_layout::PhpBasicGlobals<C2RustUnnamed_18, C2RustUnnamed_17, zend_string, zval, HashTable, zend_fcall_info, zend_fcall_info_cache, zend_llist, time_t, php_stream_statbuf, url_adapt_state_ex_t>;

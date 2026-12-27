@@ -1193,12 +1193,7 @@ pub type pdo_dbh_prepare_func = Option<
     ) -> bool,
 >;
 pub type pdo_dbh_close_func = Option<unsafe extern "C" fn(*mut pdo_dbh_t) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _pdo_dbh_object_t {
-    pub inner: *mut pdo_dbh_t,
-    pub std: zend_object,
-}
+pub type _pdo_dbh_object_t = php_zend_layout::PdoDbhObject<pdo_dbh_t, zend_object>;
 pub type pdo_dbh_object_t = _pdo_dbh_object_t;
 pub type pdo_attribute_type = ::core::ffi::c_uint;
 pub const PDO_ATTR_DRIVER_SPECIFIC: pdo_attribute_type = 1000;

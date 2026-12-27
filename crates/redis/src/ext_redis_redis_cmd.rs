@@ -554,16 +554,7 @@ pub type FailableResultCallback = Option<
         RedisCmdCtx,
     ) -> ::core::ffi::c_int,
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct RedisCmd {
-    pub redis_sock: *mut RedisSock,
-    pub slot: ::core::ffi::c_short,
-    pub s: smart_string,
-    pub ctx: RedisCmdCtx,
-    pub argc: uint32_t,
-    pub head: *mut ::core::ffi::c_char,
-}
+pub type RedisCmd = php_zend_layout::Rediscmd<RedisSock, smart_string, RedisCmdCtx>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct RespHeader {

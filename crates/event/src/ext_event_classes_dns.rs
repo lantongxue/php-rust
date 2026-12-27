@@ -421,16 +421,7 @@ pub const Z_EXPECTED_LONG_OR_NULL: _zend_expected_type = 1;
 pub const Z_EXPECTED_LONG: _zend_expected_type = 0;
 pub type zend_expected_type = _zend_expected_type;
 pub type zend_bool = bool;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_event_base_t {
-    pub base: *mut event_base,
-    pub deferred: *mut event_base,
-    pub bound_events: ::core::ffi::c_uint,
-    pub internal: zend_bool,
-    pub prop_handler: *mut HashTable,
-    pub zo: zend_object,
-}
+pub type _php_event_base_t = php_zend_layout::PhpEventBase<HashTable, event_base, zend_object>;
 pub type php_event_base_t = _php_event_base_t;
 #[derive(Copy, Clone)]
 #[repr(C)]

@@ -1197,13 +1197,7 @@ pub struct C2RustUnnamed_15 {
 }
 pub type _sapi_globals_struct = php_zend_layout::SapiGlobals<sapi_request_info, sapi_headers_struct, zend_stat_t, HashTable, zval, zend_fcall_info_cache, sapi_request_parse_body_context>;
 pub type sapi_globals_struct = _sapi_globals_struct;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct sapi_header_line {
-    pub line: *const ::core::ffi::c_char,
-    pub line_len: size_t,
-    pub c2rust_unnamed: C2RustUnnamed_16,
-}
+pub type sapi_header_line = php_zend_layout::SapiHeaderLine<C2RustUnnamed_16>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_16 {
@@ -1281,67 +1275,7 @@ pub type _php_random_algo = php_zend_layout::PhpRandomAlgo<HashTable, php_random
 pub type php_random_algo = _php_random_algo;
 pub type _php_random_algo_with_state = php_zend_layout::PhpRandomAlgoWithState<php_random_algo>;
 pub type php_random_algo_with_state = _php_random_algo_with_state;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct ps_module_struct {
-    pub s_name: *const ::core::ffi::c_char,
-    pub s_open: Option<
-        unsafe extern "C" fn(
-            *mut *mut ::core::ffi::c_void,
-            *const ::core::ffi::c_char,
-            *const ::core::ffi::c_char,
-        ) -> zend_result,
-    >,
-    pub s_close: Option<
-        unsafe extern "C" fn(*mut *mut ::core::ffi::c_void) -> zend_result,
-    >,
-    pub s_read: Option<
-        unsafe extern "C" fn(
-            *mut *mut ::core::ffi::c_void,
-            *mut zend_string,
-            *mut *mut zend_string,
-            zend_long,
-        ) -> zend_result,
-    >,
-    pub s_write: Option<
-        unsafe extern "C" fn(
-            *mut *mut ::core::ffi::c_void,
-            *mut zend_string,
-            *mut zend_string,
-            zend_long,
-        ) -> zend_result,
-    >,
-    pub s_destroy: Option<
-        unsafe extern "C" fn(
-            *mut *mut ::core::ffi::c_void,
-            *mut zend_string,
-        ) -> zend_result,
-    >,
-    pub s_gc: Option<
-        unsafe extern "C" fn(
-            *mut *mut ::core::ffi::c_void,
-            zend_long,
-            *mut zend_long,
-        ) -> zend_long,
-    >,
-    pub s_create_sid: Option<
-        unsafe extern "C" fn(*mut *mut ::core::ffi::c_void) -> *mut zend_string,
-    >,
-    pub s_validate_sid: Option<
-        unsafe extern "C" fn(
-            *mut *mut ::core::ffi::c_void,
-            *mut zend_string,
-        ) -> zend_result,
-    >,
-    pub s_update_timestamp: Option<
-        unsafe extern "C" fn(
-            *mut *mut ::core::ffi::c_void,
-            *mut zend_string,
-            *mut zend_string,
-            zend_long,
-        ) -> zend_result,
-    >,
-}
+pub type ps_module_struct = php_zend_layout::PsModuleStruct<zend_string, zend_result>;
 pub type ps_module = ps_module_struct;
 pub type php_session_status = ::core::ffi::c_uint;
 pub const php_session_active: php_session_status = 2;

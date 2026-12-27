@@ -766,12 +766,7 @@ pub type zend_stat_t = stat;
 pub type zend_error_handling_t = ::core::ffi::c_uint;
 pub const EH_THROW: zend_error_handling_t = 1;
 pub const EH_NORMAL: zend_error_handling_t = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zend_error_handling {
-    pub handling: zend_error_handling_t,
-    pub exception: *mut zend_class_entry,
-}
+pub type zend_error_handling = php_zend_layout::ZendErrorHandling<zend_error_handling_t, zend_class_entry>;
 pub type _zend_lazy_objects_store = php_zend_layout::ZendLazyObjectsStore<HashTable>;
 pub type zend_lazy_objects_store = _zend_lazy_objects_store;
 pub type _zend_fcall_info = php_zend_layout::ZendFcallInfo<zval, zend_object, HashTable>;
@@ -912,12 +907,7 @@ pub type zend_attribute_arg = php_zend_layout::ZendAttributeArg<zend_string, zva
 pub type _zend_attribute = php_zend_layout::ZendAttribute<zend_string, zend_attribute_arg>;
 pub type zend_attribute = _zend_attribute;
 pub type pdo_dbh_object_t = _pdo_dbh_object_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _pdo_dbh_object_t {
-    pub inner: *mut pdo_dbh_t,
-    pub std: zend_object,
-}
+pub type _pdo_dbh_object_t = php_zend_layout::PdoDbhObject<pdo_dbh_t, zend_object>;
 pub type pdo_dbh_t = _pdo_dbh_t;
 #[derive(Copy, Clone)]
 #[repr(C)]

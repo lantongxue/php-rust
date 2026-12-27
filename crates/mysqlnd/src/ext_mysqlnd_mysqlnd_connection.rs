@@ -2123,22 +2123,7 @@ pub struct st_mysqlnd_debug_methods {
 }
 pub type MYSQLND_DEBUG = st_mysqlnd_debug;
 pub type php_socket_t = ::core::ffi::c_int;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_mysqlnd_globals {
-    pub debug: *mut ::core::ffi::c_char,
-    pub trace_alloc_settings: *mut ::core::ffi::c_char,
-    pub dbg: *mut MYSQLND_DEBUG,
-    pub trace_alloc: *mut MYSQLND_DEBUG,
-    pub net_cmd_buffer_size: zend_long,
-    pub net_read_buffer_size: zend_long,
-    pub log_mask: zend_long,
-    pub net_read_timeout: zend_long,
-    pub mempool_default_size: zend_long,
-    pub sha256_server_public_key: *mut ::core::ffi::c_char,
-    pub collect_statistics: bool,
-    pub collect_memory_statistics: bool,
-}
+pub type _zend_mysqlnd_globals = php_zend_layout::ZendMysqlndGlobals<MYSQLND_DEBUG>;
 pub type zend_mysqlnd_globals = _zend_mysqlnd_globals;
 pub type st_mysqlnd_allocator_methods = php_zend_layout::StMysqlndAllocatorMethods;
 #[derive(Copy, Clone)]

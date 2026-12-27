@@ -1166,43 +1166,13 @@ pub struct C2RustUnnamed_26 {
     pub si_pid: __pid_t,
     pub si_uid: __uid_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_signal_entry_t {
-    pub flags: ::core::ffi::c_int,
-    pub handler: *mut ::core::ffi::c_void,
-}
+pub type _zend_signal_entry_t = php_zend_layout::ZendSignalEntry;
 pub type zend_signal_entry_t = _zend_signal_entry_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_signal_t {
-    pub signo: ::core::ffi::c_int,
-    pub siginfo: *mut siginfo_t,
-    pub context: *mut ::core::ffi::c_void,
-}
+pub type _zend_signal_t = php_zend_layout::ZendSignal<siginfo_t>;
 pub type zend_signal_t = _zend_signal_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_signal_queue_t {
-    pub zend_signal: zend_signal_t,
-    pub next: *mut _zend_signal_queue_t,
-}
+pub type _zend_signal_queue_t = php_zend_layout::ZendSignalQueue<zend_signal_t>;
 pub type zend_signal_queue_t = _zend_signal_queue_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_signal_globals_t {
-    pub depth: ::core::ffi::c_int,
-    pub blocked: ::core::ffi::c_int,
-    pub running: ::core::ffi::c_int,
-    pub active: ::core::ffi::c_int,
-    pub check: bool,
-    pub reset: bool,
-    pub handlers: [zend_signal_entry_t; 65],
-    pub pstorage: [zend_signal_queue_t; 64],
-    pub phead: *mut zend_signal_queue_t,
-    pub ptail: *mut zend_signal_queue_t,
-    pub pavail: *mut zend_signal_queue_t,
-}
+pub type _zend_signal_globals_t = php_zend_layout::ZendSignalGlobals<zend_signal_entry_t, zend_signal_queue_t>;
 pub type zend_signal_globals_t = _zend_signal_globals_t;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -1319,44 +1289,7 @@ pub type __jmp_buf_tag = php_zend_layout::JmpBufTag;
 pub type __jmp_buf = [::core::ffi::c_long; 8];
 pub type zend_auto_global_callback = Option<unsafe extern "C" fn(*mut zend_string) -> bool>;
 pub type zend_php_scanner_globals = _zend_php_scanner_globals;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_php_scanner_globals {
-    pub yy_in: *mut zend_file_handle,
-    pub yy_out: *mut zend_file_handle,
-    pub yy_leng: ::core::ffi::c_uint,
-    pub yy_start: *mut ::core::ffi::c_uchar,
-    pub yy_text: *mut ::core::ffi::c_uchar,
-    pub yy_cursor: *mut ::core::ffi::c_uchar,
-    pub yy_marker: *mut ::core::ffi::c_uchar,
-    pub yy_limit: *mut ::core::ffi::c_uchar,
-    pub yy_state: ::core::ffi::c_int,
-    pub state_stack: zend_stack,
-    pub heredoc_label_stack: zend_ptr_stack,
-    pub nest_location_stack: zend_stack,
-    pub heredoc_scan_ahead: bool,
-    pub heredoc_indentation: ::core::ffi::c_int,
-    pub heredoc_indentation_uses_spaces: bool,
-    pub script_org: *mut ::core::ffi::c_uchar,
-    pub script_org_size: size_t,
-    pub script_filtered: *mut ::core::ffi::c_uchar,
-    pub script_filtered_size: size_t,
-    pub input_filter: zend_encoding_filter,
-    pub output_filter: zend_encoding_filter,
-    pub script_encoding: *const zend_encoding,
-    pub scanned_string_len: ::core::ffi::c_int,
-    pub on_event: Option<
-        unsafe extern "C" fn(
-            zend_php_scanner_event,
-            ::core::ffi::c_int,
-            ::core::ffi::c_int,
-            *const ::core::ffi::c_char,
-            size_t,
-            *mut ::core::ffi::c_void,
-        ) -> (),
-    >,
-    pub on_event_context: *mut ::core::ffi::c_void,
-}
+pub type _zend_php_scanner_globals = php_zend_layout::ZendPhpScannerGlobals<zend_file_handle, zend_stack, zend_ptr_stack, zend_encoding_filter, zend_encoding, zend_php_scanner_event>;
 pub type zend_php_scanner_event = ::core::ffi::c_uint;
 pub const ON_STOP: zend_php_scanner_event = 2;
 pub const ON_FEEDBACK: zend_php_scanner_event = 1;

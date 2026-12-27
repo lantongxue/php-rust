@@ -830,32 +830,10 @@ pub const STREAM_CRYPTO_METHOD_SSLv2_CLIENT: php_stream_xport_crypt_method_t = 3
 pub type _php_core_globals = php_zend_layout::PhpCoreGlobals<zend_string, HashTable, zval>;
 pub type arg_separators = _arg_separators;
 pub type _arg_separators = php_zend_layout::ArgSeparators<zend_string>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct PHP_MD5_CTX {
-    pub lo: uint32_t,
-    pub hi: uint32_t,
-    pub a: uint32_t,
-    pub b: uint32_t,
-    pub c: uint32_t,
-    pub d: uint32_t,
-    pub buffer: [::core::ffi::c_uchar; 64],
-    pub block: [uint32_t; 16],
-}
+pub type PHP_MD5_CTX = php_zend_layout::PhpMd5Ctx;
 pub type hostent = php_zend_layout::Hostent;
 pub type php_file_globals = php_zend_layout::PhpFileGlobals<HashTable, php_stream_context, hostent>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_uri {
-    pub scheme: *mut zend_string,
-    pub user: *mut zend_string,
-    pub password: *mut zend_string,
-    pub host: *mut zend_string,
-    pub port: zend_long,
-    pub path: *mut zend_string,
-    pub query: *mut zend_string,
-    pub fragment: *mut zend_string,
-}
+pub type php_uri = php_zend_layout::PhpUri<zend_string>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct soap_url_object {

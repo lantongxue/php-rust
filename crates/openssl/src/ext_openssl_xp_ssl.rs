@@ -43,10 +43,7 @@ pub struct x509_store_ctx_st {
 pub struct ssl_st {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct ssl_ctx_st {
-    _private: [u8; 0],
-}
+pub type ssl_ctx_st = php_zend_layout::SslCtxSt;
 #[repr(C)]
 pub struct stack_st_GENERAL_NAME {
     _private: [u8; 0],
@@ -1199,15 +1196,7 @@ pub struct pollfd {
     pub revents: ::core::ffi::c_short,
 }
 pub type php_pollfd = pollfd;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_netstream_data_t {
-    pub socket: php_socket_t,
-    pub is_blocked: bool,
-    pub timeout_event: bool,
-    pub timeout: timeval,
-    pub ownsize: size_t,
-}
+pub type _php_netstream_data_t = php_zend_layout::PhpNetstreamData<php_socket_t, timeval>;
 pub type php_netstream_data_t = _php_netstream_data_t;
 pub type php_file_globals = php_zend_layout::PhpFileGlobals<HashTable, php_stream_context, hostent>;
 #[derive(Copy, Clone)]

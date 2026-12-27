@@ -653,12 +653,7 @@ pub type zend_stat_t = stat;
 pub type zend_error_handling_t = ::core::ffi::c_uint;
 pub const EH_THROW: zend_error_handling_t = 1;
 pub const EH_NORMAL: zend_error_handling_t = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zend_error_handling {
-    pub handling: zend_error_handling_t,
-    pub exception: *mut zend_class_entry,
-}
+pub type zend_error_handling = php_zend_layout::ZendErrorHandling<zend_error_handling_t, zend_class_entry>;
 pub type zend_property_hook_kind = ::core::ffi::c_uint;
 pub const ZEND_PROPERTY_HOOK_SET: zend_property_hook_kind = 1;
 pub const ZEND_PROPERTY_HOOK_GET: zend_property_hook_kind = 0;

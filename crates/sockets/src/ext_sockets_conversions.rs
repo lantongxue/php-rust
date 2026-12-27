@@ -639,16 +639,7 @@ pub type sockaddr_in = php_zend_layout::SockaddrIn<sa_family_t, in_port_t, in_ad
 pub type in_addr = php_zend_layout::InAddr<in_addr_t>;
 pub type in_addr_t = uint32_t;
 pub type PHP_SOCKET = ::core::ffi::c_int;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_socket {
-    pub bsd_socket: PHP_SOCKET,
-    pub type_0: ::core::ffi::c_int,
-    pub error: ::core::ffi::c_int,
-    pub blocking: ::core::ffi::c_int,
-    pub zstream: zval,
-    pub std: zend_object,
-}
+pub type php_socket = php_zend_layout::PhpSocket<zval, PHP_SOCKET, zend_object>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct err_s {

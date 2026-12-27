@@ -848,15 +848,7 @@ pub type apply_func_arg_t =
     Option<unsafe extern "C" fn(*mut zval, *mut ::core::ffi::c_void) -> ::core::ffi::c_int>;
 pub type bucket_compare_func_t =
     Option<unsafe extern "C" fn(*mut Bucket, *mut Bucket) -> ::core::ffi::c_int>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ast_list {
-    pub kind: zend_ast_kind,
-    pub attr: zend_ast_attr,
-    pub lineno: uint32_t,
-    pub children: uint32_t,
-    pub child: [*mut zend_ast; 1],
-}
+pub type _zend_ast_list = php_zend_layout::ZendAstList<zend_ast_kind, zend_ast_attr, zend_ast>;
 pub type zend_ast_list = _zend_ast_list;
 pub type sigjmp_buf = [__jmp_buf_tag; 1];
 pub type __jmp_buf_tag = php_zend_layout::JmpBufTag;
@@ -938,12 +930,7 @@ pub type zend_ini_parser_cb_t = Option<
     ) -> (),
 >;
 pub type zend_function_entry = _zend_function_entry;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zend_error_handling {
-    pub handling: zend_error_handling_t,
-    pub exception: *mut zend_class_entry,
-}
+pub type zend_error_handling = php_zend_layout::ZendErrorHandling<zend_error_handling_t, zend_class_entry>;
 pub type _zend_class_constant = php_zend_layout::ZendClassConstant<zval, zend_string, HashTable, zend_class_entry, zend_type>;
 pub type zend_class_constant = _zend_class_constant;
 #[derive(Copy, Clone)]

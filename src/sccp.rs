@@ -620,29 +620,9 @@ pub type zend_ssa_var_info = _zend_ssa_var_info;
 pub type _zend_ssa = php_zend_layout::ZendSsa<zend_cfg, zend_ssa_block, zend_ssa_op, zend_ssa_var, zend_ssa_var_info>;
 pub type zend_ssa = _zend_ssa;
 pub type zend_call_info = _zend_call_info;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_call_info {
-    pub caller_op_array: *mut zend_op_array,
-    pub caller_init_opline: *mut zend_op,
-    pub caller_call_opline: *mut zend_op,
-    pub callee_func: *mut zend_function,
-    pub next_caller: *mut zend_call_info,
-    pub next_callee: *mut zend_call_info,
-    pub recursive: bool,
-    pub send_unpack: bool,
-    pub named_args: bool,
-    pub is_prototype: bool,
-    pub is_frameless: bool,
-    pub num_args: ::core::ffi::c_int,
-    pub arg_info: [zend_send_arg_info; 1],
-}
+pub type _zend_call_info = php_zend_layout::ZendCallInfo<zend_op_array, zend_op, zend_function, zend_send_arg_info>;
 pub type zend_send_arg_info = _zend_send_arg_info;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_send_arg_info {
-    pub opline: *mut zend_op,
-}
+pub type _zend_send_arg_info = php_zend_layout::ZendSendArgInfo<zend_op>;
 pub type _zend_optimizer_ctx = php_zend_layout::ZendOptimizerCtx<HashTable, zend_arena, zend_script>;
 pub type zend_optimizer_ctx = _zend_optimizer_ctx;
 pub type sccp_ctx = _sccp_ctx;

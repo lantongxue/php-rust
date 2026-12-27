@@ -565,17 +565,7 @@ pub const _ISdigit: C2RustUnnamed_16 = 2048;
 pub const _ISalpha: C2RustUnnamed_16 = 1024;
 pub const _ISlower: C2RustUnnamed_16 = 512;
 pub const _ISupper: C2RustUnnamed_16 = 256;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct passwd {
-    pub pw_name: *mut ::core::ffi::c_char,
-    pub pw_passwd: *mut ::core::ffi::c_char,
-    pub pw_uid: __uid_t,
-    pub pw_gid: __gid_t,
-    pub pw_gecos: *mut ::core::ffi::c_char,
-    pub pw_dir: *mut ::core::ffi::c_char,
-    pub pw_shell: *mut ::core::ffi::c_char,
-}
+pub type passwd = php_zend_layout::Passwd<__uid_t, __gid_t>;
 pub type _php_stream = php_zend_layout::PhpStream<zval, zend_resource, zend_string, ssize_t>;
 pub type php_stream_wrapper = _php_stream_wrapper;
 pub type _php_stream_wrapper = php_zend_layout::PhpStreamWrapper<zval, zend_resource, zend_string, ssize_t>;
@@ -633,12 +623,7 @@ pub struct C2RustUnnamed_17 {
 }
 pub type sapi_headers_struct = php_zend_layout::SapiHeaders<zend_llist>;
 pub type cwd_state = _cwd_state;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _cwd_state {
-    pub cwd: *mut ::core::ffi::c_char,
-    pub cwd_length: size_t,
-}
+pub type _cwd_state = php_zend_layout::CwdState;
 pub type verify_path_func = Option<unsafe extern "C" fn(*const cwd_state) -> ::core::ffi::c_int>;
 pub const SIZE_MAX: ::core::ffi::c_ulong = 18446744073709551615 as ::core::ffi::c_ulong;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;

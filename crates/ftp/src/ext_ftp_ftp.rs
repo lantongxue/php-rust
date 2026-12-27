@@ -50,10 +50,7 @@ pub struct sockaddr_at {
 pub struct ssl_st {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct ssl_ctx_st {
-    _private: [u8; 0],
-}
+pub type ssl_ctx_st = php_zend_layout::SslCtxSt;
 #[repr(C)]
 pub struct ssl_method_st {
     _private: [u8; 0],

@@ -2165,67 +2165,7 @@ pub struct _zend_redis_globals {
 }
 pub type zend_redis_globals = _zend_redis_globals;
 pub type ps_module = ps_module_struct;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct ps_module_struct {
-    pub s_name: *const ::core::ffi::c_char,
-    pub s_open: Option<
-        unsafe extern "C" fn(
-            *mut *mut ::core::ffi::c_void,
-            *const ::core::ffi::c_char,
-            *const ::core::ffi::c_char,
-        ) -> zend_result,
-    >,
-    pub s_close: Option<
-        unsafe extern "C" fn(*mut *mut ::core::ffi::c_void) -> zend_result,
-    >,
-    pub s_read: Option<
-        unsafe extern "C" fn(
-            *mut *mut ::core::ffi::c_void,
-            *mut zend_string,
-            *mut *mut zend_string,
-            zend_long,
-        ) -> zend_result,
-    >,
-    pub s_write: Option<
-        unsafe extern "C" fn(
-            *mut *mut ::core::ffi::c_void,
-            *mut zend_string,
-            *mut zend_string,
-            zend_long,
-        ) -> zend_result,
-    >,
-    pub s_destroy: Option<
-        unsafe extern "C" fn(
-            *mut *mut ::core::ffi::c_void,
-            *mut zend_string,
-        ) -> zend_result,
-    >,
-    pub s_gc: Option<
-        unsafe extern "C" fn(
-            *mut *mut ::core::ffi::c_void,
-            zend_long,
-            *mut zend_long,
-        ) -> zend_long,
-    >,
-    pub s_create_sid: Option<
-        unsafe extern "C" fn(*mut *mut ::core::ffi::c_void) -> *mut zend_string,
-    >,
-    pub s_validate_sid: Option<
-        unsafe extern "C" fn(
-            *mut *mut ::core::ffi::c_void,
-            *mut zend_string,
-        ) -> zend_result,
-    >,
-    pub s_update_timestamp: Option<
-        unsafe extern "C" fn(
-            *mut *mut ::core::ffi::c_void,
-            *mut zend_string,
-            *mut zend_string,
-            zend_long,
-        ) -> zend_result,
-    >,
-}
+pub type ps_module_struct = php_zend_layout::PsModuleStruct<zend_string, zend_result>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct redisBlessScan {
@@ -2333,16 +2273,7 @@ pub struct redisSlotRange {
 pub type zend_attribute = _zend_attribute;
 pub type _zend_attribute = php_zend_layout::ZendAttribute<zend_string, zend_attribute_arg>;
 pub type zend_attribute_arg = php_zend_layout::ZendAttributeArg<zend_string, zval>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct RedisCmd {
-    pub redis_sock: *mut RedisSock,
-    pub slot: ::core::ffi::c_short,
-    pub s: smart_string,
-    pub ctx: RedisCmdCtx,
-    pub argc: uint32_t,
-    pub head: *mut ::core::ffi::c_char,
-}
+pub type RedisCmd = php_zend_layout::Rediscmd<RedisSock, smart_string, RedisCmdCtx>;
 pub type redis_kw_cmd_cb = unsafe extern "C" fn(
     *mut zend_execute_data,
     *mut zval,

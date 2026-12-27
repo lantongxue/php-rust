@@ -1485,18 +1485,7 @@ pub struct php_uri_internal {
     pub parser: *const php_uri_parser,
     pub uri: *mut ::core::ffi::c_void,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_uri {
-    pub scheme: *mut zend_string,
-    pub user: *mut zend_string,
-    pub password: *mut zend_string,
-    pub host: *mut zend_string,
-    pub port: zend_long,
-    pub path: *mut zend_string,
-    pub query: *mut zend_string,
-    pub fragment: *mut zend_string,
-}
+pub type php_uri = php_zend_layout::PhpUri<zend_string>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct bug79096 {

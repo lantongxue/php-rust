@@ -719,12 +719,7 @@ pub type smart_str = php_zend_layout::SmartStr<zend_string>;
 pub type zend_error_handling_t = ::core::ffi::c_uint;
 pub const EH_THROW: zend_error_handling_t = 1;
 pub const EH_NORMAL: zend_error_handling_t = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zend_error_handling {
-    pub handling: zend_error_handling_t,
-    pub exception: *mut zend_class_entry,
-}
+pub type zend_error_handling = php_zend_layout::ZendErrorHandling<zend_error_handling_t, zend_class_entry>;
 pub type _zend_lazy_objects_store = php_zend_layout::ZendLazyObjectsStore<HashTable>;
 pub type zend_lazy_objects_store = _zend_lazy_objects_store;
 pub type _zend_fcall_info = php_zend_layout::ZendFcallInfo<zval, zend_object, HashTable>;

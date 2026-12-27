@@ -151,17 +151,7 @@ pub const PRIO_PGRP: __priority_which = 1;
 pub const PRIO_PROCESS: __priority_which = 0;
 pub type __rlimit_resource_t = __rlimit_resource;
 pub type __priority_which_t = __priority_which;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct passwd {
-    pub pw_name: *mut ::core::ffi::c_char,
-    pub pw_passwd: *mut ::core::ffi::c_char,
-    pub pw_uid: __uid_t,
-    pub pw_gid: __gid_t,
-    pub pw_gecos: *mut ::core::ffi::c_char,
-    pub pw_dir: *mut ::core::ffi::c_char,
-    pub pw_shell: *mut ::core::ffi::c_char,
-}
+pub type passwd = php_zend_layout::Passwd<__uid_t, __gid_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct group {

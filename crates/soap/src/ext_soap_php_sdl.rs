@@ -711,18 +711,7 @@ pub type php_stream_notification_func = Option<
         *mut ::core::ffi::c_void,
     ) -> (),
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct PHP_MD5_CTX {
-    pub lo: uint32_t,
-    pub hi: uint32_t,
-    pub a: uint32_t,
-    pub b: uint32_t,
-    pub c: uint32_t,
-    pub d: uint32_t,
-    pub buffer: [::core::ffi::c_uchar; 64],
-    pub block: [uint32_t; 16],
-}
+pub type PHP_MD5_CTX = php_zend_layout::PhpMd5Ctx;
 pub type hostent = php_zend_layout::Hostent;
 pub type php_file_globals = php_zend_layout::PhpFileGlobals<HashTable, php_stream_context, hostent>;
 pub type xmlChar = ::core::ffi::c_uchar;

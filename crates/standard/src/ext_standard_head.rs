@@ -548,13 +548,7 @@ pub struct C2RustUnnamed_15 {
     pub value: zend_long,
 }
 pub type sapi_headers_struct = php_zend_layout::SapiHeaders<zend_llist>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct sapi_header_line {
-    pub line: *const ::core::ffi::c_char,
-    pub line_len: size_t,
-    pub c2rust_unnamed: C2RustUnnamed_16,
-}
+pub type sapi_header_line = php_zend_layout::SapiHeaderLine<C2RustUnnamed_16>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_16 {

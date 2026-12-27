@@ -20,10 +20,7 @@ pub struct evdns_base {
 pub struct ssl_st {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct ssl_ctx_st {
-    _private: [u8; 0],
-}
+pub type ssl_ctx_st = php_zend_layout::SslCtxSt;
 #[repr(C)]
 pub struct ssl_cipher_st {
     _private: [u8; 0],
@@ -604,16 +601,7 @@ pub struct _php_event_callback_t {
     pub fci_cache: zend_fcall_info_cache,
 }
 pub type php_event_callback_t = _php_event_callback_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_event_base_t {
-    pub base: *mut event_base,
-    pub deferred: *mut event_base,
-    pub bound_events: ::core::ffi::c_uint,
-    pub internal: zend_bool,
-    pub prop_handler: *mut HashTable,
-    pub zo: zend_object,
-}
+pub type _php_event_base_t = php_zend_layout::PhpEventBase<HashTable, event_base, zend_object>;
 pub type php_event_base_t = _php_event_base_t;
 #[derive(Copy, Clone)]
 #[repr(C)]

@@ -351,18 +351,7 @@ pub type php_hash_init_func_t =
     Option<unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut HashTable) -> ()>;
 pub type PHP_MD2_CTX = php_hash_algorithms::md2::Md2Context;
 pub type PHP_MD4_CTX = php_hash_algorithms::md4::Md4Context;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct PHP_MD5_CTX {
-    pub lo: uint32_t,
-    pub hi: uint32_t,
-    pub a: uint32_t,
-    pub b: uint32_t,
-    pub c: uint32_t,
-    pub d: uint32_t,
-    pub buffer: [::core::ffi::c_uchar; 64],
-    pub block: [uint32_t; 16],
-}
+pub type PHP_MD5_CTX = php_zend_layout::PhpMd5Ctx;
 pub const PHP_HASH_SERIALIZE_MAGIC_SPEC: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 #[no_mangle]
 pub static mut php_hash_md5_ops: php_hash_ops = _php_hash_ops {

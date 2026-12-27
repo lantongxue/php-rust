@@ -665,16 +665,7 @@ pub struct redis_object {
     pub sock: *mut RedisSock,
     pub std: zend_object,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct RedisCmd {
-    pub redis_sock: *mut RedisSock,
-    pub slot: ::core::ffi::c_short,
-    pub s: smart_string,
-    pub ctx: RedisCmdCtx,
-    pub argc: uint32_t,
-    pub head: *mut ::core::ffi::c_char,
-}
+pub type RedisCmd = php_zend_layout::Rediscmd<RedisSock, smart_string, RedisCmdCtx>;
 pub type redis_kw_cmd_cb = unsafe extern "C" fn(
     *mut zend_execute_data,
     *mut zval,

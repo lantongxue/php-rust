@@ -2121,35 +2121,12 @@ pub struct st_mysqlnd_debug_methods {
     pub free_handle: Option<unsafe extern "C" fn(*mut MYSQLND_DEBUG) -> enum_func_status>,
 }
 pub type MYSQLND_DEBUG = st_mysqlnd_debug;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_mysqlnd_globals {
-    pub debug: *mut ::core::ffi::c_char,
-    pub trace_alloc_settings: *mut ::core::ffi::c_char,
-    pub dbg: *mut MYSQLND_DEBUG,
-    pub trace_alloc: *mut MYSQLND_DEBUG,
-    pub net_cmd_buffer_size: zend_long,
-    pub net_read_buffer_size: zend_long,
-    pub log_mask: zend_long,
-    pub net_read_timeout: zend_long,
-    pub mempool_default_size: zend_long,
-    pub sha256_server_public_key: *mut ::core::ffi::c_char,
-    pub collect_statistics: bool,
-    pub collect_memory_statistics: bool,
-}
+pub type _zend_mysqlnd_globals = php_zend_layout::ZendMysqlndGlobals<MYSQLND_DEBUG>;
 pub type zend_mysqlnd_globals = _zend_mysqlnd_globals;
 pub type st_mysqlnd_allocator_methods = php_zend_layout::StMysqlndAllocatorMethods;
 pub type php_socket_t = ::core::ffi::c_int;
 pub type php_netstream_data_t = _php_netstream_data_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_netstream_data_t {
-    pub socket: php_socket_t,
-    pub is_blocked: bool,
-    pub timeout_event: bool,
-    pub timeout: timeval,
-    pub ownsize: size_t,
-}
+pub type _php_netstream_data_t = php_zend_layout::PhpNetstreamData<php_socket_t, timeval>;
 pub const IPPROTO_TCP: C2RustUnnamed_18 = 6;
 pub type C2RustUnnamed_18 = ::core::ffi::c_uint;
 pub const IPPROTO_MAX: C2RustUnnamed_18 = 263;
