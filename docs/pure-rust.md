@@ -3862,3 +3862,41 @@ layout 别名 + PhpStream ssize_t 守卫 + tree 锚点
 守卫）；xdebug 中型族（globals/settings/path/func/
 profile/coverage/debugger 各约 30）/ _zend_object_handlers
 锚点评估。standard offset 下一片 200。
+
+### 第 80 轮（2026-12-27）
+无合并：主线仍 R629 9b9f282b，无 R630+ 可合，
+零落后、领先 860。5 批副本别名化：
+b1 xdebug 中型族 31 型×30=930 处入 zend-layout
+（5546a550；con/remote_handler 环 Self 构造、
+function_stack_entry bitfield impl 移入 layout、
+library_globals opcode_multi_handlers Self 误替修正）；
+b2 mysqlnd 族 47 型中 28 型别名、19 型因 func_*
+类型别名回指父类型成环保留锚点（d2f5a094）；
+b3 mbstring/sapi/fiber/script/file_globals/pdo_scanner/
+libxml_node_ptr/bc 13 型别名、_mbfl_convert_filter 与
+_zend_fiber_context 锚点（分 2 段至 6b4db6e2）；
+b4 lexbor css 族 30 型中 25 型别名、5 型锚点入
+lexbor-layout（e0a59e88）；
+b5 pdo/uri/libc（sigaction/tm/sockaddr/in_addr 等）/
+hash/basic_globals/smart_string 24 型别名、7 型锚点
+（分 2 段至 cd5bc054）。
+验证：zend-type-core 单测 239、zend-layout 15、
+lexbor-layout 2、xml-layout 1；各批 oracle 冒烟
+逐字节一致；standard offset200/240 40 过、
+offset280/320 39 过/1 跳、offset360 40 过，
+双边一致 Rust 独有失败 0；php -m Rust 79 行差仅
+oracle 缺 PECL。构建 7–213 秒、等锁 0；
+sccache 不开。VPS 剩 17G、target 1.9G。
+插曲：b2 验证重试 14 次为 smoke2.php 缺失（非等锁，
+期间构建 BUILD_EXIT=0）；服务重启丢排他锁后
+重获并验 HELD、树完整续验；直跑 VPS 构建 ssh
+255 两次、进程在 VPS 继续完成后续验。
+度量（grep -raIo 出现次数）：unsafe 92,904→91,277、
+extern "C" 89,882→88,255、*mut 430,200→423,056
+（下降为副本删除）；forbid crate 15 个，
+crate 总数 93。尚未真正纯 Rust，不假装已纯。
+下一步：批次边界合并 R630+（已到期；新文件补
+layout 别名 + PhpStream ssize_t 守卫 + tree 锚点
+守卫）；mysqlnd packet 族（2 变体）/phpdbg 族/
+fpm 族/_zend_object_handlers 锚点评估。
+standard offset 下一片 400。
