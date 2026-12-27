@@ -238,12 +238,7 @@ pub union C2RustUnnamed_1 {
     pub s: [::core::ffi::c_char; 4],
     pub u: uint32_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_2 {
-    pub v: uint32_t,
-    pub n: *const ::core::ffi::c_char,
-}
+pub type C2RustUnnamed_2 = php_zend_layout::C2rustunnamed2V9;
 pub const UINT32_MAX: ::core::ffi::c_uint = 4294967295 as ::core::ffi::c_uint;
 pub const SEEK_SET: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[used]

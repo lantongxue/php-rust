@@ -624,12 +624,7 @@ pub type lxb_css_property_word_break_t = php_lexbor_layout::LxbCssPropertyWordBr
 pub type lxb_css_word_break_type_t = ::core::ffi::c_uint;
 pub type lxb_css_value_number_length_t = lxb_css_property_tab_size_t;
 pub type lxb_css_property_tab_size_t = php_lexbor_layout::LxbCssPropertyTabSize<C2RustUnnamed_8, lxb_css_value_type_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_8 {
-    pub number: lxb_css_value_number_t,
-    pub length: lxb_css_value_length_t,
-}
+pub type C2RustUnnamed_8 = php_zend_layout::C2rustunnamed8V2<lxb_css_value_number_t, lxb_css_value_length_t>;
 pub type lxb_css_property_white_space_t = php_lexbor_layout::LxbCssPropertyWhiteSpace<lxb_css_white_space_type_t>;
 pub type lxb_css_white_space_type_t = ::core::ffi::c_uint;
 pub type lxb_css_property_text_indent_t = php_lexbor_layout::LxbCssPropertyTextIndent<lxb_css_value_length_percentage_t, lxb_css_text_indent_type_t>;

@@ -57,12 +57,7 @@ pub struct C2RustUnnamed_8 {
     pub si_overrun: ::core::ffi::c_int,
     pub si_sigval: __sigval_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_9 {
-    pub si_pid: __pid_t,
-    pub si_uid: __uid_t,
-}
+pub type C2RustUnnamed_9 = php_zend_layout::C2rustunnamed9V2<__pid_t, __uid_t>;
 pub type _zend_signal_entry_t = php_zend_layout::ZendSignalEntry;
 pub type zend_signal_entry_t = _zend_signal_entry_t;
 pub type _zend_signal_t = php_zend_layout::ZendSignal<siginfo_t>;

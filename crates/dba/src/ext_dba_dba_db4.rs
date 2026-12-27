@@ -3609,11 +3609,7 @@ pub struct __db_compact {
 pub type C2RustUnnamed_23 = php_zend_layout::C2rustunnamed23V8<__db>;
 pub type C2RustUnnamed_24 = php_zend_layout::C2rustunnamed24V5<__db_foreign_info>;
 pub type C2RustUnnamed_25 = php_zend_layout::C2rustunnamed25V5<__db>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_26 {
-    pub lh_first: *mut __db,
-}
+pub type C2RustUnnamed_26 = php_zend_layout::C2rustunnamed26V4<__db>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct __cq_jq {

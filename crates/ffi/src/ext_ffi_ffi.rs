@@ -1236,12 +1236,7 @@ pub struct ffi_closure {
     >,
     pub user_data: *mut ::core::ffi::c_void,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_23 {
-    pub tramp: [::core::ffi::c_char; 32],
-    pub ftramp: *mut ::core::ffi::c_void,
-}
+pub type C2RustUnnamed_23 = php_zend_layout::C2rustunnamed23V9;
 pub type ffi_arg = ::core::ffi::c_ulong;
 pub type zend_ffi_cdata_iterator = _zend_ffi_cdata_iterator;
 #[derive(Copy, Clone)]
@@ -1295,12 +1290,7 @@ pub struct _zend_ffi_val {
     pub c2rust_unnamed: C2RustUnnamed_24,
 }
 pub type C2RustUnnamed_24 = php_zend_layout::C2rustunnamed24V6<C2RustUnnamed_25, zend_ffi_double>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_25 {
-    pub str_0: *const ::core::ffi::c_char,
-    pub len: size_t,
-}
+pub type C2RustUnnamed_25 = php_zend_layout::C2rustunnamed25V6;
 pub type zend_ffi_val = _zend_ffi_val;
 pub const attr_unsupported: C2RustUnnamed_27 = 19;
 pub const attr_gcc_struct: C2RustUnnamed_27 = 10;

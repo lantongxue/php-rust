@@ -1231,12 +1231,7 @@ pub struct xclaimOptions {
     pub force: ::core::ffi::c_int,
     pub justid: ::core::ffi::c_int,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_24 {
-    pub type_0: *const ::core::ffi::c_char,
-    pub time: int64_t,
-}
+pub type C2RustUnnamed_24 = php_zend_layout::C2rustunnamed24V8;
 pub const REDIS_LMOVEM_MOVE_OBO: redisLmovemMoveType = 1;
 pub type redisLmovemMoveType = ::core::ffi::c_uint;
 pub const REDIS_LMOVEM_MOVE_BULK: redisLmovemMoveType = 2;

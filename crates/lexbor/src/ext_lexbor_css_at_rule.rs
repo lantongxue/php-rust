@@ -585,16 +585,7 @@ pub struct lxb_css_rule_at {
     pub prelude_begin: size_t,
     pub prelude_end: size_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_1 {
-    pub undef: *mut lxb_css_at_rule__undef_t,
-    pub custom: *mut lxb_css_at_rule__custom_t,
-    pub font_face: *mut lxb_css_at_rule_font_face_t,
-    pub media: *mut lxb_css_at_rule_media_t,
-    pub ns: *mut lxb_css_at_rule_namespace_t,
-    pub user: *mut ::core::ffi::c_void,
-}
+pub type C2RustUnnamed_1 = php_zend_layout::C2rustunnamed1V9<lxb_css_at_rule__undef_t, lxb_css_at_rule__custom_t, lxb_css_at_rule_font_face_t, lxb_css_at_rule_media_t, lxb_css_at_rule_namespace_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct lxb_css_at_rule_namespace_t {
