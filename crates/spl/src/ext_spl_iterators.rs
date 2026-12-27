@@ -868,12 +868,7 @@ pub const REGIT_MODE_SPLIT: regex_mode = 3;
 pub const REGIT_MODE_ALL_MATCHES: regex_mode = 2;
 pub const REGIT_MODE_GET_MATCH: regex_mode = 1;
 pub const REGIT_MODE_MATCH: regex_mode = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_17 {
-    pub zarrayit: zval,
-    pub iterator: *mut zend_object_iterator,
-}
+pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V43<zval, zend_object_iterator>;
 pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V30<zend_string, zval>;
 pub type C2RustUnnamed_19 = php_zend_layout::C2rustunnamed19V24;
 pub type dual_it_type = ::core::ffi::c_int;

@@ -406,11 +406,7 @@ pub struct ifreq {
     pub ifr_ifru: C2RustUnnamed_15,
 }
 pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V37<sockaddr, ifmap, __caddr_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_16 {
-    pub ifrn_name: [::core::ffi::c_char; 16],
-}
+pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V44;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct ifconf {

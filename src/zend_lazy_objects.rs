@@ -462,12 +462,7 @@ pub struct _zend_lazy_object_info {
     pub flags: zend_lazy_object_flags_t,
     pub lazy_properties_count: ::core::ffi::c_int,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_15 {
-    pub initializer: C2RustUnnamed_16,
-    pub instance: *mut zend_object,
-}
+pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V44<C2RustUnnamed_16, zend_object>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct C2RustUnnamed_16 {
