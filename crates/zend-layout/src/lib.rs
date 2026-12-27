@@ -11073,3 +11073,42 @@ impl<Sighandler: Copy, Siginfo> Clone for C2rustunnamed9<Sighandler, Siginfo> {
         *self
     }
 }
+
+/// C2RustUnnamed_15 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed15V3<FuncAuthPluginGetAuthData, FuncAuthPluginHandleServerResponse> {
+    pub get_auth_data: FuncAuthPluginGetAuthData,
+    pub handle_server_response: FuncAuthPluginHandleServerResponse,
+}
+impl<FuncAuthPluginGetAuthData: Copy, FuncAuthPluginHandleServerResponse: Copy> Copy for C2rustunnamed15V3<FuncAuthPluginGetAuthData, FuncAuthPluginHandleServerResponse> {}
+impl<FuncAuthPluginGetAuthData: Copy, FuncAuthPluginHandleServerResponse: Copy> Clone for C2rustunnamed15V3<FuncAuthPluginGetAuthData, FuncAuthPluginHandleServerResponse> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed16V3<ZendFcallInfoCache> {
+    pub fcc: ZendFcallInfoCache,
+}
+impl<ZendFcallInfoCache: Copy> Copy for C2rustunnamed16V3<ZendFcallInfoCache> {}
+impl<ZendFcallInfoCache: Copy> Clone for C2rustunnamed16V3<ZendFcallInfoCache> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed17V3<Zv, ZendObject> {
+    pub next_slot: core::ffi::c_int,
+    pub obj_ptr: [*mut ZendObject; 8],
+    pub stack_trace: [Zv; 8],
+}
+impl<Zv: Copy, ZendObject> Copy for C2rustunnamed17V3<Zv, ZendObject> {}
+impl<Zv: Copy, ZendObject> Clone for C2rustunnamed17V3<Zv, ZendObject> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

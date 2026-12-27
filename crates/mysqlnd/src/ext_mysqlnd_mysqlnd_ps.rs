@@ -976,12 +976,7 @@ pub struct st_mysqlnd_authentication_plugin {
     pub plugin_header: st_mysqlnd_plugin_header,
     pub methods: C2RustUnnamed_15,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_15 {
-    pub get_auth_data: func_auth_plugin__get_auth_data,
-    pub handle_server_response: func_auth_plugin__handle_server_response,
-}
+pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V3<func_auth_plugin__get_auth_data, func_auth_plugin__handle_server_response>;
 pub type func_auth_plugin__handle_server_response = Option<
     unsafe extern "C" fn(
         *mut st_mysqlnd_authentication_plugin,
