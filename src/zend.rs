@@ -1083,12 +1083,7 @@ pub type zend_stream_closer_t = Option<unsafe extern "C" fn(*mut ::core::ffi::c_
 pub type _zend_stream = php_zend_layout::ZendStream;
 pub type zend_stream = _zend_stream;
 pub type _zend_file_handle = php_zend_layout::ZendFileHandle<C2RustUnnamed_16, zend_string>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_16 {
-    pub fp: *mut FILE,
-    pub stream: zend_stream,
-}
+pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V7<FILE, zend_stream>;
 pub type zend_file_handle = _zend_file_handle;
 pub type smart_str = php_zend_layout::SmartStr<zend_string>;
 pub type smart_string = php_zend_layout::SmartString;

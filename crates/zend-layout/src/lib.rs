@@ -11915,3 +11915,43 @@ impl<File, Gzfile: Copy> Clone for C2rustunnamed22V6<File, Gzfile> {
         *self
     }
 }
+
+/// C2RustUnnamed_15 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed15V7 {
+    pub __u6_addr8: [u8; 16],
+    pub __u6_addr16: [u16; 8],
+    pub __u6_addr32: [u32; 4],
+}
+impl Copy for C2rustunnamed15V7 {}
+impl Clone for C2rustunnamed15V7 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed16V7<File, ZendStream: Copy> {
+    pub fp: *mut File,
+    pub stream: ZendStream,
+}
+impl<File, ZendStream: Copy> Copy for C2rustunnamed16V7<File, ZendStream> {}
+impl<File, ZendStream: Copy> Clone for C2rustunnamed16V7<File, ZendStream> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed17V7 {
+    pub set: bool,
+    pub value: i64,
+}
+impl Copy for C2rustunnamed17V7 {}
+impl Clone for C2rustunnamed17V7 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

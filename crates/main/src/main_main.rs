@@ -1067,12 +1067,7 @@ pub const ZEND_HANDLE_FILENAME: C2RustUnnamed_15 = 0;
 pub type _zend_stream = php_zend_layout::ZendStream;
 pub type zend_stream = _zend_stream;
 pub type _zend_file_handle = php_zend_layout::ZendFileHandle<C2RustUnnamed_16, zend_string>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_16 {
-    pub fp: *mut FILE,
-    pub stream: zend_stream,
-}
+pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V7<FILE, zend_stream>;
 pub type zend_file_handle = _zend_file_handle;
 pub type zend_stat_t = stat;
 pub type smart_str = php_zend_layout::SmartStr<zend_string>;
@@ -1291,12 +1286,7 @@ pub type _php_stream_ops = php_zend_layout::PhpStreamOps<zval, zend_resource, ze
 pub type sapi_globals_struct = _sapi_globals_struct;
 pub type _sapi_globals_struct = php_zend_layout::SapiGlobals<sapi_request_info, sapi_headers_struct, zend_stat_t, HashTable, zval, zend_fcall_info_cache, sapi_request_parse_body_context>;
 pub type sapi_request_parse_body_context = php_zend_layout::SapiRequestParseBodyContext<C2RustUnnamed_17>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_17 {
-    pub set: bool,
-    pub value: zend_long,
-}
+pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V7;
 pub type _cwd_state = php_zend_layout::CwdState;
 pub type cwd_state = _cwd_state;
 #[derive(Copy, Clone)]

@@ -1907,12 +1907,7 @@ pub const SAPI_HEADER_REPLACE: sapi_header_op_enum = 0;
 pub type sapi_module_struct = _sapi_module_struct;
 pub type sapi_request_info = php_zend_layout::SapiRequestInfo<_php_stream, sapi_post_entry>;
 pub type sapi_request_parse_body_context = php_zend_layout::SapiRequestParseBodyContext<C2RustUnnamed_17>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_17 {
-    pub set: bool,
-    pub value: zend_long,
-}
+pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V7;
 pub type _sapi_globals_struct = php_zend_layout::SapiGlobals<sapi_request_info, sapi_headers_struct, zend_stat_t, HashTable, zval, zend_fcall_info_cache, sapi_request_parse_body_context>;
 pub type sapi_globals_struct = _sapi_globals_struct;
 pub type C2RustUnnamed_18 = ::core::ffi::c_uint;
