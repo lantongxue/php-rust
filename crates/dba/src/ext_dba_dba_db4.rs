@@ -3376,12 +3376,7 @@ pub struct __db_mpoolfile {
     pub flags: u_int32_t,
 }
 pub type MPOOLFILE = __mpoolfile;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_17 {
-    pub tqe_next: *mut __db_mpoolfile,
-    pub tqe_prev: *mut *mut __db_mpoolfile,
-}
+pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V21<__db_mpoolfile>;
 pub type DB_FH = __fh_t;
 pub type DB_LOG_VERIFY_CONFIG = __db_logvrfy_config;
 #[derive(Copy, Clone)]

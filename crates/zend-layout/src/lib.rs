@@ -18814,3 +18814,70 @@ impl<Asn1OctetString, Pkcs7Signed, Pkcs7Envelope, Pkcs7SignEnvelope, Pkcs7Digest
         *self
     }
 }
+
+/// C2RustUnnamed_15 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed15V22<Zv: Copy, ZnodeOp: Copy> {
+    pub op: ZnodeOp,
+    pub constant: Zv,
+}
+impl<Zv: Copy, ZnodeOp: Copy> Copy for C2rustunnamed15V22<Zv, ZnodeOp> {}
+impl<Zv: Copy, ZnodeOp: Copy> Clone for C2rustunnamed15V22<Zv, ZnodeOp> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed16V22<Un1: Copy, Un2: Copy, ZendObject> {
+    pub column: core::ffi::c_int,
+    pub cls: Un1,
+    pub func: Un2,
+    pub into: *mut ZendObject,
+}
+impl<Un1: Copy, Un2: Copy, ZendObject> Copy for C2rustunnamed16V22<Un1, Un2, ZendObject> {}
+impl<Un1: Copy, Un2: Copy, ZendObject> Clone for C2rustunnamed16V22<Un1, Un2, ZendObject> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed17V21<DbMpoolfile> {
+    pub tqe_next: *mut DbMpoolfile,
+    pub tqe_prev: *mut *mut DbMpoolfile,
+}
+impl<DbMpoolfile> Copy for C2rustunnamed17V21<DbMpoolfile> {}
+impl<DbMpoolfile> Clone for C2rustunnamed17V21<DbMpoolfile> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_18 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed18V21 {
+    pub val: [core::ffi::c_char; 27],
+    pub align: core::ffi::c_double,
+}
+impl Copy for C2rustunnamed18V21 {}
+impl Clone for C2rustunnamed18V21 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_19 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed19V21 {
+    pub i: u64,
+    pub f: core::ffi::c_double,
+}
+impl Copy for C2rustunnamed19V21 {}
+impl Clone for C2rustunnamed19V21 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

@@ -969,12 +969,7 @@ pub struct _znode {
     pub flag: uint8_t,
     pub u: C2RustUnnamed_15,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_15 {
-    pub op: znode_op,
-    pub constant: zval,
-}
+pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V22<zval, znode_op>;
 pub type znode = _znode;
 #[derive(Copy, Clone)]
 #[repr(C)]

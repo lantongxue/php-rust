@@ -674,14 +674,7 @@ impl _pdo_stmt_t {
         self.executed_in_fetch_supports_placeholders_in_param_event_execute_incomplete_reserved = bits.to_le_bytes();
     }
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_16 {
-    pub column: ::core::ffi::c_int,
-    pub cls: C2RustUnnamed_18,
-    pub func: C2RustUnnamed_17,
-    pub into: *mut zend_object,
-}
+pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V22<C2RustUnnamed_18, C2RustUnnamed_17, zend_object>;
 pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V15<zend_fcall_info_cache>;
 pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V12<HashTable, zend_class_entry>;
 pub type pdo_fetch_type = ::core::ffi::c_uint;

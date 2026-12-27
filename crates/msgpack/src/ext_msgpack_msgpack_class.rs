@@ -601,12 +601,7 @@ pub struct msgpack_unpack_context {
     pub top: ::core::ffi::c_uint,
     pub stack: [msgpack_unpack_stack; 1024],
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_19 {
-    pub i: uint64_t,
-    pub f: ::core::ffi::c_double,
-}
+pub type C2RustUnnamed_19 = php_zend_layout::C2rustunnamed19V21;
 pub type C2RustUnnamed_20 = php_zend_layout::C2rustunnamed20V15;
 pub type msgpack_unpack_t = msgpack_unpack_context;
 #[derive(Copy, Clone)]
