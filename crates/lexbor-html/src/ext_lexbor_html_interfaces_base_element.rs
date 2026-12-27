@@ -6,20 +6,11 @@
     unused_assignments,
     unused_mut
 )]
-#[repr(C)]
-pub struct lxb_html_tree {
-    pub _unused: [u8; 0],
-}
+pub type lxb_html_tree = php_lexbor_layout::LxbHtmlTreeOpaque;
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 pub type lxb_dom_document_type = php_lexbor_layout::LxbDomDocumentTypeOpaque;
-#[repr(C)]
-pub struct lxb_html_body_element {
-    pub _unused: [u8; 0],
-}
-#[repr(C)]
-pub struct lxb_html_head_element {
-    pub _unused: [u8; 0],
-}
+pub type lxb_html_body_element = php_lexbor_layout::LxbHtmlBodyElementOpaque;
+pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElementOpaque;
 extern "C" {
     fn lexbor_mraw_calloc(
         mraw: *mut lexbor_mraw_t,
@@ -133,18 +124,7 @@ pub type lxb_dom_document_cmode_t = ::core::ffi::c_uint;
 pub const LXB_DOM_DOCUMENT_CMODE_LIMITED_QUIRKS: lxb_dom_document_cmode_t = 2;
 pub const LXB_DOM_DOCUMENT_CMODE_QUIRKS: lxb_dom_document_cmode_t = 1;
 pub const LXB_DOM_DOCUMENT_CMODE_NO_QUIRKS: lxb_dom_document_cmode_t = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_document {
-    pub dom_document: lxb_dom_document_t,
-    pub iframe_srcdoc: *mut ::core::ffi::c_void,
-    pub head: *mut lxb_html_head_element_t,
-    pub body: *mut lxb_html_body_element_t,
-    pub parse_cb: *const lxb_html_document_parse_cb_t,
-    pub done: lxb_html_document_done_cb_f,
-    pub ready_state: lxb_html_document_ready_state_t,
-    pub opt: lxb_html_document_opt_t,
-}
+pub type lxb_html_document = php_lexbor_layout::LxbHtmlDocument<lxb_dom_document_t, lxb_html_head_element_t, lxb_html_body_element_t, lxb_html_document_parse_cb_t>;
 pub type lxb_html_document_opt_t = ::core::ffi::c_uint;
 pub type lxb_html_document_ready_state_t = ::core::ffi::c_uint;
 pub const LXB_HTML_DOCUMENT_READY_STATE_COMPLETE: lxb_html_document_ready_state_t = 3;
@@ -155,12 +135,7 @@ pub type lxb_html_document_done_cb_f = Option<
     unsafe extern "C" fn(*mut lxb_html_document_t) -> lxb_status_t,
 >;
 pub type lxb_html_document_t = lxb_html_document;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_document_parse_cb_t {
-    pub script: lxb_html_document_parse_cb_f,
-    pub style: lxb_html_document_parse_cb_f,
-}
+pub type lxb_html_document_parse_cb_t = php_lexbor_layout::LxbHtmlDocumentParseCb<lxb_html_tree_t, lxb_dom_node_t>;
 pub type lxb_html_document_parse_cb_f = Option<
     unsafe extern "C" fn(*mut lxb_html_tree_t, *mut lxb_dom_node_t) -> lxb_status_t,
 >;
@@ -172,11 +147,7 @@ pub struct lxb_html_base_element {
     pub element: lxb_html_element_t,
 }
 pub type lxb_html_element_t = lxb_html_element;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_element {
-    pub element: lxb_dom_element_t,
-}
+pub type lxb_html_element = php_lexbor_layout::LxbHtmlElement<lxb_dom_element_t>;
 pub type lxb_html_base_element_t = lxb_html_base_element;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
