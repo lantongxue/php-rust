@@ -1311,13 +1311,7 @@ pub union C2RustUnnamed_18 {
     pub response_code: zend_long,
     pub header_len: size_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_19 {
-    pub error_level: ::core::ffi::c_long,
-    pub phrase: *const ::core::ffi::c_char,
-    pub directives: [*const ::core::ffi::c_char; 19],
-}
+pub type C2RustUnnamed_19 = php_zend_layout::C2rustunnamed19V19;
 #[inline]
 unsafe extern "C" fn atoll(mut __nptr: *const ::core::ffi::c_char) -> ::core::ffi::c_longlong {
     return strtoll(

@@ -18423,3 +18423,68 @@ impl Clone for ZendFunctionEntryV3 {
         *self
     }
 }
+
+/// C2RustUnnamed_15 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed15V19<Generator> {
+    pub leaf: *mut Generator,
+    pub root: *mut Generator,
+}
+impl<Generator> Copy for C2rustunnamed15V19<Generator> {}
+impl<Generator> Clone for C2rustunnamed15V19<Generator> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed16V19<FuncAuthPluginGetAuthData, FuncAuthPluginHandleServerResponse> {
+    pub get_auth_data: FuncAuthPluginGetAuthData,
+    pub handle_server_response: FuncAuthPluginHandleServerResponse,
+}
+impl<FuncAuthPluginGetAuthData: Copy, FuncAuthPluginHandleServerResponse: Copy> Copy for C2rustunnamed16V19<FuncAuthPluginGetAuthData, FuncAuthPluginHandleServerResponse> {}
+impl<FuncAuthPluginGetAuthData: Copy, FuncAuthPluginHandleServerResponse: Copy> Clone for C2rustunnamed16V19<FuncAuthPluginGetAuthData, FuncAuthPluginHandleServerResponse> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed17V19 {
+    pub no: core::ffi::c_int,
+}
+impl Copy for C2rustunnamed17V19 {}
+impl Clone for C2rustunnamed17V19 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_18 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed18V19<DbTxn> {
+    pub tqe_next: *mut DbTxn,
+    pub tqe_prev: *mut *mut DbTxn,
+}
+impl<DbTxn> Copy for C2rustunnamed18V19<DbTxn> {}
+impl<DbTxn> Clone for C2rustunnamed18V19<DbTxn> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_19 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed19V19 {
+    pub error_level: core::ffi::c_long,
+    pub phrase: *const core::ffi::c_char,
+    pub directives: [*const core::ffi::c_char; 19],
+}
+impl Copy for C2rustunnamed19V19 {}
+impl Clone for C2rustunnamed19V19 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

@@ -881,11 +881,7 @@ pub struct php_curlm {
     pub err: C2RustUnnamed_17,
     pub std: zend_object,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_17 {
-    pub no: ::core::ffi::c_int,
-}
+pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V19;
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;

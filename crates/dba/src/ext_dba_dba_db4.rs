@@ -3566,12 +3566,7 @@ pub struct __db_lock_stat {
     pub st_hash_len: u_int32_t,
     pub st_regsize: roff_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_18 {
-    pub tqe_next: *mut __db_txn,
-    pub tqe_prev: *mut *mut __db_txn,
-}
+pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V19<__db_txn>;
 pub type C2RustUnnamed_19 = php_zend_layout::C2rustunnamed19V14<__txn_logrec>;
 pub type C2RustUnnamed_20 = php_zend_layout::C2rustunnamed20V10<__txn_event>;
 #[derive(Copy, Clone)]
