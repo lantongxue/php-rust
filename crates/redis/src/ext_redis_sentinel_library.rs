@@ -525,12 +525,7 @@ pub type FailableResultCallback = Option<
         RedisCmdCtx,
     ) -> ::core::ffi::c_int,
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct redis_object {
-    pub sock: *mut RedisSock,
-    pub std: zend_object,
-}
+pub type redis_object = php_zend_layout::RedisObject<RedisSock, zend_object>;
 pub type redis_sentinel_object = redis_object;
 #[inline]
 unsafe extern "C" fn atoi(mut __nptr: *const ::core::ffi::c_char) -> ::core::ffi::c_int {

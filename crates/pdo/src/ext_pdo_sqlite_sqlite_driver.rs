@@ -4615,10 +4615,7 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct sqlite3 {
-    _private: [u8; 0],
-}
+pub type sqlite3 = php_zend_layout::Sqlite3;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent

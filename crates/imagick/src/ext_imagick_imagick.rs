@@ -7,14 +7,8 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type _PixelWand = php_zend_layout::Pixelwand;
-#[repr(C)]
-pub struct _PixelIterator {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct _DrawingWand {
-    _private: [u8; 0],
-}
+pub type _PixelIterator = php_zend_layout::Pixeliterator;
+pub type _DrawingWand = php_zend_layout::Drawingwand;
 pub type _MagickWand = php_zend_layout::Magickwand;
 extern "C" {
     fn free(__ptr: *mut ::core::ffi::c_void);
@@ -2803,12 +2797,7 @@ pub struct _php_imagickpixeliterator_object {
 }
 pub type PixelIterator = _PixelIterator;
 pub type php_imagickdraw_object = _php_imagickdraw_object;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_imagickdraw_object {
-    pub drawing_wand: *mut DrawingWand,
-    pub zo: zend_object,
-}
+pub type _php_imagickdraw_object = php_zend_layout::PhpImagickdrawObject<DrawingWand, zend_object>;
 pub type DrawingWand = _DrawingWand;
 pub type php_imagick_object = _php_imagick_object;
 pub type _php_imagick_object = php_zend_layout::PhpImagickObject<MagickWand, zend_object>;

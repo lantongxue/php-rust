@@ -7,10 +7,7 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
-#[repr(C)]
-pub struct ossl_lib_ctx_st {
-    _private: [u8; 0],
-}
+pub type ossl_lib_ctx_st = php_zend_layout::OsslLibCtxSt;
 #[repr(C)]
 pub struct stack_st_void {
     _private: [u8; 0],
@@ -21,14 +18,8 @@ pub struct X509_req_st {
     _private: [u8; 0],
 }
 pub type x509_st = php_zend_layout::X509St;
-#[repr(C)]
-pub struct ASN1_VALUE_st {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct asn1_object_st {
-    _private: [u8; 0],
-}
+pub type ASN1_VALUE_st = php_zend_layout::Asn1ValueSt;
+pub type asn1_object_st = php_zend_layout::Asn1ObjectSt;
 #[repr(C)]
 pub struct X509_pubkey_st {
     _private: [u8; 0],
@@ -38,10 +29,7 @@ pub type bio_st = php_zend_layout::BioSt;
 pub struct bio_method_st {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct evp_md_st {
-    _private: [u8; 0],
-}
+pub type evp_md_st = php_zend_layout::EvpMdSt;
 #[repr(C)]
 pub struct evp_md_ctx_st {
     _private: [u8; 0],
@@ -74,10 +62,7 @@ pub struct stack_st {
 pub struct stack_st_X509_CRL {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct stack_st_X509 {
-    _private: [u8; 0],
-}
+pub type stack_st_X509 = php_zend_layout::StackStX509;
 #[repr(C)]
 pub struct CMS_ContentInfo_st {
     _private: [u8; 0],
@@ -1861,14 +1846,7 @@ pub struct Netscape_spki_st {
     pub signature: *mut ASN1_BIT_STRING,
 }
 pub type ASN1_BIT_STRING = asn1_string_st;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct asn1_string_st {
-    pub length: ::core::ffi::c_int,
-    pub type_0: ::core::ffi::c_int,
-    pub data: *mut ::core::ffi::c_uchar,
-    pub flags: ::core::ffi::c_long,
-}
+pub type asn1_string_st = php_zend_layout::Asn1StringSt;
 pub type X509_ALGOR = X509_algor_st;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -1877,12 +1855,7 @@ pub struct X509_algor_st {
     pub parameter: *mut ASN1_TYPE,
 }
 pub type ASN1_TYPE = asn1_type_st;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct asn1_type_st {
-    pub type_0: ::core::ffi::c_int,
-    pub value: C2RustUnnamed_15,
-}
+pub type asn1_type_st = php_zend_layout::Asn1TypeSt<C2RustUnnamed_15>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_15 {

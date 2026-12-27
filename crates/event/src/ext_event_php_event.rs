@@ -38,10 +38,7 @@ pub struct evhttp_request {
     _private: [u8; 0],
 }
 pub type ssl_st = php_zend_layout::SslSt;
-#[repr(C)]
-pub struct ossl_lib_ctx_st {
-    _private: [u8; 0],
-}
+pub type ossl_lib_ctx_st = php_zend_layout::OsslLibCtxSt;
 #[repr(C)]
 pub struct ossl_init_settings_st {
     _private: [u8; 0],

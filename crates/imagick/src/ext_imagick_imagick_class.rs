@@ -23,14 +23,8 @@ pub struct _Ascii85Info {
     _private: [u8; 0],
 }
 pub type _PixelWand = php_zend_layout::Pixelwand;
-#[repr(C)]
-pub struct _DrawingWand {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct _PixelIterator {
-    _private: [u8; 0],
-}
+pub type _DrawingWand = php_zend_layout::Drawingwand;
+pub type _PixelIterator = php_zend_layout::Pixeliterator;
 extern "C" {
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
@@ -2990,12 +2984,7 @@ pub struct _zend_imagick_globals {
 pub type zend_imagick_globals = _zend_imagick_globals;
 pub type _php_imagick_object = php_zend_layout::PhpImagickObject<MagickWand, zend_object>;
 pub type php_imagick_object = _php_imagick_object;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_imagickdraw_object {
-    pub drawing_wand: *mut DrawingWand,
-    pub zo: zend_object,
-}
+pub type _php_imagickdraw_object = php_zend_layout::PhpImagickdrawObject<DrawingWand, zend_object>;
 pub type php_imagickdraw_object = _php_imagickdraw_object;
 pub type _php_imagickpixel_object = php_zend_layout::PhpImagickpixelObject<PixelWand, zend_object>;
 pub type php_imagickpixel_object = _php_imagickpixel_object;

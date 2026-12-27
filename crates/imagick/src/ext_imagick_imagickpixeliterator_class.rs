@@ -5,10 +5,7 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _MagickWand = php_zend_layout::Magickwand;
 pub type _PixelWand = php_zend_layout::Pixelwand;
-#[repr(C)]
-pub struct _PixelIterator {
-    _private: [u8; 0],
-}
+pub type _PixelIterator = php_zend_layout::Pixeliterator;
 extern "C" {
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_parse_parameters(

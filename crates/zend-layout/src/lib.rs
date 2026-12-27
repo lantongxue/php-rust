@@ -14519,3 +14519,291 @@ impl<ZendType: Copy> Clone for ZendInternalArgInfoV2<ZendType> {
         *self
     }
 }
+
+/// redisCachedCluster (shared layout, round 83).
+#[repr(C)]
+pub struct Rediscachedcluster<Str, Rediscachedmaster> {
+    pub hash: *mut Str,
+    pub master: *mut Rediscachedmaster,
+    pub count: usize,
+}
+impl<Str, Rediscachedmaster> Copy for Rediscachedcluster<Str, Rediscachedmaster> {}
+impl<Str, Rediscachedmaster> Clone for Rediscachedcluster<Str, Rediscachedmaster> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// redisCachedMaster (shared layout, round 83).
+#[repr(C)]
+pub struct Rediscachedmaster<Rediscachedhost, Redisslotrange> {
+    pub host: Rediscachedhost,
+    pub slot: *mut Redisslotrange,
+    pub slots: usize,
+    pub slave: *mut Rediscachedhost,
+    pub slaves: usize,
+}
+impl<Rediscachedhost: Copy, Redisslotrange> Copy for Rediscachedmaster<Rediscachedhost, Redisslotrange> {}
+impl<Rediscachedhost: Copy, Redisslotrange> Clone for Rediscachedmaster<Rediscachedhost, Redisslotrange> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// redisCachedHost (shared layout, round 83).
+#[repr(C)]
+pub struct Rediscachedhost<Str> {
+    pub addr: *mut Str,
+    pub port: core::ffi::c_ushort,
+}
+impl<Str> Copy for Rediscachedhost<Str> {}
+impl<Str> Clone for Rediscachedhost<Str> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// redisSlotRange (shared layout, round 83).
+#[repr(C)]
+pub struct Redisslotrange {
+    pub low: core::ffi::c_ushort,
+    pub high: core::ffi::c_ushort,
+}
+impl Copy for Redisslotrange {}
+impl Clone for Redisslotrange {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// redis_object (shared layout, round 83).
+#[repr(C)]
+pub struct RedisObject<Redissock, ZendObject> {
+    pub sock: *mut Redissock,
+    pub std: ZendObject,
+}
+impl<Redissock, ZendObject: Copy> Copy for RedisObject<Redissock, ZendObject> {}
+impl<Redissock, ZendObject: Copy> Clone for RedisObject<Redissock, ZendObject> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _apc_cache_t (shared layout, round 83).
+#[repr(C)]
+pub struct ApcCache<ApcCacheHeader, Uintptr, ApcSma, ApcSerializer> {
+    pub header: *mut ApcCacheHeader,
+    pub slots: *mut Uintptr,
+    pub sma: *mut ApcSma,
+    pub serializer: *mut ApcSerializer,
+    pub nslots: usize,
+    pub gc_ttl: i64,
+    pub ttl: i64,
+    pub expunge_threshold: core::ffi::c_double,
+    pub defend: bool,
+}
+impl<ApcCacheHeader, Uintptr, ApcSma, ApcSerializer> Copy for ApcCache<ApcCacheHeader, Uintptr, ApcSma, ApcSerializer> {}
+impl<ApcCacheHeader, Uintptr, ApcSma, ApcSerializer> Clone for ApcCache<ApcCacheHeader, Uintptr, ApcSma, ApcSerializer> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _apc_cache_header_t (shared layout, round 83).
+#[repr(C)]
+pub struct ApcCacheHeader<ApcLock, Time, ApcCacheSlamKey, Uintptr> {
+    pub lock: ApcLock,
+    pub nhits: i64,
+    pub nmisses: i64,
+    pub ninserts: i64,
+    pub ncleanups: i64,
+    pub ndefragmentations: i64,
+    pub nexpunges: i64,
+    pub nentries: i64,
+    pub mem_size: i64,
+    pub stime: Time,
+    pub lastkey: ApcCacheSlamKey,
+    pub gc: Uintptr,
+}
+impl<ApcLock: Copy, Time: Copy, ApcCacheSlamKey: Copy, Uintptr: Copy> Copy for ApcCacheHeader<ApcLock, Time, ApcCacheSlamKey, Uintptr> {}
+impl<ApcLock: Copy, Time: Copy, ApcCacheSlamKey: Copy, Uintptr: Copy> Clone for ApcCacheHeader<ApcLock, Time, ApcCacheSlamKey, Uintptr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// apc_cache_slam_key_t (shared layout, round 83).
+#[repr(C)]
+pub struct ApcCacheSlamKey<Time, Pid> {
+    pub hash: u64,
+    pub len: usize,
+    pub mtime: Time,
+    pub owner_pid: Pid,
+}
+impl<Time: Copy, Pid: Copy> Copy for ApcCacheSlamKey<Time, Pid> {}
+impl<Time: Copy, Pid: Copy> Clone for ApcCacheSlamKey<Time, Pid> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _PixelIterator (shared layout, round 83).
+#[repr(C)]
+pub struct Pixeliterator {
+    _private: [u8; 0],
+}
+impl Copy for Pixeliterator {}
+impl Clone for Pixeliterator {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _DrawingWand (shared layout, round 83).
+#[repr(C)]
+pub struct Drawingwand {
+    _private: [u8; 0],
+}
+impl Copy for Drawingwand {}
+impl Clone for Drawingwand {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _php_imagickdraw_object (shared layout, round 83).
+#[repr(C)]
+pub struct PhpImagickdrawObject<Drawingwand, ZendObject> {
+    pub drawing_wand: *mut Drawingwand,
+    pub zo: ZendObject,
+}
+impl<Drawingwand, ZendObject: Copy> Copy for PhpImagickdrawObject<Drawingwand, ZendObject> {}
+impl<Drawingwand, ZendObject: Copy> Clone for PhpImagickdrawObject<Drawingwand, ZendObject> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// pg_result (shared layout, round 83).
+#[repr(C)]
+pub struct PgResult {
+    _private: [u8; 0],
+}
+impl Copy for PgResult {}
+impl Clone for PgResult {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// pg_conn (shared layout, round 83).
+#[repr(C)]
+pub struct PgConn {
+    _private: [u8; 0],
+}
+impl Copy for PgConn {}
+impl Clone for PgConn {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// sqlite3 (shared layout, round 83).
+#[repr(C)]
+pub struct Sqlite3 {
+    _private: [u8; 0],
+}
+impl Copy for Sqlite3 {}
+impl Clone for Sqlite3 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// ossl_lib_ctx_st (shared layout, round 83).
+#[repr(C)]
+pub struct OsslLibCtxSt {
+    _private: [u8; 0],
+}
+impl Copy for OsslLibCtxSt {}
+impl Clone for OsslLibCtxSt {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// ASN1_VALUE_st (shared layout, round 83).
+#[repr(C)]
+pub struct Asn1ValueSt {
+    _private: [u8; 0],
+}
+impl Copy for Asn1ValueSt {}
+impl Clone for Asn1ValueSt {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// asn1_object_st (shared layout, round 83).
+#[repr(C)]
+pub struct Asn1ObjectSt {
+    _private: [u8; 0],
+}
+impl Copy for Asn1ObjectSt {}
+impl Clone for Asn1ObjectSt {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// evp_md_st (shared layout, round 83).
+#[repr(C)]
+pub struct EvpMdSt {
+    _private: [u8; 0],
+}
+impl Copy for EvpMdSt {}
+impl Clone for EvpMdSt {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// stack_st_X509 (shared layout, round 83).
+#[repr(C)]
+pub struct StackStX509 {
+    _private: [u8; 0],
+}
+impl Copy for StackStX509 {}
+impl Clone for StackStX509 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// asn1_string_st (shared layout, round 83).
+#[repr(C)]
+pub struct Asn1StringSt {
+    pub length: core::ffi::c_int,
+    pub type_0: core::ffi::c_int,
+    pub data: *mut core::ffi::c_uchar,
+    pub flags: core::ffi::c_long,
+}
+impl Copy for Asn1StringSt {}
+impl Clone for Asn1StringSt {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// asn1_type_st (shared layout, round 83).
+#[repr(C)]
+pub struct Asn1TypeSt<Un> {
+    pub type_0: core::ffi::c_int,
+    pub value: Un,
+}
+impl<Un: Copy> Copy for Asn1TypeSt<Un> {}
+impl<Un: Copy> Clone for Asn1TypeSt<Un> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

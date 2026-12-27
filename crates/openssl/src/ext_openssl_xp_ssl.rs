@@ -7,14 +7,8 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub struct stack_st {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct ASN1_VALUE_st {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct asn1_object_st {
-    _private: [u8; 0],
-}
+pub type ASN1_VALUE_st = php_zend_layout::Asn1ValueSt;
+pub type asn1_object_st = php_zend_layout::Asn1ObjectSt;
 pub type bio_st = php_zend_layout::BioSt;
 pub type evp_pkey_st = php_zend_layout::EvpPkeySt;
 pub type x509_st = php_zend_layout::X509St;
@@ -40,10 +34,7 @@ pub struct stack_st_GENERAL_NAME {
 pub struct bio_method_st {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct stack_st_X509 {
-    _private: [u8; 0],
-}
+pub type stack_st_X509 = php_zend_layout::StackStX509;
 #[repr(C)]
 pub struct X509_name_entry_st {
     _private: [u8; 0],
@@ -1154,14 +1145,7 @@ pub type OPENSSL_STACK = stack_st;
 pub type OPENSSL_sk_freefunc = Option<
     unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct asn1_string_st {
-    pub length: ::core::ffi::c_int,
-    pub type_0: ::core::ffi::c_int,
-    pub data: *mut ::core::ffi::c_uchar,
-    pub flags: ::core::ffi::c_long,
-}
+pub type asn1_string_st = php_zend_layout::Asn1StringSt;
 pub type ASN1_INTEGER = asn1_string_st;
 pub type ASN1_ENUMERATED = asn1_string_st;
 pub type ASN1_BIT_STRING = asn1_string_st;
@@ -1178,12 +1162,7 @@ pub type ASN1_VISIBLESTRING = asn1_string_st;
 pub type ASN1_UTF8STRING = asn1_string_st;
 pub type ASN1_STRING = asn1_string_st;
 pub type ASN1_BOOLEAN = ::core::ffi::c_int;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct asn1_type_st {
-    pub type_0: ::core::ffi::c_int,
-    pub value: C2RustUnnamed_24,
-}
+pub type asn1_type_st = php_zend_layout::Asn1TypeSt<C2RustUnnamed_24>;
 pub type C2RustUnnamed_24 = php_zend_layout::C2rustunnamed24V7<ASN1_BOOLEAN, ASN1_STRING, ASN1_OBJECT, ASN1_INTEGER, ASN1_ENUMERATED, ASN1_BIT_STRING, ASN1_OCTET_STRING, ASN1_PRINTABLESTRING, ASN1_T61STRING, ASN1_IA5STRING, ASN1_GENERALSTRING, ASN1_BMPSTRING, ASN1_UNIVERSALSTRING, ASN1_UTCTIME, ASN1_GENERALIZEDTIME, ASN1_VISIBLESTRING, ASN1_UTF8STRING, ASN1_VALUE>;
 pub type ASN1_VALUE = ASN1_VALUE_st;
 pub type ASN1_OBJECT = asn1_object_st;

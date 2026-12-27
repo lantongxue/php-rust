@@ -1971,34 +1971,10 @@ pub type CLUSTER_REDIR_TYPE = ::core::ffi::c_uint;
 pub const REDIR_ASK: CLUSTER_REDIR_TYPE = 2;
 pub const REDIR_MOVED: CLUSTER_REDIR_TYPE = 1;
 pub const REDIR_NONE: CLUSTER_REDIR_TYPE = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct redisSlotRange {
-    pub low: ::core::ffi::c_ushort,
-    pub high: ::core::ffi::c_ushort,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct redisCachedHost {
-    pub addr: *mut zend_string,
-    pub port: ::core::ffi::c_ushort,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct redisCachedMaster {
-    pub host: redisCachedHost,
-    pub slot: *mut redisSlotRange,
-    pub slots: size_t,
-    pub slave: *mut redisCachedHost,
-    pub slaves: size_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct redisCachedCluster {
-    pub hash: *mut zend_string,
-    pub master: *mut redisCachedMaster,
-    pub count: size_t,
-}
+pub type redisSlotRange = php_zend_layout::Redisslotrange;
+pub type redisCachedHost = php_zend_layout::Rediscachedhost<zend_string>;
+pub type redisCachedMaster = php_zend_layout::Rediscachedmaster<redisCachedHost, redisSlotRange>;
+pub type redisCachedCluster = php_zend_layout::Rediscachedcluster<zend_string, redisCachedMaster>;
 pub type redisClusterNode = php_zend_layout::Redisclusternode<HashTable, RedisSock, zend_llist>;
 #[derive(Copy, Clone)]
 #[repr(C)]

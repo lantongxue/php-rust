@@ -6,14 +6,8 @@ pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-#[repr(C)]
-pub struct pg_conn {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct pg_result {
-    _private: [u8; 0],
-}
+pub type pg_conn = php_zend_layout::PgConn;
+pub type pg_result = php_zend_layout::PgResult;
 #[repr(C)]
 pub struct pg_cancel {
     _private: [u8; 0],

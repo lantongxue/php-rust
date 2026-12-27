@@ -411,49 +411,15 @@ pub type apc_unserialize_t = Option<
 pub type apc_serializer_t = php_zend_layout::ApcSerializer<apc_serialize_t, apc_unserialize_t>;
 pub type _zend_apcu_globals = php_zend_layout::ZendApcuGlobals<time_t>;
 pub type zend_apcu_globals = _zend_apcu_globals;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _apc_cache_t {
-    pub header: *mut apc_cache_header_t,
-    pub slots: *mut uintptr_t,
-    pub sma: *mut apc_sma_t,
-    pub serializer: *mut apc_serializer_t,
-    pub nslots: size_t,
-    pub gc_ttl: zend_long,
-    pub ttl: zend_long,
-    pub expunge_threshold: ::core::ffi::c_double,
-    pub defend: zend_bool,
-}
+pub type _apc_cache_t = php_zend_layout::ApcCache<apc_cache_header_t, uintptr_t, apc_sma_t, apc_serializer_t>;
 pub type apc_sma_t = _apc_sma_t;
 pub type _apc_sma_t = php_zend_layout::ApcSma<apc_sma_expunge_f>;
 pub type apc_sma_expunge_f = Option<
     unsafe extern "C" fn(*mut ::core::ffi::c_void, size_t) -> zend_bool,
 >;
 pub type apc_cache_header_t = _apc_cache_header_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _apc_cache_header_t {
-    pub lock: apc_lock_t,
-    pub nhits: zend_long,
-    pub nmisses: zend_long,
-    pub ninserts: zend_long,
-    pub ncleanups: zend_long,
-    pub ndefragmentations: zend_long,
-    pub nexpunges: zend_long,
-    pub nentries: zend_long,
-    pub mem_size: zend_long,
-    pub stime: time_t,
-    pub lastkey: apc_cache_slam_key_t,
-    pub gc: uintptr_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct apc_cache_slam_key_t {
-    pub hash: zend_ulong,
-    pub len: size_t,
-    pub mtime: time_t,
-    pub owner_pid: pid_t,
-}
+pub type _apc_cache_header_t = php_zend_layout::ApcCacheHeader<apc_lock_t, time_t, apc_cache_slam_key_t, uintptr_t>;
+pub type apc_cache_slam_key_t = php_zend_layout::ApcCacheSlamKey<time_t, pid_t>;
 pub type apc_lock_t = pthread_rwlock_t;
 #[derive(Copy, Clone)]
 #[repr(C)]

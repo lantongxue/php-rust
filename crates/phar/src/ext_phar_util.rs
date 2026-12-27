@@ -8,10 +8,7 @@ pub struct evp_md_ctx_st {
     _private: [u8; 0],
 }
 pub type evp_pkey_st = php_zend_layout::EvpPkeySt;
-#[repr(C)]
-pub struct evp_md_st {
-    _private: [u8; 0],
-}
+pub type evp_md_st = php_zend_layout::EvpMdSt;
 pub type bio_st = php_zend_layout::BioSt;
 extern "C" {
     fn time(__timer: *mut time_t) -> time_t;

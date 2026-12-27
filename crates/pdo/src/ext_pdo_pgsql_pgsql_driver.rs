@@ -9,14 +9,8 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
-#[repr(C)]
-pub struct pg_conn {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct pg_result {
-    _private: [u8; 0],
-}
+pub type pg_conn = php_zend_layout::PgConn;
+pub type pg_result = php_zend_layout::PgResult;
 extern "C" {
     fn strtoul(
         __nptr: *const ::core::ffi::c_char,
