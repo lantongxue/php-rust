@@ -1624,12 +1624,7 @@ pub struct _sapi_module_struct {
     pub input_filter_init: Option<unsafe extern "C" fn() -> ::core::ffi::c_uint>,
     pub pre_request_init: Option<unsafe extern "C" fn() -> ::core::ffi::c_int>,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct sapi_header_struct {
-    pub header: *mut ::core::ffi::c_char,
-    pub header_len: size_t,
-}
+pub type sapi_header_struct = php_zend_layout::SapiHeader;
 pub type sapi_header_op_enum = ::core::ffi::c_uint;
 pub const SAPI_HEADER_SET_STATUS: sapi_header_op_enum = 5;
 pub const SAPI_HEADER_DELETE_ALL: sapi_header_op_enum = 4;

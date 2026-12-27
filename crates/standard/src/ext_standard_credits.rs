@@ -317,12 +317,7 @@ pub type zend_llist = _zend_llist;
 pub type stat = php_zend_layout::Stat;
 pub type zend_stat_t = stat;
 pub type zend_function_entry = _zend_function_entry;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct sapi_header_struct {
-    pub header: *mut ::core::ffi::c_char,
-    pub header_len: size_t,
-}
+pub type sapi_header_struct = php_zend_layout::SapiHeader;
 pub type sapi_headers_struct = php_zend_layout::SapiHeaders<zend_llist>;
 #[derive(Copy, Clone)]
 #[repr(C)]

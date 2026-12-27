@@ -557,15 +557,7 @@ pub struct in_addr {
     pub s_addr: in_addr_t,
 }
 pub type in_addr_t = uint32_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct hostent {
-    pub h_name: *mut ::core::ffi::c_char,
-    pub h_aliases: *mut *mut ::core::ffi::c_char,
-    pub h_addrtype: ::core::ffi::c_int,
-    pub h_length: ::core::ffi::c_int,
-    pub h_addr_list: *mut *mut ::core::ffi::c_char,
-}
+pub type hostent = php_zend_layout::Hostent;
 pub type __ns_class = ::core::ffi::c_uint;
 pub const ns_c_max: __ns_class = 65536;
 pub const ns_c_any: __ns_class = 255;

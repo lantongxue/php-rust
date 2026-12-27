@@ -168,15 +168,7 @@ pub type xdebug_str = php_zend_layout::XdebugStr;
 pub type xdebug_vector_dtor = Option<
     unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_vector {
-    pub capacity: size_t,
-    pub count: size_t,
-    pub element_size: size_t,
-    pub data: *mut ::core::ffi::c_void,
-    pub dtor: xdebug_vector_dtor,
-}
+pub type _xdebug_vector = php_zend_layout::XdebugVector;
 pub type xdebug_vector = _xdebug_vector;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -202,12 +194,7 @@ pub union C2RustUnnamed_1 {
     pub local_path: *mut xdebug_str,
     pub line_ranges: *mut xdebug_vector,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct xdebug_path_maps {
-    pub remote_to_local_map: *mut xdebug_hash,
-    pub local_to_remote_map: *mut xdebug_hash,
-}
+pub type xdebug_path_maps = php_zend_layout::XdebugPathMaps<xdebug_hash>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct path_maps_parser_state {

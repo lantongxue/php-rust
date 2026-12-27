@@ -4,12 +4,7 @@ extern "C" {
     fn free(__ptr: *mut ::core::ffi::c_void);
 }
 pub type size_t = usize;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_set {
-    pub size: ::core::ffi::c_uint,
-    pub setinfo: *mut ::core::ffi::c_uchar,
-}
+pub type _xdebug_set = php_zend_layout::XdebugSet;
 pub type xdebug_set = _xdebug_set;
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_set_create(

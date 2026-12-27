@@ -568,12 +568,7 @@ pub const SAPI_HEADER_DELETE_PREFIX: sapi_header_op_enum = 3;
 pub const SAPI_HEADER_DELETE: sapi_header_op_enum = 2;
 pub const SAPI_HEADER_ADD: sapi_header_op_enum = 1;
 pub const SAPI_HEADER_REPLACE: sapi_header_op_enum = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct sapi_header_struct {
-    pub header: *mut ::core::ffi::c_char,
-    pub header_len: size_t,
-}
+pub type sapi_header_struct = php_zend_layout::SapiHeader;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_TRUE: ::core::ffi::c_int = 3;

@@ -867,15 +867,7 @@ pub const STREAM_CRYPTO_METHOD_TLSv1_0_CLIENT: php_stream_xport_crypt_method_t =
 pub const STREAM_CRYPTO_METHOD_SSLv23_CLIENT: php_stream_xport_crypt_method_t = 57;
 pub const STREAM_CRYPTO_METHOD_SSLv3_CLIENT: php_stream_xport_crypt_method_t = 5;
 pub const STREAM_CRYPTO_METHOD_SSLv2_CLIENT: php_stream_xport_crypt_method_t = 3;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct hostent {
-    pub h_name: *mut ::core::ffi::c_char,
-    pub h_aliases: *mut *mut ::core::ffi::c_char,
-    pub h_addrtype: ::core::ffi::c_int,
-    pub h_length: ::core::ffi::c_int,
-    pub h_addr_list: *mut *mut ::core::ffi::c_char,
-}
+pub type hostent = php_zend_layout::Hostent;
 pub type php_socket_t = ::core::ffi::c_int;
 pub type php_sockaddr_storage = sockaddr_storage;
 #[derive(Copy, Clone)]

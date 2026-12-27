@@ -2570,3 +2570,149 @@ const _: () = {
     assert!(core::mem::size_of::<XdebugHash<u8>>() == 40);
     assert!(core::mem::size_of::<VaListTag>() == 24);
 };
+
+/// _dom_object (ext/dom/php_dom.h).
+#[repr(C)]
+pub struct DomObject<RefObj, HashTable, Object> {
+    pub ptr: *mut core::ffi::c_void,
+    pub document: *mut RefObj,
+    pub prop_handler: *mut HashTable,
+    pub std: Object,
+}
+impl<RefObj, HashTable, Object: Copy> Copy for DomObject<RefObj, HashTable, Object> {}
+impl<RefObj, HashTable, Object: Copy> Clone for DomObject<RefObj, HashTable, Object> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xdebug_vector (xdebug src/lib/vector.h).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct XdebugVector {
+    pub capacity: usize,
+    pub count: usize,
+    pub element_size: usize,
+    pub data: *mut core::ffi::c_void,
+    pub dtor: Option<unsafe extern "C" fn(*mut core::ffi::c_void)>,
+}
+
+/// xdebug_path_maps (xdebug src/lib/maps.h).
+#[repr(C)]
+pub struct XdebugPathMaps<Hash> {
+    pub remote_to_local_map: *mut Hash,
+    pub local_to_remote_map: *mut Hash,
+}
+impl<Hash> Copy for XdebugPathMaps<Hash> {}
+impl<Hash> Clone for XdebugPathMaps<Hash> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xdebug_set (xdebug src/lib/set.h).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct XdebugSet {
+    pub size: core::ffi::c_uint,
+    pub setinfo: *mut core::ffi::c_uchar,
+}
+
+/// _xdebug_brk_info (xdebug src/debugger/debugger.h).
+#[repr(C)]
+pub struct XdebugBrkInfo<Str> {
+    pub id: core::ffi::c_int,
+    pub brk_type: core::ffi::c_int,
+    pub resolved: core::ffi::c_int,
+    pub classname: *mut core::ffi::c_char,
+    pub functionname: *mut core::ffi::c_char,
+    pub exceptionname: *mut core::ffi::c_char,
+    pub function_break_type: core::ffi::c_int,
+    pub filename: *mut Str,
+    pub original_lineno: core::ffi::c_int,
+    pub resolved_lineno: core::ffi::c_int,
+    pub condition: *mut core::ffi::c_char,
+    pub disabled: core::ffi::c_int,
+    pub temporary: core::ffi::c_int,
+    pub hit_count: core::ffi::c_int,
+    pub hit_value: core::ffi::c_int,
+    pub hit_condition: core::ffi::c_int,
+}
+impl<Str> Copy for XdebugBrkInfo<Str> {}
+impl<Str> Clone for XdebugBrkInfo<Str> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// gzFile_s (zlib gzlib.c).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct GzFile {
+    pub have: core::ffi::c_uint,
+    pub next: *mut core::ffi::c_uchar,
+    pub pos: i64,
+}
+
+/// sigval (signal.h).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub union Sigval {
+    pub sival_int: core::ffi::c_int,
+    pub sival_ptr: *mut core::ffi::c_void,
+}
+
+/// siginfo_t (signal.h).
+#[repr(C)]
+pub struct Siginfo<Sifields> {
+    pub si_signo: core::ffi::c_int,
+    pub si_errno: core::ffi::c_int,
+    pub si_code: core::ffi::c_int,
+    pub __pad0: core::ffi::c_int,
+    pub _sifields: Sifields,
+}
+impl<Sifields: Copy> Copy for Siginfo<Sifields> {}
+impl<Sifields: Copy> Clone for Siginfo<Sifields> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// sapi_header_struct (main/SAPI.h).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct SapiHeader {
+    pub header: *mut core::ffi::c_char,
+    pub header_len: usize,
+}
+
+/// hostent (netdb.h).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct Hostent {
+    pub h_name: *mut core::ffi::c_char,
+    pub h_aliases: *mut *mut core::ffi::c_char,
+    pub h_addrtype: core::ffi::c_int,
+    pub h_length: core::ffi::c_int,
+    pub h_addr_list: *mut *mut core::ffi::c_char,
+}
+
+/// _fd_buf (ext/standard/file.h).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct FdBuf {
+    pub buffer: *mut core::ffi::c_char,
+    pub buffer_size: core::ffi::c_int,
+}
+
+const _: () = {
+    assert!(core::mem::size_of::<XdebugVector>() == 40);
+    assert!(core::mem::size_of::<XdebugPathMaps<u8>>() == 16);
+    assert!(core::mem::size_of::<XdebugSet>() == 16);
+    assert!(core::mem::size_of::<XdebugBrkInfo<u8>>() == 96);
+    assert!(core::mem::size_of::<GzFile>() == 24);
+    assert!(core::mem::size_of::<Sigval>() == 8);
+    assert!(core::mem::size_of::<SapiHeader>() == 16);
+    assert!(core::mem::size_of::<Hostent>() == 32);
+    assert!(core::mem::size_of::<FdBuf>() == 16);
+};

@@ -795,15 +795,7 @@ pub struct php_uri {
     pub query: *mut zend_string,
     pub fragment: *mut zend_string,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct hostent {
-    pub h_name: *mut ::core::ffi::c_char,
-    pub h_aliases: *mut *mut ::core::ffi::c_char,
-    pub h_addrtype: ::core::ffi::c_int,
-    pub h_length: ::core::ffi::c_int,
-    pub h_addr_list: *mut *mut ::core::ffi::c_char,
-}
+pub type hostent = php_zend_layout::Hostent;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct url_adapt_state_ex_t {

@@ -605,15 +605,7 @@ pub type xdebug_hash = _xdebug_hash;
 pub type xdebug_vector_dtor = Option<
     unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_vector {
-    pub capacity: size_t,
-    pub count: size_t,
-    pub element_size: size_t,
-    pub data: *mut ::core::ffi::c_void,
-    pub dtor: xdebug_vector_dtor,
-}
+pub type _xdebug_vector = php_zend_layout::XdebugVector;
 pub type xdebug_vector = _xdebug_vector;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -665,12 +657,7 @@ pub struct _xdebug_base_settings_t {
     pub max_nesting_level: zend_long,
 }
 pub type xdebug_base_settings_t = _xdebug_base_settings_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_set {
-    pub size: ::core::ffi::c_uint,
-    pub setinfo: *mut ::core::ffi::c_uchar,
-}
+pub type _xdebug_set = php_zend_layout::XdebugSet;
 pub type xdebug_set = _xdebug_set;
 pub type xdebug_str = php_zend_layout::XdebugStr;
 #[derive(Copy, Clone)]
@@ -691,12 +678,7 @@ pub struct _xdebug_path_info {
     pub path_hash: *mut xdebug_hash,
 }
 pub type xdebug_path_info = _xdebug_path_info;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct xdebug_path_maps {
-    pub remote_to_local_map: *mut xdebug_hash,
-    pub local_to_remote_map: *mut xdebug_hash,
-}
+pub type xdebug_path_maps = php_zend_layout::XdebugPathMaps<xdebug_hash>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct xdebug_var_name {
@@ -884,13 +866,7 @@ pub struct C2RustUnnamed_19 {
     pub gz: gzFile,
 }
 pub type gzFile = *mut gzFile_s;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct gzFile_s {
-    pub have: ::core::ffi::c_uint,
-    pub next: *mut ::core::ffi::c_uchar,
-    pub pos: off64_t,
-}
+pub type gzFile_s = php_zend_layout::GzFile;
 pub type xdebug_library_globals_t = _xdebug_library_globals_t;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -1017,26 +993,7 @@ pub struct _xdebug_con {
     pub detached_message: *mut ::core::ffi::c_char,
 }
 pub type xdebug_brk_info = _xdebug_brk_info;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_brk_info {
-    pub id: ::core::ffi::c_int,
-    pub brk_type: ::core::ffi::c_int,
-    pub resolved: ::core::ffi::c_int,
-    pub classname: *mut ::core::ffi::c_char,
-    pub functionname: *mut ::core::ffi::c_char,
-    pub exceptionname: *mut ::core::ffi::c_char,
-    pub function_break_type: ::core::ffi::c_int,
-    pub filename: *mut zend_string,
-    pub original_lineno: ::core::ffi::c_int,
-    pub resolved_lineno: ::core::ffi::c_int,
-    pub condition: *mut ::core::ffi::c_char,
-    pub disabled: ::core::ffi::c_int,
-    pub temporary: ::core::ffi::c_int,
-    pub hit_count: ::core::ffi::c_int,
-    pub hit_value: ::core::ffi::c_int,
-    pub hit_condition: ::core::ffi::c_int,
-}
+pub type _xdebug_brk_info = php_zend_layout::XdebugBrkInfo<zend_string>;
 pub type xdebug_debug_list = _xdebug_debug_list;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -1045,12 +1002,7 @@ pub struct _xdebug_debug_list {
     pub last_line: ::core::ffi::c_int,
 }
 pub type fd_buf = _fd_buf;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _fd_buf {
-    pub buffer: *mut ::core::ffi::c_char,
-    pub buffer_size: ::core::ffi::c_int,
-}
+pub type _fd_buf = php_zend_layout::FdBuf;
 pub type xdebug_remote_handler = _xdebug_remote_handler;
 #[derive(Copy, Clone)]
 #[repr(C)]

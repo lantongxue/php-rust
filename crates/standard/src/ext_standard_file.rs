@@ -1136,15 +1136,7 @@ pub const IPPROTO_IPIP: C2RustUnnamed_20 = 4;
 pub const IPPROTO_IGMP: C2RustUnnamed_20 = 2;
 pub const IPPROTO_ICMP: C2RustUnnamed_20 = 1;
 pub const IPPROTO_IP: C2RustUnnamed_20 = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct hostent {
-    pub h_name: *mut ::core::ffi::c_char,
-    pub h_aliases: *mut *mut ::core::ffi::c_char,
-    pub h_addrtype: ::core::ffi::c_int,
-    pub h_length: ::core::ffi::c_int,
-    pub h_addr_list: *mut *mut ::core::ffi::c_char,
-}
+pub type hostent = php_zend_layout::Hostent;
 pub type zend_attribute_arg = php_zend_layout::ZendAttributeArg<zend_string, zval>;
 pub type zend_attribute = _zend_attribute;
 pub type _zend_attribute = php_zend_layout::ZendAttribute<zend_string, zend_attribute_arg>;

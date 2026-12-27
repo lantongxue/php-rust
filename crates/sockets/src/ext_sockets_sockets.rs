@@ -1087,15 +1087,7 @@ pub const IPPROTO_ICMPV6: C2RustUnnamed_20 = 58;
 pub const IPPROTO_FRAGMENT: C2RustUnnamed_20 = 44;
 pub const IPPROTO_ROUTING: C2RustUnnamed_20 = 43;
 pub const IPPROTO_HOPOPTS: C2RustUnnamed_20 = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct hostent {
-    pub h_name: *mut ::core::ffi::c_char,
-    pub h_aliases: *mut *mut ::core::ffi::c_char,
-    pub h_addrtype: ::core::ffi::c_int,
-    pub h_length: ::core::ffi::c_int,
-    pub h_addr_list: *mut *mut ::core::ffi::c_char,
-}
+pub type hostent = php_zend_layout::Hostent;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct addrinfo {

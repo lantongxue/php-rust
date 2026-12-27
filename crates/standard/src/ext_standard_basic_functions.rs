@@ -1915,12 +1915,7 @@ pub const PHP_ASSERT_WARNING: C2RustUnnamed_16 = 4;
 pub const PHP_ASSERT_BAIL: C2RustUnnamed_16 = 3;
 pub const PHP_ASSERT_CALLBACK: C2RustUnnamed_16 = 2;
 pub const PHP_ASSERT_ACTIVE: C2RustUnnamed_16 = 1;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct sapi_header_struct {
-    pub header: *mut ::core::ffi::c_char,
-    pub header_len: size_t,
-}
+pub type sapi_header_struct = php_zend_layout::SapiHeader;
 pub type sapi_headers_struct = php_zend_layout::SapiHeaders<zend_llist>;
 pub type _sapi_post_entry = php_zend_layout::SapiPostEntry;
 pub type sapi_post_entry = _sapi_post_entry;
@@ -2123,15 +2118,7 @@ pub struct php_file_globals {
     pub tmp_host_buf: *mut ::core::ffi::c_char,
     pub tmp_host_buf_len: size_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct hostent {
-    pub h_name: *mut ::core::ffi::c_char,
-    pub h_aliases: *mut *mut ::core::ffi::c_char,
-    pub h_addrtype: ::core::ffi::c_int,
-    pub h_length: ::core::ffi::c_int,
-    pub h_addr_list: *mut *mut ::core::ffi::c_char,
-}
+pub type hostent = php_zend_layout::Hostent;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct putenv_entry {

@@ -14,26 +14,7 @@ pub type _zend_string = php_zend_layout::ZendString;
 pub type zend_refcounted_h = _zend_refcounted_h;
 pub type _zend_refcounted_h = php_zend_layout::ZendRefcountedH;
 pub type C2RustUnnamed = php_zend_layout::GcHeaderU;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_brk_info {
-    pub id: ::core::ffi::c_int,
-    pub brk_type: ::core::ffi::c_int,
-    pub resolved: ::core::ffi::c_int,
-    pub classname: *mut ::core::ffi::c_char,
-    pub functionname: *mut ::core::ffi::c_char,
-    pub exceptionname: *mut ::core::ffi::c_char,
-    pub function_break_type: ::core::ffi::c_int,
-    pub filename: *mut zend_string,
-    pub original_lineno: ::core::ffi::c_int,
-    pub resolved_lineno: ::core::ffi::c_int,
-    pub condition: *mut ::core::ffi::c_char,
-    pub disabled: ::core::ffi::c_int,
-    pub temporary: ::core::ffi::c_int,
-    pub hit_count: ::core::ffi::c_int,
-    pub hit_value: ::core::ffi::c_int,
-    pub hit_condition: ::core::ffi::c_int,
-}
+pub type _xdebug_brk_info = php_zend_layout::XdebugBrkInfo<zend_string>;
 pub type xdebug_brk_info = _xdebug_brk_info;
 #[derive(Copy, Clone)]
 #[repr(C)]

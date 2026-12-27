@@ -473,13 +473,7 @@ pub type php_stream_ops = _php_stream_ops;
 pub type _php_stream_ops = php_zend_layout::PhpStreamOps<zval, zend_resource, zend_string, ssize_t>;
 pub type voidpc = *const ::core::ffi::c_void;
 pub type voidp = *mut ::core::ffi::c_void;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct gzFile_s {
-    pub have: ::core::ffi::c_uint,
-    pub next: *mut ::core::ffi::c_uchar,
-    pub pos: off64_t,
-}
+pub type gzFile_s = php_zend_layout::GzFile;
 pub type gzFile = *mut gzFile_s;
 #[derive(Copy, Clone)]
 #[repr(C)]
