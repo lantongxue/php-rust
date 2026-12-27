@@ -31,12 +31,7 @@ pub struct lexbor_diyfp_t {
     pub significand: uint64_t,
     pub exp: ::core::ffi::c_int,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed {
-    pub d: ::core::ffi::c_double,
-    pub u64_0: uint64_t,
-}
+pub type C2RustUnnamed = php_zend_layout::C2rustunnamedV7;
 pub const LEXBOR_DBL_SIGNIFICAND_SIZE: ::core::ffi::c_int = 52 as ::core::ffi::c_int;
 pub const LEXBOR_DBL_EXPONENT_BIAS: ::core::ffi::c_int = 0x3ff as ::core::ffi::c_int
     + LEXBOR_DBL_SIGNIFICAND_SIZE;

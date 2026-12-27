@@ -301,12 +301,7 @@ pub union C2RustUnnamed_3 {
     pub _pi_d: ::core::ffi::c_double,
     pub _pi_str: C2RustUnnamed_4,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_4 {
-    pub s_len: uint32_t,
-    pub s_buf: *const ::core::ffi::c_char,
-}
+pub type C2RustUnnamed_4 = php_zend_layout::C2rustunnamed4V5;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct cv {

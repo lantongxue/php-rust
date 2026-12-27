@@ -725,12 +725,7 @@ pub type _sapi_post_entry = php_zend_layout::SapiPostEntry;
 pub type sapi_globals_struct = _sapi_globals_struct;
 pub type _sapi_globals_struct = php_zend_layout::SapiGlobals<sapi_request_info, sapi_headers_struct, zend_stat_t, HashTable, zval, zend_fcall_info_cache, sapi_request_parse_body_context>;
 pub type sapi_request_parse_body_context = php_zend_layout::SapiRequestParseBodyContext<C2RustUnnamed_23>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_23 {
-    pub set: bool,
-    pub value: zend_long,
-}
+pub type C2RustUnnamed_23 = php_zend_layout::C2rustunnamed23V7;
 pub type sapi_headers_struct = php_zend_layout::SapiHeaders<zend_llist>;
 pub type xdebug_arg = php_zend_layout::XdebugArg;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
