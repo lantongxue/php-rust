@@ -540,22 +540,9 @@ pub type __rusage_who_t = __rusage_who;
 pub type timelib_sll = ::core::ffi::c_longlong;
 pub type ttinfo = _ttinfo;
 pub type tlinfo = _tlinfo;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _tlocinfo {
-    pub country_code: [::core::ffi::c_char; 3],
-    pub latitude: ::core::ffi::c_double,
-    pub longitude: ::core::ffi::c_double,
-    pub comments: *mut ::core::ffi::c_char,
-}
+pub type _tlocinfo = php_zend_layout::Tlocinfo;
 pub type tlocinfo = _tlocinfo;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _timelib_posix_trans_info {
-    pub type_0: ::core::ffi::c_int,
-    pub c2rust_unnamed: C2RustUnnamed_29,
-    pub hour: ::core::ffi::c_int,
-}
+pub type _timelib_posix_trans_info = php_zend_layout::TimelibPosixTransInfo<C2RustUnnamed_29>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_29 {
@@ -570,35 +557,9 @@ pub struct C2RustUnnamed_30 {
     pub dow: ::core::ffi::c_int,
 }
 pub type timelib_posix_trans_info = _timelib_posix_trans_info;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _timelib_posix_str {
-    pub std: *mut ::core::ffi::c_char,
-    pub std_offset: timelib_sll,
-    pub dst: *mut ::core::ffi::c_char,
-    pub dst_offset: timelib_sll,
-    pub dst_begin: *mut timelib_posix_trans_info,
-    pub dst_end: *mut timelib_posix_trans_info,
-    pub type_index_std_type: ::core::ffi::c_int,
-    pub type_index_dst_type: ::core::ffi::c_int,
-}
+pub type _timelib_posix_str = php_zend_layout::TimelibPosixStr<timelib_sll, timelib_posix_trans_info>;
 pub type timelib_posix_str = _timelib_posix_str;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _timelib_tzinfo {
-    pub name: *mut ::core::ffi::c_char,
-    pub _bit32: C2RustUnnamed_32,
-    pub bit64: C2RustUnnamed_31,
-    pub trans: *mut int64_t,
-    pub trans_idx: *mut ::core::ffi::c_uchar,
-    pub type_0: *mut ttinfo,
-    pub timezone_abbr: *mut ::core::ffi::c_char,
-    pub leap_times: *mut tlinfo,
-    pub bc: ::core::ffi::c_uchar,
-    pub location: tlocinfo,
-    pub posix_string: *mut ::core::ffi::c_char,
-    pub posix_info: *mut timelib_posix_str,
-}
+pub type _timelib_tzinfo = php_zend_layout::TimelibTzinfo<C2RustUnnamed_32, C2RustUnnamed_31, ttinfo, tlinfo, tlocinfo, timelib_posix_str>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct C2RustUnnamed_31 {

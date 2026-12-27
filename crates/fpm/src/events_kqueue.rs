@@ -5,24 +5,7 @@
 pub type __time_t = ::core::ffi::c_long;
 pub type __suseconds_t = ::core::ffi::c_long;
 pub type timeval = php_zend_layout::Timeval;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct fpm_event_s {
-    pub fd: ::core::ffi::c_int,
-    pub timeout: timeval,
-    pub frequency: timeval,
-    pub callback: Option<
-        unsafe extern "C" fn(
-            *mut fpm_event_s,
-            ::core::ffi::c_short,
-            *mut ::core::ffi::c_void,
-        ) -> (),
-    >,
-    pub arg: *mut ::core::ffi::c_void,
-    pub flags: ::core::ffi::c_int,
-    pub index: ::core::ffi::c_int,
-    pub which: ::core::ffi::c_short,
-}
+pub type fpm_event_s = php_zend_layout::FpmEventS<timeval>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct fpm_event_queue_s {

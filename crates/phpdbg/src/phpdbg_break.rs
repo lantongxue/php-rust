@@ -34,19 +34,7 @@ pub const NUMERIC_FILE_PARAM: phpdbg_param_type = 3;
 pub const FILE_PARAM: phpdbg_param_type = 2;
 pub const ADDR_PARAM: phpdbg_param_type = 1;
 pub const EMPTY_PARAM: phpdbg_param_type = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _phpdbg_param {
-    pub type_0: phpdbg_param_type,
-    pub num: zend_long,
-    pub addr: zend_ulong,
-    pub file: C2RustUnnamed_1,
-    pub method: C2RustUnnamed_0,
-    pub str_0: *mut ::core::ffi::c_char,
-    pub len: size_t,
-    pub next: *mut phpdbg_param_t,
-    pub top: *mut phpdbg_param_t,
-}
+pub type _phpdbg_param = php_zend_layout::PhpdbgParam<C2RustUnnamed_1, C2RustUnnamed_0, phpdbg_param_type>;
 pub type phpdbg_param_t = _phpdbg_param;
 #[derive(Copy, Clone)]
 #[repr(C)]

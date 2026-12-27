@@ -71,27 +71,7 @@ pub type zlog_bool = ::core::ffi::c_uchar;
 pub const ZLOG_NOTICE: C2RustUnnamed = 2;
 pub const ZLOG_ALERT: C2RustUnnamed = 5;
 pub const ZLOG_DEBUG: C2RustUnnamed = 1;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct fpm_globals_s {
-    pub parent_pid: pid_t,
-    pub argc: ::core::ffi::c_int,
-    pub argv: *mut *mut ::core::ffi::c_char,
-    pub config: *mut ::core::ffi::c_char,
-    pub prefix: *mut ::core::ffi::c_char,
-    pub pid: *mut ::core::ffi::c_char,
-    pub running_children: ::core::ffi::c_int,
-    pub error_log_fd: ::core::ffi::c_int,
-    pub log_level: ::core::ffi::c_int,
-    pub listening_socket: ::core::ffi::c_int,
-    pub max_requests: ::core::ffi::c_int,
-    pub is_child: ::core::ffi::c_int,
-    pub test_successful: ::core::ffi::c_int,
-    pub heartbeat: ::core::ffi::c_int,
-    pub run_as_root: ::core::ffi::c_int,
-    pub force_stderr: ::core::ffi::c_int,
-    pub send_config_pipe: [::core::ffi::c_int; 2],
-}
+pub type fpm_globals_s = php_zend_layout::FpmGlobalsS<pid_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct zlog_stream {

@@ -1115,34 +1115,8 @@ pub type fpm_init_return_status = ::core::ffi::c_uint;
 pub const FPM_INIT_EXIT_OK: fpm_init_return_status = 2;
 pub const FPM_INIT_CONTINUE: fpm_init_return_status = 1;
 pub const FPM_INIT_ERROR: fpm_init_return_status = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct fpm_globals_s {
-    pub parent_pid: pid_t,
-    pub argc: ::core::ffi::c_int,
-    pub argv: *mut *mut ::core::ffi::c_char,
-    pub config: *mut ::core::ffi::c_char,
-    pub prefix: *mut ::core::ffi::c_char,
-    pub pid: *mut ::core::ffi::c_char,
-    pub running_children: ::core::ffi::c_int,
-    pub error_log_fd: ::core::ffi::c_int,
-    pub log_level: ::core::ffi::c_int,
-    pub listening_socket: ::core::ffi::c_int,
-    pub max_requests: ::core::ffi::c_int,
-    pub is_child: ::core::ffi::c_int,
-    pub test_successful: ::core::ffi::c_int,
-    pub heartbeat: ::core::ffi::c_int,
-    pub run_as_root: ::core::ffi::c_int,
-    pub force_stderr: ::core::ffi::c_int,
-    pub send_config_pipe: [::core::ffi::c_int; 2],
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct key_value_s {
-    pub next: *mut key_value_s,
-    pub key: *mut ::core::ffi::c_char,
-    pub value: *mut ::core::ffi::c_char,
-}
+pub type fpm_globals_s = php_zend_layout::FpmGlobalsS<pid_t>;
+pub type key_value_s = php_zend_layout::KeyValueS;
 pub type C2RustUnnamed_18 = ::core::ffi::c_uint;
 pub const ZLOG_ALERT: C2RustUnnamed_18 = 5;
 pub const ZLOG_ERROR: C2RustUnnamed_18 = 4;

@@ -68,60 +68,8 @@ pub type __pid_t = ::core::ffi::c_int;
 pub type gid_t = __gid_t;
 pub type uid_t = __uid_t;
 pub type pid_t = __pid_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct key_value_s {
-    pub next: *mut key_value_s,
-    pub key: *mut ::core::ffi::c_char,
-    pub value: *mut ::core::ffi::c_char,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct fpm_worker_pool_config_s {
-    pub name: *mut ::core::ffi::c_char,
-    pub prefix: *mut ::core::ffi::c_char,
-    pub user: *mut ::core::ffi::c_char,
-    pub group: *mut ::core::ffi::c_char,
-    pub listen_address: *mut ::core::ffi::c_char,
-    pub listen_backlog: ::core::ffi::c_int,
-    pub listen_owner: *mut ::core::ffi::c_char,
-    pub listen_group: *mut ::core::ffi::c_char,
-    pub listen_mode: *mut ::core::ffi::c_char,
-    pub listen_allowed_clients: *mut ::core::ffi::c_char,
-    pub process_priority: ::core::ffi::c_int,
-    pub process_dumpable: ::core::ffi::c_int,
-    pub pm: ::core::ffi::c_int,
-    pub pm_max_children: ::core::ffi::c_int,
-    pub pm_start_servers: ::core::ffi::c_int,
-    pub pm_min_spare_servers: ::core::ffi::c_int,
-    pub pm_max_spare_servers: ::core::ffi::c_int,
-    pub pm_max_spawn_rate: ::core::ffi::c_int,
-    pub pm_process_idle_timeout: ::core::ffi::c_int,
-    pub pm_max_requests: ::core::ffi::c_int,
-    pub pm_status_path: *mut ::core::ffi::c_char,
-    pub pm_status_listen: *mut ::core::ffi::c_char,
-    pub ping_path: *mut ::core::ffi::c_char,
-    pub ping_response: *mut ::core::ffi::c_char,
-    pub access_log: *mut ::core::ffi::c_char,
-    pub access_format: *mut ::core::ffi::c_char,
-    pub access_suppress_paths: *mut key_value_s,
-    pub slowlog: *mut ::core::ffi::c_char,
-    pub request_slowlog_timeout: ::core::ffi::c_int,
-    pub request_slowlog_trace_depth: ::core::ffi::c_int,
-    pub request_terminate_timeout: ::core::ffi::c_int,
-    pub request_terminate_timeout_track_finished: ::core::ffi::c_int,
-    pub rlimit_files: ::core::ffi::c_int,
-    pub rlimit_core: ::core::ffi::c_int,
-    pub chroot: *mut ::core::ffi::c_char,
-    pub chdir: *mut ::core::ffi::c_char,
-    pub catch_workers_output: ::core::ffi::c_int,
-    pub decorate_workers_output: ::core::ffi::c_int,
-    pub clear_env: ::core::ffi::c_int,
-    pub security_limit_extensions: *mut ::core::ffi::c_char,
-    pub env: *mut key_value_s,
-    pub php_admin_values: *mut key_value_s,
-    pub php_values: *mut key_value_s,
-}
+pub type key_value_s = php_zend_layout::KeyValueS;
+pub type fpm_worker_pool_config_s = php_zend_layout::FpmWorkerPoolConfigS<key_value_s>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct fpm_worker_pool_s {
@@ -151,27 +99,7 @@ pub struct fpm_worker_pool_s {
 pub type fpm_address_domain = ::core::ffi::c_uint;
 pub const FPM_AF_INET: fpm_address_domain = 2;
 pub const FPM_AF_UNIX: fpm_address_domain = 1;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct fpm_globals_s {
-    pub parent_pid: pid_t,
-    pub argc: ::core::ffi::c_int,
-    pub argv: *mut *mut ::core::ffi::c_char,
-    pub config: *mut ::core::ffi::c_char,
-    pub prefix: *mut ::core::ffi::c_char,
-    pub pid: *mut ::core::ffi::c_char,
-    pub running_children: ::core::ffi::c_int,
-    pub error_log_fd: ::core::ffi::c_int,
-    pub log_level: ::core::ffi::c_int,
-    pub listening_socket: ::core::ffi::c_int,
-    pub max_requests: ::core::ffi::c_int,
-    pub is_child: ::core::ffi::c_int,
-    pub test_successful: ::core::ffi::c_int,
-    pub heartbeat: ::core::ffi::c_int,
-    pub run_as_root: ::core::ffi::c_int,
-    pub force_stderr: ::core::ffi::c_int,
-    pub send_config_pipe: [::core::ffi::c_int; 2],
-}
+pub type fpm_globals_s = php_zend_layout::FpmGlobalsS<pid_t>;
 pub const FPM_CLEANUP_PARENT_EXIT_MAIN: C2RustUnnamed = 4;
 pub type C2RustUnnamed = ::core::ffi::c_int;
 pub const FPM_CLEANUP_ALL: C2RustUnnamed = -1;

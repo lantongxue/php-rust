@@ -38,24 +38,7 @@ pub type __time_t = ::core::ffi::c_long;
 pub type __suseconds_t = ::core::ffi::c_long;
 pub type pid_t = __pid_t;
 pub type timeval = php_zend_layout::Timeval;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct fpm_event_s {
-    pub fd: ::core::ffi::c_int,
-    pub timeout: timeval,
-    pub frequency: timeval,
-    pub callback: Option<
-        unsafe extern "C" fn(
-            *mut fpm_event_s,
-            ::core::ffi::c_short,
-            *mut ::core::ffi::c_void,
-        ) -> (),
-    >,
-    pub arg: *mut ::core::ffi::c_void,
-    pub flags: ::core::ffi::c_int,
-    pub index: ::core::ffi::c_int,
-    pub which: ::core::ffi::c_short,
-}
+pub type fpm_event_s = php_zend_layout::FpmEventS<timeval>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct fpm_event_queue_s {
@@ -79,27 +62,7 @@ pub struct fpm_event_module_s {
     pub add: Option<unsafe extern "C" fn(*mut fpm_event_s) -> ::core::ffi::c_int>,
     pub remove: Option<unsafe extern "C" fn(*mut fpm_event_s) -> ::core::ffi::c_int>,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct fpm_globals_s {
-    pub parent_pid: pid_t,
-    pub argc: ::core::ffi::c_int,
-    pub argv: *mut *mut ::core::ffi::c_char,
-    pub config: *mut ::core::ffi::c_char,
-    pub prefix: *mut ::core::ffi::c_char,
-    pub pid: *mut ::core::ffi::c_char,
-    pub running_children: ::core::ffi::c_int,
-    pub error_log_fd: ::core::ffi::c_int,
-    pub log_level: ::core::ffi::c_int,
-    pub listening_socket: ::core::ffi::c_int,
-    pub max_requests: ::core::ffi::c_int,
-    pub is_child: ::core::ffi::c_int,
-    pub test_successful: ::core::ffi::c_int,
-    pub heartbeat: ::core::ffi::c_int,
-    pub run_as_root: ::core::ffi::c_int,
-    pub force_stderr: ::core::ffi::c_int,
-    pub send_config_pipe: [::core::ffi::c_int; 2],
-}
+pub type fpm_globals_s = php_zend_layout::FpmGlobalsS<pid_t>;
 pub type C2RustUnnamed = ::core::ffi::c_uint;
 pub const ZLOG_ALERT: C2RustUnnamed = 5;
 pub const ZLOG_ERROR: C2RustUnnamed = 4;

@@ -535,14 +535,7 @@ pub type zend_lazy_objects_store = _zend_lazy_objects_store;
 pub type zend_strtod_bigint = _zend_strtod_bigint;
 pub type _zend_strtod_state = php_zend_layout::ZendStrtodState<zend_strtod_bigint>;
 pub type zend_strtod_state = _zend_strtod_state;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct phpdbg_signal_safe_mem {
-    pub mem: *mut ::core::ffi::c_char,
-    pub allocated: bool,
-    pub heap: *mut zend_mm_heap,
-    pub old_heap: *mut zend_mm_heap,
-}
+pub type phpdbg_signal_safe_mem = php_zend_layout::PhpdbgSignalSafeMem<zend_mm_heap>;
 pub type __jmp_buf = [::core::ffi::c_long; 8];
 pub type __jmp_buf_tag = php_zend_layout::JmpBufTag;
 pub type sigjmp_buf = [__jmp_buf_tag; 1];
@@ -639,19 +632,7 @@ pub const NUMERIC_FILE_PARAM: phpdbg_param_type = 3;
 pub const FILE_PARAM: phpdbg_param_type = 2;
 pub const ADDR_PARAM: phpdbg_param_type = 1;
 pub const EMPTY_PARAM: phpdbg_param_type = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _phpdbg_param {
-    pub type_0: phpdbg_param_type,
-    pub num: zend_long,
-    pub addr: zend_ulong,
-    pub file: C2RustUnnamed_30,
-    pub method: C2RustUnnamed_29,
-    pub str_0: *mut ::core::ffi::c_char,
-    pub len: size_t,
-    pub next: *mut phpdbg_param_t,
-    pub top: *mut phpdbg_param_t,
-}
+pub type _phpdbg_param = php_zend_layout::PhpdbgParam<C2RustUnnamed_30, C2RustUnnamed_29, phpdbg_param_type>;
 pub type phpdbg_param_t = _phpdbg_param;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -665,52 +646,14 @@ pub struct C2RustUnnamed_30 {
     pub name: *mut ::core::ffi::c_char,
     pub line: zend_ulong,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct phpdbg_frame_t {
-    pub num: ::core::ffi::c_int,
-    pub generator: *mut zend_generator,
-    pub execute_data: *mut zend_execute_data,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct phpdbg_lexer_data {
-    pub len: ::core::ffi::c_uint,
-    pub text: *mut ::core::ffi::c_uchar,
-    pub cursor: *mut ::core::ffi::c_uchar,
-    pub marker: *mut ::core::ffi::c_uchar,
-    pub ctxmarker: *mut ::core::ffi::c_uchar,
-    pub state: ::core::ffi::c_int,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _phpdbg_color_t {
-    pub name: *mut ::core::ffi::c_char,
-    pub name_length: size_t,
-    pub code: [::core::ffi::c_char; 12],
-}
+pub type phpdbg_frame_t = php_zend_layout::PhpdbgFrame<zend_execute_data, zend_generator>;
+pub type phpdbg_lexer_data = php_zend_layout::PhpdbgLexerData;
+pub type _phpdbg_color_t = php_zend_layout::PhpdbgColor;
 pub type phpdbg_color_t = _phpdbg_color_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct phpdbg_btree_result {
-    pub idx: zend_ulong,
-    pub ptr: *mut ::core::ffi::c_void,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union _phpdbg_btree_branch {
-    pub branches: [*mut phpdbg_btree_branch; 2],
-    pub result: phpdbg_btree_result,
-}
+pub type phpdbg_btree_result = php_zend_layout::PhpdbgBtreeResult;
+pub type _phpdbg_btree_branch = php_zend_layout::PhpdbgBtreeBranch<phpdbg_btree_result>;
 pub type phpdbg_btree_branch = _phpdbg_btree_branch;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct phpdbg_btree {
-    pub count: zend_ulong,
-    pub depth: zend_ulong,
-    pub persistent: bool,
-    pub branch: *mut phpdbg_btree_branch,
-}
+pub type phpdbg_btree = php_zend_layout::PhpdbgBtree<phpdbg_btree_branch>;
 pub type phpdbg_watchtype = ::core::ffi::c_uint;
 pub const WATCH_ON_BUCKET: phpdbg_watchtype = 5;
 pub const WATCH_ON_HASHDATA: phpdbg_watchtype = 4;
@@ -726,17 +669,7 @@ pub struct _phpdbg_watch_collision {
     pub parents: HashTable,
 }
 pub type phpdbg_watchpoint_t = _phpdbg_watchpoint_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _phpdbg_watchpoint_t {
-    pub addr: C2RustUnnamed_32,
-    pub size: size_t,
-    pub type_0: phpdbg_watchtype,
-    pub ref_0: *mut zend_refcounted,
-    pub elements: HashTable,
-    pub coll: *mut phpdbg_watch_collision,
-    pub backup: C2RustUnnamed_31,
-}
+pub type _phpdbg_watchpoint_t = php_zend_layout::PhpdbgWatchpoint<C2RustUnnamed_32, C2RustUnnamed_31, HashTable, phpdbg_watchtype, zend_refcounted, phpdbg_watch_collision>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_31 {
@@ -755,20 +688,7 @@ pub union C2RustUnnamed_32 {
     pub bucket: *mut Bucket,
     pub ptr: *mut ::core::ffi::c_void,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _phpdbg_watch_element {
-    pub id: uint32_t,
-    pub watch: *mut phpdbg_watchpoint_t,
-    pub flags: ::core::ffi::c_char,
-    pub child: *mut _phpdbg_watch_element,
-    pub parent: *mut _phpdbg_watch_element,
-    pub child_container: HashTable,
-    pub parent_container: *mut HashTable,
-    pub name_in_parent: *mut zend_string,
-    pub str_0: *mut zend_string,
-    pub backup: C2RustUnnamed_33,
-}
+pub type _phpdbg_watch_element = php_zend_layout::PhpdbgWatchElement<C2RustUnnamed_33, zend_string, HashTable, phpdbg_watchpoint_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_33 {
@@ -777,109 +697,11 @@ pub union C2RustUnnamed_33 {
     pub ht: HashTable,
 }
 pub type phpdbg_watch_element = _phpdbg_watch_element;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _phpdbg_oplog_entry {
-    pub next: *mut phpdbg_oplog_entry,
-    pub function_name: *mut zend_string,
-    pub scope: *mut zend_class_entry,
-    pub filename: *mut zend_string,
-    pub opcodes: *mut zend_op,
-    pub op: *mut zend_op,
-}
+pub type _phpdbg_oplog_entry = php_zend_layout::PhpdbgOplogEntry<zend_string, zend_class_entry, zend_op>;
 pub type phpdbg_oplog_entry = _phpdbg_oplog_entry;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _phpdbg_oplog_list {
-    pub prev: *mut phpdbg_oplog_list,
-    pub start: phpdbg_oplog_entry,
-}
+pub type _phpdbg_oplog_list = php_zend_layout::PhpdbgOplogList<phpdbg_oplog_entry>;
 pub type phpdbg_oplog_list = _phpdbg_oplog_list;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_phpdbg_globals {
-    pub bp: [HashTable; 11],
-    pub registered: HashTable,
-    pub seek: HashTable,
-    pub seek_ex: *mut zend_execute_data,
-    pub handled_exception: *mut zend_object,
-    pub frame: phpdbg_frame_t,
-    pub last_line: uint32_t,
-    pub cur_command: *mut ::core::ffi::c_char,
-    pub lexer: phpdbg_lexer_data,
-    pub parser_stack: *mut phpdbg_param_t,
-    pub old_sigsegv_signal: sigaction,
-    pub watch_userfaultfd: ::core::ffi::c_int,
-    pub watch_userfault_thread: pthread_t,
-    pub watchpoint_tree: phpdbg_btree,
-    pub watch_HashTables: phpdbg_btree,
-    pub watch_elements: HashTable,
-    pub watch_collisions: HashTable,
-    pub watch_recreation: HashTable,
-    pub watch_free: HashTable,
-    pub watchlist_mem: *mut HashTable,
-    pub original_watchlist_mem: *mut HashTable,
-    pub watchlist_mem_backup: *mut HashTable,
-    pub watchpoint_hit: bool,
-    pub original_free_function: Option<
-        unsafe extern "C" fn(*mut ::core::ffi::c_void) -> (),
-    >,
-    pub watch_tmp: *mut phpdbg_watch_element,
-    pub exec: *mut ::core::ffi::c_char,
-    pub exec_len: size_t,
-    pub ops: *mut zend_op_array,
-    pub retval: zval,
-    pub bp_count: ::core::ffi::c_int,
-    pub vmret: ::core::ffi::c_int,
-    pub in_execution: bool,
-    pub unclean_eval: bool,
-    pub compile_file: Option<
-        unsafe extern "C" fn(
-            *mut zend_file_handle,
-            ::core::ffi::c_int,
-        ) -> *mut zend_op_array,
-    >,
-    pub init_compile_file: Option<
-        unsafe extern "C" fn(
-            *mut zend_file_handle,
-            ::core::ffi::c_int,
-        ) -> *mut zend_op_array,
-    >,
-    pub compile_string: Option<
-        unsafe extern "C" fn(
-            *mut zend_string,
-            *const ::core::ffi::c_char,
-            zend_compile_position,
-        ) -> *mut zend_op_array,
-    >,
-    pub file_sources: HashTable,
-    pub oplog_arena: *mut zend_arena,
-    pub oplog_list: *mut phpdbg_oplog_list,
-    pub oplog_cur: *mut phpdbg_oplog_entry,
-    pub io: [C2RustUnnamed_35; 3],
-    pub php_stdiop_write: Option<
-        unsafe extern "C" fn(
-            *mut php_stream,
-            *const ::core::ffi::c_char,
-            size_t,
-        ) -> ssize_t,
-    >,
-    pub err_buf: C2RustUnnamed_34,
-    pub req_id: zend_ulong,
-    pub prompt: [*mut ::core::ffi::c_char; 2],
-    pub colors: [*const phpdbg_color_t; 3],
-    pub buffer: *mut ::core::ffi::c_char,
-    pub last_was_newline: bool,
-    pub stdin_file: *mut FILE,
-    pub orig_url_wrap_php: *const php_stream_wrapper,
-    pub input_buffer: [::core::ffi::c_char; 500],
-    pub input_buflen: ::core::ffi::c_int,
-    pub sigsafe_mem: phpdbg_signal_safe_mem,
-    pub sigsegv_bailout: *mut sigjmp_buf,
-    pub flags: uint64_t,
-    pub sapi_name_ptr: *mut ::core::ffi::c_char,
-    pub lines: zend_ulong,
-}
+pub type _zend_phpdbg_globals = php_zend_layout::ZendPhpdbgGlobals<C2RustUnnamed_35, C2RustUnnamed_34, zend_string, zval, HashTable, zend_execute_data, zend_op_array, FILE, zend_object, phpdbg_frame_t, phpdbg_lexer_data, phpdbg_param_t, sigaction, pthread_t, phpdbg_btree, phpdbg_watch_element, zend_file_handle, zend_compile_position, zend_arena, phpdbg_oplog_list, phpdbg_oplog_entry, php_stream, phpdbg_color_t, php_stream_wrapper, phpdbg_signal_safe_mem, sigjmp_buf>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct C2RustUnnamed_34 {

@@ -70,39 +70,13 @@ pub type uint64_t = __uint64_t;
 pub type timelib_long = int64_t;
 pub type timelib_ull = ::core::ffi::c_ulonglong;
 pub type timelib_sll = ::core::ffi::c_longlong;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _ttinfo {
-    pub offset: int32_t,
-    pub isdst: ::core::ffi::c_int,
-    pub abbr_idx: ::core::ffi::c_uint,
-    pub isstdcnt: ::core::ffi::c_uint,
-    pub isgmtcnt: ::core::ffi::c_uint,
-}
+pub type _ttinfo = php_zend_layout::Ttinfo;
 pub type ttinfo = _ttinfo;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _tlinfo {
-    pub trans: int64_t,
-    pub offset: int32_t,
-}
+pub type _tlinfo = php_zend_layout::Tlinfo;
 pub type tlinfo = _tlinfo;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _tlocinfo {
-    pub country_code: [::core::ffi::c_char; 3],
-    pub latitude: ::core::ffi::c_double,
-    pub longitude: ::core::ffi::c_double,
-    pub comments: *mut ::core::ffi::c_char,
-}
+pub type _tlocinfo = php_zend_layout::Tlocinfo;
 pub type tlocinfo = _tlocinfo;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _timelib_posix_trans_info {
-    pub type_0: ::core::ffi::c_int,
-    pub c2rust_unnamed: C2RustUnnamed,
-    pub hour: ::core::ffi::c_int,
-}
+pub type _timelib_posix_trans_info = php_zend_layout::TimelibPosixTransInfo<C2RustUnnamed>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed {
@@ -117,35 +91,9 @@ pub struct C2RustUnnamed_0 {
     pub dow: ::core::ffi::c_int,
 }
 pub type timelib_posix_trans_info = _timelib_posix_trans_info;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _timelib_posix_str {
-    pub std: *mut ::core::ffi::c_char,
-    pub std_offset: timelib_sll,
-    pub dst: *mut ::core::ffi::c_char,
-    pub dst_offset: timelib_sll,
-    pub dst_begin: *mut timelib_posix_trans_info,
-    pub dst_end: *mut timelib_posix_trans_info,
-    pub type_index_std_type: ::core::ffi::c_int,
-    pub type_index_dst_type: ::core::ffi::c_int,
-}
+pub type _timelib_posix_str = php_zend_layout::TimelibPosixStr<timelib_sll, timelib_posix_trans_info>;
 pub type timelib_posix_str = _timelib_posix_str;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _timelib_tzinfo {
-    pub name: *mut ::core::ffi::c_char,
-    pub _bit32: C2RustUnnamed_2,
-    pub bit64: C2RustUnnamed_1,
-    pub trans: *mut int64_t,
-    pub trans_idx: *mut ::core::ffi::c_uchar,
-    pub type_0: *mut ttinfo,
-    pub timezone_abbr: *mut ::core::ffi::c_char,
-    pub leap_times: *mut tlinfo,
-    pub bc: ::core::ffi::c_uchar,
-    pub location: tlocinfo,
-    pub posix_string: *mut ::core::ffi::c_char,
-    pub posix_info: *mut timelib_posix_str,
-}
+pub type _timelib_tzinfo = php_zend_layout::TimelibTzinfo<C2RustUnnamed_2, C2RustUnnamed_1, ttinfo, tlinfo, tlocinfo, timelib_posix_str>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct C2RustUnnamed_1 {
@@ -167,25 +115,7 @@ pub struct C2RustUnnamed_2 {
     pub charcnt: uint32_t,
 }
 pub type timelib_tzinfo = _timelib_tzinfo;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _timelib_rel_time {
-    pub y: timelib_sll,
-    pub m: timelib_sll,
-    pub d: timelib_sll,
-    pub h: timelib_sll,
-    pub i: timelib_sll,
-    pub s: timelib_sll,
-    pub us: timelib_sll,
-    pub weekday: ::core::ffi::c_int,
-    pub weekday_behavior: ::core::ffi::c_int,
-    pub first_last_day_of: ::core::ffi::c_int,
-    pub invert: ::core::ffi::c_int,
-    pub days: timelib_sll,
-    pub special: C2RustUnnamed_3,
-    pub have_weekday_relative: ::core::ffi::c_uint,
-    pub have_special_relative: ::core::ffi::c_uint,
-}
+pub type _timelib_rel_time = php_zend_layout::TimelibRelTime<C2RustUnnamed_3, timelib_sll>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct C2RustUnnamed_3 {
@@ -193,32 +123,7 @@ pub struct C2RustUnnamed_3 {
     pub amount: timelib_sll,
 }
 pub type timelib_rel_time = _timelib_rel_time;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _timelib_time {
-    pub y: timelib_sll,
-    pub m: timelib_sll,
-    pub d: timelib_sll,
-    pub h: timelib_sll,
-    pub i: timelib_sll,
-    pub s: timelib_sll,
-    pub us: timelib_sll,
-    pub z: ::core::ffi::c_int,
-    pub tz_abbr: *mut ::core::ffi::c_char,
-    pub tz_info: *mut timelib_tzinfo,
-    pub dst: ::core::ffi::c_int,
-    pub relative: timelib_rel_time,
-    pub sse: timelib_sll,
-    pub have_time: ::core::ffi::c_uint,
-    pub have_date: ::core::ffi::c_uint,
-    pub have_zone: ::core::ffi::c_uint,
-    pub have_relative: ::core::ffi::c_uint,
-    pub have_weeknr_day: ::core::ffi::c_uint,
-    pub sse_uptodate: ::core::ffi::c_uint,
-    pub tim_uptodate: ::core::ffi::c_uint,
-    pub is_localtime: ::core::ffi::c_uint,
-    pub zone_type: ::core::ffi::c_uint,
-}
+pub type _timelib_time = php_zend_layout::TimelibTime<timelib_sll, timelib_tzinfo, timelib_rel_time>;
 pub type timelib_time = _timelib_time;
 #[derive(Copy, Clone)]
 #[repr(C)]

@@ -69,27 +69,10 @@ pub type zend_ulong = uint64_t;
 pub type C2RustUnnamed = ::core::ffi::c_int;
 pub const FAILURE: C2RustUnnamed = -1;
 pub const SUCCESS: C2RustUnnamed = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct phpdbg_btree_result {
-    pub idx: zend_ulong,
-    pub ptr: *mut ::core::ffi::c_void,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union _phpdbg_btree_branch {
-    pub branches: [*mut phpdbg_btree_branch; 2],
-    pub result: phpdbg_btree_result,
-}
+pub type phpdbg_btree_result = php_zend_layout::PhpdbgBtreeResult;
+pub type _phpdbg_btree_branch = php_zend_layout::PhpdbgBtreeBranch<phpdbg_btree_result>;
 pub type phpdbg_btree_branch = _phpdbg_btree_branch;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct phpdbg_btree {
-    pub count: zend_ulong,
-    pub depth: zend_ulong,
-    pub persistent: bool,
-    pub branch: *mut phpdbg_btree_branch,
-}
+pub type phpdbg_btree = php_zend_layout::PhpdbgBtree<phpdbg_btree_branch>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct phpdbg_btree_position {

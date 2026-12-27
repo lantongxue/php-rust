@@ -5664,3 +5664,671 @@ impl<MysqlndConnData, EnumFuncStatus> Clone for StMysqlndPacketMethods<MysqlndCo
         *self
     }
 }
+
+/// _phpdbg_param (shared layout, round 81).
+#[repr(C)]
+pub struct PhpdbgParam<Un1, Un2, PhpdbgParamType> {
+    pub type_0: PhpdbgParamType,
+    pub num: i64,
+    pub addr: u64,
+    pub file: Un1,
+    pub method: Un2,
+    pub str_0: *mut core::ffi::c_char,
+    pub len: usize,
+    pub next: *mut Self,
+    pub top: *mut Self,
+}
+impl<Un1: Copy, Un2: Copy, PhpdbgParamType: Copy> Copy for PhpdbgParam<Un1, Un2, PhpdbgParamType> {}
+impl<Un1: Copy, Un2: Copy, PhpdbgParamType: Copy> Clone for PhpdbgParam<Un1, Un2, PhpdbgParamType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// phpdbg_btree_result (shared layout, round 81).
+#[repr(C)]
+pub struct PhpdbgBtreeResult {
+    pub idx: u64,
+    pub ptr: *mut core::ffi::c_void,
+}
+impl Copy for PhpdbgBtreeResult {}
+impl Clone for PhpdbgBtreeResult {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _phpdbg_btree_branch (shared layout, round 81).
+#[repr(C)]
+pub union PhpdbgBtreeBranch<PhpdbgBtreeResult: Copy> {
+    pub branches: [*mut Self; 2],
+    pub result: PhpdbgBtreeResult,
+}
+impl<PhpdbgBtreeResult: Copy> Copy for PhpdbgBtreeBranch<PhpdbgBtreeResult> {}
+impl<PhpdbgBtreeResult: Copy> Clone for PhpdbgBtreeBranch<PhpdbgBtreeResult> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// phpdbg_btree (shared layout, round 81).
+#[repr(C)]
+pub struct PhpdbgBtree<PhpdbgBtreeBranch> {
+    pub count: u64,
+    pub depth: u64,
+    pub persistent: bool,
+    pub branch: *mut PhpdbgBtreeBranch,
+}
+impl<PhpdbgBtreeBranch> Copy for PhpdbgBtree<PhpdbgBtreeBranch> {}
+impl<PhpdbgBtreeBranch> Clone for PhpdbgBtree<PhpdbgBtreeBranch> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// key_value_s (shared layout, round 81).
+#[repr(C)]
+pub struct KeyValueS {
+    pub next: *mut Self,
+    pub key: *mut core::ffi::c_char,
+    pub value: *mut core::ffi::c_char,
+}
+impl Copy for KeyValueS {}
+impl Clone for KeyValueS {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// phpdbg_signal_safe_mem (shared layout, round 81).
+#[repr(C)]
+pub struct PhpdbgSignalSafeMem<ZendMmHeap> {
+    pub mem: *mut core::ffi::c_char,
+    pub allocated: bool,
+    pub heap: *mut ZendMmHeap,
+    pub old_heap: *mut ZendMmHeap,
+}
+impl<ZendMmHeap> Copy for PhpdbgSignalSafeMem<ZendMmHeap> {}
+impl<ZendMmHeap> Clone for PhpdbgSignalSafeMem<ZendMmHeap> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// phpdbg_frame_t (shared layout, round 81).
+#[repr(C)]
+pub struct PhpdbgFrame<ExecuteData, Generator> {
+    pub num: core::ffi::c_int,
+    pub generator: *mut Generator,
+    pub execute_data: *mut ExecuteData,
+}
+impl<ExecuteData, Generator> Copy for PhpdbgFrame<ExecuteData, Generator> {}
+impl<ExecuteData, Generator> Clone for PhpdbgFrame<ExecuteData, Generator> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// phpdbg_lexer_data (shared layout, round 81).
+#[repr(C)]
+pub struct PhpdbgLexerData {
+    pub len: core::ffi::c_uint,
+    pub text: *mut core::ffi::c_uchar,
+    pub cursor: *mut core::ffi::c_uchar,
+    pub marker: *mut core::ffi::c_uchar,
+    pub ctxmarker: *mut core::ffi::c_uchar,
+    pub state: core::ffi::c_int,
+}
+impl Copy for PhpdbgLexerData {}
+impl Clone for PhpdbgLexerData {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _phpdbg_color_t (shared layout, round 81).
+#[repr(C)]
+pub struct PhpdbgColor {
+    pub name: *mut core::ffi::c_char,
+    pub name_length: usize,
+    pub code: [core::ffi::c_char; 12],
+}
+impl Copy for PhpdbgColor {}
+impl Clone for PhpdbgColor {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _phpdbg_watch_collision (shared layout, round 81).
+#[repr(C)]
+pub struct PhpdbgWatchCollision<Hash, PhpdbgWatchpoint> {
+    pub ref_0: PhpdbgWatchpoint,
+    pub reference: PhpdbgWatchpoint,
+    pub parents: Hash,
+}
+impl<Hash: Copy, PhpdbgWatchpoint: Copy> Copy for PhpdbgWatchCollision<Hash, PhpdbgWatchpoint> {}
+impl<Hash: Copy, PhpdbgWatchpoint: Copy> Clone for PhpdbgWatchCollision<Hash, PhpdbgWatchpoint> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _phpdbg_watchpoint_t (shared layout, round 81).
+#[repr(C)]
+pub struct PhpdbgWatchpoint<Un1, Un2, Hash, PhpdbgWatchtype, ZendRefcounted, PhpdbgWatchCollision> {
+    pub addr: Un1,
+    pub size: usize,
+    pub type_0: PhpdbgWatchtype,
+    pub ref_0: *mut ZendRefcounted,
+    pub elements: Hash,
+    pub coll: *mut PhpdbgWatchCollision,
+    pub backup: Un2,
+}
+impl<Un1: Copy, Un2: Copy, Hash: Copy, PhpdbgWatchtype: Copy, ZendRefcounted, PhpdbgWatchCollision> Copy for PhpdbgWatchpoint<Un1, Un2, Hash, PhpdbgWatchtype, ZendRefcounted, PhpdbgWatchCollision> {}
+impl<Un1: Copy, Un2: Copy, Hash: Copy, PhpdbgWatchtype: Copy, ZendRefcounted, PhpdbgWatchCollision> Clone for PhpdbgWatchpoint<Un1, Un2, Hash, PhpdbgWatchtype, ZendRefcounted, PhpdbgWatchCollision> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _phpdbg_watch_element (shared layout, round 81).
+#[repr(C)]
+pub struct PhpdbgWatchElement<Un, Str, Hash, PhpdbgWatchpoint> {
+    pub id: u32,
+    pub watch: *mut PhpdbgWatchpoint,
+    pub flags: core::ffi::c_char,
+    pub child: *mut Self,
+    pub parent: *mut Self,
+    pub child_container: Hash,
+    pub parent_container: *mut Hash,
+    pub name_in_parent: *mut Str,
+    pub str_0: *mut Str,
+    pub backup: Un,
+}
+impl<Un: Copy, Str, Hash: Copy, PhpdbgWatchpoint> Copy for PhpdbgWatchElement<Un, Str, Hash, PhpdbgWatchpoint> {}
+impl<Un: Copy, Str, Hash: Copy, PhpdbgWatchpoint> Clone for PhpdbgWatchElement<Un, Str, Hash, PhpdbgWatchpoint> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _phpdbg_oplog_entry (shared layout, round 81).
+#[repr(C)]
+pub struct PhpdbgOplogEntry<Str, ZendClassEntry, ZendOp> {
+    pub next: *mut Self,
+    pub function_name: *mut Str,
+    pub scope: *mut ZendClassEntry,
+    pub filename: *mut Str,
+    pub opcodes: *mut ZendOp,
+    pub op: *mut ZendOp,
+}
+impl<Str, ZendClassEntry, ZendOp> Copy for PhpdbgOplogEntry<Str, ZendClassEntry, ZendOp> {}
+impl<Str, ZendClassEntry, ZendOp> Clone for PhpdbgOplogEntry<Str, ZendClassEntry, ZendOp> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _phpdbg_oplog_list (shared layout, round 81).
+#[repr(C)]
+pub struct PhpdbgOplogList<PhpdbgOplogEntry> {
+    pub prev: *mut Self,
+    pub start: PhpdbgOplogEntry,
+}
+impl<PhpdbgOplogEntry: Copy> Copy for PhpdbgOplogList<PhpdbgOplogEntry> {}
+impl<PhpdbgOplogEntry: Copy> Clone for PhpdbgOplogList<PhpdbgOplogEntry> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_phpdbg_globals (shared layout, round 81).
+#[repr(C)]
+pub struct ZendPhpdbgGlobals<Un1, Un2, Str, Zv, Hash, ExecuteData, OpArray, File, ZendObject, PhpdbgFrame, PhpdbgLexerData, PhpdbgParam, Sigaction, Pthread, PhpdbgBtree, PhpdbgWatchElement, ZendFileHandle, ZendCompilePosition, ZendArena, PhpdbgOplogList, PhpdbgOplogEntry, PhpStream, PhpdbgColor, PhpStreamWrapper, PhpdbgSignalSafeMem, SigjmpBuf> {
+    pub bp: [Hash; 11],
+    pub registered: Hash,
+    pub seek: Hash,
+    pub seek_ex: *mut ExecuteData,
+    pub handled_exception: *mut ZendObject,
+    pub frame: PhpdbgFrame,
+    pub last_line: u32,
+    pub cur_command: *mut core::ffi::c_char,
+    pub lexer: PhpdbgLexerData,
+    pub parser_stack: *mut PhpdbgParam,
+    pub old_sigsegv_signal: Sigaction,
+    pub watch_userfaultfd: core::ffi::c_int,
+    pub watch_userfault_thread: Pthread,
+    pub watchpoint_tree: PhpdbgBtree,
+    pub watch_HashTables: PhpdbgBtree,
+    pub watch_elements: Hash,
+    pub watch_collisions: Hash,
+    pub watch_recreation: Hash,
+    pub watch_free: Hash,
+    pub watchlist_mem: *mut Hash,
+    pub original_watchlist_mem: *mut Hash,
+    pub watchlist_mem_backup: *mut Hash,
+    pub watchpoint_hit: bool,
+    pub original_free_function: Option<
+        unsafe extern "C" fn(*mut core::ffi::c_void) -> (),
+    >,
+    pub watch_tmp: *mut PhpdbgWatchElement,
+    pub exec: *mut core::ffi::c_char,
+    pub exec_len: usize,
+    pub ops: *mut OpArray,
+    pub retval: Zv,
+    pub bp_count: core::ffi::c_int,
+    pub vmret: core::ffi::c_int,
+    pub in_execution: bool,
+    pub unclean_eval: bool,
+    pub compile_file: Option<
+        unsafe extern "C" fn(
+            *mut ZendFileHandle,
+            core::ffi::c_int,
+        ) -> *mut OpArray,
+    >,
+    pub init_compile_file: Option<
+        unsafe extern "C" fn(
+            *mut ZendFileHandle,
+            core::ffi::c_int,
+        ) -> *mut OpArray,
+    >,
+    pub compile_string: Option<
+        unsafe extern "C" fn(
+            *mut Str,
+            *const core::ffi::c_char,
+            ZendCompilePosition,
+        ) -> *mut OpArray,
+    >,
+    pub file_sources: Hash,
+    pub oplog_arena: *mut ZendArena,
+    pub oplog_list: *mut PhpdbgOplogList,
+    pub oplog_cur: *mut PhpdbgOplogEntry,
+    pub io: [Un1; 3],
+    pub php_stdiop_write: Option<
+        unsafe extern "C" fn(
+            *mut PhpStream,
+            *const core::ffi::c_char,
+            usize,
+        ) -> isize,
+    >,
+    pub err_buf: Un2,
+    pub req_id: u64,
+    pub prompt: [*mut core::ffi::c_char; 2],
+    pub colors: [*const PhpdbgColor; 3],
+    pub buffer: *mut core::ffi::c_char,
+    pub last_was_newline: bool,
+    pub stdin_file: *mut File,
+    pub orig_url_wrap_php: *const PhpStreamWrapper,
+    pub input_buffer: [core::ffi::c_char; 500],
+    pub input_buflen: core::ffi::c_int,
+    pub sigsafe_mem: PhpdbgSignalSafeMem,
+    pub sigsegv_bailout: *mut SigjmpBuf,
+    pub flags: u64,
+    pub sapi_name_ptr: *mut core::ffi::c_char,
+    pub lines: u64,
+}
+impl<Un1: Copy, Un2: Copy, Str, Zv: Copy, Hash: Copy, ExecuteData, OpArray, File, ZendObject, PhpdbgFrame: Copy, PhpdbgLexerData: Copy, PhpdbgParam, Sigaction: Copy, Pthread: Copy, PhpdbgBtree: Copy, PhpdbgWatchElement, ZendFileHandle, ZendCompilePosition, ZendArena, PhpdbgOplogList, PhpdbgOplogEntry, PhpStream, PhpdbgColor, PhpStreamWrapper, PhpdbgSignalSafeMem: Copy, SigjmpBuf> Copy for ZendPhpdbgGlobals<Un1, Un2, Str, Zv, Hash, ExecuteData, OpArray, File, ZendObject, PhpdbgFrame, PhpdbgLexerData, PhpdbgParam, Sigaction, Pthread, PhpdbgBtree, PhpdbgWatchElement, ZendFileHandle, ZendCompilePosition, ZendArena, PhpdbgOplogList, PhpdbgOplogEntry, PhpStream, PhpdbgColor, PhpStreamWrapper, PhpdbgSignalSafeMem, SigjmpBuf> {}
+impl<Un1: Copy, Un2: Copy, Str, Zv: Copy, Hash: Copy, ExecuteData, OpArray, File, ZendObject, PhpdbgFrame: Copy, PhpdbgLexerData: Copy, PhpdbgParam, Sigaction: Copy, Pthread: Copy, PhpdbgBtree: Copy, PhpdbgWatchElement, ZendFileHandle, ZendCompilePosition, ZendArena, PhpdbgOplogList, PhpdbgOplogEntry, PhpStream, PhpdbgColor, PhpStreamWrapper, PhpdbgSignalSafeMem: Copy, SigjmpBuf> Clone for ZendPhpdbgGlobals<Un1, Un2, Str, Zv, Hash, ExecuteData, OpArray, File, ZendObject, PhpdbgFrame, PhpdbgLexerData, PhpdbgParam, Sigaction, Pthread, PhpdbgBtree, PhpdbgWatchElement, ZendFileHandle, ZendCompilePosition, ZendArena, PhpdbgOplogList, PhpdbgOplogEntry, PhpStream, PhpdbgColor, PhpStreamWrapper, PhpdbgSignalSafeMem, SigjmpBuf> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// fpm_event_s (shared layout, round 81).
+#[repr(C)]
+pub struct FpmEventS<Timeval> {
+    pub fd: core::ffi::c_int,
+    pub timeout: Timeval,
+    pub frequency: Timeval,
+    pub callback: Option<
+        unsafe extern "C" fn(
+            *mut Self,
+            core::ffi::c_short,
+            *mut core::ffi::c_void,
+        ) -> (),
+    >,
+    pub arg: *mut core::ffi::c_void,
+    pub flags: core::ffi::c_int,
+    pub index: core::ffi::c_int,
+    pub which: core::ffi::c_short,
+}
+impl<Timeval: Copy> Copy for FpmEventS<Timeval> {}
+impl<Timeval: Copy> Clone for FpmEventS<Timeval> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// fpm_scoreboard_s (shared layout, round 81).
+#[repr(C)]
+pub struct FpmScoreboardS<Un, Atomic, Time, FpmScoreboardProcS> {
+    pub c2rust_unnamed: Un,
+    pub writer_active: Atomic,
+    pub reader_count: core::ffi::c_uint,
+    pub pool: [core::ffi::c_char; 32],
+    pub pm: core::ffi::c_int,
+    pub start_epoch: Time,
+    pub idle: core::ffi::c_int,
+    pub active: core::ffi::c_int,
+    pub active_max: core::ffi::c_int,
+    pub requests: core::ffi::c_ulong,
+    pub max_children_reached: core::ffi::c_uint,
+    pub lq: core::ffi::c_int,
+    pub lq_max: core::ffi::c_int,
+    pub lq_len: core::ffi::c_uint,
+    pub nprocs: core::ffi::c_uint,
+    pub free_proc: core::ffi::c_int,
+    pub slow_rq: core::ffi::c_ulong,
+    pub memory_peak: usize,
+    pub shared: *mut Self,
+    pub procs: [FpmScoreboardProcS; 0],
+}
+impl<Un: Copy, Atomic: Copy, Time: Copy, FpmScoreboardProcS: Copy> Copy for FpmScoreboardS<Un, Atomic, Time, FpmScoreboardProcS> {}
+impl<Un: Copy, Atomic: Copy, Time: Copy, FpmScoreboardProcS: Copy> Clone for FpmScoreboardS<Un, Atomic, Time, FpmScoreboardProcS> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// fpm_child_s (shared layout, round 81).
+#[repr(C)]
+pub struct FpmChildS<Timeval, FpmWorkerPoolS, FpmEventS, Pid, ZlogStream> {
+    pub prev: *mut Self,
+    pub next: *mut Self,
+    pub started: Timeval,
+    pub wp: *mut FpmWorkerPoolS,
+    pub ev_stdout: FpmEventS,
+    pub ev_stderr: FpmEventS,
+    pub ev_free: FpmEventS,
+    pub shm_slot_i: core::ffi::c_int,
+    pub fd_stdout: core::ffi::c_int,
+    pub fd_stderr: core::ffi::c_int,
+    pub tracer: Option<unsafe extern "C" fn(*mut Self) -> ()>,
+    pub slow_logged: Timeval,
+    pub idle_kill: bool,
+    pub postponed_free: bool,
+    pub pid: Pid,
+    pub scoreboard_i: core::ffi::c_int,
+    pub log_stream: *mut ZlogStream,
+}
+impl<Timeval: Copy, FpmWorkerPoolS, FpmEventS: Copy, Pid: Copy, ZlogStream> Copy for FpmChildS<Timeval, FpmWorkerPoolS, FpmEventS, Pid, ZlogStream> {}
+impl<Timeval: Copy, FpmWorkerPoolS, FpmEventS: Copy, Pid: Copy, ZlogStream> Clone for FpmChildS<Timeval, FpmWorkerPoolS, FpmEventS, Pid, ZlogStream> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// fpm_worker_pool_config_s (shared layout, round 81).
+#[repr(C)]
+pub struct FpmWorkerPoolConfigS<KeyValueS> {
+    pub name: *mut core::ffi::c_char,
+    pub prefix: *mut core::ffi::c_char,
+    pub user: *mut core::ffi::c_char,
+    pub group: *mut core::ffi::c_char,
+    pub listen_address: *mut core::ffi::c_char,
+    pub listen_backlog: core::ffi::c_int,
+    pub listen_owner: *mut core::ffi::c_char,
+    pub listen_group: *mut core::ffi::c_char,
+    pub listen_mode: *mut core::ffi::c_char,
+    pub listen_allowed_clients: *mut core::ffi::c_char,
+    pub process_priority: core::ffi::c_int,
+    pub process_dumpable: core::ffi::c_int,
+    pub pm: core::ffi::c_int,
+    pub pm_max_children: core::ffi::c_int,
+    pub pm_start_servers: core::ffi::c_int,
+    pub pm_min_spare_servers: core::ffi::c_int,
+    pub pm_max_spare_servers: core::ffi::c_int,
+    pub pm_max_spawn_rate: core::ffi::c_int,
+    pub pm_process_idle_timeout: core::ffi::c_int,
+    pub pm_max_requests: core::ffi::c_int,
+    pub pm_status_path: *mut core::ffi::c_char,
+    pub pm_status_listen: *mut core::ffi::c_char,
+    pub ping_path: *mut core::ffi::c_char,
+    pub ping_response: *mut core::ffi::c_char,
+    pub access_log: *mut core::ffi::c_char,
+    pub access_format: *mut core::ffi::c_char,
+    pub access_suppress_paths: *mut KeyValueS,
+    pub slowlog: *mut core::ffi::c_char,
+    pub request_slowlog_timeout: core::ffi::c_int,
+    pub request_slowlog_trace_depth: core::ffi::c_int,
+    pub request_terminate_timeout: core::ffi::c_int,
+    pub request_terminate_timeout_track_finished: core::ffi::c_int,
+    pub rlimit_files: core::ffi::c_int,
+    pub rlimit_core: core::ffi::c_int,
+    pub chroot: *mut core::ffi::c_char,
+    pub chdir: *mut core::ffi::c_char,
+    pub catch_workers_output: core::ffi::c_int,
+    pub decorate_workers_output: core::ffi::c_int,
+    pub clear_env: core::ffi::c_int,
+    pub security_limit_extensions: *mut core::ffi::c_char,
+    pub env: *mut KeyValueS,
+    pub php_admin_values: *mut KeyValueS,
+    pub php_values: *mut KeyValueS,
+}
+impl<KeyValueS> Copy for FpmWorkerPoolConfigS<KeyValueS> {}
+impl<KeyValueS> Clone for FpmWorkerPoolConfigS<KeyValueS> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// fpm_worker_pool_s (shared layout, round 81).
+#[repr(C)]
+pub struct FpmWorkerPoolS<FpmWorkerPoolConfigS, FpmAddressDomain, Uid, Gid, FpmChildS, FpmScoreboardS, FpmEventS> {
+    pub next: *mut Self,
+    pub shared: *mut Self,
+    pub config: *mut FpmWorkerPoolConfigS,
+    pub user: *mut core::ffi::c_char,
+    pub home: *mut core::ffi::c_char,
+    pub listen_address_domain: FpmAddressDomain,
+    pub listening_socket: core::ffi::c_int,
+    pub set_uid: Uid,
+    pub set_gid: Gid,
+    pub set_user: *mut core::ffi::c_char,
+    pub socket_uid: Uid,
+    pub socket_gid: Gid,
+    pub socket_mode: core::ffi::c_int,
+    pub children: *mut FpmChildS,
+    pub running_children: core::ffi::c_int,
+    pub idle_spawn_rate: core::ffi::c_int,
+    pub warn_max_children: core::ffi::c_int,
+    pub scoreboard: *mut FpmScoreboardS,
+    pub log_fd: core::ffi::c_int,
+    pub limit_extensions: *mut *mut core::ffi::c_char,
+    pub ondemand_event: *mut FpmEventS,
+    pub socket_event_set: core::ffi::c_int,
+}
+impl<FpmWorkerPoolConfigS, FpmAddressDomain: Copy, Uid: Copy, Gid: Copy, FpmChildS, FpmScoreboardS, FpmEventS> Copy for FpmWorkerPoolS<FpmWorkerPoolConfigS, FpmAddressDomain, Uid, Gid, FpmChildS, FpmScoreboardS, FpmEventS> {}
+impl<FpmWorkerPoolConfigS, FpmAddressDomain: Copy, Uid: Copy, Gid: Copy, FpmChildS, FpmScoreboardS, FpmEventS> Clone for FpmWorkerPoolS<FpmWorkerPoolConfigS, FpmAddressDomain, Uid, Gid, FpmChildS, FpmScoreboardS, FpmEventS> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// fpm_globals_s (shared layout, round 81).
+#[repr(C)]
+pub struct FpmGlobalsS<Pid> {
+    pub parent_pid: Pid,
+    pub argc: core::ffi::c_int,
+    pub argv: *mut *mut core::ffi::c_char,
+    pub config: *mut core::ffi::c_char,
+    pub prefix: *mut core::ffi::c_char,
+    pub pid: *mut core::ffi::c_char,
+    pub running_children: core::ffi::c_int,
+    pub error_log_fd: core::ffi::c_int,
+    pub log_level: core::ffi::c_int,
+    pub listening_socket: core::ffi::c_int,
+    pub max_requests: core::ffi::c_int,
+    pub is_child: core::ffi::c_int,
+    pub test_successful: core::ffi::c_int,
+    pub heartbeat: core::ffi::c_int,
+    pub run_as_root: core::ffi::c_int,
+    pub force_stderr: core::ffi::c_int,
+    pub send_config_pipe: [core::ffi::c_int; 2],
+}
+impl<Pid: Copy> Copy for FpmGlobalsS<Pid> {}
+impl<Pid: Copy> Clone for FpmGlobalsS<Pid> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _ttinfo (shared layout, round 81).
+#[repr(C)]
+pub struct Ttinfo {
+    pub offset: i32,
+    pub isdst: core::ffi::c_int,
+    pub abbr_idx: core::ffi::c_uint,
+    pub isstdcnt: core::ffi::c_uint,
+    pub isgmtcnt: core::ffi::c_uint,
+}
+impl Copy for Ttinfo {}
+impl Clone for Ttinfo {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _tlinfo (shared layout, round 81).
+#[repr(C)]
+pub struct Tlinfo {
+    pub trans: i64,
+    pub offset: i32,
+}
+impl Copy for Tlinfo {}
+impl Clone for Tlinfo {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _tlocinfo (shared layout, round 81).
+#[repr(C)]
+pub struct Tlocinfo {
+    pub country_code: [core::ffi::c_char; 3],
+    pub latitude: core::ffi::c_double,
+    pub longitude: core::ffi::c_double,
+    pub comments: *mut core::ffi::c_char,
+}
+impl Copy for Tlocinfo {}
+impl Clone for Tlocinfo {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _timelib_posix_trans_info (shared layout, round 81).
+#[repr(C)]
+pub struct TimelibPosixTransInfo<Un> {
+    pub type_0: core::ffi::c_int,
+    pub c2rust_unnamed: Un,
+    pub hour: core::ffi::c_int,
+}
+impl<Un: Copy> Copy for TimelibPosixTransInfo<Un> {}
+impl<Un: Copy> Clone for TimelibPosixTransInfo<Un> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _timelib_posix_str (shared layout, round 81).
+#[repr(C)]
+pub struct TimelibPosixStr<TimelibSll, TimelibPosixTransInfo> {
+    pub std: *mut core::ffi::c_char,
+    pub std_offset: TimelibSll,
+    pub dst: *mut core::ffi::c_char,
+    pub dst_offset: TimelibSll,
+    pub dst_begin: *mut TimelibPosixTransInfo,
+    pub dst_end: *mut TimelibPosixTransInfo,
+    pub type_index_std_type: core::ffi::c_int,
+    pub type_index_dst_type: core::ffi::c_int,
+}
+impl<TimelibSll: Copy, TimelibPosixTransInfo> Copy for TimelibPosixStr<TimelibSll, TimelibPosixTransInfo> {}
+impl<TimelibSll: Copy, TimelibPosixTransInfo> Clone for TimelibPosixStr<TimelibSll, TimelibPosixTransInfo> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _timelib_tzinfo (shared layout, round 81).
+#[repr(C)]
+pub struct TimelibTzinfo<Un1, Un2, Ttinfo, Tlinfo, Tlocinfo, TimelibPosixStr> {
+    pub name: *mut core::ffi::c_char,
+    pub _bit32: Un1,
+    pub bit64: Un2,
+    pub trans: *mut i64,
+    pub trans_idx: *mut core::ffi::c_uchar,
+    pub type_0: *mut Ttinfo,
+    pub timezone_abbr: *mut core::ffi::c_char,
+    pub leap_times: *mut Tlinfo,
+    pub bc: core::ffi::c_uchar,
+    pub location: Tlocinfo,
+    pub posix_string: *mut core::ffi::c_char,
+    pub posix_info: *mut TimelibPosixStr,
+}
+impl<Un1: Copy, Un2: Copy, Ttinfo, Tlinfo, Tlocinfo: Copy, TimelibPosixStr> Copy for TimelibTzinfo<Un1, Un2, Ttinfo, Tlinfo, Tlocinfo, TimelibPosixStr> {}
+impl<Un1: Copy, Un2: Copy, Ttinfo, Tlinfo, Tlocinfo: Copy, TimelibPosixStr> Clone for TimelibTzinfo<Un1, Un2, Ttinfo, Tlinfo, Tlocinfo, TimelibPosixStr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _timelib_rel_time (shared layout, round 81).
+#[repr(C)]
+pub struct TimelibRelTime<Un, TimelibSll> {
+    pub y: TimelibSll,
+    pub m: TimelibSll,
+    pub d: TimelibSll,
+    pub h: TimelibSll,
+    pub i: TimelibSll,
+    pub s: TimelibSll,
+    pub us: TimelibSll,
+    pub weekday: core::ffi::c_int,
+    pub weekday_behavior: core::ffi::c_int,
+    pub first_last_day_of: core::ffi::c_int,
+    pub invert: core::ffi::c_int,
+    pub days: TimelibSll,
+    pub special: Un,
+    pub have_weekday_relative: core::ffi::c_uint,
+    pub have_special_relative: core::ffi::c_uint,
+}
+impl<Un: Copy, TimelibSll: Copy> Copy for TimelibRelTime<Un, TimelibSll> {}
+impl<Un: Copy, TimelibSll: Copy> Clone for TimelibRelTime<Un, TimelibSll> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _timelib_time (shared layout, round 81).
+#[repr(C)]
+pub struct TimelibTime<TimelibSll, TimelibTzinfo, TimelibRelTime> {
+    pub y: TimelibSll,
+    pub m: TimelibSll,
+    pub d: TimelibSll,
+    pub h: TimelibSll,
+    pub i: TimelibSll,
+    pub s: TimelibSll,
+    pub us: TimelibSll,
+    pub z: core::ffi::c_int,
+    pub tz_abbr: *mut core::ffi::c_char,
+    pub tz_info: *mut TimelibTzinfo,
+    pub dst: core::ffi::c_int,
+    pub relative: TimelibRelTime,
+    pub sse: TimelibSll,
+    pub have_time: core::ffi::c_uint,
+    pub have_date: core::ffi::c_uint,
+    pub have_zone: core::ffi::c_uint,
+    pub have_relative: core::ffi::c_uint,
+    pub have_weeknr_day: core::ffi::c_uint,
+    pub sse_uptodate: core::ffi::c_uint,
+    pub tim_uptodate: core::ffi::c_uint,
+    pub is_localtime: core::ffi::c_uint,
+    pub zone_type: core::ffi::c_uint,
+}
+impl<TimelibSll: Copy, TimelibTzinfo, TimelibRelTime: Copy> Copy for TimelibTime<TimelibSll, TimelibTzinfo, TimelibRelTime> {}
+impl<TimelibSll: Copy, TimelibTzinfo, TimelibRelTime: Copy> Clone for TimelibTime<TimelibSll, TimelibTzinfo, TimelibRelTime> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

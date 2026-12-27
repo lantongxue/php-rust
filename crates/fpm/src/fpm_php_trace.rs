@@ -671,24 +671,7 @@ pub struct zlog_stream_buffer {
     pub data: *mut ::core::ffi::c_char,
     pub size: size_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct fpm_event_s {
-    pub fd: ::core::ffi::c_int,
-    pub timeout: timeval,
-    pub frequency: timeval,
-    pub callback: Option<
-        unsafe extern "C" fn(
-            *mut fpm_event_s,
-            ::core::ffi::c_short,
-            *mut ::core::ffi::c_void,
-        ) -> (),
-    >,
-    pub arg: *mut ::core::ffi::c_void,
-    pub flags: ::core::ffi::c_int,
-    pub index: ::core::ffi::c_int,
-    pub which: ::core::ffi::c_short,
-}
+pub type fpm_event_s = php_zend_layout::FpmEventS<timeval>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct fpm_worker_pool_s {
@@ -715,30 +698,7 @@ pub struct fpm_worker_pool_s {
     pub ondemand_event: *mut fpm_event_s,
     pub socket_event_set: ::core::ffi::c_int,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct fpm_scoreboard_s {
-    pub c2rust_unnamed: C2RustUnnamed_17,
-    pub writer_active: atomic_t,
-    pub reader_count: ::core::ffi::c_uint,
-    pub pool: [::core::ffi::c_char; 32],
-    pub pm: ::core::ffi::c_int,
-    pub start_epoch: time_t,
-    pub idle: ::core::ffi::c_int,
-    pub active: ::core::ffi::c_int,
-    pub active_max: ::core::ffi::c_int,
-    pub requests: ::core::ffi::c_ulong,
-    pub max_children_reached: ::core::ffi::c_uint,
-    pub lq: ::core::ffi::c_int,
-    pub lq_max: ::core::ffi::c_int,
-    pub lq_len: ::core::ffi::c_uint,
-    pub nprocs: ::core::ffi::c_uint,
-    pub free_proc: ::core::ffi::c_int,
-    pub slow_rq: ::core::ffi::c_ulong,
-    pub memory_peak: size_t,
-    pub shared: *mut fpm_scoreboard_s,
-    pub procs: [fpm_scoreboard_proc_s; 0],
-}
+pub type fpm_scoreboard_s = php_zend_layout::FpmScoreboardS<C2RustUnnamed_17, atomic_t, time_t, fpm_scoreboard_proc_s>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct fpm_scoreboard_proc_s {
@@ -796,60 +756,8 @@ pub union C2RustUnnamed_17 {
 pub type fpm_address_domain = ::core::ffi::c_uint;
 pub const FPM_AF_INET: fpm_address_domain = 2;
 pub const FPM_AF_UNIX: fpm_address_domain = 1;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct fpm_worker_pool_config_s {
-    pub name: *mut ::core::ffi::c_char,
-    pub prefix: *mut ::core::ffi::c_char,
-    pub user: *mut ::core::ffi::c_char,
-    pub group: *mut ::core::ffi::c_char,
-    pub listen_address: *mut ::core::ffi::c_char,
-    pub listen_backlog: ::core::ffi::c_int,
-    pub listen_owner: *mut ::core::ffi::c_char,
-    pub listen_group: *mut ::core::ffi::c_char,
-    pub listen_mode: *mut ::core::ffi::c_char,
-    pub listen_allowed_clients: *mut ::core::ffi::c_char,
-    pub process_priority: ::core::ffi::c_int,
-    pub process_dumpable: ::core::ffi::c_int,
-    pub pm: ::core::ffi::c_int,
-    pub pm_max_children: ::core::ffi::c_int,
-    pub pm_start_servers: ::core::ffi::c_int,
-    pub pm_min_spare_servers: ::core::ffi::c_int,
-    pub pm_max_spare_servers: ::core::ffi::c_int,
-    pub pm_max_spawn_rate: ::core::ffi::c_int,
-    pub pm_process_idle_timeout: ::core::ffi::c_int,
-    pub pm_max_requests: ::core::ffi::c_int,
-    pub pm_status_path: *mut ::core::ffi::c_char,
-    pub pm_status_listen: *mut ::core::ffi::c_char,
-    pub ping_path: *mut ::core::ffi::c_char,
-    pub ping_response: *mut ::core::ffi::c_char,
-    pub access_log: *mut ::core::ffi::c_char,
-    pub access_format: *mut ::core::ffi::c_char,
-    pub access_suppress_paths: *mut key_value_s,
-    pub slowlog: *mut ::core::ffi::c_char,
-    pub request_slowlog_timeout: ::core::ffi::c_int,
-    pub request_slowlog_trace_depth: ::core::ffi::c_int,
-    pub request_terminate_timeout: ::core::ffi::c_int,
-    pub request_terminate_timeout_track_finished: ::core::ffi::c_int,
-    pub rlimit_files: ::core::ffi::c_int,
-    pub rlimit_core: ::core::ffi::c_int,
-    pub chroot: *mut ::core::ffi::c_char,
-    pub chdir: *mut ::core::ffi::c_char,
-    pub catch_workers_output: ::core::ffi::c_int,
-    pub decorate_workers_output: ::core::ffi::c_int,
-    pub clear_env: ::core::ffi::c_int,
-    pub security_limit_extensions: *mut ::core::ffi::c_char,
-    pub env: *mut key_value_s,
-    pub php_admin_values: *mut key_value_s,
-    pub php_values: *mut key_value_s,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct key_value_s {
-    pub next: *mut key_value_s,
-    pub key: *mut ::core::ffi::c_char,
-    pub value: *mut ::core::ffi::c_char,
-}
+pub type fpm_worker_pool_config_s = php_zend_layout::FpmWorkerPoolConfigS<key_value_s>;
+pub type key_value_s = php_zend_layout::KeyValueS;
 pub const ZLOG_NOTICE: C2RustUnnamed_18 = 2;
 pub const FPM_PCTL_CONT: C2RustUnnamed_19 = 2;
 pub const ZLOG_ERROR: C2RustUnnamed_18 = 4;
