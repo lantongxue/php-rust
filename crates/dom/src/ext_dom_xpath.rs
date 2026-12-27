@@ -5,10 +5,7 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
-#[repr(C)]
-pub struct _xmlXPathCompExpr {
-    _private: [u8; 0],
-}
+pub type _xmlXPathCompExpr = php_xml_layout::Xmlxpathcompexpr;
 #[repr(C)]
 pub struct php_dom_libxml_ns_mapper {
     _private: [u8; 0],
@@ -772,48 +769,15 @@ pub type xmlXPathFunction = Option<
 >;
 pub type xmlXPathParserContextPtr = *mut xmlXPathParserContext;
 pub type xmlXPathParserContext = _xmlXPathParserContext;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xmlXPathParserContext {
-    pub cur: *const xmlChar,
-    pub base: *const xmlChar,
-    pub error: ::core::ffi::c_int,
-    pub context: xmlXPathContextPtr,
-    pub value: xmlXPathObjectPtr,
-    pub valueNr: ::core::ffi::c_int,
-    pub valueMax: ::core::ffi::c_int,
-    pub valueTab: *mut xmlXPathObjectPtr,
-    pub comp: xmlXPathCompExprPtr,
-    pub xptr: ::core::ffi::c_int,
-    pub ancestor: xmlNodePtr,
-    pub valueFrame: ::core::ffi::c_int,
-}
+pub type _xmlXPathParserContext = php_xml_layout::Xmlxpathparsercontext<xmlChar, xmlXPathContextPtr, xmlXPathObjectPtr, xmlXPathCompExprPtr, xmlNodePtr>;
 pub type xmlXPathCompExprPtr = *mut xmlXPathCompExpr;
 pub type xmlXPathCompExpr = _xmlXPathCompExpr;
 pub type xmlXPathObjectPtr = *mut xmlXPathObject;
 pub type xmlXPathObject = _xmlXPathObject;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xmlXPathObject {
-    pub type_0: xmlXPathObjectType,
-    pub nodesetval: xmlNodeSetPtr,
-    pub boolval: ::core::ffi::c_int,
-    pub floatval: ::core::ffi::c_double,
-    pub stringval: *mut xmlChar,
-    pub user: *mut ::core::ffi::c_void,
-    pub index: ::core::ffi::c_int,
-    pub user2: *mut ::core::ffi::c_void,
-    pub index2: ::core::ffi::c_int,
-}
+pub type _xmlXPathObject = php_xml_layout::Xmlxpathobject<xmlXPathObjectType, xmlNodeSetPtr, xmlChar>;
 pub type xmlNodeSetPtr = *mut xmlNodeSet;
 pub type xmlNodeSet = _xmlNodeSet;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xmlNodeSet {
-    pub nodeNr: ::core::ffi::c_int,
-    pub nodeMax: ::core::ffi::c_int,
-    pub nodeTab: *mut xmlNodePtr,
-}
+pub type _xmlNodeSet = php_xml_layout::Xmlnodeset<xmlNodePtr>;
 pub type xmlXPathObjectType = ::core::ffi::c_uint;
 pub const XPATH_XSLT_TREE: xmlXPathObjectType = 9;
 pub const XPATH_USERS: xmlXPathObjectType = 8;
@@ -836,12 +800,7 @@ pub type xmlXPathVariableLookupFunc = Option<
 >;
 pub type xmlXPathAxisPtr = *mut xmlXPathAxis;
 pub type xmlXPathAxis = _xmlXPathAxis;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xmlXPathAxis {
-    pub name: *const xmlChar,
-    pub func: xmlXPathAxisFunc,
-}
+pub type _xmlXPathAxis = php_xml_layout::Xmlxpathaxis<xmlChar, xmlXPathAxisFunc>;
 pub type xmlXPathAxisFunc = Option<
     unsafe extern "C" fn(
         xmlXPathParserContextPtr,
@@ -850,12 +809,7 @@ pub type xmlXPathAxisFunc = Option<
 >;
 pub type xmlXPathTypePtr = *mut xmlXPathType;
 pub type xmlXPathType = _xmlXPathType;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xmlXPathType {
-    pub name: *const xmlChar,
-    pub func: xmlXPathConvertFunc,
-}
+pub type _xmlXPathType = php_xml_layout::Xmlxpathtype<xmlChar, xmlXPathConvertFunc>;
 pub type xmlXPathConvertFunc = Option<
     unsafe extern "C" fn(xmlXPathObjectPtr, ::core::ffi::c_int) -> ::core::ffi::c_int,
 >;

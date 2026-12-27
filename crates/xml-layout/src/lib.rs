@@ -604,3 +604,293 @@ impl<Xmlelementcontenttype: Copy, Xmlelementcontentoccur: Copy, Xmlchar> Clone f
         *self
     }
 }
+
+/// _xmlXPathCompExpr (shared layout, round 83).
+#[repr(C)]
+pub struct Xmlxpathcompexpr {
+    _private: [u8; 0],
+}
+impl Copy for Xmlxpathcompexpr {}
+impl Clone for Xmlxpathcompexpr {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xmlXPathContext (shared layout, round 83).
+#[repr(C)]
+pub struct Xmlxpathcontext<Xmldocptr, Xmlnodeptr, Xmlhashtableptr, Xmlxpathtypeptr, Xmlxpathaxisptr, Xmlnsptr, Xmlxpathvariablelookupfunc, Xmlchar, Xmlxpathfunclookupfunc, Xmlstructurederrorfunc, Xmlerror, Xmldictptr> {
+    pub doc: Xmldocptr,
+    pub node: Xmlnodeptr,
+    pub nb_variables_unused: core::ffi::c_int,
+    pub max_variables_unused: core::ffi::c_int,
+    pub varHash: Xmlhashtableptr,
+    pub nb_types: core::ffi::c_int,
+    pub max_types: core::ffi::c_int,
+    pub types: Xmlxpathtypeptr,
+    pub nb_funcs_unused: core::ffi::c_int,
+    pub max_funcs_unused: core::ffi::c_int,
+    pub funcHash: Xmlhashtableptr,
+    pub nb_axis: core::ffi::c_int,
+    pub max_axis: core::ffi::c_int,
+    pub axis: Xmlxpathaxisptr,
+    pub namespaces: *mut Xmlnsptr,
+    pub nsNr: core::ffi::c_int,
+    pub user: *mut core::ffi::c_void,
+    pub contextSize: core::ffi::c_int,
+    pub proximityPosition: core::ffi::c_int,
+    pub xptr: core::ffi::c_int,
+    pub here: Xmlnodeptr,
+    pub origin: Xmlnodeptr,
+    pub nsHash: Xmlhashtableptr,
+    pub varLookupFunc: Xmlxpathvariablelookupfunc,
+    pub varLookupData: *mut core::ffi::c_void,
+    pub extra: *mut core::ffi::c_void,
+    pub function: *const Xmlchar,
+    pub functionURI: *const Xmlchar,
+    pub funcLookupFunc: Xmlxpathfunclookupfunc,
+    pub funcLookupData: *mut core::ffi::c_void,
+    pub tmpNsList: *mut Xmlnsptr,
+    pub tmpNsNr: core::ffi::c_int,
+    pub userData: *mut core::ffi::c_void,
+    pub error: Xmlstructurederrorfunc,
+    pub lastError: Xmlerror,
+    pub debugNode: Xmlnodeptr,
+    pub dict: Xmldictptr,
+    pub flags: core::ffi::c_int,
+    pub cache: *mut core::ffi::c_void,
+    pub opLimit: core::ffi::c_ulong,
+    pub opCount: core::ffi::c_ulong,
+    pub depth: core::ffi::c_int,
+}
+impl<Xmldocptr: Copy, Xmlnodeptr: Copy, Xmlhashtableptr: Copy, Xmlxpathtypeptr: Copy, Xmlxpathaxisptr: Copy, Xmlnsptr, Xmlxpathvariablelookupfunc: Copy, Xmlchar, Xmlxpathfunclookupfunc: Copy, Xmlstructurederrorfunc: Copy, Xmlerror: Copy, Xmldictptr: Copy> Copy for Xmlxpathcontext<Xmldocptr, Xmlnodeptr, Xmlhashtableptr, Xmlxpathtypeptr, Xmlxpathaxisptr, Xmlnsptr, Xmlxpathvariablelookupfunc, Xmlchar, Xmlxpathfunclookupfunc, Xmlstructurederrorfunc, Xmlerror, Xmldictptr> {}
+impl<Xmldocptr: Copy, Xmlnodeptr: Copy, Xmlhashtableptr: Copy, Xmlxpathtypeptr: Copy, Xmlxpathaxisptr: Copy, Xmlnsptr, Xmlxpathvariablelookupfunc: Copy, Xmlchar, Xmlxpathfunclookupfunc: Copy, Xmlstructurederrorfunc: Copy, Xmlerror: Copy, Xmldictptr: Copy> Clone for Xmlxpathcontext<Xmldocptr, Xmlnodeptr, Xmlhashtableptr, Xmlxpathtypeptr, Xmlxpathaxisptr, Xmlnsptr, Xmlxpathvariablelookupfunc, Xmlchar, Xmlxpathfunclookupfunc, Xmlstructurederrorfunc, Xmlerror, Xmldictptr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xmlXPathParserContext (shared layout, round 83).
+#[repr(C)]
+pub struct Xmlxpathparsercontext<Xmlchar, Xmlxpathcontextptr, Xmlxpathobjectptr, Xmlxpathcompexprptr, Xmlnodeptr> {
+    pub cur: *const Xmlchar,
+    pub base: *const Xmlchar,
+    pub error: core::ffi::c_int,
+    pub context: Xmlxpathcontextptr,
+    pub value: Xmlxpathobjectptr,
+    pub valueNr: core::ffi::c_int,
+    pub valueMax: core::ffi::c_int,
+    pub valueTab: *mut Xmlxpathobjectptr,
+    pub comp: Xmlxpathcompexprptr,
+    pub xptr: core::ffi::c_int,
+    pub ancestor: Xmlnodeptr,
+    pub valueFrame: core::ffi::c_int,
+}
+impl<Xmlchar, Xmlxpathcontextptr: Copy, Xmlxpathobjectptr: Copy, Xmlxpathcompexprptr: Copy, Xmlnodeptr: Copy> Copy for Xmlxpathparsercontext<Xmlchar, Xmlxpathcontextptr, Xmlxpathobjectptr, Xmlxpathcompexprptr, Xmlnodeptr> {}
+impl<Xmlchar, Xmlxpathcontextptr: Copy, Xmlxpathobjectptr: Copy, Xmlxpathcompexprptr: Copy, Xmlnodeptr: Copy> Clone for Xmlxpathparsercontext<Xmlchar, Xmlxpathcontextptr, Xmlxpathobjectptr, Xmlxpathcompexprptr, Xmlnodeptr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xmlXPathObject (shared layout, round 83).
+#[repr(C)]
+pub struct Xmlxpathobject<Xmlxpathobjecttype, Xmlnodesetptr, Xmlchar> {
+    pub type_0: Xmlxpathobjecttype,
+    pub nodesetval: Xmlnodesetptr,
+    pub boolval: core::ffi::c_int,
+    pub floatval: core::ffi::c_double,
+    pub stringval: *mut Xmlchar,
+    pub user: *mut core::ffi::c_void,
+    pub index: core::ffi::c_int,
+    pub user2: *mut core::ffi::c_void,
+    pub index2: core::ffi::c_int,
+}
+impl<Xmlxpathobjecttype: Copy, Xmlnodesetptr: Copy, Xmlchar> Copy for Xmlxpathobject<Xmlxpathobjecttype, Xmlnodesetptr, Xmlchar> {}
+impl<Xmlxpathobjecttype: Copy, Xmlnodesetptr: Copy, Xmlchar> Clone for Xmlxpathobject<Xmlxpathobjecttype, Xmlnodesetptr, Xmlchar> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xmlNodeSet (shared layout, round 83).
+#[repr(C)]
+pub struct Xmlnodeset<Xmlnodeptr> {
+    pub nodeNr: core::ffi::c_int,
+    pub nodeMax: core::ffi::c_int,
+    pub nodeTab: *mut Xmlnodeptr,
+}
+impl<Xmlnodeptr> Copy for Xmlnodeset<Xmlnodeptr> {}
+impl<Xmlnodeptr> Clone for Xmlnodeset<Xmlnodeptr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xmlXPathAxis (shared layout, round 83).
+#[repr(C)]
+pub struct Xmlxpathaxis<Xmlchar, Xmlxpathaxisfunc> {
+    pub name: *const Xmlchar,
+    pub func: Xmlxpathaxisfunc,
+}
+impl<Xmlchar, Xmlxpathaxisfunc: Copy> Copy for Xmlxpathaxis<Xmlchar, Xmlxpathaxisfunc> {}
+impl<Xmlchar, Xmlxpathaxisfunc: Copy> Clone for Xmlxpathaxis<Xmlchar, Xmlxpathaxisfunc> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xmlXPathType (shared layout, round 83).
+#[repr(C)]
+pub struct Xmlxpathtype<Xmlchar, Xmlxpathconvertfunc> {
+    pub name: *const Xmlchar,
+    pub func: Xmlxpathconvertfunc,
+}
+impl<Xmlchar, Xmlxpathconvertfunc: Copy> Copy for Xmlxpathtype<Xmlchar, Xmlxpathconvertfunc> {}
+impl<Xmlchar, Xmlxpathconvertfunc: Copy> Clone for Xmlxpathtype<Xmlchar, Xmlxpathconvertfunc> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xmlStartTag (shared layout, round 83).
+#[repr(C)]
+pub struct Xmlstarttag {
+    _private: [u8; 0],
+}
+impl Copy for Xmlstarttag {}
+impl Clone for Xmlstarttag {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xmlParserCtxt (shared layout, round 83).
+#[repr(C)]
+pub struct Xmlparserctxt<Xmlsaxhandler, Xmldocptr, Xmlchar, Xmlparserinputptr, Xmlnodeptr, Xmlparsernodeinfoseq, Xmlvalidctxt, Xmlparserinputstate, Xmldictptr, Xmlstarttag, Xmlhashtableptr, Xmlattrptr, Xmlerror, Xmlparsermode, Xmlparsernodeinfo> {
+    pub sax: *mut Xmlsaxhandler,
+    pub userData: *mut core::ffi::c_void,
+    pub myDoc: Xmldocptr,
+    pub wellFormed: core::ffi::c_int,
+    pub replaceEntities: core::ffi::c_int,
+    pub version: *const Xmlchar,
+    pub encoding: *const Xmlchar,
+    pub standalone: core::ffi::c_int,
+    pub html: core::ffi::c_int,
+    pub input: Xmlparserinputptr,
+    pub inputNr: core::ffi::c_int,
+    pub inputMax: core::ffi::c_int,
+    pub inputTab: *mut Xmlparserinputptr,
+    pub node: Xmlnodeptr,
+    pub nodeNr: core::ffi::c_int,
+    pub nodeMax: core::ffi::c_int,
+    pub nodeTab: *mut Xmlnodeptr,
+    pub record_info: core::ffi::c_int,
+    pub node_seq: Xmlparsernodeinfoseq,
+    pub errNo: core::ffi::c_int,
+    pub hasExternalSubset: core::ffi::c_int,
+    pub hasPErefs: core::ffi::c_int,
+    pub external: core::ffi::c_int,
+    pub valid: core::ffi::c_int,
+    pub validate: core::ffi::c_int,
+    pub vctxt: Xmlvalidctxt,
+    pub instate: Xmlparserinputstate,
+    pub token: core::ffi::c_int,
+    pub directory: *mut core::ffi::c_char,
+    pub name: *const Xmlchar,
+    pub nameNr: core::ffi::c_int,
+    pub nameMax: core::ffi::c_int,
+    pub nameTab: *mut *const Xmlchar,
+    pub nbChars: core::ffi::c_long,
+    pub checkIndex: core::ffi::c_long,
+    pub keepBlanks: core::ffi::c_int,
+    pub disableSAX: core::ffi::c_int,
+    pub inSubset: core::ffi::c_int,
+    pub intSubName: *const Xmlchar,
+    pub extSubURI: *mut Xmlchar,
+    pub extSubSystem: *mut Xmlchar,
+    pub space: *mut core::ffi::c_int,
+    pub spaceNr: core::ffi::c_int,
+    pub spaceMax: core::ffi::c_int,
+    pub spaceTab: *mut core::ffi::c_int,
+    pub depth: core::ffi::c_int,
+    pub entity: Xmlparserinputptr,
+    pub charset: core::ffi::c_int,
+    pub nodelen: core::ffi::c_int,
+    pub nodemem: core::ffi::c_int,
+    pub pedantic: core::ffi::c_int,
+    pub _private: *mut core::ffi::c_void,
+    pub loadsubset: core::ffi::c_int,
+    pub linenumbers: core::ffi::c_int,
+    pub catalogs: *mut core::ffi::c_void,
+    pub recovery: core::ffi::c_int,
+    pub progressive: core::ffi::c_int,
+    pub dict: Xmldictptr,
+    pub atts: *mut *const Xmlchar,
+    pub maxatts: core::ffi::c_int,
+    pub docdict: core::ffi::c_int,
+    pub str_xml: *const Xmlchar,
+    pub str_xmlns: *const Xmlchar,
+    pub str_xml_ns: *const Xmlchar,
+    pub sax2: core::ffi::c_int,
+    pub nsNr: core::ffi::c_int,
+    pub nsMax: core::ffi::c_int,
+    pub nsTab: *mut *const Xmlchar,
+    pub attallocs: *mut core::ffi::c_int,
+    pub pushTab: *mut Xmlstarttag,
+    pub attsDefault: Xmlhashtableptr,
+    pub attsSpecial: Xmlhashtableptr,
+    pub nsWellFormed: core::ffi::c_int,
+    pub options: core::ffi::c_int,
+    pub dictNames: core::ffi::c_int,
+    pub freeElemsNr: core::ffi::c_int,
+    pub freeElems: Xmlnodeptr,
+    pub freeAttrsNr: core::ffi::c_int,
+    pub freeAttrs: Xmlattrptr,
+    pub lastError: Xmlerror,
+    pub parseMode: Xmlparsermode,
+    pub nbentities: core::ffi::c_ulong,
+    pub sizeentities: core::ffi::c_ulong,
+    pub nodeInfo: *mut Xmlparsernodeinfo,
+    pub nodeInfoNr: core::ffi::c_int,
+    pub nodeInfoMax: core::ffi::c_int,
+    pub nodeInfoTab: *mut Xmlparsernodeinfo,
+    pub input_id: core::ffi::c_int,
+    pub sizeentcopy: core::ffi::c_ulong,
+}
+impl<Xmlsaxhandler, Xmldocptr: Copy, Xmlchar, Xmlparserinputptr: Copy, Xmlnodeptr: Copy, Xmlparsernodeinfoseq: Copy, Xmlvalidctxt: Copy, Xmlparserinputstate: Copy, Xmldictptr: Copy, Xmlstarttag, Xmlhashtableptr: Copy, Xmlattrptr: Copy, Xmlerror: Copy, Xmlparsermode: Copy, Xmlparsernodeinfo> Copy for Xmlparserctxt<Xmlsaxhandler, Xmldocptr, Xmlchar, Xmlparserinputptr, Xmlnodeptr, Xmlparsernodeinfoseq, Xmlvalidctxt, Xmlparserinputstate, Xmldictptr, Xmlstarttag, Xmlhashtableptr, Xmlattrptr, Xmlerror, Xmlparsermode, Xmlparsernodeinfo> {}
+impl<Xmlsaxhandler, Xmldocptr: Copy, Xmlchar, Xmlparserinputptr: Copy, Xmlnodeptr: Copy, Xmlparsernodeinfoseq: Copy, Xmlvalidctxt: Copy, Xmlparserinputstate: Copy, Xmldictptr: Copy, Xmlstarttag, Xmlhashtableptr: Copy, Xmlattrptr: Copy, Xmlerror: Copy, Xmlparsermode: Copy, Xmlparsernodeinfo> Clone for Xmlparserctxt<Xmlsaxhandler, Xmldocptr, Xmlchar, Xmlparserinputptr, Xmlnodeptr, Xmlparsernodeinfoseq, Xmlvalidctxt, Xmlparserinputstate, Xmldictptr, Xmlstarttag, Xmlhashtableptr, Xmlattrptr, Xmlerror, Xmlparsermode, Xmlparsernodeinfo> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xmlParserNodeInfo (shared layout, round 83).
+#[repr(C)]
+pub struct Xmlparsernodeinfo<Xmlnode> {
+    pub node: *const Xmlnode,
+    pub begin_pos: core::ffi::c_ulong,
+    pub begin_line: core::ffi::c_ulong,
+    pub end_pos: core::ffi::c_ulong,
+    pub end_line: core::ffi::c_ulong,
+}
+impl<Xmlnode> Copy for Xmlparsernodeinfo<Xmlnode> {}
+impl<Xmlnode> Clone for Xmlparsernodeinfo<Xmlnode> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xmlParserNodeInfoSeq (shared layout, round 83).
+#[repr(C)]
+pub struct Xmlparsernodeinfoseq<Xmlparsernodeinfo> {
+    pub maximum: core::ffi::c_ulong,
+    pub length: core::ffi::c_ulong,
+    pub buffer: *mut Xmlparsernodeinfo,
+}
+impl<Xmlparsernodeinfo> Copy for Xmlparsernodeinfoseq<Xmlparsernodeinfo> {}
+impl<Xmlparsernodeinfo> Clone for Xmlparsernodeinfoseq<Xmlparsernodeinfo> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

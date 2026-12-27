@@ -7,10 +7,7 @@ pub type _xmlBuf = php_xml_layout::Xmlbuf;
 pub type UConverter = php_zend_layout::Uconverter;
 pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
-#[repr(C)]
-pub struct _xmlStartTag {
-    _private: [u8; 0],
-}
+pub type _xmlStartTag = php_xml_layout::Xmlstarttag;
 pub type _xmlAutomataState = php_xml_layout::Xmlautomatastate;
 pub type _xmlAutomata = php_xml_layout::Xmlautomata;
 pub type _xmlValidState = php_xml_layout::Xmlvalidstate;
@@ -1003,109 +1000,9 @@ pub const XML_ATTRIBUTE_CDATA: xmlAttributeType = 1;
 pub type xmlParserInputDeallocate = Option<unsafe extern "C" fn(*mut xmlChar) -> ()>;
 pub type xmlParserInput = _xmlParserInput;
 pub type xmlParserInputPtr = *mut xmlParserInput;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xmlParserCtxt {
-    pub sax: *mut _xmlSAXHandler,
-    pub userData: *mut ::core::ffi::c_void,
-    pub myDoc: xmlDocPtr,
-    pub wellFormed: ::core::ffi::c_int,
-    pub replaceEntities: ::core::ffi::c_int,
-    pub version: *const xmlChar,
-    pub encoding: *const xmlChar,
-    pub standalone: ::core::ffi::c_int,
-    pub html: ::core::ffi::c_int,
-    pub input: xmlParserInputPtr,
-    pub inputNr: ::core::ffi::c_int,
-    pub inputMax: ::core::ffi::c_int,
-    pub inputTab: *mut xmlParserInputPtr,
-    pub node: xmlNodePtr,
-    pub nodeNr: ::core::ffi::c_int,
-    pub nodeMax: ::core::ffi::c_int,
-    pub nodeTab: *mut xmlNodePtr,
-    pub record_info: ::core::ffi::c_int,
-    pub node_seq: xmlParserNodeInfoSeq,
-    pub errNo: ::core::ffi::c_int,
-    pub hasExternalSubset: ::core::ffi::c_int,
-    pub hasPErefs: ::core::ffi::c_int,
-    pub external: ::core::ffi::c_int,
-    pub valid: ::core::ffi::c_int,
-    pub validate: ::core::ffi::c_int,
-    pub vctxt: xmlValidCtxt,
-    pub instate: xmlParserInputState,
-    pub token: ::core::ffi::c_int,
-    pub directory: *mut ::core::ffi::c_char,
-    pub name: *const xmlChar,
-    pub nameNr: ::core::ffi::c_int,
-    pub nameMax: ::core::ffi::c_int,
-    pub nameTab: *mut *const xmlChar,
-    pub nbChars: ::core::ffi::c_long,
-    pub checkIndex: ::core::ffi::c_long,
-    pub keepBlanks: ::core::ffi::c_int,
-    pub disableSAX: ::core::ffi::c_int,
-    pub inSubset: ::core::ffi::c_int,
-    pub intSubName: *const xmlChar,
-    pub extSubURI: *mut xmlChar,
-    pub extSubSystem: *mut xmlChar,
-    pub space: *mut ::core::ffi::c_int,
-    pub spaceNr: ::core::ffi::c_int,
-    pub spaceMax: ::core::ffi::c_int,
-    pub spaceTab: *mut ::core::ffi::c_int,
-    pub depth: ::core::ffi::c_int,
-    pub entity: xmlParserInputPtr,
-    pub charset: ::core::ffi::c_int,
-    pub nodelen: ::core::ffi::c_int,
-    pub nodemem: ::core::ffi::c_int,
-    pub pedantic: ::core::ffi::c_int,
-    pub _private: *mut ::core::ffi::c_void,
-    pub loadsubset: ::core::ffi::c_int,
-    pub linenumbers: ::core::ffi::c_int,
-    pub catalogs: *mut ::core::ffi::c_void,
-    pub recovery: ::core::ffi::c_int,
-    pub progressive: ::core::ffi::c_int,
-    pub dict: xmlDictPtr,
-    pub atts: *mut *const xmlChar,
-    pub maxatts: ::core::ffi::c_int,
-    pub docdict: ::core::ffi::c_int,
-    pub str_xml: *const xmlChar,
-    pub str_xmlns: *const xmlChar,
-    pub str_xml_ns: *const xmlChar,
-    pub sax2: ::core::ffi::c_int,
-    pub nsNr: ::core::ffi::c_int,
-    pub nsMax: ::core::ffi::c_int,
-    pub nsTab: *mut *const xmlChar,
-    pub attallocs: *mut ::core::ffi::c_int,
-    pub pushTab: *mut xmlStartTag,
-    pub attsDefault: xmlHashTablePtr,
-    pub attsSpecial: xmlHashTablePtr,
-    pub nsWellFormed: ::core::ffi::c_int,
-    pub options: ::core::ffi::c_int,
-    pub dictNames: ::core::ffi::c_int,
-    pub freeElemsNr: ::core::ffi::c_int,
-    pub freeElems: xmlNodePtr,
-    pub freeAttrsNr: ::core::ffi::c_int,
-    pub freeAttrs: xmlAttrPtr,
-    pub lastError: xmlError,
-    pub parseMode: xmlParserMode,
-    pub nbentities: ::core::ffi::c_ulong,
-    pub sizeentities: ::core::ffi::c_ulong,
-    pub nodeInfo: *mut xmlParserNodeInfo,
-    pub nodeInfoNr: ::core::ffi::c_int,
-    pub nodeInfoMax: ::core::ffi::c_int,
-    pub nodeInfoTab: *mut xmlParserNodeInfo,
-    pub input_id: ::core::ffi::c_int,
-    pub sizeentcopy: ::core::ffi::c_ulong,
-}
+pub type _xmlParserCtxt = php_xml_layout::Xmlparserctxt<_xmlSAXHandler, xmlDocPtr, xmlChar, xmlParserInputPtr, xmlNodePtr, xmlParserNodeInfoSeq, xmlValidCtxt, xmlParserInputState, xmlDictPtr, xmlStartTag, xmlHashTablePtr, xmlAttrPtr, xmlError, xmlParserMode, xmlParserNodeInfo>;
 pub type xmlParserNodeInfo = _xmlParserNodeInfo;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xmlParserNodeInfo {
-    pub node: *const _xmlNode,
-    pub begin_pos: ::core::ffi::c_ulong,
-    pub begin_line: ::core::ffi::c_ulong,
-    pub end_pos: ::core::ffi::c_ulong,
-    pub end_line: ::core::ffi::c_ulong,
-}
+pub type _xmlParserNodeInfo = php_xml_layout::Xmlparsernodeinfo<_xmlNode>;
 pub type xmlParserMode = ::core::ffi::c_uint;
 pub const XML_PARSE_READER: xmlParserMode = 5;
 pub const XML_PARSE_PUSH_SAX: xmlParserMode = 4;
@@ -1164,13 +1061,7 @@ pub type xmlValidityErrorFunc = Option<
     unsafe extern "C" fn(*mut ::core::ffi::c_void, *const ::core::ffi::c_char, ...) -> (),
 >;
 pub type xmlParserNodeInfoSeq = _xmlParserNodeInfoSeq;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xmlParserNodeInfoSeq {
-    pub maximum: ::core::ffi::c_ulong,
-    pub length: ::core::ffi::c_ulong,
-    pub buffer: *mut xmlParserNodeInfo,
-}
+pub type _xmlParserNodeInfoSeq = php_xml_layout::Xmlparsernodeinfoseq<xmlParserNodeInfo>;
 pub type _xmlSAXHandler = php_xml_layout::Xmlsaxhandler<internalSubsetSAXFunc, isStandaloneSAXFunc, hasInternalSubsetSAXFunc, hasExternalSubsetSAXFunc, resolveEntitySAXFunc, getEntitySAXFunc, entityDeclSAXFunc, notationDeclSAXFunc, attributeDeclSAXFunc, elementDeclSAXFunc, unparsedEntityDeclSAXFunc, setDocumentLocatorSAXFunc, startDocumentSAXFunc, endDocumentSAXFunc, startElementSAXFunc, endElementSAXFunc, referenceSAXFunc, charactersSAXFunc, ignorableWhitespaceSAXFunc, processingInstructionSAXFunc, commentSAXFunc, warningSAXFunc, errorSAXFunc, fatalErrorSAXFunc, getParameterEntitySAXFunc, cdataBlockSAXFunc, externalSubsetSAXFunc, startElementNsSAX2Func, endElementNsSAX2Func, xmlStructuredErrorFunc>;
 pub type xmlStructuredErrorFunc = Option<
     unsafe extern "C" fn(*mut ::core::ffi::c_void, xmlErrorPtr) -> (),
