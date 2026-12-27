@@ -21749,3 +21749,189 @@ impl<Str, PdoPgsqlDbHandle, Pgresult, PdoPgsqlColumn, Oid> Clone for PdoPgsqlStm
         *self
     }
 }
+
+/// zlog_stream (shared layout, round 83).
+#[repr(C)]
+pub struct ZlogStreamV3<ZlogStreamBuffer> {
+    pub flags: core::ffi::c_int,
+    pub use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger: [u8; 2],
+    pub c2rust_padding: [u8; 2],
+    pub fd: core::ffi::c_int,
+    pub line: core::ffi::c_int,
+    pub child_pid: core::ffi::c_int,
+    pub function: *const core::ffi::c_char,
+    pub buf: ZlogStreamBuffer,
+    pub len: usize,
+    pub buf_init_size: usize,
+    pub prefix_len: usize,
+    pub msg_prefix: *mut core::ffi::c_char,
+    pub msg_prefix_len: usize,
+    pub msg_suffix: *mut core::ffi::c_char,
+    pub msg_suffix_len: usize,
+    pub msg_final_suffix: *mut core::ffi::c_char,
+    pub msg_final_suffix_len: usize,
+}
+impl<ZlogStreamBuffer: Copy> Copy for ZlogStreamV3<ZlogStreamBuffer> {}
+impl<ZlogStreamBuffer: Copy> Clone for ZlogStreamV3<ZlogStreamBuffer> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+impl<ZlogStreamBuffer> ZlogStreamV3<ZlogStreamBuffer> {
+    pub fn use_syslog(&self) -> u32 {
+        ((u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger) >> 0) & 1) as u32
+    }
+    pub fn set_use_syslog(&mut self, value: u32) {
+        let value = value as u16;
+        let mut bits = u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger);
+        bits = (bits & !(1 << 0)) | ((value & 1) << 0);
+        self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger = bits.to_le_bytes();
+    }
+    pub fn use_fd(&self) -> u32 {
+        ((u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger) >> 1) & 1) as u32
+    }
+    pub fn set_use_fd(&mut self, value: u32) {
+        let value = value as u16;
+        let mut bits = u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger);
+        bits = (bits & !(1 << 1)) | ((value & 1) << 1);
+        self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger = bits.to_le_bytes();
+    }
+    pub fn use_buffer(&self) -> u32 {
+        ((u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger) >> 2) & 1) as u32
+    }
+    pub fn set_use_buffer(&mut self, value: u32) {
+        let value = value as u16;
+        let mut bits = u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger);
+        bits = (bits & !(1 << 2)) | ((value & 1) << 2);
+        self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger = bits.to_le_bytes();
+    }
+    pub fn use_stderr(&self) -> u32 {
+        ((u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger) >> 3) & 1) as u32
+    }
+    pub fn set_use_stderr(&mut self, value: u32) {
+        let value = value as u16;
+        let mut bits = u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger);
+        bits = (bits & !(1 << 3)) | ((value & 1) << 3);
+        self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger = bits.to_le_bytes();
+    }
+    pub fn prefix_buffer(&self) -> u32 {
+        ((u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger) >> 4) & 1) as u32
+    }
+    pub fn set_prefix_buffer(&mut self, value: u32) {
+        let value = value as u16;
+        let mut bits = u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger);
+        bits = (bits & !(1 << 4)) | ((value & 1) << 4);
+        self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger = bits.to_le_bytes();
+    }
+    pub fn finished(&self) -> u32 {
+        ((u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger) >> 5) & 1) as u32
+    }
+    pub fn set_finished(&mut self, value: u32) {
+        let value = value as u16;
+        let mut bits = u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger);
+        bits = (bits & !(1 << 5)) | ((value & 1) << 5);
+        self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger = bits.to_le_bytes();
+    }
+    pub fn full(&self) -> u32 {
+        ((u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger) >> 6) & 1) as u32
+    }
+    pub fn set_full(&mut self, value: u32) {
+        let value = value as u16;
+        let mut bits = u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger);
+        bits = (bits & !(1 << 6)) | ((value & 1) << 6);
+        self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger = bits.to_le_bytes();
+    }
+    pub fn wrap(&self) -> u32 {
+        ((u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger) >> 7) & 1) as u32
+    }
+    pub fn set_wrap(&mut self, value: u32) {
+        let value = value as u16;
+        let mut bits = u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger);
+        bits = (bits & !(1 << 7)) | ((value & 1) << 7);
+        self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger = bits.to_le_bytes();
+    }
+    pub fn msg_quote(&self) -> u32 {
+        ((u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger) >> 8) & 1) as u32
+    }
+    pub fn set_msg_quote(&mut self, value: u32) {
+        let value = value as u16;
+        let mut bits = u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger);
+        bits = (bits & !(1 << 8)) | ((value & 1) << 8);
+        self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger = bits.to_le_bytes();
+    }
+    pub fn decorate(&self) -> u32 {
+        ((u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger) >> 9) & 1) as u32
+    }
+    pub fn set_decorate(&mut self, value: u32) {
+        let value = value as u16;
+        let mut bits = u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger);
+        bits = (bits & !(1 << 9)) | ((value & 1) << 9);
+        self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger = bits.to_le_bytes();
+    }
+    pub fn is_stdout(&self) -> u32 {
+        ((u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger) >> 10) & 1) as u32
+    }
+    pub fn set_is_stdout(&mut self, value: u32) {
+        let value = value as u16;
+        let mut bits = u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger);
+        bits = (bits & !(1 << 10)) | ((value & 1) << 10);
+        self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger = bits.to_le_bytes();
+    }
+    pub fn over_limit(&self) -> u32 {
+        ((u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger) >> 11) & 1) as u32
+    }
+    pub fn set_over_limit(&mut self, value: u32) {
+        let value = value as u16;
+        let mut bits = u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger);
+        bits = (bits & !(1 << 11)) | ((value & 1) << 11);
+        self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger = bits.to_le_bytes();
+    }
+    pub fn use_external_logger(&self) -> u32 {
+        ((u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger) >> 12) & 1) as u32
+    }
+    pub fn set_use_external_logger(&mut self, value: u32) {
+        let value = value as u16;
+        let mut bits = u16::from_le_bytes(self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger);
+        bits = (bits & !(1 << 12)) | ((value & 1) << 12);
+        self.use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger = bits.to_le_bytes();
+    }
+}
+
+
+
+
+/// _php_output_buffer (shared layout, round 83).
+#[repr(C)]
+pub struct PhpOutputBufferV3 {
+    pub data: *mut core::ffi::c_char,
+    pub size: usize,
+    pub used: usize,
+    pub free__reserved: [u8; 4],
+    pub c2rust_padding: [u8; 4],
+}
+impl Copy for PhpOutputBufferV3 {}
+impl Clone for PhpOutputBufferV3 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+impl PhpOutputBufferV3 {
+    pub fn free(&self) -> u32 {
+        ((u32::from_le_bytes(self.free__reserved) >> 0) & 1) as u32
+    }
+    pub fn set_free(&mut self, value: u32) {
+        let value = value as u32;
+        let mut bits = u32::from_le_bytes(self.free__reserved);
+        bits = (bits & !(1 << 0)) | ((value & 1) << 0);
+        self.free__reserved = bits.to_le_bytes();
+    }
+    pub fn _reserved(&self) -> u32 {
+        ((u32::from_le_bytes(self.free__reserved) >> 1) & 2147483647) as u32
+    }
+    pub fn set__reserved(&mut self, value: u32) {
+        let value = value as u32;
+        let mut bits = u32::from_le_bytes(self.free__reserved);
+        bits = (bits & !(2147483647 << 1)) | ((value & 2147483647) << 1);
+        self.free__reserved = bits.to_le_bytes();
+    }
+}

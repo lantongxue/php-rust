@@ -805,36 +805,8 @@ pub const PHP_OUTPUT_HANDLER_HOOK_GET_LEVEL: _php_output_handler_hook_t = 2;
 pub const PHP_OUTPUT_HANDLER_HOOK_GET_FLAGS: _php_output_handler_hook_t = 1;
 pub const PHP_OUTPUT_HANDLER_HOOK_GET_OPAQ: _php_output_handler_hook_t = 0;
 pub type php_output_handler_hook_t = _php_output_handler_hook_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_output_buffer {
-    pub data: *mut ::core::ffi::c_char,
-    pub size: size_t,
-    pub used: size_t,
-    pub free__reserved: [u8; 4],
-    pub c2rust_padding: [u8; 4],
-}
+pub type _php_output_buffer = php_zend_layout::PhpOutputBufferV3;
 // Hand-written bitfield accessors (round 511): c2rust-bitfields derive dropped, layout mirrors C.
-impl _php_output_buffer {
-    pub fn free(&self) -> u32 {
-        ((u32::from_le_bytes(self.free__reserved) >> 0) & 1) as u32
-    }
-    pub fn set_free(&mut self, value: u32) {
-        let value = value as u32;
-        let mut bits = u32::from_le_bytes(self.free__reserved);
-        bits = (bits & !(1 << 0)) | ((value & 1) << 0);
-        self.free__reserved = bits.to_le_bytes();
-    }
-    pub fn _reserved(&self) -> u32 {
-        ((u32::from_le_bytes(self.free__reserved) >> 1) & 2147483647) as u32
-    }
-    pub fn set__reserved(&mut self, value: u32) {
-        let value = value as u32;
-        let mut bits = u32::from_le_bytes(self.free__reserved);
-        bits = (bits & !(2147483647 << 1)) | ((value & 2147483647) << 1);
-        self.free__reserved = bits.to_le_bytes();
-    }
-}
 pub type php_output_buffer = _php_output_buffer;
 pub type _php_output_context = php_zend_layout::PhpOutputContext<php_output_buffer>;
 pub type php_output_context = _php_output_context;
