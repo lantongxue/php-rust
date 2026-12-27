@@ -728,12 +728,7 @@ pub struct _spl_filesystem_object {
     pub u: C2RustUnnamed_15,
     pub std: zend_object,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_15 {
-    pub dir: C2RustUnnamed_17,
-    pub file: C2RustUnnamed_16,
-}
+pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V34<C2RustUnnamed_17, C2RustUnnamed_16>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct C2RustUnnamed_16 {

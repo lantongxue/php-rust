@@ -617,12 +617,7 @@ pub struct entity_stage3_row {
     pub ambiguous: ::core::ffi::c_char,
     pub data: C2RustUnnamed_18,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_18 {
-    pub ent: C2RustUnnamed_21,
-    pub multicodepoint_table: *const entity_multicodepoint_row,
-}
+pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V32<C2RustUnnamed_21, entity_multicodepoint_row>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union entity_multicodepoint_row {
