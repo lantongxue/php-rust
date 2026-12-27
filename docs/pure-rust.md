@@ -4088,3 +4088,36 @@ ssize_t 守卫 + tree 锚点守卫）；剩余 >=3 副本族
 续清（unnamed 下一变体、mysqlnd st_* 环锚点、
 lxb_css/html/dom 环锚点、已入 layout 型参数对齐）。
 standard offset 下一片 1440。php-test 不刷新。
+
+### 第 86 轮（2026-12-27）
+5 批，无合并（主线整轮仍 R630 许可证轮，
+无 R631+ 维护提交；上次合并 15:05 CST R630），
+零落后、领先 899（docs 提交前）。
+用户定全力推进纯 Rust、主线只做必要维护。
+b1 unnamed _15–_17 下一变体 57 处（0e0ca677）。
+b2 unnamed _18/_19/_0/_20–_22 45 处（7bafd8fc；
+{UN} 自引用修正 _18→_19、_19→_20）。
+b3 unnamed 小变体 14 型 56 处（839c8295；
+{UN} 自引用修正 unnamed→_0、_2→_3）。
+b4 unnamed _15–_17 再下一变体 53 处（e124bcc7；
+{UN1..} 错位修正、union 嵌入参数 Copy bound
+补入声明与 impl，首验构建失败如实记录后复验）。
+b5 unnamed _18/_19/_0/_20–_22 再下一变体
+30 处（b6253083）。
+验证：zend-type-core 单测 239、zend-layout 15、
+lexbor-layout 2、xml-layout 1；各批 oracle 冒烟
+逐字节一致；standard offset1440 34 过/6 跳、
+1480 29/11、1520 25/15、1560 23/17、1600 34/6，
+双边一致 Rust 独有失败 0；php -m Rust 79 行差
+仅 oracle 缺 PECL。构建 209–227 秒、等锁 0；
+sccache 不开。VPS 剩 16G、target 2.7G。
+度量（grep -raIo 出现次数）：unsafe 90,528→90,527、
+extern "C" 87,506→87,505、*mut 416,916→416,790
+（下降为副本删除）；forbid crate 15 个，
+crate 总数 93。尚未真正纯 Rust，不假装已纯。
+下一步：全力推进一轮接一轮；批次边界合并主线
+必要维护提交（新文件补 layout 别名 + PhpStream
+ssize_t 守卫 + tree 锚点守卫）；剩余 >=3 副本族
+续清（unnamed 下一变体、mysqlnd st_* 环锚点、
+lxb_css/html/dom 环锚点、已入 layout 型参数对齐）。
+standard offset 下一片 1640。php-test 不刷新。
