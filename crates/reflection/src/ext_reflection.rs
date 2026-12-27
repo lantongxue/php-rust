@@ -1343,12 +1343,7 @@ pub type _zend_generator = php_zend_layout::ZendGenerator<zend_object, zend_exec
 pub type zend_generator_node = _zend_generator_node;
 pub type _zend_generator_node = php_zend_layout::ZendGeneratorNode<HashTable, zend_generator>;
 pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V19<zend_generator>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_16 {
-    pub ht: *mut HashTable,
-    pub single: *mut zend_generator,
-}
+pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V24<HashTable, zend_generator>;
 pub const SIZE_MAX: ::core::ffi::c_ulong = 18446744073709551615 as ::core::ffi::c_ulong;
 pub const _ZEND_TYPE_EXTRA_FLAGS_SHIFT: ::core::ffi::c_int = 25 as ::core::ffi::c_int;
 pub const _ZEND_TYPE_MASK: ::core::ffi::c_uint =

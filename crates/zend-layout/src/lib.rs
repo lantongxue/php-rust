@@ -18995,3 +18995,42 @@ impl<File, Gzfile: Copy> Clone for C2rustunnamed24V12<File, Gzfile> {
         *self
     }
 }
+
+/// C2RustUnnamed_15 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed15V24<Un: Copy> {
+    pub days: core::ffi::c_int,
+    pub mwd: Un,
+}
+impl<Un: Copy> Copy for C2rustunnamed15V24<Un> {}
+impl<Un: Copy> Clone for C2rustunnamed15V24<Un> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed16V24<Hash: Copy, Generator> {
+    pub ht: *mut Hash,
+    pub single: *mut Generator,
+}
+impl<Hash: Copy, Generator> Copy for C2rustunnamed16V24<Hash, Generator> {}
+impl<Hash: Copy, Generator> Clone for C2rustunnamed16V24<Hash, Generator> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed17V23<LxbChar: Copy> {
+    pub long_str: *mut LxbChar,
+    pub short_str: [LxbChar; 17],
+}
+impl<LxbChar: Copy> Copy for C2rustunnamed17V23<LxbChar> {}
+impl<LxbChar: Copy> Clone for C2rustunnamed17V23<LxbChar> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

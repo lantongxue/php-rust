@@ -1139,12 +1139,7 @@ pub type tlinfo = _tlinfo;
 pub type _tlocinfo = php_zend_layout::Tlocinfo;
 pub type tlocinfo = _tlocinfo;
 pub type _timelib_posix_trans_info = php_zend_layout::TimelibPosixTransInfo<C2RustUnnamed_15>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_15 {
-    pub days: ::core::ffi::c_int,
-    pub mwd: C2RustUnnamed_16,
-}
+pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V24<C2RustUnnamed_16>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct C2RustUnnamed_16 {
