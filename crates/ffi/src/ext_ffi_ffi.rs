@@ -1034,13 +1034,7 @@ pub struct _zend_ffi_type {
     pub c2rust_unnamed: C2RustUnnamed_15,
 }
 pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V31<C2RustUnnamed_20, C2RustUnnamed_19, C2RustUnnamed_18, C2RustUnnamed_17, C2RustUnnamed_16>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_16 {
-    pub ret_type: *mut zend_ffi_type,
-    pub args: *mut HashTable,
-    pub abi: ffi_abi,
-}
+pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V32<HashTable, zend_ffi_type, ffi_abi>;
 pub type ffi_abi = ::core::ffi::c_uint;
 pub const FFI_DEFAULT_ABI: ffi_abi = 2;
 pub const FFI_LAST_ABI: ffi_abi = 5;

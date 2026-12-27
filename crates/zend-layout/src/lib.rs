@@ -20287,3 +20287,60 @@ impl<SyscallSlong: Copy> Clone for C2rustunnamed21V18<SyscallSlong> {
         *self
     }
 }
+
+/// C2RustUnnamed_15 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed15V32<Un: Copy, ZendFfiDouble: Copy> {
+    pub u64_0: u64,
+    pub i64_0: i64,
+    pub d: ZendFfiDouble,
+    pub ch: core::ffi::c_schar,
+    pub c2rust_unnamed: Un,
+}
+impl<Un: Copy, ZendFfiDouble: Copy> Copy for C2rustunnamed15V32<Un, ZendFfiDouble> {}
+impl<Un: Copy, ZendFfiDouble: Copy> Clone for C2rustunnamed15V32<Un, ZendFfiDouble> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed16V32<Hash, ZendFfiType, FfiAbi> {
+    pub ret_type: *mut ZendFfiType,
+    pub args: *mut Hash,
+    pub abi: FfiAbi,
+}
+impl<Hash: Copy, ZendFfiType, FfiAbi: Copy> Copy for C2rustunnamed16V32<Hash, ZendFfiType, FfiAbi> {}
+impl<Hash: Copy, ZendFfiType, FfiAbi: Copy> Clone for C2rustunnamed16V32<Hash, ZendFfiType, FfiAbi> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed17V31 {
+    pub __u6_addr8: [u8; 16],
+    pub __u6_addr16: [u16; 8],
+    pub __u6_addr32: [u32; 4],
+}
+impl Copy for C2rustunnamed17V31 {}
+impl Clone for C2rustunnamed17V31 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_18 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed18V31<InAddr> {
+    pub addr: InAddr,
+    pub mask: u32,
+}
+impl<InAddr: Copy> Copy for C2rustunnamed18V31<InAddr> {}
+impl<InAddr: Copy> Clone for C2rustunnamed18V31<InAddr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

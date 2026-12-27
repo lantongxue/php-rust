@@ -576,12 +576,7 @@ pub struct C2RustUnnamed_17 {
     pub nsaddrs: [*mut sockaddr_in6; 3],
     pub __glibc_reserved: [::core::ffi::c_uint; 2],
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_18 {
-    pub addr: in_addr,
-    pub mask: uint32_t,
-}
+pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V31<in_addr>;
 
 // Hand-written bitfield accessors (round 12): the c2rust-bitfields
 // derive was dropped (the crate is not a dependency). The 12-byte
