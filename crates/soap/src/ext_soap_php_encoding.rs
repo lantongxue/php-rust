@@ -967,16 +967,7 @@ pub type tlocinfo = _tlocinfo;
 pub type _tlocinfo = php_zend_layout::Tlocinfo;
 pub type tlinfo = _tlinfo;
 pub type ttinfo = _ttinfo;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_19 {
-    pub ttisgmtcnt: uint64_t,
-    pub ttisstdcnt: uint64_t,
-    pub leapcnt: uint64_t,
-    pub timecnt: uint64_t,
-    pub typecnt: uint64_t,
-    pub charcnt: uint64_t,
-}
+pub type C2RustUnnamed_19 = php_zend_layout::C2rustunnamed19V23;
 pub type C2RustUnnamed_20 = php_zend_layout::C2rustunnamed20V17;
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

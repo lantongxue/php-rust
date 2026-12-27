@@ -42,12 +42,7 @@ pub struct C2RustUnnamed_0 {
     pub class: *mut ::core::ffi::c_char,
     pub name: *mut ::core::ffi::c_char,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_1 {
-    pub name: *mut ::core::ffi::c_char,
-    pub line: zend_ulong,
-}
+pub type C2RustUnnamed_1 = php_zend_layout::C2rustunnamed1V15;
 pub type phpdbg_command_handler_t = Option<
     unsafe extern "C" fn(*const phpdbg_param_t) -> ::core::ffi::c_int,
 >;

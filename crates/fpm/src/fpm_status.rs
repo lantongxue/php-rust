@@ -560,12 +560,7 @@ pub type fpm_scoreboard_s = php_zend_layout::FpmScoreboardS<C2RustUnnamed_18, at
 pub type fpm_scoreboard_proc_s = php_zend_layout::FpmScoreboardProcS<C2RustUnnamed_17, time_t, pid_t, fpm_request_stage_e, timeval, tms>;
 pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V11<atomic_t>;
 pub type atomic_t = ::core::ffi::c_ulong;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_18 {
-    pub lock: atomic_t,
-    pub dummy: [::core::ffi::c_char; 16],
-}
+pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V23<atomic_t>;
 pub type fpm_address_domain = ::core::ffi::c_uint;
 pub const FPM_AF_INET: fpm_address_domain = 2;
 pub const FPM_AF_UNIX: fpm_address_domain = 1;

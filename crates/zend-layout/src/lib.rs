@@ -19174,3 +19174,94 @@ impl<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp:
         *self
     }
 }
+
+/// C2RustUnnamed_18 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed18V23<Atomic: Copy> {
+    pub lock: Atomic,
+    pub dummy: [core::ffi::c_char; 16],
+}
+impl<Atomic: Copy> Copy for C2rustunnamed18V23<Atomic> {}
+impl<Atomic: Copy> Clone for C2rustunnamed18V23<Atomic> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_19 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed19V23 {
+    pub ttisgmtcnt: u64,
+    pub ttisstdcnt: u64,
+    pub leapcnt: u64,
+    pub timecnt: u64,
+    pub typecnt: u64,
+    pub charcnt: u64,
+}
+impl Copy for C2rustunnamed19V23 {}
+impl Clone for C2rustunnamed19V23 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_1 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed1V15 {
+    pub name: *mut core::ffi::c_char,
+    pub line: u64,
+}
+impl Copy for C2rustunnamed1V15 {}
+impl Clone for C2rustunnamed1V15 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_3 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed3V14<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> {
+    pub utf_8: LxbEncodingCtxUtf8,
+    pub gb18030: LxbEncodingCtxGb18030,
+    pub lead: core::ffi::c_uint,
+    pub euc_jp: LxbEncodingCtxEucJp,
+    pub iso_2022_jp: LxbEncodingCtx2022Jp,
+}
+impl<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> Copy for C2rustunnamed3V14<LxbEncodingCtxUtf8, LxbEncodingCtxGb18030, LxbEncodingCtxEucJp, LxbEncodingCtx2022Jp> {}
+impl<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> Clone for C2rustunnamed3V14<LxbEncodingCtxUtf8, LxbEncodingCtxGb18030, LxbEncodingCtxEucJp, LxbEncodingCtx2022Jp> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_25 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed25V11 {
+    pub set: bool,
+    pub value: i64,
+}
+impl Copy for C2rustunnamed25V11 {}
+impl Clone for C2rustunnamed25V11 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_27 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed27V7<Sighandler: Copy, Siginfo> {
+    pub sa_handler: Sighandler,
+    pub sa_sigaction: Option<
+        unsafe extern "C" fn(
+            core::ffi::c_int,
+            *mut Siginfo,
+            *mut core::ffi::c_void,
+        ) -> (),
+    >,
+}
+impl<Sighandler: Copy, Siginfo> Copy for C2rustunnamed27V7<Sighandler, Siginfo> {}
+impl<Sighandler: Copy, Siginfo> Clone for C2rustunnamed27V7<Sighandler, Siginfo> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
