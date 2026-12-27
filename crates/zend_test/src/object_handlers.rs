@@ -6,10 +6,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct _zend_ini_entry {
-    _private: [u8; 0],
-}
+pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string>;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;

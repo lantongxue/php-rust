@@ -176,12 +176,7 @@ pub type FILE = _IO_FILE;
 pub type off64_t = __off64_t;
 pub type ssize_t = __ssize_t;
 pub type int64_t = __int64_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct timeval {
-    pub tv_sec: __time_t,
-    pub tv_usec: __suseconds_t,
-}
+pub type timeval = php_zend_layout::Timeval;
 pub type __fd_mask = ::core::ffi::c_long;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -1171,14 +1166,7 @@ pub struct _xdebug_profiler_settings_t {
     pub profiler_append: zend_bool,
 }
 pub type xdebug_profiler_settings_t = _xdebug_profiler_settings_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_generator_node {
-    pub parent: *mut zend_generator,
-    pub children: uint32_t,
-    pub child: C2RustUnnamed_21,
-    pub ptr: C2RustUnnamed_20,
-}
+pub type _zend_generator_node = php_zend_layout::ZendGeneratorNode<HashTable, zend_generator>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_20 {
@@ -1186,23 +1174,7 @@ pub union C2RustUnnamed_20 {
     pub root: *mut zend_generator,
 }
 pub type zend_generator = _zend_generator;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_generator {
-    pub std: zend_object,
-    pub execute_data: *mut zend_execute_data,
-    pub frozen_call_stack: *mut zend_execute_data,
-    pub value: zval,
-    pub key: zval,
-    pub retval: zval,
-    pub send_target: *mut zval,
-    pub largest_used_integer_key: zend_long,
-    pub values: zval,
-    pub node: zend_generator_node,
-    pub execute_fake: zend_execute_data,
-    pub func: *mut zend_function,
-    pub flags: uint8_t,
-}
+pub type _zend_generator = php_zend_layout::ZendGenerator<zend_object, zend_execute_data, zval, zend_function, HashTable>;
 pub type zend_generator_node = _zend_generator_node;
 #[derive(Copy, Clone)]
 #[repr(C)]

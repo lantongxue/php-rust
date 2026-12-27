@@ -436,95 +436,9 @@ pub type _zend_objects_store = php_zend_layout::ZendObjectsStore<zend_object>;
 pub type zend_vm_stack = *mut _zend_vm_stack;
 pub type _zend_vm_stack = php_zend_layout::ZendVmStack<zval>;
 pub type zend_executor_globals = _zend_executor_globals;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_core_globals {
-    pub output_buffering: zend_long,
-    pub implicit_flush: bool,
-    pub enable_dl: bool,
-    pub display_errors: uint8_t,
-    pub display_startup_errors: bool,
-    pub log_errors: bool,
-    pub ignore_repeated_errors: bool,
-    pub ignore_repeated_source: bool,
-    pub report_memleaks: bool,
-    pub output_handler: *mut ::core::ffi::c_char,
-    pub unserialize_callback_func: *mut ::core::ffi::c_char,
-    pub serialize_precision: zend_long,
-    pub memory_limit: zend_long,
-    pub max_memory_limit: zend_long,
-    pub max_input_time: zend_long,
-    pub error_log: *mut ::core::ffi::c_char,
-    pub doc_root: *mut ::core::ffi::c_char,
-    pub user_dir: *mut ::core::ffi::c_char,
-    pub include_path: *mut ::core::ffi::c_char,
-    pub open_basedir: *mut ::core::ffi::c_char,
-    pub open_basedir_modified: bool,
-    pub extension_dir: *mut ::core::ffi::c_char,
-    pub php_binary: *mut ::core::ffi::c_char,
-    pub sys_temp_dir: *mut ::core::ffi::c_char,
-    pub upload_tmp_dir: *mut ::core::ffi::c_char,
-    pub upload_max_filesize: zend_long,
-    pub error_append_string: *mut ::core::ffi::c_char,
-    pub error_prepend_string: *mut ::core::ffi::c_char,
-    pub auto_prepend_file: *mut ::core::ffi::c_char,
-    pub auto_append_file: *mut ::core::ffi::c_char,
-    pub input_encoding: *mut ::core::ffi::c_char,
-    pub internal_encoding: *mut ::core::ffi::c_char,
-    pub output_encoding: *mut ::core::ffi::c_char,
-    pub arg_separator: arg_separators,
-    pub variables_order: *mut ::core::ffi::c_char,
-    pub rfc1867_protected_variables: HashTable,
-    pub connection_status: ::core::ffi::c_short,
-    pub ignore_user_abort: bool,
-    pub header_is_being_sent: ::core::ffi::c_uchar,
-    pub tick_functions: zend_llist,
-    pub http_globals: [zval; 6],
-    pub expose_php: bool,
-    pub register_argc_argv: bool,
-    pub auto_globals_jit: bool,
-    pub html_errors: bool,
-    pub xmlrpc_errors: bool,
-    pub docref_root: *mut ::core::ffi::c_char,
-    pub docref_ext: *mut ::core::ffi::c_char,
-    pub xmlrpc_error_number: zend_long,
-    pub activated_auto_globals: [bool; 8],
-    pub modules_activated: bool,
-    pub file_uploads: bool,
-    pub during_request_startup: bool,
-    pub allow_url_fopen: bool,
-    pub enable_post_data_reading: bool,
-    pub report_zend_debug: bool,
-    pub last_error_type: ::core::ffi::c_int,
-    pub last_error_lineno: ::core::ffi::c_int,
-    pub last_error_message: *mut zend_string,
-    pub last_error_file: *mut zend_string,
-    pub php_sys_temp_dir: *mut ::core::ffi::c_char,
-    pub max_input_nesting_level: zend_long,
-    pub max_input_vars: zend_long,
-    pub user_ini_filename: *mut ::core::ffi::c_char,
-    pub user_ini_cache_ttl: zend_long,
-    pub request_order: *mut ::core::ffi::c_char,
-    pub mail_log: *mut ::core::ffi::c_char,
-    pub mail_cr_lf_mode: *mut zend_string,
-    pub mail_x_header: bool,
-    pub mail_mixed_lf_and_crlf: bool,
-    pub in_error_log: bool,
-    pub allow_url_include: bool,
-    pub in_user_include: bool,
-    pub have_called_openlog: bool,
-    pub syslog_facility: zend_long,
-    pub syslog_ident: *mut ::core::ffi::c_char,
-    pub syslog_filter: zend_long,
-    pub error_log_mode: zend_long,
-}
+pub type _php_core_globals = php_zend_layout::PhpCoreGlobals<zend_string, HashTable, zval>;
 pub type arg_separators = _arg_separators;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _arg_separators {
-    pub output: *mut zend_string,
-    pub input: *mut zend_string,
-}
+pub type _arg_separators = php_zend_layout::ArgSeparators<zend_string>;
 pub type zend_bool = bool;
 pub type xdebug_llist_dtor = Option<
     unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut ::core::ffi::c_void) -> (),
@@ -1118,14 +1032,7 @@ pub struct _xdebug_profiler_settings_t {
     pub profiler_append: zend_bool,
 }
 pub type xdebug_profiler_settings_t = _xdebug_profiler_settings_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_generator_node {
-    pub parent: *mut zend_generator,
-    pub children: uint32_t,
-    pub child: C2RustUnnamed_20,
-    pub ptr: C2RustUnnamed_19,
-}
+pub type _zend_generator_node = php_zend_layout::ZendGeneratorNode<HashTable, zend_generator>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_19 {
@@ -1133,23 +1040,7 @@ pub union C2RustUnnamed_19 {
     pub root: *mut zend_generator,
 }
 pub type zend_generator = _zend_generator;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_generator {
-    pub std: zend_object,
-    pub execute_data: *mut zend_execute_data,
-    pub frozen_call_stack: *mut zend_execute_data,
-    pub value: zval,
-    pub key: zval,
-    pub retval: zval,
-    pub send_target: *mut zval,
-    pub largest_used_integer_key: zend_long,
-    pub values: zval,
-    pub node: zend_generator_node,
-    pub execute_fake: zend_execute_data,
-    pub func: *mut zend_function,
-    pub flags: uint8_t,
-}
+pub type _zend_generator = php_zend_layout::ZendGenerator<zend_object, zend_execute_data, zval, zend_function, HashTable>;
 pub type zend_generator_node = _zend_generator_node;
 #[derive(Copy, Clone)]
 #[repr(C)]

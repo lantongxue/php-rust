@@ -1122,12 +1122,7 @@ pub const ZEND_MEMOIZE_NONE: zend_memoize_mode = 0;
 pub type zend_arena = _zend_arena;
 pub type _zend_arena = php_zend_layout::ZendArena;
 pub type zend_encoding = _zend_encoding;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ini_parser_param {
-    pub ini_parser_cb: zend_ini_parser_cb_t,
-    pub arg: *mut ::core::ffi::c_void,
-}
+pub type _zend_ini_parser_param = php_zend_layout::ZendIniParserParam<zval>;
 pub type zend_ini_parser_cb_t = Option<
     unsafe extern "C" fn(
         *mut zval,
@@ -1201,12 +1196,7 @@ pub type _zend_constant = php_zend_layout::ZendConstant<zval, zend_string, HashT
 pub type zend_constant = _zend_constant;
 pub type zend_attribute = _zend_attribute;
 pub type _zend_attribute = php_zend_layout::ZendAttribute<zend_string, zend_attribute_arg>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zend_attribute_arg {
-    pub name: *mut zend_string,
-    pub value: zval,
-}
+pub type zend_attribute_arg = php_zend_layout::ZendAttributeArg<zend_string, zval>;
 pub type zend_verify_prop_assignable_by_ref_context = ::core::ffi::c_uint;
 pub const ZEND_VERIFY_PROP_ASSIGNABLE_BY_REF_CONTEXT_MAGIC_GET:
     zend_verify_prop_assignable_by_ref_context = 1;
@@ -1261,14 +1251,7 @@ pub type activate_func_t = Option<unsafe extern "C" fn() -> ()>;
 pub type shutdown_func_t = Option<unsafe extern "C" fn(*mut zend_extension) -> ()>;
 pub type zend_extension = _zend_extension;
 pub type startup_func_t = Option<unsafe extern "C" fn(*mut zend_extension) -> ::core::ffi::c_int>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_generator_node {
-    pub parent: *mut zend_generator,
-    pub children: uint32_t,
-    pub child: C2RustUnnamed_17,
-    pub ptr: C2RustUnnamed_16,
-}
+pub type _zend_generator_node = php_zend_layout::ZendGeneratorNode<HashTable, zend_generator>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_16 {
@@ -1276,23 +1259,7 @@ pub union C2RustUnnamed_16 {
     pub root: *mut zend_generator,
 }
 pub type zend_generator = _zend_generator;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_generator {
-    pub std: zend_object,
-    pub execute_data: *mut zend_execute_data,
-    pub frozen_call_stack: *mut zend_execute_data,
-    pub value: zval,
-    pub key: zval,
-    pub retval: zval,
-    pub send_target: *mut zval,
-    pub largest_used_integer_key: zend_long,
-    pub values: zval,
-    pub node: zend_generator_node,
-    pub execute_fake: zend_execute_data,
-    pub func: *mut zend_function,
-    pub flags: uint8_t,
-}
+pub type _zend_generator = php_zend_layout::ZendGenerator<zend_object, zend_execute_data, zval, zend_function, HashTable>;
 pub type zend_generator_node = _zend_generator_node;
 #[derive(Copy, Clone)]
 #[repr(C)]

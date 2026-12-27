@@ -962,12 +962,7 @@ pub const ZEND_PROPERTY_HOOK_SET: zend_property_hook_kind = 1;
 pub const ZEND_PROPERTY_HOOK_GET: zend_property_hook_kind = 0;
 pub type zend_brk_cont_element = _zend_brk_cont_element;
 pub type _zend_brk_cont_element = php_zend_layout::ZendBrkContElement;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ini_parser_param {
-    pub ini_parser_cb: zend_ini_parser_cb_t,
-    pub arg: *mut ::core::ffi::c_void,
-}
+pub type _zend_ini_parser_param = php_zend_layout::ZendIniParserParam<zval>;
 pub type zend_ini_parser_cb_t = Option<
     unsafe extern "C" fn(
         *mut zval,

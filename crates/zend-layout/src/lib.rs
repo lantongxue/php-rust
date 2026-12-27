@@ -2118,3 +2118,215 @@ mod tests_r78b3 {
         assert_eq!(core::mem::offset_of!(ZendCompilerGlobals<u8, u8, u8, [u64; 7], u8>, context), 176);
     }
 }
+
+// ---- Round 78 batch 5: core globals / ini / generator / timeval ----
+
+/// struct timeval (sys/time.h).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct Timeval {
+    pub tv_sec: i64,
+    pub tv_usec: i64,
+}
+
+/// arg_separators (main/php_globals.h).
+#[repr(C)]
+pub struct ArgSeparators<Str> {
+    pub output: *mut Str,
+    pub input: *mut Str,
+}
+impl<Str> Copy for ArgSeparators<Str> {}
+impl<Str> Clone for ArgSeparators<Str> {
+    fn clone(&self) -> Self { *self }
+}
+
+/// php_core_globals (main/php_globals.h). `arg_separator` and
+/// `tick_functions` are embedded shared-layout types.
+#[repr(C)]
+pub struct PhpCoreGlobals<Str, Hash, Zv> {
+    pub output_buffering: i64,
+    pub implicit_flush: bool,
+    pub enable_dl: bool,
+    pub display_errors: u8,
+    pub display_startup_errors: bool,
+    pub log_errors: bool,
+    pub ignore_repeated_errors: bool,
+    pub ignore_repeated_source: bool,
+    pub report_memleaks: bool,
+    pub output_handler: *mut core::ffi::c_char,
+    pub unserialize_callback_func: *mut core::ffi::c_char,
+    pub serialize_precision: i64,
+    pub memory_limit: i64,
+    pub max_memory_limit: i64,
+    pub max_input_time: i64,
+    pub error_log: *mut core::ffi::c_char,
+    pub doc_root: *mut core::ffi::c_char,
+    pub user_dir: *mut core::ffi::c_char,
+    pub include_path: *mut core::ffi::c_char,
+    pub open_basedir: *mut core::ffi::c_char,
+    pub open_basedir_modified: bool,
+    pub extension_dir: *mut core::ffi::c_char,
+    pub php_binary: *mut core::ffi::c_char,
+    pub sys_temp_dir: *mut core::ffi::c_char,
+    pub upload_tmp_dir: *mut core::ffi::c_char,
+    pub upload_max_filesize: i64,
+    pub error_append_string: *mut core::ffi::c_char,
+    pub error_prepend_string: *mut core::ffi::c_char,
+    pub auto_prepend_file: *mut core::ffi::c_char,
+    pub auto_append_file: *mut core::ffi::c_char,
+    pub input_encoding: *mut core::ffi::c_char,
+    pub internal_encoding: *mut core::ffi::c_char,
+    pub output_encoding: *mut core::ffi::c_char,
+    pub arg_separator: ArgSeparators<Str>,
+    pub variables_order: *mut core::ffi::c_char,
+    pub rfc1867_protected_variables: Hash,
+    pub connection_status: core::ffi::c_short,
+    pub ignore_user_abort: bool,
+    pub header_is_being_sent: core::ffi::c_uchar,
+    pub tick_functions: ZendLlist,
+    pub http_globals: [Zv; 6],
+    pub expose_php: bool,
+    pub register_argc_argv: bool,
+    pub auto_globals_jit: bool,
+    pub html_errors: bool,
+    pub xmlrpc_errors: bool,
+    pub docref_root: *mut core::ffi::c_char,
+    pub docref_ext: *mut core::ffi::c_char,
+    pub xmlrpc_error_number: i64,
+    pub activated_auto_globals: [bool; 8],
+    pub modules_activated: bool,
+    pub file_uploads: bool,
+    pub during_request_startup: bool,
+    pub allow_url_fopen: bool,
+    pub enable_post_data_reading: bool,
+    pub report_zend_debug: bool,
+    pub last_error_type: core::ffi::c_int,
+    pub last_error_lineno: core::ffi::c_int,
+    pub last_error_message: *mut Str,
+    pub last_error_file: *mut Str,
+    pub php_sys_temp_dir: *mut core::ffi::c_char,
+    pub max_input_nesting_level: i64,
+    pub max_input_vars: i64,
+    pub user_ini_filename: *mut core::ffi::c_char,
+    pub user_ini_cache_ttl: i64,
+    pub request_order: *mut core::ffi::c_char,
+    pub mail_log: *mut core::ffi::c_char,
+    pub mail_cr_lf_mode: *mut Str,
+    pub mail_x_header: bool,
+    pub mail_mixed_lf_and_crlf: bool,
+    pub in_error_log: bool,
+    pub allow_url_include: bool,
+    pub in_user_include: bool,
+    pub have_called_openlog: bool,
+    pub syslog_facility: i64,
+    pub syslog_ident: *mut core::ffi::c_char,
+    pub syslog_filter: i64,
+    pub error_log_mode: i64,
+}
+impl<Str, Hash: Copy, Zv: Copy> Copy for PhpCoreGlobals<Str, Hash, Zv> {}
+impl<Str, Hash: Copy, Zv: Copy> Clone for PhpCoreGlobals<Str, Hash, Zv> {
+    fn clone(&self) -> Self { *self }
+}
+
+/// zend_attribute_arg (Zend/zend_attributes.h).
+#[repr(C)]
+pub struct ZendAttributeArg<Str, Zv> {
+    pub name: *mut Str,
+    pub value: Zv,
+}
+impl<Str, Zv: Copy> Copy for ZendAttributeArg<Str, Zv> {}
+impl<Str, Zv: Copy> Clone for ZendAttributeArg<Str, Zv> {
+    fn clone(&self) -> Self { *self }
+}
+
+/// zend_ini_parser_param (Zend/zend_ini.h).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct ZendIniParserParam<Zv> {
+    pub ini_parser_cb: Option<
+        unsafe extern "C" fn(
+            *mut Zv,
+            *mut Zv,
+            *mut Zv,
+            core::ffi::c_int,
+            *mut core::ffi::c_void,
+        ),
+    >,
+    pub arg: *mut core::ffi::c_void,
+}
+
+/// zend_generator node child union.
+#[repr(C)]
+pub union ZendGeneratorNodeChild<Hash, Gen> {
+    pub ht: *mut Hash,
+    pub single: *mut Gen,
+}
+impl<Hash, Gen> Copy for ZendGeneratorNodeChild<Hash, Gen> {}
+impl<Hash, Gen> Clone for ZendGeneratorNodeChild<Hash, Gen> {
+    fn clone(&self) -> Self { *self }
+}
+
+/// zend_generator node ptr union.
+#[repr(C)]
+pub union ZendGeneratorNodePtr<Gen> {
+    pub leaf: *mut Gen,
+    pub root: *mut Gen,
+}
+impl<Gen> Copy for ZendGeneratorNodePtr<Gen> {}
+impl<Gen> Clone for ZendGeneratorNodePtr<Gen> {
+    fn clone(&self) -> Self { *self }
+}
+
+/// zend_generator_node (Zend/zend_generators.h).
+#[repr(C)]
+pub struct ZendGeneratorNode<Hash, Gen> {
+    pub parent: *mut Gen,
+    pub children: u32,
+    pub child: ZendGeneratorNodeChild<Hash, Gen>,
+    pub ptr: ZendGeneratorNodePtr<Gen>,
+}
+impl<Hash, Gen> Copy for ZendGeneratorNode<Hash, Gen> {}
+impl<Hash, Gen> Clone for ZendGeneratorNode<Hash, Gen> {
+    fn clone(&self) -> Self { *self }
+}
+
+/// zend_generator (Zend/zend_generators.h); `node` embeds the
+/// shared node type instantiated with Self.
+#[repr(C)]
+pub struct ZendGenerator<Obj, ExecData, Zv, Func, Hash> {
+    pub std: Obj,
+    pub execute_data: *mut ExecData,
+    pub frozen_call_stack: *mut ExecData,
+    pub value: Zv,
+    pub key: Zv,
+    pub retval: Zv,
+    pub send_target: *mut Zv,
+    pub largest_used_integer_key: i64,
+    pub values: Zv,
+    pub node: ZendGeneratorNode<Hash, ZendGenerator<Obj, ExecData, Zv, Func, Hash>>,
+    pub execute_fake: ExecData,
+    pub func: *mut Func,
+    pub flags: u8,
+}
+impl<Obj: Copy, ExecData: Copy, Zv: Copy, Func, Hash> Copy for ZendGenerator<Obj, ExecData, Zv, Func, Hash> {}
+impl<Obj: Copy, ExecData: Copy, Zv: Copy, Func, Hash> Clone for ZendGenerator<Obj, ExecData, Zv, Func, Hash> {
+    fn clone(&self) -> Self { *self }
+}
+
+const _: () = {
+    assert!(core::mem::size_of::<Timeval>() == 16);
+    assert!(core::mem::size_of::<ZendIniParserParam<u8>>() == 16);
+    assert!(core::mem::size_of::<ZendGeneratorNode<u8, u8>>() == 32);
+    assert!(core::mem::offset_of!(ZendGeneratorNode<u8, u8>, child) == 16);
+};
+
+#[cfg(test)]
+mod tests_r78b5 {
+    use super::*;
+    #[test]
+    fn core_globals_generator_layout() {
+        assert_eq!(core::mem::size_of::<Timeval>(), 16);
+        assert_eq!(core::mem::offset_of!(PhpCoreGlobals<u8, [u64; 7], [u64; 2]>, arg_separator), 208);
+        assert_eq!(core::mem::size_of::<ZendGeneratorNode<u8, u8>>(), 32);
+    }
+}
