@@ -1003,12 +1003,7 @@ pub struct tag_info_type {
     pub Tag: ::core::ffi::c_ushort,
     pub Desc: *mut ::core::ffi::c_char,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_15 {
-    pub i: uint64_t,
-    pub f: ::core::ffi::c_double,
-}
+pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V30;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_16 {

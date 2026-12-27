@@ -660,13 +660,7 @@ pub type php_socket_t = ::core::ffi::c_int;
 pub type php_pollfd = pollfd;
 pub type php_sockaddr_storage = sockaddr_storage;
 pub type php_non_blocking_flags_t = ::core::ffi::c_int;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_17 {
-    pub common: sockaddr,
-    pub in4: sockaddr_in,
-    pub in6: sockaddr_in6,
-}
+pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V29<sockaddr, sockaddr_in, sockaddr_in6>;
 pub type _php_netstream_data_t = php_zend_layout::PhpNetstreamData<php_socket_t, timeval>;
 pub type php_netstream_data_t = _php_netstream_data_t;
 pub type php_file_globals = php_zend_layout::PhpFileGlobals<HashTable, php_stream_context, hostent>;

@@ -20070,3 +20070,43 @@ impl<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp:
         *self
     }
 }
+
+/// C2RustUnnamed_15 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed15V30 {
+    pub i: u64,
+    pub f: core::ffi::c_double,
+}
+impl Copy for C2rustunnamed15V30 {}
+impl Clone for C2rustunnamed15V30 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed16V30 {
+    pub val: [core::ffi::c_char; 29],
+    pub align: core::ffi::c_double,
+}
+impl Copy for C2rustunnamed16V30 {}
+impl Clone for C2rustunnamed16V30 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed17V29<Sockaddr: Copy, SockaddrIn: Copy, SockaddrIn6: Copy> {
+    pub common: Sockaddr,
+    pub in4: SockaddrIn,
+    pub in6: SockaddrIn6,
+}
+impl<Sockaddr: Copy, SockaddrIn: Copy, SockaddrIn6: Copy> Copy for C2rustunnamed17V29<Sockaddr, SockaddrIn, SockaddrIn6> {}
+impl<Sockaddr: Copy, SockaddrIn: Copy, SockaddrIn6: Copy> Clone for C2rustunnamed17V29<Sockaddr, SockaddrIn, SockaddrIn6> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
