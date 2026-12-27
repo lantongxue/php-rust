@@ -74,12 +74,7 @@ pub struct lxb_css_value_color_t {
 pub type C2RustUnnamed_0 = php_zend_layout::C2rustunnamed0V12<lxb_css_value_color_hex_t, lxb_css_value_color_rgba_t, lxb_css_value_color_hsla_t, lxb_css_value_color_lab_t, lxb_css_value_color_lch_t>;
 pub type lxb_css_value_color_lch_t = php_lexbor_layout::LxbCssValueColorLch<lxb_css_value_number_percentage_t, lxb_css_value_hue_t>;
 pub type lxb_css_value_number_percentage_t = php_lexbor_layout::LxbCssValueNumberPercentage<C2RustUnnamed_1, lxb_css_value_type_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_1 {
-    pub number: lxb_css_value_number_t,
-    pub percentage: lxb_css_value_percentage_t,
-}
+pub type C2RustUnnamed_1 = php_zend_layout::C2rustunnamed1V13<lxb_css_value_number_t, lxb_css_value_percentage_t>;
 pub type lxb_css_value_number_t = lxb_css_value_percentage_t;
 pub type lxb_css_value_percentage_t = php_lexbor_layout::LxbCssValuePercentage;
 pub type lxb_css_value_type_t = ::core::ffi::c_uint;

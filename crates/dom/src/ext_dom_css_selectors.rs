@@ -883,13 +883,7 @@ pub union C2RustUnnamed_16 {
     pub array: *mut HashTable,
     pub c2rust_unnamed: C2RustUnnamed_17,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_17 {
-    pub local: *mut xmlChar,
-    pub local_lower: *mut zend_string,
-    pub ns: *mut xmlChar,
-}
+pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V22<zend_string, xmlChar>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct dom_query_selector_all_ctx {

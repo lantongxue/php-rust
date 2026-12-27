@@ -18881,3 +18881,117 @@ impl Clone for C2rustunnamed19V21 {
         *self
     }
 }
+
+/// C2RustUnnamed_15 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed15V23<Curlcode: Copy> {
+    pub whatever: *mut core::ffi::c_void,
+    pub result: Curlcode,
+}
+impl<Curlcode: Copy> Copy for C2rustunnamed15V23<Curlcode> {}
+impl<Curlcode: Copy> Clone for C2rustunnamed15V23<Curlcode> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed16V23<Un1: Copy, Un2: Copy> {
+    pub dir: Un1,
+    pub file: Un2,
+}
+impl<Un1: Copy, Un2: Copy> Copy for C2rustunnamed16V23<Un1, Un2> {}
+impl<Un1: Copy, Un2: Copy> Clone for C2rustunnamed16V23<Un1, Un2> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed17V22<Str, Xmlchar> {
+    pub local: *mut Xmlchar,
+    pub local_lower: *mut Str,
+    pub ns: *mut Xmlchar,
+}
+impl<Str, Xmlchar> Copy for C2rustunnamed17V22<Str, Xmlchar> {}
+impl<Str, Xmlchar> Clone for C2rustunnamed17V22<Str, Xmlchar> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_20 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed20V21<XdebugBaseSettings, XdebugCoverageSettings, XdebugDebuggerSettings, XdebugDevelopSettings, XdebugGcStatsSettings, XdebugLibrarySettings, XdebugProfilerSettings, XdebugTracingSettings> {
+    pub base: XdebugBaseSettings,
+    pub coverage: XdebugCoverageSettings,
+    pub debugger: XdebugDebuggerSettings,
+    pub develop: XdebugDevelopSettings,
+    pub gc_stats: XdebugGcStatsSettings,
+    pub library: XdebugLibrarySettings,
+    pub profiler: XdebugProfilerSettings,
+    pub tracing: XdebugTracingSettings,
+}
+impl<XdebugBaseSettings: Copy, XdebugCoverageSettings: Copy, XdebugDebuggerSettings: Copy, XdebugDevelopSettings: Copy, XdebugGcStatsSettings: Copy, XdebugLibrarySettings: Copy, XdebugProfilerSettings: Copy, XdebugTracingSettings: Copy> Copy for C2rustunnamed20V21<XdebugBaseSettings, XdebugCoverageSettings, XdebugDebuggerSettings, XdebugDevelopSettings, XdebugGcStatsSettings, XdebugLibrarySettings, XdebugProfilerSettings, XdebugTracingSettings> {}
+impl<XdebugBaseSettings: Copy, XdebugCoverageSettings: Copy, XdebugDebuggerSettings: Copy, XdebugDevelopSettings: Copy, XdebugGcStatsSettings: Copy, XdebugLibrarySettings: Copy, XdebugProfilerSettings: Copy, XdebugTracingSettings: Copy> Clone for C2rustunnamed20V21<XdebugBaseSettings, XdebugCoverageSettings, XdebugDebuggerSettings, XdebugDevelopSettings, XdebugGcStatsSettings, XdebugLibrarySettings, XdebugProfilerSettings, XdebugTracingSettings> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_1 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed1V13<LxbCssValueNumber: Copy, LxbCssValuePercentage: Copy> {
+    pub number: LxbCssValueNumber,
+    pub percentage: LxbCssValuePercentage,
+}
+impl<LxbCssValueNumber: Copy, LxbCssValuePercentage: Copy> Copy for C2rustunnamed1V13<LxbCssValueNumber, LxbCssValuePercentage> {}
+impl<LxbCssValueNumber: Copy, LxbCssValuePercentage: Copy> Clone for C2rustunnamed1V13<LxbCssValueNumber, LxbCssValuePercentage> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_3 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed3V12<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> {
+    pub utf_8: LxbEncodingCtxUtf8,
+    pub gb18030: LxbEncodingCtxGb18030,
+    pub lead: core::ffi::c_uint,
+    pub euc_jp: LxbEncodingCtxEucJp,
+    pub iso_2022_jp: LxbEncodingCtx2022Jp,
+}
+impl<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> Copy for C2rustunnamed3V12<LxbEncodingCtxUtf8, LxbEncodingCtxGb18030, LxbEncodingCtxEucJp, LxbEncodingCtx2022Jp> {}
+impl<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> Clone for C2rustunnamed3V12<LxbEncodingCtxUtf8, LxbEncodingCtxGb18030, LxbEncodingCtxEucJp, LxbEncodingCtx2022Jp> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_23 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed23V13<Hash: Copy, Generator> {
+    pub ht: *mut Hash,
+    pub single: *mut Generator,
+}
+impl<Hash: Copy, Generator> Copy for C2rustunnamed23V13<Hash, Generator> {}
+impl<Hash: Copy, Generator> Clone for C2rustunnamed23V13<Hash, Generator> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_24 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed24V12<File, Gzfile> {
+    pub normal: *mut File,
+    pub gz: Gzfile,
+}
+impl<File, Gzfile: Copy> Copy for C2rustunnamed24V12<File, Gzfile> {}
+impl<File, Gzfile: Copy> Clone for C2rustunnamed24V12<File, Gzfile> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

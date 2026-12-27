@@ -769,12 +769,7 @@ pub struct CURLMsg {
     pub easy_handle: *mut ::core::ffi::c_void,
     pub data: C2RustUnnamed_15,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_15 {
-    pub whatever: *mut ::core::ffi::c_void,
-    pub result: CURLcode,
-}
+pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V23<CURLcode>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct curl_waitfd {
