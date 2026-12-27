@@ -86,12 +86,7 @@ pub union C2RustUnnamed {
     pub dummy: [::core::ffi::c_char; 16],
 }
 pub type atomic_t = ::core::ffi::c_ulong;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_0 {
-    pub lock: atomic_t,
-    pub dummy: [::core::ffi::c_char; 16],
-}
+pub type C2RustUnnamed_0 = php_zend_layout::C2rustunnamed0V5<atomic_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct fpm_child_s {

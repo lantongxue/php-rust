@@ -639,14 +639,7 @@ pub type mlist = php_zend_layout::Mlist<magic>;
 pub type level_info = php_zend_layout::LevelInfo;
 pub type cont = php_zend_layout::Cont<level_info>;
 pub type magic_set = php_zend_layout::MagicSet<C2RustUnnamed_18, cont, out, mode_t, VALUETYPE, mlist>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_18 {
-    pub s: *const ::core::ffi::c_char,
-    pub s_len: size_t,
-    pub offset: size_t,
-    pub rm_len: size_t,
-}
+pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V5;
 pub type out = php_zend_layout::Out;
 pub type file_unichar_t = ::core::ffi::c_ulong;
 pub type magic_t = *mut magic_set;

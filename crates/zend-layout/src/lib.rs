@@ -11574,3 +11574,84 @@ impl Clone for C2rustunnamed17V5 {
         *self
     }
 }
+
+/// C2RustUnnamed_18 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed18V5 {
+    pub s: *const core::ffi::c_char,
+    pub s_len: usize,
+    pub offset: usize,
+    pub rm_len: usize,
+}
+impl Copy for C2rustunnamed18V5 {}
+impl Clone for C2rustunnamed18V5 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_19 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed19V5 {
+    pub si_band: core::ffi::c_long,
+    pub si_fd: core::ffi::c_int,
+}
+impl Copy for C2rustunnamed19V5 {}
+impl Clone for C2rustunnamed19V5 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_0 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed0V5<Atomic: Copy> {
+    pub lock: Atomic,
+    pub dummy: [core::ffi::c_char; 16],
+}
+impl<Atomic: Copy> Copy for C2rustunnamed0V5<Atomic> {}
+impl<Atomic: Copy> Clone for C2rustunnamed0V5<Atomic> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_20 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed20V5<Un> {
+    pub si_addr: *mut core::ffi::c_void,
+    pub si_addr_lsb: core::ffi::c_short,
+    pub _bounds: Un,
+}
+impl<Un: Copy> Copy for C2rustunnamed20V5<Un> {}
+impl<Un: Copy> Clone for C2rustunnamed20V5<Un> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_21 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed21V5<File, Gzfile> {
+    pub normal: *mut File,
+    pub gz: Gzfile,
+}
+impl<File, Gzfile: Copy> Copy for C2rustunnamed21V5<File, Gzfile> {}
+impl<File, Gzfile: Copy> Clone for C2rustunnamed21V5<File, Gzfile> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_22 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed22V5 {
+    pub _lower: *mut core::ffi::c_void,
+    pub _upper: *mut core::ffi::c_void,
+}
+impl Copy for C2rustunnamed22V5 {}
+impl Clone for C2rustunnamed22V5 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
