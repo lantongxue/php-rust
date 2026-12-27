@@ -2716,3 +2716,776 @@ const _: () = {
     assert!(core::mem::size_of::<Hostent>() == 32);
     assert!(core::mem::size_of::<FdBuf>() == 16);
 };
+/// _xdebug_nanotime_context (shared layout, round 80).
+#[repr(C)]
+pub struct XdebugNanotimeContext {
+    pub start_abs: u64,
+    pub last_abs: u64,
+    pub start_rel: u64,
+    pub last_rel: u64,
+    pub use_rel_time: core::ffi::c_int,
+}
+impl Copy for XdebugNanotimeContext {}
+impl Clone for XdebugNanotimeContext {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xdebug_base_globals_t (shared layout, round 80).
+#[repr(C)]
+pub struct XdebugBaseGlobals<Str, XHash, Llist> {
+    pub stack: *mut XdebugVector,
+    pub fiber_stacks: *mut XHash,
+    pub nanotime_context: XdebugNanotimeContext,
+    pub start_nanotime: u64,
+    pub working_tsc_clock: core::ffi::c_uint,
+    pub prev_memory: core::ffi::c_uint,
+    pub output_is_tty: core::ffi::c_int,
+    pub in_debug_info: bool,
+    pub error_reporting_override: i64,
+    pub error_reporting_overridden: bool,
+    pub function_count: core::ffi::c_uint,
+    pub last_eval_statement: *mut Str,
+    pub last_exception_trace: *mut core::ffi::c_char,
+    pub in_execution: bool,
+    pub in_var_serialisation: bool,
+    pub private_tmp: *mut core::ffi::c_char,
+    pub control_socket_path: *mut core::ffi::c_char,
+    pub control_socket_last_trigger: i64,
+    pub control_socket_fd: core::ffi::c_int,
+    pub filter_type_code_coverage: i64,
+    pub filter_type_stack: i64,
+    pub filter_type_tracing: i64,
+    pub filters_code_coverage: *mut Llist,
+    pub filters_stack: *mut Llist,
+    pub filters_tracing: *mut Llist,
+    pub php_version_compile_time: *const core::ffi::c_char,
+    pub php_version_run_time: *const core::ffi::c_char,
+}
+impl<Str, XHash, Llist: Copy> Copy for XdebugBaseGlobals<Str, XHash, Llist> {}
+impl<Str, XHash, Llist: Copy> Clone for XdebugBaseGlobals<Str, XHash, Llist> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xdebug_base_settings_t (shared layout, round 80).
+#[repr(C)]
+pub struct XdebugBaseSettings {
+    pub control_socket_granularity: core::ffi::c_int,
+    pub control_socket_threshold_ms: i64,
+    pub max_nesting_level: i64,
+}
+impl Copy for XdebugBaseSettings {}
+impl Clone for XdebugBaseSettings {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xdebug_path (shared layout, round 80).
+#[repr(C)]
+pub struct XdebugPath {
+    pub elements_count: core::ffi::c_uint,
+    pub elements_size: core::ffi::c_uint,
+    pub elements: *mut core::ffi::c_uint,
+    pub hit: core::ffi::c_uchar,
+}
+impl Copy for XdebugPath {}
+impl Clone for XdebugPath {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xdebug_path_info (shared layout, round 80).
+#[repr(C)]
+pub struct XdebugPathInfo<XHash, XPath> {
+    pub paths_count: core::ffi::c_uint,
+    pub paths_size: core::ffi::c_uint,
+    pub paths: *mut *mut XPath,
+    pub path_hash: *mut XHash,
+}
+impl<XHash, XPath> Copy for XdebugPathInfo<XHash, XPath> {}
+impl<XHash, XPath> Clone for XdebugPathInfo<XHash, XPath> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// xdebug_var_name (shared layout, round 80).
+#[repr(C)]
+pub struct XdebugVarName<Str, Zv> {
+    pub name: *mut Str,
+    pub data: Zv,
+    pub is_variadic: core::ffi::c_int,
+}
+impl<Str, Zv: Copy> Copy for XdebugVarName<Str, Zv> {}
+impl<Str, Zv: Copy> Clone for XdebugVarName<Str, Zv> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xdebug_func (shared layout, round 80).
+#[repr(C)]
+pub struct XdebugFunc<Str> {
+    pub object_class: *mut Str,
+    pub scope_class: *mut Str,
+    pub function: *mut Str,
+    pub include_filename: *mut Str,
+    pub type_0: core::ffi::c_int,
+    pub internal: core::ffi::c_int,
+}
+impl<Str> Copy for XdebugFunc<Str> {}
+impl<Str> Clone for XdebugFunc<Str> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// xdebug_profile (shared layout, round 80).
+#[repr(C)]
+pub struct XdebugProfile<Llist> {
+    pub nanotime: u64,
+    pub nanotime_mark: u64,
+    pub memory: core::ffi::c_long,
+    pub mem_mark: core::ffi::c_long,
+    pub call_list: *mut Llist,
+}
+impl<Llist: Copy> Copy for XdebugProfile<Llist> {}
+impl<Llist: Copy> Clone for XdebugProfile<Llist> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _function_stack_entry (shared layout, round 80).
+#[repr(C)]
+pub struct FunctionStackEntry<Un, Str, Zv, Hash, ExecuteData, OpArray, Llist, VarName> {
+    pub function: XdebugFunc<Str>,
+    pub function_nr: core::ffi::c_uint,
+    pub user_defined_level: [u8; 2],
+    pub varc: core::ffi::c_ushort,
+    pub var: *mut VarName,
+    pub return_value: *mut Zv,
+    pub declared_vars: *mut Llist,
+    pub symbol_table: *mut Hash,
+    pub execute_data: *mut ExecuteData,
+    pub is_variadic: core::ffi::c_uchar,
+    pub is_trampoline: core::ffi::c_uchar,
+    pub arg_done: core::ffi::c_uchar,
+    pub has_line_breakpoints: bool,
+    pub filtered_code_coverage: core::ffi::c_uchar,
+    pub filtered_stack: core::ffi::c_uchar,
+    pub filtered_tracing: core::ffi::c_uchar,
+    pub code_coverage_init: bool,
+    pub code_coverage_function_name: *mut core::ffi::c_char,
+    pub code_coverage_filename: *mut Str,
+    pub lineno: core::ffi::c_int,
+    pub filename: *mut Str,
+    pub memory: core::ffi::c_long,
+    pub prev_memory: core::ffi::c_long,
+    pub nanotime: u64,
+    pub function_call_traced: bool,
+    pub profile: XdebugProfile<Llist>,
+    pub profiler: Un,
+    pub op_array: *mut OpArray,
+    pub soap_error_cb: Option<
+        unsafe extern "C" fn(
+            core::ffi::c_int,
+            *mut Str,
+            u32,
+            *mut Str,
+        ) -> (),
+    >,
+}
+impl<Un: Copy, Str, Zv: Copy, Hash, ExecuteData, OpArray, Llist: Copy, VarName> Copy for FunctionStackEntry<Un, Str, Zv, Hash, ExecuteData, OpArray, Llist, VarName> {}
+impl<Un: Copy, Str, Zv: Copy, Hash, ExecuteData, OpArray, Llist: Copy, VarName> Clone for FunctionStackEntry<Un, Str, Zv, Hash, ExecuteData, OpArray, Llist, VarName> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xdebug_multi_opcode_handler_t (shared layout, round 80).
+#[repr(C)]
+pub struct XdebugMultiOpcodeHandler<UserOpcodeHandler> {
+    pub handler: UserOpcodeHandler,
+    pub next: *mut Self,
+}
+impl<UserOpcodeHandler: Copy> Copy for XdebugMultiOpcodeHandler<UserOpcodeHandler> {}
+impl<UserOpcodeHandler: Copy> Clone for XdebugMultiOpcodeHandler<UserOpcodeHandler> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xdebug_library_globals_t (shared layout, round 80).
+#[repr(C)]
+pub struct XdebugLibraryGlobals<Zv, Hash, ExecuteData, File, XHash, Llist, PathMaps, StackEntry, UserOpcodeHandler> {
+    pub start_with_request: core::ffi::c_int,
+    pub start_upon_error: core::ffi::c_int,
+    pub mode_from_environment: core::ffi::c_int,
+    pub active_execute_data: *mut ExecuteData,
+    pub active_stack_entry: *mut StackEntry,
+    pub active_symbol_table: *mut Hash,
+    pub active_object: *mut Zv,
+    pub headers: *mut Llist,
+    pub dumped: bool,
+    pub do_collect_errors: bool,
+    pub log_file: *mut File,
+    pub log_opened_message_sent: bool,
+    pub log_open_timestring: *mut core::ffi::c_char,
+    pub diagnosis_buffer: *mut XdebugStr,
+    pub path_mapping_information: *mut PathMaps,
+    pub trait_location_map: *mut XHash,
+    pub original_opcode_handlers: [UserOpcodeHandler; 256],
+    pub opcode_multi_handlers: [*mut XdebugMultiOpcodeHandler<UserOpcodeHandler>; 256],
+    pub opcode_handlers_set: *mut XdebugSet,
+}
+impl<Zv: Copy, Hash, ExecuteData, File, XHash, Llist: Copy, PathMaps, StackEntry, UserOpcodeHandler: Copy> Copy for XdebugLibraryGlobals<Zv, Hash, ExecuteData, File, XHash, Llist, PathMaps, StackEntry, UserOpcodeHandler> {}
+impl<Zv: Copy, Hash, ExecuteData, File, XHash, Llist: Copy, PathMaps, StackEntry, UserOpcodeHandler: Copy> Clone for XdebugLibraryGlobals<Zv, Hash, ExecuteData, File, XHash, Llist, PathMaps, StackEntry, UserOpcodeHandler> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xdebug_library_settings_t (shared layout, round 80).
+#[repr(C)]
+pub struct XdebugLibrarySettings {
+    pub requested_mode: *mut core::ffi::c_char,
+    pub output_dir: *mut core::ffi::c_char,
+    pub trigger_value: *mut core::ffi::c_char,
+    pub file_link_format: *mut core::ffi::c_char,
+    pub filename_format: *mut core::ffi::c_char,
+    pub path_mapping: bool,
+    pub use_compression: bool,
+    pub display_max_children: i64,
+    pub display_max_data: i64,
+    pub display_max_depth: i64,
+    pub log: *mut core::ffi::c_char,
+    pub log_level: i64,
+}
+impl Copy for XdebugLibrarySettings {}
+impl Clone for XdebugLibrarySettings {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// xdebug_coverage_file (shared layout, round 80).
+#[repr(C)]
+pub struct XdebugCoverageFile<Str, XHash> {
+    pub name: *mut Str,
+    pub lines: *mut XHash,
+    pub functions: *mut XHash,
+    pub has_branch_info: core::ffi::c_int,
+}
+impl<Str, XHash> Copy for XdebugCoverageFile<Str, XHash> {}
+impl<Str, XHash> Clone for XdebugCoverageFile<Str, XHash> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xdebug_coverage_globals_t (shared layout, round 80).
+#[repr(C)]
+pub struct XdebugCoverageGlobals<Un, Str, XHash, CoverageFile, PathInfo> {
+    pub code_coverage_active: bool,
+    pub code_coverage_info: *mut XHash,
+    pub code_coverage_unused: bool,
+    pub code_coverage_dead_code_analysis: bool,
+    pub code_coverage_branch_check: bool,
+    pub dead_code_analysis_tracker_offset: core::ffi::c_int,
+    pub dead_code_last_start_id: core::ffi::c_long,
+    pub code_coverage_filter_offset: core::ffi::c_long,
+    pub prefill_function_count: usize,
+    pub prefill_class_count: usize,
+    pub previous_filename: *mut Str,
+    pub previous_file: *mut CoverageFile,
+    pub previous_mark_filename: *mut Str,
+    pub previous_mark_file: *mut CoverageFile,
+    pub paths_stack: *mut PathInfo,
+    pub fiber_path_info_stacks: *mut XHash,
+    pub visited_branches: *mut XHash,
+    pub branches: Un,
+}
+impl<Un: Copy, Str, XHash, CoverageFile, PathInfo> Copy for XdebugCoverageGlobals<Un, Str, XHash, CoverageFile, PathInfo> {}
+impl<Un: Copy, Str, XHash, CoverageFile, PathInfo> Clone for XdebugCoverageGlobals<Un, Str, XHash, CoverageFile, PathInfo> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xdebug_coverage_settings_t (shared layout, round 80).
+#[repr(C)]
+pub struct XdebugCoverageSettings {
+    pub dummy: core::ffi::c_int,
+}
+impl Copy for XdebugCoverageSettings {}
+impl Clone for XdebugCoverageSettings {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xdebug_con (shared layout, round 80).
+#[repr(C)]
+pub struct XdebugCon<Str, XHash, Llist, BrkInfo, Zv, StackEntry> {
+    pub socket: core::ffi::c_int,
+    pub host_type: core::ffi::c_int,
+    pub options: *mut core::ffi::c_void,
+    pub handler: *mut XdebugRemoteHandler<Str, Zv, BrkInfo, StackEntry, Self>,
+    pub buffer: *mut FdBuf,
+    pub program_name: *mut Str,
+    pub breakpoint_list: *mut XHash,
+    pub function_breakpoints: *mut XHash,
+    pub eval_id_lookup: *mut XHash,
+    pub eval_id_sequence: core::ffi::c_int,
+    pub line_breakpoints: *mut Llist,
+    pub exception_breakpoints: *mut XHash,
+    pub list: XdebugDebugList<Str>,
+    pub do_break: core::ffi::c_int,
+    pub pending_breakpoint: *mut BrkInfo,
+    pub next_stack: *mut XdebugVector,
+    pub do_step: core::ffi::c_int,
+    pub do_next: core::ffi::c_int,
+    pub next_level: core::ffi::c_int,
+    pub do_finish: core::ffi::c_int,
+    pub do_connect_to_client: core::ffi::c_int,
+    pub finish_level: core::ffi::c_int,
+    pub finish_func_nr: core::ffi::c_int,
+    pub send_notifications: core::ffi::c_int,
+    pub inhibit_notifications: core::ffi::c_int,
+    pub resolved_breakpoints: core::ffi::c_int,
+    pub breakpoint_details: core::ffi::c_int,
+    pub breakpoint_include_return_value: core::ffi::c_int,
+    pub virtual_exception_value: core::ffi::c_int,
+    pub connected_hostname: *mut core::ffi::c_char,
+    pub connected_port: core::ffi::c_int,
+    pub detached_message: *mut core::ffi::c_char,
+}
+impl<Str, XHash, Llist, BrkInfo, Zv, StackEntry> Copy for XdebugCon<Str, XHash, Llist, BrkInfo, Zv, StackEntry> {}
+impl<Str, XHash, Llist, BrkInfo, Zv, StackEntry> Clone for XdebugCon<Str, XHash, Llist, BrkInfo, Zv, StackEntry> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xdebug_debug_list (shared layout, round 80).
+#[repr(C)]
+pub struct XdebugDebugList<Str> {
+    pub last_filename: *mut Str,
+    pub last_line: core::ffi::c_int,
+}
+impl<Str> Copy for XdebugDebugList<Str> {}
+impl<Str> Clone for XdebugDebugList<Str> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xdebug_remote_handler (shared layout, round 80).
+#[repr(C)]
+pub struct XdebugRemoteHandler<Str, Zv, BrkInfo, StackEntry, Con> {
+    pub remote_init: Option<
+        unsafe extern "C" fn(*mut Con, core::ffi::c_int) -> core::ffi::c_int,
+    >,
+    pub remote_deinit: Option<
+        unsafe extern "C" fn(*mut Con) -> core::ffi::c_int,
+    >,
+    pub remote_error: Option<
+        unsafe extern "C" fn(
+            *mut Con,
+            core::ffi::c_int,
+            *mut core::ffi::c_char,
+            *mut core::ffi::c_char,
+            *const core::ffi::c_char,
+            core::ffi::c_uint,
+            *mut XdebugVector,
+        ) -> core::ffi::c_int,
+    >,
+    pub break_on_line: Option<
+        unsafe extern "C" fn(
+            *mut Con,
+            *mut BrkInfo,
+            *mut Str,
+            core::ffi::c_int,
+        ) -> core::ffi::c_int,
+    >,
+    pub remote_breakpoint: Option<
+        unsafe extern "C" fn(
+            *mut Con,
+            *mut XdebugVector,
+            *mut XdebugStr,
+            core::ffi::c_long,
+            core::ffi::c_int,
+            *mut core::ffi::c_char,
+            *mut core::ffi::c_char,
+            *const core::ffi::c_char,
+            *mut BrkInfo,
+            *mut Zv,
+        ) -> core::ffi::c_int,
+    >,
+    pub resolve_breakpoints: Option<
+        unsafe extern "C" fn(*mut Con, *mut Str) -> core::ffi::c_int,
+    >,
+    pub remote_stream_output: Option<
+        unsafe extern "C" fn(
+            *const core::ffi::c_char,
+            core::ffi::c_uint,
+        ) -> core::ffi::c_int,
+    >,
+    pub remote_notification: Option<
+        unsafe extern "C" fn(
+            *mut Con,
+            *mut XdebugStr,
+            core::ffi::c_long,
+            core::ffi::c_int,
+            *mut core::ffi::c_char,
+            *mut core::ffi::c_char,
+        ) -> core::ffi::c_int,
+    >,
+    pub user_notification: Option<
+        unsafe extern "C" fn(
+            *mut Con,
+            *mut Str,
+            core::ffi::c_long,
+            *mut Zv,
+        ) -> core::ffi::c_int,
+    >,
+    pub register_eval_id: Option<
+        unsafe extern "C" fn(
+            *mut Con,
+            *mut StackEntry,
+        ) -> core::ffi::c_int,
+    >,
+}
+impl<Str, Zv: Copy, BrkInfo, StackEntry, Con: Copy> Copy for XdebugRemoteHandler<Str, Zv, BrkInfo, StackEntry, Con> {}
+impl<Str, Zv: Copy, BrkInfo, StackEntry, Con: Copy> Clone for XdebugRemoteHandler<Str, Zv, BrkInfo, StackEntry, Con> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xdebug_debugger_globals_t (shared layout, round 80).
+#[repr(C)]
+pub struct XdebugDebuggerGlobals<Zv, XHash, Con> {
+    pub status: core::ffi::c_int,
+    pub reason: core::ffi::c_int,
+    pub lastcmd: *const core::ffi::c_char,
+    pub lasttransid: *mut core::ffi::c_char,
+    pub current_return_value: *mut Zv,
+    pub remote_connection_enabled: bool,
+    pub remote_connection_pid: u64,
+    pub breakpoints_allowed: bool,
+    pub suppress_return_value_step: bool,
+    pub detached: bool,
+    pub context: Con,
+    pub breakpoint_count: core::ffi::c_uint,
+    pub no_exec: core::ffi::c_uint,
+    pub ide_key: *mut core::ffi::c_char,
+    pub function_count: usize,
+    pub class_count: usize,
+    pub breakable_lines_map: *mut XHash,
+    pub stdout_mode: core::ffi::c_int,
+}
+impl<Zv: Copy, XHash, Con: Copy> Copy for XdebugDebuggerGlobals<Zv, XHash, Con> {}
+impl<Zv: Copy, XHash, Con: Copy> Clone for XdebugDebuggerGlobals<Zv, XHash, Con> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xdebug_debugger_settings_t (shared layout, round 80).
+#[repr(C)]
+pub struct XdebugDebuggerSettings {
+    pub cloud_id: *mut core::ffi::c_char,
+    pub cloud_shared_key: *mut core::ffi::c_char,
+    pub client_port: i64,
+    pub client_host: *mut core::ffi::c_char,
+    pub discover_client_host: bool,
+    pub client_discovery_header: *mut core::ffi::c_char,
+    pub connect_timeout_ms: i64,
+    pub ide_key_setting: *mut core::ffi::c_char,
+}
+impl Copy for XdebugDebuggerSettings {}
+impl Clone for XdebugDebuggerSettings {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xdebug_develop_globals_t (shared layout, round 80).
+#[repr(C)]
+pub struct XdebugDevelopGlobals<Un, XHash, Llist> {
+    pub do_monitor_functions: bool,
+    pub functions_to_monitor: *mut XHash,
+    pub monitored_functions_found: *mut Llist,
+    pub server: Llist,
+    pub get: Llist,
+    pub post: Llist,
+    pub cookie: Llist,
+    pub files: Llist,
+    pub env: Llist,
+    pub request: Llist,
+    pub session: Llist,
+    pub collected_errors: *mut Llist,
+    pub in_at: bool,
+    pub last_exception_trace: Un,
+}
+impl<Un: Copy, XHash, Llist: Copy> Copy for XdebugDevelopGlobals<Un, XHash, Llist> {}
+impl<Un: Copy, XHash, Llist: Copy> Clone for XdebugDevelopGlobals<Un, XHash, Llist> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xdebug_develop_settings_t (shared layout, round 80).
+#[repr(C)]
+pub struct XdebugDevelopSettings {
+    pub max_stack_frames: i64,
+    pub show_ex_trace: bool,
+    pub show_error_trace: bool,
+    pub show_local_vars: bool,
+    pub force_display_errors: bool,
+    pub force_error_reporting: i64,
+    pub halt_level: i64,
+    pub cli_color: i64,
+    pub dump_globals: bool,
+    pub dump_once: bool,
+    pub dump_undefined: bool,
+    pub do_scream: bool,
+}
+impl Copy for XdebugDevelopSettings {}
+impl Clone for XdebugDevelopSettings {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xdebug_gc_stats_settings_t (shared layout, round 80).
+#[repr(C)]
+pub struct XdebugGcStatsSettings {
+    pub output_name: *mut core::ffi::c_char,
+}
+impl Copy for XdebugGcStatsSettings {}
+impl Clone for XdebugGcStatsSettings {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xdebug_gc_stats_globals_t (shared layout, round 80).
+#[repr(C)]
+pub struct XdebugGcStatsGlobals<File> {
+    pub active: bool,
+    pub file: *mut File,
+    pub filename: *mut core::ffi::c_char,
+}
+impl<File> Copy for XdebugGcStatsGlobals<File> {}
+impl<File> Clone for XdebugGcStatsGlobals<File> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xdebug_file (shared layout, round 80).
+#[repr(C)]
+pub struct XdebugFile<Un> {
+    pub type_0: core::ffi::c_int,
+    pub fp: Un,
+    pub name: *mut core::ffi::c_char,
+}
+impl<Un: Copy> Copy for XdebugFile<Un> {}
+impl<Un: Copy> Clone for XdebugFile<Un> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xdebug_profiler_globals_t (shared layout, round 80).
+#[repr(C)]
+pub struct XdebugProfilerGlobals<XHash, XFile> {
+    pub active: bool,
+    pub profiler_start_nanotime: u64,
+    pub profile_file: XFile,
+    pub profile_filename_refs: *mut XHash,
+    pub profile_last_filename_ref: core::ffi::c_int,
+    pub php_internal_seen_before: core::ffi::c_int,
+    pub profile_functionname_refs: *mut XHash,
+    pub profile_last_functionname_ref: core::ffi::c_int,
+}
+impl<XHash, XFile: Copy> Copy for XdebugProfilerGlobals<XHash, XFile> {}
+impl<XHash, XFile: Copy> Clone for XdebugProfilerGlobals<XHash, XFile> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xdebug_profiler_settings_t (shared layout, round 80).
+#[repr(C)]
+pub struct XdebugProfilerSettings {
+    pub profiler_output_name: *mut core::ffi::c_char,
+    pub profiler_append: bool,
+}
+impl Copy for XdebugProfilerSettings {}
+impl Clone for XdebugProfilerSettings {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// xdebug_trace_handler_t (shared layout, round 80).
+#[repr(C)]
+pub struct XdebugTraceHandler<Str, Zv, Generator, StackEntry> {
+    pub init: Option<
+        unsafe extern "C" fn(
+            *mut core::ffi::c_char,
+            *mut Str,
+            core::ffi::c_long,
+        ) -> *mut core::ffi::c_void,
+    >,
+    pub deinit: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
+    pub write_header: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
+    pub write_footer: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
+    pub get_filename: Option<
+        unsafe extern "C" fn(*mut core::ffi::c_void) -> *mut core::ffi::c_char,
+    >,
+    pub function_entry: Option<
+        unsafe extern "C" fn(*mut core::ffi::c_void, *mut StackEntry) -> (),
+    >,
+    pub function_exit: Option<
+        unsafe extern "C" fn(*mut core::ffi::c_void, *mut StackEntry) -> (),
+    >,
+    pub return_value: Option<
+        unsafe extern "C" fn(
+            *mut core::ffi::c_void,
+            *mut StackEntry,
+            *mut Zv,
+        ) -> (),
+    >,
+    pub generator_return_value: Option<
+        unsafe extern "C" fn(
+            *mut core::ffi::c_void,
+            *mut StackEntry,
+            *mut Generator,
+        ) -> (),
+    >,
+    pub assignment: Option<
+        unsafe extern "C" fn(
+            *mut core::ffi::c_void,
+            *mut StackEntry,
+            *mut core::ffi::c_char,
+            *mut Zv,
+            *mut core::ffi::c_char,
+            *const core::ffi::c_char,
+            *mut core::ffi::c_char,
+            core::ffi::c_int,
+        ) -> (),
+    >,
+}
+impl<Str, Zv: Copy, Generator, StackEntry> Copy for XdebugTraceHandler<Str, Zv, Generator, StackEntry> {}
+impl<Str, Zv: Copy, Generator, StackEntry> Clone for XdebugTraceHandler<Str, Zv, Generator, StackEntry> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xdebug_tracing_globals_t (shared layout, round 80).
+#[repr(C)]
+pub struct XdebugTracingGlobals<TraceHandler> {
+    pub trace_handler: *mut TraceHandler,
+    pub trace_context: *mut core::ffi::c_void,
+}
+impl<TraceHandler> Copy for XdebugTracingGlobals<TraceHandler> {}
+impl<TraceHandler> Clone for XdebugTracingGlobals<TraceHandler> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xdebug_tracing_settings_t (shared layout, round 80).
+#[repr(C)]
+pub struct XdebugTracingSettings {
+    pub trace_output_name: *mut core::ffi::c_char,
+    pub trace_options: i64,
+    pub trace_format: i64,
+    pub collect_assignments: bool,
+    pub collect_params: bool,
+    pub collect_return: bool,
+}
+impl Copy for XdebugTracingSettings {}
+impl Clone for XdebugTracingSettings {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_xdebug_globals (shared layout, round 80).
+#[repr(C)]
+pub struct ZendXdebugGlobals<Un1, Un2> {
+    pub globals: Un1,
+    pub settings: Un2,
+}
+impl<Un1: Copy, Un2: Copy> Copy for ZendXdebugGlobals<Un1, Un2> {}
+impl<Un1: Copy, Un2: Copy> Clone for ZendXdebugGlobals<Un1, Un2> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+const _: () = {
+    assert!(core::mem::size_of::<XdebugNanotimeContext>() == 40);
+    assert!(core::mem::size_of::<XdebugBaseGlobals<u8, u8, [u8;32]>>() == 216);
+    assert!(core::mem::size_of::<XdebugBaseSettings>() == 24);
+    assert!(core::mem::size_of::<XdebugPath>() == 24);
+    assert!(core::mem::size_of::<XdebugPathInfo<u8, u8>>() == 24);
+    assert!(core::mem::size_of::<XdebugVarName<u8, [u8;16]>>() == 32);
+    assert!(core::mem::size_of::<XdebugFunc<u8>>() == 40);
+    assert!(core::mem::size_of::<XdebugProfile<[u8;32]>>() == 40);
+    assert!(core::mem::size_of::<XdebugMultiOpcodeHandler<u8>>() == 16);
+    assert!(core::mem::size_of::<XdebugLibraryGlobals<[u8;16], u8, u8, u8, u8, [u8;32], u8, u8, u8>>() == 2424);
+    assert!(core::mem::size_of::<XdebugLibrarySettings>() == 88);
+    assert!(core::mem::size_of::<XdebugCoverageFile<u8, u8>>() == 32);
+    assert!(core::mem::size_of::<XdebugCoverageSettings>() == 4);
+    assert!(core::mem::size_of::<XdebugCon<u8, u8, [u8;32], u8, u8, u8>>() == 208);
+    assert!(core::mem::size_of::<XdebugDebugList<u8>>() == 16);
+    assert!(core::mem::size_of::<XdebugRemoteHandler<u8, [u8;16], u8, u8, u8>>() == 80);
+    assert!(core::mem::size_of::<XdebugDebuggerSettings>() == 64);
+    assert!(core::mem::size_of::<XdebugDevelopSettings>() == 48);
+    assert!(core::mem::size_of::<XdebugGcStatsSettings>() == 8);
+    assert!(core::mem::size_of::<XdebugGcStatsGlobals<u8>>() == 24);
+    assert!(core::mem::size_of::<XdebugProfilerGlobals<u8, [u8;24]>>() == 72);
+    assert!(core::mem::size_of::<XdebugProfilerSettings>() == 16);
+    assert!(core::mem::size_of::<XdebugTraceHandler<u8, [u8;16], u8, u8>>() == 80);
+    assert!(core::mem::size_of::<XdebugTracingGlobals<u8>>() == 16);
+    assert!(core::mem::size_of::<XdebugTracingSettings>() == 32);
+};
+
+#[cfg(test)]
+mod xdebug_layout_tests {
+    #[test]
+    fn xdebug_layout_sizes() {
+        assert_eq!(core::mem::size_of::<super::XdebugBaseGlobals<u8, u8, u8>>(), 216);
+        assert_eq!(core::mem::size_of::<super::XdebugCon<u8, u8, u8, u8, u8, u8>>(), 208);
+    }
+}
+
+impl<Un, Str, Zv, Hash, ExecuteData, OpArray, Llist, VarName> FunctionStackEntry<Un, Str, Zv, Hash, ExecuteData, OpArray, Llist, VarName> {
+    pub fn user_defined(&self) -> core::ffi::c_ushort {
+        (u16::from_le_bytes(self.user_defined_level) & 1) as core::ffi::c_ushort
+    }
+    pub fn set_user_defined(&mut self, val: core::ffi::c_ushort) {
+        let cur = u16::from_le_bytes(self.user_defined_level);
+        self.user_defined_level = ((cur & !1u16) | (val as u16 & 1)).to_le_bytes();
+    }
+    pub fn level(&self) -> core::ffi::c_ushort {
+        (u16::from_le_bytes(self.user_defined_level) >> 1) as core::ffi::c_ushort
+    }
+    pub fn set_level(&mut self, val: core::ffi::c_ushort) {
+        let cur = u16::from_le_bytes(self.user_defined_level);
+        self.user_defined_level = ((cur & 1u16) | ((val as u16 & 0x7fff) << 1)).to_le_bytes();
+    }
+}

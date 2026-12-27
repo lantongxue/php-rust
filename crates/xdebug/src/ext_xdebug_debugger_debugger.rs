@@ -744,145 +744,25 @@ pub type xdebug_vector_dtor = Option<
 >;
 pub type _xdebug_vector = php_zend_layout::XdebugVector;
 pub type xdebug_vector = _xdebug_vector;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_nanotime_context {
-    pub start_abs: uint64_t,
-    pub last_abs: uint64_t,
-    pub start_rel: uint64_t,
-    pub last_rel: uint64_t,
-    pub use_rel_time: ::core::ffi::c_int,
-}
+pub type _xdebug_nanotime_context = php_zend_layout::XdebugNanotimeContext;
 pub type xdebug_nanotime_context = _xdebug_nanotime_context;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_base_globals_t {
-    pub stack: *mut xdebug_vector,
-    pub fiber_stacks: *mut xdebug_hash,
-    pub nanotime_context: xdebug_nanotime_context,
-    pub start_nanotime: uint64_t,
-    pub working_tsc_clock: ::core::ffi::c_uint,
-    pub prev_memory: ::core::ffi::c_uint,
-    pub output_is_tty: ::core::ffi::c_int,
-    pub in_debug_info: zend_bool,
-    pub error_reporting_override: zend_long,
-    pub error_reporting_overridden: zend_bool,
-    pub function_count: ::core::ffi::c_uint,
-    pub last_eval_statement: *mut zend_string,
-    pub last_exception_trace: *mut ::core::ffi::c_char,
-    pub in_execution: zend_bool,
-    pub in_var_serialisation: zend_bool,
-    pub private_tmp: *mut ::core::ffi::c_char,
-    pub control_socket_path: *mut ::core::ffi::c_char,
-    pub control_socket_last_trigger: zend_long,
-    pub control_socket_fd: ::core::ffi::c_int,
-    pub filter_type_code_coverage: zend_long,
-    pub filter_type_stack: zend_long,
-    pub filter_type_tracing: zend_long,
-    pub filters_code_coverage: *mut xdebug_llist,
-    pub filters_stack: *mut xdebug_llist,
-    pub filters_tracing: *mut xdebug_llist,
-    pub php_version_compile_time: *const ::core::ffi::c_char,
-    pub php_version_run_time: *const ::core::ffi::c_char,
-}
+pub type _xdebug_base_globals_t = php_zend_layout::XdebugBaseGlobals<zend_string, xdebug_hash, xdebug_llist>;
 pub type xdebug_base_globals_t = _xdebug_base_globals_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_base_settings_t {
-    pub control_socket_granularity: ::core::ffi::c_int,
-    pub control_socket_threshold_ms: zend_long,
-    pub max_nesting_level: zend_long,
-}
+pub type _xdebug_base_settings_t = php_zend_layout::XdebugBaseSettings;
 pub type xdebug_base_settings_t = _xdebug_base_settings_t;
 pub type _xdebug_set = php_zend_layout::XdebugSet;
 pub type xdebug_set = _xdebug_set;
 pub type xdebug_str = php_zend_layout::XdebugStr;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_path {
-    pub elements_count: ::core::ffi::c_uint,
-    pub elements_size: ::core::ffi::c_uint,
-    pub elements: *mut ::core::ffi::c_uint,
-    pub hit: ::core::ffi::c_uchar,
-}
+pub type _xdebug_path = php_zend_layout::XdebugPath;
 pub type xdebug_path = _xdebug_path;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_path_info {
-    pub paths_count: ::core::ffi::c_uint,
-    pub paths_size: ::core::ffi::c_uint,
-    pub paths: *mut *mut xdebug_path,
-    pub path_hash: *mut xdebug_hash,
-}
+pub type _xdebug_path_info = php_zend_layout::XdebugPathInfo<xdebug_hash, xdebug_path>;
 pub type xdebug_path_info = _xdebug_path_info;
 pub type xdebug_path_maps = php_zend_layout::XdebugPathMaps<xdebug_hash>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct xdebug_var_name {
-    pub name: *mut zend_string,
-    pub data: zval,
-    pub is_variadic: ::core::ffi::c_int,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_func {
-    pub object_class: *mut zend_string,
-    pub scope_class: *mut zend_string,
-    pub function: *mut zend_string,
-    pub include_filename: *mut zend_string,
-    pub type_0: ::core::ffi::c_int,
-    pub internal: ::core::ffi::c_int,
-}
+pub type xdebug_var_name = php_zend_layout::XdebugVarName<zend_string, zval>;
+pub type _xdebug_func = php_zend_layout::XdebugFunc<zend_string>;
 pub type xdebug_func = _xdebug_func;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct xdebug_profile {
-    pub nanotime: uint64_t,
-    pub nanotime_mark: uint64_t,
-    pub memory: ::core::ffi::c_long,
-    pub mem_mark: ::core::ffi::c_long,
-    pub call_list: *mut xdebug_llist,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _function_stack_entry {
-    pub function: xdebug_func,
-    pub function_nr: ::core::ffi::c_uint,
-    pub user_defined_level: [u8; 2],
-    pub varc: ::core::ffi::c_ushort,
-    pub var: *mut xdebug_var_name,
-    pub return_value: *mut zval,
-    pub declared_vars: *mut xdebug_llist,
-    pub symbol_table: *mut HashTable,
-    pub execute_data: *mut zend_execute_data,
-    pub is_variadic: ::core::ffi::c_uchar,
-    pub is_trampoline: ::core::ffi::c_uchar,
-    pub arg_done: ::core::ffi::c_uchar,
-    pub has_line_breakpoints: bool,
-    pub filtered_code_coverage: ::core::ffi::c_uchar,
-    pub filtered_stack: ::core::ffi::c_uchar,
-    pub filtered_tracing: ::core::ffi::c_uchar,
-    pub code_coverage_init: bool,
-    pub code_coverage_function_name: *mut ::core::ffi::c_char,
-    pub code_coverage_filename: *mut zend_string,
-    pub lineno: ::core::ffi::c_int,
-    pub filename: *mut zend_string,
-    pub memory: ::core::ffi::c_long,
-    pub prev_memory: ::core::ffi::c_long,
-    pub nanotime: uint64_t,
-    pub function_call_traced: bool,
-    pub profile: xdebug_profile,
-    pub profiler: C2RustUnnamed_15,
-    pub op_array: *mut zend_op_array,
-    pub soap_error_cb: Option<
-        unsafe extern "C" fn(
-            ::core::ffi::c_int,
-            *mut zend_string,
-            uint32_t,
-            *mut zend_string,
-        ) -> (),
-    >,
-}
+pub type xdebug_profile = php_zend_layout::XdebugProfile<xdebug_llist>;
+pub type _function_stack_entry = php_zend_layout::FunctionStackEntry<C2RustUnnamed_15, zend_string, zval, HashTable, zend_execute_data, zend_op_array, xdebug_llist, xdebug_var_name>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct C2RustUnnamed_15 {
@@ -892,107 +772,14 @@ pub struct C2RustUnnamed_15 {
 }
 pub type function_stack_entry = _function_stack_entry;
 
-// Hand-written replacement for the c2rust BitfieldStruct derive
-// removed by cleanup: C `unsigned short user_defined:1; level:15;`
-// (lib/lib.h) in the [u8; 2] user_defined_level storage, little-
-// endian as on the x86_64 target. Setters mask to field width and
-// preserve the sibling field, as the generated methods did.
-impl _function_stack_entry {
-    pub fn user_defined(&self) -> ::core::ffi::c_ushort {
-        (u16::from_le_bytes(self.user_defined_level) & 1) as ::core::ffi::c_ushort
-    }
-    pub fn set_user_defined(&mut self, val: ::core::ffi::c_ushort) {
-        let cur = u16::from_le_bytes(self.user_defined_level);
-        self.user_defined_level =
-            ((cur & !1u16) | (val as u16 & 1)).to_le_bytes();
-    }
-    pub fn level(&self) -> ::core::ffi::c_ushort {
-        (u16::from_le_bytes(self.user_defined_level) >> 1) as ::core::ffi::c_ushort
-    }
-    pub fn set_level(&mut self, val: ::core::ffi::c_ushort) {
-        let cur = u16::from_le_bytes(self.user_defined_level);
-        self.user_defined_level =
-            ((cur & 1u16) | ((val as u16 & 0x7fff) << 1)).to_le_bytes();
-    }
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_multi_opcode_handler_t {
-    pub handler: user_opcode_handler_t,
-    pub next: *mut xdebug_multi_opcode_handler_t,
-}
+pub type _xdebug_multi_opcode_handler_t = php_zend_layout::XdebugMultiOpcodeHandler<user_opcode_handler_t>;
 pub type xdebug_multi_opcode_handler_t = _xdebug_multi_opcode_handler_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_library_globals_t {
-    pub start_with_request: ::core::ffi::c_int,
-    pub start_upon_error: ::core::ffi::c_int,
-    pub mode_from_environment: ::core::ffi::c_int,
-    pub active_execute_data: *mut zend_execute_data,
-    pub active_stack_entry: *mut function_stack_entry,
-    pub active_symbol_table: *mut HashTable,
-    pub active_object: *mut zval,
-    pub headers: *mut xdebug_llist,
-    pub dumped: zend_bool,
-    pub do_collect_errors: zend_bool,
-    pub log_file: *mut FILE,
-    pub log_opened_message_sent: zend_bool,
-    pub log_open_timestring: *mut ::core::ffi::c_char,
-    pub diagnosis_buffer: *mut xdebug_str,
-    pub path_mapping_information: *mut xdebug_path_maps,
-    pub trait_location_map: *mut xdebug_hash,
-    pub original_opcode_handlers: [user_opcode_handler_t; 256],
-    pub opcode_multi_handlers: [*mut xdebug_multi_opcode_handler_t; 256],
-    pub opcode_handlers_set: *mut xdebug_set,
-}
+pub type _xdebug_library_globals_t = php_zend_layout::XdebugLibraryGlobals<zval, HashTable, zend_execute_data, FILE, xdebug_hash, xdebug_llist, xdebug_path_maps, function_stack_entry, user_opcode_handler_t>;
 pub type xdebug_library_globals_t = _xdebug_library_globals_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_library_settings_t {
-    pub requested_mode: *mut ::core::ffi::c_char,
-    pub output_dir: *mut ::core::ffi::c_char,
-    pub trigger_value: *mut ::core::ffi::c_char,
-    pub file_link_format: *mut ::core::ffi::c_char,
-    pub filename_format: *mut ::core::ffi::c_char,
-    pub path_mapping: zend_bool,
-    pub use_compression: zend_bool,
-    pub display_max_children: zend_long,
-    pub display_max_data: zend_long,
-    pub display_max_depth: zend_long,
-    pub log: *mut ::core::ffi::c_char,
-    pub log_level: zend_long,
-}
+pub type _xdebug_library_settings_t = php_zend_layout::XdebugLibrarySettings;
 pub type xdebug_library_settings_t = _xdebug_library_settings_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct xdebug_coverage_file {
-    pub name: *mut zend_string,
-    pub lines: *mut xdebug_hash,
-    pub functions: *mut xdebug_hash,
-    pub has_branch_info: ::core::ffi::c_int,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_coverage_globals_t {
-    pub code_coverage_active: zend_bool,
-    pub code_coverage_info: *mut xdebug_hash,
-    pub code_coverage_unused: zend_bool,
-    pub code_coverage_dead_code_analysis: zend_bool,
-    pub code_coverage_branch_check: zend_bool,
-    pub dead_code_analysis_tracker_offset: ::core::ffi::c_int,
-    pub dead_code_last_start_id: ::core::ffi::c_long,
-    pub code_coverage_filter_offset: ::core::ffi::c_long,
-    pub prefill_function_count: size_t,
-    pub prefill_class_count: size_t,
-    pub previous_filename: *mut zend_string,
-    pub previous_file: *mut xdebug_coverage_file,
-    pub previous_mark_filename: *mut zend_string,
-    pub previous_mark_file: *mut xdebug_coverage_file,
-    pub paths_stack: *mut xdebug_path_info,
-    pub fiber_path_info_stacks: *mut xdebug_hash,
-    pub visited_branches: *mut xdebug_hash,
-    pub branches: C2RustUnnamed_16,
-}
+pub type xdebug_coverage_file = php_zend_layout::XdebugCoverageFile<zend_string, xdebug_hash>;
+pub type _xdebug_coverage_globals_t = php_zend_layout::XdebugCoverageGlobals<C2RustUnnamed_16, zend_string, xdebug_hash, xdebug_coverage_file, xdebug_path_info>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct C2RustUnnamed_16 {
@@ -1000,11 +787,7 @@ pub struct C2RustUnnamed_16 {
     pub last_branch_nr: *mut ::core::ffi::c_int,
 }
 pub type xdebug_coverage_globals_t = _xdebug_coverage_globals_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_coverage_settings_t {
-    pub dummy: ::core::ffi::c_int,
-}
+pub type _xdebug_coverage_settings_t = php_zend_layout::XdebugCoverageSettings;
 pub type xdebug_coverage_settings_t = _xdebug_coverage_settings_t;
 pub type _fd_buf = php_zend_layout::FdBuf;
 pub type fd_buf = _fd_buf;
@@ -1035,162 +818,15 @@ pub struct _xdebug_eval_info {
     pub contents: *mut zend_string,
 }
 pub type xdebug_eval_info = _xdebug_eval_info;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_con {
-    pub socket: ::core::ffi::c_int,
-    pub host_type: ::core::ffi::c_int,
-    pub options: *mut ::core::ffi::c_void,
-    pub handler: *mut xdebug_remote_handler,
-    pub buffer: *mut fd_buf,
-    pub program_name: *mut zend_string,
-    pub breakpoint_list: *mut xdebug_hash,
-    pub function_breakpoints: *mut xdebug_hash,
-    pub eval_id_lookup: *mut xdebug_hash,
-    pub eval_id_sequence: ::core::ffi::c_int,
-    pub line_breakpoints: *mut xdebug_llist,
-    pub exception_breakpoints: *mut xdebug_hash,
-    pub list: xdebug_debug_list,
-    pub do_break: ::core::ffi::c_int,
-    pub pending_breakpoint: *mut xdebug_brk_info,
-    pub next_stack: *mut xdebug_vector,
-    pub do_step: ::core::ffi::c_int,
-    pub do_next: ::core::ffi::c_int,
-    pub next_level: ::core::ffi::c_int,
-    pub do_finish: ::core::ffi::c_int,
-    pub do_connect_to_client: ::core::ffi::c_int,
-    pub finish_level: ::core::ffi::c_int,
-    pub finish_func_nr: ::core::ffi::c_int,
-    pub send_notifications: ::core::ffi::c_int,
-    pub inhibit_notifications: ::core::ffi::c_int,
-    pub resolved_breakpoints: ::core::ffi::c_int,
-    pub breakpoint_details: ::core::ffi::c_int,
-    pub breakpoint_include_return_value: ::core::ffi::c_int,
-    pub virtual_exception_value: ::core::ffi::c_int,
-    pub connected_hostname: *mut ::core::ffi::c_char,
-    pub connected_port: ::core::ffi::c_int,
-    pub detached_message: *mut ::core::ffi::c_char,
-}
+pub type _xdebug_con = php_zend_layout::XdebugCon<zend_string, xdebug_hash, xdebug_llist, xdebug_brk_info, zval, function_stack_entry>;
 pub type xdebug_debug_list = _xdebug_debug_list;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_debug_list {
-    pub last_filename: *mut zend_string,
-    pub last_line: ::core::ffi::c_int,
-}
+pub type _xdebug_debug_list = php_zend_layout::XdebugDebugList<zend_string>;
 pub type xdebug_remote_handler = _xdebug_remote_handler;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_remote_handler {
-    pub remote_init: Option<
-        unsafe extern "C" fn(*mut xdebug_con, ::core::ffi::c_int) -> ::core::ffi::c_int,
-    >,
-    pub remote_deinit: Option<
-        unsafe extern "C" fn(*mut xdebug_con) -> ::core::ffi::c_int,
-    >,
-    pub remote_error: Option<
-        unsafe extern "C" fn(
-            *mut xdebug_con,
-            ::core::ffi::c_int,
-            *mut ::core::ffi::c_char,
-            *mut ::core::ffi::c_char,
-            *const ::core::ffi::c_char,
-            ::core::ffi::c_uint,
-            *mut xdebug_vector,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub break_on_line: Option<
-        unsafe extern "C" fn(
-            *mut xdebug_con,
-            *mut xdebug_brk_info,
-            *mut zend_string,
-            ::core::ffi::c_int,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub remote_breakpoint: Option<
-        unsafe extern "C" fn(
-            *mut xdebug_con,
-            *mut xdebug_vector,
-            *mut xdebug_str,
-            ::core::ffi::c_long,
-            ::core::ffi::c_int,
-            *mut ::core::ffi::c_char,
-            *mut ::core::ffi::c_char,
-            *const ::core::ffi::c_char,
-            *mut xdebug_brk_info,
-            *mut zval,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub resolve_breakpoints: Option<
-        unsafe extern "C" fn(*mut xdebug_con, *mut zend_string) -> ::core::ffi::c_int,
-    >,
-    pub remote_stream_output: Option<
-        unsafe extern "C" fn(
-            *const ::core::ffi::c_char,
-            ::core::ffi::c_uint,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub remote_notification: Option<
-        unsafe extern "C" fn(
-            *mut xdebug_con,
-            *mut xdebug_str,
-            ::core::ffi::c_long,
-            ::core::ffi::c_int,
-            *mut ::core::ffi::c_char,
-            *mut ::core::ffi::c_char,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub user_notification: Option<
-        unsafe extern "C" fn(
-            *mut xdebug_con,
-            *mut zend_string,
-            ::core::ffi::c_long,
-            *mut zval,
-        ) -> ::core::ffi::c_int,
-    >,
-    pub register_eval_id: Option<
-        unsafe extern "C" fn(
-            *mut xdebug_con,
-            *mut function_stack_entry,
-        ) -> ::core::ffi::c_int,
-    >,
-}
+pub type _xdebug_remote_handler = php_zend_layout::XdebugRemoteHandler<zend_string, zval, xdebug_brk_info, function_stack_entry, xdebug_con>;
 pub type xdebug_con = _xdebug_con;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_debugger_globals_t {
-    pub status: ::core::ffi::c_int,
-    pub reason: ::core::ffi::c_int,
-    pub lastcmd: *const ::core::ffi::c_char,
-    pub lasttransid: *mut ::core::ffi::c_char,
-    pub current_return_value: *mut zval,
-    pub remote_connection_enabled: zend_bool,
-    pub remote_connection_pid: zend_ulong,
-    pub breakpoints_allowed: zend_bool,
-    pub suppress_return_value_step: zend_bool,
-    pub detached: zend_bool,
-    pub context: xdebug_con,
-    pub breakpoint_count: ::core::ffi::c_uint,
-    pub no_exec: ::core::ffi::c_uint,
-    pub ide_key: *mut ::core::ffi::c_char,
-    pub function_count: size_t,
-    pub class_count: size_t,
-    pub breakable_lines_map: *mut xdebug_hash,
-    pub stdout_mode: ::core::ffi::c_int,
-}
+pub type _xdebug_debugger_globals_t = php_zend_layout::XdebugDebuggerGlobals<zval, xdebug_hash, xdebug_con>;
 pub type xdebug_debugger_globals_t = _xdebug_debugger_globals_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_debugger_settings_t {
-    pub cloud_id: *mut ::core::ffi::c_char,
-    pub cloud_shared_key: *mut ::core::ffi::c_char,
-    pub client_port: zend_long,
-    pub client_host: *mut ::core::ffi::c_char,
-    pub discover_client_host: zend_bool,
-    pub client_discovery_header: *mut ::core::ffi::c_char,
-    pub connect_timeout_ms: zend_long,
-    pub ide_key_setting: *mut ::core::ffi::c_char,
-}
+pub type _xdebug_debugger_settings_t = php_zend_layout::XdebugDebuggerSettings;
 pub type xdebug_debugger_settings_t = _xdebug_debugger_settings_t;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -1205,61 +841,8 @@ pub struct C2RustUnnamed_17 {
     pub tracing: xdebug_tracing_globals_t,
 }
 pub type xdebug_tracing_globals_t = _xdebug_tracing_globals_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_tracing_globals_t {
-    pub trace_handler: *mut xdebug_trace_handler_t,
-    pub trace_context: *mut ::core::ffi::c_void,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct xdebug_trace_handler_t {
-    pub init: Option<
-        unsafe extern "C" fn(
-            *mut ::core::ffi::c_char,
-            *mut zend_string,
-            ::core::ffi::c_long,
-        ) -> *mut ::core::ffi::c_void,
-    >,
-    pub deinit: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
-    pub write_header: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
-    pub write_footer: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
-    pub get_filename: Option<
-        unsafe extern "C" fn(*mut ::core::ffi::c_void) -> *mut ::core::ffi::c_char,
-    >,
-    pub function_entry: Option<
-        unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut function_stack_entry) -> (),
-    >,
-    pub function_exit: Option<
-        unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut function_stack_entry) -> (),
-    >,
-    pub return_value: Option<
-        unsafe extern "C" fn(
-            *mut ::core::ffi::c_void,
-            *mut function_stack_entry,
-            *mut zval,
-        ) -> (),
-    >,
-    pub generator_return_value: Option<
-        unsafe extern "C" fn(
-            *mut ::core::ffi::c_void,
-            *mut function_stack_entry,
-            *mut zend_generator,
-        ) -> (),
-    >,
-    pub assignment: Option<
-        unsafe extern "C" fn(
-            *mut ::core::ffi::c_void,
-            *mut function_stack_entry,
-            *mut ::core::ffi::c_char,
-            *mut zval,
-            *mut ::core::ffi::c_char,
-            *const ::core::ffi::c_char,
-            *mut ::core::ffi::c_char,
-            ::core::ffi::c_int,
-        ) -> (),
-    >,
-}
+pub type _xdebug_tracing_globals_t = php_zend_layout::XdebugTracingGlobals<xdebug_trace_handler_t>;
+pub type xdebug_trace_handler_t = php_zend_layout::XdebugTraceHandler<zend_string, zval, zend_generator, function_stack_entry>;
 pub type zend_generator = _zend_generator;
 pub type _zend_generator = php_zend_layout::ZendGenerator<zend_object, zend_execute_data, zval, zend_function, HashTable>;
 pub type zend_generator_node = _zend_generator_node;
@@ -1277,26 +860,9 @@ pub union C2RustUnnamed_19 {
     pub single: *mut zend_generator,
 }
 pub type xdebug_profiler_globals_t = _xdebug_profiler_globals_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_profiler_globals_t {
-    pub active: zend_bool,
-    pub profiler_start_nanotime: uint64_t,
-    pub profile_file: xdebug_file,
-    pub profile_filename_refs: *mut xdebug_hash,
-    pub profile_last_filename_ref: ::core::ffi::c_int,
-    pub php_internal_seen_before: ::core::ffi::c_int,
-    pub profile_functionname_refs: *mut xdebug_hash,
-    pub profile_last_functionname_ref: ::core::ffi::c_int,
-}
+pub type _xdebug_profiler_globals_t = php_zend_layout::XdebugProfilerGlobals<xdebug_hash, xdebug_file>;
 pub type xdebug_file = _xdebug_file;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_file {
-    pub type_0: ::core::ffi::c_int,
-    pub fp: C2RustUnnamed_20,
-    pub name: *mut ::core::ffi::c_char,
-}
+pub type _xdebug_file = php_zend_layout::XdebugFile<C2RustUnnamed_20>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct C2RustUnnamed_20 {
@@ -1306,32 +872,9 @@ pub struct C2RustUnnamed_20 {
 pub type gzFile = *mut gzFile_s;
 pub type gzFile_s = php_zend_layout::GzFile;
 pub type xdebug_gc_stats_globals_t = _xdebug_gc_stats_globals_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_gc_stats_globals_t {
-    pub active: zend_bool,
-    pub file: *mut FILE,
-    pub filename: *mut ::core::ffi::c_char,
-}
+pub type _xdebug_gc_stats_globals_t = php_zend_layout::XdebugGcStatsGlobals<FILE>;
 pub type xdebug_develop_globals_t = _xdebug_develop_globals_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_develop_globals_t {
-    pub do_monitor_functions: zend_bool,
-    pub functions_to_monitor: *mut xdebug_hash,
-    pub monitored_functions_found: *mut xdebug_llist,
-    pub server: xdebug_llist,
-    pub get: xdebug_llist,
-    pub post: xdebug_llist,
-    pub cookie: xdebug_llist,
-    pub files: xdebug_llist,
-    pub env: xdebug_llist,
-    pub request: xdebug_llist,
-    pub session: xdebug_llist,
-    pub collected_errors: *mut xdebug_llist,
-    pub in_at: zend_bool,
-    pub last_exception_trace: C2RustUnnamed_21,
-}
+pub type _xdebug_develop_globals_t = php_zend_layout::XdebugDevelopGlobals<C2RustUnnamed_21, xdebug_hash, xdebug_llist>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct C2RustUnnamed_21 {
@@ -1340,12 +883,7 @@ pub struct C2RustUnnamed_21 {
     pub stack_trace: [zval; 8],
 }
 pub type zend_xdebug_globals = _zend_xdebug_globals;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_xdebug_globals {
-    pub globals: C2RustUnnamed_17,
-    pub settings: C2RustUnnamed_22,
-}
+pub type _zend_xdebug_globals = php_zend_layout::ZendXdebugGlobals<C2RustUnnamed_17, C2RustUnnamed_22>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct C2RustUnnamed_22 {
@@ -1359,46 +897,13 @@ pub struct C2RustUnnamed_22 {
     pub tracing: xdebug_tracing_settings_t,
 }
 pub type xdebug_tracing_settings_t = _xdebug_tracing_settings_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_tracing_settings_t {
-    pub trace_output_name: *mut ::core::ffi::c_char,
-    pub trace_options: zend_long,
-    pub trace_format: zend_long,
-    pub collect_assignments: zend_bool,
-    pub collect_params: zend_bool,
-    pub collect_return: zend_bool,
-}
+pub type _xdebug_tracing_settings_t = php_zend_layout::XdebugTracingSettings;
 pub type xdebug_profiler_settings_t = _xdebug_profiler_settings_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_profiler_settings_t {
-    pub profiler_output_name: *mut ::core::ffi::c_char,
-    pub profiler_append: zend_bool,
-}
+pub type _xdebug_profiler_settings_t = php_zend_layout::XdebugProfilerSettings;
 pub type xdebug_gc_stats_settings_t = _xdebug_gc_stats_settings_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_gc_stats_settings_t {
-    pub output_name: *mut ::core::ffi::c_char,
-}
+pub type _xdebug_gc_stats_settings_t = php_zend_layout::XdebugGcStatsSettings;
 pub type xdebug_develop_settings_t = _xdebug_develop_settings_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_develop_settings_t {
-    pub max_stack_frames: zend_long,
-    pub show_ex_trace: zend_bool,
-    pub show_error_trace: zend_bool,
-    pub show_local_vars: zend_bool,
-    pub force_display_errors: zend_bool,
-    pub force_error_reporting: zend_long,
-    pub halt_level: zend_long,
-    pub cli_color: zend_long,
-    pub dump_globals: zend_bool,
-    pub dump_once: zend_bool,
-    pub dump_undefined: zend_bool,
-    pub do_scream: zend_bool,
-}
+pub type _xdebug_develop_settings_t = php_zend_layout::XdebugDevelopSettings;
 pub type sapi_module_struct = _sapi_module_struct;
 #[derive(Copy, Clone)]
 #[repr(C)]
