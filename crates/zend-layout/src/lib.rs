@@ -13294,3 +13294,42 @@ impl Clone for C2rustunnamed22V12 {
         *self
     }
 }
+
+/// C2RustUnnamed_15 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed15V13 {
+    pub var_hash: *mut core::ffi::c_void,
+    pub level: core::ffi::c_uint,
+}
+impl Copy for C2rustunnamed15V13 {}
+impl Clone for C2rustunnamed15V13 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed16V13 {
+    pub val: *mut core::ffi::c_char,
+    pub len: core::ffi::c_uint,
+}
+impl Copy for C2rustunnamed16V13 {}
+impl Clone for C2rustunnamed16V13 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed17V13<Str> {
+    pub lval: i64,
+    pub str_0: *mut Str,
+}
+impl<Str> Copy for C2rustunnamed17V13<Str> {}
+impl<Str> Clone for C2rustunnamed17V13<Str> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

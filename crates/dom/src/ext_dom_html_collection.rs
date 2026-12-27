@@ -519,12 +519,7 @@ pub struct dom_nodelist_dimension_index {
     pub c2rust_unnamed: C2RustUnnamed_17,
     pub type_0: dom_nodelist_dimension_index_type,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_17 {
-    pub lval: zend_long,
-    pub str_0: *mut zend_string,
-}
+pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V13<zend_string>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct dom_named_item {

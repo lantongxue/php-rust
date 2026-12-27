@@ -501,12 +501,7 @@ pub struct _zend_msgpack_globals {
     pub force_f32: zend_bool,
     pub serialize: C2RustUnnamed_15,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_15 {
-    pub var_hash: *mut ::core::ffi::c_void,
-    pub level: ::core::ffi::c_uint,
-}
+pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V13;
 pub type zend_msgpack_globals = _zend_msgpack_globals;
 pub type msgpack_serialize_data_t = *mut HashTable;
 pub type msgpack_serialize_type = ::core::ffi::c_uint;

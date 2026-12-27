@@ -491,12 +491,7 @@ pub struct _zend_msgpack_globals {
     pub force_f32: zend_bool,
     pub serialize: C2RustUnnamed_15,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_15 {
-    pub var_hash: *mut ::core::ffi::c_void,
-    pub level: ::core::ffi::c_uint,
-}
+pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V13;
 pub type zend_msgpack_globals = _zend_msgpack_globals;
 pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
