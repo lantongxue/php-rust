@@ -1164,16 +1164,7 @@ pub struct _timelib_posix_transitions {
 }
 pub type timelib_posix_transitions = _timelib_posix_transitions;
 pub type _timelib_tzinfo = php_zend_layout::TimelibTzinfo<C2RustUnnamed_18, C2RustUnnamed_17, ttinfo, tlinfo, tlocinfo, timelib_posix_str>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_17 {
-    pub ttisgmtcnt: uint64_t,
-    pub ttisstdcnt: uint64_t,
-    pub leapcnt: uint64_t,
-    pub timecnt: uint64_t,
-    pub typecnt: uint64_t,
-    pub charcnt: uint64_t,
-}
+pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V20;
 pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V18;
 pub type timelib_tzinfo = _timelib_tzinfo;
 pub type _timelib_rel_time = php_zend_layout::TimelibRelTime<C2RustUnnamed_19, timelib_sll>;

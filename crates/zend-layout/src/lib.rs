@@ -18488,3 +18488,105 @@ impl Clone for C2rustunnamed19V19 {
         *self
     }
 }
+
+/// C2RustUnnamed_15 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed15V20 {
+    pub ptr: *mut core::ffi::c_void,
+    pub ival: core::ffi::c_int,
+}
+impl Copy for C2rustunnamed15V20 {}
+impl Clone for C2rustunnamed15V20 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed16V20<MysqlndStats, MysqlndString> {
+    pub values: *mut MysqlndStats,
+    pub names: *const MysqlndString,
+}
+impl<MysqlndStats, MysqlndString> Copy for C2rustunnamed16V20<MysqlndStats, MysqlndString> {}
+impl<MysqlndStats, MysqlndString> Clone for C2rustunnamed16V20<MysqlndStats, MysqlndString> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed17V20 {
+    pub ttisgmtcnt: u64,
+    pub ttisstdcnt: u64,
+    pub leapcnt: u64,
+    pub timecnt: u64,
+    pub typecnt: u64,
+    pub charcnt: u64,
+}
+impl Copy for C2rustunnamed17V20 {}
+impl Clone for C2rustunnamed17V20 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// php_dom_obj_map_handler (shared layout, round 83).
+#[repr(C)]
+pub struct PhpDomObjMapHandlerV3<Str, Zv, DomNnodemapObject, Xmlnodeptr, PhpDomObjMapCollectionIter> {
+    pub length: Option<unsafe extern "C" fn(*mut DomNnodemapObject) -> i64>,
+    pub get_item: Option<
+        unsafe extern "C" fn(*mut DomNnodemapObject, i64, *mut Zv) -> (),
+    >,
+    pub get_ns_named_item: Option<
+        unsafe extern "C" fn(
+            *mut DomNnodemapObject,
+            *const Str,
+            *const core::ffi::c_char,
+        ) -> Xmlnodeptr,
+    >,
+    pub has_ns_named_item: Option<
+        unsafe extern "C" fn(
+            *mut DomNnodemapObject,
+            *const Str,
+            *const core::ffi::c_char,
+        ) -> bool,
+    >,
+    pub collection_named_item_iter: Option<
+        unsafe extern "C" fn(
+            *mut DomNnodemapObject,
+            *mut PhpDomObjMapCollectionIter,
+        ) -> (),
+    >,
+    pub use_cache: bool,
+    pub nameless: bool,
+}
+impl<Str, Zv: Copy, DomNnodemapObject, Xmlnodeptr, PhpDomObjMapCollectionIter> Copy for PhpDomObjMapHandlerV3<Str, Zv, DomNnodemapObject, Xmlnodeptr, PhpDomObjMapCollectionIter> {}
+impl<Str, Zv: Copy, DomNnodemapObject, Xmlnodeptr, PhpDomObjMapCollectionIter> Clone for PhpDomObjMapHandlerV3<Str, Zv, DomNnodemapObject, Xmlnodeptr, PhpDomObjMapCollectionIter> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// dba_info (shared layout, round 83).
+#[repr(C)]
+pub struct DbaInfoV3<Str, DbaMode, PhpStream, DbaHandler, DbaLock> {
+    pub dbf: *mut core::ffi::c_void,
+    pub path: *mut Str,
+    pub mode: DbaMode,
+    pub fp: *mut PhpStream,
+    pub fd: core::ffi::c_int,
+    pub file_permission: core::ffi::c_int,
+    pub map_size: i64,
+    pub driver_flags: i64,
+    pub flags: core::ffi::c_int,
+    pub hnd: *const DbaHandler,
+    pub lock: DbaLock,
+}
+impl<Str, DbaMode: Copy, PhpStream, DbaHandler, DbaLock: Copy> Copy for DbaInfoV3<Str, DbaMode, PhpStream, DbaHandler, DbaLock> {}
+impl<Str, DbaMode: Copy, PhpStream, DbaHandler, DbaLock: Copy> Clone for DbaInfoV3<Str, DbaMode, PhpStream, DbaHandler, DbaLock> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

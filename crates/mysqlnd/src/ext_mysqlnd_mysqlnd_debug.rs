@@ -484,12 +484,7 @@ pub type MYSQLND_STATS = st_mysqlnd_stats;
 pub type st_mysqlnd_stats = php_zend_layout::StMysqlndStats;
 pub type st_mysqlnd_plugin_header = php_zend_layout::StMysqlndPluginHeader<C2RustUnnamed_16, C2RustUnnamed_15>;
 pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V18<enum_func_status>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_16 {
-    pub values: *mut MYSQLND_STATS,
-    pub names: *const MYSQLND_STRING,
-}
+pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V20<MYSQLND_STATS, MYSQLND_STRING>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct st_mysqlnd_debug {

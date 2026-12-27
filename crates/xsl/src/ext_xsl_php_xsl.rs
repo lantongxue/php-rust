@@ -1186,12 +1186,7 @@ pub struct _xsltRuntimeExtra {
     pub deallocate: xmlFreeFunc,
     pub val: C2RustUnnamed_15,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_15 {
-    pub ptr: *mut ::core::ffi::c_void,
-    pub ival: ::core::ffi::c_int,
-}
+pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V20;
 pub type xmlFreeFunc = Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
 pub type xsltTransformState = ::core::ffi::c_uint;
 pub const XSLT_STATE_STOPPED: xsltTransformState = 2;
