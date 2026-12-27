@@ -6332,3 +6332,829 @@ impl<TimelibSll: Copy, TimelibTzinfo, TimelibRelTime: Copy> Clone for TimelibTim
         *self
     }
 }
+
+/// _zend_ssa_range (shared layout, round 81).
+#[repr(C)]
+pub struct ZendSsaRange {
+    pub min: i64,
+    pub max: i64,
+    pub underflow: bool,
+    pub overflow: bool,
+}
+impl Copy for ZendSsaRange {}
+impl Clone for ZendSsaRange {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_ssa_range_constraint (shared layout, round 81).
+#[repr(C)]
+pub struct ZendSsaRangeConstraint<ZendSsaRange, ZendSsaNegativeLat> {
+    pub range: ZendSsaRange,
+    pub min_var: core::ffi::c_int,
+    pub max_var: core::ffi::c_int,
+    pub min_ssa_var: core::ffi::c_int,
+    pub max_ssa_var: core::ffi::c_int,
+    pub negative: ZendSsaNegativeLat,
+}
+impl<ZendSsaRange: Copy, ZendSsaNegativeLat: Copy> Copy for ZendSsaRangeConstraint<ZendSsaRange, ZendSsaNegativeLat> {}
+impl<ZendSsaRange: Copy, ZendSsaNegativeLat: Copy> Clone for ZendSsaRangeConstraint<ZendSsaRange, ZendSsaNegativeLat> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_ssa_type_constraint (shared layout, round 81).
+#[repr(C)]
+pub struct ZendSsaTypeConstraint<ZendClassEntry> {
+    pub type_mask: u32,
+    pub ce: *mut ZendClassEntry,
+}
+impl<ZendClassEntry> Copy for ZendSsaTypeConstraint<ZendClassEntry> {}
+impl<ZendClassEntry> Clone for ZendSsaTypeConstraint<ZendClassEntry> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_ssa_pi_constraint (shared layout, round 81).
+#[repr(C)]
+pub union ZendSsaPiConstraint<ZendSsaRangeConstraint: Copy, ZendSsaTypeConstraint: Copy> {
+    pub range: ZendSsaRangeConstraint,
+    pub type_0: ZendSsaTypeConstraint,
+}
+impl<ZendSsaRangeConstraint: Copy, ZendSsaTypeConstraint: Copy> Copy for ZendSsaPiConstraint<ZendSsaRangeConstraint, ZendSsaTypeConstraint> {}
+impl<ZendSsaRangeConstraint: Copy, ZendSsaTypeConstraint: Copy> Clone for ZendSsaPiConstraint<ZendSsaRangeConstraint, ZendSsaTypeConstraint> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_ssa_phi (shared layout, round 81).
+#[repr(C)]
+pub struct ZendSsaPhi<ZendSsaPiConstraint> {
+    pub next: *mut Self,
+    pub pi: core::ffi::c_int,
+    pub constraint: ZendSsaPiConstraint,
+    pub var: core::ffi::c_int,
+    pub ssa_var: core::ffi::c_int,
+    pub block: core::ffi::c_int,
+    pub has_range_constraint: bool,
+    pub use_chains: *mut *mut Self,
+    pub sym_use_chain: *mut Self,
+    pub sources: *mut core::ffi::c_int,
+}
+impl<ZendSsaPiConstraint: Copy> Copy for ZendSsaPhi<ZendSsaPiConstraint> {}
+impl<ZendSsaPiConstraint: Copy> Clone for ZendSsaPhi<ZendSsaPiConstraint> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_ssa_block (shared layout, round 81).
+#[repr(C)]
+pub struct ZendSsaBlock<ZendSsaPhi> {
+    pub phis: *mut ZendSsaPhi,
+}
+impl<ZendSsaPhi> Copy for ZendSsaBlock<ZendSsaPhi> {}
+impl<ZendSsaPhi> Clone for ZendSsaBlock<ZendSsaPhi> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_ssa_op (shared layout, round 81).
+#[repr(C)]
+pub struct ZendSsaOp {
+    pub op1_use: core::ffi::c_int,
+    pub op2_use: core::ffi::c_int,
+    pub result_use: core::ffi::c_int,
+    pub op1_def: core::ffi::c_int,
+    pub op2_def: core::ffi::c_int,
+    pub result_def: core::ffi::c_int,
+    pub op1_use_chain: core::ffi::c_int,
+    pub op2_use_chain: core::ffi::c_int,
+    pub res_use_chain: core::ffi::c_int,
+}
+impl Copy for ZendSsaOp {}
+impl Clone for ZendSsaOp {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_ssa_var (shared layout, round 81).
+#[repr(C)]
+pub struct ZendSsaVar<ZendSsaPhi> {
+    pub var: core::ffi::c_int,
+    pub scc: core::ffi::c_int,
+    pub definition: core::ffi::c_int,
+    pub use_chain: core::ffi::c_int,
+    pub definition_phi: *mut ZendSsaPhi,
+    pub phi_use_chain: *mut ZendSsaPhi,
+    pub sym_use_chain: *mut ZendSsaPhi,
+                    pub no_val_scc_entry_alias_escape_state: [u8; 1],
+        pub c2rust_padding: [u8; 7],
+}
+impl<ZendSsaPhi> Copy for ZendSsaVar<ZendSsaPhi> {}
+impl<ZendSsaPhi> Clone for ZendSsaVar<ZendSsaPhi> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_ssa_var_info (shared layout, round 81).
+#[repr(C)]
+pub struct ZendSsaVarInfo<ZendSsaRange, ZendClassEntry> {
+    pub type_0: u32,
+                                    pub has_range_is_instanceof_recursive_use_as_double_delayed_fetch_this_avoid_refcounting_guarded_reference_indirect_reference:
+        [u8; 1],
+        pub c2rust_padding: [u8; 3],
+    pub range: ZendSsaRange,
+    pub ce: *mut ZendClassEntry,
+}
+impl<ZendSsaRange: Copy, ZendClassEntry> Copy for ZendSsaVarInfo<ZendSsaRange, ZendClassEntry> {}
+impl<ZendSsaRange: Copy, ZendClassEntry> Clone for ZendSsaVarInfo<ZendSsaRange, ZendClassEntry> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_ssa (shared layout, round 81).
+#[repr(C)]
+pub struct ZendSsa<ZendCfg, ZendSsaBlock, ZendSsaOp, ZendSsaVar, ZendSsaVarInfo> {
+    pub cfg: ZendCfg,
+    pub vars_count: core::ffi::c_int,
+    pub sccs: core::ffi::c_int,
+    pub blocks: *mut ZendSsaBlock,
+    pub ops: *mut ZendSsaOp,
+    pub vars: *mut ZendSsaVar,
+    pub var_info: *mut ZendSsaVarInfo,
+}
+impl<ZendCfg: Copy, ZendSsaBlock, ZendSsaOp, ZendSsaVar, ZendSsaVarInfo> Copy for ZendSsa<ZendCfg, ZendSsaBlock, ZendSsaOp, ZendSsaVar, ZendSsaVarInfo> {}
+impl<ZendCfg: Copy, ZendSsaBlock, ZendSsaOp, ZendSsaVar, ZendSsaVarInfo> Clone for ZendSsa<ZendCfg, ZendSsaBlock, ZendSsaOp, ZendSsaVar, ZendSsaVarInfo> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_ptr_stack (shared layout, round 81).
+#[repr(C)]
+pub struct ZendPtrStack {
+    pub top: core::ffi::c_int,
+    pub max: core::ffi::c_int,
+    pub elements: *mut *mut core::ffi::c_void,
+    pub top_element: *mut *mut core::ffi::c_void,
+    pub persistent: bool,
+}
+impl Copy for ZendPtrStack {}
+impl Clone for ZendPtrStack {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// zend_type_list (shared layout, round 81).
+#[repr(C)]
+pub struct ZendTypeList<ZendType> {
+    pub num_types: u32,
+    pub types: [ZendType; 1],
+}
+impl<ZendType: Copy> Copy for ZendTypeList<ZendType> {}
+impl<ZendType: Copy> Clone for ZendTypeList<ZendType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_optimizer_ctx (shared layout, round 81).
+#[repr(C)]
+pub struct ZendOptimizerCtx<Hash, ZendArena, ZendScript> {
+    pub arena: *mut ZendArena,
+    pub script: *mut ZendScript,
+    pub constants: *mut Hash,
+    pub optimization_level: i64,
+    pub debug_level: i64,
+}
+impl<Hash: Copy, ZendArena, ZendScript> Copy for ZendOptimizerCtx<Hash, ZendArena, ZendScript> {}
+impl<Hash: Copy, ZendArena, ZendScript> Clone for ZendOptimizerCtx<Hash, ZendArena, ZendScript> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_basic_block (shared layout, round 81).
+#[repr(C)]
+pub struct ZendBasicBlock {
+    pub successors: *mut core::ffi::c_int,
+    pub flags: u32,
+    pub start: u32,
+    pub len: u32,
+    pub successors_count: core::ffi::c_int,
+    pub predecessors_count: core::ffi::c_int,
+    pub predecessor_offset: core::ffi::c_int,
+    pub idom: core::ffi::c_int,
+    pub loop_header: core::ffi::c_int,
+    pub level: core::ffi::c_int,
+    pub children: core::ffi::c_int,
+    pub next_child: core::ffi::c_int,
+    pub successors_storage: [core::ffi::c_int; 2],
+}
+impl Copy for ZendBasicBlock {}
+impl Clone for ZendBasicBlock {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_cfg (shared layout, round 81).
+#[repr(C)]
+pub struct ZendCfg<ZendBasicBlock> {
+    pub blocks_count: core::ffi::c_int,
+    pub edges_count: core::ffi::c_int,
+    pub blocks: *mut ZendBasicBlock,
+    pub predecessors: *mut core::ffi::c_int,
+    pub map: *mut u32,
+    pub flags: u32,
+}
+impl<ZendBasicBlock> Copy for ZendCfg<ZendBasicBlock> {}
+impl<ZendBasicBlock> Clone for ZendCfg<ZendBasicBlock> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_mm_heap (shared layout, round 81).
+#[repr(C)]
+pub struct ZendMmHeap {
+    _private: [u8; 0],
+}
+impl Copy for ZendMmHeap {}
+impl Clone for ZendMmHeap {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// php_serialize_data (shared layout, round 81).
+#[repr(C)]
+pub struct PhpSerializeData {
+    _private: [u8; 0],
+}
+impl Copy for PhpSerializeData {}
+impl Clone for PhpSerializeData {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// php_unserialize_data (shared layout, round 81).
+#[repr(C)]
+pub struct PhpUnserializeData {
+    _private: [u8; 0],
+}
+impl Copy for PhpUnserializeData {}
+impl Clone for PhpUnserializeData {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_fiber_stack (shared layout, round 81).
+#[repr(C)]
+pub struct ZendFiberStack {
+    _private: [u8; 0],
+}
+impl Copy for ZendFiberStack {}
+impl Clone for ZendFiberStack {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_extension (shared layout, round 81).
+#[repr(C)]
+pub struct ZendExtension<StartupFunc, ShutdownFunc, ActivateFunc, DeactivateFunc, MessageHandlerFunc, OpArrayHandlerFunc, StatementHandlerFunc, FcallBeginHandlerFunc, FcallEndHandlerFunc, OpArrayCtorFunc, OpArrayDtorFunc, OpArrayPersistCalcFunc, OpArrayPersistFunc> {
+    pub name: *const core::ffi::c_char,
+    pub version: *const core::ffi::c_char,
+    pub author: *const core::ffi::c_char,
+    pub URL: *const core::ffi::c_char,
+    pub copyright: *const core::ffi::c_char,
+    pub startup: StartupFunc,
+    pub shutdown: ShutdownFunc,
+    pub activate: ActivateFunc,
+    pub deactivate: DeactivateFunc,
+    pub message_handler: MessageHandlerFunc,
+    pub op_array_handler: OpArrayHandlerFunc,
+    pub statement_handler: StatementHandlerFunc,
+    pub fcall_begin_handler: FcallBeginHandlerFunc,
+    pub fcall_end_handler: FcallEndHandlerFunc,
+    pub op_array_ctor: OpArrayCtorFunc,
+    pub op_array_dtor: OpArrayDtorFunc,
+    pub api_no_check: Option<
+        unsafe extern "C" fn(core::ffi::c_int) -> core::ffi::c_int,
+    >,
+    pub build_id_check: Option<
+        unsafe extern "C" fn(*const core::ffi::c_char) -> core::ffi::c_int,
+    >,
+    pub op_array_persist_calc: OpArrayPersistCalcFunc,
+    pub op_array_persist: OpArrayPersistFunc,
+    pub reserved5: *mut core::ffi::c_void,
+    pub reserved6: *mut core::ffi::c_void,
+    pub reserved7: *mut core::ffi::c_void,
+    pub reserved8: *mut core::ffi::c_void,
+    pub handle: *mut core::ffi::c_void,
+    pub resource_number: core::ffi::c_int,
+}
+impl<StartupFunc: Copy, ShutdownFunc: Copy, ActivateFunc: Copy, DeactivateFunc: Copy, MessageHandlerFunc: Copy, OpArrayHandlerFunc: Copy, StatementHandlerFunc: Copy, FcallBeginHandlerFunc: Copy, FcallEndHandlerFunc: Copy, OpArrayCtorFunc: Copy, OpArrayDtorFunc: Copy, OpArrayPersistCalcFunc: Copy, OpArrayPersistFunc: Copy> Copy for ZendExtension<StartupFunc, ShutdownFunc, ActivateFunc, DeactivateFunc, MessageHandlerFunc, OpArrayHandlerFunc, StatementHandlerFunc, FcallBeginHandlerFunc, FcallEndHandlerFunc, OpArrayCtorFunc, OpArrayDtorFunc, OpArrayPersistCalcFunc, OpArrayPersistFunc> {}
+impl<StartupFunc: Copy, ShutdownFunc: Copy, ActivateFunc: Copy, DeactivateFunc: Copy, MessageHandlerFunc: Copy, OpArrayHandlerFunc: Copy, StatementHandlerFunc: Copy, FcallBeginHandlerFunc: Copy, FcallEndHandlerFunc: Copy, OpArrayCtorFunc: Copy, OpArrayDtorFunc: Copy, OpArrayPersistCalcFunc: Copy, OpArrayPersistFunc: Copy> Clone for ZendExtension<StartupFunc, ShutdownFunc, ActivateFunc, DeactivateFunc, MessageHandlerFunc, OpArrayHandlerFunc, StatementHandlerFunc, FcallBeginHandlerFunc, FcallEndHandlerFunc, OpArrayCtorFunc, OpArrayDtorFunc, OpArrayPersistCalcFunc, OpArrayPersistFunc> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_ast_zval (shared layout, round 81).
+#[repr(C)]
+pub struct ZendAstZval<Zv, ZendAstKind, ZendAstAttr> {
+    pub kind: ZendAstKind,
+    pub attr: ZendAstAttr,
+    pub val: Zv,
+}
+impl<Zv: Copy, ZendAstKind: Copy, ZendAstAttr: Copy> Copy for ZendAstZval<Zv, ZendAstKind, ZendAstAttr> {}
+impl<Zv: Copy, ZendAstKind: Copy, ZendAstAttr: Copy> Clone for ZendAstZval<Zv, ZendAstKind, ZendAstAttr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// UConverter (shared layout, round 81).
+#[repr(C)]
+pub struct Uconverter {
+    _private: [u8; 0],
+}
+impl Copy for Uconverter {}
+impl Clone for Uconverter {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _uconv_t (shared layout, round 81).
+#[repr(C)]
+pub struct Uconv<Uconverter, Uchar> {
+    pub uconv: *mut Uconverter,
+    pub utf8: *mut Uconverter,
+    pub pivot_buf: [Uchar; 1024],
+    pub pivot_source: *mut Uchar,
+    pub pivot_target: *mut Uchar,
+}
+impl<Uconverter, Uchar: Copy> Copy for Uconv<Uconverter, Uchar> {}
+impl<Uconverter, Uchar: Copy> Clone for Uconv<Uconverter, Uchar> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// magic_set (shared layout, round 81).
+#[repr(C)]
+pub struct MagicSet<Un, Cont, Out, Mode, Valuetype, Mlist> {
+    pub mlist: [*mut Mlist; 2],
+    pub c: Cont,
+    pub o: Out,
+    pub offset: u32,
+    pub eoffset: u32,
+    pub error: core::ffi::c_int,
+    pub flags: core::ffi::c_int,
+    pub event_flags: core::ffi::c_int,
+    pub file: *const core::ffi::c_char,
+    pub line: usize,
+    pub mode: Mode,
+    pub magwarn: u16,
+    pub search: Un,
+    pub ms_value: Valuetype,
+    pub indir_max: u16,
+    pub name_max: u16,
+    pub elf_shnum_max: u16,
+    pub elf_phnum_max: u16,
+    pub elf_notes_max: u16,
+    pub regex_max: u16,
+    pub magwarn_max: u16,
+    pub bytes_max: usize,
+    pub encoding_max: usize,
+    pub elf_shsize_max: usize,
+}
+impl<Un: Copy, Cont: Copy, Out: Copy, Mode: Copy, Valuetype: Copy, Mlist> Copy for MagicSet<Un, Cont, Out, Mode, Valuetype, Mlist> {}
+impl<Un: Copy, Cont: Copy, Out: Copy, Mode: Copy, Valuetype: Copy, Mlist> Clone for MagicSet<Un, Cont, Out, Mode, Valuetype, Mlist> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// magic (shared layout, round 81).
+#[repr(C)]
+pub struct Magic<Un, Valuetype> {
+    pub cont_level: u16,
+    pub flag: u8,
+    pub factor: u8,
+    pub reln: u8,
+    pub vallen: u8,
+    pub type_0: u8,
+    pub in_type: u8,
+    pub in_op: u8,
+    pub mask_op: u8,
+    pub cond: u8,
+    pub factor_op: u8,
+    pub offset: i32,
+    pub in_offset: i32,
+    pub lineno: u32,
+    pub _u: Un,
+    pub value: Valuetype,
+    pub desc: [core::ffi::c_char; 64],
+    pub mimetype: [core::ffi::c_char; 80],
+    pub apple: [core::ffi::c_char; 8],
+    pub ext: [core::ffi::c_char; 120],
+}
+impl<Un: Copy, Valuetype: Copy> Copy for Magic<Un, Valuetype> {}
+impl<Un: Copy, Valuetype: Copy> Clone for Magic<Un, Valuetype> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// mlist (shared layout, round 81).
+#[repr(C)]
+pub struct Mlist<Magic> {
+    pub magic: *mut Magic,
+    pub nmagic: usize,
+    pub map: *mut core::ffi::c_void,
+    pub next: *mut Self,
+    pub prev: *mut Self,
+}
+impl<Magic> Copy for Mlist<Magic> {}
+impl<Magic> Clone for Mlist<Magic> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// VALUETYPE (shared layout, round 81).
+#[repr(C)]
+pub union Valuetype {
+    pub b: u8,
+    pub h: u16,
+    pub l: u32,
+    pub q: u64,
+    pub hs: [u8; 2],
+    pub hl: [u8; 4],
+    pub hq: [u8; 8],
+    pub s: [core::ffi::c_char; 128],
+    pub us: [core::ffi::c_uchar; 128],
+    pub guid: [u64; 2],
+    pub f: core::ffi::c_float,
+    pub d: core::ffi::c_double,
+}
+impl Copy for Valuetype {}
+impl Clone for Valuetype {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _php_random_result (shared layout, round 81).
+#[repr(C)]
+pub struct PhpRandomResult {
+    pub result: u64,
+    pub size: usize,
+}
+impl Copy for PhpRandomResult {}
+impl Clone for PhpRandomResult {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _php_random_algo (shared layout, round 81).
+#[repr(C)]
+pub struct PhpRandomAlgo<Hash, PhpRandomResult> {
+    pub state_size: usize,
+    pub generate: Option<
+        unsafe extern "C" fn(*mut core::ffi::c_void) -> PhpRandomResult,
+    >,
+    pub range: Option<
+        unsafe extern "C" fn(*mut core::ffi::c_void, i64, i64) -> i64,
+    >,
+    pub serialize: Option<
+        unsafe extern "C" fn(*mut core::ffi::c_void, *mut Hash) -> bool,
+    >,
+    pub unserialize: Option<
+        unsafe extern "C" fn(*mut core::ffi::c_void, *mut Hash) -> bool,
+    >,
+}
+impl<Hash: Copy, PhpRandomResult> Copy for PhpRandomAlgo<Hash, PhpRandomResult> {}
+impl<Hash: Copy, PhpRandomResult> Clone for PhpRandomAlgo<Hash, PhpRandomResult> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _php_random_algo_with_state (shared layout, round 81).
+#[repr(C)]
+pub struct PhpRandomAlgoWithState<PhpRandomAlgo> {
+    pub algo: *const PhpRandomAlgo,
+    pub state: *mut core::ffi::c_void,
+}
+impl<PhpRandomAlgo> Copy for PhpRandomAlgoWithState<PhpRandomAlgo> {}
+impl<PhpRandomAlgo> Clone for PhpRandomAlgoWithState<PhpRandomAlgo> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_bcmath_globals (shared layout, round 81).
+#[repr(C)]
+pub struct ZendBcmathGlobals<BcNum> {
+    pub _zero_: BcNum,
+    pub _one_: BcNum,
+    pub _two_: BcNum,
+    pub bc_precision: core::ffi::c_int,
+    pub arena: *mut core::ffi::c_char,
+    pub arena_offset: usize,
+}
+impl<BcNum: Copy> Copy for ZendBcmathGlobals<BcNum> {}
+impl<BcNum: Copy> Clone for ZendBcmathGlobals<BcNum> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// dirent (shared layout, round 81).
+#[repr(C)]
+pub struct Dirent<Ino, Off> {
+    pub d_ino: Ino,
+    pub d_off: Off,
+    pub d_reclen: core::ffi::c_ushort,
+    pub d_type: core::ffi::c_uchar,
+    pub d_name: [core::ffi::c_char; 256],
+}
+impl<Ino: Copy, Off: Copy> Copy for Dirent<Ino, Off> {}
+impl<Ino: Copy, Off: Copy> Clone for Dirent<Ino, Off> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// sockaddr_un (shared layout, round 81).
+#[repr(C)]
+pub struct SockaddrUn<SaFamily> {
+    pub sun_family: SaFamily,
+    pub sun_path: [core::ffi::c_char; 108],
+}
+impl<SaFamily: Copy> Copy for SockaddrUn<SaFamily> {}
+impl<SaFamily: Copy> Clone for SockaddrUn<SaFamily> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// sockaddr_storage (shared layout, round 81).
+#[repr(C)]
+pub struct SockaddrStorage<SaFamily> {
+    pub ss_family: SaFamily,
+    pub __ss_padding: [core::ffi::c_char; 118],
+    pub __ss_align: core::ffi::c_ulong,
+}
+impl<SaFamily: Copy> Copy for SockaddrStorage<SaFamily> {}
+impl<SaFamily: Copy> Clone for SockaddrStorage<SaFamily> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// tms (shared layout, round 81).
+#[repr(C)]
+pub struct Tms<Clock> {
+    pub tms_utime: Clock,
+    pub tms_stime: Clock,
+    pub tms_cutime: Clock,
+    pub tms_cstime: Clock,
+}
+impl<Clock: Copy> Copy for Tms<Clock> {}
+impl<Clock: Copy> Clone for Tms<Clock> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// zlog_stream (shared layout, round 81).
+#[repr(C)]
+pub struct ZlogStream<ZlogStreamBuffer> {
+    pub flags: core::ffi::c_int,
+    pub use_syslog_use_fd_use_buffer_use_stderr_prefix_buffer_finished_full_wrap_msg_quote_decorate_is_stdout_over_limit_use_external_logger: [u8; 2],
+    pub c2rust_padding: [u8; 2],
+    pub fd: core::ffi::c_int,
+    pub line: core::ffi::c_int,
+    pub child_pid: core::ffi::c_int,
+    pub function: *const core::ffi::c_char,
+    pub buf: ZlogStreamBuffer,
+    pub len: usize,
+    pub buf_init_size: usize,
+    pub prefix_len: usize,
+    pub msg_prefix: *mut core::ffi::c_char,
+    pub msg_prefix_len: usize,
+    pub msg_suffix: *mut core::ffi::c_char,
+    pub msg_suffix_len: usize,
+    pub msg_final_suffix: *mut core::ffi::c_char,
+    pub msg_final_suffix_len: usize,
+}
+impl<ZlogStreamBuffer: Copy> Copy for ZlogStream<ZlogStreamBuffer> {}
+impl<ZlogStreamBuffer: Copy> Clone for ZlogStream<ZlogStreamBuffer> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// zlog_stream_buffer (shared layout, round 81).
+#[repr(C)]
+pub struct ZlogStreamBuffer {
+    pub data: *mut core::ffi::c_char,
+    pub size: usize,
+}
+impl Copy for ZlogStreamBuffer {}
+impl Clone for ZlogStreamBuffer {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// dba_lock (shared layout, round 81).
+#[repr(C)]
+pub struct DbaLock<PhpStream> {
+    pub fp: *mut PhpStream,
+    pub mode: core::ffi::c_int,
+}
+impl<PhpStream> Copy for DbaLock<PhpStream> {}
+impl<PhpStream> Clone for DbaLock<PhpStream> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// dba_info (shared layout, round 81).
+#[repr(C)]
+pub struct DbaInfo<Str, DbaMode, PhpStream, DbaHandler, DbaLock> {
+    pub dbf: *mut core::ffi::c_void,
+    pub path: *mut Str,
+    pub mode: DbaMode,
+    pub fp: *mut PhpStream,
+    pub fd: core::ffi::c_int,
+    pub file_permission: core::ffi::c_int,
+    pub map_size: i64,
+    pub driver_flags: i64,
+    pub flags: core::ffi::c_int,
+    pub hnd: *const DbaHandler,
+    pub lock: DbaLock,
+}
+impl<Str, DbaMode: Copy, PhpStream, DbaHandler, DbaLock: Copy> Copy for DbaInfo<Str, DbaMode, PhpStream, DbaHandler, DbaLock> {}
+impl<Str, DbaMode: Copy, PhpStream, DbaHandler, DbaLock: Copy> Clone for DbaInfo<Str, DbaMode, PhpStream, DbaHandler, DbaLock> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// dba_handler (shared layout, round 81).
+#[repr(C)]
+pub struct DbaHandler<Str, DbaInfo, ZendResult> {
+    pub name: *const core::ffi::c_char,
+    pub flags: core::ffi::c_int,
+    pub open: Option<
+        unsafe extern "C" fn(
+            *mut DbaInfo,
+            *mut *const core::ffi::c_char,
+        ) -> ZendResult,
+    >,
+    pub close: Option<unsafe extern "C" fn(*mut DbaInfo) -> ()>,
+    pub fetch: Option<
+        unsafe extern "C" fn(
+            *mut DbaInfo,
+            *mut Str,
+            core::ffi::c_int,
+        ) -> *mut Str,
+    >,
+    pub update: Option<
+        unsafe extern "C" fn(
+            *mut DbaInfo,
+            *mut Str,
+            *mut Str,
+            core::ffi::c_int,
+        ) -> ZendResult,
+    >,
+    pub exists: Option<
+        unsafe extern "C" fn(*mut DbaInfo, *mut Str) -> ZendResult,
+    >,
+    pub delete: Option<
+        unsafe extern "C" fn(*mut DbaInfo, *mut Str) -> ZendResult,
+    >,
+    pub firstkey: Option<unsafe extern "C" fn(*mut DbaInfo) -> *mut Str>,
+    pub nextkey: Option<unsafe extern "C" fn(*mut DbaInfo) -> *mut Str>,
+    pub optimize: Option<unsafe extern "C" fn(*mut DbaInfo) -> ZendResult>,
+    pub sync: Option<unsafe extern "C" fn(*mut DbaInfo) -> ZendResult>,
+    pub info: Option<
+        unsafe extern "C" fn(
+            *const Self,
+            *mut DbaInfo,
+        ) -> *mut core::ffi::c_char,
+    >,
+}
+impl<Str, DbaInfo, ZendResult> Copy for DbaHandler<Str, DbaInfo, ZendResult> {}
+impl<Str, DbaInfo, ZendResult> Clone for DbaHandler<Str, DbaInfo, ZendResult> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// RedisBackoff (shared layout, round 81).
+#[repr(C)]
+pub struct Redisbackoff {
+    pub algorithm: core::ffi::c_uint,
+    pub base: u64,
+    pub cap: u64,
+    pub previous_backoff: u64,
+}
+impl Copy for Redisbackoff {}
+impl Clone for Redisbackoff {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _php_stream_dirent (shared layout, round 81).
+#[repr(C)]
+pub struct PhpStreamDirent {
+    pub d_name: [core::ffi::c_char; 4096],
+    pub d_type: core::ffi::c_uchar,
+}
+impl Copy for PhpStreamDirent {}
+impl Clone for PhpStreamDirent {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// ssa bitfield accessors (shared layout, round 81).
+impl<ZendSsaPhi> ZendSsaVar<ZendSsaPhi> {
+    pub fn no_val(&self) -> bool {
+        self.no_val_scc_entry_alias_escape_state[0] & 1 != 0
+    }
+    pub fn scc_entry(&self) -> bool {
+        (self.no_val_scc_entry_alias_escape_state[0] >> 1) & 1 != 0
+    }
+    pub fn escape_state(&self) -> u32 {
+        ((self.no_val_scc_entry_alias_escape_state[0] >> 4) & 0b11) as u32
+    }
+    pub fn alias(&self) -> u32 {
+        ((self.no_val_scc_entry_alias_escape_state[0] >> 2) & 0b11) as u32
+    }
+    pub fn set_escape_state(&mut self, value: u32) {
+        let b = &mut self.no_val_scc_entry_alias_escape_state[0];
+        *b = (*b & !(0b11 << 4)) | (((value as u8) & 0b11) << 4);
+    }
+    pub fn set_no_val(&mut self, value: bool) {
+        let b = &mut self.no_val_scc_entry_alias_escape_state[0];
+        *b = (*b & !1) | (value as u8);
+    }
+    pub fn set_scc_entry(&mut self, value: bool) {
+        let b = &mut self.no_val_scc_entry_alias_escape_state[0];
+        *b = (*b & !(1 << 1)) | ((value as u8) << 1);
+    }
+    pub fn set_alias(&mut self, value: u32) {
+        let b = &mut self.no_val_scc_entry_alias_escape_state[0];
+        *b = (*b & !(0b11 << 2)) | (((value as u8) & 0b11) << 2);
+    }
+}
+impl<ZendSsaRange, ZendClassEntry> ZendSsaVarInfo<ZendSsaRange, ZendClassEntry> {
+    pub fn has_range(&self) -> bool {
+        self.has_range_is_instanceof_recursive_use_as_double_delayed_fetch_this_avoid_refcounting_guarded_reference_indirect_reference[0] & 1 != 0
+    }
+    pub fn is_instanceof(&self) -> bool {
+        (self.has_range_is_instanceof_recursive_use_as_double_delayed_fetch_this_avoid_refcounting_guarded_reference_indirect_reference[0] >> 1) & 1 != 0
+    }
+    pub fn use_as_double(&self) -> bool {
+        (self.has_range_is_instanceof_recursive_use_as_double_delayed_fetch_this_avoid_refcounting_guarded_reference_indirect_reference[0] >> 3) & 1 != 0
+    }
+    pub fn set_has_range(&mut self, value: bool) {
+        let b = &mut self.has_range_is_instanceof_recursive_use_as_double_delayed_fetch_this_avoid_refcounting_guarded_reference_indirect_reference[0];
+        *b = (*b & !1) | (value as u8);
+    }
+    pub fn set_is_instanceof(&mut self, value: bool) {
+        let b = &mut self.has_range_is_instanceof_recursive_use_as_double_delayed_fetch_this_avoid_refcounting_guarded_reference_indirect_reference[0];
+        *b = (*b & !(1 << 1)) | ((value as u8) << 1);
+    }
+    pub fn recursive(&self) -> bool {
+        (self.has_range_is_instanceof_recursive_use_as_double_delayed_fetch_this_avoid_refcounting_guarded_reference_indirect_reference[0] >> 2) & 1 != 0
+    }
+    pub fn set_use_as_double(&mut self, value: bool) {
+        let b = &mut self.has_range_is_instanceof_recursive_use_as_double_delayed_fetch_this_avoid_refcounting_guarded_reference_indirect_reference[0];
+        *b = (*b & !(1 << 3)) | ((value as u8) << 3);
+    }
+}

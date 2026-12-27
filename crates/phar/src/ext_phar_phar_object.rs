@@ -6,14 +6,8 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
-#[repr(C)]
-pub struct php_serialize_data {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct php_unserialize_data {
-    _private: [u8; 0],
-}
+pub type php_serialize_data = php_zend_layout::PhpSerializeData;
+pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 extern "C" {
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
@@ -1115,12 +1109,7 @@ pub const PSFS_FEED_ME: php_stream_filter_status_t = 1;
 pub const PSFS_ERR_FATAL: php_stream_filter_status_t = 0;
 pub type php_stream_ops = _php_stream_ops;
 pub type _php_stream_ops = php_zend_layout::PhpStreamOps<zval, zend_resource, zend_string, ssize_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_stream_dirent {
-    pub d_name: [::core::ffi::c_char; 4096],
-    pub d_type: ::core::ffi::c_uchar,
-}
+pub type _php_stream_dirent = php_zend_layout::PhpStreamDirent;
 pub type php_stream_dirent = _php_stream_dirent;
 pub type _php_core_globals = php_zend_layout::PhpCoreGlobals<zend_string, HashTable, zval>;
 pub type arg_separators = _arg_separators;

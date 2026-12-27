@@ -10,14 +10,8 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
-#[repr(C)]
-pub struct php_unserialize_data {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct UConverter {
-    _private: [u8; 0],
-}
+pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
+pub type UConverter = php_zend_layout::Uconverter;
 pub type _xmlDict = php_xml_layout::XmlDict;
 extern "C" {
     fn strtol(
@@ -1318,15 +1312,7 @@ pub type xmlCharEncodingHandlerPtr = *mut xmlCharEncodingHandler;
 pub type xmlCharEncodingHandler = _xmlCharEncodingHandler;
 pub type _xmlCharEncodingHandler = php_xml_layout::Xmlcharencodinghandler<xmlCharEncodingInputFunc, xmlCharEncodingOutputFunc, iconv_t, uconv_t>;
 pub type uconv_t = _uconv_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _uconv_t {
-    pub uconv: *mut UConverter,
-    pub utf8: *mut UConverter,
-    pub pivot_buf: [UChar; 1024],
-    pub pivot_source: *mut UChar,
-    pub pivot_target: *mut UChar,
-}
+pub type _uconv_t = php_zend_layout::Uconv<UConverter, UChar>;
 pub type UChar = uint16_t;
 pub type iconv_t = *mut ::core::ffi::c_void;
 pub type xmlCharEncodingOutputFunc = Option<

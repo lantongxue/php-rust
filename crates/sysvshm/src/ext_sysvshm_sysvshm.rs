@@ -3,14 +3,8 @@
 // for the pointer-only uses in this translation).
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-#[repr(C)]
-pub struct php_unserialize_data {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct php_serialize_data {
-    _private: [u8; 0],
-}
+pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
+pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 extern "C" {
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(

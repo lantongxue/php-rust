@@ -8,14 +8,8 @@
 // for the pointer-only uses in this translation).
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-#[repr(C)]
-pub struct _zend_mm_heap {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct _zend_fiber_stack {
-    _private: [u8; 0],
-}
+pub type _zend_mm_heap = php_zend_layout::ZendMmHeap;
+pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 extern "C" {
     fn printf(__format: *const ::core::ffi::c_char, ...) -> ::core::ffi::c_int;
     fn zend_register_ini_entries_ex(

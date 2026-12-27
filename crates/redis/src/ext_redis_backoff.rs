@@ -7,14 +7,7 @@ pub type int64_t = __int64_t;
 pub type uint64_t = __uint64_t;
 pub type zend_long = int64_t;
 pub type zend_ulong = uint64_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct RedisBackoff {
-    pub algorithm: ::core::ffi::c_uint,
-    pub base: zend_ulong,
-    pub cap: zend_ulong,
-    pub previous_backoff: zend_ulong,
-}
+pub type RedisBackoff = php_zend_layout::Redisbackoff;
 pub type redis_backoff_algorithm = Option<
     unsafe extern "C" fn(*mut RedisBackoff, ::core::ffi::c_uint) -> zend_ulong,
 >;

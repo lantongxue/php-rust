@@ -10,10 +10,7 @@ pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-#[repr(C)]
-pub struct _zend_mm_heap {
-    _private: [u8; 0],
-}
+pub type _zend_mm_heap = php_zend_layout::ZendMmHeap;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
@@ -787,23 +784,7 @@ pub struct C2RustUnnamed_36 {
 }
 pub type zend_phpdbg_globals = _zend_phpdbg_globals;
 pub type zend_basic_block = _zend_basic_block;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_basic_block {
-    pub successors: *mut ::core::ffi::c_int,
-    pub flags: uint32_t,
-    pub start: uint32_t,
-    pub len: uint32_t,
-    pub successors_count: ::core::ffi::c_int,
-    pub predecessors_count: ::core::ffi::c_int,
-    pub predecessor_offset: ::core::ffi::c_int,
-    pub idom: ::core::ffi::c_int,
-    pub loop_header: ::core::ffi::c_int,
-    pub level: ::core::ffi::c_int,
-    pub children: ::core::ffi::c_int,
-    pub next_child: ::core::ffi::c_int,
-    pub successors_storage: [::core::ffi::c_int; 2],
-}
+pub type _zend_basic_block = php_zend_layout::ZendBasicBlock;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 #[inline(always)]

@@ -719,15 +719,7 @@ pub type zend_encoding_filter = Option<
     ) -> size_t,
 >;
 pub type zend_ptr_stack = _zend_ptr_stack;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ptr_stack {
-    pub top: ::core::ffi::c_int,
-    pub max: ::core::ffi::c_int,
-    pub elements: *mut *mut ::core::ffi::c_void,
-    pub top_element: *mut *mut ::core::ffi::c_void,
-    pub persistent: bool,
-}
+pub type _zend_ptr_stack = php_zend_layout::ZendPtrStack;
 pub type zend_php_scanner_globals = _zend_php_scanner_globals;
 pub type _zend_constant = php_zend_layout::ZendConstant<zval, zend_string, HashTable>;
 pub type zend_constant = _zend_constant;

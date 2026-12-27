@@ -300,23 +300,9 @@ pub type zend_object_clone_obj_t =
     Option<unsafe extern "C" fn(*mut zend_object) -> *mut zend_object>;
 pub type zend_object_dtor_obj_t = Option<unsafe extern "C" fn(*mut zend_object) -> ()>;
 pub type zend_object_free_obj_t = Option<unsafe extern "C" fn(*mut zend_object) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_random_result {
-    pub result: uint64_t,
-    pub size: size_t,
-}
+pub type _php_random_result = php_zend_layout::PhpRandomResult;
 pub type php_random_result = _php_random_result;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_random_algo {
-    pub state_size: size_t,
-    pub generate: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> php_random_result>,
-    pub range:
-        Option<unsafe extern "C" fn(*mut ::core::ffi::c_void, zend_long, zend_long) -> zend_long>,
-    pub serialize: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut HashTable) -> bool>,
-    pub unserialize: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut HashTable) -> bool>,
-}
+pub type _php_random_algo = php_zend_layout::PhpRandomAlgo<HashTable, php_random_result>;
 pub type php_random_algo = _php_random_algo;
 #[inline]
 unsafe extern "C" fn php_random_bytes_throw(

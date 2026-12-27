@@ -830,13 +830,7 @@ pub type php_stream_ops = _php_stream_ops;
 pub type _php_stream_ops = php_zend_layout::PhpStreamOps<zval, zend_resource, zend_string, ssize_t>;
 pub type sa_family_t = ::core::ffi::c_ushort;
 pub type sockaddr = php_zend_layout::Sockaddr<sa_family_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct sockaddr_storage {
-    pub ss_family: sa_family_t,
-    pub __ss_padding: [::core::ffi::c_char; 118],
-    pub __ss_align: ::core::ffi::c_ulong,
-}
+pub type sockaddr_storage = php_zend_layout::SockaddrStorage<sa_family_t>;
 pub type stream_shutdown_t = ::core::ffi::c_uint;
 pub const STREAM_SHUT_RDWR: stream_shutdown_t = 2;
 pub const STREAM_SHUT_WR: stream_shutdown_t = 1;

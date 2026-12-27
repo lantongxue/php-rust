@@ -357,13 +357,7 @@ pub type zend_object_free_obj_t = Option<unsafe extern "C" fn(*mut zend_object) 
 pub type socklen_t = __socklen_t;
 pub type sa_family_t = ::core::ffi::c_ushort;
 pub type sockaddr = php_zend_layout::Sockaddr<sa_family_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct sockaddr_storage {
-    pub ss_family: sa_family_t,
-    pub __ss_padding: [::core::ffi::c_char; 118],
-    pub __ss_align: ::core::ffi::c_ulong,
-}
+pub type sockaddr_storage = php_zend_layout::SockaddrStorage<sa_family_t>;
 pub type sockaddr_in6 = php_zend_layout::SockaddrIn6<sa_family_t, in_port_t, in6_addr>;
 pub type in6_addr = php_zend_layout::In6Addr<C2RustUnnamed_15>;
 #[derive(Copy, Clone)]

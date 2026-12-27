@@ -537,14 +537,7 @@ pub const PSFS_ERR_FATAL: php_stream_filter_status_t = 0;
 pub type php_stream_ops = _php_stream_ops;
 pub type _php_stream_ops = php_zend_layout::PhpStreamOps<zval, zend_resource, zend_string, ssize_t>;
 pub type zend_bool = bool;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct RedisBackoff {
-    pub algorithm: ::core::ffi::c_uint,
-    pub base: zend_ulong,
-    pub cap: zend_ulong,
-    pub previous_backoff: zend_ulong,
-}
+pub type RedisBackoff = php_zend_layout::Redisbackoff;
 pub type redis_sock_status = ::core::ffi::c_int;
 pub const REDIS_SOCK_STATUS_READY: redis_sock_status = 3;
 pub const REDIS_SOCK_STATUS_AUTHENTICATED: redis_sock_status = 2;

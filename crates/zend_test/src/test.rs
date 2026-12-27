@@ -11,14 +11,8 @@ pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-#[repr(C)]
-pub struct _zend_mm_heap {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct _zend_fiber_stack {
-    _private: [u8; 0],
-}
+pub type _zend_mm_heap = php_zend_layout::ZendMmHeap;
+pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 extern "C" {
@@ -1050,12 +1044,7 @@ pub type _zend_ast = php_zend_layout::ZendAst;
 pub type zend_ast = _zend_ast;
 pub type zend_ast_attr = uint16_t;
 pub type zend_ast_kind = uint16_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zend_type_list {
-    pub num_types: uint32_t,
-    pub types: [zend_type; 1],
-}
+pub type zend_type_list = php_zend_layout::ZendTypeList<zend_type>;
 pub type HashPosition = uint32_t;
 pub type _HashTableIterator = php_zend_layout::HashTableIterator<HashTable>;
 pub type HashTableIterator = _HashTableIterator;

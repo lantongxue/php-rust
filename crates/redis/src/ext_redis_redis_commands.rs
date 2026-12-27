@@ -879,14 +879,7 @@ pub type php_hash_update_func_t = Option<
 pub type php_hash_init_func_t = Option<
     unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut HashTable) -> (),
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct RedisBackoff {
-    pub algorithm: ::core::ffi::c_uint,
-    pub base: zend_ulong,
-    pub cap: zend_ulong,
-    pub previous_backoff: zend_ulong,
-}
+pub type RedisBackoff = php_zend_layout::Redisbackoff;
 pub type redis_sock_status = ::core::ffi::c_int;
 pub const REDIS_SOCK_STATUS_READY: redis_sock_status = 3;
 pub const REDIS_SOCK_STATUS_AUTHENTICATED: redis_sock_status = 2;

@@ -683,12 +683,7 @@ pub union __SOCKADDR_ARG {
     pub __sockaddr_un__: *mut sockaddr_un,
     pub __sockaddr_x25__: *mut sockaddr_x25,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct sockaddr_un {
-    pub sun_family: sa_family_t,
-    pub sun_path: [::core::ffi::c_char; 108],
-}
+pub type sockaddr_un = php_zend_layout::SockaddrUn<sa_family_t>;
 pub type sockaddr_in6 = php_zend_layout::SockaddrIn6<sa_family_t, in_port_t, in6_addr>;
 pub type in6_addr = php_zend_layout::In6Addr<C2RustUnnamed_15>;
 #[derive(Copy, Clone)]

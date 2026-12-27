@@ -336,23 +336,9 @@ pub struct _php_random_status_state_xoshiro256starstar {
     pub state: [uint64_t; 4],
 }
 pub type php_random_status_state_xoshiro256starstar = _php_random_status_state_xoshiro256starstar;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_random_result {
-    pub result: uint64_t,
-    pub size: size_t,
-}
+pub type _php_random_result = php_zend_layout::PhpRandomResult;
 pub type php_random_result = _php_random_result;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_random_algo {
-    pub state_size: size_t,
-    pub generate: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> php_random_result>,
-    pub range:
-        Option<unsafe extern "C" fn(*mut ::core::ffi::c_void, zend_long, zend_long) -> zend_long>,
-    pub serialize: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut HashTable) -> bool>,
-    pub unserialize: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut HashTable) -> bool>,
-}
+pub type _php_random_algo = php_zend_layout::PhpRandomAlgo<HashTable, php_random_result>;
 pub type php_random_algo = _php_random_algo;
 #[derive(Copy, Clone)]
 #[repr(C)]

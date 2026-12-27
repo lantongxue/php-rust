@@ -624,12 +624,7 @@ pub struct cmsghdr {
     pub cmsg_type: ::core::ffi::c_int,
     pub __cmsg_data: [::core::ffi::c_uchar; 0],
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct sockaddr_un {
-    pub sun_family: sa_family_t,
-    pub sun_path: [::core::ffi::c_char; 108],
-}
+pub type sockaddr_un = php_zend_layout::SockaddrUn<sa_family_t>;
 pub type sockaddr_in6 = php_zend_layout::SockaddrIn6<sa_family_t, in_port_t, in6_addr>;
 pub type in6_addr = php_zend_layout::In6Addr<C2RustUnnamed_15>;
 #[derive(Copy, Clone)]

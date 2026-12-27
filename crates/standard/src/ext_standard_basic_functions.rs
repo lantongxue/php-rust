@@ -46,18 +46,12 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct php_unserialize_data {
-    _private: [u8; 0],
-}
+pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct php_serialize_data {
-    _private: [u8; 0],
-}
+pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 
 extern "C" {
     fn strtoull(
@@ -1810,15 +1804,7 @@ pub type zend_encoding_filter = Option<
     ) -> size_t,
 >;
 pub type zend_ptr_stack = _zend_ptr_stack;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ptr_stack {
-    pub top: ::core::ffi::c_int,
-    pub max: ::core::ffi::c_int,
-    pub elements: *mut *mut ::core::ffi::c_void,
-    pub top_element: *mut *mut ::core::ffi::c_void,
-    pub persistent: bool,
-}
+pub type _zend_ptr_stack = php_zend_layout::ZendPtrStack;
 pub type zend_module_dep = _zend_module_dep;
 pub type _zend_constant = php_zend_layout::ZendConstant<zval, zend_string, HashTable>;
 pub type zend_constant = _zend_constant;

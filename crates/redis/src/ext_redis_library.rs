@@ -9,14 +9,8 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
-#[repr(C)]
-pub struct php_unserialize_data {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct php_serialize_data {
-    _private: [u8; 0],
-}
+pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
+pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 extern "C" {
     fn strtod(
         __nptr: *const ::core::ffi::c_char,
@@ -1073,14 +1067,7 @@ pub type php_hash_init_func_t = Option<
 >;
 pub type php_serialize_data_t = *mut php_serialize_data;
 pub type php_unserialize_data_t = *mut php_unserialize_data;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct RedisBackoff {
-    pub algorithm: ::core::ffi::c_uint,
-    pub base: zend_ulong,
-    pub cap: zend_ulong,
-    pub previous_backoff: zend_ulong,
-}
+pub type RedisBackoff = php_zend_layout::Redisbackoff;
 pub type redis_sock_status = ::core::ffi::c_int;
 pub const REDIS_SOCK_STATUS_READY: redis_sock_status = 3;
 pub const REDIS_SOCK_STATUS_AUTHENTICATED: redis_sock_status = 2;

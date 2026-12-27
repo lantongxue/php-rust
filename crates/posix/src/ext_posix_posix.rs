@@ -961,14 +961,7 @@ pub struct group {
     pub gr_gid: __gid_t,
     pub gr_mem: *mut *mut ::core::ffi::c_char,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct tms {
-    pub tms_utime: clock_t,
-    pub tms_stime: clock_t,
-    pub tms_cutime: clock_t,
-    pub tms_cstime: clock_t,
-}
+pub type tms = php_zend_layout::Tms<clock_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct utsname {

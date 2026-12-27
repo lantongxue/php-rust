@@ -16,8 +16,7 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
-#[repr(C)]
-pub struct _zend_fiber_stack { _private: [u8; 0] }
+pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 extern "C" {
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
@@ -864,12 +863,7 @@ pub type zend_ast = _zend_ast;
 pub type zend_ast_attr = uint16_t;
 pub type zend_ast_kind = uint16_t;
 pub type copy_ctor_func_t = Option<unsafe extern "C" fn(*mut zval) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zend_type_list {
-    pub num_types: uint32_t,
-    pub types: [zend_type; 1],
-}
+pub type zend_type_list = php_zend_layout::ZendTypeList<zend_type>;
 pub type HashPosition = uint32_t;
 pub type _HashTableIterator = php_zend_layout::HashTableIterator<HashTable>;
 pub type HashTableIterator = _HashTableIterator;
@@ -997,13 +991,7 @@ pub const ZEND_AST_ZNODE: _zend_ast_kind = 67;
 pub const ZEND_AST_OP_ARRAY: _zend_ast_kind = 66;
 pub const ZEND_AST_CONSTANT: _zend_ast_kind = 65;
 pub const ZEND_AST_ZVAL: _zend_ast_kind = 64;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_ast_zval {
-    pub kind: zend_ast_kind,
-    pub attr: zend_ast_attr,
-    pub val: zval,
-}
+pub type _zend_ast_zval = php_zend_layout::ZendAstZval<zval, zend_ast_kind, zend_ast_attr>;
 pub type zend_ast_zval = _zend_ast_zval;
 pub type _zend_oom_state = ::core::ffi::c_uint;
 pub const ZEND_OOM_STATE_HANDLED: _zend_oom_state = 3;

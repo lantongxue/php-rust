@@ -26,18 +26,12 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct php_unserialize_data {
-    _private: [u8; 0],
-}
+pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct php_serialize_data {
-    _private: [u8; 0],
-}
+pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 
 extern "C" {
     fn free(__ptr: *mut ::core::ffi::c_void);
@@ -908,30 +902,11 @@ pub const Z_EXPECTED_LONG: _zend_expected_type = 0;
 pub type zend_expected_type = _zend_expected_type;
 pub type php_stream_statbuf = _php_stream_statbuf;
 pub type _php_stream_statbuf = php_zend_layout::PhpStreamStatbuf;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_random_result {
-    pub result: uint64_t,
-    pub size: size_t,
-}
+pub type _php_random_result = php_zend_layout::PhpRandomResult;
 pub type php_random_result = _php_random_result;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_random_algo {
-    pub state_size: size_t,
-    pub generate: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> php_random_result>,
-    pub range:
-        Option<unsafe extern "C" fn(*mut ::core::ffi::c_void, zend_long, zend_long) -> zend_long>,
-    pub serialize: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut HashTable) -> bool>,
-    pub unserialize: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut HashTable) -> bool>,
-}
+pub type _php_random_algo = php_zend_layout::PhpRandomAlgo<HashTable, php_random_result>;
 pub type php_random_algo = _php_random_algo;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_random_algo_with_state {
-    pub algo: *const php_random_algo,
-    pub state: *mut ::core::ffi::c_void,
-}
+pub type _php_random_algo_with_state = php_zend_layout::PhpRandomAlgoWithState<php_random_algo>;
 pub type php_random_algo_with_state = _php_random_algo_with_state;
 pub type zend_array_globals = _zend_array_globals;
 #[derive(Copy, Clone)]

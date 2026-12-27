@@ -10,10 +10,7 @@ pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-#[repr(C)]
-pub struct _zend_mm_heap {
-    _private: [u8; 0],
-}
+pub type _zend_mm_heap = php_zend_layout::ZendMmHeap;
 extern "C" {
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn strdup(__s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
