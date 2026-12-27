@@ -3814,3 +3814,51 @@ lxb_dom 族 120（document/node/element/attr 等，
 入 lexbor-layout 或新 dom-layout）/ lxb_html 族 106 /
 _zend_object_handlers 锚点评估（handler 别名环，
 须 ZendObject 签名改造）。standard offset 回绕 0。
+
+## 第 79 轮（2026-12-27）
+5 批，无合并（09:43 检查点前主线仍 R629、无新提交
+可合，零落后、领先 852）。b1 lxb_dom 族入
+lexbor-layout（node/document/element/attr/event_target/
+node_cb/attr_data + opaque document_type/css，
+954 处别名删除，分 2 段推送至 b84e6b44；别名环
+以 layout 内 Self 构造打破：document 的 node/element/
+node_cb、element 的 attr、fn 签名具体化，Str/Avl
+参数直引 layout 类型防缺名）；b2 lxb_html 族
+（document/parse_cb/element/token_attr/token/tokenizer
++ opaque tree/body/head/form，722 处，分 2 段至
+f904dd92）；b3 新建 forbid crate xml-layout
+（_xmlDoc/_xmlNode/_xmlAttr/_xmlDtd/_xmlNs/_xmlDict
++ libxml doc_props/cache_tag/handlers/ref_obj/
+private_data_header，467 处 + ref_obj bitfield
+方法 35 份移入 layout，c4976622，forbid crate
+14→15、crate 总数 93）；b4 sapi/stream/class_constant/
+file_handle/xdebug/va_list/sbst 入 zend-layout 与
+lexbor-layout（537 处，{UN} 占位吸收 unnamed 编号
+移位，分 3 段至 878751cf，lexbor 补 zend-layout
+依赖）；b5 dom_object/xdebug vector/path_maps/set/
+brk_info/gzFile/sigval/siginfo/sapi_header/hostent/
+fd_buf + lxb_html_tree_pending_table（401 处，
+tree 全定义与 tokenizer 别名成环、31 份保留锚点
+登记，分 3 段至 ce5e33cf）。
+验证：zend-type-core 单测 239、zend-layout 11、
+lexbor-layout 1、xml-layout 1；各批 oracle 冒烟
+（Dom HTMLDocument 查询/改写 + DOMDocument）
+逐字节一致；standard offset0 39 过/1 跳、
+offset40/80/120/160 均 40 过，双边一致
+Rust 独有失败 0；php -m Rust 79 行差仅 oracle
+缺 PECL。构建 68–93 秒、等锁 0（b4 首验 sync
+被拒 1 次为主线验证占用）；sccache 不开。
+VPS 剩 17G、target 1.9G。
+插曲：E0391 别名环四轮（dom、xml、tree/tokenizer）
+以 Self 构造/锚点保留修复后重验，首跑如实记录；
+derive Copy bound 污染手工 impl；缺依赖 crate
+补 dep 后重验。
+度量（grep -raIo 出现次数）：unsafe 93,157→92,904、
+extern "C" 90,137→89,882、*mut 439,287→430,200
+（下降为副本删除）；forbid crate 15 个，
+crate 总数 93。尚未真正纯 Rust，不假装已纯。
+下一步：约 09:43 CST 检查点合并 R630+（新文件补
+layout 别名 + PhpStream ssize_t 守卫 + tree 锚点
+守卫）；xdebug 中型族（globals/settings/path/func/
+profile/coverage/debugger 各约 30）/ _zend_object_handlers
+锚点评估。standard offset 下一片 200。
