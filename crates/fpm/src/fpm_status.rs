@@ -561,12 +561,7 @@ pub const PM_STYLE_STATIC: C2RustUnnamed_16 = 1;
 pub type fpm_worker_pool_s = php_zend_layout::FpmWorkerPoolSV2<fpm_worker_pool_config_s, fpm_address_domain, uid_t, gid_t, fpm_child_s, fpm_scoreboard_s, fpm_event_s>;
 pub type fpm_scoreboard_s = php_zend_layout::FpmScoreboardS<C2RustUnnamed_18, atomic_t, time_t, fpm_scoreboard_proc_s>;
 pub type fpm_scoreboard_proc_s = php_zend_layout::FpmScoreboardProcS<C2RustUnnamed_17, time_t, pid_t, fpm_request_stage_e, timeval, tms>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_17 {
-    pub lock: atomic_t,
-    pub dummy: [::core::ffi::c_char; 16],
-}
+pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V11<atomic_t>;
 pub type atomic_t = ::core::ffi::c_ulong;
 #[derive(Copy, Clone)]
 #[repr(C)]

@@ -698,12 +698,7 @@ pub type sapi_globals_struct = _sapi_globals_struct;
 pub type php_basic_globals = _php_basic_globals;
 pub type _php_basic_globals = php_zend_layout::PhpBasicGlobals<C2RustUnnamed_17, C2RustUnnamed_16, zend_string, zval, HashTable, zend_fcall_info, zend_fcall_info_cache, zend_llist, time_t, php_stream_statbuf, url_adapt_state_ex_t>;
 pub type url_adapt_state_ex_t = php_zend_layout::UrlAdaptStateEx<HashTable, smart_str>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_16 {
-    pub data: *mut php_unserialize_data,
-    pub level: ::core::ffi::c_uint,
-}
+pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V11<php_unserialize_data>;
 pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V6<php_serialize_data>;
 pub type php_url = php_zend_layout::PhpUrl<zend_string>;
 pub const STATE_NEXT_ARG: C2RustUnnamed_20 = 2;

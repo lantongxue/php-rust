@@ -527,18 +527,7 @@ pub type socklen_t = __socklen_t;
 pub type __sigval_t = sigval;
 pub type sigval = php_zend_layout::Sigval;
 pub type siginfo_t = php_zend_layout::Siginfo<C2RustUnnamed_15>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_15 {
-    pub _pad: [::core::ffi::c_int; 28],
-    pub _kill: C2RustUnnamed_24,
-    pub _timer: C2RustUnnamed_23,
-    pub _rt: C2RustUnnamed_22,
-    pub _sigchld: C2RustUnnamed_21,
-    pub _sigfault: C2RustUnnamed_18,
-    pub _sigpoll: C2RustUnnamed_17,
-    pub _sigsys: C2RustUnnamed_16,
-}
+pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V11<C2RustUnnamed_24, C2RustUnnamed_23, C2RustUnnamed_22, C2RustUnnamed_21, C2RustUnnamed_18, C2RustUnnamed_17, C2RustUnnamed_16>;
 pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V9;
 pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V5;
 pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V3<C2RustUnnamed_19>;

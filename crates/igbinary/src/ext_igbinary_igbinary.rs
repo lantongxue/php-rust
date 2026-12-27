@@ -757,12 +757,7 @@ pub type _arg_separators = php_zend_layout::ArgSeparators<zend_string>;
 pub type zend_bool = bool;
 pub type url_adapt_state_ex_t = php_zend_layout::UrlAdaptStateEx<HashTable, smart_str>;
 pub type _php_basic_globals = php_zend_layout::PhpBasicGlobals<C2RustUnnamed_17, C2RustUnnamed_16, zend_string, zval, HashTable, zend_fcall_info, zend_fcall_info_cache, zend_llist, time_t, php_stream_statbuf, url_adapt_state_ex_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_16 {
-    pub data: *mut php_unserialize_data,
-    pub level: ::core::ffi::c_uint,
-}
+pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V11<php_unserialize_data>;
 pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V6<php_serialize_data>;
 pub type php_basic_globals = _php_basic_globals;
 pub type php_unserialize_data_t = *mut php_unserialize_data;
