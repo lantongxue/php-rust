@@ -4008,3 +4008,41 @@ layout 别名 + PhpStream ssize_t 守卫 + tree 锚点
 守卫）；剩余 >=3 副本族续清（unnamed 移位组
 约 1,100、已入 layout 型参数对齐评估）。
 standard offset 下一片 1000。
+
+### 第 84 轮（2026-12-27）
+5 批 + 合并，主线 R630 许可证轮双亲合并
+（db69d0bb，零冲突，LICENSE/LICENSES 入仓），
+零落后、领先 887（docs 提交前）。
+用户定：主线翻译基本全部做完后全力推进纯 Rust，
+主线只做必要维护、不再排性能轮次抢 VPS 锁；
+纯 Rust 一轮接一轮、批次边界合并主线。
+b1 unnamed 移位组 canonical 变体 158 处（bc3e7d14；
+lexbor-html 补 zend-layout 依赖，union 参数 Copy
+bound 修复）。b2 unnamed _16–_22 126 处
+（bdebf4a3）。合并 R630 验证 offset1080 35 过/5 跳。
+b3 lexbor css property 64 型 320 处入
+lexbor-layout（508cf478；family_name 自引用改
+Self，Cargo.lock 随依赖更新）。b4 misc 小族
+（549a7372；soap _sdlType、fpm event/scoreboard、
+redis clusterFoldItem 环/参数不匹配锚点保留）。
+b5 unnamed _23–_26/_1–_3（9e701683；
+fiber_context/mbfl 已有 layout 型参数不匹配
+锚点保留）。
+验证：zend-type-core 单测 239；各批 oracle 冒烟
+逐字节一致；standard offset1000 22 过/18 跳、
+1040 29/11、1120 35/5、1160 27/13、1200 28/12，
+双边一致 Rust 独有失败 0；php -m Rust 79 行差
+仅 oracle 缺 PECL。构建 92–243 秒、等锁 b1
+1986 秒（主线 R630 全量验证占用）其余 0；
+sccache 不开。VPS 剩 16G、target 2.7G。
+度量（grep -raIo 出现次数）：unsafe 90,579→90,548、
+extern "C" 87,557→87,526、*mut 417,969→417,332
+（下降为副本删除，合并带入仅许可证文件）；
+forbid crate 15 个，crate 总数 93。
+尚未真正纯 Rust，不假装已纯。
+下一步：全力推进纯 Rust 一轮接一轮；批次边界
+合并主线必要维护提交（新文件补 layout 别名 +
+PhpStream ssize_t 守卫 + tree 锚点守卫）；
+剩余 >=3 副本族续清（unnamed 非 canonical 变体、
+已入 layout 型参数对齐评估、mysqlnd st_* 环锚点）。
+standard offset 下一片 1240。php-test 不刷新。
