@@ -21642,4 +21642,110 @@ impl<Zv: Copy> Clone for StMysqliWarningV2<Zv> {
     }
 }
 
+/// _realpath_cache_bucket (shared layout, round 83).
+#[repr(C)]
+pub struct RealpathCacheBucketV2<Time> {
+    pub key: u64,
+    pub path: *mut core::ffi::c_char,
+    pub realpath: *mut core::ffi::c_char,
+    pub next: *mut Self,
+    pub expires: Time,
+    pub path_len: u16,
+    pub realpath_len: u16,
+    pub is_dir: [u8; 1],
+    pub c2rust_padding: [u8; 3],
+}
+impl<Time: Copy> Copy for RealpathCacheBucketV2<Time> {}
+impl<Time: Copy> Clone for RealpathCacheBucketV2<Time> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+impl<Time> RealpathCacheBucketV2<Time> {
+    pub fn is_dir(&self) -> u8 {
+        self.is_dir[0] & 1
+    }
+    pub fn set_is_dir(&mut self, value: u8) {
+        self.is_dir[0] = (self.is_dir[0] & !1) | (value & 1);
+    }
+}
 
+/// _php_stream_xport_param (shared layout, round 83).
+#[repr(C)]
+pub struct PhpStreamXportParamV2<Un1, Un2, Un3> {
+    pub op: Un1,
+    pub want_addr_want_textaddr_want_errortext_how: [u8; 1],
+    pub c2rust_padding: [u8; 3],
+    pub inputs: Un2,
+    pub outputs: Un3,
+}
+impl<Un1: Copy, Un2: Copy, Un3: Copy> Copy for PhpStreamXportParamV2<Un1, Un2, Un3> {}
+impl<Un1: Copy, Un2: Copy, Un3: Copy> Clone for PhpStreamXportParamV2<Un1, Un2, Un3> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+impl<Un1, Un2, Un3> PhpStreamXportParamV2<Un1, Un2, Un3> {
+    pub fn want_addr(&self) -> u32 {
+        ((u8::from_le_bytes(self.want_addr_want_textaddr_want_errortext_how) >> 0) & 1) as u32
+    }
+    pub fn set_want_addr(&mut self, value: u32) {
+        let value = value as u8;
+        let mut bits = u8::from_le_bytes(self.want_addr_want_textaddr_want_errortext_how);
+        bits = (bits & !(1 << 0)) | ((value & 1) << 0);
+        self.want_addr_want_textaddr_want_errortext_how = bits.to_le_bytes();
+    }
+    pub fn want_textaddr(&self) -> u32 {
+        ((u8::from_le_bytes(self.want_addr_want_textaddr_want_errortext_how) >> 1) & 1) as u32
+    }
+    pub fn set_want_textaddr(&mut self, value: u32) {
+        let value = value as u8;
+        let mut bits = u8::from_le_bytes(self.want_addr_want_textaddr_want_errortext_how);
+        bits = (bits & !(1 << 1)) | ((value & 1) << 1);
+        self.want_addr_want_textaddr_want_errortext_how = bits.to_le_bytes();
+    }
+    pub fn want_errortext(&self) -> u32 {
+        ((u8::from_le_bytes(self.want_addr_want_textaddr_want_errortext_how) >> 2) & 1) as u32
+    }
+    pub fn set_want_errortext(&mut self, value: u32) {
+        let value = value as u8;
+        let mut bits = u8::from_le_bytes(self.want_addr_want_textaddr_want_errortext_how);
+        bits = (bits & !(1 << 2)) | ((value & 1) << 2);
+        self.want_addr_want_textaddr_want_errortext_how = bits.to_le_bytes();
+    }
+    pub fn how(&self) -> u32 {
+        ((u8::from_le_bytes(self.want_addr_want_textaddr_want_errortext_how) >> 3) & 3) as u32
+    }
+    pub fn set_how(&mut self, value: u32) {
+        let value = value as u8;
+        let mut bits = u8::from_le_bytes(self.want_addr_want_textaddr_want_errortext_how);
+        bits = (bits & !(3 << 3)) | ((value & 3) << 3);
+        self.want_addr_want_textaddr_want_errortext_how = bits.to_le_bytes();
+    }
+}
+
+/// pdo_pgsql_stmt (shared layout, round 83).
+#[repr(C)]
+pub struct PdoPgsqlStmtV2<Str, PdoPgsqlDbHandle, Pgresult, PdoPgsqlColumn, Oid> {
+    pub H: *mut PdoPgsqlDbHandle,
+    pub result: *mut Pgresult,
+    pub cols: *mut PdoPgsqlColumn,
+    pub cursor_name: *mut core::ffi::c_char,
+    pub stmt_name: *mut core::ffi::c_char,
+    pub query: *mut Str,
+    pub param_values: *mut *mut core::ffi::c_char,
+    pub param_lengths: *mut core::ffi::c_int,
+    pub param_formats: *mut core::ffi::c_int,
+    pub param_types: *mut Oid,
+    pub current_row: core::ffi::c_int,
+    pub is_prepared: bool,
+    pub is_cursor_declared: bool,
+    pub is_unbuffered: bool,
+    pub is_running_unbuffered: bool,
+}
+impl<Str, PdoPgsqlDbHandle, Pgresult, PdoPgsqlColumn, Oid> Copy for PdoPgsqlStmtV2<Str, PdoPgsqlDbHandle, Pgresult, PdoPgsqlColumn, Oid> {}
+impl<Str, PdoPgsqlDbHandle, Pgresult, PdoPgsqlColumn, Oid> Clone for PdoPgsqlStmtV2<Str, PdoPgsqlDbHandle, Pgresult, PdoPgsqlColumn, Oid> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

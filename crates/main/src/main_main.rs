@@ -1275,19 +1275,7 @@ pub type sapi_request_parse_body_context = php_zend_layout::SapiRequestParseBody
 pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V7;
 pub type _cwd_state = php_zend_layout::CwdState;
 pub type cwd_state = _cwd_state;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _realpath_cache_bucket {
-    pub key: zend_ulong,
-    pub path: *mut ::core::ffi::c_char,
-    pub realpath: *mut ::core::ffi::c_char,
-    pub next: *mut _realpath_cache_bucket,
-    pub expires: time_t,
-    pub path_len: uint16_t,
-    pub realpath_len: uint16_t,
-    pub is_dir: [u8; 1],
-    pub c2rust_padding: [u8; 3],
-}
+pub type _realpath_cache_bucket = php_zend_layout::RealpathCacheBucketV2<time_t>;
 pub type realpath_cache_bucket = _realpath_cache_bucket;
 #[derive(Copy, Clone)]
 #[repr(C)]

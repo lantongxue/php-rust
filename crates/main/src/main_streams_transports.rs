@@ -519,47 +519,13 @@ pub type php_stream_transport_factory_func = unsafe extern "C" fn(
 pub type php_stream_transport_factory = Option<php_stream_transport_factory_func>;
 pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V36<zend_string, php_stream, sockaddr, socklen_t>;
 pub type php_stream_xport_param = _php_stream_xport_param;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_stream_xport_param {
-    pub op: C2RustUnnamed_18,
-    pub want_addr_want_textaddr_want_errortext_how: [u8; 1],
-    pub c2rust_padding: [u8; 3],
-    pub inputs: C2RustUnnamed_17,
-    pub outputs: C2RustUnnamed_16,
-}
+pub type _php_stream_xport_param = php_zend_layout::PhpStreamXportParamV2<C2RustUnnamed_18, C2RustUnnamed_17, C2RustUnnamed_16>;
 pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V30<timeval, sockaddr, socklen_t>;
 
 // Hand-written bitfield accessors (round 7): the c2rust-bitfields
 // derive was dropped (the crate is not a dependency). Bit layout
 // mirrors main/streams/transports.c; the storage field holds the
 // low byte of the u32.
-impl _php_stream_xport_param {
-    pub fn want_addr(&self) -> ::core::ffi::c_uint {
-        (self.want_addr_want_textaddr_want_errortext_how[0] as ::core::ffi::c_uint >> 0) & 1
-    }
-    pub fn set_want_addr(&mut self, value: ::core::ffi::c_uint) {
-        self.want_addr_want_textaddr_want_errortext_how[0] = ((self.want_addr_want_textaddr_want_errortext_how[0] as ::core::ffi::c_uint & !(1 << 0)) | ((value & 1) << 0)) as u8;
-    }
-    pub fn want_textaddr(&self) -> ::core::ffi::c_uint {
-        (self.want_addr_want_textaddr_want_errortext_how[0] as ::core::ffi::c_uint >> 1) & 1
-    }
-    pub fn set_want_textaddr(&mut self, value: ::core::ffi::c_uint) {
-        self.want_addr_want_textaddr_want_errortext_how[0] = ((self.want_addr_want_textaddr_want_errortext_how[0] as ::core::ffi::c_uint & !(1 << 1)) | ((value & 1) << 1)) as u8;
-    }
-    pub fn want_errortext(&self) -> ::core::ffi::c_uint {
-        (self.want_addr_want_textaddr_want_errortext_how[0] as ::core::ffi::c_uint >> 2) & 1
-    }
-    pub fn set_want_errortext(&mut self, value: ::core::ffi::c_uint) {
-        self.want_addr_want_textaddr_want_errortext_how[0] = ((self.want_addr_want_textaddr_want_errortext_how[0] as ::core::ffi::c_uint & !(1 << 2)) | ((value & 1) << 2)) as u8;
-    }
-    pub fn how(&self) -> ::core::ffi::c_uint {
-        (self.want_addr_want_textaddr_want_errortext_how[0] as ::core::ffi::c_uint >> 3) & 3
-    }
-    pub fn set_how(&mut self, value: ::core::ffi::c_uint) {
-        self.want_addr_want_textaddr_want_errortext_how[0] = ((self.want_addr_want_textaddr_want_errortext_how[0] as ::core::ffi::c_uint & !(3 << 3)) | ((value & 3) << 3)) as u8;
-    }
-}
 pub type C2RustUnnamed_18 = ::core::ffi::c_uint;
 pub const STREAM_XPORT_OP_SHUTDOWN: C2RustUnnamed_18 = 9;
 pub const STREAM_XPORT_OP_SEND: C2RustUnnamed_18 = 8;

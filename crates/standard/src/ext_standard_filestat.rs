@@ -698,31 +698,11 @@ pub const PSFS_ERR_FATAL: php_stream_filter_status_t = 0;
 pub type php_stream_ops = _php_stream_ops;
 pub type _php_stream_ops = php_zend_layout::PhpStreamOps<zval, zend_resource, zend_string, ssize_t>;
 pub type utimbuf = php_zend_layout::Utimbuf<__time_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _realpath_cache_bucket {
-    pub key: zend_ulong,
-    pub path: *mut ::core::ffi::c_char,
-    pub realpath: *mut ::core::ffi::c_char,
-    pub next: *mut _realpath_cache_bucket,
-    pub expires: time_t,
-    pub path_len: uint16_t,
-    pub realpath_len: uint16_t,
-    pub is_dir: [u8; 1],
-    pub c2rust_padding: [u8; 3],
-}
+pub type _realpath_cache_bucket = php_zend_layout::RealpathCacheBucketV2<time_t>;
 
 // Hand-written bitfield accessor (round 7): the c2rust-bitfields
 // derive was dropped (the crate is not a dependency). `is_dir`
 // is bit 0 of the single-byte storage field.
-impl _realpath_cache_bucket {
-    pub fn is_dir(&self) -> u8 {
-        self.is_dir[0] & 1
-    }
-    pub fn set_is_dir(&mut self, value: u8) {
-        self.is_dir[0] = (self.is_dir[0] & !1) | (value & 1);
-    }
-}
 pub type realpath_cache_bucket = _realpath_cache_bucket;
 #[derive(Copy, Clone)]
 #[repr(C)]

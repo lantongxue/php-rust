@@ -1239,25 +1239,7 @@ pub type PQnoticeProcessor = Option<
     unsafe extern "C" fn(*mut ::core::ffi::c_void, *const ::core::ffi::c_char) -> (),
 >;
 pub type pdo_pgsql_error_info = php_zend_layout::PdoPgsqlErrorInfo;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct pdo_pgsql_stmt {
-    pub H: *mut pdo_pgsql_db_handle,
-    pub result: *mut PGresult,
-    pub cols: *mut pdo_pgsql_column,
-    pub cursor_name: *mut ::core::ffi::c_char,
-    pub stmt_name: *mut ::core::ffi::c_char,
-    pub query: *mut zend_string,
-    pub param_values: *mut *mut ::core::ffi::c_char,
-    pub param_lengths: *mut ::core::ffi::c_int,
-    pub param_formats: *mut ::core::ffi::c_int,
-    pub param_types: *mut Oid,
-    pub current_row: ::core::ffi::c_int,
-    pub is_prepared: bool,
-    pub is_cursor_declared: bool,
-    pub is_unbuffered: bool,
-    pub is_running_unbuffered: bool,
-}
+pub type pdo_pgsql_stmt = php_zend_layout::PdoPgsqlStmtV2<zend_string, pdo_pgsql_db_handle, PGresult, pdo_pgsql_column, Oid>;
 pub type pdo_pgsql_column = php_zend_layout::PdoPgsqlColumn<Oid>;
 #[derive(Copy, Clone)]
 #[repr(C)]

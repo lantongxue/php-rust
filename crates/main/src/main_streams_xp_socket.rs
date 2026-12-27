@@ -689,15 +689,7 @@ pub type php_stream_transport_factory_func = unsafe extern "C" fn(
 pub type php_stream_xport_send_recv_flags = ::core::ffi::c_uint;
 pub const STREAM_PEEK: php_stream_xport_send_recv_flags = 2;
 pub const STREAM_OOB: php_stream_xport_send_recv_flags = 1;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_stream_xport_param {
-    pub op: C2RustUnnamed_20,
-    pub want_addr_want_textaddr_want_errortext_how: [u8; 1],
-    pub c2rust_padding: [u8; 3],
-    pub inputs: C2RustUnnamed_19,
-    pub outputs: C2RustUnnamed_18,
-}
+pub type _php_stream_xport_param = php_zend_layout::PhpStreamXportParamV2<C2RustUnnamed_20, C2RustUnnamed_19, C2RustUnnamed_18>;
 pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V10<zend_string, php_stream, sockaddr, socklen_t>;
 pub type C2RustUnnamed_19 = php_zend_layout::C2rustunnamed19V8<timeval, sockaddr, socklen_t>;
 pub type C2RustUnnamed_20 = ::core::ffi::c_uint;
@@ -715,20 +707,6 @@ pub const STREAM_XPORT_OP_BIND: C2RustUnnamed_20 = 0;
 // Hand-written bitfield getters (round 8): the c2rust-bitfields
 // derive was dropped (the crate is not a dependency). Only getters
 // are called in this TU; no setters are hand-written.
-impl _php_stream_xport_param {
-    pub fn want_addr(&self) -> ::core::ffi::c_uint {
-        ((self.want_addr_want_textaddr_want_errortext_how[0] >> 0) & 1) as ::core::ffi::c_uint
-    }
-    pub fn want_textaddr(&self) -> ::core::ffi::c_uint {
-        ((self.want_addr_want_textaddr_want_errortext_how[0] >> 1) & 1) as ::core::ffi::c_uint
-    }
-    pub fn want_errortext(&self) -> ::core::ffi::c_uint {
-        ((self.want_addr_want_textaddr_want_errortext_how[0] >> 2) & 1) as ::core::ffi::c_uint
-    }
-    pub fn how(&self) -> ::core::ffi::c_uint {
-        ((self.want_addr_want_textaddr_want_errortext_how[0] >> 3) & 3) as ::core::ffi::c_uint
-    }
-}
 pub type php_stream_xport_param = _php_stream_xport_param;
 pub type php_netstream_data_t = _php_netstream_data_t;
 pub type _php_netstream_data_t = php_zend_layout::PhpNetstreamData<php_socket_t, timeval>;

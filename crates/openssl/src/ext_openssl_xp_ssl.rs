@@ -1007,54 +1007,8 @@ pub type stream_shutdown_t = ::core::ffi::c_uint;
 pub const STREAM_SHUT_RDWR: stream_shutdown_t = 2;
 pub const STREAM_SHUT_WR: stream_shutdown_t = 1;
 pub const STREAM_SHUT_RD: stream_shutdown_t = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_stream_xport_param {
-    pub op: C2RustUnnamed_20,
-    pub want_addr_want_textaddr_want_errortext_how: [u8; 1],
-    pub c2rust_padding: [u8; 3],
-    pub inputs: C2RustUnnamed_19,
-    pub outputs: C2RustUnnamed_18,
-}
+pub type _php_stream_xport_param = php_zend_layout::PhpStreamXportParamV2<C2RustUnnamed_20, C2RustUnnamed_19, C2RustUnnamed_18>;
 // Hand-written bitfield accessors (round 496): c2rust-bitfields derive dropped, layout mirrors C.
-impl _php_stream_xport_param {
-    pub fn want_addr(&self) -> u32 {
-        ((u8::from_le_bytes(self.want_addr_want_textaddr_want_errortext_how) >> 0) & 1) as u32
-    }
-    pub fn set_want_addr(&mut self, value: u32) {
-        let value = value as u8;
-        let mut bits = u8::from_le_bytes(self.want_addr_want_textaddr_want_errortext_how);
-        bits = (bits & !(1 << 0)) | ((value & 1) << 0);
-        self.want_addr_want_textaddr_want_errortext_how = bits.to_le_bytes();
-    }
-    pub fn want_textaddr(&self) -> u32 {
-        ((u8::from_le_bytes(self.want_addr_want_textaddr_want_errortext_how) >> 1) & 1) as u32
-    }
-    pub fn set_want_textaddr(&mut self, value: u32) {
-        let value = value as u8;
-        let mut bits = u8::from_le_bytes(self.want_addr_want_textaddr_want_errortext_how);
-        bits = (bits & !(1 << 1)) | ((value & 1) << 1);
-        self.want_addr_want_textaddr_want_errortext_how = bits.to_le_bytes();
-    }
-    pub fn want_errortext(&self) -> u32 {
-        ((u8::from_le_bytes(self.want_addr_want_textaddr_want_errortext_how) >> 2) & 1) as u32
-    }
-    pub fn set_want_errortext(&mut self, value: u32) {
-        let value = value as u8;
-        let mut bits = u8::from_le_bytes(self.want_addr_want_textaddr_want_errortext_how);
-        bits = (bits & !(1 << 2)) | ((value & 1) << 2);
-        self.want_addr_want_textaddr_want_errortext_how = bits.to_le_bytes();
-    }
-    pub fn how(&self) -> u32 {
-        ((u8::from_le_bytes(self.want_addr_want_textaddr_want_errortext_how) >> 3) & 3) as u32
-    }
-    pub fn set_how(&mut self, value: u32) {
-        let value = value as u8;
-        let mut bits = u8::from_le_bytes(self.want_addr_want_textaddr_want_errortext_how);
-        bits = (bits & !(3 << 3)) | ((value & 3) << 3);
-        self.want_addr_want_textaddr_want_errortext_how = bits.to_le_bytes();
-    }
-}
 pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V10<zend_string, php_stream, sockaddr, socklen_t>;
 pub type C2RustUnnamed_19 = php_zend_layout::C2rustunnamed19V8<timeval, sockaddr, socklen_t>;
 pub type C2RustUnnamed_20 = ::core::ffi::c_uint;
