@@ -11837,3 +11837,81 @@ impl<PhpSerializeData> Clone for C2rustunnamed17V6<PhpSerializeData> {
         *self
     }
 }
+
+/// C2RustUnnamed_18 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed18V6 {
+    pub _call_addr: *mut core::ffi::c_void,
+    pub _syscall: core::ffi::c_int,
+    pub _arch: core::ffi::c_uint,
+}
+impl Copy for C2rustunnamed18V6 {}
+impl Clone for C2rustunnamed18V6 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_19 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed19V6<EnumFuncStatus> {
+    pub plugin_shutdown: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> EnumFuncStatus>,
+}
+impl<EnumFuncStatus> Copy for C2rustunnamed19V6<EnumFuncStatus> {}
+impl<EnumFuncStatus> Clone for C2rustunnamed19V6<EnumFuncStatus> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_0 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed0V6<Un: Copy> {
+    pub _mask: u64,
+    pub _s: Un,
+}
+impl<Un: Copy> Copy for C2rustunnamed0V6<Un> {}
+impl<Un: Copy> Clone for C2rustunnamed0V6<Un> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_20 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed20V6<MysqlndStats, MysqlndString> {
+    pub values: *mut MysqlndStats,
+    pub names: *const MysqlndString,
+}
+impl<MysqlndStats, MysqlndString> Copy for C2rustunnamed20V6<MysqlndStats, MysqlndString> {}
+impl<MysqlndStats, MysqlndString> Clone for C2rustunnamed20V6<MysqlndStats, MysqlndString> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_21 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed21V6<Un: Copy, Uint32: Copy> {
+    pub _addr_bnd: Un,
+    pub _pkey: Uint32,
+}
+impl<Un: Copy, Uint32: Copy> Copy for C2rustunnamed21V6<Un, Uint32> {}
+impl<Un: Copy, Uint32: Copy> Clone for C2rustunnamed21V6<Un, Uint32> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_22 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed22V6<File, Gzfile> {
+    pub normal: *mut File,
+    pub gz: Gzfile,
+}
+impl<File, Gzfile: Copy> Copy for C2rustunnamed22V6<File, Gzfile> {}
+impl<File, Gzfile: Copy> Clone for C2rustunnamed22V6<File, Gzfile> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

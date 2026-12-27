@@ -831,12 +831,7 @@ pub type xdebug_profiler_globals_t = _xdebug_profiler_globals_t;
 pub type _xdebug_profiler_globals_t = php_zend_layout::XdebugProfilerGlobals<xdebug_hash, xdebug_file>;
 pub type xdebug_file = _xdebug_file;
 pub type _xdebug_file = php_zend_layout::XdebugFile<C2RustUnnamed_22>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_22 {
-    pub normal: *mut FILE,
-    pub gz: gzFile,
-}
+pub type C2RustUnnamed_22 = php_zend_layout::C2rustunnamed22V6<FILE, gzFile>;
 pub type gzFile = *mut gzFile_s;
 pub type gzFile_s = php_zend_layout::GzFile;
 pub type xdebug_gc_stats_globals_t = _xdebug_gc_stats_globals_t;

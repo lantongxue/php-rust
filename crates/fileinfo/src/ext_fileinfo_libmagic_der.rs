@@ -68,12 +68,7 @@ pub const _ISlower: C2RustUnnamed = 512;
 pub const _ISupper: C2RustUnnamed = 256;
 pub type VALUETYPE = php_zend_layout::Valuetype;
 pub type magic = php_zend_layout::Magic<C2RustUnnamed_0, VALUETYPE>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_0 {
-    pub _mask: uint64_t,
-    pub _s: C2RustUnnamed_1,
-}
+pub type C2RustUnnamed_0 = php_zend_layout::C2rustunnamed0V6<C2RustUnnamed_1>;
 pub type C2RustUnnamed_1 = php_zend_layout::C2rustunnamed1V4;
 pub type mlist = php_zend_layout::Mlist<magic>;
 pub type level_info = php_zend_layout::LevelInfo;
