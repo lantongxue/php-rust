@@ -1007,13 +1007,7 @@ pub struct redisZcmdOptions {
     pub aggregate: *mut zend_string,
     pub limit: C2RustUnnamed_17,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_17 {
-    pub enabled: zend_bool,
-    pub offset: zend_long,
-    pub count: zend_long,
-}
+pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V37;
 pub const SLOWLOG_GET: C2RustUnnamed_18 = 0;
 pub type C2RustUnnamed_18 = ::core::ffi::c_uint;
 pub const SLOWLOG_RESET: C2RustUnnamed_18 = 2;

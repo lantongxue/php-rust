@@ -851,15 +851,7 @@ pub struct _spl_dual_it_object {
     pub u: C2RustUnnamed_15,
     pub std: zend_object,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_15 {
-    pub limit: C2RustUnnamed_19,
-    pub caching: C2RustUnnamed_18,
-    pub append: C2RustUnnamed_17,
-    pub regex: C2RustUnnamed_16,
-    pub callback_filter: zend_fcall_info_cache,
-}
+pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V38<C2RustUnnamed_19, C2RustUnnamed_18, C2RustUnnamed_17, C2RustUnnamed_16, zend_fcall_info_cache>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct C2RustUnnamed_16 {

@@ -502,12 +502,7 @@ pub const MSGPACK_SERIALIZE_TYPE_CUSTOM_OBJECT: msgpack_serialize_type = 3;
 pub const MSGPACK_SERIALIZE_TYPE_RECURSIVE: msgpack_serialize_type = 2;
 pub const MSGPACK_SERIALIZE_TYPE_REFERENCE: msgpack_serialize_type = 1;
 pub const MSGPACK_SERIALIZE_TYPE_NONE: msgpack_serialize_type = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_16 {
-    pub f: ::core::ffi::c_double,
-    pub i: uint64_t,
-}
+pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V38;
 pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V34;
 #[inline]
 unsafe extern "C" fn __bswap_16(mut __bsx: __uint16_t) -> __uint16_t {

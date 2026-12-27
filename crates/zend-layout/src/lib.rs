@@ -20880,3 +20880,46 @@ impl<U32: Copy> Clone for C2rustunnamed44V2<U32> {
         *self
     }
 }
+
+/// C2RustUnnamed_15 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed15V38<Un1: Copy, Un2: Copy, Un3: Copy, Un4: Copy, ZendFcallInfoCache: Copy> {
+    pub limit: Un1,
+    pub caching: Un2,
+    pub append: Un3,
+    pub regex: Un4,
+    pub callback_filter: ZendFcallInfoCache,
+}
+impl<Un1: Copy, Un2: Copy, Un3: Copy, Un4: Copy, ZendFcallInfoCache: Copy> Copy for C2rustunnamed15V38<Un1, Un2, Un3, Un4, ZendFcallInfoCache> {}
+impl<Un1: Copy, Un2: Copy, Un3: Copy, Un4: Copy, ZendFcallInfoCache: Copy> Clone for C2rustunnamed15V38<Un1, Un2, Un3, Un4, ZendFcallInfoCache> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed16V38 {
+    pub f: core::ffi::c_double,
+    pub i: u64,
+}
+impl Copy for C2rustunnamed16V38 {}
+impl Clone for C2rustunnamed16V38 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed17V37 {
+    pub enabled: bool,
+    pub offset: i64,
+    pub count: i64,
+}
+impl Copy for C2rustunnamed17V37 {}
+impl Clone for C2rustunnamed17V37 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
