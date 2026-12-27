@@ -1063,11 +1063,7 @@ pub struct C2RustUnnamed_17 {
     pub tag_name: *mut zend_string,
     pub fields: HashTable,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_18 {
-    pub type_0: *mut zend_ffi_type,
-}
+pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V22<zend_ffi_type>;
 pub type C2RustUnnamed_19 = php_zend_layout::C2rustunnamed19V16<zend_ffi_type>;
 pub type C2RustUnnamed_20 = php_zend_layout::C2rustunnamed20V12<zend_string, zend_ffi_type_kind>;
 pub type zend_ffi_type_kind = _zend_ffi_type_kind;

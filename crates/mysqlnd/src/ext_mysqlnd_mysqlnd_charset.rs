@@ -72,30 +72,7 @@ pub struct st_mysqlnd_plugin_charsets {
     pub plugin_header: st_mysqlnd_plugin_header,
     pub methods: C2RustUnnamed_1,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_1 {
-    pub find_charset_by_nr:
-        Option<unsafe extern "C" fn(::core::ffi::c_uint) -> *const MYSQLND_CHARSET>,
-    pub find_charset_by_name:
-        Option<unsafe extern "C" fn(*const ::core::ffi::c_char) -> *const MYSQLND_CHARSET>,
-    pub escape_quotes: Option<
-        unsafe extern "C" fn(
-            *const MYSQLND_CHARSET,
-            *mut ::core::ffi::c_char,
-            *const ::core::ffi::c_char,
-            size_t,
-        ) -> zend_ulong,
-    >,
-    pub escape_slashes: Option<
-        unsafe extern "C" fn(
-            *const MYSQLND_CHARSET,
-            *mut ::core::ffi::c_char,
-            *const ::core::ffi::c_char,
-            size_t,
-        ) -> zend_ulong,
-    >,
-}
+pub type C2RustUnnamed_1 = php_zend_layout::C2rustunnamed1V14<MYSQLND_CHARSET>;
 #[inline]
 unsafe extern "C" fn DBG_INF_FMT(format: *const ::core::ffi::c_char, mut args: ...) {}
 #[inline]

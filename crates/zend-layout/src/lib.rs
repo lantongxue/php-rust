@@ -19034,3 +19034,101 @@ impl<LxbChar: Copy> Clone for C2rustunnamed17V23<LxbChar> {
         *self
     }
 }
+
+/// C2RustUnnamed_18 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed18V22<ZendFfiType> {
+    pub type_0: *mut ZendFfiType,
+}
+impl<ZendFfiType> Copy for C2rustunnamed18V22<ZendFfiType> {}
+impl<ZendFfiType> Clone for C2rustunnamed18V22<ZendFfiType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_19 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed19V22<Str, Hash: Copy> {
+    pub member: *mut Str,
+    pub coordinates: *mut Hash,
+}
+impl<Str, Hash: Copy> Copy for C2rustunnamed19V22<Str, Hash> {}
+impl<Str, Hash: Copy> Clone for C2rustunnamed19V22<Str, Hash> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_1 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed1V14<MysqlndCharset> {
+    pub find_charset_by_nr:
+        Option<unsafe extern "C" fn(core::ffi::c_uint) -> *const MysqlndCharset>,
+    pub find_charset_by_name:
+        Option<unsafe extern "C" fn(*const core::ffi::c_char) -> *const MysqlndCharset>,
+    pub escape_quotes: Option<
+        unsafe extern "C" fn(
+            *const MysqlndCharset,
+            *mut core::ffi::c_char,
+            *const core::ffi::c_char,
+            usize,
+        ) -> u64,
+    >,
+    pub escape_slashes: Option<
+        unsafe extern "C" fn(
+            *const MysqlndCharset,
+            *mut core::ffi::c_char,
+            *const core::ffi::c_char,
+            usize,
+        ) -> u64,
+    >,
+}
+impl<MysqlndCharset> Copy for C2rustunnamed1V14<MysqlndCharset> {}
+impl<MysqlndCharset> Clone for C2rustunnamed1V14<MysqlndCharset> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_3 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed3V13<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> {
+    pub utf_8: LxbEncodingCtxUtf8,
+    pub gb18030: LxbEncodingCtxGb18030,
+    pub lead: core::ffi::c_uint,
+    pub euc_jp: LxbEncodingCtxEucJp,
+    pub iso_2022_jp: LxbEncodingCtx2022Jp,
+}
+impl<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> Copy for C2rustunnamed3V13<LxbEncodingCtxUtf8, LxbEncodingCtxGb18030, LxbEncodingCtxEucJp, LxbEncodingCtx2022Jp> {}
+impl<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp: Copy, LxbEncodingCtx2022Jp: Copy> Clone for C2rustunnamed3V13<LxbEncodingCtxUtf8, LxbEncodingCtxGb18030, LxbEncodingCtxEucJp, LxbEncodingCtx2022Jp> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_25 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed25V10<SyscallSlong: Copy> {
+    pub ru_isrss: core::ffi::c_long,
+    pub __ru_isrss_word: SyscallSlong,
+}
+impl<SyscallSlong: Copy> Copy for C2rustunnamed25V10<SyscallSlong> {}
+impl<SyscallSlong: Copy> Clone for C2rustunnamed25V10<SyscallSlong> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_27 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed27V6<PhpOutputHandlerUserFunc, PhpOutputHandlerContextFunc: Copy> {
+    pub user: *mut PhpOutputHandlerUserFunc,
+    pub internal: PhpOutputHandlerContextFunc,
+}
+impl<PhpOutputHandlerUserFunc, PhpOutputHandlerContextFunc: Copy> Copy for C2rustunnamed27V6<PhpOutputHandlerUserFunc, PhpOutputHandlerContextFunc> {}
+impl<PhpOutputHandlerUserFunc, PhpOutputHandlerContextFunc: Copy> Clone for C2rustunnamed27V6<PhpOutputHandlerUserFunc, PhpOutputHandlerContextFunc> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

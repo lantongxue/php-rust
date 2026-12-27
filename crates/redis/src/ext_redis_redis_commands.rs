@@ -1068,12 +1068,7 @@ pub struct geoSearchOptions {
     pub shape_argc: ::core::ffi::c_int,
     pub position_argc: ::core::ffi::c_int,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_19 {
-    pub member: *mut zend_string,
-    pub coordinates: *mut HashTable,
-}
+pub type C2RustUnnamed_19 = php_zend_layout::C2rustunnamed19V22<zend_string, HashTable>;
 pub type C2RustUnnamed_20 = php_zend_layout::C2rustunnamed20V16<HashTable>;
 pub type geosearchPosition = ::core::ffi::c_uint;
 pub const GEOSEARCH_POSITION_LONLAT: geosearchPosition = 2;
