@@ -56,34 +56,11 @@ pub type timelib_posix_trans_info = _timelib_posix_trans_info;
 pub type _timelib_posix_str = php_zend_layout::TimelibPosixStr<timelib_sll, timelib_posix_trans_info>;
 pub type timelib_posix_str = _timelib_posix_str;
 pub type _timelib_tzinfo = php_zend_layout::TimelibTzinfo<C2RustUnnamed_2, C2RustUnnamed_1, ttinfo, tlinfo, tlocinfo, timelib_posix_str>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_1 {
-    pub ttisgmtcnt: uint64_t,
-    pub ttisstdcnt: uint64_t,
-    pub leapcnt: uint64_t,
-    pub timecnt: uint64_t,
-    pub typecnt: uint64_t,
-    pub charcnt: uint64_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_2 {
-    pub ttisgmtcnt: uint32_t,
-    pub ttisstdcnt: uint32_t,
-    pub leapcnt: uint32_t,
-    pub timecnt: uint32_t,
-    pub typecnt: uint32_t,
-    pub charcnt: uint32_t,
-}
+pub type C2RustUnnamed_1 = php_zend_layout::C2rustunnamed1;
+pub type C2RustUnnamed_2 = php_zend_layout::C2rustunnamed2;
 pub type timelib_tzinfo = _timelib_tzinfo;
 pub type _timelib_rel_time = php_zend_layout::TimelibRelTime<C2RustUnnamed_3, timelib_sll>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_3 {
-    pub type_0: ::core::ffi::c_uint,
-    pub amount: timelib_sll,
-}
+pub type C2RustUnnamed_3 = php_zend_layout::C2rustunnamed3<timelib_sll>;
 pub type timelib_rel_time = _timelib_rel_time;
 pub type _timelib_time = php_zend_layout::TimelibTime<timelib_sll, timelib_tzinfo, timelib_rel_time>;
 pub type timelib_time = _timelib_time;

@@ -422,40 +422,12 @@ pub union C2RustUnnamed_20 {
 }
 pub type C2RustUnnamed_21 = php_zend_layout::C2rustunnamed21;
 pub type C2RustUnnamed_22 = php_zend_layout::C2rustunnamed22<__pid_t, __uid_t, __clock_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_23 {
-    pub si_pid: __pid_t,
-    pub si_uid: __uid_t,
-    pub si_sigval: __sigval_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_24 {
-    pub si_tid: ::core::ffi::c_int,
-    pub si_overrun: ::core::ffi::c_int,
-    pub si_sigval: __sigval_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_25 {
-    pub si_pid: __pid_t,
-    pub si_uid: __uid_t,
-}
+pub type C2RustUnnamed_23 = php_zend_layout::C2rustunnamed23<__pid_t, __uid_t, __sigval_t>;
+pub type C2RustUnnamed_24 = php_zend_layout::C2rustunnamed24<__sigval_t>;
+pub type C2RustUnnamed_25 = php_zend_layout::C2rustunnamed25<__pid_t, __uid_t>;
 pub type __sighandler_t = Option<unsafe extern "C" fn(::core::ffi::c_int) -> ()>;
 pub type sigaction = php_zend_layout::Sigaction<C2RustUnnamed_26, __sigset_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_26 {
-    pub sa_handler: __sighandler_t,
-    pub sa_sigaction: Option<
-        unsafe extern "C" fn(
-            ::core::ffi::c_int,
-            *mut siginfo_t,
-            *mut ::core::ffi::c_void,
-        ) -> (),
-    >,
-}
+pub type C2RustUnnamed_26 = php_zend_layout::C2rustunnamed26<__sighandler_t, siginfo_t>;
 pub type __jmp_buf = [::core::ffi::c_long; 8];
 pub type __jmp_buf_tag = php_zend_layout::JmpBufTag;
 pub type sigjmp_buf = [__jmp_buf_tag; 1];

@@ -10412,3 +10412,110 @@ impl<Sockaddr, SockaddrAt, SockaddrAx25, SockaddrDl, SockaddrEon, SockaddrIn, So
         *self
     }
 }
+
+/// C2RustUnnamed_23 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed23<Pid, Uid, Sigval> {
+    pub si_pid: Pid,
+    pub si_uid: Uid,
+    pub si_sigval: Sigval,
+}
+impl<Pid: Copy, Uid: Copy, Sigval: Copy> Copy for C2rustunnamed23<Pid, Uid, Sigval> {}
+impl<Pid: Copy, Uid: Copy, Sigval: Copy> Clone for C2rustunnamed23<Pid, Uid, Sigval> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_24 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed24<Sigval> {
+    pub si_tid: core::ffi::c_int,
+    pub si_overrun: core::ffi::c_int,
+    pub si_sigval: Sigval,
+}
+impl<Sigval: Copy> Copy for C2rustunnamed24<Sigval> {}
+impl<Sigval: Copy> Clone for C2rustunnamed24<Sigval> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_25 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed25<Pid, Uid> {
+    pub si_pid: Pid,
+    pub si_uid: Uid,
+}
+impl<Pid: Copy, Uid: Copy> Copy for C2rustunnamed25<Pid, Uid> {}
+impl<Pid: Copy, Uid: Copy> Clone for C2rustunnamed25<Pid, Uid> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_26 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed26<Sighandler: Copy, Siginfo> {
+    pub sa_handler: Sighandler,
+    pub sa_sigaction: Option<
+        unsafe extern "C" fn(
+            core::ffi::c_int,
+            *mut Siginfo,
+            *mut core::ffi::c_void,
+        ) -> (),
+    >,
+}
+impl<Sighandler: Copy, Siginfo> Copy for C2rustunnamed26<Sighandler, Siginfo> {}
+impl<Sighandler: Copy, Siginfo> Clone for C2rustunnamed26<Sighandler, Siginfo> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_1 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed1 {
+    pub ttisgmtcnt: u64,
+    pub ttisstdcnt: u64,
+    pub leapcnt: u64,
+    pub timecnt: u64,
+    pub typecnt: u64,
+    pub charcnt: u64,
+}
+impl Copy for C2rustunnamed1 {}
+impl Clone for C2rustunnamed1 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_2 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed2 {
+    pub ttisgmtcnt: u32,
+    pub ttisstdcnt: u32,
+    pub leapcnt: u32,
+    pub timecnt: u32,
+    pub typecnt: u32,
+    pub charcnt: u32,
+}
+impl Copy for C2rustunnamed2 {}
+impl Clone for C2rustunnamed2 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_3 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed3<TimelibSll> {
+    pub type_0: core::ffi::c_uint,
+    pub amount: TimelibSll,
+}
+impl<TimelibSll: Copy> Copy for C2rustunnamed3<TimelibSll> {}
+impl<TimelibSll: Copy> Clone for C2rustunnamed3<TimelibSll> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

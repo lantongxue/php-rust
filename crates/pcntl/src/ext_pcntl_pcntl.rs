@@ -901,26 +901,9 @@ pub union C2RustUnnamed_20 {
 }
 pub type C2RustUnnamed_21 = php_zend_layout::C2rustunnamed21;
 pub type C2RustUnnamed_22 = php_zend_layout::C2rustunnamed22<__pid_t, __uid_t, __clock_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_23 {
-    pub si_pid: __pid_t,
-    pub si_uid: __uid_t,
-    pub si_sigval: __sigval_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_24 {
-    pub si_tid: ::core::ffi::c_int,
-    pub si_overrun: ::core::ffi::c_int,
-    pub si_sigval: __sigval_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_25 {
-    pub si_pid: __pid_t,
-    pub si_uid: __uid_t,
-}
+pub type C2RustUnnamed_23 = php_zend_layout::C2rustunnamed23<__pid_t, __uid_t, __sigval_t>;
+pub type C2RustUnnamed_24 = php_zend_layout::C2rustunnamed24<__sigval_t>;
+pub type C2RustUnnamed_25 = php_zend_layout::C2rustunnamed25<__pid_t, __uid_t>;
 pub type C2RustUnnamed_26 = ::core::ffi::c_int;
 pub const SI_KERNEL: C2RustUnnamed_26 = 128;
 pub const SI_USER: C2RustUnnamed_26 = 0;
