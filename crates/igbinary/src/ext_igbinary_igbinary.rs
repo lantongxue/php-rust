@@ -932,12 +932,7 @@ pub const igbinary_type_ref32: igbinary_type = 3;
 pub const igbinary_type_ref16: igbinary_type = 2;
 pub const igbinary_type_ref8: igbinary_type = 1;
 pub const igbinary_type_null: igbinary_type = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_21 {
-    pub d: ::core::ffi::c_double,
-    pub u: uint64_t,
-}
+pub type C2RustUnnamed_21 = php_zend_layout::C2rustunnamed21V12;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct igbinary_memory_manager {

@@ -1074,12 +1074,7 @@ pub struct C2RustUnnamed_19 {
     pub type_0: *mut zend_ffi_type,
     pub length: zend_long,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_20 {
-    pub tag_name: *mut zend_string,
-    pub kind: zend_ffi_type_kind,
-}
+pub type C2RustUnnamed_20 = php_zend_layout::C2rustunnamed20V12<zend_string, zend_ffi_type_kind>;
 pub type zend_ffi_type_kind = _zend_ffi_type_kind;
 pub type _zend_ffi_type_kind = ::core::ffi::c_uint;
 pub const ZEND_FFI_TYPE_STRUCT: _zend_ffi_type_kind = 18;

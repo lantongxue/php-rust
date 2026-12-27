@@ -13211,3 +13211,86 @@ impl<Un1: Copy, Un2: Copy, Un3: Copy, Un4: Copy, Un5: Copy, Un6: Copy, Un7: Copy
         *self
     }
 }
+
+/// C2RustUnnamed_18 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed18V12<Hash, ZendClassEntry> {
+    pub ctor_args: *mut Hash,
+    pub ce: *mut ZendClassEntry,
+}
+impl<Hash: Copy, ZendClassEntry> Copy for C2rustunnamed18V12<Hash, ZendClassEntry> {}
+impl<Hash: Copy, ZendClassEntry> Clone for C2rustunnamed18V12<Hash, ZendClassEntry> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_19 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed19V12<Zv, ZendObject> {
+    pub next_slot: core::ffi::c_int,
+    pub obj_ptr: [*mut ZendObject; 8],
+    pub stack_trace: [Zv; 8],
+}
+impl<Zv: Copy, ZendObject> Copy for C2rustunnamed19V12<Zv, ZendObject> {}
+impl<Zv: Copy, ZendObject> Clone for C2rustunnamed19V12<Zv, ZendObject> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_0 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed0V12<LxbCssValueColorHex: Copy, LxbCssValueColorRgba: Copy, LxbCssValueColorHsla: Copy, LxbCssValueColorLab: Copy, LxbCssValueColorLch: Copy> {
+    pub hex: LxbCssValueColorHex,
+    pub rgb: LxbCssValueColorRgba,
+    pub hsl: LxbCssValueColorHsla,
+    pub hwb: LxbCssValueColorHsla,
+    pub lab: LxbCssValueColorLab,
+    pub lch: LxbCssValueColorLch,
+}
+impl<LxbCssValueColorHex: Copy, LxbCssValueColorRgba: Copy, LxbCssValueColorHsla: Copy, LxbCssValueColorLab: Copy, LxbCssValueColorLch: Copy> Copy for C2rustunnamed0V12<LxbCssValueColorHex, LxbCssValueColorRgba, LxbCssValueColorHsla, LxbCssValueColorLab, LxbCssValueColorLch> {}
+impl<LxbCssValueColorHex: Copy, LxbCssValueColorRgba: Copy, LxbCssValueColorHsla: Copy, LxbCssValueColorLab: Copy, LxbCssValueColorLch: Copy> Clone for C2rustunnamed0V12<LxbCssValueColorHex, LxbCssValueColorRgba, LxbCssValueColorHsla, LxbCssValueColorLab, LxbCssValueColorLch> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_20 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed20V12<Str, ZendFfiTypeKind> {
+    pub tag_name: *mut Str,
+    pub kind: ZendFfiTypeKind,
+}
+impl<Str, ZendFfiTypeKind: Copy> Copy for C2rustunnamed20V12<Str, ZendFfiTypeKind> {}
+impl<Str, ZendFfiTypeKind: Copy> Clone for C2rustunnamed20V12<Str, ZendFfiTypeKind> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_21 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed21V12 {
+    pub d: core::ffi::c_double,
+    pub u: u64,
+}
+impl Copy for C2rustunnamed21V12 {}
+impl Clone for C2rustunnamed21V12 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_22 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed22V12 {
+    pub set: bool,
+    pub value: i64,
+}
+impl Copy for C2rustunnamed22V12 {}
+impl Clone for C2rustunnamed22V12 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

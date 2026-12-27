@@ -687,12 +687,7 @@ pub union C2RustUnnamed_16 {
 pub struct C2RustUnnamed_17 {
     pub fcc: zend_fcall_info_cache,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_18 {
-    pub ctor_args: *mut HashTable,
-    pub ce: *mut zend_class_entry,
-}
+pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V12<HashTable, zend_class_entry>;
 pub type pdo_fetch_type = ::core::ffi::c_uint;
 pub const PDO_FETCH_KEY_PAIR: pdo_fetch_type = 12;
 pub const PDO_FETCH_NAMED: pdo_fetch_type = 11;
