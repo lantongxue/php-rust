@@ -4363,3 +4363,44 @@ ssize_t 守卫 + tree 锚点守卫）；剩余 >=3 副本族
 mysqlnd st_* 环锚点、lxb 环锚点、已入 layout
 型参数对齐）。standard offset 下一片 3040。
 php-test 不刷新。
+
+### 第 94 轮（2026-12-27）
+5 批，无合并（主线整轮仍 R630 许可证轮，
+无 R631+ 维护提交；上次合并 15:05 CST R630），
+零落后、领先 946（docs 提交前）。
+用户定全力推进纯 Rust、主线只做必要维护。
+均匀小族续清：
+b1 zend 小族 23 型 75 处（b1e51c5a）。
+b2 lexbor html/css/dom 小族 19 型 64 处
+（77c41041）。
+b3 openssl/soap/spl 小族 29 型 87 处
+（34ec43ac；首验 E0391 conf_method_st 环、
+E0116 _php_stream_xport_param 固有 impl、
+E0391 _spl_filesystem_object 环如实记录，
+锚点恢复后重验；sync ssh 断开重试）。
+b4 date/intl/imagick/redis 小族 29 型 87 处
+（340d1d8e；首验 E0116 pdo_mysql_db_handle
+固有 impl、E0391 st_mysqli_warning 环，
+锚点恢复后重验；嵌入参数 Copy bound 补齐）。
+b5 unnamed/dom 小族 14 型 39 处（1abcb0f1；
+首验 E0391 _sdlType 环，锚点恢复后重验）。
+验证：zend-type-core 单测 239、zend-layout 15、
+lexbor-layout 2、xml-layout 1；各批 oracle 冒烟
+逐字节一致；standard offset3040 37 过/1 双边
+失败/2 跳、3080 39/1 双边失败、3120 36/4 跳、
+3160 39/1 跳、3200 39/1 跳，双边一致 Rust
+独有失败 0；php -m Rust 79 行差仅 oracle 缺
+PECL。构建 70–223 秒、等锁 0；sccache 不开。
+VPS 剩 16G、target 2.7G。
+度量（grep -raIo 出现次数）：unsafe
+90,416→90,406、extern "C" 87,394→87,384、
+*mut 415,976→415,607（下降为副本删除）；
+forbid crate 15 个，crate 总数 93。
+尚未真正纯 Rust，不假装已纯。
+下一步：全力推进一轮接一轮；批次边界合并主线
+必要维护提交（新文件补 layout 别名 + PhpStream
+ssize_t 守卫 + tree 锚点守卫）；剩余 >=3 副本族
+续清（均匀小族下一批、unnamed 下一变体、
+mysqlnd st_* 环锚点、lxb 环锚点、已入 layout
+型参数对齐）。standard offset 下一片 3240。
+php-test 不刷新。
