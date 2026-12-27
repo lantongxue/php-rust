@@ -95,12 +95,7 @@ pub struct C2RustUnnamed_3 {
     pub si_addr_lsb: ::core::ffi::c_short,
     pub _bounds: C2RustUnnamed_4,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_4 {
-    pub _addr_bnd: C2RustUnnamed_5,
-    pub _pkey: __uint32_t,
-}
+pub type C2RustUnnamed_4 = php_zend_layout::C2rustunnamed4V3<C2RustUnnamed_5, __uint32_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct C2RustUnnamed_5 {

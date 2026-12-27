@@ -11655,3 +11655,145 @@ impl Clone for C2rustunnamed22V5 {
         *self
     }
 }
+
+/// C2RustUnnamed (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamedV4<Atomic: Copy> {
+    pub lock: Atomic,
+    pub dummy: [core::ffi::c_char; 16],
+}
+impl<Atomic: Copy> Copy for C2rustunnamedV4<Atomic> {}
+impl<Atomic: Copy> Clone for C2rustunnamedV4<Atomic> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_1 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed1V4 {
+    pub _count: u32,
+    pub _flags: u32,
+}
+impl Copy for C2rustunnamed1V4 {}
+impl Clone for C2rustunnamed1V4 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_2 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed2V4<LxbCssValueColorHex: Copy, LxbCssValueColorRgba: Copy, LxbCssValueColorHsla: Copy, LxbCssValueColorLab: Copy, LxbCssValueColorLch: Copy> {
+    pub hex: LxbCssValueColorHex,
+    pub rgb: LxbCssValueColorRgba,
+    pub hsl: LxbCssValueColorHsla,
+    pub hwb: LxbCssValueColorHsla,
+    pub lab: LxbCssValueColorLab,
+    pub lch: LxbCssValueColorLch,
+}
+impl<LxbCssValueColorHex: Copy, LxbCssValueColorRgba: Copy, LxbCssValueColorHsla: Copy, LxbCssValueColorLab: Copy, LxbCssValueColorLch: Copy> Copy for C2rustunnamed2V4<LxbCssValueColorHex, LxbCssValueColorRgba, LxbCssValueColorHsla, LxbCssValueColorLab, LxbCssValueColorLch> {}
+impl<LxbCssValueColorHex: Copy, LxbCssValueColorRgba: Copy, LxbCssValueColorHsla: Copy, LxbCssValueColorLab: Copy, LxbCssValueColorLch: Copy> Clone for C2rustunnamed2V4<LxbCssValueColorHex, LxbCssValueColorRgba, LxbCssValueColorHsla, LxbCssValueColorLab, LxbCssValueColorLch> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_3 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed3V3<LxbCssValueNumber: Copy, LxbCssValuePercentage: Copy> {
+    pub number: LxbCssValueNumber,
+    pub percentage: LxbCssValuePercentage,
+}
+impl<LxbCssValueNumber: Copy, LxbCssValuePercentage: Copy> Copy for C2rustunnamed3V3<LxbCssValueNumber, LxbCssValuePercentage> {}
+impl<LxbCssValueNumber: Copy, LxbCssValuePercentage: Copy> Clone for C2rustunnamed3V3<LxbCssValueNumber, LxbCssValuePercentage> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_23 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed23V4<XdebugBaseGlobals, XdebugCoverageGlobals, XdebugDebuggerGlobals, XdebugDevelopGlobals, XdebugGcStatsGlobals, XdebugLibraryGlobals, XdebugProfilerGlobals, XdebugTracingGlobals> {
+    pub base: XdebugBaseGlobals,
+    pub coverage: XdebugCoverageGlobals,
+    pub debugger: XdebugDebuggerGlobals,
+    pub develop: XdebugDevelopGlobals,
+    pub gc_stats: XdebugGcStatsGlobals,
+    pub library: XdebugLibraryGlobals,
+    pub profiler: XdebugProfilerGlobals,
+    pub tracing: XdebugTracingGlobals,
+}
+impl<XdebugBaseGlobals: Copy, XdebugCoverageGlobals: Copy, XdebugDebuggerGlobals: Copy, XdebugDevelopGlobals: Copy, XdebugGcStatsGlobals: Copy, XdebugLibraryGlobals: Copy, XdebugProfilerGlobals: Copy, XdebugTracingGlobals: Copy> Copy for C2rustunnamed23V4<XdebugBaseGlobals, XdebugCoverageGlobals, XdebugDebuggerGlobals, XdebugDevelopGlobals, XdebugGcStatsGlobals, XdebugLibraryGlobals, XdebugProfilerGlobals, XdebugTracingGlobals> {}
+impl<XdebugBaseGlobals: Copy, XdebugCoverageGlobals: Copy, XdebugDebuggerGlobals: Copy, XdebugDevelopGlobals: Copy, XdebugGcStatsGlobals: Copy, XdebugLibraryGlobals: Copy, XdebugProfilerGlobals: Copy, XdebugTracingGlobals: Copy> Clone for C2rustunnamed23V4<XdebugBaseGlobals, XdebugCoverageGlobals, XdebugDebuggerGlobals, XdebugDevelopGlobals, XdebugGcStatsGlobals, XdebugLibraryGlobals, XdebugProfilerGlobals, XdebugTracingGlobals> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_24 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed24V3<Pid, Uid, Sigval> {
+    pub si_pid: Pid,
+    pub si_uid: Uid,
+    pub si_sigval: Sigval,
+}
+impl<Pid: Copy, Uid: Copy, Sigval: Copy> Copy for C2rustunnamed24V3<Pid, Uid, Sigval> {}
+impl<Pid: Copy, Uid: Copy, Sigval: Copy> Clone for C2rustunnamed24V3<Pid, Uid, Sigval> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_4 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed4V3<Un: Copy, Uint32: Copy> {
+    pub _addr_bnd: Un,
+    pub _pkey: Uint32,
+}
+impl<Un: Copy, Uint32: Copy> Copy for C2rustunnamed4V3<Un, Uint32> {}
+impl<Un: Copy, Uint32: Copy> Clone for C2rustunnamed4V3<Un, Uint32> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_5 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed5V2<LxbCssValueNumber: Copy, LxbCssValueLength: Copy, LxbCssValuePercentage: Copy> {
+    pub number: LxbCssValueNumber,
+    pub length: LxbCssValueLength,
+    pub percentage: LxbCssValuePercentage,
+}
+impl<LxbCssValueNumber: Copy, LxbCssValueLength: Copy, LxbCssValuePercentage: Copy> Copy for C2rustunnamed5V2<LxbCssValueNumber, LxbCssValueLength, LxbCssValuePercentage> {}
+impl<LxbCssValueNumber: Copy, LxbCssValueLength: Copy, LxbCssValuePercentage: Copy> Clone for C2rustunnamed5V2<LxbCssValueNumber, LxbCssValueLength, LxbCssValuePercentage> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_6 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed6V2<LxbCssValueLength: Copy, LxbCssValuePercentage: Copy> {
+    pub length: LxbCssValueLength,
+    pub percentage: LxbCssValuePercentage,
+}
+impl<LxbCssValueLength: Copy, LxbCssValuePercentage: Copy> Copy for C2rustunnamed6V2<LxbCssValueLength, LxbCssValuePercentage> {}
+impl<LxbCssValueLength: Copy, LxbCssValuePercentage: Copy> Clone for C2rustunnamed6V2<LxbCssValueLength, LxbCssValuePercentage> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_7 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed7V2<LxbCssFontFamilyType: Copy, LexborStr: Copy> {
+    pub type_0: LxbCssFontFamilyType,
+    pub str_0: LexborStr,
+}
+impl<LxbCssFontFamilyType: Copy, LexborStr: Copy> Copy for C2rustunnamed7V2<LxbCssFontFamilyType, LexborStr> {}
+impl<LxbCssFontFamilyType: Copy, LexborStr: Copy> Clone for C2rustunnamed7V2<LxbCssFontFamilyType, LexborStr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

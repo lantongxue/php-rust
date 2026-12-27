@@ -914,13 +914,7 @@ pub union C2RustUnnamed_21 {
 }
 pub type C2RustUnnamed_22 = php_zend_layout::C2rustunnamed22V5;
 pub type C2RustUnnamed_23 = php_zend_layout::C2rustunnamed23V3<__pid_t, __uid_t, __clock_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_24 {
-    pub si_pid: __pid_t,
-    pub si_uid: __uid_t,
-    pub si_sigval: __sigval_t,
-}
+pub type C2RustUnnamed_24 = php_zend_layout::C2rustunnamed24V3<__pid_t, __uid_t, __sigval_t>;
 pub type C2RustUnnamed_25 = php_zend_layout::C2rustunnamed25V2<__sigval_t>;
 pub type C2RustUnnamed_26 = php_zend_layout::C2rustunnamed26V2<__pid_t, __uid_t>;
 pub type __sighandler_t = Option<unsafe extern "C" fn(::core::ffi::c_int) -> ()>;

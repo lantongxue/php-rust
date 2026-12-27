@@ -592,24 +592,10 @@ pub union C2RustUnnamed_1 {
 pub type lxb_css_property_text_decoration_t = php_lexbor_layout::LxbCssPropertyTextDecoration<lxb_css_property_text_decoration_line_t, lxb_css_property_text_decoration_style_t, lxb_css_property_text_decoration_color_t>;
 pub type lxb_css_value_color_t = lxb_css_property_text_decoration_color_t;
 pub type lxb_css_property_text_decoration_color_t = php_lexbor_layout::LxbCssPropertyTextDecorationColor<C2RustUnnamed_2, lxb_css_value_type_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_2 {
-    pub hex: lxb_css_value_color_hex_t,
-    pub rgb: lxb_css_value_color_rgba_t,
-    pub hsl: lxb_css_value_color_hsla_t,
-    pub hwb: lxb_css_value_color_hsla_t,
-    pub lab: lxb_css_value_color_lab_t,
-    pub lch: lxb_css_value_color_lch_t,
-}
+pub type C2RustUnnamed_2 = php_zend_layout::C2rustunnamed2V4<lxb_css_value_color_hex_t, lxb_css_value_color_rgba_t, lxb_css_value_color_hsla_t, lxb_css_value_color_lab_t, lxb_css_value_color_lch_t>;
 pub type lxb_css_value_color_lch_t = php_lexbor_layout::LxbCssValueColorLch<lxb_css_value_number_percentage_t, lxb_css_value_hue_t>;
 pub type lxb_css_value_number_percentage_t = php_lexbor_layout::LxbCssValueNumberPercentage<C2RustUnnamed_3, lxb_css_value_type_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_3 {
-    pub number: lxb_css_value_number_t,
-    pub percentage: lxb_css_value_percentage_t,
-}
+pub type C2RustUnnamed_3 = php_zend_layout::C2rustunnamed3V3<lxb_css_value_number_t, lxb_css_value_percentage_t>;
 pub type lxb_css_value_number_t = lxb_css_value_percentage_t;
 pub type lxb_css_value_percentage_t = php_lexbor_layout::LxbCssValuePercentage;
 pub type lxb_css_value_type_t = ::core::ffi::c_uint;
@@ -663,25 +649,14 @@ pub type lxb_css_value_integer_type_t = lxb_css_property_z_index_t;
 pub type lxb_css_property_z_index_t = php_lexbor_layout::LxbCssPropertyZIndex<lxb_css_value_type_t, lxb_css_value_integer_t>;
 pub type lxb_css_value_number_length_percentage_t = lxb_css_property_line_height_t;
 pub type lxb_css_property_line_height_t = php_lexbor_layout::LxbCssPropertyLineHeight<C2RustUnnamed_5, lxb_css_value_type_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_5 {
-    pub number: lxb_css_value_number_t,
-    pub length: lxb_css_value_length_t,
-    pub percentage: lxb_css_value_percentage_t,
-}
+pub type C2RustUnnamed_5 = php_zend_layout::C2rustunnamed5V2<lxb_css_value_number_t, lxb_css_value_length_t, lxb_css_value_percentage_t>;
 pub type lxb_css_value_length_t = php_lexbor_layout::LxbCssValueLength<lxb_css_unit_t>;
 pub type lxb_css_unit_t = ::core::ffi::c_uint;
 pub const LXB_CSS_UNIT__LAST_ENTRY: lxb_css_unit_t = 34;
 pub const LXB_CSS_UNIT__UNDEF: lxb_css_unit_t = 0;
 pub type lxb_css_value_length_percentage_t = lxb_css_property_baseline_shift_t;
 pub type lxb_css_property_baseline_shift_t = php_lexbor_layout::LxbCssPropertyBaselineShift<C2RustUnnamed_6, lxb_css_value_type_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_6 {
-    pub length: lxb_css_value_length_t,
-    pub percentage: lxb_css_value_percentage_t,
-}
+pub type C2RustUnnamed_6 = php_zend_layout::C2rustunnamed6V2<lxb_css_value_length_t, lxb_css_value_percentage_t>;
 pub type lxb_css_property_alignment_baseline_t = php_lexbor_layout::LxbCssPropertyAlignmentBaseline<lxb_css_alignment_baseline_type_t>;
 pub type lxb_css_alignment_baseline_type_t = ::core::ffi::c_uint;
 pub type lxb_css_property_baseline_source_t = php_lexbor_layout::LxbCssPropertyBaselineSource<lxb_css_baseline_source_type_t>;
@@ -732,12 +707,7 @@ pub type lxb_css_property_font_weight_t = lxb_css_value_number_type_t;
 pub type lxb_css_property_font_family_t = php_lexbor_layout::LxbCssPropertyFontFamily<lxb_css_property_family_name_t>;
 pub type lxb_css_property_family_name_t = lxb_css_property_family_name;
 pub type lxb_css_property_family_name = php_lexbor_layout::LxbCssPropertyFamilyName<C2RustUnnamed_7>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_7 {
-    pub type_0: lxb_css_font_family_type_t,
-    pub str_0: lexbor_str_t,
-}
+pub type C2RustUnnamed_7 = php_zend_layout::C2rustunnamed7V2<lxb_css_font_family_type_t, lexbor_str_t>;
 pub type lxb_css_font_family_type_t = ::core::ffi::c_uint;
 pub type lxb_css_property_hanging_punctuation_t = php_lexbor_layout::LxbCssPropertyHangingPunctuation<lxb_css_hanging_punctuation_type_t>;
 pub type lxb_css_hanging_punctuation_type_t = ::core::ffi::c_uint;
