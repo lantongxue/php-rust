@@ -21481,3 +21481,47 @@ impl<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp:
         *self
     }
 }
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed16V51 {
+    pub poison_alloc: bool,
+    pub poison_alloc_value: u8,
+    pub poison_free: bool,
+    pub poison_free_value: u8,
+    pub padding: u8,
+    pub check_freelists_on_shutdown: bool,
+}
+impl Copy for C2rustunnamed16V51 {}
+impl Clone for C2rustunnamed16V51 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed17V50<Hash: Copy, Generator> {
+    pub ht: *mut Hash,
+    pub single: *mut Generator,
+}
+impl<Hash: Copy, Generator> Copy for C2rustunnamed17V50<Hash, Generator> {}
+impl<Hash: Copy, Generator> Clone for C2rustunnamed17V50<Hash, Generator> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_3 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed3V25<LxbCssValueNumber: Copy, LxbCssValueLength: Copy, LxbCssValuePercentage: Copy> {
+    pub number: LxbCssValueNumber,
+    pub length: LxbCssValueLength,
+    pub percentage: LxbCssValuePercentage,
+}
+impl<LxbCssValueNumber: Copy, LxbCssValueLength: Copy, LxbCssValuePercentage: Copy> Copy for C2rustunnamed3V25<LxbCssValueNumber, LxbCssValueLength, LxbCssValuePercentage> {}
+impl<LxbCssValueNumber: Copy, LxbCssValueLength: Copy, LxbCssValuePercentage: Copy> Clone for C2rustunnamed3V25<LxbCssValueNumber, LxbCssValueLength, LxbCssValuePercentage> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

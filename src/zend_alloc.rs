@@ -525,16 +525,7 @@ pub struct _zend_mm_heap {
 }
 pub type zend_random_bytes_insecure_state = php_zend_layout::ZendRandomBytesInsecureState<zend_max_align_t>;
 pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V41<C2RustUnnamed_16, HashTable>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_16 {
-    pub poison_alloc: bool,
-    pub poison_alloc_value: uint8_t,
-    pub poison_free: bool,
-    pub poison_free_value: uint8_t,
-    pub padding: uint8_t,
-    pub check_freelists_on_shutdown: bool,
-}
+pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V51;
 pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V49;
 pub type zend_mm_chunk = _zend_mm_chunk;
 #[derive(Copy, Clone)]

@@ -112,13 +112,7 @@ pub struct lxb_css_value_number_length_percentage_t {
     pub type_0: lxb_css_value_type_t,
     pub u: C2RustUnnamed_3,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_3 {
-    pub number: lxb_css_value_number_t,
-    pub length: lxb_css_value_length_t,
-    pub percentage: lxb_css_value_percentage_t,
-}
+pub type C2RustUnnamed_3 = php_zend_layout::C2rustunnamed3V25<lxb_css_value_number_t, lxb_css_value_length_t, lxb_css_value_percentage_t>;
 pub type lxb_css_value_length_t = php_lexbor_layout::LxbCssValueLength<lxb_css_unit_t>;
 pub type lxb_css_unit_t = ::core::ffi::c_uint;
 pub const LXB_CSS_UNIT__LAST_ENTRY: lxb_css_unit_t = 34;
