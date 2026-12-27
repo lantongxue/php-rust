@@ -890,12 +890,7 @@ pub struct C2RustUnnamed_18 {
     pub zchildren: zval,
     pub zcache: zval,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_19 {
-    pub offset: zend_long,
-    pub count: zend_long,
-}
+pub type C2RustUnnamed_19 = php_zend_layout::C2rustunnamed19V24;
 pub type dual_it_type = ::core::ffi::c_int;
 pub const DIT_Unknown: dual_it_type = -1;
 pub const DIT_RecursiveCallbackFilterIterator: dual_it_type = 11;

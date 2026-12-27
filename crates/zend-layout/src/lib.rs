@@ -19265,3 +19265,89 @@ impl<Sighandler: Copy, Siginfo> Clone for C2rustunnamed27V7<Sighandler, Siginfo>
         *self
     }
 }
+
+/// C2RustUnnamed_15 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed15V26<LxbCssSyntaxCbBase, LxbCssSyntaxCbListRules, LxbCssSyntaxCbAtRule, LxbCssSyntaxCbQualifiedRule, LxbCssSyntaxCbComponents, LxbCssSyntaxCbDeclarations, LxbCssSyntaxCbFunction, LxbCssSyntaxCbBlock, LxbCssSyntaxCbPipe> {
+    pub cb: *const LxbCssSyntaxCbBase,
+    pub list_rules: *const LxbCssSyntaxCbListRules,
+    pub at_rule: *const LxbCssSyntaxCbAtRule,
+    pub qualified_rule: *const LxbCssSyntaxCbQualifiedRule,
+    pub components: *const LxbCssSyntaxCbComponents,
+    pub declarations: *const LxbCssSyntaxCbDeclarations,
+    pub func: *const LxbCssSyntaxCbFunction,
+    pub block: *const LxbCssSyntaxCbBlock,
+    pub pipe: *const LxbCssSyntaxCbPipe,
+    pub user: *mut core::ffi::c_void,
+}
+impl<LxbCssSyntaxCbBase, LxbCssSyntaxCbListRules, LxbCssSyntaxCbAtRule, LxbCssSyntaxCbQualifiedRule, LxbCssSyntaxCbComponents, LxbCssSyntaxCbDeclarations, LxbCssSyntaxCbFunction, LxbCssSyntaxCbBlock, LxbCssSyntaxCbPipe> Copy for C2rustunnamed15V26<LxbCssSyntaxCbBase, LxbCssSyntaxCbListRules, LxbCssSyntaxCbAtRule, LxbCssSyntaxCbQualifiedRule, LxbCssSyntaxCbComponents, LxbCssSyntaxCbDeclarations, LxbCssSyntaxCbFunction, LxbCssSyntaxCbBlock, LxbCssSyntaxCbPipe> {}
+impl<LxbCssSyntaxCbBase, LxbCssSyntaxCbListRules, LxbCssSyntaxCbAtRule, LxbCssSyntaxCbQualifiedRule, LxbCssSyntaxCbComponents, LxbCssSyntaxCbDeclarations, LxbCssSyntaxCbFunction, LxbCssSyntaxCbBlock, LxbCssSyntaxCbPipe> Clone for C2rustunnamed15V26<LxbCssSyntaxCbBase, LxbCssSyntaxCbListRules, LxbCssSyntaxCbAtRule, LxbCssSyntaxCbQualifiedRule, LxbCssSyntaxCbComponents, LxbCssSyntaxCbDeclarations, LxbCssSyntaxCbFunction, LxbCssSyntaxCbBlock, LxbCssSyntaxCbPipe> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed16V26<XdebugBaseGlobals, XdebugCoverageGlobals, XdebugDebuggerGlobals, XdebugDevelopGlobals, XdebugGcStatsGlobals, XdebugLibraryGlobals, XdebugProfilerGlobals, XdebugTracingGlobals> {
+    pub base: XdebugBaseGlobals,
+    pub coverage: XdebugCoverageGlobals,
+    pub debugger: XdebugDebuggerGlobals,
+    pub develop: XdebugDevelopGlobals,
+    pub gc_stats: XdebugGcStatsGlobals,
+    pub library: XdebugLibraryGlobals,
+    pub profiler: XdebugProfilerGlobals,
+    pub tracing: XdebugTracingGlobals,
+}
+impl<XdebugBaseGlobals: Copy, XdebugCoverageGlobals: Copy, XdebugDebuggerGlobals: Copy, XdebugDevelopGlobals: Copy, XdebugGcStatsGlobals: Copy, XdebugLibraryGlobals: Copy, XdebugProfilerGlobals: Copy, XdebugTracingGlobals: Copy> Copy for C2rustunnamed16V26<XdebugBaseGlobals, XdebugCoverageGlobals, XdebugDebuggerGlobals, XdebugDevelopGlobals, XdebugGcStatsGlobals, XdebugLibraryGlobals, XdebugProfilerGlobals, XdebugTracingGlobals> {}
+impl<XdebugBaseGlobals: Copy, XdebugCoverageGlobals: Copy, XdebugDebuggerGlobals: Copy, XdebugDevelopGlobals: Copy, XdebugGcStatsGlobals: Copy, XdebugLibraryGlobals: Copy, XdebugProfilerGlobals: Copy, XdebugTracingGlobals: Copy> Clone for C2rustunnamed16V26<XdebugBaseGlobals, XdebugCoverageGlobals, XdebugDebuggerGlobals, XdebugDevelopGlobals, XdebugGcStatsGlobals, XdebugLibraryGlobals, XdebugProfilerGlobals, XdebugTracingGlobals> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed17V25 {
+    pub val: [core::ffi::c_char; 35],
+    pub align: core::ffi::c_double,
+}
+impl Copy for C2rustunnamed17V25 {}
+impl Clone for C2rustunnamed17V25 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_18 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed18V24<Zv> {
+    pub ps_open: Zv,
+    pub ps_close: Zv,
+    pub ps_read: Zv,
+    pub ps_write: Zv,
+    pub ps_destroy: Zv,
+    pub ps_gc: Zv,
+    pub ps_create_sid: Zv,
+    pub ps_validate_sid: Zv,
+    pub ps_update_timestamp: Zv,
+}
+impl<Zv: Copy> Copy for C2rustunnamed18V24<Zv> {}
+impl<Zv: Copy> Clone for C2rustunnamed18V24<Zv> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_19 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed19V24 {
+    pub offset: i64,
+    pub count: i64,
+}
+impl Copy for C2rustunnamed19V24 {}
+impl Clone for C2rustunnamed19V24 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
