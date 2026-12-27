@@ -511,11 +511,7 @@ pub struct _php_curlsh {
     pub err: C2RustUnnamed_16,
     pub std: zend_object,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_16 {
-    pub no: ::core::ffi::c_int,
-}
+pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V15;
 pub type php_curlsh = _php_curlsh;
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

@@ -424,12 +424,7 @@ pub type xdebug_hash_apply_sorter_t = Option<
 pub type _xdebug_hash = php_zend_layout::XdebugHash<xdebug_llist>;
 pub type xdebug_hash = _xdebug_hash;
 pub type _xdebug_hash_key = php_zend_layout::XdebugHashKey<C2RustUnnamed_15>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_15 {
-    pub str_0: C2RustUnnamed_16,
-    pub num: ::core::ffi::c_ulong,
-}
+pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V15<C2RustUnnamed_16>;
 pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V13;
 pub type xdebug_hash_key = _xdebug_hash_key;
 pub type _xdebug_hash_element = php_zend_layout::XdebugHashElement<xdebug_hash_key>;

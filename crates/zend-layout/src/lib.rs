@@ -13694,3 +13694,40 @@ impl<SyscallSlong: Copy> Clone for C2rustunnamed22V14<SyscallSlong> {
         *self
     }
 }
+
+/// C2RustUnnamed_15 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed15V15<Un: Copy> {
+    pub str_0: Un,
+    pub num: core::ffi::c_ulong,
+}
+impl<Un: Copy> Copy for C2rustunnamed15V15<Un> {}
+impl<Un: Copy> Clone for C2rustunnamed15V15<Un> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed16V15 {
+    pub no: core::ffi::c_int,
+}
+impl Copy for C2rustunnamed16V15 {}
+impl Clone for C2rustunnamed16V15 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed17V15<ZendFcallInfoCache> {
+    pub fcc: ZendFcallInfoCache,
+}
+impl<ZendFcallInfoCache: Copy> Copy for C2rustunnamed17V15<ZendFcallInfoCache> {}
+impl<ZendFcallInfoCache: Copy> Clone for C2rustunnamed17V15<ZendFcallInfoCache> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
