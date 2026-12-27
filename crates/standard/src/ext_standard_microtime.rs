@@ -447,12 +447,7 @@ pub struct rusage {
     pub c2rust_unnamed_12: C2RustUnnamed_15,
 }
 pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V39<__syscall_slong_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_16 {
-    pub ru_nvcsw: ::core::ffi::c_long,
-    pub __ru_nvcsw_word: __syscall_slong_t,
-}
+pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V49<__syscall_slong_t>;
 pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V45<__syscall_slong_t>;
 pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V33<__syscall_slong_t>;
 pub type C2RustUnnamed_19 = php_zend_layout::C2rustunnamed19V26<__syscall_slong_t>;

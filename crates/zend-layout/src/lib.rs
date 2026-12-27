@@ -21405,3 +21405,29 @@ impl<XdebugBaseGlobals: Copy, XdebugCoverageGlobals: Copy, XdebugDebuggerGlobals
         *self
     }
 }
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed16V49<SyscallSlong: Copy> {
+    pub ru_nvcsw: core::ffi::c_long,
+    pub __ru_nvcsw_word: SyscallSlong,
+}
+impl<SyscallSlong: Copy> Copy for C2rustunnamed16V49<SyscallSlong> {}
+impl<SyscallSlong: Copy> Clone for C2rustunnamed16V49<SyscallSlong> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed17V48 {
+    pub local_path: *mut XdebugStr,
+    pub line_ranges: *mut XdebugVector,
+}
+impl Copy for C2rustunnamed17V48 {}
+impl Clone for C2rustunnamed17V48 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

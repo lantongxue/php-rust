@@ -448,12 +448,7 @@ pub type xdebug_path = _xdebug_path;
 pub type _xdebug_path_info = php_zend_layout::XdebugPathInfo<xdebug_hash, xdebug_path>;
 pub type xdebug_path_info = _xdebug_path_info;
 pub type xdebug_path_mapping = php_zend_layout::XdebugPathMapping<C2RustUnnamed_17>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_17 {
-    pub local_path: *mut xdebug_str,
-    pub line_ranges: *mut xdebug_vector,
-}
+pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V48;
 pub type xdebug_path_maps = php_zend_layout::XdebugPathMaps<xdebug_hash>;
 pub type xdebug_library_globals_t = _xdebug_library_globals_t;
 pub type _xdebug_library_globals_t = php_zend_layout::XdebugLibraryGlobals<zval, HashTable, zend_execute_data, FILE, xdebug_hash, xdebug_llist, xdebug_path_maps, function_stack_entry, user_opcode_handler_t>;
