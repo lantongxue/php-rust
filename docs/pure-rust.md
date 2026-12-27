@@ -3970,3 +3970,41 @@ layout 别名 + PhpStream ssize_t 守卫 + tree 锚点
 lxb_css/html/dom、pcre2、sockaddr 等）/
 _zend_object_handlers 锚点评估（519 锚点，
 须 ZendObject 签名改造）。standard offset 下一片 800。
+
+### 第 83 轮（2026-12-27）
+5 批、无合并（主线整轮仍 R629，无 R630+ 可合），
+远端 head 73440ab9（docs 提交前），零落后、领先 880。
+_zend_object_handlers 锚点互换试点（src 67 TU）：
+handlers 别名化 + _zend_object 真定义，E0391 环
+class_entry→handlers→clone_obj_with→class_entry，
+互换不可行（须 class_entry 名义化），已回退登记；
+mysqlnd st_* 19 型已有 layout 型参数不匹配且成环，
+整批回退锚点保留。
+b1 misc 布局族（556c027b）；pdo_dbh/stmt、
+RedisSock 环锚点；RedisCmdCtx Copy bound 修复。
+b2 lexbor encoding/css/dom 176 处（af54beea）；
+lxb_css_rule 自引用参数改名 Next 后仍环、锚点保留。
+b3 sockaddr/pcre2/misc 185 处（85b630ef）；
+accel_hash 注释词误作泛型参数、锚点+删 layout 块；
+st_mysqlnd_debug 环锚点。
+b4 xml xpath/parser 66 处（9af8c6ff）；
+_xmlXPathContext 环锚点。
+b5 misc6 164 处（73440ab9）；
+_php_output_buffer 固有 impl 锚点。
+验证：zend-type-core 单测 239、zend-layout 15、
+lexbor-layout 2、xml-layout 1；各批 oracle 冒烟
+逐字节一致；standard offset800 40 过、840 40 过、
+880 40 过、920 27 过/13 跳、960 21 过/19 跳，
+双边一致 Rust 独有失败 0；
+php -m Rust 79 行差仅 oracle 缺 PECL。
+构建 91–239 秒、等锁 0（validate 轮询等待含
+主线占用时段）；sccache 不开。VPS 剩 16G、target 2.5G。
+度量（grep -raIo 出现次数）：unsafe 90,715→90,579、
+extern "C" 87,693→87,557、*mut 418,688→417,969
+（下降为副本删除）；forbid crate 15 个，
+crate 总数 93。尚未真正纯 Rust，不假装已纯。
+下一步：批次边界合并 R630+（已到期；新文件补
+layout 别名 + PhpStream ssize_t 守卫 + tree 锚点
+守卫）；剩余 >=3 副本族续清（unnamed 移位组
+约 1,100、已入 layout 型参数对齐评估）。
+standard offset 下一片 1000。
