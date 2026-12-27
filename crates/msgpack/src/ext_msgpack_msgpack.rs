@@ -691,12 +691,7 @@ pub const MSGPACK_CS_UINT_64: C2RustUnnamed_19 = 15;
 pub const MSGPACK_CS_UINT_32: C2RustUnnamed_19 = 14;
 pub const MSGPACK_CS_UINT_16: C2RustUnnamed_19 = 13;
 pub const MSGPACK_CS_UINT_8: C2RustUnnamed_19 = 12;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_17 {
-    pub i: uint64_t,
-    pub f: ::core::ffi::c_double,
-}
+pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V33;
 pub const MSGPACK_CS_DOUBLE: C2RustUnnamed_19 = 11;
 pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V26;
 pub const MSGPACK_CS_FLOAT: C2RustUnnamed_19 = 10;

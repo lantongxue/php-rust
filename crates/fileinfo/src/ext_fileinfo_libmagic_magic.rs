@@ -477,12 +477,7 @@ pub type _php_stream_ops = php_zend_layout::PhpStreamOps<zval, zend_resource, ze
 pub type VALUETYPE = php_zend_layout::Valuetype;
 pub type magic = php_zend_layout::Magic<C2RustUnnamed_15, VALUETYPE>;
 pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V33<C2RustUnnamed_16>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_16 {
-    pub _count: uint32_t,
-    pub _flags: uint32_t,
-}
+pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V34;
 pub type mlist = php_zend_layout::Mlist<magic>;
 pub type level_info = php_zend_layout::LevelInfo;
 pub type cont = php_zend_layout::Cont<level_info>;

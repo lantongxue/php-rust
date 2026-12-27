@@ -20425,3 +20425,56 @@ impl<Un1: Copy, Un2: Copy> Clone for C2rustunnamed15V34<Un1, Un2> {
         *self
     }
 }
+
+/// C2RustUnnamed_15 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed15V35<PharZipExtraFieldHeader: Copy, PharZipUnix3: Copy, PharZipUnixTime: Copy> {
+    pub header: PharZipExtraFieldHeader,
+    pub unix3: PharZipUnix3,
+    pub time: PharZipUnixTime,
+}
+impl<PharZipExtraFieldHeader: Copy, PharZipUnix3: Copy, PharZipUnixTime: Copy> Copy for C2rustunnamed15V35<PharZipExtraFieldHeader, PharZipUnix3, PharZipUnixTime> {}
+impl<PharZipExtraFieldHeader: Copy, PharZipUnix3: Copy, PharZipUnixTime: Copy> Clone for C2rustunnamed15V35<PharZipExtraFieldHeader, PharZipUnix3, PharZipUnixTime> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed16V34 {
+    pub _count: u32,
+    pub _flags: u32,
+}
+impl Copy for C2rustunnamed16V34 {}
+impl Clone for C2rustunnamed16V34 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed17V33 {
+    pub i: u64,
+    pub f: core::ffi::c_double,
+}
+impl Copy for C2rustunnamed17V33 {}
+impl Clone for C2rustunnamed17V33 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_18 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed18V33<SyscallSlong: Copy> {
+    pub ru_msgrcv: core::ffi::c_long,
+    pub __ru_msgrcv_word: SyscallSlong,
+}
+impl<SyscallSlong: Copy> Copy for C2rustunnamed18V33<SyscallSlong> {}
+impl<SyscallSlong: Copy> Clone for C2rustunnamed18V33<SyscallSlong> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
