@@ -25118,3 +25118,46 @@ Round 629 (2026-12-27): release preparation close-out
   refreshed. Push scope: README.md, NOTES.md only.
   Queue: release decisions (version/tag, channel) for
   the user; performance and pure-Rust lines continue.
+
+Round 630 (2026-12-27): license completion (user: rank by
+impact, no need to ask; no code change)
+- Audit vs upstream checkouts: root had no LICENSE text and
+  README no acknowledgment; Cargo license fields were wrong
+  for several crates. Fixed: msgpack PHP-3.01 -> BSD-3-Clause
+  (advect), uriparser -> BSD-3-Clause, lexbor x5 ->
+  Apache-2.0, date -> PHP-3.01 AND MIT (timelib), root ->
+  PHP-3.01 AND Zend-2.0. Confirmed correct: redis/apcu/
+  imagick/event PHP-3.01, igbinary BSD-3-Clause, xdebug
+  Xdebug-1.03. cargo metadata parses all SPDX expressions.
+- Added LICENSE (PHP License 3.01 full text from php-src)
+  and LICENSES/ with Zend-2.0, Apache-2.0 (+lexbor NOTICE),
+  MIT-timelib, BSD-3-Clause igbinary/msgpack/uriparser,
+  Xdebug-1.03 full texts. README gains a license section
+  with the clause 6 acknowledgment verbatim ("This product
+  includes PHP software, freely available from
+  <http://www.php.net/software/>") and a no-endorsement note.
+- Clause 4 naming: derived products may not contain "PHP"
+  in the name without prior written permission from
+  group@php.net; "php-rust" literally contains it. Whether a
+  mechanical translation is a derived product under that
+  clause is not decided here (no legal conclusion). A
+  permission-request email is drafted locally only
+  (tmp/r630/, not sent, not pushed); naming unchanged.
+  Release decisions still open: version/tag, channel,
+  naming permission. Push scope this round includes LICENSE
+  and LICENSES/ as release necessities, an exception to the
+  Rust-plus-README/NOTES-only rule, plus Cargo.toml files.
+- Sync first refused (pure line r84b1 building on VPS),
+  retried after it finished; VPS tree verified to hold
+  LICENSE and corrected Cargo fields before validating.
+- Validate r630 full (lock wait 0): build-php 7s, local
+  tests first run 1255/1258 (A 827/830, B 339/339 md5
+  81f9e1ac unchanged, small 89/89; 3 fails cli-server
+  wording, enchant provider order, reflection -- known
+  list, R65 flake absent this run), phpt 19 chunks 1366s
+  merge 22765/22804 oracle 20879/376/1510 rust 20875/380
+  rust-only 9 same list in/out empty vs r629, oracle-only
+  5, both-fail 371. VPS disk 14G/39G free. Scanner A 830,
+  B 339 unchanged. php-test not refreshed. Queue:
+  performance optimisation continues; release decisions
+  (tag, channel, naming permission) for the user.
