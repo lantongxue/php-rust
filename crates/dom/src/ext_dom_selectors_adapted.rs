@@ -448,14 +448,7 @@ pub type lexbor_mem = php_lexbor_layout::LexborMem;
 pub type lexbor_mem_chunk_t = lexbor_mem_chunk;
 pub type lexbor_mem_chunk = php_lexbor_layout::LexborMemChunk;
 pub type lexbor_str_t = php_lexbor_layout::LexborStr;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_memory {
-    pub objs: *mut lexbor_dobject_t,
-    pub mraw: *mut lexbor_mraw_t,
-    pub tree: *mut lexbor_mraw_t,
-    pub ref_count: size_t,
-}
+pub type lxb_css_memory = php_lexbor_layout::LxbCssMemory<lexbor_dobject_t, lexbor_mraw_t>;
 pub type lxb_css_memory_t = lxb_css_memory;
 pub type lxb_css_selector_combinator_t = ::core::ffi::c_uint;
 pub const LXB_CSS_SELECTOR_COMBINATOR__LAST_ENTRY: lxb_css_selector_combinator_t = 6;
@@ -491,25 +484,9 @@ pub struct lxb_css_selector_list {
     pub specificity: lxb_css_selector_specificity_t,
 }
 pub type lxb_css_selector_specificity_t = uint32_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union lxb_css_selector_u {
-    pub attribute: lxb_css_selector_attribute_t,
-    pub pseudo: lxb_css_selector_pseudo_t,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_selector_pseudo_t {
-    pub type_0: ::core::ffi::c_uint,
-    pub data: *mut ::core::ffi::c_void,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_selector_attribute_t {
-    pub match_0: lxb_css_selector_match_t,
-    pub modifier: lxb_css_selector_modifier_t,
-    pub value: lexbor_str_t,
-}
+pub type lxb_css_selector_u = php_lexbor_layout::LxbCssSelectorU<lxb_css_selector_attribute_t, lxb_css_selector_pseudo_t>;
+pub type lxb_css_selector_pseudo_t = php_lexbor_layout::LxbCssSelectorPseudo;
+pub type lxb_css_selector_attribute_t = php_lexbor_layout::LxbCssSelectorAttribute<lxb_css_selector_match_t, lxb_css_selector_modifier_t, lexbor_str_t>;
 pub type lxb_css_selector_modifier_t = ::core::ffi::c_uint;
 pub const LXB_CSS_SELECTOR_MODIFIER__LAST_ENTRY: lxb_css_selector_modifier_t = 3;
 pub const LXB_CSS_SELECTOR_MODIFIER_S: lxb_css_selector_modifier_t = 2;

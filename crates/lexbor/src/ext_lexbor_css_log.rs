@@ -122,13 +122,7 @@ pub struct lxb_css_log_message_t {
     pub text: lexbor_str_t,
     pub type_0: lxb_css_log_type_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_log_t {
-    pub messages: lexbor_array_obj_t,
-    pub mraw: *mut lexbor_mraw_t,
-    pub self_mraw: bool,
-}
+pub type lxb_css_log_t = php_lexbor_layout::LxbCssLog<lexbor_array_obj_t, lexbor_mraw_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct lxb_css_log_type_str_t {

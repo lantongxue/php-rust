@@ -131,6 +131,10 @@ const _: () = {
 mod tests {
     use super::*;
     #[test]
+    fn lexbor_css_layout_sizes() {
+        assert_eq!(core::mem::size_of::<LxbCssSyntaxDeclarationOffset>(), 40);
+    }
+    #[test]
     fn lexbor_layout_sizes() {
         assert_eq!(core::mem::size_of::<LexborHashEntry>(), 40);
         assert_eq!(core::mem::size_of::<LexborMemChunk>(), 40);
@@ -558,3 +562,502 @@ const _: () = {
     assert!(core::mem::size_of::<LxbHtmlTree<u8, u8, u8, u8, u8, u8>>() == 128);
     assert!(core::mem::offset_of!(LxbHtmlTree<u8, u8, u8, u8, u8, u8>, mode) == 88);
 };
+/// lxb_css_syntax_token (shared layout, round 80).
+#[repr(C)]
+pub struct LxbCssSyntaxToken<LxbCssSyntaxTokenU, LxbCssSyntaxTokenType, Uintptr> {
+    pub types: LxbCssSyntaxTokenU,
+    pub type_0: LxbCssSyntaxTokenType,
+    pub offset: Uintptr,
+    pub cloned: bool,
+    pub next: *mut Self,
+}
+impl<LxbCssSyntaxTokenU: Copy, LxbCssSyntaxTokenType: Copy, Uintptr: Copy> Copy for LxbCssSyntaxToken<LxbCssSyntaxTokenU, LxbCssSyntaxTokenType, Uintptr> {}
+impl<LxbCssSyntaxTokenU: Copy, LxbCssSyntaxTokenType: Copy, Uintptr: Copy> Clone for LxbCssSyntaxToken<LxbCssSyntaxTokenU, LxbCssSyntaxTokenType, Uintptr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_syntax_token_u (shared layout, round 80).
+#[repr(C)]
+pub union LxbCssSyntaxTokenU<LxbCssSyntaxTokenBase: Copy, LxbCssSyntaxTokenComment: Copy, LxbCssSyntaxTokenNumber: Copy, LxbCssSyntaxTokenDimension: Copy, LxbCssSyntaxTokenPercentage: Copy, LxbCssSyntaxTokenHash: Copy, LxbCssSyntaxTokenString: Copy, LxbCssSyntaxTokenBadString: Copy, LxbCssSyntaxTokenDelim: Copy, LxbCssSyntaxTokenUnicodeRange: Copy, LxbCssSyntaxTokenLParenthesis: Copy, LxbCssSyntaxTokenRParenthesis: Copy, LxbCssSyntaxTokenCdc: Copy, LxbCssSyntaxTokenFunction: Copy, LxbCssSyntaxTokenIdent: Copy, LxbCssSyntaxTokenUrl: Copy, LxbCssSyntaxTokenBadUrl: Copy, LxbCssSyntaxTokenAtKeyword: Copy, LxbCssSyntaxTokenWhitespace: Copy, LxbCssSyntaxTokenTerminated: Copy> {
+    pub base: LxbCssSyntaxTokenBase,
+    pub comment: LxbCssSyntaxTokenComment,
+    pub number: LxbCssSyntaxTokenNumber,
+    pub dimension: LxbCssSyntaxTokenDimension,
+    pub percentage: LxbCssSyntaxTokenPercentage,
+    pub hash: LxbCssSyntaxTokenHash,
+    pub string: LxbCssSyntaxTokenString,
+    pub bad_string: LxbCssSyntaxTokenBadString,
+    pub delim: LxbCssSyntaxTokenDelim,
+    pub unicode_range: LxbCssSyntaxTokenUnicodeRange,
+    pub lparenthesis: LxbCssSyntaxTokenLParenthesis,
+    pub rparenthesis: LxbCssSyntaxTokenRParenthesis,
+    pub cdc: LxbCssSyntaxTokenCdc,
+    pub function: LxbCssSyntaxTokenFunction,
+    pub ident: LxbCssSyntaxTokenIdent,
+    pub url: LxbCssSyntaxTokenUrl,
+    pub bad_url: LxbCssSyntaxTokenBadUrl,
+    pub at_keyword: LxbCssSyntaxTokenAtKeyword,
+    pub whitespace: LxbCssSyntaxTokenWhitespace,
+    pub terminated: LxbCssSyntaxTokenTerminated,
+}
+impl<LxbCssSyntaxTokenBase: Copy, LxbCssSyntaxTokenComment: Copy, LxbCssSyntaxTokenNumber: Copy, LxbCssSyntaxTokenDimension: Copy, LxbCssSyntaxTokenPercentage: Copy, LxbCssSyntaxTokenHash: Copy, LxbCssSyntaxTokenString: Copy, LxbCssSyntaxTokenBadString: Copy, LxbCssSyntaxTokenDelim: Copy, LxbCssSyntaxTokenUnicodeRange: Copy, LxbCssSyntaxTokenLParenthesis: Copy, LxbCssSyntaxTokenRParenthesis: Copy, LxbCssSyntaxTokenCdc: Copy, LxbCssSyntaxTokenFunction: Copy, LxbCssSyntaxTokenIdent: Copy, LxbCssSyntaxTokenUrl: Copy, LxbCssSyntaxTokenBadUrl: Copy, LxbCssSyntaxTokenAtKeyword: Copy, LxbCssSyntaxTokenWhitespace: Copy, LxbCssSyntaxTokenTerminated: Copy> Copy for LxbCssSyntaxTokenU<LxbCssSyntaxTokenBase, LxbCssSyntaxTokenComment, LxbCssSyntaxTokenNumber, LxbCssSyntaxTokenDimension, LxbCssSyntaxTokenPercentage, LxbCssSyntaxTokenHash, LxbCssSyntaxTokenString, LxbCssSyntaxTokenBadString, LxbCssSyntaxTokenDelim, LxbCssSyntaxTokenUnicodeRange, LxbCssSyntaxTokenLParenthesis, LxbCssSyntaxTokenRParenthesis, LxbCssSyntaxTokenCdc, LxbCssSyntaxTokenFunction, LxbCssSyntaxTokenIdent, LxbCssSyntaxTokenUrl, LxbCssSyntaxTokenBadUrl, LxbCssSyntaxTokenAtKeyword, LxbCssSyntaxTokenWhitespace, LxbCssSyntaxTokenTerminated> {}
+impl<LxbCssSyntaxTokenBase: Copy, LxbCssSyntaxTokenComment: Copy, LxbCssSyntaxTokenNumber: Copy, LxbCssSyntaxTokenDimension: Copy, LxbCssSyntaxTokenPercentage: Copy, LxbCssSyntaxTokenHash: Copy, LxbCssSyntaxTokenString: Copy, LxbCssSyntaxTokenBadString: Copy, LxbCssSyntaxTokenDelim: Copy, LxbCssSyntaxTokenUnicodeRange: Copy, LxbCssSyntaxTokenLParenthesis: Copy, LxbCssSyntaxTokenRParenthesis: Copy, LxbCssSyntaxTokenCdc: Copy, LxbCssSyntaxTokenFunction: Copy, LxbCssSyntaxTokenIdent: Copy, LxbCssSyntaxTokenUrl: Copy, LxbCssSyntaxTokenBadUrl: Copy, LxbCssSyntaxTokenAtKeyword: Copy, LxbCssSyntaxTokenWhitespace: Copy, LxbCssSyntaxTokenTerminated: Copy> Clone for LxbCssSyntaxTokenU<LxbCssSyntaxTokenBase, LxbCssSyntaxTokenComment, LxbCssSyntaxTokenNumber, LxbCssSyntaxTokenDimension, LxbCssSyntaxTokenPercentage, LxbCssSyntaxTokenHash, LxbCssSyntaxTokenString, LxbCssSyntaxTokenBadString, LxbCssSyntaxTokenDelim, LxbCssSyntaxTokenUnicodeRange, LxbCssSyntaxTokenLParenthesis, LxbCssSyntaxTokenRParenthesis, LxbCssSyntaxTokenCdc, LxbCssSyntaxTokenFunction, LxbCssSyntaxTokenIdent, LxbCssSyntaxTokenUrl, LxbCssSyntaxTokenBadUrl, LxbCssSyntaxTokenAtKeyword, LxbCssSyntaxTokenWhitespace, LxbCssSyntaxTokenTerminated> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_syntax_token_base (shared layout, round 80).
+#[repr(C)]
+pub struct LxbCssSyntaxTokenBase<LxbChar, Uintptr> {
+    pub begin: *const LxbChar,
+    pub length: usize,
+    pub user_id: Uintptr,
+}
+impl<LxbChar, Uintptr: Copy> Copy for LxbCssSyntaxTokenBase<LxbChar, Uintptr> {}
+impl<LxbChar, Uintptr: Copy> Clone for LxbCssSyntaxTokenBase<LxbChar, Uintptr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_syntax_token_string (shared layout, round 80).
+#[repr(C)]
+pub struct LxbCssSyntaxTokenString<LxbCssSyntaxTokenBase, LxbChar> {
+    pub base: LxbCssSyntaxTokenBase,
+    pub data: *const LxbChar,
+    pub length: usize,
+}
+impl<LxbCssSyntaxTokenBase: Copy, LxbChar> Copy for LxbCssSyntaxTokenString<LxbCssSyntaxTokenBase, LxbChar> {}
+impl<LxbCssSyntaxTokenBase: Copy, LxbChar> Clone for LxbCssSyntaxTokenString<LxbCssSyntaxTokenBase, LxbChar> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_syntax_token_unicode_range (shared layout, round 80).
+#[repr(C)]
+pub struct LxbCssSyntaxTokenUnicodeRange<LxbCssSyntaxTokenBase, LxbCodepoint> {
+    pub base: LxbCssSyntaxTokenBase,
+    pub start: LxbCodepoint,
+    pub end: LxbCodepoint,
+}
+impl<LxbCssSyntaxTokenBase: Copy, LxbCodepoint: Copy> Copy for LxbCssSyntaxTokenUnicodeRange<LxbCssSyntaxTokenBase, LxbCodepoint> {}
+impl<LxbCssSyntaxTokenBase: Copy, LxbCodepoint: Copy> Clone for LxbCssSyntaxTokenUnicodeRange<LxbCssSyntaxTokenBase, LxbCodepoint> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_syntax_token_delim (shared layout, round 80).
+#[repr(C)]
+pub struct LxbCssSyntaxTokenDelim<LxbCssSyntaxTokenBase, LxbCodepoint> {
+    pub base: LxbCssSyntaxTokenBase,
+    pub character: LxbCodepoint,
+}
+impl<LxbCssSyntaxTokenBase: Copy, LxbCodepoint: Copy> Copy for LxbCssSyntaxTokenDelim<LxbCssSyntaxTokenBase, LxbCodepoint> {}
+impl<LxbCssSyntaxTokenBase: Copy, LxbCodepoint: Copy> Clone for LxbCssSyntaxTokenDelim<LxbCssSyntaxTokenBase, LxbCodepoint> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_syntax_token_number (shared layout, round 80).
+#[repr(C)]
+pub struct LxbCssSyntaxTokenNumber<LxbCssSyntaxTokenBase> {
+    pub base: LxbCssSyntaxTokenBase,
+    pub num: core::ffi::c_double,
+    pub is_float: bool,
+    pub have_sign: bool,
+}
+impl<LxbCssSyntaxTokenBase: Copy> Copy for LxbCssSyntaxTokenNumber<LxbCssSyntaxTokenBase> {}
+impl<LxbCssSyntaxTokenBase: Copy> Clone for LxbCssSyntaxTokenNumber<LxbCssSyntaxTokenBase> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_syntax_token_dimension (shared layout, round 80).
+#[repr(C)]
+pub struct LxbCssSyntaxTokenDimension<LxbCssSyntaxTokenNumber, LxbCssSyntaxTokenString> {
+    pub num: LxbCssSyntaxTokenNumber,
+    pub str_0: LxbCssSyntaxTokenString,
+}
+impl<LxbCssSyntaxTokenNumber: Copy, LxbCssSyntaxTokenString: Copy> Copy for LxbCssSyntaxTokenDimension<LxbCssSyntaxTokenNumber, LxbCssSyntaxTokenString> {}
+impl<LxbCssSyntaxTokenNumber: Copy, LxbCssSyntaxTokenString: Copy> Clone for LxbCssSyntaxTokenDimension<LxbCssSyntaxTokenNumber, LxbCssSyntaxTokenString> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_syntax_tokenizer (shared layout, round 80).
+#[repr(C)]
+pub struct LxbCssSyntaxTokenizer<LexborDobject, LexborArrayObj, LexborMraw, LxbCssSyntaxToken, LxbChar, LxbStatus> {
+    pub tokens: *mut LexborDobject,
+    pub parse_errors: *mut LexborArrayObj,
+    pub mraw: *mut LexborMraw,
+    pub first: *mut LxbCssSyntaxToken,
+    pub last: *mut LxbCssSyntaxToken,
+    pub in_begin: *const LxbChar,
+    pub in_end: *const LxbChar,
+    pub in_p: *const LxbChar,
+    pub start: *mut LxbChar,
+    pub pos: *mut LxbChar,
+    pub end: *const LxbChar,
+    pub offset: usize,
+    pub opt: core::ffi::c_uint,
+    pub status: LxbStatus,
+    pub with_comment: bool,
+    pub with_unicode_range: bool,
+}
+impl<LexborDobject, LexborArrayObj, LexborMraw, LxbCssSyntaxToken, LxbChar, LxbStatus: Copy> Copy for LxbCssSyntaxTokenizer<LexborDobject, LexborArrayObj, LexborMraw, LxbCssSyntaxToken, LxbChar, LxbStatus> {}
+impl<LexborDobject, LexborArrayObj, LexborMraw, LxbCssSyntaxToken, LxbChar, LxbStatus: Copy> Clone for LxbCssSyntaxTokenizer<LexborDobject, LexborArrayObj, LexborMraw, LxbCssSyntaxToken, LxbChar, LxbStatus> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_selector_list (shared layout, round 80).
+#[repr(C)]
+pub struct LxbCssSelectorList<LxbCssSelector, LxbCssMemory, LxbCssSelectorSpecificity> {
+    pub first: *mut LxbCssSelector,
+    pub last: *mut LxbCssSelector,
+    pub parent: *mut LxbCssSelector,
+    pub next: *mut Self,
+    pub prev: *mut Self,
+    pub memory: *mut LxbCssMemory,
+    pub specificity: LxbCssSelectorSpecificity,
+}
+impl<LxbCssSelector, LxbCssMemory, LxbCssSelectorSpecificity: Copy> Copy for LxbCssSelectorList<LxbCssSelector, LxbCssMemory, LxbCssSelectorSpecificity> {}
+impl<LxbCssSelector, LxbCssMemory, LxbCssSelectorSpecificity: Copy> Clone for LxbCssSelectorList<LxbCssSelector, LxbCssMemory, LxbCssSelectorSpecificity> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_memory (shared layout, round 80).
+#[repr(C)]
+pub struct LxbCssMemory<LexborDobject, LexborMraw> {
+    pub objs: *mut LexborDobject,
+    pub mraw: *mut LexborMraw,
+    pub tree: *mut LexborMraw,
+    pub ref_count: usize,
+}
+impl<LexborDobject, LexborMraw> Copy for LxbCssMemory<LexborDobject, LexborMraw> {}
+impl<LexborDobject, LexborMraw> Clone for LxbCssMemory<LexborDobject, LexborMraw> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_selector (shared layout, round 80).
+#[repr(C)]
+pub struct LxbCssSelector<LxbCssSelectorType, LxbCssSelectorCombinator, LexborStr, LxbCssSelectorU, LxbCssSelectorList> {
+    pub type_0: LxbCssSelectorType,
+    pub combinator: LxbCssSelectorCombinator,
+    pub name: LexborStr,
+    pub ns: LexborStr,
+    pub u: LxbCssSelectorU,
+    pub next: *mut Self,
+    pub prev: *mut Self,
+    pub list: *mut LxbCssSelectorList,
+}
+impl<LxbCssSelectorType: Copy, LxbCssSelectorCombinator: Copy, LexborStr: Copy, LxbCssSelectorU: Copy, LxbCssSelectorList> Copy for LxbCssSelector<LxbCssSelectorType, LxbCssSelectorCombinator, LexborStr, LxbCssSelectorU, LxbCssSelectorList> {}
+impl<LxbCssSelectorType: Copy, LxbCssSelectorCombinator: Copy, LexborStr: Copy, LxbCssSelectorU: Copy, LxbCssSelectorList> Clone for LxbCssSelector<LxbCssSelectorType, LxbCssSelectorCombinator, LexborStr, LxbCssSelectorU, LxbCssSelectorList> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_selector_u (shared layout, round 80).
+#[repr(C)]
+pub union LxbCssSelectorU<LxbCssSelectorAttribute: Copy, LxbCssSelectorPseudo: Copy> {
+    pub attribute: LxbCssSelectorAttribute,
+    pub pseudo: LxbCssSelectorPseudo,
+}
+impl<LxbCssSelectorAttribute: Copy, LxbCssSelectorPseudo: Copy> Copy for LxbCssSelectorU<LxbCssSelectorAttribute, LxbCssSelectorPseudo> {}
+impl<LxbCssSelectorAttribute: Copy, LxbCssSelectorPseudo: Copy> Clone for LxbCssSelectorU<LxbCssSelectorAttribute, LxbCssSelectorPseudo> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_selector_pseudo_t (shared layout, round 80).
+#[repr(C)]
+pub struct LxbCssSelectorPseudo {
+    pub type_0: core::ffi::c_uint,
+    pub data: *mut core::ffi::c_void,
+}
+impl Copy for LxbCssSelectorPseudo {}
+impl Clone for LxbCssSelectorPseudo {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_selector_attribute_t (shared layout, round 80).
+#[repr(C)]
+pub struct LxbCssSelectorAttribute<LxbCssSelectorMatch, LxbCssSelectorModifier, LexborStr> {
+    pub match_0: LxbCssSelectorMatch,
+    pub modifier: LxbCssSelectorModifier,
+    pub value: LexborStr,
+}
+impl<LxbCssSelectorMatch: Copy, LxbCssSelectorModifier: Copy, LexborStr: Copy> Copy for LxbCssSelectorAttribute<LxbCssSelectorMatch, LxbCssSelectorModifier, LexborStr> {}
+impl<LxbCssSelectorMatch: Copy, LxbCssSelectorModifier: Copy, LexborStr: Copy> Clone for LxbCssSelectorAttribute<LxbCssSelectorMatch, LxbCssSelectorModifier, LexborStr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_log_t (shared layout, round 80).
+#[repr(C)]
+pub struct LxbCssLog<LexborArrayObj, LexborMraw> {
+    pub messages: LexborArrayObj,
+    pub mraw: *mut LexborMraw,
+    pub self_mraw: bool,
+}
+impl<LexborArrayObj: Copy, LexborMraw> Copy for LxbCssLog<LexborArrayObj, LexborMraw> {}
+impl<LexborArrayObj: Copy, LexborMraw> Clone for LxbCssLog<LexborArrayObj, LexborMraw> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_parser (shared layout, round 80).
+#[repr(C)]
+pub struct LxbCssParser<LxbCssSyntaxTokenizer, LxbCssSelectors, LxbCssMemory, LxbCssSyntaxRule, LxbCssParserState, LxbCssSyntaxTokenType, LxbCssSyntaxToken, LexborStr, LxbCssLog, LxbCssParserStage, LxbCssSyntaxDeclarationOffset, LxbStatus> {
+    pub tkz: *mut LxbCssSyntaxTokenizer,
+    pub selectors: *mut LxbCssSelectors,
+    pub memory: *mut LxbCssMemory,
+    pub rules_begin: *mut LxbCssSyntaxRule,
+    pub rules_end: *mut LxbCssSyntaxRule,
+    pub rules: *mut LxbCssSyntaxRule,
+    pub states_begin: *mut LxbCssParserState,
+    pub states_end: *mut LxbCssParserState,
+    pub states: *mut LxbCssParserState,
+    pub types_begin: *mut LxbCssSyntaxTokenType,
+    pub types_end: *mut LxbCssSyntaxTokenType,
+    pub types_pos: *mut LxbCssSyntaxTokenType,
+    pub token_end: LxbCssSyntaxToken,
+    pub str_0: LexborStr,
+    pub str_size: usize,
+    pub log: *mut LxbCssLog,
+    pub stage: LxbCssParserStage,
+    pub offset: LxbCssSyntaxDeclarationOffset,
+    pub loop_0: bool,
+    pub fake_null: bool,
+    pub my_tkz: bool,
+    pub status: LxbStatus,
+}
+impl<LxbCssSyntaxTokenizer, LxbCssSelectors, LxbCssMemory, LxbCssSyntaxRule, LxbCssParserState, LxbCssSyntaxTokenType, LxbCssSyntaxToken: Copy, LexborStr: Copy, LxbCssLog, LxbCssParserStage: Copy, LxbCssSyntaxDeclarationOffset: Copy, LxbStatus: Copy> Copy for LxbCssParser<LxbCssSyntaxTokenizer, LxbCssSelectors, LxbCssMemory, LxbCssSyntaxRule, LxbCssParserState, LxbCssSyntaxTokenType, LxbCssSyntaxToken, LexborStr, LxbCssLog, LxbCssParserStage, LxbCssSyntaxDeclarationOffset, LxbStatus> {}
+impl<LxbCssSyntaxTokenizer, LxbCssSelectors, LxbCssMemory, LxbCssSyntaxRule, LxbCssParserState, LxbCssSyntaxTokenType, LxbCssSyntaxToken: Copy, LexborStr: Copy, LxbCssLog, LxbCssParserStage: Copy, LxbCssSyntaxDeclarationOffset: Copy, LxbStatus: Copy> Clone for LxbCssParser<LxbCssSyntaxTokenizer, LxbCssSelectors, LxbCssMemory, LxbCssSyntaxRule, LxbCssParserState, LxbCssSyntaxTokenType, LxbCssSyntaxToken, LexborStr, LxbCssLog, LxbCssParserStage, LxbCssSyntaxDeclarationOffset, LxbStatus> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_syntax_declaration_offset (shared layout, round 80).
+#[repr(C)]
+pub struct LxbCssSyntaxDeclarationOffset {
+    pub value_begin: usize,
+    pub value_end: usize,
+    pub important_begin: usize,
+    pub important_end: usize,
+    pub end: usize,
+}
+impl Copy for LxbCssSyntaxDeclarationOffset {}
+impl Clone for LxbCssSyntaxDeclarationOffset {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_parser_state (shared layout, round 80).
+#[repr(C)]
+pub struct LxbCssParserState<LxbCssParserStateF> {
+    pub state: LxbCssParserStateF,
+    pub context: *mut core::ffi::c_void,
+    pub root: bool,
+}
+impl<LxbCssParserStateF: Copy> Copy for LxbCssParserState<LxbCssParserStateF> {}
+impl<LxbCssParserStateF: Copy> Clone for LxbCssParserState<LxbCssParserStateF> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_syntax_rule (shared layout, round 80).
+#[repr(C)]
+pub struct LxbCssSyntaxRule<Un, LxbCssSyntaxStateF, LxbCssParserStateF, LxbCssSyntaxTokenType> {
+    pub phase: LxbCssSyntaxStateF,
+    pub state: LxbCssParserStateF,
+    pub back: LxbCssSyntaxStateF,
+    pub back_state: LxbCssParserStateF,
+    pub context: *mut core::ffi::c_void,
+    pub context_old: *mut core::ffi::c_void,
+    pub returned: *mut core::ffi::c_void,
+    pub cbx: Un,
+    pub offset: usize,
+    pub deep: usize,
+    pub begin: usize,
+    pub block_end: LxbCssSyntaxTokenType,
+    pub nested: bool,
+    pub skip_consume: bool,
+    pub important: bool,
+    pub failed: bool,
+}
+impl<Un: Copy, LxbCssSyntaxStateF: Copy, LxbCssParserStateF: Copy, LxbCssSyntaxTokenType: Copy> Copy for LxbCssSyntaxRule<Un, LxbCssSyntaxStateF, LxbCssParserStateF, LxbCssSyntaxTokenType> {}
+impl<Un: Copy, LxbCssSyntaxStateF: Copy, LxbCssParserStateF: Copy, LxbCssSyntaxTokenType: Copy> Clone for LxbCssSyntaxRule<Un, LxbCssSyntaxStateF, LxbCssParserStateF, LxbCssSyntaxTokenType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_syntax_cb_pipe (shared layout, round 80).
+#[repr(C)]
+pub struct LxbCssSyntaxCbPipe<LxbCssSyntaxCbBase, LxbCssParserStateF> {
+    pub cb: LxbCssSyntaxCbBase,
+    pub prelude: LxbCssParserStateF,
+}
+impl<LxbCssSyntaxCbBase: Copy, LxbCssParserStateF: Copy> Copy for LxbCssSyntaxCbPipe<LxbCssSyntaxCbBase, LxbCssParserStateF> {}
+impl<LxbCssSyntaxCbBase: Copy, LxbCssParserStateF: Copy> Clone for LxbCssSyntaxCbPipe<LxbCssSyntaxCbBase, LxbCssParserStateF> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_syntax_cb_base (shared layout, round 80).
+#[repr(C)]
+pub struct LxbCssSyntaxCbBase<LxbCssParserStateF, LxbCssSyntaxCbDoneF> {
+    pub failed: LxbCssParserStateF,
+    pub end: LxbCssSyntaxCbDoneF,
+}
+impl<LxbCssParserStateF: Copy, LxbCssSyntaxCbDoneF: Copy> Copy for LxbCssSyntaxCbBase<LxbCssParserStateF, LxbCssSyntaxCbDoneF> {}
+impl<LxbCssParserStateF: Copy, LxbCssSyntaxCbDoneF: Copy> Clone for LxbCssSyntaxCbBase<LxbCssParserStateF, LxbCssSyntaxCbDoneF> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_syntax_cb_block (shared layout, round 80).
+#[repr(C)]
+pub struct LxbCssSyntaxCbBlock<LxbCssSyntaxCbBase, LxbCssParserStateF, LxbCssSyntaxBeginAtRuleF, LxbCssSyntaxBeginDeclarationsF, LxbCssSyntaxBeginQualifiedRuleF> {
+    pub cb: LxbCssSyntaxCbBase,
+    pub next: LxbCssParserStateF,
+    pub at_rule: LxbCssSyntaxBeginAtRuleF,
+    pub declarations: LxbCssSyntaxBeginDeclarationsF,
+    pub qualified_rule: LxbCssSyntaxBeginQualifiedRuleF,
+}
+impl<LxbCssSyntaxCbBase: Copy, LxbCssParserStateF: Copy, LxbCssSyntaxBeginAtRuleF: Copy, LxbCssSyntaxBeginDeclarationsF: Copy, LxbCssSyntaxBeginQualifiedRuleF: Copy> Copy for LxbCssSyntaxCbBlock<LxbCssSyntaxCbBase, LxbCssParserStateF, LxbCssSyntaxBeginAtRuleF, LxbCssSyntaxBeginDeclarationsF, LxbCssSyntaxBeginQualifiedRuleF> {}
+impl<LxbCssSyntaxCbBase: Copy, LxbCssParserStateF: Copy, LxbCssSyntaxBeginAtRuleF: Copy, LxbCssSyntaxBeginDeclarationsF: Copy, LxbCssSyntaxBeginQualifiedRuleF: Copy> Clone for LxbCssSyntaxCbBlock<LxbCssSyntaxCbBase, LxbCssParserStateF, LxbCssSyntaxBeginAtRuleF, LxbCssSyntaxBeginDeclarationsF, LxbCssSyntaxBeginQualifiedRuleF> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_syntax_cb_qualified_rule (shared layout, round 80).
+#[repr(C)]
+pub struct LxbCssSyntaxCbQualifiedRule<LxbCssSyntaxCbBase, LxbCssParserStateF, LxbCssSyntaxCbDoneF, LxbCssSyntaxBeginBlockF> {
+    pub cb: LxbCssSyntaxCbBase,
+    pub prelude: LxbCssParserStateF,
+    pub prelude_end: LxbCssSyntaxCbDoneF,
+    pub block: LxbCssSyntaxBeginBlockF,
+}
+impl<LxbCssSyntaxCbBase: Copy, LxbCssParserStateF: Copy, LxbCssSyntaxCbDoneF: Copy, LxbCssSyntaxBeginBlockF: Copy> Copy for LxbCssSyntaxCbQualifiedRule<LxbCssSyntaxCbBase, LxbCssParserStateF, LxbCssSyntaxCbDoneF, LxbCssSyntaxBeginBlockF> {}
+impl<LxbCssSyntaxCbBase: Copy, LxbCssParserStateF: Copy, LxbCssSyntaxCbDoneF: Copy, LxbCssSyntaxBeginBlockF: Copy> Clone for LxbCssSyntaxCbQualifiedRule<LxbCssSyntaxCbBase, LxbCssParserStateF, LxbCssSyntaxCbDoneF, LxbCssSyntaxBeginBlockF> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_syntax_cb_declarations (shared layout, round 80).
+#[repr(C)]
+pub struct LxbCssSyntaxCbDeclarations<LxbCssSyntaxCbBase, LxbCssSyntaxDeclarationNameF, LxbCssSyntaxDeclarationEndF> {
+    pub cb: LxbCssSyntaxCbBase,
+    pub name: LxbCssSyntaxDeclarationNameF,
+    pub end: LxbCssSyntaxDeclarationEndF,
+}
+impl<LxbCssSyntaxCbBase: Copy, LxbCssSyntaxDeclarationNameF: Copy, LxbCssSyntaxDeclarationEndF: Copy> Copy for LxbCssSyntaxCbDeclarations<LxbCssSyntaxCbBase, LxbCssSyntaxDeclarationNameF, LxbCssSyntaxDeclarationEndF> {}
+impl<LxbCssSyntaxCbBase: Copy, LxbCssSyntaxDeclarationNameF: Copy, LxbCssSyntaxDeclarationEndF: Copy> Clone for LxbCssSyntaxCbDeclarations<LxbCssSyntaxCbBase, LxbCssSyntaxDeclarationNameF, LxbCssSyntaxDeclarationEndF> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_syntax_cb_at_rule (shared layout, round 80).
+#[repr(C)]
+pub struct LxbCssSyntaxCbAtRule<LxbCssSyntaxCbBase, LxbCssParserStateF, LxbCssSyntaxCbDoneF, LxbCssSyntaxBeginBlockF> {
+    pub cb: LxbCssSyntaxCbBase,
+    pub prelude: LxbCssParserStateF,
+    pub prelude_end: LxbCssSyntaxCbDoneF,
+    pub block: LxbCssSyntaxBeginBlockF,
+}
+impl<LxbCssSyntaxCbBase: Copy, LxbCssParserStateF: Copy, LxbCssSyntaxCbDoneF: Copy, LxbCssSyntaxBeginBlockF: Copy> Copy for LxbCssSyntaxCbAtRule<LxbCssSyntaxCbBase, LxbCssParserStateF, LxbCssSyntaxCbDoneF, LxbCssSyntaxBeginBlockF> {}
+impl<LxbCssSyntaxCbBase: Copy, LxbCssParserStateF: Copy, LxbCssSyntaxCbDoneF: Copy, LxbCssSyntaxBeginBlockF: Copy> Clone for LxbCssSyntaxCbAtRule<LxbCssSyntaxCbBase, LxbCssParserStateF, LxbCssSyntaxCbDoneF, LxbCssSyntaxBeginBlockF> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_syntax_cb_function (shared layout, round 80).
+#[repr(C)]
+pub struct LxbCssSyntaxCbFunction<LxbCssSyntaxCbBase, LxbCssParserStateF> {
+    pub cb: LxbCssSyntaxCbBase,
+    pub value: LxbCssParserStateF,
+}
+impl<LxbCssSyntaxCbBase: Copy, LxbCssParserStateF: Copy> Copy for LxbCssSyntaxCbFunction<LxbCssSyntaxCbBase, LxbCssParserStateF> {}
+impl<LxbCssSyntaxCbBase: Copy, LxbCssParserStateF: Copy> Clone for LxbCssSyntaxCbFunction<LxbCssSyntaxCbBase, LxbCssParserStateF> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_syntax_cb_components (shared layout, round 80).
+#[repr(C)]
+pub struct LxbCssSyntaxCbComponents<LxbCssSyntaxCbBase, LxbCssParserStateF> {
+    pub cb: LxbCssSyntaxCbBase,
+    pub prelude: LxbCssParserStateF,
+}
+impl<LxbCssSyntaxCbBase: Copy, LxbCssParserStateF: Copy> Copy for LxbCssSyntaxCbComponents<LxbCssSyntaxCbBase, LxbCssParserStateF> {}
+impl<LxbCssSyntaxCbBase: Copy, LxbCssParserStateF: Copy> Clone for LxbCssSyntaxCbComponents<LxbCssSyntaxCbBase, LxbCssParserStateF> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_syntax_cb_list_rules (shared layout, round 80).
+#[repr(C)]
+pub struct LxbCssSyntaxCbListRules<LxbCssSyntaxCbBase, LxbCssParserStateF, LxbCssSyntaxBeginAtRuleF, LxbCssSyntaxBeginQualifiedRuleF> {
+    pub cb: LxbCssSyntaxCbBase,
+    pub next: LxbCssParserStateF,
+    pub at_rule: LxbCssSyntaxBeginAtRuleF,
+    pub qualified_rule: LxbCssSyntaxBeginQualifiedRuleF,
+}
+impl<LxbCssSyntaxCbBase: Copy, LxbCssParserStateF: Copy, LxbCssSyntaxBeginAtRuleF: Copy, LxbCssSyntaxBeginQualifiedRuleF: Copy> Copy for LxbCssSyntaxCbListRules<LxbCssSyntaxCbBase, LxbCssParserStateF, LxbCssSyntaxBeginAtRuleF, LxbCssSyntaxBeginQualifiedRuleF> {}
+impl<LxbCssSyntaxCbBase: Copy, LxbCssParserStateF: Copy, LxbCssSyntaxBeginAtRuleF: Copy, LxbCssSyntaxBeginQualifiedRuleF: Copy> Clone for LxbCssSyntaxCbListRules<LxbCssSyntaxCbBase, LxbCssParserStateF, LxbCssSyntaxBeginAtRuleF, LxbCssSyntaxBeginQualifiedRuleF> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lxb_css_selectors (shared layout, round 80).
+#[repr(C)]
+pub struct LxbCssSelectors<LxbCssSelectorList, LxbCssSelector, LxbCssSelectorCombinator, Uintptr> {
+    pub list: *mut LxbCssSelectorList,
+    pub list_last: *mut LxbCssSelectorList,
+    pub parent: *mut LxbCssSelector,
+    pub combinator: LxbCssSelectorCombinator,
+    pub comb_default: LxbCssSelectorCombinator,
+    pub error: Uintptr,
+    pub status: bool,
+    pub err_in_function: bool,
+    pub failed: bool,
+}
+impl<LxbCssSelectorList, LxbCssSelector, LxbCssSelectorCombinator: Copy, Uintptr: Copy> Copy for LxbCssSelectors<LxbCssSelectorList, LxbCssSelector, LxbCssSelectorCombinator, Uintptr> {}
+impl<LxbCssSelectorList, LxbCssSelector, LxbCssSelectorCombinator: Copy, Uintptr: Copy> Clone for LxbCssSelectors<LxbCssSelectorList, LxbCssSelector, LxbCssSelectorCombinator, Uintptr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

@@ -75,36 +75,9 @@ pub type lexbor_bst_entry_t = lexbor_bst_entry;
 pub type lexbor_bst = php_lexbor_layout::LexborBst;
 pub type lexbor_bst_t = lexbor_bst;
 pub type lexbor_mraw_t = php_lexbor_layout::LexborMraw;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_syntax_tokenizer {
-    pub tokens: *mut lexbor_dobject_t,
-    pub parse_errors: *mut lexbor_array_obj_t,
-    pub mraw: *mut lexbor_mraw_t,
-    pub first: *mut lxb_css_syntax_token_t,
-    pub last: *mut lxb_css_syntax_token_t,
-    pub in_begin: *const lxb_char_t,
-    pub in_end: *const lxb_char_t,
-    pub in_p: *const lxb_char_t,
-    pub start: *mut lxb_char_t,
-    pub pos: *mut lxb_char_t,
-    pub end: *const lxb_char_t,
-    pub offset: size_t,
-    pub opt: ::core::ffi::c_uint,
-    pub status: lxb_status_t,
-    pub with_comment: bool,
-    pub with_unicode_range: bool,
-}
+pub type lxb_css_syntax_tokenizer = php_lexbor_layout::LxbCssSyntaxTokenizer<lexbor_dobject_t, lexbor_array_obj_t, lexbor_mraw_t, lxb_css_syntax_token_t, lxb_char_t, lxb_status_t>;
 pub type lxb_css_syntax_token_t = lxb_css_syntax_token;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_syntax_token {
-    pub types: lxb_css_syntax_token_u,
-    pub type_0: lxb_css_syntax_token_type_t,
-    pub offset: uintptr_t,
-    pub cloned: bool,
-    pub next: *mut lxb_css_syntax_token_t,
-}
+pub type lxb_css_syntax_token = php_lexbor_layout::LxbCssSyntaxToken<lxb_css_syntax_token_u, lxb_css_syntax_token_type_t, uintptr_t>;
 pub type lxb_css_syntax_token_type_t = ::core::ffi::c_uint;
 pub const LXB_CSS_SYNTAX_TOKEN__LAST_ENTRY: lxb_css_syntax_token_type_t = 29;
 pub const LXB_CSS_SYNTAX_TOKEN__END: lxb_css_syntax_token_type_t = 28;
@@ -137,48 +110,13 @@ pub const LXB_CSS_SYNTAX_TOKEN_AT_KEYWORD: lxb_css_syntax_token_type_t = 3;
 pub const LXB_CSS_SYNTAX_TOKEN_FUNCTION: lxb_css_syntax_token_type_t = 2;
 pub const LXB_CSS_SYNTAX_TOKEN_IDENT: lxb_css_syntax_token_type_t = 1;
 pub const LXB_CSS_SYNTAX_TOKEN_UNDEF: lxb_css_syntax_token_type_t = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union lxb_css_syntax_token_u {
-    pub base: lxb_css_syntax_token_base_t,
-    pub comment: lxb_css_syntax_token_comment_t,
-    pub number: lxb_css_syntax_token_number_t,
-    pub dimension: lxb_css_syntax_token_dimension_t,
-    pub percentage: lxb_css_syntax_token_percentage_t,
-    pub hash: lxb_css_syntax_token_hash_t,
-    pub string: lxb_css_syntax_token_string_t,
-    pub bad_string: lxb_css_syntax_token_bad_string_t,
-    pub delim: lxb_css_syntax_token_delim_t,
-    pub unicode_range: lxb_css_syntax_token_unicode_range_t,
-    pub lparenthesis: lxb_css_syntax_token_l_parenthesis_t,
-    pub rparenthesis: lxb_css_syntax_token_r_parenthesis_t,
-    pub cdc: lxb_css_syntax_token_cdc_t,
-    pub function: lxb_css_syntax_token_function_t,
-    pub ident: lxb_css_syntax_token_ident_t,
-    pub url: lxb_css_syntax_token_url_t,
-    pub bad_url: lxb_css_syntax_token_bad_url_t,
-    pub at_keyword: lxb_css_syntax_token_at_keyword_t,
-    pub whitespace: lxb_css_syntax_token_whitespace_t,
-    pub terminated: lxb_css_syntax_token_terminated_t,
-}
+pub type lxb_css_syntax_token_u = php_lexbor_layout::LxbCssSyntaxTokenU<lxb_css_syntax_token_base_t, lxb_css_syntax_token_comment_t, lxb_css_syntax_token_number_t, lxb_css_syntax_token_dimension_t, lxb_css_syntax_token_percentage_t, lxb_css_syntax_token_hash_t, lxb_css_syntax_token_string_t, lxb_css_syntax_token_bad_string_t, lxb_css_syntax_token_delim_t, lxb_css_syntax_token_unicode_range_t, lxb_css_syntax_token_l_parenthesis_t, lxb_css_syntax_token_r_parenthesis_t, lxb_css_syntax_token_cdc_t, lxb_css_syntax_token_function_t, lxb_css_syntax_token_ident_t, lxb_css_syntax_token_url_t, lxb_css_syntax_token_bad_url_t, lxb_css_syntax_token_at_keyword_t, lxb_css_syntax_token_whitespace_t, lxb_css_syntax_token_terminated_t>;
 pub type lxb_css_syntax_token_terminated_t = lxb_css_syntax_token_base_t;
 pub type lxb_css_syntax_token_base_t = lxb_css_syntax_token_base;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_syntax_token_base {
-    pub begin: *const lxb_char_t,
-    pub length: size_t,
-    pub user_id: uintptr_t,
-}
+pub type lxb_css_syntax_token_base = php_lexbor_layout::LxbCssSyntaxTokenBase<lxb_char_t, uintptr_t>;
 pub type lxb_css_syntax_token_whitespace_t = lxb_css_syntax_token_string_t;
 pub type lxb_css_syntax_token_string_t = lxb_css_syntax_token_string;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_syntax_token_string {
-    pub base: lxb_css_syntax_token_base_t,
-    pub data: *const lxb_char_t,
-    pub length: size_t,
-}
+pub type lxb_css_syntax_token_string = php_lexbor_layout::LxbCssSyntaxTokenString<lxb_css_syntax_token_base_t, lxb_char_t>;
 pub type lxb_css_syntax_token_at_keyword_t = lxb_css_syntax_token_string_t;
 pub type lxb_css_syntax_token_bad_url_t = lxb_css_syntax_token_string_t;
 pub type lxb_css_syntax_token_url_t = lxb_css_syntax_token_string_t;
@@ -188,39 +126,16 @@ pub type lxb_css_syntax_token_cdc_t = lxb_css_syntax_token_base_t;
 pub type lxb_css_syntax_token_r_parenthesis_t = lxb_css_syntax_token_base_t;
 pub type lxb_css_syntax_token_l_parenthesis_t = lxb_css_syntax_token_base_t;
 pub type lxb_css_syntax_token_unicode_range_t = lxb_css_syntax_token_unicode_range;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_syntax_token_unicode_range {
-    pub base: lxb_css_syntax_token_base_t,
-    pub start: lxb_codepoint_t,
-    pub end: lxb_codepoint_t,
-}
+pub type lxb_css_syntax_token_unicode_range = php_lexbor_layout::LxbCssSyntaxTokenUnicodeRange<lxb_css_syntax_token_base_t, lxb_codepoint_t>;
 pub type lxb_css_syntax_token_delim_t = lxb_css_syntax_token_delim;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_syntax_token_delim {
-    pub base: lxb_css_syntax_token_base_t,
-    pub character: lxb_codepoint_t,
-}
+pub type lxb_css_syntax_token_delim = php_lexbor_layout::LxbCssSyntaxTokenDelim<lxb_css_syntax_token_base_t, lxb_codepoint_t>;
 pub type lxb_css_syntax_token_bad_string_t = lxb_css_syntax_token_string_t;
 pub type lxb_css_syntax_token_hash_t = lxb_css_syntax_token_string_t;
 pub type lxb_css_syntax_token_percentage_t = lxb_css_syntax_token_number_t;
 pub type lxb_css_syntax_token_number_t = lxb_css_syntax_token_number;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_syntax_token_number {
-    pub base: lxb_css_syntax_token_base_t,
-    pub num: ::core::ffi::c_double,
-    pub is_float: bool,
-    pub have_sign: bool,
-}
+pub type lxb_css_syntax_token_number = php_lexbor_layout::LxbCssSyntaxTokenNumber<lxb_css_syntax_token_base_t>;
 pub type lxb_css_syntax_token_dimension_t = lxb_css_syntax_token_dimension;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_syntax_token_dimension {
-    pub num: lxb_css_syntax_token_number_t,
-    pub str_0: lxb_css_syntax_token_string_t,
-}
+pub type lxb_css_syntax_token_dimension = php_lexbor_layout::LxbCssSyntaxTokenDimension<lxb_css_syntax_token_number_t, lxb_css_syntax_token_string_t>;
 pub type lxb_css_syntax_token_comment_t = lxb_css_syntax_token_string_t;
 pub type lexbor_array_obj_t = php_lexbor_layout::LexborArrayObj;
 pub type lxb_css_syntax_tokenizer_t = lxb_css_syntax_tokenizer;
