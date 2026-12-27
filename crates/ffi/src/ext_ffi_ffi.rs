@@ -1101,12 +1101,7 @@ pub const ZEND_FFI_TYPE_LONGDOUBLE: _zend_ffi_type_kind = 3;
 pub const ZEND_FFI_TYPE_DOUBLE: _zend_ffi_type_kind = 2;
 pub const ZEND_FFI_TYPE_FLOAT: _zend_ffi_type_kind = 1;
 pub const ZEND_FFI_TYPE_VOID: _zend_ffi_type_kind = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_21 {
-    pub name: *const ::core::ffi::c_char,
-    pub type_0: *const zend_ffi_type,
-}
+pub type C2RustUnnamed_21 = php_zend_layout::C2rustunnamed21V11<zend_ffi_type>;
 pub type php_glob_t = php_zend_layout::PhpGlob<zend_stat_t, dirent>;
 pub type zend_ffi = _zend_ffi;
 #[derive(Copy, Clone)]

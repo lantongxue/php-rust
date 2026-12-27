@@ -12759,3 +12759,178 @@ impl<Atomic: Copy> Clone for C2rustunnamed17V11<Atomic> {
         *self
     }
 }
+
+/// C2RustUnnamed_18 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed18V11<MysqlndStats, MysqlndString> {
+    pub values: *mut MysqlndStats,
+    pub names: *const MysqlndString,
+}
+impl<MysqlndStats, MysqlndString> Copy for C2rustunnamed18V11<MysqlndStats, MysqlndString> {}
+impl<MysqlndStats, MysqlndString> Clone for C2rustunnamed18V11<MysqlndStats, MysqlndString> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_19 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed19V11<Hash: Copy, Generator> {
+    pub ht: *mut Hash,
+    pub single: *mut Generator,
+}
+impl<Hash: Copy, Generator> Copy for C2rustunnamed19V11<Hash, Generator> {}
+impl<Hash: Copy, Generator> Clone for C2rustunnamed19V11<Hash, Generator> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_0 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed0V11<LxbCssPropertyUndef, LxbCssPropertyCustom, LxbCssPropertyDisplay, LxbCssPropertyOrder, LxbCssPropertyVisibility, LxbCssPropertyWidth, LxbCssPropertyHeight, LxbCssPropertyBoxSizing, LxbCssPropertyMargin, LxbCssPropertyMarginTop, LxbCssPropertyMarginRight, LxbCssPropertyMarginBottom, LxbCssPropertyMarginLeft, LxbCssPropertyPadding, LxbCssPropertyPaddingTop, LxbCssPropertyPaddingRight, LxbCssPropertyPaddingBottom, LxbCssPropertyPaddingLeft, LxbCssPropertyBorder, LxbCssPropertyBorderTop, LxbCssPropertyBorderRight, LxbCssPropertyBorderBottom, LxbCssPropertyBorderLeft, LxbCssPropertyBorderTopColor, LxbCssPropertyBorderRightColor, LxbCssPropertyBorderBottomColor, LxbCssPropertyBorderLeftColor, LxbCssPropertyBackgroundColor, LxbCssPropertyColor, LxbCssPropertyOpacity, LxbCssPropertyPosition, LxbCssPropertyTop, LxbCssPropertyRight, LxbCssPropertyBottom, LxbCssPropertyLeft, LxbCssPropertyInsetBlockStart, LxbCssPropertyInsetInlineStart, LxbCssPropertyInsetBlockEnd, LxbCssPropertyInsetInlineEnd, LxbCssPropertyTextTransform, LxbCssPropertyTextAlign, LxbCssPropertyTextAlignAll, LxbCssPropertyTextAlignLast, LxbCssPropertyTextJustify, LxbCssPropertyTextIndent, LxbCssPropertyWhiteSpace, LxbCssPropertyTabSize, LxbCssPropertyWordBreak, LxbCssPropertyLineBreak, LxbCssPropertyHyphens, LxbCssPropertyOverflowWrap, LxbCssPropertyWordWrap, LxbCssPropertyWordSpacing, LxbCssPropertyLetterSpacing, LxbCssPropertyHangingPunctuation, LxbCssPropertyFontFamily, LxbCssPropertyFontWeight, LxbCssPropertyFontStretch, LxbCssPropertyFontStyle, LxbCssPropertyFontSize, LxbCssPropertyFloatReference, LxbCssPropertyFloat, LxbCssPropertyClear, LxbCssPropertyFloatDefer, LxbCssPropertyFloatOffset, LxbCssPropertyWrapFlow, LxbCssPropertyWrapThrough, LxbCssPropertyFlexDirection, LxbCssPropertyFlexWrap, LxbCssPropertyFlexFlow, LxbCssPropertyFlex, LxbCssPropertyFlexGrow, LxbCssPropertyFlexShrink, LxbCssPropertyFlexBasis, LxbCssPropertyJustifyContent, LxbCssPropertyAlignItems, LxbCssPropertyAlignSelf, LxbCssPropertyAlignContent, LxbCssPropertyDominantBaseline, LxbCssPropertyVerticalAlign, LxbCssPropertyBaselineSource, LxbCssPropertyAlignmentBaseline, LxbCssPropertyBaselineShift, LxbCssPropertyLineHeight, LxbCssPropertyZIndex, LxbCssPropertyDirection, LxbCssPropertyUnicodeBidi, LxbCssPropertyWritingMode, LxbCssPropertyTextOrientation, LxbCssPropertyTextCombineUpright, LxbCssPropertyOverflowX, LxbCssPropertyOverflowY, LxbCssPropertyOverflowBlock, LxbCssPropertyOverflowInline, LxbCssPropertyTextOverflow, LxbCssPropertyTextDecorationLine, LxbCssPropertyTextDecorationStyle, LxbCssPropertyTextDecorationColor, LxbCssPropertyTextDecoration> {
+    pub undef: *mut LxbCssPropertyUndef,
+    pub custom: *mut LxbCssPropertyCustom,
+    pub display: *mut LxbCssPropertyDisplay,
+    pub order: *mut LxbCssPropertyOrder,
+    pub visibility: *mut LxbCssPropertyVisibility,
+    pub width: *mut LxbCssPropertyWidth,
+    pub height: *mut LxbCssPropertyHeight,
+    pub box_sizing: *mut LxbCssPropertyBoxSizing,
+    pub margin: *mut LxbCssPropertyMargin,
+    pub margin_top: *mut LxbCssPropertyMarginTop,
+    pub margin_right: *mut LxbCssPropertyMarginRight,
+    pub margin_bottom: *mut LxbCssPropertyMarginBottom,
+    pub margin_left: *mut LxbCssPropertyMarginLeft,
+    pub padding: *mut LxbCssPropertyPadding,
+    pub padding_top: *mut LxbCssPropertyPaddingTop,
+    pub padding_right: *mut LxbCssPropertyPaddingRight,
+    pub padding_bottom: *mut LxbCssPropertyPaddingBottom,
+    pub padding_left: *mut LxbCssPropertyPaddingLeft,
+    pub border: *mut LxbCssPropertyBorder,
+    pub border_top: *mut LxbCssPropertyBorderTop,
+    pub border_right: *mut LxbCssPropertyBorderRight,
+    pub border_bottom: *mut LxbCssPropertyBorderBottom,
+    pub border_left: *mut LxbCssPropertyBorderLeft,
+    pub border_top_color: *mut LxbCssPropertyBorderTopColor,
+    pub border_right_color: *mut LxbCssPropertyBorderRightColor,
+    pub border_bottom_color: *mut LxbCssPropertyBorderBottomColor,
+    pub border_left_color: *mut LxbCssPropertyBorderLeftColor,
+    pub background_color: *mut LxbCssPropertyBackgroundColor,
+    pub color: *mut LxbCssPropertyColor,
+    pub opacity: *mut LxbCssPropertyOpacity,
+    pub position: *mut LxbCssPropertyPosition,
+    pub top: *mut LxbCssPropertyTop,
+    pub right: *mut LxbCssPropertyRight,
+    pub bottom: *mut LxbCssPropertyBottom,
+    pub left: *mut LxbCssPropertyLeft,
+    pub inset_block_start: *mut LxbCssPropertyInsetBlockStart,
+    pub inset_inline_start: *mut LxbCssPropertyInsetInlineStart,
+    pub inset_block_end: *mut LxbCssPropertyInsetBlockEnd,
+    pub inset_inline_end: *mut LxbCssPropertyInsetInlineEnd,
+    pub text_transform: *mut LxbCssPropertyTextTransform,
+    pub text_align: *mut LxbCssPropertyTextAlign,
+    pub text_align_all: *mut LxbCssPropertyTextAlignAll,
+    pub text_align_last: *mut LxbCssPropertyTextAlignLast,
+    pub text_justify: *mut LxbCssPropertyTextJustify,
+    pub text_indent: *mut LxbCssPropertyTextIndent,
+    pub white_space: *mut LxbCssPropertyWhiteSpace,
+    pub tab_size: *mut LxbCssPropertyTabSize,
+    pub word_break: *mut LxbCssPropertyWordBreak,
+    pub line_break: *mut LxbCssPropertyLineBreak,
+    pub hyphens: *mut LxbCssPropertyHyphens,
+    pub overflow_wrap: *mut LxbCssPropertyOverflowWrap,
+    pub word_wrap: *mut LxbCssPropertyWordWrap,
+    pub word_spacing: *mut LxbCssPropertyWordSpacing,
+    pub letter_spacing: *mut LxbCssPropertyLetterSpacing,
+    pub hanging_punctuation: *mut LxbCssPropertyHangingPunctuation,
+    pub font_family: *mut LxbCssPropertyFontFamily,
+    pub font_weight: *mut LxbCssPropertyFontWeight,
+    pub font_stretch: *mut LxbCssPropertyFontStretch,
+    pub font_style: *mut LxbCssPropertyFontStyle,
+    pub font_size: *mut LxbCssPropertyFontSize,
+    pub float_reference: *mut LxbCssPropertyFloatReference,
+    pub floatp: *mut LxbCssPropertyFloat,
+    pub clear: *mut LxbCssPropertyClear,
+    pub float_defer: *mut LxbCssPropertyFloatDefer,
+    pub float_offset: *mut LxbCssPropertyFloatOffset,
+    pub wrap_flow: *mut LxbCssPropertyWrapFlow,
+    pub wrap_through: *mut LxbCssPropertyWrapThrough,
+    pub flex_direction: *mut LxbCssPropertyFlexDirection,
+    pub flex_wrap: *mut LxbCssPropertyFlexWrap,
+    pub flex_flow: *mut LxbCssPropertyFlexFlow,
+    pub flex: *mut LxbCssPropertyFlex,
+    pub flex_grow: *mut LxbCssPropertyFlexGrow,
+    pub flex_shrink: *mut LxbCssPropertyFlexShrink,
+    pub flex_basis: *mut LxbCssPropertyFlexBasis,
+    pub justify_content: *mut LxbCssPropertyJustifyContent,
+    pub align_items: *mut LxbCssPropertyAlignItems,
+    pub align_self: *mut LxbCssPropertyAlignSelf,
+    pub align_content: *mut LxbCssPropertyAlignContent,
+    pub dominant_baseline: *mut LxbCssPropertyDominantBaseline,
+    pub vertical_align: *mut LxbCssPropertyVerticalAlign,
+    pub baseline_source: *mut LxbCssPropertyBaselineSource,
+    pub alignment_baseline: *mut LxbCssPropertyAlignmentBaseline,
+    pub baseline_shift: *mut LxbCssPropertyBaselineShift,
+    pub line_height: *mut LxbCssPropertyLineHeight,
+    pub z_index: *mut LxbCssPropertyZIndex,
+    pub direction: *mut LxbCssPropertyDirection,
+    pub unicode_bidi: *mut LxbCssPropertyUnicodeBidi,
+    pub writing_mode: *mut LxbCssPropertyWritingMode,
+    pub text_orientation: *mut LxbCssPropertyTextOrientation,
+    pub text_combine_upright: *mut LxbCssPropertyTextCombineUpright,
+    pub overflow_x: *mut LxbCssPropertyOverflowX,
+    pub overflow_y: *mut LxbCssPropertyOverflowY,
+    pub overflow_block: *mut LxbCssPropertyOverflowBlock,
+    pub overflow_inline: *mut LxbCssPropertyOverflowInline,
+    pub text_overflow: *mut LxbCssPropertyTextOverflow,
+    pub text_decoration_line: *mut LxbCssPropertyTextDecorationLine,
+    pub text_decoration_style: *mut LxbCssPropertyTextDecorationStyle,
+    pub text_decoration_color: *mut LxbCssPropertyTextDecorationColor,
+    pub text_decoration: *mut LxbCssPropertyTextDecoration,
+    pub user: *mut core::ffi::c_void,
+}
+impl<LxbCssPropertyUndef, LxbCssPropertyCustom, LxbCssPropertyDisplay, LxbCssPropertyOrder, LxbCssPropertyVisibility, LxbCssPropertyWidth, LxbCssPropertyHeight, LxbCssPropertyBoxSizing, LxbCssPropertyMargin, LxbCssPropertyMarginTop, LxbCssPropertyMarginRight, LxbCssPropertyMarginBottom, LxbCssPropertyMarginLeft, LxbCssPropertyPadding, LxbCssPropertyPaddingTop, LxbCssPropertyPaddingRight, LxbCssPropertyPaddingBottom, LxbCssPropertyPaddingLeft, LxbCssPropertyBorder, LxbCssPropertyBorderTop, LxbCssPropertyBorderRight, LxbCssPropertyBorderBottom, LxbCssPropertyBorderLeft, LxbCssPropertyBorderTopColor, LxbCssPropertyBorderRightColor, LxbCssPropertyBorderBottomColor, LxbCssPropertyBorderLeftColor, LxbCssPropertyBackgroundColor, LxbCssPropertyColor, LxbCssPropertyOpacity, LxbCssPropertyPosition, LxbCssPropertyTop, LxbCssPropertyRight, LxbCssPropertyBottom, LxbCssPropertyLeft, LxbCssPropertyInsetBlockStart, LxbCssPropertyInsetInlineStart, LxbCssPropertyInsetBlockEnd, LxbCssPropertyInsetInlineEnd, LxbCssPropertyTextTransform, LxbCssPropertyTextAlign, LxbCssPropertyTextAlignAll, LxbCssPropertyTextAlignLast, LxbCssPropertyTextJustify, LxbCssPropertyTextIndent, LxbCssPropertyWhiteSpace, LxbCssPropertyTabSize, LxbCssPropertyWordBreak, LxbCssPropertyLineBreak, LxbCssPropertyHyphens, LxbCssPropertyOverflowWrap, LxbCssPropertyWordWrap, LxbCssPropertyWordSpacing, LxbCssPropertyLetterSpacing, LxbCssPropertyHangingPunctuation, LxbCssPropertyFontFamily, LxbCssPropertyFontWeight, LxbCssPropertyFontStretch, LxbCssPropertyFontStyle, LxbCssPropertyFontSize, LxbCssPropertyFloatReference, LxbCssPropertyFloat, LxbCssPropertyClear, LxbCssPropertyFloatDefer, LxbCssPropertyFloatOffset, LxbCssPropertyWrapFlow, LxbCssPropertyWrapThrough, LxbCssPropertyFlexDirection, LxbCssPropertyFlexWrap, LxbCssPropertyFlexFlow, LxbCssPropertyFlex, LxbCssPropertyFlexGrow, LxbCssPropertyFlexShrink, LxbCssPropertyFlexBasis, LxbCssPropertyJustifyContent, LxbCssPropertyAlignItems, LxbCssPropertyAlignSelf, LxbCssPropertyAlignContent, LxbCssPropertyDominantBaseline, LxbCssPropertyVerticalAlign, LxbCssPropertyBaselineSource, LxbCssPropertyAlignmentBaseline, LxbCssPropertyBaselineShift, LxbCssPropertyLineHeight, LxbCssPropertyZIndex, LxbCssPropertyDirection, LxbCssPropertyUnicodeBidi, LxbCssPropertyWritingMode, LxbCssPropertyTextOrientation, LxbCssPropertyTextCombineUpright, LxbCssPropertyOverflowX, LxbCssPropertyOverflowY, LxbCssPropertyOverflowBlock, LxbCssPropertyOverflowInline, LxbCssPropertyTextOverflow, LxbCssPropertyTextDecorationLine, LxbCssPropertyTextDecorationStyle, LxbCssPropertyTextDecorationColor, LxbCssPropertyTextDecoration> Copy for C2rustunnamed0V11<LxbCssPropertyUndef, LxbCssPropertyCustom, LxbCssPropertyDisplay, LxbCssPropertyOrder, LxbCssPropertyVisibility, LxbCssPropertyWidth, LxbCssPropertyHeight, LxbCssPropertyBoxSizing, LxbCssPropertyMargin, LxbCssPropertyMarginTop, LxbCssPropertyMarginRight, LxbCssPropertyMarginBottom, LxbCssPropertyMarginLeft, LxbCssPropertyPadding, LxbCssPropertyPaddingTop, LxbCssPropertyPaddingRight, LxbCssPropertyPaddingBottom, LxbCssPropertyPaddingLeft, LxbCssPropertyBorder, LxbCssPropertyBorderTop, LxbCssPropertyBorderRight, LxbCssPropertyBorderBottom, LxbCssPropertyBorderLeft, LxbCssPropertyBorderTopColor, LxbCssPropertyBorderRightColor, LxbCssPropertyBorderBottomColor, LxbCssPropertyBorderLeftColor, LxbCssPropertyBackgroundColor, LxbCssPropertyColor, LxbCssPropertyOpacity, LxbCssPropertyPosition, LxbCssPropertyTop, LxbCssPropertyRight, LxbCssPropertyBottom, LxbCssPropertyLeft, LxbCssPropertyInsetBlockStart, LxbCssPropertyInsetInlineStart, LxbCssPropertyInsetBlockEnd, LxbCssPropertyInsetInlineEnd, LxbCssPropertyTextTransform, LxbCssPropertyTextAlign, LxbCssPropertyTextAlignAll, LxbCssPropertyTextAlignLast, LxbCssPropertyTextJustify, LxbCssPropertyTextIndent, LxbCssPropertyWhiteSpace, LxbCssPropertyTabSize, LxbCssPropertyWordBreak, LxbCssPropertyLineBreak, LxbCssPropertyHyphens, LxbCssPropertyOverflowWrap, LxbCssPropertyWordWrap, LxbCssPropertyWordSpacing, LxbCssPropertyLetterSpacing, LxbCssPropertyHangingPunctuation, LxbCssPropertyFontFamily, LxbCssPropertyFontWeight, LxbCssPropertyFontStretch, LxbCssPropertyFontStyle, LxbCssPropertyFontSize, LxbCssPropertyFloatReference, LxbCssPropertyFloat, LxbCssPropertyClear, LxbCssPropertyFloatDefer, LxbCssPropertyFloatOffset, LxbCssPropertyWrapFlow, LxbCssPropertyWrapThrough, LxbCssPropertyFlexDirection, LxbCssPropertyFlexWrap, LxbCssPropertyFlexFlow, LxbCssPropertyFlex, LxbCssPropertyFlexGrow, LxbCssPropertyFlexShrink, LxbCssPropertyFlexBasis, LxbCssPropertyJustifyContent, LxbCssPropertyAlignItems, LxbCssPropertyAlignSelf, LxbCssPropertyAlignContent, LxbCssPropertyDominantBaseline, LxbCssPropertyVerticalAlign, LxbCssPropertyBaselineSource, LxbCssPropertyAlignmentBaseline, LxbCssPropertyBaselineShift, LxbCssPropertyLineHeight, LxbCssPropertyZIndex, LxbCssPropertyDirection, LxbCssPropertyUnicodeBidi, LxbCssPropertyWritingMode, LxbCssPropertyTextOrientation, LxbCssPropertyTextCombineUpright, LxbCssPropertyOverflowX, LxbCssPropertyOverflowY, LxbCssPropertyOverflowBlock, LxbCssPropertyOverflowInline, LxbCssPropertyTextOverflow, LxbCssPropertyTextDecorationLine, LxbCssPropertyTextDecorationStyle, LxbCssPropertyTextDecorationColor, LxbCssPropertyTextDecoration> {}
+impl<LxbCssPropertyUndef, LxbCssPropertyCustom, LxbCssPropertyDisplay, LxbCssPropertyOrder, LxbCssPropertyVisibility, LxbCssPropertyWidth, LxbCssPropertyHeight, LxbCssPropertyBoxSizing, LxbCssPropertyMargin, LxbCssPropertyMarginTop, LxbCssPropertyMarginRight, LxbCssPropertyMarginBottom, LxbCssPropertyMarginLeft, LxbCssPropertyPadding, LxbCssPropertyPaddingTop, LxbCssPropertyPaddingRight, LxbCssPropertyPaddingBottom, LxbCssPropertyPaddingLeft, LxbCssPropertyBorder, LxbCssPropertyBorderTop, LxbCssPropertyBorderRight, LxbCssPropertyBorderBottom, LxbCssPropertyBorderLeft, LxbCssPropertyBorderTopColor, LxbCssPropertyBorderRightColor, LxbCssPropertyBorderBottomColor, LxbCssPropertyBorderLeftColor, LxbCssPropertyBackgroundColor, LxbCssPropertyColor, LxbCssPropertyOpacity, LxbCssPropertyPosition, LxbCssPropertyTop, LxbCssPropertyRight, LxbCssPropertyBottom, LxbCssPropertyLeft, LxbCssPropertyInsetBlockStart, LxbCssPropertyInsetInlineStart, LxbCssPropertyInsetBlockEnd, LxbCssPropertyInsetInlineEnd, LxbCssPropertyTextTransform, LxbCssPropertyTextAlign, LxbCssPropertyTextAlignAll, LxbCssPropertyTextAlignLast, LxbCssPropertyTextJustify, LxbCssPropertyTextIndent, LxbCssPropertyWhiteSpace, LxbCssPropertyTabSize, LxbCssPropertyWordBreak, LxbCssPropertyLineBreak, LxbCssPropertyHyphens, LxbCssPropertyOverflowWrap, LxbCssPropertyWordWrap, LxbCssPropertyWordSpacing, LxbCssPropertyLetterSpacing, LxbCssPropertyHangingPunctuation, LxbCssPropertyFontFamily, LxbCssPropertyFontWeight, LxbCssPropertyFontStretch, LxbCssPropertyFontStyle, LxbCssPropertyFontSize, LxbCssPropertyFloatReference, LxbCssPropertyFloat, LxbCssPropertyClear, LxbCssPropertyFloatDefer, LxbCssPropertyFloatOffset, LxbCssPropertyWrapFlow, LxbCssPropertyWrapThrough, LxbCssPropertyFlexDirection, LxbCssPropertyFlexWrap, LxbCssPropertyFlexFlow, LxbCssPropertyFlex, LxbCssPropertyFlexGrow, LxbCssPropertyFlexShrink, LxbCssPropertyFlexBasis, LxbCssPropertyJustifyContent, LxbCssPropertyAlignItems, LxbCssPropertyAlignSelf, LxbCssPropertyAlignContent, LxbCssPropertyDominantBaseline, LxbCssPropertyVerticalAlign, LxbCssPropertyBaselineSource, LxbCssPropertyAlignmentBaseline, LxbCssPropertyBaselineShift, LxbCssPropertyLineHeight, LxbCssPropertyZIndex, LxbCssPropertyDirection, LxbCssPropertyUnicodeBidi, LxbCssPropertyWritingMode, LxbCssPropertyTextOrientation, LxbCssPropertyTextCombineUpright, LxbCssPropertyOverflowX, LxbCssPropertyOverflowY, LxbCssPropertyOverflowBlock, LxbCssPropertyOverflowInline, LxbCssPropertyTextOverflow, LxbCssPropertyTextDecorationLine, LxbCssPropertyTextDecorationStyle, LxbCssPropertyTextDecorationColor, LxbCssPropertyTextDecoration> Clone for C2rustunnamed0V11<LxbCssPropertyUndef, LxbCssPropertyCustom, LxbCssPropertyDisplay, LxbCssPropertyOrder, LxbCssPropertyVisibility, LxbCssPropertyWidth, LxbCssPropertyHeight, LxbCssPropertyBoxSizing, LxbCssPropertyMargin, LxbCssPropertyMarginTop, LxbCssPropertyMarginRight, LxbCssPropertyMarginBottom, LxbCssPropertyMarginLeft, LxbCssPropertyPadding, LxbCssPropertyPaddingTop, LxbCssPropertyPaddingRight, LxbCssPropertyPaddingBottom, LxbCssPropertyPaddingLeft, LxbCssPropertyBorder, LxbCssPropertyBorderTop, LxbCssPropertyBorderRight, LxbCssPropertyBorderBottom, LxbCssPropertyBorderLeft, LxbCssPropertyBorderTopColor, LxbCssPropertyBorderRightColor, LxbCssPropertyBorderBottomColor, LxbCssPropertyBorderLeftColor, LxbCssPropertyBackgroundColor, LxbCssPropertyColor, LxbCssPropertyOpacity, LxbCssPropertyPosition, LxbCssPropertyTop, LxbCssPropertyRight, LxbCssPropertyBottom, LxbCssPropertyLeft, LxbCssPropertyInsetBlockStart, LxbCssPropertyInsetInlineStart, LxbCssPropertyInsetBlockEnd, LxbCssPropertyInsetInlineEnd, LxbCssPropertyTextTransform, LxbCssPropertyTextAlign, LxbCssPropertyTextAlignAll, LxbCssPropertyTextAlignLast, LxbCssPropertyTextJustify, LxbCssPropertyTextIndent, LxbCssPropertyWhiteSpace, LxbCssPropertyTabSize, LxbCssPropertyWordBreak, LxbCssPropertyLineBreak, LxbCssPropertyHyphens, LxbCssPropertyOverflowWrap, LxbCssPropertyWordWrap, LxbCssPropertyWordSpacing, LxbCssPropertyLetterSpacing, LxbCssPropertyHangingPunctuation, LxbCssPropertyFontFamily, LxbCssPropertyFontWeight, LxbCssPropertyFontStretch, LxbCssPropertyFontStyle, LxbCssPropertyFontSize, LxbCssPropertyFloatReference, LxbCssPropertyFloat, LxbCssPropertyClear, LxbCssPropertyFloatDefer, LxbCssPropertyFloatOffset, LxbCssPropertyWrapFlow, LxbCssPropertyWrapThrough, LxbCssPropertyFlexDirection, LxbCssPropertyFlexWrap, LxbCssPropertyFlexFlow, LxbCssPropertyFlex, LxbCssPropertyFlexGrow, LxbCssPropertyFlexShrink, LxbCssPropertyFlexBasis, LxbCssPropertyJustifyContent, LxbCssPropertyAlignItems, LxbCssPropertyAlignSelf, LxbCssPropertyAlignContent, LxbCssPropertyDominantBaseline, LxbCssPropertyVerticalAlign, LxbCssPropertyBaselineSource, LxbCssPropertyAlignmentBaseline, LxbCssPropertyBaselineShift, LxbCssPropertyLineHeight, LxbCssPropertyZIndex, LxbCssPropertyDirection, LxbCssPropertyUnicodeBidi, LxbCssPropertyWritingMode, LxbCssPropertyTextOrientation, LxbCssPropertyTextCombineUpright, LxbCssPropertyOverflowX, LxbCssPropertyOverflowY, LxbCssPropertyOverflowBlock, LxbCssPropertyOverflowInline, LxbCssPropertyTextOverflow, LxbCssPropertyTextDecorationLine, LxbCssPropertyTextDecorationStyle, LxbCssPropertyTextDecorationColor, LxbCssPropertyTextDecoration> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_20 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed20V11 {
+    pub val: [core::ffi::c_char; 37],
+    pub align: core::ffi::c_double,
+}
+impl Copy for C2rustunnamed20V11 {}
+impl Clone for C2rustunnamed20V11 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_21 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed21V11<ZendFfiType> {
+    pub name: *const core::ffi::c_char,
+    pub type_0: *const ZendFfiType,
+}
+impl<ZendFfiType> Copy for C2rustunnamed21V11<ZendFfiType> {}
+impl<ZendFfiType> Clone for C2rustunnamed21V11<ZendFfiType> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_22 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed22V11 {
+    pub returncode: core::ffi::c_int,
+}
+impl Copy for C2rustunnamed22V11 {}
+impl Clone for C2rustunnamed22V11 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

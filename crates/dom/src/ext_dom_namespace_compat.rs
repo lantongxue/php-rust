@@ -514,12 +514,7 @@ pub struct C2RustUnnamed_19 {
     pub val: [::core::ffi::c_char; 29],
     pub align: ::core::ffi::c_double,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_20 {
-    pub val: [::core::ffi::c_char; 37],
-    pub align: ::core::ffi::c_double,
-}
+pub type C2RustUnnamed_20 = php_zend_layout::C2rustunnamed20V11;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct dom_libxml_reconcile_ctx {

@@ -1127,11 +1127,7 @@ pub struct _php_stream_xport_crypto_param {
 pub type C2RustUnnamed_21 = ::core::ffi::c_uint;
 pub const STREAM_XPORT_CRYPTO_OP_ENABLE: C2RustUnnamed_21 = 1;
 pub const STREAM_XPORT_CRYPTO_OP_SETUP: C2RustUnnamed_21 = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_22 {
-    pub returncode: ::core::ffi::c_int,
-}
+pub type C2RustUnnamed_22 = php_zend_layout::C2rustunnamed22V11;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct C2RustUnnamed_23 {
