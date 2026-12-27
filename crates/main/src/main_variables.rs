@@ -694,12 +694,7 @@ pub type _php_stream_ops = php_zend_layout::PhpStreamOps<zval, zend_resource, ze
 pub type _php_core_globals = php_zend_layout::PhpCoreGlobals<zend_string, HashTable, zval>;
 pub type arg_separators = _arg_separators;
 pub type _arg_separators = php_zend_layout::ArgSeparators<zend_string>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct sapi_header_struct {
-    pub header: *mut ::core::ffi::c_char,
-    pub header_len: size_t,
-}
+pub type sapi_header_struct = php_zend_layout::SapiHeader;
 pub type sapi_headers_struct = php_zend_layout::SapiHeaders<zend_llist>;
 pub type _sapi_post_entry = php_zend_layout::SapiPostEntry;
 pub type sapi_post_entry = _sapi_post_entry;

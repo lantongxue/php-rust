@@ -506,3 +506,55 @@ pub struct LexborSbstEntryStatic {
 const _: () = {
     assert!(core::mem::size_of::<LexborSbstEntryStatic>() == 14);
 };
+
+/// lxb_html_tree_pending_table_t (lexbor/html/tree.h).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct LxbHtmlTreePendingTable {
+    pub text_list: *mut LexborArrayObj,
+    pub have_non_ws: bool,
+}
+
+/// lxb_html_tree_t full definition (lexbor/html/tree.h).
+#[repr(C)]
+pub struct LxbHtmlTree<Tokenizer, Document, Node, Form, Token, Attr> {
+    pub tkz_ref: *mut Tokenizer,
+    pub document: *mut Document,
+    pub fragment: *mut Node,
+    pub form: *mut Form,
+    pub open_elements: *mut LexborArray,
+    pub active_formatting: *mut LexborArray,
+    pub template_insertion_modes: *mut LexborArrayObj,
+    pub pending_table: LxbHtmlTreePendingTable,
+    pub parse_errors: *mut LexborArrayObj,
+    pub foster_parenting: bool,
+    pub frameset_ok: bool,
+    pub scripting: bool,
+    pub has_explicit_html_tag: bool,
+    pub has_explicit_head_tag: bool,
+    pub has_explicit_body_tag: bool,
+    pub mode: Option<unsafe extern "C" fn(*mut Self, *mut Token) -> bool>,
+    pub original_mode: Option<unsafe extern "C" fn(*mut Self, *mut Token) -> bool>,
+    pub before_append_attr: Option<
+        unsafe extern "C" fn(*mut Self, *mut Attr, *mut core::ffi::c_void) -> core::ffi::c_uint,
+    >,
+    pub status: core::ffi::c_uint,
+    pub ref_count: usize,
+}
+impl<Tokenizer, Document, Node, Form, Token, Attr> Copy
+    for LxbHtmlTree<Tokenizer, Document, Node, Form, Token, Attr>
+{
+}
+impl<Tokenizer, Document, Node, Form, Token, Attr> Clone
+    for LxbHtmlTree<Tokenizer, Document, Node, Form, Token, Attr>
+{
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+const _: () = {
+    assert!(core::mem::size_of::<LxbHtmlTreePendingTable>() == 16);
+    assert!(core::mem::size_of::<LxbHtmlTree<u8, u8, u8, u8, u8, u8>>() == 128);
+    assert!(core::mem::offset_of!(LxbHtmlTree<u8, u8, u8, u8, u8, u8>, mode) == 88);
+};

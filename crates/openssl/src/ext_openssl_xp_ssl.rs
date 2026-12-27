@@ -1223,15 +1223,7 @@ pub struct C2RustUnnamed_23 {
     pub method: php_stream_xport_crypt_method_t,
 }
 pub type php_stream_xport_crypto_param = _php_stream_xport_crypto_param;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct hostent {
-    pub h_name: *mut ::core::ffi::c_char,
-    pub h_aliases: *mut *mut ::core::ffi::c_char,
-    pub h_addrtype: ::core::ffi::c_int,
-    pub h_length: ::core::ffi::c_int,
-    pub h_addr_list: *mut *mut ::core::ffi::c_char,
-}
+pub type hostent = php_zend_layout::Hostent;
 pub type php_socket_t = ::core::ffi::c_int;
 pub type nfds_t = ::core::ffi::c_ulong;
 #[derive(Copy, Clone)]

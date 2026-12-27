@@ -1743,12 +1743,7 @@ pub struct _sapi_module_struct {
     pub input_filter_init: Option<unsafe extern "C" fn() -> ::core::ffi::c_uint>,
     pub pre_request_init: Option<unsafe extern "C" fn() -> ::core::ffi::c_int>,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct sapi_header_struct {
-    pub header: *mut ::core::ffi::c_char,
-    pub header_len: size_t,
-}
+pub type sapi_header_struct = php_zend_layout::SapiHeader;
 pub const pcr_is_ok: phar_path_check_result = 1;
 pub type phar_path_check_result = ::core::ffi::c_uint;
 pub const pcr_err_empty_entry: phar_path_check_result = 8;

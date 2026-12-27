@@ -855,15 +855,7 @@ pub const PSFS_FEED_ME: php_stream_filter_status_t = 1;
 pub const PSFS_ERR_FATAL: php_stream_filter_status_t = 0;
 pub type php_stream_ops = _php_stream_ops;
 pub type _php_stream_ops = php_zend_layout::PhpStreamOps<zval, zend_resource, zend_string, ssize_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct hostent {
-    pub h_name: *mut ::core::ffi::c_char,
-    pub h_aliases: *mut *mut ::core::ffi::c_char,
-    pub h_addrtype: ::core::ffi::c_int,
-    pub h_length: ::core::ffi::c_int,
-    pub h_addr_list: *mut *mut ::core::ffi::c_char,
-}
+pub type hostent = php_zend_layout::Hostent;
 pub type php_socket_t = ::core::ffi::c_int;
 pub type nfds_t = ::core::ffi::c_ulong;
 #[derive(Copy, Clone)]

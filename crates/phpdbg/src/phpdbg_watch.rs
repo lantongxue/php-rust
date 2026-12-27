@@ -766,12 +766,7 @@ pub const _SC_CLK_TCK: C2RustUnnamed_15 = 2;
 pub const _SC_CHILD_MAX: C2RustUnnamed_15 = 1;
 pub const _SC_ARG_MAX: C2RustUnnamed_15 = 0;
 pub type __sigval_t = sigval;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union sigval {
-    pub sival_int: ::core::ffi::c_int,
-    pub sival_ptr: *mut ::core::ffi::c_void,
-}
+pub type sigval = php_zend_layout::Sigval;
 pub type zend_get_gc_buffer = php_zend_layout::ZendGetGcBuffer<zval>;
 pub type _zend_known_string_id = ::core::ffi::c_uint;
 pub const ZEND_STR_LAST_KNOWN: _zend_known_string_id = 88;
@@ -892,15 +887,7 @@ pub union C2RustUnnamed_16 {
 }
 pub type zend_file_handle = _zend_file_handle;
 pub type zend_stat_t = stat;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct siginfo_t {
-    pub si_signo: ::core::ffi::c_int,
-    pub si_errno: ::core::ffi::c_int,
-    pub si_code: ::core::ffi::c_int,
-    pub __pad0: ::core::ffi::c_int,
-    pub _sifields: C2RustUnnamed_17,
-}
+pub type siginfo_t = php_zend_layout::Siginfo<C2RustUnnamed_17>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_17 {

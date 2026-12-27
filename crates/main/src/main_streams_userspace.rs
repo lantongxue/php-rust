@@ -636,15 +636,7 @@ pub const DT_BLK: C2RustUnnamed_15 = 6;
 pub const DT_DIR: C2RustUnnamed_15 = 4;
 pub const DT_CHR: C2RustUnnamed_15 = 2;
 pub const DT_FIFO: C2RustUnnamed_15 = 1;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct hostent {
-    pub h_name: *mut ::core::ffi::c_char,
-    pub h_aliases: *mut *mut ::core::ffi::c_char,
-    pub h_addrtype: ::core::ffi::c_int,
-    pub h_length: ::core::ffi::c_int,
-    pub h_addr_list: *mut *mut ::core::ffi::c_char,
-}
+pub type hostent = php_zend_layout::Hostent;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct php_file_globals {

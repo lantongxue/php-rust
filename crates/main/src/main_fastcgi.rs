@@ -552,21 +552,8 @@ pub type zend_object_dtor_obj_t = Option<unsafe extern "C" fn(*mut zend_object) 
 pub type zend_object_free_obj_t = Option<unsafe extern "C" fn(*mut zend_object) -> ()>;
 pub type socklen_t = __socklen_t;
 pub type __sigval_t = sigval;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union sigval {
-    pub sival_int: ::core::ffi::c_int,
-    pub sival_ptr: *mut ::core::ffi::c_void,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct siginfo_t {
-    pub si_signo: ::core::ffi::c_int,
-    pub si_errno: ::core::ffi::c_int,
-    pub si_code: ::core::ffi::c_int,
-    pub __pad0: ::core::ffi::c_int,
-    pub _sifields: C2RustUnnamed_15,
-}
+pub type sigval = php_zend_layout::Sigval;
+pub type siginfo_t = php_zend_layout::Siginfo<C2RustUnnamed_15>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_15 {
@@ -788,15 +775,7 @@ pub const IPPROTO_IPIP: C2RustUnnamed_28 = 4;
 pub const IPPROTO_IGMP: C2RustUnnamed_28 = 2;
 pub const IPPROTO_ICMP: C2RustUnnamed_28 = 1;
 pub const IPPROTO_IP: C2RustUnnamed_28 = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct hostent {
-    pub h_name: *mut ::core::ffi::c_char,
-    pub h_aliases: *mut *mut ::core::ffi::c_char,
-    pub h_addrtype: ::core::ffi::c_int,
-    pub h_length: ::core::ffi::c_int,
-    pub h_addr_list: *mut *mut ::core::ffi::c_char,
-}
+pub type hostent = php_zend_layout::Hostent;
 pub type nfds_t = ::core::ffi::c_ulong;
 #[derive(Copy, Clone)]
 #[repr(C)]

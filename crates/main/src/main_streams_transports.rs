@@ -617,15 +617,7 @@ pub struct php_file_globals {
     pub tmp_host_buf: *mut ::core::ffi::c_char,
     pub tmp_host_buf_len: size_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct hostent {
-    pub h_name: *mut ::core::ffi::c_char,
-    pub h_aliases: *mut *mut ::core::ffi::c_char,
-    pub h_addrtype: ::core::ffi::c_int,
-    pub h_length: ::core::ffi::c_int,
-    pub h_addr_list: *mut *mut ::core::ffi::c_char,
-}
+pub type hostent = php_zend_layout::Hostent;
 pub type php_stream_xport_send_recv_flags = ::core::ffi::c_uint;
 pub const STREAM_PEEK: php_stream_xport_send_recv_flags = 2;
 pub const STREAM_OOB: php_stream_xport_send_recv_flags = 1;

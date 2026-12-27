@@ -869,12 +869,7 @@ pub type llist_dtor_func_t = Option<unsafe extern "C" fn(*mut ::core::ffi::c_voi
 pub type _zend_llist = php_zend_layout::ZendLlist;
 pub type zend_llist = _zend_llist;
 pub type __sigval_t = sigval;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union sigval {
-    pub sival_int: ::core::ffi::c_int,
-    pub sival_ptr: *mut ::core::ffi::c_void,
-}
+pub type sigval = php_zend_layout::Sigval;
 pub type zend_get_gc_buffer = php_zend_layout::ZendGetGcBuffer<zval>;
 pub type zend_new_interned_string_func_t =
     Option<unsafe extern "C" fn(*mut zend_string) -> *mut zend_string>;
@@ -995,15 +990,7 @@ pub union C2RustUnnamed_16 {
 }
 pub type zend_file_handle = _zend_file_handle;
 pub type zend_stat_t = stat;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct siginfo_t {
-    pub si_signo: ::core::ffi::c_int,
-    pub si_errno: ::core::ffi::c_int,
-    pub si_code: ::core::ffi::c_int,
-    pub __pad0: ::core::ffi::c_int,
-    pub _sifields: C2RustUnnamed_17,
-}
+pub type siginfo_t = php_zend_layout::Siginfo<C2RustUnnamed_17>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_17 {
@@ -1684,12 +1671,7 @@ pub struct _sapi_module_struct {
     pub input_filter_init: Option<unsafe extern "C" fn() -> ::core::ffi::c_uint>,
     pub pre_request_init: Option<unsafe extern "C" fn() -> ::core::ffi::c_int>,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct sapi_header_struct {
-    pub header: *mut ::core::ffi::c_char,
-    pub header_len: size_t,
-}
+pub type sapi_header_struct = php_zend_layout::SapiHeader;
 pub type sapi_headers_struct = php_zend_layout::SapiHeaders<zend_llist>;
 pub type sapi_header_op_enum = ::core::ffi::c_uint;
 pub const SAPI_HEADER_SET_STATUS: sapi_header_op_enum = 5;
