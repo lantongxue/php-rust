@@ -24,11 +24,7 @@ extern "C" {
 }
 pub type size_t = usize;
 pub type xdebug_str = php_zend_layout::XdebugStr;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct xdebug_dbgp_arg {
-    pub value: [*mut xdebug_str; 27],
-}
+pub type xdebug_dbgp_arg = php_zend_layout::XdebugDbgpArg;
 pub const XDEBUG_ERROR_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const XDEBUG_ERROR_PARSE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const XDEBUG_ERROR_DUP_ARG: ::core::ffi::c_int = 2 as ::core::ffi::c_int;

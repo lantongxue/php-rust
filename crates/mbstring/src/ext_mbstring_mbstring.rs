@@ -1282,48 +1282,7 @@ pub type mbfl_language = _mbfl_language;
 pub type _mbfl_string = php_zend_layout::MbflString<mbfl_encoding>;
 pub type mbfl_string = _mbfl_string;
 pub type zend_mbstring_globals = _zend_mbstring_globals;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_mbstring_globals {
-    pub internal_encoding_name: *mut ::core::ffi::c_char,
-    pub internal_encoding: *const mbfl_encoding,
-    pub current_internal_encoding: *const mbfl_encoding,
-    pub http_output_encoding: *const mbfl_encoding,
-    pub current_http_output_encoding: *const mbfl_encoding,
-    pub http_input_identify: *const mbfl_encoding,
-    pub http_input_identify_get: *const mbfl_encoding,
-    pub http_input_identify_post: *const mbfl_encoding,
-    pub http_input_identify_cookie: *const mbfl_encoding,
-    pub http_input_identify_string: *const mbfl_encoding,
-    pub http_input_list: *mut *const mbfl_encoding,
-    pub http_input_list_size: size_t,
-    pub detect_order_list: *mut *const mbfl_encoding,
-    pub detect_order_list_size: size_t,
-    pub current_detect_order_list: *mut *const mbfl_encoding,
-    pub current_detect_order_list_size: size_t,
-    pub default_detect_order_list: *mut mbfl_no_encoding,
-    pub default_detect_order_list_size: size_t,
-    pub all_encodings_list: *mut HashTable,
-    pub filter_illegal_mode: ::core::ffi::c_int,
-    pub filter_illegal_substchar: uint32_t,
-    pub current_filter_illegal_mode: ::core::ffi::c_int,
-    pub current_filter_illegal_substchar: uint32_t,
-    pub language: mbfl_no_language,
-    pub encoding_translation: bool,
-    pub strict_detection: bool,
-    pub illegalchars: size_t,
-    pub outconv_enabled: bool,
-    pub outconv_state: ::core::ffi::c_uint,
-    pub http_output_conv_mimetypes: *mut ::core::ffi::c_void,
-    pub mb_regex_globals: *mut _zend_mb_regex_globals,
-    pub regex_stack_limit: zend_long,
-    pub last_used_encoding_name: *mut zend_string,
-    pub last_used_encoding: *const mbfl_encoding,
-    pub internal_encoding_set: bool,
-    pub http_output_set: bool,
-    pub http_input_set: bool,
-    pub regex_retry_limit: zend_long,
-}
+pub type _zend_mbstring_globals = php_zend_layout::ZendMbstringGlobals<zend_string, HashTable, mbfl_encoding, mbfl_no_encoding, mbfl_no_language, _zend_mb_regex_globals>;
 pub type zend_mb_regex_globals = _zend_mb_regex_globals;
 pub type pcre2_code_8 = pcre2_real_code_8;
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
@@ -30152,10 +30111,7 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct _zend_mb_regex_globals {
-    _private: [u8; 0],
-}
+pub type _zend_mb_regex_globals = php_zend_layout::ZendMbRegexGlobals;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent

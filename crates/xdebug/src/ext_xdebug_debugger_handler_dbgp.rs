@@ -909,13 +909,7 @@ pub struct _xdebug_brk_admin {
 pub type xdebug_brk_admin = _xdebug_brk_admin;
 pub type _xdebug_brk_info = php_zend_layout::XdebugBrkInfo<zend_string>;
 pub type xdebug_brk_info = _xdebug_brk_info;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_eval_info {
-    pub id: ::core::ffi::c_int,
-    pub refcount: ::core::ffi::c_int,
-    pub contents: *mut zend_string,
-}
+pub type _xdebug_eval_info = php_zend_layout::XdebugEvalInfo<zend_string>;
 pub type xdebug_eval_info = _xdebug_eval_info;
 pub type _xdebug_con = php_zend_layout::XdebugCon<zend_string, xdebug_hash, xdebug_llist, xdebug_brk_info, zval, function_stack_entry>;
 pub type xdebug_debug_list = _xdebug_debug_list;
@@ -971,11 +965,7 @@ pub struct C2RustUnnamed_24 {
     pub tracing: xdebug_tracing_globals_t,
 }
 pub type zend_xdebug_globals = _zend_xdebug_globals;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct xdebug_dbgp_arg {
-    pub value: [*mut xdebug_str; 27],
-}
+pub type xdebug_dbgp_arg = php_zend_layout::XdebugDbgpArg;
 pub type _xdebug_xml_attribute = php_zend_layout::XdebugXmlAttribute;
 pub type _xdebug_xml_text_node = php_zend_layout::XdebugXmlTextNode;
 pub type _xdebug_xml_node = php_zend_layout::XdebugXmlNode<_xdebug_xml_text_node, _xdebug_xml_attribute>;

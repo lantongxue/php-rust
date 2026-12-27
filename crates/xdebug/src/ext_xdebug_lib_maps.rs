@@ -447,14 +447,7 @@ pub type _xdebug_path = php_zend_layout::XdebugPath;
 pub type xdebug_path = _xdebug_path;
 pub type _xdebug_path_info = php_zend_layout::XdebugPathInfo<xdebug_hash, xdebug_path>;
 pub type xdebug_path_info = _xdebug_path_info;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct xdebug_path_mapping {
-    pub type_0: ::core::ffi::c_int,
-    pub ref_count: ::core::ffi::c_int,
-    pub remote_path: *mut xdebug_str,
-    pub m: C2RustUnnamed_17,
-}
+pub type xdebug_path_mapping = php_zend_layout::XdebugPathMapping<C2RustUnnamed_17>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_17 {

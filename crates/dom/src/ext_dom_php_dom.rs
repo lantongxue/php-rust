@@ -2044,11 +2044,7 @@ pub type zend_attribute_arg = php_zend_layout::ZendAttributeArg<zend_string, zva
 pub type _zend_attribute = php_zend_layout::ZendAttribute<zend_string, zend_attribute_arg>;
 pub type zend_attribute = _zend_attribute;
 pub type zend_dom_globals = _zend_dom_globals;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_dom_globals {
-    pub suppress_warnings: bool,
-}
+pub type _zend_dom_globals = php_zend_layout::ZendDomGlobals;
 pub type xmlNodePtr = *mut xmlNode;
 pub type xmlNode = _xmlNode;
 pub type _xmlNode = php_xml_layout::XmlNode<_xmlDoc, _xmlAttr>;
@@ -2149,14 +2145,7 @@ pub type dom_write_t = Option<
 pub type dom_read_t = Option<
     unsafe extern "C" fn(*mut dom_object, *mut zval) -> zend_result,
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct dom_token_list_object {
-    pub token_set: HashTable,
-    pub cached_string: *mut ::core::ffi::c_char,
-    pub cache_tag: php_libxml_cache_tag,
-    pub dom: dom_object,
-}
+pub type dom_token_list_object = php_zend_layout::DomTokenListObject<HashTable, php_libxml_cache_tag, dom_object>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct dom_xpath_object {

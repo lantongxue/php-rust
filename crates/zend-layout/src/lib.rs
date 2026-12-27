@@ -16848,3 +16848,408 @@ impl<Hash: Copy, Sdltypekind: Copy, Sdlrestrictionsptr: Copy, Encodeptr: Copy, S
         *self
     }
 }
+
+/// yyalloc (shared layout, round 83).
+#[repr(C)]
+pub union YyallocV2<YyState: Copy, PhpdbgStype: Copy> {
+    pub yyss_alloc: YyState,
+    pub yyvs_alloc: PhpdbgStype,
+}
+impl<YyState: Copy, PhpdbgStype: Copy> Copy for YyallocV2<YyState, PhpdbgStype> {}
+impl<YyState: Copy, PhpdbgStype: Copy> Clone for YyallocV2<YyState, PhpdbgStype> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _realpath_cache_bucket (shared layout, round 83).
+#[repr(C)]
+pub struct RealpathCacheBucket<Time> {
+    pub key: u64,
+    pub path: *mut core::ffi::c_char,
+    pub realpath: *mut core::ffi::c_char,
+    pub next: *mut Self,
+    pub expires: Time,
+    pub path_len: u16,
+    pub realpath_len: u16,
+    pub is_dir: [u8; 1],
+    pub c2rust_padding: [u8; 3],
+}
+impl<Time: Copy> Copy for RealpathCacheBucket<Time> {}
+impl<Time: Copy> Clone for RealpathCacheBucket<Time> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// zend_function_entry (shared layout, round 83).
+#[repr(C)]
+pub struct ZendFunctionEntryV2<ZifHandler, ZendInternalArgInfo> {
+    pub fname: *const core::ffi::c_char,
+    pub handler: ZifHandler,
+    pub arg_info: *const ZendInternalArgInfo,
+    pub num_args: u32,
+    pub flags: u32,
+    pub frameless_function_infos: *const core::ffi::c_void,
+    pub doc_comment: *const core::ffi::c_char,
+}
+impl<ZifHandler: Copy, ZendInternalArgInfo> Copy for ZendFunctionEntryV2<ZifHandler, ZendInternalArgInfo> {}
+impl<ZifHandler: Copy, ZendInternalArgInfo> Clone for ZendFunctionEntryV2<ZifHandler, ZendInternalArgInfo> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// zend_reference (shared layout, round 83).
+#[repr(C)]
+pub struct ZendReferenceV2 {
+    _private: [u8; 0],
+}
+impl Copy for ZendReferenceV2 {}
+impl Clone for ZendReferenceV2 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _fcgi_request (shared layout, round 83).
+#[repr(C)]
+pub struct FcgiRequest {
+    _private: [u8; 0],
+}
+impl Copy for FcgiRequest {}
+impl Clone for FcgiRequest {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// php_ini_builder (shared layout, round 83).
+#[repr(C)]
+pub struct PhpIniBuilder {
+    pub value: *mut core::ffi::c_char,
+    pub length: usize,
+}
+impl Copy for PhpIniBuilder {}
+impl Clone for PhpIniBuilder {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_blacklist_entry (shared layout, round 83).
+#[repr(C)]
+pub struct ZendBlacklistEntry {
+    pub path: *mut core::ffi::c_char,
+    pub path_length: core::ffi::c_int,
+    pub id: core::ffi::c_int,
+}
+impl Copy for ZendBlacklistEntry {}
+impl Clone for ZendBlacklistEntry {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_blacklist (shared layout, round 83).
+#[repr(C)]
+pub struct ZendBlacklist<ZendBlacklistEntry, ZendRegexpList> {
+    pub entries: *mut ZendBlacklistEntry,
+    pub size: core::ffi::c_int,
+    pub pos: core::ffi::c_int,
+    pub regexp_list: *mut ZendRegexpList,
+}
+impl<ZendBlacklistEntry, ZendRegexpList> Copy for ZendBlacklist<ZendBlacklistEntry, ZendRegexpList> {}
+impl<ZendBlacklistEntry, ZendRegexpList> Clone for ZendBlacklist<ZendBlacklistEntry, ZendRegexpList> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_regexp_list (shared layout, round 83).
+#[repr(C)]
+pub struct ZendRegexpList {
+    _private: [u8; 0],
+}
+impl Copy for ZendRegexpList {}
+impl Clone for ZendRegexpList {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _php_json_scanner (shared layout, round 83).
+#[repr(C)]
+pub struct PhpJsonScanner<Zv, PhpJsonCtype, PhpJsonErrorCode> {
+    pub cursor: *mut PhpJsonCtype,
+    pub token: *mut PhpJsonCtype,
+    pub limit: *mut PhpJsonCtype,
+    pub marker: *mut PhpJsonCtype,
+    pub ctxmarker: *mut PhpJsonCtype,
+    pub str_start: *mut PhpJsonCtype,
+    pub pstr: *mut PhpJsonCtype,
+    pub value: Zv,
+    pub str_esc: core::ffi::c_int,
+    pub state: core::ffi::c_int,
+    pub options: core::ffi::c_int,
+    pub errcode: PhpJsonErrorCode,
+    pub utf8_invalid: core::ffi::c_int,
+    pub utf8_invalid_count: core::ffi::c_int,
+}
+impl<Zv: Copy, PhpJsonCtype, PhpJsonErrorCode: Copy> Copy for PhpJsonScanner<Zv, PhpJsonCtype, PhpJsonErrorCode> {}
+impl<Zv: Copy, PhpJsonCtype, PhpJsonErrorCode: Copy> Clone for PhpJsonScanner<Zv, PhpJsonCtype, PhpJsonErrorCode> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_pcre_globals (shared layout, round 83).
+#[repr(C)]
+pub struct ZendPcreGlobals<Zv, Hash, PhpPcreErrorCode, Pcre2GeneralContext8> {
+    pub pcre_cache: Hash,
+    pub backtrack_limit: i64,
+    pub recursion_limit: i64,
+    pub jit: bool,
+    pub error_code: PhpPcreErrorCode,
+    pub unmatched_null_pair: Zv,
+    pub unmatched_empty_pair: Zv,
+    pub gctx_zmm: *mut Pcre2GeneralContext8,
+}
+impl<Zv: Copy, Hash: Copy, PhpPcreErrorCode: Copy, Pcre2GeneralContext8> Copy for ZendPcreGlobals<Zv, Hash, PhpPcreErrorCode, Pcre2GeneralContext8> {}
+impl<Zv: Copy, Hash: Copy, PhpPcreErrorCode: Copy, Pcre2GeneralContext8> Clone for ZendPcreGlobals<Zv, Hash, PhpPcreErrorCode, Pcre2GeneralContext8> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _php_random_status_state_mt19937 (shared layout, round 83).
+#[repr(C)]
+pub struct PhpRandomStatusStateMt19937<PhpRandomMt19937Mode> {
+    pub count: u32,
+    pub mode: PhpRandomMt19937Mode,
+    pub state: [u32; 624],
+}
+impl<PhpRandomMt19937Mode: Copy> Copy for PhpRandomStatusStateMt19937<PhpRandomMt19937Mode> {}
+impl<PhpRandomMt19937Mode: Copy> Clone for PhpRandomStatusStateMt19937<PhpRandomMt19937Mode> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_dom_globals (shared layout, round 83).
+#[repr(C)]
+pub struct ZendDomGlobals {
+    pub suppress_warnings: bool,
+}
+impl Copy for ZendDomGlobals {}
+impl Clone for ZendDomGlobals {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// dom_html5_serialize_context (shared layout, round 83).
+#[repr(C)]
+pub struct DomHtml5SerializeContext<ZendResult, PhpDomPrivateData> {
+    pub write_string: Option<
+        unsafe extern "C" fn(
+            *mut core::ffi::c_void,
+            *const core::ffi::c_char,
+        ) -> ZendResult,
+    >,
+    pub write_string_len: Option<
+        unsafe extern "C" fn(
+            *mut core::ffi::c_void,
+            *const core::ffi::c_char,
+            usize,
+        ) -> ZendResult,
+    >,
+    pub application_data: *mut core::ffi::c_void,
+    pub private_data: *mut PhpDomPrivateData,
+}
+impl<ZendResult, PhpDomPrivateData> Copy for DomHtml5SerializeContext<ZendResult, PhpDomPrivateData> {}
+impl<ZendResult, PhpDomPrivateData> Clone for DomHtml5SerializeContext<ZendResult, PhpDomPrivateData> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// dom_token_list_object (shared layout, round 83).
+#[repr(C)]
+pub struct DomTokenListObject<Hash, PhpLibxmlCacheTag, DomObject> {
+    pub token_set: Hash,
+    pub cached_string: *mut core::ffi::c_char,
+    pub cache_tag: PhpLibxmlCacheTag,
+    pub dom: DomObject,
+}
+impl<Hash: Copy, PhpLibxmlCacheTag: Copy, DomObject: Copy> Copy for DomTokenListObject<Hash, PhpLibxmlCacheTag, DomObject> {}
+impl<Hash: Copy, PhpLibxmlCacheTag: Copy, DomObject: Copy> Clone for DomTokenListObject<Hash, PhpLibxmlCacheTag, DomObject> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// php_dom_in_scope_ns (shared layout, round 83).
+#[repr(C)]
+pub struct PhpDomInScopeNs<Xmlnsptr> {
+    pub list: *mut Xmlnsptr,
+    pub count: usize,
+    pub origin_is_ns_compat: bool,
+}
+impl<Xmlnsptr> Copy for PhpDomInScopeNs<Xmlnsptr> {}
+impl<Xmlnsptr> Clone for PhpDomInScopeNs<Xmlnsptr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _mbfl_memory_device (shared layout, round 83).
+#[repr(C)]
+pub struct MbflMemoryDevice {
+    pub buffer: *mut core::ffi::c_uchar,
+    pub length: usize,
+    pub pos: usize,
+    pub allocsz: usize,
+}
+impl Copy for MbflMemoryDevice {}
+impl Clone for MbflMemoryDevice {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_mb_regex_globals (shared layout, round 83).
+#[repr(C)]
+pub struct ZendMbRegexGlobals {
+    _private: [u8; 0],
+}
+impl Copy for ZendMbRegexGlobals {}
+impl Clone for ZendMbRegexGlobals {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_mbstring_globals (shared layout, round 83).
+#[repr(C)]
+pub struct ZendMbstringGlobals<Str, Hash, MbflEncoding, MbflNoEncoding, MbflNoLanguage, ZendMbRegexGlobals> {
+    pub internal_encoding_name: *mut core::ffi::c_char,
+    pub internal_encoding: *const MbflEncoding,
+    pub current_internal_encoding: *const MbflEncoding,
+    pub http_output_encoding: *const MbflEncoding,
+    pub current_http_output_encoding: *const MbflEncoding,
+    pub http_input_identify: *const MbflEncoding,
+    pub http_input_identify_get: *const MbflEncoding,
+    pub http_input_identify_post: *const MbflEncoding,
+    pub http_input_identify_cookie: *const MbflEncoding,
+    pub http_input_identify_string: *const MbflEncoding,
+    pub http_input_list: *mut *const MbflEncoding,
+    pub http_input_list_size: usize,
+    pub detect_order_list: *mut *const MbflEncoding,
+    pub detect_order_list_size: usize,
+    pub current_detect_order_list: *mut *const MbflEncoding,
+    pub current_detect_order_list_size: usize,
+    pub default_detect_order_list: *mut MbflNoEncoding,
+    pub default_detect_order_list_size: usize,
+    pub all_encodings_list: *mut Hash,
+    pub filter_illegal_mode: core::ffi::c_int,
+    pub filter_illegal_substchar: u32,
+    pub current_filter_illegal_mode: core::ffi::c_int,
+    pub current_filter_illegal_substchar: u32,
+    pub language: MbflNoLanguage,
+    pub encoding_translation: bool,
+    pub strict_detection: bool,
+    pub illegalchars: usize,
+    pub outconv_enabled: bool,
+    pub outconv_state: core::ffi::c_uint,
+    pub http_output_conv_mimetypes: *mut core::ffi::c_void,
+    pub mb_regex_globals: *mut ZendMbRegexGlobals,
+    pub regex_stack_limit: i64,
+    pub last_used_encoding_name: *mut Str,
+    pub last_used_encoding: *const MbflEncoding,
+    pub internal_encoding_set: bool,
+    pub http_output_set: bool,
+    pub http_input_set: bool,
+    pub regex_retry_limit: i64,
+}
+impl<Str, Hash: Copy, MbflEncoding, MbflNoEncoding, MbflNoLanguage: Copy, ZendMbRegexGlobals> Copy for ZendMbstringGlobals<Str, Hash, MbflEncoding, MbflNoEncoding, MbflNoLanguage, ZendMbRegexGlobals> {}
+impl<Str, Hash: Copy, MbflEncoding, MbflNoEncoding, MbflNoLanguage: Copy, ZendMbRegexGlobals> Clone for ZendMbstringGlobals<Str, Hash, MbflEncoding, MbflNoEncoding, MbflNoLanguage, ZendMbRegexGlobals> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// msgpack_var_hash (shared layout, round 83).
+#[repr(C)]
+pub struct MsgpackVarHash<Hash> {
+    pub first: *mut core::ffi::c_void,
+    pub last: *mut core::ffi::c_void,
+    pub first_dtor: *mut core::ffi::c_void,
+    pub last_dtor: *mut core::ffi::c_void,
+    pub allowed_classes: *mut Hash,
+}
+impl<Hash: Copy> Copy for MsgpackVarHash<Hash> {}
+impl<Hash: Copy> Clone for MsgpackVarHash<Hash> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// msgpack_unpack_data (shared layout, round 83).
+#[repr(C)]
+pub struct MsgpackUnpackData<Zv, MsgpackVarHash> {
+    pub retval: *mut Zv,
+    pub eof: *const core::ffi::c_char,
+    pub type_0: core::ffi::c_int,
+    pub count: core::ffi::c_uint,
+    pub deps: core::ffi::c_long,
+    pub stack: [core::ffi::c_long; 1024],
+    pub var_hash: MsgpackVarHash,
+}
+impl<Zv: Copy, MsgpackVarHash: Copy> Copy for MsgpackUnpackData<Zv, MsgpackVarHash> {}
+impl<Zv: Copy, MsgpackVarHash: Copy> Clone for MsgpackUnpackData<Zv, MsgpackVarHash> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// xdebug_dbgp_arg (shared layout, round 83).
+#[repr(C)]
+pub struct XdebugDbgpArg {
+    pub value: [*mut XdebugStr; 27],
+}
+impl Copy for XdebugDbgpArg {}
+impl Clone for XdebugDbgpArg {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xdebug_eval_info (shared layout, round 83).
+#[repr(C)]
+pub struct XdebugEvalInfo<Str> {
+    pub id: core::ffi::c_int,
+    pub refcount: core::ffi::c_int,
+    pub contents: *mut Str,
+}
+impl<Str> Copy for XdebugEvalInfo<Str> {}
+impl<Str> Clone for XdebugEvalInfo<Str> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// xdebug_path_mapping (shared layout, round 83).
+#[repr(C)]
+pub struct XdebugPathMapping<Un> {
+    pub type_0: core::ffi::c_int,
+    pub ref_count: core::ffi::c_int,
+    pub remote_path: *mut XdebugStr,
+    pub m: Un,
+}
+impl<Un: Copy> Copy for XdebugPathMapping<Un> {}
+impl<Un: Copy> Clone for XdebugPathMapping<Un> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

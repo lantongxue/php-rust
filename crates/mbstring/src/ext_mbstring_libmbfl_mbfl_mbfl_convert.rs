@@ -216,14 +216,7 @@ pub type output_function_t = Option<
 pub type filter_flush_t =
     Option<unsafe extern "C" fn(*mut mbfl_convert_filter) -> ::core::ffi::c_int>;
 pub type mbfl_convert_filter = _mbfl_convert_filter;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _mbfl_memory_device {
-    pub buffer: *mut ::core::ffi::c_uchar,
-    pub length: size_t,
-    pub pos: size_t,
-    pub allocsz: size_t,
-}
+pub type _mbfl_memory_device = php_zend_layout::MbflMemoryDevice;
 pub type mbfl_memory_device = _mbfl_memory_device;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

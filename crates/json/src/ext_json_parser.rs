@@ -390,24 +390,7 @@ pub const PHP_JSON_ERROR_STATE_MISMATCH: php_json_error_code = 2;
 pub const PHP_JSON_ERROR_DEPTH: php_json_error_code = 1;
 pub const PHP_JSON_ERROR_NONE: php_json_error_code = 0;
 pub type php_json_ctype = ::core::ffi::c_uchar;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_json_scanner {
-    pub cursor: *mut php_json_ctype,
-    pub token: *mut php_json_ctype,
-    pub limit: *mut php_json_ctype,
-    pub marker: *mut php_json_ctype,
-    pub ctxmarker: *mut php_json_ctype,
-    pub str_start: *mut php_json_ctype,
-    pub pstr: *mut php_json_ctype,
-    pub value: zval,
-    pub str_esc: ::core::ffi::c_int,
-    pub state: ::core::ffi::c_int,
-    pub options: ::core::ffi::c_int,
-    pub errcode: php_json_error_code,
-    pub utf8_invalid: ::core::ffi::c_int,
-    pub utf8_invalid_count: ::core::ffi::c_int,
-}
+pub type _php_json_scanner = php_zend_layout::PhpJsonScanner<zval, php_json_ctype, php_json_error_code>;
 pub type php_json_scanner = _php_json_scanner;
 #[derive(Copy, Clone)]
 #[repr(C)]

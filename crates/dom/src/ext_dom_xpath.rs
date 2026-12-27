@@ -923,13 +923,7 @@ pub struct php_dom_obj_map_handler {
 pub type php_dom_obj_map_collection_iter = php_zend_layout::PhpDomObjMapCollectionIter<xmlNodePtr>;
 pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V6<C2RustUnnamed_16, HashTable, xmlHashTable>;
 pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V5<zend_string, xmlChar>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_dom_in_scope_ns {
-    pub list: *mut xmlNsPtr,
-    pub count: size_t,
-    pub origin_is_ns_compat: bool,
-}
+pub type php_dom_in_scope_ns = php_zend_layout::PhpDomInScopeNs<xmlNsPtr>;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_TRUE: ::core::ffi::c_int = 3;

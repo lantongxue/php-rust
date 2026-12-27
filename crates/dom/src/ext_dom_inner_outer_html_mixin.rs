@@ -1306,35 +1306,11 @@ pub type lxb_ns_data_t = php_lexbor_layout::LxbNsData<lexbor_hash_entry_t, lxb_n
 pub const LXB_NS__UNDEF: C2RustUnnamed_20 = 0;
 pub type lxb_tag_data_t = php_lexbor_layout::LxbTagData<lexbor_hash_entry_t, lxb_tag_id_t>;
 pub const LXB_TAG__UNDEF: C2RustUnnamed_19 = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_dom_in_scope_ns {
-    pub list: *mut xmlNsPtr,
-    pub count: size_t,
-    pub origin_is_ns_compat: bool,
-}
+pub type php_dom_in_scope_ns = php_zend_layout::PhpDomInScopeNs<xmlNsPtr>;
 pub type xmlSaveCtxtPtr = *mut xmlSaveCtxt;
 pub type xmlSaveCtxt = _xmlSaveCtxt;
 pub const XML_SAVE_AS_XML: C2RustUnnamed_21 = 32;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct dom_html5_serialize_context {
-    pub write_string: Option<
-        unsafe extern "C" fn(
-            *mut ::core::ffi::c_void,
-            *const ::core::ffi::c_char,
-        ) -> zend_result,
-    >,
-    pub write_string_len: Option<
-        unsafe extern "C" fn(
-            *mut ::core::ffi::c_void,
-            *const ::core::ffi::c_char,
-            size_t,
-        ) -> zend_result,
-    >,
-    pub application_data: *mut ::core::ffi::c_void,
-    pub private_data: *mut php_dom_private_data,
-}
+pub type dom_html5_serialize_context = php_zend_layout::DomHtml5SerializeContext<zend_result, php_dom_private_data>;
 pub type C2RustUnnamed_18 = ::core::ffi::c_uint;
 pub const LXB_STATUS_WARNING: C2RustUnnamed_18 = 20;
 pub const LXB_STATUS_STOP: C2RustUnnamed_18 = 19;

@@ -535,13 +535,7 @@ pub type zend_expected_type = _zend_expected_type;
 pub type php_random_mt19937_mode = ::core::ffi::c_uint;
 pub const MT_RAND_PHP: php_random_mt19937_mode = 1;
 pub const MT_RAND_MT19937: php_random_mt19937_mode = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_random_status_state_mt19937 {
-    pub count: uint32_t,
-    pub mode: php_random_mt19937_mode,
-    pub state: [uint32_t; 624],
-}
+pub type _php_random_status_state_mt19937 = php_zend_layout::PhpRandomStatusStateMt19937<php_random_mt19937_mode>;
 pub type php_random_status_state_mt19937 = _php_random_status_state_mt19937;
 #[derive(Copy, Clone)]
 #[repr(C)]

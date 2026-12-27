@@ -566,12 +566,7 @@ pub const YYARGS_MAX: C2RustUnnamed_37 = 5;
 pub type C2RustUnnamed_37 = ::core::ffi::c_uint;
 pub const PHPDBG_UNDEF: phpdbg_tokentype = 257;
 pub const PHPDBG_error: phpdbg_tokentype = 256;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union yyalloc {
-    pub yyss_alloc: yy_state_t,
-    pub yyvs_alloc: PHPDBG_STYPE,
-}
+pub type yyalloc = php_zend_layout::YyallocV2<yy_state_t, PHPDBG_STYPE>;
 pub type phpdbg_tokentype = ::core::ffi::c_int;
 pub const T_REQ_ID: phpdbg_tokentype = 277;
 pub const T_UNEXPECTED: phpdbg_tokentype = 276;

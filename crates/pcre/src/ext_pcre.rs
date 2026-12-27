@@ -813,18 +813,7 @@ pub const PHP_PCRE_BACKTRACK_LIMIT_ERROR: php_pcre_error_code = 2;
 pub const PHP_PCRE_INTERNAL_ERROR: php_pcre_error_code = 1;
 pub const PHP_PCRE_NO_ERROR: php_pcre_error_code = 0;
 pub type zend_pcre_globals = _zend_pcre_globals;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_pcre_globals {
-    pub pcre_cache: HashTable,
-    pub backtrack_limit: zend_long,
-    pub recursion_limit: zend_long,
-    pub jit: bool,
-    pub error_code: php_pcre_error_code,
-    pub unmatched_null_pair: zval,
-    pub unmatched_empty_pair: zval,
-    pub gctx_zmm: *mut pcre2_general_context_8,
-}
+pub type _zend_pcre_globals = php_zend_layout::ZendPcreGlobals<zval, HashTable, php_pcre_error_code, pcre2_general_context_8>;
 pub type php_basic_globals = _php_basic_globals;
 pub type _php_basic_globals = php_zend_layout::PhpBasicGlobals<C2RustUnnamed_17, C2RustUnnamed_16, zend_string, zval, HashTable, zend_fcall_info, zend_fcall_info_cache, zend_llist, time_t, php_stream_statbuf, url_adapt_state_ex_t>;
 pub type url_adapt_state_ex_t = php_zend_layout::UrlAdaptStateEx<HashTable, smart_str>;

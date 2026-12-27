@@ -1367,11 +1367,7 @@ pub const PHP_ERR: dom_exception_code = 0;
 pub type dom_load_mode = ::core::ffi::c_uint;
 pub const DOM_LOAD_FILE: dom_load_mode = 1;
 pub const DOM_LOAD_STRING: dom_load_mode = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_dom_globals {
-    pub suppress_warnings: bool,
-}
+pub type _zend_dom_globals = php_zend_layout::ZendDomGlobals;
 pub type zend_dom_globals = _zend_dom_globals;
 pub type C2RustUnnamed_16 = ::core::ffi::c_uint;
 pub const XML_SAVE_WSNONSIG: C2RustUnnamed_16 = 128;

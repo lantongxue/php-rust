@@ -14,10 +14,7 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
-#[repr(C)]
-pub struct _fcgi_request {
-    _private: [u8; 0],
-}
+pub type _fcgi_request = php_zend_layout::FcgiRequest;
 extern "C" {
     fn strtol(
         __nptr: *const ::core::ffi::c_char,
@@ -988,12 +985,7 @@ pub union C2RustUnnamed_17 {
     pub response_code: zend_long,
     pub header_len: size_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_ini_builder {
-    pub value: *mut ::core::ffi::c_char,
-    pub length: size_t,
-}
+pub type php_ini_builder = php_zend_layout::PhpIniBuilder;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _zend_extension {

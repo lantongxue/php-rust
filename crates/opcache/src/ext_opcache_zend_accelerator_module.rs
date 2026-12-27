@@ -853,22 +853,9 @@ pub type zend_shared_memory_state = _zend_shared_memory_state;
 pub type _zend_smm_shared_globals = php_zend_layout::ZendSmmSharedGlobals<zend_shared_segment, zend_shared_memory_state>;
 pub type zend_smm_shared_globals = _zend_smm_shared_globals;
 pub type zend_regexp_list = _zend_regexp_list;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_blacklist_entry {
-    pub path: *mut ::core::ffi::c_char,
-    pub path_length: ::core::ffi::c_int,
-    pub id: ::core::ffi::c_int,
-}
+pub type _zend_blacklist_entry = php_zend_layout::ZendBlacklistEntry;
 pub type zend_blacklist_entry = _zend_blacklist_entry;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_blacklist {
-    pub entries: *mut zend_blacklist_entry,
-    pub size: ::core::ffi::c_int,
-    pub pos: ::core::ffi::c_int,
-    pub regexp_list: *mut zend_regexp_list,
-}
+pub type _zend_blacklist = php_zend_layout::ZendBlacklist<zend_blacklist_entry, zend_regexp_list>;
 pub type zend_blacklist = _zend_blacklist;
 pub type blacklist_apply_func_arg_t =
     Option<unsafe extern "C" fn(*mut zend_blacklist_entry, *mut zval) -> ::core::ffi::c_int>;
@@ -6065,10 +6052,7 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct _zend_regexp_list {
-    _private: [u8; 0],
-}
+pub type _zend_regexp_list = php_zend_layout::ZendRegexpList;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent

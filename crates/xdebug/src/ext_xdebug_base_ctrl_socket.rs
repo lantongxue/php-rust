@@ -575,11 +575,7 @@ pub type _zend_xdebug_globals = php_zend_layout::ZendXdebugGlobals<C2RustUnnamed
 pub type C2RustUnnamed_22 = php_zend_layout::C2rustunnamed22V2<xdebug_base_settings_t, xdebug_coverage_settings_t, xdebug_debugger_settings_t, xdebug_develop_settings_t, xdebug_gc_stats_settings_t, xdebug_library_settings_t, xdebug_profiler_settings_t, xdebug_tracing_settings_t>;
 pub type C2RustUnnamed_23 = php_zend_layout::C2rustunnamed23V4<xdebug_base_globals_t, xdebug_coverage_globals_t, xdebug_debugger_globals_t, xdebug_develop_globals_t, xdebug_gc_stats_globals_t, xdebug_library_globals_t, xdebug_profiler_globals_t, xdebug_tracing_globals_t>;
 pub type zend_xdebug_globals = _zend_xdebug_globals;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct xdebug_dbgp_arg {
-    pub value: [*mut xdebug_str; 27],
-}
+pub type xdebug_dbgp_arg = php_zend_layout::XdebugDbgpArg;
 pub type xdebug_xml_node = _xdebug_xml_node;
 pub type _xdebug_xml_node = php_zend_layout::XdebugXmlNode<_xdebug_xml_text_node, _xdebug_xml_attribute>;
 pub type _xdebug_xml_attribute = php_zend_layout::XdebugXmlAttribute;

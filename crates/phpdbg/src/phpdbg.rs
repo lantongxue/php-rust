@@ -1039,12 +1039,7 @@ pub struct C2RustUnnamed_37 {
 }
 pub type zend_phpdbg_globals = _zend_phpdbg_globals;
 pub type phpdbg_file_source = php_zend_layout::PhpdbgFileSource<zend_op_array>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_ini_builder {
-    pub value: *mut ::core::ffi::c_char,
-    pub length: size_t,
-}
+pub type php_ini_builder = php_zend_layout::PhpIniBuilder;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct php_stdio_stream_data {

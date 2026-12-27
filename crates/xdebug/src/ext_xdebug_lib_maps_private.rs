@@ -69,14 +69,7 @@ pub struct xdebug_path_map_range {
     pub local_begin: ::core::ffi::c_int,
     pub local_end: ::core::ffi::c_int,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct xdebug_path_mapping {
-    pub type_0: ::core::ffi::c_int,
-    pub ref_count: ::core::ffi::c_int,
-    pub remote_path: *mut xdebug_str,
-    pub m: C2RustUnnamed,
-}
+pub type xdebug_path_mapping = php_zend_layout::XdebugPathMapping<C2RustUnnamed>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed {

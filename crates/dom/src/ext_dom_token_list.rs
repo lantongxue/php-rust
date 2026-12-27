@@ -649,14 +649,7 @@ pub const HIERARCHY_REQUEST_ERR: dom_exception_code = 3;
 pub const DOMSTRING_SIZE_ERR: dom_exception_code = 2;
 pub const INDEX_SIZE_ERR: dom_exception_code = 1;
 pub const PHP_ERR: dom_exception_code = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct dom_token_list_object {
-    pub token_set: HashTable,
-    pub cached_string: *mut ::core::ffi::c_char,
-    pub cache_tag: php_libxml_cache_tag,
-    pub dom: dom_object,
-}
+pub type dom_token_list_object = php_zend_layout::DomTokenListObject<HashTable, php_libxml_cache_tag, dom_object>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct dom_token_list_it {

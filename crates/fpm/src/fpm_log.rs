@@ -14,10 +14,7 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub struct fpm_child_s {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct _fcgi_request {
-    _private: [u8; 0],
-}
+pub type _fcgi_request = php_zend_layout::FcgiRequest;
 extern "C" {
     fn calloc(__nmemb: size_t, __size: size_t) -> *mut ::core::ffi::c_void;
     fn memcpy(

@@ -1195,25 +1195,7 @@ pub struct lexbor_libxml2_bridge_parse_context {
     pub observations: lexbor_libxml2_bridge_extracted_observations,
     pub application_data: *mut ::core::ffi::c_void,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct dom_html5_serialize_context {
-    pub write_string: Option<
-        unsafe extern "C" fn(
-            *mut ::core::ffi::c_void,
-            *const ::core::ffi::c_char,
-        ) -> zend_result,
-    >,
-    pub write_string_len: Option<
-        unsafe extern "C" fn(
-            *mut ::core::ffi::c_void,
-            *const ::core::ffi::c_char,
-            size_t,
-        ) -> zend_result,
-    >,
-    pub application_data: *mut ::core::ffi::c_void,
-    pub private_data: *mut php_dom_private_data,
-}
+pub type dom_html5_serialize_context = php_zend_layout::DomHtml5SerializeContext<zend_result, php_dom_private_data>;
 pub type lxb_encoding_data_t = lxb_encoding_data;
 #[derive(Copy, Clone)]
 #[repr(C)]

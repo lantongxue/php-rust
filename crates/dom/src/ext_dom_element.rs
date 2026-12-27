@@ -971,14 +971,7 @@ pub struct php_dom_obj_map_handler {
 pub type php_dom_obj_map_collection_iter = php_zend_layout::PhpDomObjMapCollectionIter<xmlNodePtr>;
 pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V6<C2RustUnnamed_16, HashTable, xmlHashTable>;
 pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V5<zend_string, xmlChar>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct dom_token_list_object {
-    pub token_set: HashTable,
-    pub cached_string: *mut ::core::ffi::c_char,
-    pub cache_tag: php_libxml_cache_tag,
-    pub dom: dom_object,
-}
+pub type dom_token_list_object = php_zend_layout::DomTokenListObject<HashTable, php_libxml_cache_tag, dom_object>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct dom_deep_ns_redef_item {

@@ -1339,23 +1339,10 @@ pub type _sapi_globals_struct = php_zend_layout::SapiGlobals<sapi_request_info, 
 pub type sapi_request_parse_body_context = php_zend_layout::SapiRequestParseBodyContext<C2RustUnnamed_27>;
 pub type C2RustUnnamed_27 = php_zend_layout::C2rustunnamed27V2;
 pub type zend_blacklist = _zend_blacklist;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_blacklist {
-    pub entries: *mut zend_blacklist_entry,
-    pub size: ::core::ffi::c_int,
-    pub pos: ::core::ffi::c_int,
-    pub regexp_list: *mut zend_regexp_list,
-}
+pub type _zend_blacklist = php_zend_layout::ZendBlacklist<zend_blacklist_entry, zend_regexp_list>;
 pub type zend_regexp_list = _zend_regexp_list;
 pub type zend_blacklist_entry = _zend_blacklist_entry;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_blacklist_entry {
-    pub path: *mut ::core::ffi::c_char,
-    pub path_length: ::core::ffi::c_int,
-    pub id: ::core::ffi::c_int,
-}
+pub type _zend_blacklist_entry = php_zend_layout::ZendBlacklistEntry;
 pub type zend_smm_shared_globals = _zend_smm_shared_globals;
 pub type _zend_smm_shared_globals = php_zend_layout::ZendSmmSharedGlobals<zend_shared_segment, zend_shared_memory_state>;
 pub type zend_shared_memory_state = _zend_shared_memory_state;
@@ -1422,18 +1409,7 @@ pub struct Elf64_Phdr {
     pub p_align: Elf64_Xword,
 }
 pub type zend_pcre_globals = _zend_pcre_globals;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_pcre_globals {
-    pub pcre_cache: HashTable,
-    pub backtrack_limit: zend_long,
-    pub recursion_limit: zend_long,
-    pub jit: bool,
-    pub error_code: php_pcre_error_code,
-    pub unmatched_null_pair: zval,
-    pub unmatched_empty_pair: zval,
-    pub gctx_zmm: *mut pcre2_general_context_8,
-}
+pub type _zend_pcre_globals = php_zend_layout::ZendPcreGlobals<zval, HashTable, php_pcre_error_code, pcre2_general_context_8>;
 pub type pcre2_general_context_8 = pcre2_real_general_context_8;
 pub type php_pcre_error_code = ::core::ffi::c_uint;
 pub const PHP_PCRE_JIT_STACKLIMIT_ERROR: php_pcre_error_code = 6;
@@ -11144,10 +11120,7 @@ pub type _sym_node = php_zend_layout::SymNode;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct _zend_regexp_list {
-    _private: [u8; 0],
-}
+pub type _zend_regexp_list = php_zend_layout::ZendRegexpList;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent

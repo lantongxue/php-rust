@@ -382,25 +382,7 @@ pub type xmlDtd = _xmlDtd;
 pub type php_libxml_private_data_header = php_xml_layout::PhpLibxmlPrivateDataHeader<xmlNodePtr>;
 pub type php_dom_private_data = php_zend_layout::PhpDomPrivateData<HashTable, php_libxml_private_data_header, php_dom_libxml_ns_mapper>;
 pub type php_dom_libxml_ns_mapper = php_zend_layout::PhpDomLibxmlNsMapper<HashTable, xmlNsPtr>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct dom_html5_serialize_context {
-    pub write_string: Option<
-        unsafe extern "C" fn(
-            *mut ::core::ffi::c_void,
-            *const ::core::ffi::c_char,
-        ) -> zend_result,
-    >,
-    pub write_string_len: Option<
-        unsafe extern "C" fn(
-            *mut ::core::ffi::c_void,
-            *const ::core::ffi::c_char,
-            size_t,
-        ) -> zend_result,
-    >,
-    pub application_data: *mut ::core::ffi::c_void,
-    pub private_data: *mut php_dom_private_data,
-}
+pub type dom_html5_serialize_context = php_zend_layout::DomHtml5SerializeContext<zend_result, php_dom_private_data>;
 unsafe extern "C" fn dom_html5_serialize_doctype(
     mut ctx: *mut dom_html5_serialize_context,
     mut dtd: *const xmlDtd,

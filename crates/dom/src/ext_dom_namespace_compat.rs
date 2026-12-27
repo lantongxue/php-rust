@@ -518,13 +518,7 @@ pub struct dom_libxml_reconcile_ctx {
     pub last_mapped_dst: xmlNsPtr,
     pub ns_mapper: *mut php_dom_libxml_ns_mapper,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_dom_in_scope_ns {
-    pub list: *mut xmlNsPtr,
-    pub count: size_t,
-    pub origin_is_ns_compat: bool,
-}
+pub type php_dom_in_scope_ns = php_zend_layout::PhpDomInScopeNs<xmlNsPtr>;
 pub const SIZEOF_ZEND_LONG: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_LONG: ::core::ffi::c_int = 4;

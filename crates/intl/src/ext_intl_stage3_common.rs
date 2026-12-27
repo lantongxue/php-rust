@@ -46,17 +46,7 @@ pub const ZEND_ACC_USE_GUARDS: u32 = 1 << 30;
 pub type zend_type = php_zend_layout::ZendTypeV2;
 pub type zend_internal_arg_info = php_zend_layout::ZendInternalArgInfoV2<zend_type>;
 pub type zif_handler = Option<unsafe extern "C" fn(*mut zend_execute_data, *mut zval)>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zend_function_entry {
-    pub fname: *const ::core::ffi::c_char,
-    pub handler: zif_handler,
-    pub arg_info: *const zend_internal_arg_info,
-    pub num_args: u32,
-    pub flags: u32,
-    pub frameless_function_infos: *const ::core::ffi::c_void,
-    pub doc_comment: *const ::core::ffi::c_char,
-}
+pub type zend_function_entry = php_zend_layout::ZendFunctionEntryV2<zif_handler, zend_internal_arg_info>;
 #[repr(C)]
 pub struct zend_class_entry {
     pub type_0: ::core::ffi::c_char,

@@ -182,14 +182,7 @@ pub type filter_flush_t =
 pub type mbfl_convert_filter = _mbfl_convert_filter;
 pub type _mbfl_string = php_zend_layout::MbflString<mbfl_encoding>;
 pub type mbfl_string = _mbfl_string;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _mbfl_memory_device {
-    pub buffer: *mut ::core::ffi::c_uchar,
-    pub length: size_t,
-    pub pos: size_t,
-    pub allocsz: size_t,
-}
+pub type _mbfl_memory_device = php_zend_layout::MbflMemoryDevice;
 pub type mbfl_memory_device = _mbfl_memory_device;
 #[derive(Copy, Clone)]
 #[repr(C)]

@@ -625,26 +625,8 @@ pub type apc_register_serializer_t = Option<
         *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int,
 >;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct msgpack_var_hash {
-    pub first: *mut ::core::ffi::c_void,
-    pub last: *mut ::core::ffi::c_void,
-    pub first_dtor: *mut ::core::ffi::c_void,
-    pub last_dtor: *mut ::core::ffi::c_void,
-    pub allowed_classes: *mut HashTable,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct msgpack_unpack_data {
-    pub retval: *mut zval,
-    pub eof: *const ::core::ffi::c_char,
-    pub type_0: ::core::ffi::c_int,
-    pub count: ::core::ffi::c_uint,
-    pub deps: ::core::ffi::c_long,
-    pub stack: [::core::ffi::c_long; 1024],
-    pub var_hash: msgpack_var_hash,
-}
+pub type msgpack_var_hash = php_zend_layout::MsgpackVarHash<HashTable>;
+pub type msgpack_unpack_data = php_zend_layout::MsgpackUnpackData<zval, msgpack_var_hash>;
 pub type msgpack_unpack_t = msgpack_unpack_context;
 #[derive(Copy, Clone)]
 #[repr(C)]

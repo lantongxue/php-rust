@@ -16,13 +16,7 @@ pub type _zend_refcounted_h = php_zend_layout::ZendRefcountedH;
 pub type C2RustUnnamed = php_zend_layout::GcHeaderU;
 pub type _xdebug_brk_info = php_zend_layout::XdebugBrkInfo<zend_string>;
 pub type xdebug_brk_info = _xdebug_brk_info;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_eval_info {
-    pub id: ::core::ffi::c_int,
-    pub refcount: ::core::ffi::c_int,
-    pub contents: *mut zend_string,
-}
+pub type _xdebug_eval_info = php_zend_layout::XdebugEvalInfo<zend_string>;
 pub type xdebug_eval_info = _xdebug_eval_info;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

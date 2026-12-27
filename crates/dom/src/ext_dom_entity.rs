@@ -483,11 +483,7 @@ pub const HIERARCHY_REQUEST_ERR: dom_exception_code = 3;
 pub const DOMSTRING_SIZE_ERR: dom_exception_code = 2;
 pub const INDEX_SIZE_ERR: dom_exception_code = 1;
 pub const PHP_ERR: dom_exception_code = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_dom_globals {
-    pub suppress_warnings: bool,
-}
+pub type _zend_dom_globals = php_zend_layout::ZendDomGlobals;
 pub type zend_dom_globals = _zend_dom_globals;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
