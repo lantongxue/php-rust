@@ -1340,24 +1340,9 @@ pub struct st_mysqlnd_packet_row {
     pub error_info: MYSQLND_ERROR_INFO,
 }
 pub type MYSQLND_PACKET_HEADER = st_mysqlnd_packet_header;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_packet_header {
-    pub size: size_t,
-    pub packet_no: zend_uchar,
-    pub m: *mut mysqlnd_packet_methods,
-}
+pub type st_mysqlnd_packet_header = php_zend_layout::StMysqlndPacketHeader<mysqlnd_packet_methods>;
 pub type mysqlnd_packet_methods = st_mysqlnd_packet_methods;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_packet_methods {
-    pub read_from_net: Option<
-        unsafe extern "C" fn(*mut MYSQLND_CONN_DATA, *mut ::core::ffi::c_void) -> enum_func_status,
-    >,
-    pub write_to_net:
-        Option<unsafe extern "C" fn(*mut MYSQLND_CONN_DATA, *mut ::core::ffi::c_void) -> size_t>,
-    pub free_mem: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
-}
+pub type st_mysqlnd_packet_methods = php_zend_layout::StMysqlndPacketMethods<MYSQLND_CONN_DATA, enum_func_status>;
 pub type st_mysqlnd_result_unbuffered_methods = php_zend_layout::StMysqlndResultUnbufferedMethods<mysqlnd_fetch_row_func, func_mysqlnd_res__row_decoder, func_mysqlnd_result_unbuffered__num_rows, func_mysqlnd_result_unbuffered__fetch_lengths, func_mysqlnd_result_unbuffered__free_result>;
 pub type func_mysqlnd_result_unbuffered__free_result =
     Option<unsafe extern "C" fn(*mut MYSQLND_RES_UNBUFFERED, *mut MYSQLND_STATS) -> ()>;
@@ -1912,31 +1897,7 @@ pub type func_mysqlnd_object_factory__clone_connection_object =
 pub type func_mysqlnd_object_factory__get_connection =
     Option<unsafe extern "C" fn(*mut st_mysqlnd_object_factory_methods, bool) -> *mut MYSQLND>;
 pub type MYSQLND_PACKET_AUTH_RESPONSE = st_mysqlnd_packet_auth_response;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_allocator_methods {
-    pub m_emalloc: Option<unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void>,
-    pub m_pemalloc: Option<unsafe extern "C" fn(size_t, bool) -> *mut ::core::ffi::c_void>,
-    pub m_ecalloc:
-        Option<unsafe extern "C" fn(::core::ffi::c_uint, size_t) -> *mut ::core::ffi::c_void>,
-    pub m_pecalloc:
-        Option<unsafe extern "C" fn(::core::ffi::c_uint, size_t, bool) -> *mut ::core::ffi::c_void>,
-    pub m_erealloc:
-        Option<unsafe extern "C" fn(*mut ::core::ffi::c_void, size_t) -> *mut ::core::ffi::c_void>,
-    pub m_perealloc: Option<
-        unsafe extern "C" fn(*mut ::core::ffi::c_void, size_t, bool) -> *mut ::core::ffi::c_void,
-    >,
-    pub m_efree: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
-    pub m_pefree: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void, bool) -> ()>,
-    pub m_pememdup: Option<
-        unsafe extern "C" fn(*const ::core::ffi::c_char, size_t, bool) -> *mut ::core::ffi::c_char,
-    >,
-    pub m_pestrndup: Option<
-        unsafe extern "C" fn(*const ::core::ffi::c_char, size_t, bool) -> *mut ::core::ffi::c_char,
-    >,
-    pub m_pestrdup:
-        Option<unsafe extern "C" fn(*const ::core::ffi::c_char, bool) -> *mut ::core::ffi::c_char>,
-}
+pub type st_mysqlnd_allocator_methods = php_zend_layout::StMysqlndAllocatorMethods;
 pub type MYSQLND_PACKET_AUTH = st_mysqlnd_packet_auth;
 pub type MYSQLND_PACKET_CHANGE_AUTH_RESPONSE = st_mysqlnd_packet_change_auth_response;
 pub type MYSQLND_PACKET_CHG_USER_RESPONSE = st_mysqlnd_packet_chg_user_resp;

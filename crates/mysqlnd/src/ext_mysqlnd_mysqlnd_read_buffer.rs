@@ -10,31 +10,7 @@ pub type size_t = usize;
 pub type zend_uchar = ::core::ffi::c_uchar;
 pub type MYSQLND_READ_BUFFER = st_mysqlnd_read_buffer;
 pub type st_mysqlnd_read_buffer = php_zend_layout::StMysqlndReadBuffer;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_allocator_methods {
-    pub m_emalloc: Option<unsafe extern "C" fn(size_t) -> *mut ::core::ffi::c_void>,
-    pub m_pemalloc: Option<unsafe extern "C" fn(size_t, bool) -> *mut ::core::ffi::c_void>,
-    pub m_ecalloc:
-        Option<unsafe extern "C" fn(::core::ffi::c_uint, size_t) -> *mut ::core::ffi::c_void>,
-    pub m_pecalloc:
-        Option<unsafe extern "C" fn(::core::ffi::c_uint, size_t, bool) -> *mut ::core::ffi::c_void>,
-    pub m_erealloc:
-        Option<unsafe extern "C" fn(*mut ::core::ffi::c_void, size_t) -> *mut ::core::ffi::c_void>,
-    pub m_perealloc: Option<
-        unsafe extern "C" fn(*mut ::core::ffi::c_void, size_t, bool) -> *mut ::core::ffi::c_void,
-    >,
-    pub m_efree: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>,
-    pub m_pefree: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void, bool) -> ()>,
-    pub m_pememdup: Option<
-        unsafe extern "C" fn(*const ::core::ffi::c_char, size_t, bool) -> *mut ::core::ffi::c_char,
-    >,
-    pub m_pestrndup: Option<
-        unsafe extern "C" fn(*const ::core::ffi::c_char, size_t, bool) -> *mut ::core::ffi::c_char,
-    >,
-    pub m_pestrdup:
-        Option<unsafe extern "C" fn(*const ::core::ffi::c_char, bool) -> *mut ::core::ffi::c_char>,
-}
+pub type st_mysqlnd_allocator_methods = php_zend_layout::StMysqlndAllocatorMethods;
 pub const TRUE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const FALSE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]

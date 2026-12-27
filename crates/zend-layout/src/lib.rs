@@ -5409,3 +5409,258 @@ impl<SaFamily: Copy, InPort: Copy, In6Addr: Copy> Clone for SockaddrIn6<SaFamily
         *self
     }
 }
+
+/// st_mysqlnd_packet_row (shared layout, round 81).
+#[repr(C)]
+pub struct StMysqlndPacketRow {
+    _private: [u8; 0],
+}
+impl Copy for StMysqlndPacketRow {}
+impl Clone for StMysqlndPacketRow {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_packet_cached_sha2_result (shared layout, round 81).
+#[repr(C)]
+pub struct StMysqlndPacketCachedSha2Result {
+    _private: [u8; 0],
+}
+impl Copy for StMysqlndPacketCachedSha2Result {}
+impl Clone for StMysqlndPacketCachedSha2Result {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_packet_sha256_pk_request_response (shared layout, round 81).
+#[repr(C)]
+pub struct StMysqlndPacketSha256PkRequestResponse {
+    _private: [u8; 0],
+}
+impl Copy for StMysqlndPacketSha256PkRequestResponse {}
+impl Clone for StMysqlndPacketSha256PkRequestResponse {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_packet_sha256_pk_request (shared layout, round 81).
+#[repr(C)]
+pub struct StMysqlndPacketSha256PkRequest {
+    _private: [u8; 0],
+}
+impl Copy for StMysqlndPacketSha256PkRequest {}
+impl Clone for StMysqlndPacketSha256PkRequest {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_packet_chg_user_resp (shared layout, round 81).
+#[repr(C)]
+pub struct StMysqlndPacketChgUserResp {
+    _private: [u8; 0],
+}
+impl Copy for StMysqlndPacketChgUserResp {}
+impl Clone for StMysqlndPacketChgUserResp {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_packet_prepare_response (shared layout, round 81).
+#[repr(C)]
+pub struct StMysqlndPacketPrepareResponse {
+    _private: [u8; 0],
+}
+impl Copy for StMysqlndPacketPrepareResponse {}
+impl Clone for StMysqlndPacketPrepareResponse {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_packet_stats (shared layout, round 81).
+#[repr(C)]
+pub struct StMysqlndPacketStats {
+    _private: [u8; 0],
+}
+impl Copy for StMysqlndPacketStats {}
+impl Clone for StMysqlndPacketStats {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_packet_res_field (shared layout, round 81).
+#[repr(C)]
+pub struct StMysqlndPacketResField {
+    _private: [u8; 0],
+}
+impl Copy for StMysqlndPacketResField {}
+impl Clone for StMysqlndPacketResField {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_packet_rset_header (shared layout, round 81).
+#[repr(C)]
+pub struct StMysqlndPacketRsetHeader {
+    _private: [u8; 0],
+}
+impl Copy for StMysqlndPacketRsetHeader {}
+impl Clone for StMysqlndPacketRsetHeader {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_packet_eof (shared layout, round 81).
+#[repr(C)]
+pub struct StMysqlndPacketEof {
+    _private: [u8; 0],
+}
+impl Copy for StMysqlndPacketEof {}
+impl Clone for StMysqlndPacketEof {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_packet_command (shared layout, round 81).
+#[repr(C)]
+pub struct StMysqlndPacketCommand {
+    _private: [u8; 0],
+}
+impl Copy for StMysqlndPacketCommand {}
+impl Clone for StMysqlndPacketCommand {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_packet_ok (shared layout, round 81).
+#[repr(C)]
+pub struct StMysqlndPacketOk {
+    _private: [u8; 0],
+}
+impl Copy for StMysqlndPacketOk {}
+impl Clone for StMysqlndPacketOk {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_packet_change_auth_response (shared layout, round 81).
+#[repr(C)]
+pub struct StMysqlndPacketChangeAuthResponse {
+    _private: [u8; 0],
+}
+impl Copy for StMysqlndPacketChangeAuthResponse {}
+impl Clone for StMysqlndPacketChangeAuthResponse {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_packet_auth_response (shared layout, round 81).
+#[repr(C)]
+pub struct StMysqlndPacketAuthResponse {
+    _private: [u8; 0],
+}
+impl Copy for StMysqlndPacketAuthResponse {}
+impl Clone for StMysqlndPacketAuthResponse {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_packet_auth (shared layout, round 81).
+#[repr(C)]
+pub struct StMysqlndPacketAuth {
+    _private: [u8; 0],
+}
+impl Copy for StMysqlndPacketAuth {}
+impl Clone for StMysqlndPacketAuth {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_packet_greet (shared layout, round 81).
+#[repr(C)]
+pub struct StMysqlndPacketGreet {
+    _private: [u8; 0],
+}
+impl Copy for StMysqlndPacketGreet {}
+impl Clone for StMysqlndPacketGreet {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_allocator_methods (shared layout, round 81).
+#[repr(C)]
+pub struct StMysqlndAllocatorMethods {
+    pub m_emalloc: Option<unsafe extern "C" fn(usize) -> *mut core::ffi::c_void>,
+    pub m_pemalloc: Option<unsafe extern "C" fn(usize, bool) -> *mut core::ffi::c_void>,
+    pub m_ecalloc:
+        Option<unsafe extern "C" fn(core::ffi::c_uint, usize) -> *mut core::ffi::c_void>,
+    pub m_pecalloc:
+        Option<unsafe extern "C" fn(core::ffi::c_uint, usize, bool) -> *mut core::ffi::c_void>,
+    pub m_erealloc:
+        Option<unsafe extern "C" fn(*mut core::ffi::c_void, usize) -> *mut core::ffi::c_void>,
+    pub m_perealloc: Option<
+        unsafe extern "C" fn(*mut core::ffi::c_void, usize, bool) -> *mut core::ffi::c_void,
+    >,
+    pub m_efree: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
+    pub m_pefree: Option<unsafe extern "C" fn(*mut core::ffi::c_void, bool) -> ()>,
+    pub m_pememdup: Option<
+        unsafe extern "C" fn(*const core::ffi::c_char, usize, bool) -> *mut core::ffi::c_char,
+    >,
+    pub m_pestrndup: Option<
+        unsafe extern "C" fn(*const core::ffi::c_char, usize, bool) -> *mut core::ffi::c_char,
+    >,
+    pub m_pestrdup:
+        Option<unsafe extern "C" fn(*const core::ffi::c_char, bool) -> *mut core::ffi::c_char>,
+}
+impl Copy for StMysqlndAllocatorMethods {}
+impl Clone for StMysqlndAllocatorMethods {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_packet_header (shared layout, round 81).
+#[repr(C)]
+pub struct StMysqlndPacketHeader<MysqlndPacketMethods> {
+    pub size: usize,
+    pub packet_no: u8,
+    pub m: *mut MysqlndPacketMethods,
+}
+impl<MysqlndPacketMethods> Copy for StMysqlndPacketHeader<MysqlndPacketMethods> {}
+impl<MysqlndPacketMethods> Clone for StMysqlndPacketHeader<MysqlndPacketMethods> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_packet_methods (shared layout, round 81).
+#[repr(C)]
+pub struct StMysqlndPacketMethods<MysqlndConnData, EnumFuncStatus> {
+    pub read_from_net: Option<
+        unsafe extern "C" fn(*mut MysqlndConnData, *mut core::ffi::c_void) -> EnumFuncStatus,
+    >,
+    pub write_to_net:
+        Option<unsafe extern "C" fn(*mut MysqlndConnData, *mut core::ffi::c_void) -> usize>,
+    pub free_mem: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> ()>,
+}
+impl<MysqlndConnData, EnumFuncStatus> Copy for StMysqlndPacketMethods<MysqlndConnData, EnumFuncStatus> {}
+impl<MysqlndConnData, EnumFuncStatus> Clone for StMysqlndPacketMethods<MysqlndConnData, EnumFuncStatus> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

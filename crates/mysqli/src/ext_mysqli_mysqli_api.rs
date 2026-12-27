@@ -9001,127 +9001,79 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct st_mysqlnd_packet_row {
-    _private: [u8; 0],
-}
+pub type st_mysqlnd_packet_row = php_zend_layout::StMysqlndPacketRow;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct st_mysqlnd_packet_cached_sha2_result {
-    _private: [u8; 0],
-}
+pub type st_mysqlnd_packet_cached_sha2_result = php_zend_layout::StMysqlndPacketCachedSha2Result;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct st_mysqlnd_packet_sha256_pk_request_response {
-    _private: [u8; 0],
-}
+pub type st_mysqlnd_packet_sha256_pk_request_response = php_zend_layout::StMysqlndPacketSha256PkRequestResponse;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct st_mysqlnd_packet_sha256_pk_request {
-    _private: [u8; 0],
-}
+pub type st_mysqlnd_packet_sha256_pk_request = php_zend_layout::StMysqlndPacketSha256PkRequest;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct st_mysqlnd_packet_chg_user_resp {
-    _private: [u8; 0],
-}
+pub type st_mysqlnd_packet_chg_user_resp = php_zend_layout::StMysqlndPacketChgUserResp;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct st_mysqlnd_packet_prepare_response {
-    _private: [u8; 0],
-}
+pub type st_mysqlnd_packet_prepare_response = php_zend_layout::StMysqlndPacketPrepareResponse;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct st_mysqlnd_packet_stats {
-    _private: [u8; 0],
-}
+pub type st_mysqlnd_packet_stats = php_zend_layout::StMysqlndPacketStats;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct st_mysqlnd_packet_res_field {
-    _private: [u8; 0],
-}
+pub type st_mysqlnd_packet_res_field = php_zend_layout::StMysqlndPacketResField;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct st_mysqlnd_packet_rset_header {
-    _private: [u8; 0],
-}
+pub type st_mysqlnd_packet_rset_header = php_zend_layout::StMysqlndPacketRsetHeader;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct st_mysqlnd_packet_eof {
-    _private: [u8; 0],
-}
+pub type st_mysqlnd_packet_eof = php_zend_layout::StMysqlndPacketEof;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct st_mysqlnd_packet_command {
-    _private: [u8; 0],
-}
+pub type st_mysqlnd_packet_command = php_zend_layout::StMysqlndPacketCommand;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct st_mysqlnd_packet_ok {
-    _private: [u8; 0],
-}
+pub type st_mysqlnd_packet_ok = php_zend_layout::StMysqlndPacketOk;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct st_mysqlnd_packet_change_auth_response {
-    _private: [u8; 0],
-}
+pub type st_mysqlnd_packet_change_auth_response = php_zend_layout::StMysqlndPacketChangeAuthResponse;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct st_mysqlnd_packet_auth_response {
-    _private: [u8; 0],
-}
+pub type st_mysqlnd_packet_auth_response = php_zend_layout::StMysqlndPacketAuthResponse;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct st_mysqlnd_packet_auth {
-    _private: [u8; 0],
-}
+pub type st_mysqlnd_packet_auth = php_zend_layout::StMysqlndPacketAuth;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct st_mysqlnd_packet_greet {
-    _private: [u8; 0],
-}
+pub type st_mysqlnd_packet_greet = php_zend_layout::StMysqlndPacketGreet;
