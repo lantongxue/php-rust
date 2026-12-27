@@ -21525,3 +21525,45 @@ impl<LxbCssValueNumber: Copy, LxbCssValueLength: Copy, LxbCssValuePercentage: Co
         *self
     }
 }
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed16V52<Generator> {
+    pub leaf: *mut Generator,
+    pub root: *mut Generator,
+}
+impl<Generator> Copy for C2rustunnamed16V52<Generator> {}
+impl<Generator> Clone for C2rustunnamed16V52<Generator> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed17V51<Str, ZendClassConstant> {
+    pub const_name: *const Str,
+    pub parent_const: *const ZendClassConstant,
+    pub child_const: *const ZendClassConstant,
+}
+impl<Str, ZendClassConstant> Copy for C2rustunnamed17V51<Str, ZendClassConstant> {}
+impl<Str, ZendClassConstant> Clone for C2rustunnamed17V51<Str, ZendClassConstant> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_3 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed3V26<LexborStr: Copy> {
+    pub ipv6: [u16; 8],
+    pub ipv4: u32,
+    pub opaque: LexborStr,
+    pub domain: LexborStr,
+}
+impl<LexborStr: Copy> Copy for C2rustunnamed3V26<LexborStr> {}
+impl<LexborStr: Copy> Clone for C2rustunnamed3V26<LexborStr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

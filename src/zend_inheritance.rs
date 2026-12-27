@@ -871,13 +871,7 @@ pub struct C2RustUnnamed_16 {
     pub hooked_prop: *const zend_property_info,
     pub hook_func: *const zend_function,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_17 {
-    pub const_name: *const zend_string,
-    pub parent_const: *const zend_class_constant,
-    pub child_const: *const zend_class_constant,
-}
+pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V51<zend_string, zend_class_constant>;
 pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V36<zend_property_info, prop_variance>;
 pub type C2RustUnnamed_19 = php_zend_layout::C2rustunnamed19V28<zend_function, zend_class_entry>;
 pub type C2RustUnnamed_20 = ::core::ffi::c_uint;
