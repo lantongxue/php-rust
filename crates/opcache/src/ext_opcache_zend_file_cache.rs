@@ -790,26 +790,9 @@ pub type unserialize_callback_t = Option<
     unsafe extern "C" fn(*mut zval, *mut zend_persistent_script, *mut ::core::ffi::c_void) -> (),
 >;
 pub type zend_smm_shared_globals = _zend_smm_shared_globals;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_smm_shared_globals {
-    pub shared_segments: *mut *mut zend_shared_segment,
-    pub shared_segments_count: ::core::ffi::c_int,
-    pub shared_free: size_t,
-    pub wasted_shared_memory: size_t,
-    pub memory_exhausted: bool,
-    pub shared_memory_state: zend_shared_memory_state,
-    pub app_shared_globals: *mut ::core::ffi::c_void,
-    pub reserved: *mut ::core::ffi::c_void,
-    pub reserved_size: size_t,
-}
+pub type _zend_smm_shared_globals = php_zend_layout::ZendSmmSharedGlobals<zend_shared_segment, zend_shared_memory_state>;
 pub type zend_shared_memory_state = _zend_shared_memory_state;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_shared_memory_state {
-    pub positions: *mut size_t,
-    pub shared_free: size_t,
-}
+pub type _zend_shared_memory_state = php_zend_layout::ZendSharedMemoryState;
 pub type zend_shared_segment = _zend_shared_segment;
 pub type _zend_shared_segment = php_zend_layout::ZendSharedSegment;
 pub const _ZEND_TYPE_NAME_BIT: ::core::ffi::c_uint =

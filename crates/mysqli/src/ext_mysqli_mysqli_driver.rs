@@ -322,14 +322,7 @@ pub type zend_object_dtor_obj_t = Option<unsafe extern "C" fn(*mut zend_object) 
 pub type zend_object_free_obj_t = Option<unsafe extern "C" fn(*mut zend_object) -> ()>;
 pub type _mysqli_object = php_zend_layout::MysqliObject<HashTable, zend_object>;
 pub type mysqli_object = _mysqli_object;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _mysqli_property_entry {
-    pub pname: *const ::core::ffi::c_char,
-    pub pname_length: size_t,
-    pub r_func: Option<unsafe extern "C" fn(*mut mysqli_object, *mut zval, bool) -> zend_result>,
-    pub w_func: Option<unsafe extern "C" fn(*mut mysqli_object, *mut zval) -> zend_result>,
-}
+pub type _mysqli_property_entry = php_zend_layout::MysqliPropertyEntry<zval, mysqli_object, zend_result>;
 pub type mysqli_property_entry = _mysqli_property_entry;
 pub type _zend_mysqli_globals = php_zend_layout::ZendMysqliGlobals;
 pub type zend_mysqli_globals = _zend_mysqli_globals;

@@ -476,13 +476,7 @@ pub type zend_string_table = _zend_string_table;
 pub type _zend_accel_shared_globals = php_zend_layout::ZendAccelSharedGlobals<zend_accel_hash, time_t, zend_accel_restart_reason, zend_persistent_script, zend_string_table>;
 pub type zend_accel_shared_globals = _zend_accel_shared_globals;
 pub type align_test = _align_test;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union _align_test {
-    pub ptr: *mut ::core::ffi::c_void,
-    pub dbl: ::core::ffi::c_double,
-    pub lng: zend_long,
-}
+pub type _align_test = php_zend_layout::AlignTest;
 pub type zend_attribute_arg = php_zend_layout::ZendAttributeArg<zend_string, zval>;
 pub type zend_attribute = _zend_attribute;
 pub type _zend_attribute = php_zend_layout::ZendAttribute<zend_string, zend_attribute_arg>;

@@ -1766,12 +1766,7 @@ pub type st_mysqlnd_debug_methods = php_zend_layout::StMysqlndDebugMethods<MYSQL
 pub type MYSQLND_DEBUG = st_mysqlnd_debug;
 pub type _zend_mysqlnd_globals = php_zend_layout::ZendMysqlndGlobals<MYSQLND_DEBUG>;
 pub type zend_mysqlnd_globals = _zend_mysqlnd_globals;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_reverse_api {
-    pub module: *mut zend_module_entry,
-    pub conversion_cb: Option<unsafe extern "C" fn(*mut zval) -> *mut MYSQLND>,
-}
+pub type st_mysqlnd_reverse_api = php_zend_layout::StMysqlndReverseApi<zval, zend_module_entry, MYSQLND>;
 pub type MYSQLND_REVERSE_API = st_mysqlnd_reverse_api;
 #[inline]
 unsafe extern "C" fn atoll(mut __nptr: *const ::core::ffi::c_char) -> ::core::ffi::c_longlong {

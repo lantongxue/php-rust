@@ -1,18 +1,12 @@
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type bufferevent = php_zend_layout::Bufferevent;
-#[repr(C)]
-pub struct evbuffer {
-    _private: [u8; 0],
-}
+pub type evbuffer = php_zend_layout::Evbuffer;
 #[repr(C)]
 pub struct evhttp_connection {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct evhttp_request {
-    _private: [u8; 0],
-}
+pub type evhttp_request = php_zend_layout::EvhttpRequest;
 extern "C" {
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
@@ -497,31 +491,9 @@ pub const EVHTTP_REQ_POST: evhttp_cmd_type = 2;
 pub const EVHTTP_REQ_GET: evhttp_cmd_type = 1;
 pub type _php_event_callback_t = php_zend_layout::PhpEventCallback<zval, zend_fcall_info_cache>;
 pub type php_event_callback_t = _php_event_callback_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_event_bevent_t {
-    pub bevent: *mut bufferevent,
-    pub _internal: ::core::ffi::c_int,
-    pub self_0: zval,
-    pub data: zval,
-    pub input: zval,
-    pub output: zval,
-    pub base: zval,
-    pub cb_read: php_event_callback_t,
-    pub cb_write: php_event_callback_t,
-    pub cb_event: php_event_callback_t,
-    pub prop_handler: *mut HashTable,
-    pub zo: zend_object,
-}
+pub type _php_event_bevent_t = php_zend_layout::PhpEventBevent<zval, HashTable, bufferevent, php_event_callback_t, zend_object>;
 pub type php_event_bevent_t = _php_event_bevent_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_event_buffer_t {
-    pub internal: zend_bool,
-    pub buf: *mut evbuffer,
-    pub prop_handler: *mut HashTable,
-    pub zo: zend_object,
-}
+pub type _php_event_buffer_t = php_zend_layout::PhpEventBuffer<HashTable, evbuffer, zend_object>;
 pub type php_event_buffer_t = _php_event_buffer_t;
 pub type C2RustUnnamed_16 = ::core::ffi::c_uint;
 pub const PHP_EVENT_REQ_HEADER_OUTPUT: C2RustUnnamed_16 = 2;
@@ -540,17 +512,7 @@ pub struct _php_event_http_conn_t {
     pub zo: zend_object,
 }
 pub type php_event_http_conn_t = _php_event_http_conn_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_event_http_req_t {
-    pub ptr: *mut evhttp_request,
-    pub internal: zend_bool,
-    pub self_0: zval,
-    pub data: zval,
-    pub cb: php_event_callback_t,
-    pub prop_handler: *mut HashTable,
-    pub zo: zend_object,
-}
+pub type php_event_http_req_t = php_zend_layout::PhpEventHttpReq<zval, HashTable, evhttp_request, php_event_callback_t, zend_object>;
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;

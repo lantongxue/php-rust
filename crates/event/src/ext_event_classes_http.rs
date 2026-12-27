@@ -6,10 +6,7 @@ pub type bufferevent = php_zend_layout::Bufferevent;
 pub struct evhttp {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct evhttp_request {
-    _private: [u8; 0],
-}
+pub type evhttp_request = php_zend_layout::EvhttpRequest;
 pub type ssl_st = php_zend_layout::SslSt;
 pub type ssl_ctx_st = php_zend_layout::SslCtxSt;
 extern "C" {
@@ -460,17 +457,7 @@ pub struct _php_event_http_t {
     pub zo: zend_object,
 }
 pub type php_event_http_t = _php_event_http_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_event_http_req_t {
-    pub ptr: *mut evhttp_request,
-    pub internal: zend_bool,
-    pub self_0: zval,
-    pub data: zval,
-    pub cb: php_event_callback_t,
-    pub prop_handler: *mut HashTable,
-    pub zo: zend_object,
-}
+pub type php_event_http_req_t = php_zend_layout::PhpEventHttpReq<zval, HashTable, evhttp_request, php_event_callback_t, zend_object>;
 pub type _php_event_ssl_context_t = php_zend_layout::PhpEventSslContext<HashTable, SSL_CTX, zend_object>;
 pub type php_event_ssl_context_t = _php_event_ssl_context_t;
 pub type php_event_break_loop_cleanup = Option<

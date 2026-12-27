@@ -1196,15 +1196,7 @@ pub struct _phar_mime_type {
     pub type_0: ::core::ffi::c_char,
 }
 pub type phar_mime_type = _phar_mime_type;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _phar_entry_data {
-    pub phar: *mut phar_archive_data,
-    pub fp: *mut php_stream,
-    pub position: zend_off_t,
-    pub zero: zend_off_t,
-    pub internal_file: *mut phar_entry_info,
-}
+pub type _phar_entry_data = php_zend_layout::PharEntryData<phar_archive_data, php_stream, zend_off_t, phar_entry_info>;
 pub type phar_entry_data = _phar_entry_data;
 pub type php_serialize_data_t = *mut php_serialize_data;
 pub type php_basic_globals = _php_basic_globals;

@@ -561,33 +561,9 @@ pub type arg_separators = _arg_separators;
 pub type _arg_separators = php_zend_layout::ArgSeparators<zend_string>;
 pub type zend_bool = bool;
 pub type xdebug_str = php_zend_layout::XdebugStr;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_xml_attribute {
-    pub name: *mut ::core::ffi::c_char,
-    pub name_len: ::core::ffi::c_int,
-    pub value: *mut xdebug_str,
-    pub next: *mut _xdebug_xml_attribute,
-    pub free_name: ::core::ffi::c_int,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_xml_text_node {
-    pub text: *mut ::core::ffi::c_char,
-    pub free_value: ::core::ffi::c_int,
-    pub encode: ::core::ffi::c_int,
-    pub text_len: ::core::ffi::c_int,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_xml_node {
-    pub tag: *mut ::core::ffi::c_char,
-    pub text: *mut _xdebug_xml_text_node,
-    pub attribute: *mut _xdebug_xml_attribute,
-    pub child: *mut _xdebug_xml_node,
-    pub next: *mut _xdebug_xml_node,
-    pub free_tag: ::core::ffi::c_int,
-}
+pub type _xdebug_xml_attribute = php_zend_layout::XdebugXmlAttribute;
+pub type _xdebug_xml_text_node = php_zend_layout::XdebugXmlTextNode;
+pub type _xdebug_xml_node = php_zend_layout::XdebugXmlNode<_xdebug_xml_text_node, _xdebug_xml_attribute>;
 pub type xdebug_xml_node = _xdebug_xml_node;
 pub type xdebug_var_runtime_page = php_zend_layout::XdebugVarRuntimePage;
 pub type xdebug_var_export_options = php_zend_layout::XdebugVarExportOptions<xdebug_var_runtime_page>;

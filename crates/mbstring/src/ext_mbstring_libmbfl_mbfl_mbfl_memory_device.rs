@@ -173,13 +173,7 @@ pub type mb_cut_fn = Option<
     ) -> *mut zend_string,
 >;
 pub type mbfl_encoding = php_zend_layout::MbflEncoding<mbfl_no_encoding, mbfl_convert_vtbl, mb_to_wchar_fn, mb_from_wchar_fn, mb_check_fn, mb_cut_fn>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _mbfl_string {
-    pub encoding: *const mbfl_encoding,
-    pub val: *mut ::core::ffi::c_uchar,
-    pub len: size_t,
-}
+pub type _mbfl_string = php_zend_layout::MbflString<mbfl_encoding>;
 pub type mbfl_string = _mbfl_string;
 #[derive(Copy, Clone)]
 #[repr(C)]

@@ -1892,41 +1892,10 @@ pub type mysqli_status = ::core::ffi::c_uint;
 pub const MYSQLI_STATUS_VALID: mysqli_status = 2;
 pub const MYSQLI_STATUS_INITIALIZED: mysqli_status = 1;
 pub const MYSQLI_STATUS_UNKNOWN: mysqli_status = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct VAR_BUFFER {
-    pub val: *mut ::core::ffi::c_char,
-    pub buflen: zend_ulong,
-    pub output_len: zend_ulong,
-    pub type_0: zend_ulong,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct BIND_BUFFER {
-    pub var_cnt: ::core::ffi::c_uint,
-    pub buf: *mut VAR_BUFFER,
-    pub vars: *mut zval,
-    pub is_null: *mut bool,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct MY_STMT {
-    pub stmt: *mut MYSQLND_STMT,
-    pub param: BIND_BUFFER,
-    pub result: BIND_BUFFER,
-    pub query: *mut ::core::ffi::c_char,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct MY_MYSQL {
-    pub mysql: *mut MYSQLND,
-    pub hash_key: *mut zend_string,
-    pub li_read: zval,
-    pub li_stream: *mut php_stream,
-    pub multi_query: ::core::ffi::c_uint,
-    pub persistent: bool,
-    pub async_result_fetch_type: ::core::ffi::c_int,
-}
+pub type VAR_BUFFER = php_zend_layout::VarBuffer;
+pub type BIND_BUFFER = php_zend_layout::BindBuffer<zval, VAR_BUFFER>;
+pub type MY_STMT = php_zend_layout::MyStmt<MYSQLND_STMT, BIND_BUFFER>;
+pub type MY_MYSQL = php_zend_layout::MyMysql<zend_string, zval, MYSQLND, php_stream>;
 pub type MYSQLI_RESOURCE = php_zend_layout::MysqliResource<mysqli_status>;
 pub type _mysqli_object = php_zend_layout::MysqliObject<HashTable, zend_object>;
 pub type mysqli_object = _mysqli_object;

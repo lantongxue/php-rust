@@ -1454,20 +1454,7 @@ pub const XSD_TYPEKIND_UNION: _sdlTypeKind = 2;
 pub const XSD_TYPEKIND_LIST: _sdlTypeKind = 1;
 pub const XSD_TYPEKIND_SIMPLE: _sdlTypeKind = 0;
 pub type encode = _encode;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _sdl {
-    pub functions: HashTable,
-    pub types: *mut HashTable,
-    pub elements: *mut HashTable,
-    pub encoders: *mut HashTable,
-    pub bindings: *mut HashTable,
-    pub requests: *mut HashTable,
-    pub groups: *mut HashTable,
-    pub target_ns: *mut ::core::ffi::c_char,
-    pub source: *mut ::core::ffi::c_char,
-    pub is_persistent: bool,
-}
+pub type _sdl = php_zend_layout::Sdl<HashTable>;
 pub type sdl = _sdl;
 pub type sdlPtr = *mut _sdl;
 #[derive(Copy, Clone)]
@@ -1504,19 +1491,7 @@ pub type _sdlBindingType = ::core::ffi::c_uint;
 pub const BINDING_HTTP: _sdlBindingType = 2;
 pub const BINDING_SOAP: _sdlBindingType = 1;
 pub type sdlFunctionPtr = *mut _sdlFunction;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _sdlAttribute {
-    pub name: *mut ::core::ffi::c_char,
-    pub namens: *mut ::core::ffi::c_char,
-    pub ref_0: *mut ::core::ffi::c_char,
-    pub def: *mut ::core::ffi::c_char,
-    pub fixed: *mut ::core::ffi::c_char,
-    pub form: sdlForm,
-    pub use_0: sdlUse,
-    pub extraAttributes: *mut HashTable,
-    pub encode: encodePtr,
-}
+pub type _sdlAttribute = php_zend_layout::Sdlattribute<HashTable, sdlForm, sdlUse, encodePtr>;
 pub type sdlUse = _sdlUse;
 pub type _sdlUse = ::core::ffi::c_uint;
 pub const XSD_USE_REQUIRED: _sdlUse = 3;
@@ -1633,12 +1608,7 @@ pub struct _sdlFault {
     pub bindingAttributes: *mut ::core::ffi::c_void,
 }
 pub type sdlFaultPtr = *mut _sdlFault;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _sdlExtraAttribute {
-    pub ns: *mut ::core::ffi::c_char,
-    pub val: *mut ::core::ffi::c_char,
-}
+pub type _sdlExtraAttribute = php_zend_layout::Sdlextraattribute;
 pub type sdlExtraAttributePtr = *mut _sdlExtraAttribute;
 #[derive(Copy, Clone)]
 #[repr(C)]

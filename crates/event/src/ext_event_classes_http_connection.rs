@@ -2,18 +2,12 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type event_base = php_zend_layout::EventBase;
 pub type bufferevent = php_zend_layout::Bufferevent;
-#[repr(C)]
-pub struct evdns_base {
-    _private: [u8; 0],
-}
+pub type evdns_base = php_zend_layout::EvdnsBase;
 #[repr(C)]
 pub struct evhttp_connection {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct evhttp_request {
-    _private: [u8; 0],
-}
+pub type evhttp_request = php_zend_layout::EvhttpRequest;
 pub type ssl_st = php_zend_layout::SslSt;
 pub type ssl_ctx_st = php_zend_layout::SslCtxSt;
 extern "C" {
@@ -490,14 +484,7 @@ pub type _php_event_callback_t = php_zend_layout::PhpEventCallback<zval, zend_fc
 pub type php_event_callback_t = _php_event_callback_t;
 pub type _php_event_base_t = php_zend_layout::PhpEventBase<HashTable, event_base, zend_object>;
 pub type php_event_base_t = _php_event_base_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_event_dns_base_t {
-    pub dns_base: *mut evdns_base,
-    pub base_obj: *mut zend_object,
-    pub prop_handler: *mut HashTable,
-    pub zo: zend_object,
-}
+pub type _php_event_dns_base_t = php_zend_layout::PhpEventDnsBase<HashTable, evdns_base, zend_object>;
 pub type php_event_dns_base_t = _php_event_dns_base_t;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -513,17 +500,7 @@ pub struct _php_event_http_conn_t {
     pub zo: zend_object,
 }
 pub type php_event_http_conn_t = _php_event_http_conn_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_event_http_req_t {
-    pub ptr: *mut evhttp_request,
-    pub internal: zend_bool,
-    pub self_0: zval,
-    pub data: zval,
-    pub cb: php_event_callback_t,
-    pub prop_handler: *mut HashTable,
-    pub zo: zend_object,
-}
+pub type php_event_http_req_t = php_zend_layout::PhpEventHttpReq<zval, HashTable, evhttp_request, php_event_callback_t, zend_object>;
 pub type _php_event_ssl_context_t = php_zend_layout::PhpEventSslContext<HashTable, SSL_CTX, zend_object>;
 pub type php_event_ssl_context_t = _php_event_ssl_context_t;
 pub type php_event_break_loop_cleanup = Option<

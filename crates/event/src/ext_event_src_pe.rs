@@ -1,14 +1,8 @@
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-#[repr(C)]
-pub struct event {
-    _private: [u8; 0],
-}
+pub type event = php_zend_layout::Event;
 pub type bufferevent = php_zend_layout::Bufferevent;
-#[repr(C)]
-pub struct evbuffer {
-    _private: [u8; 0],
-}
+pub type evbuffer = php_zend_layout::Evbuffer;
 #[repr(C)]
 pub struct evconnlistener {
     _private: [u8; 0],
@@ -401,43 +395,11 @@ pub type zend_bool = bool;
 pub type SSL_CTX = ssl_ctx_st;
 pub type _php_event_callback_t = php_zend_layout::PhpEventCallback<zval, zend_fcall_info_cache>;
 pub type php_event_callback_t = _php_event_callback_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_event_t {
-    pub event: *mut event,
-    pub base_obj: *mut zend_object,
-    pub stream_res: *mut zend_resource,
-    pub data: zval,
-    pub cb: php_event_callback_t,
-    pub prop_handler: *mut HashTable,
-    pub zo: zend_object,
-}
+pub type _php_event_t = php_zend_layout::PhpEvent<zval, HashTable, zend_object, zend_resource, php_event_callback_t>;
 pub type php_event_t = _php_event_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_event_bevent_t {
-    pub bevent: *mut bufferevent,
-    pub _internal: ::core::ffi::c_int,
-    pub self_0: zval,
-    pub data: zval,
-    pub input: zval,
-    pub output: zval,
-    pub base: zval,
-    pub cb_read: php_event_callback_t,
-    pub cb_write: php_event_callback_t,
-    pub cb_event: php_event_callback_t,
-    pub prop_handler: *mut HashTable,
-    pub zo: zend_object,
-}
+pub type _php_event_bevent_t = php_zend_layout::PhpEventBevent<zval, HashTable, bufferevent, php_event_callback_t, zend_object>;
 pub type php_event_bevent_t = _php_event_bevent_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_event_buffer_t {
-    pub internal: zend_bool,
-    pub buf: *mut evbuffer,
-    pub prop_handler: *mut HashTable,
-    pub zo: zend_object,
-}
+pub type _php_event_buffer_t = php_zend_layout::PhpEventBuffer<HashTable, evbuffer, zend_object>;
 pub type php_event_buffer_t = _php_event_buffer_t;
 #[derive(Copy, Clone)]
 #[repr(C)]

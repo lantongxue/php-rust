@@ -943,13 +943,7 @@ pub type pdo_placeholder_support = ::core::ffi::c_uint;
 pub const PDO_PLACEHOLDER_POSITIONAL: pdo_placeholder_support = 2;
 pub const PDO_PLACEHOLDER_NAMED: pdo_placeholder_support = 1;
 pub const PDO_PLACEHOLDER_NONE: pdo_placeholder_support = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct pdo_data_src_parser {
-    pub optname: *const ::core::ffi::c_char,
-    pub optval: *mut ::core::ffi::c_char,
-    pub freeme: ::core::ffi::c_int,
-}
+pub type pdo_data_src_parser = php_zend_layout::PdoDataSrcParser;
 pub type FB_API_HANDLE = ::core::ffi::c_uint;
 pub type ISC_STATUS = intptr_t;
 pub type ISC_LONG = ::core::ffi::c_int;

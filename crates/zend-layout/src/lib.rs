@@ -14807,3 +14807,463 @@ impl<Un: Copy> Clone for Asn1TypeSt<Un> {
         *self
     }
 }
+
+/// event (shared layout, round 83).
+#[repr(C)]
+pub struct Event {
+    _private: [u8; 0],
+}
+impl Copy for Event {}
+impl Clone for Event {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _php_event_t (shared layout, round 83).
+#[repr(C)]
+pub struct PhpEvent<Zv, Hash, ZendObject, ZendResource, PhpEventCallback> {
+    pub event: *mut Event,
+    pub base_obj: *mut ZendObject,
+    pub stream_res: *mut ZendResource,
+    pub data: Zv,
+    pub cb: PhpEventCallback,
+    pub prop_handler: *mut Hash,
+    pub zo: ZendObject,
+}
+impl<Zv: Copy, Hash: Copy, ZendObject: Copy, ZendResource, PhpEventCallback: Copy> Copy for PhpEvent<Zv, Hash, ZendObject, ZendResource, PhpEventCallback> {}
+impl<Zv: Copy, Hash: Copy, ZendObject: Copy, ZendResource, PhpEventCallback: Copy> Clone for PhpEvent<Zv, Hash, ZendObject, ZendResource, PhpEventCallback> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// evdns_base (shared layout, round 83).
+#[repr(C)]
+pub struct EvdnsBase {
+    _private: [u8; 0],
+}
+impl Copy for EvdnsBase {}
+impl Clone for EvdnsBase {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _php_event_dns_base_t (shared layout, round 83).
+#[repr(C)]
+pub struct PhpEventDnsBase<Hash, EvdnsBase, ZendObject> {
+    pub dns_base: *mut EvdnsBase,
+    pub base_obj: *mut ZendObject,
+    pub prop_handler: *mut Hash,
+    pub zo: ZendObject,
+}
+impl<Hash: Copy, EvdnsBase, ZendObject: Copy> Copy for PhpEventDnsBase<Hash, EvdnsBase, ZendObject> {}
+impl<Hash: Copy, EvdnsBase, ZendObject: Copy> Clone for PhpEventDnsBase<Hash, EvdnsBase, ZendObject> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _php_event_bevent_t (shared layout, round 83).
+#[repr(C)]
+pub struct PhpEventBevent<Zv, Hash, Bufferevent, PhpEventCallback, ZendObject> {
+    pub bevent: *mut Bufferevent,
+    pub _internal: core::ffi::c_int,
+    pub self_0: Zv,
+    pub data: Zv,
+    pub input: Zv,
+    pub output: Zv,
+    pub base: Zv,
+    pub cb_read: PhpEventCallback,
+    pub cb_write: PhpEventCallback,
+    pub cb_event: PhpEventCallback,
+    pub prop_handler: *mut Hash,
+    pub zo: ZendObject,
+}
+impl<Zv: Copy, Hash: Copy, Bufferevent, PhpEventCallback: Copy, ZendObject: Copy> Copy for PhpEventBevent<Zv, Hash, Bufferevent, PhpEventCallback, ZendObject> {}
+impl<Zv: Copy, Hash: Copy, Bufferevent, PhpEventCallback: Copy, ZendObject: Copy> Clone for PhpEventBevent<Zv, Hash, Bufferevent, PhpEventCallback, ZendObject> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// evhttp_request (shared layout, round 83).
+#[repr(C)]
+pub struct EvhttpRequest {
+    _private: [u8; 0],
+}
+impl Copy for EvhttpRequest {}
+impl Clone for EvhttpRequest {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// php_event_http_req_t (shared layout, round 83).
+#[repr(C)]
+pub struct PhpEventHttpReq<Zv, Hash, EvhttpRequest, PhpEventCallback, ZendObject> {
+    pub ptr: *mut EvhttpRequest,
+    pub internal: bool,
+    pub self_0: Zv,
+    pub data: Zv,
+    pub cb: PhpEventCallback,
+    pub prop_handler: *mut Hash,
+    pub zo: ZendObject,
+}
+impl<Zv: Copy, Hash: Copy, EvhttpRequest, PhpEventCallback: Copy, ZendObject: Copy> Copy for PhpEventHttpReq<Zv, Hash, EvhttpRequest, PhpEventCallback, ZendObject> {}
+impl<Zv: Copy, Hash: Copy, EvhttpRequest, PhpEventCallback: Copy, ZendObject: Copy> Clone for PhpEventHttpReq<Zv, Hash, EvhttpRequest, PhpEventCallback, ZendObject> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// evbuffer (shared layout, round 83).
+#[repr(C)]
+pub struct Evbuffer {
+    _private: [u8; 0],
+}
+impl Copy for Evbuffer {}
+impl Clone for Evbuffer {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _php_event_buffer_t (shared layout, round 83).
+#[repr(C)]
+pub struct PhpEventBuffer<Hash, Evbuffer, ZendObject> {
+    pub internal: bool,
+    pub buf: *mut Evbuffer,
+    pub prop_handler: *mut Hash,
+    pub zo: ZendObject,
+}
+impl<Hash: Copy, Evbuffer, ZendObject: Copy> Copy for PhpEventBuffer<Hash, Evbuffer, ZendObject> {}
+impl<Hash: Copy, Evbuffer, ZendObject: Copy> Clone for PhpEventBuffer<Hash, Evbuffer, ZendObject> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xdebug_xml_attribute (shared layout, round 83).
+#[repr(C)]
+pub struct XdebugXmlAttribute {
+    pub name: *mut core::ffi::c_char,
+    pub name_len: core::ffi::c_int,
+    pub value: *mut XdebugStr,
+    pub next: *mut Self,
+    pub free_name: core::ffi::c_int,
+}
+impl Copy for XdebugXmlAttribute {}
+impl Clone for XdebugXmlAttribute {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xdebug_xml_text_node (shared layout, round 83).
+#[repr(C)]
+pub struct XdebugXmlTextNode {
+    pub text: *mut core::ffi::c_char,
+    pub free_value: core::ffi::c_int,
+    pub encode: core::ffi::c_int,
+    pub text_len: core::ffi::c_int,
+}
+impl Copy for XdebugXmlTextNode {}
+impl Clone for XdebugXmlTextNode {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xdebug_xml_node (shared layout, round 83).
+#[repr(C)]
+pub struct XdebugXmlNode<XdebugXmlTextNode, XdebugXmlAttribute> {
+    pub tag: *mut core::ffi::c_char,
+    pub text: *mut XdebugXmlTextNode,
+    pub attribute: *mut XdebugXmlAttribute,
+    pub child: *mut Self,
+    pub next: *mut Self,
+    pub free_tag: core::ffi::c_int,
+}
+impl<XdebugXmlTextNode, XdebugXmlAttribute> Copy for XdebugXmlNode<XdebugXmlTextNode, XdebugXmlAttribute> {}
+impl<XdebugXmlTextNode, XdebugXmlAttribute> Clone for XdebugXmlNode<XdebugXmlTextNode, XdebugXmlAttribute> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _xmlSaveCtxt (shared layout, round 83).
+#[repr(C)]
+pub struct Xmlsavectxt {
+    _private: [u8; 0],
+}
+impl Copy for Xmlsavectxt {}
+impl Clone for Xmlsavectxt {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_sockets_globals (shared layout, round 83).
+#[repr(C)]
+pub struct ZendSocketsGlobals {
+    pub last_error: core::ffi::c_int,
+    pub strerror_buf: *mut core::ffi::c_char,
+}
+impl Copy for ZendSocketsGlobals {}
+impl Clone for ZendSocketsGlobals {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _sdl (shared layout, round 83).
+#[repr(C)]
+pub struct Sdl<Hash> {
+    pub functions: Hash,
+    pub types: *mut Hash,
+    pub elements: *mut Hash,
+    pub encoders: *mut Hash,
+    pub bindings: *mut Hash,
+    pub requests: *mut Hash,
+    pub groups: *mut Hash,
+    pub target_ns: *mut core::ffi::c_char,
+    pub source: *mut core::ffi::c_char,
+    pub is_persistent: bool,
+}
+impl<Hash: Copy> Copy for Sdl<Hash> {}
+impl<Hash: Copy> Clone for Sdl<Hash> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _sdlAttribute (shared layout, round 83).
+#[repr(C)]
+pub struct Sdlattribute<Hash, Sdlform, Sdluse, Encodeptr> {
+    pub name: *mut core::ffi::c_char,
+    pub namens: *mut core::ffi::c_char,
+    pub ref_0: *mut core::ffi::c_char,
+    pub def: *mut core::ffi::c_char,
+    pub fixed: *mut core::ffi::c_char,
+    pub form: Sdlform,
+    pub use_0: Sdluse,
+    pub extraAttributes: *mut Hash,
+    pub encode: Encodeptr,
+}
+impl<Hash: Copy, Sdlform: Copy, Sdluse: Copy, Encodeptr: Copy> Copy for Sdlattribute<Hash, Sdlform, Sdluse, Encodeptr> {}
+impl<Hash: Copy, Sdlform: Copy, Sdluse: Copy, Encodeptr: Copy> Clone for Sdlattribute<Hash, Sdlform, Sdluse, Encodeptr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _sdlExtraAttribute (shared layout, round 83).
+#[repr(C)]
+pub struct Sdlextraattribute {
+    pub ns: *mut core::ffi::c_char,
+    pub val: *mut core::ffi::c_char,
+}
+impl Copy for Sdlextraattribute {}
+impl Clone for Sdlextraattribute {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _phar_entry_data (shared layout, round 83).
+#[repr(C)]
+pub struct PharEntryData<PharArchiveData, PhpStream, ZendOff, PharEntryInfo> {
+    pub phar: *mut PharArchiveData,
+    pub fp: *mut PhpStream,
+    pub position: ZendOff,
+    pub zero: ZendOff,
+    pub internal_file: *mut PharEntryInfo,
+}
+impl<PharArchiveData, PhpStream, ZendOff: Copy, PharEntryInfo> Copy for PharEntryData<PharArchiveData, PhpStream, ZendOff, PharEntryInfo> {}
+impl<PharArchiveData, PhpStream, ZendOff: Copy, PharEntryInfo> Clone for PharEntryData<PharArchiveData, PhpStream, ZendOff, PharEntryInfo> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _mysqli_property_entry (shared layout, round 83).
+#[repr(C)]
+pub struct MysqliPropertyEntry<Zv, MysqliObject, ZendResult> {
+    pub pname: *const core::ffi::c_char,
+    pub pname_length: usize,
+    pub r_func: Option<unsafe extern "C" fn(*mut MysqliObject, *mut Zv, bool) -> ZendResult>,
+    pub w_func: Option<unsafe extern "C" fn(*mut MysqliObject, *mut Zv) -> ZendResult>,
+}
+impl<Zv: Copy, MysqliObject, ZendResult> Copy for MysqliPropertyEntry<Zv, MysqliObject, ZendResult> {}
+impl<Zv: Copy, MysqliObject, ZendResult> Clone for MysqliPropertyEntry<Zv, MysqliObject, ZendResult> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_reverse_api (shared layout, round 83).
+#[repr(C)]
+pub struct StMysqlndReverseApi<Zv, ZendModuleEntry, Mysqlnd> {
+    pub module: *mut ZendModuleEntry,
+    pub conversion_cb: Option<unsafe extern "C" fn(*mut Zv) -> *mut Mysqlnd>,
+}
+impl<Zv: Copy, ZendModuleEntry, Mysqlnd> Copy for StMysqlndReverseApi<Zv, ZendModuleEntry, Mysqlnd> {}
+impl<Zv: Copy, ZendModuleEntry, Mysqlnd> Clone for StMysqlndReverseApi<Zv, ZendModuleEntry, Mysqlnd> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// MY_MYSQL (shared layout, round 83).
+#[repr(C)]
+pub struct MyMysql<Str, Zv, Mysqlnd, PhpStream> {
+    pub mysql: *mut Mysqlnd,
+    pub hash_key: *mut Str,
+    pub li_read: Zv,
+    pub li_stream: *mut PhpStream,
+    pub multi_query: core::ffi::c_uint,
+    pub persistent: bool,
+    pub async_result_fetch_type: core::ffi::c_int,
+}
+impl<Str, Zv: Copy, Mysqlnd, PhpStream> Copy for MyMysql<Str, Zv, Mysqlnd, PhpStream> {}
+impl<Str, Zv: Copy, Mysqlnd, PhpStream> Clone for MyMysql<Str, Zv, Mysqlnd, PhpStream> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// MY_STMT (shared layout, round 83).
+#[repr(C)]
+pub struct MyStmt<MysqlndStmt, BindBuffer> {
+    pub stmt: *mut MysqlndStmt,
+    pub param: BindBuffer,
+    pub result: BindBuffer,
+    pub query: *mut core::ffi::c_char,
+}
+impl<MysqlndStmt, BindBuffer: Copy> Copy for MyStmt<MysqlndStmt, BindBuffer> {}
+impl<MysqlndStmt, BindBuffer: Copy> Clone for MyStmt<MysqlndStmt, BindBuffer> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// BIND_BUFFER (shared layout, round 83).
+#[repr(C)]
+pub struct BindBuffer<Zv, VarBuffer> {
+    pub var_cnt: core::ffi::c_uint,
+    pub buf: *mut VarBuffer,
+    pub vars: *mut Zv,
+    pub is_null: *mut bool,
+}
+impl<Zv: Copy, VarBuffer> Copy for BindBuffer<Zv, VarBuffer> {}
+impl<Zv: Copy, VarBuffer> Clone for BindBuffer<Zv, VarBuffer> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// VAR_BUFFER (shared layout, round 83).
+#[repr(C)]
+pub struct VarBuffer {
+    pub val: *mut core::ffi::c_char,
+    pub buflen: u64,
+    pub output_len: u64,
+    pub type_0: u64,
+}
+impl Copy for VarBuffer {}
+impl Clone for VarBuffer {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// pdo_data_src_parser (shared layout, round 83).
+#[repr(C)]
+pub struct PdoDataSrcParser {
+    pub optname: *const core::ffi::c_char,
+    pub optval: *mut core::ffi::c_char,
+    pub freeme: core::ffi::c_int,
+}
+impl Copy for PdoDataSrcParser {}
+impl Clone for PdoDataSrcParser {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _mbfl_string (shared layout, round 83).
+#[repr(C)]
+pub struct MbflString<MbflEncoding> {
+    pub encoding: *const MbflEncoding,
+    pub val: *mut core::ffi::c_uchar,
+    pub len: usize,
+}
+impl<MbflEncoding> Copy for MbflString<MbflEncoding> {}
+impl<MbflEncoding> Clone for MbflString<MbflEncoding> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// zend_shared_memory_handlers (shared layout, round 83).
+#[repr(C)]
+pub struct ZendSharedMemoryHandlers<CreateSegments, DetachSegment> {
+    pub create_segments: CreateSegments,
+    pub detach_segment: DetachSegment,
+    pub segment_type_size: Option<unsafe extern "C" fn() -> usize>,
+}
+impl<CreateSegments: Copy, DetachSegment: Copy> Copy for ZendSharedMemoryHandlers<CreateSegments, DetachSegment> {}
+impl<CreateSegments: Copy, DetachSegment: Copy> Clone for ZendSharedMemoryHandlers<CreateSegments, DetachSegment> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_shared_memory_state (shared layout, round 83).
+#[repr(C)]
+pub struct ZendSharedMemoryState {
+    pub positions: *mut usize,
+    pub shared_free: usize,
+}
+impl Copy for ZendSharedMemoryState {}
+impl Clone for ZendSharedMemoryState {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_smm_shared_globals (shared layout, round 83).
+#[repr(C)]
+pub struct ZendSmmSharedGlobals<ZendSharedSegment, ZendSharedMemoryState> {
+    pub shared_segments: *mut *mut ZendSharedSegment,
+    pub shared_segments_count: core::ffi::c_int,
+    pub shared_free: usize,
+    pub wasted_shared_memory: usize,
+    pub memory_exhausted: bool,
+    pub shared_memory_state: ZendSharedMemoryState,
+    pub app_shared_globals: *mut core::ffi::c_void,
+    pub reserved: *mut core::ffi::c_void,
+    pub reserved_size: usize,
+}
+impl<ZendSharedSegment, ZendSharedMemoryState: Copy> Copy for ZendSmmSharedGlobals<ZendSharedSegment, ZendSharedMemoryState> {}
+impl<ZendSharedSegment, ZendSharedMemoryState: Copy> Clone for ZendSmmSharedGlobals<ZendSharedSegment, ZendSharedMemoryState> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _align_test (shared layout, round 83).
+#[repr(C)]
+pub union AlignTest {
+    pub ptr: *mut core::ffi::c_void,
+    pub dbl: core::ffi::c_double,
+    pub lng: i64,
+}
+impl Copy for AlignTest {}
+impl Clone for AlignTest {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

@@ -4,23 +4,14 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type event_base = php_zend_layout::EventBase;
-#[repr(C)]
-pub struct event {
-    _private: [u8; 0],
-}
+pub type event = php_zend_layout::Event;
 #[repr(C)]
 pub struct event_config {
     _private: [u8; 0],
 }
 pub type bufferevent = php_zend_layout::Bufferevent;
-#[repr(C)]
-pub struct evbuffer {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct evdns_base {
-    _private: [u8; 0],
-}
+pub type evbuffer = php_zend_layout::Evbuffer;
+pub type evdns_base = php_zend_layout::EvdnsBase;
 #[repr(C)]
 pub struct evconnlistener {
     _private: [u8; 0],
@@ -33,10 +24,7 @@ pub struct evhttp_connection {
 pub struct evhttp {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct evhttp_request {
-    _private: [u8; 0],
-}
+pub type evhttp_request = php_zend_layout::EvhttpRequest;
 pub type ssl_st = php_zend_layout::SslSt;
 pub type ossl_lib_ctx_st = php_zend_layout::OsslLibCtxSt;
 #[repr(C)]
@@ -1414,17 +1402,7 @@ pub struct _php_event_prop_handler_t {
 }
 pub type php_event_ssl_context_t = _php_event_ssl_context_t;
 pub type _php_event_ssl_context_t = php_zend_layout::PhpEventSslContext<HashTable, SSL_CTX, zend_object>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_event_http_req_t {
-    pub ptr: *mut evhttp_request,
-    pub internal: zend_bool,
-    pub self_0: zval,
-    pub data: zval,
-    pub cb: php_event_callback_t,
-    pub prop_handler: *mut HashTable,
-    pub zo: zend_object,
-}
+pub type php_event_http_req_t = php_zend_layout::PhpEventHttpReq<zval, HashTable, evhttp_request, php_event_callback_t, zend_object>;
 pub type php_event_callback_t = _php_event_callback_t;
 pub type _php_event_callback_t = php_zend_layout::PhpEventCallback<zval, zend_fcall_info_cache>;
 pub type php_event_http_t = _php_event_http_t;
@@ -1476,40 +1454,11 @@ pub struct _php_event_listener_t {
     pub zo: zend_object,
 }
 pub type php_event_dns_base_t = _php_event_dns_base_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_event_dns_base_t {
-    pub dns_base: *mut evdns_base,
-    pub base_obj: *mut zend_object,
-    pub prop_handler: *mut HashTable,
-    pub zo: zend_object,
-}
+pub type _php_event_dns_base_t = php_zend_layout::PhpEventDnsBase<HashTable, evdns_base, zend_object>;
 pub type php_event_buffer_t = _php_event_buffer_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_event_buffer_t {
-    pub internal: zend_bool,
-    pub buf: *mut evbuffer,
-    pub prop_handler: *mut HashTable,
-    pub zo: zend_object,
-}
+pub type _php_event_buffer_t = php_zend_layout::PhpEventBuffer<HashTable, evbuffer, zend_object>;
 pub type php_event_bevent_t = _php_event_bevent_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_event_bevent_t {
-    pub bevent: *mut bufferevent,
-    pub _internal: ::core::ffi::c_int,
-    pub self_0: zval,
-    pub data: zval,
-    pub input: zval,
-    pub output: zval,
-    pub base: zval,
-    pub cb_read: php_event_callback_t,
-    pub cb_write: php_event_callback_t,
-    pub cb_event: php_event_callback_t,
-    pub prop_handler: *mut HashTable,
-    pub zo: zend_object,
-}
+pub type _php_event_bevent_t = php_zend_layout::PhpEventBevent<zval, HashTable, bufferevent, php_event_callback_t, zend_object>;
 pub type php_event_config_t = _php_event_config_t;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -1522,17 +1471,7 @@ pub type php_event_base_t = _php_event_base_t;
 pub type _php_event_base_t = php_zend_layout::PhpEventBase<HashTable, event_base, zend_object>;
 pub type php_event_event_t = php_event_t;
 pub type php_event_t = _php_event_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_event_t {
-    pub event: *mut event,
-    pub base_obj: *mut zend_object,
-    pub stream_res: *mut zend_resource,
-    pub data: zval,
-    pub cb: php_event_callback_t,
-    pub prop_handler: *mut HashTable,
-    pub zo: zend_object,
-}
+pub type _php_event_t = php_zend_layout::PhpEvent<zval, HashTable, zend_object, zend_resource, php_event_callback_t>;
 pub type C2RustUnnamed_16 = ::core::ffi::c_uint;
 pub type C2RustUnnamed_17 = ::core::ffi::c_uint;
 pub type C2RustUnnamed_18 = ::core::ffi::c_uint;

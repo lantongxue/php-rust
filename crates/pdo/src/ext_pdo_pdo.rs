@@ -789,13 +789,7 @@ pub type pdo_dbh_prepare_func = Option<
     unsafe extern "C" fn(*mut pdo_dbh_t, *mut zend_string, *mut pdo_stmt_t, *mut zval) -> bool,
 >;
 pub type pdo_dbh_close_func = Option<unsafe extern "C" fn(*mut pdo_dbh_t) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct pdo_data_src_parser {
-    pub optname: *const ::core::ffi::c_char,
-    pub optval: *mut ::core::ffi::c_char,
-    pub freeme: ::core::ffi::c_int,
-}
+pub type pdo_data_src_parser = php_zend_layout::PdoDataSrcParser;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;

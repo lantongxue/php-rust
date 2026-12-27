@@ -2,14 +2,8 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type event_base = php_zend_layout::EventBase;
 pub type bufferevent = php_zend_layout::Bufferevent;
-#[repr(C)]
-pub struct evbuffer {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct evdns_base {
-    _private: [u8; 0],
-}
+pub type evbuffer = php_zend_layout::Evbuffer;
+pub type evdns_base = php_zend_layout::EvdnsBase;
 pub type ssl_st = php_zend_layout::SslSt;
 pub type ssl_ctx_st = php_zend_layout::SslCtxSt;
 #[repr(C)]
@@ -589,40 +583,11 @@ pub type _php_event_callback_t = php_zend_layout::PhpEventCallback<zval, zend_fc
 pub type php_event_callback_t = _php_event_callback_t;
 pub type _php_event_base_t = php_zend_layout::PhpEventBase<HashTable, event_base, zend_object>;
 pub type php_event_base_t = _php_event_base_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_event_bevent_t {
-    pub bevent: *mut bufferevent,
-    pub _internal: ::core::ffi::c_int,
-    pub self_0: zval,
-    pub data: zval,
-    pub input: zval,
-    pub output: zval,
-    pub base: zval,
-    pub cb_read: php_event_callback_t,
-    pub cb_write: php_event_callback_t,
-    pub cb_event: php_event_callback_t,
-    pub prop_handler: *mut HashTable,
-    pub zo: zend_object,
-}
+pub type _php_event_bevent_t = php_zend_layout::PhpEventBevent<zval, HashTable, bufferevent, php_event_callback_t, zend_object>;
 pub type php_event_bevent_t = _php_event_bevent_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_event_buffer_t {
-    pub internal: zend_bool,
-    pub buf: *mut evbuffer,
-    pub prop_handler: *mut HashTable,
-    pub zo: zend_object,
-}
+pub type _php_event_buffer_t = php_zend_layout::PhpEventBuffer<HashTable, evbuffer, zend_object>;
 pub type php_event_buffer_t = _php_event_buffer_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_event_dns_base_t {
-    pub dns_base: *mut evdns_base,
-    pub base_obj: *mut zend_object,
-    pub prop_handler: *mut HashTable,
-    pub zo: zend_object,
-}
+pub type _php_event_dns_base_t = php_zend_layout::PhpEventDnsBase<HashTable, evdns_base, zend_object>;
 pub type php_event_dns_base_t = _php_event_dns_base_t;
 pub type _php_event_ssl_context_t = php_zend_layout::PhpEventSslContext<HashTable, SSL_CTX, zend_object>;
 pub type php_event_ssl_context_t = _php_event_ssl_context_t;

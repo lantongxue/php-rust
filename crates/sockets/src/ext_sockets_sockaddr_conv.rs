@@ -370,12 +370,7 @@ pub type addrinfo = php_zend_layout::Addrinfo<socklen_t, sockaddr>;
 pub type php_sockaddr_storage = sockaddr_storage;
 pub type PHP_SOCKET = ::core::ffi::c_int;
 pub type php_socket = php_zend_layout::PhpSocket<zval, PHP_SOCKET, zend_object>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_sockets_globals {
-    pub last_error: ::core::ffi::c_int,
-    pub strerror_buf: *mut ::core::ffi::c_char,
-}
+pub type _zend_sockets_globals = php_zend_layout::ZendSocketsGlobals;
 pub type zend_sockets_globals = _zend_sockets_globals;
 pub const IS_LONG: ::core::ffi::c_int = 4;
 #[inline(always)]

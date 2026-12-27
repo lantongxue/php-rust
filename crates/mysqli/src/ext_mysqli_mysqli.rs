@@ -940,12 +940,7 @@ pub type _php_stream_ops = php_zend_layout::PhpStreamOps<zval, zend_resource, ze
 pub type zend_mysqli_globals = _zend_mysqli_globals;
 pub type _zend_mysqli_globals = php_zend_layout::ZendMysqliGlobals;
 pub type MYSQLND_REVERSE_API = st_mysqlnd_reverse_api;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_reverse_api {
-    pub module: *mut zend_module_entry,
-    pub conversion_cb: Option<unsafe extern "C" fn(*mut zval) -> *mut MYSQLND>,
-}
+pub type st_mysqlnd_reverse_api = php_zend_layout::StMysqlndReverseApi<zval, zend_module_entry, MYSQLND>;
 pub type MYSQLND = st_mysqlnd_connection;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -2258,17 +2253,7 @@ pub type func_mysqlnd_local_infile__init = Option<
 >;
 pub type MYSQLND_CHARSET = st_mysqlnd_charset;
 pub type st_mysqlnd_charset = php_zend_layout::StMysqlndCharset;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct MY_MYSQL {
-    pub mysql: *mut MYSQLND,
-    pub hash_key: *mut zend_string,
-    pub li_read: zval,
-    pub li_stream: *mut php_stream,
-    pub multi_query: ::core::ffi::c_uint,
-    pub persistent: bool,
-    pub async_result_fetch_type: ::core::ffi::c_int,
-}
+pub type MY_MYSQL = php_zend_layout::MyMysql<zend_string, zval, MYSQLND, php_stream>;
 pub type MYSQLI_RESOURCE = php_zend_layout::MysqliResource<mysqli_status>;
 pub type mysqli_status = ::core::ffi::c_uint;
 pub const MYSQLI_STATUS_VALID: mysqli_status = 2;
@@ -2284,14 +2269,7 @@ pub const CURSOR_TYPE_NO_CURSOR: myslqnd_cursor_type = 0;
 pub type mysqli_write_t =
     Option<unsafe extern "C" fn(*mut mysqli_object, *mut zval) -> zend_result>;
 pub type mysqli_property_entry = _mysqli_property_entry;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _mysqli_property_entry {
-    pub pname: *const ::core::ffi::c_char,
-    pub pname_length: size_t,
-    pub r_func: Option<unsafe extern "C" fn(*mut mysqli_object, *mut zval, bool) -> zend_result>,
-    pub w_func: Option<unsafe extern "C" fn(*mut mysqli_object, *mut zval) -> zend_result>,
-}
+pub type _mysqli_property_entry = php_zend_layout::MysqliPropertyEntry<zval, mysqli_object, zend_result>;
 pub type mysqli_read_t =
     Option<unsafe extern "C" fn(*mut mysqli_object, *mut zval, bool) -> zend_result>;
 pub type mysqli_prop_handler = _mysqli_prop_handler;
@@ -2301,30 +2279,9 @@ pub struct _mysqli_prop_handler {
     pub read_func: mysqli_read_t,
     pub write_func: mysqli_write_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct MY_STMT {
-    pub stmt: *mut MYSQLND_STMT,
-    pub param: BIND_BUFFER,
-    pub result: BIND_BUFFER,
-    pub query: *mut ::core::ffi::c_char,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct BIND_BUFFER {
-    pub var_cnt: ::core::ffi::c_uint,
-    pub buf: *mut VAR_BUFFER,
-    pub vars: *mut zval,
-    pub is_null: *mut bool,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct VAR_BUFFER {
-    pub val: *mut ::core::ffi::c_char,
-    pub buflen: zend_ulong,
-    pub output_len: zend_ulong,
-    pub type_0: zend_ulong,
-}
+pub type MY_STMT = php_zend_layout::MyStmt<MYSQLND_STMT, BIND_BUFFER>;
+pub type BIND_BUFFER = php_zend_layout::BindBuffer<zval, VAR_BUFFER>;
+pub type VAR_BUFFER = php_zend_layout::VarBuffer;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct mysqli_plist_entry {

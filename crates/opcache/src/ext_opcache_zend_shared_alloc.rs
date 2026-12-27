@@ -371,13 +371,7 @@ pub type create_segments_t = Option<
 >;
 pub type detach_segment_t =
     Option<unsafe extern "C" fn(*mut zend_shared_segment) -> ::core::ffi::c_int>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zend_shared_memory_handlers {
-    pub create_segments: create_segments_t,
-    pub detach_segment: detach_segment_t,
-    pub segment_type_size: Option<unsafe extern "C" fn() -> size_t>,
-}
+pub type zend_shared_memory_handlers = php_zend_layout::ZendSharedMemoryHandlers<create_segments_t, detach_segment_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _handler_entry {
@@ -385,35 +379,12 @@ pub struct _handler_entry {
     pub handler: *const zend_shared_memory_handlers,
 }
 pub type zend_shared_memory_handler_entry = _handler_entry;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_shared_memory_state {
-    pub positions: *mut size_t,
-    pub shared_free: size_t,
-}
+pub type _zend_shared_memory_state = php_zend_layout::ZendSharedMemoryState;
 pub type zend_shared_memory_state = _zend_shared_memory_state;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_smm_shared_globals {
-    pub shared_segments: *mut *mut zend_shared_segment,
-    pub shared_segments_count: ::core::ffi::c_int,
-    pub shared_free: size_t,
-    pub wasted_shared_memory: size_t,
-    pub memory_exhausted: bool,
-    pub shared_memory_state: zend_shared_memory_state,
-    pub app_shared_globals: *mut ::core::ffi::c_void,
-    pub reserved: *mut ::core::ffi::c_void,
-    pub reserved_size: size_t,
-}
+pub type _zend_smm_shared_globals = php_zend_layout::ZendSmmSharedGlobals<zend_shared_segment, zend_shared_memory_state>;
 pub type zend_smm_shared_globals = _zend_smm_shared_globals;
 pub type align_test = _align_test;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union _align_test {
-    pub ptr: *mut ::core::ffi::c_void,
-    pub dbl: ::core::ffi::c_double,
-    pub lng: zend_long,
-}
+pub type _align_test = php_zend_layout::AlignTest;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct flock {

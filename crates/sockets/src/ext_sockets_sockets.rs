@@ -993,12 +993,7 @@ pub type _php_netstream_data_t = php_zend_layout::PhpNetstreamData<php_socket_t,
 pub type php_netstream_data_t = _php_netstream_data_t;
 pub type php_file_globals = php_zend_layout::PhpFileGlobals<HashTable, php_stream_context, hostent>;
 pub type zend_sockets_globals = _zend_sockets_globals;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_sockets_globals {
-    pub last_error: ::core::ffi::c_int,
-    pub strerror_buf: *mut ::core::ffi::c_char,
-}
+pub type _zend_sockets_globals = php_zend_layout::ZendSocketsGlobals;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct php_addrinfo {

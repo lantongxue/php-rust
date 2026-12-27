@@ -1281,13 +1281,7 @@ pub type zend_jit_trace_stack_frame = _zend_jit_trace_stack_frame;
 pub type zend_jit_trace_rec = _zend_jit_trace_rec;
 pub type zend_sym_node = _sym_node;
 pub type align_test = _align_test;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union _align_test {
-    pub ptr: *mut ::core::ffi::c_void,
-    pub dbl: ::core::ffi::c_double,
-    pub lng: zend_long,
-}
+pub type _align_test = php_zend_layout::AlignTest;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct flock {
@@ -1378,26 +1372,9 @@ pub struct _zend_blacklist_entry {
     pub id: ::core::ffi::c_int,
 }
 pub type zend_smm_shared_globals = _zend_smm_shared_globals;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_smm_shared_globals {
-    pub shared_segments: *mut *mut zend_shared_segment,
-    pub shared_segments_count: ::core::ffi::c_int,
-    pub shared_free: size_t,
-    pub wasted_shared_memory: size_t,
-    pub memory_exhausted: bool,
-    pub shared_memory_state: zend_shared_memory_state,
-    pub app_shared_globals: *mut ::core::ffi::c_void,
-    pub reserved: *mut ::core::ffi::c_void,
-    pub reserved_size: size_t,
-}
+pub type _zend_smm_shared_globals = php_zend_layout::ZendSmmSharedGlobals<zend_shared_segment, zend_shared_memory_state>;
 pub type zend_shared_memory_state = _zend_shared_memory_state;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_shared_memory_state {
-    pub positions: *mut size_t,
-    pub shared_free: size_t,
-}
+pub type _zend_shared_memory_state = php_zend_layout::ZendSharedMemoryState;
 pub type zend_shared_segment = _zend_shared_segment;
 pub type _zend_shared_segment = php_zend_layout::ZendSharedSegment;
 #[derive(Copy, Clone)]

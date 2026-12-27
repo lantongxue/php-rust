@@ -765,13 +765,7 @@ pub type zend_jit_trace_stack_frame = _zend_jit_trace_stack_frame;
 pub type zend_jit_trace_rec = _zend_jit_trace_rec;
 pub type zend_sym_node = _sym_node;
 pub type align_test = _align_test;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union _align_test {
-    pub ptr: *mut ::core::ffi::c_void,
-    pub dbl: ::core::ffi::c_double,
-    pub lng: zend_long,
-}
+pub type _align_test = php_zend_layout::AlignTest;
 pub type zend_attribute = _zend_attribute;
 pub type _zend_attribute = php_zend_layout::ZendAttribute<zend_string, zend_attribute_arg>;
 pub type zend_attribute_arg = php_zend_layout::ZendAttributeArg<zend_string, zval>;

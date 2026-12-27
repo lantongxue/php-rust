@@ -34,13 +34,7 @@ pub type create_segments_t = Option<
 >;
 pub type detach_segment_t =
     Option<unsafe extern "C" fn(*mut zend_shared_segment) -> ::core::ffi::c_int>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct zend_shared_memory_handlers {
-    pub create_segments: create_segments_t,
-    pub detach_segment: detach_segment_t,
-    pub segment_type_size: Option<unsafe extern "C" fn() -> size_t>,
-}
+pub type zend_shared_memory_handlers = php_zend_layout::ZendSharedMemoryHandlers<create_segments_t, detach_segment_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct zend_shared_segment_shm {

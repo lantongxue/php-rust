@@ -440,12 +440,7 @@ pub union C2RustUnnamed_17 {
 }
 pub type PHP_SOCKET = ::core::ffi::c_int;
 pub type php_socket = php_zend_layout::PhpSocket<zval, PHP_SOCKET, zend_object>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_sockets_globals {
-    pub last_error: ::core::ffi::c_int,
-    pub strerror_buf: *mut ::core::ffi::c_char,
-}
+pub type _zend_sockets_globals = php_zend_layout::ZendSocketsGlobals;
 pub type zend_sockets_globals = _zend_sockets_globals;
 pub type source_op = ::core::ffi::c_uint;
 pub const UNBLOCK_SOURCE: source_op = 3;

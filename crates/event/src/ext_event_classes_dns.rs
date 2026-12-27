@@ -1,10 +1,7 @@
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type event_base = php_zend_layout::EventBase;
-#[repr(C)]
-pub struct evdns_base {
-    _private: [u8; 0],
-}
+pub type evdns_base = php_zend_layout::EvdnsBase;
 extern "C" {
     fn strlcpy(
         __dest: *mut ::core::ffi::c_char,
@@ -420,14 +417,7 @@ pub type zend_expected_type = _zend_expected_type;
 pub type zend_bool = bool;
 pub type _php_event_base_t = php_zend_layout::PhpEventBase<HashTable, event_base, zend_object>;
 pub type php_event_base_t = _php_event_base_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_event_dns_base_t {
-    pub dns_base: *mut evdns_base,
-    pub base_obj: *mut zend_object,
-    pub prop_handler: *mut HashTable,
-    pub zo: zend_object,
-}
+pub type _php_event_dns_base_t = php_zend_layout::PhpEventDnsBase<HashTable, evdns_base, zend_object>;
 pub type php_event_dns_base_t = _php_event_dns_base_t;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_TRUE: ::core::ffi::c_int = 3;

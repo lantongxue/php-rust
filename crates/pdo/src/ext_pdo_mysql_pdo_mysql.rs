@@ -2248,12 +2248,7 @@ pub struct pdo_mysql_error_info {
     pub errmsg: *mut ::core::ffi::c_char,
 }
 pub type MYSQLND_REVERSE_API = st_mysqlnd_reverse_api;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_reverse_api {
-    pub module: *mut zend_module_entry,
-    pub conversion_cb: Option<unsafe extern "C" fn(*mut zval) -> *mut MYSQLND>,
-}
+pub type st_mysqlnd_reverse_api = php_zend_layout::StMysqlndReverseApi<zval, zend_module_entry, MYSQLND>;
 pub type C2RustUnnamed_21 = ::core::ffi::c_uint;
 pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;

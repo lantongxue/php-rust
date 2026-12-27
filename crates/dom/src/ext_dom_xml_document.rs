@@ -9,10 +9,7 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type _xmlBuf = php_xml_layout::Xmlbuf;
 pub type UConverter = php_zend_layout::Uconverter;
 pub type _xmlDict = php_xml_layout::XmlDict;
-#[repr(C)]
-pub struct _xmlSaveCtxt {
-    _private: [u8; 0],
-}
+pub type _xmlSaveCtxt = php_zend_layout::Xmlsavectxt;
 extern "C" {
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(

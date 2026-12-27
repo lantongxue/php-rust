@@ -1,10 +1,7 @@
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type event_base = php_zend_layout::EventBase;
-#[repr(C)]
-pub struct event {
-    _private: [u8; 0],
-}
+pub type event = php_zend_layout::Event;
 #[repr(C)]
 pub struct event_config {
     _private: [u8; 0],
@@ -416,17 +413,7 @@ pub type _php_event_callback_t = php_zend_layout::PhpEventCallback<zval, zend_fc
 pub type php_event_callback_t = _php_event_callback_t;
 pub type _php_event_base_t = php_zend_layout::PhpEventBase<HashTable, event_base, zend_object>;
 pub type php_event_base_t = _php_event_base_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_event_t {
-    pub event: *mut event,
-    pub base_obj: *mut zend_object,
-    pub stream_res: *mut zend_resource,
-    pub data: zval,
-    pub cb: php_event_callback_t,
-    pub prop_handler: *mut HashTable,
-    pub zo: zend_object,
-}
+pub type _php_event_t = php_zend_layout::PhpEvent<zval, HashTable, zend_object, zend_resource, php_event_callback_t>;
 pub type php_event_t = _php_event_t;
 pub type php_event_event_t = php_event_t;
 #[derive(Copy, Clone)]

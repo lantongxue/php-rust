@@ -1689,12 +1689,7 @@ pub type func_mysqlnd_object_factory__clone_connection_object =
     Option<unsafe extern "C" fn(*mut MYSQLND) -> *mut MYSQLND>;
 pub type func_mysqlnd_object_factory__get_connection =
     Option<unsafe extern "C" fn(*mut st_mysqlnd_object_factory_methods, bool) -> *mut MYSQLND>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_reverse_api {
-    pub module: *mut zend_module_entry,
-    pub conversion_cb: Option<unsafe extern "C" fn(*mut zval) -> *mut MYSQLND>,
-}
+pub type st_mysqlnd_reverse_api = php_zend_layout::StMysqlndReverseApi<zval, zend_module_entry, MYSQLND>;
 pub type MYSQLND_REVERSE_API = st_mysqlnd_reverse_api;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 pub const IS_PTR: ::core::ffi::c_int = 13 as ::core::ffi::c_int;

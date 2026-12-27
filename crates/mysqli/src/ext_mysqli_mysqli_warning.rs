@@ -1756,14 +1756,7 @@ pub struct st_mysqli_warning {
     pub next: *mut MYSQLI_WARNING,
 }
 pub type MYSQLI_WARNING = st_mysqli_warning;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _mysqli_property_entry {
-    pub pname: *const ::core::ffi::c_char,
-    pub pname_length: size_t,
-    pub r_func: Option<unsafe extern "C" fn(*mut mysqli_object, *mut zval, bool) -> zend_result>,
-    pub w_func: Option<unsafe extern "C" fn(*mut mysqli_object, *mut zval) -> zend_result>,
-}
+pub type _mysqli_property_entry = php_zend_layout::MysqliPropertyEntry<zval, mysqli_object, zend_result>;
 pub type mysqli_property_entry = _mysqli_property_entry;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_TRUE: ::core::ffi::c_int = 3;

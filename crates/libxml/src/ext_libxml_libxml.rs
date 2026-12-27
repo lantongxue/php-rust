@@ -15,10 +15,7 @@ pub type _xmlStartTag = php_xml_layout::Xmlstarttag;
 pub type _xmlAutomataState = php_xml_layout::Xmlautomatastate;
 pub type _xmlAutomata = php_xml_layout::Xmlautomata;
 pub type _xmlValidState = php_xml_layout::Xmlvalidstate;
-#[repr(C)]
-pub struct _xmlSaveCtxt {
-    _private: [u8; 0],
-}
+pub type _xmlSaveCtxt = php_zend_layout::Xmlsavectxt;
 extern "C" {
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(

@@ -22,10 +22,7 @@ pub struct lxb_dom_document_type {
 pub type lxb_html_form_element = php_lexbor_layout::LxbHtmlFormElement;
 pub type lxb_html_body_element = php_lexbor_layout::LxbHtmlBodyElement;
 pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElement;
-#[repr(C)]
-pub struct _xmlSaveCtxt {
-    _private: [u8; 0],
-}
+pub type _xmlSaveCtxt = php_zend_layout::Xmlsavectxt;
 pub type php_dom_ns_magic_token = php_zend_layout::PhpDomNsMagicToken;
 extern "C" {
     fn free(__ptr: *mut ::core::ffi::c_void);

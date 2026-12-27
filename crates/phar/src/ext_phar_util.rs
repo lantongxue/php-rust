@@ -807,15 +807,7 @@ pub type phar_archive_object = _phar_archive_object;
 pub type phar_entry_info = _phar_entry_info;
 pub type _phar_entry_info = php_zend_layout::PharEntryInfo<zend_string, phar_metadata_tracker, phar_fp_type, php_stream, phar_archive_data>;
 // Hand-written bitfield accessors (round 509): c2rust-bitfields derive dropped, layout mirrors C.
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _phar_entry_data {
-    pub phar: *mut phar_archive_data,
-    pub fp: *mut php_stream,
-    pub position: zend_off_t,
-    pub zero: zend_off_t,
-    pub internal_file: *mut phar_entry_info,
-}
+pub type _phar_entry_data = php_zend_layout::PharEntryData<phar_archive_data, php_stream, zend_off_t, phar_entry_info>;
 pub type phar_entry_data = _phar_entry_data;
 pub type PHP_MD5_CTX = php_zend_layout::PhpMd5Ctx;
 pub type PHP_SHA1_CTX = php_zend_layout::PhpSha1Ctx;

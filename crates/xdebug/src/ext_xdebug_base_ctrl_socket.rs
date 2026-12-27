@@ -581,33 +581,9 @@ pub struct xdebug_dbgp_arg {
     pub value: [*mut xdebug_str; 27],
 }
 pub type xdebug_xml_node = _xdebug_xml_node;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_xml_node {
-    pub tag: *mut ::core::ffi::c_char,
-    pub text: *mut _xdebug_xml_text_node,
-    pub attribute: *mut _xdebug_xml_attribute,
-    pub child: *mut _xdebug_xml_node,
-    pub next: *mut _xdebug_xml_node,
-    pub free_tag: ::core::ffi::c_int,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_xml_attribute {
-    pub name: *mut ::core::ffi::c_char,
-    pub name_len: ::core::ffi::c_int,
-    pub value: *mut xdebug_str,
-    pub next: *mut _xdebug_xml_attribute,
-    pub free_name: ::core::ffi::c_int,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xdebug_xml_text_node {
-    pub text: *mut ::core::ffi::c_char,
-    pub free_value: ::core::ffi::c_int,
-    pub encode: ::core::ffi::c_int,
-    pub text_len: ::core::ffi::c_int,
-}
+pub type _xdebug_xml_node = php_zend_layout::XdebugXmlNode<_xdebug_xml_text_node, _xdebug_xml_attribute>;
+pub type _xdebug_xml_attribute = php_zend_layout::XdebugXmlAttribute;
+pub type _xdebug_xml_text_node = php_zend_layout::XdebugXmlTextNode;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct xdebug_ctrl_cmd {

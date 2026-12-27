@@ -1279,13 +1279,7 @@ pub const mbfl_no_language_neutral: mbfl_no_language = 0;
 pub const mbfl_no_language_invalid: mbfl_no_language = -1;
 pub type _mbfl_language = php_zend_layout::MbflLanguage<mbfl_no_language, mbfl_no_encoding>;
 pub type mbfl_language = _mbfl_language;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _mbfl_string {
-    pub encoding: *const mbfl_encoding,
-    pub val: *mut ::core::ffi::c_uchar,
-    pub len: size_t,
-}
+pub type _mbfl_string = php_zend_layout::MbflString<mbfl_encoding>;
 pub type mbfl_string = _mbfl_string;
 pub type zend_mbstring_globals = _zend_mbstring_globals;
 #[derive(Copy, Clone)]

@@ -151,13 +151,7 @@ pub type output_function_t = Option<
 pub type filter_flush_t =
     Option<unsafe extern "C" fn(*mut mbfl_convert_filter) -> ::core::ffi::c_int>;
 pub type mbfl_convert_filter = _mbfl_convert_filter;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _mbfl_string {
-    pub encoding: *const mbfl_encoding,
-    pub val: *mut ::core::ffi::c_uchar,
-    pub len: size_t,
-}
+pub type _mbfl_string = php_zend_layout::MbflString<mbfl_encoding>;
 pub type mbfl_string = _mbfl_string;
 #[no_mangle]
 pub unsafe extern "C" fn mbfl_string_init_set(

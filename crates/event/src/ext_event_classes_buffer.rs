@@ -1,9 +1,6 @@
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-#[repr(C)]
-pub struct evbuffer {
-    _private: [u8; 0],
-}
+pub type evbuffer = php_zend_layout::Evbuffer;
 extern "C" {
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
@@ -497,14 +494,7 @@ pub const EVBUFFER_EOL_ANY: evbuffer_eol_style = 0;
 pub type evbuffer_ptr_how = ::core::ffi::c_uint;
 pub const EVBUFFER_PTR_ADD: evbuffer_ptr_how = 1;
 pub const EVBUFFER_PTR_SET: evbuffer_ptr_how = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_event_buffer_t {
-    pub internal: zend_bool,
-    pub buf: *mut evbuffer,
-    pub prop_handler: *mut HashTable,
-    pub zo: zend_object,
-}
+pub type _php_event_buffer_t = php_zend_layout::PhpEventBuffer<HashTable, evbuffer, zend_object>;
 pub type php_event_buffer_t = _php_event_buffer_t;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
