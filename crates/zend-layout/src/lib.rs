@@ -13165,3 +13165,49 @@ impl<LxbCssValueNumber: Copy, LxbCssValueLength: Copy> Clone for C2rustunnamed7V
         *self
     }
 }
+
+/// C2RustUnnamed_15 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed15V12<PhpOutputHandlerUserFunc, PhpOutputHandlerContextFunc: Copy> {
+    pub user: *mut PhpOutputHandlerUserFunc,
+    pub internal: PhpOutputHandlerContextFunc,
+}
+impl<PhpOutputHandlerUserFunc, PhpOutputHandlerContextFunc: Copy> Copy for C2rustunnamed15V12<PhpOutputHandlerUserFunc, PhpOutputHandlerContextFunc> {}
+impl<PhpOutputHandlerUserFunc, PhpOutputHandlerContextFunc: Copy> Clone for C2rustunnamed15V12<PhpOutputHandlerUserFunc, PhpOutputHandlerContextFunc> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed16V12<Str> {
+    pub lineno: core::ffi::c_int,
+    pub filename: *mut Str,
+    pub function: *mut Str,
+}
+impl<Str> Copy for C2rustunnamed16V12<Str> {}
+impl<Str> Clone for C2rustunnamed16V12<Str> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed17V12<Un1: Copy, Un2: Copy, Un3: Copy, Un4: Copy, Un5: Copy, Un6: Copy, Un7: Copy> {
+    pub _pad: [core::ffi::c_int; 28],
+    pub _kill: Un1,
+    pub _timer: Un2,
+    pub _rt: Un3,
+    pub _sigchld: Un4,
+    pub _sigfault: Un5,
+    pub _sigpoll: Un6,
+    pub _sigsys: Un7,
+}
+impl<Un1: Copy, Un2: Copy, Un3: Copy, Un4: Copy, Un5: Copy, Un6: Copy, Un7: Copy> Copy for C2rustunnamed17V12<Un1, Un2, Un3, Un4, Un5, Un6, Un7> {}
+impl<Un1: Copy, Un2: Copy, Un3: Copy, Un4: Copy, Un5: Copy, Un6: Copy, Un7: Copy> Clone for C2rustunnamed17V12<Un1, Un2, Un3, Un4, Un5, Un6, Un7> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

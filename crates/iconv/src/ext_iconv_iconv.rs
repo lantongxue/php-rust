@@ -848,12 +848,7 @@ pub type php_output_handler_conflict_check_t = Option<
     unsafe extern "C" fn(*const ::core::ffi::c_char, size_t) -> zend_result,
 >;
 pub type _php_output_handler = php_zend_layout::PhpOutputHandler<C2RustUnnamed_15, zend_string, php_output_buffer>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_15 {
-    pub user: *mut php_output_handler_user_func_t,
-    pub internal: php_output_handler_context_func_t,
-}
+pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V12<php_output_handler_user_func_t, php_output_handler_context_func_t>;
 pub type php_output_handler_user_func_t = _php_output_handler_user_func_t;
 pub type _php_output_handler_user_func_t = php_zend_layout::PhpOutputHandlerUserFunc<zval, zend_fcall_info, zend_fcall_info_cache>;
 pub type php_output_handler_alias_ctor_t = Option<

@@ -880,18 +880,7 @@ pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V7<FILE, zend_stream
 pub type zend_file_handle = _zend_file_handle;
 pub type zend_stat_t = stat;
 pub type siginfo_t = php_zend_layout::Siginfo<C2RustUnnamed_17>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_17 {
-    pub _pad: [::core::ffi::c_int; 28],
-    pub _kill: C2RustUnnamed_26,
-    pub _timer: C2RustUnnamed_25,
-    pub _rt: C2RustUnnamed_24,
-    pub _sigchld: C2RustUnnamed_23,
-    pub _sigfault: C2RustUnnamed_20,
-    pub _sigpoll: C2RustUnnamed_19,
-    pub _sigsys: C2RustUnnamed_18,
-}
+pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V12<C2RustUnnamed_26, C2RustUnnamed_25, C2RustUnnamed_24, C2RustUnnamed_23, C2RustUnnamed_20, C2RustUnnamed_19, C2RustUnnamed_18>;
 pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V6;
 pub type C2RustUnnamed_19 = php_zend_layout::C2rustunnamed19V5;
 pub type C2RustUnnamed_20 = php_zend_layout::C2rustunnamed20V5<C2RustUnnamed_21>;
