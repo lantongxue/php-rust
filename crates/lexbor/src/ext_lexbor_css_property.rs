@@ -824,20 +824,7 @@ pub struct lxb_css_syntax_rule {
     pub important: bool,
     pub failed: bool,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_0 {
-    pub cb: *const lxb_css_syntax_cb_base_t,
-    pub list_rules: *const lxb_css_syntax_cb_list_rules_t,
-    pub at_rule: *const lxb_css_syntax_cb_at_rule_t,
-    pub qualified_rule: *const lxb_css_syntax_cb_qualified_rule_t,
-    pub components: *const lxb_css_syntax_cb_components_t,
-    pub declarations: *const lxb_css_syntax_cb_declarations_t,
-    pub func: *const lxb_css_syntax_cb_function_t,
-    pub block: *const lxb_css_syntax_cb_block_t,
-    pub pipe: *const lxb_css_syntax_cb_pipe_t,
-    pub user: *mut ::core::ffi::c_void,
-}
+pub type C2RustUnnamed_0 = php_zend_layout::C2rustunnamed0V2<lxb_css_syntax_cb_base_t, lxb_css_syntax_cb_list_rules_t, lxb_css_syntax_cb_at_rule_t, lxb_css_syntax_cb_qualified_rule_t, lxb_css_syntax_cb_components_t, lxb_css_syntax_cb_declarations_t, lxb_css_syntax_cb_function_t, lxb_css_syntax_cb_block_t, lxb_css_syntax_cb_pipe_t>;
 pub type lxb_css_syntax_cb_pipe_t = lxb_css_syntax_cb_pipe;
 pub type lxb_css_syntax_cb_pipe = php_lexbor_layout::LxbCssSyntaxCbPipe<lxb_css_syntax_cb_base_t, lxb_css_parser_state_f>;
 pub type lxb_css_syntax_cb_base_t = lxb_css_syntax_cb_base;

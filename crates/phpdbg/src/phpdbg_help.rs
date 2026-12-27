@@ -454,13 +454,7 @@ pub struct C2RustUnnamed_17 {
     pub _arch: ::core::ffi::c_uint,
 }
 pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_19 {
-    pub si_addr: *mut ::core::ffi::c_void,
-    pub si_addr_lsb: ::core::ffi::c_short,
-    pub _bounds: C2RustUnnamed_20,
-}
+pub type C2RustUnnamed_19 = php_zend_layout::C2rustunnamed19V2<C2RustUnnamed_20>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub union C2RustUnnamed_20 {

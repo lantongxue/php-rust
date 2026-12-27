@@ -626,13 +626,7 @@ pub type _xdebug_func = php_zend_layout::XdebugFunc<zend_string>;
 pub type xdebug_func = _xdebug_func;
 pub type xdebug_profile = php_zend_layout::XdebugProfile<xdebug_llist>;
 pub type _function_stack_entry = php_zend_layout::FunctionStackEntry<C2RustUnnamed_15, zend_string, zval, HashTable, zend_execute_data, zend_op_array, xdebug_llist, xdebug_var_name>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_15 {
-    pub lineno: ::core::ffi::c_int,
-    pub filename: *mut zend_string,
-    pub function: *mut zend_string,
-}
+pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V2<zend_string>;
 pub type function_stack_entry = _function_stack_entry;
 #[derive(Copy, Clone)]
 #[repr(C)]

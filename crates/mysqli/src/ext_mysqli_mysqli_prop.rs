@@ -1073,11 +1073,7 @@ pub type func_mysqlnd_pfc__init = Option<
 pub type MYSQLND_READ_BUFFER = st_mysqlnd_read_buffer;
 pub type st_mysqlnd_read_buffer = php_zend_layout::StMysqlndReadBuffer;
 pub type st_mysqlnd_plugin_header = php_zend_layout::StMysqlndPluginHeader<C2RustUnnamed_17, C2RustUnnamed_16>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_16 {
-    pub plugin_shutdown: Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> enum_func_status>,
-}
+pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V2<enum_func_status>;
 pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17<MYSQLND_STATS, MYSQLND_STRING>;
 pub type func_mysqlnd_conn_data__connect_handshake = Option<
     unsafe extern "C" fn(

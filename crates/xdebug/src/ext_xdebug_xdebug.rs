@@ -906,13 +906,7 @@ pub type _xdebug_func = php_zend_layout::XdebugFunc<zend_string>;
 pub type xdebug_func = _xdebug_func;
 pub type xdebug_profile = php_zend_layout::XdebugProfile<xdebug_llist>;
 pub type _function_stack_entry = php_zend_layout::FunctionStackEntry<C2RustUnnamed_15, zend_string, zval, HashTable, zend_execute_data, zend_op_array, xdebug_llist, xdebug_var_name>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_15 {
-    pub lineno: ::core::ffi::c_int,
-    pub filename: *mut zend_string,
-    pub function: *mut zend_string,
-}
+pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V2<zend_string>;
 pub type function_stack_entry = _function_stack_entry;
 pub type _xdebug_multi_opcode_handler_t = php_zend_layout::XdebugMultiOpcodeHandler<user_opcode_handler_t>;
 pub type xdebug_multi_opcode_handler_t = _xdebug_multi_opcode_handler_t;
@@ -958,12 +952,7 @@ pub type xdebug_gc_stats_globals_t = _xdebug_gc_stats_globals_t;
 pub type gzFile_s = php_zend_layout::GzFile;
 pub type gzFile = *mut gzFile_s;
 pub type _xdebug_file = php_zend_layout::XdebugFile<C2RustUnnamed_18>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_18 {
-    pub normal: *mut FILE,
-    pub gz: gzFile,
-}
+pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V2<FILE, gzFile>;
 pub type xdebug_file = _xdebug_file;
 pub type _xdebug_profiler_globals_t = php_zend_layout::XdebugProfilerGlobals<xdebug_hash, xdebug_file>;
 pub type xdebug_profiler_globals_t = _xdebug_profiler_globals_t;

@@ -10519,3 +10519,90 @@ impl<TimelibSll: Copy> Clone for C2rustunnamed3<TimelibSll> {
         *self
     }
 }
+
+/// C2RustUnnamed_15 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed15V2<Str> {
+    pub lineno: core::ffi::c_int,
+    pub filename: *mut Str,
+    pub function: *mut Str,
+}
+impl<Str> Copy for C2rustunnamed15V2<Str> {}
+impl<Str> Clone for C2rustunnamed15V2<Str> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed16V2<EnumFuncStatus> {
+    pub plugin_shutdown: Option<unsafe extern "C" fn(*mut core::ffi::c_void) -> EnumFuncStatus>,
+}
+impl<EnumFuncStatus> Copy for C2rustunnamed16V2<EnumFuncStatus> {}
+impl<EnumFuncStatus> Clone for C2rustunnamed16V2<EnumFuncStatus> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed17V2<Hash, ZendClassEntry> {
+    pub ctor_args: *mut Hash,
+    pub ce: *mut ZendClassEntry,
+}
+impl<Hash: Copy, ZendClassEntry> Copy for C2rustunnamed17V2<Hash, ZendClassEntry> {}
+impl<Hash: Copy, ZendClassEntry> Clone for C2rustunnamed17V2<Hash, ZendClassEntry> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_18 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed18V2<File, Gzfile> {
+    pub normal: *mut File,
+    pub gz: Gzfile,
+}
+impl<File, Gzfile: Copy> Copy for C2rustunnamed18V2<File, Gzfile> {}
+impl<File, Gzfile: Copy> Clone for C2rustunnamed18V2<File, Gzfile> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_19 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed19V2<Un> {
+    pub si_addr: *mut core::ffi::c_void,
+    pub si_addr_lsb: core::ffi::c_short,
+    pub _bounds: Un,
+}
+impl<Un: Copy> Copy for C2rustunnamed19V2<Un> {}
+impl<Un: Copy> Clone for C2rustunnamed19V2<Un> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_0 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed0V2<LxbCssSyntaxCbBase, LxbCssSyntaxCbListRules, LxbCssSyntaxCbAtRule, LxbCssSyntaxCbQualifiedRule, LxbCssSyntaxCbComponents, LxbCssSyntaxCbDeclarations, LxbCssSyntaxCbFunction, LxbCssSyntaxCbBlock, LxbCssSyntaxCbPipe> {
+    pub cb: *const LxbCssSyntaxCbBase,
+    pub list_rules: *const LxbCssSyntaxCbListRules,
+    pub at_rule: *const LxbCssSyntaxCbAtRule,
+    pub qualified_rule: *const LxbCssSyntaxCbQualifiedRule,
+    pub components: *const LxbCssSyntaxCbComponents,
+    pub declarations: *const LxbCssSyntaxCbDeclarations,
+    pub func: *const LxbCssSyntaxCbFunction,
+    pub block: *const LxbCssSyntaxCbBlock,
+    pub pipe: *const LxbCssSyntaxCbPipe,
+    pub user: *mut core::ffi::c_void,
+}
+impl<LxbCssSyntaxCbBase, LxbCssSyntaxCbListRules, LxbCssSyntaxCbAtRule, LxbCssSyntaxCbQualifiedRule, LxbCssSyntaxCbComponents, LxbCssSyntaxCbDeclarations, LxbCssSyntaxCbFunction, LxbCssSyntaxCbBlock, LxbCssSyntaxCbPipe> Copy for C2rustunnamed0V2<LxbCssSyntaxCbBase, LxbCssSyntaxCbListRules, LxbCssSyntaxCbAtRule, LxbCssSyntaxCbQualifiedRule, LxbCssSyntaxCbComponents, LxbCssSyntaxCbDeclarations, LxbCssSyntaxCbFunction, LxbCssSyntaxCbBlock, LxbCssSyntaxCbPipe> {}
+impl<LxbCssSyntaxCbBase, LxbCssSyntaxCbListRules, LxbCssSyntaxCbAtRule, LxbCssSyntaxCbQualifiedRule, LxbCssSyntaxCbComponents, LxbCssSyntaxCbDeclarations, LxbCssSyntaxCbFunction, LxbCssSyntaxCbBlock, LxbCssSyntaxCbPipe> Clone for C2rustunnamed0V2<LxbCssSyntaxCbBase, LxbCssSyntaxCbListRules, LxbCssSyntaxCbAtRule, LxbCssSyntaxCbQualifiedRule, LxbCssSyntaxCbComponents, LxbCssSyntaxCbDeclarations, LxbCssSyntaxCbFunction, LxbCssSyntaxCbBlock, LxbCssSyntaxCbPipe> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
