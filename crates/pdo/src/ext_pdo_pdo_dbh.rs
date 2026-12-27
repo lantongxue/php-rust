@@ -1106,13 +1106,7 @@ pub const PDO_FETCH_NUM: pdo_fetch_type = 3;
 pub const PDO_FETCH_ASSOC: pdo_fetch_type = 2;
 pub const PDO_FETCH_LAZY: pdo_fetch_type = 1;
 pub const PDO_FETCH_USE_DEFAULT: pdo_fetch_type = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct pdo_column_data {
-    pub name: *mut zend_string,
-    pub maxlen: size_t,
-    pub precision: zend_ulong,
-}
+pub type pdo_column_data = php_zend_layout::PdoColumnData<zend_string>;
 pub type pdo_error_type = [::core::ffi::c_char; 6];
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -1154,19 +1148,7 @@ pub const PDO_PARAM_EVT_EXEC_POST: pdo_param_event = 3;
 pub const PDO_PARAM_EVT_EXEC_PRE: pdo_param_event = 2;
 pub const PDO_PARAM_EVT_FREE: pdo_param_event = 1;
 pub const PDO_PARAM_EVT_ALLOC: pdo_param_event = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct pdo_bound_param_data {
-    pub parameter: zval,
-    pub driver_params: zval,
-    pub paramno: zend_long,
-    pub name: *mut zend_string,
-    pub max_value_len: zend_long,
-    pub driver_data: *mut ::core::ffi::c_void,
-    pub stmt: *mut pdo_stmt_t,
-    pub param_type: pdo_param_type,
-    pub is_param: ::core::ffi::c_int,
-}
+pub type pdo_bound_param_data = php_zend_layout::PdoBoundParamData<zend_string, zval, pdo_stmt_t, pdo_param_type>;
 pub type pdo_param_type = ::core::ffi::c_uint;
 pub const PDO_PARAM_STR_CHAR: pdo_param_type = 536870912;
 pub const PDO_PARAM_STR_NATL: pdo_param_type = 1073741824;
@@ -1200,15 +1182,7 @@ pub const PDO_FETCH_ORI_NEXT: pdo_fetch_orientation = 0;
 pub type pdo_stmt_execute_func =
     Option<unsafe extern "C" fn(*mut pdo_stmt_t) -> ::core::ffi::c_int>;
 pub type pdo_stmt_dtor_func = Option<unsafe extern "C" fn(*mut pdo_stmt_t) -> ::core::ffi::c_int>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct pdo_driver_t {
-    pub driver_name: *const ::core::ffi::c_char,
-    pub driver_name_len: size_t,
-    pub api_version: zend_ulong,
-    pub db_handle_factory:
-        Option<unsafe extern "C" fn(*mut pdo_dbh_t, *mut zval) -> ::core::ffi::c_int>,
-}
+pub type pdo_driver_t = php_zend_layout::PdoDriver<zval, pdo_dbh_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct pdo_dbh_methods {

@@ -1047,12 +1047,7 @@ pub const PHP_URI_RECOMPOSITION_MODE_NORMALIZED_ASCII: php_uri_recomposition_mod
 pub const PHP_URI_RECOMPOSITION_MODE_RAW_UNICODE: php_uri_recomposition_mode = 1;
 pub const PHP_URI_RECOMPOSITION_MODE_RAW_ASCII: php_uri_recomposition_mode = 0;
 pub type sa_family_t = ::core::ffi::c_ushort;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct sockaddr {
-    pub sa_family: sa_family_t,
-    pub sa_data: [::core::ffi::c_char; 14],
-}
+pub type sockaddr = php_zend_layout::Sockaddr<sa_family_t>;
 pub type C2RustUnnamed_16 = ::core::ffi::c_uint;
 pub const MSG_CMSG_CLOEXEC: C2RustUnnamed_16 = 1073741824;
 pub const MSG_FASTOPEN: C2RustUnnamed_16 = 536870912;

@@ -353,13 +353,7 @@ pub type zend_object_clone_obj_t =
 pub type zend_object_dtor_obj_t = Option<unsafe extern "C" fn(*mut zend_object) -> ()>;
 pub type zend_object_free_obj_t = Option<unsafe extern "C" fn(*mut zend_object) -> ()>;
 pub type smart_str = php_zend_layout::SmartStr<zend_string>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct smart_string {
-    pub c: *mut ::core::ffi::c_char,
-    pub len: size_t,
-    pub a: size_t,
-}
+pub type smart_string = php_zend_layout::SmartString;
 pub type C2RustUnnamed_15 = ::core::ffi::c_uint;
 pub const _ISalnum: C2RustUnnamed_15 = 8;
 pub const _ISpunct: C2RustUnnamed_15 = 4;

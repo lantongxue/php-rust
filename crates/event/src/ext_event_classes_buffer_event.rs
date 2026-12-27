@@ -570,12 +570,7 @@ pub type zend_fcall_info = _zend_fcall_info;
 pub type _zend_fcall_info_cache = php_zend_layout::ZendFcallInfoCache<zend_function, zend_class_entry, zend_object>;
 pub type zend_fcall_info_cache = _zend_fcall_info_cache;
 pub type sa_family_t = ::core::ffi::c_ushort;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct sockaddr {
-    pub sa_family: sa_family_t,
-    pub sa_data: [::core::ffi::c_char; 14],
-}
+pub type sockaddr = php_zend_layout::Sockaddr<sa_family_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct sockaddr_storage {

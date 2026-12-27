@@ -19,21 +19,7 @@ pub type __syscall_slong_t = ::core::ffi::c_long;
 pub type time_t = __time_t;
 pub type int64_t = __int64_t;
 pub type timespec = php_zend_layout::Timespec;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct tm {
-    pub tm_sec: ::core::ffi::c_int,
-    pub tm_min: ::core::ffi::c_int,
-    pub tm_hour: ::core::ffi::c_int,
-    pub tm_mday: ::core::ffi::c_int,
-    pub tm_mon: ::core::ffi::c_int,
-    pub tm_year: ::core::ffi::c_int,
-    pub tm_wday: ::core::ffi::c_int,
-    pub tm_yday: ::core::ffi::c_int,
-    pub tm_isdst: ::core::ffi::c_int,
-    pub tm_gmtoff: ::core::ffi::c_long,
-    pub tm_zone: *const ::core::ffi::c_char,
-}
+pub type tm = php_zend_layout::Tm;
 pub type cdf_timestamp_t = int64_t;
 #[used]
 static mut rcsid: [::core::ffi::c_char; 64] = unsafe {

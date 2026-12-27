@@ -794,13 +794,7 @@ pub type _php_libxml_ref_obj = php_xml_layout::PhpLibxmlRefObj<libxml_doc_props,
 pub type php_libxml_ref_obj = _php_libxml_ref_obj;
 pub type _php_libxml_node_ptr = php_zend_layout::PhpLibxmlNodePtr<xmlNodePtr>;
 pub type php_libxml_node_ptr = _php_libxml_node_ptr;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_libxml_node_object {
-    pub node: *mut php_libxml_node_ptr,
-    pub document: *mut php_libxml_ref_obj,
-    pub std: zend_object,
-}
+pub type _php_libxml_node_object = php_zend_layout::PhpLibxmlNodeObject<php_libxml_node_ptr, php_libxml_ref_obj, zend_object>;
 pub type php_libxml_node_object = _php_libxml_node_object;
 pub type _dom_object = php_zend_layout::DomObject<php_libxml_ref_obj, HashTable, zend_object>;
 pub type dom_object = _dom_object;
