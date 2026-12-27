@@ -14095,3 +14095,186 @@ impl<Generator> Clone for C2rustunnamed22V16<Generator> {
         *self
     }
 }
+
+/// st_mnd_error_info_xetters (shared layout, round 83).
+#[repr(C)]
+pub struct StMndErrorInfoXetters<StMysqlndErrorInfoMethods> {
+    pub get: Option<unsafe extern "C" fn() -> *mut StMysqlndErrorInfoMethods>,
+    pub set: Option<unsafe extern "C" fn(*mut StMysqlndErrorInfoMethods) -> ()>,
+}
+impl<StMysqlndErrorInfoMethods> Copy for StMndErrorInfoXetters<StMysqlndErrorInfoMethods> {}
+impl<StMysqlndErrorInfoMethods> Clone for StMndErrorInfoXetters<StMysqlndErrorInfoMethods> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mysqlnd_plugin_methods_xetters (shared layout, round 83).
+#[repr(C)]
+pub struct StMysqlndPluginMethodsXetters<StMndObjectFactoryXetters, StMndConnectionXetters, StMndConnectionDataXetters, StMndResultXetters, StMndUnbufferedResultXetters, StMndBufferedResultXetters, StMndStmtXetters, StMndProtocolXetters, StMndPfcXetters, StMndVioXetters, StMndErrorInfoXetters, StMndCommandXetters> {
+    pub object_factory: StMndObjectFactoryXetters,
+    pub connection: StMndConnectionXetters,
+    pub connection_data: StMndConnectionDataXetters,
+    pub result: StMndResultXetters,
+    pub unbuffered_result: StMndUnbufferedResultXetters,
+    pub buffered_result: StMndBufferedResultXetters,
+    pub statement: StMndStmtXetters,
+    pub protocol: StMndProtocolXetters,
+    pub pfc: StMndPfcXetters,
+    pub vio: StMndVioXetters,
+    pub error_info: StMndErrorInfoXetters,
+    pub command: StMndCommandXetters,
+}
+impl<StMndObjectFactoryXetters: Copy, StMndConnectionXetters: Copy, StMndConnectionDataXetters: Copy, StMndResultXetters: Copy, StMndUnbufferedResultXetters: Copy, StMndBufferedResultXetters: Copy, StMndStmtXetters: Copy, StMndProtocolXetters: Copy, StMndPfcXetters: Copy, StMndVioXetters: Copy, StMndErrorInfoXetters: Copy, StMndCommandXetters: Copy> Copy for StMysqlndPluginMethodsXetters<StMndObjectFactoryXetters, StMndConnectionXetters, StMndConnectionDataXetters, StMndResultXetters, StMndUnbufferedResultXetters, StMndBufferedResultXetters, StMndStmtXetters, StMndProtocolXetters, StMndPfcXetters, StMndVioXetters, StMndErrorInfoXetters, StMndCommandXetters> {}
+impl<StMndObjectFactoryXetters: Copy, StMndConnectionXetters: Copy, StMndConnectionDataXetters: Copy, StMndResultXetters: Copy, StMndUnbufferedResultXetters: Copy, StMndBufferedResultXetters: Copy, StMndStmtXetters: Copy, StMndProtocolXetters: Copy, StMndPfcXetters: Copy, StMndVioXetters: Copy, StMndErrorInfoXetters: Copy, StMndCommandXetters: Copy> Clone for StMysqlndPluginMethodsXetters<StMndObjectFactoryXetters, StMndConnectionXetters, StMndConnectionDataXetters, StMndResultXetters, StMndUnbufferedResultXetters, StMndBufferedResultXetters, StMndStmtXetters, StMndProtocolXetters, StMndPfcXetters, StMndVioXetters, StMndErrorInfoXetters, StMndCommandXetters> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mnd_command_xetters (shared layout, round 83).
+#[repr(C)]
+pub struct StMndCommandXetters<StMysqlndCommandMethods> {
+    pub get: Option<unsafe extern "C" fn() -> *mut StMysqlndCommandMethods>,
+    pub set: Option<unsafe extern "C" fn(*mut StMysqlndCommandMethods) -> ()>,
+}
+impl<StMysqlndCommandMethods> Copy for StMndCommandXetters<StMysqlndCommandMethods> {}
+impl<StMysqlndCommandMethods> Clone for StMndCommandXetters<StMysqlndCommandMethods> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mnd_vio_xetters (shared layout, round 83).
+#[repr(C)]
+pub struct StMndVioXetters<StMysqlndVioMethods> {
+    pub get: Option<unsafe extern "C" fn() -> *mut StMysqlndVioMethods>,
+    pub set: Option<unsafe extern "C" fn(*mut StMysqlndVioMethods) -> ()>,
+}
+impl<StMysqlndVioMethods> Copy for StMndVioXetters<StMysqlndVioMethods> {}
+impl<StMysqlndVioMethods> Clone for StMndVioXetters<StMysqlndVioMethods> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mnd_pfc_xetters (shared layout, round 83).
+#[repr(C)]
+pub struct StMndPfcXetters<StMysqlndProtocolPacketFrameCodecMethods> {
+    pub get: Option<unsafe extern "C" fn() -> *mut StMysqlndProtocolPacketFrameCodecMethods>,
+    pub set:
+        Option<unsafe extern "C" fn(*mut StMysqlndProtocolPacketFrameCodecMethods) -> ()>,
+}
+impl<StMysqlndProtocolPacketFrameCodecMethods> Copy for StMndPfcXetters<StMysqlndProtocolPacketFrameCodecMethods> {}
+impl<StMysqlndProtocolPacketFrameCodecMethods> Clone for StMndPfcXetters<StMysqlndProtocolPacketFrameCodecMethods> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mnd_protocol_xetters (shared layout, round 83).
+#[repr(C)]
+pub struct StMndProtocolXetters<StMysqlndProtocolPayloadDecoderFactoryMethods> {
+    pub get:
+        Option<unsafe extern "C" fn() -> *mut StMysqlndProtocolPayloadDecoderFactoryMethods>,
+    pub set: Option<
+        unsafe extern "C" fn(*mut StMysqlndProtocolPayloadDecoderFactoryMethods) -> (),
+    >,
+}
+impl<StMysqlndProtocolPayloadDecoderFactoryMethods> Copy for StMndProtocolXetters<StMysqlndProtocolPayloadDecoderFactoryMethods> {}
+impl<StMysqlndProtocolPayloadDecoderFactoryMethods> Clone for StMndProtocolXetters<StMysqlndProtocolPayloadDecoderFactoryMethods> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mnd_stmt_xetters (shared layout, round 83).
+#[repr(C)]
+pub struct StMndStmtXetters<StMysqlndStmtMethods> {
+    pub get: Option<unsafe extern "C" fn() -> *mut StMysqlndStmtMethods>,
+    pub set: Option<unsafe extern "C" fn(*mut StMysqlndStmtMethods) -> ()>,
+}
+impl<StMysqlndStmtMethods> Copy for StMndStmtXetters<StMysqlndStmtMethods> {}
+impl<StMysqlndStmtMethods> Clone for StMndStmtXetters<StMysqlndStmtMethods> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mnd_buffered_result_xetters (shared layout, round 83).
+#[repr(C)]
+pub struct StMndBufferedResultXetters<StMysqlndResultBufferedMethods> {
+    pub get: Option<unsafe extern "C" fn() -> *mut StMysqlndResultBufferedMethods>,
+    pub set: Option<unsafe extern "C" fn(*mut StMysqlndResultBufferedMethods) -> ()>,
+}
+impl<StMysqlndResultBufferedMethods> Copy for StMndBufferedResultXetters<StMysqlndResultBufferedMethods> {}
+impl<StMysqlndResultBufferedMethods> Clone for StMndBufferedResultXetters<StMysqlndResultBufferedMethods> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mnd_unbuffered_result_xetters (shared layout, round 83).
+#[repr(C)]
+pub struct StMndUnbufferedResultXetters<StMysqlndResultUnbufferedMethods> {
+    pub get: Option<unsafe extern "C" fn() -> *mut StMysqlndResultUnbufferedMethods>,
+    pub set: Option<unsafe extern "C" fn(*mut StMysqlndResultUnbufferedMethods) -> ()>,
+}
+impl<StMysqlndResultUnbufferedMethods> Copy for StMndUnbufferedResultXetters<StMysqlndResultUnbufferedMethods> {}
+impl<StMysqlndResultUnbufferedMethods> Clone for StMndUnbufferedResultXetters<StMysqlndResultUnbufferedMethods> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mnd_result_xetters (shared layout, round 83).
+#[repr(C)]
+pub struct StMndResultXetters<StMysqlndResMethods> {
+    pub get: Option<unsafe extern "C" fn() -> *mut StMysqlndResMethods>,
+    pub set: Option<unsafe extern "C" fn(*mut StMysqlndResMethods) -> ()>,
+}
+impl<StMysqlndResMethods> Copy for StMndResultXetters<StMysqlndResMethods> {}
+impl<StMysqlndResMethods> Clone for StMndResultXetters<StMysqlndResMethods> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mnd_connection_data_xetters (shared layout, round 83).
+#[repr(C)]
+pub struct StMndConnectionDataXetters<StMysqlndConnDataMethods> {
+    pub get: Option<unsafe extern "C" fn() -> *mut StMysqlndConnDataMethods>,
+    pub set: Option<unsafe extern "C" fn(*mut StMysqlndConnDataMethods) -> ()>,
+}
+impl<StMysqlndConnDataMethods> Copy for StMndConnectionDataXetters<StMysqlndConnDataMethods> {}
+impl<StMysqlndConnDataMethods> Clone for StMndConnectionDataXetters<StMysqlndConnDataMethods> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mnd_connection_xetters (shared layout, round 83).
+#[repr(C)]
+pub struct StMndConnectionXetters<StMysqlndConnMethods> {
+    pub get: Option<unsafe extern "C" fn() -> *mut StMysqlndConnMethods>,
+    pub set: Option<unsafe extern "C" fn(*mut StMysqlndConnMethods) -> ()>,
+}
+impl<StMysqlndConnMethods> Copy for StMndConnectionXetters<StMysqlndConnMethods> {}
+impl<StMysqlndConnMethods> Clone for StMndConnectionXetters<StMysqlndConnMethods> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// st_mnd_object_factory_xetters (shared layout, round 83).
+#[repr(C)]
+pub struct StMndObjectFactoryXetters<StMysqlndObjectFactoryMethods> {
+    pub get: Option<unsafe extern "C" fn() -> *mut StMysqlndObjectFactoryMethods>,
+    pub set: Option<unsafe extern "C" fn(*mut StMysqlndObjectFactoryMethods) -> ()>,
+}
+impl<StMysqlndObjectFactoryMethods> Copy for StMndObjectFactoryXetters<StMysqlndObjectFactoryMethods> {}
+impl<StMysqlndObjectFactoryMethods> Clone for StMndObjectFactoryXetters<StMysqlndObjectFactoryMethods> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

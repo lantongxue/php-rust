@@ -1892,98 +1892,19 @@ pub type MYSQLND_VIO_DATA = st_mysqlnd_vio_data;
 pub struct st_mysqlnd_plugin_core {
     pub plugin_header: st_mysqlnd_plugin_header,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mnd_connection_data_xetters {
-    pub get: Option<unsafe extern "C" fn() -> *mut st_mysqlnd_conn_data_methods>,
-    pub set: Option<unsafe extern "C" fn(*mut st_mysqlnd_conn_data_methods) -> ()>,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_plugin_methods_xetters {
-    pub object_factory: st_mnd_object_factory_xetters,
-    pub connection: st_mnd_connection_xetters,
-    pub connection_data: st_mnd_connection_data_xetters,
-    pub result: st_mnd_result_xetters,
-    pub unbuffered_result: st_mnd_unbuffered_result_xetters,
-    pub buffered_result: st_mnd_buffered_result_xetters,
-    pub statement: st_mnd_stmt_xetters,
-    pub protocol: st_mnd_protocol_xetters,
-    pub pfc: st_mnd_pfc_xetters,
-    pub vio: st_mnd_vio_xetters,
-    pub error_info: st_mnd_error_info_xetters,
-    pub command: st_mnd_command_xetters,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mnd_command_xetters {
-    pub get: Option<unsafe extern "C" fn() -> *mut st_mysqlnd_command_methods>,
-    pub set: Option<unsafe extern "C" fn(*mut st_mysqlnd_command_methods) -> ()>,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mnd_error_info_xetters {
-    pub get: Option<unsafe extern "C" fn() -> *mut st_mysqlnd_error_info_methods>,
-    pub set: Option<unsafe extern "C" fn(*mut st_mysqlnd_error_info_methods) -> ()>,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mnd_vio_xetters {
-    pub get: Option<unsafe extern "C" fn() -> *mut st_mysqlnd_vio_methods>,
-    pub set: Option<unsafe extern "C" fn(*mut st_mysqlnd_vio_methods) -> ()>,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mnd_pfc_xetters {
-    pub get: Option<unsafe extern "C" fn() -> *mut st_mysqlnd_protocol_packet_frame_codec_methods>,
-    pub set:
-        Option<unsafe extern "C" fn(*mut st_mysqlnd_protocol_packet_frame_codec_methods) -> ()>,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mnd_protocol_xetters {
-    pub get:
-        Option<unsafe extern "C" fn() -> *mut st_mysqlnd_protocol_payload_decoder_factory_methods>,
-    pub set: Option<
-        unsafe extern "C" fn(*mut st_mysqlnd_protocol_payload_decoder_factory_methods) -> (),
-    >,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mnd_stmt_xetters {
-    pub get: Option<unsafe extern "C" fn() -> *mut st_mysqlnd_stmt_methods>,
-    pub set: Option<unsafe extern "C" fn(*mut st_mysqlnd_stmt_methods) -> ()>,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mnd_buffered_result_xetters {
-    pub get: Option<unsafe extern "C" fn() -> *mut st_mysqlnd_result_buffered_methods>,
-    pub set: Option<unsafe extern "C" fn(*mut st_mysqlnd_result_buffered_methods) -> ()>,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mnd_unbuffered_result_xetters {
-    pub get: Option<unsafe extern "C" fn() -> *mut st_mysqlnd_result_unbuffered_methods>,
-    pub set: Option<unsafe extern "C" fn(*mut st_mysqlnd_result_unbuffered_methods) -> ()>,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mnd_result_xetters {
-    pub get: Option<unsafe extern "C" fn() -> *mut st_mysqlnd_res_methods>,
-    pub set: Option<unsafe extern "C" fn(*mut st_mysqlnd_res_methods) -> ()>,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mnd_connection_xetters {
-    pub get: Option<unsafe extern "C" fn() -> *mut st_mysqlnd_conn_methods>,
-    pub set: Option<unsafe extern "C" fn(*mut st_mysqlnd_conn_methods) -> ()>,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mnd_object_factory_xetters {
-    pub get: Option<unsafe extern "C" fn() -> *mut st_mysqlnd_object_factory_methods>,
-    pub set: Option<unsafe extern "C" fn(*mut st_mysqlnd_object_factory_methods) -> ()>,
-}
+pub type st_mnd_connection_data_xetters = php_zend_layout::StMndConnectionDataXetters<st_mysqlnd_conn_data_methods>;
+pub type st_mysqlnd_plugin_methods_xetters = php_zend_layout::StMysqlndPluginMethodsXetters<st_mnd_object_factory_xetters, st_mnd_connection_xetters, st_mnd_connection_data_xetters, st_mnd_result_xetters, st_mnd_unbuffered_result_xetters, st_mnd_buffered_result_xetters, st_mnd_stmt_xetters, st_mnd_protocol_xetters, st_mnd_pfc_xetters, st_mnd_vio_xetters, st_mnd_error_info_xetters, st_mnd_command_xetters>;
+pub type st_mnd_command_xetters = php_zend_layout::StMndCommandXetters<st_mysqlnd_command_methods>;
+pub type st_mnd_error_info_xetters = php_zend_layout::StMndErrorInfoXetters<st_mysqlnd_error_info_methods>;
+pub type st_mnd_vio_xetters = php_zend_layout::StMndVioXetters<st_mysqlnd_vio_methods>;
+pub type st_mnd_pfc_xetters = php_zend_layout::StMndPfcXetters<st_mysqlnd_protocol_packet_frame_codec_methods>;
+pub type st_mnd_protocol_xetters = php_zend_layout::StMndProtocolXetters<st_mysqlnd_protocol_payload_decoder_factory_methods>;
+pub type st_mnd_stmt_xetters = php_zend_layout::StMndStmtXetters<st_mysqlnd_stmt_methods>;
+pub type st_mnd_buffered_result_xetters = php_zend_layout::StMndBufferedResultXetters<st_mysqlnd_result_buffered_methods>;
+pub type st_mnd_unbuffered_result_xetters = php_zend_layout::StMndUnbufferedResultXetters<st_mysqlnd_result_unbuffered_methods>;
+pub type st_mnd_result_xetters = php_zend_layout::StMndResultXetters<st_mysqlnd_res_methods>;
+pub type st_mnd_connection_xetters = php_zend_layout::StMndConnectionXetters<st_mysqlnd_conn_methods>;
+pub type st_mnd_object_factory_xetters = php_zend_layout::StMndObjectFactoryXetters<st_mysqlnd_object_factory_methods>;
 pub type st_mysqlnd_allocator_methods = php_zend_layout::StMysqlndAllocatorMethods;
 pub const ZEND_MM_ALIGNMENT_MASK: size_t = !ZEND_MM_ALIGNMENT.wrapping_sub(1 as size_t);
 pub const TRUE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
