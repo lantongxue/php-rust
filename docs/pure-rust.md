@@ -4046,3 +4046,45 @@ PhpStream ssize_t 守卫 + tree 锚点守卫）；
 剩余 >=3 副本族续清（unnamed 非 canonical 变体、
 已入 layout 型参数对齐评估、mysqlnd st_* 环锚点）。
 standard offset 下一片 1240。php-test 不刷新。
+
+### 第 85 轮（2026-12-27）
+5 批，无合并（主线整轮仍 R630 许可证轮，
+无 R631+ 维护提交；上次合并 15:05 CST R630），
+零落后、领先 893（docs 提交前）。
+用户定全力推进纯 Rust、主线只做必要维护。
+b1 unnamed 非 canonical 变体 part1 110 处
+（49c3044e；gen 已有 layout 名加 V 后缀，
+{UN} 自引用参数修正 _19→_20 共 17 文件；
+运行时重启丢锁+推送断开，先核远端未生效，
+重拿锁 HELD 后只推未推部分）。
+b2 unnamed 变体 part2 78 处（7ccd451c；
+union 嵌入参数 Copy bound 补入声明，
+{UN} 自引用修正 _20→_21、unnamed→_0）。
+b3 lexbor dom 族入 lexbor-layout（df8ccf8a；
+css selector/list/parser/syntax 与 encoding_data
+因 _t/fn 别名环锚点保留，dom_element/
+character_data/document_fragment/comment 别名）。
+b4 misc 族（c8cf6c21；ini_parser_param/
+fpm_worker_pool/vm_stack 别名，accel_hash/entry
+注释词参数、RedisSock/hashcontext/watch_collision/
+zend_extension/UriMemoryManager 环锚点保留）。
+b5 unnamed _27–_37/_3–_9 89 处（dc063f95；
+{UN} 自引用修正 _3→_4）。
+验证：zend-type-core 单测 239、zend-layout 15、
+lexbor-layout 2、xml-layout 1；各批 oracle 冒烟
+逐字节一致；standard offset1240 40 过、1280
+31 过/9 跳、1320 32/8、1360 35/5、1400 双边
+37 过/1 失败/2 跳，双边一致 Rust 独有失败 0；
+php -m Rust 79 行差仅 oracle 缺 PECL。
+构建 74–237 秒、等锁 0；sccache 不开。
+VPS 剩 16G、target 2.7G。
+度量（grep -raIo 出现次数）：unsafe 90,548→90,528、
+extern "C" 87,526→87,506、*mut 417,332→416,916
+（下降为副本删除）；forbid crate 15 个，
+crate 总数 93。尚未真正纯 Rust，不假装已纯。
+下一步：全力推进一轮接一轮；批次边界合并主线
+必要维护提交（新文件补 layout 别名 + PhpStream
+ssize_t 守卫 + tree 锚点守卫）；剩余 >=3 副本族
+续清（unnamed 下一变体、mysqlnd st_* 环锚点、
+lxb_css/html/dom 环锚点、已入 layout 型参数对齐）。
+standard offset 下一片 1440。php-test 不刷新。
