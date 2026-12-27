@@ -865,13 +865,7 @@ pub struct php_curl {
     pub share: *mut _php_curlsh,
     pub std: zend_object,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_curlsh {
-    pub share: *mut ::core::ffi::c_void,
-    pub err: C2RustUnnamed_16,
-    pub std: zend_object,
-}
+pub type _php_curlsh = php_zend_layout::PhpCurlsh<C2RustUnnamed_16, zend_object>;
 pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V15;
 #[derive(Copy, Clone)]
 #[repr(C)]

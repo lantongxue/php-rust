@@ -1142,12 +1142,7 @@ pub const SPL_FS_FILE: SPL_FS_OBJ_TYPE = 2;
 pub const SPL_FS_DIR: SPL_FS_OBJ_TYPE = 1;
 pub const SPL_FS_INFO: SPL_FS_OBJ_TYPE = 0;
 pub type spl_other_handler = _spl_other_handler;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _spl_other_handler {
-    pub dtor: spl_foreign_dtor_t,
-    pub clone: spl_foreign_clone_t,
-}
+pub type _spl_other_handler = php_zend_layout::SplOtherHandler<spl_foreign_dtor_t, spl_foreign_clone_t>;
 pub type spl_foreign_clone_t = Option<
     unsafe extern "C" fn(*mut spl_filesystem_object, *mut spl_filesystem_object) -> (),
 >;

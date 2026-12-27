@@ -15721,3 +15721,447 @@ impl Clone for Dirstream {
         *self
     }
 }
+
+/// ssl_method_st (shared layout, round 83).
+#[repr(C)]
+pub struct SslMethodSt {
+    _private: [u8; 0],
+}
+impl Copy for SslMethodSt {}
+impl Clone for SslMethodSt {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// sqlite3_stmt (shared layout, round 83).
+#[repr(C)]
+pub struct Sqlite3Stmt {
+    _private: [u8; 0],
+}
+impl Copy for Sqlite3Stmt {}
+impl Clone for Sqlite3Stmt {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _php_curlsh (shared layout, round 83).
+#[repr(C)]
+pub struct PhpCurlsh<Un, ZendObject> {
+    pub share: *mut core::ffi::c_void,
+    pub err: Un,
+    pub std: ZendObject,
+}
+impl<Un: Copy, ZendObject: Copy> Copy for PhpCurlsh<Un, ZendObject> {}
+impl<Un: Copy, ZendObject: Copy> Clone for PhpCurlsh<Un, ZendObject> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// X509_req_st (shared layout, round 83).
+#[repr(C)]
+pub struct X509ReqSt {
+    _private: [u8; 0],
+}
+impl Copy for X509ReqSt {}
+impl Clone for X509ReqSt {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// bio_method_st (shared layout, round 83).
+#[repr(C)]
+pub struct BioMethodSt {
+    _private: [u8; 0],
+}
+impl Copy for BioMethodSt {}
+impl Clone for BioMethodSt {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// evp_cipher_st (shared layout, round 83).
+#[repr(C)]
+pub struct EvpCipherSt {
+    _private: [u8; 0],
+}
+impl Copy for EvpCipherSt {}
+impl Clone for EvpCipherSt {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// evp_pkey_ctx_st (shared layout, round 83).
+#[repr(C)]
+pub struct EvpPkeyCtxSt {
+    _private: [u8; 0],
+}
+impl Copy for EvpPkeyCtxSt {}
+impl Clone for EvpPkeyCtxSt {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// engine_st (shared layout, round 83).
+#[repr(C)]
+pub struct EngineSt {
+    _private: [u8; 0],
+}
+impl Copy for EngineSt {}
+impl Clone for EngineSt {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// stack_st (shared layout, round 83).
+#[repr(C)]
+pub struct StackSt {
+    _private: [u8; 0],
+}
+impl Copy for StackSt {}
+impl Clone for StackSt {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// x509_store_st (shared layout, round 83).
+#[repr(C)]
+pub struct X509StoreSt {
+    _private: [u8; 0],
+}
+impl Copy for X509StoreSt {}
+impl Clone for X509StoreSt {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// X509_name_st (shared layout, round 83).
+#[repr(C)]
+pub struct X509NameSt {
+    _private: [u8; 0],
+}
+impl Copy for X509NameSt {}
+impl Clone for X509NameSt {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// bignum_st (shared layout, round 83).
+#[repr(C)]
+pub struct BignumSt {
+    _private: [u8; 0],
+}
+impl Copy for BignumSt {}
+impl Clone for BignumSt {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _php_openssl_certificate_object (shared layout, round 83).
+#[repr(C)]
+pub struct PhpOpensslCertificateObject<X509, ZendObject> {
+    pub x509: *mut X509,
+    pub std: ZendObject,
+}
+impl<X509, ZendObject: Copy> Copy for PhpOpensslCertificateObject<X509, ZendObject> {}
+impl<X509, ZendObject: Copy> Clone for PhpOpensslCertificateObject<X509, ZendObject> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// X509_algor_st (shared layout, round 83).
+#[repr(C)]
+pub struct X509AlgorSt<Asn1Object, Asn1Type> {
+    pub algorithm: *mut Asn1Object,
+    pub parameter: *mut Asn1Type,
+}
+impl<Asn1Object, Asn1Type> Copy for X509AlgorSt<Asn1Object, Asn1Type> {}
+impl<Asn1Object, Asn1Type> Clone for X509AlgorSt<Asn1Object, Asn1Type> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// conf_st (shared layout, round 83).
+#[repr(C)]
+pub struct ConfSt<ConfMethod, LhashStConfValue, OsslLibCtx> {
+    pub meth: *mut ConfMethod,
+    pub meth_data: *mut core::ffi::c_void,
+    pub data: *mut LhashStConfValue,
+    pub flag_dollarid: core::ffi::c_int,
+    pub flag_abspath: core::ffi::c_int,
+    pub includedir: *mut core::ffi::c_char,
+    pub libctx: *mut OsslLibCtx,
+}
+impl<ConfMethod, LhashStConfValue, OsslLibCtx> Copy for ConfSt<ConfMethod, LhashStConfValue, OsslLibCtx> {}
+impl<ConfMethod, LhashStConfValue, OsslLibCtx> Clone for ConfSt<ConfMethod, LhashStConfValue, OsslLibCtx> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lhash_st_CONF_VALUE (shared layout, round 83).
+#[repr(C)]
+pub struct LhashStConfValue<LhConfValueDummy> {
+    pub dummy: LhConfValueDummy,
+}
+impl<LhConfValueDummy: Copy> Copy for LhashStConfValue<LhConfValueDummy> {}
+impl<LhConfValueDummy: Copy> Clone for LhashStConfValue<LhConfValueDummy> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// lh_CONF_VALUE_dummy (shared layout, round 83).
+#[repr(C)]
+pub union LhConfValueDummy {
+    pub d1: *mut core::ffi::c_void,
+    pub d2: core::ffi::c_ulong,
+    pub d3: core::ffi::c_int,
+}
+impl Copy for LhConfValueDummy {}
+impl Clone for LhConfValueDummy {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// conf_method_st (shared layout, round 83).
+#[repr(C)]
+pub struct ConfMethodSt<ConfMethod, Conf, Bio> {
+    pub name: *const core::ffi::c_char,
+    pub create: Option<unsafe extern "C" fn(*mut ConfMethod) -> *mut Conf>,
+    pub init: Option<unsafe extern "C" fn(*mut Conf) -> core::ffi::c_int>,
+    pub destroy: Option<unsafe extern "C" fn(*mut Conf) -> core::ffi::c_int>,
+    pub destroy_data: Option<unsafe extern "C" fn(*mut Conf) -> core::ffi::c_int>,
+    pub load_bio: Option<
+        unsafe extern "C" fn(
+            *mut Conf,
+            *mut Bio,
+            *mut core::ffi::c_long,
+        ) -> core::ffi::c_int,
+    >,
+    pub dump: Option<unsafe extern "C" fn(*const Conf, *mut Bio) -> core::ffi::c_int>,
+    pub is_number: Option<
+        unsafe extern "C" fn(*const Conf, core::ffi::c_char) -> core::ffi::c_int,
+    >,
+    pub to_int: Option<
+        unsafe extern "C" fn(*const Conf, core::ffi::c_char) -> core::ffi::c_int,
+    >,
+    pub load: Option<
+        unsafe extern "C" fn(
+            *mut Conf,
+            *const core::ffi::c_char,
+            *mut core::ffi::c_long,
+        ) -> core::ffi::c_int,
+    >,
+}
+impl<ConfMethod, Conf, Bio> Copy for ConfMethodSt<ConfMethod, Conf, Bio> {}
+impl<ConfMethod, Conf, Bio> Clone for ConfMethodSt<ConfMethod, Conf, Bio> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// x509_store_ctx_st (shared layout, round 83).
+#[repr(C)]
+pub struct X509StoreCtxSt {
+    _private: [u8; 0],
+}
+impl Copy for X509StoreCtxSt {}
+impl Clone for X509StoreCtxSt {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _php_stream_xport_param (shared layout, round 83).
+#[repr(C)]
+pub struct PhpStreamXportParam<Un1, Un2, Un3> {
+    pub op: Un1,
+    pub want_addr_want_textaddr_want_errortext_how: [u8; 1],
+    pub c2rust_padding: [u8; 3],
+    pub inputs: Un2,
+    pub outputs: Un3,
+}
+impl<Un1: Copy, Un2: Copy, Un3: Copy> Copy for PhpStreamXportParam<Un1, Un2, Un3> {}
+impl<Un1: Copy, Un2: Copy, Un3: Copy> Clone for PhpStreamXportParam<Un1, Un2, Un3> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _sdlParam (shared layout, round 83).
+#[repr(C)]
+pub struct Sdlparam<Sdltypeptr, Encodeptr> {
+    pub order: core::ffi::c_int,
+    pub element: Sdltypeptr,
+    pub encode: Encodeptr,
+    pub paramName: *mut core::ffi::c_char,
+}
+impl<Sdltypeptr: Copy, Encodeptr: Copy> Copy for Sdlparam<Sdltypeptr, Encodeptr> {}
+impl<Sdltypeptr: Copy, Encodeptr: Copy> Clone for Sdlparam<Sdltypeptr, Encodeptr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _sdlFunction (shared layout, round 83).
+#[repr(C)]
+pub struct Sdlfunction<Hash, Sdlbinding> {
+    pub functionName: *mut core::ffi::c_char,
+    pub requestName: *mut core::ffi::c_char,
+    pub responseName: *mut core::ffi::c_char,
+    pub requestParameters: *mut Hash,
+    pub responseParameters: *mut Hash,
+    pub binding: *mut Sdlbinding,
+    pub bindingAttributes: *mut core::ffi::c_void,
+    pub faults: *mut Hash,
+}
+impl<Hash: Copy, Sdlbinding> Copy for Sdlfunction<Hash, Sdlbinding> {}
+impl<Hash: Copy, Sdlbinding> Clone for Sdlfunction<Hash, Sdlbinding> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _sdlBinding (shared layout, round 83).
+#[repr(C)]
+pub struct Sdlbinding<Sdlbindingtype> {
+    pub name: *mut core::ffi::c_char,
+    pub location: *mut core::ffi::c_char,
+    pub bindingType: Sdlbindingtype,
+    pub bindingAttributes: *mut core::ffi::c_void,
+}
+impl<Sdlbindingtype: Copy> Copy for Sdlbinding<Sdlbindingtype> {}
+impl<Sdlbindingtype: Copy> Clone for Sdlbinding<Sdlbindingtype> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _sdlSoapBindingFunction (shared layout, round 83).
+#[repr(C)]
+pub struct Sdlsoapbindingfunction<Sdlencodingstyle, Sdlsoapbindingfunctionbody> {
+    pub soapAction: *mut core::ffi::c_char,
+    pub style: Sdlencodingstyle,
+    pub input: Sdlsoapbindingfunctionbody,
+    pub output: Sdlsoapbindingfunctionbody,
+}
+impl<Sdlencodingstyle: Copy, Sdlsoapbindingfunctionbody: Copy> Copy for Sdlsoapbindingfunction<Sdlencodingstyle, Sdlsoapbindingfunctionbody> {}
+impl<Sdlencodingstyle: Copy, Sdlsoapbindingfunctionbody: Copy> Clone for Sdlsoapbindingfunction<Sdlencodingstyle, Sdlsoapbindingfunctionbody> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _sdlSoapBindingFunctionBody (shared layout, round 83).
+#[repr(C)]
+pub struct Sdlsoapbindingfunctionbody<Hash, Sdlencodinguse, Sdlrpcencodingstyle> {
+    pub ns: *mut core::ffi::c_char,
+    pub use_0: Sdlencodinguse,
+    pub encodingStyle: Sdlrpcencodingstyle,
+    pub headers: *mut Hash,
+}
+impl<Hash: Copy, Sdlencodinguse: Copy, Sdlrpcencodingstyle: Copy> Copy for Sdlsoapbindingfunctionbody<Hash, Sdlencodinguse, Sdlrpcencodingstyle> {}
+impl<Hash: Copy, Sdlencodinguse: Copy, Sdlrpcencodingstyle: Copy> Clone for Sdlsoapbindingfunctionbody<Hash, Sdlencodinguse, Sdlrpcencodingstyle> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _sdlSoapBindingFunctionHeader (shared layout, round 83).
+#[repr(C)]
+pub struct Sdlsoapbindingfunctionheader<Hash, Sdlencodinguse, Sdlrpcencodingstyle, Sdltypeptr, Encodeptr> {
+    pub name: *mut core::ffi::c_char,
+    pub ns: *mut core::ffi::c_char,
+    pub use_0: Sdlencodinguse,
+    pub encodingStyle: Sdlrpcencodingstyle,
+    pub element: Sdltypeptr,
+    pub encode: Encodeptr,
+    pub headerfaults: *mut Hash,
+}
+impl<Hash: Copy, Sdlencodinguse: Copy, Sdlrpcencodingstyle: Copy, Sdltypeptr: Copy, Encodeptr: Copy> Copy for Sdlsoapbindingfunctionheader<Hash, Sdlencodinguse, Sdlrpcencodingstyle, Sdltypeptr, Encodeptr> {}
+impl<Hash: Copy, Sdlencodinguse: Copy, Sdlrpcencodingstyle: Copy, Sdltypeptr: Copy, Encodeptr: Copy> Clone for Sdlsoapbindingfunctionheader<Hash, Sdlencodinguse, Sdlrpcencodingstyle, Sdltypeptr, Encodeptr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _zend_soap_globals (shared layout, round 83).
+#[repr(C)]
+pub struct ZendSoapGlobals<Zv, Hash, Sdlptr, Xmlcharencodinghandlerptr> {
+    pub typemap: *mut Hash,
+    pub cur_uniq_ns: core::ffi::c_int,
+    pub soap_version: core::ffi::c_int,
+    pub sdl: Sdlptr,
+    pub error_code: *mut core::ffi::c_char,
+    pub error_object: Zv,
+    pub use_soap_error_handler: bool,
+    pub cache_mode: core::ffi::c_char,
+    pub cache_enabled: core::ffi::c_char,
+    pub cache_dir: *mut core::ffi::c_char,
+    pub cache_ttl: i64,
+    pub cache_limit: i64,
+    pub mem_cache: *mut Hash,
+    pub encoding: Xmlcharencodinghandlerptr,
+    pub class_map: *mut Hash,
+    pub features: core::ffi::c_int,
+    pub wsdl_cache: Hash,
+    pub cur_uniq_ref: core::ffi::c_int,
+    pub ref_map: *mut Hash,
+    pub decode_depth: core::ffi::c_uint,
+}
+impl<Zv: Copy, Hash: Copy, Sdlptr: Copy, Xmlcharencodinghandlerptr: Copy> Copy for ZendSoapGlobals<Zv, Hash, Sdlptr, Xmlcharencodinghandlerptr> {}
+impl<Zv: Copy, Hash: Copy, Sdlptr: Copy, Xmlcharencodinghandlerptr: Copy> Clone for ZendSoapGlobals<Zv, Hash, Sdlptr, Xmlcharencodinghandlerptr> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _spl_filesystem_object (shared layout, round 83).
+#[repr(C)]
+pub struct SplFilesystemObject<Un, Str, SplOtherHandler, SplFsObjType, ZendClassEntry, ZendObject> {
+    pub oth: *mut core::ffi::c_void,
+    pub oth_handler: *const SplOtherHandler,
+    pub path: *mut Str,
+    pub orig_path: *mut Str,
+    pub file_name: *mut Str,
+    pub type_0: SplFsObjType,
+    pub flags: i64,
+    pub file_class: *mut ZendClassEntry,
+    pub info_class: *mut ZendClassEntry,
+    pub u: Un,
+    pub std: ZendObject,
+}
+impl<Un: Copy, Str, SplOtherHandler, SplFsObjType: Copy, ZendClassEntry, ZendObject: Copy> Copy for SplFilesystemObject<Un, Str, SplOtherHandler, SplFsObjType, ZendClassEntry, ZendObject> {}
+impl<Un: Copy, Str, SplOtherHandler, SplFsObjType: Copy, ZendClassEntry, ZendObject: Copy> Clone for SplFilesystemObject<Un, Str, SplOtherHandler, SplFsObjType, ZendClassEntry, ZendObject> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// _spl_other_handler (shared layout, round 83).
+#[repr(C)]
+pub struct SplOtherHandler<SplForeignDtor, SplForeignClone> {
+    pub dtor: SplForeignDtor,
+    pub clone: SplForeignClone,
+}
+impl<SplForeignDtor: Copy, SplForeignClone: Copy> Copy for SplOtherHandler<SplForeignDtor, SplForeignClone> {}
+impl<SplForeignDtor: Copy, SplForeignClone: Copy> Clone for SplOtherHandler<SplForeignDtor, SplForeignClone> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

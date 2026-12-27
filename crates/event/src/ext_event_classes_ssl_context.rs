@@ -2,19 +2,13 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type ssl_st = php_zend_layout::SslSt;
 pub type x509_st = php_zend_layout::X509St;
-#[repr(C)]
-pub struct x509_store_ctx_st {
-    _private: [u8; 0],
-}
+pub type x509_store_ctx_st = php_zend_layout::X509StoreCtxSt;
 pub type ssl_ctx_st = php_zend_layout::SslCtxSt;
 #[repr(C)]
 pub struct stack_st_X509_NAME {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct ssl_method_st {
-    _private: [u8; 0],
-}
+pub type ssl_method_st = php_zend_layout::SslMethodSt;
 extern "C" {
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,

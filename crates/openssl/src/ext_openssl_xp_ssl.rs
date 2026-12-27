@@ -3,37 +3,22 @@ pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-#[repr(C)]
-pub struct stack_st {
-    _private: [u8; 0],
-}
+pub type stack_st = php_zend_layout::StackSt;
 pub type ASN1_VALUE_st = php_zend_layout::Asn1ValueSt;
 pub type asn1_object_st = php_zend_layout::Asn1ObjectSt;
 pub type bio_st = php_zend_layout::BioSt;
 pub type evp_pkey_st = php_zend_layout::EvpPkeySt;
 pub type x509_st = php_zend_layout::X509St;
-#[repr(C)]
-pub struct X509_name_st {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct x509_store_st {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct x509_store_ctx_st {
-    _private: [u8; 0],
-}
+pub type X509_name_st = php_zend_layout::X509NameSt;
+pub type x509_store_st = php_zend_layout::X509StoreSt;
+pub type x509_store_ctx_st = php_zend_layout::X509StoreCtxSt;
 pub type ssl_st = php_zend_layout::SslSt;
 pub type ssl_ctx_st = php_zend_layout::SslCtxSt;
 #[repr(C)]
 pub struct stack_st_GENERAL_NAME {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct bio_method_st {
-    _private: [u8; 0],
-}
+pub type bio_method_st = php_zend_layout::BioMethodSt;
 pub type stack_st_X509 = php_zend_layout::StackStX509;
 #[repr(C)]
 pub struct X509_name_entry_st {
@@ -43,10 +28,7 @@ pub struct X509_name_entry_st {
 pub struct stack_st_X509_NAME {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct ssl_method_st {
-    _private: [u8; 0],
-}
+pub type ssl_method_st = php_zend_layout::SslMethodSt;
 #[repr(C)]
 pub struct ssl_cipher_st {
     _private: [u8; 0],
@@ -1249,12 +1231,7 @@ pub struct _php_openssl_handshake_bucket_t {
     pub should_close: ::core::ffi::c_uint,
 }
 pub type php_openssl_certificate_object = _php_openssl_certificate_object;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_openssl_certificate_object {
-    pub x509: *mut X509,
-    pub std: zend_object,
-}
+pub type _php_openssl_certificate_object = php_zend_layout::PhpOpensslCertificateObject<X509, zend_object>;
 pub type X509_NAME_ENTRY = X509_name_entry_st;
 pub type GENERAL_NAME = GENERAL_NAME_st;
 #[derive(Copy, Clone)]

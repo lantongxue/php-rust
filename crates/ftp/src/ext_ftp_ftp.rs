@@ -21,10 +21,7 @@ pub type sockaddr_ax25 = php_zend_layout::SockaddrAx25;
 pub type sockaddr_at = php_zend_layout::SockaddrAt;
 pub type ssl_st = php_zend_layout::SslSt;
 pub type ssl_ctx_st = php_zend_layout::SslCtxSt;
-#[repr(C)]
-pub struct ssl_method_st {
-    _private: [u8; 0],
-}
+pub type ssl_method_st = php_zend_layout::SslMethodSt;
 #[repr(C)]
 pub struct ssl_session_st {
     _private: [u8; 0],

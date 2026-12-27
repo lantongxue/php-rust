@@ -13,10 +13,7 @@ pub struct stack_st_void {
     _private: [u8; 0],
 }
 pub type evp_pkey_st = php_zend_layout::EvpPkeySt;
-#[repr(C)]
-pub struct X509_req_st {
-    _private: [u8; 0],
-}
+pub type X509_req_st = php_zend_layout::X509ReqSt;
 pub type x509_st = php_zend_layout::X509St;
 pub type ASN1_VALUE_st = php_zend_layout::Asn1ValueSt;
 pub type asn1_object_st = php_zend_layout::Asn1ObjectSt;
@@ -25,39 +22,24 @@ pub struct X509_pubkey_st {
     _private: [u8; 0],
 }
 pub type bio_st = php_zend_layout::BioSt;
-#[repr(C)]
-pub struct bio_method_st {
-    _private: [u8; 0],
-}
+pub type bio_method_st = php_zend_layout::BioMethodSt;
 pub type evp_md_st = php_zend_layout::EvpMdSt;
 #[repr(C)]
 pub struct evp_md_ctx_st {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct evp_cipher_st {
-    _private: [u8; 0],
-}
+pub type evp_cipher_st = php_zend_layout::EvpCipherSt;
 #[repr(C)]
 pub struct evp_cipher_ctx_st {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct evp_pkey_ctx_st {
-    _private: [u8; 0],
-}
-#[repr(C)]
-pub struct engine_st {
-    _private: [u8; 0],
-}
+pub type evp_pkey_ctx_st = php_zend_layout::EvpPkeyCtxSt;
+pub type engine_st = php_zend_layout::EngineSt;
 #[repr(C)]
 pub struct X509_crl_st {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct stack_st {
-    _private: [u8; 0],
-}
+pub type stack_st = php_zend_layout::StackSt;
 #[repr(C)]
 pub struct stack_st_X509_CRL {
     _private: [u8; 0],
@@ -67,10 +49,7 @@ pub type stack_st_X509 = php_zend_layout::StackStX509;
 pub struct CMS_ContentInfo_st {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct x509_store_st {
-    _private: [u8; 0],
-}
+pub type x509_store_st = php_zend_layout::X509StoreSt;
 #[repr(C)]
 pub struct stack_st_PKCS7_RECIP_INFO {
     _private: [u8; 0],
@@ -83,10 +62,7 @@ pub struct stack_st_PKCS7_SIGNER_INFO {
 pub struct stack_st_X509_ALGOR {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct X509_name_st {
-    _private: [u8; 0],
-}
+pub type X509_name_st = php_zend_layout::X509NameSt;
 #[repr(C)]
 pub struct stack_st_CONF_VALUE {
     _private: [u8; 0],
@@ -103,10 +79,7 @@ pub struct X509_extension_st {
 pub struct ASN1_ITEM_st {
     _private: [u8; 0],
 }
-#[repr(C)]
-pub struct bignum_st {
-    _private: [u8; 0],
-}
+pub type bignum_st = php_zend_layout::BignumSt;
 pub type ssl_st = php_zend_layout::SslSt;
 extern "C" {
     fn free(__ptr: *mut ::core::ffi::c_void);
@@ -1830,12 +1803,7 @@ pub struct _php_openssl_x509_request_object {
 }
 pub type X509_REQ = X509_req_st;
 pub type php_openssl_certificate_object = _php_openssl_certificate_object;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_openssl_certificate_object {
-    pub x509: *mut X509,
-    pub std: zend_object,
-}
+pub type _php_openssl_certificate_object = php_zend_layout::PhpOpensslCertificateObject<X509, zend_object>;
 pub type X509 = x509_st;
 pub type NETSCAPE_SPKI = Netscape_spki_st;
 #[derive(Copy, Clone)]
@@ -1848,12 +1816,7 @@ pub struct Netscape_spki_st {
 pub type ASN1_BIT_STRING = asn1_string_st;
 pub type asn1_string_st = php_zend_layout::Asn1StringSt;
 pub type X509_ALGOR = X509_algor_st;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct X509_algor_st {
-    pub algorithm: *mut ASN1_OBJECT,
-    pub parameter: *mut ASN1_TYPE,
-}
+pub type X509_algor_st = php_zend_layout::X509AlgorSt<ASN1_OBJECT, ASN1_TYPE>;
 pub type ASN1_TYPE = asn1_type_st;
 pub type asn1_type_st = php_zend_layout::Asn1TypeSt<C2RustUnnamed_15>;
 #[derive(Copy, Clone)]
@@ -2047,29 +2010,9 @@ pub struct php_x509_request {
     pub priv_key_encrypt_cipher: *const EVP_CIPHER,
 }
 pub type CONF = conf_st;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct conf_st {
-    pub meth: *mut CONF_METHOD,
-    pub meth_data: *mut ::core::ffi::c_void,
-    pub data: *mut lhash_st_CONF_VALUE,
-    pub flag_dollarid: ::core::ffi::c_int,
-    pub flag_abspath: ::core::ffi::c_int,
-    pub includedir: *mut ::core::ffi::c_char,
-    pub libctx: *mut OSSL_LIB_CTX,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lhash_st_CONF_VALUE {
-    pub dummy: lh_CONF_VALUE_dummy,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union lh_CONF_VALUE_dummy {
-    pub d1: *mut ::core::ffi::c_void,
-    pub d2: ::core::ffi::c_ulong,
-    pub d3: ::core::ffi::c_int,
-}
+pub type conf_st = php_zend_layout::ConfSt<CONF_METHOD, lhash_st_CONF_VALUE, OSSL_LIB_CTX>;
+pub type lhash_st_CONF_VALUE = php_zend_layout::LhashStConfValue<lh_CONF_VALUE_dummy>;
+pub type lh_CONF_VALUE_dummy = php_zend_layout::LhConfValueDummy;
 pub type CONF_METHOD = conf_method_st;
 #[derive(Copy, Clone)]
 #[repr(C)]

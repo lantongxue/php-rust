@@ -567,35 +567,10 @@ pub const XSD_TYPEKIND_COMPLEX: _sdlTypeKind = 3;
 pub const XSD_TYPEKIND_UNION: _sdlTypeKind = 2;
 pub const XSD_TYPEKIND_LIST: _sdlTypeKind = 1;
 pub const XSD_TYPEKIND_SIMPLE: _sdlTypeKind = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _sdlParam {
-    pub order: ::core::ffi::c_int,
-    pub element: sdlTypePtr,
-    pub encode: encodePtr,
-    pub paramName: *mut ::core::ffi::c_char,
-}
+pub type _sdlParam = php_zend_layout::Sdlparam<sdlTypePtr, encodePtr>;
 pub type sdlParamPtr = *mut _sdlParam;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _sdlFunction {
-    pub functionName: *mut ::core::ffi::c_char,
-    pub requestName: *mut ::core::ffi::c_char,
-    pub responseName: *mut ::core::ffi::c_char,
-    pub requestParameters: *mut HashTable,
-    pub responseParameters: *mut HashTable,
-    pub binding: *mut _sdlBinding,
-    pub bindingAttributes: *mut ::core::ffi::c_void,
-    pub faults: *mut HashTable,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _sdlBinding {
-    pub name: *mut ::core::ffi::c_char,
-    pub location: *mut ::core::ffi::c_char,
-    pub bindingType: sdlBindingType,
-    pub bindingAttributes: *mut ::core::ffi::c_void,
-}
+pub type _sdlFunction = php_zend_layout::Sdlfunction<HashTable, _sdlBinding>;
+pub type _sdlBinding = php_zend_layout::Sdlbinding<sdlBindingType>;
 pub type sdlBindingType = _sdlBindingType;
 pub type _sdlBindingType = ::core::ffi::c_uint;
 pub const BINDING_HTTP: _sdlBindingType = 2;
@@ -605,23 +580,9 @@ pub type sdlEncodingStyle = _sdlEncodingStyle;
 pub type _sdlEncodingStyle = ::core::ffi::c_uint;
 pub const SOAP_DOCUMENT: _sdlEncodingStyle = 2;
 pub const SOAP_RPC: _sdlEncodingStyle = 1;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _sdlSoapBindingFunction {
-    pub soapAction: *mut ::core::ffi::c_char,
-    pub style: sdlEncodingStyle,
-    pub input: sdlSoapBindingFunctionBody,
-    pub output: sdlSoapBindingFunctionBody,
-}
+pub type _sdlSoapBindingFunction = php_zend_layout::Sdlsoapbindingfunction<sdlEncodingStyle, sdlSoapBindingFunctionBody>;
 pub type sdlSoapBindingFunctionBody = _sdlSoapBindingFunctionBody;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _sdlSoapBindingFunctionBody {
-    pub ns: *mut ::core::ffi::c_char,
-    pub use_0: sdlEncodingUse,
-    pub encodingStyle: sdlRpcEncodingStyle,
-    pub headers: *mut HashTable,
-}
+pub type _sdlSoapBindingFunctionBody = php_zend_layout::Sdlsoapbindingfunctionbody<HashTable, sdlEncodingUse, sdlRpcEncodingStyle>;
 pub type sdlRpcEncodingStyle = _sdlRpcEncodingStyle;
 pub type _sdlRpcEncodingStyle = ::core::ffi::c_uint;
 pub const SOAP_ENCODING_1_2: _sdlRpcEncodingStyle = 2;
@@ -632,17 +593,7 @@ pub type _sdlEncodingUse = ::core::ffi::c_uint;
 pub const SOAP_LITERAL: _sdlEncodingUse = 2;
 pub const SOAP_ENCODED: _sdlEncodingUse = 1;
 pub type sdlSoapBindingFunctionPtr = *mut _sdlSoapBindingFunction;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _sdlSoapBindingFunctionHeader {
-    pub name: *mut ::core::ffi::c_char,
-    pub ns: *mut ::core::ffi::c_char,
-    pub use_0: sdlEncodingUse,
-    pub encodingStyle: sdlRpcEncodingStyle,
-    pub element: sdlTypePtr,
-    pub encode: encodePtr,
-    pub headerfaults: *mut HashTable,
-}
+pub type _sdlSoapBindingFunctionHeader = php_zend_layout::Sdlsoapbindingfunctionheader<HashTable, sdlEncodingUse, sdlRpcEncodingStyle, sdlTypePtr, encodePtr>;
 pub type sdlSoapBindingFunctionHeaderPtr = *mut _sdlSoapBindingFunctionHeader;
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

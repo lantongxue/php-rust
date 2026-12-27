@@ -929,30 +929,7 @@ pub type _sdlEncodingUse = ::core::ffi::c_uint;
 pub const SOAP_LITERAL: _sdlEncodingUse = 2;
 pub const SOAP_ENCODED: _sdlEncodingUse = 1;
 pub type zend_soap_globals = _zend_soap_globals;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_soap_globals {
-    pub typemap: *mut HashTable,
-    pub cur_uniq_ns: ::core::ffi::c_int,
-    pub soap_version: ::core::ffi::c_int,
-    pub sdl: sdlPtr,
-    pub error_code: *mut ::core::ffi::c_char,
-    pub error_object: zval,
-    pub use_soap_error_handler: bool,
-    pub cache_mode: ::core::ffi::c_char,
-    pub cache_enabled: ::core::ffi::c_char,
-    pub cache_dir: *mut ::core::ffi::c_char,
-    pub cache_ttl: zend_long,
-    pub cache_limit: zend_long,
-    pub mem_cache: *mut HashTable,
-    pub encoding: xmlCharEncodingHandlerPtr,
-    pub class_map: *mut HashTable,
-    pub features: ::core::ffi::c_int,
-    pub wsdl_cache: HashTable,
-    pub cur_uniq_ref: ::core::ffi::c_int,
-    pub ref_map: *mut HashTable,
-    pub decode_depth: ::core::ffi::c_uint,
-}
+pub type _zend_soap_globals = php_zend_layout::ZendSoapGlobals<zval, HashTable, sdlPtr, xmlCharEncodingHandlerPtr>;
 pub type sdlExtraAttributePtr = *mut _sdlExtraAttribute;
 pub type _sdlExtraAttribute = php_zend_layout::Sdlextraattribute;
 pub type php_date_obj = _php_date_obj;
