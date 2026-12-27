@@ -1004,12 +1004,7 @@ pub struct tag_info_type {
     pub Desc: *mut ::core::ffi::c_char,
 }
 pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V30;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_16 {
-    pub i: uint32_t,
-    pub f: ::core::ffi::c_float,
-}
+pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V31;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct maker_note_type {

@@ -1033,15 +1033,7 @@ pub struct _zend_ffi_type {
     pub attr: uint32_t,
     pub c2rust_unnamed: C2RustUnnamed_15,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub union C2RustUnnamed_15 {
-    pub enumeration: C2RustUnnamed_20,
-    pub array: C2RustUnnamed_19,
-    pub pointer: C2RustUnnamed_18,
-    pub record: C2RustUnnamed_17,
-    pub func: C2RustUnnamed_16,
-}
+pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V31<C2RustUnnamed_20, C2RustUnnamed_19, C2RustUnnamed_18, C2RustUnnamed_17, C2RustUnnamed_16>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct C2RustUnnamed_16 {

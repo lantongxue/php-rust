@@ -20154,3 +20154,66 @@ impl<LxbEncodingCtxUtf8: Copy, LxbEncodingCtxGb18030: Copy, LxbEncodingCtxEucJp:
         *self
     }
 }
+
+/// C2RustUnnamed_15 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed15V31<Un1: Copy, Un2: Copy, Un3: Copy, Un4: Copy, Un5: Copy> {
+    pub enumeration: Un1,
+    pub array: Un2,
+    pub pointer: Un3,
+    pub record: Un4,
+    pub func: Un5,
+}
+impl<Un1: Copy, Un2: Copy, Un3: Copy, Un4: Copy, Un5: Copy> Copy for C2rustunnamed15V31<Un1, Un2, Un3, Un4, Un5> {}
+impl<Un1: Copy, Un2: Copy, Un3: Copy, Un4: Copy, Un5: Copy> Clone for C2rustunnamed15V31<Un1, Un2, Un3, Un4, Un5> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_16 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed16V31 {
+    pub i: u32,
+    pub f: core::ffi::c_float,
+}
+impl Copy for C2rustunnamed16V31 {}
+impl Clone for C2rustunnamed16V31 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_17 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed17V30<Timeval, Sockaddr, Socklen> {
+    pub name: *mut core::ffi::c_char,
+    pub namelen: usize,
+    pub timeout: *mut Timeval,
+    pub addr: *mut Sockaddr,
+    pub buf: *mut core::ffi::c_char,
+    pub buflen: usize,
+    pub addrlen: Socklen,
+    pub backlog: core::ffi::c_int,
+    pub flags: core::ffi::c_int,
+}
+impl<Timeval, Sockaddr, Socklen: Copy> Copy for C2rustunnamed17V30<Timeval, Sockaddr, Socklen> {}
+impl<Timeval, Sockaddr, Socklen: Copy> Clone for C2rustunnamed17V30<Timeval, Sockaddr, Socklen> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_18 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed18V29 {
+    pub __u6_addr8: [u8; 16],
+    pub __u6_addr16: [u16; 8],
+    pub __u6_addr32: [u32; 4],
+}
+impl Copy for C2rustunnamed18V29 {}
+impl Clone for C2rustunnamed18V29 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

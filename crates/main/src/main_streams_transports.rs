@@ -538,19 +538,7 @@ pub struct _php_stream_xport_param {
     pub inputs: C2RustUnnamed_17,
     pub outputs: C2RustUnnamed_16,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_17 {
-    pub name: *mut ::core::ffi::c_char,
-    pub namelen: size_t,
-    pub timeout: *mut timeval,
-    pub addr: *mut sockaddr,
-    pub buf: *mut ::core::ffi::c_char,
-    pub buflen: size_t,
-    pub addrlen: socklen_t,
-    pub backlog: ::core::ffi::c_int,
-    pub flags: ::core::ffi::c_int,
-}
+pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V30<timeval, sockaddr, socklen_t>;
 
 // Hand-written bitfield accessors (round 7): the c2rust-bitfields
 // derive was dropped (the crate is not a dependency). Bit layout
