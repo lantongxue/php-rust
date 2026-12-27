@@ -4599,3 +4599,36 @@ pdo/uri/dom-map/dba/accel）登记清楚后标记
 转段，再转 safe 化叶子 crate 与 class_entry
 名义化；批次边界合并主线必要维护提交。
 standard offset 下一片 280。php-test 不刷新。
+
+### 第 100 轮（2026-12-28，先去重）
+无合并：主线整轮仍 R630，无维护提交。
+b1 unnamed _15–_17 下一变体（ce6bed6b）。
+b2 unnamed 小变体（55c8392d）。
+b3 unnamed _15–_18 下一变体（d542e0f7；本地
+layout 检查抓到 union Copy bound 缺失与
+{UN} 移位，按 canon 修正后验证）。
+b4 unnamed 小下一变体（ba96209f）。
+b5 unnamed _15–_19 下一变体（028d27f1；
+{UN} 自身名 _15 按 canon 修正为 _16）。
+验证：zend-type-core 单测 239、zend-layout 15、
+lexbor-layout 2、xml-layout 1；各批 oracle 冒烟
+逐字节一致；standard offset280 39 过/1 跳、
+320 39/1、360 40 过、400 39/1、440 40 过，
+Rust 独有失败 0；php -m Rust 79 行差仅 oracle
+缺 PECL。构建 213–230 秒、等锁 0；sccache
+不开。VPS 剩 15G、target 2.7G。
+度量拆分（grep -raIo）：unsafe 本身
+90,406→90,406、extern "C" 87,384→87,384
+（先去重阶段预期持平）；去重 *mut
+415,514→415,514，副本 census >=3 由
+2,563/66 型降至 2,550/66 型（519x3 为
+handlers/zval/function 锚点）。
+forbid crate 15 个，crate 总数 93。
+尚未真正纯 Rust，不假装已纯。
+下一步：按用户顺序先去重——unnamed 下一变体
+续清，剩余锚点/环（mysqlnd st_*、lxb、
+fiber/mbfl/fpm/extension/hashcontext/watch/
+pdo/uri/dom-map/dba/accel）登记清楚后标记
+转段，再转 safe 化叶子 crate 与 class_entry
+名义化；批次边界合并主线必要维护提交。
+standard offset 下一片 480。php-test 不刷新。
