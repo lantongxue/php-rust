@@ -10606,3 +10606,151 @@ impl<LxbCssSyntaxCbBase, LxbCssSyntaxCbListRules, LxbCssSyntaxCbAtRule, LxbCssSy
         *self
     }
 }
+
+/// C2RustUnnamed_20 (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamed20V2<Un: Copy, Uint32: Copy> {
+    pub _addr_bnd: Un,
+    pub _pkey: Uint32,
+}
+impl<Un: Copy, Uint32: Copy> Copy for C2rustunnamed20V2<Un, Uint32> {}
+impl<Un: Copy, Uint32: Copy> Clone for C2rustunnamed20V2<Un, Uint32> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_21 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed21V2<XdebugBaseSettings, XdebugCoverageSettings, XdebugDebuggerSettings, XdebugDevelopSettings, XdebugGcStatsSettings, XdebugLibrarySettings, XdebugProfilerSettings, XdebugTracingSettings> {
+    pub base: XdebugBaseSettings,
+    pub coverage: XdebugCoverageSettings,
+    pub debugger: XdebugDebuggerSettings,
+    pub develop: XdebugDevelopSettings,
+    pub gc_stats: XdebugGcStatsSettings,
+    pub library: XdebugLibrarySettings,
+    pub profiler: XdebugProfilerSettings,
+    pub tracing: XdebugTracingSettings,
+}
+impl<XdebugBaseSettings: Copy, XdebugCoverageSettings: Copy, XdebugDebuggerSettings: Copy, XdebugDevelopSettings: Copy, XdebugGcStatsSettings: Copy, XdebugLibrarySettings: Copy, XdebugProfilerSettings: Copy, XdebugTracingSettings: Copy> Copy for C2rustunnamed21V2<XdebugBaseSettings, XdebugCoverageSettings, XdebugDebuggerSettings, XdebugDevelopSettings, XdebugGcStatsSettings, XdebugLibrarySettings, XdebugProfilerSettings, XdebugTracingSettings> {}
+impl<XdebugBaseSettings: Copy, XdebugCoverageSettings: Copy, XdebugDebuggerSettings: Copy, XdebugDevelopSettings: Copy, XdebugGcStatsSettings: Copy, XdebugLibrarySettings: Copy, XdebugProfilerSettings: Copy, XdebugTracingSettings: Copy> Clone for C2rustunnamed21V2<XdebugBaseSettings, XdebugCoverageSettings, XdebugDebuggerSettings, XdebugDevelopSettings, XdebugGcStatsSettings, XdebugLibrarySettings, XdebugProfilerSettings, XdebugTracingSettings> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_22 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed22V2<XdebugBaseSettings, XdebugCoverageSettings, XdebugDebuggerSettings, XdebugDevelopSettings, XdebugGcStatsSettings, XdebugLibrarySettings, XdebugProfilerSettings, XdebugTracingSettings> {
+    pub base: XdebugBaseSettings,
+    pub coverage: XdebugCoverageSettings,
+    pub debugger: XdebugDebuggerSettings,
+    pub develop: XdebugDevelopSettings,
+    pub gc_stats: XdebugGcStatsSettings,
+    pub library: XdebugLibrarySettings,
+    pub profiler: XdebugProfilerSettings,
+    pub tracing: XdebugTracingSettings,
+}
+impl<XdebugBaseSettings: Copy, XdebugCoverageSettings: Copy, XdebugDebuggerSettings: Copy, XdebugDevelopSettings: Copy, XdebugGcStatsSettings: Copy, XdebugLibrarySettings: Copy, XdebugProfilerSettings: Copy, XdebugTracingSettings: Copy> Copy for C2rustunnamed22V2<XdebugBaseSettings, XdebugCoverageSettings, XdebugDebuggerSettings, XdebugDevelopSettings, XdebugGcStatsSettings, XdebugLibrarySettings, XdebugProfilerSettings, XdebugTracingSettings> {}
+impl<XdebugBaseSettings: Copy, XdebugCoverageSettings: Copy, XdebugDebuggerSettings: Copy, XdebugDevelopSettings: Copy, XdebugGcStatsSettings: Copy, XdebugLibrarySettings: Copy, XdebugProfilerSettings: Copy, XdebugTracingSettings: Copy> Clone for C2rustunnamed22V2<XdebugBaseSettings, XdebugCoverageSettings, XdebugDebuggerSettings, XdebugDevelopSettings, XdebugGcStatsSettings, XdebugLibrarySettings, XdebugProfilerSettings, XdebugTracingSettings> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed (shared layout, round 83).
+#[repr(C)]
+pub union C2rustunnamedV2<Un: Copy> {
+    pub days: core::ffi::c_int,
+    pub mwd: Un,
+}
+impl<Un: Copy> Copy for C2rustunnamedV2<Un> {}
+impl<Un: Copy> Clone for C2rustunnamedV2<Un> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_1 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed1V2 {
+    pub s: *const core::ffi::c_char,
+    pub s_len: usize,
+    pub offset: usize,
+    pub rm_len: usize,
+}
+impl Copy for C2rustunnamed1V2 {}
+impl Clone for C2rustunnamed1V2 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_2 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed2V2 {
+    pub s: *const core::ffi::c_char,
+    pub s_len: usize,
+    pub offset: usize,
+    pub rm_len: usize,
+}
+impl Copy for C2rustunnamed2V2 {}
+impl Clone for C2rustunnamed2V2 {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_23 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed23V2<Sigval> {
+    pub si_tid: core::ffi::c_int,
+    pub si_overrun: core::ffi::c_int,
+    pub si_sigval: Sigval,
+}
+impl<Sigval: Copy> Copy for C2rustunnamed23V2<Sigval> {}
+impl<Sigval: Copy> Clone for C2rustunnamed23V2<Sigval> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_24 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed24V2<Pid, Uid> {
+    pub si_pid: Pid,
+    pub si_uid: Uid,
+}
+impl<Pid: Copy, Uid: Copy> Copy for C2rustunnamed24V2<Pid, Uid> {}
+impl<Pid: Copy, Uid: Copy> Clone for C2rustunnamed24V2<Pid, Uid> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_25 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed25V2<Sigval> {
+    pub si_tid: core::ffi::c_int,
+    pub si_overrun: core::ffi::c_int,
+    pub si_sigval: Sigval,
+}
+impl<Sigval: Copy> Copy for C2rustunnamed25V2<Sigval> {}
+impl<Sigval: Copy> Clone for C2rustunnamed25V2<Sigval> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+/// C2RustUnnamed_26 (shared layout, round 83).
+#[repr(C)]
+pub struct C2rustunnamed26V2<Pid, Uid> {
+    pub si_pid: Pid,
+    pub si_uid: Uid,
+}
+impl<Pid: Copy, Uid: Copy> Copy for C2rustunnamed26V2<Pid, Uid> {}
+impl<Pid: Copy, Uid: Copy> Clone for C2rustunnamed26V2<Pid, Uid> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}

@@ -53,14 +53,7 @@ pub type mlist = php_zend_layout::Mlist<magic>;
 pub type level_info = php_zend_layout::LevelInfo;
 pub type cont = php_zend_layout::Cont<level_info>;
 pub type magic_set = php_zend_layout::MagicSet<C2RustUnnamed_1, cont, out, mode_t, VALUETYPE, mlist>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct C2RustUnnamed_1 {
-    pub s: *const ::core::ffi::c_char,
-    pub s_len: size_t,
-    pub offset: size_t,
-    pub rm_len: size_t,
-}
+pub type C2RustUnnamed_1 = php_zend_layout::C2rustunnamed1V2;
 pub type out = php_zend_layout::Out;
 #[used]
 static mut rcsid: [::core::ffi::c_char; 62] = unsafe {
